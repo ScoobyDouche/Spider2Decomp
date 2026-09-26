@@ -1,0 +1,352 @@
+"""Export skinned Spider-Man 2 characters (.ps2m + .t02 skeleton) as glTF (.glb)
+with an armature, vertex weights and textures, for Blender (File > Import > glTF).
+
+Run:  python3 tools/rig.py extracted/assets/PK_STORY_06/ROSIE.ps2m out.glb
+      python3 tools/rig.py extracted/assets extracted/rigged      (every character)
+
+The model stores one bind matrix per bone it uses (often fewer than the
+skeleton has, e.g. mitten hands); each is matched to its skeleton bone by
+position, which also gives names and parents.
+"""
+import glob
+import json
+import os
+import struct
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(__file__))
+import ps2m  # noqa: E402
+import skel  # noqa: E402
+
+
+def biped_order(recs):
+    """Deforming bones in the order models store them: depth-first from the
+    root, children centre -> left -> right, pivot bones last (3ds Max Biped
+    order; IK rigs such as Spider-Man's list them differently on disk)."""
+    def key(i):
+        name = recs[i][0]
+        side = 1 if " l " in f" {name} " or name.startswith("bip01 l ") else \
+            2 if " r " in f" {name} " or name.startswith("bip01 r ") else 0
+        return ("pivot" in name, side, i)
+    kids = {}
+    for i, r in enumerate(recs):
+        kids.setdefault(r[4], []).append(i)
+    out = []
+
+    def visit(i):
+        if recs[i][0] not in skel.NON_DEFORMING:
+            out.append(i)
+        for c in sorted(kids.get(i, []), key=key):
+            visit(c)
+    for root in sorted(kids.get(-1, []), key=key):
+        visit(root)
+    return out
+
+
+def read_morphs(data):
+    """Face/body morph targets from a NAME_MORPH.ps2m: (vertex count,
+    [offsets Nx3 per target]). Directory entry type 3 -> {?, count, list};
+    list entries {flags, ?, offset}; each target {n, blocks, positions, normals}.
+    Flags 2: dense base shape (skipped: it equals the mesh), else sparse
+    offsets as runs of {u16 count, u16 skip} + count vec3. Vertices are in the
+    face stream's strip order minus the 2 each later batch repeats."""
+    for i in range(struct.unpack_from("<I", data, 8)[0]):
+        flags, off, _ = struct.unpack_from("<III", data, 0x20 + 12 * i)
+        if flags >> 24 != 3:
+            continue
+        _, count, lst = struct.unpack_from("<III", data, off)
+        n, targets = None, []
+        for k in range(count):
+            kind, _, rec = struct.unpack_from("<3I", data, lst + 12 * k)
+            n, blocks, pos, normals = struct.unpack_from("<4I", data, rec)
+            if kind == 2:
+                continue  # the rest shape itself
+            out, v, p = np.zeros((n, 3), np.float32), 0, pos
+            # blocks: bit 0 = position offsets, bit 1 = normal offsets (a
+            # normals-only target just changes shading; unused slots are 0)
+            end = normals if blocks & 2 else len(data)
+            while blocks & 1 and v < n and p + 4 <= end:
+                cnt, skip = struct.unpack_from("<HH", data, p)
+                out[v:v + cnt] = np.frombuffer(data[p + 4:p + 4 + 12 * cnt], "<f4").reshape(-1, 3)
+                p += 4 + 12 * cnt
+                v += cnt + skip
+            targets.append(out)
+        return n, targets
+    return None, []
+
+
+def match_by_position(bind, t02, recs):
+    """Model bone -> skeleton record by joint distance: the skeleton's rest
+    pose, placed at the model's pelvis, against the model's bind joints; a
+    one-to-one assignment minimising total distance (a model's proportions can
+    differ by a few cm, mitten fingers more). A model bone the skeleton lacks
+    (e.g. Aunt May's hair) comes back as None."""
+    from scipy.optimize import linear_sum_assignment
+    qbase = skel.quat_base(t02, recs)
+    rest = skel.rest_pose(t02, recs, qbase, skel.trans_base(t02, qbase), root=bind[0])
+    cand = [i for i, m in enumerate(rest) if m is not None]
+    pos = np.array([m[3, :3] for m in bind])
+    jpos = np.array([rest[i][3, :3] for i in cand])
+    d = np.linalg.norm(pos[:, None, :] - jpos[None, :, :], axis=2)
+    extra = np.full((len(bind), len(bind)), 0.15)  # "not in the skeleton"
+    rows, cols = linear_sum_assignment(np.hstack([d, extra]))
+    out, exact = [None] * len(bind), 0
+    for r, c in zip(rows, cols):
+        if c < len(cand):
+            out[r] = cand[c]
+            exact += d[r, c] < 1e-3
+    return out, exact / len(bind)
+
+
+def length_error(mapping, bind, t02, recs):
+    """Mean mismatch between each matched bone's distance to its matched
+    parent and the skeleton's stored offset length: pose-independent, so it
+    can judge a mapping even where the rest pose differs from the bind pose."""
+    qbase = skel.quat_base(t02, recs)
+    tbase = skel.trans_base(t02, qbase) if qbase is not None else None
+    where = {s: b for b, s in enumerate(mapping) if s is not None}
+    errs = []
+    for b, s in enumerate(mapping):
+        if s is None or tbase is None:
+            continue
+        name, anim, toff, roff, parent = recs[s]
+        if parent < 0 or anim not in (1, 3) or parent not in where:
+            continue
+        length = np.linalg.norm(np.frombuffer(t02[tbase + toff:tbase + toff + 12], "<f4"))
+        errs.append(abs(np.linalg.norm(bind[b][3, :3] - bind[where[parent]][3, :3]) - length))
+    return float(np.mean(errs)) if errs else np.inf
+
+
+def match_bones(bind, t02):
+    """(skeleton record index or None for each model bone, records).
+
+    Two candidates: by position (right whenever the skeleton's rest pose can be
+    placed on the model's joints) and, for a model with exactly the skeleton's
+    deforming bones, Biped order (the only option for IK rigs such as
+    Spider-Man's, whose hands and feet have no stored rest pose). The one
+    whose bone lengths agree better with the skeleton wins."""
+    recs = skel.records(t02)
+    cands = []
+    try:
+        cands.append(match_by_position(bind, t02, recs)[0])
+    except (TypeError, ValueError):  # no usable rest pose
+        pass
+    order = biped_order(recs)
+    if len(order) == len(bind):
+        cands.append(order)
+    if not cands:
+        raise ValueError("bones match neither by position nor by order")
+    return min(cands, key=lambda m: length_error(m, bind, t02, recs)), recs
+
+
+def matrix_to_trs(m):
+    """Row-vector 4x4 -> glTF translation, rotation (x, y, z, w)."""
+    r = m[:3, :3].T  # column-vector rotation
+    w = np.sqrt(max(0.0, 1 + r[0, 0] + r[1, 1] + r[2, 2])) / 2
+    if w > 1e-6:
+        q = [(r[2, 1] - r[1, 2]) / (4 * w), (r[0, 2] - r[2, 0]) / (4 * w), (r[1, 0] - r[0, 1]) / (4 * w), w]
+    else:
+        i = int(np.argmax(np.diag(r)))
+        j, k = (i + 1) % 3, (i + 2) % 3
+        s = np.sqrt(max(0.0, 1 + r[i, i] - r[j, j] - r[k, k])) * 2
+        q = [0.0, 0.0, 0.0, (r[k, j] - r[j, k]) / s]
+        q[i], q[j], q[k] = s / 4, (r[j, i] + r[i, j]) / s, (r[k, i] + r[i, k]) / s
+    q = np.array(q) / np.linalg.norm(q)
+    return m[3, :3].tolist(), q.tolist()
+
+
+class GLB:
+    def __init__(self):
+        self.bin = bytearray()
+        self.gltf = {"asset": {"version": "2.0", "generator": "Spider2Decomp rig.py"},
+                     "buffers": [], "bufferViews": [], "accessors": [], "nodes": [], "meshes": [],
+                     "materials": [], "textures": [], "images": [], "samplers": [{}], "skins": []}
+
+    def accessor(self, arr, gltype, comp, target=None, minmax=False):
+        arr = np.ascontiguousarray(arr)
+        while len(self.bin) % 4:
+            self.bin.append(0)
+        view = {"buffer": 0, "byteOffset": len(self.bin), "byteLength": arr.nbytes}
+        if target:
+            view["target"] = target
+        self.bin += arr.tobytes()
+        self.gltf["bufferViews"].append(view)
+        acc = {"bufferView": len(self.gltf["bufferViews"]) - 1, "componentType": comp,
+               "count": len(arr), "type": gltype}
+        if minmax:
+            acc["min"], acc["max"] = arr.min(0).tolist(), arr.max(0).tolist()
+        self.gltf["accessors"].append(acc)
+        return len(self.gltf["accessors"]) - 1
+
+    def save(self, path):
+        while len(self.bin) % 4:
+            self.bin.append(0)
+        self.gltf["buffers"] = [{"byteLength": len(self.bin)}]
+        js = json.dumps(self.gltf).encode()
+        js += b" " * (-len(js) % 4)
+        with open(path, "wb") as f:
+            f.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(self.bin)))
+            f.write(struct.pack("<II", len(js), 0x4E4F534A) + js)
+            f.write(struct.pack("<II", len(self.bin), 0x004E4942) + bytes(self.bin))
+
+
+def morph_targets(mesh, morph_path):
+    """[(name, Nx3 offsets for every mesh vertex)] from MORPH_PATH, attached to
+    the stream whose de-duplicated vertex count matches."""
+    if not morph_path or not os.path.exists(morph_path):
+        return []
+    n, targets = read_morphs(open(morph_path, "rb").read())
+    if not targets:
+        return []
+    counts = {}
+    for si, k in mesh["source"]:
+        counts[si] = max(counts.get(si, 0), k + 1)
+    streams = [si for si, c in counts.items() if c == n]
+    if len(streams) != 1:
+        return []
+    si = streams[0]
+    rows = np.array([k if s == si else -1 for s, k in mesh["source"]])
+    out = []
+    for t, deltas in enumerate(targets):
+        if not deltas.any():
+            continue  # empty slot or a normals-only (shading) target
+        full = np.zeros((len(rows), 3), np.float32)
+        full[rows >= 0] = deltas[rows[rows >= 0]]
+        out.append((f"morph_{t + 1:02d}", full))
+    return out
+
+
+def export(model_path, t02_path, out, texture_path, morph_path=None):
+    mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
+    morphs = morph_targets(mesh, morph_path)
+    if mesh["bind"] is None:
+        raise ValueError("not a skinned model")
+    bind = mesh["bind"]
+    t02 = open(t02_path, "rb").read()
+    to_skel, recs = match_bones(bind, t02)
+    in_model = {s: b for b, s in enumerate(to_skel) if s is not None}
+    pos = np.array([m[3, :3] for m in bind])
+
+    def model_parent(b):
+        if to_skel[b] is None:  # extra bone: hang it off the nearest matched bone
+            cands = [k for k in in_model.values() if k != b]
+            return min(cands, key=lambda k: np.linalg.norm(pos[k] - pos[b]))
+        p = recs[to_skel[b]][4]
+        while p >= 0 and p not in in_model:
+            p = recs[p][4]
+        return in_model.get(p, -1)
+
+    def bone_name(b):
+        return recs[to_skel[b]][0] if to_skel[b] is not None else f"extra_{b}"
+
+    g = GLB()
+    # joints: local = world @ inverse(parent world), row vectors
+    for b, m in enumerate(bind):
+        p = model_parent(b)
+        local = m @ np.linalg.inv(bind[p]) if p >= 0 else m
+        t, r = matrix_to_trs(local)
+        g.gltf["nodes"].append({"name": bone_name(b), "translation": t, "rotation": r})
+    for b in range(len(bind)):
+        kids = [c for c in range(len(bind)) if model_parent(c) == b]
+        if kids:
+            g.gltf["nodes"][b]["children"] = kids
+    roots = [b for b in range(len(bind)) if model_parent(b) < 0]
+    inv_bind = np.array([np.linalg.inv(m.T).T for m in bind], np.float32)  # column-major = row-vector matrix
+    g.gltf["skins"].append({"joints": list(range(len(bind))), "skeleton": roots[0],
+                            "inverseBindMatrices": g.accessor(inv_bind.reshape(-1, 16), "MAT4", 5126)})
+
+    verts = np.array(mesh["verts"], np.float32)
+    uvs = np.array(mesh["uvs"], np.float32)  # v already points down the image, as glTF wants
+    attrs = {"POSITION": g.accessor(verts, "VEC3", 5126, 34962, minmax=True),
+             "TEXCOORD_0": g.accessor(uvs, "VEC2", 5126, 34962),
+             "JOINTS_0": g.accessor(mesh["joints"].astype(np.uint16), "VEC4", 5123, 34962),
+             "WEIGHTS_0": g.accessor(mesh["weights"].astype(np.float32), "VEC4", 5126, 34962)}
+    if mesh["cols"] is not None:
+        attrs["COLOR_0"] = g.accessor(np.array(mesh["cols"], np.float32), "VEC3", 5126, 34962)
+    targets = [{"POSITION": g.accessor(d, "VEC3", 5126, 34962, minmax=True)} for _, d in morphs]
+    prims = []
+    for tex, faces in mesh["groups"].items():
+        if not faces:
+            continue
+        extra = mesh["info"].get(tex, {})
+        # PS2 strips mix both windings, so faces must not be culled
+        mat = {"name": tex or "none", "doubleSided": True, "pbrMetallicRoughness": {
+            "metallicFactor": 0.0, "roughnessFactor": 0.25 if extra.get("shiny") else 1.0,
+            "baseColorFactor": [max(c, 0) ** 2.2 for c in extra.get("rgb", (1, 1, 1))] + [1.0]}}
+        png = texture_path(tex) if tex else None
+        if png:
+            g.gltf["images"].append({"uri": os.path.relpath(png, os.path.dirname(os.path.abspath(out)))})
+            g.gltf["textures"].append({"source": len(g.gltf["images"]) - 1, "sampler": 0})
+            mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(g.gltf["textures"]) - 1}
+        g.gltf["materials"].append(mat)
+        idx = g.accessor(np.array(faces, np.uint32).reshape(-1), "SCALAR", 5125, 34963)
+        prim = {"attributes": attrs, "indices": idx, "material": len(g.gltf["materials"]) - 1}
+        if targets:
+            prim["targets"] = targets  # shape keys in Blender
+        prims.append(prim)
+    name = os.path.splitext(os.path.basename(model_path))[0]
+    g.gltf["meshes"].append({"name": name, "primitives": prims})
+    if morphs:
+        g.gltf["meshes"][0]["weights"] = [0.0] * len(morphs)
+        g.gltf["meshes"][0]["extras"] = {"targetNames": [n for n, _ in morphs]}
+    g.gltf["nodes"].append({"name": name, "mesh": 0, "skin": 0})
+    g.gltf["nodes"].append({"name": name + "_rig", "children": roots + [len(bind)]})
+    g.gltf["scenes"] = [{"nodes": [len(bind) + 1]}]
+    g.gltf["scene"] = 0
+    for k in ("textures", "images"):
+        if not g.gltf[k]:
+            del g.gltf[k]
+    g.save(out)
+    return len(verts), len(bind)
+
+
+def export_all(assets, out_dir):
+    finder = ps2m.texture_finder(assets)
+    skels = {}
+    for t in glob.glob(os.path.join(assets, "*", "*.t02")):
+        skels.setdefault(os.path.splitext(os.path.basename(t))[0], t)
+    morph_files = {}
+    for m in sorted(glob.glob(os.path.join(assets, "*", "*_MORPH.ps2m"))):
+        morph_files.setdefault(os.path.basename(m)[:-len("_MORPH.ps2m")], []).append(m)
+    ok = failed = with_morphs = 0
+    for model in sorted(glob.glob(os.path.join(assets, "*", "*.ps2m"))):
+        name = os.path.splitext(os.path.basename(model))[0]
+        pack = os.path.basename(os.path.dirname(model))
+        t02 = os.path.splitext(model)[0] + ".t02"
+        t02 = t02 if os.path.exists(t02) else skels.get(name)
+        if not t02:
+            continue
+        os.makedirs(os.path.join(out_dir, pack), exist_ok=True)
+        try:
+            # the pack's own morphs first; the count check rejects a wrong one
+            own = os.path.join(os.path.dirname(model), name + "_MORPH.ps2m")
+            cands = ([own] if os.path.exists(own) else []) + morph_files.get(name, [])
+            mesh = ps2m.build_mesh(open(model, "rb").read(), lod0_only=True)
+            morph = None
+            for c in cands:
+                try:
+                    if morph_targets(mesh, c):
+                        morph = c
+                        break
+                except (ValueError, struct.error) as e:  # keep the rig, skip the morphs
+                    print(f"  {pack}/{name}: morphs in {os.path.relpath(c, assets)} unreadable ({e})")
+            export(model, t02, os.path.join(out_dir, pack, name + ".glb"), finder(pack, name), morph)
+            ok += 1
+            with_morphs += morph is not None
+        except Exception as e:
+            failed += 1
+            print(f"  {pack}/{name}: {e}")
+    print(f"{ok} rigged ({with_morphs} with facial morphs), {failed} failed")
+
+
+if __name__ == "__main__":
+    if sys.argv[1].endswith(".ps2m"):
+        model = sys.argv[1]
+        t02 = os.path.splitext(model)[0] + ".t02"
+        assets = os.path.dirname(os.path.dirname(os.path.abspath(model)))
+        pack = os.path.basename(os.path.dirname(model))
+        print(export(model, t02, sys.argv[2], ps2m.texture_finder(assets)(pack, os.path.basename(model)[:-5])))
+    else:
+        export_all(sys.argv[1], sys.argv[2])

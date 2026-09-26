@@ -99,7 +99,28 @@ Keep that repo private. It exists only so your own sessions can read your own co
 - [ ] Add a build (`configure.py` + ninja) that reassembles `asm/` into a matching ELF
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
 
-## Tools
+## Asset tools (`tools/`)
+
+Python tools that turn the disc's data into modern formats. They need `numpy`,
+`Pillow` and `scipy`; the Blender scripts need Blender 4.x. Nothing they produce is
+committed: output goes to `extracted/`, which is git-ignored.
+
+| Script | What it does |
+|--------|--------------|
+| `unpack_amalga.py`, `extract_assets.py` | Unpack `AMALGA.PAK` into `extracted/assets/<pack>/` and convert every texture (TIM2, VQ types 6-9) to PNG |
+| `tim2.py`, `vqtex.py`, `vu.py`, `gs.py` | Texture decoders (VQ textures run the game's VU1 microcode, rebuilt from the ELF by `vqtex.load_microcode`) |
+| `ps2m.py` | `.ps2m` models → `.obj` + `.mtl` (`python3 tools/ps2m.py extracted/assets extracted/models`) |
+| `skel.py` | `.t02` skeletons (3ds Max Biped hierarchies, rest pose) |
+| `rig.py` | Skinned characters → rigged `.glb` with weights, textures and facial morph shape keys (`python3 tools/rig.py extracted/assets extracted/rigged`) |
+| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --demo-pose`) |
+| `blender_render.py` | Render a model to PNG (for checking conversions) |
+| `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
+| `patch_game_ini.py`, `gen_cheats.py` | Debug settings and PCSX2 cheat generation |
+
+Status: models, textures, skeletons, skinning and facial morphs convert. Animations
+(`.t01`, Treyarch NAL entropy-coded channels) are not decoded yet.
+
+## Decomp tools
 
 - [splat](https://github.com/ethteck/splat): splits the binary into asm/data
 - [spimdisasm](https://github.com/Decompollaborate/spimdisasm): MIPS / R5900 disassembler used by splat
