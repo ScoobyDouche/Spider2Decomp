@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# For cloud / CI sessions (e.g. Claude Code on the web) that can't see your local disc.
+# For CI or a fresh clone that can't see your local disc.
 #
 # Pulls SLUS_207.76 from a SEPARATE private repo that contains nothing but that one
 # file, then runs setup.py. Keep that repo private - it holds copyrighted game code.

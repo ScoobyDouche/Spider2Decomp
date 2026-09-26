@@ -63,28 +63,6 @@ After the first run, commit these (they contain no game data):
 `git status` should never show `baserom/`, `asm/`, `*.iso` or `*.rom`. If it
 does, stop and fix `.gitignore` before committing.
 
-## Working with Claude Code on the web / cloud sessions
-
-Cloud sessions start from a fresh clone and can't see your PC, so they can't see
-the game. Two ways to handle that:
-
-**Option A: do the setup locally, let Claude work on config + C code.**
-Run `setup.py` on your machine, commit the config files, and paste snippets of
-`asm/` into the chat when you want help matching a function.
-
-**Option B: a private "baserom" repo (recommended if you want Claude to see the asm).**
-
-1. Create a **separate, private** GitHub repo, e.g. `Spider2Decomp-baserom`.
-2. Upload only `SLUS_207.76` to it (GitHub web UI → *Add file* → *Upload files*).
-   It's a few MB, well under GitHub's limits. Don't upload the ISO.
-3. In a cloud session, ask Claude to add that repo to the session and run:
-   ```sh
-   tools/fetch_baserom.sh
-   ```
-   which copies the ELF into `baserom/` and runs `setup.py`.
-
-Keep that repo private. It exists only so your own sessions can read your own copy.
-
 ## Next steps / roadmap
 
 - [ ] Run `setup.py` on a real dump, commit sha1 + yaml
