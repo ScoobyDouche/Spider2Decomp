@@ -90,8 +90,9 @@ committed: output goes to `extracted/`, which is git-ignored.
 | `ps2m.py` | `.ps2m` models → `.obj` + `.mtl` (`python3 tools/ps2m.py extracted/assets extracted/models`) |
 | `skel.py` | `.t02` skeletons (3ds Max Biped hierarchies, rest pose) |
 | `rig.py` | Skinned characters → rigged `.glb` with weights, textures, facial morph shape keys and every animation for their skeleton (`python3 tools/rig.py extracted/assets extracted/rigged`) |
+| `lipsync.py` | `.t29` lip-sync tracks (per character, per cutscene conversation, 5 languages); `rig.py` adds the English ones to each speaking character as shape-key animations named `TALK_<conversation>` |
 | `nal.py`, `ee.py` | `.t01` animations: runs the game's own NAL codec code from the ELF in a small EE (R5900) interpreter, then poses the skeleton (incl. Spider-Man's IK limbs) |
-| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path) |
+| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path, `--talk SA01_PETERBDAY` for lip-sync) |
 | `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, and the animated game camera (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
 | `blender_cutscene.py` | Play a converted cutscene through its camera (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
 | `blender_render.py` | Render a model to PNG (for checking conversions) |

@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import lipsync  # noqa: E402
 import nal  # noqa: E402
 import ps2m  # noqa: E402
 import skel  # noqa: E402
@@ -315,9 +316,11 @@ def add_mesh(g, mesh, name, out, texture_path, skin=None, morphs=()):
     return len(g.gltf["meshes"]) - 1
 
 
-def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, anims=(), name=None):
+def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, anims=(), name=None,
+                  talk=()):
     """Append a rigged character; returns (its root node, vertex count, bone count).
-    ANIMS: [(name, .t01 bytes)] using this skeleton."""
+    ANIMS: [(name, .t01 bytes)] using this skeleton; TALK: [(name, .t29 bytes)]
+    lip-sync tracks for its facial morphs."""
     mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
     morphs = morph_targets(mesh, morph_path)
     if mesh["bind"] is None:
@@ -364,7 +367,28 @@ def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, a
     if anims:
         skel_bind = {sb: bind[b] for b, sb in enumerate(to_skel) if sb is not None}
         add_animations(g, decode_anims(t02, anims, skel_bind), bind, to_skel, model_parent, rig, base)
+    if talk and morphs:
+        add_lipsync(g, talk, [n for n, _ in morphs], rig - 1)
     return rig, len(mesh["verts"]), len(bind)
+
+
+def add_lipsync(g, talk, target_names, mesh_node):
+    """Morph-weight animations from lip-sync files. Shape key "morph_NN" is
+    target NN - 1, which lip-sync track NN - 1 drives."""
+    tracks = [int(n.split("_")[1]) - 1 for n in target_names]
+    for name, data in talk:
+        try:
+            fps, w = lipsync.read(data)
+        except ValueError as e:
+            print(f"    lip-sync {name}: {e}")
+            continue
+        n = w.shape[1]
+        cols = np.stack([w[t] if t < lipsync.MORPH_TRACKS else np.zeros(n, np.float32) for t in tracks], 1)
+        times = g.accessor((np.arange(n) / fps).astype(np.float32), "SCALAR", 5126, minmax=True)
+        values = g.accessor(cols.reshape(-1).astype(np.float32), "SCALAR", 5126)
+        g.gltf.setdefault("animations", []).append({
+            "name": name, "samplers": [{"input": times, "output": values, "interpolation": "LINEAR"}],
+            "channels": [{"sampler": 0, "target": {"node": mesh_node, "path": "weights"}}]})
 
 
 def finish(g, roots, out):
@@ -376,10 +400,10 @@ def finish(g, roots, out):
     g.save(out)
 
 
-def export(model_path, t02_path, out, texture_path, morph_path=None, anims=()):
-    """One character (and ANIMS: [(name, .t01 bytes)]) to OUT."""
+def export(model_path, t02_path, out, texture_path, morph_path=None, anims=(), talk=()):
+    """One character (and ANIMS: [(name, .t01 bytes)], TALK: [(name, .t29 bytes)]) to OUT."""
     g = GLB()
-    rig, nv, nb = add_character(g, model_path, t02_path, out, texture_path, morph_path, anims)
+    rig, nv, nb = add_character(g, model_path, t02_path, out, texture_path, morph_path, anims, talk=talk)
     finish(g, [rig], out)
     return nv, nb
 
@@ -437,6 +461,36 @@ def anims_for(found, t02, pack):
     return out
 
 
+# lip-sync speaker names that differ from the model's
+SPEAKERS = {"DR_OCK": "DOCOCK", "OCTAVIUS": "DOCOCK_LAB", "QUENTIN": "QUINTEN_BECK",
+            "UNMASKED": "SPIDEY_UNMASKED"}
+
+
+def find_talk(assets, lang="EN"):
+    """{speaker key: [(name, .t29 path)]}; names are the conversation, e.g.
+    TALK_AC72_CATTHIEF."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(assets, "*", f"*_{lang}.t29"))):
+        base = os.path.basename(f)[:-len(f"_{lang}.t29")]
+        parts = base.split("_", 2)
+        if len(parts) < 3:
+            continue
+        conv, speaker = "_".join(parts[:2]), parts[2]
+        key = SPEAKERS.get(speaker, speaker).replace("_", "").lower()
+        out.setdefault(key, {}).setdefault("TALK_" + conv, f)
+    return {k: sorted(v.items()) for k, v in out.items()}
+
+
+def talk_for(talk, model_name):
+    """Lip-sync files for a model: the speaker's name, underscores dropped, is
+    the model's name or its start (PETER -> PETER_CASUAL)."""
+    m = model_name.replace("_", "").lower()
+    keys = [k for k in talk if m == k or m.startswith(k)]
+    if not keys:
+        return []
+    return [(n, open(p, "rb").read()) for n, p in talk[max(keys, key=len)]]
+
+
 def export_all(assets, out_dir, with_anims=True):
     finder = ps2m.texture_finder(assets)
     skels = {}
@@ -446,6 +500,7 @@ def export_all(assets, out_dir, with_anims=True):
     for m in sorted(glob.glob(os.path.join(assets, "*", "*_MORPH.ps2m"))):
         morph_files.setdefault(os.path.basename(m)[:-len("_MORPH.ps2m")], []).append(m)
     found = find_anims(assets) if with_anims else {}
+    talk = find_talk(assets) if with_anims else {}
     ok = failed = with_morphs = 0
     for model in sorted(glob.glob(os.path.join(assets, "*", "*.ps2m"))):
         name = os.path.splitext(os.path.basename(model))[0]
@@ -470,7 +525,7 @@ def export_all(assets, out_dir, with_anims=True):
                     print(f"  {pack}/{name}: morphs in {os.path.relpath(c, assets)} unreadable ({e})")
             t02_data = open(t02, "rb").read()
             export(model, t02, os.path.join(out_dir, pack, name + ".glb"), finder(pack, name), morph,
-                   anims_for(found, t02_data, pack))
+                   anims_for(found, t02_data, pack), talk_for(talk, name) if morph else ())
             ok += 1
             with_morphs += morph is not None
         except Exception as e:

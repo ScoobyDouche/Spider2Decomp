@@ -12,7 +12,9 @@ keep original sizes (still laid out on the grid).
 Rigged characters carry all their animations (one Blender action each).
 --anim NAME plays that one (looping); --anim A,B,C loads the character once per
 animation, side by side. --root-motion also moves the characters along the
-animations' paths instead of animating in place. Other actions stay
+animations' paths instead of animating in place. --talk CONVERSATION (e.g.
+SA01_PETERBDAY) plays a character's lip-sync from that cutscene conversation
+on its facial shape keys. Other actions stay
 in the file: pick one in the Dope Sheet > Action Editor.
 """
 import glob
@@ -34,9 +36,10 @@ demo_pose = "--demo-pose" in args  # rigged characters: arms down from the T-pos
 root_motion = "--root-motion" in args
 anims = args[args.index("--anim") + 1].lower().split(",") if "--anim" in args[:-1] else []
 anim = anims[0] if anims else None
+talk = args[args.index("--talk") + 1].lower() if "--talk" in args[:-1] else None
 paths = []
 for i, a in enumerate(args):
-    if a.startswith("--") or (i and args[i - 1] == "--anim"):
+    if a.startswith("--") or (i and args[i - 1] in ("--anim", "--talk")):
         continue
     paths += sorted(glob.glob(os.path.join(a, "*.obj")) + glob.glob(os.path.join(a, "*.glb"))) \
         if os.path.isdir(a) else [a]
@@ -101,6 +104,30 @@ def choose_action(objs, name):
     return end
 
 
+def choose_talk(objs, name):
+    """Play lip-sync TALK_<name> on the face shape keys (none: neutral face)."""
+    end = 1
+    for o in objs:
+        keys = o.data.shape_keys if o.type == "MESH" else None
+        if keys is None:
+            continue
+        keys.animation_data_create()
+        for track in list(keys.animation_data.nla_tracks):
+            keys.animation_data.nla_tracks.remove(track)
+        keys.animation_data.action = None
+        if not name:
+            continue
+        pick = [a for a in bpy.data.actions if a.name.lower().startswith("talk_" + name + "_")]
+        if pick:
+            keys.animation_data.action = pick[0]
+            end = max(end, int(pick[0].frame_range[1]))
+        else:
+            print(f"no lip-sync {name!r}; this character has:", ", ".join(sorted(
+                {a.name[5:].rsplit("_" + o.name.split(".")[0], 1)[0] for a in bpy.data.actions
+                 if a.name.startswith("TALK_")})))
+    return end
+
+
 cols = max(1, math.ceil(math.sqrt(len(paths))))
 frame_end = 1
 placed = []  # (grid index, top object, bounds low, bounds high, rigged)
@@ -122,6 +149,7 @@ for i, path in enumerate(paths):
     for arm in (o for o in added if o.type == "ARMATURE"):
         arm.data.display_type = "STICK"  # thin bones instead of big octahedra
     frame_end = max(frame_end, choose_action(added, anims[i] if i < len(anims) else anim))
+    frame_end = max(frame_end, choose_talk(added, talk))
     if demo_pose and not anim:
         pose_arms_down([o for o in added if o.type == "ARMATURE"])
     # move/scale the top-level object (the rig's root for .glb, the mesh for .obj)
@@ -165,12 +193,12 @@ def setup_view():
                 region = next(r for r in area.regions if r.type == "WINDOW")
                 with bpy.context.temp_override(window=window, area=area, region=region):
                     bpy.ops.view3d.view_all()
-                    if anim:
+                    if anim or talk:
                         bpy.ops.screen.animation_play()
     return None
 
 
-if anim:
+if anim or talk:
     bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, frame_end
     bpy.context.scene.frame_set(1)
 
