@@ -245,12 +245,18 @@ def morph_targets(mesh, morph_path):
     return out
 
 
-def add_animations(g, anims, bind, to_skel, model_parent, rig_node):
-    """One glTF animation per (name, fps, skeleton worlds, trajectory)."""
+def add_animations(g, anims, bind, to_skel, model_parent, rig_node, base=0):
+    """One glTF animation per (name, fps, skeleton worlds, trajectory); bone
+    nodes start at BASE. Animations with the same name share one entry, so
+    several actors can play together (cutscenes)."""
     for name, fps, world, traj in anims:
         n = len(world)
         times = g.accessor((np.arange(n) / fps).astype(np.float32), "SCALAR", 5126, minmax=True)
-        chans, samplers = [], []
+        entry = next((a for a in g.gltf.get("animations", []) if a["name"] == name), None)
+        if entry is None:
+            entry = {"name": name, "channels": [], "samplers": []}
+            g.gltf.setdefault("animations", []).append(entry)
+        chans, samplers = entry["channels"], entry["samplers"]
 
         def track(node, t, q):
             for path, data, kind in (("translation", t, "VEC3"), ("rotation", continuous(q), "VEC4")):
@@ -265,58 +271,20 @@ def add_animations(g, anims, bind, to_skel, model_parent, rig_node):
             m = world[:, s]
             if p >= 0 and to_skel[p] is not None:
                 m = m @ np.linalg.inv(world[:, to_skel[p]])
-            track(b, *matrices_to_trs(m))
+            track(base + b, *matrices_to_trs(m))
         if traj is not None:  # root motion moves the whole rig
             track(rig_node, *matrices_to_trs(traj))
-        g.gltf.setdefault("animations", []).append({"name": name, "channels": chans, "samplers": samplers})
 
 
-def export(model_path, t02_path, out, texture_path, morph_path=None, anims=()):
-    """ANIMS: [(name, .t01 bytes)] using this skeleton."""
-    mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
-    morphs = morph_targets(mesh, morph_path)
-    if mesh["bind"] is None:
-        raise ValueError("not a skinned model")
-    bind = mesh["bind"]
-    t02 = open(t02_path, "rb").read()
-    to_skel, recs = match_bones(bind, t02)
-    in_model = {s: b for b, s in enumerate(to_skel) if s is not None}
-    pos = np.array([m[3, :3] for m in bind])
-
-    def model_parent(b):
-        if to_skel[b] is None:  # extra bone: hang it off the nearest matched bone
-            cands = [k for k in in_model.values() if k != b]
-            return min(cands, key=lambda k: np.linalg.norm(pos[k] - pos[b]))
-        p = recs[to_skel[b]][4]
-        while p >= 0 and p not in in_model:
-            p = recs[p][4]
-        return in_model.get(p, -1)
-
-    def bone_name(b):
-        return recs[to_skel[b]][0] if to_skel[b] is not None else f"extra_{b}"
-
-    g = GLB()
-    # joints: local = world @ inverse(parent world), row vectors
-    for b, m in enumerate(bind):
-        p = model_parent(b)
-        local = m @ np.linalg.inv(bind[p]) if p >= 0 else m
-        t, r = matrix_to_trs(local)
-        g.gltf["nodes"].append({"name": bone_name(b), "translation": t, "rotation": r})
-    for b in range(len(bind)):
-        kids = [c for c in range(len(bind)) if model_parent(c) == b]
-        if kids:
-            g.gltf["nodes"][b]["children"] = kids
-    roots = [b for b in range(len(bind)) if model_parent(b) < 0]
-    inv_bind = np.array([np.linalg.inv(m.T).T for m in bind], np.float32)  # column-major = row-vector matrix
-    g.gltf["skins"].append({"joints": list(range(len(bind))), "skeleton": roots[0],
-                            "inverseBindMatrices": g.accessor(inv_bind.reshape(-1, 16), "MAT4", 5126)})
-
+def add_mesh(g, mesh, name, out, texture_path, skin=None, morphs=()):
+    """Append MESH (from ps2m.build_mesh) as a glTF mesh; returns its index."""
     verts = np.array(mesh["verts"], np.float32)
     uvs = np.array(mesh["uvs"], np.float32)  # v already points down the image, as glTF wants
     attrs = {"POSITION": g.accessor(verts, "VEC3", 5126, 34962, minmax=True),
-             "TEXCOORD_0": g.accessor(uvs, "VEC2", 5126, 34962),
-             "JOINTS_0": g.accessor(mesh["joints"].astype(np.uint16), "VEC4", 5123, 34962),
-             "WEIGHTS_0": g.accessor(mesh["weights"].astype(np.float32), "VEC4", 5126, 34962)}
+             "TEXCOORD_0": g.accessor(uvs, "VEC2", 5126, 34962)}
+    if skin is not None:
+        attrs["JOINTS_0"] = g.accessor(mesh["joints"].astype(np.uint16), "VEC4", 5123, 34962)
+        attrs["WEIGHTS_0"] = g.accessor(mesh["weights"].astype(np.float32), "VEC4", 5126, 34962)
     if mesh["cols"] is not None:
         attrs["COLOR_0"] = g.accessor(np.array(mesh["cols"], np.float32), "VEC3", 5126, 34962)
     targets = [{"POSITION": g.accessor(d, "VEC3", 5126, 34962, minmax=True)} for _, d in morphs]
@@ -340,23 +308,80 @@ def export(model_path, t02_path, out, texture_path, morph_path=None, anims=()):
         if targets:
             prim["targets"] = targets  # shape keys in Blender
         prims.append(prim)
-    name = os.path.splitext(os.path.basename(model_path))[0]
     g.gltf["meshes"].append({"name": name, "primitives": prims})
     if morphs:
-        g.gltf["meshes"][0]["weights"] = [0.0] * len(morphs)
-        g.gltf["meshes"][0]["extras"] = {"targetNames": [n for n, _ in morphs]}
-    g.gltf["nodes"].append({"name": name, "mesh": 0, "skin": 0})
-    g.gltf["nodes"].append({"name": name + "_rig", "children": roots + [len(bind)]})
+        g.gltf["meshes"][-1]["weights"] = [0.0] * len(morphs)
+        g.gltf["meshes"][-1]["extras"] = {"targetNames": [n for n, _ in morphs]}
+    return len(g.gltf["meshes"]) - 1
+
+
+def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, anims=(), name=None):
+    """Append a rigged character; returns (its root node, vertex count, bone count).
+    ANIMS: [(name, .t01 bytes)] using this skeleton."""
+    mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
+    morphs = morph_targets(mesh, morph_path)
+    if mesh["bind"] is None:
+        raise ValueError("not a skinned model")
+    bind = mesh["bind"]
+    t02 = open(t02_path, "rb").read()
+    to_skel, recs = match_bones(bind, t02)
+    in_model = {s: b for b, s in enumerate(to_skel) if s is not None}
+    pos = np.array([m[3, :3] for m in bind])
+
+    def model_parent(b):
+        if to_skel[b] is None:  # extra bone: hang it off the nearest matched bone
+            cands = [k for k in in_model.values() if k != b]
+            return min(cands, key=lambda k: np.linalg.norm(pos[k] - pos[b]))
+        p = recs[to_skel[b]][4]
+        while p >= 0 and p not in in_model:
+            p = recs[p][4]
+        return in_model.get(p, -1)
+
+    def bone_name(b):
+        return recs[to_skel[b]][0] if to_skel[b] is not None else f"extra_{b}"
+
+    nodes = g.gltf["nodes"]
+    base = len(nodes)
+    # joints: local = world @ inverse(parent world), row vectors
+    for b, m in enumerate(bind):
+        p = model_parent(b)
+        local = m @ np.linalg.inv(bind[p]) if p >= 0 else m
+        t, r = matrix_to_trs(local)
+        nodes.append({"name": bone_name(b), "translation": t, "rotation": r})
+    for b in range(len(bind)):
+        kids = [base + c for c in range(len(bind)) if model_parent(c) == b]
+        if kids:
+            nodes[base + b]["children"] = kids
+    roots = [base + b for b in range(len(bind)) if model_parent(b) < 0]
+    inv_bind = np.array([np.linalg.inv(m.T).T for m in bind], np.float32)  # column-major = row-vector matrix
+    g.gltf["skins"].append({"joints": list(range(base, base + len(bind))), "skeleton": roots[0],
+                            "inverseBindMatrices": g.accessor(inv_bind.reshape(-1, 16), "MAT4", 5126)})
+    name = name or os.path.splitext(os.path.basename(model_path))[0]
+    mi = add_mesh(g, mesh, name, out, texture_path, skin=True, morphs=morphs)
+    nodes.append({"name": name, "mesh": mi, "skin": len(g.gltf["skins"]) - 1})
+    nodes.append({"name": name + "_rig", "children": roots + [len(nodes) - 1]})
+    rig = len(nodes) - 1
     if anims:
         skel_bind = {sb: bind[b] for b, sb in enumerate(to_skel) if sb is not None}
-        add_animations(g, decode_anims(t02, anims, skel_bind), bind, to_skel, model_parent, len(bind) + 1)
-    g.gltf["scenes"] = [{"nodes": [len(bind) + 1]}]
+        add_animations(g, decode_anims(t02, anims, skel_bind), bind, to_skel, model_parent, rig, base)
+    return rig, len(mesh["verts"]), len(bind)
+
+
+def finish(g, roots, out):
+    g.gltf["scenes"] = [{"nodes": roots}]
     g.gltf["scene"] = 0
-    for k in ("textures", "images"):
+    for k in ("textures", "images", "skins"):
         if not g.gltf[k]:
             del g.gltf[k]
     g.save(out)
-    return len(verts), len(bind)
+
+
+def export(model_path, t02_path, out, texture_path, morph_path=None, anims=()):
+    """One character (and ANIMS: [(name, .t01 bytes)]) to OUT."""
+    g = GLB()
+    rig, nv, nb = add_character(g, model_path, t02_path, out, texture_path, morph_path, anims)
+    finish(g, [rig], out)
+    return nv, nb
 
 
 _runtime = None
