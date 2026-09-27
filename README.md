@@ -89,14 +89,15 @@ committed: output goes to `extracted/`, which is git-ignored.
 | `tim2.py`, `vqtex.py`, `vu.py`, `gs.py` | Texture decoders (VQ textures run the game's VU1 microcode, rebuilt from the ELF by `vqtex.load_microcode`) |
 | `ps2m.py` | `.ps2m` models → `.obj` + `.mtl` (`python3 tools/ps2m.py extracted/assets extracted/models`) |
 | `skel.py` | `.t02` skeletons (3ds Max Biped hierarchies, rest pose) |
-| `rig.py` | Skinned characters → rigged `.glb` with weights, textures and facial morph shape keys (`python3 tools/rig.py extracted/assets extracted/rigged`) |
-| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --demo-pose`) |
+| `rig.py` | Skinned characters → rigged `.glb` with weights, textures, facial morph shape keys and every animation for their skeleton (`python3 tools/rig.py extracted/assets extracted/rigged`) |
+| `nal.py`, `ee.py` | `.t01` animations: runs the game's own NAL codec code from the ELF in a small EE (R5900) interpreter, then poses the skeleton (incl. Spider-Man's IK limbs) |
+| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path) |
 | `blender_render.py` | Render a model to PNG (for checking conversions) |
 | `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
 | `patch_game_ini.py`, `gen_cheats.py` | Debug settings and PCSX2 cheat generation |
 
-Status: models, textures, skeletons, skinning and facial morphs convert. Animations
-(`.t01`, Treyarch NAL entropy-coded channels) are not decoded yet.
+Status: models, textures, skeletons, skinning, facial morphs and animations convert.
+Animations need `extracted/SLUS_207.76` (the game's code does the decoding).
 
 ## Decomp tools
 

@@ -1,5 +1,6 @@
 """Export skinned Spider-Man 2 characters (.ps2m + .t02 skeleton) as glTF (.glb)
-with an armature, vertex weights and textures, for Blender (File > Import > glTF).
+with an armature, vertex weights, textures and the skeleton's animations (.t01,
+decoded by tools/nal.py), for Blender (File > Import > glTF).
 
 Run:  python3 tools/rig.py extracted/assets/PK_STORY_06/ROSIE.ps2m out.glb
       python3 tools/rig.py extracted/assets extracted/rigged      (every character)
@@ -17,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import nal  # noqa: E402
 import ps2m  # noqa: E402
 import skel  # noqa: E402
 
@@ -157,6 +159,31 @@ def matrix_to_trs(m):
     return m[3, :3].tolist(), q.tolist()
 
 
+def matrices_to_trs(m):
+    """matrix_to_trs for an array of row-vector 4x4s -> (translations, rotations)."""
+    r = np.swapaxes(m[..., :3, :3], -1, -2)
+    tr = r[..., 0, 0] + r[..., 1, 1] + r[..., 2, 2]
+    q = np.empty(m.shape[:-2] + (4,))
+    s = np.sqrt(np.maximum(1 + tr, 1e-12)) * 2
+    q[..., 3] = s / 4
+    q[..., 0] = (r[..., 2, 1] - r[..., 1, 2]) / s
+    q[..., 1] = (r[..., 0, 2] - r[..., 2, 0]) / s
+    q[..., 2] = (r[..., 1, 0] - r[..., 0, 1]) / s
+    bad = tr <= 1e-3  # near 180 degrees: redo those with the scalar path
+    for idx in zip(*np.nonzero(bad)):
+        q[idx] = matrix_to_trs(m[idx])[1]
+    q /= np.linalg.norm(q, axis=-1, keepdims=True)
+    return m[..., 3, :3], q
+
+
+def continuous(q):
+    """Flip quaternion signs along time (axis 0) so each key is near the last."""
+    q = q.copy()
+    for f in range(1, len(q)):
+        q[f] *= np.where(np.sum(q[f] * q[f - 1], -1) < 0, -1, 1)[..., None]
+    return q
+
+
 class GLB:
     def __init__(self):
         self.bin = bytearray()
@@ -176,7 +203,7 @@ class GLB:
         acc = {"bufferView": len(self.gltf["bufferViews"]) - 1, "componentType": comp,
                "count": len(arr), "type": gltype}
         if minmax:
-            acc["min"], acc["max"] = arr.min(0).tolist(), arr.max(0).tolist()
+            acc["min"], acc["max"] = np.atleast_1d(arr.min(0)).tolist(), np.atleast_1d(arr.max(0)).tolist()
         self.gltf["accessors"].append(acc)
         return len(self.gltf["accessors"]) - 1
 
@@ -218,7 +245,34 @@ def morph_targets(mesh, morph_path):
     return out
 
 
-def export(model_path, t02_path, out, texture_path, morph_path=None):
+def add_animations(g, anims, bind, to_skel, model_parent, rig_node):
+    """One glTF animation per (name, fps, skeleton worlds, trajectory)."""
+    for name, fps, world, traj in anims:
+        n = len(world)
+        times = g.accessor((np.arange(n) / fps).astype(np.float32), "SCALAR", 5126, minmax=True)
+        chans, samplers = [], []
+
+        def track(node, t, q):
+            for path, data, kind in (("translation", t, "VEC3"), ("rotation", continuous(q), "VEC4")):
+                samplers.append({"input": times, "interpolation": "LINEAR",
+                                 "output": g.accessor(data.astype(np.float32), kind, 5126)})
+                chans.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
+        for b in range(len(bind)):
+            s = to_skel[b]
+            if s is None:
+                continue  # extra bone: keeps its bind-relative pose
+            p = model_parent(b)
+            m = world[:, s]
+            if p >= 0 and to_skel[p] is not None:
+                m = m @ np.linalg.inv(world[:, to_skel[p]])
+            track(b, *matrices_to_trs(m))
+        if traj is not None:  # root motion moves the whole rig
+            track(rig_node, *matrices_to_trs(traj))
+        g.gltf.setdefault("animations", []).append({"name": name, "channels": chans, "samplers": samplers})
+
+
+def export(model_path, t02_path, out, texture_path, morph_path=None, anims=()):
+    """ANIMS: [(name, .t01 bytes)] using this skeleton."""
     mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
     morphs = morph_targets(mesh, morph_path)
     if mesh["bind"] is None:
@@ -293,6 +347,9 @@ def export(model_path, t02_path, out, texture_path, morph_path=None):
         g.gltf["meshes"][0]["extras"] = {"targetNames": [n for n, _ in morphs]}
     g.gltf["nodes"].append({"name": name, "mesh": 0, "skin": 0})
     g.gltf["nodes"].append({"name": name + "_rig", "children": roots + [len(bind)]})
+    if anims:
+        skel_bind = {sb: bind[b] for b, sb in enumerate(to_skel) if sb is not None}
+        add_animations(g, decode_anims(t02, anims, skel_bind), bind, to_skel, model_parent, len(bind) + 1)
     g.gltf["scenes"] = [{"nodes": [len(bind) + 1]}]
     g.gltf["scene"] = 0
     for k in ("textures", "images"):
@@ -302,7 +359,60 @@ def export(model_path, t02_path, out, texture_path, morph_path=None):
     return len(verts), len(bind)
 
 
-def export_all(assets, out_dir):
+_runtime = None
+_decoded = {}
+
+
+def decode_anims(t02, anims, bind=None):
+    """[(name, fps, worlds, trajectory)] for [(name, .t01 bytes)]. The emulated
+    decode is cached per skeleton; BIND ({skeleton bone: bind world}) fills in
+    bones no channel drives."""
+    global _runtime
+    if _runtime is None:
+        _runtime = nal.Runtime()
+    rt = _runtime
+    rt.reset()
+    sk = rt.load_skeleton(t02)
+    out = []
+    for name, data in anims:
+        key = (hash(t02), name, hash(data))
+        if key not in _decoded:
+            mark = rt.mark()
+            try:
+                a = rt.load_anim(data, sk)
+                present = {c for c in range(sk.channels) if a.present(c)}
+                _decoded[key] = (a.fps or 30.0, a.decode(), present)
+            except Exception as e:  # keep the rig and the other animations
+                print(f"    animation {name}: {e}")
+                _decoded[key] = None
+            rt.release(mark)
+        if _decoded[key]:
+            fps, frames, present = _decoded[key]
+            world, traj = nal.world_poses(t02, sk, frames, present, bind)
+            out.append((name, fps, world, traj))
+    return out
+
+
+def find_anims(assets):
+    """{skeleton name: [(anim name, .t01 path)]}, one file per name (own pack preferred later)."""
+    found = {}
+    for f in sorted(glob.glob(os.path.join(assets, "*", "*.t01"))):
+        with open(f, "rb") as fh:
+            head = fh.read(0x70)
+        sname = head[0x4C:0x68].split(b"\0")[0].decode()
+        found.setdefault(sname, {}).setdefault(os.path.basename(f)[:-4], []).append(f)
+    return found
+
+
+def anims_for(found, t02, pack):
+    out = []
+    for name, paths in sorted(found.get(nal.skeleton_name(t02), {}).items()):
+        own = [p for p in paths if os.path.basename(os.path.dirname(p)) == pack]
+        out.append((name, open((own or paths)[0], "rb").read()))
+    return out
+
+
+def export_all(assets, out_dir, with_anims=True):
     finder = ps2m.texture_finder(assets)
     skels = {}
     for t in glob.glob(os.path.join(assets, "*", "*.t02")):
@@ -310,6 +420,7 @@ def export_all(assets, out_dir):
     morph_files = {}
     for m in sorted(glob.glob(os.path.join(assets, "*", "*_MORPH.ps2m"))):
         morph_files.setdefault(os.path.basename(m)[:-len("_MORPH.ps2m")], []).append(m)
+    found = find_anims(assets) if with_anims else {}
     ok = failed = with_morphs = 0
     for model in sorted(glob.glob(os.path.join(assets, "*", "*.ps2m"))):
         name = os.path.splitext(os.path.basename(model))[0]
@@ -332,7 +443,9 @@ def export_all(assets, out_dir):
                         break
                 except (ValueError, struct.error) as e:  # keep the rig, skip the morphs
                     print(f"  {pack}/{name}: morphs in {os.path.relpath(c, assets)} unreadable ({e})")
-            export(model, t02, os.path.join(out_dir, pack, name + ".glb"), finder(pack, name), morph)
+            t02_data = open(t02, "rb").read()
+            export(model, t02, os.path.join(out_dir, pack, name + ".glb"), finder(pack, name), morph,
+                   anims_for(found, t02_data, pack))
             ok += 1
             with_morphs += morph is not None
         except Exception as e:
@@ -346,7 +459,11 @@ if __name__ == "__main__":
         model = sys.argv[1]
         t02 = os.path.splitext(model)[0] + ".t02"
         assets = os.path.dirname(os.path.dirname(os.path.abspath(model)))
+        if not os.path.exists(t02):  # skeletons often live in another pack
+            t02 = sorted(glob.glob(os.path.join(assets, "*", os.path.basename(t02))))[0]
         pack = os.path.basename(os.path.dirname(model))
-        print(export(model, t02, sys.argv[2], ps2m.texture_finder(assets)(pack, os.path.basename(model)[:-5])))
+        anims = anims_for(find_anims(assets), open(t02, "rb").read(), pack)
+        print(export(model, t02, sys.argv[2], ps2m.texture_finder(assets)(pack, os.path.basename(model)[:-5]),
+                     anims=anims), len(anims), "animations")
     else:
         export_all(sys.argv[1], sys.argv[2])

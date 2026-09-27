@@ -3,10 +3,16 @@
 Run:  blender --python tools/blender_import.py -- model1.obj model2.obj ...
       blender --python tools/blender_import.py -- extracted/models/C22      (a whole folder)
       blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --demo-pose
+      blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK
 
 Every model is scaled to the same size (SIZE units) and set on a grid so
 big city blocks and small props are all visible at once. Add --real-size to
 keep original sizes (still laid out on the grid).
+
+Rigged characters carry all their animations (one Blender action each).
+--anim NAME plays that one (looping); --root-motion also moves the character
+along the animation's path instead of animating in place. Other actions stay
+in the file: pick one in the Dope Sheet > Action Editor.
 """
 import glob
 import math
@@ -21,15 +27,18 @@ SIZE, GAP = 10.0, 3.0
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 real_size = "--real-size" in args
 demo_pose = "--demo-pose" in args  # rigged characters: arms down from the T-pose
+root_motion = "--root-motion" in args
+anim = args[args.index("--anim") + 1].lower() if "--anim" in args[:-1] else None
 paths = []
-for a in args:
-    if a.startswith("--"):
+for i, a in enumerate(args):
+    if a.startswith("--") or (i and args[i - 1] == "--anim"):
         continue
     paths += sorted(glob.glob(os.path.join(a, "*.obj")) + glob.glob(os.path.join(a, "*.glb"))) \
         if os.path.isdir(a) else [a]
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete()
+bpy.context.scene.render.fps = 30  # the game's animation rate (keys land on whole frames)
 
 def fix_textures(obj):
     """PS2 alpha is often a mask (e.g. where a character is shiny), not
@@ -93,7 +102,36 @@ def use_vertex_colours(obj):
         mat.node_tree.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
 
 
+def choose_action(objs, name):
+    """Play action NAME on each armature (none: the bind pose). Root motion
+    is on the armature object itself; it stays muted unless --root-motion
+    (it would also undo the grid placement)."""
+    end = 1
+    for o in objs:
+        if o.animation_data is None:
+            continue
+        for track in list(o.animation_data.nla_tracks):
+            o.animation_data.nla_tracks.remove(track)
+        o.animation_data.action = None
+        if not name or o.type != "ARMATURE":
+            continue
+        pick = [a for a in bpy.data.actions if a.name.lower().startswith(name + "_")
+                and any(fc.data_path.startswith("pose.bones") for fc in a.fcurves)]
+        if pick:
+            for fc in pick[0].fcurves:
+                if not fc.data_path.startswith("pose.bones"):
+                    fc.mute = not root_motion
+            o.animation_data.action = pick[0]
+            end = max(end, int(pick[0].frame_range[1]))
+        else:
+            print(f"no animation {name!r}; this rig has:",
+                  ", ".join(sorted(a.name[:-len(o.name) - 1] for a in bpy.data.actions
+                                   if a.name.endswith("_" + o.name))))
+    return end
+
+
 cols = max(1, math.ceil(math.sqrt(len(paths))))
+frame_end = 1
 placed = []  # (grid index, top object, bounds low, bounds high, rigged)
 for i, path in enumerate(paths):
     before = set(bpy.data.objects)
@@ -110,7 +148,8 @@ for i, path in enumerate(paths):
         fix_textures(m)
     for arm in (o for o in added if o.type == "ARMATURE"):
         arm.data.display_type = "STICK"  # thin bones instead of big octahedra
-    if demo_pose:
+    frame_end = max(frame_end, choose_action(added, anim))
+    if demo_pose and not anim:
         pose_arms_down([o for o in added if o.type == "ARMATURE"])
     # move/scale the top-level object (the rig's root for .glb, the mesh for .obj)
     obj = next((o for o in added if o.parent is None and o.type in ("EMPTY", "ARMATURE")), meshes[0])
@@ -147,7 +186,14 @@ def setup_view():
                 region = next(r for r in area.regions if r.type == "WINDOW")
                 with bpy.context.temp_override(window=window, area=area, region=region):
                     bpy.ops.view3d.view_all()
+                    if anim:
+                        bpy.ops.screen.animation_play()
     return None
+
+
+if anim:
+    bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, frame_end
+    bpy.context.scene.frame_set(1)
 
 
 bpy.app.timers.register(setup_view, first_interval=0.5)
