@@ -10,8 +10,9 @@ big city blocks and small props are all visible at once. Add --real-size to
 keep original sizes (still laid out on the grid).
 
 Rigged characters carry all their animations (one Blender action each).
---anim NAME plays that one (looping); --root-motion also moves the character
-along the animation's path instead of animating in place. Other actions stay
+--anim NAME plays that one (looping); --anim A,B,C loads the character once per
+animation, side by side. --root-motion also moves the characters along the
+animations' paths instead of animating in place. Other actions stay
 in the file: pick one in the Dope Sheet > Action Editor.
 """
 import glob
@@ -28,7 +29,8 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 real_size = "--real-size" in args
 demo_pose = "--demo-pose" in args  # rigged characters: arms down from the T-pose
 root_motion = "--root-motion" in args
-anim = args[args.index("--anim") + 1].lower() if "--anim" in args[:-1] else None
+anims = args[args.index("--anim") + 1].lower().split(",") if "--anim" in args[:-1] else []
+anim = anims[0] if anims else None
 paths = []
 for i, a in enumerate(args):
     if a.startswith("--") or (i and args[i - 1] == "--anim"):
@@ -133,6 +135,8 @@ def choose_action(objs, name):
 cols = max(1, math.ceil(math.sqrt(len(paths))))
 frame_end = 1
 placed = []  # (grid index, top object, bounds low, bounds high, rigged)
+if len(anims) > 1 and len(paths) == 1:
+    paths = paths * len(anims)  # one copy of the character per animation
 for i, path in enumerate(paths):
     before = set(bpy.data.objects)
     if path.endswith(".glb"):
@@ -148,12 +152,18 @@ for i, path in enumerate(paths):
         fix_textures(m)
     for arm in (o for o in added if o.type == "ARMATURE"):
         arm.data.display_type = "STICK"  # thin bones instead of big octahedra
-    frame_end = max(frame_end, choose_action(added, anim))
+    frame_end = max(frame_end, choose_action(added, anims[i] if i < len(anims) else anim))
     if demo_pose and not anim:
         pose_arms_down([o for o in added if o.type == "ARMATURE"])
     # move/scale the top-level object (the rig's root for .glb, the mesh for .obj)
     obj = next((o for o in added if o.parent is None and o.type in ("EMPTY", "ARMATURE")), meshes[0])
-    obj.name = os.path.splitext(os.path.basename(path))[0]
+    obj.name = anims[i].upper() if len(anims) > 1 and i < len(anims) else os.path.splitext(os.path.basename(path))[0]
+    if root_motion and obj.animation_data and obj.animation_data.action:
+        # root motion animates the rig's own location: place a parent instead
+        holder = bpy.data.objects.new(obj.name + "_place", None)
+        bpy.context.scene.collection.objects.link(holder)
+        obj.parent = holder
+        obj = holder
     bpy.context.view_layer.update()
     corners = [m.matrix_world @ Vector(c) for m in meshes for c in m.bound_box]
     lo = Vector(map(min, zip(*corners)))
