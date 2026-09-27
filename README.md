@@ -95,12 +95,13 @@ committed: output goes to `extracted/`, which is git-ignored.
 | `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path, `--talk SA01_PETERBDAY` for lip-sync) |
 | `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, and the animated game camera (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
 | `blender_cutscene.py` | Play a converted cutscene through its camera (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
+| `sounds.py` | `SOUNDS.PAK` (copy it off the disc next to `AMALGA.PAK`) → `.wav`: 9,553 sounds in 105 banks (sound effects, 7,278 voice lines, cutscene dialog, music, ambience), one folder per bank with an `index.json` of category, rate, channels and loop flag (`python3 tools/sounds.py extracted/SOUNDS.PAK extracted/audio`) |
 | `blender_render.py` | Render a model to PNG (for checking conversions) |
 | `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
 | `patch_game_ini.py`, `gen_cheats.py` | Debug settings and PCSX2 cheat generation |
 
-Status: models, textures, skeletons, skinning, facial morphs, animations and cutscenes
-convert (cutscenes without the city around them yet).
+Status: models, textures, skeletons, skinning, facial morphs, animations, cutscenes
+and audio convert (cutscenes without the city around them yet).
 Animations need `extracted/SLUS_207.76` (the game's code does the decoding).
 
 ## Decomp tools
