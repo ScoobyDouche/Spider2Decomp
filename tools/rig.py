@@ -320,9 +320,11 @@ def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, a
                   talk=()):
     """Append a rigged character; returns (its root node, vertex count, bone count).
     ANIMS: [(name, .t01 bytes)] using this skeleton; TALK: [(name, .t29 bytes)]
-    lip-sync tracks for its facial morphs."""
+    lip-sync tracks for its facial morphs (see add_lipsync). MORPH_PATH may be
+    a list of candidates: the first that fits the mesh is used."""
     mesh = ps2m.build_mesh(open(model_path, "rb").read(), lod0_only=True)
-    morphs = morph_targets(mesh, morph_path)
+    paths = morph_path if isinstance(morph_path, list) else [morph_path]
+    morphs = next((m for m in (morph_targets(mesh, p) for p in paths) if m), [])
     if mesh["bind"] is None:
         raise ValueError("not a skinned model")
     bind = mesh["bind"]
@@ -374,21 +376,33 @@ def add_character(g, model_path, t02_path, out, texture_path, morph_path=None, a
 
 def add_lipsync(g, talk, target_names, mesh_node):
     """Morph-weight animations from lip-sync files. Shape key "morph_NN" is
-    target NN - 1, which lip-sync track NN - 1 drives."""
+    target NN - 1, which lip-sync track NN - 1 drives. A TALK entry may add
+    (start, length) in seconds to take just that stretch (a cutscene shot's
+    part of the conversation); an animation of the same name is joined."""
     tracks = [int(n.split("_")[1]) - 1 for n in target_names]
-    for name, data in talk:
+    for name, data, *window in talk:
         try:
             fps, w = lipsync.read(data)
         except ValueError as e:
             print(f"    lip-sync {name}: {e}")
             continue
+        if window:
+            start, length = window
+            a = int(round(start * fps))
+            w = w[:, a:a + int(np.ceil(length * fps)) + 1]
+            if w.shape[1] < 2:
+                continue  # the conversation's lip-sync ends before this shot
         n = w.shape[1]
         cols = np.stack([w[t] if t < lipsync.MORPH_TRACKS else np.zeros(n, np.float32) for t in tracks], 1)
         times = g.accessor((np.arange(n) / fps).astype(np.float32), "SCALAR", 5126, minmax=True)
         values = g.accessor(cols.reshape(-1).astype(np.float32), "SCALAR", 5126)
-        g.gltf.setdefault("animations", []).append({
-            "name": name, "samplers": [{"input": times, "output": values, "interpolation": "LINEAR"}],
-            "channels": [{"sampler": 0, "target": {"node": mesh_node, "path": "weights"}}]})
+        entry = next((e for e in g.gltf.get("animations", []) if e["name"] == name), None)
+        if entry is None:
+            entry = {"name": name, "channels": [], "samplers": []}
+            g.gltf.setdefault("animations", []).append(entry)
+        entry["samplers"].append({"input": times, "output": values, "interpolation": "LINEAR"})
+        entry["channels"].append({"sampler": len(entry["samplers"]) - 1,
+                                  "target": {"node": mesh_node, "path": "weights"}})
 
 
 def finish(g, roots, out):

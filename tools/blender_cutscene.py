@@ -6,8 +6,12 @@ Run:  blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY
 Scenes are in city coordinates (there is no city around them yet), at the
 game's 30 frames per second. Space pauses; the camera's field of view
 changes per frame in the game, which this keeps as the first frame's.
+Shots exported with tools/sounds.py's audio play their dialog, and speaking
+characters move their mouths (lip-sync).
 """
+import json
 import os
+import struct
 import sys
 
 import bpy
@@ -44,6 +48,25 @@ if cams:
     cams[0].data.sensor_fit = "VERTICAL"
     cams[0].data.clip_start = 0.1
 scene.frame_start, scene.frame_end = 1, end
+
+
+def gltf_extras(path):
+    with open(path, "rb") as f:
+        head = f.read(20)
+        return json.loads(f.read(struct.unpack_from("<I", head, 12)[0])).get("extras", {})
+
+
+audio = gltf_extras(paths[0]).get("audio")
+if audio:
+    wav = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(paths[0])), audio["file"]))
+    if os.path.exists(wav):
+        edit = scene.sequence_editor_create()
+        strips = getattr(edit, "strips", None) or edit.sequences  # renamed in Blender 4.4
+        # the shot starts OFFSET seconds into the conversation's dialog
+        strips.new_sound("dialog", wav, 1, 1 - round(audio["offset"] * scene.render.fps))
+        scene.sync_mode = "AUDIO_SYNC"
+    else:
+        print(f"dialog {wav} not found (run tools/sounds.py)")
 scene.frame_set(1)
 
 

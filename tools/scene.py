@@ -3,6 +3,11 @@ rigged and animated at its place in the city, props, and the camera.
 
 Run:  python3 tools/scene.py extracted/assets/PK_STORY_13/AC72_CATTHIEF_01.t14 out.glb
       python3 tools/scene.py extracted/assets extracted/cutscenes        (all of them)
+      (a third argument sets the audio folder; default extracted/audio)
+
+With tools/sounds.py's output, each shot gets its dialog (scene extras
+"audio": the conversation's .wav and where in it the shot starts) and its
+speakers' lip-sync on their facial morphs (see cutscene_audio.py).
 
 A .t14 uses the .t01 container: +0xC skeleton count, +0x50 skeleton list
 (0x20 each: {hash, name[28]}), +0x34 offset of a 0x10-byte block after it,
@@ -20,6 +25,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import cutscene_audio  # noqa: E402
 import nal  # noqa: E402
 import ps2m  # noqa: E402
 import rig  # noqa: E402
@@ -68,9 +74,12 @@ class Library:
                 head = fh.read(0xA4)
             self.types.setdefault(u32(head, 0xA0), set()).add(nal.skeleton_name(head))
         self.models = {}                        # model name -> [paths]
+        self.morphs = {}                        # model name -> [its _MORPH.ps2m paths]
         for m in sorted(glob.glob(os.path.join(assets, "*", "*.ps2m"))):
             n = os.path.basename(m)[:-5]
-            if not n.endswith("_MORPH"):
+            if n.endswith("_MORPH"):
+                self.morphs.setdefault(n[:-len("_MORPH")], []).append(m)
+            else:
                 self.models.setdefault(n, []).append(m)
         self.finder = ps2m.texture_finder(assets)
         self._skinned = {}
@@ -103,6 +112,16 @@ class Library:
                 self._bones[t02_path] = None
         return self._bones[t02_path]
 
+    def morph_paths(self, model, pack):
+        """A model's morph files, best first: beside it, in the scene's pack,
+        anywhere (a character's model and its face morphs often sit in
+        different packs)."""
+        name = os.path.basename(model)[:-5]
+        paths = self.morphs.get(name, [])
+        here = [p for p in paths if os.path.dirname(p) == os.path.dirname(model)]
+        scene = [p for p in paths if os.path.basename(os.path.dirname(p)) == pack]
+        return list(dict.fromkeys(here + scene + paths))
+
     def model_t02(self, path):
         base = os.path.basename(path)[:-5]
         own = os.path.join(os.path.dirname(path), base + ".t02")
@@ -119,6 +138,24 @@ def norm(s):
 
 
 ALIASES = {"hero": "spiderman", "heroum": "spideyunmasked"}
+
+
+def speaker_for(actor, model, speakers):
+    """The lip-sync speaker (of SPEAKERS, the conversation's) that is this
+    actor: same name as the actor or its model once underscores go, or one
+    name the start of the other (OCTAVIUS -> DOCOCK_LAB -> actor docock).
+    Spider-Man unmasked is still actor "hero"."""
+    mine = {ALIASES.get(norm(actor), norm(actor)), norm(actor), norm(model)}
+    best = None
+    for sp in speakers:
+        keys = {norm(sp), norm(rig.SPEAKERS.get(sp.upper(), sp))}
+        if keys & mine:
+            return sp
+        if any(len(k) > 3 and len(m) > 3 and (k.startswith(m) or m.startswith(k)) for k in keys for m in mine):
+            best = best or sp
+        elif sp == "unmasked" and "spiderman" in mine and "spiderman" not in speakers:
+            best = best or sp
+    return best
 
 
 def find_models(lib, actor, pack, skeleton):
@@ -249,7 +286,9 @@ def add_track(g, anim_name, fps, node, t, q):
         entry["channels"].append({"sampler": len(entry["samplers"]) - 1, "target": {"node": node, "path": path}})
 
 
-def export(t14_path, out, lib, rt=None):
+def export(t14_path, out, lib, rt=None, sound=None):
+    """SOUND: this shot's entry from cutscene_audio.build (dialog track and
+    lip-sync), or None."""
     rt = rt or nal.Runtime()
     data = open(t14_path, "rb").read()
     pack = os.path.basename(os.path.dirname(t14_path))
@@ -298,11 +337,16 @@ def export(t14_path, out, lib, rt=None):
         for model in models:
             mname = os.path.basename(model)[:-5]
             mpack = os.path.basename(os.path.dirname(model))
-            morph = os.path.join(os.path.dirname(model), mname + "_MORPH.ps2m")
+            talk, speaker = [], None
+            if sound and sound["talk"]:
+                speaker = speaker_for(actor, mname, sound["talk"])
+                if speaker:
+                    with open(sound["talk"][speaker], "rb") as f:
+                        talk = [(name, f.read(), sound["talk_offset"], duration)]
             try:
                 node, _, _ = rig.add_character(g, model, lib.model_t02(model), out, lib.finder(mpack, mname),
-                                               morph if os.path.exists(morph) else None,
-                                               [(name, as_t01(anim))], name=actor)
+                                               lib.morph_paths(model, pack),
+                                               [(name, as_t01(anim))], name=actor, talk=talk)
                 break
             except (ValueError, ps2m.Unsupported):
                 continue  # not skinned after all, or unreadable: try the next
@@ -310,16 +354,30 @@ def export(t14_path, out, lib, rt=None):
             report.append(f"{actor}: no model found (skeleton {sname})")
             continue
         roots.append(node)
-        report.append(f"{actor}: {mpack}/{mname}")
+        report.append(f"{actor}: {mpack}/{mname}" + (f", speaks as {speaker}" if speaker else ""))
     if not roots:
         raise ValueError("nothing to export")
     g.gltf["extras"] = {"duration": duration, "skeletons": skels}
+    if sound and sound["audio"]:
+        # the shot's dialog: this many seconds into the conversation's track
+        g.gltf["extras"]["audio"] = {"file": os.path.relpath(sound["audio"], os.path.dirname(os.path.abspath(out))),
+                                     "offset": sound["offset"]}
     rig.finish(g, roots, out)
     return report
 
 
-def export_all(assets, out_dir):
+def sounds(assets, audio_dir):
+    """cutscene_audio.build, or {} without extracted audio (tools/sounds.py)."""
+    try:
+        return cutscene_audio.build(assets, audio_dir)
+    except FileNotFoundError:
+        print(f"no {audio_dir}/STREAMS_SCENE_EN: cutscenes without dialog")
+        return {}
+
+
+def export_all(assets, out_dir, audio_dir):
     lib = Library(assets)
+    snd = sounds(assets, audio_dir)
     rt = nal.Runtime()
     done = failed = 0
     for t in sorted(glob.glob(os.path.join(assets, "*", "*.t14"))):
@@ -327,7 +385,7 @@ def export_all(assets, out_dir):
         out = os.path.join(out_dir, pack, os.path.basename(t)[:-4] + ".glb")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         try:
-            report = export(t, out, lib, rt)
+            report = export(t, out, lib, rt, snd.get(os.path.basename(t)[:-4].lower()))
             done += 1
             missing = [r for r in report if "no " in r]
             if missing:
@@ -341,8 +399,11 @@ def export_all(assets, out_dir):
 if __name__ == "__main__":
     if sys.argv[1].endswith(".t14"):
         src = sys.argv[1]
-        lib = Library(os.path.dirname(os.path.dirname(os.path.abspath(src))))
-        for line in export(src, sys.argv[2], lib):
+        assets = os.path.dirname(os.path.dirname(os.path.abspath(src)))
+        audio = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(assets), "audio")
+        snd = sounds(assets, audio).get(os.path.basename(src)[:-4].lower())
+        for line in export(src, sys.argv[2], Library(assets), sound=snd):
             print(line)
     else:
-        export_all(sys.argv[1], sys.argv[2])
+        audio = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "audio")
+        export_all(sys.argv[1], sys.argv[2], audio)

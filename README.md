@@ -93,8 +93,9 @@ committed: output goes to `extracted/`, which is git-ignored.
 | `lipsync.py` | `.t29` lip-sync tracks (per character, per cutscene conversation, 5 languages); `rig.py` adds the English ones to each speaking character as shape-key animations named `TALK_<conversation>` |
 | `nal.py`, `ee.py` | `.t01` animations: runs the game's own NAL codec code from the ELF in a small EE (R5900) interpreter, then poses the skeleton (incl. Spider-Man's IK limbs) |
 | `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path, `--talk SA01_PETERBDAY` for lip-sync) |
-| `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, and the animated game camera (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
-| `blender_cutscene.py` | Play a converted cutscene through its camera (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
+| `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, the animated game camera, and (after `sounds.py`) the shot's dialog plus lip-sync on the speakers' faces (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
+| `cutscene_audio.py` | Which dialog track and lip-sync files go with each cutscene shot, and where in them it starts (shots play back to back; the level scripts link renamed tracks) |
+| `blender_cutscene.py` | Play a converted cutscene through its camera, with its dialog (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
 | `sounds.py` | `SOUNDS.PAK` (copy it off the disc next to `AMALGA.PAK`) → `.wav`: 9,553 sounds in 105 banks (sound effects, 7,278 voice lines, cutscene dialog, music, ambience), one folder per bank with an `index.json` of category, rate, channels and loop flag (`python3 tools/sounds.py extracted/SOUNDS.PAK extracted/audio`) |
 | `blender_render.py` | Render a model to PNG (for checking conversions) |
 | `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
