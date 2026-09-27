@@ -92,11 +92,14 @@ committed: output goes to `extracted/`, which is git-ignored.
 | `rig.py` | Skinned characters → rigged `.glb` with weights, textures, facial morph shape keys and every animation for their skeleton (`python3 tools/rig.py extracted/assets extracted/rigged`) |
 | `nal.py`, `ee.py` | `.t01` animations: runs the game's own NAL codec code from the ELF in a small EE (R5900) interpreter, then poses the skeleton (incl. Spider-Man's IK limbs) |
 | `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path) |
+| `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, and the animated game camera (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
+| `blender_cutscene.py` | Play a converted cutscene through its camera (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
 | `blender_render.py` | Render a model to PNG (for checking conversions) |
 | `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
 | `patch_game_ini.py`, `gen_cheats.py` | Debug settings and PCSX2 cheat generation |
 
-Status: models, textures, skeletons, skinning, facial morphs and animations convert.
+Status: models, textures, skeletons, skinning, facial morphs, animations and cutscenes
+convert (cutscenes without the city around them yet).
 Animations need `extracted/SLUS_207.76` (the game's code does the decoding).
 
 ## Decomp tools
