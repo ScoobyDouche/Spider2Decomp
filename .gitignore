@@ -38,3 +38,5 @@ Thumbs.db
 
 # ---- Local session notes ----
 .remember/
+compilers/
+tools/cc_probe/out/

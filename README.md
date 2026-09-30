@@ -81,9 +81,14 @@ does, stop and fix `.gitignore` before committing.
       functions in `.text` (4.6 MB)
 - [x] Check whether the ELF has symbols: **it's stripped**, so names have to be
       recovered by hand (assert strings name some source files, e.g. `collide.cpp`)
-- [ ] Pin down the compiler. splat guesses `EEGCC` vs `MWCCPS2` (Metrowerks) from
-      the ELF; `setup.py` also prints `.comment`/string hints. Match it on
-      [decomp.me](https://decomp.me) (PS2 presets: ee-gcc 2.9x/3.x, SN ProDG, MWCC)
+- [ ] Pin down the compiler (in progress, `tools/cc_probe/`). It's EE GCC 2.9x-lineage
+      C++ built with `-O2 -G0 -fno-strict-aliasing`, no RTTI and no exceptions. Sony's
+      `ee-gcc2.9-991111` and SN's `ee-gcc2.95.3-136` both reproduce its scheduling and
+      register allocation (6/7 probe functions match). Neither matches the prologue,
+      though. The game saves callee-saved regs with `sd` into packed 8-byte slots
+      (`s0`@0, `ra`@8 in a 16-byte frame, in about 1,300 functions). 991111 uses 16-byte
+      slots (32-byte frame) and SN 136 always saves with `sq`. No decomp.me build does
+      both, and Metrowerks and gcc 3.2 are ruled out
 - [ ] Identify and label SDK/library code (libc, `libkernl`, `libgraph`, `libpad`, ...)
       so effort goes into game code
 - [ ] Add a build (`configure.py` + ninja) that reassembles `asm/` into a matching ELF
