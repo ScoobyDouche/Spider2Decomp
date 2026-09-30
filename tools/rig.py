@@ -49,34 +49,40 @@ def biped_order(recs):
 
 
 def read_morphs(data):
-    """Face/body morph targets from a NAME_MORPH.ps2m: (vertex count,
-    [offsets Nx3 per target]). Directory entry type 3 -> {?, count, list};
-    list entries {flags, ?, offset}; each target {n, blocks, positions, normals}.
-    Flags 2: dense base shape (skipped: it equals the mesh), else sparse
-    offsets as runs of {u16 count, u16 skip} + count vec3. Vertices are in the
-    face stream's strip order minus the 2 each later batch repeats."""
+    """Face/body morph targets from a NAME_MORPH.ps2m: (vertex count per
+    slot, [per target: [offsets Nx3 per slot]]). Directory entry type 3 ->
+    {?, count, list}; list entries {kind, slots, offset}; each target is SLOTS
+    records of 0x88 bytes, one per model stream in stream order (e.g. Black
+    Cat's body, eyes, head), each {n, blocks, positions, normals}. Kind 2: dense
+    base shape (skipped: it equals the mesh), else sparse offsets as runs of
+    {u16 count, u16 skip} + count vec3. Vertices are in the face stream's strip
+    order minus the 2 each later batch repeats."""
     for i in range(struct.unpack_from("<I", data, 8)[0]):
         flags, off, _ = struct.unpack_from("<III", data, 0x20 + 12 * i)
         if flags >> 24 != 3:
             continue
         _, count, lst = struct.unpack_from("<III", data, off)
-        n, targets = None, []
+        counts, targets = None, []
         for k in range(count):
-            kind, _, rec = struct.unpack_from("<3I", data, lst + 12 * k)
-            n, blocks, pos, normals = struct.unpack_from("<4I", data, rec)
+            kind, nslots, rec = struct.unpack_from("<3I", data, lst + 12 * k)
+            slots = [struct.unpack_from("<4I", data, rec + 0x88 * j) for j in range(nslots)]
+            counts = [n for n, _, _, _ in slots]
             if kind == 2:
                 continue  # the rest shape itself
-            out, v, p = np.zeros((n, 3), np.float32), 0, pos
-            # blocks: bit 0 = position offsets, bit 1 = normal offsets (a
-            # normals-only target just changes shading; unused slots are 0)
-            end = normals if blocks & 2 else len(data)
-            while blocks & 1 and v < n and p + 4 <= end:
-                cnt, skip = struct.unpack_from("<HH", data, p)
-                out[v:v + cnt] = np.frombuffer(data[p + 4:p + 4 + 12 * cnt], "<f4").reshape(-1, 3)
-                p += 4 + 12 * cnt
-                v += cnt + skip
-            targets.append(out)
-        return n, targets
+            target = []
+            for n, blocks, pos, normals in slots:
+                out, v, p = np.zeros((n, 3), np.float32), 0, pos
+                # blocks: bit 0 = position offsets, bit 1 = normal offsets (a
+                # normals-only slot just changes shading; unused slots are 0)
+                end = normals if blocks & 2 else len(data)
+                while blocks & 1 and v < n and p + 4 <= end:
+                    cnt, skip = struct.unpack_from("<HH", data, p)
+                    out[v:v + cnt] = np.frombuffer(data[p + 4:p + 4 + 12 * cnt], "<f4").reshape(-1, 3)
+                    p += 4 + 12 * cnt
+                    v += cnt + skip
+                target.append(out)
+            targets.append(target)
+        return counts, targets
     return None, []
 
 
@@ -221,28 +227,36 @@ class GLB:
 
 
 def morph_targets(mesh, morph_path):
-    """[(name, Nx3 offsets for every mesh vertex)] from MORPH_PATH, attached to
-    the stream whose de-duplicated vertex count matches."""
+    """[(name, Nx3 offsets for every mesh vertex)] from MORPH_PATH. Each morph
+    slot goes to the stream with its index when the de-duplicated vertex counts
+    agree, else to the one stream whose count matches."""
     if not morph_path or not os.path.exists(morph_path):
         return []
-    n, targets = read_morphs(open(morph_path, "rb").read())
+    counts, targets = read_morphs(open(morph_path, "rb").read())
     if not targets:
         return []
-    counts = {}
+    have = {}
     for si, k in mesh["source"]:
-        counts[si] = max(counts.get(si, 0), k + 1)
-    streams = [si for si, c in counts.items() if c == n]
-    if len(streams) != 1:
+        have[si] = max(have.get(si, 0), k + 1)
+    to_stream = {}
+    for j, n in enumerate(counts):
+        same = [si for si, c in have.items() if c == n]
+        if have.get(j) == n:
+            to_stream[j] = j
+        elif len(same) == 1:
+            to_stream[j] = same[0]
+    if not to_stream:
         return []
-    si = streams[0]
-    rows = np.array([k if s == si else -1 for s, k in mesh["source"]])
+    src = np.array(mesh["source"])
     out = []
-    for t, deltas in enumerate(targets):
-        if not deltas.any():
-            continue  # empty slot or a normals-only (shading) target
-        full = np.zeros((len(rows), 3), np.float32)
-        full[rows >= 0] = deltas[rows[rows >= 0]]
-        out.append((f"morph_{t + 1:02d}", full))
+    for t, slots in enumerate(targets):
+        full = np.zeros((len(src), 3), np.float32)
+        for j, deltas in enumerate(slots):
+            if j in to_stream and deltas.any():
+                rows = src[:, 0] == to_stream[j]
+                full[rows] = deltas[src[rows, 1]]
+        if full.any():  # else an empty slot or a normals-only (shading) target
+            out.append((f"morph_{t + 1:02d}", full))
     return out
 
 
