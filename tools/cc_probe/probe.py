@@ -28,7 +28,8 @@ def cmd(cid):
     if os.path.exists(f"{d}/bin/ee-gcc.exe"):
         ver = os.listdir(f"{d}/lib/gcc-lib/ee")[0]
         return [WIBO, f"{d}/bin/ee-gcc.exe", "-B", f"{d}/lib/gcc-lib/ee/{ver}/"]
-    return [f"{d}/bin/ee-gcc", "-B", f"{d}/bin/ee-"]
+    ver = os.listdir(f"{d}/lib/gcc-lib/ee")[0]
+    return [f"{d}/bin/ee-gcc", "-B", f"{d}/lib/gcc-lib/ee/{ver}/"]
 
 def build(cid, src, flags):
     base = os.path.join(HERE, "out", os.path.basename(src)[:-4])
@@ -40,7 +41,7 @@ def build(cid, src, flags):
     txt = open(s).read()
     txt = re.sub(r"\tmove\t(\$\w+),(\$\w+)", r"\tdaddu\t\1,\2,$0", txt)
     open(s, "w").write(txt)
-    r = subprocess.run([AS, "-EL", "-march=r5900", "-mabi=eabi", "-G0", s, "-o", o], capture_output=True, text=True)
+    r = subprocess.run([AS, "-EL", "-march=r5900", "-mabi=eabi", "-G0", "-mno-fix-r5900", s, "-o", o], capture_output=True, text=True)
     if r.returncode:
         return None, r.stderr.strip().splitlines()[-1:]
     e = ELFFile(open(o, "rb"))
@@ -79,11 +80,14 @@ FLAGSETS = {k: v.split() for k, v in {
     "Os": "-Os -G0",
     "O1-sched": "-O1 -G0 -fschedule-insns -fschedule-insns2",
     "O2-sa": "-O2 -G0 -fno-strict-aliasing",
+    "game": "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2",
 }.items()}
 if os.environ.get("FL"):
     FLAGSETS = {k: v for k, v in FLAGSETS.items() if k in os.environ["FL"].split(",")}
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["--diff"]:
+    pass
+elif __name__ == "__main__":
     comps = sys.argv[1:] or sorted(os.listdir(CD))
     tests = sorted(glob.glob(f"{HERE}/t_*.cpp"))
     os.makedirs(f"{HERE}/out", exist_ok=True)
@@ -96,3 +100,32 @@ if __name__ == "__main__":
                 got, err = build(c, t, flags)
                 row.append(("ERR" if got is None else compare(int(os.path.basename(t)[2:10], 16), got)).rjust(12))
             print(f"{c:<22}" + "".join(row))
+
+
+def diff(addr_hex, cid, flags=("-O2", "-G0", "-fno-strict-aliasing", "-fno-exceptions", "-fno-rtti", "-malign-loops=2")):
+    """Side-by-side disassembly of one test vs the ELF: probe.py --diff ADDR COMPILER"""
+    src = f"{HERE}/t_{addr_hex}.cpp"
+    got, err = build(cid, src, list(flags))
+    if got is None:
+        print(err); return
+    o = os.path.join(HERE, "out", f"t_{addr_hex}.o")
+    mine = [l.split("\t", 2)[-1].strip() for l in subprocess.run(
+        [f"{ROOT}/.venv/bin/mips-linux-gnu-objdump", "-d", "-z", "-M", "gpr-names=numeric", o],
+        capture_output=True, text=True).stdout.splitlines() if re.match(r"\s+[0-9a-f]+:\t", l)]
+    addr = int(addr_hex, 16)
+    want = []
+    for l in open(f"{ROOT}/asm/cod/000000.s").read().split(f"glabel func_{addr_hex}\n", 1)[1].split("endlabel")[0].splitlines():
+        m = re.match(r"\s+/\* \w+ \w+ (\w{8}) \*/\s+(.*)", l)
+        if m:
+            want.append((m.group(1), m.group(2).strip()))
+    words = got[0]
+    for i in range(max(len(words), len(want))):
+        a = f"{words[i]:08x}" if i < len(words) else ""
+        b = want[i][0] if i < len(want) else ""
+        bw = f"{int.from_bytes(bytes.fromhex(b), 'little'):08x}" if b else ""
+        mark = "  " if a == bw or (i * 4 in got[1] and a[:2] == bw[:2]) else "!!"
+        print(f"{mark} {(mine[i] if i < len(mine) else ''):<34} | {want[i][1] if i < len(want) else ''}")
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--diff"]:
+    diff(sys.argv[2], sys.argv[3])

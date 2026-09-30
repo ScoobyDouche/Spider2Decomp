@@ -1,0 +1,246 @@
+SM2 patch for Sony/Cygnus EE-GCC 2.9-ee-991111
+(https://github.com/SSXModding/ps2-ee-toolchain @ b595ded). GPL-2.0-or-later,
+like the GCC it modifies. The haifa-sched.c call-clobber hunk is ported from
+GCC 2.95.2 as done in Lombyte's 0029-call-clobber-pending.patch
+(https://github.com/mateuszklysz/Lombyte).
+
+Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
+ - R5900 GPR saves sized per register (sd, 8-byte slots; sq only for 128-bit
+   values), 128-bit slots at the bottom, saved/restored in ascending order
+ - FP saves packed right after the GP saves
+ - anti/output dependencies keep their scheduling cost
+ - prologue saves preferred by the scheduler; 2.95.2 call-clobber analysis
+ - no sibling calls, even with -fno-exceptions
+
+--- a/ee/gcc/config/mips/mips.c
++++ b/ee/gcc/config/mips/mips.c
+@@ -5768,6 +5768,72 @@
+ 
+ */
+ 
++/* SM2: on the R5900, give each saved GPR a slot as wide as the widest mode
++   the function stores into it (DImode normally, TImode for 128-bit values)
++   instead of a TImode slot for every register.  64-bit saves go at the top
++   of the save area ($31 highest), 128-bit ones at its 16-byte aligned
++   bottom.  */
++
++static void mips_check_reg_mode PROTO ((rtx, rtx));
++
++#define GP_SAVE_SIZE(REGNO) \
++  (TARGET_MIPS5900 ? GET_MODE_SIZE (mips_reg_mode[REGNO]) \
++   : GET_MODE_SIZE (mips_reg_mode[0]))
++
++static void
++mips5900_scan_reg_modes ()
++{
++  int regno;
++  rtx insn;
++
++  for (regno = GP_REG_FIRST + 1; regno <= GP_REG_LAST; regno++)
++    mips_reg_mode[regno] = TARGET_64BIT ? DImode : SImode;
++
++  push_topmost_sequence ();
++  for (insn = get_insns (); insn != NULL_RTX; insn = NEXT_INSN (insn))
++    if (GET_RTX_CLASS (GET_CODE (insn)) == 'i')
++      note_stores (PATTERN (insn), mips_check_reg_mode);
++  pop_topmost_sequence ();
++}
++
++/* Size of the slot of the first register saved (the highest one).  */
++
++static int
++mips_first_save_size (mask)
++     long mask;
++{
++  int regno, pass;
++
++  for (pass = 0; pass < 2; pass++)
++    for (regno = GP_REG_LAST; regno >= GP_REG_FIRST; regno--)
++      if ((mask & (1L << (regno - GP_REG_FIRST)))
++	  && (pass == 1 || GP_SAVE_SIZE (regno) <= UNITS_PER_WORD))
++	return GP_SAVE_SIZE (regno);
++  return GET_MODE_SIZE (mips_reg_mode[0]);
++}
++
++/* Offset of REGNO's save slot from the bottom of the GP save area:
++   128-bit slots first in register order, then the 64-bit ones.  */
++
++static HOST_WIDE_INT
++mips_gp_slot (mask, regno)
++     long mask;
++     int regno;
++{
++  HOST_WIDE_INT off = 0;
++  int wide = GP_SAVE_SIZE (regno) > UNITS_PER_WORD;
++  int r;
++
++  for (r = GP_REG_FIRST; r <= GP_REG_LAST; r++)
++    if ((mask & (1L << (r - GP_REG_FIRST))) && r != regno)
++      {
++	int r_wide = GP_SAVE_SIZE (r) > UNITS_PER_WORD;
++	if ((r_wide && ! wide) || (r_wide == wide && r < regno))
++	  off += GP_SAVE_SIZE (r);
++      }
++  return off;
++}
++
+ HOST_WIDE_INT
+ compute_frame_size (size)
+      HOST_WIDE_INT size;	/* # of var. bytes allocated */
+@@ -5787,6 +5853,8 @@
+ 
+   gp_reg_size = 0;
+   fp_reg_size = 0;
++  if (TARGET_MIPS5900)
++    mips5900_scan_reg_modes ();
+   mask = 0;
+   fmask	= 0;
+   extra_size = MIPS_STACK_ALIGN (((TARGET_ABICALLS) ? UNITS_PER_WORD : 0));
+@@ -5827,7 +5895,7 @@
+ 		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
+ 		      <= 4))))
+ 	{
+-	  gp_reg_size += GET_MODE_SIZE (mips_reg_mode[0]);
++	  gp_reg_size += GP_SAVE_SIZE (regno);
+ 	  mask |= 1L << (regno - GP_REG_FIRST);
+ 
+ 	  /* The entry and exit pseudo instructions can not save $17
+@@ -5867,8 +5935,10 @@
+ 	}
+     }
+ 
+-  gp_reg_rounded = MIPS_STACK_ALIGN (gp_reg_size);
+-  total_size += gp_reg_rounded + MIPS_STACK_ALIGN (fp_reg_size);
++  /* SM2: on the R5900 the FP saves follow the GP saves directly; only
++     the combined save area is rounded.  */
++  gp_reg_rounded = TARGET_MIPS5900 ? gp_reg_size : MIPS_STACK_ALIGN (gp_reg_size);
++  total_size += MIPS_STACK_ALIGN (gp_reg_rounded + fp_reg_size);
+ 
+   /* The gp reg is caller saved in the 32 bit ABI, so there is no need
+      for leaf routines (total_size == extra_size) to save the gp reg.
+@@ -5919,9 +5989,9 @@
+          top of the stack.  */
+       if (! mips_entry)
+ 	offset = (args_size + extra_size + var_size
+-		  + gp_reg_size - GET_MODE_SIZE (mips_reg_mode[0]));
++		  + gp_reg_size - mips_first_save_size (mask));
+       else
+-	offset = total_size - GET_MODE_SIZE (mips_reg_mode[0]);
++	offset = total_size - mips_first_save_size (mask);
+ 
+       current_frame_info.gp_sp_offset = offset;
+       current_frame_info.gp_save_offset = offset - total_size;
+@@ -6070,7 +6140,7 @@
+       gp_offset = current_frame_info.gp_sp_offset;
+       end_offset
+ 	= gp_offset - (current_frame_info.gp_reg_size
+-		       - GET_MODE_SIZE (mips_reg_mode[0]));
++		       - mips_first_save_size (mask));
+ 
+       if (gp_offset < 0 || end_offset < 0)
+ 	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
+@@ -6177,9 +6247,18 @@
+ 	  && large_offset <= 32767)
+ 	base_offset += current_function_outgoing_args_size;
+ 
+-      for (regno = GP_REG_LAST; regno >= GP_REG_FIRST; regno--)
++      {
++      /* SM2: the R5900 saves and restores in ascending register order.  */
++      HOST_WIDE_INT gp_bottom = (gp_offset + mips_first_save_size (mask)
++				 - current_frame_info.gp_reg_size);
++      int step = TARGET_MIPS5900 ? 1 : -1;
++
++      for (regno = TARGET_MIPS5900 ? GP_REG_FIRST : GP_REG_LAST;
++	   regno >= GP_REG_FIRST && regno <= GP_REG_LAST;
++	   regno += step)
+ 	if (BITSET_P (mask, regno - GP_REG_FIRST))
+ 	  {
++	    gp_offset = gp_bottom + mips_gp_slot (mask, regno);
+ 	    if (file == 0)
+ 	      {
+ 		rtx reg_rtx;
+@@ -6261,7 +6340,9 @@
+ 			  }
+ 		      }
+ 		    fprintf (file, "\t%s\t%s,",
+-			     (TARGET_64BIT
++			     (GP_SAVE_SIZE (regno) > 8
++			      ? (store_p) ? "sq" : "lq"
++			      : TARGET_64BIT
+ 			      ? (store_p) ? "sd" : "ld"
+ 			      : (store_p) ? "sw" : "lw"),
+ 			     reg_names[r]);
+@@ -6277,8 +6358,8 @@
+ 		  }
+ 
+ 	      }
+-	    gp_offset -= GET_MODE_SIZE (mips_reg_mode[0]);
+ 	  }
++      }
+     }
+   else
+     base_reg_rtx = 0, base_offset  = 0;
+--- a/ee/gcc/config/mips/mips.h
++++ b/ee/gcc/config/mips/mips.h
+@@ -3915,7 +3915,9 @@
+    output-dependencies.  */
+ 
+ #define ADJUST_COST(INSN,LINK,DEP_INSN,COST)				\
+-  if (REG_NOTE_KIND (LINK) != 0)					\
++  /* SM2: the game's compiler keeps the cost of anti- and output-	\
++     dependencies; stock MIPS GCC zeroes it.  */			\
++  if (0 && REG_NOTE_KIND (LINK) != 0)					\
+     (COST) = 0; /* Anti or output dependence.  */
+ 
+ #define ISSUE_RATE (TARGET_MIPS5400 ? 2 : 1) /* CYGNUS LOCAL vr5400/raeburn */
+--- a/ee/gcc/haifa-sched.c
++++ b/ee/gcc/haifa-sched.c
+@@ -3869,16 +3869,11 @@
+ 		  {
+ 		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
+ 		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
+-		    reg_last_uses[i] = 0;
+ 
+ 		    for (u = reg_last_sets[i]; u; u = XEXP (u, 1))
+ 		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
+ 
+-		    if (global_regs[i])
+-		      for (u = reg_last_clobbers[i]; u; u = XEXP (u, 1))
+-		        add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
+-
+-		    SET_REGNO_REG_SET (reg_pending_sets, i);
++		    SET_REGNO_REG_SET (reg_pending_clobbers, i);
+ 		  }
+ 	    }
+ 
+@@ -4124,6 +4119,18 @@
+ 	return val;
+     }
+ 
++  /* SM2: prefer prologue register saves (frame-related stores); the
++     retail code issues them ahead of body insns that are ready too.  */
++  {
++    rtx p1 = PATTERN (tmp), p2 = PATTERN (tmp2);
++    int f1 = (RTX_FRAME_RELATED_P (tmp)
++	      && GET_CODE (p1) == SET && GET_CODE (SET_DEST (p1)) == MEM);
++    int f2 = (RTX_FRAME_RELATED_P (tmp2)
++	      && GET_CODE (p2) == SET && GET_CODE (SET_DEST (p2)) == MEM);
++    if (f2 != f1)
++      return f2 - f1;
++  }
++
+   /* Prefer the insn which has more later insns that depend on it. 
+      This gives the scheduler more freedom when scheduling later
+      instructions at the expense of added register pressure.  */
+--- a/ee/gcc/calls.c
++++ b/ee/gcc/calls.c
+@@ -2028,6 +2028,9 @@
+ 	      || 1
+ #endif
+ 	      || flag_exceptions
++	      /* SM2: the game's compiler never emits sibling calls, even
++		 with -fno-exceptions.  */
++	      || 1
+ 	      || ! stmt_loop_nest_empty ()
+ 		 /* The structure value address is used and modified in the
+ 		    loop below.  It does not seem worth th effort to save and

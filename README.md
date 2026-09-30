@@ -81,18 +81,30 @@ does, stop and fix `.gitignore` before committing.
       functions in `.text` (4.6 MB)
 - [x] Check whether the ELF has symbols: **it's stripped**, so names have to be
       recovered by hand (assert strings name some source files, e.g. `collide.cpp`)
-- [ ] Pin down the compiler (in progress, `tools/cc_probe/`). It's EE GCC 2.9x-lineage
-      C++ built with `-O2 -G0 -fno-strict-aliasing`, no RTTI and no exceptions. Sony's
-      `ee-gcc2.9-991111` and SN's `ee-gcc2.95.3-136` both reproduce its scheduling and
-      register allocation (6/7 probe functions match). Neither matches the prologue,
-      though. The game saves callee-saved regs with `sd` into packed 8-byte slots
-      (`s0`@0, `ra`@8 in a 16-byte frame, in about 1,300 functions). 991111 uses 16-byte
-      slots (32-byte frame) and SN 136 always saves with `sq`. No decomp.me build does
-      both, and Metrowerks and gcc 3.2 are ruled out
+- [x] Pin down the compiler. It's Sony/Cygnus EE-GCC 2.9-ee-991111 with a few
+      changes the retail build had (packed `sd` register saves, FP saves after
+      them, scheduler cost tweaks, no sibling calls). `tools/compiler/build.sh`
+      rebuilds it from source as `compilers/ps2/ee-gcc2.9-991111-sm2`. Flags:
+      `-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2`.
+      `tools/cc_probe/` has 12 hand-decompiled functions and 10 match
+      byte for byte. The other two differ only in the order of 1–4 prologue
+      instructions
 - [ ] Identify and label SDK/library code (libc, `libkernl`, `libgraph`, `libpad`, ...)
       so effort goes into game code
 - [ ] Add a build (`configure.py` + ninja) that reassembles `asm/` into a matching ELF
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
+
+## Compiler
+
+```sh
+tools/compiler/build.sh             # ~1 min, no root; needs gcc -m32 (libc6-dev-i386)
+python3 tools/cc_probe/probe.py ee-gcc2.9-991111-sm2      # FL=game for just the game flags
+python3 tools/cc_probe/probe.py --diff 004672F4 ee-gcc2.9-991111-sm2
+```
+
+`probe.py` compiles each `tools/cc_probe/t_<ADDR>.cpp` and diffs it against the
+function at ADDR in the ELF, masking relocations. It needs `compilers/wibo` and
+decomp.me's compiler packages only for comparing against other compilers.
 
 ## Asset tools (`tools/`)
 
