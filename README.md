@@ -32,6 +32,18 @@ pip install -r requirements.txt
 
 macOS: `brew install mips-linux-gnu-binutils`, then the same Python steps.
 
+No sudo? Unpack binutils into the venv instead and put wrappers on its `PATH`:
+
+```sh
+apt download binutils-mips-linux-gnu        # may arrive as a .tar.gz holding the .deb
+dpkg -x binutils-mips-linux-gnu_*.deb .venv/binutils
+R=$PWD/.venv/binutils/usr
+for t in $R/bin/*; do
+  printf '#!/bin/sh\nLD_LIBRARY_PATH=%s/lib/x86_64-linux-gnu exec %s "$@"\n' "$R" "$t" > .venv/bin/$(basename $t)
+  chmod +x .venv/bin/$(basename $t)
+done
+```
+
 ### 2. Run setup with your ISO
 
 ```sh
@@ -65,10 +77,10 @@ does, stop and fix `.gitignore` before committing.
 
 ## Next steps / roadmap
 
-- [ ] Run `setup.py` on a real dump, commit sha1 + yaml
-- [ ] Check whether the ELF has symbols (`setup.py` reports it). If so, run
-      `python3 tools/dump_symbols.py >> symbol_addrs.txt` and re-split: every
-      function gets its real name for free
+- [x] Run `setup.py` on a real dump, commit sha1 + yaml. splat finds 14,209
+      functions in `.text` (4.6 MB)
+- [x] Check whether the ELF has symbols: **it's stripped**, so names have to be
+      recovered by hand (assert strings name some source files, e.g. `collide.cpp`)
 - [ ] Pin down the compiler. splat guesses `EEGCC` vs `MWCCPS2` (Metrowerks) from
       the ELF; `setup.py` also prints `.comment`/string hints. Match it on
       [decomp.me](https://decomp.me) (PS2 presets: ee-gcc 2.9x/3.x, SN ProDG, MWCC)

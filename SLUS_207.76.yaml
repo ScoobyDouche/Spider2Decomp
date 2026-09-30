@@ -1,0 +1,74 @@
+name: Spider-Man 2 (NTSC-U)
+sha1: c356f23fcd2dab505296da4cb3332e2df51226a3
+options:
+  basename: SLUS_207.76
+  target_path: baserom/SLUS_207.76.rom
+  elf_path: build/SLUS_207.76.elf
+  base_path: .
+  platform: ps2
+  compiler: EEGCC
+
+  gp_value: 0x006885F0
+  ld_gp_expression: cod_SBSS_START + 0x7FF0
+
+  # asm_path: asm
+  # src_path: src
+  # build_path: build
+
+  ld_script_path: SLUS_207.76.ld
+  ld_dependencies: True
+  ld_wildcard_sections: True
+  ld_bss_contains_common: True
+
+  create_asm_dependencies: True
+
+  find_file_boundaries: False
+
+  o_as_suffix: True
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+
+  # undefined_funcs_auto_path: undefined_funcs_auto.txt
+  # undefined_syms_auto_path: undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+  named_regs_for_c_funcs: False
+
+  section_order:
+    - .text
+    # - .vutext
+    - .data
+    - .rodata
+    - .sbss
+    - .bss
+
+  auto_link_sections:
+    - .data
+    - .rodata
+    - .sbss
+    - .bss
+
+segments:
+  - name: cod
+    type: code
+    start: 0x000000
+    vram: 0x00100000
+    bss_size: 0x39688
+    subalign: null
+    subsegments:
+      - [0x000000, asm, cod/000000] # .text
+      - [0x4A1D50, textbin, cod/4A1D50] # .vutext
+      - [0x4DEB80, data, cod/4DEB80] # .data
+      - [0x525980, rodata, cod/525980] # .rodata
+      - { type: sbss, vram: 0x00680600, name: cod/00680600 } # .sbss
+      - { type: bss, vram: 0x00680700, name: cod/00680700 } # .bss
+  - [0x5805FC]
