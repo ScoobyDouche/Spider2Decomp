@@ -38,7 +38,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214984);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214AD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214CD8);
+struct Unk00214CD8_S { float a, b, c, d, e, g; };
+extern "C" Unk00214CD8_S* func_00214CD8(Unk00214CD8_S* s, float a, float b, float c, float d, float e, float g) { s->a = a; s->b = b; s->c = c; s->d = d; s->e = e; s->g = g; return s; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214CF8);
 

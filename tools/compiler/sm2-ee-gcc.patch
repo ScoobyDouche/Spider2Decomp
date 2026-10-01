@@ -11,10 +11,28 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - anti/output dependencies keep their scheduling cost
  - prologue saves preferred by the scheduler; 2.95.2 call-clobber analysis
  - no sibling calls, even with -fno-exceptions
+ - scheduler tie-break ignores the anti-dependences that only pin a block's
+   final USE, so the copy into the return register issues early
 
+diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
+index c4e29c77..5ad2d89b 100644
+--- a/ee/gcc/calls.c
++++ b/ee/gcc/calls.c
+@@ -2028,6 +2028,9 @@ expand_call (exp, target, ignore)
+ 	      || 1
+ #endif
+ 	      || flag_exceptions
++	      /* SM2: the game's compiler never emits sibling calls, even
++		 with -fno-exceptions.  */
++	      || 1
+ 	      || ! stmt_loop_nest_empty ()
+ 		 /* The structure value address is used and modified in the
+ 		    loop below.  It does not seem worth th effort to save and
+diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
+index ead57073..2ea91f61 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
-@@ -5768,6 +5768,72 @@
+@@ -5768,6 +5768,72 @@ mips_output_float (stream, value)
  
  */
  
@@ -87,7 +105,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  HOST_WIDE_INT
  compute_frame_size (size)
       HOST_WIDE_INT size;	/* # of var. bytes allocated */
-@@ -5787,6 +5853,8 @@
+@@ -5787,6 +5853,8 @@ compute_frame_size (size)
  
    gp_reg_size = 0;
    fp_reg_size = 0;
@@ -96,7 +114,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    mask = 0;
    fmask	= 0;
    extra_size = MIPS_STACK_ALIGN (((TARGET_ABICALLS) ? UNITS_PER_WORD : 0));
-@@ -5827,7 +5895,7 @@
+@@ -5827,7 +5895,7 @@ compute_frame_size (size)
  		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
  		      <= 4))))
  	{
@@ -105,7 +123,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  	  mask |= 1L << (regno - GP_REG_FIRST);
  
  	  /* The entry and exit pseudo instructions can not save $17
-@@ -5867,8 +5935,10 @@
+@@ -5867,8 +5935,10 @@ compute_frame_size (size)
  	}
      }
  
@@ -118,7 +136,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  
    /* The gp reg is caller saved in the 32 bit ABI, so there is no need
       for leaf routines (total_size == extra_size) to save the gp reg.
-@@ -5919,9 +5989,9 @@
+@@ -5919,9 +5989,9 @@ compute_frame_size (size)
           top of the stack.  */
        if (! mips_entry)
  	offset = (args_size + extra_size + var_size
@@ -130,7 +148,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  
        current_frame_info.gp_sp_offset = offset;
        current_frame_info.gp_save_offset = offset - total_size;
-@@ -6070,7 +6140,7 @@
+@@ -6070,7 +6140,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
        gp_offset = current_frame_info.gp_sp_offset;
        end_offset
  	= gp_offset - (current_frame_info.gp_reg_size
@@ -139,7 +157,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  
        if (gp_offset < 0 || end_offset < 0)
  	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
-@@ -6177,9 +6247,18 @@
+@@ -6177,9 +6247,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  	  && large_offset <= 32767)
  	base_offset += current_function_outgoing_args_size;
  
@@ -159,7 +177,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  	    if (file == 0)
  	      {
  		rtx reg_rtx;
-@@ -6261,7 +6340,9 @@
+@@ -6261,7 +6340,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  			  }
  		      }
  		    fprintf (file, "\t%s\t%s,",
@@ -170,7 +188,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  			      ? (store_p) ? "sd" : "ld"
  			      : (store_p) ? "sw" : "lw"),
  			     reg_names[r]);
-@@ -6277,8 +6358,8 @@
+@@ -6277,8 +6358,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  		  }
  
  	      }
@@ -180,9 +198,11 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
+diff --git a/ee/gcc/config/mips/mips.h b/ee/gcc/config/mips/mips.h
+index 1324d53a..378eaa86 100644
 --- a/ee/gcc/config/mips/mips.h
 +++ b/ee/gcc/config/mips/mips.h
-@@ -3915,7 +3915,9 @@
+@@ -3915,7 +3915,9 @@ while (0)
     output-dependencies.  */
  
  #define ADJUST_COST(INSN,LINK,DEP_INSN,COST)				\
@@ -193,9 +213,11 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
      (COST) = 0; /* Anti or output dependence.  */
  
  #define ISSUE_RATE (TARGET_MIPS5400 ? 2 : 1) /* CYGNUS LOCAL vr5400/raeburn */
+diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
+index e42115a9..5017f932 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
-@@ -3869,16 +3869,11 @@
+@@ -3869,16 +3869,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -213,7 +235,27 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  		  }
  	    }
  
-@@ -4124,6 +4119,18 @@
+@@ -4051,6 +4046,19 @@ do { if ((N_READY) == 2)				             \
+          qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
+ while (0)
+ 
++/* SM2: whether LINK is an anti-dependence on a USE insn, the kind added
++   only to keep a block's final USE last.  */
++
++static int
++sm2_pins_final_use (link)
++     rtx link;
++{
++  rtx next = XEXP (link, 0);
++  return (REG_NOTE_KIND (link) == REG_DEP_ANTI
++	  && GET_CODE (next) == INSN
++	  && GET_CODE (PATTERN (next)) == USE);
++}
++
+ /* Returns a positive value if x is preferred; returns a negative value if
+    y is preferred.  Should never return 0, since that will make the sort
+    unstable.  */
+@@ -4124,16 +4132,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -231,16 +273,22 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
 +
    /* Prefer the insn which has more later insns that depend on it. 
       This gives the scheduler more freedom when scheduling later
-      instructions at the expense of added register pressure.  */
---- a/ee/gcc/calls.c
-+++ b/ee/gcc/calls.c
-@@ -2028,6 +2028,9 @@
- 	      || 1
- #endif
- 	      || flag_exceptions
-+	      /* SM2: the game's compiler never emits sibling calls, even
-+		 with -fno-exceptions.  */
-+	      || 1
- 	      || ! stmt_loop_nest_empty ()
- 		 /* The structure value address is used and modified in the
- 		    loop below.  It does not seem worth th effort to save and
+-     instructions at the expense of added register pressure.  */
++     instructions at the expense of added register pressure.
++     SM2: the anti-dependences that only pin a block-final USE in place
++     don't count; the game's compiler issues the copy into the return
++     register ahead of stores that are otherwise as good.  */
+   depend_count1 = 0;
+   for (link = INSN_DEPEND (tmp); link; link = XEXP (link, 1))
+-    depend_count1++;
++    if (! sm2_pins_final_use (link))
++      depend_count1++;
+ 
+   depend_count2 = 0;
+   for (link = INSN_DEPEND (tmp2); link; link = XEXP (link, 1))
+-    depend_count2++;
++    if (! sm2_pins_final_use (link))
++      depend_count2++;
+ 
+   val = depend_count2 - depend_count1;
+   if (val)

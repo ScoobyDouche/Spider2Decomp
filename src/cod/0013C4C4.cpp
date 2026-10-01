@@ -208,7 +208,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C9A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C9AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C9B4);
+struct Unk0013C9B4_V { float x, y, z; };
+extern "C" Unk0013C9B4_V* func_0013C9B4(Unk0013C9B4_V* d, void*, const Unk0013C9B4_V* s) { d->x = s->x; d->y = s->y; d->z = s->z; return d; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C9D4);
 
@@ -308,7 +309,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CDC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CDC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CDD0);
+struct Unk0013CDD0_V { float x, y, z; };
+struct Unk0013CDD0_O { char pad[0x264]; Unk0013CDD0_V v; };
+extern "C" Unk0013CDD0_V* func_0013CDD0(Unk0013CDD0_V* d, Unk0013CDD0_O* o) { const Unk0013CDD0_V* s = &o->v; d->x = s->x; d->y = s->y; d->z = s->z; return d; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CDF4);
 

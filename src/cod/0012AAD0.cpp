@@ -34,7 +34,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BAC8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BB34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BB50);
+struct Unk0012BB50_S { char pad[0x14]; int a, b; };
+extern "C" Unk0012BB50_S* func_0012BB50(Unk0012BB50_S* s) { s->a = 0; s->b = 0; return s; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BB60);
 

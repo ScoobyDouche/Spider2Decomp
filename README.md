@@ -87,21 +87,22 @@ does, stop and fix `.gitignore` before committing.
       rebuilds it from source as `compilers/ps2/ee-gcc2.9-991111-sm2`. Flags:
       `-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2
       -malign-functions=2`.
-      `tools/cc_probe/` has 12 hand-decompiled functions and 10 match
-      byte for byte. The other two differ only in the order of 1–4 prologue
-      instructions
+      `tools/cc_probe/` has 28 hand-decompiled functions and 24 match
+      byte for byte (see the residuals below)
 - [ ] Identify and label SDK/library code (libc, `libkernl`, `libgraph`, `libpad`, ...)
       so effort goes into game code
 - [x] Matching build (`configure.py` + ninja): every `src/` file goes through
       the game compiler and the linked image is byte-identical to the retail one.
-      10 functions are decompiled so far (the probe set)
+      24 functions are decompiled so far (the matching probe set)
 - [ ] Real file boundaries. The 1,221 `src/cod/<addr>.cpp` files are guesses;
       merge/split them as files get identified
 - [x] Per-file `.rodata`: 847 files own a slice, strings and jump tables are
       migrated into the function `.s` that uses them (`tools/assign_rodata.py`)
 - [ ] Per-file `.data` (vtables, initialised globals) the same way
-- [ ] Compiler: argument-register reuse. `t_0015E520` and `t_002CA988` show the
-      game keeping values in the incoming `$a` register where ours copies first
+- [ ] Compiler residuals. `t_004672F4`, `t_003A3358`: prologue order.
+      `t_002CA988`: the game reuses a dead argument register (`a1`) for a loaded
+      value where ours takes `v1`. `t_0015E520`: two temporaries' registers
+      swapped. The return-value-copy case is fixed (scheduler tie-break)
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
 
 ## Building

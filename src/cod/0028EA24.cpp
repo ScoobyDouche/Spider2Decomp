@@ -56,7 +56,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_00291860);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0029187C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_002918BC);
+struct Unk002918BC_S { int a, b, c; char d; };
+extern "C" Unk002918BC_S* func_002918BC(Unk002918BC_S* s) { s->d = 0; s->a = 0; s->b = 0; s->c = 0; return s; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_002918D4);
 

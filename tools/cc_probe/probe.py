@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ELF = open(f"{ROOT}/baserom/SLUS_207.76", "rb").read()
 def func_asm(addr_hex):
-    return open(glob.glob(f"{ROOT}/asm/nonmatchings/*/*/func_{addr_hex}.s")[0]).read()
+    return open(glob.glob(f"{ROOT}/asm/*/*/*/func_{addr_hex}.s")[0]).read()
 
 SIZES = {int(os.path.basename(t)[2:10], 16): int(re.search(r"nonmatching \w+, (0x[0-9A-F]+)",
          func_asm(os.path.basename(t)[2:10])).group(1), 16) for t in glob.glob(f"{HERE}/t_*.cpp")}

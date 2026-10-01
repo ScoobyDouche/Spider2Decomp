@@ -46,6 +46,8 @@ options:
   named_regs_for_c_funcs: False
   # A C++ `void func_X(void) {}` would get a mangled name the asm can't link to.
   auto_decompile_empty_functions: False
+  # Keep asm for decompiled functions too (asm/matchings), for diffing.
+  disassemble_all: True
 
   section_order:
     - .text

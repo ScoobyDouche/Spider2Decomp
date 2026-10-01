@@ -17,7 +17,8 @@ DEST="$ROOT/compilers/ps2/ee-gcc2.9-991111-sm2"
 VER=2.9-ee-991111
 REPO=https://github.com/SSXModding/ps2-ee-toolchain
 COMMIT=b595ded
-CFLAGS_HOST='-O2 -fno-strict-aliasing -fcommon -std=gnu89 -D_GNU_SOURCE -w'
+# No _FORTIFY_SOURCE: the 1999 dump code (-dS, -fsched-verbose-N) overflows its buffers.
+CFLAGS_HOST='-O2 -fno-strict-aliasing -fcommon -std=gnu89 -D_GNU_SOURCE -U_FORTIFY_SOURCE -w'
 
 mkdir -p "$WORK"
 cd "$WORK"
