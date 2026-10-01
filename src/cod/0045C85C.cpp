@@ -96,7 +96,23 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0045C85C", D_0066ADC8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045E7DC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045F038);
+extern "C" u32 func_0045F038(void *arg0, void *arg1)
+{
+  f32 temp_f1;
+  s16 var_2;
+  temp_f1 = (*((f32 *) (((s8 *) arg0) + 4))) - (*((f32 *) (((u8 *) arg1) + 4)));
+  var_2 = 1;
+  if (!(temp_f1 > 0.0f))
+  {
+    var_2 = -1;
+    if (!(0.0f > temp_f1))
+    {
+      return 0;
+    }
+    return var_2;
+  }
+  return var_2;
+}
 
 extern "C" M2C_UNK func_0045C85C(M2C_UNK, M2C_UNK);
 

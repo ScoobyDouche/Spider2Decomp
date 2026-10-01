@@ -21,7 +21,11 @@ extern "C" f32 func_004DE324(s32 arg0, s32 arg1) {
     return M2C_FIELD(((arg1 * 8) + arg0), f32 *, 0xC);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DE254", func_004DE334);
+extern "C" s8 D_00680634;
+extern "C" void *func_004DE334(void)
+{
+  return (&D_00680634) + 3;
+}
 
 extern "C" int func_004DE340(void) {
     return 4;

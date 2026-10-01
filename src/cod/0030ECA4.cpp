@@ -1,9 +1,27 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030ECA4);
+extern "C" M2C_UNK func_0030A57C__0030ECA4() __asm__("func_0030A57C");
+extern "C" M2C_UNK func_0030ED90__0030ECA4(M2C_UNK **) __asm__("func_0030ED90");
+extern "C" M2C_UNK D_00651000__0030ECA4 __asm__("D_00651000");
+extern "C" M2C_UNK **func_0030ECA4(M2C_UNK **arg0)
+{
+  func_0030A57C__0030ECA4();
+  *arg0 = &D_00651000__0030ECA4;
+  func_0030ED90__0030ECA4(arg0);
+  return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030ECE0);
+extern "C" M2C_UNK func_0030A6B0__0030ECE0() __asm__("func_0030A6B0");
+extern "C" M2C_UNK func_0030ED90__0030ECE0(M2C_UNK **) __asm__("func_0030ED90");
+extern "C" M2C_UNK D_00651000__0030ECE0 __asm__("D_00651000");
+extern "C" M2C_UNK **func_0030ECE0(M2C_UNK **arg0)
+{
+  func_0030A6B0__0030ECE0();
+  *arg0 = &D_00651000__0030ECE0;
+  func_0030ED90__0030ECE0(arg0);
+  return arg0;
+}
 
 extern "C" M2C_UNK func_0030A810(M2C_UNK **, s32);
 extern "C" M2C_UNK func_0030EDA0();

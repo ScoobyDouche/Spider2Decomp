@@ -829,7 +829,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3708);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B372C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3870);
+extern "C" u32 D_00680644;
+extern "C" u32 func_003B3870(u32 arg0, u32 arg1)
+{
+  return D_00680644 + ((arg0 * 0xB0) + (0x10 + (0x10 * arg1)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3894);
 

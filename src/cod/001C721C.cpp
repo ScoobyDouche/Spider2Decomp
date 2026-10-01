@@ -47,7 +47,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C808C);
 extern "C" void func_001C81F4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C81FC);
+extern "C" M2C_UNK func_001C7EC0__001C81FC() __asm__("func_001C7EC0");
+extern "C" void func_001C81FC(void)
+{
+  func_001C7EC0__001C81FC();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C8218);
 

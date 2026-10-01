@@ -39,7 +39,22 @@ extern "C" void *func_002EEE24(void *arg0, void *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EEDAC", func_002EEE48);
+extern "C" M2C_UNK func_002E364C__002EEE48(void *) __asm__("func_002E364C");
+extern "C" M2C_UNK D_00683EF0__002EEE48 __asm__("D_00683EF0");
+extern "C" void *func_002EEE48(void *arg0, void *arg1)
+{
+  if ((*((s32 *) (((s8 *) arg1) + 0xF8))) != 0)
+  {
+    *((f32 *) (((s8 *) arg0) + 0)) = (f32) (*((f32 *) (((s8 *) (&D_00683EF0__002EEE48)) + 0)));
+    *((f32 *) (((s8 *) arg0) + 4)) = (f32) (*((f32 *) (((s8 *) (&D_00683EF0__002EEE48)) + 4)));
+    *((f32 *) (((s8 *) arg0) + 8)) = (f32) (*((f32 *) (((s8 *) (&D_00683EF0__002EEE48)) + 8)));
+  }
+  else
+  {
+    func_002E364C__002EEE48(arg0);
+  }
+  return arg0;
+}
 
 extern "C" M2C_UNK func_0030AD58(void *);
 

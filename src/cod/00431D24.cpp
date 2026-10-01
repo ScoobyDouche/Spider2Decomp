@@ -20,7 +20,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_004326F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432708);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432734);
+extern "C" s32 func_00432734(u32 arg0, s32 arg1)
+{
+  return (arg0 + 0x248) + (arg1 * 0xC);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432748);
 

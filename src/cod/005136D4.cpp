@@ -111,7 +111,11 @@ extern "C" void func_00513C00(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513C20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CDC);
+extern "C" s32 D_00611D70__00513CDC __asm__("D_00611D70");
+extern "C" void func_00513CDC(s32 arg0)
+{
+  D_00611D70__00513CDC = arg0;
+}
 
 struct Unk00513CE8_0;
 struct Unk00513CE8_0 {

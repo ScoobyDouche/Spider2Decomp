@@ -192,7 +192,17 @@ extern "C" void func_00422700(s32, s32 arg1) {
     func_00422494(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_0042271C);
+extern "C" u8 D_006B2E80;
+extern "C" u8 func_0042271C(u16, u32 arg1)
+{
+  u32 var_3;
+  var_3 = 0;
+  if (arg1 >= ((s32) (&D_006B2E80)))
+  {
+    var_3 = ((s32) (0x3F00 + (&D_006B2E80))) >= arg1;
+  }
+  return var_3;
+}
 
 extern "C" void func_00422744(void *arg0, s32 arg1) {
     s32 temp_3;

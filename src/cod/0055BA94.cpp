@@ -48,7 +48,11 @@ extern "C" int func_0055C2A0(void) {
     return (&D_0061951C)->f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C2AC);
+extern "C" s32 D_0061951C__0055C2AC __asm__("D_0061951C");
+extern "C" void func_0055C2AC(s32 arg0)
+{
+  D_0061951C__0055C2AC = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C2B8);
 
@@ -58,7 +62,11 @@ extern "C" void* func_0055C2DC(void) {
     return &D_00619528;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C2E8);
+extern "C" s32 D_00619520__0055C2E8 __asm__("D_00619520");
+extern "C" void func_0055C2E8(s32 arg0)
+{
+  D_00619520__0055C2E8 = arg0;
+}
 
 struct Unk0055C2F4_0;
 struct Unk0055C2F4_0 {
@@ -70,7 +78,11 @@ extern "C" int func_0055C2F4(void) {
     return (&D_00619520)->f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C300);
+extern "C" s32 D_00619570__0055C300 __asm__("D_00619570");
+extern "C" void func_0055C300(s32 arg0)
+{
+  D_00619570__0055C300 = arg0;
+}
 
 extern "C" s32 D_00619804;
 

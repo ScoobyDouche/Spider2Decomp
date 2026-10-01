@@ -24,7 +24,11 @@ extern "C" int func_0028A898(void) {
     return (&D_00608314)->f0->f138->f7B8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00289CB4", func_0028A8AC);
+extern "C" void *D_00608314__0028A8AC __asm__("D_00608314");
+extern "C" s32 func_0028A8AC(void)
+{
+  return *((s32 *) (((s8 *) (*((void **) (((s8 *) D_00608314__0028A8AC) + 0x138)))) + 0x7BC));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00289CB4", func_0028A8C0);
 

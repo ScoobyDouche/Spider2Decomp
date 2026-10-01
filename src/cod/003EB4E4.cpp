@@ -4,7 +4,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EB4E4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBAB4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBAC4);
+extern "C" u32 func_003EBAC4(s32 arg0, s32 arg1)
+{
+  if ((*((s8 *) (((s8 *) (arg1 + arg0)) + 0x810))) == 0)
+  {
+    return 0;
+  }
+  return (arg0 + 0x668) + (arg1 * 0x3C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBAEC);
 

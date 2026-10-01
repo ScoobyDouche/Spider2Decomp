@@ -193,37 +193,110 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A3F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A47C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A4D0);
+extern "C" void *D_00611FFC__0051A4D0 __asm__("D_00611FFC");
+extern "C" void func_0051A4D0(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A4D0) + 0x314)) = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A4E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A550);
+extern "C" void *D_00611FFC__0051A550 __asm__("D_00611FFC");
+extern "C" void func_0051A550(f32 fparg0)
+{
+  *((f32 *) (((s8 *) D_00611FFC__0051A550) + 0x318)) = fparg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A560);
+extern "C" void *D_00611FFC__0051A560 __asm__("D_00611FFC");
+extern "C" void func_0051A560(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A560) + 0x320)) = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A570);
+extern "C" void *D_00611FFC__0051A570 __asm__("D_00611FFC");
+extern "C" void func_0051A570(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A570) + 0x324)) = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A580);
+extern "C" void *D_00611FFC__0051A580 __asm__("D_00611FFC");
+extern "C" void func_0051A580(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A580) + 0x328)) = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A590);
+extern "C" M2C_UNK func_0051C2AC__0051A590(M2C_UNK, M2C_UNK *, M2C_UNK) __asm__("func_0051C2AC");
+extern "C" void *D_00611FFC__0051A590 __asm__("D_00611FFC");
+extern "C" M2C_UNK func_00507A64__0051A590 __asm__("func_00507A64");
+extern "C" void func_0051A590(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A590) + 0x32C)) = arg0;
+  if (arg0 != 0)
+  {
+    func_0051C2AC__0051A590(2, &func_00507A64__0051A590, 0);
+    return;
+  }
+  func_0051C2AC__0051A590(2, NULL, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A5E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A648);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A66C);
+extern "C" M2C_UNK func_0051C2AC__0051A66C(M2C_UNK, M2C_UNK *, M2C_UNK) __asm__("func_0051C2AC");
+extern "C" void *D_00611FFC__0051A66C __asm__("D_00611FFC");
+extern "C" M2C_UNK func_00506DBC__0051A66C __asm__("func_00506DBC");
+extern "C" void func_0051A66C(s32 arg0)
+{
+  *((s32 *) (((s8 *) D_00611FFC__0051A66C) + 0x350)) = arg0;
+  if (arg0 != 0)
+  {
+    func_0051C2AC__0051A66C(2, &func_00506DBC__0051A66C, 0);
+    return;
+  }
+  func_0051C2AC__0051A66C(2, NULL, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A6BC);
+extern "C" void *D_00611FFC__0051A6BC __asm__("D_00611FFC");
+extern "C" void func_0051A6BC(f32 fparg0)
+{
+  *((f32 *) (((s8 *) D_00611FFC__0051A6BC) + 0x354)) = fparg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A6CC);
+extern "C" void *D_00611FFC__0051A6CC __asm__("D_00611FFC");
+extern "C" void func_0051A6CC(f32 fparg0)
+{
+  *((f32 *) (((s8 *) D_00611FFC__0051A6CC) + 0x3C0)) = fparg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A6DC);
+extern "C" void *D_00611FFC__0051A6DC __asm__("D_00611FFC");
+extern "C" void func_0051A6DC(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+  if (arg0 != NULL)
+  {
+    *arg0 = *((f32 *) (((s8 *) D_00611FFC__0051A6DC) + 0x360));
+  }
+  if (arg1 != NULL)
+  {
+    *arg1 = *((f32 *) (((s8 *) D_00611FFC__0051A6DC) + 0x364));
+  }
+  if (arg2 != NULL)
+  {
+    *arg2 = *((f32 *) (((s8 *) D_00611FFC__0051A6DC) + 0x368));
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A720);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051BC6C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051BCC0);
+extern "C" M2C_UNK func_0051A720__0051BCC0(M2C_UNK) __asm__("func_0051A720");
+extern "C" void *D_00611FFC__0051BCC0 __asm__("D_00611FFC");
+extern "C" void func_0051BCC0(f32 fparg0)
+{
+  *((f32 *) (((s8 *) D_00611FFC__0051BCC0) + 0x35C)) = fparg0;
+  func_0051A720__0051BCC0(1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00516378", D_0067A924);
 

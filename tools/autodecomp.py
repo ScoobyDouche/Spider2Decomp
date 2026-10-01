@@ -540,6 +540,12 @@ def place(name, code):
             continue
         keep.append(l)
     block = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip("\n")
+    # Earlier code in the file may have declared this function with a guessed
+    # signature; make those prototypes agree with the definition.
+    m = re.search(rf'^(extern "C" [^\n;{{]*\b{name}\([^)]*\))\s*\{{', block, re.M)
+    if m:
+        proto = m.group(1) + ";"
+        t = re.sub(rf'^extern "C" [^\n;{{]*\b{name}\([^)]*\);[ \t]*$', lambda _: proto, t, flags=re.M)
     new = t.replace(line, block)
     if "M2C_" in block and '#include "m2c_macros.h"' not in new:
         new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)

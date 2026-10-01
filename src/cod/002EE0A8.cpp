@@ -54,7 +54,11 @@ extern "C" void func_002EE7AC(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EE0A8", func_002EE7F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EE0A8", func_002EE840);
+extern "C" M2C_UNK func_001C0A44__002EE840() __asm__("func_001C0A44");
+extern "C" void func_002EE840(void)
+{
+  func_001C0A44__002EE840();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EE0A8", func_002EE85C);
 
@@ -62,7 +66,11 @@ extern "C" int func_002EE8AC(void) {
     return 61;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EE0A8", func_002EE8B4);
+extern "C" M2C_UNK func_001C0A44__002EE8B4() __asm__("func_001C0A44");
+extern "C" void func_002EE8B4(void)
+{
+  func_001C0A44__002EE8B4();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EE0A8", func_002EE8D0);
 

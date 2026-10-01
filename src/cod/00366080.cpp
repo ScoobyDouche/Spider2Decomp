@@ -77,7 +77,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00367548);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00367618);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003676B0);
+extern "C" void func_003676B0(void *arg0, s32 arg1)
+{
+  switch (arg1)
+  {
+    case 1:
+      *((u8 *) (0xE0 + ((u8 *) arg0))) = arg1;
+      return;
+
+    case 0:
+      *((u8 *) (((s8 *) arg0) + 0xED)) = 0;
+      *((u8 *) (0xE1 + ((u8 *) arg0))) = 1;
+      return;
+
+  }
+
+}
 
 extern "C" void func_003676DC(void) {
 }

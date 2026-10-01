@@ -60,7 +60,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB0C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB16C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB338);
+extern "C" u32 func_0040FD8C(u32);
+extern "C" s32 func_002FB338(void *arg0)
+{
+  s32 temp_2;
+  s32 var_17;
+  var_17 = 0;
+  temp_2 = func_0040FD8C(arg0 + 0xB4);
+  if (!(temp_2 == 0))
+  {
+    var_17 = temp_2;
+  }
+  else
+  {
+    *((u32 *) (((s8 *) arg0) + 0xB4)) = 0;
+  }
+  return var_17;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB37C);
 

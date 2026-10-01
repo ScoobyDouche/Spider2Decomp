@@ -200,7 +200,11 @@ extern "C" int func_001FB8D0(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB8D8);
+extern "C" M2C_UNK func_001C0A44__001FB8D8() __asm__("func_001C0A44");
+extern "C" void func_001FB8D8(void)
+{
+  func_001C0A44__001FB8D8();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB8F4);
 
@@ -208,7 +212,11 @@ extern "C" int func_001FB944(void) {
     return 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB94C);
+extern "C" M2C_UNK func_001C0A44__001FB94C() __asm__("func_001C0A44");
+extern "C" void func_001FB94C(void)
+{
+  func_001C0A44__001FB94C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB968);
 
@@ -227,7 +235,11 @@ extern "C" void func_001FB9C0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA60);
+extern "C" M2C_UNK func_001C0A44__001FBA60() __asm__("func_001C0A44");
+extern "C" void func_001FBA60(void)
+{
+  func_001C0A44__001FBA60();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA7C);
 
@@ -235,7 +247,11 @@ extern "C" int func_001FBACC(void) {
     return 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBAD4);
+extern "C" M2C_UNK func_001C0A44__001FBAD4() __asm__("func_001C0A44");
+extern "C" void func_001FBAD4(void)
+{
+  func_001C0A44__001FBAD4();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBAF0);
 
@@ -243,7 +259,11 @@ extern "C" int func_001FBB40(void) {
     return 5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBB48);
+extern "C" M2C_UNK func_001C0A44__001FBB48() __asm__("func_001C0A44");
+extern "C" void func_001FBB48(void)
+{
+  func_001C0A44__001FBB48();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBB64);
 
@@ -251,7 +271,11 @@ extern "C" int func_001FBBB4(void) {
     return 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBBBC);
+extern "C" M2C_UNK func_001C0A44__001FBBBC() __asm__("func_001C0A44");
+extern "C" void func_001FBBBC(void)
+{
+  func_001C0A44__001FBBBC();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBBD8);
 

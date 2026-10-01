@@ -31,7 +31,11 @@ extern "C" int func_0051E2B8(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E2C0);
+extern "C" s32 D_00612190__0051E2C0 __asm__("D_00612190");
+extern "C" void func_0051E2C0(s32 arg0)
+{
+  D_00612190__0051E2C0 = arg0;
+}
 
 struct Unk0051E2CC_0;
 struct Unk0051E2CC_0 {
@@ -43,7 +47,11 @@ extern "C" int func_0051E2CC(void) {
     return (&D_00612190)->f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E2D8);
+extern "C" s32 D_00612194__0051E2D8 __asm__("D_00612194");
+extern "C" void func_0051E2D8(s32 arg0)
+{
+  D_00612194__0051E2D8 = arg0;
+}
 
 struct Unk0051E2E4_0;
 struct Unk0051E2E4_0 {
@@ -55,7 +63,11 @@ extern "C" int func_0051E2E4(void) {
     return (&D_00612194)->f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E2F0);
+extern "C" s32 D_00612198__0051E2F0 __asm__("D_00612198");
+extern "C" void func_0051E2F0(s32 arg0)
+{
+  D_00612198__0051E2F0 = arg0;
+}
 
 struct Unk0051E2FC_0;
 struct Unk0051E2FC_0 {

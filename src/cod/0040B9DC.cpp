@@ -210,7 +210,11 @@ extern "C" s32 func_0040D8B4(void **arg0) {
     return M2C_FIELD(temp_16, s32 *, 0x30) + 0x30;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D8F8);
+extern "C" M2C_UNK D_00686500__0040D8F8 __asm__("D_00686500");
+extern "C" M2C_UNK *func_0040D8F8(void)
+{
+  return &D_00686500__0040D8F8;
+}
 
 extern "C" int func_0040D904(void) {
     return 0;

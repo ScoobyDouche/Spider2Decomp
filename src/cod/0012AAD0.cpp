@@ -46,7 +46,25 @@ extern "C" void func_0012B85C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B898);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BAC8);
+extern "C" f32 func_0012C0A0__0012BAC8(s32) __asm__("func_0012C0A0");
+extern "C" s32 func_0012BAC8(void *arg0)
+{
+  s32 temp_4;
+  if ((*((s32 *) (((s8 *) arg0) + 0x34))) == 0)
+  {
+    temp_4 = *((s32 *) (((s8 *) arg0) + 4));
+    if (temp_4 != 0)
+    {
+      if ((func_0012C0A0__0012BAC8(temp_4) + (*((f32 *) (((s8 *) arg0) + 0x38)))) < (*((f32 *) (((s8 *) arg0) + 0x30))))
+      {
+        *((s32 *) (((s8 *) arg0) + 0x34)) = 1;
+        return 1;
+      }
+      return 0;
+    }
+  }
+  return 0;
+}
 
 extern "C" s32 func_0012BB34(void *arg0) {
     s32 var_3;

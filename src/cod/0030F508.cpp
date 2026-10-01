@@ -102,7 +102,15 @@ loop_1:
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_00310938);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_003109B4);
+extern "C" M2C_UNK func_003108F0__003109B4() __asm__("func_003108F0");
+extern "C" void func_003109B4(void *arg0)
+{
+  if ((*((s32 *) (((s8 *) arg0) + 4))) & 0x10000000)
+  {
+    func_003108F0__003109B4();
+    *((s32 *) (((s8 *) arg0) + 4)) = (s32) ((*((s32 *) (((s8 *) arg0) + 4))) & 0xEFFFFFFF);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_00310A04);
 

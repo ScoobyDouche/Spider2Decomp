@@ -65,8 +65,36 @@ def fix_params(code, name):
     return code[:m.start(2)] + ", ".join(new) + code[m.end(2):]
 
 
-def to_cpp(code):
-    """Give every top-level declaration C linkage."""
+proto_re = re.compile(r'^extern "C" (.*?)\b((?:func|D|jtbl)_[0-9A-F]{8})\b(.*);\s*$')
+
+
+def privatize(cpp, name):
+    """Give each declaration this block makes a private alias bound to the
+    real symbol with an asm label: `extern "C" s32 func_X__TAG(s32)
+    __asm__("func_X");`, and use the alias in the body. Different blocks in a
+    file guess different prototypes for the same callee or global; aliases
+    keep those guesses from colliding, and the emitted symbol is unchanged."""
+    tag = name[5:]
+    out, syms = [], []
+    for line in cpp.splitlines():
+        m = proto_re.match(line)
+        if m and m.group(2) != name:
+            sym = m.group(2)
+            syms.append(sym)
+            line = f'extern "C" {m.group(1)}{sym}__{tag}{m.group(3)} __asm__("{sym}");'
+        out.append(line)
+    text = "\n".join(out) + "\n"
+    if syms:
+        head, sep, body = text.partition(f"{name}(")
+        for sym in syms:
+            body = re.sub(rf"\b{sym}\b(?!__)", f"{sym}__{tag}", body)
+        text = head + sep + body
+    return text
+
+
+def to_cpp(code, name=None):
+    """Give every top-level declaration C linkage (and, given the function's
+    name, private aliases for what it declares)."""
     out = []
     for line in code.splitlines():
         if not line or line[0] in " \t}{#/" or re.match(r"^\w+:$", line):
@@ -77,7 +105,8 @@ def to_cpp(code):
             return None  # file-local data m2c couldn't place
         else:
             out.append('extern "C" ' + line)
-    return "\n".join(out).strip() + "\n"
+    cpp = "\n".join(out).strip() + "\n"
+    return privatize(cpp, name) if name else cpp
 
 
 def attempt(path, verbose=False):
@@ -98,7 +127,7 @@ def attempt(path, verbose=False):
             if not code or code in tried or any(b in code for b in BAD):
                 continue
             tried.add(code)
-            cpp = to_cpp(fix_params(code, name))
+            cpp = to_cpp(fix_params(code, name), name)
             if not cpp:
                 continue
             got = A.compile_words(PRELUDE + cpp, wd, addr)
@@ -110,6 +139,14 @@ def attempt(path, verbose=False):
 
 
 def main():
+    if "--replace" in sys.argv:
+        import json
+        log = sys.argv[sys.argv.index("--replace") + 1]
+        saved = json.loads((ROOT / f"build/{log}.json").read_text())
+        todo = [(n, privatize(c, n) if "__asm__" not in c else c) for n, c in saved.items()
+                if glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))]
+        print(f"placed {place_all(todo, log)} of {len(todo)} saved matches")
+        return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:
         for n in args:
@@ -130,9 +167,16 @@ def main():
     print(f"placed {place_all(results)} in src/")
 
 
-def place_all(results):
+def place_all(results, log="matches"):
     """Place matches file by file (each placement re-verifies its whole file),
-    files in parallel."""
+    files in parallel. The matches are also saved to build/<log>.json, so a
+    placement can be retried (tools/m2c_batch.py --replace <log>) without
+    redoing the search."""
+    import json
+    saved = ROOT / f"build/{log}.json"
+    old = json.loads(saved.read_text()) if saved.exists() else {}
+    old.update(dict(results))
+    saved.write_text(json.dumps(old, indent=0))
     by_file = {}
     for n, c in results:
         unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name

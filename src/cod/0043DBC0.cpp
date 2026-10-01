@@ -23,7 +23,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043ECCC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043ED28);
 
-extern "C" M2C_UNK func_0043EDA4();
+extern "C" void func_0043EDA4(void);
 
 extern "C" void func_0043ED80(void) {
     func_0043EDA4();
@@ -32,7 +32,11 @@ extern "C" void func_0043ED80(void) {
 extern "C" void func_0043ED9C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EDA4);
+extern "C" void *D_00608314__0043EDA4 __asm__("D_00608314");
+extern "C" void func_0043EDA4(void)
+{
+  *((s32 *) (((s8 *) (*((void **) (((s8 *) D_00608314__0043EDA4) + 0x138)))) + 0x720)) = 0;
+}
 
 struct Unk0043EDB8_0;
 struct Unk0043EDB8_1;

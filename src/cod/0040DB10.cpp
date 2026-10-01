@@ -109,7 +109,25 @@ extern "C" int func_0040E2C8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E2D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E2F4);
+extern "C" u32 func_0040E2F4(void *arg0, void *arg1)
+{
+  f32 temp_f0;
+  f32 temp_f1;
+  s16 var_2;
+  temp_f1 = *((f32 *) (8 + ((u8 *) arg0)));
+  temp_f0 = *((f32 *) (8 + ((s8 *) arg1)));
+  var_2 = 1;
+  if (!(temp_f0 > temp_f1))
+  {
+    var_2 = -1;
+    if (!(temp_f0 < temp_f1))
+    {
+      return 0;
+    }
+    return var_2;
+  }
+  return var_2;
+}
 
 extern "C" void func_0040E32C(void) {
 }
@@ -144,11 +162,47 @@ extern "C" void func_0040E5EC(void) {
     func_003D8F14();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E608);
+extern "C" s16 func_0040E608(f32 *arg0, f32 *arg1)
+{
+  f32 temp_f0;
+  f32 temp_f1;
+  s32 var_2;
+  temp_f1 = *arg0;
+  temp_f0 = *arg1;
+  var_2 = -1;
+  if (!(temp_f0 > temp_f1))
+  {
+    var_2 = 1;
+    if (!(temp_f1 > temp_f0))
+    {
+      return 0;
+    }
+    return var_2;
+  }
+  return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E640);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E6BC);
+extern "C" s8 func_0040E6BC(f32 *arg0, f32 *arg1)
+{
+  f32 temp_f0;
+  f32 temp_f1;
+  s32 var_2;
+  temp_f1 = *arg0;
+  temp_f0 = *arg1;
+  var_2 = -1;
+  if (!(temp_f0 > temp_f1))
+  {
+    var_2 = 1;
+    if (!(temp_f1 > temp_f0))
+    {
+      return 0;
+    }
+    return var_2;
+  }
+  return var_2;
+}
 
 extern "C" M2C_UNK func_003D8F14();
 

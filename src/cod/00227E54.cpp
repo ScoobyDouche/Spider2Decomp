@@ -56,7 +56,7 @@ extern "C" void func_0022819C(void *arg0, f32 fparg0) {
 }
 
 extern "C" M2C_UNK func_001EC830();
-extern "C" M2C_UNK func_00228274(s32);
+extern "C" void func_00228274(void *arg0);
 
 extern "C" void func_0022822C(s32 arg0) {
     func_001EC830();
@@ -69,7 +69,10 @@ extern "C" void func_00228258(void) {
     func_001ECDF4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227E54", func_00228274);
+extern "C" void func_00228274(void *arg0)
+{
+  *((s32 *) (((s8 *) arg0) + 0x168)) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00227E54", func_00228280);
 

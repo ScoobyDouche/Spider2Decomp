@@ -15,7 +15,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF448);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF554);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF5AC);
+extern "C" void func_003EF5AC(s32 arg0, s32 arg1)
+{
+  u16 temp_5;
+  temp_5 = arg1 & 0xFFFF;
+  func_003EF6B4((arg0 + 0x184) + (0x1C * (7 & temp_5)), temp_5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF5DC);
 

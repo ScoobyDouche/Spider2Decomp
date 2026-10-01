@@ -24,7 +24,22 @@ extern "C" void func_004B0FA8(s32, void *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B0DE0", func_004B0FE0);
+extern "C" s32 func_0051473C(void *);
+extern "C" void func_004B0FE0(u16, void *arg1)
+{
+  void *temp_4;
+  temp_4 = *((void **) (((u8 *) arg1) + 0x18));
+  if (!(0 == (*((s8 *) (4 + ((s8 *) temp_4))))))
+  {
+    *((s32 *) (((s8 *) arg1) + 0x1C)) = func_0051473C(temp_4);
+  }
+  else
+  {
+    *((u32 *) (0x1C + ((s8 *) arg1))) = 0;
+  }
+  *((s32 *) (((s8 *) arg1) + 0x24)) = func_0051473C(*((void **) (((u8 *) arg1) + 0x20)));
+  *((s32 *) (((u8 *) arg1) + 0x2C)) = func_0051473C(*((void **) (0x28 + ((s8 *) arg1))));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B0DE0", func_004B1034);
 
