@@ -95,10 +95,13 @@ does, stop and fix `.gitignore` before committing.
 - [x] Matching build (`configure.py` + ninja): every `src/` file goes through
       the game compiler and the linked image is byte-identical to the retail one.
       10 functions are decompiled so far (the probe set)
-- [ ] Real file boundaries. The 1,491 `src/cod/<addr>.cpp` files are guesses
-      (`tools/find_tu_bounds.py`); merge/split them as files get identified
-- [ ] Give the `.rodata`/`.data` blobs to their files, so decompiled functions can
-      own their float constants, strings and jump tables
+- [ ] Real file boundaries. The 1,221 `src/cod/<addr>.cpp` files are guesses;
+      merge/split them as files get identified
+- [x] Per-file `.rodata`: 847 files own a slice, strings and jump tables are
+      migrated into the function `.s` that uses them (`tools/assign_rodata.py`)
+- [ ] Per-file `.data` (vtables, initialised globals) the same way
+- [ ] Compiler: argument-register reuse. `t_0015E520` and `t_002CA988` show the
+      game keeping values in the incoming `$a` register where ours copies first
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
 
 ## Building
@@ -123,9 +126,27 @@ asm around it still links. `tools/cc.sh` is the compile pipeline: ee-gcc `-S`,
 `move`→`daddu`, GNU as, `.text` alignment set to 4 (the game's objects were
 linked without padding).
 
-The `.rodata` and `.data` sections are still single blobs, so a decompiled
-function can't use string literals, float constants other than 0, or `switch`
-jump tables yet: they would land in the wrong place.
+`.rodata` is split per file. A function's strings and jump tables sit at the
+top of its `.s`, and gcc emits them in the same place when it's decompiled.
+Float constants never touch rodata: like the game, gas builds them inline with
+`lui`/`ori`/`mtc1`. Rodata used from several places stays as `INCLUDE_RODATA`;
+reference it as `extern "C"` `D_XXXXXXXX`. `.data` is still one blob, so
+initialised globals and vtables must stay extern. Soft-float `double`
+constants (`li.d`) don't assemble with modern gas yet.
+
+Changing the file layout:
+
+```sh
+python3 tools/find_tu_bounds.py   # propose .text files (on a fresh split)
+python3 configure.py --split
+python3 tools/assign_rodata.py    # rodata slices; merges impossible splits
+python3 tools/regen_stubs.py      # re-split, rebuild src/ stubs, keep decompiled code
+ninja
+```
+
+Editing the `.text`/`.rodata` subsegments in `SLUS_207.76.yaml` by hand works too;
+then run `tools/regen_stubs.py`. A slice must start on a symbol boundary aligned for
+everything in it (16 if it holds a jump table, 8 for strings).
 
 ## Compiler
 

@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_RODATA("asm/nonmatchings/cod/001CB7BC", D_006319E0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001CB7BC", D_006319E8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001CB7BC", D_006319F8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001CB7BC", D_00631A08);
+
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CB7BC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CB9A8);

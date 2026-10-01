@@ -37,3 +37,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00462414);
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_0046243C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00462444);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00461C7C", D_0066B460);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00461C7C", D_0066B480);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00461C7C", D_0066B488);

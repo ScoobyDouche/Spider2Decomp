@@ -4,19 +4,19 @@ Guess translation-unit (source file) boundaries in .text and write them into
 SLUS_207.76.yaml as `cpp` subsegments.
 
 The game's objects were linked with 4-byte .text alignment and no padding, so
-file splits are invisible in .text itself. Two signals give them away:
+file splits are invisible in .text itself. This proposes splits from two weak
+signals:
 
-  * gcc emits a TU's .rodata in the same order as its functions, and the
-    linker lays out .text and .rodata in the same object order. So in text
-    order the rodata addresses a function references only climb
-    within a file; a drop back down means a new file started somewhere between
-    the last function that referenced the high address and the one that
-    references the low one. The split goes right before the latter.
+  * a function whose rodata references drop below the previous function's.
+    Rodata climbs across files as well as within them, so most drops are just
+    a reference to a constant shared by many files; the splits this yields
+    are close to arbitrary. They're only a starting granularity.
   * the Sony libraries at the end of .text are 16-byte aligned objects, so nop
-    padding up to a 16-byte boundary marks a split there.
+    padding up to a 16-byte boundary marks a real split there.
 
-These boundaries are provisional: real ones get fixed by hand as files are
-identified (assert strings, symbol names, rodata ownership).
+tools/assign_rodata.py then merges files that can't be separate objects
+(their rodata is packed too tightly). Real boundaries get fixed by hand as
+files are identified (assert strings, symbol names).
 
     python3 tools/find_tu_bounds.py [--dry-run]
 
@@ -125,10 +125,14 @@ def main():
         return
 
     text = YAML.read_text()
-    begin, end = "      # .text begin\n", "      # .text end\n"
-    head, rest = text.split(begin)
-    _, tail = rest.split(end)
-    YAML.write_text(head + begin + "\n".join(lines) + "\n" + end + tail)
+    # rodata slices name the old files; back to one blob until assign_rodata.py
+    blob = ["      - [0x525980, rodata, cod/525980]"]
+    for name, new in ((".text", lines), (".rodata", blob)):
+        begin, end = f"      # {name} begin\n", f"      # {name} end\n"
+        head, rest = text.split(begin)
+        _, tail = rest.split(end)
+        text = head + begin + "\n".join(new) + "\n" + end + tail
+    YAML.write_text(text)
     print(f"wrote {YAML.name}")
 
 

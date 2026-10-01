@@ -7,7 +7,9 @@
 # Two fixups make modern binutils produce the original bytes:
 #   * gcc's `move` is the EE's `daddu rd, rs, $0`; new gas would pick `or`.
 #   * the game's objects were linked with 4-byte .text alignment, but MIPS gas
-#     always gives .text 16, which would pad between files.
+#     always gives .text (and gcc's .rdata) 16, which would pad between files.
+#     .rodata slices start where their contents' alignment allows
+#     (tools/assign_rodata.py), so 4 is safe there too.
 set -euo pipefail
 
 in=$1; out=$2; shift 2
@@ -26,4 +28,4 @@ sed -i -E 's/\tmove\t(\$[a-z0-9]+),(\$[a-z0-9]+)/\tdaddu\t\1,\2,$0/' "$s"
 
 "$bin/mips-linux-gnu-as" -EL -march=r5900 -mabi=eabi -mno-fix-r5900 -G0 -no-pad-sections \
     -I "$root/include" -o "$out" "$s"
-"$bin/mips-linux-gnu-objcopy" --set-section-alignment .text=4 "$out"
+"$bin/mips-linux-gnu-objcopy" --set-section-alignment .text=4 --set-section-alignment .rodata=4 "$out"

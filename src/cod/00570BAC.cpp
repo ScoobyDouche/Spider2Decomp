@@ -38,6 +38,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057153C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005715A4);
 
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D430);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D438);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D440);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D448);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D450);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D458);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D460);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D468);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D470);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D478);
+
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571788);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571A5C);
@@ -55,6 +75,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571C54);
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571C70);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571CBC);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D488);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571D08);
 
@@ -93,6 +115,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005727BC);
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00572844);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005728CC);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4C8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4D0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4D8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4E0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4E8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4F0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D4F8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D500);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D508);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005729DC);
 

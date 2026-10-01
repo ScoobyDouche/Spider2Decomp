@@ -19,3 +19,111 @@ INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FAC40);
 INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FACA8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FAD10);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00632F50);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00633110);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006333E8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006336C0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006336E0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006337E0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006338D0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006339C0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00633AE0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00633DB8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634088);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006340C8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006341A8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634270);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634338);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006344C8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634658);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634720);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006347E8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006348B0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634978);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634A98);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634BB8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634D78);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00634F38);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006350D8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635298);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635458);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635618);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006357B8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635958);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635AF8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635C98);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635E38);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00635FF8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636198);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636358);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006364F8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636698);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636838);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006369F8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636BB8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636D78);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00636F38);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006370E0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637280);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637420);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_006375D0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637770);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637910);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637AC0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637C60);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00637D58);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00638050);

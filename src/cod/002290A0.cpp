@@ -21,3 +21,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_00229A90);
 INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_00229AAC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_00229AC8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A440);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A450);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A460);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A470);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A480);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A498);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A4A8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A4B8);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A4D0);
+
+INCLUDE_RODATA("asm/nonmatchings/cod/002290A0", D_0063A4E8);

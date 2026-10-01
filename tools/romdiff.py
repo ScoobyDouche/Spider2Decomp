@@ -8,7 +8,7 @@ Compare build/SLUS_207.76.rom with the baserom and say where it goes wrong.
 Functions are located through build/SLUS_207.76.map, so a wrong-sized function
 shows up as the first one whose address drifts.
 """
-import re, struct, subprocess, sys
+import re, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,9 +29,11 @@ def functions_from_map():
 
 
 def disasm(blob, vram):
-    p = subprocess.run([OBJDUMP, "-D", "-b", "binary", "-m", "mips:5900", "-EL", "-z",
-                        f"--adjust-vma={vram:#x}", "/dev/stdin"],
-                       input=blob, capture_output=True)
+    with tempfile.NamedTemporaryFile(suffix=".bin") as f:  # objdump wants a seekable file
+        f.write(blob)
+        f.flush()
+        p = subprocess.run([OBJDUMP, "-D", "-b", "binary", "-m", "mips:5900", "-EL", "-z",
+                            f"--adjust-vma={vram:#x}", f.name], capture_output=True)
     return [l.split("\t", 2)[-1].strip() for l in p.stdout.decode().splitlines()
             if re.match(r"\s+[0-9a-f]+:\t", l)]
 

@@ -2,6 +2,8 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E6C38", func_002E6C38);
 
+INCLUDE_RODATA("asm/nonmatchings/cod/002E6C38", D_00645380);
+
 INCLUDE_ASM("asm/nonmatchings/cod/002E6C38", func_002E6D88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E6C38", func_002E7488);
