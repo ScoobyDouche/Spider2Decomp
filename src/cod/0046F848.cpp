@@ -262,7 +262,17 @@ extern "C" void func_0047085C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00470878);
+extern "C" M2C_UNK func_004435BC(s32);
+extern "C" s32 func_0059FD28(f32);
+
+extern "C" s32 func_00470878(s32, void *arg1) {
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
+    func_004435BC(func_0059FD28(M2C_FIELD(temp_3, f32 *, -4)));
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1016,7 +1026,23 @@ extern "C" void func_00476664(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00476680);
+extern "C" M2C_UNK func_00303720(s32, void *, M2C_UNK, f32);
+
+extern "C" s32 func_00476680(s32, void *arg1) {
+    M2C_UNK var_6;
+    void *temp_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_2 = temp_3 - 0x18;
+    M2C_FIELD(arg1, void **, 0x104) = temp_2;
+    var_6 = 1;
+    if (!(M2C_FIELD(temp_2, f32 *, 0x14) > 0.0f)) {
+        var_6 = 0;
+    }
+    func_00303720(M2C_FIELD(temp_3, s32 *, -0x18), temp_3 - 0x14, var_6, M2C_FIELD(temp_2, f32 *, 0x10));
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

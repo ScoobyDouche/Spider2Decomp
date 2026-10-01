@@ -21,7 +21,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003452B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_0034530C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345378);
+extern "C" s32 func_00345378(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x19C) = 1;
+    return arg0 + 0x18C;
+}
 
 struct Unk00345388_0;
 struct Unk00345388_0 {

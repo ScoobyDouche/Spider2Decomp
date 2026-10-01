@@ -74,7 +74,10 @@ extern "C" int func_003FC064(int, Unk003FC064_0* a5) {
     return a5->f14;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FC06C);
+extern "C" void *func_003FC06C(s32, void *arg1) {
+    M2C_FIELD(arg1, s32 *, 0x18) = 0;
+    return arg1 + 0x18;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FC078);
 

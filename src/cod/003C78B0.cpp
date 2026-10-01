@@ -99,7 +99,25 @@ extern "C" void func_003C80B8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C80E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C814C);
+extern "C" M2C_UNK func_00457DD0(void *, M2C_UNK);
+
+extern "C" void func_003C814C(s32 arg0, void *arg1) {
+    void *temp_17;
+    void *var_16;
+
+    var_16 = arg1;
+    if (var_16 != NULL) {
+        do {
+            func_003C814C(arg0, M2C_FIELD(var_16, void **, 0xC));
+            temp_17 = M2C_FIELD(var_16, void **, 8);
+            func_00457DD0(var_16 + 0x10, 2);
+            if (var_16 != NULL) {
+                func_001395AC(var_16, 0x20);
+            }
+            var_16 = temp_17;
+        } while (var_16 != NULL);
+    }
+}
 
 extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
 

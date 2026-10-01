@@ -9,7 +9,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FFCC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FFE0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_00350110);
+extern "C" M2C_UNK func_00346754();
+extern "C" M2C_UNK func_003C7EF0(s32);
+extern "C" M2C_UNK func_00457DD0(void *, M2C_UNK);
+
+extern "C" void func_00350110(void *arg0) {
+    func_00346754();
+    func_003C7EF0(M2C_FIELD(arg0, s32 *, 0x50));
+    func_00457DD0(arg0 + 0x58, 2);
+}
 
 extern "C" M2C_UNK func_00350180();
 

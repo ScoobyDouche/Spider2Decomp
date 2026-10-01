@@ -103,7 +103,17 @@ extern "C" int func_0040D724(Unk0040D724_0* a4) {
     return (a4->f90 + 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D730);
+extern "C" void func_0040D730(void *arg0, void *arg1) {
+    void *temp_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x90);
+    temp_2 = temp_3 + 4;
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(temp_2, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+}
 
 struct Unk0040D75C_0;
 struct Unk0040D75C_0 {
@@ -115,7 +125,17 @@ extern "C" int func_0040D75C(Unk0040D75C_0* a4) {
     return (a4->f90 + 20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D768);
+extern "C" void func_0040D768(void *arg0, void *arg1) {
+    void *temp_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x90);
+    temp_2 = temp_3 + 0x14;
+    M2C_FIELD(temp_3, f32 *, 0x14) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(temp_2, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+}
 
 extern "C" f32 func_0040D794(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), f32 *, 0x24);
@@ -214,7 +234,17 @@ extern "C" float func_0040D920(Unk0040D920_0* a4) {
     return a4->f28;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D928);
+extern "C" void *func_0040D928(void *arg0, void *arg1) {
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x10);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(temp_3, f32 *, 0x10);
+    temp_3_2 = temp_3 + 0x10;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_3_2, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_3_2, f32 *, 8);
+    return arg0;
+}
 
 extern "C" f32 func_0040D950(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), f32 *, 0x1C);

@@ -40,7 +40,10 @@ extern "C" int func_002197D4(int, Unk002197D4_0* a5) {
     return a5->f2C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002197DC);
+extern "C" void *func_002197DC(s32, void *arg1) {
+    M2C_FIELD(arg1, s32 *, 0x30) = 0;
+    return arg1 + 0x30;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002197E8);
 

@@ -49,7 +49,19 @@ extern "C" s32 func_002513F8(s32 *arg0, s32 arg1) {
     return (*arg0 & arg1) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251408);
+extern "C" s32 func_00251408(void *arg0, s32 arg1) {
+    s32 temp_17;
+
+    temp_17 = arg1 * 0x1C;
+    if (func_002513F8(M2C_FIELD(arg0, s32 *, 0xC) + temp_17, M2C_FIELD(arg0, s32 *, 8)) == 0) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    return 0;
+block_4:
+    return M2C_FIELD(arg0, s32 *, 0xC) + temp_17 + 4;
+}
 
 struct Unk00251460_0;
 struct Unk00251460_0 {

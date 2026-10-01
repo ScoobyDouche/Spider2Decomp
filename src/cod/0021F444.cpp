@@ -7,7 +7,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021F5E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021F910);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021F934);
+extern "C" s32 func_0021F934(s32, s32, s32 arg2) {
+    M2C_FIELD(func_0021F910(), s32 *, 0xB4) = arg2;
+    return 1;
+}
 
 extern "C" void *func_0021F910();
 

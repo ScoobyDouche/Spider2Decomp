@@ -25,7 +25,15 @@ extern "C" int func_003CCB80(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCB88);
+extern "C" void *func_003CCB88(void *arg0, void *arg1) {
+    void *temp_5;
+
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0x388);
+    temp_5 = arg1 + 0x388;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
+    return arg0;
+}
 
 extern "C" int func_003CCBAC(void) {
     return 1;

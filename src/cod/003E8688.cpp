@@ -82,7 +82,18 @@ extern "C" void func_003E98C8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E98EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9A34);
+extern "C" void func_003E9A34(void *arg0, void *arg1, s32 arg2) {
+    void *temp_3;
+
+    M2C_FIELD(arg0, void **, 0x6C) = arg1;
+    if (arg2 != 0) {
+        temp_3 = M2C_FIELD(arg1, void **, 0);
+        if (M2C_FIELD(temp_3, s32 (**)(void *), 0xDC)(arg1 + M2C_FIELD(temp_3, s16 *, 0xD8)) != 0) {
+            M2C_FIELD(arg1, s8 *, 0x180) = 0;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x74) = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), s32 *, 0xD0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9A90);
 

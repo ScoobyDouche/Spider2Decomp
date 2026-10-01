@@ -31,7 +31,15 @@ extern "C" int func_002EF2F4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002EF2FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002EF36C);
+extern "C" void *func_002EF36C(void *arg0, void *arg1) {
+    void *temp_5;
+
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+    temp_5 = arg1 + 0xC;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
+    return arg0;
+}
 
 struct Unk002EF390_0;
 struct Unk002EF390_1;

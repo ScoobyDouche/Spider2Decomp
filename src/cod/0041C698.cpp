@@ -159,7 +159,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F074);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F0E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F1E8);
+extern "C" M2C_UNK func_0041F258();
+extern "C" M2C_UNK func_0041FAFC(void *);
+
+extern "C" void func_0041F1E8(void *arg0, s32 arg1) {
+    if (!(M2C_FIELD(arg0, s32 *, 0x4C) & 2)) {
+        func_0041F258();
+    } else {
+        func_0041FAFC(arg0);
+    }
+    if (arg1 & 1) {
+        func_003C7EF0(arg0);
+    }
+}
 
 extern "C" s32 D_00607224;
 

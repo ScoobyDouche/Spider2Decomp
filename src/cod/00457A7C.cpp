@@ -3,7 +3,10 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457A7C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457AB0);
+extern "C" s32 func_00457AB0(s32 arg0) {
+    func_00457B38();
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457AD8);
 
@@ -53,7 +56,10 @@ extern "C" s32 func_00457FF4(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045801C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00458048);
+extern "C" void func_00458048(s32 arg0, void *arg1) {
+    func_00457C9C();
+    func_00457B38(arg0, M2C_FIELD(arg1, s32 *, 0), M2C_FIELD(arg1, s32 *, 4));
+}
 
 extern "C" s32 func_0058FAC8(s32);
 
@@ -121,7 +127,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00459FDC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A090);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A144);
+extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
+
+extern "C" void func_0045A144(s32 arg0, void *arg1) {
+    void *temp_17;
+    void *var_16;
+
+    var_16 = arg1;
+    if (var_16 != NULL) {
+        do {
+            func_0045A144(arg0, M2C_FIELD(var_16, void **, 0xC));
+            temp_17 = M2C_FIELD(var_16, void **, 8);
+            func_00457DD0(var_16 + 0x10, 2);
+            if (var_16 != NULL) {
+                func_001395AC(var_16, 0x20);
+            }
+            var_16 = temp_17;
+        } while (var_16 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A1B4);
 
@@ -167,7 +191,32 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045B678);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045BA34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045BE50);
+extern "C" M2C_UNK func_0013A3D0(void *);
+
+extern "C" void func_0045BE50(s32 arg0, void *arg1) {
+    void *temp_16;
+    void *temp_18;
+    void *temp_4;
+    void *var_17;
+
+    var_17 = arg1;
+    if (var_17 != NULL) {
+        do {
+            temp_16 = var_17 + 0x1C;
+            func_0045BE50(arg0, M2C_FIELD(var_17, void **, 0xC));
+            temp_18 = M2C_FIELD(var_17, void **, 8);
+            func_0013A3D0(temp_16);
+            temp_4 = M2C_FIELD(temp_16, void **, 4);
+            if (temp_4 != NULL) {
+                func_001395AC(temp_4, 0x14);
+            }
+            if (var_17 != NULL) {
+                func_001395AC(var_17, 0x24);
+            }
+            var_17 = temp_18;
+        } while (var_17 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045BEDC);
 

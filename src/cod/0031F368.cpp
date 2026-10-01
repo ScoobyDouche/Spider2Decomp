@@ -86,7 +86,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032205C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00322188);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003222CC);
+extern "C" M2C_UNK func_0030AD58(void *);
+extern "C" void *func_0040FD8C(s32);
+
+extern "C" f32 func_003222CC(s32 arg0) {
+    void *temp_16;
+    void *temp_17;
+    void *temp_2;
+
+    temp_17 = func_0040FD8C(arg0 + 4);
+    temp_2 = func_0040FD8C(arg0 + 8);
+    if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+        func_0030AD58(temp_2);
+    }
+    temp_16 = M2C_FIELD(temp_2, s32 *, 0x30) + 0x30;
+    if (M2C_FIELD(temp_17, s32 *, 8) & 0x10000000) {
+        func_0030AD58(temp_17);
+    }
+    return M2C_FIELD(temp_16, f32 *, 4) - M2C_FIELD(M2C_FIELD(temp_17, void **, 0x30), f32 *, 0x34);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032235C);
 

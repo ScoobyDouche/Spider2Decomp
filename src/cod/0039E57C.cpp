@@ -19,7 +19,20 @@ extern "C" void func_003A1668(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A1690);
+extern "C" M2C_UNK func_002F7784(s32, s32);
+extern "C" s32 func_003BABC0(void *);
+
+extern "C" void func_003A1690(void *arg0) {
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0);
+    if ((M2C_FIELD(temp_3, s32 (**)(void *), 0x24)(arg0 + M2C_FIELD(temp_3, s16 *, 0x20)) != 0) && (func_003BABC0(arg0 + 0xF8) != 0)) {
+        temp_3_2 = M2C_FIELD(arg0, void **, 0);
+        func_002F7784(M2C_FIELD(temp_3_2, s32 (**)(void *), 0x24)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x20)), M2C_FIELD(arg0, s32 *, 0xF8));
+        M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A1700);
 

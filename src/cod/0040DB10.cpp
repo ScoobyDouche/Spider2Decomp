@@ -41,7 +41,19 @@ extern "C" int func_0040DBB8(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DBC0);
+extern "C" s32 func_0040DBC0(s32 arg0, s32 arg1) {
+    s32 temp_2;
+    s32 temp_3;
+    s32 temp_6;
+    void *temp_4;
+
+    temp_4 = arg0 + 8;
+    temp_3 = M2C_FIELD(temp_4, s32 *, 4);
+    temp_2 = ((arg1 + temp_3) - 1) & -temp_3;
+    temp_6 = M2C_FIELD(temp_4, s32 *, 0xC) + temp_2;
+    M2C_FIELD(temp_4, s32 *, 0xC) = temp_6;
+    return temp_6 - temp_2;
+}
 
 extern "C" void func_0040DBEC(void) {
 }

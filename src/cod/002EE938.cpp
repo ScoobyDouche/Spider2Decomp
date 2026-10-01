@@ -58,7 +58,24 @@ extern "C" Unk002EE9E8_1* func_002EE9E8(Unk002EE9E8_1* a4) {
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EE938", func_002EEA10);
+extern "C" M2C_UNK func_0030AD58(void *);
+
+extern "C" void *func_002EEA10(void *arg0, void **arg1) {
+    void *temp_16;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_16 = *arg1;
+    if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
+        func_0030AD58(temp_16);
+    }
+    temp_3 = M2C_FIELD(temp_16, void **, 0x30);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(temp_3, f32 *, 0x30);
+    temp_3_2 = temp_3 + 0x30;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_3_2, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_3_2, f32 *, 8);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EE938", func_002EEA78);
 

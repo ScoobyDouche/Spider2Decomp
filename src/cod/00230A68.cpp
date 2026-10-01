@@ -56,9 +56,27 @@ extern "C" int func_00231528(Unk00231528_0* a4) {
     return a4->fA0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231530);
+extern "C" void *func_00231530(void *arg0) {
+    void *temp_16;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231580);
+    temp_16 = M2C_FIELD(arg0, void **, 0x68);
+    if (temp_16 != NULL) {
+        if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
+            func_0030AD58(temp_16);
+        }
+        return M2C_FIELD(temp_16, s32 *, 0x30) + 0x30;
+    }
+    return arg0 + 0x78;
+}
+
+extern "C" void func_00231580(void *arg0, void *arg1) {
+    void *temp_2;
+
+    temp_2 = arg0 + 0x78;
+    M2C_FIELD(arg0, f32 *, 0x78) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+}
 
 extern "C" s32 func_002315A0(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xA0) + ((arg1 & 0xFFFF) * 0xC);
@@ -66,7 +84,14 @@ extern "C" s32 func_002315A0(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_002315B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_002315E8);
+extern "C" void func_002315E8(void *arg0, void *arg1) {
+    void *temp_2;
+
+    temp_2 = arg0 + 0x84;
+    M2C_FIELD(arg0, f32 *, 0x84) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231608);
 
@@ -76,7 +101,18 @@ extern "C" int func_0023167C(int a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231684);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231820);
+extern "C" void *func_00231820(void *arg0) {
+    void *temp_16;
+
+    temp_16 = M2C_FIELD(arg0, void **, 0x6C);
+    if (temp_16 != NULL) {
+        if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
+            func_0030AD58(temp_16);
+        }
+        return M2C_FIELD(temp_16, s32 *, 0x30) + 0x30;
+    }
+    return arg0 + 0x84;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00230A68", D_0063A7E0);
 

@@ -121,7 +121,9 @@ extern "C" void func_00450850(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450894);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_004508C4);
+extern "C" void func_004508C4(void *arg0) {
+    func_0044F0EC(*M2C_FIELD(arg0, s32 **, 0x10));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_004508E4);
 

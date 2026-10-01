@@ -31,7 +31,15 @@ extern "C" float func_001FB5C0(Unk001FB5C0_0* a4) {
     return a4->f1C4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB5C8);
+extern "C" void *func_001FB5C8(void *arg0, void *arg1) {
+    void *temp_5;
+
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0x1A4);
+    temp_5 = arg1 + 0x1A4;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
+    return arg0;
+}
 
 extern "C" void func_001FB5EC(void *arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -54,7 +62,9 @@ extern "C" void func_001FB618(void) {
 extern "C" void func_001FB620(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB628);
+extern "C" void func_001FB628(s32 *arg0, s32, s32 arg2) {
+    func_00147028(*arg0, arg2);
+}
 
 extern "C" void func_001FB648(void) {
 }
