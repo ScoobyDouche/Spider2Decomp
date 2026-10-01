@@ -383,6 +383,13 @@ def generate(name, stores, ret, order):
 
 # ---- compile & compare -------------------------------------------------------
 
+def privatize(code, name):
+    """Private asm-label aliases for the globals a block declares (see
+    m2c_batch.privatize), so blocks in one file can't collide."""
+    import m2c_batch
+    return m2c_batch.privatize(code, name)
+
+
 def compile_words(code, workdir, addr=None):
     """Compile `code`; return (text words, offsets to mask, asm text) or None.
 
@@ -483,7 +490,7 @@ def attempt(path, verbose=False):
                 continue
             seen.add((ret, tuple(order)))
             try:
-                code = generate(name, stores, ret, order)
+                code = privatize(generate(name, stores, ret, order), name)
             except Bail as e:
                 if verbose:
                     print("bail:", e)
