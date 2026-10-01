@@ -13,7 +13,9 @@ extern "C" s32 func_0045D570(s8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045D57C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045D5B8);
+extern "C" s32 func_0045D5B8(s32, s32 arg1) {
+    return arg1 & 0xFF;
+}
 
 extern "C" int func_0045D5C0(void) {
     return 1;

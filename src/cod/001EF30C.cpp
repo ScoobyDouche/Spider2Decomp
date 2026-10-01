@@ -9,7 +9,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F06EC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F071C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1728);
+extern "C" s32 func_001E9FC8();
+
+extern "C" s32 func_001F1728(s32, s32 arg1) {
+    if (arg1 == 7) {
+        goto block_4;
+    }
+    if (arg1 < 7) {
+        goto block_5;
+    }
+    if (arg1 >= 0xE) {
+        goto block_5;
+    }
+    if (arg1 < 9) {
+        goto block_5;
+    }
+block_4:
+    return 1;
+block_5:
+    return func_001E9FC8();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1770);
 

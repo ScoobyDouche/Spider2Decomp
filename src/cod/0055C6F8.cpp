@@ -41,7 +41,16 @@ extern "C" Unk0055C75C_0* func_0055C75C(Unk0055C75C_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055C790);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055C7E8);
+extern "C" M2C_UNK func_0055C790();
+
+extern "C" void *func_0055C7E8(void *arg0, s32, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    func_0055C790();
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    return arg0;
+}
 
 extern "C" M2C_UNK func_0056C220();
 

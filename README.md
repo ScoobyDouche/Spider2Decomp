@@ -135,6 +135,20 @@ reference it as `extern "C"` `D_XXXXXXXX`. `.data` is still one blob, so
 initialised globals and vtables must stay extern. Soft-float `double`
 constants (`li.d`) don't assemble with modern gas yet.
 
+Bulk decompilation (both only ever write exact matches, and both re-verify
+the whole file at its real address before writing):
+
+```sh
+python3 tools/autodecomp.py     # pattern decompiler: ctors, setters, getters, copies
+python3 tools/m2c_batch.py      # m2c on every remaining function, several option sets
+```
+
+Their output is mechanical (`Unk<addr>_N` structs with `fXX` fields; m2c's
+`M2C_FIELD` accesses and `temp_N` names), but it matches, so cleaning it up
+(real types and names) can be checked against the ROM at every step. The
+Sony library tail (from `0x576CB0`) is excluded: it was built by another
+toolchain with 8-byte function alignment.
+
 Changing the file layout:
 
 ```sh

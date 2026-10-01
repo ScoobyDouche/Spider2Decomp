@@ -93,4 +93,9 @@ extern "C" void func_001274DC(void) {
     func_001269C4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_001274F8);
+extern "C" M2C_UNK func_00126988();
+
+extern "C" void func_001274F8(s32 *arg0, s32, s32 arg2) {
+    *arg0 = arg2;
+    func_00126988();
+}

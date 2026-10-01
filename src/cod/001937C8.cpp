@@ -126,7 +126,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196DCC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00197224);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019827C);
+extern "C" s32 func_001E9FC8();
+
+extern "C" s32 func_0019827C(s32, s32 arg1) {
+    if (arg1 == 9) {
+        goto block_4;
+    }
+    if (arg1 < 9) {
+        goto block_5;
+    }
+    if (arg1 >= 0xE) {
+        goto block_5;
+    }
+    if (arg1 < 0xC) {
+        goto block_5;
+    }
+block_4:
+    return 1;
+block_5:
+    return func_001E9FC8();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001982C4);
 

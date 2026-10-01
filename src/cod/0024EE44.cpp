@@ -76,7 +76,9 @@ extern "C" void func_00251620(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_0025167C);
+extern "C" void func_0025167C(s32 *arg0, s32, s32 arg2) {
+    *arg0 &= ~arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251690);
 

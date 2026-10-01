@@ -21,7 +21,12 @@ extern "C" void func_0012887C(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_001288C8);
+extern "C" M2C_UNK func_0012879C();
+
+extern "C" void func_001288C8(void *arg0, s32, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x6C) = arg2;
+    func_0012879C();
+}
 
 struct Unk001288E4_0;
 struct Unk001288E4_0 {

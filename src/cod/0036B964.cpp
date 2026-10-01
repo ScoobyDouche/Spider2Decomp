@@ -41,7 +41,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C7D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C87C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C9AC);
+extern "C" void func_0036C9AC(void *arg0, s32 arg1) {
+    if (arg1 == 2) {
+        M2C_FIELD(arg0, s8 *, 0x274) = 0;
+        return;
+    }
+    if (arg1 == 3) {
+        M2C_FIELD(arg0, s8 *, 0x275) = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C9D0);
 

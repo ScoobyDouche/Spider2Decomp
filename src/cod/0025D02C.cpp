@@ -3,7 +3,12 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025D02C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025D384);
+extern "C" s32 func_0025D384(s32, void *arg1) {
+    if ((arg1 == NULL) || (M2C_FIELD(arg1, s8 *, 0x60) == 0)) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025D3A8);
 

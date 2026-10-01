@@ -79,7 +79,11 @@ extern "C" void func_0040D6DC(s32 *arg0) {
     func_003C7F50(*arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D6F8);
+extern "C" M2C_UNK func_003C7F78(s32);
+
+extern "C" void func_0040D6F8(s32, s32 arg1) {
+    func_003C7F78(arg1);
+}
 
 extern "C" int func_0040D714(void) {
     return 1;

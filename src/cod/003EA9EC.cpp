@@ -49,4 +49,6 @@ extern "C" void func_003EB408(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EB43C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EB4B8);
+extern "C" void func_003EB4B8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x808) = func_00421CDC(0);
+}

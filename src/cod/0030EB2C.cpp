@@ -5,7 +5,41 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030EB2C", func_0030EB2C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030EB2C", func_0030EB9C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030EB2C", func_0030EBC4);
+extern "C" M2C_UNK func_0030E234(void *, s32);
+extern "C" M2C_UNK func_0030E2E8(void *);
+
+extern "C" void func_0030EBC4(void *arg0, s32 arg1, s32 arg2) {
+    u16 var_2;
+
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0x1C)) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    var_2 = M2C_FIELD(arg0, u16 *, 0x1A) | 1;
+    goto block_6;
+block_4:
+    if (arg1 != M2C_FIELD(arg0, s32 *, 0x20)) {
+        goto block_7;
+    }
+    var_2 = M2C_FIELD(arg0, u16 *, 0x1A) | 2;
+block_6:
+    M2C_FIELD(arg0, u16 *, 0x1A) = var_2;
+block_7:
+    if (M2C_FIELD(arg0, u16 *, 0x18) != 0) {
+        goto block_10;
+    }
+    if ((M2C_FIELD(arg0, u16 *, 0x1A) & 3) != 3) {
+        goto block_11;
+    }
+    func_0030E234(arg0, arg2);
+    goto block_11;
+block_10:
+    func_0030E234(arg0, arg2);
+block_11:
+    func_0030E2E8(arg0);
+    return;
+}
 
 extern "C" s32 func_0030EC50(void *arg0, s32 arg1, s32 arg2) {
     s32 var_3;

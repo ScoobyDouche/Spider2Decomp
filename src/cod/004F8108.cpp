@@ -88,7 +88,9 @@ extern "C" void func_004F82D8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F82E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F830C);
+extern "C" void func_004F830C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8328(void) {
 }
@@ -96,20 +98,32 @@ extern "C" void func_004F8328(void) {
 extern "C" void func_004F8330(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8338);
+extern "C" void func_004F8338(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 0x14;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8354);
+extern "C" void func_004F8354(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8370);
+extern "C" void func_004F8370(s32, s32 *arg1) {
+    *arg1 += 1;
+}
 
 extern "C" void func_004F8380(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8388);
+extern "C" void func_004F8388(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 8;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F83A4);
+extern "C" void func_004F83A4(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F83C0);
+extern "C" void func_004F83C0(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 0xF) & ~0xF) + 0x20;
+}
 
 extern "C" void func_004F83DC(void) {
 }
@@ -120,14 +134,20 @@ extern "C" void func_004F83E4(void) {
 extern "C" void func_004F83EC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F83F4);
+extern "C" void func_004F83F4(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 0xF) & ~0xF) + 0x20;
+}
 
 extern "C" void func_004F8410(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8418);
+extern "C" void func_004F8418(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 8;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8434);
+extern "C" void func_004F8434(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8450(void) {
 }
@@ -147,9 +167,13 @@ extern "C" void func_004F8470(void) {
 extern "C" void func_004F8478(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8480);
+extern "C" void func_004F8480(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F849C);
+extern "C" void func_004F849C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F84B8(void) {
 }
@@ -157,9 +181,13 @@ extern "C" void func_004F84B8(void) {
 extern "C" void func_004F84C0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F84C8);
+extern "C" void func_004F84C8(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F84E4);
+extern "C" void func_004F84E4(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8500(void) {
 }
@@ -167,9 +195,13 @@ extern "C" void func_004F8500(void) {
 extern "C" void func_004F8508(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8510);
+extern "C" void func_004F8510(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F852C);
+extern "C" void func_004F852C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8548(void) {
 }
@@ -189,9 +221,13 @@ extern "C" void func_004F8568(void) {
 extern "C" void func_004F8570(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8578);
+extern "C" void func_004F8578(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 0xC;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8594);
+extern "C" void func_004F8594(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F85B0(void) {
 }
@@ -199,9 +235,13 @@ extern "C" void func_004F85B0(void) {
 extern "C" void func_004F85B8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F85C0);
+extern "C" void func_004F85C0(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 0xC;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F85DC);
+extern "C" void func_004F85DC(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F85F8(void) {
 }
@@ -209,9 +249,13 @@ extern "C" void func_004F85F8(void) {
 extern "C" void func_004F8600(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8608);
+extern "C" void func_004F8608(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8624);
+extern "C" void func_004F8624(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8640(void) {
 }
@@ -231,9 +275,13 @@ extern "C" void func_004F8660(void) {
 extern "C" void func_004F8668(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8670);
+extern "C" void func_004F8670(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 0xC;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F868C);
+extern "C" void func_004F868C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F86A8(void) {
 }
@@ -241,9 +289,13 @@ extern "C" void func_004F86A8(void) {
 extern "C" void func_004F86B0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F86B8);
+extern "C" void func_004F86B8(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 0xC;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F86D4);
+extern "C" void func_004F86D4(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F86F0(void) {
 }
@@ -251,9 +303,13 @@ extern "C" void func_004F86F0(void) {
 extern "C" void func_004F86F8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8700);
+extern "C" void func_004F8700(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F871C);
+extern "C" void func_004F871C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F8738(void) {
 }
@@ -273,7 +329,9 @@ extern "C" void func_004F8758(void) {
 extern "C" void func_004F8760(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8768);
+extern "C" void func_004F8768(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 8;
+}
 
 extern "C" void func_004F8784(void) {
 }
@@ -284,9 +342,13 @@ extern "C" void func_004F878C(void) {
 extern "C" void func_004F8794(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F879C);
+extern "C" void func_004F879C(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F87B8);
+extern "C" void func_004F87B8(s32, s32 *arg1) {
+    *arg1 = ((*arg1 + 3) & ~3) + 4;
+}
 
 extern "C" void func_004F87D4(void) {
 }

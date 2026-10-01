@@ -12,7 +12,14 @@ extern "C" void func_002269FC(void) {
     func_0021D8D8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002269A8", func_00226A18);
+extern "C" s32 func_001EF30C();
+
+extern "C" s32 func_00226A18(s32, s32 arg1) {
+    if (arg1 != 0xD) {
+        return func_001EF30C();
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002269A8", func_00226A48);
 

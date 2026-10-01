@@ -66,7 +66,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E39D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E39F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E3A40);
+extern "C" M2C_UNK func_00219D0C(s32);
+
+extern "C" void func_003E3A40(s32, s32 arg1, s32, void *arg3) {
+    M2C_FIELD(arg3, s32 *, 0x10C) = arg1;
+    func_00219D0C(arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E3A60);
 

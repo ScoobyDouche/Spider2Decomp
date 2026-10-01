@@ -241,7 +241,9 @@ extern "C" void func_005745AC(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005745DC);
+extern "C" void func_005745DC(void) {
+    func_005745AC(1, 0xFFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005745FC);
 
@@ -293,9 +295,13 @@ extern "C" void func_00575940(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575980);
+extern "C" void func_00575980(void) {
+    func_00575940(1, 0xFFFF);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005759A0);
+extern "C" void func_005759A0(void) {
+    func_00575940(0, 0xFFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005759C0);
 
@@ -370,7 +376,11 @@ extern "C" void func_00575F04(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575F24);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575FB8);
+extern "C" M2C_UNK func_00595D10(s32);
+
+extern "C" void func_00575FB8(void) {
+    func_00595D10(D_006A5800);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575FD8);
 
@@ -438,7 +448,36 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005769AC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576A1C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576A44);
+extern "C" void *func_00576B20();
+
+extern "C" void *func_00576A44(s32, s32, void *arg2, s32 *arg3) {
+    void *temp_2;
+    void *var_2;
+
+    temp_2 = func_00576B20();
+    var_2 = NULL;
+    if (temp_2 == NULL) {
+        goto block_8;
+    }
+    if (M2C_FIELD(temp_2, u8 *, 0x36) == 0) {
+        goto block_3;
+    }
+    goto block_5;
+block_3:
+    return NULL;
+block_5:
+    M2C_FIELD(arg2, s32 *, 0) = (s32) M2C_FIELD(temp_2, s32 *, 0x1C);
+    M2C_FIELD(arg2, s32 *, 4) = (s32) M2C_FIELD(temp_2, s32 *, 0x24);
+    M2C_FIELD(arg2, s32 *, 8) = (s32) M2C_FIELD(temp_2, s32 *, 0x28);
+    if (arg3 == NULL) {
+        goto block_7;
+    }
+    *arg3 = M2C_FIELD(temp_2, s32 *, 0x14);
+block_7:
+    var_2 = arg2;
+block_8:
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576AB8);
 

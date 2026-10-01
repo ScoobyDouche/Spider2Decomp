@@ -32,7 +32,13 @@ extern "C" void func_0040EC7C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EC84);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EDE0);
+extern "C" M2C_UNK func_005148CC(s32);
+
+extern "C" void func_0040EDE0(s32, s32 arg1, s32 arg2) {
+    if (arg1 == 0x58455450) {
+        func_005148CC(arg2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EE0C);
 

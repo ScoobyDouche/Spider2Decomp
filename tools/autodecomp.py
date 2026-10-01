@@ -403,7 +403,8 @@ def compile_words(code, workdir, addr=None):
     txt = re.sub(r"\tmove\t(\$\w+),(\$\w+)", r"\tdaddu\t\1,\2,$0", txt)
     open(s, "w").write(txt)
     r = subprocess.run([str(BIN / "mips-linux-gnu-as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
-                        "-mno-fix-r5900", "-no-pad-sections", s, "-o", o], capture_output=True, text=True)
+                        "-mno-fix-r5900", "-no-pad-sections", "-I", str(ROOT / "include"), s, "-o", o],
+                       capture_output=True, text=True, cwd=ROOT)
     if r.returncode:
         return None
     out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-r", "-j", ".text", o],
@@ -509,7 +510,21 @@ def decls(text):
     return out
 
 
+def file_matches(text, unit, workdir):
+    """Compile a whole src file, link it at its real address and compare all
+    of its .text with the ROM."""
+    start = int(unit, 16)
+    got = compile_words(text, workdir, start)
+    if not got:
+        return False
+    words, mask, _ = got
+    return matches((words, mask, None), start, len(words) * 4)
+
+
 def place(name, code):
+    """Swap `name`'s INCLUDE_ASM line for `code` if the whole file still
+    matches. Declarations in `code` of names the file already declares are
+    dropped first (the file's own declaration wins)."""
     s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
     unit = Path(s).parent.name
     p = ROOT / f"src/cod/{unit}.cpp"
@@ -517,13 +532,21 @@ def place(name, code):
     line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
     if line not in t:
         return False
-    # Skip if a name it declares is already declared differently in the file
-    # (a global inferred with another type, a hand-written prototype).
     have = decls(t)
-    for sym, sigs in decls(code).items():
-        if sym in have and have[sym] != sigs:
+    keep = []
+    for l in code.rstrip("\n").split("\n"):
+        m = decl_re.match(l)
+        if m and m.group(2) != name and m.group(2) in have and l.rstrip().endswith(";"):
+            continue
+        keep.append(l)
+    block = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip("\n")
+    new = t.replace(line, block)
+    if "M2C_" in block and '#include "m2c_macros.h"' not in new:
+        new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+    with tempfile.TemporaryDirectory() as wd:
+        if not file_matches(new, unit, wd):
             return False
-    p.write_text(t.replace(line, code.rstrip("\n")))
+    p.write_text(new)
     return True
 
 

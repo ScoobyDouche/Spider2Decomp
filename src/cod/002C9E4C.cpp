@@ -1,8 +1,16 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/002C9E4C", func_002C9E4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002C9E4C", func_002CA95C);
+extern "C" s32 func_002CA95C(s32, void *arg1) {
+    s32 temp_5;
+
+    if ((arg1 != NULL) && ((temp_5 = M2C_FIELD(arg1, s32 *, 0x74), (temp_5 == 0xC)) || (temp_5 == 0x14))) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002C9E4C", func_002CA988);
 

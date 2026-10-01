@@ -181,7 +181,28 @@ extern "C" void func_0034ABBC(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AC14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AD78);
+extern "C" s32 func_0034AD78(f32 fparg0, f32 fparg1, f32 fparg2) {
+    s32 var_2;
+
+    if (fparg1 <= fparg0) {
+        goto block_2;
+    }
+    goto block_5;
+block_2:
+    var_2 = 1;
+    if ((fparg0 - fparg1) < fparg2) {
+        goto block_7;
+    }
+    return 0;
+block_5:
+    var_2 = 1;
+    if ((fparg1 - fparg0) < fparg2) {
+        goto block_7;
+    }
+    var_2 = 0;
+block_7:
+    return var_2;
+}
 
 extern "C" s32 func_0034ADC0(s32 arg0) {
     if (arg0 != 0) {

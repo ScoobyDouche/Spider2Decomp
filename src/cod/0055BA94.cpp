@@ -34,7 +34,9 @@ extern "C" void func_0055C258(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C280);
+extern "C" void func_0055C280(void) {
+    func_0055C258(1, 0xFFFF);
+}
 
 struct Unk0055C2A0_0;
 struct Unk0055C2A0_0 {
@@ -137,7 +139,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C4C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C540);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C568);
+extern "C" s32 func_0055B0F4();
+extern "C" s32 func_0055B9C8();
+
+extern "C" void func_0055C568(void) {
+    if (func_0055B9C8() == 0) {
+        do {
+
+        } while (func_0055B0F4() != 0);
+    }
+    func_0055C2A0();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CAC8);
 

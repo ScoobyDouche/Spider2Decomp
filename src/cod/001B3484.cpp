@@ -56,7 +56,12 @@ extern "C" void func_001B35D0(void) {
 extern "C" void func_001B35EC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3484", func_001B35F4);
+extern "C" M2C_UNK func_001B33E0(s32);
+
+extern "C" void func_001B35F4(s32 arg0) {
+    func_001B34E8();
+    func_001B33E0(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B3484", func_001B3620);
 

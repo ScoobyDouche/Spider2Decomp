@@ -32,10 +32,37 @@ BAD = ("M2C_ERROR", "M2C_BITWISE", "M2C_STRUCT_COPY", "M2C_LWL", "M2C_LWR", "M2C
        "saved_reg_", "MIPS2C_")
 
 
-def m2c(path):
+# m2c option sets to try in turn: the control-flow shape it picks (&&/||,
+# switches, gotos) changes what gcc generates.
+VARIANTS = [[], ["--no-andor"], ["--no-switches"], ["--gotos-only"], ["--void"],
+            ["--no-andor", "--no-switches"]]
+
+
+def m2c(path, extra=()):
     r = subprocess.run([M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
-                        "--comment-style=none", path], capture_output=True, text=True, timeout=60)
+                        "--comment-style=none", *extra, path], capture_output=True, text=True, timeout=60)
     return r.stdout if r.returncode == 0 else None
+
+
+def fix_params(code, name):
+    """m2c names arguments by register (arg1 = $a1) but leaves unused leading
+    ones out of the signature, which shifts every later argument down a
+    register. Put placeholders back. (Float arguments use their own register
+    file under EABI; leave those signatures alone.)"""
+    m = re.search(rf"^(.*\b{name})\(([^()]*)\) \{{$", code, re.M)
+    if not m or m.group(2) in ("", "void"):
+        return code
+    params = [x.strip() for x in m.group(2).split(",")]
+    if any(re.search(r"\b(f32|f64|float|double)\b", x) for x in params):
+        return code
+    by_index = {}
+    for x in params:
+        a = re.search(r"\barg(\d+)$", x)
+        if not a:
+            return code
+        by_index[int(a.group(1))] = x
+    new = [by_index.get(i, "s32") for i in range(max(by_index) + 1)]
+    return code[:m.start(2)] + ", ".join(new) + code[m.end(2):]
 
 
 def to_cpp(code):
@@ -58,28 +85,27 @@ def attempt(path, verbose=False):
     if not p:
         return None
     name, size, insns, _ = p
-    if int(name[5:], 16) >= A.GAME_END:
+    addr = int(name[5:], 16)
+    if addr >= A.GAME_END:
         return None
-    try:
-        code = m2c(path)
-    except subprocess.TimeoutExpired:
-        return None
-    if not code:
-        return None
-    if any(b in code for b in BAD):
-        if verbose:
-            print(code)
-        return None
-    cpp = to_cpp(code)
-    if not cpp:
-        return None
+    tried = set()
     with tempfile.TemporaryDirectory() as wd:
-        got = A.compile_words(PRELUDE + cpp, wd, int(name[5:], 16))
-        if verbose:
-            print(cpp)
-            print("compiled" if got else "compile error")
-        if got and A.matches(got, int(name[5:], 16), size):
-            return name, cpp
+        for extra in VARIANTS:
+            try:
+                code = m2c(path, extra)
+            except subprocess.TimeoutExpired:
+                return None
+            if not code or code in tried or any(b in code for b in BAD):
+                continue
+            tried.add(code)
+            cpp = to_cpp(fix_params(code, name))
+            if not cpp:
+                continue
+            got = A.compile_words(PRELUDE + cpp, wd, addr)
+            if verbose:
+                print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
+            if got and A.matches(got, addr, size):
+                return name, cpp
     return None
 
 
@@ -101,15 +127,22 @@ def main():
     print(f"{len(results)} matched")
     if "--dry-run" in sys.argv:
         return
-    placed = 0
-    for n, c in sorted(results):
-        placed += A.place(n, c)
-    print(f"placed {placed} in src/")
-    # files that now use m2c's macros need its header
-    for src in (ROOT / "src/cod").glob("*.cpp"):
-        t = src.read_text()
-        if "M2C_" in t and '#include "m2c_macros.h"' not in t:
-            src.write_text(t.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1))
+    print(f"placed {place_all(results)} in src/")
+
+
+def place_all(results):
+    """Place matches file by file (each placement re-verifies its whole file),
+    files in parallel."""
+    by_file = {}
+    for n, c in results:
+        unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name
+        by_file.setdefault(unit, []).append((n, c))
+    with Pool(os.cpu_count()) as pool:
+        return sum(pool.map(_place_file, sorted(by_file.values())))
+
+
+def _place_file(items):
+    return sum(A.place(n, c) for n, c in sorted(items))
 
 
 if __name__ == "__main__":
