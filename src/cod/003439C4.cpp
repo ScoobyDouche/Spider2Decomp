@@ -2,6 +2,8 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003439C4", func_003439C4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003439C4", func_003439F4);
+extern "C" void func_003439F4(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003439C4", func_003439FC);
+extern "C" void func_003439FC(void) {
+}

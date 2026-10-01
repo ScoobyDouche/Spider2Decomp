@@ -12,7 +12,8 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001E4008", D_006324A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4488);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4560);
+extern "C" void func_001E4560(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4568);
 
@@ -36,7 +37,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4B90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4BAC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4BC8);
+extern "C" void func_001E4BC8(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4BD0);
 
@@ -94,7 +96,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6C54);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E7768);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E7884);
+struct Unk001E7884_0;
+struct Unk001E7884_0 {
+    char pad0[0x20];
+    int f20;
+};
+
+extern "C" void func_001E7884(Unk001E7884_0* a4, int a5) {
+    a4->f20 = a5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E788C);
 
@@ -154,7 +164,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9344);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E94F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9C3C);
+extern "C" void func_001E9C3C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9C44);
 
@@ -170,7 +181,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9DEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9FC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9FEC);
+extern "C" int func_001E9FEC(void) {
+    return -4294967297;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9FF4);
 
@@ -180,9 +193,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001EA0C4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001EA134);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001EA140);
+extern "C" void func_001EA140(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001EA148);
+extern "C" int func_001EA148(void) {
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001E4008", D_00632650);
 

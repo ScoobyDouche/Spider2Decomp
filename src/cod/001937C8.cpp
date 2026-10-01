@@ -16,7 +16,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019448C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194608);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019461C);
+extern "C" void func_0019461C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194624);
 
@@ -46,7 +47,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194F08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194F90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194FA4);
+extern "C" void func_00194FA4(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194FAC);
 
@@ -66,15 +68,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019606C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196094);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196178);
+extern "C" void func_00196178(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196180);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196328);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196430);
+extern "C" void func_00196430(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196438);
+extern "C" void func_00196438(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196440);
 
@@ -108,7 +113,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00199314);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001993E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019942C);
+extern "C" void func_0019942C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00199434);
 

@@ -2,21 +2,72 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005136D4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513754);
+struct Unk00513754_0;
+struct Unk00513754_0 {
+    char pad0[0x60];
+    int f60;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_0051375C);
+extern "C" void func_00513754(Unk00513754_0* a4, int a5) {
+    a4->f60 = a5;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513764);
+struct Unk0051375C_0;
+struct Unk0051375C_0 {
+    char pad0[0x54];
+    int f54;
+};
+
+extern "C" void func_0051375C(Unk0051375C_0* a4, int a5) {
+    a4->f54 = a5;
+}
+
+struct Unk00513764_0;
+struct Unk00513764_0 {
+    char pad0[0x58];
+    int f58;
+    int f5C;
+};
+
+extern "C" void func_00513764(Unk00513764_0* a4, int a5, int a6) {
+    a4->f58 = a5;
+    a4->f5C = a6;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513770);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513794);
+struct Unk00513794_0;
+struct Unk00513794_0 {
+    char pad0[0x10];
+    int f10;
+    char pad14[0x10];
+    int f24;
+    char pad28[0x10];
+    int f38;
+    char pad3C[0x10];
+    int f4C;
+};
+
+extern "C" void func_00513794(Unk00513794_0* a4, int a5) {
+    a4->f10 = a5;
+    a4->f24 = a5;
+    a4->f38 = a5;
+    a4->f4C = a5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005137A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005137FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513820);
+struct Unk00513820_0;
+struct Unk00513820_0 {
+    char pad0[0x50];
+    float f50;
+};
+
+extern "C" void func_00513820(Unk00513820_0* a4, float f12) {
+    a4->f50 = f12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513828);
 
@@ -42,7 +93,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513C20);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CDC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CE8);
+struct Unk00513CE8_0;
+struct Unk00513CE8_0 {
+    int f0;
+};
+extern "C" Unk00513CE8_0 D_00611D70;
+
+extern "C" int func_00513CE8(void) {
+    return (&D_00611D70)->f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CF4);
 

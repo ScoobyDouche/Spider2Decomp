@@ -4,11 +4,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3E04);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3EE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3FCC);
+extern "C" void func_004B3FCC(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3FD4);
+extern "C" void func_004B3FD4(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3FDC);
+extern "C" void func_004B3FDC(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B3E04", func_004B3FE4);
 

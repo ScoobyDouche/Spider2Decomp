@@ -16,7 +16,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331D84);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331DA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331ECC);
+struct Unk00331ECC_0;
+struct Unk00331ECC_0 {
+    int f0;
+    int f4;
+    char f8;
+};
+
+extern "C" Unk00331ECC_0* func_00331ECC(Unk00331ECC_0* a4) {
+    a4->f0 = 0;
+    a4->f8 = 1;
+    a4->f4 = 0;
+    return a4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331EE4);
 

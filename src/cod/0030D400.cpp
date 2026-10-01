@@ -8,7 +8,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D9E4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D9F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030DAF0);
+struct Unk0030DAF0_0;
+struct Unk0030DAF0_0 {
+    char pad0[0x5B];
+    char f5B;
+};
+
+extern "C" void func_0030DAF0(Unk0030DAF0_0* a4, int a5) {
+    a4->f5B = a5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030DAF8);
 

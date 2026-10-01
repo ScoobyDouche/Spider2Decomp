@@ -10,6 +10,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022782C", func_00227A34);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022782C", func_00227A50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022782C", func_00227A6C);
+struct Unk00227A6C_0;
+struct Unk00227A6C_1;
+struct Unk00227A6C_0 {
+    char pad0[0x8];
+    float f8;
+    float fC;
+    float f10;
+};
+struct Unk00227A6C_1 {
+    char pad0[0x8];
+    float f8;
+    float fC;
+    float f10;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022782C", func_00227A88);
+extern "C" void func_00227A6C(Unk00227A6C_1* a4, Unk00227A6C_0* a5) {
+    a4->f8 = a5->f8;
+    a4->fC = a5->fC;
+    a4->f10 = a5->f10;
+}
+
+extern "C" void func_00227A88(void) {
+}

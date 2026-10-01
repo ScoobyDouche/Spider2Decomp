@@ -2,25 +2,32 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_004610D4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461164);
+extern "C" void func_00461164(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046116C);
+extern "C" void func_0046116C(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461174);
+extern "C" void func_00461174(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046117C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046120C);
+extern "C" void func_0046120C(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461214);
+extern "C" void func_00461214(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046121C);
+extern "C" void func_0046121C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461224);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461288);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_004612B0);
+extern "C" void func_004612B0(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_004612B8);
 
@@ -30,7 +37,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046151C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_004616AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461760);
+struct Unk00461760_0;
+struct Unk00461760_0 {
+    int f0;
+};
+extern "C" Unk00461760_0 D_00608EE4;
+
+extern "C" int func_00461760(void) {
+    return (&D_00608EE4)->f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_0046176C);
 
@@ -38,11 +53,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_004617D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461810);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461838);
+extern "C" void func_00461838(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461840);
+extern "C" void func_00461840(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461848);
+extern "C" void func_00461848(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004610D4", func_00461850);
 

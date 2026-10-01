@@ -6,7 +6,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012887C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_001288C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_001288E4);
+struct Unk001288E4_0;
+struct Unk001288E4_0 {
+    char pad0[0x3F];
+    char f3F;
+};
+
+extern "C" void func_001288E4(Unk001288E4_0* a4) {
+    a4->f3F = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_001288EC);
 

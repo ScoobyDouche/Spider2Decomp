@@ -2,7 +2,38 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B56E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B576C);
+struct Unk003B576C_0;
+struct Unk003B576C_0 {
+    int f0;
+    char pad4[0x4];
+    int f8;
+    char padC[0x4];
+    int f10;
+    char pad14[0x4];
+    int f18;
+    char pad1C[0x4];
+    int f20;
+    char pad24[0x4];
+    int f28;
+    char pad2C[0x4];
+    int f30;
+    char pad34[0x4];
+    int f38;
+    char pad3C[0x4];
+    int f40;
+};
+
+extern "C" void func_003B576C(Unk003B576C_0* a4) {
+    a4->f0 = 0;
+    a4->f8 = 0;
+    a4->f10 = 0;
+    a4->f18 = 0;
+    a4->f20 = 0;
+    a4->f28 = 0;
+    a4->f30 = 0;
+    a4->f38 = 0;
+    a4->f40 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5794);
 

@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""
+Pattern decompiler for small straight-line leaf functions: constructors,
+setters, copies, getters, constant returns, empty functions.
+
+For each candidate it symbolically executes the asm, turns the stores into
+`*this` (and the value left in $v0/$f0) into C++ with explicitly laid-out
+structs, compiles that with the game compiler and keeps it only if the bytes
+match exactly (relocated fields masked). Matches replace the INCLUDE_ASM
+line in src/.
+
+    python3 tools/autodecomp.py                 # try every candidate, write matches
+    python3 tools/autodecomp.py --dry-run       # report only
+    python3 tools/autodecomp.py func_0012BB50   # one function, print the C++ and result
+
+Names stay `func_XXXXXXXX` (extern "C") and types `Unk<addr>_N`: the point is
+to get the bytes matching and the layouts recorded; naming comes later.
+"""
+import glob, itertools, os, re, struct, subprocess, sys, tempfile
+from multiprocessing import Pool
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ROM = (ROOT / "baserom/SLUS_207.76.rom").read_bytes()
+VRAM = 0x100000
+CC_DIR = ROOT / "compilers/ps2/ee-gcc2.9-991111-sm2"
+BIN = ROOT / ".venv/bin"
+FLAGS = "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2 -malign-functions=2".split()
+
+# The Sony libraries after this were built by another toolchain (8-byte
+# function alignment); leave them alone.
+GAME_END = 0x576CB0
+
+INT_ARGS = list(range(4, 12))          # $a0-$a3, $t0-$t3 (EABI)
+FLT_ARGS = list(range(12, 20))         # $f12-$f19
+
+LOADS = {"lw": "int", "lh": "short", "lhu": "unsigned short", "lb": "signed char",
+         "lbu": "unsigned char", "ld": "long", "lwc1": "float"}
+STORES = {"sw": 4, "sh": 2, "sb": 1, "sd": 8, "swc1": 4}
+STORE_TYPE = {"sw": "int", "sh": "short", "sb": "char", "sd": "long", "swc1": "float"}
+
+
+class Bail(Exception):
+    pass
+
+
+# ---- symbolic values -------------------------------------------------------
+# ("arg", reg) ("farg", reg) ("const", n) ("fconst", bits) ("load", base, off, kind)
+# ("add", val, imm) ("gaddr", sym) ("ghi", sym) ("zero",)
+
+def parse(path):
+    text = open(path).read()
+    m = re.search(r"nonmatching (\w+), 0x([0-9A-F]+)", text)
+    if not m:
+        return None
+    name, size = m.group(1), int(m.group(2), 16)
+    insns = []
+    for line in text.splitlines():
+        m = re.match(r"\s*/\* \w+ ([0-9A-F]{8}) [0-9A-F]{8} \*/\s+(\S+)\s*(.*)$", line)
+        if m:
+            ops = [o.strip() for o in m.group(3).split(",")] if m.group(3) else []
+            insns.append((int(m.group(1), 16), m.group(2), ops))
+    rodata = ".section .rodata" in text.split(".section .text")[0] if ".section .text" in text else False
+    return name, size, insns, rodata
+
+
+def reg(op):
+    m = re.fullmatch(r"\$f?(\d+)", op)
+    if not m:
+        raise Bail(f"operand {op}")
+    return int(m.group(1))
+
+
+def mem(op):
+    """'0x10($4)' -> (offset, reg) ; '%lo(D_x)($3)' -> (sym, reg)"""
+    m = re.fullmatch(r"(-?0x[0-9A-F]+|-?\d+|%lo\((\w+)\))\((\$\d+)\)", op)
+    if not m:
+        raise Bail(f"mem {op}")
+    base = reg(m.group(3))
+    if m.group(2):
+        return ("lo", m.group(2)), base
+    return int(m.group(1), 16) if "x" in m.group(1) else int(m.group(1)), base
+
+
+def imm(op):
+    op = op.strip()
+    m = re.fullmatch(r"\(?(-?0x[0-9A-F]+|-?\d+)(?: >> 16| & 0xFFFF)?\)?", op)
+    if not m:
+        raise Bail(f"imm {op}")
+    v = int(m.group(1), 16) if "x" in m.group(1) else int(m.group(1))
+    if ">> 16" in op:
+        v = (v >> 16) & 0xFFFF
+    elif "& 0xFFFF" in op:
+        v &= 0xFFFF
+    return v
+
+
+def execute(insns):
+    gpr = {r: ("arg", r) for r in INT_ARGS}
+    gpr[0] = ("zero",)
+    fpr = {r: ("farg", r) for r in FLT_ARGS}
+    stores = []
+    written = set()
+    for addr, mn, ops in insns:
+        if mn == "nop":
+            continue
+        if mn == "jr":
+            if reg(ops[0]) != 31:
+                raise Bail("jr not $31")
+            continue
+        if mn in LOADS:
+            off, b = mem(ops[1])
+            base = gpr.get(b)
+            if base is None:
+                raise Bail("load from unknown base")
+            if isinstance(off, tuple):          # %lo(sym)(lui)
+                if base[0] != "ghi" or base[1] != off[1]:
+                    raise Bail("lo/hi mismatch")
+                val = ("load", ("gaddr", off[1]), 0, mn)
+            else:
+                val = ("load", base, off, mn)
+            if mn == "lwc1":
+                fpr[reg(ops[0])] = val
+            else:
+                gpr[reg(ops[0])] = val
+                written.add(reg(ops[0]))
+            continue
+        if mn in STORES:
+            off, b = mem(ops[1])
+            base = gpr.get(b)
+            if base is None or isinstance(off, tuple):
+                raise Bail("store base")
+            src = fpr.get(reg(ops[0])) if mn == "swc1" else gpr.get(reg(ops[0]))
+            if src is None:
+                raise Bail("store of unknown value")
+            stores.append((base, off, mn, src))
+            continue
+        if mn == "daddu" and ops[2] == "$0":
+            gpr[reg(ops[0])] = gpr.get(reg(ops[1]))
+            written.add(reg(ops[0]))
+            if gpr[reg(ops[0])] is None:
+                raise Bail("move of unknown")
+            continue
+        if mn == "addiu":
+            d, s = reg(ops[0]), reg(ops[1])
+            if ops[2].startswith("%lo("):
+                sym = ops[2][4:-1]
+                if gpr.get(s) != ("ghi", sym):
+                    raise Bail("addiu lo")
+                gpr[d] = ("gaddr", sym)
+            elif s == 0:
+                gpr[d] = ("const", imm(ops[2]))
+            else:
+                v = gpr.get(s)
+                if v is None:
+                    raise Bail("addiu of unknown")
+                gpr[d] = ("add", v, imm(ops[2]))
+            written.add(d)
+            continue
+        if mn == "lui":
+            d = reg(ops[0])
+            if ops[1].startswith("%hi("):
+                gpr[d] = ("ghi", ops[1][4:-1])
+            else:
+                gpr[d] = ("const", (imm(ops[1]) << 16) & 0xFFFFFFFF)
+            written.add(d)
+            continue
+        if mn == "ori":
+            d, s = reg(ops[0]), reg(ops[1])
+            v = gpr.get(s)
+            if v == ("zero",):
+                v = ("const", 0)
+            if v is None or v[0] != "const":
+                raise Bail("ori")
+            gpr[d] = ("const", v[1] | imm(ops[2]))
+            written.add(d)
+            continue
+        if mn == "mtc1":
+            v = gpr.get(reg(ops[0]))
+            if v == ("zero",):
+                fpr[reg(ops[1])] = ("fconst", 0)
+            elif v and v[0] == "const":
+                fpr[reg(ops[1])] = ("fconst", v[1])
+            else:
+                raise Bail("mtc1")
+            continue
+        if mn == "mov.s":
+            fpr[reg(ops[0])] = fpr.get(reg(ops[1]))
+            if fpr[reg(ops[0])] is None:
+                raise Bail("mov.s unknown")
+            continue
+        raise Bail(f"insn {mn}")
+    # $v0 written means an int/pointer return; otherwise $f0 may be the
+    # return value or just a scratch register, so offer both.
+    if 2 in written:
+        return stores, [("int", gpr[2])]
+    rets = [None]
+    if fpr.get(0) is not None and fpr[0][0] != "farg":
+        rets.insert(0, ("float", fpr[0]))
+    return stores, rets
+
+
+# ---- C++ generation ----------------------------------------------------------
+
+class Gen:
+    def __init__(self, tag):
+        self.tag = tag
+        self.structs = {}     # canonical base -> {off: (ctype, child_base or None)}
+        self.order = []       # struct creation order
+        self.args = {}        # reg -> ctype (for int regs; pointers resolved later)
+        self.fargs = set()
+        self.globals = {}     # sym -> struct base key or scalar type
+
+    def struct_for(self, base):
+        if base not in self.structs:
+            self.structs[base] = {}
+            self.order.append(base)
+        return self.structs[base]
+
+    def field(self, base, off, ctype, child=None):
+        base, off = self.norm(base, off)
+        fields = self.struct_for(base)
+        old = fields.get(off)
+        if old and (old[0] != ctype and not (old[1] and child)):
+            # same slot seen with different types: allow int/char store vs load mismatch? no.
+            if not (old[0].endswith("*") and ctype.endswith("*")):
+                raise Bail(f"type clash at {off:#x}: {old[0]} vs {ctype}")
+        fields[off] = (ctype, child or (old[1] if old else None))
+        return base, off
+
+    def norm(self, base, off):
+        while base[0] == "add":
+            off += base[2]
+            base = base[1]
+        return base, off
+
+    def sname(self, base):
+        return f"Unk{self.tag}_{self.order.index(base)}"
+
+    def expr(self, v, want=None):
+        """C expression for value v."""
+        k = v[0]
+        if k == "zero":
+            return "0"
+        if k == "const":
+            n = v[1] - (1 << 32) if v[1] & 0x80000000 else v[1]
+            return str(n)
+        if k == "fconst":
+            f = struct.unpack("<f", struct.pack("<I", v[1]))[0]
+            r = repr(f)
+            if struct.unpack("<f", struct.pack("<f", float(r)))[0] != f:
+                raise Bail("float literal")
+            return (r if "." in r or "e" in r else r + ".0") + "f"
+        if k == "arg":
+            self.args.setdefault(v[1], "int")
+            return f"a{v[1]}"
+        if k == "farg":
+            self.fargs.add(v[1])
+            return f"f{v[1]}"
+        if k == "load":
+            base, off = self.norm(v[1], v[2])
+            ctype = LOADS[v[3]]
+            self.field(base, off, ctype)
+            return f"{self.ptr(base)}->f{off:X}"
+        if k == "gaddr":
+            self.globals.setdefault(v[1], None)
+            return f"&{v[1]}"
+        if k == "add":
+            return f"({self.expr(v[1])} + {v[2]})"
+        raise Bail(f"expr {k}")
+
+    def ptr(self, base):
+        """Expression that is a pointer to the struct for `base`."""
+        self.struct_for(base)
+        k = base[0]
+        if k == "arg":
+            self.args[base[1]] = ("ptr", base)
+            return f"a{base[1]}"
+        if k == "load":
+            pb, off = self.norm(base[1], base[2])
+            if base[3] != "lw":
+                raise Bail("pointer not from lw")
+            self.field(pb, off, "PTR", child=base)
+            return f"{self.ptr(pb)}->f{off:X}"
+        if k == "gaddr":
+            self.globals[base[1]] = base
+            return f"(&{base[1]})"
+        raise Bail(f"base {k}")
+
+    def struct_defs(self):
+        out = []
+        for base in self.order:
+            name = self.sname(base)
+            fields = self.structs[base]
+            lines, pos = [], 0
+            for off in sorted(fields):
+                ctype, child = fields[off]
+                if ctype == "PTR":
+                    ctype = self.sname(child) + "*"
+                size = {"long": 8, "short": 2, "unsigned short": 2, "char": 1,
+                        "signed char": 1, "unsigned char": 1}.get(ctype, 4)
+                if off < pos:
+                    raise Bail("overlapping fields")
+                if off % min(size, 4) or (size == 8 and off % 8):
+                    raise Bail("misaligned field")
+                if off > pos:
+                    lines.append(f"    char pad{pos:X}[0x{off - pos:X}];")
+                lines.append(f"    {ctype} f{off:X};")
+                pos = off + size
+            out.append(f"struct {name};")
+            out.append((name, lines))
+        decls = [x for x in out if isinstance(x, str)]
+        bodies = [f"struct {n} {{\n" + "\n".join(l) + "\n};" for n, l in (x for x in out if isinstance(x, tuple))]
+        return decls + bodies
+
+    def params(self):
+        if not self.args and not self.fargs:
+            return "void"
+        top = max(self.args) if self.args else 3
+        ps = []
+        for r in INT_ARGS:
+            if r > top:
+                break
+            a = self.args.get(r)
+            if a is None:
+                ps.append("int")
+            elif a == "int":
+                ps.append(f"int a{r}")
+            else:
+                ps.append(f"{self.sname(a[1])}* a{r}")
+        if self.fargs:
+            for r in FLT_ARGS:
+                if r > max(self.fargs):
+                    break
+                ps.append(f"float f{r}" if r in self.fargs else "float")
+        return ", ".join(ps)
+
+
+def generate(name, stores, ret, order):
+    tag = name[5:]
+    g = Gen(tag)
+    body = []
+    for i in order:
+        base, off, mn, src = stores[i]
+        rhs = g.expr(src)
+        b, o = g.norm(base, off)
+        g.field(b, o, STORE_TYPE[mn])
+        body.append(f"    {g.ptr(b)}->f{o:X} = {rhs};")
+    rtype = "void"
+    if ret:
+        kind, v = ret
+        if kind == "float":
+            rtype = "float"
+            body.append(f"    return {g.expr(v)};")
+        elif v[0] == "arg" and v[1] in g.args and g.args[v[1]] != "int":
+            rtype = g.sname(g.args[v[1]][1]) + "*"
+            body.append(f"    return a{v[1]};")
+        elif v[0] == "load":
+            e = g.expr(v)
+            b, o = g.norm(v[1], v[2])
+            ctype = g.structs[b][o][0]
+            rtype = "int" if ctype in ("short", "unsigned short", "signed char", "unsigned char") else ctype
+            if rtype == "PTR":
+                rtype = g.sname(g.structs[b][o][1]) + "*"
+            if v[3] == "ld":
+                rtype = "long"
+            body.append(f"    return {e};")
+        elif v[0] == "gaddr":
+            e = g.expr(v)
+            rtype = "void*"
+            body.append(f"    return {e};")
+        else:
+            rtype = "int"
+            body.append(f"    return {g.expr(v)};")
+    params = g.params()
+    gl = []
+    for sym, base in g.globals.items():
+        gl.append(f'extern "C" {g.sname(base) if base else "char"} {sym};')
+    code = "\n".join(g.struct_defs() + gl)
+    code += ("\n\n" if code else "") + f'extern "C" {rtype} {name}({params}) {{\n' + "\n".join(body) + ("\n" if body else "") + "}\n"
+    return code
+
+
+# ---- compile & compare -------------------------------------------------------
+
+def compile_words(code, workdir):
+    src = os.path.join(workdir, "t.cpp")
+    s = os.path.join(workdir, "t.s")
+    o = os.path.join(workdir, "t.o")
+    open(src, "w").write(code)
+    r = subprocess.run([str(CC_DIR / "bin/ee-gcc"), "-B", str(CC_DIR / "lib/gcc-lib/ee/2.9-ee-991111") + "/",
+                        "-S", *FLAGS, "-o", s, src], capture_output=True, text=True)
+    if r.returncode:
+        return None
+    txt = open(s).read()
+    txt = re.sub(r"\tmove\t(\$\w+),(\$\w+)", r"\tdaddu\t\1,\2,$0", txt)
+    open(s, "w").write(txt)
+    r = subprocess.run([str(BIN / "mips-linux-gnu-as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
+                        "-mno-fix-r5900", "-no-pad-sections", s, "-o", o], capture_output=True, text=True)
+    if r.returncode:
+        return None
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", "-r", "-j", ".text", o],
+                         capture_output=True, text=True).stdout
+    relocs = {int(m.group(1), 16) for m in re.finditer(r"^([0-9a-f]{8}) R_MIPS", out, re.M)}
+    data = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", o, "/dev/stdout"],
+                          capture_output=True).stdout
+    return list(struct.unpack(f"<{len(data) // 4}I", data)), relocs, txt
+
+
+def matches(got, addr, size):
+    words, relocs, _ = got
+    n = size // 4
+    want = list(struct.unpack_from(f"<{n}I", ROM, addr - VRAM))
+    while len(words) > n and words[-1] == 0:
+        words = words[:-1]
+    if len(words) != n:
+        return False
+    for i, (a, b) in enumerate(zip(words, want)):
+        if i * 4 in relocs:
+            m = 0xFC000000 if (b >> 26) in (2, 3) else 0xFFFF0000
+            a, b = a & m, b & m
+        if a != b:
+            return False
+    return True
+
+
+def attempt(path, verbose=False):
+    p = parse(path)
+    if not p:
+        return None
+    name, size, insns, has_rodata = p
+    if int(name[5:], 16) >= GAME_END:
+        return None
+    if has_rodata or len(insns) > 40:
+        return None
+    mns = [m for _, m, _ in insns]
+    if mns.count("jr") != 1 or any((m[0] in "jb" and m != "jr") for m in mns):
+        return None
+    try:
+        stores, rets = execute(insns)
+    except Bail as e:
+        if verbose:
+            print("bail:", e)
+        return None
+    addr = int(name[5:], 16)
+    orders = [list(range(len(stores)))]
+    if len(stores) > 1:
+        orders.append(sorted(range(len(stores)), key=lambda i: stores[i][1]))
+        if len(stores) <= 5:
+            orders += [list(p) for p in itertools.permutations(range(len(stores)))]
+    seen = set()
+    with tempfile.TemporaryDirectory() as wd:
+        for ret, order in itertools.product(rets, orders):
+            if (ret, tuple(order)) in seen:
+                continue
+            seen.add((ret, tuple(order)))
+            try:
+                code = generate(name, stores, ret, order)
+            except Bail as e:
+                if verbose:
+                    print("bail:", e)
+                return None
+            got = compile_words(code, wd)
+            if verbose and len(seen) == 1:
+                print(code)
+                if got:
+                    print(got[2])
+            if got and matches(got, addr, size):
+                return name, code
+    return None
+
+
+decl_re = re.compile(r'^extern "C" (.+?)\s*\b((?:D|func)_[0-9A-F]{8})\b(\(.*?\))?\s*[;{]', re.M)
+
+
+def decls(text):
+    """{symbol: declaration text} for the extern "C" names a file declares or defines."""
+    out = {}
+    for m in decl_re.finditer(text):
+        sig = (m.group(1).strip(), m.group(3) or "")
+        out.setdefault(m.group(2), set()).add(sig)
+    return out
+
+
+def place(name, code):
+    s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    unit = Path(s).parent.name
+    p = ROOT / f"src/cod/{unit}.cpp"
+    t = p.read_text()
+    line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
+    if line not in t:
+        return False
+    # Skip if a name it declares is already declared differently in the file
+    # (a global inferred with another type, a hand-written prototype).
+    have = decls(t)
+    for sym, sigs in decls(code).items():
+        if sym in have and have[sym] != sigs:
+            return False
+    p.write_text(t.replace(line, code.rstrip("\n")))
+    return True
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args:
+        for n in args:
+            path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]
+            r = attempt(path, verbose=True)
+            print("MATCH" if r else "no match")
+        return
+    paths = sorted(glob.glob(str(ROOT / "asm/nonmatchings/cod/*/func_*.s")))
+    with Pool(os.cpu_count()) as pool:
+        results = [r for r in pool.imap_unordered(attempt, paths, chunksize=16) if r]
+    print(f"{len(results)} functions matched")
+    if "--dry-run" in sys.argv:
+        return
+    placed = sum(place(n, c) for n, c in sorted(results))
+    print(f"placed {placed} in src/")
+
+
+if __name__ == "__main__":
+    main()

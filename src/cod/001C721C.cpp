@@ -18,13 +18,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7F40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7F9C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7FCC);
+extern "C" int func_001C7FCC(void) {
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7FD4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C808C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C81F4);
+extern "C" void func_001C81F4(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C81FC);
 

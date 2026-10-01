@@ -10,7 +10,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/004B2A54", func_004B2C4C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B2A54", func_004B2CD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B2A54", func_004B2D08);
+extern "C" int func_004B2D08(int a4) {
+    return a4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B2A54", func_004B2D10);
 

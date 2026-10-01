@@ -74,9 +74,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B44);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B64);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B84);
+extern "C" void func_00492B84(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B8C);
+extern "C" void func_00492B8C(void) {
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00492060", D_006722C0);
 

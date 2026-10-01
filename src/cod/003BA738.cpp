@@ -6,7 +6,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BA9FC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAAEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB1C);
+struct Unk003BAB1C_0;
+struct Unk003BAB1C_0 {
+    char pad0[0x28];
+    int f28;
+};
+
+extern "C" int func_003BAB1C(Unk003BAB1C_0* a4) {
+    return a4->f28;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB24);
 

@@ -50,9 +50,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324A88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324BF8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324D68);
+extern "C" int func_00324D68(void) {
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324D70);
+struct Unk00324D70_0;
+struct Unk00324D70_0 {
+    char pad0[0x108];
+    int f108;
+};
+
+extern "C" int func_00324D70(Unk00324D70_0* a4) {
+    return a4->f108;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324D78);
 
@@ -64,13 +74,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00325530);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_0032576C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00325938);
+extern "C" void func_00325938(void) {
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00323B54", D_0064933C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00325940);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_0032624C);
+extern "C" void func_0032624C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00326254);
 
@@ -110,9 +122,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00327848);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00327864);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00327880);
+extern "C" int func_00327880(void) {
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00327888);
+extern "C" int func_00327888(void) {
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00327890);
 
@@ -134,7 +150,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328A90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328AAC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328B3C);
+extern "C" void func_00328B3C(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328B44);
 
@@ -152,7 +169,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328D44);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328DA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328DB8);
+struct Unk00328DB8_0;
+struct Unk00328DB8_0 {
+    int f0;
+};
+
+extern "C" void func_00328DB8(Unk00328DB8_0* a4) {
+    a4->f0 = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00323B54", D_0064935C);
 

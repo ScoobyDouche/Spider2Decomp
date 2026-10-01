@@ -12,8 +12,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040D9E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040DA10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040DA40);
+extern "C" int func_0040DA40(void) {
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040DA48);
+extern "C" int func_0040DA48(void) {
+    return 2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040DA50);
+extern "C" int func_0040DA50(void) {
+    return 216;
+}

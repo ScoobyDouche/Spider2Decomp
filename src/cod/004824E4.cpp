@@ -112,7 +112,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_00483B50);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_00483BB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_00483BD4);
+struct Unk00483BD4_0;
+struct Unk00483BD4_0 {
+    char pad0[0x104];
+    int f104;
+};
+
+extern "C" int func_00483BD4(int, Unk00483BD4_0* a5) {
+    a5->f104 = (a5->f104 + -8);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_00483BE8);
 

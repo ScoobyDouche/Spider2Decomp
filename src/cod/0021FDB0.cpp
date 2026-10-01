@@ -10,4 +10,5 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021FDB0", func_0021FF00);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021FDB0", func_0021FF1C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021FDB0", func_0021FFD0);
+extern "C" void func_0021FFD0(void) {
+}

@@ -14,7 +14,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9D44);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9D8C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9E14);
+struct Unk002F9E14_0;
+struct Unk002F9E14_0 {
+    char pad0[0x1A8];
+    float f1A8;
+};
+
+extern "C" float func_002F9E14(Unk002F9E14_0* a4) {
+    return a4->f1A8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9E1C);
 

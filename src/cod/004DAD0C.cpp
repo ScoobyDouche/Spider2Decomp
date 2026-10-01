@@ -48,61 +48,104 @@ INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD1F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD27C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2A4);
+extern "C" char D_00680634;
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2B0);
+extern "C" void* func_004DD2A4(void) {
+    return &D_00680634;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2B8);
+extern "C" int func_004DD2B0(void) {
+    return 1;
+}
+
+extern "C" int func_004DD2B8(void) {
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2CC);
+extern "C" int func_004DD2CC(void) {
+    return 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2D4);
+extern "C" int func_004DD2D4(void) {
+    return 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2DC);
+extern "C" char D_00680690;
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2E8);
+extern "C" void* func_004DD2DC(void) {
+    return &D_00680690;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2F0);
+extern "C" int func_004DD2E8(void) {
+    return 12;
+}
+
+extern "C" int func_004DD2F0(void) {
+    return 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD2F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD304);
+extern "C" int func_004DD304(void) {
+    return 16;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD30C);
+extern "C" int func_004DD30C(void) {
+    return 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD314);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD320);
+extern "C" int func_004DD320(void) {
+    return 16;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD328);
+extern "C" int func_004DD328(void) {
+    return 16;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD330);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD33C);
+extern "C" int func_004DD33C(void) {
+    return 32;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD344);
+extern "C" int func_004DD344(void) {
+    return 16;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD34C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD358);
+extern "C" int func_004DD358(void) {
+    return 80;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD360);
+extern "C" int func_004DD360(void) {
+    return 16;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD368);
+extern "C" void func_004DD368(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD370);
+extern "C" void func_004DD370(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD378);
+extern "C" void func_004DD378(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD380);
+extern "C" void func_004DD380(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD388);
+extern "C" void func_004DD388(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD390);
+extern "C" void func_004DD390(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD398);
+extern "C" void func_004DD398(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD3A0);
 
@@ -114,4 +157,5 @@ INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD434);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD4C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD740);
+extern "C" void func_004DD740(void) {
+}

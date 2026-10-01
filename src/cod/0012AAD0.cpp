@@ -14,7 +14,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B438);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B4E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B594);
+struct Unk0012B594_0;
+struct Unk0012B594_0 {
+    char pad0[0x74];
+    int f74;
+};
+
+extern "C" int func_0012B594(Unk0012B594_0* a4) {
+    return a4->f74;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B59C);
 
@@ -22,7 +30,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B67C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B6A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B7D8);
+extern "C" void func_0012B7D8(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B7E0);
 
@@ -39,7 +48,15 @@ extern "C" Unk0012BB50_S* func_0012BB50(Unk0012BB50_S* s) { s->a = 0; s->b = 0; 
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012BB60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012C0A0);
+struct Unk0012C0A0_0;
+struct Unk0012C0A0_0 {
+    char pad0[0x8];
+    float f8;
+};
+
+extern "C" float func_0012C0A0(Unk0012C0A0_0* a4) {
+    return a4->f8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012C0A8);
 
@@ -57,7 +74,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012CB9C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012CC48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012CC78);
+struct Unk0012CC78_0;
+struct Unk0012CC78_1;
+struct Unk0012CC78_0 {
+    char pad0[0x4];
+    int f4;
+};
+struct Unk0012CC78_1 {
+    char pad0[0x44];
+    Unk0012CC78_0* f44;
+};
+
+extern "C" int func_0012CC78(Unk0012CC78_1* a4) {
+    return a4->f44->f4;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0012AAD0", D_006270B0);
 

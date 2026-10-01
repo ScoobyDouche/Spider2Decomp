@@ -18,4 +18,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA398);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA3C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA4C0);
+struct Unk003AA4C0_0;
+struct Unk003AA4C0_0 {
+    char pad0[0x22C];
+    int f22C;
+};
+
+extern "C" int func_003AA4C0(Unk003AA4C0_0* a4) {
+    return a4->f22C;
+}

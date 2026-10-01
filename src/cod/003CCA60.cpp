@@ -2,14 +2,25 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCA60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCA94);
+extern "C" int func_003CCA94(void) {
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCA9C);
+extern "C" void func_003CCA9C(void) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCAA4);
+extern "C" int func_003CCAA4(void) {
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCAAC);
+extern "C" int func_003CCAAC(void) {
+    return 15;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCAB4);
+extern "C" int func_003CCAB4(void) {
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCA60", func_003CCABC);
+extern "C" int func_003CCABC(void) {
+    return 240;
+}

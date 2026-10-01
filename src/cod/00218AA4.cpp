@@ -18,9 +18,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219504);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219640);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002197C8);
+struct Unk002197C8_0;
+struct Unk002197C8_0 {
+    char pad0[0x2C];
+    int f2C;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002197D4);
+extern "C" int func_002197C8(int, Unk002197C8_0* a5, int a6) {
+    a5->f2C = a6;
+    return 1;
+}
+
+struct Unk002197D4_0;
+struct Unk002197D4_0 {
+    char pad0[0x2C];
+    int f2C;
+};
+
+extern "C" int func_002197D4(int, Unk002197D4_0* a5) {
+    return a5->f2C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002197DC);
 
@@ -34,11 +51,39 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219968);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219978);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002199BC);
+struct Unk002199BC_0;
+struct Unk002199BC_0 {
+    char pad0[0x44];
+    int f44;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002199C8);
+extern "C" int func_002199BC(int, Unk002199BC_0* a5, int a6) {
+    a5->f44 = a6;
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002199D0);
+struct Unk002199C8_0;
+struct Unk002199C8_0 {
+    char pad0[0x44];
+    int f44;
+};
+
+extern "C" int func_002199C8(int, Unk002199C8_0* a5) {
+    return a5->f44;
+}
+
+struct Unk002199D0_0;
+struct Unk002199D0_0 {
+    char pad0[0x48];
+    short f48;
+    short f4A;
+};
+
+extern "C" int func_002199D0(int, Unk002199D0_0* a5) {
+    a5->f48 = 0;
+    a5->f4A = 0;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_002199E0);
 
@@ -86,9 +131,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021AF90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B00C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B030);
+extern "C" int func_0021B030(int a4) {
+    return (a4 + 100);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B038);
+extern "C" int func_0021B038(int a4) {
+    return (a4 + 88);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B040);
 
@@ -96,9 +145,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B080);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B08C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B098);
+extern "C" int func_0021B098(int a4) {
+    return (a4 + 76);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B0A0);
+extern "C" void func_0021B0A0(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B0A8);
 

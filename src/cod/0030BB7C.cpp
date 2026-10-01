@@ -32,7 +32,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C6B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C6E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C708);
+struct Unk0030C708_0;
+struct Unk0030C708_0 {
+    char pad0[0x38];
+    int f38;
+};
+
+extern "C" void func_0030C708(Unk0030C708_0* a4) {
+    a4->f38 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C710);
 

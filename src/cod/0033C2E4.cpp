@@ -4,9 +4,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C2E4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C318);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C340);
+extern "C" int func_0033C340(void) {
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C348);
+extern "C" int func_0033C348(void) {
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C350);
 

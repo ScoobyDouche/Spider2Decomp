@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/005155DC", func_005155DC);
+extern "C" char D_0067A418;
+
+extern "C" void* func_005155DC(void) {
+    return &D_0067A418;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005155DC", func_005155E8);
 

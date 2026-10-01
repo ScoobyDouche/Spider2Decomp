@@ -8,7 +8,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030ED1C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030ED64);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030ED90);
+struct Unk0030ED90_0;
+struct Unk0030ED90_0 {
+    char pad0[0x60];
+    int f60;
+    int f64;
+    int f68;
+};
+
+extern "C" void func_0030ED90(Unk0030ED90_0* a4) {
+    a4->f64 = 0;
+    a4->f68 = 0;
+    a4->f60 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EDA0);
 

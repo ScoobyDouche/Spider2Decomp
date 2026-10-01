@@ -24,7 +24,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF664);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF684);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF690);
+struct Unk003EF690_0;
+struct Unk003EF690_0 {
+    char pad0[0x18];
+    unsigned short f18;
+    char f1A;
+};
+
+extern "C" int func_003EF690(Unk003EF690_0* a4) {
+    a4->f1A = 1;
+    return a4->f18;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF6A0);
 
