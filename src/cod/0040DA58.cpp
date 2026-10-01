@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040DA58", func_0040DA58);
 
@@ -26,4 +27,10 @@ extern "C" int func_0040DAF0(void) {
     return 23;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DA58", func_0040DAF8);
+extern "C" void func_0040DAF8(void *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x21C) = 1;
+        return;
+    }
+    M2C_FIELD(arg0, s8 *, 0x21C) = 0;
+}

@@ -1,10 +1,14 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0030D400", D_006487A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D400);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D9E4);
+extern "C" s32 func_0030D9E4(void *arg0) {
+    M2C_FIELD(arg0, u8 *, 0x5A) = (u8) (M2C_FIELD(arg0, u8 *, 0x5A) & 0xFE);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D9F8);
 

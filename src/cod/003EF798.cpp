@@ -1,10 +1,17 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003EF798);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003EFDC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F03FC);
+extern "C" M2C_UNK func_003EDD10();
+
+extern "C" void func_003F03FC(void *arg0) {
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x400000)) {
+        func_003EDD10();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F042C);
 

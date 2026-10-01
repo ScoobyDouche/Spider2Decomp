@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F8A14);
 
@@ -24,7 +25,11 @@ extern "C" float func_002F9E14(Unk002F9E14_0* a4) {
     return a4->f1A8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9E1C);
+extern "C" M2C_UNK func_0040FD8C(s32);
+
+extern "C" void func_002F9E1C(s32 arg0) {
+    func_0040FD8C(arg0 + 0xA0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002F8A14", D_00647C08);
 

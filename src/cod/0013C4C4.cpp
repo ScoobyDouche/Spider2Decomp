@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 extern "C" char D_00625B60;
 
@@ -134,14 +135,20 @@ extern "C" void func_0013C728(void) {
 extern "C" void func_0013C730(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C738);
+extern "C" f32 func_0013C738(void) {
+    return 3.4028235e38f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C744);
+extern "C" f32 func_0013C744(void) {
+    return 3.4028235e38f;
+}
 
 extern "C" void func_0013C750(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C758);
+extern "C" f32 func_0013C758(void) {
+    return 3.4028235e38f;
+}
 
 extern "C" void func_0013C764(void) {
 }
@@ -481,13 +488,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CCEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CD1C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CD4C);
+extern "C" void func_0013CD4C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CD5C);
+extern "C" void func_0013CD5C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) & ~1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CD70);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CD9C);
+extern "C" void func_0013CD9C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) & ~4);
+}
 
 struct Unk0013CDB0_0;
 struct Unk0013CDB0_0 {
@@ -527,7 +540,11 @@ struct Unk0013CDD0_V { float x, y, z; };
 struct Unk0013CDD0_O { char pad[0x264]; Unk0013CDD0_V v; };
 extern "C" Unk0013CDD0_V* func_0013CDD0(Unk0013CDD0_V* d, Unk0013CDD0_O* o) { const Unk0013CDD0_V* s = &o->v; d->x = s->x; d->y = s->y; d->z = s->z; return d; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CDF4);
+extern "C" M2C_UNK func_0040FDC8(s32);
+
+extern "C" void func_0013CDF4(s32 arg0) {
+    func_0040FDC8(arg0 + 0x260);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE10);
 
@@ -561,7 +578,12 @@ extern "C" void func_0013CE34(Unk0013CE34_0* a4, int a5) {
     a4->f25C = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE3C);
+extern "C" s32 func_0013CE3C(void *arg0) {
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x1C0);
+    return (s32) (M2C_FIELD(temp_3, s32 *, 4) - M2C_FIELD(temp_3, s32 *, 0)) >> 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE54);
 
@@ -575,9 +597,29 @@ extern "C" int func_0013CE88(Unk0013CE88_0* a4) {
     return a4->f1C0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE90);
+extern "C" s32 func_0013CE90(void *arg0) {
+    s32 var_2;
+    void *temp_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CEA8);
+    temp_3 = M2C_FIELD(arg0, void **, 0x29C);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = M2C_FIELD(temp_3, s32 *, 0x24);
+    }
+    return var_2;
+}
+
+extern "C" s32 func_0013CEA8(void *arg0) {
+    s32 var_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x29C);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = M2C_FIELD(temp_3, s32 *, 0x20);
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CEC0);
 
@@ -593,9 +635,29 @@ extern "C" int func_0013D09C(Unk0013D09C_0* a4) {
     return a4->f29C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D0A4);
+extern "C" s32 func_0013D0A4(void *arg0) {
+    s32 var_2;
+    void *temp_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D0BC);
+    temp_3 = M2C_FIELD(arg0, void **, 0x2A0);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = M2C_FIELD(temp_3, s32 *, 0x20);
+    }
+    return var_2;
+}
+
+extern "C" s32 func_0013D0BC(void *arg0) {
+    s32 var_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x2A0);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = M2C_FIELD(temp_3, s32 *, 0x24);
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D0D4);
 
@@ -621,7 +683,9 @@ extern "C" int func_0013D2C8(Unk0013D2C8_0* a4) {
     return a4->f2AC;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D2D0);
+extern "C" f32 func_0013D2D0(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x284) + M2C_FIELD(arg0, f32 *, 0x288);
+}
 
 struct Unk0013D2E0_0;
 struct Unk0013D2E0_0 {
@@ -697,7 +761,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D3C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D3E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D408);
+extern "C" f32 func_0013D408(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x24C) * M2C_FIELD(arg0, f32 *, 0x250);
+}
 
 struct Unk0013D418_0;
 struct Unk0013D418_0 {
@@ -757,7 +823,9 @@ extern "C" int func_0013D590(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D598);
+extern "C" s32 func_0013D598(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0x84) != 0;
+}
 
 extern "C" int func_0013D5A4(void) {
     return 1;
@@ -772,9 +840,17 @@ extern "C" void func_0013D5B4(void) {
 extern "C" void func_0013D5BC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D5C4);
+extern "C" M2C_UNK func_003B2710(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D5E4);
+extern "C" void func_0013D5C4(s32 *arg0, s32 *arg1) {
+    func_003B2710(*arg0, *arg1);
+}
+
+extern "C" M2C_UNK func_003B2710(s32, s32);
+
+extern "C" void func_0013D5E4(s32 *arg0, s32 *arg1) {
+    func_003B2710(*arg0, *arg1);
+}
 
 extern "C" int func_0013D604(void) {
     return 7;
@@ -810,9 +886,17 @@ extern "C" int func_0013D63C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D644);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D718);
+extern "C" M2C_UNK func_0013B660(M2C_UNK, M2C_UNK);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D738);
+extern "C" void func_0013D718(void) {
+    func_0013B660(1, 0xFFFF);
+}
+
+extern "C" M2C_UNK func_0013B660(M2C_UNK, M2C_UNK);
+
+extern "C" void func_0013D738(void) {
+    func_0013B660(0, 0xFFFF);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0013C4C4", D_00628D84);
 

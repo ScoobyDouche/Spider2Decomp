@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001937C8);
 
@@ -19,9 +20,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194608);
 extern "C" void func_0019461C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194624);
+extern "C" M2C_UNK func_001F24E0();
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194640);
+extern "C" void func_00194624(void) {
+    func_001F24E0();
+}
+
+extern "C" M2C_UNK func_001F2504();
+
+extern "C" void func_00194640(void) {
+    func_001F2504();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019465C);
 
@@ -33,11 +42,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194834);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019485C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194A0C);
+extern "C" M2C_UNK func_001EC830();
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194A28);
+extern "C" void func_00194A0C(void) {
+    func_001EC830();
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194A44);
+extern "C" M2C_UNK func_001ECDF4();
+
+extern "C" void func_00194A28(void) {
+    func_001ECDF4();
+}
+
+extern "C" M2C_UNK func_001ED224();
+
+extern "C" void func_00194A44(void) {
+    func_001ED224();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194A60);
 
@@ -50,11 +71,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194F90);
 extern "C" void func_00194FA4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194FAC);
+extern "C" M2C_UNK func_001F24E0();
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194FC8);
+extern "C" void func_00194FAC(void) {
+    func_001F24E0();
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00194FE4);
+extern "C" M2C_UNK func_001F2504();
+
+extern "C" void func_00194FC8(void) {
+    func_001F2504();
+}
+
+extern "C" M2C_UNK func_001F2528();
+
+extern "C" void func_00194FE4(void) {
+    func_001F2528();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00195000);
 
@@ -101,7 +134,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019839C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001985D4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00198654);
+extern "C" M2C_UNK func_001EA8B8();
+
+extern "C" void func_00198654(void) {
+    func_001EA8B8();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00198670);
 
@@ -156,7 +193,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001994BC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00199B3C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019A198);
+extern "C" M2C_UNK func_001E9D6C();
+
+extern "C" void func_0019A198(void) {
+    func_001E9D6C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019A1B4);
 

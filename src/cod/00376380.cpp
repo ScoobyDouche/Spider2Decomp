@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00376380);
 
@@ -41,9 +42,22 @@ extern "C" int func_003786D8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003786E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037870C);
+extern "C" M2C_UNK func_0034BE34(s32, s32, M2C_UNK);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00378754);
+extern "C" void func_0037870C(void *arg0, s32 arg1) {
+    if ((M2C_FIELD(arg0, s8 *, 0) != 0) != arg1) {
+        if (arg1 != 0) {
+            M2C_FIELD(arg0, s8 *, 0) = 1;
+        } else {
+            M2C_FIELD(arg0, s8 *, 0) = 0;
+        }
+        func_0034BE34(M2C_FIELD(arg0, s32 *, 8), arg1 == 0, 0);
+    }
+}
+
+extern "C" s32 func_00378754(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s8 *, 0x21) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00378764);
 

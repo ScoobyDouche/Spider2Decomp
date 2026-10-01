@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F7DC8);
 
@@ -33,7 +34,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8830);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8858);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8888);
+extern "C" void func_003F8888(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 4) = 1;
+}
 
 struct Unk003F8894_0;
 struct Unk003F8894_0 {

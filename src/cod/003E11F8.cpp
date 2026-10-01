@@ -12,7 +12,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1A60);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1A80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1AA0);
+extern "C" s32 D_005E4FF4;
+extern "C" u8 D_005E4FF8;
+
+extern "C" void func_003E1AA0(void) {
+    D_005E4FF4 = 0;
+    D_005E4FF8 += 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1ABC);
 

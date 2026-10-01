@@ -1,38 +1,87 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8108);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8138);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F815C);
+extern "C" s32 func_004F815C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 8) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8168);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8188);
+extern "C" s32 func_004F8188(void *arg0) {
+    s32 *temp_3;
+    s32 var_2;
+
+    temp_3 = M2C_FIELD(arg0, s32 **, 8);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = *temp_3;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F81A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F81C4);
+extern "C" s32 func_004F81C4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 8) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F81D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F81F0);
+extern "C" s32 func_004F81F0(void *arg0) {
+    s32 *temp_3;
+    s32 var_2;
+
+    temp_3 = M2C_FIELD(arg0, s32 **, 8);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = *temp_3;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8208);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F822C);
+extern "C" s32 func_004F822C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 8) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8238);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8258);
+extern "C" s32 func_004F8258(void *arg0) {
+    s32 *temp_3;
+    s32 var_2;
+
+    temp_3 = M2C_FIELD(arg0, s32 **, 8);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = *temp_3;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8270);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F8294);
+extern "C" s32 func_004F8294(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 8) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F82A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F82C0);
+extern "C" s32 func_004F82C0(void *arg0) {
+    s32 *temp_3;
+    s32 var_2;
+
+    temp_3 = M2C_FIELD(arg0, s32 **, 8);
+    var_2 = 0;
+    if (temp_3 != NULL) {
+        var_2 = *temp_3;
+    }
+    return var_2;
+}
 
 extern "C" void func_004F82D8(void) {
 }

@@ -68,7 +68,9 @@ extern "C" void func_003AB3C4(Unk003AB3C4_0* a4, float f12) {
     a4->f0 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB3CC);
+extern "C" s32 func_003AB3CC(u32 *arg0, u32 *arg1) {
+    return (u32) *arg0 < (u32) *arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB3DC);
 

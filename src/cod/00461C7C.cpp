@@ -1,10 +1,15 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461C7C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461DB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461DEC);
+extern "C" M2C_UNK func_003BABC0();
+
+extern "C" void func_00461DEC(void) {
+    func_003BABC0();
+}
 
 struct Unk00461E08_0;
 struct Unk00461E08_0 {
@@ -48,7 +53,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_004622B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_0046233C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00462414);
+extern "C" s32 func_0042047C(M2C_UNK *);
+extern "C" s32 D_00608F00;
+extern "C" M2C_UNK func_0046233C;
+
+extern "C" void func_00462414(void) {
+    D_00608F00 = func_0042047C(&func_0046233C);
+}
 
 extern "C" void func_0046243C(void) {
 }

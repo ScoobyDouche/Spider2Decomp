@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBB3C);
 
@@ -20,17 +21,43 @@ extern "C" int func_003CBC6C(void) {
     return 45;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBC74);
+extern "C" s32 func_003CBC74(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0xA) == 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBC80);
+extern "C" s32 func_003CBC80(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0xA) != 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBC8C);
+extern "C" s32 func_003CBC8C(void *arg0) {
+    s32 var_4;
+    s8 temp_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBCB4);
+    temp_3 = M2C_FIELD(arg0, s8 *, 0xA);
+    var_4 = 0;
+    if ((temp_3 == 1) || (temp_3 == -1)) {
+        var_4 = 1;
+    }
+    return var_4;
+}
+
+extern "C" s32 func_003CBCB4(void *arg0) {
+    s32 var_4;
+    s8 temp_3;
+
+    temp_3 = M2C_FIELD(arg0, s8 *, 0xA);
+    var_4 = 0;
+    if ((temp_3 == 2) || (temp_3 == -2)) {
+        var_4 = 1;
+    }
+    return var_4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBCDC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBD00);
+extern "C" s32 func_003CBD00(void *arg0) {
+    return (u32) ((M2C_FIELD(arg0, u8 *, 0xA) + 2) & 0xFF) < 2U;
+}
 
 struct Unk003CBD14_0;
 struct Unk003CBD14_0 {

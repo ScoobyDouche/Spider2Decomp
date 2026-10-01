@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCAC4);
 
@@ -44,7 +45,11 @@ extern "C" int func_003CCBC4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCBCC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCC18);
+extern "C" M2C_UNK func_003D8F14();
+
+extern "C" void func_003CCC18(void) {
+    func_003D8F14();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCC34);
 
@@ -52,11 +57,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCC88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCCB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CDB04);
+extern "C" M2C_UNK func_003D8F14();
+
+extern "C" void func_003CDB04(void) {
+    func_003D8F14();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CDB20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CDB80);
+extern "C" M2C_UNK func_003D8F14();
+
+extern "C" void func_003CDB80(void) {
+    func_003D8F14();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003CCAC4", D_00660C94);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440668);
 
@@ -34,7 +35,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004410CC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441104);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044113C);
+extern "C" s32 func_0044113C(void *arg0, void *arg1) {
+    s32 var_4;
+
+    var_4 = 1;
+    if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), f32 *, 0xB0) < M2C_FIELD(M2C_FIELD(arg1, void **, 0x44), f32 *, 0xB0))) {
+        var_4 = 0;
+    }
+    return var_4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441168);
 
@@ -78,7 +87,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004432A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004434E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004435BC);
+extern "C" s32 D_00698BF4;
+
+extern "C" void func_004435BC(s32 arg0) {
+    D_00698BF4 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004435C8);
 
@@ -144,19 +157,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446464);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446580);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446650);
+extern "C" s32 func_00446650(s32 *arg0, s32 arg1) {
+    return *arg0 + ((arg1 & 0xFFFF) * 0xC);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446668);
+extern "C" s32 func_00446668(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 8) + ((arg1 & 0xFFFF) * 0x18);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446680);
+extern "C" s32 func_00446680(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 0x10) + ((arg1 & 0xFFFF) * 0x24);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446698);
+extern "C" s32 func_00446698(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 0x18) + ((arg1 & 0xFFFF) * 0x30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466C4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466D8);
+extern "C" s32 func_004466D8(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 0x30) + ((arg1 & 0xFFFF) * 0xC);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466F0);
 

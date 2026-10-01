@@ -383,13 +383,20 @@ def generate(name, stores, ret, order):
 
 # ---- compile & compare -------------------------------------------------------
 
-def compile_words(code, workdir):
+def compile_words(code, workdir, addr=None):
+    """Compile `code`; return (text words, offsets to mask, asm text) or None.
+
+    With `addr`, the object is linked at that address with every external
+    symbol defined from its name (D_XXXXXXXX, func_XXXXXXXX, ... encode their
+    address), so relocated fields compare exactly, addends included. Only
+    references to the object's own sections (its rodata) stay masked."""
     src = os.path.join(workdir, "t.cpp")
     s = os.path.join(workdir, "t.s")
     o = os.path.join(workdir, "t.o")
     open(src, "w").write(code)
     r = subprocess.run([str(CC_DIR / "bin/ee-gcc"), "-B", str(CC_DIR / "lib/gcc-lib/ee/2.9-ee-991111") + "/",
-                        "-S", *FLAGS, "-o", s, src], capture_output=True, text=True)
+                        "-S", *FLAGS, "-I", str(ROOT / "include"), "-o", s, src],
+                       capture_output=True, text=True)
     if r.returncode:
         return None
     txt = open(s).read()
@@ -399,16 +406,36 @@ def compile_words(code, workdir):
                         "-mno-fix-r5900", "-no-pad-sections", s, "-o", o], capture_output=True, text=True)
     if r.returncode:
         return None
-    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", "-r", "-j", ".text", o],
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-r", "-j", ".text", o],
                          capture_output=True, text=True).stdout
-    relocs = {int(m.group(1), 16) for m in re.finditer(r"^([0-9a-f]{8}) R_MIPS", out, re.M)}
-    data = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", o, "/dev/stdout"],
+    relocs = {int(m.group(1), 16): m.group(2)
+              for m in re.finditer(r"^([0-9a-f]{8}) R_MIPS_\w+\s+(\S+)", out, re.M)}
+    mask = set(relocs)
+    obj = o
+    if addr is not None:
+        defs = {}
+        for sym in set(relocs.values()):
+            m = re.fullmatch(r"\w*?_([0-9A-F]{8})(?:\+0x[0-9a-f]+|-0x[0-9a-f]+)?", sym)
+            name = sym.split("+")[0].split("-")[0]
+            if m and not name.startswith("."):
+                defs[name] = int(m.group(1), 16)
+        linked = os.path.join(workdir, "t.elf")
+        # as cc.sh: gas gives .text 16-byte alignment, the game's code has 4
+        subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "--set-section-alignment", ".text=4", o])
+        cmd = [str(BIN / "mips-linux-gnu-ld"), "-EL", f"-Ttext=0x{addr:x}", "-e", "0", "--noinhibit-exec"]
+        cmd += [f"--defsym={name}=0x{a:x}" for name, a in defs.items()]
+        cmd += ["-o", linked, o]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0 and os.path.exists(linked):
+            obj = linked
+            mask = {off for off, sym in relocs.items() if sym.split("+")[0].split("-")[0] not in defs}
+    data = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", obj, "/dev/stdout"],
                           capture_output=True).stdout
-    return list(struct.unpack(f"<{len(data) // 4}I", data)), relocs, txt
+    return list(struct.unpack(f"<{len(data) // 4}I", data)), mask, txt
 
 
 def matches(got, addr, size):
-    words, relocs, _ = got
+    words, mask, _ = got
     n = size // 4
     want = list(struct.unpack_from(f"<{n}I", ROM, addr - VRAM))
     while len(words) > n and words[-1] == 0:
@@ -416,7 +443,7 @@ def matches(got, addr, size):
     if len(words) != n:
         return False
     for i, (a, b) in enumerate(zip(words, want)):
-        if i * 4 in relocs:
+        if i * 4 in mask:
             m = 0xFC000000 if (b >> 26) in (2, 3) else 0xFFFF0000
             a, b = a & m, b & m
         if a != b:
@@ -460,7 +487,7 @@ def attempt(path, verbose=False):
                 if verbose:
                     print("bail:", e)
                 return None
-            got = compile_words(code, wd)
+            got = compile_words(code, wd, addr)
             if verbose and len(seen) == 1:
                 print(code)
                 if got:

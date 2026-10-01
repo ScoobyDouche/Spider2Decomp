@@ -20,7 +20,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CBDC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CD34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CEB0);
+extern "C" s32 D_005DF9EC;
+extern "C" s32 D_005DFA30;
+
+extern "C" void func_0018CEB0(void) {
+    s32 temp_3;
+
+    temp_3 = D_005DF9EC + 1;
+    D_005DF9EC = temp_3;
+    if (temp_3 >= D_005DFA30) {
+        D_005DF9EC = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CEDC);
 

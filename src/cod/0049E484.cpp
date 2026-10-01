@@ -88,7 +88,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049E714);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049EC14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049EC70);
+extern "C" s32 func_0049EC70(s32 arg0) {
+    return arg0 >= 0x12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049EC7C);
 

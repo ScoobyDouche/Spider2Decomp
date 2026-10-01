@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030AA60);
 
@@ -6,11 +7,39 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030AD58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030AFF4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B168);
+extern "C" void func_0030B168(void *arg0, s32 arg1) {
+    void *var_16;
+
+    var_16 = M2C_FIELD(arg0, void **, 0x40);
+    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 0x10000040);
+    if (var_16 != NULL) {
+        do {
+            if (!(M2C_FIELD(var_16, s32 *, 8) & 0x10000000) || (arg1 != 0)) {
+                func_0030B168(var_16, arg1);
+            }
+            var_16 = M2C_FIELD(var_16, void **, 0x44);
+        } while (var_16 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B1E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B218);
+extern "C" void func_0030B218(void *arg0) {
+    void *var_16;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 4)) {
+        var_16 = M2C_FIELD(arg0, void **, 0x40);
+        M2C_FIELD(arg0, u8 *, 0x5A) = (u8) (M2C_FIELD(arg0, u8 *, 0x5A) | 2);
+        if (var_16 != NULL) {
+            do {
+                if ((M2C_FIELD(var_16, s32 *, 4) & 0x8000) && (M2C_FIELD(var_16, s32 *, 0x50) == M2C_FIELD(arg0, s32 *, 0x50))) {
+                    func_0030B218(var_16);
+                }
+                var_16 = M2C_FIELD(var_16, void **, 0x44);
+            } while (var_16 != NULL);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B298);
 
@@ -24,6 +53,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B5B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B618);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B684);
+extern "C" void *func_0030B684(void *arg0) {
+    void *temp_2;
+    void *var_2;
+
+    var_2 = arg0;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        temp_2 = M2C_FIELD(arg0, void **, 0x3C);
+        if (temp_2 == NULL) {
+            return arg0;
+        }
+        var_2 = func_0030B684(temp_2);
+        
+        return var_2;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B6C4);

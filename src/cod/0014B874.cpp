@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014B874);
 
@@ -7,7 +8,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014B970);
 extern "C" void func_0014BA4C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BA54);
+extern "C" void func_0014BA54(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s32 *, 0x20);
+}
 
 struct Unk0014BA70_0;
 struct Unk0014BA70_0 {
@@ -33,20 +39,48 @@ extern "C" int func_0014BA78(Unk0014BA78_1* a4) {
     return a4->f14->f20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BA84);
+extern "C" M2C_UNK func_0013E0E4(s32);
+
+extern "C" void func_0014BA84(void *arg0) {
+    func_0013E0E4(M2C_FIELD(arg0, s32 *, 0x14));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BAA0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BAEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BB4C);
+extern "C" M2C_UNK func_0013E0F0(s32);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BB68);
+extern "C" void func_0014BB4C(void *arg0) {
+    func_0013E0F0(M2C_FIELD(arg0, s32 *, 0x14));
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BB84);
+extern "C" M2C_UNK func_0013E174(s32);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BBA0);
+extern "C" void func_0014BB68(void *arg0) {
+    func_0013E174(M2C_FIELD(arg0, s32 *, 0x14));
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BBBC);
+extern "C" M2C_UNK func_0013E248(s32);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014BBD8);
+extern "C" void func_0014BB84(void *arg0) {
+    func_0013E248(M2C_FIELD(arg0, s32 *, 0x14));
+}
+
+extern "C" M2C_UNK func_0013E290(s32);
+
+extern "C" void func_0014BBA0(void *arg0) {
+    func_0013E290(M2C_FIELD(arg0, s32 *, 0x14));
+}
+
+extern "C" M2C_UNK func_0013E2D8(s32);
+
+extern "C" void func_0014BBBC(void *arg0) {
+    func_0013E2D8(M2C_FIELD(arg0, s32 *, 0x14));
+}
+
+extern "C" M2C_UNK func_0013E3C4(s32);
+
+extern "C" void func_0014BBD8(void *arg0) {
+    func_0013E3C4(M2C_FIELD(arg0, s32 *, 0x14));
+}

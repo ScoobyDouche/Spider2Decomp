@@ -1,3 +1,10 @@
 #include "common.h"
+#include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00497890", func_00497890);
+extern "C" M2C_UNK D_00673A70;
+
+extern "C" void func_00497890(M2C_UNK **arg0) {
+    if (arg0 != NULL) {
+        *arg0 = &D_00673A70;
+    }
+}

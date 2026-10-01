@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001756A8);
 
@@ -12,13 +13,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175834);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175CD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175EA0);
+extern "C" M2C_UNK func_00191678();
+
+extern "C" void func_00175EA0(void) {
+    func_00191678();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175EBC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176088);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176100);
+extern "C" M2C_UNK func_0018F54C();
+
+extern "C" void func_00176100(void) {
+    func_0018F54C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_0017611C);
 

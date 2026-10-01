@@ -1,8 +1,14 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_0026237C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_00263494);
+extern "C" void func_00263494(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x1A6C) = arg1;
+    if ((M2C_FIELD(arg0, s8 *, 0x1F14) == 0) && (arg2 != 0)) {
+        M2C_FIELD(arg0, s8 *, 0x1F14) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_002634B8);
 

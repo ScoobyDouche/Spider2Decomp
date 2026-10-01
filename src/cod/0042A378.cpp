@@ -1,8 +1,20 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A378);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A3BC);
+extern "C" M2C_UNK func_00425E4C(s32);
+extern "C" M2C_UNK func_00426244(s32);
+extern "C" M2C_UNK func_0056B0B8();
+
+extern "C" void func_0042A3BC(s32 arg0) {
+    s32 temp_16;
+
+    temp_16 = arg0 + 0x480;
+    func_0056B0B8();
+    func_00425E4C(temp_16);
+    func_00426244(temp_16);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A3F0);
 
@@ -59,11 +71,32 @@ extern "C" void func_0042C00C(void) {
 extern "C" void func_0042C014(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C01C);
+extern "C" M2C_UNK func_004244F0(s32);
+
+extern "C" void func_0042C01C(void *arg0) {
+    func_004244F0(M2C_FIELD(arg0, s32 *, 0x30));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C038);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C2D0);
+extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
+
+extern "C" void func_0042C2D0(s32 arg0, void *arg1) {
+    void *temp_17;
+    void *var_16;
+
+    var_16 = arg1;
+    if (var_16 != NULL) {
+        do {
+            func_0042C2D0(arg0, M2C_FIELD(var_16, void **, 0xC));
+            temp_17 = M2C_FIELD(var_16, void **, 8);
+            if (var_16 != NULL) {
+                func_001395AC(var_16, 0x14);
+            }
+            var_16 = temp_17;
+        } while (var_16 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C334);
 
@@ -85,9 +118,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C9C4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042CA34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042CA9C);
+extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042CB00);
+extern "C" void func_0042CA9C(s32 arg0, void *arg1) {
+    void *temp_17;
+    void *var_16;
+
+    var_16 = arg1;
+    if (var_16 != NULL) {
+        do {
+            func_0042CA9C(arg0, M2C_FIELD(var_16, void **, 0xC));
+            temp_17 = M2C_FIELD(var_16, void **, 8);
+            if (var_16 != NULL) {
+                func_001395AC(var_16, 0x60);
+            }
+            var_16 = temp_17;
+        } while (var_16 != NULL);
+    }
+}
+
+extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
+
+extern "C" void func_0042CB00(s32 arg0, void *arg1) {
+    void *temp_17;
+    void *var_16;
+
+    var_16 = arg1;
+    if (var_16 != NULL) {
+        do {
+            func_0042CB00(arg0, M2C_FIELD(var_16, void **, 0xC));
+            temp_17 = M2C_FIELD(var_16, void **, 8);
+            if (var_16 != NULL) {
+                func_001395AC(var_16, 0x14);
+            }
+            var_16 = temp_17;
+        } while (var_16 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042CB64);
 

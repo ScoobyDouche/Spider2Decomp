@@ -2,9 +2,17 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040D95C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040D98C);
+extern "C" s32 func_0040D98C(s8 *arg0) {
+    return *arg0 != 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040D998);
+extern "C" void func_0040D998(s8 *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        *arg0 = 1;
+        return;
+    }
+    *arg0 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040D95C", func_0040D9B0);
 

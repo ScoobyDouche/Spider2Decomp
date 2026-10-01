@@ -46,7 +46,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD1A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD1F4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD27C);
+extern "C" u8 D_0060A530;
+extern "C" u8 D_0069B285;
+
+extern "C" void func_004DD27C(s32 arg0, s32 arg1) {
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        D_0069B285 = D_0060A530;
+    }
+}
 
 extern "C" char D_00680634;
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 extern "C" char D_00647638;
 
@@ -41,7 +42,9 @@ extern "C" void* func_00343A3C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343A48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343A78);
+extern "C" s32 func_00343A78(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x54) != 0;
+}
 
 struct Unk00343A84_0;
 struct Unk00343A84_0 {

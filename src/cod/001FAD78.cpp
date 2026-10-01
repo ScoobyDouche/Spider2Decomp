@@ -1,8 +1,11 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FAD78);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB574);
+extern "C" s32 func_001FB574(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0x1E0) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB580);
 
@@ -30,9 +33,17 @@ extern "C" float func_001FB5C0(Unk001FB5C0_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB5C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB5EC);
+extern "C" void func_001FB5EC(void *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x1E1) = 1;
+        return;
+    }
+    M2C_FIELD(arg0, s8 *, 0x1E1) = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB604);
+extern "C" s32 func_001FB604(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0x1E1) != 0;
+}
 
 extern "C" void func_001FB610(void) {
 }
@@ -54,7 +65,11 @@ extern "C" void func_001FB650(void) {
 extern "C" void func_001FB658(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB660);
+extern "C" M2C_UNK func_00147028(s32, M2C_UNK);
+
+extern "C" void func_001FB660(s32 *arg0) {
+    func_00147028(*arg0, 1);
+}
 
 extern "C" void func_001FB680(void) {
 }
@@ -146,7 +161,14 @@ extern "C" int func_001FB78C(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB794);
+extern "C" M2C_UNK func_001C0A44(s32, s32);
+extern "C" M2C_UNK func_00457DD0(s32, M2C_UNK);
+
+extern "C" void func_001FB794(s32 arg0, s32 arg1) {
+    func_00457DD0(arg0 + 0x38, 2);
+    func_00457DD0(arg0 + 0x2C, 2);
+    func_001C0A44(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB7E4);
 
@@ -154,7 +176,13 @@ extern "C" int func_001FB834(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB83C);
+extern "C" M2C_UNK func_001C0A44(s32, s32);
+extern "C" M2C_UNK func_00457DD0(s32, M2C_UNK);
+
+extern "C" void func_001FB83C(s32 arg0, s32 arg1) {
+    func_00457DD0(arg0 + 0x30, 2);
+    func_001C0A44(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB880);
 
@@ -178,7 +206,14 @@ extern "C" int func_001FB9B8(void) {
     return 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB9C0);
+extern "C" M2C_UNK func_001C0A44(s32, s32);
+extern "C" M2C_UNK func_00457DD0(s32, M2C_UNK);
+
+extern "C" void func_001FB9C0(s32 arg0, s32 arg1) {
+    func_00457DD0(arg0 + 0x38, 2);
+    func_00457DD0(arg0 + 0x2C, 2);
+    func_001C0A44(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA10);
 
@@ -241,11 +276,19 @@ extern "C" int func_001FBCD8(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBCE0);
+extern "C" s32 func_001E6934(s32);
+
+extern "C" s32 func_001FBCE0(void *arg0) {
+    return func_001E6934(M2C_FIELD(arg0, s32 *, 0x100)) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBD00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBD58);
+extern "C" s32 func_001E6964(s32);
+
+extern "C" s32 func_001FBD58(void *arg0) {
+    return func_001E6964(M2C_FIELD(arg0, s32 *, 0x100)) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBD78);
 
@@ -253,7 +296,9 @@ extern "C" int func_001FBDCC(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBDD4);
+extern "C" s32 func_001FBDD4(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), u8 *, 0x51) & 1;
+}
 
 struct Unk001FBDE4_P { char pad[0x35C]; float x; };
 struct Unk001FBDE4_S { char pad[0x100]; Unk001FBDE4_P* p; };
@@ -266,9 +311,13 @@ extern "C" int func_001FBE0C(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBE14);
+extern "C" s32 func_001FBE14(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), s32 *, 0x34C) != 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBE24);
+extern "C" s32 func_001FBE24(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), s32 *, 0x34C) != 0;
+}
 
 extern "C" int func_001FBE34(void) {
     return 1;

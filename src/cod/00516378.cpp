@@ -1,18 +1,31 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516378);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005163A8);
+extern "C" M2C_UNK func_005150D4(M2C_UNK, M2C_UNK);
+
+extern "C" void func_005163A8(void) {
+    func_005150D4(1, 0xFFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005163C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516474);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516594);
+extern "C" M2C_UNK func_00516474(M2C_UNK, M2C_UNK);
+
+extern "C" void func_00516594(void) {
+    func_00516474(1, 0xFFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005165B4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516710);
+extern "C" M2C_UNK func_005165B4(M2C_UNK, M2C_UNK);
+
+extern "C" void func_00516710(void) {
+    func_005165B4(1, 0xFFFF);
+}
 
 extern "C" void func_00516730(void) {
 }
@@ -45,7 +58,11 @@ extern "C" int func_00516C48(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516C50);
+extern "C" M2C_UNK func_00516B20(M2C_UNK, M2C_UNK);
+
+extern "C" void func_00516C50(void) {
+    func_00516B20(1, 0xFFFF);
+}
 
 extern "C" int func_00516C70(int a4) {
     return (a4 + 68);
@@ -88,7 +105,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051724C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517288);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005173A8);
+extern "C" M2C_UNK func_00517288(M2C_UNK, M2C_UNK);
+
+extern "C" void func_005173A8(void) {
+    func_00517288(1, 0xFFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005173C8);
 
@@ -146,7 +167,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00519E98);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00519F98);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A0B8);
+extern "C" M2C_UNK func_00519F98(M2C_UNK, M2C_UNK);
+
+extern "C" void func_0051A0B8(void) {
+    func_00519F98(1, 0xFFFF);
+}
 
 struct Unk0051A0D8_0;
 struct Unk0051A0D8_0 {

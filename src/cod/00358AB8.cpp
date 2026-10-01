@@ -68,6 +68,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035ABEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035AC14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035AC90);
+extern "C" s32 D_005E244C;
+
+extern "C" s32 func_0035AC90(void) {
+    return D_005E244C == 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035ACA0);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 extern "C" char D_00647678;
 
@@ -6,7 +7,9 @@ extern "C" void* func_0034480C(void) {
     return &D_00647678;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_00344818);
+extern "C" s32 func_00344818(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x124) != 0;
+}
 
 struct Unk00344824_0;
 struct Unk00344824_0 {
@@ -54,7 +57,11 @@ extern "C" int func_00344924(void) {
     return 144;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_0034492C);
+extern "C" M2C_UNK func_003314A4();
+
+extern "C" void func_0034492C(void) {
+    func_003314A4();
+}
 
 extern "C" int func_00344948(void) {
     return 1;
@@ -64,13 +71,21 @@ extern "C" int func_00344950(void) {
     return 152;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_00344958);
+extern "C" M2C_UNK func_003314A4();
+
+extern "C" void func_00344958(void) {
+    func_003314A4();
+}
 
 extern "C" int func_00344974(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_0034497C);
+extern "C" M2C_UNK func_003314A4();
+
+extern "C" void func_0034497C(void) {
+    func_003314A4();
+}
 
 extern "C" int func_00344998(void) {
     return 26;
@@ -84,7 +99,11 @@ extern "C" int func_003449A8(void) {
     return 144;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_003449B0);
+extern "C" M2C_UNK func_003314A4();
+
+extern "C" void func_003449B0(void) {
+    func_003314A4();
+}
 
 extern "C" int func_003449CC(void) {
     return 1;
@@ -94,7 +113,11 @@ extern "C" int func_003449D4(void) {
     return 176;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034480C", func_003449DC);
+extern "C" M2C_UNK func_003314A4();
+
+extern "C" void func_003449DC(void) {
+    func_003314A4();
+}
 
 extern "C" int func_003449F8(void) {
     return 1;

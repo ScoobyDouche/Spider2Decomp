@@ -1,8 +1,15 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319D90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319DEC);
+extern "C" M2C_UNK func_003138CC(s32);
+extern "C" M2C_UNK func_00319E24();
+
+extern "C" void func_00319DEC(s32 arg0) {
+    func_00319E24();
+    func_003138CC(arg0);
+}
 
 struct Unk00319E18_0;
 struct Unk00319E18_0 {
@@ -18,7 +25,9 @@ extern "C" void func_00319E18(Unk00319E18_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319E24);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319ED0);
+extern "C" void func_00319ED0(void *arg0) {
+    M2C_FIELD(arg0, s16 *, 0xAE) = -1;
+}
 
 struct Unk00319EDC_0;
 struct Unk00319EDC_0 {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0040F99C);
 
@@ -76,15 +77,36 @@ extern "C" void func_004102B4(void) {
 extern "C" void func_004102BC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004102C4);
+extern "C" M2C_UNK func_00410974();
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004102E0);
+extern "C" void func_004102C4(void) {
+    func_00410974();
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004102FC);
+extern "C" M2C_UNK func_00410F04();
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410318);
+extern "C" void func_004102E0(void) {
+    func_00410F04();
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410334);
+extern "C" M2C_UNK func_004111C4();
+
+extern "C" void func_004102FC(void) {
+    func_004111C4();
+}
+
+extern "C" M2C_UNK func_00410F04();
+
+extern "C" void func_00410318(void) {
+    func_00410F04();
+}
+
+extern "C" M2C_UNK func_004113E8();
+
+extern "C" s32 func_00410334(s32 arg0) {
+    func_004113E8();
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0041035C);
 
@@ -135,7 +157,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004120E8);
 extern "C" void func_004121F4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004121FC);
+extern "C" M2C_UNK func_00457A7C();
+
+extern "C" void *func_004121FC(void *arg0) {
+    func_00457A7C();
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0041223C);
 
@@ -190,7 +222,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004133DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00413418);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00413448);
+extern "C" s32 func_00579D68(s8, s8);
+extern "C" s32 func_00579F38(s8, s8, M2C_UNK, M2C_UNK);
+
+extern "C" s32 func_00413448(void *arg0) {
+    do {
+
+    } while (func_00579D68(M2C_FIELD(arg0, s8 *, 0x64), M2C_FIELD(arg0, s8 *, 0x65)) != 6);
+    return func_00579F38(M2C_FIELD(arg0, s8 *, 0x64), M2C_FIELD(arg0, s8 *, 0x65), -1, 0) != 0;
+}
 
 extern "C" int func_0041349C(void) {
     return 23;

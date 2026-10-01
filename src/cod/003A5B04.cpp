@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A5B04);
 
@@ -27,7 +28,27 @@ extern "C" void func_003A78B8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A78C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A810C);
+extern "C" M2C_UNK func_00306C84(f32);
+extern "C" M2C_UNK func_0031E954(f32);
+extern "C" M2C_UNK func_00329B5C(f32);
+extern "C" M2C_UNK func_0033A910(f32);
+extern "C" M2C_UNK func_003914B0(f32);
+extern "C" M2C_UNK func_00398D3C(f32);
+extern "C" M2C_UNK func_0039E194(f32);
+extern "C" M2C_UNK func_003F6D04(f32);
+extern "C" M2C_UNK func_003FCCB0(M2C_UNK);
+
+extern "C" void func_003A810C(f32 fparg0) {
+    func_003FCCB0(4);
+    func_003914B0(fparg0);
+    func_0033A910(fparg0);
+    func_0039E194(fparg0);
+    func_00306C84(fparg0);
+    func_0031E954(fparg0);
+    func_003F6D04(fparg0);
+    func_00329B5C(fparg0);
+    func_00398D3C(fparg0);
+}
 
 extern "C" void func_003A8174(void) {
 }

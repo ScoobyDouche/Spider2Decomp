@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F368);
 
@@ -48,11 +49,34 @@ extern "C" void func_00320EE4(Unk00320EE4_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00320EF0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00320F48);
+extern "C" M2C_UNK func_0022D82C(s32, M2C_UNK);
+extern "C" M2C_UNK func_0031E848(void *);
+
+extern "C" void func_00320F48(void *arg0) {
+    s32 temp_4;
+
+    temp_4 = M2C_FIELD(arg0, s32 *, 0x140);
+    if (temp_4 != 0) {
+        func_0022D82C(temp_4, 3);
+        M2C_FIELD(arg0, s32 *, 0x140) = 0;
+        func_0031E848(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00320F88);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00321334);
+extern "C" M2C_UNK func_003C7EF0(void *);
+extern "C" M2C_UNK func_004D3514(s32);
+
+extern "C" void func_00321334(void *arg0) {
+    void *temp_16;
+
+    temp_16 = M2C_FIELD(arg0, void **, 0x98);
+    if (temp_16 != NULL) {
+        func_004D3514(M2C_FIELD(temp_16, s32 *, 4));
+        func_003C7EF0(temp_16);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032136C);
 
@@ -76,7 +100,11 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0031F368", D_006491F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003228C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00322AF8);
+extern "C" M2C_UNK func_003FC198(s32);
+
+extern "C" void func_00322AF8(s32 arg0) {
+    func_003FC198(arg0 + 0x54);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00322B14);
 
@@ -104,7 +132,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003236F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032370C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003237CC);
+extern "C" s32 func_00304244(s32, void *);
+extern "C" s32 func_003C7EA0(M2C_UNK);
+
+extern "C" void func_003237CC(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x124) = func_00304244(func_003C7EA0(0x14), arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323804);
 

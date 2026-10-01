@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001546B8", func_001546B8);
 
@@ -26,4 +27,8 @@ extern "C" void func_00154744(Unk00154744_0* a4, float f12, float f13) {
     a4->f5C = f13;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001546B8", func_00154750);
+extern "C" void *func_0014BB68();
+
+extern "C" void func_00154750(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x54) = (f32) M2C_FIELD(func_0014BB68(), f32 *, 4);
+}

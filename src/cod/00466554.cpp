@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466554);
 
@@ -23,7 +24,13 @@ extern "C" void func_0046683C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466844);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004668A4);
+extern "C" s32 func_0042047C(M2C_UNK *);
+extern "C" s32 D_006090CC;
+extern "C" M2C_UNK func_00466844;
+
+extern "C" void func_004668A4(void) {
+    D_006090CC = func_0042047C(&func_00466844);
+}
 
 extern "C" void func_004668CC(void) {
 }
@@ -36,7 +43,13 @@ extern "C" void func_004668DC(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004668E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_0046692C);
+extern "C" s32 func_0042047C(M2C_UNK *);
+extern "C" s32 D_006090D0;
+extern "C" M2C_UNK func_004668E4;
+
+extern "C" void func_0046692C(void) {
+    D_006090D0 = func_0042047C(&func_004668E4);
+}
 
 extern "C" void func_00466954(void) {
 }
@@ -45,7 +58,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_0046695C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004669D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466A50);
+extern "C" s32 func_0042047C(M2C_UNK *);
+extern "C" s32 D_006090D4;
+extern "C" s32 D_006090D8;
+extern "C" M2C_UNK func_0046695C;
+extern "C" M2C_UNK func_004669D0;
+
+extern "C" void func_00466A50(void) {
+    D_006090D4 = func_0042047C(&func_0046695C);
+    D_006090D8 = func_0042047C(&func_004669D0);
+}
 
 extern "C" void func_00466A8C(void) {
 }
@@ -84,7 +106,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467128);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467194);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467240);
+extern "C" s32 func_0041E824(s32, s32, M2C_UNK, s32 *);
+extern "C" s32 D_006090E4;
+
+extern "C" s32 func_00467240(s32 arg0, s32 arg1) {
+    s32 var_2;
+
+    D_006090E4 = 0;
+    var_2 = 0;
+    if (arg1 != 0) {
+        var_2 = func_0041E824(arg1, arg0, 0, &D_006090E4);
+    }
+    return var_2;
+}
 
 extern "C" void func_0046727C(void) {
 }

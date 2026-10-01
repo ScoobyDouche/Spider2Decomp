@@ -1,78 +1,155 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492060);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004921CC);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004921CC(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004921E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492238);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492238(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492254);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492290);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492290(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004922AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004922E8);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004922E8(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492304);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492384);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492384(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004923A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004923D4);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004923D4(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004923F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492424);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492424(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492440);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492474);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492474(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492490);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004924C4);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004924C4(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004924E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492514);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492514(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492530);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492564);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492564(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492580);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004925CC);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004925CC(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004925E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492634);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492634(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492650);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004926A0);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_004926A0(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_004926BC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_0049272C);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_0049272C(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492748);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492914);
+extern "C" M2C_UNK func_0041C22C();
+
+extern "C" void func_00492914(void) {
+    func_0041C22C();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492930);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492A7C);
+extern "C" M2C_UNK func_003D8F14();
+
+extern "C" void func_00492A7C(void) {
+    func_003D8F14();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492A98);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B44);
+extern "C" M2C_UNK func_0046E6A8(M2C_UNK, M2C_UNK);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492B64);
+extern "C" void func_00492B44(void) {
+    func_0046E6A8(1, 0xFFFF);
+}
+
+extern "C" M2C_UNK func_0046E6A8(M2C_UNK, M2C_UNK);
+
+extern "C" void func_00492B64(void) {
+    func_0046E6A8(0, 0xFFFF);
+}
 
 extern "C" void func_00492B84(void) {
 }

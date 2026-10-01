@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_00227138);
 
@@ -6,11 +7,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_0022725C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_002272AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_002272D4);
+extern "C" M2C_UNK func_00138D44();
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_002272F0);
+extern "C" void func_002272D4(void) {
+    func_00138D44();
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_0022730C);
+extern "C" M2C_UNK func_00138D60();
+
+extern "C" void func_002272F0(void) {
+    func_00138D60();
+}
+
+extern "C" M2C_UNK func_00138D7C();
+
+extern "C" void func_0022730C(void *arg0, void *arg1) {
+    u8 temp_3;
+    u8 temp_5;
+
+    func_00138D7C();
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    temp_3 = M2C_FIELD(arg1, u8 *, 0xC);
+    if (temp_3 != M2C_FIELD(arg0, u8 *, 0xC)) {
+        M2C_FIELD(arg0, u8 *, 0xC) = temp_3;
+    }
+    temp_5 = M2C_FIELD(arg1, u8 *, 0xD);
+    if (temp_5 != M2C_FIELD(arg0, u8 *, 0xD)) {
+        M2C_FIELD(arg0, u8 *, 0xD) = temp_5;
+    }
+}
 
 extern "C" void func_00227364(void) {
 }
