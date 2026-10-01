@@ -17,8 +17,11 @@ from elftools.elf.relocation import RelocationSection
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ELF = open(f"{ROOT}/baserom/SLUS_207.76", "rb").read()
-SIZES = dict((int(a, 16), int(s, 16)) for a, s in
-             re.findall(r"nonmatching func_([0-9A-F]{8}), (0x[0-9A-F]+)", open(f"{ROOT}/asm/cod/000000.s").read()))
+def func_asm(addr_hex):
+    return open(glob.glob(f"{ROOT}/asm/nonmatchings/*/*/func_{addr_hex}.s")[0]).read()
+
+SIZES = {int(os.path.basename(t)[2:10], 16): int(re.search(r"nonmatching \w+, (0x[0-9A-F]+)",
+         func_asm(os.path.basename(t)[2:10])).group(1), 16) for t in glob.glob(f"{HERE}/t_*.cpp")}
 AS = f"{ROOT}/.venv/bin/mips-linux-gnu-as"
 CD = f"{ROOT}/compilers/ps2"
 WIBO = f"{ROOT}/compilers/wibo"
@@ -80,7 +83,7 @@ FLAGSETS = {k: v.split() for k, v in {
     "Os": "-Os -G0",
     "O1-sched": "-O1 -G0 -fschedule-insns -fschedule-insns2",
     "O2-sa": "-O2 -G0 -fno-strict-aliasing",
-    "game": "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2",
+    "game": "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2 -malign-functions=2",
 }.items()}
 if os.environ.get("FL"):
     FLAGSETS = {k: v for k, v in FLAGSETS.items() if k in os.environ["FL"].split(",")}
@@ -102,7 +105,7 @@ elif __name__ == "__main__":
             print(f"{c:<22}" + "".join(row))
 
 
-def diff(addr_hex, cid, flags=("-O2", "-G0", "-fno-strict-aliasing", "-fno-exceptions", "-fno-rtti", "-malign-loops=2")):
+def diff(addr_hex, cid, flags=("-O2", "-G0", "-fno-strict-aliasing", "-fno-exceptions", "-fno-rtti", "-malign-loops=2", "-malign-functions=2")):
     """Side-by-side disassembly of one test vs the ELF: probe.py --diff ADDR COMPILER"""
     src = f"{HERE}/t_{addr_hex}.cpp"
     got, err = build(cid, src, list(flags))
@@ -114,7 +117,7 @@ def diff(addr_hex, cid, flags=("-O2", "-G0", "-fno-strict-aliasing", "-fno-excep
         capture_output=True, text=True).stdout.splitlines() if re.match(r"\s+[0-9a-f]+:\t", l)]
     addr = int(addr_hex, 16)
     want = []
-    for l in open(f"{ROOT}/asm/cod/000000.s").read().split(f"glabel func_{addr_hex}\n", 1)[1].split("endlabel")[0].splitlines():
+    for l in func_asm(addr_hex).split(f"glabel func_{addr_hex}\n", 1)[1].split("endlabel")[0].splitlines():
         m = re.match(r"\s+/\* \w+ \w+ (\w{8}) \*/\s+(.*)", l)
         if m:
             want.append((m.group(1), m.group(2).strip()))

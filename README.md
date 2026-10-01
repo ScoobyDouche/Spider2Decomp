@@ -66,7 +66,7 @@ that instead: `python3 setup.py /path/to/SLUS_207.76`.
 
 After the first run, commit these (they contain no game data):
 
-- `SLUS_207.76.sha1`
+- `SLUS_207.76.sha1`, `SLUS_207.76.rom.sha1`
 - `SLUS_207.76.yaml`
 - `symbol_addrs.txt`
 - `linker_script_extra.ld`
@@ -85,14 +85,47 @@ does, stop and fix `.gitignore` before committing.
       changes the retail build had (packed `sd` register saves, FP saves after
       them, scheduler cost tweaks, no sibling calls). `tools/compiler/build.sh`
       rebuilds it from source as `compilers/ps2/ee-gcc2.9-991111-sm2`. Flags:
-      `-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2`.
+      `-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2
+      -malign-functions=2`.
       `tools/cc_probe/` has 12 hand-decompiled functions and 10 match
       byte for byte. The other two differ only in the order of 1–4 prologue
       instructions
 - [ ] Identify and label SDK/library code (libc, `libkernl`, `libgraph`, `libpad`, ...)
       so effort goes into game code
-- [ ] Add a build (`configure.py` + ninja) that reassembles `asm/` into a matching ELF
+- [x] Matching build (`configure.py` + ninja): every `src/` file goes through
+      the game compiler and the linked image is byte-identical to the retail one.
+      10 functions are decompiled so far (the probe set)
+- [ ] Real file boundaries. The 1,491 `src/cod/<addr>.cpp` files are guesses
+      (`tools/find_tu_bounds.py`); merge/split them as files get identified
+- [ ] Give the `.rodata`/`.data` blobs to their files, so decompiled functions can
+      own their float constants, strings and jump tables
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
+
+## Building
+
+```sh
+tools/compiler/build.sh      # once: the game's compiler
+python3 configure.py         # runs splat if asm/ is missing, writes build.ninja
+ninja                        # builds build/SLUS_207.76.rom and checks its SHA-1
+python3 tools/romdiff.py     # on a mismatch: which functions differ / drifted
+python3 tools/romdiff.py func_001FBDE4   # side-by-side disassembly of one
+```
+
+The target is the ELF's loadable image (`objcopy -O binary`, what splat splits),
+not the ELF file itself: its non-loaded sections (`.DVP` overlay tables, `.mdebug`,
+`.reginfo`) aren't rebuilt.
+
+Layout: `src/cod/<addr>.cpp` is one (provisional) source file. Each undecompiled
+function is an `INCLUDE_ASM` line pulling in `asm/nonmatchings/cod/<addr>/func_X.s`.
+To decompile one, replace that line with C++. Until a function has a real
+name, declare it and its callees `extern "C"` with their `func_X` names so the
+asm around it still links. `tools/cc.sh` is the compile pipeline: ee-gcc `-S`,
+`move`→`daddu`, GNU as, `.text` alignment set to 4 (the game's objects were
+linked without padding).
+
+The `.rodata` and `.data` sections are still single blobs, so a decompiled
+function can't use string literals, float constants other than 0, or `switch`
+jump tables yet: they would land in the wrong place.
 
 ## Compiler
 

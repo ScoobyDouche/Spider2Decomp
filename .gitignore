@@ -40,3 +40,8 @@ Thumbs.db
 .remember/
 compilers/
 tools/cc_probe/out/
+
+# ---- Ninja ----
+build.ninja
+.ninja_log
+.ninja_deps

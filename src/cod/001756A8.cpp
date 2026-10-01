@@ -1,0 +1,39 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001756A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175708);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_0017575C);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001757AC);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175834);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175CD8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175EA0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175EBC);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176088);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176100);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_0017611C);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176124);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001763C4);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001763D0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001763E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176418);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176488);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001764F4);
+
+INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176640);

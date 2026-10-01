@@ -1,0 +1,19 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_004009D4);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00401250);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00401408);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402478);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402494);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402548);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402C4C);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402CC0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402CDC);
