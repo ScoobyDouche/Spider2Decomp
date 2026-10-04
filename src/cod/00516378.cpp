@@ -157,7 +157,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051903C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00519208);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005199A0);
+extern "C" M2C_UNK D_00611FB0__005199A0 __asm__("D_00611FB0");
+
+extern "C" void func_005199A0(s32 arg0) {
+    M2C_UFIELD(&D_00611FB0__005199A0, 0) = M2C_UFIELD(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005199C0);
 

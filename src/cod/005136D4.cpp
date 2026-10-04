@@ -93,7 +93,9 @@ extern "C" void func_00513944(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f3
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513988);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513AA8);
+extern "C" void func_00513AA8(s32 arg0, s32 arg1) {
+    M2C_UFIELD(arg1, 0) = M2C_UFIELD(arg0, 0x6C);
+}
 
 extern "C" M2C_UNK func_00513988(M2C_UNK, M2C_UNK);
 

@@ -538,6 +538,10 @@ def main():
                 if glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))]
         print(f"placed {place_all(todo, log)} of {len(todo)} saved matches")
         return
+    only = None
+    if "--only" in sys.argv:   # only functions whose asm matches this regex
+        i = sys.argv.index("--only")
+        only = re.compile(sys.argv.pop(i + 1))
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:
         for n in args:
@@ -549,6 +553,8 @@ def main():
         unit = src.stem
         for n in re.findall(r'^INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);', src.read_text(), re.M):
             paths.append(str(ROOT / f"asm/nonmatchings/cod/{unit}/{n}.s"))
+    if only:
+        paths = [p for p in paths if only.search(Path(p).read_text())]
     print(f"{len(paths)} asm functions to try")
     with Pool(os.cpu_count()) as pool:
         results = [r for r in pool.imap_unordered(attempt, paths, chunksize=8) if r]

@@ -7,7 +7,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004168A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004170A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_00417238);
+extern "C" void func_00417238(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, f32 fparg0) {
+    void *temp_2;
+    void *temp_3;
+
+    M2C_UCOPY(arg0, 0, arg1, 0, 16);
+    M2C_UCOPY(arg0, 0x10, arg2, 0, 16);
+    temp_2 = arg0 + 0x20;
+    temp_3 = arg0 + 0x2C;
+    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg3, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg3, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg3, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) M2C_FIELD(arg4, f32 *, 0);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg4, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg4, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x38) = fparg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004172B8);
 

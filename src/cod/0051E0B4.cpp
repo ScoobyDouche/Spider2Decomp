@@ -7,7 +7,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E204);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E240);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E268);
+extern "C" void func_0051E268(s32 arg0, s32 arg1) {
+    M2C_UFIELD(arg1, 0) = M2C_UFIELD(arg0, 0x14);
+}
 
 extern "C" M2C_UNK func_0051E0B4(M2C_UNK, M2C_UNK);
 

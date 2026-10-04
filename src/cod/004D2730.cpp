@@ -43,7 +43,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D31FC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D32BC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3308);
+extern "C" M2C_UNK D_0060A4E8__004D3308 __asm__("D_0060A4E8");
+
+extern "C" void func_004D3308(s32 arg0) {
+    M2C_UCOPY(&D_0060A4E8__004D3308, 0, arg0, 0, 32);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004D2730", D_0067749C);
 
