@@ -9,7 +9,14 @@ extern "C" void func_00464144(void) {
 extern "C" void func_0046414C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464154);
+extern "C" M2C_UNK func_0030ECA4__00464154(void *, M2C_UNK) __asm__("func_0030ECA4");
+extern "C" M2C_UNK D_00671B60__00464154 __asm__("D_00671B60");
+
+extern "C" M2C_UNK **func_00464154(M2C_UNK **arg0) {
+    func_0030ECA4__00464154(arg0, 0);
+    *arg0 = &D_00671B60__00464154;
+    return arg0;
+}
 
 extern "C" M2C_UNK func_0030ED1C__0046418C(void *) __asm__("func_0030ED1C");
 extern "C" M2C_UNK D_00671B60__0046418C __asm__("D_00671B60");

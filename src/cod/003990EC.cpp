@@ -50,7 +50,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_00399894);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_00399968);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_00399B54);
+extern "C" s32 func_00399B54(void *arg0, s32 arg1) {
+    if ((arg1 >= 0) && (arg1 < (s32) M2C_FIELD(arg0, u16 *, 0x2C))) {
+        return M2C_FIELD(arg0, s32 *, 0x28) + ((arg1 & 0xFFFF) * 0x30);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_00399B88);
 

@@ -82,7 +82,14 @@ extern "C" s32 func_002315A0(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xA0) + ((arg1 & 0xFFFF) * 0xC);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_002315B8);
+extern "C" void func_002315B8(void *arg0, s32 arg1, void *arg2) {
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0xA0) + ((arg1 & 0xFFFF) * 0xC);
+    M2C_FIELD(temp_3, f32 *, 0) = (f32) M2C_FIELD(arg2, f32 *, 0);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg2, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg2, f32 *, 8);
+}
 
 extern "C" void func_002315E8(void *arg0, void *arg1) {
     void *temp_2;

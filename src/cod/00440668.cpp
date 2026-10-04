@@ -21,19 +21,62 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440E84);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440F10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440F8C);
+extern "C" s32 func_00442D08__00440F8C(s32) __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__00440F8C __asm__("D_00608C44");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440FEC);
+extern "C" void *func_00440F8C(void *arg0, s32 arg1) {
+    void *temp_3;
+    void *temp_3_2;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441024);
+    temp_3 = *D_00608C44__00440F8C + (func_00442D08__00440F8C(arg1) * 0xB8);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(temp_3, f32 *, 0xA0);
+    temp_3_2 = temp_3 + 0xA0;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_3_2, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_3_2, f32 *, 8);
+    return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044105C);
+extern "C" s32 func_00442D08__00440FEC() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__00440FEC __asm__("D_00608C44");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441094);
+extern "C" s32 func_00440FEC(void) {
+    return *D_00608C44__00440FEC + (func_00442D08__00440FEC() * 0xB8) + 0x34;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004410CC);
+extern "C" s32 func_00442D08__00441024() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__00441024 __asm__("D_00608C44");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441104);
+extern "C" s32 func_00441024(void) {
+    return *D_00608C44__00441024 + (func_00442D08__00441024() * 0xB8) + 0x44;
+}
+
+extern "C" s32 func_00442D08__0044105C() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__0044105C __asm__("D_00608C44");
+
+extern "C" s32 func_0044105C(void) {
+    return *D_00608C44__0044105C + (func_00442D08__0044105C() * 0xB8) + 0x54;
+}
+
+extern "C" s32 func_00442D08__00441094() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__00441094 __asm__("D_00608C44");
+
+extern "C" s32 func_00441094(void) {
+    return *D_00608C44__00441094 + (func_00442D08__00441094() * 0xB8) + 0x64;
+}
+
+extern "C" s32 func_00442D08__004410CC() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__004410CC __asm__("D_00608C44");
+
+extern "C" s32 func_004410CC(void) {
+    return *D_00608C44__004410CC + (func_00442D08__004410CC() * 0xB8) + 0x74;
+}
+
+extern "C" s32 func_00442D08__00441104() __asm__("func_00442D08");
+extern "C" s32 *D_00608C44__00441104 __asm__("D_00608C44");
+
+extern "C" s32 func_00441104(void) {
+    return *D_00608C44__00441104 + (func_00442D08__00441104() * 0xB8) + 0x84;
+}
 
 extern "C" s32 func_0044113C(void *arg0, void *arg1) {
     s32 var_4;

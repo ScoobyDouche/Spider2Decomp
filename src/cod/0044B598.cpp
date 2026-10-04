@@ -33,7 +33,12 @@ extern "C" void func_0044B978(void) {
     func_0044B908();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B994);
+extern "C" s32 func_0044B994(void *arg0, s32 arg1) {
+    if ((arg1 >= 0) && (arg1 < (s32) M2C_FIELD(arg0, u16 *, 0x24))) {
+        return M2C_FIELD(arg0, s32 *, 0x20) + ((arg1 & 0xFFFF) * 0x2C);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B9C8);
 

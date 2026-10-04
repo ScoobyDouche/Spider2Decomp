@@ -50,6 +50,13 @@ extern "C" void *func_003F0B68(void *arg0, void *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0B8C);
+extern "C" M2C_UNK func_003ECF80__003F0B8C(void *) __asm__("func_003ECF80");
+extern "C" M2C_UNK D_00664378__003F0B8C __asm__("D_00664378");
+
+extern "C" M2C_UNK **func_003F0B8C(M2C_UNK **arg0) {
+    func_003ECF80__003F0B8C(arg0);
+    *arg0 = &D_00664378__003F0B8C;
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0BC0);
