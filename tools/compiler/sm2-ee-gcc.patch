@@ -22,6 +22,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    no errno check
  - float constants other than 0.0 come from the constant pool, addressed through
    a register (lui/addiu, then lwc1 0(reg)); never li.s
+ - gas may not move the last insn of an unsplit block move (ldl/ldr, sdl/sdr)
+   into a following delay slot
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -38,7 +40,7 @@ index c4e29c77..5ad2d89b 100644
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..be3b21e0 100644
+index ead57073..a026521f 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
 @@ -348,7 +348,7 @@ char mips_reg_names[][8] =
@@ -103,7 +105,20 @@ index ead57073..be3b21e0 100644
  /* We need a lot of little routines to check constant values on the
     mips16.  These are used to figure out how long the instruction will
     be.  It would be much better to do this using constraints, but
-@@ -4646,6 +4667,9 @@ override_options ()
+@@ -3686,6 +3707,12 @@ output_block_move (insn, operands, num_regs, move_type)
+ 	}
+     }
+ 
++  /* SM2: the game's assembler never moved the last insn of an unsplit
++     block move into a following delay slot (`sdr; jr $31; nop`); modern
++     gas would.  An empty noreorder region stops it there too.  */
++  if (move_type == BLOCK_MOVE_NORMAL && set_noreorder == 0)
++    fputs ("\t.set\tnoreorder\n\t.set\treorder\n", asm_out_file);
++
+   return "";
+ }
+ 
+@@ -4646,6 +4673,9 @@ override_options ()
  			|| (regno == MD_REG_FIRST
  			    && size == 2 * UNITS_PER_WORD)));
  
@@ -113,7 +128,7 @@ index ead57073..be3b21e0 100644
  	  else if (MD1_REG_P (regno))
  	    temp = (class == MODE_INT
  		    && (size <= UNITS_PER_WORD
-@@ -5768,6 +5792,72 @@ mips_output_float (stream, value)
+@@ -5768,6 +5798,72 @@ mips_output_float (stream, value)
  
  */
  
@@ -186,7 +201,7 @@ index ead57073..be3b21e0 100644
  HOST_WIDE_INT
  compute_frame_size (size)
       HOST_WIDE_INT size;	/* # of var. bytes allocated */
-@@ -5787,6 +5877,8 @@ compute_frame_size (size)
+@@ -5787,6 +5883,8 @@ compute_frame_size (size)
  
    gp_reg_size = 0;
    fp_reg_size = 0;
@@ -195,7 +210,7 @@ index ead57073..be3b21e0 100644
    mask = 0;
    fmask	= 0;
    extra_size = MIPS_STACK_ALIGN (((TARGET_ABICALLS) ? UNITS_PER_WORD : 0));
-@@ -5827,7 +5919,7 @@ compute_frame_size (size)
+@@ -5827,7 +5925,7 @@ compute_frame_size (size)
  		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
  		      <= 4))))
  	{
@@ -204,7 +219,7 @@ index ead57073..be3b21e0 100644
  	  mask |= 1L << (regno - GP_REG_FIRST);
  
  	  /* The entry and exit pseudo instructions can not save $17
-@@ -5867,8 +5959,10 @@ compute_frame_size (size)
+@@ -5867,8 +5965,10 @@ compute_frame_size (size)
  	}
      }
  
@@ -217,7 +232,7 @@ index ead57073..be3b21e0 100644
  
    /* The gp reg is caller saved in the 32 bit ABI, so there is no need
       for leaf routines (total_size == extra_size) to save the gp reg.
-@@ -5919,9 +6013,9 @@ compute_frame_size (size)
+@@ -5919,9 +6019,9 @@ compute_frame_size (size)
           top of the stack.  */
        if (! mips_entry)
  	offset = (args_size + extra_size + var_size
@@ -229,7 +244,7 @@ index ead57073..be3b21e0 100644
  
        current_frame_info.gp_sp_offset = offset;
        current_frame_info.gp_save_offset = offset - total_size;
-@@ -6070,7 +6164,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6070,7 +6170,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
        gp_offset = current_frame_info.gp_sp_offset;
        end_offset
  	= gp_offset - (current_frame_info.gp_reg_size
@@ -238,7 +253,7 @@ index ead57073..be3b21e0 100644
  
        if (gp_offset < 0 || end_offset < 0)
  	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
-@@ -6177,9 +6271,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6177,9 +6277,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  	  && large_offset <= 32767)
  	base_offset += current_function_outgoing_args_size;
  
@@ -258,7 +273,7 @@ index ead57073..be3b21e0 100644
  	    if (file == 0)
  	      {
  		rtx reg_rtx;
-@@ -6261,7 +6364,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6261,7 +6370,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  			  }
  		      }
  		    fprintf (file, "\t%s\t%s,",
@@ -269,7 +284,7 @@ index ead57073..be3b21e0 100644
  			      ? (store_p) ? "sd" : "ld"
  			      : (store_p) ? "sw" : "lw"),
  			     reg_names[r]);
-@@ -6277,8 +6382,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6277,8 +6388,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  		  }
  
  	      }
@@ -279,7 +294,7 @@ index ead57073..be3b21e0 100644
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
-@@ -8746,7 +8851,10 @@ mips_r5900_lengthen_loops (first)
+@@ -8746,7 +8857,10 @@ mips_r5900_lengthen_loops (first)
  		  int distance 
  		    = n - seen_before [INSN_UID (XEXP (target, 0))];
  
