@@ -24,6 +24,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    a register (lui/addiu, then lwc1 0(reg)); never li.s
  - gas may not move the last insn of an unsplit block move (ldl/ldr, sdl/sdr)
    into a following delay slot
+ - a cycle opens with a ready prologue register save rather than a plain ALU
+   insn at most two priority levels more urgent (not an argument-register copy)
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -624,7 +626,7 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..141a6b8d 100644
+index e42115a9..8bc5f188 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,8 @@ static int target_units = 0;
@@ -654,7 +656,7 @@ index e42115a9..141a6b8d 100644
  		  }
  	    }
  
-@@ -4051,6 +4048,74 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4048,102 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -726,10 +728,38 @@ index e42115a9..141a6b8d 100644
 +  return GET_CODE (pat) == SET && GET_CODE (SET_SRC (pat)) == HIGH;
 +}
 +
++/* Nonzero if INSN is a prologue register save (a frame-related store).  */
++
++static int
++sm2_frame_store_p (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  return (RTX_FRAME_RELATED_P (insn)
++	  && GET_CODE (pat) == SET && GET_CODE (SET_DEST (pat)) == MEM);
++}
++
++/* Nonzero if INSN issues on the integer ALUs and doesn't copy an
++   argument register.  */
++
++static int
++sm2_alu_insn_p (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  int unit = insn_unit (insn);
++  if (unit < 0 || strcmp (function_units[unit].name, "alu"))
++    return 0;
++  return ! (GET_CODE (pat) == SET
++	    && GET_CODE (SET_SRC (pat)) == REG
++	    && GET_CODE (SET_DEST (pat)) == REG
++	    && FUNCTION_ARG_REGNO_P (REGNO (SET_SRC (pat))));
++}
++
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,6 +4134,29 @@ rank_for_schedule (x, y)
+@@ -4069,6 +4162,29 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -759,7 +789,7 @@ index e42115a9..141a6b8d 100644
    if (priority_val)
      return priority_val;
  
-@@ -4124,16 +4212,33 @@ rank_for_schedule (x, y)
+@@ -4124,16 +4240,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -796,7 +826,7 @@ index e42115a9..141a6b8d 100644
  
    val = depend_count2 - depend_count1;
    if (val)
-@@ -4412,13 +4517,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4545,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -813,7 +843,7 @@ index e42115a9..141a6b8d 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6845,10 +6947,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +6975,54 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -829,6 +859,28 @@ index e42115a9..141a6b8d 100644
 +	     different unit than the first, when there is one: the game pairs
 +	     a `lui' with the `ld $31' rather than with a register copy of
 +	     higher priority.  */
++	  /* SM2: a cycle opens with a ready prologue register save rather
++	     than a plain ALU insn at most two priority levels more urgent;
++	     the ALU insn then pairs with it (see below).  Not ahead of a
++	     copy out of an argument register.  */
++	  if (reload_completed && sm2_first_unit < 0 && i > 0
++	      && sm2_alu_insn_p (ready[i])
++	      && actual_hazard (insn_unit (ready[i]), ready[i], clock_var, 0) == 0)
++	    {
++	      int k;
++	      for (k = i - 1; k >= 0; k--)
++		if (sm2_frame_store_p (ready[k])
++		    && INSN_PRIORITY (ready[i]) - INSN_PRIORITY (ready[k]) <= 2
++		    && insn_unit (ready[k]) != insn_unit (ready[i])
++		    && actual_hazard (insn_unit (ready[k]), ready[k], clock_var, 0) == 0)
++		  break;
++	      if (k >= 0)
++		{
++		  rtx t = ready[k];
++		  memmove (&ready[k], &ready[k + 1], (i - k) * sizeof (rtx));
++		  ready[i] = t;
++		}
++	    }
 +	  if (reload_completed && sm2_first_unit >= 0)
 +	    {
 +	      int k;
@@ -848,7 +900,7 @@ index e42115a9..141a6b8d 100644
  
  	  if (cost > 1)
  	    {
-@@ -6920,6 +7044,8 @@ schedule_block (bb, rgn_n_insns)
+@@ -6920,6 +7094,8 @@ schedule_block (bb, rgn_n_insns)
  		}
  
  	      last_scheduled_insn = insn;
