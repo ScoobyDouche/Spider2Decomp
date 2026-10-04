@@ -1,6 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_00422488__ext() __asm__("func_00422488");
+
+extern "C" M2C_UNK func_00421E90__ext() __asm__("func_00421E90");
+
 extern "C" M2C_UNK func_00421EDC__ext() __asm__("func_00421EDC");
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420698);
@@ -109,10 +113,10 @@ extern "C" void *func_00421DAC(void *arg0) {
 }
 
 extern "C" M2C_UNK func_003C7EF0(s32);
-extern "C" M2C_UNK func_00421E90();
+extern "C" M2C_UNK func_00421E90__ext() __asm__("func_00421E90");
 
 extern "C" void func_00421DE0(s32 arg0, s32 arg1) {
-    func_00421E90();
+    func_00421E90__ext();
     if (arg1 & 1) {
         func_003C7EF0(arg0);
     }
@@ -131,7 +135,26 @@ extern "C" void func_00421E24(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421E50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421E90);
+extern "C" M2C_UNK func_003C7F0C__00421E90(s32) __asm__("func_003C7F0C");
+extern "C" void func_00421E90(void *arg0)
+{
+  u32 temp_4;
+  if ((*((s32 *) (((u8 *) arg0) + 8))) & 1)
+  {
+    goto block_3;
+  }
+  temp_4 = *((s32 *) (((s8 *) arg0) + 4));
+  if (temp_4 == 0)
+  {
+    goto block_3;
+  }
+  func_003C7F0C__00421E90(temp_4);
+  *((s32 *) (4 + ((s8 *) arg0))) = 0;
+  *((s32 *) (((s8 *) arg0) + 0)) = 0;
+  block_3:
+  return;
+
+}
 
 extern "C" s32 func_003C7EC8__00421EDC(s32) __asm__("func_003C7EC8");
 extern "C" M2C_UNK func_0058BBD4__00421EDC(s32, M2C_UNK, s32) __asm__("func_0058BBD4");
@@ -180,17 +203,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004220DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004223A4);
 
-extern "C" M2C_UNK func_00422488();
+extern "C" M2C_UNK func_00422488__ext() __asm__("func_00422488");
 
 extern "C" void *func_00422438(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x108) = arg1;
-    func_00422488();
+    func_00422488__ext();
     return arg0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422464);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422488);
+extern "C" void func_00422488(void *arg0)
+{
+  *((void **) (((s8 *) arg0) + 0x100)) = arg0;
+  *((void **) (0x104 + ((u8 *) arg0))) = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422494);
 

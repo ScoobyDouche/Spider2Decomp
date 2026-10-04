@@ -1,6 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_00457C9C__ext() __asm__("func_00457C9C");
+
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457A7C);
 
 extern "C" s32 func_00457AB0(s32 arg0) {
@@ -12,7 +14,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457AD8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457B38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457C9C);
+extern "C" u8 func_003C7F0C__00457C9C(s32 *) __asm__("func_003C7F0C");
+extern "C" void func_00457C9C(void *arg0)
+{
+  void *temp_3;
+  u32 *temp_4;
+  temp_4 = *((u32 **) (0 + ((s8 *) arg0)));
+  if (NULL != temp_4)
+  {
+    temp_3 = *((void **) (((s8 *) arg0) + 8));
+    if (NULL != temp_3)
+    {
+      *temp_4 = *((s16 **) (((u8 *) temp_3) + 4));
+      *((s32 **) (((u8 *) temp_3) + 4)) = temp_4;
+    }
+    else
+    {
+      func_003C7F0C__00457C9C(temp_4);
+    }
+    *((s32 **) (0 + ((s8 *) arg0))) = NULL;
+    *((void **) (8 + ((s8 *) arg0))) = NULL;
+    *((s32 *) (4 + ((u8 *) arg0))) = 0;
+  }
+}
 
 struct Unk00457CF8_A;
 struct Unk00457CF8_B { int x; };
@@ -28,10 +52,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457D28);
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457D84);
 
 extern "C" M2C_UNK func_003C7EF0(s32);
-extern "C" M2C_UNK func_00457C9C();
+extern "C" M2C_UNK func_00457C9C__ext() __asm__("func_00457C9C");
 
 extern "C" void func_00457DD0(s32 arg0, s32 arg1) {
-    func_00457C9C();
+    func_00457C9C__ext();
     if (arg1 & 1) {
         func_003C7EF0(arg0);
     }
@@ -64,7 +88,7 @@ extern "C" s32 func_00457FF4(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045801C);
 
 extern "C" void func_00458048(s32 arg0, void *arg1) {
-    func_00457C9C();
+    func_00457C9C__ext();
     func_00457B38(arg0, M2C_FIELD(arg1, s32 *, 0), M2C_FIELD(arg1, s32 *, 4));
 }
 
