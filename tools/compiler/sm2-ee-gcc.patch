@@ -609,7 +609,7 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..627d8ab1 100644
+index e42115a9..141a6b8d 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,8 @@ static int target_units = 0;
@@ -781,7 +781,24 @@ index e42115a9..627d8ab1 100644
  
    val = depend_count2 - depend_count1;
    if (val)
-@@ -6845,10 +6950,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -4412,13 +4517,10 @@ create_reg_dead_note (reg, insn)
+      there will be none left at the end.  If we run out early, then there
+      is a bug somewhere in flow, combine and/or sched.  */
+ 
++  /* SM2: flow keeps no death notes for the restored R5900 FPU accumulator
++     (facc), so a block using it can run out; make a note as for regions.  */
+   if (dead_notes == 0)
+-    {
+-      if (current_nr_blocks <= 1)
+-	abort ();
+-      else
+-	link = alloc_EXPR_LIST (REG_DEAD, NULL_RTX, NULL_RTX);
+-    }
++    link = alloc_EXPR_LIST (REG_DEAD, NULL_RTX, NULL_RTX);
+   else
+     {
+       /* Number of regs killed by REG.  */
+@@ -6845,10 +6947,32 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -816,7 +833,7 @@ index e42115a9..627d8ab1 100644
  
  	  if (cost > 1)
  	    {
-@@ -6920,6 +7047,8 @@ schedule_block (bb, rgn_n_insns)
+@@ -6920,6 +7044,8 @@ schedule_block (bb, rgn_n_insns)
  		}
  
  	      last_scheduled_insn = insn;
