@@ -548,11 +548,25 @@ def place(name, code):
         keep.append(l)
     block = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip("\n")
     # Earlier code in the file may have declared this function with a guessed
-    # signature; make those prototypes agree with the definition.
+    # signature (e.g. no arguments): those callers keep theirs through a
+    # private alias of the same symbol.
     m = re.search(rf'^(extern "C" [^\n;{{]*\b{name}\([^)]*\))\s*\{{', block, re.M)
     if m:
         proto = m.group(1) + ";"
-        t = re.sub(rf'^extern "C" [^\n;{{]*\b{name}\([^)]*\);[ \t]*$', lambda _: proto, t, flags=re.M)
+        old_re = rf'^extern "C" ([^\n;{{]*?)\b{name}(\([^\n;{{]*\));[ \t]*$'
+        olds = [o.group(0).strip() for o in re.finditer(old_re, t, re.M)]
+        if any(o != proto for o in olds):
+            t = re.sub(old_re, lambda o: f'extern "C" {o.group(1)}{name}__ext{o.group(2)} __asm__("{name}");',
+                       t, flags=re.M)
+            head, sep, tail = t.partition(line)
+            head = re.sub(rf"(?<!\")\b{name}\b(?!__ext)", f"{name}__ext", head)
+            tail = re.sub(rf"(?<!\")\b{name}\b(?!__ext)", f"{name}__ext", tail)
+            t = head + sep + tail
+            # Uses may come before the first declaration: declare it up top too.
+            alias = re.search(rf'^extern "C" [^\n]*\b{name}__ext\b[^\n]*$', t, re.M).group(0)
+            incs = list(re.finditer(r'^#include [^\n]*\n', t, re.M))
+            at = incs[-1].end() if incs else 0
+            t = t[:at] + "\n" + alias + "\n" + t[at:]
     new = t.replace(line, block)
     if "M2C_" in block and '#include "m2c_macros.h"' not in new:
         new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)

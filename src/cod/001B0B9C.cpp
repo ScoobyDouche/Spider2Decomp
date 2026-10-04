@@ -1,9 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_001B0C00__ext() __asm__("func_001B0C00");
+
 INCLUDE_ASM("asm/nonmatchings/cod/001B0B9C", func_001B0B9C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B0B9C", func_001B0C00);
+extern "C" M2C_UNK func_001B0980__001B0C00(void *, M2C_UNK) __asm__("func_001B0980");
+
+extern "C" void func_001B0C00(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    func_001B0980__001B0C00(arg0, 0);
+}
 
 extern "C" M2C_UNK func_001480B8(s32, M2C_UNK);
 extern "C" M2C_UNK func_001B0A1C(s32 *);
@@ -55,10 +64,10 @@ extern "C" void func_001B12DC(void)
   func_001B0C2C__001B12DC();
 }
 
-extern "C" M2C_UNK func_001B0C00();
+extern "C" M2C_UNK func_001B0C00__ext() __asm__("func_001B0C00");
 
 extern "C" void func_001B12F8(void) {
-    func_001B0C00();
+    func_001B0C00__ext();
 }
 
 extern "C" int func_001B1314(void) {

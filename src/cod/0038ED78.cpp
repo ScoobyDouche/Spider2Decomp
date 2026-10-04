@@ -1,6 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_00395A38__ext() __asm__("func_00395A38");
+
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038ED78);
 
 extern "C" void func_0038F6D0(void *arg0, s32 arg1) {
@@ -1632,7 +1634,11 @@ extern "C" void func_003959EC(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395A18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395A38);
+extern "C" M2C_UNK func_0039570C__00395A38(s32) __asm__("func_0039570C");
+
+extern "C" void func_00395A38(void *arg0) {
+    func_0039570C__00395A38(M2C_FIELD(arg0, s32 *, 0xF4) - 0x18);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659CE8);
 
@@ -1642,16 +1648,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395A58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395B40);
 
-extern "C" M2C_UNK func_00395A38();
+extern "C" M2C_UNK func_00395A38__ext() __asm__("func_00395A38");
 
 extern "C" void func_00395C70(void) {
-    func_00395A38();
+    func_00395A38__ext();
 }
 
-extern "C" M2C_UNK func_00395A38();
+extern "C" M2C_UNK func_00395A38__ext() __asm__("func_00395A38");
 
 extern "C" void func_00395C8C(void) {
-    func_00395A38();
+    func_00395A38__ext();
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395CA8);
