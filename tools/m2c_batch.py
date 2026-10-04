@@ -83,6 +83,13 @@ def fix_ptr_steps(code):
     return code
 
 
+def fix_this_adjust(code):
+    """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
+    m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
+    something wider (`void **`), which scales the delta. Add it as bytes."""
+    return re.sub(r"(?<![\w.>)\]])(\w+) \+ (M2C_FIELD\([^,()]+, s16 \*,)", r"(void *)\1 + \2", code)
+
+
 STACK_TYPES = {"lw": "s32", "sw": "s32", "lwc1": "f32", "swc1": "f32", "lh": "s16", "lhu": "u16",
                "sh": "s16", "lb": "s8", "lbu": "u8", "sb": "s8", "ld": "s64", "sd": "s64",
                "lq": "s128", "sq": "s128", "lwu": "u32"}
@@ -299,11 +306,32 @@ def attempt(path, verbose=False):
     return None
 
 
+def fix_return_this(code, name, path):
+    """Constructors return `this`, which the code keeps in a saved register
+    ($16 = $4 ... $2 = $16); m2c misses a return value copied that way and
+    makes the function void."""
+    asm = Path(path).read_text()
+    if not (re.search(r"daddu +\$16, \$4, \$0", asm) and re.search(r"daddu +\$2, \$16, \$0", asm)):
+        return code
+    m = re.search(rf'^(extern "C" )void ({name}\((\w[\w ]*?\*+) ?arg0\b[^)]*\) \{{)$', code, re.M)
+    if not m:
+        return code
+    code = code[:m.start()] + f"{m.group(1)}{m.group(3).strip()}{m.group(2)}" + code[m.end():]
+    head, sep, body = code.partition(m.group(2))
+    body = re.sub(r"\breturn;", "return arg0;", body)
+    body = re.sub(r"\n\}\s*$", "\n    return arg0;\n}\n", body)
+    return head + sep + body
+
+
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
     code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
-    stepped = fix_ptr_steps(code)
-    return [code] if stepped == code else [code, stepped]
+    out = [code]
+    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path)):
+        fixed = fix(code)
+        if fixed not in out:
+            out.append(fixed)
+    return out
 
 
 def main():

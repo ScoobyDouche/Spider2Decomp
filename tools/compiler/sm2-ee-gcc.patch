@@ -609,10 +609,19 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..8523c58e 100644
+index e42115a9..627d8ab1 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
-@@ -3869,16 +3869,11 @@ sched_analyze (head, tail)
+@@ -187,6 +187,8 @@ static int target_units = 0;
+    otherwise we set it to 1.  */
+ 
+ static int issue_rate;
++/* SM2: the unit of the first insn issued in the current cycle, or -1.  */
++static int sm2_first_unit;
+ 
+ #ifndef ISSUE_RATE
+ #define ISSUE_RATE 1
+@@ -3869,16 +3871,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -630,7 +639,7 @@ index e42115a9..8523c58e 100644
  		  }
  	    }
  
-@@ -4051,6 +4046,74 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4048,74 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -705,7 +714,7 @@ index e42115a9..8523c58e 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,6 +4132,29 @@ rank_for_schedule (x, y)
+@@ -4069,6 +4134,29 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -735,7 +744,7 @@ index e42115a9..8523c58e 100644
    if (priority_val)
      return priority_val;
  
-@@ -4124,16 +4210,33 @@ rank_for_schedule (x, y)
+@@ -4124,16 +4212,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -772,3 +781,47 @@ index e42115a9..8523c58e 100644
  
    val = depend_count2 - depend_count1;
    if (val)
+@@ -6845,10 +6950,32 @@ schedule_block (bb, rgn_n_insns)
+          It is important to count down from n_ready, because n_ready may change
+          as insns are issued.  */
+       can_issue_more = issue_rate;
++      sm2_first_unit = -1;
+       for (i = n_ready - 1; i >= 0 && can_issue_more; i--)
+ 	{
+-	  rtx insn = ready[i];
+-	  int cost = actual_hazard (insn_unit (insn), insn, clock_var, 0);
++	  rtx insn;
++	  int cost;
++
++	  /* SM2: the second insn of a cycle is the best ready one on a
++	     different unit than the first, when there is one: the game pairs
++	     a `lui' with the `ld $31' rather than with a register copy of
++	     higher priority.  */
++	  if (reload_completed && sm2_first_unit >= 0)
++	    {
++	      int k;
++	      for (k = i; k >= 0; k--)
++		if (insn_unit (ready[k]) != sm2_first_unit
++		    && actual_hazard (insn_unit (ready[k]), ready[k], clock_var, 0) == 0)
++		  break;
++	      if (k >= 0 && k != i)
++		{
++		  rtx t = ready[k];
++		  memmove (&ready[k], &ready[k + 1], (i - k) * sizeof (rtx));
++		  ready[i] = t;
++		}
++	    }
++	  insn = ready[i];
++	  cost = actual_hazard (insn_unit (insn), insn, clock_var, 0);
+ 
+ 	  if (cost > 1)
+ 	    {
+@@ -6920,6 +7047,8 @@ schedule_block (bb, rgn_n_insns)
+ 		}
+ 
+ 	      last_scheduled_insn = insn;
++	      if (sm2_first_unit < 0)
++		sm2_first_unit = insn_unit (insn);
+ 	      last = move_insn (insn, last);
+ 	      sched_n_insns++;
+ 
