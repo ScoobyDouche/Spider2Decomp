@@ -5,7 +5,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00309FCC", func_00309FCC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00309FCC", func_0030A190);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00309FCC", func_0030A1B4);
+extern "C" M2C_UNK func_0030F674__0030A1B4(s32, s32, M2C_UNK) __asm__("func_0030F674");
+extern "C" M2C_UNK D_005E1998__0030A1B4 __asm__("D_005E1998");
+extern "C" s32 D_005E1AC0__0030A1B4 __asm__("D_005E1AC0");
+
+extern "C" void func_0030A1B4(void) {
+    func_0030F674__0030A1B4(D_005E1AC0__0030A1B4, M2C_FIELD(&D_005E1998__0030A1B4, s32 *, 0), 0x2B);
+    func_0030F674__0030A1B4(D_005E1AC0__0030A1B4, M2C_FIELD(&D_005E1998__0030A1B4, s32 *, 4), 0x2C);
+    func_0030F674__0030A1B4(D_005E1AC0__0030A1B4, M2C_FIELD(&D_005E1998__0030A1B4, s32 *, 8), 0x2D);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00309FCC", func_0030A214);
 

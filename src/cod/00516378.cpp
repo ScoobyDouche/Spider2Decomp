@@ -1,7 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00516378);
+extern "C" M2C_UNK func_004D3514__00516378(void *, s32) __asm__("func_004D3514");
+extern "C" M2C_UNK D_0067A600__00516378 __asm__("D_0067A600");
+
+extern "C" void func_00516378(M2C_UNK **arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    *arg0 = &D_0067A600__00516378;
+    if (temp_5 != 0) {
+        func_004D3514__00516378(arg0, temp_5);
+    }
+}
 
 extern "C" M2C_UNK func_005150D4(M2C_UNK, M2C_UNK);
 

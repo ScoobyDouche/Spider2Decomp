@@ -1,11 +1,44 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DD88", func_0042DD88);
+extern "C" M2C_UNK func_003C7EF0__0042DD88(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00651C90__0042DD88 __asm__("D_00651C90");
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DD88", func_0042DDB8);
+extern "C" void func_0042DD88(M2C_UNK **arg0, s32 arg1) {
+    s32 temp_5;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DD88", func_0042DDE8);
+    temp_5 = arg1 & 1;
+    *arg0 = &D_00651C90__0042DD88;
+    if (temp_5 != 0) {
+        func_003C7EF0__0042DD88(arg0, temp_5);
+    }
+}
+
+extern "C" M2C_UNK func_003C7EF0__0042DDB8(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_006681C0__0042DDB8 __asm__("D_006681C0");
+
+extern "C" void func_0042DDB8(M2C_UNK **arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    *arg0 = &D_006681C0__0042DDB8;
+    if (temp_5 != 0) {
+        func_003C7EF0__0042DDB8(arg0, temp_5);
+    }
+}
+
+extern "C" M2C_UNK func_003C7EF0__0042DDE8(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_006681C0__0042DDE8 __asm__("D_006681C0");
+
+extern "C" void func_0042DDE8(M2C_UNK **arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    *arg0 = &D_006681C0__0042DDE8;
+    if (temp_5 != 0) {
+        func_003C7EF0__0042DDE8(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DD88", func_0042DE18);
 

@@ -78,9 +78,19 @@ extern "C" f32 func_00421BD0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421BDC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421C60);
+extern "C" M2C_UNK func_0041CA48__00421C60(s32, s32) __asm__("func_0041CA48");
+extern "C" s32 D_00607238__00421C60 __asm__("D_00607238");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421C84);
+extern "C" void func_00421C60(s32 arg0) {
+    func_0041CA48__00421C60(D_00607238__00421C60, arg0);
+}
+
+extern "C" M2C_UNK func_0041CA48__00421C84(s32, s32) __asm__("func_0041CA48");
+extern "C" s32 D_0060723C__00421C84 __asm__("D_0060723C");
+
+extern "C" void func_00421C84(s32 arg0) {
+    func_0041CA48__00421C84(D_0060723C__00421C84, arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421CA8);
 
