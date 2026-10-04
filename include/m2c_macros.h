@@ -23,6 +23,14 @@ extern "C" float sqrtf(float);
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))
 
+/* ldl/ldr + sdl/sdr: an 8-byte struct copy at alignment below 8 */
+typedef struct { int w[2]; } M2C_U64;
+#define M2C_ULD(lvalue) (*(M2C_U64 *)&(lvalue))
+#define M2C_UFIELD(expr, offset) (*(M2C_U64 *)((s8 *)(expr) + (offset)))
+template <int N> struct M2C_UBYTES { int w[N / 4]; };
+#define M2C_UCOPY(dst, doff, src, soff, n) \
+    (*(M2C_UBYTES<n> *)((s8 *)(dst) + (doff)) = *(M2C_UBYTES<n> *)((s8 *)(src) + (soff)))
+
 #define M2C_FIELD(expr, type, offset) (*(type)((s8 *)(expr) + (offset)))
 
 #endif /* M2C_MACROS_H */

@@ -11,12 +11,13 @@ meaning, then runs m2c as usual:
     python3 tools/m2c_ee.py -t mipsee-gcc-c ... func.s
 """
 import os, re, sys, tempfile
+from dataclasses import dataclass, field, replace
 
 from m2c.arch_mips import MipsArch
 from m2c.asm_instruction import Register
-from m2c.evaluate import fn_op
+from m2c.evaluate import deref, early_unwrap, fn_op
 from m2c.instruction import Instruction
-from m2c.translate import BinaryOp, as_f32
+from m2c.translate import BinaryOp, ErrorExpr, Expression, StoreStmt, as_f32
 from m2c.types import Type
 from m2c.main import main
 
@@ -42,10 +43,91 @@ EE_FPU = {
     "min.s": (False, False, lambda a: fn_op("M2C_MINF", [as_f32(a.reg(1)), as_f32(a.reg(2))], Type.f32())),
 }
 
+
+# ldl/ldr and sdl/sdr pairs: gcc's copy of an 8-byte struct whose alignment is
+# below 8 (`ldl $2,7+X(a); ldr $2,X(a); sdl $2,7+Y(b); sdr $2,Y(b)`). Model the
+# pair as one unaligned load/store, printed as M2C_ULD(lvalue); m2c_macros.h
+# makes that an int[2] struct, which gcc copies with exactly these insns.
+@dataclass(frozen=True, eq=False)
+class Ldl(Expression):
+    offset: int
+    base: object
+    type: Type = field(compare=False, default_factory=Type.any_reg)
+
+    def dependencies(self):
+        return []
+
+    def format(self, fmt):
+        return "M2C_LDL()"
+
+
+@dataclass(frozen=True, eq=False)
+class Uld(Expression):
+    load_expr: Expression
+    type: Type = field(compare=False, default_factory=Type.any_reg)
+
+    def dependencies(self):
+        return [self.load_expr]
+
+    def format(self, fmt):
+        return f"M2C_ULD({self.load_expr.format(fmt)})"
+
+
+@dataclass(frozen=True, eq=False)
+class Ufield(Expression):
+    base: Expression
+    offset: int
+    type: Type = field(compare=False, default_factory=Type.any_reg)
+
+    def dependencies(self):
+        return [self.base]
+
+    def format(self, fmt):
+        return f"M2C_UFIELD({self.base.format(fmt)}, {fmt.format_int(self.offset)})"
+
+
+def uaccess(a, store=False):
+    """The 8 bytes at the memory operand: a stack slot as its variable, any
+    other address as a byte offset from the base (so m2c doesn't give the
+    base an 8-byte pointee and scale its arithmetic)."""
+    ref = a.memory_ref(1)
+    if a.stack_info.is_stack_reg(ref.base):
+        return Uld(deref(ref, a.regs, a.stack_info, size=8, store=store))
+    return Ufield(a.regs[ref.base], ref.offset)
+
+
+def handle_ldl(a):
+    ref = a.memory_ref(1)
+    return Ldl(ref.offset, a.regs[ref.base])
+
+
+def handle_ldr(a):
+    ref = a.memory_ref(1)
+    old = early_unwrap(a.reg(0))
+    if isinstance(old, Ldl) and old.offset == ref.offset + 7 and old.base is a.regs[ref.base]:
+        return uaccess(a)
+    return ErrorExpr("ldr without its ldl")
+
+
+def handle_sdr(a):
+    src = early_unwrap(a.reg(0))
+    if not isinstance(src, (Uld, Ufield)):
+        return StoreStmt(source=ErrorExpr("sdr of a non-struct value"), dest=ErrorExpr("sdr"))
+    return StoreStmt(source=a.reg(0), dest=uaccess(a, store=True))
+
+
+MipsArch.instrs_destination_first["ldl"] = handle_ldl
+MipsArch.instrs_destination_first["ldr"] = handle_ldr
+MipsArch.instrs_store["sdl"] = lambda a: None   # the matching sdr stores
+MipsArch.instrs_store["sdr"] = handle_sdr
+
 _parse = MipsArch.parse.__func__
 
 
 def parse(cls, mnemonic, args, meta):
+    if mnemonic == "ldr":   # reads the half its ldl loaded
+        instr = _parse(cls, mnemonic, args, meta)
+        return replace(instr, inputs=[*instr.inputs, args[0]])
     if mnemonic not in EE_FPU:
         return _parse(cls, mnemonic, args, meta)
     to_acc, reads_acc, value = EE_FPU[mnemonic]

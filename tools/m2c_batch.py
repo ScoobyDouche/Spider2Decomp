@@ -29,7 +29,7 @@ M2C = [str(ROOT / ".venv/bin/python3"), str(ROOT / "tools/m2c_ee.py")]
 PRELUDE = '#include "common.h"\n#include "m2c_macros.h"\n\n'
 
 # m2c's markers for things it couldn't express; such output never matches.
-BAD = ("M2C_ERROR", "M2C_BITWISE", "M2C_STRUCT_COPY", "M2C_LWL", "M2C_LWR", "M2C_CARRY",
+BAD = ("M2C_ERROR", "M2C_BITWISE", "M2C_STRUCT_COPY", "M2C_LWL", "M2C_LWR", "M2C_LDL", "M2C_CARRY",
        "saved_reg_", "MIPS2C_")
 
 
@@ -42,7 +42,38 @@ VARIANTS = [[], ["--no-andor"], ["--no-switches"], ["--gotos-only"], ["--void"],
 def m2c(path, extra=()):
     r = subprocess.run([*M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
                         "--comment-style=none", *extra, path], capture_output=True, text=True, timeout=60)
-    return r.stdout if r.returncode == 0 else None
+    return fix_ucopy(r.stdout) if r.returncode == 0 else None
+
+
+UCOPY = re.compile(r"^(\s*)M2C_UFIELD\((.+), (-?(?:0x[0-9A-F]+|\d+))\) = M2C_UFIELD\((.+), (-?(?:0x[0-9A-F]+|\d+))\);$")
+
+
+def fix_ucopy(code):
+    """m2c_ee.py turns each ldl/ldr + sdl/sdr piece into an 8-byte copy, but
+    gcc copies a 16/24/32-byte struct as one block move (all loads, then all
+    stores). Join runs of adjacent pieces back into one copy of that size."""
+    out, run = [], []   # run: matches of consecutive pieces
+
+    def flush():
+        if len(run) > 1:
+            ind, d, do, src, so = run[0].groups()
+            out.append(f"{ind}M2C_UCOPY({d}, {do}, {src}, {so}, {8 * len(run)});")
+        elif run:
+            out.append(run[0].group(0))
+        run.clear()
+
+    for l in code.splitlines():
+        m = UCOPY.match(l)
+        if run and not (m and m.group(2) == run[0].group(2) and m.group(4) == run[0].group(4)
+                        and int(m.group(3), 0) == int(run[0].group(3), 0) + 8 * len(run)
+                        and int(m.group(5), 0) == int(run[0].group(5), 0) + 8 * len(run)):
+            flush()
+        if m:
+            run.append(m)
+        else:
+            out.append(l)
+    flush()
+    return "\n".join(out) + "\n"
 
 
 def fix_params(code, name):
