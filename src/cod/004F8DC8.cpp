@@ -847,7 +847,13 @@ extern "C" void func_0050FEB0(void) {
     func_0050FD90(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050FED0);
+extern "C" u32 func_0058BBD4__0050FED0(void *, M2C_UNK, u8) __asm__("func_0058BBD4");
+extern "C" void func_0050FED0(void *arg0)
+{
+  func_0058BBD4__0050FED0(arg0, 0, 0x30);
+  *((s32 *) (((s8 *) arg0) + 0x1C)) = 2;
+  *((s32 *) (((u8 *) arg0) + 0x20)) = 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050FF08);
 

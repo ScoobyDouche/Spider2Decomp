@@ -24,4 +24,13 @@ extern "C" void func_00233C78(void *arg0) {
     func_0023324C__00233C78(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002333E8", func_00233CA0);
+extern "C" void func_00233CA0(void *arg0, void *arg1, s32 arg2, f32 fparg0)
+{
+  void *temp_2;
+  temp_2 = 0x1C + arg0;
+  *((f32 *) (((s8 *) arg0) + 0x1C)) = (f32) (*((f32 *) (((s32 *) arg1) + 0)));
+  *((f32 *) (4 + ((u8 *) temp_2))) = (f32) (*((f32 *) (4 + ((u8 *) arg1))));
+  *((f32 *) (((u8 *) temp_2) + 8)) = (f32) (*((f32 *) (8 + ((u8 *) arg1))));
+  *((f32 *) (((s8 *) arg0) + 0x28)) = fparg0;
+  *((u32 *) (((s8 *) arg0) + 0x2C)) = arg2;
+}

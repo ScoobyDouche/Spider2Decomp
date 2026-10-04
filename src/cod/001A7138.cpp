@@ -925,7 +925,31 @@ extern "C" void func_001A9AE0(void *arg0) {
     func_0044B4FC(M2C_FIELD(arg0, s32 *, 0x17C));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A9AFC);
+extern "C" u32 func_0013EFC4__001A9AFC(void *) __asm__("func_0013EFC4");
+extern "C" u8 func_001A9AFC(void *arg0)
+{
+  void *temp_3;
+  void *temp_4;
+  if (0 == func_0013EFC4__001A9AFC(arg0))
+  {
+    goto block_2;
+  }
+  goto block_4;
+  block_2:
+  return 0;
+
+  block_4:
+  temp_3 = arg0 + 0xC4;
+
+  temp_4 = 0xA0 + arg0;
+  *((f32 *) (((u8 *) arg0) + 0xA0)) = (f32) (*((f32 *) (((u8 *) arg0) + 0xC4)));
+  *((f32 *) (((u8 *) temp_4) + 4)) = (f32) (*((f32 *) (((s8 *) temp_3) + 4)));
+  *((f32 *) (((u8 *) temp_4) + 8)) = (f32) (*((f32 *) (((u8 *) temp_3) + 8)));
+  *((u8 *) (0x1D8 + ((s8 *) arg0))) = 0;
+  *((u32 *) (0x64 + ((s8 *) arg0))) = 0;
+  *((u8 *) (((s8 *) arg0) + 0x144)) = 0;
+  return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001A7138", D_006306E0);
 

@@ -1741,7 +1741,31 @@ block_8:
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00397200);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0039734C);
+extern "C" s32 func_003C7EF0__0039734C(void *) __asm__("func_003C7EF0");
+extern "C" void func_0039734C(void *arg0, u32 arg1)
+{
+  void *temp_4_2;
+  s8 var_2;
+  void *temp_4;
+  temp_4 = *((void **) (((s8 *) arg0) + 0xC));
+  if (NULL != temp_4)
+  {
+    func_0039734C(temp_4, 3);
+    *((void **) (0xC + ((s8 *) arg0))) = NULL;
+  }
+  temp_4_2 = *((void **) (((s8 *) arg0) + 0x10));
+  if (temp_4_2 != NULL)
+  {
+    func_0039734C(temp_4_2, 3);
+    *((void **) (0x10 + ((u8 *) arg0))) = NULL;
+    var_2 = 1 & arg1;
+  }
+  var_2 = 1 & arg1;
+  if (0 != var_2)
+  {
+    func_003C7EF0__0039734C(arg0);
+  }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659F00);
 

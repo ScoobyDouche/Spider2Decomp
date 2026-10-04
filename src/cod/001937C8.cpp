@@ -99,7 +99,13 @@ extern "C" void func_00194FE4(void) {
     func_001F2528();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00195000);
+extern "C" s16 func_001F2544__00195000(void *) __asm__("func_001F2544");
+extern "C" void func_00195000(void *arg0)
+{
+  func_001F2544__00195000(arg0);
+  *((u32 *) (((u8 *) arg0) + 0x168)) = 0;
+  *((s32 *) (0x16C + ((u8 *) arg0))) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019502C);
 

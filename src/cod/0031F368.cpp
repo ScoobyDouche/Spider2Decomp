@@ -146,7 +146,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323628);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003236B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003236F8);
+extern "C" void func_003236F8(void *arg0, s32 arg1, s32 *arg2, f32 fparg0)
+{
+  *((s32 *) (((s8 *) arg0) + 4)) = arg1;
+  *((s32 *) (((s8 *) arg0) + 8)) = (s32) (*arg2);
+  *((f32 *) (((s8 *) arg0) + 0xC)) = fparg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032370C);
 

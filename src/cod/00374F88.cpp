@@ -24,4 +24,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_0037599C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00375A48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00375A84);
+extern "C" void func_00375A84(void *arg0, s32 arg1)
+{
+  *((s32 *) (((u8 *) arg0) + 0x7C)) = 0;
+  *((u32 *) (0x74 + ((u8 *) arg0))) = arg1;
+  *((u8 *) (((s8 *) arg0) + 0xA0)) = 1;
+  *((u32 *) (((s8 *) arg0) + 0x78)) = 0;
+}

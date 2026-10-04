@@ -59,7 +59,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE0AC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE244);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE2B0);
+extern "C" s16 func_003FE244__003FE2B0(void *) __asm__("func_003FE244");
+extern "C" void func_003FE2B0(void *arg0, u32 arg1)
+{
+  if (arg1 != 0)
+  {
+    func_003FE244__003FE2B0(arg0);
+    *((s32 *) (0x18 + ((s8 *) arg0))) = 0;
+    *((u32 *) (0x14 + ((s8 *) arg0))) = 0;
+    return;
+  }
+  if ((*((s32 *) (((u8 *) arg0) + 0x14))) != 0)
+  {
+    *((s32 *) (0x18 + ((s8 *) arg0))) = 1;
+  }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003FD770", D_00662084);
 

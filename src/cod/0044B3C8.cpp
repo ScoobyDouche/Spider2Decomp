@@ -15,7 +15,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B418);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B474);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B4FC);
+extern "C" void func_0044B4FC(void *arg0)
+{
+  *((s32 *) (0x38 + ((s8 *) arg0))) = 0;
+  *((u32 *) (((u8 *) arg0) + 0x3C)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x2C)) = (u32) (*((u32 *) (0x28 + ((u8 *) arg0))));
+}
 
 extern "C" void func_0044B510(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);

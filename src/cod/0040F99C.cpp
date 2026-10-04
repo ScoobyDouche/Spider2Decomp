@@ -524,7 +524,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411694);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0040F99C", D_00666C7C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411780);
+extern "C" void func_00411780(void *arg0, void *arg1)
+{
+  *((s32 *) (((u8 *) arg0) + 4)) = 0;
+  *((s32 *) (8 + ((s8 *) arg0))) = 0;
+  *((u32 *) (((s8 *) arg0) + 0xC)) = 0;
+  *((f32 *) (((u16 *) arg0) + 0)) = 1.0f;
+  *((s32 *) (((s8 *) arg0) + 0x10)) = 0;
+  *((f32 *) (0x14 + ((s8 *) arg0))) = 1.0f;
+  *((s32 *) (((s8 *) arg0) + 0x18)) = 0;
+  *((s32 *) (0x1C + ((s8 *) arg0))) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x20)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x24)) = 0;
+  *((f32 *) (((s8 *) arg0) + 0x28)) = 1.0f;
+  *((s32 *) (((u8 *) arg0) + 0x2C)) = 0;
+  *((f32 *) (0x30 + ((u8 *) arg0))) = (f32) (*((f32 *) (((s8 *) arg1) + 0)));
+  *((f32 *) (0x34 + ((u8 *) arg0))) = (f32) (*((f32 *) (4 + ((s8 *) arg1))));
+  *((f32 *) (0x38 + ((s8 *) arg0))) = (f32) (*((f32 *) (((s8 *) arg1) + 8)));
+  *((f32 *) (0x3C + ((u8 *) arg0))) = 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004117DC);
 

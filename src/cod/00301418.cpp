@@ -104,7 +104,13 @@ extern "C" void func_00302F00(void) {
     func_00424A30();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302F1C);
+extern "C" void func_00302F1C(void *arg0)
+{
+  *((u32 *) (((s8 *) arg0) + 0)) = 1;
+  *((u32 *) (((s8 *) arg0) + 0x10)) = 0xA;
+  *((s32 *) (((s8 *) arg0) + 4)) = 0x64;
+  *((u32 *) (8 + ((u8 *) arg0))) = 0x64;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302F3C);
 

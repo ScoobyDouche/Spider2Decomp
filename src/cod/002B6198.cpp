@@ -3,7 +3,18 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/002B6198", func_002B6198);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002B6198", func_002B62D4);
+extern "C" u8 func_00232520__002B62D4(s32, s32) __asm__("func_00232520");
+extern "C" void func_002B62D4(void *arg0)
+{
+  u32 temp_5;
+  temp_5 = *((u32 *) (((s8 *) arg0) + 0x18));
+  if (temp_5 != 0)
+  {
+    func_00232520__002B62D4(*((u32 *) (((s8 *) arg0) + 0x14)), temp_5);
+  }
+  *((u32 *) (((u8 *) arg0) + 0x18)) = 0;
+  *((u32 *) (0x10 + ((u8 *) arg0))) = 0;
+}
 
 extern "C" void func_002B6310(void) {
 }

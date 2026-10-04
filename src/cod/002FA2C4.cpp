@@ -78,7 +78,23 @@ extern "C" s32 func_002FB338(void *arg0)
   return var_17;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB37C);
+extern "C" s32 func_0040FD8C__002FB37C(s32) __asm__("func_0040FD8C");
+extern "C" s32 func_002FB37C(void *arg0)
+{
+  s32 var_17;
+  s32 temp_2;
+  var_17 = 0;
+  temp_2 = func_0040FD8C__002FB37C(arg0 + 0xB8);
+  if (!(temp_2 == 0))
+  {
+    var_17 = temp_2;
+  }
+  else
+  {
+    *((s32 *) (((u8 *) arg0) + 0xB8)) = 0;
+  }
+  return var_17;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB3C0);
 

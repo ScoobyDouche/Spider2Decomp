@@ -42,7 +42,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8B58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8C20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8CBC);
+extern "C" void *func_004D34D4__004F8CBC(u32, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
+extern "C" void func_004F8CBC(void *arg0, s32 arg1, s32 arg2)
+{
+  void *temp_3;
+  void *temp_2;
+  temp_2 = func_004D34D4__004F8CBC(0x10, 4, 0);
+  *((s32 *) (8 + ((s8 *) temp_2))) = 0;
+  *((s32 *) (((u8 *) temp_2) + 0)) = arg1;
+  *((s32 *) (((s8 *) temp_2) + 4)) = arg2;
+  *((u32 *) (((s8 *) temp_2) + 0xC)) = 0;
+  temp_3 = *((void **) (((s8 *) arg0) + 8));
+  if (!(temp_3 == NULL))
+  {
+    *((void **) (((u8 *) temp_3) + 0xC)) = temp_2;
+  }
+  else
+  {
+    *((void **) (4 + ((u8 *) arg0))) = temp_2;
+  }
+  *((void **) (((u8 *) arg0) + 8)) = temp_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8D28);
 

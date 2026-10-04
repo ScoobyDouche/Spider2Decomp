@@ -68,6 +68,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020D210);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020D7E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020DA48);
+extern "C" u16 func_001C0B54__0020DA48(void *) __asm__("func_001C0B54");
+extern "C" u32 func_00457A7C__0020DA48(s32) __asm__("func_00457A7C");
+extern "C" s32 D_0063EA20__0020DA48 __asm__("D_0063EA20");
+extern "C" void *func_0020DA48(void *arg0)
+{
+  func_001C0B54__0020DA48(arg0);
+  *((M2C_UNK **) (((s8 *) arg0) + 0x10)) = &D_0063EA20__0020DA48;
+  func_00457A7C__0020DA48(arg0 + 0x7C);
+  *((u32 *) (0x74 + ((s8 *) arg0))) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x78)) = 0;
+  *((s8 *) (0x8C + ((u8 *) arg0))) = 1;
+  *((s8 *) (0x8D + ((s8 *) arg0))) = 1;
+  *((u8 *) (((u8 *) arg0) + 0x8E)) = 1;
+  *((s8 *) (((s8 *) arg0) + 0x93)) = 1;
+  *((s8 *) (((s8 *) arg0) + 0x8F)) = 0;
+  *((u8 *) (0x90 + ((u8 *) arg0))) = 0;
+  *((s8 *) (0x91 + ((s8 *) arg0))) = 0;
+  *((s8 *) (0x92 + ((u8 *) arg0))) = 0;
+  return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020DAB0);

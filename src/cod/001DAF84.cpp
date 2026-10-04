@@ -11,7 +11,13 @@ extern "C" void func_001DB0F8(void) {
     func_001C8BA0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DAF84", func_001DB114);
+extern "C" s32 func_001C8BCC__001DB114(void *) __asm__("func_001C8BCC");
+extern "C" void func_001DB114(void *arg0)
+{
+  func_001C8BCC__001DB114(arg0);
+  *((u8 *) (0x64 + ((s8 *) arg0))) = 0;
+  *((u32 *) (((u8 *) arg0) + 0x58)) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DAF84", func_001DB140);
 

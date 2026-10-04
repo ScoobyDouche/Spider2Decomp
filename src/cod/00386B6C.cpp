@@ -24,7 +24,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_00387738);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_003877A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_0038802C);
+extern "C" void func_0038802C(void *arg0)
+{
+  *((s8 *) (0x4FFA + ((s8 *) arg0))) = 1;
+  *((s8 *) (((s8 *) arg0) + 0x4FFB)) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_0038803C);
 

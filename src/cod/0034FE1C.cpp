@@ -5,7 +5,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FE1C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FF38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FFCC);
+extern "C" void func_0034FFCC(void *arg0, f32 fparg0, f32 fparg1)
+{
+  *((u8 *) (((s8 *) arg0) + 0x108)) = 1;
+  *((f32 *) (0x100 + ((u8 *) arg0))) = fparg0;
+  *((f32 *) (((s8 *) arg0) + 0x104)) = fparg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FFE0);
 

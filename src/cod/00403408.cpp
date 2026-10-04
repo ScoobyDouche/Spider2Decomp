@@ -183,7 +183,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B808);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B8A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B9C8);
+extern "C" void func_0040B9C8(void *arg0)
+{
+  *((s16 *) (((s8 *) arg0) + 0x84)) = 0;
+  *((s16 *) (((s8 *) arg0) + 0x80)) = -1;
+  *((s16 *) (((s8 *) arg0) + 0x82)) = -1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00403408", D_0066239C);
 

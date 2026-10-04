@@ -55,7 +55,13 @@ extern "C" int func_00345E10(Unk00345E10_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E4C);
+extern "C" void func_00345E4C(void *arg0, f32 fparg0)
+{
+  f32 temp_f12;
+  temp_f12 = fparg0 * (*((f32 *) (4 + ((s8 *) (*((void **) (0x7C + ((s8 *) arg0))))))));
+  *((f32 *) (((u8 *) arg0) + 0x84)) = temp_f12;
+  *((f32 *) (((s8 *) arg0) + 0x88)) = temp_f12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E64);
 

@@ -164,7 +164,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B1324);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B22F4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2374);
+extern "C" u32 func_003B2374(u32 arg0, u32 arg1)
+{
+  u16 temp_3;
+  temp_3 = 0xFFFF & arg0;
+  if (arg1 != 2)
+  {
+    return temp_3;
+  }
+  return (temp_3 >> 8) | ((0xFF & temp_3) << 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B239C);
 

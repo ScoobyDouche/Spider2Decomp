@@ -449,7 +449,19 @@ extern "C" void func_0057629C(Unk0057629C_0* a4, int a5) {
     a4->f1C = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005762A4);
+extern "C" s32 func_005762A4(void *arg0, s32 arg1)
+{
+  *((u32 *) (0xC + ((u8 *) arg0))) = arg1;
+  if (!(!(0x1000 & arg1)))
+  {
+    *((u32 *) (8 + ((u8 *) arg0))) = 1;
+  }
+  else
+  {
+    *((s32 *) (8 + ((s8 *) arg0))) = 0;
+  }
+  return 0 == (*((s32 *) (((s8 *) arg0) + 8)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005762C8);
 
