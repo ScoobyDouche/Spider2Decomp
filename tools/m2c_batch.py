@@ -130,7 +130,7 @@ def fix_stack(code, name, path):
                 else:
                     kinds.setdefault(off, STACK_TYPES[op])
     top = min(saves) if saves else None
-    bases = sorted(o for u, o in missing.items() if o in taken)
+    bases = sorted({o for u, o in missing.items() if o in taken})
     bounds = sorted(set(declared.values()) | set(bases) | ({top} if top is not None else set()))
     new, repl = [], {}
     for b in bases:
@@ -323,11 +323,175 @@ def fix_return_this(code, name, path):
     return head + sep + body
 
 
+def cxx_errors(code):
+    """g++'s errors for `code` (PRELUDE prepended) as [(line in code, message)]."""
+    with tempfile.TemporaryDirectory() as wd:
+        src = os.path.join(wd, "t.cpp")
+        open(src, "w").write(PRELUDE + code)
+        r = subprocess.run([str(A.CC_DIR / "bin/ee-gcc"), "-B", str(A.CC_DIR / "lib/gcc-lib/ee/2.9-ee-991111") + "/",
+                            "-S", "-o", os.devnull, *A.FLAGS, "-I", str(ROOT / "include"), src],
+                           capture_output=True, text=True)
+    pre = PRELUDE.count("\n")
+    return [(int(m.group(1)) - pre - 1, m.group(2)) for m in re.finditer(r"^[^:\n]*:(\d+): (.*)$", r.stderr, re.M)
+            if "In function" not in m.group(2)]
+
+
+CMP = re.compile(r"(==|!=|<=|>=|(?<![<>-])<(?![<=])|(?<![<>-])>(?![>=]))")
+
+
+def _operand(line, i, step):
+    """Extent of the operand ending (step -1) or starting (step 1) at line[i]."""
+    depth, j = 0, i
+    while 0 <= j < len(line):
+        c = line[j]
+        if c in "([" if step > 0 else c in ")]":
+            depth += 1
+        elif c in ")]" if step > 0 else c in "([":
+            if depth == 0:
+                break
+            depth -= 1
+        elif depth == 0 and (c in ",;?:" or line.startswith("&&", j) or line.startswith("||", j)
+                             or (step < 0 and line.startswith("&&", j - 1)) or (step < 0 and line.startswith("||", j - 1))):
+            break
+        j += step
+    return j
+
+
+def _cast_comparisons(line):
+    """`a != b` -> `(s32) (a) != (s32) (b)` for every comparison on the line."""
+    out, pos = "", 0
+    for m in CMP.finditer(line):
+        if m.start() < pos:
+            continue
+        a0 = _operand(line, m.start() - 1, -1) + 1
+        b1 = _operand(line, m.end(), 1)
+        left, right = line[a0:m.start()].strip(), line[m.end():b1].strip()
+        if not left or not right or a0 < pos:
+            continue
+        out += line[pos:a0] + f"(s32) ({left}) {m.group(1)} (s32) ({right})"
+        pos = b1
+    return out + line[pos:]
+
+
+def _call_argc(line, f):
+    """Number of arguments `line` passes to `f`, or None."""
+    m = re.search(rf"\b{f}\(", line)
+    if not m:
+        return None
+    depth, n, i = 0, 0, m.end()
+    if line[i:].lstrip().startswith(")"):
+        return 0
+    while i < len(line):
+        c = line[i]
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            if depth == 0:
+                return n + 1
+            depth -= 1
+        elif c == "," and depth == 0:
+            n += 1
+        i += 1
+    return None
+
+
+def repair(code):
+    """Fix what g++ rejects in m2c's output, line by line from its errors:
+    pointer/integer comparisons, string literals for typed pointers, `*` of
+    a non-pointer, calls with fewer/more arguments than the guessed prototype,
+    and the value of a function m2c declared void."""
+    for _ in range(4):
+        errs = cxx_errors(code)
+        if not errs:
+            return code
+        lines = code.split("\n")
+        scalars = {n for _, n in re.findall(r"^    ([\w ]+?) (\w+);$", code, re.M)}
+        changed = False
+        for ln, msg in errs:
+            if not 0 <= ln < len(lines):
+                continue
+            l = lines[ln]
+            if "comparison between pointer and integer" in msg:
+                new = _cast_comparisons(l)
+            elif "const char *" in msg:
+                new = re.sub(r'(?<!\(void \*\))("(?:[^"\\]|\\.)*")', r"(void *)\1", l)
+            elif "invalid type argument of `unary *'" in msg:
+                cast = re.search(r"= \((\w+)\) ", l)
+                t = cast.group(1) if cast else "s32"
+                new = re.sub(r"(?<![\w)\]])\*(\w+)\b",
+                             lambda m: f"*({t} *){m.group(1)}" if m.group(1) in scalars else m.group(0), l)
+                new = re.sub(r"(?<![\w)\]] )(?<![\w)\]])\*\((?!\w[\w ]* \*+\))", f"*({t} *)(", new)
+            elif (m := re.search(r"too (?:few|many) arguments to function `[^`']*?\b(\w+)\(", msg)):
+                f = m.group(1)
+                new = l
+                n = _call_argc(l, f)
+                for i, pl in enumerate(lines):
+                    pm = re.match(rf"^(\S.*\b{f})\(([^()]*)\);$", pl)
+                    if not pm:
+                        continue
+                    if not re.search(r"\bf(32|64)\b|float|double", pm.group(2)):
+                        lines[i] = f"{pm.group(1)}(...);"
+                    elif n is not None:
+                        ps = [x.strip() for x in pm.group(2).split(",") if x.strip() and x.strip() != "void"]
+                        ps = (ps + ["s32"] * n)[:n]
+                        lines[i] = f"{pm.group(1)}({', '.join(ps)});"
+                    changed = True
+            elif (m := re.match(r"assignment to `([^']+)' from `[^']+'", msg)):
+                new = re.sub(r"^(\s*[\w.>\[\]-]+ = )(.*);$", lambda a: f"{a.group(1)}({m.group(1)}) ({a.group(2)});", l)
+            elif (m := re.match(r"passing `([^']+)' as argument (\d+) of `[^`']*?\b(\w+)\(", msg)) \
+                    or (m := re.match(r"argument passing to `[^']+' from `([^']+)'()()", msg)):
+                new = l
+                if m.group(3):
+                    f, k = m.group(3), int(m.group(2)) - 1
+                    for i, pl in enumerate(lines):
+                        pm = re.match(rf"^(\S.*\b{f})\(([^()]*)\)(.*);$", pl)
+                        if pm:
+                            ps = [x.strip() for x in pm.group(2).split(",")]
+                            t = re.sub(r"\s*\[\d*\]$", " *", m.group(1))
+                            if k < len(ps) and ps[k] != t:
+                                ps[k] = t
+                                lines[i] = f"{pm.group(1)}({', '.join(ps)}){pm.group(3)};"
+                                changed = True
+            elif msg.startswith("too few arguments to function") or msg.startswith("too many arguments to function"):
+                new = re.sub(r"\(\*\*\)\(([^()]*)\)",
+                             lambda a: a.group(0) if re.search(r"\bf(32|64)\b", a.group(1)) else "(**)(...)", l)
+            elif (m := re.match(r"invalid operands `[^']+' and `[^']+' to binary `operator ?([^']+)'", msg)):
+                op = re.escape(m.group(1).strip())
+                new, pos = "", 0
+                for om in re.finditer(rf"(?<![=!<>&|+\-*/%^]) {op} (?![=])", l):
+                    if om.start() < pos:
+                        continue
+                    a0 = _operand(l, om.start() - 1, -1) + 1
+                    b1 = _operand(l, om.end(), 1)
+                    left, right = l[a0:om.start()].strip(), l[om.end():b1].strip()
+                    if left and right and a0 >= pos:
+                        new += l[pos:a0] + f"(s32) ({left}){om.group(0)}(s32) ({right})"
+                        pos = b1
+                new += l[pos:]
+            elif "void value not ignored" in msg or "invalid use of void expression" in msg:
+                new = re.sub(r"(?<![\w)\]] )(?<![\w)\]])\*\((?!\w[\w ]* \*+\))", "*(s32 *)(", l)
+                new = re.sub(r"\((\w+) - (M2C_FIELD\([^()]*\)|\w+)\)", r"((s32) \1 - (s32) \2)", new)
+                for f in re.findall(r"\b(\w+)\(", l):
+                    for i, pl in enumerate(lines):
+                        if re.match(rf"^void {f}\([^()]*\);$", pl):
+                            lines[i] = "M2C_UNK" + pl[4:]
+                            changed = True
+            else:
+                continue
+            if new != l:
+                lines[ln] = new
+                changed = True
+        if not changed:
+            return code
+        code = "\n".join(lines)
+    return code
+
+
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
     code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
     out = [code]
-    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path)):
+    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

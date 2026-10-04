@@ -15,7 +15,17 @@ extern "C" int func_003BB3FC(Unk003BB3FC_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB404);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB4C4);
+extern "C" M2C_UNK *func_00570F5C__003BB4C4(s32) __asm__("func_00570F5C");
+
+extern "C" M2C_UNK *func_003BB4C4(s32 *arg0) {
+    s32 temp_4;
+
+    temp_4 = *arg0;
+    if (temp_4 == -1) {
+        return (void *)"INVALID_SOURCE";
+    }
+    return func_00570F5C__003BB4C4(temp_4);
+}
 
 extern "C" f32 func_003BB4F8(void) {
     return 1.0f;

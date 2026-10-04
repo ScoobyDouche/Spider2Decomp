@@ -1,7 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A2AFC);
+extern "C" M2C_UNK func_00328B3C__003A2AFC(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" M2C_UNK func_00339290__003A2AFC(M2C_UNK **, s32) __asm__("func_00339290");
+extern "C" s32 D_005E1CB8__003A2AFC __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0065C658__003A2AFC __asm__("D_0065C658");
+
+extern "C" void func_003A2AFC(M2C_UNK **arg0, s32 arg1) {
+    *arg0 = &D_0065C658__003A2AFC;
+    if (D_005E1CB8__003A2AFC == 0) {
+        func_00328B3C__003A2AFC((void *)"melee_item::~melee_item()");
+    }
+    func_00339290__003A2AFC(arg0, arg1);
+}
 
 extern "C" int func_003A2B58(void) {
     return 0;

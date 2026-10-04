@@ -3,7 +3,18 @@
 
 extern "C" M2C_UNK func_00319E24__ext() __asm__("func_00319E24");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319D90);
+extern "C" M2C_UNK func_00313884__00319D90(M2C_UNK **, s32) __asm__("func_00313884");
+extern "C" M2C_UNK func_00328B3C__00319D90(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__00319D90 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0064C5A0__00319D90 __asm__("D_0064C5A0");
+
+extern "C" void func_00319D90(M2C_UNK **arg0, s32 arg1) {
+    *arg0 = &D_0064C5A0__00319D90;
+    if (D_005E1CB8__00319D90 == 0) {
+        func_00328B3C__00319D90((void *)"conglomerate_clone::~conglomerate_clone()");
+    }
+    func_00313884__00319D90(arg0, arg1);
+}
 
 extern "C" M2C_UNK func_003138CC(s32);
 extern "C" M2C_UNK func_00319E24__ext() __asm__("func_00319E24");

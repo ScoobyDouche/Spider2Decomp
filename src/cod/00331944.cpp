@@ -230,4 +230,8 @@ extern "C" void func_00333468(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00331944", D_00649D04);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_0033351C);
+extern "C" M2C_UNK func_00328B3C__0033351C(M2C_UNK *) __asm__("func_00328B3C");
+
+extern "C" void func_0033351C(void) {
+    func_00328B3C__0033351C((void *)"void gun::init_defaults()");
+}

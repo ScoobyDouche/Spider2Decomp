@@ -1041,4 +1041,41 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013DB84);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013DC90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013DD94);
+extern "C" M2C_UNK func_00328B3C__0013DD94(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" M2C_UNK func_00457A7C__0013DD94(void *) __asm__("func_00457A7C");
+extern "C" s32 D_005E1CB8__0013DD94 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00630290__0013DD94 __asm__("D_00630290");
+
+extern "C" void *func_0013DD94(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_00630290__0013DD94;
+    func_00457A7C__0013DD94(arg0 + 0x14);
+    M2C_FIELD(arg0, s8 *, 0x138) = 0;
+    M2C_FIELD(arg0, s8 *, 0x139) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13B) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13D) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x13F) = 0;
+    M2C_FIELD(arg0, s8 *, 0x140) = 0;
+    M2C_FIELD(arg0, s8 *, 0x141) = 0;
+    M2C_FIELD(arg0, s8 *, 0x142) = 0;
+    M2C_FIELD(arg0, s8 *, 0x143) = 0;
+    M2C_FIELD(arg0, s8 *, 0x144) = 0;
+    M2C_FIELD(arg0, s8 *, 0x145) = 0;
+    M2C_FIELD(arg0, s8 *, 0x146) = 0;
+    M2C_FIELD(arg0, s8 *, 0x147) = 0;
+    M2C_FIELD(arg0, s8 *, 0x148) = 0;
+    M2C_FIELD(arg0, s8 *, 0x149) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14B) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14D) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14F) = 0;
+    M2C_FIELD(arg0, s32 *, 0x134) = 0;
+    if (D_005E1CB8__0013DD94 == 0) {
+        func_00328B3C__0013DD94((void *)"ai_locomotion::ai_locomotion(ai_interface *, eLocomotionType)");
+    }
+    return arg0;
+}

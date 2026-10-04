@@ -54,6 +54,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A29C8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0039E57C", D_0065A458);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A2A0C);
+extern "C" M2C_UNK func_00328B3C__003A2A0C(M2C_UNK *) __asm__("func_00328B3C");
+
+extern "C" void func_003A2A0C(void) {
+    func_00328B3C__003A2A0C((void *)"void melee_item::init_defaults()");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A2A2C);

@@ -56,7 +56,21 @@ block_15:
     return func_0018E670(arg0, arg1) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00179564", func_0017A7D4);
+extern "C" M2C_UNK func_001750D4__0017A7D4(M2C_UNK) __asm__("func_001750D4");
+extern "C" s32 func_001751BC__0017A7D4(void *) __asm__("func_001751BC");
+extern "C" M2C_UNK func_00176E1C__0017A7D4(void *) __asm__("func_00176E1C");
+extern "C" M2C_UNK func_00176E60__0017A7D4(void *) __asm__("func_00176E60");
+extern "C" M2C_UNK func_0018F794__0017A7D4(void *) __asm__("func_0018F794");
+
+extern "C" void func_0017A7D4(void *arg0) {
+    if ((s32) (arg0) == (s32) (func_001751BC__0017A7D4(arg0))) {
+        func_001750D4__0017A7D4(0);
+    }
+    M2C_FIELD(arg0, u16 *, 0x110) = (u16) (M2C_FIELD(arg0, u16 *, 0x110) | 0x100);
+    func_00176E1C__0017A7D4(arg0);
+    func_00176E60__0017A7D4(arg0);
+    func_0018F794__0017A7D4(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00179564", func_0017A82C);
 

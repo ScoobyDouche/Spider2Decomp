@@ -15,7 +15,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B505C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B5174);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B51E8);
+extern "C" s32 func_003B51E8(void *arg0) {
+    s32 *temp_3;
+    s32 *temp_3_2;
+    s32 var_5;
+
+    var_5 = 0;
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+        temp_3 = M2C_FIELD(arg0, s32 **, 0x44);
+        if ((s32) (*temp_3) == (s32) (temp_3)) {
+            temp_3_2 = M2C_FIELD(arg0, s32 **, 0x4C);
+            var_5 = *temp_3_2 == (s32) temp_3_2;
+        }
+    }
+    return var_5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B521C);
 

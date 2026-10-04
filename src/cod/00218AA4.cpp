@@ -141,11 +141,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A900);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A944);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021ADB4);
+extern "C" s32 func_0021A3D0__0021ADB4(void *) __asm__("func_0021A3D0");
+extern "C" M2C_UNK func_0021A440__0021ADB4(void *, M2C_UNK, M2C_UNK *) __asm__("func_0021A440");
+
+extern "C" void func_0021ADB4(void *arg0) {
+    if ((M2C_FIELD(arg0, s32 *, 0x84) == 0) && (func_0021A3D0__0021ADB4(arg0) == 0)) {
+        func_0021A440__0021ADB4(arg0, 1, (void *)"One or more of the necessary regions on our path is not loaded.");
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021AE04);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021AF90);
+extern "C" s32 func_00219504__0021AF90(s32, s32, void *, M2C_UNK, M2C_UNK) __asm__("func_00219504");
+extern "C" s32 func_0021AE04__0021AF90(s32) __asm__("func_0021AE04");
+extern "C" s32 func_003FBF78__0021AF90(s32) __asm__("func_003FBF78");
+
+extern "C" s32 func_0021AF90(s32 arg0, s32 *arg1) {
+    s64 sp[2];
+    s32 temp_2;
+    s32 temp_2_2;
+    s32 temp_2_3;
+
+    if (arg1 != NULL) {
+        *arg1 = 0;
+    }
+    temp_2 = func_0021AE04__0021AF90(arg0);
+    if (temp_2 == 0) {
+        return 0;
+    }
+    temp_2_2 = func_003FBF78__0021AF90(temp_2);
+    if (temp_2_2 == 0) {
+        return 0;
+    }
+    temp_2_3 = func_00219504__0021AF90(temp_2_2, arg0, sp, 0, 0);
+    if (arg1 != NULL) {
+        *arg1 = temp_2_3;
+    }
+    return (*(s32 *)((u8 *)sp + 0x0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B00C);
 

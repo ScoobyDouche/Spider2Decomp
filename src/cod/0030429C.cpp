@@ -1,7 +1,23 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_0030429C);
+extern "C" M2C_UNK func_00328B3C__0030429C(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" M2C_UNK func_003C7EF0__0030429C(void *) __asm__("func_003C7EF0");
+extern "C" s32 D_005E1CB8__0030429C __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_006289A8__0030429C __asm__("D_006289A8");
+extern "C" M2C_UNK D_0064BF18__0030429C __asm__("D_0064BF18");
+
+extern "C" void func_0030429C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0064BF18__0030429C;
+    if (D_005E1CB8__0030429C == 0) {
+        func_00328B3C__0030429C((void *)"skeleton_interface::~skeleton_interface()\0\0\0\0\0\0\0void skeleton_interface::initialize(const int &)");
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006289A8__0030429C;
+    if (arg1 & 1) {
+        func_003C7EF0__0030429C(arg0);
+    }
+}
 
 extern "C" void func_0030430C(void) {
 }
