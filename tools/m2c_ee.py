@@ -14,10 +14,10 @@ import os, re, sys, tempfile
 from dataclasses import dataclass, field, replace
 
 from m2c.arch_mips import MipsArch
-from m2c.asm_instruction import Register
+from m2c.asm_instruction import AsmLiteral, Register
 from m2c.evaluate import deref, early_unwrap, fn_op
 from m2c.instruction import Instruction
-from m2c.translate import BinaryOp, ErrorExpr, Expression, StoreStmt, as_f32
+from m2c.translate import BinaryOp, ErrorExpr, Expression, Literal, StoreStmt, as_f32
 from m2c.types import Type
 from m2c.main import main
 
@@ -125,6 +125,14 @@ _parse = MipsArch.parse.__func__
 
 
 def parse(cls, mnemonic, args, meta):
+    if mnemonic == "mfc0" and len(args) == 2 and isinstance(args[1], AsmLiteral):
+        # a COP0 read (inline asm in the game: mostly the Count timer, $9)
+        n = args[1].value
+        return Instruction(mnemonic=mnemonic, args=args, meta=meta, inputs=[], clobbers=[],
+                           outputs=[args[0]], jump_target=None, function_target=None,
+                           has_delay_slot=False, is_branch_likely=False, is_conditional=False,
+                           is_return=False, is_load=False, is_store=False,
+                           eval_fn=lambda s, a: s.set_reg(a.reg_ref(0), fn_op("M2C_MFC0", [Literal(n)], Type.u32())))
     if mnemonic == "ldr":   # reads the half its ldl loaded
         instr = _parse(cls, mnemonic, args, meta)
         return replace(instr, inputs=[*instr.inputs, args[0]])
@@ -158,7 +166,9 @@ def decode_cop1(text):
         if w >> 21 == 0x230 and w & 63 == 4 and (w >> 11) & 31 == 0:
             return f"{m.group(1)}sqrt.s     $f{(w >> 6) & 31}, $f{(w >> 16) & 31}"
         return m.group(0)
-    return re.sub(r"(/\* \w+ \w+ ([0-9A-F]{8}) \*/\s+)c1\s+\S+", fix, text)
+    text = re.sub(r"(/\* \w+ \w+ ([0-9A-F]{8}) \*/\s+)c1\s+\S+", fix, text)
+    # mfc0's COP0 register as a plain number (m2c would name $9 as a GPR)
+    return re.sub(r"(\bmfc0\s+\$\w+,\s*)\$(\d+)", r"\g<1>\2", text)
 
 
 if __name__ == "__main__":

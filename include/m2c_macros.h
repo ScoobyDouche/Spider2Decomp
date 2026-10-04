@@ -23,6 +23,9 @@ extern "C" float sqrtf(float);
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))
 
+/* COP0 register read (inline asm in the game; $9 is the Count timer) */
+#define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })
+
 /* ldl/ldr + sdl/sdr: an 8-byte struct copy at alignment below 8 */
 typedef struct { int w[2]; } M2C_U64;
 #define M2C_ULD(lvalue) (*(M2C_U64 *)&(lvalue))
