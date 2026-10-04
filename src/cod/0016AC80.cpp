@@ -10,7 +10,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016D42C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016D558);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016D5D0);
+extern "C" s16 func_00166854__0016D5D0(void *) __asm__("func_00166854");
+extern "C" s32 D_006817C8__0016D5D0 __asm__("D_006817C8");
+extern "C" void func_0016D5D0(void *arg0)
+{
+  void *temp_4;
+  func_00166854__0016D5D0(arg0);
+  *((s32 *) (0x144 + ((s8 *) arg0))) = 0;
+  *((f32 *) (0x150 + ((u8 *) arg0))) = (f32) (*((f32 *) (((u8 *) (&D_006817C8__0016D5D0)) + 0)));
+  temp_4 = arg0 + 0x150;
+  *((f32 *) (4 + ((u8 *) temp_4))) = (f32) (*((f32 *) (4 + ((s8 *) (&D_006817C8__0016D5D0)))));
+  *((f32 *) (((s8 *) temp_4) + 8)) = (f32) (*((f32 *) (8 + ((s8 *) (&D_006817C8__0016D5D0)))));
+  *((s32 *) (0x15C + ((s8 *) arg0))) = 4;
+  *((s8 *) (((s8 *) arg0) + 0x169)) = 0;
+  *((s8 *) (((u8 *) arg0) + 0x16A)) = 0;
+}
 
 extern "C" void func_0016D62C(void *arg0, void *arg1, f32 fparg0, f32 fparg1)
 {

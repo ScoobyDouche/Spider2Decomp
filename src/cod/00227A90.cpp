@@ -5,7 +5,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/00227A90", func_00227A90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00227A90", func_00227BA4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227A90", func_00227CAC);
+extern "C" s8 func_0044B078__00227CAC(void *) __asm__("func_0044B078");
+extern "C" u32 D_0063D610__00227CAC __asm__("D_0063D610");
+extern "C" s32 D_006829A0__00227CAC __asm__("D_006829A0");
+extern "C" void *func_00227CAC(void *arg0)
+{
+  void *temp_3;
+  void *temp_6;
+  func_0044B078__00227CAC(arg0);
+  temp_6 = 8 + arg0;
+  *((u32 **) (((s8 *) arg0) + 4)) = &D_0063D610__00227CAC;
+  *((f32 *) (8 + ((u8 *) arg0))) = (f32) (*((f32 *) (0 + ((s8 *) (&D_006829A0__00227CAC)))));
+  temp_3 = 0x14 + arg0;
+  *((f32 *) (((s8 *) temp_6) + 4)) = (f32) (*((f32 *) (((s8 *) (&D_006829A0__00227CAC)) + 4)));
+  *((f32 *) (((u8 *) temp_6) + 8)) = (f32) (*((f32 *) (8 + ((s8 *) (&D_006829A0__00227CAC)))));
+  *((f32 *) (((u8 *) arg0) + 0x14)) = (f32) (*((f32 *) (0 + ((u8 *) (&D_006829A0__00227CAC)))));
+  *((f32 *) (((u8 *) temp_3) + 4)) = (f32) (*((f32 *) (((s8 *) (&D_006829A0__00227CAC)) + 4)));
+  *((f32 *) (((s8 *) temp_3) + 8)) = (f32) (*((f32 *) (((u8 *) (&D_006829A0__00227CAC)) + 8)));
+  *((f32 *) (0x20 + ((u8 *) arg0))) = 1.0f;
+  *((f32 *) (0x24 + ((u8 *) arg0))) = 1.0f;
+  *((s8 *) (0x28 + ((s8 *) arg0))) = 0;
+  *((u8 *) (((s8 *) arg0) + 0x29)) = 0;
+  *((u8 *) (((s8 *) arg0) + 0x2A)) = 0;
+  *((u8 *) (((u8 *) arg0) + 0x2B)) = 0;
+  return arg0;
+}
 
 extern "C" M2C_UNK func_003C7EF0__00227D44(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_0066AAE0__00227D44 __asm__("D_0066AAE0");

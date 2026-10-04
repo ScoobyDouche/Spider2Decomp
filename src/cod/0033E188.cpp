@@ -8,7 +8,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033EDF4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033EE5C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033EED8);
+extern "C" void func_0033EED8(void *arg0)
+{
+  *((s16 *) (((u8 *) arg0) + 0x80)) = -1;
+  *((u16 *) (0x84 + ((u8 *) arg0))) = 0;
+  *((s16 *) (((u8 *) arg0) + 0x82)) = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033EEEC);
 
