@@ -152,20 +152,14 @@ extern "C" void func_0013C728(void) {
 extern "C" void func_0013C730(void) {
 }
 
-extern "C" f32 func_0013C738(void) {
-    return 3.4028235e38f;
-}
+INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C738);
 
-extern "C" f32 func_0013C744(void) {
-    return 3.4028235e38f;
-}
+INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C744);
 
 extern "C" void func_0013C750(void) {
 }
 
-extern "C" f32 func_0013C758(void) {
-    return 3.4028235e38f;
-}
+INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C758);
 
 extern "C" void func_0013C764(void) {
 }

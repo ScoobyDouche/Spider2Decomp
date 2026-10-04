@@ -87,6 +87,45 @@ class Collect(c_ast.NodeVisitor):
             self.visit(child)
 
 
+class Uses(c_ast.NodeVisitor):
+    """Count each identifier's uses."""
+    def __init__(self):
+        self.n = {}
+
+    def visit_ID(self, node):
+        self.n[node.name] = self.n.get(node.name, 0) + 1
+
+
+def replace_id(node, name, new):
+    """Replace the (single) use of identifier `name` below `node` with `new`."""
+    for attr, child in node.children():
+        if isinstance(child, c_ast.ID) and child.name == name:
+            base = attr.split("[")[0]
+            if "[" in attr:
+                getattr(node, base)[int(attr.split("[")[1][:-1])] = new
+            else:
+                setattr(node, base, new)
+            return True
+        if replace_id(child, name, new):
+            return True
+    return False
+
+
+def nested_calls(stmt):
+    """Calls passed directly as an argument to another call in `stmt`
+    (not looking into nested blocks)."""
+    out = []
+    if isinstance(stmt, (c_ast.Compound, c_ast.If, c_ast.While, c_ast.DoWhile, c_ast.For, c_ast.Switch,
+                         c_ast.Decl)):
+        return out
+    col = Collect()
+    col.visit(stmt)
+    for node in col.nodes:
+        if isinstance(node, c_ast.FuncCall) and node.args:
+            out += [(node, j) for j, a in enumerate(node.args.exprs) if isinstance(a, c_ast.FuncCall)]
+    return out
+
+
 def mutate(ast, rng):
     """Apply one random rewrite to a copy of `ast`; None if nothing applies."""
     ast = copy.deepcopy(ast)
@@ -110,6 +149,14 @@ def mutate(ast, rng):
             options.append(("type", n))
         elif isinstance(n, c_ast.Compound) and n.block_items:
             items = n.block_items
+            for i in range(len(items)):
+                for call in nested_calls(items[i]):
+                    options.append(("outline", (n, i, call)))
+            for i in range(len(items) - 1):
+                a = items[i]
+                if (isinstance(a, c_ast.Assignment) and a.op == "=" and isinstance(a.lvalue, c_ast.ID)
+                        and a.lvalue.name.startswith(("temp_", "var_"))):
+                    options.append(("inline", (n, i)))
             for i in range(len(items) - 1):
                 a, b = items[i], items[i + 1]
                 if isinstance(a, c_ast.Decl) == isinstance(b, c_ast.Decl) and not any(
@@ -119,7 +166,33 @@ def mutate(ast, rng):
     if not options:
         return None
     kind, n = rng.choice(options)
-    if kind == "order":       # adjacent statements / declarations (declaration order steers gcc's allocation)
+    if kind == "outline":     # f(g(x)) -> tmp = g(x); f(tmp)
+        n, i, (call, j) = n
+        fn = next(e for e in ast.ext if isinstance(e, c_ast.FuncDef))
+        k = sum(1 for d in fn.body.block_items or [] if isinstance(d, c_ast.Decl) and d.name.startswith("otmp_"))
+        name = f"otmp_{k}"
+        decl = c_ast.Decl(name, [], [], [], [], [], c_ast.TypeDecl(name, [], None, c_ast.IdentifierType(["s32"])),
+                          None, None, None)
+        nd = sum(1 for d in fn.body.block_items if isinstance(d, c_ast.Decl))
+        fn.body.block_items.insert(nd, decl)
+        if n is fn.body:
+            i += 1
+        inner = call.args.exprs[j]
+        call.args.exprs[j] = c_ast.ID(name)
+        n.block_items.insert(i, c_ast.Assignment("=", c_ast.ID(name), inner))
+    elif kind == "inline":      # a temporary assigned once and used once -> use the expression directly
+        n, i = n
+        a = n.block_items[i]
+        name = a.lvalue.name
+        uses = Uses()
+        uses.visit(ast)
+        if uses.n.get(name) != 2:
+            return ast
+        rest = c_ast.Compound(n.block_items[i + 1:])
+        if not replace_id(rest, name, a.rvalue):
+            return ast
+        n.block_items = n.block_items[:i] + rest.block_items
+    elif kind == "order":       # adjacent statements / declarations (declaration order steers gcc's allocation)
         n, i = n
         n.block_items[i], n.block_items[i + 1] = n.block_items[i + 1], n.block_items[i]
     elif kind == "swap":
@@ -183,16 +256,17 @@ def search(path, verbose=False):
                 continue
             if not code or any(b in code for b in M.BAD):
                 continue
-            ast = parse(M.fix_this_calls(M.fix_stack(M.fix_params(code, name), name, path), name, path))
-            cpp = M.to_cpp(render(ast), name) if ast else None
-            if not cpp:
-                continue
-            got = A.compile_words(M.PRELUDE + cpp, wd, addr)
-            if not got:
-                continue
-            d = distance(got, addr, size)
-            if best is None or d < best[0]:
-                best = (d, ast, cpp)
+            for fixed in M.fixups(code, name, path):
+                ast = parse(fixed)
+                cpp = M.to_cpp(render(ast), name) if ast else None
+                if not cpp:
+                    continue
+                got = A.compile_words(M.PRELUDE + cpp, wd, addr)
+                if not got:
+                    continue
+                d = distance(got, addr, size)
+                if best is None or d < best[0]:
+                    best = (d, ast, cpp)
         if best is None or best[1] is None or best[0] > NEAR:
             return None
         score, cur, cur_cpp = best

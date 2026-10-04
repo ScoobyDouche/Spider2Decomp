@@ -16,6 +16,12 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - an entry copy of an argument register into a temporary counts one
    priority level higher (derived destructors: copy of `this' first)
  - R5900 short-loop padding stops at six insns before the branch, not seven
+ - R5900 FPU restored where the public sources were sanitized: an accumulator
+   register (facc) with mula.s/madda.s/msuba.s/madd.s/msub.s, built from sums of
+   products by combine-time splits; div.s/sqrt.s/rsqrt.s with the two leading nops and
+   no errno check
+ - float constants other than 0.0 come from the constant pool, addressed through
+   a register (lui/addiu, then lwc1 0(reg)); never li.s
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -32,10 +38,82 @@ index c4e29c77..5ad2d89b 100644
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..26f521c5 100644
+index ead57073..be3b21e0 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
-@@ -5768,6 +5768,72 @@ mips_output_float (stream, value)
+@@ -348,7 +348,7 @@ char mips_reg_names[][8] =
+  "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
+  "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
+  "$fcc5","$fcc6","$fcc7","$rap"
+- , "hi1",  "lo1",  "accum1"
++ , "hi1",  "lo1",  "accum1", "facc"
+ };
+ 
+ /* Mips software names for the registers, used to overwrite the
+@@ -366,7 +366,7 @@ char mips_sw_reg_names[][8] =
+   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
+   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
+   "$fcc5","$fcc6","$fcc7","$rap"
+-  , "hi1",  "lo1",  "accum1"
++  , "hi1",  "lo1",  "accum1", "facc"
+ };
+ 
+ /* Map hard register number to register class */
+@@ -391,7 +391,7 @@ enum reg_class mips_regno_to_class[] =
+   HI_REG,	LO_REG,		HILO_REG,	ST_REGS,
+   ST_REGS,	ST_REGS,	ST_REGS,	ST_REGS,
+   ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS
+-  , HI1_REG,	LO1_REG,	HILO1_REG
++  , HI1_REG,	LO1_REG,	HILO1_REG,	NO_REGS
+ };
+ 
+ /* Map register constraint character to register class.  */
+@@ -635,6 +635,11 @@ mips_const_double_ok (op, mode)
+   if (op == CONST0_RTX (mode))
+     return 1;
+ 
++  /* SM2: the game's (R5900) code loads every float constant but 0.0 from
++     the constant pool; it never uses li.s.  */
++  if (TARGET_MIPS5900)
++    return 0;
++
+   /* ??? li.s does not work right with SGI's Irix 6 assembler.  */
+   if (mips_abi != ABI_32 && mips_abi != ABI_O64 && mips_abi != ABI_EABI)
+     return 0;
+@@ -1259,6 +1264,22 @@ mips_check_split (address, mode)
+   return 0;
+ }
+ 
++/* SM2: whether ADDRESS is a constant-pool reference (possibly plus an
++   offset).  The game's compiler never uses one directly as an address: it
++   loads the pool entry's address into a register (lui/addiu) and reads it
++   at offset 0.  */
++
++int
++sm2_pool_ref_p (address)
++     rtx address;
++{
++  if (! TARGET_MIPS5900)
++    return 0;
++  if (GET_CODE (address) == CONST && GET_CODE (XEXP (address, 0)) == PLUS)
++    address = XEXP (XEXP (address, 0), 0);
++  return GET_CODE (address) == SYMBOL_REF && CONSTANT_POOL_ADDRESS_P (address);
++}
++
+ /* We need a lot of little routines to check constant values on the
+    mips16.  These are used to figure out how long the instruction will
+    be.  It would be much better to do this using constraints, but
+@@ -4646,6 +4667,9 @@ override_options ()
+ 			|| (regno == MD_REG_FIRST
+ 			    && size == 2 * UNITS_PER_WORD)));
+ 
++	  else if (regno == FPACC_REGNUM)
++	    temp = (mode == SFmode);
++
+ 	  else if (MD1_REG_P (regno))
+ 	    temp = (class == MODE_INT
+ 		    && (size <= UNITS_PER_WORD
+@@ -5768,6 +5792,72 @@ mips_output_float (stream, value)
  
  */
  
@@ -108,7 +186,7 @@ index ead57073..26f521c5 100644
  HOST_WIDE_INT
  compute_frame_size (size)
       HOST_WIDE_INT size;	/* # of var. bytes allocated */
-@@ -5787,6 +5853,8 @@ compute_frame_size (size)
+@@ -5787,6 +5877,8 @@ compute_frame_size (size)
  
    gp_reg_size = 0;
    fp_reg_size = 0;
@@ -117,7 +195,7 @@ index ead57073..26f521c5 100644
    mask = 0;
    fmask	= 0;
    extra_size = MIPS_STACK_ALIGN (((TARGET_ABICALLS) ? UNITS_PER_WORD : 0));
-@@ -5827,7 +5895,7 @@ compute_frame_size (size)
+@@ -5827,7 +5919,7 @@ compute_frame_size (size)
  		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
  		      <= 4))))
  	{
@@ -126,7 +204,7 @@ index ead57073..26f521c5 100644
  	  mask |= 1L << (regno - GP_REG_FIRST);
  
  	  /* The entry and exit pseudo instructions can not save $17
-@@ -5867,8 +5935,10 @@ compute_frame_size (size)
+@@ -5867,8 +5959,10 @@ compute_frame_size (size)
  	}
      }
  
@@ -139,7 +217,7 @@ index ead57073..26f521c5 100644
  
    /* The gp reg is caller saved in the 32 bit ABI, so there is no need
       for leaf routines (total_size == extra_size) to save the gp reg.
-@@ -5919,9 +5989,9 @@ compute_frame_size (size)
+@@ -5919,9 +6013,9 @@ compute_frame_size (size)
           top of the stack.  */
        if (! mips_entry)
  	offset = (args_size + extra_size + var_size
@@ -151,7 +229,7 @@ index ead57073..26f521c5 100644
  
        current_frame_info.gp_sp_offset = offset;
        current_frame_info.gp_save_offset = offset - total_size;
-@@ -6070,7 +6140,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6070,7 +6164,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
        gp_offset = current_frame_info.gp_sp_offset;
        end_offset
  	= gp_offset - (current_frame_info.gp_reg_size
@@ -160,7 +238,7 @@ index ead57073..26f521c5 100644
  
        if (gp_offset < 0 || end_offset < 0)
  	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
-@@ -6177,9 +6247,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6177,9 +6271,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  	  && large_offset <= 32767)
  	base_offset += current_function_outgoing_args_size;
  
@@ -180,7 +258,7 @@ index ead57073..26f521c5 100644
  	    if (file == 0)
  	      {
  		rtx reg_rtx;
-@@ -6261,7 +6340,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6261,7 +6364,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  			  }
  		      }
  		    fprintf (file, "\t%s\t%s,",
@@ -191,7 +269,7 @@ index ead57073..26f521c5 100644
  			      ? (store_p) ? "sd" : "ld"
  			      : (store_p) ? "sw" : "lw"),
  			     reg_names[r]);
-@@ -6277,8 +6358,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6277,8 +6382,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  		  }
  
  	      }
@@ -201,7 +279,7 @@ index ead57073..26f521c5 100644
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
-@@ -8746,7 +8827,10 @@ mips_r5900_lengthen_loops (first)
+@@ -8746,7 +8851,10 @@ mips_r5900_lengthen_loops (first)
  		  int distance 
  		    = n - seen_before [INSN_UID (XEXP (target, 0))];
  
@@ -214,10 +292,91 @@ index ead57073..26f521c5 100644
  		      emit_insn_before (gen_nop (), insn);
  		    }
 diff --git a/ee/gcc/config/mips/mips.h b/ee/gcc/config/mips/mips.h
-index 1324d53a..378eaa86 100644
+index 1324d53a..98ee6520 100644
 --- a/ee/gcc/config/mips/mips.h
 +++ b/ee/gcc/config/mips/mips.h
-@@ -3915,7 +3915,9 @@ while (0)
+@@ -215,6 +215,7 @@ extern int		mips_epilogue_delay_slots ();
+ extern void		mips_expand_epilogue ();
+ extern void		mips_expand_prologue ();
+ extern int		mips_check_split ();
++extern int		sm2_pool_ref_p ();
+ extern char	       *mips_fill_delay_slot ();
+ extern char	       *mips_move_1word ();
+ extern char	       *mips_move_2words ();
+@@ -1622,7 +1623,8 @@ extern int mips_max_skip_funcs;
+ #define FIRST_PSEUDO_REGISTER 76
+ 
+ #undef FIRST_PSEUDO_REGISTER
+-#define FIRST_PSEUDO_REGISTER 79
++/* SM2: plus the R5900 FPU accumulator (FPACC_REGNUM).  */
++#define FIRST_PSEUDO_REGISTER 80
+ 
+ /* 1 for registers that have pervasive standard uses
+    and are not available for the register allocator.
+@@ -1636,7 +1638,7 @@ extern int mips_max_skip_funcs;
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1					\
+-  , 1, 1, 1                                                             \
++  , 1, 1, 1, 1                                                          \
+ }
+ 
+ 
+@@ -1654,7 +1656,7 @@ extern int mips_max_skip_funcs;
+   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,			\
+   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
+   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1					\
+-  , 1, 1, 1                                                             \
++  , 1, 1, 1, 1                                                          \
+ }
+ 
+ 
+@@ -1693,6 +1695,8 @@ extern int mips_max_skip_funcs;
+ #define HI1_REGNUM	(MD1_REG_FIRST + 0)
+ #define LO1_REGNUM	(MD1_REG_FIRST + 1)
+ #define HILO1_REGNUM	(MD1_REG_FIRST + 2)
++/* SM2: the R5900 FPU accumulator (ACC of mula.s/madda.s/madd.s).  */
++#define FPACC_REGNUM	79
+ 
+ /* FPSW_REGNUM is the single condition code used if mips_isa < 4.  If
+    mips_isa >= 4, it should not be used, and an arbitrary ST_REG
+@@ -1980,7 +1984,7 @@ enum reg_class
+   { 0xffffffff, 0x00000000, 0x00002002 },				\
+   { 0xffffffff, 0x00000000, 0x00004004 },				\
+   { 0x00000000, 0x00000000, 0x000007f8 },	/* status registers */	\
+-  { 0xffffffff, 0xffffffff, 0x000078ff }	/* all registers */	\
++  { 0xffffffff, 0xffffffff, 0x0000f8ff }	/* all registers */	\
+ }
+ 
+ 
+@@ -2030,7 +2034,7 @@ extern enum reg_class mips_regno_to_class[];
+   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,	\
+   48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,	\
+   64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75			\
+-  , 76, 77, 78								\
++  , 76, 77, 78, 79							\
+ }
+ 
+ /* ORDER_REGS_FOR_LOCAL_ALLOC is a macro which permits reg_alloc_order
+@@ -3000,6 +3004,7 @@ mips_valid_type_attribute_p (DECL, ATTRIBUTES, IDENTIFIER, ARGS)
+     goto ADDR;								\
+ 									\
+   if (CONSTANT_ADDRESS_P (xinsn)					\
++      && ! sm2_pool_ref_p (xinsn)					\
+       && ! (mips_split_addresses && mips_check_split (xinsn, MODE))	\
+       && ! (TARGET_MIPS5900 && mode == TImode)				\
+       && (! TARGET_MIPS16 || mips16_constant (xinsn, MODE, 1, 0)))	\
+@@ -3014,7 +3019,8 @@ mips_valid_type_attribute_p (DECL, ATTRIBUTES, IDENTIFIER, ARGS)
+ 	xlow0 = SUBREG_REG (xlow0);					\
+       if (GET_CODE (xlow0) == REG					\
+ 	  && REG_MODE_OK_FOR_BASE_P (xlow0, MODE)			\
+-	  && mips_check_split (xlow1, MODE))				\
++	  && mips_check_split (xlow1, MODE)				\
++	  && ! sm2_pool_ref_p (xlow1))					\
+ 	goto ADDR;							\
+     }									\
+ 									\
+@@ -3915,7 +3921,9 @@ while (0)
     output-dependencies.  */
  
  #define ADJUST_COST(INSN,LINK,DEP_INSN,COST)				\
@@ -228,6 +387,227 @@ index 1324d53a..378eaa86 100644
      (COST) = 0; /* Anti or output dependence.  */
  
  #define ISSUE_RATE (TARGET_MIPS5400 ? 2 : 1) /* CYGNUS LOCAL vr5400/raeburn */
+@@ -4114,6 +4122,7 @@ while (0)
+   &mips_reg_names[76][0],						\
+   &mips_reg_names[77][0],						\
+   &mips_reg_names[78][0],						\
++  &mips_reg_names[79][0],						\
+ }
+ 
+ /* print-rtl.c can't use REGISTER_NAMES, since it depends on mips.c.
+@@ -4130,7 +4139,7 @@ while (0)
+   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",	\
+   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",	\
+   "$fcc5","$fcc6","$fcc7","$rap"					\
+-  , "hi1",  "lo1",  "accum1"						\
++  , "hi1",  "lo1",  "accum1", "facc"					\
+ }
+ 
+ /* If defined, a C initializer for an array of structures
+diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
+index e9eda13b..629816e1 100644
+--- a/ee/gcc/config/mips/mips.md
++++ b/ee/gcc/config/mips/mips.md
+@@ -1773,6 +1773,126 @@
+    (set_attr "mode"	"SF")
+    (set_attr "length"	"1")])
+ 
++;; SM2: the R5900 FPU accumulator (register 79, "facc"), sanitized out of
++;; the public EE-GCC sources.  The game's code computes sums of products
++;; with it: a*b + c*d + e*f -> mula.s a,b; madda.s c,d; madd.s fd,e,f.
++;; Combine builds such sums from plain mul.s/add.s and the splits below
++;; break them into separate accumulator insns, so the scheduler can still
++;; interleave them with other insns.
++
++(define_insn "*sm2_mula"
++  [(set (reg:SF 79) (mult:SF (match_operand:SF 0 "register_operand" "f") (match_operand:SF 1 "register_operand" "f")))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "mula.s\\t%0,%1"
++  [(set_attr "type"	"fmul")
++   (set_attr "mode"	"SF")])
++
++(define_insn "*sm2_madda"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_operand:SF 0 "register_operand" "f") (match_operand:SF 1 "register_operand" "f")) (reg:SF 79)))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "madda.s\\t%0,%1"
++  [(set_attr "type"	"fmadd")
++   (set_attr "mode"	"SF")])
++
++(define_insn "*sm2_msuba"
++  [(set (reg:SF 79) (minus:SF (reg:SF 79) (mult:SF (match_operand:SF 0 "register_operand" "f") (match_operand:SF 1 "register_operand" "f"))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "msuba.s\\t%0,%1"
++  [(set_attr "type"	"fmadd")
++   (set_attr "mode"	"SF")])
++
++(define_insn "*sm2_madd"
++  [(set (match_operand:SF 0 "register_operand" "=f") (plus:SF (mult:SF (match_operand:SF 1 "register_operand" "f") (match_operand:SF 2 "register_operand" "f")) (reg:SF 79)))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "madd.s\\t%0,%1,%2"
++  [(set_attr "type"	"fmadd")
++   (set_attr "mode"	"SF")])
++
++(define_insn "*sm2_msub"
++  [(set (match_operand:SF 0 "register_operand" "=f") (minus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "f") (match_operand:SF 2 "register_operand" "f"))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "msub.s\\t%0,%1,%2"
++  [(set_attr "type"	"fmadd")
++   (set_attr "mode"	"SF")])
++
++;; Combine puts the later product of a + b first; accumulate the earlier one first.
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (mult:SF (match_dup 3) (match_dup 4)))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (minus:SF (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (mult:SF (match_dup 1) (match_dup 2)))
++   (set (match_dup 0) (minus:SF (reg:SF 79) (mult:SF (match_dup 3) (match_dup 4))))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (plus:SF (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")) (reg:SF 79)) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" "")) (plus:SF (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")) (reg:SF 79))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (minus:SF (plus:SF (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")) (reg:SF 79)) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (minus:SF (reg:SF 79) (mult:SF (match_dup 3) (match_dup 4))))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (plus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" ""))) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" "")) (plus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (minus:SF (plus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" ""))) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (plus:SF (mult:SF (match_dup 1) (match_dup 2)) (reg:SF 79)))
++   (set (match_dup 0) (minus:SF (reg:SF 79) (mult:SF (match_dup 3) (match_dup 4))))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (minus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" ""))) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (minus:SF (reg:SF 79) (mult:SF (match_dup 1) (match_dup 2))))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (plus:SF (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" "")) (minus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" "")))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (minus:SF (reg:SF 79) (mult:SF (match_dup 1) (match_dup 2))))
++   (set (match_dup 0) (plus:SF (mult:SF (match_dup 3) (match_dup 4)) (reg:SF 79)))]
++  "")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "") (minus:SF (minus:SF (reg:SF 79) (mult:SF (match_operand:SF 1 "register_operand" "") (match_operand:SF 2 "register_operand" ""))) (mult:SF (match_operand:SF 3 "register_operand" "") (match_operand:SF 4 "register_operand" ""))))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  [(set (reg:SF 79) (minus:SF (reg:SF 79) (mult:SF (match_dup 1) (match_dup 2))))
++   (set (match_dup 0) (minus:SF (reg:SF 79) (mult:SF (match_dup 3) (match_dup 4))))]
++  "")
++
+ (define_insn "mulsf3_r4300"
+   [(set (match_operand:SF 0 "register_operand" "=f")
+ 	(mult:SF (match_operand:SF 1 "register_operand" "f")
+@@ -2690,10 +2810,17 @@
+ 	(div:SF (match_operand:SF 1 "register_operand" "f")
+ 		(match_operand:SF 2 "register_operand" "f")))]
+   "TARGET_HARD_FLOAT"
+-  "div.s\\t%0,%1,%2"
++  "*
++{
++  /* SM2: like sqrt.s, the game's div.s always follows two nops.  */
++  if (TARGET_MIPS5900)
++    return \"nop\\n\\tnop\\n\\tdiv.s\\t%0,%1,%2\";
++  return \"div.s\\t%0,%1,%2\";
++}"
+   [(set_attr "type"	"fdiv")
+    (set_attr "mode"	"SF")
+-   (set_attr "length"	"1")])
++   (set (attr "length") (if_then_else (ne (symbol_ref "TARGET_MIPS5900") (const_int 0))
++				      (const_int 3) (const_int 1)))])
+ 
+ (define_insn ""
+   [(set (match_operand:DF 0 "register_operand" "=f")
+@@ -3324,10 +3451,17 @@
+   [(set (match_operand:SF 0 "register_operand" "=f")
+ 	(sqrt:SF (match_operand:SF 1 "register_operand" "f")))]
+   "TARGET_HARD_FLOAT && HAVE_SQRT_P()"
+-  "sqrt.s\\t%0,%1"
++  "*
++{
++  /* SM2: the game's code always has two nops before sqrt.s.  */
++  if (TARGET_MIPS5900)
++    return \"nop\\n\\tnop\\n\\tsqrt.s\\t%0,%1\";
++  return \"sqrt.s\\t%0,%1\";
++}"
+   [(set_attr "type"	"fsqrt")
+    (set_attr "mode"	"SF")
+-   (set_attr "length"	"1")])
++   (set (attr "length") (if_then_else (ne (symbol_ref "TARGET_MIPS5900") (const_int 0))
++				      (const_int 3) (const_int 1)))])
+ 
+ (define_insn ""
+   [(set (match_operand:DF 0 "register_operand" "=f")
+@@ -3353,11 +3487,11 @@
+   [(set (match_operand:SF 0 "register_operand" "=f")
+       (div:SF (match_operand:SF 1 "register_operand" "f")
+ 	      (sqrt:SF (match_operand:SF 2 "register_operand" "f"))))]
+-  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && flag_fast_math"
+-  "rsqrt.s\\t%0,%1,%2"
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
++  "nop\\n\\tnop\\n\\trsqrt.s\\t%0,%1,%2"
+   [(set_attr "type"	"frsqrt")
+    (set_attr "mode"	"SF")
+-   (set_attr "length"	"1")])
++   (set_attr "length"	"3")])
+ 
+ ;;
+ ;;  ....................
+diff --git a/ee/gcc/expr.c b/ee/gcc/expr.c
+index 3f7a99b7..860cc028 100644
+--- a/ee/gcc/expr.c
++++ b/ee/gcc/expr.c
+@@ -8818,9 +8818,11 @@ expand_builtin (exp, target, subtarget, mode, ignore)
+         }
+ 
+       /* Check the results by default.  But if flag_fast_math is turned on,
+-	 then assume sqrt will always be called with valid arguments.  */
++	 then assume sqrt will always be called with valid arguments.
++	 SM2: the game's (R5900) code never checks a float sqrt.  */
+ 
+-      if (! flag_fast_math)
++      if (! flag_fast_math
++	  && ! (TARGET_MIPS5900 && GET_MODE (target) == SFmode))
+ 	{
+ 	  /* Don't define the builtin FP instructions
+ 	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
 index e42115a9..5dce95de 100644
 --- a/ee/gcc/haifa-sched.c

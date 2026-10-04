@@ -25,7 +25,7 @@ mkdir -p "$(dirname "$out")"
 
 "$cc_dir/bin/ee-gcc" -B "$cc_dir/lib/gcc-lib/ee/2.9-ee-991111/" -S \
     -O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2 -malign-functions=2 -fpermissive -w \
-    -I "$root/include" "$@" -o "$s" "$in"
+    -I "$root/include" ${SM2_CFLAGS:-} "$@" -o "$s" "$in"
 
 sed -i -E 's/\tmove\t(\$[a-z0-9]+),(\$[a-z0-9]+)/\tdaddu\t\1,\2,$0/' "$s"
 

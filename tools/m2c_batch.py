@@ -24,7 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autodecomp as A
 
 ROOT = A.ROOT
-M2C = str(ROOT / ".venv/bin/m2c")
+# m2c plus the EE FPU accumulator instructions (tools/m2c_ee.py)
+M2C = [str(ROOT / ".venv/bin/python3"), str(ROOT / "tools/m2c_ee.py")]
 PRELUDE = '#include "common.h"\n#include "m2c_macros.h"\n\n'
 
 # m2c's markers for things it couldn't express; such output never matches.
@@ -39,30 +40,47 @@ VARIANTS = [[], ["--no-andor"], ["--no-switches"], ["--gotos-only"], ["--void"],
 
 
 def m2c(path, extra=()):
-    r = subprocess.run([M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
+    r = subprocess.run([*M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
                         "--comment-style=none", *extra, path], capture_output=True, text=True, timeout=60)
     return r.stdout if r.returncode == 0 else None
 
 
 def fix_params(code, name):
-    """m2c names arguments by register (arg1 = $a1) but leaves unused leading
-    ones out of the signature, which shifts every later argument down a
-    register. Put placeholders back. (Float arguments use their own register
-    file under EABI; leave those signatures alone.)"""
+    """m2c names arguments by register (arg1 = $a1, fparg0 = $f12) but leaves
+    unused leading ones out of the signature, which shifts every later
+    argument down a register. Put placeholders back. Under EABI integer and
+    float arguments take registers independently, so the integer ones are
+    listed first, then the float ones."""
     m = re.search(rf"^(.*\b{name})\(([^()]*)\) \{{$", code, re.M)
     if not m or m.group(2) in ("", "void"):
         return code
     params = [x.strip() for x in m.group(2).split(",")]
-    if any(re.search(r"\b(f32|f64|float|double)\b", x) for x in params):
-        return code
-    by_index = {}
+    ints, floats = {}, {}
     for x in params:
-        a = re.search(r"\barg(\d+)$", x)
+        a = re.search(r"\b(fp)?arg(\d+)$", x)
         if not a:
             return code
-        by_index[int(a.group(1))] = x
-    new = [by_index.get(i, "s32") for i in range(max(by_index) + 1)]
+        (floats if a.group(1) else ints)[int(a.group(2))] = x
+    new = [ints.get(i, "s32") for i in range(max(ints) + 1)] if ints else []
+    new += [floats.get(i, "f32") for i in range(max(floats) + 1)] if floats else []
     return code[:m.start(2)] + ", ".join(new) + code[m.end(2):]
+
+
+PTR_SIZES = {"s8": 1, "u8": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "f32": 4, "s64": 8, "u64": 8, "f64": 8}
+
+
+def fix_ptr_steps(code):
+    """m2c sometimes steps a typed pointer by bytes (`f32 *p; p += 4;`).
+    Rewrite such steps in elements."""
+    for m in re.finditer(r"^    (\w+) \*(\w+);$", code, re.M):
+        size = PTR_SIZES.get(m.group(1))
+        if not size or size == 1:
+            continue
+        var = m.group(2)
+        code = re.sub(rf"\b{var} ([+-])= (0x[0-9A-F]+|\d+);",
+                      lambda s: f"{var} {s.group(1)}= {int(s.group(2), 0) // size};"
+                      if int(s.group(2), 0) % size == 0 else s.group(0), code)
+    return code
 
 
 STACK_TYPES = {"lw": "s32", "sw": "s32", "lwc1": "f32", "swc1": "f32", "lh": "s16", "lhu": "u16",
@@ -165,6 +183,48 @@ def fix_this_calls(code, name, path):
     return head + code
 
 
+def split_args(text):
+    """Split a call's argument text at its top-level commas."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    return out + [cur.strip()] if cur.strip() or out else []
+
+
+def fix_fnptr_args(code):
+    """A call through a function pointer held in an argument register
+    (`jalr $5`, typical of virtual calls) makes m2c pass the pointer itself
+    as an argument too: `temp_5(this + delta, temp_5)`. Drop that argument
+    and the matching parameter of the pointer's type."""
+    for m in re.finditer(r"^    (.+?) \(\*(\w+)\)\(([^()]*)\);$", code, re.M):
+        ret, var, params = m.groups()
+        plist = [x.strip() for x in params.split(",")]
+        calls = re.findall(rf"\b{var}\(([^;]*)\);", code)
+        if not calls:
+            continue
+        idx = set()
+        for c in calls:
+            args = split_args(c)
+            if var in args and len(args) == len(plist):
+                idx.add(args.index(var))
+        if len(idx) != 1:
+            continue
+        i = idx.pop()
+        newp = ", ".join(plist[:i] + plist[i + 1:]) or "void"
+        code = code.replace(f"{ret} (*{var})({params});", f"{ret} (*{var})({newp});")
+        code = code.replace(f"{ret} (**)({params})", f"{ret} (**)({newp})")
+        code = code.replace(f"{ret} (*)({params})", f"{ret} (*)({newp})")
+        code = re.sub(rf"\b{var}\(([^;]*)\);",
+                      lambda c: f"{var}(" + ", ".join(a for j, a in enumerate(split_args(c.group(1)))
+                                                     if j != i) + ");", code)
+    return code
+
+
 proto_re = re.compile(r'^extern "C" (.*?)\b((?:func|D|jtbl)_[0-9A-F]{8})\b(.*);\s*$')
 
 
@@ -227,15 +287,23 @@ def attempt(path, verbose=False):
             if not code or code in tried or any(b in code for b in BAD):
                 continue
             tried.add(code)
-            cpp = to_cpp(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path), name)
-            if not cpp:
-                continue
-            got = A.compile_words(PRELUDE + cpp, wd, addr)
-            if verbose:
-                print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
-            if got and A.matches(got, addr, size):
-                return name, cpp
+            for fixed in fixups(code, name, path):
+                cpp = to_cpp(fixed, name)
+                if not cpp:
+                    continue
+                got = A.compile_words(PRELUDE + cpp, wd, addr)
+                if verbose:
+                    print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
+                if got and A.matches(got, addr, size):
+                    return name, cpp
     return None
+
+
+def fixups(code, name, path):
+    """The repaired m2c output, plus variants of it worth compiling too."""
+    code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
+    stepped = fix_ptr_steps(code)
+    return [code] if stepped == code else [code, stepped]
 
 
 def main():
