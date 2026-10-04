@@ -37,7 +37,26 @@ extern "C" void func_004EE2D4(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004EE31C);
+extern "C" void func_004EE31C(s8, void *arg1, s32 *arg2, s32 *arg3)
+{
+  s16 temp_4;
+  s32 var_8;
+  s16 temp_3;
+  var_8 = 0;
+  *arg2 = (3 + (*arg2)) & (~3);
+  *arg3 = (~3) & (3 + (*arg3));
+  if (0 < (*((s32 *) (((s8 *) arg1) + 0x28))))
+  {
+    do
+    {
+      var_8 += 1;
+      M2C_UCOPY(*arg2, 0, *arg3, 0, 16);
+      *arg2 += 0x10;
+      *arg3 += 0x10;
+    }
+    while ((*((s32 *) (((u8 *) arg1) + 0x28))) > var_8);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004EE3A8);
 
@@ -92,7 +111,26 @@ extern "C" void func_004F0010(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F0058);
+extern "C" void func_004F0058(s32, void *arg1, s32 *arg2, s32 *arg3)
+{
+  s32 var_8;
+  s32 temp_4;
+  s32 temp_3;
+  var_8 = 0;
+  *arg2 = (~3) & ((*arg2) + 3);
+  *arg3 = (3 + (*arg3)) & (~3);
+  if ((*((s32 *) (0x28 + ((s8 *) arg1)))) > 0)
+  {
+    do
+    {
+      var_8 += 1;
+      M2C_UCOPY(*arg2, 0, *arg3, 0, 16);
+      *arg2 += 0x10;
+      *arg3 += 0x10;
+    }
+    while ((*((s32 *) (((s8 *) arg1) + 0x28))) > var_8);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F00E4);
 
@@ -147,7 +185,28 @@ extern "C" void func_004F1AD0(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F1B18);
+extern "C" void func_004F1B18(u32, void *arg1, s32 *arg2, s32 *arg3)
+{
+  s32 temp_3;
+  s32 temp_4;
+  s32 var_8;
+  *arg2 = ((*arg2) + 3) & (~3);
+  var_8 = 0;
+  *arg3 = ((*arg3) + 3) & (~3);
+  if ((*((s32 *) (((s8 *) arg1) + 0x28))) > 0)
+  {
+    do
+    {
+      var_8 += 1;
+      temp_4 = *arg2;
+      temp_3 = *arg3;
+      M2C_UCOPY(temp_4, 0, temp_3, 0, 16);
+      *arg2 += 0x10;
+      *arg3 += 0x10;
+    }
+    while ((*((s32 *) (0x28 + ((u8 *) arg1)))) > var_8);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F1BA4);
 
@@ -202,7 +261,27 @@ extern "C" void func_004F210C(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F2154);
+extern "C" void func_004F2154(s32, void *arg1, s32 *arg2, s32 *arg3)
+{
+  s32 temp_4;
+  s32 temp_3;
+  s32 var_8;
+  *arg2 = ((*arg2) + 3) & (~3);
+  var_8 = 0;
+  *arg3 = (~3) & (3 + (*arg3));
+  if ((*((s32 *) (0x28 + ((s8 *) arg1)))) > 0)
+  {
+    do
+    {
+      var_8 += 1;
+      temp_4 = *arg2;
+      M2C_UCOPY(temp_4, 0, *arg3, 0, 16);
+      *arg2 += 0x10;
+      *arg3 += 0x10;
+    }
+    while ((*((s32 *) (((u8 *) arg1) + 0x28))) > var_8);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F21E0);
 

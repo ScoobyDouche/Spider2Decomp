@@ -107,7 +107,13 @@ extern "C" void func_0042ECB8(void) {
 extern "C" void func_0042ECC0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042ECC8);
+extern "C" void func_0042ECC8(u32, s32 *arg1)
+{
+  s32 temp_2;
+  temp_2 = (3 + (*arg1)) & (~3);
+  *arg1 = temp_2;
+  *arg1 = temp_2 + (((*((s32 *) temp_2)) * 4) + 4);
+}
 
 extern "C" M2C_UNK func_0042D520(M2C_UNK, M2C_UNK);
 
