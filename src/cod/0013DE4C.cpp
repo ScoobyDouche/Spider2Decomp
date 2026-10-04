@@ -7,7 +7,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013DEBC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013DFC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E08C);
+extern "C" M2C_UNK func_0013DEBC__0013E08C(void *) __asm__("func_0013DEBC");
+extern "C" M2C_UNK func_0013EDDC__0013E08C(void *, M2C_UNK) __asm__("func_0013EDDC");
+extern "C" M2C_UNK func_0021A054__0013E08C(s32, M2C_UNK) __asm__("func_0021A054");
+
+extern "C" void func_0013E08C(void *arg0) {
+    s32 temp_4;
+
+    if (M2C_FIELD(arg0, s32 *, 0x12C) != 0) {
+        func_0013EDDC__0013E08C(arg0, 0);
+    }
+    M2C_FIELD(arg0, s32 *, 0x134) = 0;
+    temp_4 = M2C_FIELD(arg0, s32 *, 0x24);
+    if (temp_4 != 0) {
+        func_0021A054__0013E08C(temp_4, 3);
+    }
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    func_0013DEBC__0013E08C(arg0);
+}
 
 struct Unk0013E0E4_0;
 struct Unk0013E0E4_1;

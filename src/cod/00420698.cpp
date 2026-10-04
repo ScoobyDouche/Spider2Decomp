@@ -217,7 +217,21 @@ extern "C" void func_00422744(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422774);
+extern "C" M2C_UNK func_00422744__00422774(void *, M2C_UNK) __asm__("func_00422744");
+
+extern "C" void func_00422774(void *arg0, s32 arg1) {
+    s32 var_2;
+
+    if (arg1 != 0) {
+        var_2 = M2C_FIELD(arg0, s32 *, 0xC) | 2;
+    } else {
+        var_2 = M2C_FIELD(arg0, s32 *, 0xC) & ~2;
+    }
+    M2C_FIELD(arg0, s32 *, 0xC) = var_2;
+    if (arg1 == 0) {
+        func_00422744__00422774(arg0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004227B4);
 

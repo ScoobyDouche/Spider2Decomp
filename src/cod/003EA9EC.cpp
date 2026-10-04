@@ -3,7 +3,13 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EA9EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EACB0);
+extern "C" M2C_UNK func_003EA9EC__003EACB0(void *, M2C_UNK) __asm__("func_003EA9EC");
+extern "C" M2C_UNK func_0055BDE8__003EACB0(s32) __asm__("func_0055BDE8");
+
+extern "C" void func_003EACB0(s32 arg0) {
+    func_003EA9EC__003EACB0(arg0, 1);
+    func_0055BDE8__003EACB0(arg0 + 4);
+}
 
 extern "C" int func_003EACE0(void) {
     return 0;

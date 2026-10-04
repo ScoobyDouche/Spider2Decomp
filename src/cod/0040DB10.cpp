@@ -1,7 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DB10);
+extern "C" M2C_UNK func_003ED044__0040DB10(void *) __asm__("func_003ED044");
+extern "C" M2C_UNK D_00664378__0040DB10 __asm__("D_00664378");
+
+extern "C" void func_0040DB10(M2C_UNK **arg0) {
+    *arg0 = &D_00664378__0040DB10;
+    func_003ED044__0040DB10(arg0);
+}
 
 extern "C" int func_0040DB38(void) {
     return 216;
@@ -11,7 +17,13 @@ extern "C" int func_0040DB40(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DB48);
+extern "C" M2C_UNK func_003ED044__0040DB48(void *) __asm__("func_003ED044");
+extern "C" M2C_UNK D_00664E90__0040DB48 __asm__("D_00664E90");
+
+extern "C" void func_0040DB48(M2C_UNK **arg0) {
+    *arg0 = &D_00664E90__0040DB48;
+    func_003ED044__0040DB48(arg0);
+}
 
 extern "C" int func_0040DB70(void) {
     return 24;
@@ -31,7 +43,13 @@ extern "C" float func_0040DB80(Unk0040DB80_0* a4) {
     return a4->f208;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DB88);
+extern "C" M2C_UNK func_003ED044__0040DB88(void *) __asm__("func_003ED044");
+extern "C" M2C_UNK D_00664E90__0040DB88 __asm__("D_00664E90");
+
+extern "C" void func_0040DB88(M2C_UNK **arg0) {
+    *arg0 = &D_00664E90__0040DB88;
+    func_003ED044__0040DB88(arg0);
+}
 
 extern "C" int func_0040DBB0(void) {
     return 25;

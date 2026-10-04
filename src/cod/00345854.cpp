@@ -146,4 +146,15 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00345854", D_00651D58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_0034601C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_003460A8);
+extern "C" M2C_UNK func_003C7EF0__003460A8(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00659908__003460A8 __asm__("D_00659908");
+
+extern "C" void func_003460A8(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    M2C_FIELD(arg0, M2C_UNK **, 0x4C) = &D_00659908__003460A8;
+    if (temp_5 != 0) {
+        func_003C7EF0__003460A8(arg0, temp_5);
+    }
+}

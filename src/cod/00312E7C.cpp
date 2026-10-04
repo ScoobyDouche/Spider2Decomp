@@ -5,7 +5,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_00312E7C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_0031344C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_00313470);
+extern "C" M2C_UNK func_0031368C__00313470(void *) __asm__("func_0031368C");
+
+extern "C" void func_00313470(s32 *arg0, s32 arg1) {
+    func_0031368C__00313470(arg0);
+    *arg0 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_003134A4);
 

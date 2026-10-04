@@ -5,7 +5,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BA738);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BA9FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAAEC);
+extern "C" M2C_UNK func_00457AB0__003BAAEC(void *, s32, M2C_UNK) __asm__("func_00457AB0");
+
+extern "C" s32 func_003BAAEC(s32 arg0, s32 arg1) {
+    func_00457AB0__003BAAEC(arg0, arg1 + 4, -1);
+    return arg0;
+}
 
 struct Unk003BAB1C_0;
 struct Unk003BAB1C_0 {

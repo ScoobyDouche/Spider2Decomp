@@ -32,9 +32,19 @@ extern "C" void func_001B1284(void) {
 extern "C" void func_001B128C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B0B9C", func_001B1294);
+extern "C" M2C_UNK func_001B0980__001B1294(void *, M2C_UNK) __asm__("func_001B0980");
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B0B9C", func_001B12B4);
+extern "C" void func_001B1294(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_001B0980__001B1294(arg0, 1);
+}
+
+extern "C" M2C_UNK func_001B0980__001B12B4(void *, M2C_UNK) __asm__("func_001B0980");
+
+extern "C" void func_001B12B4(s32 *arg0) {
+    *arg0 = 0;
+    func_001B0980__001B12B4(arg0, 0);
+}
 
 extern "C" void func_001B12D4(void) {
 }

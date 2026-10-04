@@ -13,6 +13,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - no sibling calls, even with -fno-exceptions
  - scheduler tie-break ignores the anti-dependences that only pin a block's
    final USE, so the copy into the return register issues early
+ - an entry copy of an argument register into a temporary counts one
+   priority level higher (derived destructors: copy of `this' first)
+ - R5900 short-loop padding stops at six insns before the branch, not seven
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -29,7 +32,7 @@ index c4e29c77..5ad2d89b 100644
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..2ea91f61 100644
+index ead57073..26f521c5 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
 @@ -5768,6 +5768,72 @@ mips_output_float (stream, value)
@@ -198,6 +201,18 @@ index ead57073..2ea91f61 100644
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
+@@ -8746,7 +8827,10 @@ mips_r5900_lengthen_loops (first)
+ 		  int distance 
+ 		    = n - seen_before [INSN_UID (XEXP (target, 0))];
+ 
+-		  for (; distance <= 6; distance++)
++		  /* SM2: the game's compiler pads a loop only up to six
++		     insns before the branch (seven with the delay slot),
++		     one fewer than this port.  */
++		  for (; distance < 6; distance++)
+ 		    {
+ 		      emit_insn_before (gen_nop (), insn);
+ 		    }
 diff --git a/ee/gcc/config/mips/mips.h b/ee/gcc/config/mips/mips.h
 index 1324d53a..378eaa86 100644
 --- a/ee/gcc/config/mips/mips.h
@@ -214,7 +229,7 @@ index 1324d53a..378eaa86 100644
  
  #define ISSUE_RATE (TARGET_MIPS5400 ? 2 : 1) /* CYGNUS LOCAL vr5400/raeburn */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..5017f932 100644
+index e42115a9..5dce95de 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -3869,16 +3869,11 @@ sched_analyze (head, tail)
@@ -235,7 +250,7 @@ index e42115a9..5017f932 100644
  		  }
  	    }
  
-@@ -4051,6 +4046,19 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4046,43 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -252,10 +267,55 @@ index e42115a9..5017f932 100644
 +	  && GET_CODE (PATTERN (next)) == USE);
 +}
 +
++/* SM2: whether INSN (after reload) copies an incoming argument register,
++   before any call or label, into a call-clobbered register other than the
++   return register: the copy of `this' a derived destructor makes before
++   it stores the vtable pointer and calls the base destructor.  */
++
++static int
++sm2_entry_arg_copy (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), p;
++  if (! (GET_CODE (pat) == SET
++	 && GET_CODE (SET_SRC (pat)) == REG
++	 && GET_CODE (SET_DEST (pat)) == REG
++	 && FUNCTION_ARG_REGNO_P (REGNO (SET_SRC (pat)))
++	 && ! FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (pat)))
++	 && call_used_regs[REGNO (SET_DEST (pat))]
++	 && REGNO (SET_DEST (pat)) != GP_RETURN))
++    return 0;
++  for (p = PREV_INSN (insn); p; p = PREV_INSN (p))
++    if (GET_CODE (p) == CALL_INSN || GET_CODE (p) == CODE_LABEL)
++      return 0;
++  return 1;
++}
++
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4124,16 +4132,33 @@ rank_for_schedule (x, y)
+@@ -4069,6 +4101,20 @@ rank_for_schedule (x, y)
+ 
+   /* prefer insn with higher priority */
+   priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
++  /* SM2: such an argument copy counts one priority level higher, except
++     against an ordinary (non-prologue) store: the game's code issues it
++     ahead of a `lui' one level above it and of the return-address save,
++     but after a store as urgent as the copy.  */
++  if (reload_completed)
++    {
++      int a1 = sm2_entry_arg_copy (tmp), a2 = sm2_entry_arg_copy (tmp2);
++      rtx o = a1 ? tmp2 : tmp;
++      rtx op = PATTERN (o);
++      if (a1 != a2
++	  && ! (GET_CODE (op) == SET && GET_CODE (SET_DEST (op)) == MEM
++		&& ! RTX_FRAME_RELATED_P (o)))
++	priority_val += a2 - a1;
++    }
+   if (priority_val)
+     return priority_val;
+ 
+@@ -4124,16 +4170,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  

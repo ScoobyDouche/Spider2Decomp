@@ -24,7 +24,7 @@ import m2c_batch as M
 
 ROOT = A.ROOT
 STEPS = int(os.environ.get("STEPS", "120"))
-NEAR = 12          # only search functions whose first m2c attempt is this close
+NEAR = int(os.environ.get("NEAR", "12"))  # only search functions whose first m2c attempt is this close
 
 from m2c_pycparser import c_ast, c_generator, c_parser
 
@@ -33,6 +33,7 @@ UNKNOWN = ("M2C_UNK", "M2C_UNK8", "M2C_UNK16", "M2C_UNK32", "M2C_UNK64")
 TYPEDEFS = ("typedef signed char s8; typedef unsigned char u8; typedef short s16; "
             "typedef unsigned short u16; typedef int s32; typedef unsigned int u32; "
             "typedef long s64; typedef unsigned long u64; typedef float f32; typedef double f64; "
+            "typedef long s128; typedef unsigned long u128; "
             + " ".join(f"typedef int {u};" for u in UNKNOWN) + "\n")
 COMMUTATIVE = {"+", "*", "&", "|", "^", "==", "!="}
 MIRROR = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
@@ -107,10 +108,21 @@ def mutate(ast, rng):
             options.append(("if", n))
         elif isinstance(n, c_ast.IdentifierType) and n.names and n.names[-1] in tuple(FLIP) + UNKNOWN:
             options.append(("type", n))
+        elif isinstance(n, c_ast.Compound) and n.block_items:
+            items = n.block_items
+            for i in range(len(items) - 1):
+                a, b = items[i], items[i + 1]
+                if isinstance(a, c_ast.Decl) == isinstance(b, c_ast.Decl) and not any(
+                        isinstance(x, (c_ast.Label, c_ast.Return, c_ast.Goto, c_ast.Break, c_ast.Continue))
+                        for x in (a, b)):
+                    options.append(("order", (n, i)))
     if not options:
         return None
     kind, n = rng.choice(options)
-    if kind == "swap":
+    if kind == "order":       # adjacent statements / declarations (declaration order steers gcc's allocation)
+        n, i = n
+        n.block_items[i], n.block_items[i + 1] = n.block_items[i + 1], n.block_items[i]
+    elif kind == "swap":
         n.left, n.right = n.right, n.left
     elif kind == "mirror":
         n.left, n.right, n.op = n.right, n.left, MIRROR[n.op]
@@ -171,7 +183,7 @@ def search(path, verbose=False):
                 continue
             if not code or any(b in code for b in M.BAD):
                 continue
-            ast = parse(M.fix_params(code, name))
+            ast = parse(M.fix_this_calls(M.fix_stack(M.fix_params(code, name), name, path), name, path))
             cpp = M.to_cpp(render(ast), name) if ast else None
             if not cpp:
                 continue

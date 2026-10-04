@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROM = (ROOT / "baserom/SLUS_207.76.rom").read_bytes()
 VRAM = 0x100000
-CC_DIR = ROOT / "compilers/ps2/ee-gcc2.9-991111-sm2"
+CC_DIR = Path(os.environ.get("SM2_CC_DIR", ROOT / "compilers/ps2/ee-gcc2.9-991111-sm2"))
 BIN = ROOT / ".venv/bin"
 FLAGS = "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2 -malign-functions=2 -fpermissive -w".split()
 

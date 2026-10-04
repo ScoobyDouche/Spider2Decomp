@@ -39,7 +39,14 @@ extern "C" void func_00457DD0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457E14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457E60);
+extern "C" M2C_UNK func_00457B38__00457E60(s32, s32, M2C_UNK) __asm__("func_00457B38");
+extern "C" M2C_UNK func_00457C9C__00457E60(void *) __asm__("func_00457C9C");
+
+extern "C" s32 func_00457E60(s32 arg0, s32 arg1) {
+    func_00457C9C__00457E60(arg0);
+    func_00457B38__00457E60(arg0, arg1, -1);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457EA4);
 

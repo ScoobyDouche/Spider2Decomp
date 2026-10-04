@@ -17,7 +17,7 @@ set -euo pipefail
 
 in=$1; out=$2; shift 2
 root=$(cd "$(dirname "$0")/.." && pwd)
-cc_dir=$root/compilers/ps2/ee-gcc2.9-991111-sm2
+cc_dir=${SM2_CC_DIR:-$root/compilers/ps2/ee-gcc2.9-991111-sm2}
 bin=$root/.venv/bin
 
 s=${out%.o}.s

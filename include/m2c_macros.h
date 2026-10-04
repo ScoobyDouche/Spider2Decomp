@@ -14,6 +14,8 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
+typedef int s128 __attribute__((mode(TI)));
+typedef unsigned int u128 __attribute__((mode(TI)));
 
 #define M2C_FIELD(expr, type, offset) (*(type)((s8 *)(expr) + (offset)))
 

@@ -65,6 +65,106 @@ def fix_params(code, name):
     return code[:m.start(2)] + ", ".join(new) + code[m.end(2):]
 
 
+STACK_TYPES = {"lw": "s32", "sw": "s32", "lwc1": "f32", "swc1": "f32", "lh": "s16", "lhu": "u16",
+               "sh": "s16", "lb": "s8", "lbu": "u8", "sb": "s8", "ld": "s64", "sd": "s64",
+               "lq": "s128", "sq": "s128", "lwu": "u32"}
+
+
+def fix_stack(code, name, path):
+    """m2c leaves stack slots it couldn't type undeclared: `sp` (the address
+    of sp+0, e.g. a struct filled by a callee) and its fields `sp4`... Declare
+    each address-taken slot as a byte buffer reaching up to the next known slot
+    (or the register save area), turn fields inside a buffer into typed
+    accesses, and give lone slots the type of the instruction that uses them."""
+    m = re.search(rf"^.*\b{name}\([^()]*\) \{{$", code, re.M)
+    if not m:
+        return code
+    head, body = code[:m.end()], code[m.end():]
+    decl_end = re.match(r"(?:\n    [^\n;()]*;)*\n", body)
+    decls, stmts = body[:decl_end.end()], body[decl_end.end():]
+    declared = {d: int(d[2:] or "0", 16) for d in re.findall(r"\b(sp[0-9A-F]*)(?:\[\w*\])?;", decls)}
+    used = set(re.findall(r"\b(sp[0-9A-F]*)\b", stmts))
+    missing = {u: int(u[2:] or "0", 16) for u in used if u not in declared}
+    if not missing:
+        return code
+    _, _, insns, _ = A.parse(path)
+    taken, kinds, saves = set(), {}, []
+    for i, (_, op, ops) in enumerate(insns):
+        if op in ("addiu", "daddu", "addu") and len(ops) == 3 and ops[1] == "$29":
+            if op == "addiu" and ops[0] != "$29":
+                taken.add(int(ops[2], 0))
+            elif ops[2] == "$0":
+                taken.add(0)
+        elif op in STACK_TYPES and len(ops) == 2:
+            mm = re.fullmatch(r"(-?0x[0-9A-F]+|\d+)\(\$29\)", ops[1])
+            if mm:
+                off = int(mm.group(1), 0)
+                if op in ("sd", "sq", "swc1", "sw") and re.fullmatch(r"\$(1[6-9]|2[0-3]|30|31|f2\d|f3\d)", ops[0]) \
+                        and i < 16:
+                    saves.append(off)
+                else:
+                    kinds.setdefault(off, STACK_TYPES[op])
+    top = min(saves) if saves else None
+    bases = sorted(o for u, o in missing.items() if o in taken)
+    bounds = sorted(set(declared.values()) | set(bases) | ({top} if top is not None else set()))
+    new, repl = [], {}
+    for b in bases:
+        nxt = [x for x in bounds if x > b]
+        if not nxt:
+            return code
+        bname = f"sp{b:X}" if b else "sp"
+        size = nxt[0] - b
+        unit = next((t, n) for t, n in (("s64", 8), ("s32", 4), ("u8", 1)) if size % n == 0)
+        new.append((b, f"    {unit[0]} {bname}[{size // unit[1]}];"))
+        for u, o in missing.items():
+            if b < o < nxt[0] or (o == b and u != bname):
+                repl[u] = f"(*({kinds.get(o, 's32')} *)((u8 *){bname} + 0x{o - b:X}))"
+    for u, o in missing.items():
+        if u in repl or o in bases:
+            continue
+        if o not in kinds:
+            return code
+        new.append((o, f"    {kinds[o]} {u};"))
+    for u, r in repl.items():
+        stmts = re.sub(rf"\b{u}\b", r, stmts)
+    old = [(declared[d], l) for l in decls.split("\n")
+           for d in re.findall(r"\b(sp[0-9A-F]*)(?:\[\w*\])?;$", l)]
+    rest = [l for l in decls.split("\n") if l and not re.search(r"\bsp[0-9A-F]*(?:\[\w*\])?;$", l)]
+    lines = [l for _, l in sorted(old + new)] + rest
+    return head + "\n" + "\n".join(lines) + "\n" + stmts
+
+
+def fix_this_calls(code, name, path):
+    """A call whose $a0 is never set since the function began (no write to
+    $4 before the jal) passes `this` unchanged, as in gcc's deleting
+    destructors (`if (flags & 1) delete this`). m2c leaves such an argument
+    out, shifting the others down a register; put arg0 back in front."""
+    _, _, insns, _ = A.parse(path)
+    untouched = set()
+    for i, (_, op, ops) in enumerate(insns):
+        if op == "jal":
+            delay = insns[i + 1] if i + 1 < len(insns) else None
+            if not (delay and delay[2] and delay[2][0] == "$4" and delay[1] not in ("sw", "sd", "sq", "sh", "sb", "swc1")):
+                untouched.add(ops[0])
+            break
+        if ops and ops[0] == "$4" and op not in ("sw", "sd", "sq", "sh", "sb", "swc1", "beqz", "bnez",
+                                                  "beq", "bne", "beql", "bnel", "blez", "bgtz", "bltz", "bgez"):
+            break
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m or "arg0" not in m.group(1):
+        return code
+    head, code = code[:m.end()], code[m.end():]
+    for callee in untouched:
+        code = re.sub(rf"\b({callee}(?:__\w+)?)\(([^(),]*)([,)])",
+                      lambda m: f"{m.group(1)}(arg0, {m.group(2)}{m.group(3)}" if m.group(2) not in ("", "void")
+                      else f"{m.group(1)}(arg0)" if m.group(3) == ")" else m.group(0),
+                      code)
+    for callee in untouched:
+        head = re.sub(rf"\b({callee}(?:__\w+)?)\(((?:void)?)\)", r"\1(void *)", head)
+        head = re.sub(rf"\b({callee}(?:__\w+)?)\((?!void \*\))", r"\1(void *, ", head)
+    return head + code
+
+
 proto_re = re.compile(r'^extern "C" (.*?)\b((?:func|D|jtbl)_[0-9A-F]{8})\b(.*);\s*$')
 
 
@@ -127,7 +227,7 @@ def attempt(path, verbose=False):
             if not code or code in tried or any(b in code for b in BAD):
                 continue
             tried.add(code)
-            cpp = to_cpp(fix_params(code, name), name)
+            cpp = to_cpp(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path), name)
             if not cpp:
                 continue
             got = A.compile_words(PRELUDE + cpp, wd, addr)

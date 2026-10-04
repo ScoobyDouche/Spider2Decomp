@@ -314,7 +314,12 @@ extern "C" void func_005759A0(void) {
     func_00575940(0, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005759C0);
+extern "C" M2C_UNK func_0058BBD4__005759C0(void *, M2C_UNK, M2C_UNK) __asm__("func_0058BBD4");
+
+extern "C" void func_005759C0(void *arg0) {
+    func_0058BBD4__005759C0(arg0, 0, 0x40);
+    M2C_FIELD(arg0, s32 *, 4) = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005759F4);
 
@@ -410,7 +415,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576200);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576248);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576254);
+extern "C" M2C_UNK func_00576274__00576254(void *, s32) __asm__("func_00576274");
+
+extern "C" void func_00576254(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    func_00576274__00576254(arg0, arg2);
+}
 
 struct Unk00576274_0;
 struct Unk00576274_0 {
@@ -422,7 +432,12 @@ extern "C" void func_00576274(Unk00576274_0* a4, int a5) {
     a4->f14 = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057627C);
+extern "C" M2C_UNK func_0057629C__0057627C(void *, s32) __asm__("func_0057629C");
+
+extern "C" void func_0057627C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    func_0057629C__0057627C(arg0, arg2);
+}
 
 struct Unk0057629C_0;
 struct Unk0057629C_0 {

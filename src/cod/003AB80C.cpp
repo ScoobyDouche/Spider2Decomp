@@ -879,7 +879,12 @@ extern "C" void func_003B3FA8(Unk003B3FA8_0* a4, int a5) {
     a4->f0 = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3FB0);
+extern "C" M2C_UNK func_003B3F08__003B3FB0(void *) __asm__("func_003B3F08");
+
+extern "C" void func_003B3FB0(void *arg0, s32 arg1) {
+    func_003B3F08__003B3FB0(arg0);
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+}
 
 extern "C" void func_003B3FE4(void) {
 }

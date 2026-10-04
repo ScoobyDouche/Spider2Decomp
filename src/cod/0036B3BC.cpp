@@ -28,6 +28,12 @@ extern "C" void func_0036B7C8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036B3BC", func_0036B834);
+extern "C" M2C_UNK func_0036BBF8__0036B834(void *, M2C_UNK) __asm__("func_0036BBF8");
+
+extern "C" void func_0036B834(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x6C) >= 0) {
+        func_0036BBF8__0036B834(arg0, 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036B3BC", func_0036B85C);

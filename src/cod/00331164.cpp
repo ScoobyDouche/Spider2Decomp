@@ -7,7 +7,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_00331340);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_00331470);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_003314A4);
+extern "C" M2C_UNK func_00310028__003314A4(void *) __asm__("func_00310028");
+extern "C" M2C_UNK D_0064E4F8__003314A4 __asm__("D_0064E4F8");
+
+extern "C" void func_003314A4(M2C_UNK **arg0) {
+    *arg0 = &D_0064E4F8__003314A4;
+    func_00310028__003314A4(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_003314CC);
 

@@ -143,7 +143,18 @@ extern "C" int func_003CCA20(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CC688", func_003CCA28);
+extern "C" M2C_UNK func_003C7EF0__003CCA28(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00660D70__003CCA28 __asm__("D_00660D70");
+
+extern "C" void func_003CCA28(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00660D70__003CCA28;
+    if (temp_5 != 0) {
+        func_003C7EF0__003CCA28(arg0, temp_5);
+    }
+}
 
 extern "C" int func_003CCA58(void) {
     return 1;

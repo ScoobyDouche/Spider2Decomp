@@ -35,7 +35,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8658);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8830);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F8858);
+extern "C" M2C_UNK func_003C7EF0__003F8858(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00665B40__003F8858 __asm__("D_00665B40");
+
+extern "C" void func_003F8858(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_00665B40__003F8858;
+    if (temp_5 != 0) {
+        func_003C7EF0__003F8858(arg0, temp_5);
+    }
+}
 
 extern "C" void func_003F8888(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 1;

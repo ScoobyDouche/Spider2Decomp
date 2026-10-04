@@ -33,7 +33,13 @@ extern "C" void func_001E1AA8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E16B4", func_001E1AC4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E16B4", func_001E1BB4);
+extern "C" M2C_UNK func_001D564C__001E1BB4(void *) __asm__("func_001D564C");
+extern "C" M2C_UNK D_00635298__001E1BB4 __asm__("D_00635298");
+
+extern "C" void func_001E1BB4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00635298__001E1BB4;
+    func_001D564C__001E1BB4(arg0);
+}
 
 extern "C" M2C_UNK func_001D6E20();
 

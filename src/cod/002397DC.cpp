@@ -22,7 +22,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023B820);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023BA10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023BD90);
+extern "C" M2C_UNK func_001EBC44__0023BD90(void *) __asm__("func_001EBC44");
+extern "C" M2C_UNK D_0063C348__0023BD90 __asm__("D_0063C348");
+
+extern "C" void func_0023BD90(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063C348__0023BD90;
+    func_001EBC44__0023BD90(arg0);
+}
 
 extern "C" s32 func_0023BDB8(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x213) != 0;

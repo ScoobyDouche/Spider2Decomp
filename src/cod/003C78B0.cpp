@@ -89,7 +89,13 @@ extern "C" void func_003C804C(void)
   func_00410318();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8068);
+extern "C" M2C_UNK func_00410334__003C8068(void *) __asm__("func_00410334");
+
+extern "C" s32 func_003C8068(void) {
+    s64 sp[6];
+    func_00410334__003C8068(sp);
+    return (*(s32 *)((u8 *)sp + 0x1C));
+}
 
 extern "C" s32 func_003C8088(void)
 {
@@ -103,7 +109,7 @@ extern "C" s32 func_003C8090(void)
 }
 
 extern "C" s32 func_003C8088(void);
-extern "C" void func_003C8068(void);
+extern "C" s32 func_003C8068(void);
 extern "C" s32 func_003C8090(void);
 
 extern "C" void func_003C80B8(void) {
