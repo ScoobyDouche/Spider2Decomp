@@ -79,7 +79,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CBC4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CC38);
+extern "C" void func_0022CC38(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x110) = 3000.0f;
+}
 
 extern "C" M2C_UNK func_001F2528(s32);
 extern "C" M2C_UNK func_0022D2D4();

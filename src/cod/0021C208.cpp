@@ -71,7 +71,9 @@ extern "C" s32 func_0021DB70(void *arg0) {
     return var_3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DB8C);
+extern "C" void func_0021DB8C(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x110) = 3000.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DBA0);
 

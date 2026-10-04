@@ -23,7 +23,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD47C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD524);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD554);
+extern "C" void func_001AD554(void *arg0) {
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    void *temp_2;
+
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x1C4);
+    temp_f2 = M2C_FIELD(arg0, f32 *, 0x1C0);
+    temp_2 = arg0 + 0x1A4;
+    if (temp_f2 < temp_f0) {
+        temp_f2_2 = temp_f2 / temp_f0;
+        M2C_FIELD(arg0, f32 *, 0x1A4) = (f32) (M2C_FIELD(arg0, f32 *, 0x1A4) * temp_f2_2);
+        M2C_FIELD(temp_2, f32 *, 4) = (f32) (M2C_FIELD(temp_2, f32 *, 4) * temp_f2_2);
+        M2C_FIELD(temp_2, f32 *, 8) = (f32) (M2C_FIELD(temp_2, f32 *, 8) * temp_f2_2);
+        M2C_FIELD(arg0, f32 *, 0x1C4) = (f32) M2C_FIELD(arg0, f32 *, 0x1C0);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001AC140", D_00630B1C);
 

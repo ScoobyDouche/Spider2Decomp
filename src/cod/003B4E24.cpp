@@ -3,7 +3,11 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4E24);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4F18);
+extern "C" M2C_UNK func_003B4F3C__003B4F18(f32) __asm__("func_003B4F3C");
+
+extern "C" void func_003B4F18(void) {
+    func_003B4F3C__003B4F18(0.02f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4F3C);
 

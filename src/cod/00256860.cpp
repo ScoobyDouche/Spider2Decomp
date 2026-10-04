@@ -5,7 +5,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256860);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256AD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256BA0);
+extern "C" s32 func_00256BA0(void *arg0) {
+    s32 var_2;
+
+    var_2 = 0;
+    if ((fabsf(M2C_FIELD(arg0, f32 *, 0x148C)) < 0.2f) && (fabsf(M2C_FIELD(arg0, f32 *, 0x14BC)) < 0.2f)) {
+        var_2 = 1;
+    }
+    return var_2;
+}
 
 extern "C" s32 func_00256BE4(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x1EC6) != 0;

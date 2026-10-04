@@ -5,7 +5,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9BE4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9E48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9F24);
+extern "C" void func_001D9F24(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x4C) = 2.1f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9F38);
 

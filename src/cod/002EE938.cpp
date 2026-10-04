@@ -261,7 +261,9 @@ extern "C" int func_002EECB0(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EE938", func_002EECB8);
+extern "C" f32 func_002EECB8(f32 fparg0) {
+    return fparg0 * 0.5f;
+}
 
 struct Unk002EECCC_0;
 struct Unk002EECCC_0 {

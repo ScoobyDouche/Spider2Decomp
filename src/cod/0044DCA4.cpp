@@ -29,7 +29,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EBBC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EC4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EDD0);
+extern "C" s32 func_0044EDD0(void *arg0, s32 arg1) {
+    s32 *var_4;
+    s32 temp_6;
+    s32 var_3;
+
+    temp_6 = M2C_FIELD(arg0, s32 *, 8);
+    var_3 = 0;
+    if (temp_6 <= 0) {
+        goto block_7;
+    }
+    var_4 = arg0 + 0xC;
+loop_2:
+    if (*var_4 == arg1) {
+        goto block_4;
+    }
+    var_3 += 1;
+    goto block_6;
+block_4:
+    return var_3;
+block_6:
+    var_4 += 1;
+    if (var_3 < temp_6) {
+        goto loop_2;
+    }
+block_7:
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EE08);
 
@@ -82,7 +108,7 @@ extern "C" int func_0044F0EC(Unk0044F0EC_1* a4) {
     return a4->f5C->f4C;
 }
 
-extern "C" s32 func_00450B8C(s32, void *);
+extern "C" s32 func_00450B8C(void *arg0, s32 arg1);
 extern "C" s32 func_00450F70(s32, void *);
 
 extern "C" s32 func_0044F0F8(void *arg0) {
@@ -135,9 +161,57 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450A50);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450AA4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450B54);
+extern "C" s32 func_00450B54(void *arg0, s32 arg1) {
+    s32 *var_4;
+    s32 temp_6;
+    s32 var_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450B8C);
+    temp_6 = M2C_FIELD(arg0, s32 *, 4);
+    var_3 = 0;
+    if (temp_6 <= 0) {
+        goto block_5;
+    }
+    var_4 = M2C_FIELD(arg0, s32 **, 0);
+loop_2:
+    var_3 += 1;
+    if (*var_4 != arg1) {
+        goto block_4;
+    }
+    return 1;
+block_4:
+    var_4 += 1;
+    if (var_3 < temp_6) {
+        goto loop_2;
+    }
+block_5:
+    return 0;
+}
+
+extern "C" s32 func_00450B8C(void *arg0, s32 arg1) {
+    s32 *var_4;
+    s32 temp_3;
+    s32 var_6;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0xC);
+    var_6 = 0;
+    if (temp_3 <= 0) {
+        goto block_5;
+    }
+    var_4 = M2C_FIELD(arg0, s32 **, 0x10);
+loop_2:
+    var_6 += 1;
+    if (*var_4 != arg1) {
+        goto block_4;
+    }
+    return 1;
+block_4:
+    var_4 += 1;
+    if (var_6 < temp_3) {
+        goto loop_2;
+    }
+block_5:
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450BCC);
 

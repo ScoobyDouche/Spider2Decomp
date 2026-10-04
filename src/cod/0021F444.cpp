@@ -27,7 +27,9 @@ extern "C" s32 func_0021F980(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021F9A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021FAE4);
+extern "C" f32 func_0021FAE4(void) {
+    return 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021FAF4);
 

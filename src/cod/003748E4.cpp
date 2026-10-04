@@ -9,13 +9,21 @@ extern "C" void func_00374C0C(s32, s32 arg1) {
     func_00373F84(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003748E4", func_00374C28);
+extern "C" f32 func_00374C28(void) {
+    return 50.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003748E4", func_00374C38);
+extern "C" f32 func_00374C38(void) {
+    return 590.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003748E4", func_00374C48);
+extern "C" f32 func_00374C48(void) {
+    return 40.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003748E4", func_00374C58);
+extern "C" f32 func_00374C58(void) {
+    return 440.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003748E4", func_00374C68);
 

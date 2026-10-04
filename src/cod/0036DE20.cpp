@@ -23,7 +23,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E004);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E1D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E230);
+extern "C" void func_0036E230(void *arg0, s32 arg1, f32 fparg0) {
+    f32 temp_f0;
+
+    M2C_FIELD(arg0, f32 *, 0x28) = fparg0;
+    temp_f0 = 40.0f / fparg0;
+    M2C_FIELD(arg0, f32 *, 0x2C) = temp_f0;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, f32 *, 0x2C) = (f32) -temp_f0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E264);
 

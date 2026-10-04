@@ -7,7 +7,9 @@ extern "C" s32 func_001FB574(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x1E0) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB580);
+extern "C" void func_001FB580(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x1BC) = -1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB594);
 

@@ -105,6 +105,51 @@ extern "C" s32 func_0051E4B0(void *arg0) {
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E4C4);
+extern "C" void *func_0051E42C__0051E4C4(void *, M2C_UNK, s64 *, void *, s32) __asm__("func_0051E42C");
+
+extern "C" void *func_0051E4C4(s64 *arg0, void *arg1, s64 *arg2, s32, s32 arg4) {
+    s32 var_2;
+    s32 var_8;
+    s64 *var_5;
+    s64 *var_6;
+    void *var_7;
+
+    var_6 = arg2;
+    var_8 = arg4;
+    var_7 = M2C_FIELD(arg1, void **, 0x38);
+    if (var_7 == NULL) {
+        goto block_9;
+    }
+loop_1:
+    var_6 = M2C_FIELD(var_7, s64 **, 0);
+    var_8 = 0;
+    var_5 = arg0;
+loop_2:
+    var_8 += 1;
+    if (*var_6 != *var_5) {
+        goto block_7;
+    }
+    var_5 += 1;
+    var_6 += 1;
+    if (var_8 < 4) {
+        goto loop_2;
+    }
+    var_2 = 1;
+block_5:
+    if (var_2 == 0) {
+        goto block_8;
+    }
+    return var_7;
+block_7:
+    var_2 = 0;
+    goto block_5;
+block_8:
+    var_7 = M2C_FIELD(var_7, void **, 0x38);
+    if (var_7 != NULL) {
+        goto loop_1;
+    }
+block_9:
+    return func_0051E42C__0051E4C4(arg0, 1, var_6, var_7, var_8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E540);

@@ -260,7 +260,9 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D1A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00562690);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_005626F8);
+extern "C" void func_005626F8(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0xF0) = (f32) (1.0f / fparg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00562718);
 

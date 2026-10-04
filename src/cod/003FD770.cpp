@@ -13,7 +13,17 @@ extern "C" s32 func_003FD97C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FD99C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FDB90);
+extern "C" f32 func_00526684__003FDB90(s32) __asm__("func_00526684");
+
+extern "C" f32 func_003FDB90(void *arg0) {
+    f32 var_f0;
+
+    var_f0 = func_00526684__003FDB90(M2C_FIELD(arg0, s32 *, 0xB0));
+    if (var_f0 > 150.0f) {
+        var_f0 = 150.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FDBC8);
 

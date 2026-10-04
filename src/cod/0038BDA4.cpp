@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038BDA4", func_0038BDA4);
 
@@ -76,7 +77,18 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0038BDA4", D_006564FC);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038BDA4", jtbl_00656500);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038BDA4", func_0038CB00);
+extern "C" M2C_UNK func_0035686C__0038CB00(s32, M2C_UNK) __asm__("func_0035686C");
+extern "C" s32 D_005E20C8__0038CB00 __asm__("D_005E20C8");
+
+extern "C" void func_0038CB00(void *arg0, f32 fparg0) {
+    f32 temp_f0;
+
+    temp_f0 = M2C_FIELD(arg0, f32 *, 4) + fparg0;
+    M2C_FIELD(arg0, f32 *, 4) = temp_f0;
+    if (temp_f0 >= 5.0f) {
+        func_0035686C__0038CB00(D_005E20C8__0038CB00, -1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038BDA4", func_0038CB48);
 

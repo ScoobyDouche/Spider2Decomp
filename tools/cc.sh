@@ -12,7 +12,9 @@
 #   * the game's objects were linked with 4-byte .text alignment, but MIPS gas
 #     always gives .text (and gcc's .rdata) 16, which would pad between files.
 #     .rodata slices start where their contents' alignment allows
-#     (tools/assign_rodata.py), so 4 is safe there too.
+#     (tools/assign_rodata.py), so .rodata gets the largest alignment its
+#     contents ask for (at least 4): an 8-aligned slice then still pads after
+#     a decompiled function whose 4-byte constant used to carry the pad word.
 set -euo pipefail
 
 in=$1; out=$2; shift 2
@@ -31,4 +33,20 @@ sed -i -E 's/\tmove\t(\$[a-z0-9]+),(\$[a-z0-9]+)/\tdaddu\t\1,\2,$0/' "$s"
 
 "$bin/mips-linux-gnu-as" -EL -march=r5900 -mabi=eabi -mno-fix-r5900 -G0 -no-pad-sections \
     -I "$root/include" -o "$out" "$s"
-"$bin/mips-linux-gnu-objcopy" --set-section-alignment .text=4 --set-section-alignment .rodata=4 "$out"
+rodata_align=$(cd "$root" && awk '
+    function scan(file,   line, m) {
+        while ((getline line < file) > 0) {
+            if (match(line, /^[ \t]*\.include[ \t]+"[^"]+"/) && line !~ /labels\.inc/) {
+                split(line, m, "\""); scan(m[2])
+            } else if (line ~ /^[ \t]*\.(rdata|section[ \t]+\.rodata)/) sec = "ro"
+            else if (line ~ /^[ \t]*\.(text|data|bss|section)/) sec = ""
+            else if (sec == "ro" && match(line, /^[ \t]*\.(p2)?align[ \t]+[0-9]+/)) {
+                n = substr(line, RSTART, RLENGTH); sub(/.*[ \t]/, "", n)
+                if (2 ^ n > best) best = 2 ^ n
+            }
+        }
+        close(file)
+    }
+    BEGIN { best = 4; scan(ARGV[1]); print best }' "$s")
+"$bin/mips-linux-gnu-objcopy" --set-section-alignment .text=4 \
+    --set-section-alignment .rodata="$rodata_align" "$out"

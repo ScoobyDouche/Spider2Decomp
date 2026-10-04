@@ -6,7 +6,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00237650);
 extern "C" void func_002380AC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_002380B4);
+extern "C" s32 func_002380B4(s32 arg0, s32 arg1) {
+    s32 *var_4;
+    s32 var_3;
+
+    var_4 = arg0 + 0x18;
+    var_3 = 0;
+loop_1:
+    if (*var_4 == arg1) {
+        goto block_3;
+    }
+    var_3 += 1;
+    goto block_5;
+block_3:
+    return var_3;
+block_5:
+    var_4 += 1;
+    if (var_3 < 4) {
+        goto loop_1;
+    }
+    return 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_002380E4);
 

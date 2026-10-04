@@ -1,8 +1,11 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001D6E20", func_001D6E20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001D6E20", func_001D78DC);
+extern "C" void func_001D78DC(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x4C) = 0.01f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001D6E20", D_00631F50);
 

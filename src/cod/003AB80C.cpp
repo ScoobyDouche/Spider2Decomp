@@ -168,7 +168,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2374);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B239C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B23C4);
+extern "C" void func_003B23C4(s64 *arg0, s64 *arg1) {
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    var_4 = arg0;
+    var_5 = arg1;
+    var_6 = 0;
+    do {
+        var_6 += 1;
+        *var_4 = *var_5;
+        var_5 += 1;
+        var_4 += 1;
+    } while (var_6 < 4U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B23EC);
 
