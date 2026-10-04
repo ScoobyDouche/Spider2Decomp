@@ -609,7 +609,7 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..5dce95de 100644
+index e42115a9..8523c58e 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -3869,16 +3869,11 @@ sched_analyze (head, tail)
@@ -630,7 +630,7 @@ index e42115a9..5dce95de 100644
  		  }
  	    }
  
-@@ -4051,6 +4046,43 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4046,74 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -671,10 +671,41 @@ index e42115a9..5dce95de 100644
 +  return 1;
 +}
 +
++/* Nonzero if INSN allocates the frame: sp = sp - N.  */
++
++static int
++sm2_sp_decrement (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), src;
++  if (! (GET_CODE (pat) == SET
++	 && GET_CODE (SET_DEST (pat)) == REG
++	 && REGNO (SET_DEST (pat)) == STACK_POINTER_REGNUM))
++    return 0;
++  src = SET_SRC (pat);
++  if (! ((GET_CODE (src) == PLUS || GET_CODE (src) == MINUS)
++	 && GET_CODE (XEXP (src, 0)) == REG
++	 && REGNO (XEXP (src, 0)) == STACK_POINTER_REGNUM
++	 && GET_CODE (XEXP (src, 1)) == CONST_INT))
++    return 0;
++  return GET_CODE (src) == MINUS ? INTVAL (XEXP (src, 1)) > 0
++				 : INTVAL (XEXP (src, 1)) < 0;
++}
++
++/* Nonzero if INSN is a `lui' (the high part of an address or constant).  */
++
++static int
++sm2_high_p (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  return GET_CODE (pat) == SET && GET_CODE (SET_SRC (pat)) == HIGH;
++}
++
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,6 +4101,20 @@ rank_for_schedule (x, y)
+@@ -4069,6 +4132,29 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -692,10 +723,19 @@ index e42115a9..5dce95de 100644
 +		&& ! RTX_FRAME_RELATED_P (o)))
 +	priority_val += a2 - a1;
 +    }
++  /* SM2: the stack decrement and a `lui' one priority level above it
++     count as equally urgent; the later tie-breaks (more dependents, then
++     original order) choose, so the game's prologue usually opens with the
++     decrement but not before a `lui' that feeds several insns.  */
++  if (reload_completed
++      && sm2_sp_decrement (tmp) != sm2_sp_decrement (tmp2)
++      && (sm2_high_p (tmp) || sm2_high_p (tmp2))
++      && abs (priority_val) == 1)
++    priority_val = 0;
    if (priority_val)
      return priority_val;
  
-@@ -4124,16 +4170,33 @@ rank_for_schedule (x, y)
+@@ -4124,16 +4210,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
