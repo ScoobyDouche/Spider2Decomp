@@ -105,6 +105,12 @@ does, stop and fix `.gitignore` before committing.
       swapped. The return-value-copy case is fixed (scheduler tie-break)
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
 
+## Static recompilation
+
+`recomp/` translates the whole executable into C++ that runs natively against
+a PS2 runtime, alongside this byte-matching decomp. See
+[recomp/README.md](recomp/README.md).
+
 ## Building
 
 ```sh

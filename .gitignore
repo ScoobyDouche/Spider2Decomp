@@ -45,3 +45,7 @@ tools/cc_probe/out/
 build.ninja
 .ninja_log
 .ninja_deps
+
+# ---- Static recompiler output (derived from the game: never commit) ----
+recomp/generated/
+recomp/build/
