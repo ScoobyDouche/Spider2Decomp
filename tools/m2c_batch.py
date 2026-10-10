@@ -207,6 +207,18 @@ def fix_this_calls(code, name, path):
                                                   "beq", "bne", "beql", "bnel", "blez", "bgtz", "bltz", "bgez"):
             break
     m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if m and untouched and "arg0" not in m.group(1):
+        # $a0 is only passed on, so m2c didn't name it: fix_params left an
+        # `s32` placeholder (or nothing) where `this` goes
+        params = m.group(1)
+        if params in ("", "void"):
+            params = "void *arg0"
+        elif re.match(r"s32(,|$)", params):
+            params = "void *arg0" + params[3:]
+        else:
+            return code
+        code = code[:m.start(1)] + params + code[m.end(1):]
+        m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
     if not m or "arg0" not in m.group(1):
         return code
     head, code = code[:m.end()], code[m.end():]

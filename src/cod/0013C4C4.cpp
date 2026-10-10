@@ -39,7 +39,9 @@ extern "C" int func_0013C510(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C518);
+extern "C" f32 func_0013C518(void) {
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C520);
 
@@ -299,11 +301,17 @@ extern "C" int func_0013C8FC(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C904);
+extern "C" f32 func_0013C904(void) {
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C90C);
+extern "C" f32 func_0013C90C(void) {
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C914);
+extern "C" f32 func_0013C914(void) {
+    return 0.0f;
+}
 
 extern "C" void func_0013C91C(void) {
 }
@@ -341,7 +349,9 @@ extern "C" void func_0013C964(void) {
 extern "C" void func_0013C96C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C974);
+extern "C" f32 func_0013C974(void) {
+    return 0.0f;
+}
 
 extern "C" int func_0013C97C(int a4) {
     return (a4 + 336);
@@ -360,7 +370,9 @@ extern "C" int func_0013C994(void) {
 extern "C" void func_0013C99C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C9A4);
+extern "C" f32 func_0013C9A4(void) {
+    return 0.0f;
+}
 
 extern "C" int func_0013C9AC(void) {
     return 0;
@@ -412,7 +424,9 @@ extern "C" void *func_0013CA14(void *arg0) {
 extern "C" void func_0013CA3C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CA44);
+extern "C" f32 func_0013CA44(void) {
+    return 0.0f;
+}
 
 extern "C" int func_0013CA4C(void) {
     return 0;

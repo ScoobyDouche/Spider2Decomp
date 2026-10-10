@@ -233,7 +233,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00451BC4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00451DA4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00451E78);
+extern "C" M2C_UNK func_003C7EF0__00451E78(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_00451E78(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__00451E78(arg0, temp_5);
+    }
+}
 
 struct Unk00451E9C_0;
 struct Unk00451E9C_1;

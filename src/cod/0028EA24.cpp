@@ -19,7 +19,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F0B4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F684);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F7D4);
+extern "C" M2C_UNK func_0028EA24__0028F7D4(void *, M2C_UNK) __asm__("func_0028EA24");
+
+extern "C" void func_0028F7D4(void *arg0) {
+    func_0028EA24__0028F7D4(arg0, 1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_006423F0);
 

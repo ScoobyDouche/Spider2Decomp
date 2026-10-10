@@ -1,6 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_003B6960__ext() __asm__("func_003B6960");
+
 extern "C" M2C_UNK func_00457AD8__003B6524(void *, M2C_UNK, M2C_UNK *, s32, s32, s32, s32) __asm__("func_00457AD8");
 
 extern "C" s32 func_003B6524(s32 arg0, void *arg1) {
@@ -17,7 +19,16 @@ extern "C" s32 func_003B6568(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6598);
+extern "C" M2C_UNK func_003C7EF0__003B6598(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003B6598(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003B6598(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B65BC);
 
@@ -32,7 +43,16 @@ extern "C" s32 func_003B66E8(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6718);
+extern "C" M2C_UNK func_003C7EF0__003B6718(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003B6718(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003B6718(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B673C);
 
@@ -47,7 +67,16 @@ extern "C" s32 func_003B6930(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6960);
+extern "C" M2C_UNK func_003C7EF0__003B6960(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003B6960(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003B6960(arg0, temp_5);
+    }
+}
 
 extern "C" s32 func_003B239C__003B6984(void *) __asm__("func_003B239C");
 extern "C" void func_003B6984(void *arg0)
@@ -69,10 +98,10 @@ extern "C" s32 func_003B69B8(s32 arg0)
   return arg0;
 }
 
-extern "C" M2C_UNK func_003B6960();
+extern "C" M2C_UNK func_003B6960__ext() __asm__("func_003B6960");
 
 extern "C" void func_003B69E8(void) {
-    func_003B6960();
+    func_003B6960__ext();
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6A04);

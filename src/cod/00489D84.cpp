@@ -1061,7 +1061,29 @@ extern "C" void func_0048E5A4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E5C0);
+extern "C" M2C_UNK func_0038A314__0048E5C0(s32, M2C_UNK) __asm__("func_0038A314");
+extern "C" s32 func_0038BB20__0048E5C0(s32, s32) __asm__("func_0038BB20");
+extern "C" void *D_005E20C0__0048E5C0 __asm__("D_005E20C0");
+
+extern "C" s32 func_0048E5C0(s32, void *arg1) {
+    M2C_UNK var_5;
+    s32 temp_2;
+    void *temp_16;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_16 = temp_3 - 8;
+    M2C_FIELD(arg1, void **, 0x104) = temp_16;
+    temp_2 = func_0038BB20__0048E5C0(M2C_FIELD(D_005E20C0__0048E5C0, s32 *, 0x68), M2C_FIELD(temp_3, s32 *, -8));
+    if (temp_2 != 0) {
+        var_5 = 1;
+        if (M2C_FIELD(temp_16, f32 *, 4) == 0.0f) {
+            var_5 = 0;
+        }
+        func_0038A314__0048E5C0(temp_2, var_5);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1085,7 +1107,29 @@ extern "C" void func_0048E724(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E740);
+extern "C" M2C_UNK func_0038A534__0048E740(s32, M2C_UNK) __asm__("func_0038A534");
+extern "C" s32 func_0038BB20__0048E740(s32, s32) __asm__("func_0038BB20");
+extern "C" void *D_005E20C0__0048E740 __asm__("D_005E20C0");
+
+extern "C" s32 func_0048E740(s32, void *arg1) {
+    M2C_UNK var_5;
+    s32 temp_2;
+    void *temp_16;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_16 = temp_3 - 8;
+    M2C_FIELD(arg1, void **, 0x104) = temp_16;
+    temp_2 = func_0038BB20__0048E740(M2C_FIELD(D_005E20C0__0048E740, s32 *, 0x68), M2C_FIELD(temp_3, s32 *, -8));
+    if (temp_2 != 0) {
+        var_5 = 1;
+        if (M2C_FIELD(temp_16, f32 *, 4) == 0.0f) {
+            var_5 = 0;
+        }
+        func_0038A534__0048E740(temp_2, var_5);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1093,7 +1137,36 @@ extern "C" void func_0048E7A8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E7C4);
+extern "C" void *func_0038BB20__0048E7C4(s32, s32) __asm__("func_0038BB20");
+extern "C" void *D_005E20C0__0048E7C4 __asm__("D_005E20C0");
+
+extern "C" s32 func_0048E7C4(s32, void *arg1) {
+    s32 var_4;
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_16 = temp_3 - 8;
+    M2C_FIELD(arg1, void **, 0x104) = temp_16;
+    temp_2 = func_0038BB20__0048E7C4(M2C_FIELD(D_005E20C0__0048E7C4, s32 *, 0x68), M2C_FIELD(temp_3, s32 *, -8));
+    if (temp_2 != NULL) {
+        var_4 = 1;
+        if (M2C_FIELD(temp_16, f32 *, 4) == 0.0f) {
+            var_4 = 0;
+        }
+        temp_3_2 = M2C_FIELD(temp_2, void **, 8);
+        if (temp_3_2 != NULL) {
+            if (var_4 != 0) {
+                M2C_FIELD(temp_3_2, s8 *, 0x22) = 1;
+            } else {
+                M2C_FIELD(temp_3_2, s8 *, 0x22) = 0;
+            }
+        }
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1101,7 +1174,29 @@ extern "C" void func_0048E844(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E860);
+extern "C" M2C_UNK func_0038A5A4__0048E860(s32, M2C_UNK) __asm__("func_0038A5A4");
+extern "C" s32 func_0038BB20__0048E860(s32, s32) __asm__("func_0038BB20");
+extern "C" void *D_005E20C0__0048E860 __asm__("D_005E20C0");
+
+extern "C" s32 func_0048E860(s32, void *arg1) {
+    M2C_UNK var_5;
+    s32 temp_2;
+    void *temp_16;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_16 = temp_3 - 8;
+    M2C_FIELD(arg1, void **, 0x104) = temp_16;
+    temp_2 = func_0038BB20__0048E860(M2C_FIELD(D_005E20C0__0048E860, s32 *, 0x68), M2C_FIELD(temp_3, s32 *, -8));
+    if (temp_2 != 0) {
+        var_5 = 1;
+        if (M2C_FIELD(temp_16, f32 *, 4) == 0.0f) {
+            var_5 = 0;
+        }
+        func_0038A5A4__0048E860(temp_2, var_5);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

@@ -16,7 +16,31 @@ extern "C" void func_003CBE30(M2C_UNK **arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBDE0", func_003CBE60);
+extern "C" M2C_UNK func_003919FC__003CBE60(void *, f32) __asm__("func_003919FC");
+
+extern "C" void func_003CBE60(void *arg0, void *arg1, void *arg2) {
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 var_f0;
+
+    if (M2C_FIELD(arg0, s8 *, 0x10) != 0) {
+        temp_f2 = M2C_FIELD(arg2, f32 *, 0x9C);
+        M2C_FIELD(arg0, f32 *, 4) = temp_f2;
+        if (M2C_FIELD(arg1, f32 *, 0x14) > 0.0f) {
+            var_f0 = M2C_FIELD(arg0, f32 *, 8) - temp_f2;
+            goto block_6;
+        }
+    } else if (M2C_FIELD(arg0, s8 *, 0x11) != 0) {
+        temp_f2_2 = M2C_FIELD(arg2, f32 *, 0x9C);
+        M2C_FIELD(arg0, f32 *, 8) = temp_f2_2;
+        if (M2C_FIELD(arg1, f32 *, 0x14) > 0.0f) {
+            var_f0 = temp_f2_2 - M2C_FIELD(arg0, f32 *, 4);
+block_6:
+            M2C_FIELD(arg0, f32 *, 0xC) = (f32) (var_f0 / M2C_FIELD(arg1, f32 *, 0x14));
+        }
+    }
+    func_003919FC__003CBE60(arg2, M2C_FIELD(arg0, f32 *, 4));
+}
 
 extern "C" M2C_UNK func_003919FC(s32, f32);
 

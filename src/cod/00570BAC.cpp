@@ -1,9 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_0057591C__ext(M2C_UNK *, M2C_UNK) __asm__("func_0057591C");
+
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570BAC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570D4C);
+extern "C" M2C_UNK func_004D34D4__00570D4C(void *, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
+
+extern "C" void func_00570D4C(void *arg0) {
+    func_004D34D4__00570D4C(arg0, 0x40, 0);
+}
 
 extern "C" M2C_UNK func_004D3514();
 
@@ -119,7 +125,11 @@ extern "C" void* func_00571BE8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571BF4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571C54);
+extern "C" M2C_UNK func_00571BF4__00571C54(void *, M2C_UNK) __asm__("func_00571BF4");
+
+extern "C" void func_00571C54(void *arg0) {
+    func_00571BF4__00571C54(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571C70);
 
@@ -290,10 +300,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575758);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005758B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057591C);
+extern "C" M2C_UNK func_003C7EF0__0057591C(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_0057591C(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__0057591C(arg0, temp_5);
+    }
+}
 
 extern "C" M2C_UNK func_005758B0(M2C_UNK *);
-extern "C" M2C_UNK func_0057591C(M2C_UNK *, M2C_UNK);
+extern "C" M2C_UNK func_0057591C__ext(M2C_UNK *, M2C_UNK) __asm__("func_0057591C");
 extern "C" M2C_UNK D_0061E688;
 
 extern "C" void func_00575940(s32 arg0, s32 arg1) {
@@ -302,7 +321,7 @@ extern "C" void func_00575940(s32 arg0, s32 arg1) {
             func_005758B0(&D_0061E688);
             return;
         }
-        func_0057591C(&D_0061E688, 2);
+        func_0057591C__ext(&D_0061E688, 2);
     }
 }
 

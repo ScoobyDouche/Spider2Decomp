@@ -84,9 +84,13 @@ extern "C" void func_001A7DA0(void) {
 extern "C" void func_001A7DA8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7DB0);
+extern "C" f32 func_001A7DB0(void) {
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7DB8);
+extern "C" f32 func_001A7DB8(void) {
+    return 0.0f;
+}
 
 extern "C" void func_001A7DC0(void) {
 }
@@ -277,7 +281,9 @@ extern "C" void func_001A807C(void) {
 extern "C" void func_001A8084(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A808C);
+extern "C" f32 func_001A808C(void) {
+    return 0.0f;
+}
 
 extern "C" int func_001A8094(void) {
     return 0;
@@ -327,7 +333,9 @@ extern "C" int func_001A80D8(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A80E0);
+extern "C" f32 func_001A80E0(void) {
+    return 0.0f;
+}
 
 extern "C" s32 func_001A80E8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF4) == 1;

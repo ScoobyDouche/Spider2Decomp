@@ -216,7 +216,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BBE20);
 struct Unk001BC2D4_S { int a, b, c; };
 extern "C" Unk001BC2D4_S* func_001BC2D4(Unk001BC2D4_S* s) { s->c = 0; s->a = 0; s->b = 0; return s; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC2E8);
+extern "C" M2C_UNK func_003C7EF0__001BC2E8(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_001BC2E8(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__001BC2E8(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC30C);
 
@@ -233,7 +242,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC4DC);
 struct Unk001BC698_S { int a, b; };
 extern "C" Unk001BC698_S* func_001BC698(Unk001BC698_S* s) { s->b = 0; return s; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC6A4);
+extern "C" M2C_UNK func_003C7EF0__001BC6A4(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_001BC6A4(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__001BC6A4(arg0, temp_5);
+    }
+}
 
 struct Unk001BC6C8_0;
 struct Unk001BC6C8_0 {

@@ -26,6 +26,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    into a following delay slot
  - a cycle opens with a ready prologue register save rather than a plain ALU
    insn at most two priority levels more urgent (not an argument-register copy)
+ - R5900 coprocessor moves (mtc1/mfc1, type xfer) may fill delay slots: the EE
+   interlocks them
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -422,10 +424,31 @@ index 1324d53a..98ee6520 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..629816e1 100644
+index e9eda13b..32c1eb23 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
-@@ -1773,6 +1773,126 @@
+@@ -90,11 +90,15 @@
+ ;;   The 3900, is (mostly) mips1, but does not have a manditory load delay
+ ;;   slot. 
+ (define_attr "dslot" "no,yes"
+-  (if_then_else (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp")
+-		     (and (eq_attr "type" "load")
+-			  (and (eq (symbol_ref "mips_isa") (const_int 1))
+-			       (and (eq (symbol_ref "mips16") (const_int 0))
+-                                    (eq_attr "cpu" "!r3900")))))
++  (if_then_else (ior (eq_attr "type" "branch,jump,call,hilo,fcmp")
++		     ;; SM2: the R5900 interlocks coprocessor moves (the game
++		     ;; puts mtc1/mfc1 in delay slots and uses their results at once)
++		     (ior (and (eq_attr "type" "xfer")
++			       (eq (symbol_ref "TARGET_MIPS5900") (const_int 0)))
++			  (and (eq_attr "type" "load")
++			       (and (eq (symbol_ref "mips_isa") (const_int 1))
++				    (and (eq (symbol_ref "mips16") (const_int 0))
++					 (eq_attr "cpu" "!r3900"))))))
+ 		(const_string "yes")
+ 		(const_string "no")))
+ 
+@@ -1773,6 +1777,126 @@
     (set_attr "mode"	"SF")
     (set_attr "length"	"1")])
  
@@ -552,7 +575,7 @@ index e9eda13b..629816e1 100644
  (define_insn "mulsf3_r4300"
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(mult:SF (match_operand:SF 1 "register_operand" "f")
-@@ -2690,10 +2810,17 @@
+@@ -2690,10 +2814,17 @@
  	(div:SF (match_operand:SF 1 "register_operand" "f")
  		(match_operand:SF 2 "register_operand" "f")))]
    "TARGET_HARD_FLOAT"
@@ -572,7 +595,7 @@ index e9eda13b..629816e1 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3324,10 +3451,17 @@
+@@ -3324,10 +3455,17 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(sqrt:SF (match_operand:SF 1 "register_operand" "f")))]
    "TARGET_HARD_FLOAT && HAVE_SQRT_P()"
@@ -592,7 +615,7 @@ index e9eda13b..629816e1 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3353,11 +3487,11 @@
+@@ -3353,11 +3491,11 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
        (div:SF (match_operand:SF 1 "register_operand" "f")
  	      (sqrt:SF (match_operand:SF 2 "register_operand" "f"))))]

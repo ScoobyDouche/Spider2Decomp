@@ -221,7 +221,16 @@ extern "C" void *func_00422438(void *arg0, s32 arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422464);
+extern "C" M2C_UNK func_003C7EF0__00422464(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_00422464(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__00422464(arg0, temp_5);
+    }
+}
 
 extern "C" void func_00422488(void *arg0)
 {

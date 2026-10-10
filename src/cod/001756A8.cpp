@@ -29,7 +29,9 @@ extern "C" void func_00176100(void) {
     func_0018F54C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_0017611C);
+extern "C" f32 func_0017611C(void) {
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176124);
 

@@ -6,7 +6,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015E520);
 extern "C" void func_0015E540(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015E548);
+extern "C" f32 func_0015E548(void *arg0) {
+    f32 var_f0;
+    void **temp_2;
+    void *temp_3;
+
+    temp_2 = M2C_FIELD(arg0, void ***, 0x40);
+    temp_3 = *temp_2;
+    var_f0 = 0.0f;
+    if (temp_3 != temp_2) {
+        var_f0 = M2C_FIELD(temp_3, f32 *, 8);
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015E564);
 

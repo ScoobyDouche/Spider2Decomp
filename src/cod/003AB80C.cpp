@@ -85,7 +85,16 @@ extern "C" s32 func_003AF7A0(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AF7C8);
+extern "C" M2C_UNK func_003C7EF0__003AF7C8(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003AF7C8(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003AF7C8(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AF7EC);
 
@@ -95,7 +104,16 @@ extern "C" int func_003AF97C(int a4) {
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AF984);
+extern "C" M2C_UNK func_003C7EF0__003AF984(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003AF984(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003AF984(arg0, temp_5);
+    }
+}
 
 extern "C" void func_003AF9A8(void) {
 }

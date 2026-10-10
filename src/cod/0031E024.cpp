@@ -44,7 +44,16 @@ extern "C" Unk0031E504_0* func_0031E504(Unk0031E504_0* a4, int a5, Unk0031E504_1
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E530);
+extern "C" M2C_UNK func_003C7EF0__0031E530(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_0031E530(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__0031E530(arg0, temp_5);
+    }
+}
 
 extern "C" s32 func_0031E554(void *arg0) {
     s32 var_3;

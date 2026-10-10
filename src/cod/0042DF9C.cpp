@@ -12,7 +12,9 @@ extern "C" s32 func_0042DF9C(s32 arg0) {
 extern "C" void func_0042DFCC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042DFD4);
+extern "C" f32 func_0042DFD4(void) {
+    return 0.0f;
+}
 
 extern "C" s32 func_0042DFDC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C) == 0;

@@ -65,7 +65,16 @@ extern "C" void func_003FDFCC(void *arg0, f32 fparg0, f32 fparg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE02C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE088);
+extern "C" M2C_UNK func_003C7EF0__003FE088(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_003FE088(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__003FE088(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE0AC);
 

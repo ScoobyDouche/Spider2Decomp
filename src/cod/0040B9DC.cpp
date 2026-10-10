@@ -194,9 +194,13 @@ extern "C" Unk0040D87C_1* func_0040D87C(Unk0040D87C_1* a4) {
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D8A4);
+extern "C" f32 func_0040D8A4(void) {
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040B9DC", func_0040D8AC);
+extern "C" f32 func_0040D8AC(void) {
+    return 0.0f;
+}
 
 extern "C" M2C_UNK func_0030AD58(void *);
 

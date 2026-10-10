@@ -9,7 +9,9 @@ extern "C" void func_001EA8B8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EA8CC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAB30);
+extern "C" f32 func_001EAB30(void) {
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAB38);
 

@@ -449,7 +449,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056B708);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056BA10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056C204);
+extern "C" M2C_UNK func_0056C36C__0056C204(void *, M2C_UNK) __asm__("func_0056C36C");
+
+extern "C" void func_0056C204(void *arg0) {
+    func_0056C36C__0056C204(arg0, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056C220);
 

@@ -27,7 +27,16 @@ extern "C" int func_0012B594(Unk0012B594_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B59C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B67C);
+extern "C" M2C_UNK func_003C7EF0__0012B67C(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_0012B67C(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    temp_5 = arg1 & 1;
+    if (temp_5 != 0) {
+        func_003C7EF0__0012B67C(arg0, temp_5);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B6A0);
 

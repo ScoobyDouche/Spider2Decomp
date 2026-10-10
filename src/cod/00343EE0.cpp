@@ -129,7 +129,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00344088);
 extern "C" void func_003440AC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_003440B4);
+extern "C" f32 func_003440B4(void) {
+    return 0.0f;
+}
 
 extern "C" void func_003440BC(void) {
 }

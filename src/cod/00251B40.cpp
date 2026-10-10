@@ -59,7 +59,9 @@ extern "C" int func_0025220C(void) {
     return 7;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00252214);
+extern "C" f32 func_00252214(void) {
+    return 0.0f;
+}
 
 extern "C" void func_0025221C(void) {
 }

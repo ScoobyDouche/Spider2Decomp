@@ -37,7 +37,15 @@ extern "C" f32 func_0021FAE4(void) {
     return 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021FAF4);
+extern "C" f32 func_0021FAF4(s32, s32 arg1, s32 arg2) {
+    f32 var_f0;
+
+    var_f0 = 0.0f;
+    if (arg1 != arg2) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021FB10);
 

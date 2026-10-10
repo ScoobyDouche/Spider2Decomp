@@ -89,7 +89,11 @@ extern "C" void func_0030E2E8(s32 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030E324);
+extern "C" M2C_UNK func_0030E234__0030E324(void *, s32) __asm__("func_0030E234");
+
+extern "C" void func_0030E324(void *arg0, s32, s32 arg2) {
+    func_0030E234__0030E324(arg0, arg2);
+}
 
 extern "C" void func_0030E340(s32 *arg0) {
     *arg0 &= 0xFFFFFFFC;
