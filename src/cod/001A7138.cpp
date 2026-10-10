@@ -446,7 +446,12 @@ extern "C" void func_001A82A4(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A82CC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A834C);
+extern "C" void func_00159E20__001A834C(void *) __asm__("func_00159E20");
+
+extern "C" void func_001A834C(void *arg0) {
+    func_00159E20__001A834C(arg0);
+    M2C_FIELD(arg0, s8 *, 0x44) = 1;
+}
 
 extern "C" M2C_UNK func_00159E28();
 
@@ -498,7 +503,15 @@ extern "C" s32 func_001A8408(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64) == 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8418);
+extern "C" void func_00159650__001A8418(void *, s32) __asm__("func_00159650");
+extern "C" void func_003FC198__001A8418(s32) __asm__("func_003FC198");
+extern "C" M2C_UNK D_0062F6C8__001A8418 __asm__("D_0062F6C8");
+
+extern "C" void func_001A8418(void *arg0, s32 arg1) {
+    func_003FC198__001A8418(arg0 + 0x160);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062F6C8__001A8418;
+    func_00159650__001A8418(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8464);
 
@@ -506,7 +519,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A84B4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8528);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8578);
+extern "C" void func_00159650__001A8578(void *, s32) __asm__("func_00159650");
+extern "C" void func_003FC198__001A8578(s32) __asm__("func_003FC198");
+extern "C" M2C_UNK D_0062F6C8__001A8578 __asm__("D_0062F6C8");
+
+extern "C" void func_001A8578(void *arg0, s32 arg1) {
+    func_003FC198__001A8578(arg0 + 0x160);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062F6C8__001A8578;
+    func_00159650__001A8578(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A85C4);
 
@@ -629,7 +650,15 @@ extern "C" int func_001A8A4C(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8A54);
+extern "C" void func_00159650__001A8A54(void *, s32) __asm__("func_00159650");
+extern "C" void func_003FC198__001A8A54(s32) __asm__("func_003FC198");
+extern "C" M2C_UNK D_0062F6C8__001A8A54 __asm__("D_0062F6C8");
+
+extern "C" void func_001A8A54(void *arg0, s32 arg1) {
+    func_003FC198__001A8A54(arg0 + 0x4C);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062F6C8__001A8A54;
+    func_00159650__001A8A54(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A8AA0);
 

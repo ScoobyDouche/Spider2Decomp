@@ -1,6 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_003B6214__ext(void *) __asm__("func_003B6214");
+
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5BEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5DC0);
@@ -36,13 +38,23 @@ extern "C" void *func_003B6174(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x58) = &D_0065C548;
     func_003B66E8();
     func_003B239C(arg0 + 0x38);
-    func_003B6214(arg0);
+    func_003B6214__ext(arg0);
     return arg0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B61B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B6214);
+extern "C" void func_003B239C__003B6214(void *) __asm__("func_003B239C");
+extern "C" void func_003B673C__003B6214(void *) __asm__("func_003B673C");
+
+extern "C" void func_003B6214(void *arg0) {
+    func_003B673C__003B6214(arg0);
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = -1;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    func_003B239C__003B6214(arg0 + 0x38);
+}
 
 struct Unk003B6254_0;
 struct Unk003B6254_0 {
@@ -54,7 +66,7 @@ extern "C" int func_003B6254(Unk003B6254_0* a4) {
     return a4->f24;
 }
 
-extern "C" M2C_UNK func_003B6214(void *);
+extern "C" M2C_UNK func_003B6214__ext(void *) __asm__("func_003B6214");
 extern "C" M2C_UNK func_003C7F78(s32);
 extern "C" M2C_UNK func_00575B7C(s32);
 
@@ -69,7 +81,7 @@ extern "C" void func_003B625C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
     }
-    func_003B6214(arg0);
+    func_003B6214__ext(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B62AC);

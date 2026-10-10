@@ -5,7 +5,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003549A8", func_003549A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003549A8", func_00354A50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003549A8", func_00354AA0);
+extern "C" void func_0034A764__00354AA0(s32) __asm__("func_0034A764");
+
+extern "C" void func_00354AA0(void *arg0) {
+    func_0034A764__00354AA0(M2C_FIELD(arg0, s32 *, 4));
+    func_0034A764__00354AA0(*M2C_FIELD(arg0, s32 **, 0x84));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003549A8", func_00354AD4);
 

@@ -25,7 +25,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_002507F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250928);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250B48);
+extern "C" void func_00250928__00250B48(void *, M2C_UNK, s32, s32, s32) __asm__("func_00250928");
+
+extern "C" void func_00250B48(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00250928__00250B48(arg0, arg1, arg2, 0, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250B68);
 

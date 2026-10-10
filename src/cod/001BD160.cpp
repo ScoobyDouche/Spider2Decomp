@@ -3,7 +3,19 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001BD160", func_001BD160);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001BD160", func_001BD40C);
+extern "C" void func_001BD464__001BD40C(void *) __asm__("func_001BD464");
+extern "C" void func_003C7EF0__001BD40C(void *) __asm__("func_003C7EF0");
+extern "C" void func_003FC198__001BD40C(void *) __asm__("func_003FC198");
+
+extern "C" void func_001BD40C(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x84) != 0) {
+        func_001BD464__001BD40C(arg0);
+    }
+    func_003FC198__001BD40C(arg0 + 0xC);
+    if (arg1 & 1) {
+        func_003C7EF0__001BD40C(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001BD160", func_001BD464);
 

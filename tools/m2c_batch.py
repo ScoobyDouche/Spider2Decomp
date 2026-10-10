@@ -625,11 +625,69 @@ def fix_min_args(code, name):
     return head + body
 
 
+def fix_void_callees(code, name):
+    """m2c gives a callee whose result it never sees used an M2C_UNK (int)
+    return type. Declared that way, gcc treats $v0 as holding the call's
+    value and allocates around it; declared void (as in the game's
+    source), $v0 is free right after the call. Make such callees void when
+    every call to them is a statement of its own."""
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m:
+        return code
+    head, body = code[:m.end()], code[m.end():]
+    for pm in re.finditer(r'^(extern "C" |)M2C_UNK (\w+)\(', head, re.M):
+        f = pm.group(2)
+        uses = re.findall(rf"^(.*?)\b{f}\(", body, re.M)
+        if uses and all(re.fullmatch(r"\s*", u) for u in uses):
+            head = head.replace(pm.group(0), f"{pm.group(1)}void {f}(", 1)
+    return head + body
+
+
+def fix_mid_passthrough(code, name):
+    """Integer parameters the function never reads itself (fix_params'
+    unnamed placeholders) are often passed straight on to a callee in the
+    same registers; m2c leaves them out of the call, shifting the later
+    arguments down. Name them and put them back at their positions."""
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m:
+        return code
+    params = [x.strip() for x in m.group(1).split(",")]
+    holes = [i for i, x in enumerate(params) if x == "s32"]
+    if not holes:
+        return code
+    sig = ", ".join(f"s32 arg{i}" if i in holes else x for i, x in enumerate(params))
+    head, body = code[:m.start(1)] + sig + code[m.end(1):m.end()], code[m.end():]
+    for pm in re.finditer(r"^\S.*?\b(\w+)\(([^()]*)\)(?: __asm__\(\"\w+\"\))?;$", head, re.M):
+        f = pm.group(1)
+        if f == name or "..." in pm.group(2):
+            continue
+        out, pos, grew = [], 0, 0
+        for s, e, n, commas in _calls(body, f):
+            args = [body[a:b].strip() for a, b in zip([s] + [c + 1 for c in commas], commas + [e])] if n else []
+            new = list(args)
+            for i in holes:
+                if i <= len(new):
+                    new.insert(i, f"arg{i}")
+            if len(new) > len(args):
+                out.append(body[pos:s] + ", ".join(new))
+                pos, grew = e, max(grew, len(new))
+        if grew:
+            body = "".join(out) + body[pos:]
+            ps = [x.strip() for x in pm.group(2).split(",") if x.strip() not in ("", "void")]
+            ps = (ps + ["s32"] * grew)[:grew] if len(ps) < grew else ps
+            head = head.replace(pm.group(0), pm.group(0).replace(f"{f}({pm.group(2)})", f"{f}({', '.join(ps)})", 1))
+    return head + body
+
+
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
     code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
     out = [code]
-    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
+    voided = fix_void_callees(code, name)
+    if voided != code:
+        out.append(voided)
+    for fix in (lambda c: repair(fix_void_callees(c, name)),
+                lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
                 lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
         fixed = fix(code)

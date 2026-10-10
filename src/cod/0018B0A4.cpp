@@ -65,4 +65,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018D23C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018D680);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018DB4C);
+extern "C" void func_001917CC__0018DB4C(void *) __asm__("func_001917CC");
+
+extern "C" void func_0018DB4C(void *arg0) {
+    func_001917CC__0018DB4C(arg0);
+    M2C_FIELD(arg0, f32 *, 0x4C) = 1000.0f;
+}

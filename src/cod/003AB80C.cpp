@@ -264,7 +264,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2CC4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2D8C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2DB0);
+extern "C" void func_003B6A44__003B2DB0(s32) __asm__("func_003B6A44");
+extern "C" void func_003B6A5C__003B2DB0(s32) __asm__("func_003B6A5C");
+extern "C" void func_003B6A74__003B2DB0(s32) __asm__("func_003B6A74");
+extern "C" void func_003B6A8C__003B2DB0(s32) __asm__("func_003B6A8C");
+extern "C" void func_00513CDC__003B2DB0(s32) __asm__("func_00513CDC");
+extern "C" void func_0051E2C0__003B2DB0(s32) __asm__("func_0051E2C0");
+extern "C" void func_0051E2D8__003B2DB0(s32) __asm__("func_0051E2D8");
+extern "C" void func_0051E2F0__003B2DB0(s32) __asm__("func_0051E2F0");
+extern "C" s32 D_005E3874__003B2DB0 __asm__("D_005E3874");
+extern "C" s32 D_005E3878__003B2DB0 __asm__("D_005E3878");
+extern "C" s32 D_005E387C__003B2DB0 __asm__("D_005E387C");
+extern "C" s32 D_005E3880__003B2DB0 __asm__("D_005E3880");
+extern "C" s32 D_005E3884__003B2DB0 __asm__("D_005E3884");
+extern "C" s32 D_005E3888__003B2DB0 __asm__("D_005E3888");
+extern "C" s32 D_005E388C__003B2DB0 __asm__("D_005E388C");
+extern "C" s32 D_005E3890__003B2DB0 __asm__("D_005E3890");
+
+extern "C" void func_003B2DB0(s32 arg0) {
+    if (arg0 != 0) {
+        func_00513CDC__003B2DB0(arg0 + 0x34);
+        func_0051E2C0__003B2DB0(arg0 + 0x3C);
+        func_0051E2D8__003B2DB0(arg0 + 0x44);
+        func_0051E2F0__003B2DB0(arg0 + 0x4C);
+        func_003B6A44__003B2DB0(arg0 + 0x54);
+        func_003B6A5C__003B2DB0(arg0 + 0x5C);
+        func_003B6A74__003B2DB0(arg0 + 0x64);
+        func_003B6A8C__003B2DB0(arg0 + 0x6C);
+        return;
+    }
+    func_00513CDC__003B2DB0(D_005E3874__003B2DB0);
+    func_0051E2C0__003B2DB0(D_005E3878__003B2DB0);
+    func_0051E2D8__003B2DB0(D_005E387C__003B2DB0);
+    func_0051E2F0__003B2DB0(D_005E3880__003B2DB0);
+    func_003B6A44__003B2DB0(D_005E3884__003B2DB0);
+    func_003B6A5C__003B2DB0(D_005E3888__003B2DB0);
+    func_003B6A74__003B2DB0(D_005E388C__003B2DB0);
+    func_003B6A8C__003B2DB0(D_005E3890__003B2DB0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2E7C);
 

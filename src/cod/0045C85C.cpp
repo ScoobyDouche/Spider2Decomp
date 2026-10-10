@@ -22,7 +22,12 @@ extern "C" s32 func_0045D570(s8 *arg0) {
     return *arg0 != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045D57C);
+extern "C" void func_002177F8__0045D57C(void *, s32, M2C_UNK, s32, s32) __asm__("func_002177F8");
+
+extern "C" void func_0045D57C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_002177F8__0045D57C(arg0, arg1, arg2, arg0 + 0x28, 0);
+    M2C_FIELD(arg0, s32 *, 0x38) = arg3;
+}
 
 extern "C" s32 func_0045D5B8(s32, s32 arg1) {
     return arg1 & 0xFF;

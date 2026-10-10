@@ -3,7 +3,12 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00150010", func_00150010);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00150010", func_0015015C);
+extern "C" void func_001503FC__0015015C(void *) __asm__("func_001503FC");
+
+extern "C" void func_0015015C(void *arg0) {
+    func_001503FC__0015015C(arg0);
+    M2C_FIELD(arg0, s8 *, 0x80) = 1;
+}
 
 extern "C" M2C_UNK func_00150438();
 

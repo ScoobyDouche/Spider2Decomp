@@ -1,7 +1,22 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013DE4C);
+extern "C" void func_00328B3C__0013DE4C(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" void func_003C7EF0__0013DE4C(void *) __asm__("func_003C7EF0");
+extern "C" void func_00457DD0__0013DE4C(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" s32 D_005E1CB8__0013DE4C __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00630290__0013DE4C __asm__("D_00630290");
+
+extern "C" void func_0013DE4C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_00630290__0013DE4C;
+    if (D_005E1CB8__0013DE4C == 0) {
+        func_00328B3C__0013DE4C((void *)"ai_locomotion::~ai_locomotion()");
+    }
+    func_00457DD0__0013DE4C(arg0 + 0x14, 2);
+    if (arg1 & 1) {
+        func_003C7EF0__0013DE4C(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013DEBC);
 
@@ -127,7 +142,28 @@ extern "C" s32 func_0013E290(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E2D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E3C4);
+extern "C" void func_0030B168__0013E3C4(void *, M2C_UNK) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0013E3C4(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__0013E3C4(void *) __asm__("func_0030B3C0");
+
+extern "C" void func_0013E3C4(void *arg0, void *arg1) {
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+
+    temp_16 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 4);
+    if (M2C_FIELD(temp_16, u8 *, 0x5A) & 1) {
+        func_0030B3C0__0013E3C4(temp_16);
+    }
+    temp_2 = M2C_FIELD(temp_16, void **, 0xC);
+    M2C_FIELD(temp_2, f32 *, 0x30) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 0x34) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 0x38) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    func_0030B168__0013E3C4(temp_16, 0);
+    func_0030B1E4__0013E3C4(temp_16);
+    temp_3 = M2C_FIELD(temp_16, void **, 0);
+    M2C_FIELD(temp_3, M2C_UNK (**)(void *), 0x5C)(temp_16 + M2C_FIELD(temp_3, s16 *, 0x58));
+}
 
 extern "C" void func_0013E44C(void) {
 }

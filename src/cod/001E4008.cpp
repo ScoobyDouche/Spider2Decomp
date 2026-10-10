@@ -22,7 +22,13 @@ extern "C" void func_001E4568(void) {
     func_001D8494();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4584);
+extern "C" void func_001D84B0__001E4584(void *) __asm__("func_001D84B0");
+
+extern "C" void func_001E4584(void *arg0) {
+    func_001D84B0__001E4584(arg0);
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC) = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E45B4);
 
