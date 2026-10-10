@@ -862,9 +862,19 @@ extern "C" int func_0013D3C0(int a4) {
     return (a4 + 480);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D3C8);
+extern "C" void func_0013D3C8(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x24C) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x24C) = 0.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D3E8);
+extern "C" void func_0013D3E8(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x250) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x250) = 0.0f;
+    }
+}
 
 extern "C" f32 func_0013D408(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24C) * M2C_FIELD(arg0, f32 *, 0x250);

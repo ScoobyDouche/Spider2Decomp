@@ -409,6 +409,7 @@ def compile_words(code, workdir, addr=None):
     txt = open(s).read()
     txt = re.sub(r"\tmove\t(\$\w+),(\$\w+)", r"\tdaddu\t\1,\2,$0", txt)
     open(s, "w").write(txt)
+    subprocess.run(["perl", str(ROOT / "tools/ee_gas.pl"), s], check=True)   # as cc.sh
     r = subprocess.run([str(BIN / "mips-linux-gnu-as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
                         "-mno-fix-r5900", "-no-pad-sections", "-I", str(ROOT / "include"), s, "-o", o],
                        capture_output=True, text=True, cwd=ROOT)

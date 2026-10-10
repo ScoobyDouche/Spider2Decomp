@@ -34,6 +34,37 @@ template <int N> struct M2C_UBYTES { int w[N / 4]; };
 #define M2C_UCOPY(dst, doff, src, soff, n) \
     (*(M2C_UBYTES<n> *)((s8 *)(dst) + (doff)) = *(M2C_UBYTES<n> *)((s8 *)(src) + (soff)))
 
+/* EE MMI ops (inline asm in the game: quadword packing, DMA tags) */
+#define M2C_MMI(op, s, t) \
+    ({ u128 _r; __asm__(op "\t%0,%z1,%z2" : "=r"(_r) : "rJ"(s), "rJ"(t)); _r; })
+#define M2C_PEXTLW(s, t) M2C_MMI("pextlw", s, t)
+#define M2C_PEXTUW(s, t) M2C_MMI("pextuw", s, t)
+#define M2C_PCPYLD(s, t) M2C_MMI("pcpyld", s, t)
+#define M2C_PCPYUD(s, t) M2C_MMI("pcpyud", s, t)
+#define M2C_PXOR(s, t) M2C_MMI("pxor", s, t)
+#define M2C_PAND(s, t) M2C_MMI("pand", s, t)
+#define M2C_POR(s, t) M2C_MMI("por", s, t)
+#define M2C_PNOR(s, t) M2C_MMI("pnor", s, t)
+#define M2C_PEXTLH(s, t) M2C_MMI("pextlh", s, t)
+#define M2C_PEXTLB(s, t) M2C_MMI("pextlb", s, t)
+#define M2C_PADDSH(s, t) M2C_MMI("paddsh", s, t)
+#define M2C_PSUBSH(s, t) M2C_MMI("psubsh", s, t)
+#define M2C_PCGTW(s, t) M2C_MMI("pcgtw", s, t)
+#define M2C_PADDW(s, t) M2C_MMI("paddw", s, t)
+#define M2C_PSUBW(s, t) M2C_MMI("psubw", s, t)
+#define M2C_PCPYH(t) ({ u128 _r; __asm__("pcpyh\t%0,%1" : "=r"(_r) : "r"(t)); _r; })
+#define M2C_MMI_SH(op, t, sa) ({ u128 _r; __asm__(op "\t%0,%1,%2" : "=r"(_r) : "r"(t), "i"(sa)); _r; })
+#define M2C_PSRLW(t, sa) M2C_MMI_SH("psrlw", t, sa)
+#define M2C_PSLLW(t, sa) M2C_MMI_SH("psllw", t, sa)
+#define M2C_PSRAW(t, sa) M2C_MMI_SH("psraw", t, sa)
+#define M2C_PSRLH(t, sa) M2C_MMI_SH("psrlh", t, sa)
+#define M2C_PSLLH(t, sa) M2C_MMI_SH("psllh", t, sa)
+#define M2C_PSRAH(t, sa) M2C_MMI_SH("psrah", t, sa)
+
+/* VU0 inline asm with one GPR result (qmfc2/cfc2), from tools/m2c_ee.py */
+#define M2C_ASM_OUT(T, stmt...) ({ T _o; stmt; _o; })
+#define M2C_ASM_INOUT(T, init, stmt...) ({ T _o = (init); stmt; _o; })
+
 #define M2C_FIELD(expr, type, offset) (*(type)((s8 *)(expr) + (offset)))
 
 #endif /* M2C_MACROS_H */

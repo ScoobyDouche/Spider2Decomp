@@ -24,7 +24,15 @@ block_5:
     return func_001EAB38();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A269C", func_001A2C20);
+extern "C" s32 func_001A2C20(void *arg0) {
+    s32 var_2;
+
+    var_2 = 1;
+    if (!(M2C_FIELD(arg0, f32 *, 0x184) > 0.0f)) {
+        var_2 = 0;
+    }
+    return var_2;
+}
 
 extern "C" void func_001A2C44(void) {
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00251B40);
 
@@ -47,7 +48,12 @@ extern "C" float func_002521E4(Unk002521E4_0* a4) {
     return a4->f2C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_002521EC);
+extern "C" void func_002521EC(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x2C) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x2C) = 0.0f;
+    }
+}
 
 extern "C" int func_0025220C(void) {
     return 7;

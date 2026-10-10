@@ -49,7 +49,19 @@ extern "C" int func_003FDCA0(Unk003FDCA0_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FDCA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FDFCC);
+extern "C" void func_003FDFCC(void *arg0, f32 fparg0, f32 fparg1) {
+    s32 temp_f0;
+
+    temp_f0 = (s32) fparg0;
+    switch (temp_f0) {
+    case 0:
+        M2C_FIELD(arg0, s16 *, 0xB8) = (s16) (s32) (fparg1 * 10.0f);
+        return;
+    case 1:
+        M2C_FIELD(arg0, s16 *, 0xBA) = (s16) (s32) (fparg1 * 10.0f);
+        return;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE02C);
 

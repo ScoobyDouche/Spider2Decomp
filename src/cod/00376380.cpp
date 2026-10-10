@@ -40,7 +40,13 @@ extern "C" int func_003786D8(void) {
     return (&D_005E2710)->f0->f1C0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003786E8);
+extern "C" void func_003786E8(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x30) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    }
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) M2C_FIELD(arg0, f32 *, 0x30);
+}
 
 extern "C" M2C_UNK func_0034BE34(s32, s32, M2C_UNK);
 

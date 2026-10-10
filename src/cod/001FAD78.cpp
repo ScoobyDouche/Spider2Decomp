@@ -11,7 +11,15 @@ extern "C" void func_001FB580(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x1BC) = -1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB594);
+extern "C" s32 func_001FB594(void *arg0) {
+    s32 var_2;
+
+    var_2 = 1;
+    if (!(M2C_FIELD(arg0, f32 *, 0x1BC) > 0.0f)) {
+        var_2 = 0;
+    }
+    return var_2;
+}
 
 struct Unk001FB5B8_0;
 struct Unk001FB5B8_0 {
@@ -291,7 +299,15 @@ extern "C" int func_001FBC80(void) {
     return 8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBC88);
+extern "C" s32 func_001FBC88(void *arg0) {
+    s32 var_3;
+
+    var_3 = 0;
+    if ((M2C_FIELD(arg0, u8 *, 0x51) & 1) && (M2C_FIELD(arg0, f32 *, 0x44) <= 0.0f)) {
+        var_3 = 1;
+    }
+    return var_3;
+}
 
 extern "C" void func_001FBCB8(void) {
 }

@@ -30,6 +30,7 @@ mkdir -p "$(dirname "$out")"
     -I "$root/include" ${SM2_CFLAGS:-} "$@" -o "$s" "$in"
 
 sed -i -E 's/\tmove\t(\$[a-z0-9]+),(\$[a-z0-9]+)/\tdaddu\t\1,\2,$0/' "$s"
+perl "$root/tools/ee_gas.pl" "$s"   # cvt.w.s, coprocessor-move interlocks
 
 "$bin/mips-linux-gnu-as" -EL -march=r5900 -mabi=eabi -mno-fix-r5900 -G0 -no-pad-sections \
     -I "$root/include" -o "$out" "$s"

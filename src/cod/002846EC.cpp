@@ -33,7 +33,17 @@ extern "C" s32 func_00286B8C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18C4) == 5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002846EC", func_00286B9C);
+extern "C" s32 func_00286B9C(void *arg0) {
+    s32 temp_3;
+    s32 var_5;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0x18C4);
+    var_5 = 0;
+    if ((((temp_3 ^ 1) == 0) || ((temp_3 ^ 2) == 0)) && (M2C_FIELD(arg0, f32 *, 0x18A4) > 0.0f)) {
+        var_5 = 1;
+    }
+    return var_5;
+}
 
 extern "C" s32 func_00286BD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18C4) == 3;

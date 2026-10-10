@@ -1,6 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern "C" M2C_UNK func_0051F2E8__ext() __asm__("func_0051F2E8");
+
 INCLUDE_RODATA("asm/nonmatchings/cod/0051E5A4", D_0067AAD8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051E5A4);
@@ -27,12 +29,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F128);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F2A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F2E8);
+extern "C" s16 func_0051F2E8(void) {
+    return (s16) M2C_ASM_OUT(u32, __asm__ volatile("vnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni %0, $vi15" : "=r"(_o) :  : "memory"));
+}
 
-extern "C" M2C_UNK func_0051F2E8();
+extern "C" M2C_UNK func_0051F2E8__ext() __asm__("func_0051F2E8");
 
 extern "C" void func_0051F308(void) {
-    func_0051F2E8();
+    func_0051F2E8__ext();
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F324);

@@ -73,7 +73,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D311C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3188);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3250);
+extern "C" void func_003D3250(s128 *arg0) {
+    s128 sp0;
+
+    sp0 = *arg0;
+    __asm__ volatile("lqc2 $vf1, %0\n\tvcallms 0x800" :  : "m"(sp0) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D326C);
 

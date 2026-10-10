@@ -1420,9 +1420,25 @@ extern "C" void func_003919F4(Unk003919F4_0* a4, float f12) {
     a4->f98 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_003919FC);
+extern "C" void func_003919FC(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x9C) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x9C) = 0.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00391A1C);
+extern "C" void func_00391A1C(void *arg0, f32 fparg0) {
+    f32 temp_f0;
+
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x9C);
+    M2C_FIELD(arg0, f32 *, 0xA0) = fparg0;
+    if (temp_f0 < fparg0) {
+        M2C_FIELD(arg0, f32 *, 0xA0) = temp_f0;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0xA0) < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
+    }
+}
 
 extern "C" void func_00391A54(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) *arg1;
