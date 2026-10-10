@@ -29,7 +29,7 @@ M2C = [str(ROOT / ".venv/bin/python3"), str(ROOT / "tools/m2c_ee.py")]
 PRELUDE = '#include "common.h"\n#include "m2c_macros.h"\n\n'
 
 # m2c's markers for things it couldn't express; such output never matches.
-BAD = ("M2C_ERROR", "M2C_BITWISE", "M2C_STRUCT_COPY", "M2C_LWL", "M2C_LWR", "M2C_LDL", "M2C_CARRY",
+BAD = ("M2C_ERROR", "M2C_BITWISE", "M2C_STRUCT_COPY", "M2C_LWL", "M2C_LWR", "M2C_LDL", "M2C_LDR", "M2C_CARRY",
        "saved_reg_", "MIPS2C_")
 
 
@@ -530,11 +530,108 @@ def repair(code):
     return code
 
 
+def fix_passthrough(code, name):
+    """A call that passes one of the function's own arguments on unchanged
+    (its register never written before the call) gets that argument left
+    out by m2c, while later calls to the same function pass it. Give short
+    calls their missing trailing arguments from the caller's parameters in
+    the same registers: the n-th integer parameter is argN, the n-th float
+    one fpargN."""
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m:
+        return code
+    have = set(re.findall(r"\b((?:fp)?arg\d+)\b", m.group(1)))
+    head, body = code[:m.end()], code[m.end():]
+    for pm in re.finditer(r"^\S.*?\b(\w+)\(([^()]*)\)(?: __asm__\(\"\w+\"\))?;$", head, re.M):
+        f, params = pm.group(1), [x.strip() for x in pm.group(2).split(",") if x.strip() not in ("", "void", "...")]
+        if not params:
+            continue
+        regs, ni, nf = [], 0, 0
+        for p in params:
+            if re.search(r"\bf(32|64)\b|float|double", p) and "*" not in p:
+                regs.append(f"fparg{nf}"); nf += 1
+            else:
+                regs.append(f"arg{ni}"); ni += 1
+
+        out, pos = [], 0
+        for cm in re.finditer(rf"\b{f}\(", body):
+            if cm.start() < pos:
+                continue
+            depth, n, i, empty = 0, 0, cm.end(), body[cm.end():].lstrip().startswith(")")
+            while i < len(body):
+                c = body[i]
+                if c in "([":
+                    depth += 1
+                elif c in ")]":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                elif c == "," and depth == 0:
+                    n += 1
+                i += 1
+            n = 0 if empty else n + 1
+            if i < len(body) and n < len(params) and all(r in have for r in regs[n:]):
+                out.append(body[pos:i] + ("" if n == 0 else ", ") + ", ".join(regs[n:]))
+                pos = i
+        body = "".join(out) + body[pos:]
+    return head + body
+
+
+def _calls(body, f):
+    """(start of args, end of args, number of args) of each call to f."""
+    out = []
+    for cm in re.finditer(rf"\b{f}\(", body):
+        depth, n, i = 0, 0, cm.end()
+        commas = []
+        while i < len(body):
+            c = body[i]
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif c == "," and depth == 0:
+                commas.append(i)
+            i += 1
+        if i < len(body):
+            empty = not body[cm.end():i].strip()
+            out.append((cm.end(), i, 0 if empty else len(commas) + 1, commas))
+    return out
+
+
+def fix_min_args(code, name):
+    """m2c guesses a call's arguments from the argument registers written
+    before it, so values that merely live in $a1-$a3 (loop variables, say)
+    become extra arguments, and calls to one function disagree. Cut every
+    call, and the prototype, down to the fewest arguments any call passes."""
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m:
+        return code
+    head, body = code[:m.end()], code[m.end():]
+    for pm in list(re.finditer(r"^(\S.*?\b(\w+))\(([^()]*)\)((?: __asm__\(\"\w+\"\))?;)$", head, re.M)):
+        f = pm.group(2)
+        calls = _calls(body, f)
+        counts = {n for _, _, n, _ in calls}
+        if len(counts) < 2:
+            continue
+        k = min(counts)
+        for s, e, n, commas in reversed(calls):
+            if n > k:
+                body = body[:(commas[k - 1] if k else s)] + body[e:]
+        params = [x.strip() for x in pm.group(3).split(",")]
+        if len(params) > k and "..." not in params:
+            head = head.replace(pm.group(0), f"{pm.group(1)}({', '.join(params[:k]) or 'void'}){pm.group(4)}")
+    return head + body
+
+
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
     code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
     out = [code]
-    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair):
+    for fix in (fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
+                lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
+                lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

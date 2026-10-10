@@ -96,8 +96,27 @@ def uaccess(a, store=False):
     return Ufield(a.regs[ref.base], ref.offset)
 
 
+@dataclass(frozen=True, eq=False)
+class Ldr(Expression):
+    offset: int
+    base: object
+    access: object             # the 8-byte access, built when the ldr was seen
+    type: Type = field(compare=False, default_factory=Type.any_reg)
+
+    def dependencies(self):
+        return []
+
+    def format(self, fmt):
+        return "M2C_LDR()"
+
+
 def handle_ldl(a):
+    # gcc emits the pair in either order; the second one completes it
     ref = a.memory_ref(1)
+    old = early_unwrap(a.reg(0))
+    if isinstance(old, Ldr):
+        # (the base register may have been stepped in between)
+        return old.access
     return Ldl(ref.offset, a.regs[ref.base])
 
 
@@ -106,7 +125,7 @@ def handle_ldr(a):
     old = early_unwrap(a.reg(0))
     if isinstance(old, Ldl) and old.offset == ref.offset + 7 and old.base is a.regs[ref.base]:
         return uaccess(a)
-    return ErrorExpr("ldr without its ldl")
+    return Ldr(ref.offset, a.regs[ref.base], uaccess(a))
 
 
 def handle_sdr(a):
@@ -351,7 +370,7 @@ def parse(cls, mnemonic, args, meta):
         instr = mmi(cls, mnemonic, args, meta)
         if instr:
             return instr
-    if mnemonic == "ldr":   # reads the half its ldl loaded
+    if mnemonic in ("ldl", "ldr"):   # reads the half its partner loaded
         instr = _parse(cls, mnemonic, args, meta)
         return replace(instr, inputs=[*instr.inputs, args[0]])
     if mnemonic not in EE_FPU:
@@ -407,15 +426,20 @@ def decode_vu0(text):
         if run:
             b = analyse_vu0([f"{m} {ops}".strip() for _, m, ops in run])
             for r in b.outs:
-                # a result moved straight to an FPR was a float output
+                # a result moved (maybe through register copies) straight to
+                # an FPR was a float output
+                cur = r
                 for later in lines[at:] if at is not None else []:
                     lm = INSN.match(later)
                     if not lm:
                         continue
                     regs = [int(x) for x in GPR.findall(lm.group(3))]
-                    if r in regs:
-                        if lm.group(2) == "mtc1" and regs[0] == r:
+                    if cur in regs:
+                        if lm.group(2) == "mtc1" and regs[0] == cur:
                             b.outs[r] = "f32"
+                        elif lm.group(2) in ("daddu", "addu", "or") and regs[1:] in ([cur, 0], [0, cur]):
+                            cur = regs[0]
+                            continue
                         break
             VU0_BLOCKS.append(b)
             out.append(f"{run[0][0]}vu0blk {len(VU0_BLOCKS) - 1}")

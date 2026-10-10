@@ -92,9 +92,21 @@ extern "C" s32 func_00302E54(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x156) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302E60);
+extern "C" s32 func_00302900__00302E60(void *) __asm__("func_00302900");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302E94);
+extern "C" void func_00302E60(s32 arg0) {
+    if (func_00302900__00302E60(arg0) != 0) {
+        func_00302900__00302E60(arg0);
+    }
+}
+
+extern "C" s32 func_00302900__00302E94(void *) __asm__("func_00302900");
+
+extern "C" void func_00302E94(s32 arg0) {
+    if (func_00302900__00302E94(arg0) != 0) {
+        func_00302900__00302E94(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302EC8);
 
