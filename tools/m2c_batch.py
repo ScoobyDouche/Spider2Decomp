@@ -192,17 +192,67 @@ PTR_SIZES = {"s8": 1, "u8": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "f32": 4,
 
 
 def fix_ptr_steps(code):
-    """m2c sometimes steps a typed pointer by bytes (`f32 *p; p += 4;`).
+    """m2c sometimes steps a typed pointer by bytes (`f32 *p; p += 4;`,
+    `void **p; p += 4;`).
     Rewrite such steps in elements."""
-    for m in re.finditer(r"^    (\w+) \*(\w+);$", code, re.M):
-        size = PTR_SIZES.get(m.group(1))
+    for m in re.finditer(r"^    (\w+) (\*+)(\w+);$", code, re.M):
+        size = 4 if len(m.group(2)) > 1 else PTR_SIZES.get(m.group(1))
         if not size or size == 1:
             continue
-        var = m.group(2)
+        var = m.group(3)
         code = re.sub(rf"\b{var} ([+-])= (0x[0-9A-F]+|\d+);",
                       lambda s: f"{var} {s.group(1)}= {int(s.group(2), 0) // size};"
                       if int(s.group(2), 0) % size == 0 else s.group(0), code)
     return code
+
+
+def fix_sym_index(code):
+    """m2c indexes a symbol it has no element type for in bytes, `(i * 4) +
+    &D_x`, but declares it M2C_UNK, so C scales the offset again. Add the
+    offset to the symbol's address as bytes."""
+    sizes = {m.group(2): TYPE_SIZES.get(m.group(1), 0)
+             for m in re.finditer(r"^(?:extern )?(\w+) (D_\w+)(?: __asm__\(\"\w+\"\))?;$", code, re.M)}
+    out, pos = [], 0
+    for m in re.finditer(r"\) \+ &(D_\w+)\b", code):
+        if sizes.get(m.group(1), 0) <= 1:
+            continue
+        depth, i = 0, m.start()
+        while i >= pos:
+            depth += {")": 1, "(": -1}.get(code[i], 0)
+            if depth == 0:
+                break
+            i -= 1
+        if i < pos or code[i] != "(":
+            continue
+        ty = next(k for k, v in TYPE_SIZES.items() if v == sizes[m.group(1)] and k.startswith("M2C_UNK"))
+        out += [code[pos:i], f"({ty} *)((u8 *)&{m.group(1)} + {code[i:m.start() + 1]})"]
+        pos = m.end()
+    return "".join(out) + code[pos:]
+
+
+def fix_shift_index(code):
+    """`(i * 4)` and `(i << 2)` compile alike except for the operand order of
+    a following add (`addu v0,a0,v0` vs `addu v0,v0,a0`). m2c always writes
+    the multiply; offer the shift."""
+    out, pos = [], 0
+    for m in re.finditer(r" \* (2|4|8|16|32|64|128|256|0x10|0x20|0x40|0x80|0x100)\)", code):
+        depth, i = 0, m.start()
+        while i >= pos:
+            depth += {")": 1, "(": -1}.get(code[i], 0)
+            if depth < 0:
+                break
+            i -= 1
+        if i < pos:
+            continue
+        e = code[i + 1:m.start()]
+        flat = re.sub(r"\([^()]*\)", "", e)
+        while flat != (flat := re.sub(r"\([^()]*\)", "", flat)):
+            pass
+        if re.search(r" [-+*/%&|^<>=?:]+ ", flat):
+            e = f"({e})"
+        out += [code[pos:i + 1], f"{e} << {int(m.group(1), 0).bit_length() - 1})"]
+        pos = m.end()
+    return "".join(out) + code[pos:]
 
 
 def fix_this_adjust(code):
@@ -450,6 +500,25 @@ def to_cpp(code, name=None):
     return privatize(cpp, name) if name else cpp
 
 
+NOT_DEF = re.compile(r"^(s[bhwdq]|swc1|sdc1|b\w*|j\w*|c\.\w+|mt\w+)$")
+
+
+def returns_value(insns):
+    """Whether the function visibly returns a value: $v0 written in the
+    straight-line tail (after the last branch or call, and its delay slot)
+    and not read again."""
+    jumps = [i for i, (_, op, ops) in enumerate(insns[:-2])
+             if re.match(r"^(b\w*|j\w*)$", op) and not op.startswith("break")]
+    tail = insns[jumps[-1] + 2 if jumps else 0:]
+    defs = [i for i, (_, op, ops) in enumerate(tail) if ops and ops[0] == "$2" and not NOT_DEF.match(op)]
+    if not defs:
+        return False
+    for _, op, ops in tail[defs[-1] + 1:]:
+        if any(re.search(r"\$2\b", o) for o in (ops if NOT_DEF.match(op) else ops[1:])):
+            return False
+    return True
+
+
 def attempt(path, verbose=False):
     p = A.parse(path)
     if not p:
@@ -460,7 +529,16 @@ def attempt(path, verbose=False):
         return None
     tried = set()
     with tempfile.TemporaryDirectory() as wd:
-        for extra in VARIANTS:
+        variants = VARIANTS
+        own = context_protos().get(name, "")
+        if own.startswith("void ") and returns_value(insns):
+            # the context's prototype came from an earlier m2c guess; let m2c
+            # see the return value again
+            ctx = os.path.join(wd, "ctx.h")
+            Path(ctx).write_text(CONTEXT.read_text().replace(own + "\n", ""))
+            variants = VARIANTS + [[ctx if x == str(CONTEXT) else x for x in v]
+                                   for v in VARIANTS if str(CONTEXT) in v]
+        for extra in variants:
             try:
                 code = m2c(path, extra)
             except subprocess.TimeoutExpired:
@@ -853,13 +931,14 @@ def fixups(code, name, path):
     code = fix_stack(fix_unksp(fix_params(code, name), name, path), name, path)
     if not code.startswith(CTX_MARK):
         code = fix_this_calls(code, name, path)
-    code = fix_fnptr_args(code)
+    code = fix_sym_index(fix_fnptr_args(code))
     out = [code]
     voided = fix_void_callees(code, name)
     if voided != code:
         out.append(voided)
     for fix in (lambda c: repair(fix_void_callees(c, name)),
-                lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
+                lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps,
+                lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
                 lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
         fixed = fix(code)

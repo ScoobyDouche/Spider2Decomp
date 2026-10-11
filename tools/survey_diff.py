@@ -71,18 +71,25 @@ def kind(h):
 
 def main():
     maxd = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    left = set()
+    for f in (ROOT / "src").rglob("*.cpp"):
+        left |= set(re.findall(r'^INCLUDE_ASM\("[^"]+", (func_\w+)\);', f.read_text(), re.M))
     entries = [e for e in json.loads((ROOT / "build/survey.json").read_text())
-               if e["status"] == "dist" and e["dist"] <= maxd]
+               if e["status"] == "dist" and e["dist"] <= maxd and e["name"] in left]
     with Pool(os.cpu_count()) as pool:
         res = [r for r in pool.imap_unordered(diff_entry, entries, chunksize=4) if r]
     (ROOT / "build/survey_diff.json").write_text(json.dumps(dict(res), indent=0))
-    count, ex = collections.Counter(), {}
+    # sole: functions where this is the only kind of difference (fix it, they match)
+    count, sole, ex = collections.Counter(), collections.Counter(), {}
     for name, hunks in res:
-        for k in {kind(h) for h in hunks}:
+        kinds = {kind(h) for h in hunks}
+        for k in kinds:
             count[k] += 1
+            sole[k] += len(kinds) == 1
             ex.setdefault(k, []).append(name)
+    print(f"{len(res)} unplaced near misses; count / sole kind of difference")
     for k, c in count.most_common(40):
-        print(f"{c:4d}  {k[:110]}   e.g. {' '.join(ex[k][:3])}")
+        print(f"{c:4d} {sole[k]:4d}  {k[:110]}   e.g. {' '.join(ex[k][:3])}")
 
 
 if __name__ == "__main__":
