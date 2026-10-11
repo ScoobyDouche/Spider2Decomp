@@ -311,7 +311,13 @@ extern "C" void func_003BC77C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BC7AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BC7D0);
+/* m2c --context */
+extern "C" s32 func_003BC7D0(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x2C) & 0x200) {
+        return 1;
+    }
+    return 0;
+}
 
 struct Unk003BC7E0_0;
 struct Unk003BC7E0_0 {

@@ -81,11 +81,29 @@ extern "C" void func_00339458(s32 arg0) {
     func_00410200(arg0 + 0x114);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339474);
+/* m2c --context */
+extern "C" s32 func_00339474(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x11C) & 2) {
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339484);
+/* m2c --context */
+extern "C" s32 func_00339484(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x11C) & 4) {
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339494);
+/* m2c --context */
+extern "C" s32 func_00339494(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x11C) & 8) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_003394A4);
 

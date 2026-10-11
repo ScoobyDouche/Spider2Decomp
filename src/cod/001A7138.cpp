@@ -389,7 +389,13 @@ extern "C" s32 func_001A8130(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x94) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A813C);
+/* m2c --context */
+extern "C" s32 func_001A813C(void *arg0) {
+    if (M2C_FIELD(arg0, u16 *, 0x110) & 0x10) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001A7138", D_006306CC);
 

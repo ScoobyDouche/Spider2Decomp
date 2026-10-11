@@ -218,7 +218,14 @@ extern "C" s32 func_004461FC(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446248);
+/* m2c --context */
+extern "C" s32 func_00444A64__00446248(void *, void *, void *) __asm__("func_00444A64");
+extern "C" s32 func_00446248(void *arg0, s32 arg1, s32 arg2) {
+    if (arg1 < (s32) M2C_FIELD(arg0, u16 *, 0xC)) {
+        return func_00444A64__00446248(M2C_FIELD(arg0, s32 *, 8) + ((arg1 & 0xFFFF) * 0x30), arg0, (void *) arg2);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446294);
 

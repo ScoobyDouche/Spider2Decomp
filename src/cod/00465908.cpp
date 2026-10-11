@@ -65,7 +65,49 @@ INCLUDE_ASM("asm/nonmatchings/cod/00465908", func_00465EB4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00465908", func_00466244);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00465908", func_004663CC);
+/* m2c --context */
+extern "C" s32 func_003B366C__004663CC(s32) __asm__("func_003B366C");
+extern "C" void func_003B4288__004663CC(void *, s32) __asm__("func_003B4288");
+extern "C" void func_003BCF34__004663CC(void) __asm__("func_003BCF34");
+extern "C" s32 func_004407B0__004663CC(void) __asm__("func_004407B0");
+extern "C" s32 D_00609074__004663CC __asm__("D_00609074");
+extern "C" s32 D_00609078__004663CC __asm__("D_00609078");
+extern "C" s32 D_0060907C__004663CC __asm__("D_0060907C");
+
+extern "C" void func_004663CC(s32 arg0) {
+    s32 temp_2;
+    s32 var_4;
+    s32 var_6;
+
+    var_6 = 0;
+    if ((arg0 == 1) || (arg0 == 3)) {
+        var_4 = 3;
+        goto block_7;
+    }
+    if (arg0 == 2) {
+        var_4 = 4;
+        goto block_7;
+    }
+    if (arg0 == 4) {
+        var_4 = 5;
+block_7:
+        var_6 = func_003B366C__004663CC(var_4);
+    }
+    if (arg0 == 2) {
+        D_00609078__004663CC -= 1;
+    } else if ((arg0 == 1) || (arg0 == 3)) {
+        D_00609074__004663CC -= 1;
+    } else if (arg0 == 4) {
+        D_0060907C__004663CC -= 1;
+    }
+    func_003B4288__004663CC(var_6 + 0x18, ((s32) (M2C_FIELD(var_6, s32 *, 8) - M2C_FIELD(var_6, s32 *, 4)) >> 2) - 1);
+    temp_2 = func_004407B0__004663CC();
+    if (temp_2 == 1) {
+        if ((arg0 == temp_2) || (arg0 == 3)) {
+            func_003BCF34__004663CC();
+        }
+    }
+}
 
 extern "C" M2C_UNK func_003B4F18(s32, M2C_UNK *);
 extern "C" M2C_UNK func_00465EB4();

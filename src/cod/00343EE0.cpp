@@ -48,7 +48,13 @@ extern "C" int func_00343F60(void) {
     return 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00343F68);
+/* m2c --context */
+extern "C" s32 func_00343F68(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x200) {
+        return 1;
+    }
+    return 0;
+}
 
 extern "C" void func_00343F78(void) {
 }

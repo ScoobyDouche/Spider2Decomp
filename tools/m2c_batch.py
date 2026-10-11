@@ -255,6 +255,16 @@ def fix_shift_index(code):
     return "".join(out) + code[pos:]
 
 
+BIT_RET = re.compile(r"^(\s+)return (\(.* & (?:0x[0-9A-F]+|\d+)\)) ([!=]=) 0;$", re.M)
+
+
+def fix_bit_return(code):
+    """gcc turns `return (x & 4) != 0;` into a shift and mask; the game tests
+    the bit (andi; sltu), as `if (x & 4) return 1; return 0;` compiles."""
+    return BIT_RET.sub(lambda m: f"{m.group(1)}if {m.group(2)} {{\n{m.group(1)}    return {int(m.group(3) == '!=')};\n"
+                       f"{m.group(1)}}}\n{m.group(1)}return {int(m.group(3) == '==')};", code)
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -938,7 +948,7 @@ def fixups(code, name, path):
         out.append(voided)
     for fix in (lambda c: repair(fix_void_callees(c, name)),
                 lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps,
-                lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
+                lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_bit_return, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
                 lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
         fixed = fix(code)

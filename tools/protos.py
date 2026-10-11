@@ -6,7 +6,8 @@ Without them m2c guesses each call's arguments from the argument registers
 written before it: an argument passed on unchanged in its register is lost,
 later ones shift down, and a float in $f12 turns into an int. Each prototype
 comes from the function's C definition in src/ if it has one, else from the
-signature in m2c's output for it (build/survey.json, tools/survey.py), with
+signature in m2c's output for it (build/survey.json, tools/survey.py; a void
+return there is made s32 when the asm visibly returns a value), with
 the types reduced to what decides the registers (pointer, int, 64-bit int,
 float, double).
 
@@ -149,6 +150,20 @@ def main():
         m = DEF.search(e.get("cpp") or "")
         if m and m.group(2) == e["name"]:
             protos[e["name"]] = proto(m.group(1), m.group(2), m.group(3))
+    # m2c ran with these prototypes, so a wrong `void` return feeds itself;
+    # a function whose tail visibly sets $v0 returns a value
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import autodecomp as A, m2c_batch as M
+    returned = 0
+    for name, p in protos.items():
+        if p and p.startswith("void "):
+            path = next((ROOT / "asm/nonmatchings/cod").glob(f"*/{name}.s"), None)
+            parsed = path and A.parse(str(path))
+            if parsed and M.returns_value(parsed[2]):
+                protos[name] = "s32 " + p[5:]
+                returned += 1
+    print(f"{returned} guessed void prototypes return a value")
     for src in sorted((ROOT / "src/cod").glob("*.cpp")):
         for m in DEF.finditer(src.read_text()):
             protos[m.group(2)] = proto(m.group(1), m.group(2), m.group(3))
