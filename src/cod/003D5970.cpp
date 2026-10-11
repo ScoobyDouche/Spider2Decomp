@@ -136,11 +136,23 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003D5970", D_006611C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8F64);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D915C);
+/* m2c --context */
+extern "C" s32 func_003D91BC__003D915C(s32, void *, void *, s32) __asm__("func_003D91BC");
+extern "C" void func_003D915C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_003D91BC__003D915C((s32) arg0, (void *) arg1, (void *) arg4, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D917C);
+/* m2c --context */
+extern "C" s32 func_003D91BC__003D917C(s32, void *, void *, s32) __asm__("func_003D91BC");
+extern "C" void func_003D917C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_003D91BC__003D917C((s32) arg0, (void *) arg1, (void *) arg3, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D919C);
+/* m2c --context */
+extern "C" s32 func_003D91BC__003D919C(s32, void *, void *, s32) __asm__("func_003D91BC");
+extern "C" void func_003D919C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_003D91BC__003D919C((s32) arg0, (void *) arg1, (void *) arg3, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D91BC);
 

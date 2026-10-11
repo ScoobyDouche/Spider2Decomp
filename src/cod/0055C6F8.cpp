@@ -1,12 +1,26 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055C6F8);
+extern "C" M2C_UNK func_0055C6F8__ext(M2C_UNK, M2C_UNK) __asm__("func_0055C6F8");
 
-extern "C" M2C_UNK func_0055C6F8(M2C_UNK, M2C_UNK);
+/* m2c --context */
+extern "C" s32 func_0055C33C__0055C6F8(s32, s32) __asm__("func_0055C33C");
+extern "C" u8 D_00619518__0055C6F8 __asm__("D_00619518");
+extern "C" M2C_UNK D_00619578__0055C6F8 __asm__("D_00619578");
+extern "C" M2C_UNK D_0067CD18__0055C6F8 __asm__("D_0067CD18");
+extern "C" u8 D_006A1441__0055C6F8 __asm__("D_006A1441");
+
+extern "C" void func_0055C6F8(s32 arg0, s32 arg1) {
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        D_006A1441__0055C6F8 = D_00619518__0055C6F8;
+        func_0055C33C__0055C6F8((s32) &D_00619578__0055C6F8, (s32) &D_0067CD18__0055C6F8);
+    }
+}
+
+extern "C" M2C_UNK func_0055C6F8__ext(M2C_UNK, M2C_UNK) __asm__("func_0055C6F8");
 
 extern "C" void func_0055C73C(void) {
-    func_0055C6F8(1, 0xFFFF);
+    func_0055C6F8__ext(1, 0xFFFF);
 }
 
 struct Unk0055C75C_0;

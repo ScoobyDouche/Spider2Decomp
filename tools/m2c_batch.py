@@ -16,7 +16,7 @@ The output is raw m2c (M2C_FIELD accesses, temp_N names): matching but
 unreadable until someone gives it types. That's the point: it pins the
 bytes so cleanup can't regress silently.
 """
-import glob, os, re, subprocess, sys, tempfile
+import glob, os, re, subprocess, sys, tempfile, time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -782,8 +782,16 @@ def main():
     if only:
         paths = [p for p in paths if only.search(Path(p).read_text())]
     print(f"{len(paths)} asm functions to try")
+    results, t0 = [], time.time()
     with Pool(os.cpu_count()) as pool:
-        results = [r for r in pool.imap_unordered(attempt, paths, chunksize=8) if r]
+        for i, r in enumerate(pool.imap_unordered(attempt, paths, chunksize=8), 1):
+            if r:
+                results.append(r)
+            if i % 25 == 0 or i == len(paths):
+                eta = (time.time() - t0) / i * (len(paths) - i)
+                print(f"\r[{'#' * (30 * i // len(paths)):<30}] {i}/{len(paths)} {100 * i // len(paths)}%"
+                      f"  {len(results)} matched  eta {eta / 60:.0f} min ", end="", file=sys.stderr, flush=True)
+    print(file=sys.stderr)
     print(f"{len(results)} matched")
     if "--dry-run" in sys.argv:
         return

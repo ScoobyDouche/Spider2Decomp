@@ -10,7 +10,7 @@ Each entry: status (no_m2c / no_compile / dist), the best word distance
 by distance to pick near misses whose shared cause is worth a compiler or
 m2c fix.
 """
-import glob, json, os, re, sys, tempfile
+import glob, json, os, re, sys, tempfile, time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -71,8 +71,17 @@ def main():
             if e and "cpp" in e:
                 print(e["cpp"])
         return
+    todo, res, t0 = paths_todo(), [], time.time()
     with Pool(os.cpu_count()) as pool:
-        res = [r for r in pool.imap_unordered(survey, paths_todo(), chunksize=8) if r]
+        for i, r in enumerate(pool.imap_unordered(survey, todo, chunksize=8), 1):
+            if r:
+                res.append(r)
+            if i % 25 == 0 or i == len(todo):
+                eta = (time.time() - t0) / i * (len(todo) - i)
+                bar = "#" * (30 * i // len(todo))
+                print(f"\r[{bar:<30}] {i}/{len(todo)} {100 * i // len(todo)}%  eta {eta / 60:.0f} min ",
+                      end="", file=sys.stderr, flush=True)
+    print(file=sys.stderr)
     (ROOT / "build/survey.json").write_text(json.dumps(sorted(res, key=lambda e: e["name"]), indent=0))
     st = {}
     for e in res:

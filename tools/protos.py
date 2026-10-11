@@ -10,9 +10,17 @@ signature in m2c's output for it (build/survey.json, tools/survey.py), with
 the types reduced to what decides the registers (pointer, int, 64-bit int,
 float, double).
 
+Either source can be short of integer arguments: a function that hands its
+$a1/$a2 on to a call unchanged never names them. So the integer argument count
+is raised to what the callers set up: the highest of $4-$11 written (and not read
+again) between the previous call or label and each `jal` (delay slot
+included), taken as the
+highest count that a quarter of the call sites reach (so a few callers using
+an argument register as a scratch can't inflate it).
+
     .venv/bin/python3 tools/protos.py      # -> build/m2c_context.h
 """
-import json, re
+import collections, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,6 +77,49 @@ def proto(ret, name, params):
     return f"{r} {name}({', '.join(ps) or 'void'});"
 
 
+INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]+ [0-9A-F]+ \*/\s+(\S+)\s*(.*)$")
+NO_DEST = re.compile(r"^(s[bhwdq]|s[wd][lr]|s[wd]c1|sqc2|b|j|mt|dmt|ct|qmt|mult|div|madd|msub|teq|tne|tge|tlt|cache|sync|pref|c\.|nop)")
+
+
+def call_args():
+    """{callee: [highest integer argument register written, per call site]}"""
+    seen = collections.defaultdict(list)
+    for f in (ROOT / "asm/nonmatchings/cod").glob("*/func_*.s"):
+        written, pending = set(), None
+        for line in f.read_text().splitlines():
+            if line.startswith(".L") or line.startswith("glabel"):
+                written = set()
+                continue
+            m = INSN.match(line)
+            if not m:
+                continue
+            op, args = m.groups()
+            regs = [int(r) for r in re.findall(r"\$(\d+)\b", args.split("#")[0])]
+            dest = regs[0] if regs and not NO_DEST.match(op) else None
+            written -= set(regs[1:] if dest is not None else regs)   # read: a scratch, not an argument
+            if dest is not None and 4 <= dest <= 11:
+                written.add(dest)
+            if pending:   # this was the jal's delay slot
+                seen[pending].append(max(written, default=3) - 3)
+                written, pending = set(), None
+            elif op == "jal":
+                pending = args.strip()
+            elif op in ("jalr", "jr") or op.startswith("b"):
+                written = set()
+    return seen
+
+
+def widen(p, n):
+    """Append s32 parameters until p has n non-float ones."""
+    m = re.match(r"^(.*?\()(.*)\);$", p)
+    ps = [] if m.group(2) == "void" else [x.strip() for x in m.group(2).split(",")]
+    if "..." in ps:
+        return p
+    have = sum(x not in ("f32", "f64") for x in ps)
+    ps += ["s32"] * max(0, n - have)
+    return f"{m.group(1)}{', '.join(ps) or 'void'});"
+
+
 def main():
     protos = {}
     survey = json.loads((ROOT / "build/survey.json").read_text())
@@ -79,6 +130,14 @@ def main():
     for src in sorted((ROOT / "src/cod").glob("*.cpp")):
         for m in DEF.finditer(src.read_text()):
             protos[m.group(2)] = proto(m.group(1), m.group(2), m.group(3))
+    widened = 0
+    for name, counts in call_args().items():
+        if name in protos and protos[name]:
+            n = max(k for k in counts if 4 * sum(c >= k for c in counts) >= len(counts))
+            w = widen(protos[name], n)
+            widened += w != protos[name]
+            protos[name] = w
+    print(f"{widened} prototypes widened to their callers' argument count")
     lines = [p for _, p in sorted(protos.items()) if p]
     OUT.write_text(TYPEDEFS + "\n".join(lines) + "\n")
     print(f"{len(lines)} prototypes -> {OUT.relative_to(ROOT)}")
