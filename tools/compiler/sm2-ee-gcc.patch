@@ -28,6 +28,11 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    insn at most two priority levels more urgent (not an argument-register copy)
  - R5900 coprocessor moves (mtc1/mfc1, type xfer) may fill delay slots: the EE
    interlocks them
+ - before reload, an argument passed on in its own register (a copy of a
+   register to itself) loses scheduling ties, and both copies of a pass-through
+   pseudo (set from an argument register, used once to set that register back)
+   are free and take no time, so the other argument setup is ordered as if they
+   were already gone
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -649,19 +654,44 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..8bc5f188 100644
+index e42115a9..1e851d0c 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
-@@ -187,6 +187,8 @@ static int target_units = 0;
+@@ -187,6 +187,12 @@ static int target_units = 0;
     otherwise we set it to 1.  */
  
  static int issue_rate;
 +/* SM2: the unit of the first insn issued in the current cycle, or -1.  */
 +static int sm2_first_unit;
++#define SM2_MAX_DEFERRED 64
++static rtx sm2_deferred[SM2_MAX_DEFERRED];
++static int sm2_n_deferred;
++static int sm2_noop_arg_copy PROTO ((rtx));
  
  #ifndef ISSUE_RATE
  #define ISSUE_RATE 1
-@@ -3869,16 +3871,11 @@ sched_analyze (head, tail)
+@@ -2751,6 +2757,9 @@ insn_unit (insn)
+ {
+   register int unit = INSN_UNIT (insn);
+ 
++  if (sm2_noop_arg_copy (insn))
++    return -1;
++
+   if (unit == 0)
+     {
+       recog_memoized (insn);
+@@ -3028,6 +3037,10 @@ insn_cost (insn, link, used)
+ {
+   register int cost = INSN_COST (insn);
+ 
++  /* SM2: a copy register allocation deletes takes no time.  */
++  if (sm2_noop_arg_copy (insn))
++    return 0;
++
+   if (cost == 0)
+     {
+       recog_memoized (insn);
+@@ -3869,16 +3882,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -679,7 +709,7 @@ index e42115a9..8bc5f188 100644
  		  }
  	    }
  
-@@ -4051,6 +4048,102 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4059,178 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -718,6 +748,82 @@ index e42115a9..8bc5f188 100644
 +    if (GET_CODE (p) == CALL_INSN || GET_CODE (p) == CODE_LABEL)
 +      return 0;
 +  return 1;
++}
++
++/* SM2: whether INSN copies a register to itself.  */
++
++static int
++sm2_self_copy (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  return (GET_CODE (pat) == SET
++	  && GET_CODE (SET_DEST (pat)) == REG
++	  && GET_CODE (SET_SRC (pat)) == REG
++	  && REGNO (SET_DEST (pat)) == REGNO (SET_SRC (pat)));
++}
++
++/* SM2: whether pseudo P only carries incoming argument register N to a
++   copy back into N: set once from N, used once by `N = P', no call in
++   between.  Register allocation gives P register N and deletes both.  */
++
++static int
++sm2_passthrough_pseudo (p, n)
++     int p, n;
++{
++  rtx i;
++  int def = 0, use = 0;
++  if (REG_N_SETS (p) != 1 || REG_N_REFS (p) != 2 || REG_N_CALLS_CROSSED (p) != 0)
++    return 0;
++  for (i = get_insns (); i; i = NEXT_INSN (i))
++    {
++      rtx pat;
++      if (GET_RTX_CLASS (GET_CODE (i)) != 'i')
++	continue;
++      pat = PATTERN (i);
++      if (GET_CODE (pat) == SET && GET_CODE (SET_DEST (pat)) == REG
++	  && GET_CODE (SET_SRC (pat)) == REG)
++	{
++	  if (REGNO (SET_DEST (pat)) == p && REGNO (SET_SRC (pat)) == n)
++	    {
++	      def++;
++	      continue;
++	    }
++	  if (REGNO (SET_DEST (pat)) == n && REGNO (SET_SRC (pat)) == p)
++	    {
++	      use++;
++	      continue;
++	    }
++	}
++      if (reg_mentioned_p (regno_reg_rtx[p], pat))
++	return 0;
++    }
++  return def == 1 && use == 1;
++}
++
++/* SM2: whether INSN, before reload, is either end of a pass-through
++   pseudo (above): copies register allocation will delete.  */
++
++static int
++sm2_noop_arg_copy (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  int d, s;
++  if (reload_completed
++      || ! (GET_CODE (pat) == SET
++	    && GET_CODE (SET_DEST (pat)) == REG
++	    && GET_CODE (SET_SRC (pat)) == REG))
++    return 0;
++  d = REGNO (SET_DEST (pat));
++  s = REGNO (SET_SRC (pat));
++  if (d >= FIRST_PSEUDO_REGISTER && s < FIRST_PSEUDO_REGISTER
++      && FUNCTION_ARG_REGNO_P (s))
++    return sm2_passthrough_pseudo (d, s);
++  if (s >= FIRST_PSEUDO_REGISTER && d < FIRST_PSEUDO_REGISTER
++      && FUNCTION_ARG_REGNO_P (d))
++    return sm2_passthrough_pseudo (s, d);
++  return 0;
 +}
 +
 +/* Nonzero if INSN allocates the frame: sp = sp - N.  */
@@ -782,7 +888,7 @@ index e42115a9..8bc5f188 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,6 +4162,29 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4249,42 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -812,7 +918,20 @@ index e42115a9..8bc5f188 100644
    if (priority_val)
      return priority_val;
  
-@@ -4124,16 +4240,33 @@ rank_for_schedule (x, y)
++  /* SM2: before reload, a copy of a register to itself (an argument
++     passed on in the same register) loses ties: the game sets up the
++     other arguments first.  */
++  if (! reload_completed)
++    {
++      int s1 = sm2_self_copy (tmp), s2 = sm2_self_copy (tmp2);
++      if (s1 != s2)
++	return s1 - s2;
++    }
++
+   /* prefer an insn with smaller contribution to registers-pressure */
+   if (!reload_completed &&
+       (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
+@@ -4124,16 +4337,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -849,7 +968,7 @@ index e42115a9..8bc5f188 100644
  
    val = depend_count2 - depend_count1;
    if (val)
-@@ -4412,13 +4545,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4642,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -866,7 +985,40 @@ index e42115a9..8bc5f188 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6845,10 +6975,54 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7056,32 @@ schedule_block (bb, rgn_n_insns)
+ 	  debug_ready_list (ready, n_ready);
+ 	}
+ 
++      /* SM2: copies register allocation will delete are transparent
++	 before reload: issue them first, at no cost, so what depends on
++	 them competes in this same cycle.  They are emitted just before
++	 the first insn of the cycle that depends on them, else at its end
++	 (where they otherwise would have been: register allocation
++	 depends on insn order).  */
++      sm2_n_deferred = 0;
++      if (! reload_completed)
++	for (i = 0; i < n_ready; i++)
++	  if (INSN_BB (ready[i]) == target_bb && sm2_noop_arg_copy (ready[i]))
++	    {
++	      rtx insn = ready[i];
++	      sched_target_n_insns++;
++	      sched_n_insns++;
++	      if (sm2_n_deferred < SM2_MAX_DEFERRED)
++		sm2_deferred[sm2_n_deferred++] = insn;
++	      else
++		{
++		  last_scheduled_insn = insn;
++		  last = move_insn (insn, last);
++		}
++	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
++	      ready[i] = ready[--n_ready];
++	      i = -1;
++	    }
++
+       /* Sort the ready list.  */
+       SCHED_SORT (ready, n_ready);
+ #ifdef MD_SCHED_REORDER
+@@ -6845,10 +7098,54 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -923,12 +1075,64 @@ index e42115a9..8bc5f188 100644
  
  	  if (cost > 1)
  	    {
-@@ -6920,6 +7094,8 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7216,45 @@ schedule_block (bb, rgn_n_insns)
+ 		  sched_target_n_insns++;
  		}
  
++	      /* SM2: deferred transparent copies (above) go just before
++		 the first insn of the cycle that depends on them, and all
++		 of them before a jump.  */
++	      {
++		int k, m;
++		if (GET_CODE (insn) == JUMP_INSN)
++		  {
++		    for (m = 0; m < sm2_n_deferred; m++)
++		      last = move_insn (sm2_deferred[m], last);
++		    sm2_n_deferred = 0;
++		  }
++		for (k = 0; k < sm2_n_deferred; k++)
++		  {
++		    rtx d = sm2_deferred[k], link;
++		    for (link = INSN_DEPEND (d); link; link = XEXP (link, 1))
++		      if (XEXP (link, 0) == insn)
++			break;
++		    if (link)
++		      {
++			for (m = 0; m <= k; m++)
++			  last = move_insn (sm2_deferred[m], last);
++			memmove (&sm2_deferred[0], &sm2_deferred[k + 1],
++				 (sm2_n_deferred - k - 1) * sizeof (rtx));
++			sm2_n_deferred -= k + 1;
++			k = -1;
++		      }
++		  }
++	      }
  	      last_scheduled_insn = insn;
 +	      if (sm2_first_unit < 0)
 +		sm2_first_unit = insn_unit (insn);
  	      last = move_insn (insn, last);
  	      sched_n_insns++;
  
+ #ifdef MD_SCHED_VARIABLE_ISSUE
+ 	      MD_SCHED_VARIABLE_ISSUE (dump, sched_verbose, insn, can_issue_more);
+ #else
+-	      can_issue_more--;
++	      if (! sm2_noop_arg_copy (insn))
++		can_issue_more--;
+ #endif
+ 
+ 	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
+@@ -6940,6 +7268,13 @@ schedule_block (bb, rgn_n_insns)
+ 	    }
+ 	}
+ 
++      for (i = 0; i < sm2_n_deferred; i++)
++	{
++	  last_scheduled_insn = sm2_deferred[i];
++	  last = move_insn (sm2_deferred[i], last);
++	}
++      sm2_n_deferred = 0;
++
+       /* debug info */
+       if (sched_verbose)
+ 	{
