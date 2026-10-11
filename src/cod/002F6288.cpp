@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F6288);
 
@@ -70,6 +71,38 @@ extern "C" void func_002F8260(s32 arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F82D4);
+/* m2c --context */
+extern "C" void func_003B239C__002F82D4(void *) __asm__("func_003B239C");
+extern "C" M2C_UNK D_006852B8__002F82D4 __asm__("D_006852B8");
+extern "C" M2C_UNK D_006852C8__002F82D4 __asm__("D_006852C8");
+
+extern "C" void func_002F82D4(void *arg0) {
+    void *temp_2;
+    void *temp_7;
+    void *temp_8;
+
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    temp_7 = arg0 + 0x20;
+    temp_8 = arg0 + 0x38;
+    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(&D_006852C8__002F82D4, f32 *, 0);
+    temp_2 = arg0 + 0x2C;
+    M2C_FIELD(temp_7, f32 *, 4) = (f32) M2C_FIELD(&D_006852C8__002F82D4, f32 *, 4);
+    M2C_FIELD(temp_7, f32 *, 8) = (f32) M2C_FIELD(&D_006852C8__002F82D4, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 0);
+    M2C_FIELD(temp_8, f32 *, 4) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 4);
+    M2C_FIELD(temp_8, f32 *, 8) = (f32) M2C_FIELD(&D_006852B8__002F82D4, f32 *, 8);
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    func_003B239C__002F82D4(arg0);
+    M2C_FIELD(arg0, s8 *, 0x58) = 0;
+    M2C_FIELD(arg0, s8 *, 0x59) = 0;
+    M2C_FIELD(arg0, s8 *, 0x5A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x5B) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F8380);

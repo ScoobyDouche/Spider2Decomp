@@ -477,7 +477,45 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
+                for rot in (rotate_stores(cpp) if got else ()):
+                    got = A.compile_words(PRELUDE + rot, wd, addr)
+                    if got and A.matches(got, addr, size):
+                        return name, rot
     return None
+
+
+STORE = re.compile(r"^(\s+)(?:M2C_FIELD\(|\*|[\w.]+(?:->|\[)).* = [^;]*;$")
+
+
+def rotate_stores(cpp, limit=8):
+    """The source orders that put a run of stores in m2c's (the game's) order.
+
+    sched1 breaks ties between ready insns in favour of the one that frees a
+    register: the last store through a base pointer (its REG_DEAD) goes first,
+    the rest keep source order. So stores the game issues as A B C D were
+    written B C D A; m2c writes them A B C D. Rotate each run of consecutive
+    stores at one indentation, one run at a time and then all of them."""
+    lines = cpp.split("\n")
+    runs, i = [], 0
+    while i < len(lines):
+        m = STORE.match(lines[i])
+        j = i + 1
+        while m and j < len(lines) and (n := STORE.match(lines[j])) and n.group(1) == m.group(1):
+            j += 1
+        if j - i >= 2:
+            runs.append((i, j))
+        i = j
+
+    def rot(rs):
+        out = lines[:]
+        for a, b in rs:
+            out[a:b] = lines[a + 1:b] + [lines[a]]
+        return "\n".join(out)
+
+    cands = [rot([r]) for r in runs[:limit]]
+    if len(runs) > 1:
+        cands.append(rot(runs))
+    return cands
 
 
 def fix_return_this(code, name, path):

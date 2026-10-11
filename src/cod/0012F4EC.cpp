@@ -1,8 +1,24 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_0012F4EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_0012F5C8);
+/* m2c --context */
+extern "C" s32 func_00410110__0012F5C8(void *) __asm__("func_00410110");
+extern "C" void func_00430ACC__0012F5C8(s32, void *) __asm__("func_00430ACC");
+extern "C" s32 D_005E2710__0012F5C8 __asm__("D_005E2710");
+
+extern "C" void func_0012F5C8(void *arg0) {
+    s32 temp_2;
+
+    temp_2 = func_00410110__0012F5C8(arg0 + 0x74);
+    if (temp_2 != 0) {
+        func_00430ACC__0012F5C8(D_005E2710__0012F5C8 + 0xA8, (void *) temp_2);
+    }
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+}
 
 struct Unk0012F614_0;
 struct Unk0012F614_0 {

@@ -1,6 +1,19 @@
 #include "common.h"
+#include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B55A0", func_003B55A0);
+/* m2c --context */
+extern "C" void func_003B2514__003B55A0(void *, s32) __asm__("func_003B2514");
+extern "C" void func_003B576C__003B55A0(void *) __asm__("func_003B576C");
+extern "C" M2C_UNK D_00659BD8__003B55A0 __asm__("D_00659BD8");
+
+extern "C" void func_003B55A0(void *arg0) {
+    func_003B2514__003B55A0(arg0, (s32) &D_00659BD8__003B55A0);
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    func_003B576C__003B55A0(arg0 + 0x30);
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+}
 
 struct Unk003B55E4_0;
 struct Unk003B55E4_0 {
