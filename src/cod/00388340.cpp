@@ -93,16 +93,19 @@ extern "C" void func_0038A0E0(void *arg0, s32 arg1)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A15C);
+/* m2c --context */
+extern "C" void func_0038A15C() {
+
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A164);
 
 struct Unk0038A2B0_A { int x; };
 struct Unk0038A2B0_B { char pad[0x38]; int y; };
-extern "C" void func_0038A15C(Unk0038A2B0_A*, Unk0038A2B0_B*);
+extern "C" void func_0038A15C__ext(Unk0038A2B0_A*, Unk0038A2B0_B*) __asm__("func_0038A15C");
 
 extern "C" void func_0038A2B0(Unk0038A2B0_A* a, Unk0038A2B0_B* b) {
-    func_0038A15C(a, b);
+    func_0038A15C__ext(a, b);
     a->x = b->y;
 }
 
