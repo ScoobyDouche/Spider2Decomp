@@ -105,7 +105,13 @@ extern "C" s32 func_00339494(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_003394A4);
+/* m2c --context */
+extern "C" s32 func_003394A4(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x11C) & 0x10) {
+        return 0;
+    }
+    return 1;
+}
 
 struct Unk003394B4_0;
 struct Unk003394B4_0 {
