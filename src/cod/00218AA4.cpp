@@ -180,7 +180,12 @@ extern "C" s32 func_0021AF90(s32 arg0, s32 *arg1) {
     return (*(s32 *)((u8 *)sp + 0x0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B00C);
+/* m2c --context */
+extern "C" void func_0021A440__0021B00C(void *, s32, s32, ...) __asm__("func_0021A440");
+
+extern "C" void func_0021B00C(void *arg0) {
+    func_0021A440__0021B00C(arg0, 2, (s32) "Aborted externally");
+}
 
 extern "C" int func_0021B030(int a4) {
     return (a4 + 100);

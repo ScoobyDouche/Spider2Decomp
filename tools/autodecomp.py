@@ -530,11 +530,29 @@ def file_matches(text, unit, workdir):
     return matches((words, mask, None), start, len(words) * 4)
 
 
+def own_strings(code, asm):
+    """m2c sees a function's own string items as plain D_ symbols (see
+    m2c_batch.without_strings), but placed like that the item would vanish
+    with the INCLUDE_ASM. Write such a reference back as the string literal:
+    gcc emits it 8-aligned in the same place (a trailing `.asciz ""` in the
+    item is the padding up to the next string)."""
+    head = asm.partition("\nglabel ")[0]
+    for m in re.finditer(r"^dlabel (D_[0-9A-F]{8})\n(.*?)^enddlabel \1", head, re.M | re.S):
+        strs = re.findall(r'^\s*/\* [^*]*\*/ \.asciz (".*")$', m.group(2), re.M)
+        if not strs or any(x != '""' for x in strs[1:]):
+            continue
+        sym = m.group(1)
+        code = re.sub(rf'^extern "C" [^\n]*\b{sym}\w*\s+__asm__\("{sym}"\);\n', "", code, flags=re.M)
+        code = re.sub(rf"&{sym}(?:__\w+)?\b", lambda _: strs[0], code)
+    return code
+
+
 def place(name, code):
     """Swap `name`'s INCLUDE_ASM line for `code` if the whole file still
     matches. Declarations in `code` of names the file already declares are
     dropped first (the file's own declaration wins)."""
     s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    code = own_strings(code, Path(s).read_text())
     unit = Path(s).parent.name
     p = ROOT / f"src/cod/{unit}.cpp"
     t = p.read_text()
