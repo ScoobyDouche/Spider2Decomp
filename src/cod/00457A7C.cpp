@@ -100,7 +100,12 @@ extern "C" s32 func_00457FF4(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045801C);
+/* m2c --context */
+extern "C" void func_00457EC4__0045801C(void *, void *, s32) __asm__("func_00457EC4");
+extern "C" s32 func_0045801C(s32 arg0, s32 arg1) {
+    func_00457EC4__0045801C((void *) arg0, arg1, -1);
+    return arg0;
+}
 
 extern "C" void func_00458048(s32 arg0, void *arg1) {
     func_00457C9C__ext();

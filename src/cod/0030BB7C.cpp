@@ -60,7 +60,16 @@ extern "C" s32 func_0030C3BC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C3D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C460);
+/* m2c --context */
+extern "C" void func_00331340__0030C460(void *, s32, s32) __asm__("func_00331340");
+extern "C" void func_0030C460(void *arg0, s32 arg1) {
+    void *temp_4;
+
+    temp_4 = M2C_FIELD(arg0, void **, 0x34);
+    if (temp_4 != NULL) {
+        func_00331340__0030C460(temp_4, arg1, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C488);
 

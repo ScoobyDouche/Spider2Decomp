@@ -26,7 +26,12 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00345854", D_00651C90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345CB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345D18);
+/* m2c --context */
+extern "C" void func_003B2608__00345D18(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_00345D18(s32 arg0, void *arg1) {
+    func_003B2608__00345D18((void *) arg0, M2C_FIELD(M2C_FIELD(arg1, void **, 0x7C), s32 *, 0xC) + 0xC, 1);
+    return arg0;
+}
 
 extern "C" void func_00345D50(void *arg0, f32 fparg0) {
     f32 var_f12;
@@ -110,7 +115,12 @@ extern "C" void func_00345E94(Unk00345E94_0* a4, float f12) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E9C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345F84);
+/* m2c --context */
+extern "C" void func_003B2608__00345F84(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_00345F84(s32 arg0, void *arg1) {
+    func_003B2608__00345F84((void *) arg0, M2C_FIELD(M2C_FIELD(arg1, void **, 0x80), s32 *, 0xC) + 0xC, 1);
+    return arg0;
+}
 
 extern "C" void func_00345FBC(void) {
 }

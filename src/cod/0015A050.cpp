@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A050);
 
@@ -6,11 +7,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A0FC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A210);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A264);
+/* m2c --context */
+extern "C" void func_0015A050__0015A264(void *, s32, s32) __asm__("func_0015A050");
+extern "C" void func_0015A264(void *arg0, s32 arg1) {
+    func_0015A050__0015A264(arg0, arg1, 1);
+    M2C_FIELD(arg0, s32 *, 0xB4) = 3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A294);
+/* m2c --context */
+extern "C" void func_003B2608__0015A294(void *, s32, s32) __asm__("func_003B2608");
+extern "C" void func_0015A294(s32 arg0, s32 arg1) {
+    func_003B2608__0015A294(arg0 + 0x30, arg1, 0x18);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A2B4);
+/* m2c --context */
+extern "C" void func_003B2608__0015A2B4(void *, s32, s32) __asm__("func_003B2608");
+extern "C" void func_0015A2B4(s32 arg0, s32 arg1) {
+    func_003B2608__0015A2B4(arg0 + 0x50, arg1, 0x18);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A2D4);
 

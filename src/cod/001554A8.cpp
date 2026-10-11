@@ -3,7 +3,28 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001554A8", func_001554A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001554A8", func_0015556C);
+/* m2c --context */
+extern "C" void func_001596C4__0015556C(void *, f32) __asm__("func_001596C4");
+extern "C" s32 func_0015556C(void *arg0, f32 fparg0) {
+    s32 (*temp_6)(void *, M2C_UNK);
+    void **temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    func_001596C4__0015556C(arg0, fparg0);
+    if (M2C_FIELD(arg0, s8 *, 0x48) == 0) {
+        goto block_2;
+    }
+    temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+    goto block_4;
+block_2:
+    return 1;
+block_4:
+    temp_2 = M2C_FIELD(temp_3_2, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_2, s16 *, 0x68));
+    temp_3 = *temp_2;
+    temp_6 = M2C_FIELD(temp_3, s32 (**)(void *, M2C_UNK), 0x46C);
+    return temp_6((void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x468), 3);
+}
 
 struct Unk001555CC_0;
 struct Unk001555CC_1;

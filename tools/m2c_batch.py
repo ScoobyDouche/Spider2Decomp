@@ -39,10 +39,66 @@ VARIANTS = [[], ["--no-andor"], ["--no-switches"], ["--gotos-only"], ["--void"],
             ["--no-andor", "--no-switches"]]
 
 
+# Prototypes of the game's functions (tools/protos.py): with them m2c passes
+# each callee the arguments its registers hold, typed (see with_context).
+CONTEXT = ROOT / "build/m2c_context.h"
+if CONTEXT.exists():
+    VARIANTS = [[*v, "--context", str(CONTEXT)] for v in VARIANTS] + VARIANTS
+
+_protos = None
+CTX_MARK = "/* m2c --context */\n"   # such output already passes `this` on (no fix_this_calls)
+
+
+def context_protos():
+    global _protos
+    if _protos is None:
+        _protos = {}
+        for line in CONTEXT.read_text().splitlines():
+            m = re.match(r"^.*?\b(func_[0-9A-F]{8})\(", line)
+            if m:
+                _protos[m.group(1)] = line
+    return _protos
+
+
+def with_context(code):
+    """m2c output made with the prototypes: a callee argument read from a
+    register the function never wrote is one of its own arguments passed
+    on (made a parameter), and the prototypes m2c took from the context
+    are declared."""
+    m = re.search(r"^(\S.*?\b(func_[0-9A-F]{8}))\(([^()]*)\) \{$", code, re.M)
+    if not m:
+        return code
+    params = [x.strip() for x in m.group(3).split(",") if x.strip() not in ("", "void")]
+    have = set(re.findall(r"\b((?:fp)?arg\d+)\b", m.group(3)))
+    def unset(u):
+        r = u.group(1)
+        if r[0] == "a" and r[1:].isdigit():
+            n = f"arg{r[1:]}"
+            if n not in have:
+                have.add(n); params.append(f"s32 {n}")
+            return n
+        if r[0] == "f" and r[1:].isdigit() and 12 <= int(r[1:]) <= 19:
+            n = f"fparg{int(r[1:]) - 12}"
+            if n not in have:
+                have.add(n); params.append(f"f32 {n}")
+            return n
+        return u.group(0)
+    body = re.sub(r"M2C_ERROR\(/\* Read from unset register \$(\w+) \*/\)", unset, code[m.end():])
+    code = code[:m.start(3)] + ", ".join(params) + code[m.end(3):m.end()] + body
+    protos = context_protos()
+    declared = set(re.findall(r"^\S.*?\b(func_[0-9A-F]{8})\(.*\);$", code, re.M))
+    used = set(re.findall(r"\b(func_[0-9A-F]{8})\b", body)) - declared - {m.group(2)}
+    decls = [protos[f] for f in sorted(used) if f in protos]
+    return CTX_MARK + "\n".join(decls) + ("\n" if decls else "") + code
+
+
 def m2c(path, extra=()):
     r = subprocess.run([*M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
                         "--comment-style=none", *extra, path], capture_output=True, text=True, timeout=60)
-    return fix_ucopy(r.stdout) if r.returncode == 0 else None
+    if r.returncode:
+        return None
+    code = with_context(r.stdout) if "--context" in extra else r.stdout
+    return fix_ucopy(code)
 
 
 UCOPY = re.compile(r"^(\s*)M2C_UFIELD\((.+), (-?(?:0x[0-9A-F]+|\d+))\) = M2C_UFIELD\((.+), (-?(?:0x[0-9A-F]+|\d+))\);$")
@@ -681,7 +737,10 @@ def fix_mid_passthrough(code, name):
 
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
-    code = fix_fnptr_args(fix_this_calls(fix_stack(fix_params(code, name), name, path), name, path))
+    code = fix_stack(fix_params(code, name), name, path)
+    if not code.startswith(CTX_MARK):
+        code = fix_this_calls(code, name, path)
+    code = fix_fnptr_args(code)
     out = [code]
     voided = fix_void_callees(code, name)
     if voided != code:

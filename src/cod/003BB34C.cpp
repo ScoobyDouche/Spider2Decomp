@@ -220,7 +220,11 @@ extern "C" int func_003BC05C(Unk003BC05C_0* a4) {
     return a4->f8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BC064);
+/* m2c --context */
+extern "C" void func_003BC080__003BC064(void *, f32) __asm__("func_003BC080");
+extern "C" void func_003BC064(void *arg0) {
+    func_003BC080__003BC064(arg0, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BC080);
 

@@ -40,11 +40,19 @@ extern "C" float func_00461E10(Unk00461E10_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461E18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461E78);
+/* m2c --context */
+extern "C" void func_00461E94__00461E78(s32, f32) __asm__("func_00461E94");
+extern "C" void func_00461E78(void *arg0) {
+    func_00461E94__00461E78((s32) arg0, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461E94);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461EE0);
+/* m2c --context */
+extern "C" void func_00461EFC__00461EE0(void *, s32, f32) __asm__("func_00461EFC");
+extern "C" void func_00461EE0(void *arg0, s32 arg1) {
+    func_00461EFC__00461EE0(arg0, arg1, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461EFC);
 

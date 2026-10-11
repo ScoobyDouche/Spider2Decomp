@@ -36,7 +36,11 @@ extern "C" void func_00226960(void) {
     func_0021C904();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00226734", func_0022697C);
+/* m2c --context */
+extern "C" void func_0021DBA0__0022697C(void *, s32) __asm__("func_0021DBA0");
+extern "C" void func_0022697C(void *arg0, s32 arg1) {
+    func_0021DBA0__0022697C(arg0, ((arg1 ^ 3) == 0) ? 4 : arg1);
+}
 
 extern "C" void func_002269A0(void) {
 }

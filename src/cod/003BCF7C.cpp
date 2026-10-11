@@ -56,7 +56,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDEB4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDF28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDF40);
+/* m2c --context */
+extern "C" void func_00571C70__003BDF40(void *) __asm__("func_00571C70");
+extern "C" M2C_UNK D_00686238__003BDF40 __asm__("D_00686238");
+
+extern "C" void func_003BDF40(void *arg0) {
+    M2C_FIELD(&D_00686238__003BDF40, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0);
+    M2C_FIELD(&D_00686238__003BDF40, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 4);
+    M2C_FIELD(&D_00686238__003BDF40, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 8);
+    func_00571C70__003BDF40(&D_00686238__003BDF40);
+}
 
 extern "C" char D_00686238;
 
@@ -64,9 +73,31 @@ extern "C" void* func_003BDF80(void) {
     return &D_00686238;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDF8C);
+/* m2c --context */
+extern "C" void func_00571CBC__003BDF8C(void *) __asm__("func_00571CBC");
+extern "C" M2C_UNK D_00686268__003BDF8C __asm__("D_00686268");
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDFCC);
+extern "C" void func_003BDF8C(void *arg0) {
+    M2C_FIELD(&D_00686268__003BDF8C, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0);
+    M2C_FIELD(&D_00686268__003BDF8C, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 4);
+    M2C_FIELD(&D_00686268__003BDF8C, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 8);
+    func_00571CBC__003BDF8C(&D_00686268__003BDF8C);
+}
+
+/* m2c --context */
+extern "C" void func_00571D08__003BDFCC(void *, void *) __asm__("func_00571D08");
+extern "C" M2C_UNK D_00686248__003BDFCC __asm__("D_00686248");
+extern "C" M2C_UNK D_00686258__003BDFCC __asm__("D_00686258");
+
+extern "C" void func_003BDFCC(void *arg0, void *arg1) {
+    M2C_FIELD(&D_00686248__003BDFCC, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0);
+    M2C_FIELD(&D_00686248__003BDFCC, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 4);
+    M2C_FIELD(&D_00686248__003BDFCC, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 8);
+    M2C_FIELD(&D_00686258__003BDFCC, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(&D_00686258__003BDFCC, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(&D_00686258__003BDFCC, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    func_00571D08__003BDFCC(arg0, arg1);
+}
 
 extern "C" M2C_UNK func_00573300();
 

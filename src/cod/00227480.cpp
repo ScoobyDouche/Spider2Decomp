@@ -25,7 +25,28 @@ extern "C" void func_00227674(void) {
     func_002272F0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227480", func_00227690);
+/* m2c --context */
+extern "C" void func_0022730C__00227690(void *, void *) __asm__("func_0022730C");
+extern "C" void func_00227690(void *arg0, void *arg1) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_4;
+    void *temp_5;
+
+    func_0022730C__00227690(arg0, arg1);
+    temp_2 = arg1 + 0x10;
+    temp_3 = arg0 + 0x10;
+    M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_FIELD(arg1, f32 *, 0x28);
+    temp_5 = arg1 + 0x1C;
+    temp_4 = arg0 + 0x1C;
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) M2C_FIELD(arg1, f32 *, 0x2C);
+    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(temp_2, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(temp_2, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
+    M2C_FIELD(temp_4, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
+    M2C_FIELD(temp_4, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
+}
 
 extern "C" void func_00227710(void) {
 }

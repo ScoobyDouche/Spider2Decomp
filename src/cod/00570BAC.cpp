@@ -367,7 +367,11 @@ extern "C" void func_00575B10(void)
   func_00575AF4__00575B10(&D_0061EBB8__00575B10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575B30);
+/* m2c --context */
+extern "C" void func_00575B4C__00575B30(s32, s32, s32) __asm__("func_00575B4C");
+extern "C" void func_00575B30(void *arg0, s32 arg1) {
+    func_00575B4C__00575B30((s32) arg0, arg1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575B4C);
 
