@@ -130,7 +130,18 @@ extern "C" void func_0031BF8C(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031BFB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031C01C);
+extern "C" s32 func_0040FCB8__0031C01C(s32) __asm__("func_0040FCB8");
+extern "C" s32 func_0040FE7C__0031C01C(s32 *) __asm__("func_0040FE7C");
+
+extern "C" s32 func_0031C01C(s32 *arg0) {
+    s32 var_2;
+
+    var_2 = 0;
+    if ((func_0040FCB8__0031C01C(arg0 + 1) != 0) && ((*arg0 == 0) || (var_2 = 0, (func_0040FE7C__0031C01C(arg0) != 0)))) {
+        var_2 = 1;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031C07C);
 

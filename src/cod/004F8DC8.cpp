@@ -755,7 +755,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D578);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D5B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D5F8);
+extern "C" void func_0050D5F8(void *arg0, s32 **arg1) {
+    s32 *temp_2;
+
+    temp_2 = *arg1;
+    *temp_2 = M2C_FIELD(arg0, s32 *, 4);
+    *arg1 = temp_2 + 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D610);
 
