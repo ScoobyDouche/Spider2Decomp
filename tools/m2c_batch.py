@@ -92,7 +92,42 @@ def with_context(code):
     return CTX_MARK + "\n".join(decls) + ("\n" if decls else "") + code
 
 
+def without_strings(text):
+    """The asm with its rodata items that hold strings left out. m2c writes
+    such an item as a string literal, which gcc puts in its own .rodata (so
+    the code no longer refers to the game's item, and never matches); left
+    out, it stays a reference to the D_ symbol."""
+    head, sep, rest = text.partition("\nglabel ")
+    if not sep or ".asci" not in head:
+        return None
+    items = re.split(r"(?=^(?:dlabel|nonmatching|\.section|\.align) )", head, flags=re.M)
+    keep, drop = [], False
+    for it in items:
+        if it.startswith("nonmatching ") and ".asci" in it.split("\ndlabel", 1)[-1]:
+            drop = True   # `nonmatching D_x` + `dlabel D_x` + contents
+        elif not it.startswith("dlabel "):
+            drop = drop and it.startswith(".align")
+        if it.startswith("dlabel ") and ".asci" in it:
+            drop = True
+        if not drop:
+            keep.append(it)
+    return "".join(keep) + sep + rest
+
+
 def m2c(path, extra=()):
+    text = Path(path).read_text()
+    stripped = without_strings(text)
+    if stripped is not None:
+        with tempfile.NamedTemporaryFile("w", suffix=".s", delete=False) as f:
+            f.write(stripped)
+        try:
+            return _m2c(f.name, extra)
+        finally:
+            os.unlink(f.name)
+    return _m2c(path, extra)
+
+
+def _m2c(path, extra=()):
     r = subprocess.run([*M2C, "-t", "mipsee-gcc-c", "--valid-syntax", "--globals=used",
                         "--comment-style=none", *extra, path], capture_output=True, text=True, timeout=60)
     if r.returncode:
@@ -180,6 +215,46 @@ def fix_this_adjust(code):
 STACK_TYPES = {"lw": "s32", "sw": "s32", "lwc1": "f32", "swc1": "f32", "lh": "s16", "lhu": "u16",
                "sh": "s16", "lb": "s8", "lbu": "u8", "sb": "s8", "ld": "s64", "sd": "s64",
                "lq": "s128", "sq": "s128", "lwu": "u32"}
+
+
+TYPE_SIZES = {"s8": 1, "u8": 1, "M2C_UNK8": 1, "s16": 2, "u16": 2, "M2C_UNK16": 2, "s32": 4, "u32": 4,
+              "f32": 4, "M2C_UNK": 4, "M2C_UNK32": 4, "s64": 8, "u64": 8, "f64": 8, "M2C_UNK64": 8,
+              "s128": 16, "u128": 16}
+
+
+def fix_unksp(code, name, path):
+    """m2c names an access to a stack byte inside a slot it already typed
+    `unkspN` and never declares it (e.g. `sb` of the high byte of an s16
+    local). Spell it as an access into the containing slot, typed by the
+    instruction; with no containing slot it becomes an ordinary `spN`, which
+    fix_stack declares."""
+    used = set(re.findall(r"\bunksp([0-9A-F]+)\b", code))
+    if not used:
+        return code
+    slots = {}
+    for t, star, n, arr in re.findall(r"^    (\w+) (\**)sp([0-9A-F]*)(?:\[(\w*)\])?;$", code, re.M):
+        size = 4 if star else TYPE_SIZES.get(t)
+        if size and arr:
+            size = size * int(arr, 0) if arr else None
+        if size:
+            slots[int(n or "0", 16)] = (n, size)
+    _, _, insns, _ = A.parse(path)
+    kinds = {}
+    for _, op, ops in insns:
+        if op in STACK_TYPES and len(ops) == 2:
+            mm = re.fullmatch(r"(-?0x[0-9A-F]+|\d+)\(\$29\)", ops[1])
+            if mm:
+                kinds.setdefault(int(mm.group(1), 0), STACK_TYPES[op])
+    for h in used:
+        off = int(h, 16)
+        home = [(o, n) for o, (n, size) in slots.items() if o < off < o + size]
+        if home:
+            o, n = home[0]
+            rep = f"(*({kinds.get(off, 's8')} *) ((s8 *) &sp{n} + 0x{off - o:X}))"
+        else:
+            rep = f"sp{h}"
+        code = re.sub(rf"\bunksp{h}\b", rep, code)
+    return code
 
 
 def fix_stack(code, name, path):
@@ -737,7 +812,7 @@ def fix_mid_passthrough(code, name):
 
 def fixups(code, name, path):
     """The repaired m2c output, plus variants of it worth compiling too."""
-    code = fix_stack(fix_params(code, name), name, path)
+    code = fix_stack(fix_unksp(fix_params(code, name), name, path), name, path)
     if not code.startswith(CTX_MARK):
         code = fix_this_calls(code, name, path)
     code = fix_fnptr_args(code)

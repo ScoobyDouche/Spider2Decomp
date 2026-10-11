@@ -55,7 +55,8 @@ def parse(path):
         return None
     name, size = m.group(1), int(m.group(2), 16)
     insns = []
-    for line in text.splitlines():
+    body = text.split(f"glabel {name}\n", 1)   # rodata the function uses may come first
+    for line in body[-1].splitlines():
         m = re.match(r"\s*/\* \w+ ([0-9A-F]{8}) [0-9A-F]{8} \*/\s+(\S+)\s*(.*)$", line)
         if m:
             ops = [o.strip() for o in m.group(3).split(",")] if m.group(3) else []

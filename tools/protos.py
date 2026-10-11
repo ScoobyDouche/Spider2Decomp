@@ -120,6 +120,28 @@ def widen(p, n):
     return f"{m.group(1)}{', '.join(ps) or 'void'});"
 
 
+def varargs():
+    """{name: fixed integer argument count} for the variadic functions: their
+    prologue spills the unnamed argument registers, up through $11, with `sd`."""
+    out = {}
+    for f in (ROOT / "asm/nonmatchings/cod").glob("*/func_*.s"):
+        body = f.read_text().split("glabel ", 1)[-1]
+        regs = {int(r) for r in re.findall(r"\*/\s+sd\s+\$(\d+), 0x[0-9A-F]+\(\$29\)", body)[:40]}
+        if {10, 11} <= regs:
+            n = 11
+            while n - 1 in regs and n - 1 >= 4:
+                n -= 1
+            out[f.stem] = n - 4
+    return out
+
+
+def variadic(p, n):
+    """p's first n parameters, then `...`."""
+    m = re.match(r"^(.*?\()(.*)\);$", p)
+    ps = [] if m.group(2) == "void" else [x.strip() for x in m.group(2).split(",")]
+    return f"{m.group(1)}{', '.join(ps[:n] + ['...'])});"
+
+
 def main():
     protos = {}
     survey = json.loads((ROOT / "build/survey.json").read_text())
@@ -138,6 +160,11 @@ def main():
             widened += w != protos[name]
             protos[name] = w
     print(f"{widened} prototypes widened to their callers' argument count")
+    va = varargs()
+    for name, n in va.items():
+        if protos.get(name):
+            protos[name] = variadic(protos[name], n)
+    print(f"{len(va)} variadic")
     lines = [p for _, p in sorted(protos.items()) if p]
     OUT.write_text(TYPEDEFS + "\n".join(lines) + "\n")
     print(f"{len(lines)} prototypes -> {OUT.relative_to(ROOT)}")
