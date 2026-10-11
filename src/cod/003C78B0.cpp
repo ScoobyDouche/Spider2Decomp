@@ -27,7 +27,12 @@ extern "C" void func_003C7DF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_002F3928__003C7DF8(temp_16, arg1, (s32) temp_16, (void *) arg3, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7E58);
+/* m2c --context */
+extern "C" void (*D_005E3C50__003C7E58)() __asm__("D_005E3C50");
+
+extern "C" void func_003C7E58(s32 arg0, s32 arg1) {
+    D_005E3C50__003C7E58();
+}
 
 struct Unk003C7E7C_0;
 struct Unk003C7E7C_0 {

@@ -230,6 +230,27 @@ def fix_sym_index(code):
     return "".join(out) + code[pos:]
 
 
+def fix_ptr_offsets(code):
+    """fix_ptr_steps for parameters too, and for `p + N` / `p - N`."""
+    code = fix_ptr_steps(code)
+    m = re.search(r"^\S.*?\bfunc_[0-9A-F]{8}\(([^()]*)\) \{$", code, re.M)
+    decls = re.findall(r"^    (\w+) (\*+)(\w+);$", code, re.M)
+    if m:
+        decls += re.findall(r"(\w+) (\*+)(arg\d+)\b", m.group(1))
+    for ty, stars, var in decls:
+        size = 4 if len(stars) > 1 else PTR_SIZES.get(ty)
+        if not size or size == 1:
+            continue
+        if var.startswith("arg"):
+            code = re.sub(rf"(?<![\w.>])\b{var} ([+-])= (0x[0-9A-F]+|\d+);",
+                          lambda s: f"{var} {s.group(1)}= {int(s.group(2), 0) // size};"
+                          if int(s.group(2), 0) % size == 0 else s.group(0), code)
+        code = re.sub(rf"(?<![\w.>*])\b{var} ([+-]) (0x[0-9A-F]+|\d+)\b(?! *[*/\[])",
+                      lambda s: f"{var} {s.group(1)} {int(s.group(2), 0) // size}"
+                      if int(s.group(2), 0) % size == 0 else s.group(0), code)
+    return code
+
+
 def fix_shift_index(code):
     """`(i * 4)` and `(i << 2)` compile alike except for the operand order of
     a following add (`addu v0,a0,v0` vs `addu v0,v0,a0`). m2c always writes
@@ -263,6 +284,13 @@ def fix_bit_return(code):
     the bit (andi; sltu), as `if (x & 4) return 1; return 0;` compiles."""
     return BIT_RET.sub(lambda m: f"{m.group(1)}if {m.group(2)} {{\n{m.group(1)}    return {int(m.group(3) == '!=')};\n"
                        f"{m.group(1)}}}\n{m.group(1)}return {int(m.group(3) == '==')};", code)
+
+
+def fix_void_fnptr(code):
+    """m2c types a function pointer it calls `M2C_UNK (*)(...)`; when the
+    result is unused, a void one changes register allocation around the
+    call (the pointer no longer gets $v0)."""
+    return re.sub(r"\bM2C_UNK \((\*+)", r"void (\1", code)
 
 
 def fix_this_adjust(code):
@@ -514,19 +542,18 @@ NOT_DEF = re.compile(r"^(s[bhwdq]|swc1|sdc1|b\w*|j\w*|c\.\w+|mt\w+)$")
 
 
 def returns_value(insns):
-    """Whether the function visibly returns a value: $v0 written in the
-    straight-line tail (after the last branch or call, and its delay slot)
-    and not read again."""
+    """The register a value is visibly returned in, "$2" or "$f0" (else
+    None): written in the straight-line tail (after the last branch or call,
+    and its delay slot) and not read again."""
     jumps = [i for i, (_, op, ops) in enumerate(insns[:-2])
              if re.match(r"^(b\w*|j\w*)$", op) and not op.startswith("break")]
     tail = insns[jumps[-1] + 2 if jumps else 0:]
-    defs = [i for i, (_, op, ops) in enumerate(tail) if ops and ops[0] == "$2" and not NOT_DEF.match(op)]
-    if not defs:
-        return False
-    for _, op, ops in tail[defs[-1] + 1:]:
-        if any(re.search(r"\$2\b", o) for o in (ops if NOT_DEF.match(op) else ops[1:])):
-            return False
-    return True
+    for r in ("$2", "$f0"):
+        defs = [i for i, (_, op, ops) in enumerate(tail) if ops and ops[0] == r and not NOT_DEF.match(op)]
+        if defs and not any(re.search(rf"\{r}\b", o) for _, op, ops in tail[defs[-1] + 1:]
+                            for o in (ops if NOT_DEF.match(op) else ops[1:])):
+            return r
+    return None
 
 
 def attempt(path, verbose=False):
@@ -948,7 +975,7 @@ def fixups(code, name, path):
         out.append(voided)
     for fix in (lambda c: repair(fix_void_callees(c, name)),
                 lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps,
-                lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_bit_return, fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
+                lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_bit_return, fix_void_fnptr, fix_ptr_offsets, lambda c: repair(fix_ptr_offsets(c)), fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
                 lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
         fixed = fix(code)

@@ -190,7 +190,18 @@ extern "C" void func_001FB794(s32 arg0, s32 arg1) {
     func_001C0A44(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB7E4);
+/* m2c --context */
+extern "C" void func_001FB7E4(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FB834(void) {
     return 0;
@@ -204,7 +215,18 @@ extern "C" void func_001FB83C(s32 arg0, s32 arg1) {
     func_001C0A44(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB880);
+/* m2c --context */
+extern "C" void func_001FB880(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FB8D0(void) {
     return 1;
@@ -216,7 +238,18 @@ extern "C" void func_001FB8D8(void)
   func_001C0A44__001FB8D8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB8F4);
+/* m2c --context */
+extern "C" void func_001FB8F4(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FB944(void) {
     return 2;
@@ -228,7 +261,18 @@ extern "C" void func_001FB94C(void)
   func_001C0A44__001FB94C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB968);
+/* m2c --context */
+extern "C" void func_001FB968(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FB9B8(void) {
     return 3;
@@ -243,7 +287,18 @@ extern "C" void func_001FB9C0(s32 arg0, s32 arg1) {
     func_001C0A44(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA10);
+/* m2c --context */
+extern "C" void func_001FBA10(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" M2C_UNK func_001C0A44__001FBA60() __asm__("func_001C0A44");
 extern "C" void func_001FBA60(void)
@@ -251,7 +306,18 @@ extern "C" void func_001FBA60(void)
   func_001C0A44__001FBA60();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBA7C);
+/* m2c --context */
+extern "C" void func_001FBA7C(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FBACC(void) {
     return 4;
@@ -263,7 +329,18 @@ extern "C" void func_001FBAD4(void)
   func_001C0A44__001FBAD4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBAF0);
+/* m2c --context */
+extern "C" void func_001FBAF0(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FBB40(void) {
     return 5;
@@ -275,7 +352,18 @@ extern "C" void func_001FBB48(void)
   func_001C0A44__001FBB48();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBB64);
+/* m2c --context */
+extern "C" void func_001FBB64(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FBBB4(void) {
     return 6;
@@ -287,13 +375,35 @@ extern "C" void func_001FBBBC(void)
   func_001C0A44__001FBBBC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBBD8);
+/* m2c --context */
+extern "C" void func_001FBBD8(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FBC28(void) {
     return 7;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBC30);
+/* m2c --context */
+extern "C" void func_001FBC30(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(temp_2, void (**)(void *), 0xBC)(arg0 + M2C_FIELD(temp_2, s16 *, 0xB8));
+    if (arg0 != NULL) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x5C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x58), 3);
+    }
+}
 
 extern "C" int func_001FBC80(void) {
     return 8;
@@ -334,7 +444,23 @@ extern "C" s32 func_001FBCE0(void *arg0) {
     return func_001E6934(M2C_FIELD(arg0, s32 *, 0x100)) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBD00);
+/* m2c --context */
+extern "C" s32 func_001E6934__001FBD00(void *) __asm__("func_001E6934");
+extern "C" void func_001FBD00(void *arg0) {
+    s64 sp[2];
+    s32 temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+
+    temp_2 = func_001E6934__001FBD00(M2C_FIELD(arg0, void **, 0x100));
+    if (temp_2 != 0) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, void *, s32), 0x24)(sp, arg0 + M2C_FIELD(temp_2_2, s16 *, 0x20), M2C_FIELD(temp_2, s32 *, 0x24));
+        temp_2_3 = M2C_FIELD(arg0, void **, 0x100);
+        M2C_FIELD(temp_2_3, s32 *, 0x330) = 0;
+        M2C_FIELD(temp_2_3, s32 *, 0x350) = 0;
+    }
+}
 
 extern "C" s32 func_001E6964(s32);
 
@@ -342,7 +468,20 @@ extern "C" s32 func_001FBD58(void *arg0) {
     return func_001E6964(M2C_FIELD(arg0, s32 *, 0x100)) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FBD78);
+/* m2c --context */
+extern "C" s32 func_001E6964__001FBD78(void *) __asm__("func_001E6964");
+extern "C" void func_001FBD78(void *arg0) {
+    s64 sp[2];
+    s32 temp_2;
+    void *temp_2_2;
+
+    temp_2 = func_001E6964__001FBD78(M2C_FIELD(arg0, void **, 0x100));
+    if (temp_2 != 0) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, void *, s32), 0x24)(sp, arg0 + M2C_FIELD(temp_2_2, s16 *, 0x20), M2C_FIELD(temp_2, s32 *, 0x24));
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), s32 *, 0x334) = 0;
+    }
+}
 
 extern "C" int func_001FBDCC(void) {
     return 1;

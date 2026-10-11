@@ -7,7 +7,7 @@ written before it: an argument passed on unchanged in its register is lost,
 later ones shift down, and a float in $f12 turns into an int. Each prototype
 comes from the function's C definition in src/ if it has one, else from the
 signature in m2c's output for it (build/survey.json, tools/survey.py; a void
-return there is made s32 when the asm visibly returns a value), with
+return there is made s32/f32 when the asm visibly returns a value), with
 the types reduced to what decides the registers (pointer, int, 64-bit int,
 float, double).
 
@@ -160,8 +160,9 @@ def main():
         if p and p.startswith("void "):
             path = next((ROOT / "asm/nonmatchings/cod").glob(f"*/{name}.s"), None)
             parsed = path and A.parse(str(path))
-            if parsed and M.returns_value(parsed[2]):
-                protos[name] = "s32 " + p[5:]
+            r = parsed and M.returns_value(parsed[2])
+            if r:
+                protos[name] = ("s32 " if r == "$2" else "f32 ") + p[5:]
                 returned += 1
     print(f"{returned} guessed void prototypes return a value")
     for src in sorted((ROOT / "src/cod").glob("*.cpp")):

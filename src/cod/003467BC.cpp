@@ -118,7 +118,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348190);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348238);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348D34);
+/* m2c --context */
+extern "C" void func_00348D34(void *arg0, f32 fparg0) {
+    f32 temp_f12;
+    f32 temp_f12_2;
+    s32 temp_3;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0x50);
+    if (temp_3 == 1) {
+        temp_f12 = M2C_FIELD(arg0, f32 *, 0x68) + (fparg0 / M2C_FIELD(arg0, f32 *, 0x6C));
+        M2C_FIELD(arg0, f32 *, 0x68) = temp_f12;
+        if (temp_f12 >= 1.0f) {
+            temp_2 = M2C_FIELD(arg0, void **, 0x4C);
+            M2C_FIELD(temp_2, void (**)(void *, f32), 0x10C)(arg0 + M2C_FIELD(temp_2, s16 *, 0x108), 1.0f);
+            M2C_FIELD(arg0, s32 *, 0x50) = 0;
+            return;
+        }
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x4C);
+        M2C_FIELD(temp_2_2, void (**)(void *, f32), 0x10C)(arg0 + M2C_FIELD(temp_2_2, s16 *, 0x108), temp_f12);
+        return;
+    }
+    if (temp_3 == 2) {
+        temp_f12_2 = M2C_FIELD(arg0, f32 *, 0x68) - (fparg0 / M2C_FIELD(arg0, f32 *, 0x6C));
+        M2C_FIELD(arg0, f32 *, 0x68) = temp_f12_2;
+        if (temp_f12_2 <= 0.0f) {
+            temp_2_3 = M2C_FIELD(arg0, void **, 0x4C);
+            M2C_FIELD(temp_2_3, void (**)(void *, f32), 0x10C)(arg0 + M2C_FIELD(temp_2_3, s16 *, 0x108), 0.0f);
+            M2C_FIELD(arg0, s32 *, 0x50) = 0;
+            M2C_FIELD(arg0, s8 *, 0x78) = 0;
+            return;
+        }
+        temp_2_4 = M2C_FIELD(arg0, void **, 0x4C);
+        M2C_FIELD(temp_2_4, void (**)(void *, f32), 0x10C)(arg0 + M2C_FIELD(temp_2_4, s16 *, 0x108), temp_f12_2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348E40);
 
