@@ -424,6 +424,26 @@ def fix_sp_value(code):
                                     f"{ind}{m.group(2)}{f}({m.group(4)}, sp, {m.group(5)});")
 
 
+def fix_bit_test(code):
+    """`(x & bit) != 0` as a value: gcc turns it into a shift and mask; the
+    game's andi/sltu is what it gives when the masked value comes from a
+    temporary. Mask into one first."""
+    out, pos = [], 0
+    for m in re.finditer(r" & (0x[0-9A-Fa-f]+|\d+)\) ([!=]=) 0\b", code):
+        c = int(m.group(1), 0)
+        if not c or c & (c - 1):
+            continue
+        depth, i = 0, m.start() - 1
+        while i >= pos and (depth or code[i] != "("):
+            depth += code[i] in ")]" and 1 or code[i] in "([" and -1 or 0
+            i -= 1
+        if i < pos:
+            continue
+        out.append(code[pos:i] + f"({{ s32 sm2_b = {code[i + 1:m.start()]} & {m.group(1)}; sm2_b; }}) {m.group(2)} 0")
+        pos = m.end()
+    return "".join(out) + code[pos:]
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1134,7 +1154,7 @@ def fixups(code, name, path):
                 *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
-                  for j in (1, 2, 3) for r in (0, 1)], fix_sp_value):
+                  for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

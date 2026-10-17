@@ -193,7 +193,19 @@ extern "C" s32 func_00310F40(void *arg0) {
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_00310F94);
+/* m2c --context */
+extern "C" s32 func_00310F94(void *arg0) {
+    s32 var_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0);
+    var_2 = 0;
+    if (M2C_FIELD(temp_3, s32 (**)(void *), 0x3DC)(arg0 + M2C_FIELD(temp_3, s16 *, 0x3D8)) != 0) {
+        s32 sm2_b = M2C_FIELD(arg0, s32 *, 4) & 0x4000;
+        var_2 = sm2_b != 0;
+    }
+    return var_2;
+}
 
 extern "C" s32 func_00310FEC(void *arg0) {
     s32 var_2;
