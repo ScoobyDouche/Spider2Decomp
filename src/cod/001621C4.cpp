@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001621C4);
 
@@ -50,7 +51,17 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001621C4", D_0062A800);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_00165688);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001657FC);
+/* m2c --context */
+extern "C" void * func_001C09C8__001657FC(void *, s32) __asm__("func_001C09C8");
+extern "C" M2C_UNK D_0062D908__001657FC __asm__("D_0062D908");
+
+extern "C" void *func_001657FC(void *arg0, s32 arg1) {
+    func_001C09C8__001657FC(arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062D908__001657FC;
+    return arg0;
+}
 
 struct Unk00165838_0;
 struct Unk00165838_0 {
