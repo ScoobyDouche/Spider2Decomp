@@ -57,7 +57,55 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021D8D8);
 extern "C" void func_0021D9FC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DA04);
+extern "C" void func_001ED224__0021DA04(void *) __asm__("func_001ED224");
+extern "C" f32 func_00321F58__0021DA04(s32, M2C_UNK) __asm__("func_00321F58");
+extern "C" f32 func_003222CC__0021DA04(s32, u32) __asm__("func_003222CC");
+extern "C" void func_0021DA04(void *arg0)
+{
+  void *temp_3;
+  void *temp_3_2;
+  func_001ED224__0021DA04(arg0);
+  if ((*((u32 *) (0xC + ((s8 *) arg0)))) != 0)
+  {
+    goto block_10;
+  }
+  if (func_00321F58__0021DA04(0x54 + (*((u32 *) (((u8 *) arg0) + 0x100))), 0) > (*((f32 *) (0x184 + ((s8 *) arg0)))))
+  {
+    goto block_5;
+  }
+  if (2.0f < func_003222CC__0021DA04((*((u32 *) (0x100 + ((s8 *) arg0)))) + 0x54, 0))
+  {
+    goto block_4;
+  }
+  goto block_6;
+  block_4:
+  block_5:
+  temp_3 = *((void **) (0x10 + ((s8 *) arg0)));
+
+  (*((M2C_UNK (**)(void *, s8)) (((u8 *) temp_3) + 0x394)))(arg0 + (*((s16 *) (((s8 *) temp_3) + 0x390))), 0);
+  return;
+  block_6:
+  if (!(0.0f >= (*((f32 *) (0x1D4 + ((s8 *) arg0))))))
+  {
+    goto block_10;
+  }
+
+  if ((*((f32 *) (0x1D0 + ((u8 *) arg0)))) > (*((f32 *) (0x198 + ((u8 *) arg0)))))
+  {
+    goto block_9;
+  }
+  if ((*((u32 *) (((s8 *) arg0) + 0x240))) == (*((u32 *) (((s8 *) arg0) + 0x244))))
+  {
+    goto block_10;
+  }
+  block_9:
+  temp_3_2 = *((void **) (((s8 *) arg0) + 0x10));
+
+  (*((u16 (**)(void *, u32)) (((s8 *) temp_3_2) + 0x394)))((*((s16 *) (0x390 + ((u8 *) temp_3_2)))) + arg0, 2);
+  block_10:
+  return;
+
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DAF8);
 

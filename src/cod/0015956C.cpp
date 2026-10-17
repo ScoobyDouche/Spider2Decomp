@@ -5,7 +5,20 @@ extern "C" M2C_UNK func_00159E94__ext() __asm__("func_00159E94");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_0015956C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_00159608);
+extern "C" void func_00159E94__00159608(void *) __asm__("func_00159E94");
+extern "C" M2C_UNK D_0062FF20__00159608 __asm__("D_0062FF20");
+extern "C" void *func_00159608(void *arg0, s32 arg1)
+{
+  void *temp_3;
+  temp_3 = 4 + arg0;
+  *((M2C_UNK **) (((s8 *) arg0) + 0x10)) = &D_0062FF20__00159608;
+  *((s32 *) (((s8 *) arg0) + 4)) = 0;
+  *((s32 *) (4 + ((s8 *) temp_3))) = 0;
+  *((u32 *) (((s8 *) temp_3) + 8)) = 0;
+  *((s32 *) (((s32 *) arg0) + 0)) = arg1;
+  func_00159E94__00159608(arg0);
+  return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_00159650);
 

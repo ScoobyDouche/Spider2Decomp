@@ -70,4 +70,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_003506DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_00350710);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_00350758);
+extern "C" s32 func_00350758(s32, u32 arg1, u8 arg2)
+{
+  u32 sp0;
+  sp0 = arg1;
+  *((s8 *) (0x3 + ((s8 *) (&sp0)))) = arg2 & 0xFF;
+  return sp0;
+}

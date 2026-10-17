@@ -258,7 +258,32 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2A8C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2AD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2C6C);
+extern "C" void func_003B2DB0__003B2C6C(s32, s32, M2C_UNK *) __asm__("func_003B2DB0");
+extern "C" M2C_UNK D_005E37F8__003B2C6C __asm__("D_005E37F8");
+extern "C" s32 func_003B2C6C(void)
+{
+  M2C_UNK htmp_0;
+  s32 var_16;
+  s32 var_4;
+  void *temp_2;
+  void *temp_3;
+  htmp_0 = D_005E37F8__003B2C6C;
+  temp_3 = *((void **) (((s8 *) (&D_005E37F8__003B2C6C)) + 4));
+  var_16 = 0;
+  if (((s32) (*((s32 *) (((s8 *) (&D_005E37F8__003B2C6C)) + 0)))) != ((s32) temp_3))
+  {
+    var_16 = *((s32 *) (((s8 *) temp_3) + (-4)));
+  }
+  temp_2 = temp_3 - 4;
+  var_4 = 0;
+  *((void **) (((s8 *) (&D_005E37F8__003B2C6C)) + 4)) = temp_2;
+  if (((s32) (*((s32 *) (((s8 *) (&D_005E37F8__003B2C6C)) + 0)))) != ((s32) temp_2))
+  {
+    var_4 = *((s32 *) (((s8 *) temp_3) + (-8)));
+  }
+  func_003B2DB0__003B2C6C(var_4, *((s32 *) (((s8 *) (&htmp_0)) + 0)), &D_005E37F8__003B2C6C);
+  return var_16;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2CC4);
 

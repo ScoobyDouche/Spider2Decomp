@@ -20,7 +20,33 @@ extern "C" void *func_00446C2C(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00446C80);
+extern "C" void func_003C7EF0__00446C80(void *) __asm__("func_003C7EF0");
+extern "C" void func_003C7F78__00446C80(s32) __asm__("func_003C7F78");
+extern "C" void func_004122A4__00446C80(void *, M2C_UNK) __asm__("func_004122A4");
+extern "C" void func_00446ED4__00446C80(void *) __asm__("func_00446ED4");
+extern "C" s16 func_00447828__00446C80(void *) __asm__("func_00447828");
+extern "C" void func_00457DD0__00446C80(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" void func_00446C80(void *arg0, s32 arg1)
+{
+  if (func_00447828__00446C80(arg0) != 0)
+  {
+    func_00446ED4__00446C80(arg0);
+  }
+  if (!((*((u32 *) (((s8 *) arg0) + 0x5C))) != 0))
+  {
+    func_003C7F78__00446C80(*((u32 *) (((u8 *) arg0) + 0x50)));
+  }
+  else
+  {
+    *((u32 *) (0x5C + ((u8 *) arg0))) = 0;
+  }
+  func_00457DD0__00446C80(0x44 + arg0, 2);
+  func_004122A4__00446C80(arg0, 2);
+  if (1 & arg1)
+  {
+    func_003C7EF0__00446C80(arg0);
+  }
+}
 
 extern "C" int func_00446D08(void) {
     return 0;
