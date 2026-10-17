@@ -293,6 +293,46 @@ def fix_void_fnptr(code):
     return re.sub(r"\bM2C_UNK \((\*+)", r"void (\1", code)
 
 
+def fix_vcall_passthrough(code, name, k):
+    """A function that hands its own trailing arguments on to an indirect
+    call (a virtual call's `this + delta' rebuilt in $a0, the rest left in
+    their registers) never touches them, so m2c drops them. Give the function
+    k more integer parameters and pass them on to its first indirect call:
+    `this' then lands in a register above them, as in the game."""
+    m = re.search(rf"^(.*\b{name}\()([^()]*)(\) \{{)$", code, re.M)
+    if not m:
+        return code
+    params = [x.strip() for x in m.group(2).split(",") if x.strip() not in ("", "void")]
+    ni = sum(1 for x in params if not (re.search(r"\b(f32|f64|float|double)\b", x) and "*" not in x))
+    new = [f"arg{ni + i}" for i in range(k)]
+    if ni + k > 4 or any(re.search(rf"\b{a}\b", code) for a in new):
+        return code
+    head, body = code[:m.start()], code[m.start():]
+    sig = m.group(1) + ", ".join(params + [f"s32 {a}" for a in new]) + m.group(3)
+    body = sig + body[len(m.group(0)):]
+    c = re.search(r"M2C_FIELD\(\w+, [^,()]*\(\*\*\)\(([^()]*)\), \w+\)\(", body)
+    if c:
+        types = (c.group(1), c.start(1), c.end(1))
+    else:
+        c = re.search(r"\b(temp_\w+)\(", body)
+        d = c and re.search(rf"\(\*{c.group(1)}\)\(([^()]*)\);", body)
+        if not d:
+            return code
+        types = (d.group(1), d.start(1), d.end(1))
+    depth, i = 0, c.end()
+    while i < len(body) and (depth or body[i] != ")"):
+        depth += body[i] in "([" and 1 or body[i] in ")]" and -1 or 0
+        i += 1
+    if i >= len(body):
+        return code
+    empty = not body[c.end():i].strip()
+    body = body[:i] + ("" if empty else ", ") + ", ".join(new) + body[i:]
+    t, ts, te = types
+    tl = [x for x in t.split(",") if x.strip() not in ("", "void")]
+    body = body[:ts] + ", ".join([x.strip() for x in tl] + ["s32"] * k) + body[te:]
+    return head + body
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -998,7 +1038,9 @@ def fixups(code, name, path):
                 lambda c: repair(fix_void_callees(fix_mid_passthrough(c, name), name)), fix_ptr_steps,
                 lambda c: repair(fix_ptr_steps(c)), fix_shift_index, lambda c: repair(fix_shift_index(c)), fix_bit_return, fix_void_fnptr, fix_ptr_offsets, lambda c: repair(fix_ptr_offsets(c)), fix_this_adjust, lambda c: fix_return_this(c, name, path), repair,
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
-                lambda c: repair(fix_min_args(fix_passthrough(c, name), name))):
+                lambda c: repair(fix_min_args(fix_passthrough(c, name), name)),
+                *[lambda c, k=k: fix_vcall_passthrough(c, name, k) for k in (1, 2, 3)],
+                *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)]):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
