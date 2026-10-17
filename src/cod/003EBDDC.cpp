@@ -30,7 +30,15 @@ extern "C" void func_003EC318(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC320);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC3BC);
+struct func_003EC3BC_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void f(s32); };
+extern "C" void func_003EC3BC(void **arg0) {
+    void (*temp_6)(void *, M2C_UNK);
+    void *temp_3;
+
+    temp_3 = *arg0;
+    temp_6 = M2C_FIELD(temp_3, void (**)(void *, M2C_UNK), 0x74);
+    ((func_003EC3BC_V1 *)arg0)->f( 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC3E8);
 

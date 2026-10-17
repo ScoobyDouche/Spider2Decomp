@@ -37,7 +37,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314594);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003145D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314628);
+/* m2c --context */
+struct func_00314628_V1B { char pad[8]; };
+struct func_00314628_V1 : func_00314628_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void f(); };
+extern "C" void func_00314628(void *arg0) {
+    void (*temp_5)(void *);
+    void *temp_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0xA0);
+    temp_2 = M2C_FIELD(temp_3, void **, 8);
+    temp_5 = M2C_FIELD(temp_2, void (**)(void *), 0x5C);
+    ((func_00314628_V1 *)temp_3)->f();
+}
 
 extern "C" s32 func_00314654(void *arg0) {
     s32 var_5;

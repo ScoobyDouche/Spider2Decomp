@@ -801,7 +801,8 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
-                for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) if got else ()):
+                for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + real_vcalls(cpp)
+                            if got else ()):
                     got2 = A.compile_words(PRELUDE + alt, wd, addr)
                     if got2 and A.matches(got2, addr, size):
                         return name, alt
@@ -830,6 +831,62 @@ def frame_pads(cpp, name, words, addr, size):
         return []
     return [cpp[:m.end()] + f"    char sm2_pad[{k}];\n" + cpp[m.end():]
             for k in sorted({d, d - 4, d - 8, d + 8, 4, 8, 16} - {0}) if k > 0]
+
+
+def _vtype(p):
+    p = p.strip()
+    if re.search(r"\b(f32|float)\b", p) and "*" not in p:
+        return "f32"
+    return "void *" if "*" in p else ("void" if p == "void" else "s32")
+
+
+def real_vcalls(cpp):
+    """m2c's virtual calls as real C++ ones. m2c writes the vtable walk out
+    (`vt = this->vptr; vt->fn(this + vt->delta, ...)`); the game's code is a
+    C++ virtual call, which loads the delta before the function pointer and
+    allocates registers accordingly. Declare a class per call with its vptr
+    at the same offset (after a base of that size) and enough virtuals for
+    the slot (gcc 2.9 vtables without thunks: 8-byte entries {delta, index,
+    pfn} from offset 8)."""
+    vdef = {m.group(1): (m.group(2), int(m.group(3), 0))
+            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), void \*\*, (0x\w+|\d+)\);$", cpp, re.M)}
+    vdef.update({m.group(1): (m.group(2), 0) for m in re.finditer(r"^\s+(\w+) = \*(\w+);$", cpp, re.M)})
+    fdef = {m.group(1): (m.group(2), m.group(3), m.group(4), int(m.group(5), 0))
+            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), ([^,]*?) \(\*\*\)\(([^()]*)\), (0x\w+)\);$",
+                                 cpp, re.M)}
+    call = re.compile(r"(?:M2C_FIELD\((\w+), ([^,()]*?) \(\*\*\)\(([^()]*)\), (0x\w+)\)|\b(temp_\w+))"
+                      r"\((?:\(void \*\))?(\w+) \+ M2C_FIELD\((\w+), s16 \*, (0x\w+)\)")
+    fm = re.search(r'^extern "C" [^\n]*\b(func_\w+)\([^;]*\) \{$', cpp, re.M)
+    if not fm:
+        return []
+    defs, out, pos = [], [], 0
+    for m in call.finditer(cpp):
+        if m.group(1):
+            v, rt, params, off = m.group(1), m.group(2), m.group(3), int(m.group(4), 0)
+        elif m.group(5) in fdef:
+            v, rt, params, off = fdef[m.group(5)]
+        else:
+            continue
+        this, d = m.group(6), int(m.group(8), 0)
+        if m.group(7) != v or d != off - 4 or vdef.get(v, (None,))[0] != this or d < 8 or (d - 8) % 8:
+            continue
+        voff = vdef[v][1]
+        cls = f"{fm.group(1)}_V{len(defs) + 1}"
+        ps = ", ".join(_vtype(x) for x in _split_top(params)[1:])
+        virt = " ".join(f"virtual void v{i}();" for i in range((d - 8) // 8))
+        base = f"struct {cls}B {{ char pad[{voff}]; }};\n" if voff else ""
+        defs.append(base + f"struct {cls}{f' : {cls}B' if voff else ''} {{ {virt} virtual {_vtype(rt)} f({ps}); }};\n")
+        i, depth = m.end(), 0
+        while i < len(cpp) and not (depth == 0 and cpp[i] in ",)"):
+            depth += cpp[i] in "([" and 1 or cpp[i] in ")]" and -1 or 0
+            i += 1
+        out.append(cpp[pos:m.start()] + f"(({cls} *){this})->f(")
+        pos = i + 1 if cpp[i] == "," else i
+    if not defs:
+        return []
+    body = "".join(out) + cpp[pos:]
+    at = body.index(fm.group(0))
+    return [body[:at] + "".join(defs) + body[at:]]
 
 
 def rotate_stores(cpp, limit=8):
