@@ -293,6 +293,17 @@ def fix_void_fnptr(code):
     return re.sub(r"\bM2C_UNK \((\*+)", r"void (\1", code)
 
 
+def _top_args(args):
+    """The number of top-level arguments in a call's argument text."""
+    if not args.strip():
+        return 0
+    depth, n = 0, 1
+    for ch in args:
+        depth += ch in "([" and 1 or ch in ")]" and -1 or 0
+        n += ch == "," and depth == 0
+    return n
+
+
 def fix_vcall_passthrough(code, name, k):
     """A function that hands its own trailing arguments on to an indirect
     call (a virtual call's `this + delta' rebuilt in $a0, the rest left in
@@ -326,6 +337,8 @@ def fix_vcall_passthrough(code, name, k):
     if i >= len(body):
         return code
     empty = not body[c.end():i].strip()
+    if _top_args(body[c.end():i]) != ni:
+        return code
     body = body[:i] + ("" if empty else ", ") + ", ".join(new) + body[i:]
     t, ts, te = types
     tl = [x for x in t.split(",") if x.strip() not in ("", "void")]
