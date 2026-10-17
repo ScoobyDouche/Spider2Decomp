@@ -26,6 +26,10 @@ extern "C" float sqrtf(float);
 /* COP0 register read (inline asm in the game; $9 is the Count timer) */
 #define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })
 
+/* lwl/lwr (swl/swr as an lvalue): a 4-byte access at alignment below 4 */
+struct M2C_UW { int w; } __attribute__((packed));
+#define M2C_UNALIGNED32(x) (((M2C_UW *)&(x))->w)
+
 /* ldl/ldr + sdl/sdr: an 8-byte struct copy at alignment below 8 */
 typedef struct { int w[2]; } M2C_U64;
 #define M2C_ULD(lvalue) (*(M2C_U64 *)&(lvalue))

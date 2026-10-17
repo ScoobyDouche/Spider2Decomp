@@ -23,9 +23,13 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CAB0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C0F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C238);
+extern "C" s32 func_0055C238(s32 arg0) {
+    return (s32) ((((s64) arg0 + 1023) << 22) >> 32);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C248);
+extern "C" u64 func_0055C248(s32 arg0) {
+    return (u32) (arg0 << 0xA);
+}
 
 extern "C" u8 D_00619518;
 extern "C" u8 D_006A1440;
