@@ -30,6 +30,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    a constant load
  - at function entry, argument copies into call-saved registers and the saves
    of those registers go in register order
+ - a virtual call's `this + delta' argument costs nothing ahead of the
+   indirect call, so the function-pointer load ties with the delta load and
+   keeps source order (before reload, only while `this' is still live)
  - R5900 coprocessor moves (mtc1/mfc1, type xfer) may fill delay slots: the EE
    interlocks them
  - before reload, an argument passed on in its own register (a copy of a
@@ -658,7 +661,7 @@ index 3f7a99b7..860cc028 100644
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..c8e59fc3 100644
+index e42115a9..0db4a5bb 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -684,7 +687,83 @@ index e42115a9..c8e59fc3 100644
    if (unit == 0)
      {
        recog_memoized (insn);
-@@ -3028,6 +3037,10 @@ insn_cost (insn, link, used)
+@@ -3022,12 +3031,95 @@ potential_hazard (unit, insn, cost)
+    This is the number of cycles between instruction issue and
+    instruction results.  */
+ 
++/* Nonzero if REG is read after INSN before it is set again (a label or
++   the end of the insn chain stops the scan: live at a label).  */
++
++static int
++sm2_used_later (reg, insn)
++     rtx reg, insn;
++{
++  rtx p;
++  for (p = NEXT_INSN (insn); p; p = NEXT_INSN (p))
++    {
++      if (GET_CODE (p) == CODE_LABEL)
++	return 1;
++      if (GET_RTX_CLASS (GET_CODE (p)) != 'i')
++	continue;
++      if (reg_referenced_p (reg, PATTERN (p)))
++	return 1;
++      if (reg_set_p (reg, p))
++	return 0;
++      if (GET_CODE (p) == JUMP_INSN)
++	return 1;
++    }
++  return 0;
++}
++
++/* The number of pseudo operands of INSN's sum that die there.  */
++
++static int
++sm2_dead_count (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn), src;
++  int n = 0, i;
++  if (! set || GET_CODE (SET_SRC (set)) != PLUS)
++    return 0;
++  src = SET_SRC (set);
++  for (i = 0; i < 2; i++)
++    if (GET_CODE (XEXP (src, i)) == REG
++	&& REGNO (XEXP (src, i)) >= FIRST_PSEUDO_REGISTER
++	&& ! sm2_used_later (XEXP (src, i), insn))
++      n++;
++  return n;
++}
++
++/* Nonzero if INSN sets an argument register to a sum.  */
++
++static int
++sm2_arg_sum_p (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  return (set && GET_CODE (SET_DEST (set)) == REG
++	  && REGNO (SET_DEST (set)) < FIRST_PSEUDO_REGISTER
++	  && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (set)))
++	  && GET_CODE (SET_SRC (set)) == PLUS);
++}
++
++/* Nonzero if INSN is a call through a register.  */
++
++static int
++sm2_indirect_call_p (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), x;
++  if (GET_CODE (pat) == PARALLEL)
++    pat = XVECEXP (pat, 0, 0);
++  x = GET_CODE (pat) == SET ? SET_SRC (pat) : pat;
++  return (GET_CODE (x) == CALL && GET_CODE (XEXP (x, 0)) == MEM
++	  && GET_CODE (XEXP (XEXP (x, 0), 0)) == REG);
++}
++
+ HAIFA_INLINE static int
+ insn_cost (insn, link, used)
+      rtx insn, link, used;
  {
    register int cost = INSN_COST (insn);
  
@@ -692,10 +771,19 @@ index e42115a9..c8e59fc3 100644
 +  if (sm2_noop_arg_copy (insn))
 +    return 0;
 +
++  /* SM2: an argument register set from a sum (a virtual call's `this +
++     delta') is free for an indirect call that reads it, so the call's
++     address load ties with the delta load and keeps source order.  Before
++     reload only while the sum's operands don't both die there.  */
++  if (used && GET_CODE (used) == CALL_INSN && link && REG_NOTE_KIND (link) == 0
++      && sm2_indirect_call_p (used) && sm2_arg_sum_p (insn)
++      && (reload_completed || sm2_dead_count (insn) < 2))
++    return 0;
++
    if (cost == 0)
      {
        recog_memoized (insn);
-@@ -3869,16 +3882,11 @@ sched_analyze (head, tail)
+@@ -3869,16 +3961,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -713,7 +801,7 @@ index e42115a9..c8e59fc3 100644
  		  }
  	    }
  
-@@ -4051,6 +4059,263 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4138,263 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -977,7 +1065,7 @@ index e42115a9..c8e59fc3 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,9 +4334,54 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4413,54 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1032,7 +1120,7 @@ index e42115a9..c8e59fc3 100644
    /* prefer an insn with smaller contribution to registers-pressure */
    if (!reload_completed &&
        (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
-@@ -4124,16 +4434,33 @@ rank_for_schedule (x, y)
+@@ -4124,16 +4513,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1069,7 +1157,7 @@ index e42115a9..c8e59fc3 100644
  
    val = depend_count2 - depend_count1;
    if (val)
-@@ -4412,13 +4739,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4818,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1086,7 +1174,7 @@ index e42115a9..c8e59fc3 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7153,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7232,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -1119,7 +1207,7 @@ index e42115a9..c8e59fc3 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7195,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7274,59 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1181,7 +1269,7 @@ index e42115a9..c8e59fc3 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7318,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7397,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -1228,7 +1316,7 @@ index e42115a9..c8e59fc3 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7370,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7449,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
