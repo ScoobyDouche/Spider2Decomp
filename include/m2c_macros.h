@@ -23,6 +23,9 @@ extern "C" float sqrtf(float);
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))
 
+/* sync (inline asm in the game) */
+#define M2C_SYNC() __asm__ volatile("sync")
+
 /* COP0 register read (inline asm in the game; $9 is the Count timer) */
 #define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })
 
