@@ -56,7 +56,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FF58C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FF6A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FFD00);
+/* m2c --context */
+extern "C" void func_002FFD00(void *arg0, s32 arg1) {
+    s32 temp_3;
+    s32 var_2;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0xC);
+    s32 sm2_b = temp_3 & 4;
+    if ((sm2_b != 0) != arg1) {
+        var_2 = temp_3 | 4;
+        if (arg1 == 0) {
+            var_2 = temp_3 & ~4;
+        }
+        M2C_FIELD(arg0, s32 *, 0xC) = var_2;
+        M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    }
+}
 
 struct Unk002FFD34_0;
 struct Unk002FFD34_0 {

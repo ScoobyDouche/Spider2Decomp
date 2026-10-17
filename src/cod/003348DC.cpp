@@ -152,7 +152,12 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003348DC", D_00649E08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_00337F64);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_003380A4);
+extern "C" void func_002F0DAC__003380A4(s32) __asm__("func_002F0DAC");
+
+extern "C" void func_003380A4(s32 *arg0) {
+    func_002F0DAC__003380A4((s32) ((u8 *)arg0 + 8));
+    *arg0 -= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_003380D8);
 

@@ -346,6 +346,62 @@ def fix_vcall_passthrough(code, name, k):
     return head + body
 
 
+def _split_top(text):
+    """Split argument or parameter text at its top-level commas."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        depth += ch in "([" and 1 or ch in ")]" and -1 or 0
+        if ch == "," and depth == 0:
+            out.append(cur.strip()); cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()] if cur.strip() else out
+
+
+def fix_first_call_arg(code, name, j, replace):
+    """The function's first call gets the function's own argument j in the
+    same register, untouched, so m2c misses it: it leaves it out (or guesses
+    another value there). Pass argj at position j, inserted or replacing."""
+    m = re.search(rf"^.*\b{name}\(([^()]*)\) \{{$", code, re.M)
+    if not m or not re.search(rf"\barg{j}\b", m.group(1)):
+        return code
+    head, body = code[:m.end()], code[m.end():]
+    protos = {pm.group(1): pm for pm in re.finditer(r"^extern \"C\" .*?\b(\w+)\(([^()]*)\) __asm__\(\"\w+\"\);$", head, re.M)}
+    cands = []
+    c = re.search(r"M2C_FIELD\(\w+, [^,()]*\(\*\*\)\(([^()]*)\), \w+\)\(", body)
+    if c:
+        cands.append((c.end(), "body", c.start(1), c.end(1)))
+    c = re.search(r"\b(temp_\w+)\(", body)
+    d = c and re.search(rf"\(\*{c.group(1)}\)\(([^()]*)\);", body)
+    if d:
+        cands.append((c.end(), "body", d.start(1), d.end(1)))
+    c = next((c for c in re.finditer(r"\b(\w+)\(", body) if c.group(1) in protos), None)
+    if c:
+        pm = protos[c.group(1)]
+        cands.append((c.end(), "head", pm.start(2), pm.end(2)))
+    if not cands:
+        return code
+    start, where, ts, te = min(cands)
+    depth, i = 0, start
+    while i < len(body) and (depth or body[i] != ")"):
+        depth += body[i] in "([" and 1 or body[i] in ")]" and -1 or 0
+        i += 1
+    if i >= len(body):
+        return code
+    args = _split_top(body[start:i])
+    types = [x for x in _split_top((body if where == "body" else head)[ts:te]) if x != "void"]
+    if len(types) != len(args) or j > len(args) - replace or "..." in types or f"arg{j}" in args:
+        return code
+    args[j:j + replace] = [f"arg{j}"]
+    types[j:j + replace] = ["s32"]
+    body = body[:start] + ", ".join(args) + body[i:]
+    if where == "body":
+        body = body[:ts] + ", ".join(types) + body[te:]
+    else:
+        head = head[:ts] + ", ".join(types) + head[te:]
+    return head + body
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1053,7 +1109,10 @@ def fixups(code, name, path):
                 lambda c: fix_passthrough(c, name), lambda c: repair(fix_passthrough(c, name)),
                 lambda c: repair(fix_min_args(fix_passthrough(c, name), name)),
                 *[lambda c, k=k: fix_vcall_passthrough(c, name, k) for k in (1, 2, 3)],
-                *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)]):
+                *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)],
+                *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
+                *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
+                  for j in (1, 2, 3) for r in (0, 1)]):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

@@ -22,7 +22,15 @@ extern "C" void func_00352978(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_003529E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00352BB4);
+extern "C" void func_00352C10__00352BB4(s32, s32) __asm__("func_00352C10");
+extern "C" void func_00352BB4(s32 arg0) {
+    s32 i;
+    for (i = 0; i < 6; i++) {
+        if (i != 5) {
+            func_00352C10__00352BB4(arg0, i);
+        }
+    }
+}
 
 extern "C" M2C_UNK func_005104DC__00352C10(s32, s32) __asm__("func_005104DC");
 
