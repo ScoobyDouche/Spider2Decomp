@@ -402,6 +402,28 @@ def fix_first_call_arg(code, name, j, replace):
     return head + body
 
 
+def fix_sp_value(code):
+    """`f(..., sp, n, x)`: the game stores x into the stack buffer it hands
+    over (a copy of n bytes from it) in the call's delay slot; m2c sees the
+    value loaded but not the store, and passes it as one more argument. Store
+    it into the buffer instead."""
+    m = re.search(r"^(\s+)((?:\w+ = )?)(func_\w+)\(([^;]*?), sp, (\w+), ([^;]*)\);$", code, re.M)
+    if not m:
+        return code
+    f = m.group(3)
+    pm = re.search(rf"^(\S.*?\b{f}\()([^()]*)(\)(?: __asm__\(\"\w+\"\))?;)$", code, re.M)
+    if not pm:
+        return code
+    ps = _split_top(pm.group(2))
+    if len(ps) != len(_split_top(m.group(4))) + 3:
+        return code
+    t = ps[-1] if ps[-1] in ("f32", "s32") else "s32"
+    code = code.replace(pm.group(0), pm.group(1) + ", ".join(ps[:-1]) + pm.group(3))
+    ind = m.group(1)
+    return code.replace(m.group(0), f"{ind}M2C_FIELD(sp, {t} *, 0) = {m.group(6)};\n"
+                                    f"{ind}{m.group(2)}{f}({m.group(4)}, sp, {m.group(5)});")
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1112,7 +1134,7 @@ def fixups(code, name, path):
                 *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
-                  for j in (1, 2, 3) for r in (0, 1)]):
+                  for j in (1, 2, 3) for r in (0, 1)], fix_sp_value):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

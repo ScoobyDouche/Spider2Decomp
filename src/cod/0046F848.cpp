@@ -9,7 +9,17 @@ extern "C" void func_0046F8C4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_0046F8E0);
+/* m2c --context */
+extern "C" M2C_UNK func_0058BA2C__0046F8E0(s32, void *, M2C_UNK) __asm__("func_0058BA2C");
+extern "C" void *D_005E2710__0046F8E0 __asm__("D_005E2710");
+
+extern "C" s32 func_0046F8E0(s32 arg0, void *arg1) {
+    s64 sp[2];
+    M2C_FIELD(sp, f32 *, 0) = M2C_FIELD(D_005E2710__0046F8E0, f32 *, 0x1BC);
+    func_0058BA2C__0046F8E0(M2C_FIELD(arg1, s32 *, 0x104), sp, 4);
+    M2C_FIELD(arg1, s32 *, 0x104) = (s32) (M2C_FIELD(arg1, s32 *, 0x104) + 4);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -362,7 +372,17 @@ extern "C" void func_004708AC(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004708C8);
+/* m2c --context */
+extern "C" M2C_UNK func_0058BA2C__004708C8(s32, void *, M2C_UNK) __asm__("func_0058BA2C");
+extern "C" void *D_00608314__004708C8 __asm__("D_00608314");
+
+extern "C" s32 func_004708C8(s32 arg0, void *arg1) {
+    s64 sp[2];
+    M2C_FIELD(sp, f32 *, 0) = M2C_FIELD(D_00608314__004708C8, f32 *, 0x7C);
+    func_0058BA2C__004708C8(M2C_FIELD(arg1, s32 *, 0x104), sp, 4);
+    M2C_FIELD(arg1, s32 *, 0x104) = (s32) (M2C_FIELD(arg1, s32 *, 0x104) + 4);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -531,7 +551,22 @@ extern "C" void func_004710F0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_0047110C);
+/* m2c --context */
+extern "C" M2C_UNK func_0058BA2C__0047110C(void *, void *, M2C_UNK) __asm__("func_0058BA2C");
+
+extern "C" s32 func_0047110C(s32 arg0, void *arg1) {
+    s64 sp[2];
+    void *temp_3;
+    void *temp_4;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    temp_4 = temp_3 - 4;
+    M2C_FIELD(arg1, void **, 0x104) = temp_4;
+    M2C_FIELD(sp, s32 *, 0) = M2C_FIELD(temp_3, s32 *, -4);
+    func_0058BA2C__0047110C(temp_4, sp, 4);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
