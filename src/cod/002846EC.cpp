@@ -59,7 +59,15 @@ extern "C" s32 func_00286E78(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18C4) == 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002846EC", func_00286E88);
+/* m2c --context */
+extern "C" s32 func_00286E88(void *arg0) {
+    s32 temp_2;
+    s32 temp_5;
+
+    temp_5 = M2C_FIELD(arg0, s32 *, 0x1CEC);
+    temp_2 = temp_5 == 0;
+    return (M2C_FIELD(((temp_2 * 0x58) + arg0), s8 *, 0x61C) == 0) ? temp_5 : temp_2;
+}
 
 extern "C" s32 func_00286EA8(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x1ED1) != 0;

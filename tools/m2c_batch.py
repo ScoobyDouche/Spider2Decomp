@@ -444,6 +444,14 @@ def fix_bit_test(code):
     return "".join(out) + code[pos:]
 
 
+def fix_mul_temp(code):
+    """`(x + (y * c))`: gcc puts the product first in the sum; the game adds
+    in source order (x + product into x's register) when the product is a
+    value of its own. Compute it in a temporary."""
+    return re.sub(r"\((\w+) \+ \((\w+) \* (0x[0-9A-Fa-f]+|\d+)\)\)",
+                  r"({ s32 sm2_m = \2 * \3; \1 + sm2_m; })", code)
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1154,7 +1162,7 @@ def fixups(code, name, path):
                 *[lambda c, k=k: fix_vcall_passthrough(fix_void_fnptr(c), name, k) for k in (1, 2, 3)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
-                  for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test):
+                  for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test, fix_mul_temp):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

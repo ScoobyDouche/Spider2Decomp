@@ -30,6 +30,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    a constant load
  - at function entry, argument copies into call-saved registers and the saves
    of those registers go in register order
+ - no madd: a multiply and an add stay two insns (the game has 11 integer
+   madds against 3,551 mults)
  - a virtual call's `this + delta' argument costs nothing ahead of the
    indirect call, so the function-pointer load ties with the delta load and
    keeps source order (before reload, only while `this' is still live)
@@ -56,7 +58,7 @@ index c4e29c77..5ad2d89b 100644
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..a026521f 100644
+index ead57073..635917f9 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
 @@ -348,7 +348,7 @@ char mips_reg_names[][8] =
@@ -322,6 +324,17 @@ index ead57073..a026521f 100644
  		    {
  		      emit_insn_before (gen_nop (), insn);
  		    }
+@@ -9200,6 +9314,10 @@ r5900_madd_profitable_p (insn)
+ {
+   rtx temp, madd_reg, link;
+ 
++  /* SM2: the game's compiler didn't fuse a multiply and an add into madd
++     (11 integer madds against 3,551 mults in the game): keep them apart,
++     so the mult reuses its dying input and the add keeps source order.  */
++  return 0;
+   temp = PATTERN (insn);
+ 
+   /* Verify we have an madd pattern and that the second operand to the
 diff --git a/ee/gcc/config/mips/mips.h b/ee/gcc/config/mips/mips.h
 index 1324d53a..98ee6520 100644
 --- a/ee/gcc/config/mips/mips.h
