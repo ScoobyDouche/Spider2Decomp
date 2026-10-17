@@ -12,6 +12,7 @@ if its distance to the original bytes doesn't grow. A function is placed
 
     python3 tools/permute.py                    # every remaining function m2c gets close on
     python3 tools/permute.py func_XXXXXXXX -v   # one function, show progress
+    python3 tools/permute.py @names.txt --place # these functions, in parallel; place matches
     STEPS=300 python3 tools/permute.py          # search budget per function (default 120)
 """
 import copy, difflib, glob, os, random, re, struct, sys, tempfile
@@ -63,8 +64,8 @@ def expand_field(code):
 
 
 def parse(code):
-    code = expand_field(code)
     try:
+        code = expand_field(code)
         return c_parser.CParser().parse(TYPEDEFS + code)
     except Exception:
         return None
@@ -126,11 +127,71 @@ def nested_calls(stmt):
     return out
 
 
+def global_reads(stmt, globals_):
+    """Globals read in `stmt` (an if/while/switch: in its condition only),
+    not written by it."""
+    if isinstance(stmt, (c_ast.If, c_ast.While, c_ast.Switch)):
+        stmt = stmt.cond
+    elif not isinstance(stmt, (c_ast.Assignment, c_ast.FuncCall, c_ast.Return)) or stmt is None:
+        return []
+    if isinstance(stmt, c_ast.Assignment) and isinstance(stmt.lvalue, c_ast.ID):
+        if stmt.lvalue.name in globals_:
+            return []
+    if isinstance(stmt, c_ast.Return):
+        stmt = stmt.expr
+    if stmt is None:
+        return []
+    uses = Uses()
+    uses.visit(stmt)
+    return [g for g in uses.n if g in globals_]
+
+
+def hoist(ast, n, i, g, j, globals_):
+    """In compound `n`, read global `g` of statement i into a new temporary
+    assigned just before statement j (< i)."""
+    fn = next(e for e in ast.ext if isinstance(e, c_ast.FuncDef))
+    k = sum(1 for d in fn.body.block_items or [] if isinstance(d, c_ast.Decl) and d.name.startswith("htmp_"))
+    name = f"htmp_{k}"
+    ty = copy.deepcopy(globals_[g])
+    ty.declname, ty.quals = name, []
+    stmt = n.block_items[i]
+    where = stmt.cond if isinstance(stmt, (c_ast.If, c_ast.While, c_ast.Switch)) else stmt
+    if not replace_id(where, g, c_ast.ID(name)):
+        return False
+    n.block_items.insert(j, c_ast.Assignment("=", c_ast.ID(name), c_ast.ID(g)))
+    fn.body.block_items.insert(0, c_ast.Decl(name, [], [], [], [], [], ty, None, None, None))
+    return True
+
+
+def hoist_variants(ast, limit=8):
+    """Every single hoist of a global read up to `limit` statements earlier."""
+    globals_ = {e.name: e.type for e in ast.ext
+                if isinstance(e, c_ast.Decl) and isinstance(e.type, c_ast.TypeDecl)}
+    col = Collect()
+    col.visit(ast)
+    sites = []
+    for ci, n in enumerate(c for c in col.nodes if isinstance(c, c_ast.Compound) and c.block_items):
+        nd = sum(1 for d in n.block_items if isinstance(d, c_ast.Decl))
+        for i in range(nd + 1, len(n.block_items)):
+            for g in global_reads(n.block_items[i], globals_):
+                for j in range(max(nd, i - limit), i):
+                    sites.append((ci, i, g, j))
+    for ci, i, g, j in sites:
+        a = copy.deepcopy(ast)
+        c2 = Collect()
+        c2.visit(a)
+        n = [c for c in c2.nodes if isinstance(c, c_ast.Compound) and c.block_items][ci]
+        if hoist(a, n, i, g, j, globals_):
+            yield a
+
+
 def mutate(ast, rng):
     """Apply one random rewrite to a copy of `ast`; None if nothing applies."""
     ast = copy.deepcopy(ast)
     col = Collect()
     col.visit(ast)
+    globals_ = {e.name: e.type for e in ast.ext
+                if isinstance(e, c_ast.Decl) and isinstance(e.type, c_ast.TypeDecl)}
     options = []
     for n in col.nodes:
         if isinstance(n, c_ast.BinaryOp):
@@ -157,6 +218,9 @@ def mutate(ast, rng):
                 if (isinstance(a, c_ast.Assignment) and a.op == "=" and isinstance(a.lvalue, c_ast.ID)
                         and a.lvalue.name.startswith(("temp_", "var_"))):
                     options.append(("inline", (n, i)))
+            for i in range(1, len(items)):
+                for g in global_reads(items[i], globals_):
+                    options.append(("hoist", (n, i, g)))
             for i in range(len(items) - 1):
                 a, b = items[i], items[i + 1]
                 if isinstance(a, c_ast.Decl) == isinstance(b, c_ast.Decl) and not any(
@@ -180,6 +244,12 @@ def mutate(ast, rng):
         inner = call.args.exprs[j]
         call.args.exprs[j] = c_ast.ID(name)
         n.block_items.insert(i, c_ast.Assignment("=", c_ast.ID(name), inner))
+    elif kind == "hoist":       # read of a global -> tmp = g; earlier (the game loads it before some stores)
+        n, i, g = n
+        nd = sum(1 for d in n.block_items if isinstance(d, c_ast.Decl))
+        if i - 1 < nd:
+            return ast
+        hoist(ast, n, i, g, rng.randint(max(nd, i - 6), i - 1), globals_)
     elif kind == "inline":      # a temporary assigned once and used once -> use the expression directly
         n, i = n
         a = n.block_items[i]
@@ -269,6 +339,13 @@ def search(path, verbose=False):
                     best = (d, ast, cpp)
         if best is None or best[1] is None or best[0] > NEAR:
             return None
+        for cand in list(hoist_variants(best[1])) if best[0] else []:
+            cpp = M.to_cpp(render(cand), name)
+            got = A.compile_words(M.PRELUDE + cpp, wd, addr) if cpp else None
+            if got:
+                d = distance(got, addr, size)
+                if d < best[0]:
+                    best = (d, cand, cpp)
         score, cur, cur_cpp = best
         if verbose:
             print(f"{name}: start {score}")
@@ -287,6 +364,8 @@ def search(path, verbose=False):
                 if verbose and d < score:
                     print(f"  step {step}: {d}")
                 score, cur, cur_cpp = d, cand, cand_cpp
+        if verbose and score:
+            print(cur_cpp)
         if score == 0:
             got = A.compile_words(M.PRELUDE + cur_cpp, wd, addr)
             if got and A.matches(got, addr, size):
@@ -294,8 +373,24 @@ def search(path, verbose=False):
     return None
 
 
+def safe_search(path):
+    try:
+        return search(path)
+    except Exception as e:      # one function's odd m2c output mustn't end the run
+        print(f"{path}: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if args and args[0].startswith("@"):        # @FILE: names to search (and place), one per line
+        args = open(args[0][1:]).read().split()
+    if args and "--place" in sys.argv:
+        paths = [glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0] for n in args]
+        with Pool(os.cpu_count()) as pool:
+            results = [r for r in pool.imap_unordered(safe_search, paths) if r]
+        print(f"{len(results)} of {len(paths)} matched; placed {M.place_all(results, 'permute')} in src/")
+        return
     if args:
         for n in args:
             path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]
@@ -308,7 +403,7 @@ def main():
             paths.append(str(ROOT / f"asm/nonmatchings/cod/{src.stem}/{n}.s"))
     print(f"{len(paths)} asm functions")
     with Pool(os.cpu_count()) as pool:
-        results = [r for r in pool.imap_unordered(search, paths, chunksize=4) if r]
+        results = [r for r in pool.imap_unordered(safe_search, paths, chunksize=4) if r]
     print(f"{len(results)} matched")
     if "--dry-run" not in sys.argv:
         print(f"placed {M.place_all(results, 'permute')} in src/")
