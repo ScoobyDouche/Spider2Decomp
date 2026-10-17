@@ -23,7 +23,94 @@ INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00377FC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037801C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003785C4);
+/* m2c --context */
+extern "C" s32 func_00378754__003785C4(void *) __asm__("func_00378754");
+struct func_003785C4_V1B { char pad[76]; };
+struct func_003785C4_V1 : func_003785C4_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void f(); };
+struct func_003785C4_V2B { char pad[76]; };
+struct func_003785C4_V2 : func_003785C4_V2B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void f(); };
+struct func_003785C4_V3B { char pad[76]; };
+struct func_003785C4_V3 : func_003785C4_V3B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void f(); };
+struct func_003785C4_V4B { char pad[76]; };
+struct func_003785C4_V4 : func_003785C4_V4B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+struct func_003785C4_V5B { char pad[76]; };
+struct func_003785C4_V5 : func_003785C4_V5B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+struct func_003785C4_V6B { char pad[76]; };
+struct func_003785C4_V6 : func_003785C4_V6B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+struct func_003785C4_V7B { char pad[76]; };
+struct func_003785C4_V7 : func_003785C4_V7B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+struct func_003785C4_V8B { char pad[76]; };
+struct func_003785C4_V8 : func_003785C4_V8B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+struct func_003785C4_V9B { char pad[76]; };
+struct func_003785C4_V9 : func_003785C4_V9B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };
+extern "C" void func_003785C4(void *arg0) {
+    void (*temp_5)(void *);
+    void (*temp_5_2)(void *);
+    void (*temp_5_3)(void *);
+    void (*temp_5_4)(void *);
+    void (*temp_5_5)(void *);
+    void (*temp_5_6)(void *);
+    void (*temp_5_7)(void *);
+    void (*temp_5_8)(void *);
+    void (*temp_5_9)(void *);
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_2_5;
+    void *temp_2_6;
+    void *temp_2_7;
+    void *temp_2_8;
+    void *temp_2_9;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_3_5;
+    void *temp_3_6;
+    void *temp_3_7;
+    void *temp_3_8;
+    void *temp_3_9;
+
+    if ((M2C_FIELD(arg0, s8 *, 0) != 0) || (func_00378754__003785C4(arg0) != 0)) {
+        temp_3 = M2C_FIELD(arg0, void **, 0xC);
+        temp_2 = M2C_FIELD(temp_3, void **, 0x4C);
+        temp_5 = M2C_FIELD(temp_2, void (**)(void *), 0x94);
+        ((func_003785C4_V1 *)temp_3)->f();
+        temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+        temp_2_2 = M2C_FIELD(temp_3_2, void **, 0x4C);
+        temp_5_2 = M2C_FIELD(temp_2_2, void (**)(void *), 0x94);
+        ((func_003785C4_V2 *)temp_3_2)->f();
+        temp_3_3 = M2C_FIELD(arg0, void **, 0x14);
+        temp_2_3 = M2C_FIELD(temp_3_3, void **, 0x4C);
+        temp_5_3 = M2C_FIELD(temp_2_3, void (**)(void *), 0x94);
+        ((func_003785C4_V3 *)temp_3_3)->f();
+        temp_3_4 = M2C_FIELD(arg0, void **, 0x18);
+        temp_2_4 = M2C_FIELD(temp_3_4, void **, 0x4C);
+        temp_5_4 = M2C_FIELD(temp_2_4, void (**)(void *), 0x84);
+        ((func_003785C4_V4 *)temp_3_4)->f();
+        temp_3_5 = M2C_FIELD(arg0, void **, 0x1C);
+        temp_2_5 = M2C_FIELD(temp_3_5, void **, 0x4C);
+        temp_5_5 = M2C_FIELD(temp_2_5, void (**)(void *), 0x84);
+        ((func_003785C4_V5 *)temp_3_5)->f();
+        temp_3_6 = M2C_FIELD(arg0, void **, 0x20);
+        temp_2_6 = M2C_FIELD(temp_3_6, void **, 0x4C);
+        temp_5_6 = M2C_FIELD(temp_2_6, void (**)(void *), 0x84);
+        ((func_003785C4_V6 *)temp_3_6)->f();
+        temp_3_7 = M2C_FIELD(arg0, void **, 0x24);
+        temp_2_7 = M2C_FIELD(temp_3_7, void **, 0x4C);
+        temp_5_7 = M2C_FIELD(temp_2_7, void (**)(void *), 0x84);
+        ((func_003785C4_V7 *)temp_3_7)->f();
+        temp_3_8 = M2C_FIELD(arg0, void **, 0x28);
+        temp_2_8 = M2C_FIELD(temp_3_8, void **, 0x4C);
+        temp_5_8 = M2C_FIELD(temp_2_8, void (**)(void *), 0x84);
+        ((func_003785C4_V8 *)temp_3_8)->f();
+        temp_3_9 = M2C_FIELD(arg0, void **, 0x2C);
+        temp_2_9 = M2C_FIELD(temp_3_9, void **, 0x4C);
+        temp_5_9 = M2C_FIELD(temp_2_9, void (**)(void *), 0x84);
+        ((func_003785C4_V9 *)temp_3_9)->f();
+    }
+}
 
 struct Unk003786D8_0;
 struct Unk003786D8_1;
