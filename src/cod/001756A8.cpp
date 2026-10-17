@@ -35,9 +35,17 @@ extern "C" f32 func_0017611C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00176124);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001763C4);
+/* m2c --context */
+extern "C" void func_001763C4() {
+    char sm2_pad[24];
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001763D0);
+}
+
+/* m2c --context */
+extern "C" s32 func_001763D0(s32 arg0) {
+    char sm2_pad[4];
+    return 0;
+}
 
 extern "C" void func_00176BA4__001763E0(void *, M2C_UNK) __asm__("func_00176BA4");
 extern "C" void func_0017EB08__001763E0(void *) __asm__("func_0017EB08");

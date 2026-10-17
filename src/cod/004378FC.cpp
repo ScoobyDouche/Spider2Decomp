@@ -161,7 +161,24 @@ extern "C" void func_0043CE88(void) {
 extern "C" void func_0043CE90(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043CE98);
+extern "C" void *func_003C7EA0__0043CE98(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" M2C_UNK func_0045A3C4__0043CE98(void *, M2C_UNK) __asm__("func_0045A3C4");
+
+extern "C" void *func_0043CE98(void *arg0, s32 arg1) {
+    char sm2_pad[4];
+    void *temp_2;
+
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    temp_2 = func_003C7EA0__0043CE98(0x10);
+    M2C_FIELD(temp_2, s32 *, 0) = 0;
+    M2C_FIELD(temp_2, s32 *, 4) = 0;
+    M2C_FIELD(temp_2, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0xC) = temp_2;
+    func_0045A3C4__0043CE98(temp_2, 0x20);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043CEEC);
 

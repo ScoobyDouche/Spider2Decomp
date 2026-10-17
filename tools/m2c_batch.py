@@ -16,7 +16,7 @@ The output is raw m2c (M2C_FIELD accesses, temp_N names): matching but
 unreadable until someone gives it types. That's the point: it pins the
 bytes so cleanup can't regress silently.
 """
-import glob, os, re, subprocess, sys, tempfile, time
+import glob, os, re, struct, subprocess, sys, tempfile, time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -592,14 +592,35 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
-                for rot in (rotate_stores(cpp) if got else ()):
-                    got = A.compile_words(PRELUDE + rot, wd, addr)
-                    if got and A.matches(got, addr, size):
-                        return name, rot
+                for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) if got else ()):
+                    got2 = A.compile_words(PRELUDE + alt, wd, addr)
+                    if got2 and A.matches(got2, addr, size):
+                        return name, alt
     return None
 
 
 STORE = re.compile(r"^(\s+)(?:M2C_FIELD\(|\*|[\w.]+(?:->|\[)).* = [^;]*;$")
+
+
+def frame_size(words):
+    """The size of the stack frame the prologue's `addiu $sp, $sp, -N` makes."""
+    for w in words[:12]:
+        if w >> 16 == 0x27BD and w & 0x8000:
+            return 0x10000 - (w & 0xFFFF)
+    return 0
+
+
+def frame_pads(cpp, name, words, addr, size):
+    """The game's frame is bigger than ours: a local the optimizer dropped
+    (an unused array keeps its stack slot) left the frame. Declare unused
+    byte arrays to make up the difference."""
+    want = struct.unpack_from(f"<{min(12, size // 4)}I", A.ROM, addr - A.VRAM)
+    d = frame_size(want) - frame_size(words)
+    m = re.search(rf"\b{name}\([^;{{]*\)\s*\{{\n", cpp)
+    if d <= 0 or not m:
+        return []
+    return [cpp[:m.end()] + f"    char sm2_pad[{k}];\n" + cpp[m.end():]
+            for k in sorted({d, d - 4, d - 8, d + 8, 4, 8, 16} - {0}) if k > 0]
 
 
 def rotate_stores(cpp, limit=8):
