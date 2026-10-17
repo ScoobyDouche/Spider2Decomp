@@ -63,7 +63,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E363C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E3850);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E38B8);
+extern "C" void func_003D8D44__003E38B8(void *) __asm__("func_003D8D44");
+
+extern "C" void func_003E38B8(s32, void *arg1, s32, void *arg3) {
+    M2C_FIELD(arg3, void **, 0xA4) = arg1;
+    func_003D8D44__003E38B8(arg1);
+    if (M2C_UNALIGNED32(M2C_FIELD(M2C_FIELD(arg3, void **, 0xA4), M2C_UNK *, 0)) == 0) {
+        M2C_FIELD(arg3, void **, 0xA4) = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E38F8);
 

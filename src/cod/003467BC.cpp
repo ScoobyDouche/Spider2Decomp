@@ -458,7 +458,20 @@ extern "C" void func_0034C5D8(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C63C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C750);
+/* m2c --context */
+struct func_0034C750_V1B { char pad[76]; };
+struct func_0034C750_V1 : func_0034C750_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(); };
+extern "C" void func_0034C750(void *arg0) {
+    void *temp_2;
+
+    if (M2C_FIELD(arg0, s8 *, 0xA5) != 0) {
+        temp_2 = M2C_FIELD(arg0, void **, 0x4C);
+        if (M2C_FIELD(arg0, s8 *, 0x47) != 0) {
+            ((func_0034C750_V1 *)arg0)->f();
+        }
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void (**)(void *), 0x1F4)(arg0 + M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x1F0));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C7AC);
 

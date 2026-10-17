@@ -202,7 +202,17 @@ extern "C" void func_001A7ECC(void *arg0, void *arg1) {
 extern "C" void func_001A7EEC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7EF4);
+/* m2c --context */
+struct func_001A7EF4_V1B { char pad[336]; };
+struct func_001A7EF4_V1 : func_001A7EF4_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(); };
+extern "C" void func_001A7EF4(void *arg0) {
+    void (*temp_5)(void *);
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x150);
+    temp_5 = M2C_FIELD(temp_3, void (**)(void *), 0x2C);
+    ((func_001A7EF4_V1 *)arg0)->f();
+}
 
 extern "C" int func_001A7F1C(void) {
     return 0;
@@ -224,9 +234,29 @@ extern "C" int func_001A7FC4(Unk001A7FC4_0* a4) {
     return a4->f164;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7FCC);
+/* m2c --context */
+struct func_001A7FCC_V1B { char pad[336]; };
+struct func_001A7FCC_V1 : func_001A7FCC_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(); };
+extern "C" void func_001A7FCC(void *arg0) {
+    void (*temp_5)(void *);
+    void *temp_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7FF4);
+    temp_3 = M2C_FIELD(arg0, void **, 0x150);
+    temp_5 = M2C_FIELD(temp_3, void (**)(void *), 0x2C);
+    ((func_001A7FCC_V1 *)arg0)->f();
+}
+
+/* m2c --context */
+struct func_001A7FF4_V1B { char pad[16]; };
+struct func_001A7FF4_V1 : func_001A7FF4_V1B { virtual void v0(); virtual void f(s32); };
+extern "C" void func_001A7FF4(void *arg0) {
+    void (*temp_6)(void *, M2C_UNK);
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_6 = M2C_FIELD(temp_3, void (**)(void *, M2C_UNK), 0x14);
+    ((func_001A7FF4_V1 *)arg0)->f( 0);
+}
 
 struct Unk001A8020_0;
 struct Unk001A8020_0 {
@@ -1264,7 +1294,17 @@ extern "C" void func_001A9868(void) {
     func_001599A8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A9884);
+/* m2c --context */
+struct func_001A9884_V1B { char pad[16]; };
+struct func_001A9884_V1 : func_001A9884_V1B { virtual void v0(); virtual void f(s32); };
+extern "C" void func_001A9884(void *arg0) {
+    void (*temp_6)(void *, M2C_UNK);
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_6 = M2C_FIELD(temp_3, void (**)(void *, M2C_UNK), 0x14);
+    ((func_001A9884_V1 *)arg0)->f( 0);
+}
 
 extern "C" M2C_UNK func_00159A28();
 

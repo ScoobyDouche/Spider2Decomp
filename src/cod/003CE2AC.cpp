@@ -53,7 +53,22 @@ extern "C" void func_003CE33C(M2C_UNK **arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE2AC", func_003CE36C);
+extern "C" void *func_00139810__003CE36C(M2C_UNK) __asm__("func_00139810");
+
+extern "C" s32 *func_003CE36C(s32 *arg0) {
+    char sm2_pad[24];
+    void *temp_17;
+    void *temp_2;
+
+    temp_17 = arg0 + 8;
+    *arg0 = 0;
+    M2C_FIELD(temp_17, void **, 4) = NULL;
+    temp_2 = func_00139810__003CE36C(0xC);
+    M2C_FIELD(temp_2, void **, 0) = temp_2;
+    M2C_FIELD(temp_2, void **, 4) = temp_2;
+    M2C_FIELD(temp_17, void **, 4) = temp_2;
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CE2AC", func_003CE3BC);
 

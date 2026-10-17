@@ -75,7 +75,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_00159D84);
 extern "C" void func_00159E20(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_00159E28);
+/* m2c --context */
+struct func_00159E28_V1B { char pad[16]; };
+struct func_00159E28_V1 : func_00159E28_V1B { virtual void v0(); virtual void v1(); virtual void f(); };
+extern "C" void func_00159E28(void *arg0) {
+    void (*temp_5)(void *);
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_5 = M2C_FIELD(temp_3, void (**)(void *), 0x1C);
+    ((func_00159E28_V1 *)arg0)->f();
+}
 
 /* m2c --context */
 extern "C" void func_00159E8C__00159E50(s32) __asm__("func_00159E8C");
