@@ -105,7 +105,19 @@ extern "C" void func_003CC964(void) {
     func_003D8F14();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CC688", func_003CC980);
+/* m2c --context */
+extern "C" s32 func_003923C0__003CC980(s32, s32, void *, s32, M2C_UNK) __asm__("func_003923C0");
+extern "C" s32 D_005E1AC8__003CC980 __asm__("D_005E1AC8");
+
+extern "C" s32 func_003CC980(void *arg0, void *arg1) {
+    if ((arg1 != NULL) && (M2C_FIELD(arg1, s32 *, 0x84) != D_005E1AC8__003CC980)) {
+        M2C_FIELD(arg1, s32 *, 0x84) = (s32) D_005E1AC8__003CC980;
+        if (func_003923C0__003CC980(M2C_FIELD(arg0, s32 *, 0xC), arg1, arg0 + 0x10, M2C_FIELD(arg0, s32 *, 0x1C), 0) != 0) {
+            M2C_FIELD(arg0, s32 *, 8) = 1;
+        }
+    }
+    return (M2C_FIELD(arg0, s32 *, 8) == 0) ? 0 : 2;
+}
 
 struct Unk003CC9E4_0;
 struct Unk003CC9E4_0 {

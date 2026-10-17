@@ -482,6 +482,26 @@ def fix_arg_reuse(code):
     return code
 
 
+def fix_return_const(code, name, path):
+    """A void function whose tail sets $v0 to a constant (the game's script
+    bindings return 1): m2c's context guessed void. Return the constant."""
+    m = re.search(rf"^(.*?)\bvoid ({name}\([^()]*\) \{{)$", code, re.M)
+    if not m:
+        return code
+    _, _, insns, _ = A.parse(path)
+    k = None
+    for _, op, ops in insns[-8:]:
+        if op == "addiu" and ops[:2] == ["$2", "$0"]:
+            k = ops[2]
+    if k is None:
+        return code
+    head, body = code[:m.start()], code[m.end():]
+    body = re.sub(r"\breturn;", f"return {k};", body)
+    end = body.rstrip().rfind("}")
+    body = body[:end] + f"    return {k};\n" + body[end:]
+    return head + m.group(1) + "s32 " + m.group(2) + body
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1193,7 +1213,7 @@ def fixups(code, name, path):
                 *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
                   for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test, fix_mul_temp, fix_sym_base,
-                fix_global_base, fix_arg_reuse):
+                fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path)):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
