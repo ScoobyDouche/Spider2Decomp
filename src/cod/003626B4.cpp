@@ -167,7 +167,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364CDC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364E4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364E8C);
+extern "C" M2C_UNK func_0034B09C__00364E8C(s32) __asm__("func_0034B09C");
+extern "C" M2C_UNK func_003C7EF0__00364E8C(s32 *) __asm__("func_003C7EF0");
+
+extern "C" void func_00364E8C(s32 *arg0, s32 arg1) {
+    func_0034B09C__00364E8C(*arg0);
+    if (arg1 & 1) {
+        func_003C7EF0__00364E8C(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364ED4);
 

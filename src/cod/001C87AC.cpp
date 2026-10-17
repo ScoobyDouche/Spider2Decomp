@@ -33,9 +33,27 @@ extern "C" float func_001C8908(Unk001C8908_0* a4) {
     return a4->f4C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C87AC", func_001C8910);
+/* m2c --context */
+extern "C" void func_00159E20__001C8910(void) __asm__("func_00159E20");
+extern "C" void func_001C8338__001C8910(void *) __asm__("func_001C8338");
+extern "C" void func_001C8910(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 8);
+    func_00159E20__001C8910();
+    if ((s32) (arg1) != (s32) (arg0)) {
+        func_001C8338__001C8910(arg0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C87AC", func_001C895C);
+/* m2c --context */
+extern "C" void func_00159E28__001C895C(void *) __asm__("func_00159E28");
+extern "C" void func_001C8338__001C895C(void *) __asm__("func_001C8338");
+extern "C" void func_001C895C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0xFFFFFFF7);
+    func_00159E28__001C895C(arg0);
+    if ((s32) (arg1) != (s32) (arg0)) {
+        func_001C8338__001C895C(arg0);
+    }
+}
 
 extern "C" void func_001C89B0(void) {
 }

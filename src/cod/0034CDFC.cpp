@@ -3,7 +3,16 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034CDFC", func_0034CDFC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034CDFC", func_0034CE64);
+/* m2c --context */
+extern "C" void func_003C7EF0__0034CE64(s32) __asm__("func_003C7EF0");
+extern "C" void func_00457DD0__0034CE64(s32, s32) __asm__("func_00457DD0");
+extern "C" void func_0034CE64(void *arg0, s32 arg1) {
+    func_003C7EF0__0034CE64(M2C_FIELD(arg0, s32 *, 0x1C));
+    func_00457DD0__0034CE64((s32) (arg0 + 0x10), 2);
+    if (arg1 & 1) {
+        func_003C7EF0__0034CE64((s32) arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034CDFC", func_0034CEB8);
 

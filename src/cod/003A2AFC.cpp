@@ -180,7 +180,18 @@ extern "C" void func_003A50C8(s32 arg0) {
     func_0040FCB8(arg0 + 0x70);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A50E4);
+extern "C" s32 func_003A50E4(void *arg0, void *arg1, f32 *arg2) {
+    void *temp_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0);
+    temp_2 = M2C_FIELD(temp_3, void *(**)(void *), 0x2FC)(arg0 + M2C_FIELD(temp_3, s16 *, 0x2F8));
+    M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(temp_2, f32 *, 0);
+    M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(temp_2, f32 *, 4);
+    M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(temp_2, f32 *, 8);
+    *arg2 = M2C_FIELD(arg0, f32 *, 0xC);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A5158);
 

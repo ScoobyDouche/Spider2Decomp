@@ -67,6 +67,19 @@ extern "C" void *func_003B54BC(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B5514);
+/* m2c --context */
+extern "C" void func_003B5570__003B5514(void *) __asm__("func_003B5570");
+extern "C" void func_003B56E8__003B5514(void *, s32) __asm__("func_003B56E8");
+extern "C" void func_003C7EF0__003B5514(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_0065F738__003B5514 __asm__("D_0065F738");
+
+extern "C" void func_003B5514(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x84) = &D_0065F738__003B5514;
+    func_003B5570__003B5514(arg0);
+    func_003B56E8__003B5514(arg0 + 0x30, 2);
+    if (arg1 & 1) {
+        func_003C7EF0__003B5514((s32) arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B5570);

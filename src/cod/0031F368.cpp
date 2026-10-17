@@ -139,7 +139,14 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0031F368", D_006492A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323144);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323204);
+extern "C" M2C_UNK func_003C7EF0__00323204(M2C_UNK *) __asm__("func_003C7EF0");
+
+extern "C" void func_00323204(M2C_UNK *arg0, s32 arg1) {
+    func_003C7EF0__00323204(*arg0);
+    if (arg1 & 1) {
+        func_003C7EF0__00323204(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032324C);
 
@@ -147,7 +154,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003232B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323628);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003236B0);
+extern "C" M2C_UNK func_003C7EF0__003236B0(M2C_UNK *) __asm__("func_003C7EF0");
+
+extern "C" void func_003236B0(M2C_UNK *arg0, s32 arg1) {
+    func_003C7EF0__003236B0(*arg0);
+    if (arg1 & 1) {
+        func_003C7EF0__003236B0(arg0);
+    }
+}
 
 extern "C" void func_003236F8(void *arg0, s32 arg1, s32 *arg2, f32 fparg0)
 {
