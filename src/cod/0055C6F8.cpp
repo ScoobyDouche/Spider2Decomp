@@ -547,7 +547,11 @@ extern "C" void func_005706DC(void) {
     func_00570664(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_005706FC);
+extern "C" s32 D_00619818__005706FC __asm__("D_00619818");
+extern "C" s32 func_005706FC() {
+    s32 v = D_00619818__005706FC;
+    return v < 0 ? -v : v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00570714);
 

@@ -45,7 +45,11 @@ extern "C" s32 func_00570F5C(void) {
     return var_3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570F88);
+extern "C" void *func_00570EE8__00570F88(s32) __asm__("func_00570EE8");
+extern "C" s32 func_00570F88(void *arg0) {
+    void *p = func_00570EE8__00570F88((s32) arg0);
+    return p != 0 ? M2C_FIELD(p, s32 *, 0x10) + 0x108 : 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570FB4);
 

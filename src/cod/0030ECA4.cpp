@@ -63,7 +63,14 @@ extern "C" void func_0030EDD4(void) {
     D_005E1AB4 += 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EDE8);
+extern "C" s32 D_005E1AB4__0030EDE8 __asm__("D_005E1AB4");
+extern "C" void func_0030EDE8(void *arg0, s32 arg1) {
+    s32 t = D_005E1AB4__0030EDE8;
+    if (arg1 != 0) {
+        t = t - 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x6C) = t;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EE00);
 

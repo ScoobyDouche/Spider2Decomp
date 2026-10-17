@@ -18,4 +18,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_0012178C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00121CD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00121DA4);
+extern "C" s32 func_00121DA4(s32 arg0, s32 arg1) {
+    return arg1 == 0 ? 5 : 6;
+}

@@ -471,7 +471,11 @@ extern "C" void func_0034C8B4(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C8D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C94C);
+struct SM2_BF { char pad[0x90]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 rest : 28; };
+extern "C" void func_0034C94C(SM2_BF *arg0) {
+    arg0->b0 = 0;
+    arg0->b3 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C968);
 
