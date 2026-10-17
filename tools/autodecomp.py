@@ -543,7 +543,7 @@ def own_strings(code, asm):
             continue
         sym = m.group(1)
         code = re.sub(rf'^extern "C" [^\n]*\b{sym}\w*\s+__asm__\("{sym}"\);\n', "", code, flags=re.M)
-        code = re.sub(rf"&{sym}(?:__\w+)?\b", lambda _: strs[0], code)
+        code = re.sub(rf"&{sym}(?:__\w+)?\b", lambda _: f"((void *){strs[0]})", code)
     return code
 
 
@@ -586,6 +586,11 @@ def place(name, code):
             continue
         keep.append(l)
     block = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip("\n")
+    # The function's .s carries the padding after it (nops past `endlabel`,
+    # the end of an original object file); keep it.
+    pad = len(re.findall(r"\*/\s+nop\b", Path(s).read_text().partition("\nendlabel ")[2]))
+    if pad:
+        block += '\n__asm__(".set noreorder\\n' + "\\tnop\\n" * pad + '\\t.set reorder");'
     # Earlier code in the file may have declared this function with a guessed
     # signature (e.g. no arguments): those callers keep theirs through a
     # private alias of the same symbol.

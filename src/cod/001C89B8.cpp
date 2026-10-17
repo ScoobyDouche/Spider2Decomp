@@ -21,7 +21,10 @@ extern "C" int func_001C8B78(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C89B8", func_001C8B80);
+extern "C" void func_001C8B80(s32 arg0, f32 *arg1, f32 fparg0) {
+    *arg1 = fparg0 * fparg0;
+}
+__asm__(".set noreorder\n\tnop\n\tnop\n\t.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C89B8", func_001C8B94);
 

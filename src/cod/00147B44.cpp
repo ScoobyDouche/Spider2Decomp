@@ -60,4 +60,43 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00147B44", D_00629804);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00147B44", func_00149128);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00147B44", func_00149168);
+extern "C" void func_0014910C__00149168(void *) __asm__("func_0014910C");
+extern "C" void func_00149128__00149168(void *) __asm__("func_00149128");
+extern "C" void func_001B0B50__00149168(void *) __asm__("func_001B0B50");
+extern "C" void func_00328B3C__00149168(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__00149168 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0062F7B8__00149168 __asm__("D_0062F7B8");
+extern "C" void *func_00149168(void *arg0)
+{
+  s32 htmp_0;
+  func_001B0B50__00149168(arg0);
+  *((s32 *) (((s8 *) arg0) + 0x18)) = 0;
+  *((s16 *) (((s8 *) arg0) + 0x1C)) = 0;
+  *((M2C_UNK **) (((s8 *) arg0) + 0x14)) = &D_0062F7B8__00149168;
+  *((s8 *) (((s8 *) arg0) + 0x1F)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x1E)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x20)) = 0;
+  *((s16 *) (((s8 *) arg0) + 0x24)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x27)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x26)) = 0;
+  func_0014910C__00149168(arg0 + 0x38);
+  func_00149128__00149168(arg0 + 0x4C);
+  *((s8 *) (((s8 *) arg0) + 0x8C)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x8D)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x8E)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x8F)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x90)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x91)) = 0;
+  *((s8 *) (((s8 *) arg0) + 0x92)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x68)) = 0;
+  htmp_0 = D_005E1CB8__00149168;
+  *((s32 *) (((s8 *) arg0) + 0x6C)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x70)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x74)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x84)) = 0;
+  if (htmp_0 == 0)
+  {
+    func_00328B3C__00149168(((void *)"ai_locomotion_vehicle_commander::ai_locomotion_vehicle_commander(ai_locomotion_command_processor *, eLocomotionCommanderType)"));
+  }
+  return arg0;
+}
