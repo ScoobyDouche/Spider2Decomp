@@ -160,14 +160,41 @@ extern "C" void func_0013C728(void) {
 extern "C" void func_0013C730(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C738);
+__asm__(".section .rodata\n"
+        "dlabel D_00628D78\n"
+        "    .float 3.402823466e+38\n"
+        "enddlabel D_00628D78\n"
+        ".section .text");
+extern "C" f32 D_00628D78;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C744);
+extern "C" f32 func_0013C738() {
+    return D_00628D78;
+}
+
+__asm__(".section .rodata\n"
+        "dlabel D_00628D7C\n"
+        "    .float 3.402823466e+38\n"
+        "enddlabel D_00628D7C\n"
+        ".section .text");
+extern "C" f32 D_00628D7C;
+
+extern "C" f32 func_0013C744() {
+    return D_00628D7C;
+}
 
 extern "C" void func_0013C750(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C758);
+__asm__(".section .rodata\n"
+        "dlabel D_00628D80\n"
+        "    .float 3.402823466e+38\n"
+        "enddlabel D_00628D80\n"
+        ".section .text");
+extern "C" f32 D_00628D80;
+
+extern "C" f32 func_0013C758() {
+    return D_00628D80;
+}
 
 extern "C" void func_0013C764(void) {
 }

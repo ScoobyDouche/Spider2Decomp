@@ -547,12 +547,31 @@ def own_strings(code, asm):
     return code
 
 
+def own_data(code, asm):
+    """A function's own non-string rodata that the C reads by name (a real
+    const variable: the game loads it with a folded %lo, never through the
+    pool) would vanish with the INCLUDE_ASM. When the C names every item of
+    the function's rodata, keep that rodata as a top-level asm block in the
+    same place."""
+    head = asm.partition("\nglabel ")[0]
+    if ".section .rodata" not in head:
+        return code
+    data = head.split(".section .rodata", 1)[1].split(".section .text", 1)[0]
+    items = re.findall(r"^dlabel (D_[0-9A-F]{8})$", data, re.M)
+    if not items or ".asciz" in data or not all(re.search(rf"\b{d}\b", code) for d in items):
+        return code
+    lines = [re.sub(r"/\*.*?\*/\s*", "", l).rstrip() for l in data.split("\n")]
+    lines = [l for l in lines if l.strip() and not l.startswith("nonmatching ")]
+    body = "".join(f'        "{l}\\n"\n' for l in lines)
+    return f'__asm__(".section .rodata\\n"\n{body}        ".section .text");\n' + code
+
+
 def place(name, code):
     """Swap `name`'s INCLUDE_ASM line for `code` if the whole file still
     matches. Declarations in `code` of names the file already declares are
     dropped first (the file's own declaration wins)."""
     s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
-    code = own_strings(code, Path(s).read_text())
+    code = own_data(own_strings(code, Path(s).read_text()), Path(s).read_text())
     unit = Path(s).parent.name
     p = ROOT / f"src/cod/{unit}.cpp"
     t = p.read_text()
