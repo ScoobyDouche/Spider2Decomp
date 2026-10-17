@@ -24,11 +24,23 @@ extern "C" void func_0040EA2C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EA34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EB30);
+extern "C" M2C_UNK D_005E4528__0040EB30 __asm__("D_005E4528");
+
+extern "C" void func_0040EB30(void *arg0, M2C_UNK *arg1) {
+    *arg1 = M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E4528__0040EB30; sm2_s; }), M2C_UNK **, 4);
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E4528__0040EB30; sm2_s; }), M2C_UNK **, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) - 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EB54);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EC50);
+extern "C" M2C_UNK D_005E4550__0040EC50 __asm__("D_005E4550");
+
+extern "C" void func_0040EC50(void *arg0, M2C_UNK *arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) - 1);
+    *arg1 = M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E4550__0040EC50; sm2_s; }), M2C_UNK **, 4);
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E4550__0040EC50; sm2_s; }), M2C_UNK **, 4) = arg1;
+}
 
 extern "C" void func_0040EC74(void) {
 }

@@ -3,9 +3,14 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D0B8C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D0DCC);
+extern "C" M2C_UNK D_005E3CA8__003D0DCC __asm__("D_005E3CA8");
 
-extern "C" M2C_UNK func_003D0DCC(M2C_UNK *);
+extern "C" void func_003D0DCC(M2C_UNK *arg0) {
+    *arg0 = M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E3CA8__003D0DCC; sm2_s; }), M2C_UNK **, 4);
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E3CA8__003D0DCC; sm2_s; }), M2C_UNK **, 4) = arg0;
+}
+
+extern "C" M2C_UNK func_003D0DCC__ext(M2C_UNK *) __asm__("func_003D0DCC");
 
 extern "C" void func_003D0DE4(M2C_UNK **arg0) {
     M2C_UNK *temp_16;
@@ -15,7 +20,7 @@ extern "C" void func_003D0DE4(M2C_UNK **arg0) {
     if (var_4 != NULL) {
         do {
             temp_16 = *var_4;
-            func_003D0DCC(var_4);
+            func_003D0DCC__ext(var_4);
             var_4 = temp_16;
         } while (var_4 != NULL);
     }

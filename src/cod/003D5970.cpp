@@ -120,9 +120,25 @@ extern "C" void func_003D8E04(void) {
     D_005F2A48 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8E10);
+/* m2c --context */
+extern "C" M2C_UNK D_005F2A40__003D8E10 __asm__("D_005F2A40");
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8E24);
+extern "C" void func_003D8E10() {
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003D8E10; sm2_s; }), s32 *, 0xC) = (s32) M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003D8E10; sm2_s; }), s32 *, 8);
+}
+
+/* m2c --context */
+extern "C" M2C_UNK D_005F2A40__003D8E24 __asm__("D_005F2A40");
+
+extern "C" s32 func_003D8E24(s32 arg0) {
+    s32 var_5;
+
+    var_5 = 0;
+    if ((u32) arg0 >= (u32) M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003D8E24; sm2_s; }), u32 *, 8)) {
+        var_5 = (u32) arg0 < (u32) (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003D8E24; sm2_s; }), u32 *, 8) + M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003D8E24; sm2_s; }), s32 *, 0));
+    }
+    return var_5;
+}
 
 extern "C" M2C_UNK D_005F2A40__003D8E50 __asm__("D_005F2A40");
 

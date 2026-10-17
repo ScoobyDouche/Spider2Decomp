@@ -68,7 +68,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2334);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2380);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E23F0);
+/* m2c --context */
+extern "C" s32 D_005E5018__003E23F0 __asm__("D_005E5018");
+extern "C" M2C_UNK D_005F2A40__003E23F0 __asm__("D_005F2A40");
+extern "C" s32 D_0060A4E4__003E23F0 __asm__("D_0060A4E4");
+
+extern "C" void func_003E23F0() {
+    s32 temp_4;
+
+    temp_4 = M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003E23F0; sm2_s; }), s32 *, 0xC) - ((M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003E23F0; sm2_s; }), s32 *, 4) + 0x3F) & -M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003E23F0; sm2_s; }), s32 *, 4));
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003E23F0; sm2_s; }), s32 *, 0xC) = temp_4;
+    if (temp_4 == M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005F2A40__003E23F0; sm2_s; }), s32 *, 8)) {
+        D_0060A4E4__003E23F0 = 0;
+    }
+    D_005E5018__003E23F0 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2430);
 

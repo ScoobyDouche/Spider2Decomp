@@ -54,7 +54,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C11C);
 extern "C" void func_0041C194(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C19C);
+extern "C" s32 func_0041C19C(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 **, 0xC)[arg1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C1B0);
 

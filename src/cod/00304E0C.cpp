@@ -1,8 +1,22 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_00304E0C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_00305070);
+/* m2c --context */
+extern "C" void func_003C7EF0__00305070(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_006843C0__00305070 __asm__("D_006843C0");
+
+extern "C" void func_00305070() {
+    if (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x2C) != 0) {
+        func_003C7EF0__00305070(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x2C));
+        M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x2C) = 0;
+    }
+    if (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x30) != 0) {
+        func_003C7EF0__00305070(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x30));
+        M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_006843C0__00305070; sm2_s; }), s32 *, 0x30) = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_003050C4);
 
@@ -10,7 +24,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_00305208);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_003053D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_00305480);
+/* m2c --context */
+extern "C" void func_003C7EF0__00305480(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00684400__00305480 __asm__("D_00684400");
+
+extern "C" void func_00305480() {
+    if (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x2C) != 0) {
+        func_003C7EF0__00305480(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x2C));
+        M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x2C) = 0;
+    }
+    if (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x30) != 0) {
+        func_003C7EF0__00305480(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x30));
+        M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00684400__00305480; sm2_s; }), s32 *, 0x30) = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_003054D4);
 

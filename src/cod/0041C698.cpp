@@ -254,9 +254,13 @@ extern "C" int func_0041F658(Unk0041F658_0* a4) {
     return a4->f34;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F660);
+extern "C" s32 func_0041F660(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 **, 0x2C)[arg1];
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F674);
+extern "C" s32 func_0041F674(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 **, 0x38)[arg1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F688);
 

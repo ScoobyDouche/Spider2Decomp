@@ -110,7 +110,9 @@ extern "C" int func_0051722C(Unk0051722C_1* a4) {
     return a4->f134->f8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517238);
+extern "C" s32 func_00517238(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 **, 0x13C)[arg1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051724C);
 
