@@ -81,7 +81,37 @@ INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00379014);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003791E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003795F0);
+extern "C" M2C_UNK func_00513464__003795F0(s32) __asm__("func_00513464");
+extern "C" void func_003795F0(void *arg0)
+{
+  s32 temp_4;
+  void (*temp_5)(void *);
+  s32 temp_4_2;
+  s32 temp_4_3;
+  void *temp_2;
+  void *temp_3;
+  if ((0 != (*((s8 *) (((s8 *) arg0) + 0x20)))) && ((*((s8 *) (0x21 + ((s8 *) arg0)))) != 0))
+  {
+    temp_3 = *((void **) (((s8 *) arg0) + 0));
+    temp_2 = *((void **) (0x4C + ((s8 *) temp_3)));
+    (*((void (**)(void *)) (((s8 *) temp_2) + 0x94)))(temp_3 + (*((s16 *) (((s8 *) temp_2) + 0x90))));
+    temp_4 = *((s32 *) (((s8 *) arg0) + 4));
+    if (temp_4 != 0)
+    {
+      func_00513464__003795F0(temp_4);
+    }
+    temp_4_2 = *((s32 *) (8 + ((s8 *) arg0)));
+    if (temp_4_2 != 0)
+    {
+      func_00513464__003795F0(temp_4_2);
+    }
+    temp_4_3 = *((s32 *) (((s8 *) arg0) + 0xC));
+    if (temp_4_3 != 0)
+    {
+      func_00513464__003795F0(temp_4_3);
+    }
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037967C);
 

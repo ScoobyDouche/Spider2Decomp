@@ -21,7 +21,25 @@ extern "C" void func_0036DFAC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E004);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E1D8);
+extern "C" s16 func_0034A764__0036E1D8(s32) __asm__("func_0034A764");
+extern "C" void func_0036E1D8(void *arg0)
+{
+  void (*temp_5)(void *);
+  s32 temp_4;
+  void *temp_3;
+  void *temp_2;
+  if ((*((s8 *) (((s8 *) arg0) + 0))) != 0)
+  {
+    temp_4 = *((s32 *) (((s8 *) arg0) + 8));
+    if (temp_4 != 0)
+    {
+      func_0034A764__0036E1D8(temp_4);
+      temp_3 = *((void **) (((s8 *) arg0) + 0x18));
+      temp_2 = *((void **) (0x4C + ((u8 *) temp_3)));
+      (*((void (**)(void *)) (((s8 *) temp_2) + 0x94)))((*((s16 *) (0x90 + ((s8 *) temp_2)))) + temp_3);
+    }
+  }
+}
 
 extern "C" void func_0036E230(void *arg0, s32 arg1, f32 fparg0) {
     f32 temp_f0;
