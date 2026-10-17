@@ -11,6 +11,10 @@
 #   instruction, so put the move and that next instruction in a noreorder
 #   region of their own.
 #
+# * gcc's divide-by-zero trap `break 7`: the game's assembler put a lone
+#   code in the low code field (0x000001cd); modern gas puts it in the high
+#   one. `break 0,7` is the game's encoding.
+#
 #   perl tools/ee_gas.pl FILE.s      (edits FILE.s in place)
 use strict;
 use warnings;
@@ -21,6 +25,7 @@ my @lines = <$in>;
 close($in);
 s/^\s*cvt\.w\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x46000024 | ($2 << 11) | ($1 << 6))/e
     for @lines;
+s/^(\s*)break\s+(\d+)\s*$/${1}break\t0,$2\n/ for @lines;
 my $noreorder = 0;
 my (%before, %after);
 for (my $i = 0; $i < @lines; $i++) {
