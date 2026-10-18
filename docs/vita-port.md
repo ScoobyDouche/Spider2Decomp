@@ -71,9 +71,16 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    MAX/MINI compare raw bits: the microcode loads integers with MAXi on denormal I values), GIF
    PATH1/2/3, and a software GS (`gs.c`: all local-memory layouts, CLUTs, texturing, tests,
    blending, transfers). Host frames: `SM2_DUMP=N port/host/run.sh` writes build/frames/*.ppm.
-   2026-10-18: first screen rendered correctly (the "no memory card" notice, fonts and CLUTs
-   right). Next: pad input and memory card HLE to get past it; then the Vita backend (GS -> GL,
-   VU1 microprograms recompiled to C like the EE code).
+   2026-10-18: menus render correctly through the whole front end (memory card notice, legal
+   screen, title, name entry, swing-mode choice) with scripted pad input (`port/host/pad.c`).
+   After "Normal swinging" the game loads (~55 disc reads, then none), enters its gameplay state
+   (00395A58 state 5) and draws ~40k triangles a frame into the main framebuffer, but every
+   vertex lands near one screen point (camera/player apparently never placed) and the screen
+   stays on "LOADING...". Not input (buttons change nothing). Suspects: something the level
+   start waits on from the IOP (sound streams: the 0x1044 voice block is echoed back unchanged;
+   `SM2_TRACE_SND` dumps it), or a VU0 micro / VU1 result. Next: find what state 5 waits on.
+   Speed: the software GS and the VU interpreter make this phase ~10x slower than real time; the
+   Vita needs the GL backend and VU microprograms recompiled to C.
 7. [ ] Vita build: same objects with arm-vita-eabi-gcc, the game image loaded into a 32 MB block.
    Memory model (2026-10-18, used on Linux too): guest addresses stay 32-bit EE addresses
    everywhere, and every access goes through `HOST(a)` = `ee_lut[a >> 24] + (a & 0xFFFFFF)`, a

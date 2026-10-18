@@ -2,6 +2,7 @@
  * memory (MPG), VU1 runs (MSCAL/MSCNT) and PATH2 GIF data (DIRECT).
  * The stream is continuous across DMA tags, so a command's data is gathered
  * until complete (DIRECT data is passed on as it comes). */
+#include <stdio.h>
 #include <string.h>
 #include "gpu.h"
 
@@ -38,6 +39,14 @@ static void do_unpack(u32 code, const u32 *data) {
     const u8 *b = (const u8 *)data;
     u32 bitpos = 0, esize = (vn == 3 && vl == 3) ? 16 : (32 >> vl);
     gpu_stats.unpacks++;
+    extern int gs_log;
+    if (gs_log) fprintf(stderr, "[vif] UNPACK %02X num %u addr %03X%s%s cl %u wl %u mode %u mask %08X row %08X %08X %08X %08X\n",
+                        cmd, num, imm & 0x3FF, imm & 0x8000 ? "+tops" : "", usn ? " usn" : "", V.cl, V.wl, V.mode,
+                        V.mask, V.row[0], V.row[1], V.row[2], V.row[3]);
+    if (gs_log && cmd == 0x6C && num == 14) {
+        const float *f = (const float *)data;
+        for (u32 k = 0; k < 14; k++) fprintf(stderr, "[vif]   %2u: %g %g %g %g\n", k, f[k*4], f[k*4+1], f[k*4+2], f[k*4+3]);
+    }
     for (u32 i = 0; i < num; i++) {
         u32 dst, fromdata;
         if (cl >= wl) { dst = addr + (i / wl) * cl + (i % wl); fromdata = 1; }

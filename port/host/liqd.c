@@ -147,6 +147,15 @@ int liqd_call(u32 fno, u32 send, u32 ssize, u32 recv, u32 rsize) {
         if (fh < 64) files[fh].used = 0;
         return 1;
     }
+    case 0x1044: {                                         /* sound state block (debug dump) */
+        static int n;
+        if (getenv("SM2_TRACE_SND") && (++n % 60) == 0) {
+            fprintf(stderr, "SND block:");
+            for (u32 o = 0; o < ssize; o += 4) if (MEM(u32, send + o)) fprintf(stderr, " %03X=%08X", o, MEM(u32, send + o));
+            fprintf(stderr, "\n");
+        }
+        return 1;
+    }
     default:
         tr("LIQD fno 0x%X send %u recv %u: %08X %08X %08X %08X\n", fno, ssize, rsize,
            MEM(u32, send), MEM(u32, send + 4), MEM(u32, send + 8), MEM(u32, send + 12));
