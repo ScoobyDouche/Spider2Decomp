@@ -42,6 +42,14 @@ void ee_unimpl_fn(const char *name, const char *why) {
 }
 
 void (*ee_syscall_hook)(u32 addr);
+int (*ee_hw_hook)(u32 addr, u64 *val, int size, int write);
+volatile int ee_irq_pending;
+void (*ee_irq_hook)(void);
+
+void ee_irq_poll(void) {
+    ee_irq_pending = 0;
+    if (ee_irq_hook) ee_irq_hook();
+}
 
 void ee_syscall(u32 addr) {
     if (ee_syscall_hook) ee_syscall_hook(addr);
@@ -52,7 +60,21 @@ void ee_break(u32 addr, u32 word) {
     abort();
 }
 
-u32 ee_mfc0(int reg) { (void)reg; return 0; }
+/* COP0: Status is user mode with interrupts enabled; di/ei clear and set
+ * its EIE bit (libkernel's DI() spins until it reads clear, and checks IE
+ * before starting threads). Count runs at the EE's 294.912 MHz. */
+#include <time.h>
+u32 ee_cop0_status = 0x70030C13;
+
+u32 ee_mfc0(int reg) {
+    if (reg == 12) return ee_cop0_status;
+    if (reg == 9) {
+        struct timespec t;
+        clock_gettime(CLOCK_MONOTONIC, &t);
+        return (u32)((u64)t.tv_sec * 294912000ull + (u64)t.tv_nsec * 294912 / 1000000);
+    }
+    return 0;
+}
 
 /* -- loads and stores ---------------------------------------------------- */
 

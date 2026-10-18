@@ -91,6 +91,10 @@ class Fn:
         self.calls = set()
         self.jtables = []
         self.taken = set()
+        # functions that build hardware register addresses: their memory
+        # accesses go through ee_hw_* (the platform layer emulates registers)
+        self.hw = any(mn == "lui" and re.search(r"\(0x(10|11|12|B0|B1|B2)0[0-9A-F]{5} >> 16\)", a, re.I)
+                      for _, _, mn, a in self.insns)
 
     # -- operand helpers ----------------------------------------------------
     def reloc(self, args):
@@ -178,6 +182,8 @@ class Fn:
         def go(target):
             if target in self.addrs:
                 self.targets.add(target)
+                if target <= addr:          # loop back-edge: let pending interrupts in
+                    return f"{{ EE_POLL(); goto {lab(target)}; }}"
                 return f"goto {lab(target)};"
             return f"{{ {self.call_to(target, args)} return; }}"    # tail call
 
@@ -347,8 +353,13 @@ class Fn:
         stores = {0x28: "u8", 0x29: "u16", 0x2B: "u32", 0x3F: "u64"}
         if op in loads:
             t, w64 = loads[op]
+            if self.hw and t in ("s32", "u32", "u64"):
+                v = f"({w64})({t})ee_hw_load({ea}, {8 if t == 'u64' else 4})"
+                return set_(rt, v) if rt else f"(void){v};"
             return set_(rt, f"({w64})(MEM({t}, {ea}))") if rt else f"(void)MEM({t}, {ea});"
         if op in stores:
+            if self.hw and stores[op] in ("u32", "u64"):
+                return f"ee_hw_store({ea}, R({rt}), {8 if stores[op] == 'u64' else 4});"
             return f"MEM({stores[op]}, {ea}) = ({stores[op]})R({rt});"
         if op == 0x1E:                                      # LQ
             return f"ee_lq({rt}, {ea});"
@@ -377,8 +388,10 @@ class Fn:
         if op == 0x10:
             if rs == 0:                                     # MFC0
                 return set_(rt, f"SX32(ee_mfc0({rd}))")
-            if rs == 0x10 and fn in (0x38, 0x39):           # EI / DI
-                return ";"
+            if rs == 0x10 and fn == 0x38:                   # EI
+                return "ee_cop0_status |= 0x10000;"
+            if rs == 0x10 and fn == 0x39:                   # DI
+                return "ee_cop0_status &= ~0x10000u;"
             if rs == 4 or rs == 0x10:                       # MTC0, ERET...
                 return ";"
         raise Unsupported(mn)

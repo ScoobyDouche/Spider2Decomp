@@ -14,6 +14,7 @@
 #include <time.h>
 #include "recomp.h"
 #include "kernel.h"
+#include "vif.h"
 
 #define MAX_THREADS 64
 #define MAX_SEMAS 256
@@ -112,30 +113,71 @@ static void dma_spr(int ch, u32 b) {
     MEM(u32, b + 0x20) = 0;
 }
 
+static u32 dma_pending;                 /* completion interrupts not yet delivered */
+static int vif1_irqs;                   /* VIF1 interrupts (I bit) not yet delivered */
+
+/* Carry out a started transfer now; its interrupt comes at the next delivery point. */
+static void dma_run(int ch) {
+    u32 b = dma_base[ch];
+    u32 chcr = MEM(u32, b);
+    kernel_dma_count[ch]++;
+    if (ch == 8 || ch == 9) dma_spr(ch, b);
+    else if (ch == 1) vif1_irqs += vif_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+    if (ch != 8 && ch != 9 && kernel_dma_hook) kernel_dma_hook(ch, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+    MEM(u32, b) = chcr & ~0x100u;
+    MEM(u32, b + 0x20) = 0;
+    MEM(u32, 0x1000E010) |= 1u << ch;                     /* D_STAT: channel done */
+    dma_pending |= 1u << ch;
+    ee_irq_pending = 1;
+}
+
 static void poll_dma(void) {
-    for (int ch = 0; ch < 10; ch++) {
-        u32 b = dma_base[ch];
-        u32 chcr = MEM(u32, b);
-        if (!(chcr & 0x100)) continue;
-        kernel_dma_count[ch]++;
-        if (ch == 8 || ch == 9) dma_spr(ch, b);
-        else if (kernel_dma_hook) kernel_dma_hook(ch, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
-        MEM(u32, b) = chcr & ~0x100u;
-        MEM(u32, b + 0x20) = 0;
-        MEM(u32, 0x1000E010) |= 1u << ch;                 /* D_STAT: channel done */
-        if (dmac_enabled & (1u << ch)) run_handlers(dmac, ch);
+    for (int ch = 0; ch < 10; ch++)
+        if (MEM(u32, dma_base[ch]) & 0x100) dma_run(ch);  /* started by code that bypassed ee_hw */
+    while (vif1_irqs > 0) {
+        vif1_irqs--;
+        if (intc_mask & (1 << 5)) run_handlers(intc, 5);
     }
+    for (int ch = 0; ch < 10; ch++)
+        if (dma_pending & (1u << ch)) {
+            dma_pending &= ~(1u << ch);
+            if (dmac_enabled & (1u << ch)) run_handlers(dmac, ch);
+        }
+}
+
+/* Hardware register accesses from recompiled code (ee_hw_hook). */
+static int hw_access(u32 a, u64 *v, int size, int write) {
+    u32 p = a & 0x1FFFFFFF;
+    if (p < 0x10000000 || p >= 0x12002000) return 0;
+    if (!write) return 0;                                  /* reads: the register memory */
+    if (p == 0x1000E010) {                                 /* D_STAT: clear / toggle mask */
+        u32 old = MEM(u32, 0x1000E010), w = (u32)*v;
+        MEM(u32, 0x1000E010) = ((old & 0xFFFF) & ~(w & 0xFFFF)) | ((old ^ w) & 0xFFFF0000);
+        return 1;
+    }
+    for (int ch = 0; ch < 10; ch++)
+        if (p == dma_base[ch]) {
+            MEM(u32, p) = (u32)*v;
+            if (*v & 0x100) dma_run(ch);
+            return 1;
+        }
+    return 0;
 }
 
 /* Deliver the alarms and VBlanks that are due (VBlank start then end). */
 static void poll_interrupts(void) {
     u64 t = now_us();
-    if (in_interrupt) return;
+    if (in_interrupt || !(ee_cop0_status & 0x10000)) return;    /* DI'd */
     poll_dma();
     run_alarms(t);
     if (t < next_vblank) return;
     next_vblank = t + 16667;
     kernel_vblank_count++;
+    if (kernel_vblank_count % 120 == 0) {
+        fprintf(stderr, "[status] vblank %u  dma vif0 %u vif1 %u gif %u ipu %u/%u spr %u/%u\n", kernel_vblank_count,
+                kernel_dma_count[0], kernel_dma_count[1], kernel_dma_count[2], kernel_dma_count[3],
+                kernel_dma_count[4], kernel_dma_count[8], kernel_dma_count[9]);
+    }
     if (intc_mask & (1 << 2)) run_handlers(intc, 2);
     if (intc_mask & (1 << 3)) run_handlers(intc, 3);
 }
@@ -333,14 +375,28 @@ static void syscall(u32 addr) {
         if (!in_interrupt) schedule(1);
         return;
     case 0x2F: ret(cur); return;                /* GetThreadId */
-    case 0x30: case 0x31:                       /* ReferThreadStatus(id, info) */
+    case 0x30: case 0x31:                       /* ReferThreadStatus(id, ee_thread_status_t *) */
         if (a0 == 0) a0 = cur;
-        if (a1 && a0 < MAX_THREADS) {
-            MEM(u32, a1) = th[a0].state == T_READY ? (a0 == (u32)cur ? 1 : 2) : th[a0].state == T_DORMANT ? 0x10 : 4;
-            MEM(s32, a1 + 20) = th[a0].prio;
-            MEM(s32, a1 + 24) = th[a0].prio;
+        if (a0 >= MAX_THREADS || th[a0].state == T_FREE) { ret(-1); return; }
+        {
+            Thread *p = &th[a0];
+            u32 st = p->state == T_DORMANT ? 0x10 : p->state == T_READY ? (a0 == (u32)cur ? 1 : 2) : 4;
+            if (a1) {
+                MEM(u32, a1) = st;
+                MEM(u32, a1 + 4) = p->entry;
+                MEM(u32, a1 + 8) = p->stack;
+                MEM(u32, a1 + 12) = p->stack_size;
+                MEM(u32, a1 + 16) = p->gp;
+                MEM(s32, a1 + 20) = p->prio;
+                MEM(s32, a1 + 24) = p->prio;
+                MEM(u32, a1 + 28) = 0;
+                MEM(u32, a1 + 32) = 0;
+                MEM(u32, a1 + 36) = p->state == T_WAIT_SEMA ? 2 : p->state == T_SLEEP ? 1 : 0;
+                MEM(u32, a1 + 40) = p->state == T_WAIT_SEMA ? (u32)p->sema : 0;
+                MEM(u32, a1 + 44) = p->wakeups;
+            }
+            ret(st);
         }
-        ret(th[a0].state == T_READY ? 2 : 4);
         return;
     case 0x32:                                  /* SleepThread */
         if (th[cur].wakeups > 0) { th[cur].wakeups--; ret(cur); return; }
@@ -365,8 +421,8 @@ static void syscall(u32 addr) {
     case 0x40: {                                /* CreateSema(param) */
         for (int i = 1; i < MAX_SEMAS; i++) if (!sema[i].used) {
             sema[i].used = 1;
-            sema[i].count = MEM(s32, a0 + 4);
-            sema[i].max = MEM(s32, a0 + 8);
+            sema[i].count = MEM(s32, a0 + 8);     /* ee_sema_t: count, max_count, init_count */
+            sema[i].max = MEM(s32, a0 + 4);
             ret(i);
             return;
         }
@@ -375,6 +431,7 @@ static void syscall(u32 addr) {
     }
     case 0x41: if (a0 < MAX_SEMAS) sema[a0].used = 0; ret(a0); return;
     case 0x42: case 0x43:                       /* (i)SignalSema */
+        if (getenv("SM2_TRACE_SEMA")) fprintf(stderr, "  t%d Signal(%u) count %d\n", cur, a0, a0 < MAX_SEMAS ? sema[a0].count : -1);
         if (a0 < MAX_SEMAS) {
             for (int i = 1; i < MAX_THREADS; i++)
                 if (th[i].state == T_WAIT_SEMA && th[i].sema == (int)a0) {
@@ -388,6 +445,7 @@ static void syscall(u32 addr) {
         ret(a0);
         return;
     case 0x44:                                  /* WaitSema */
+        if (getenv("SM2_TRACE_SEMA")) fprintf(stderr, "  t%d Wait(%u) count %d\n", cur, a0, a0 < MAX_SEMAS ? sema[a0].count : -1);
         if (a0 < MAX_SEMAS && sema[a0].count > 0) { sema[a0].count--; ret(a0); return; }
         th[cur].state = T_WAIT_SEMA;
         th[cur].sema = a0;
@@ -428,8 +486,23 @@ static void syscall(u32 addr) {
     ret(0);
 }
 
+/* Raises ee_irq_pending every millisecond, so loops reach poll_interrupts. */
+static void *irq_timer(void *arg) {
+    (void)arg;
+    for (;;) {
+        struct timespec d = { 0, 1000000 };
+        nanosleep(&d, NULL);
+        ee_irq_pending = 1;
+    }
+    return NULL;
+}
+
 void kernel_init(void) {
+    pthread_t t;
     ee_syscall_hook = syscall;
+    ee_hw_hook = hw_access;
+    ee_irq_hook = poll_interrupts;
+    pthread_create(&t, NULL, irq_timer, NULL);
     next_vblank = now_us() + 16667;
     pthread_mutex_lock(&big);
 }

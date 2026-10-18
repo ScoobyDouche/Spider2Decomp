@@ -8,6 +8,7 @@
 #include <string.h>
 #include "recomp.h"
 #include "iso.h"
+#include <stdlib.h>
 
 #define A(n) ((u32)R(4 + (n)))
 #define RET(v) (R(2) = (u64)(s64)(s32)(v))
@@ -56,6 +57,11 @@ void rc_func_00599530(void) {
     u32 sid = sid_of(cd);
     if (!seen[sid & 63][fno & 63]++)
         TRACE("sceSifCallRpc(sid %08X, fno %u, send %08X/%u, recv %08X/%u)\n", sid, fno, send, ssize, recv, rsize);
+    if (sid == 0x4C495144 && getenv("SM2_TRACE_LIQD")) {
+        fprintf(stderr, "LIQD fno %u (0x%X) send %u:", fno, fno, ssize);
+        for (u32 i = 0; i < ssize && i < 64; i += 4) fprintf(stderr, " %08X", MEM(u32, send + i));
+        fprintf(stderr, "\n");
+    }
     if (recv && rsize) memset(PTR(recv), 0, rsize);
     if (end) {
         u32 param = MEM(u32, (u32)R(29));       /* 9th argument: on the stack */
@@ -116,3 +122,108 @@ void rc_func_00578488(void) { RET(0); }
 /* Plays the intro movie from MOVIES.PAK (IPU decoding, paced by IPU DMA
  * interrupts). Skipped until the port has an MPEG path. */
 void rc_func_0038D708(void) { TRACE("intro movie skipped\n"); }
+
+/* Plays a movie to the end, calling a per-frame callback (logos, cutscene
+ * FMVs). Skipped like the intro until there is an MPEG path. */
+void rc_func_003B4F18(void) { TRACE("movie skipped (%08X)\n", A(0)); }
+
+/* -- stdio (fileio over SIF): sceOpen / sceClose / sceLseek / sceRead / sceWrite --
+ * cdrom0: reads the disc image, rom0:ROMVER is a US console's BIOS version,
+ * mc0:/mc1: are files under ./memcard/. */
+#include <stdlib.h>
+#include <sys/stat.h>
+
+typedef struct { int used, kind; u32 lsn, size, pos; FILE *f; const char *data; } Fd;
+static Fd fds[32];
+static const char romver[] = "0220A20060905";   /* SCPH-75001-style US BIOS */
+
+static int fd_new(void) {
+    for (int i = 3; i < 32; i++) if (!fds[i].used) { memset(&fds[i], 0, sizeof fds[i]); fds[i].used = 1; return i; }
+    return -1;
+}
+
+void rc_func_0059A150(void) {                                             /* sceOpen(path, flags) */
+    const char *path = PTR(A(0));
+    u32 flags = A(1);
+    int fd = fd_new();
+    if (fd < 0) { RET(-24); return; }
+    if (!strncmp(path, "rom0:ROMVER", 11)) {
+        fds[fd].kind = 1; fds[fd].data = romver; fds[fd].size = sizeof romver - 1;
+    } else if (!strncmp(path, "cdrom0:", 7) || !strncmp(path, "cdrom:", 6)) {
+        const char *p = strchr(path, ':') + 1;
+        if (!iso_find(p, &fds[fd].lsn, &fds[fd].size)) { fds[fd].used = 0; RET(-2); TRACE("sceOpen(%s): not on disc\n", path); return; }
+        fds[fd].kind = 2;
+    } else if (!strncmp(path, "mc0:", 4) || !strncmp(path, "mc1:", 4)) {
+        char host[512];
+        const char *mode = (flags & 0x200) ? "w+b" : (flags & 3) ? "r+b" : "rb";   /* O_CREAT, write */
+        mkdir("memcard", 0777);
+        snprintf(host, sizeof host, "memcard/%s", path + 4 + (path[4] == '/'));
+        for (char *c = host + 8; *c; c++) if (*c == '/' && c[1]) { *c = 0; mkdir(host, 0777); *c = '/'; }
+        fds[fd].f = fopen(host, mode);
+        if (!fds[fd].f) { fds[fd].used = 0; RET(-2); TRACE("sceOpen(%s): no file\n", path); return; }
+        fds[fd].kind = 3;
+    } else {
+        TRACE("sceOpen(%s): unknown device\n", path);
+        fds[fd].used = 0;
+        RET(-19);
+        return;
+    }
+    TRACE("sceOpen(%s) -> %d\n", path, fd);
+    RET(fd);
+}
+
+void rc_func_0059A3E0(void) {                                             /* sceClose(fd) */
+    u32 fd = A(0);
+    if (fd < 32 && fds[fd].used) { if (fds[fd].f) fclose(fds[fd].f); fds[fd].used = 0; RET(0); return; }
+    RET(-9);
+}
+
+void rc_func_0059A558(void) {                                             /* sceLseek(fd, off, whence) */
+    u32 fd = A(0);
+    s32 off = (s32)A(1), wh = (s32)A(2);
+    if (fd >= 32 || !fds[fd].used) { RET(-9); return; }
+    Fd *f = &fds[fd];
+    if (f->kind == 3) { fseek(f->f, off, wh); RET(ftell(f->f)); return; }
+    s32 base = wh == 0 ? 0 : wh == 1 ? (s32)f->pos : (s32)f->size;
+    f->pos = (u32)(base + off);
+    RET(f->pos);
+}
+
+void rc_func_0059A798(void) {                                             /* sceRead(fd, buf, n) */
+    u32 fd = A(0), buf = A(1), n = A(2);
+    if (fd >= 32 || !fds[fd].used) { RET(-9); return; }
+    Fd *f = &fds[fd];
+    if (f->kind == 3) { RET(fread(PTR(buf), 1, n, f->f)); return; }
+    if (f->pos >= f->size) { RET(0); return; }
+    if (n > f->size - f->pos) n = f->size - f->pos;
+    if (f->kind == 1) memcpy(PTR(buf), f->data + f->pos, n);
+    else {                                                                 /* disc: via whole sectors */
+        u8 sec[2048];
+        u32 done = 0;
+        while (done < n) {
+            u32 p = f->pos + done, o = p % 2048, k = 2048 - o;
+            if (k > n - done) k = n - done;
+            iso_read(f->lsn + p / 2048, 1, sec);
+            memcpy((u8 *)PTR(buf) + done, sec + o, k);
+            done += k;
+        }
+    }
+    f->pos += n;
+    RET(n);
+}
+
+void rc_func_0059AA08(void) {                                             /* sceWrite(fd, buf, n) */
+    u32 fd = A(0), buf = A(1), n = A(2);
+    if (fd == 1 || fd == 2) { fwrite(PTR(buf), 1, n, stderr); RET(n); return; }   /* stdout/stderr */
+    if (fd < 32 && fds[fd].used && fds[fd].kind == 3) { RET(fwrite(PTR(buf), 1, n, fds[fd].f)); return; }
+    RET(-9);
+}
+
+/* The logo / legal-screen movie sequence before the title. Skipped. */
+void rc_func_0038D5D8(void) { TRACE("logo movies skipped\n"); }
+
+/* Screens shown once after the movies that wait for a streamed sound to finish
+ * (stream state comes from the IOP sound driver). Skipped until there is a
+ * sound driver HLE. */
+void rc_func_003BCCB0(void) { TRACE("pre-title screen skipped (%u)\n", A(0)); }
+void rc_func_003BCE4C(void) { TRACE("pre-title screen 2 skipped (%u)\n", A(0)); }

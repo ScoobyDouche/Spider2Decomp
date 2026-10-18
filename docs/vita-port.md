@@ -50,14 +50,18 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
 3. [~] Native boot on 32-bit Linux (`port/host/boot.c`, `port/host/run.sh`): _start's setup, kernel
    syscalls (thread setup, heap, semaphores, interrupt/DMA handlers), libkernel's BIOS patch
    replaced (`port/host/hle.c`). Reaches `main` and the SIF (IOP) initialisation.
-   2026-10-18 status: boots through IOP reboot, module loads, GAME.INI read from the ISO,
-   pad/sound RPC binds, SetGsCrt; intro movie skipped (`rc_func_0038D708`). Stuck in the game's
-   DMA queue wait (`func_00576070`): its worker thread 3 (entry 00575FD8, created in
-   func_00575E0C) is started through func_00596BB8, not the 0x22 syscall stub; find what that
-   does (likely StartThread via a wrapper or a kernel call our syscall table misses).
-   `port/host/kernel.c`: threads (one guest thread at a time, context swapped at kernel calls),
-   semaphores, alarms, VBlank at 60 Hz, DMA controller emulated by polling CHCR.STR
-   (scratchpad copies done; VIF1/GIF only complete; renderer hooks `kernel_dma_hook`).
+   2026-10-18 status (evening): boots through IOP reboot, module loads, GAME.INI/ROMVER, pad,
+   memory card and sound RPC binds, SetGsCrt, the sound worker thread, VIF1/GIF/SPR DMA, VBlank
+   and VIF1 interrupts. Movies skipped (`hle.c`: 0038D708 intro, 003B4F18 player, 0038D5D8
+   logos, 003BCCB0/003BCE4C pre-title screens waiting on a sound stream).
+   BLOCKER: the game loads data through Treyarch's IOP streaming module `liquid_f.irx`, RPC sid
+   0x4C495144 ('LIQD'), answered with zeros now, so resource tables stay null (crash in
+   003B5E14). Seen: fno 0x25 = open (send: file name "AMALGA.PAK"/"SOUNDS.PAK", recv 16),
+   0x1021 (recv 4352), 0x1028, 0x1044 (2816-byte state block), 0x22 (stream/sound jobs).
+   Next: reverse the client (segment 00570BAC, RPC calls from func_00570BAC..00576xxx) and
+   implement LIQD reads from the ISO (`SM2_TRACE_LIQD=1` dumps requests).
+   Runtime pieces: back-edge interrupt polling (EE_POLL), hardware register accesses routed
+   through ee_hw_* in functions that address hardware, COP0 Status EIE for EI/DI, Count timer.
 4. [ ] IOP services behind SIF RPC: CD/file reads from the extracted disc, pad, sound, memory card.
 5. [ ] Threads (EE kernel threads on host threads, one guest thread running at a time).
 6. [ ] Graphics: the DMA/VIF/GIF packets the game sends -> vitaGL.

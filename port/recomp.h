@@ -60,6 +60,7 @@ void ee_syscall(u32 addr);
 extern void (*ee_syscall_hook)(u32 addr);   /* EE kernel calls: number in $v1 */
 void ee_break(u32 addr, u32 word);
 u32 ee_mfc0(int reg);
+extern u32 ee_cop0_status;        /* EIE = 0x10000: interrupts enabled */
 
 void ee_lq(int rt, u32 a);
 void ee_sq(int rt, u32 a);
@@ -83,6 +84,26 @@ void ee_qmtc2(int rt, int fs);
 u64 ee_cfc2(int reg);
 void ee_ctc2(int reg, u32 v);
 void ee_vu0(u32 w);
+
+/* Interrupts: the platform layer raises ee_irq_pending (timer, DMA done);
+ * recompiled loops check it at every back-edge. */
+extern volatile int ee_irq_pending;
+extern void (*ee_irq_hook)(void);
+void ee_irq_poll(void);
+#define EE_POLL() do { if (ee_irq_pending) ee_irq_poll(); } while (0)
+
+/* Loads/stores in functions that address hardware registers: plain memory
+ * unless the platform layer claims the address (ee_hw_hook returns 1). */
+extern int (*ee_hw_hook)(u32 addr, u64 *val, int size, int write);
+static inline u64 ee_hw_load(u32 a, int size) {
+    u64 v;
+    if (ee_hw_hook && ee_hw_hook(a, &v, size, 0)) return v;
+    return size == 8 ? MEM(u64, a) : MEM(u32, a);
+}
+static inline void ee_hw_store(u32 a, u64 v, int size) {
+    if (ee_hw_hook && ee_hw_hook(a, &v, size, 1)) return;
+    if (size == 8) MEM(u64, a) = v; else MEM(u32, a) = (u32)v;
+}
 void ee_mmi(u32 w);
 
 #endif /* RECOMP_H */
