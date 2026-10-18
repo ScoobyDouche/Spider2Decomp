@@ -854,41 +854,59 @@ def real_vcalls(cpp):
             for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), void \*\*, (0x\w+|\d+)\);$", cpp, re.M)}
     vdef.update({m.group(1): (m.group(2), 0) for m in re.finditer(r"^\s+(\w+) = \*(\w+);$", cpp, re.M)})
     fdef = {m.group(1): (m.group(2), m.group(3), m.group(4), int(m.group(5), 0))
-            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), ([^,]*?) \(\*\*\)\(([^()]*)\), (0x\w+)\);$",
+            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), ([^,]*?) \(\*\*\)\(([^()]*)\), (0x\w+|\d+)\);$",
                                  cpp, re.M)}
-    call = re.compile(r"(?:M2C_FIELD\((\w+), ([^,()]*?) \(\*\*\)\(([^()]*)\), (0x\w+)\)|\b(temp_\w+))"
-                      r"\((?:\(void \*\))?(\w+) \+ M2C_FIELD\((\w+), s16 \*, (0x\w+)\)")
+    call = re.compile(r"(?:M2C_FIELD\((\w+), ([^,()]*?) \(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)|\b(temp_\w+))"
+                      r"\((?:\(void \*\))?(\w+) \+ M2C_FIELD\((\w+), s16 \*, (0x\w+|\d+)\)")
     fm = re.search(r'^extern "C" [^\n]*\b(func_\w+)\([^;]*\) \{$', cpp, re.M)
     if not fm:
         return []
-    defs, out, pos = [], [], 0
-    for m in call.finditer(cpp):
-        if m.group(1):
-            v, rt, params, off = m.group(1), m.group(2), m.group(3), int(m.group(4), 0)
-        elif m.group(5) in fdef:
-            v, rt, params, off = fdef[m.group(5)]
-        else:
-            continue
-        this, d = m.group(6), int(m.group(8), 0)
-        if m.group(7) != v or d != off - 4 or vdef.get(v, (None,))[0] != this or d < 8 or (d - 8) % 8:
-            continue
-        voff = vdef[v][1]
-        cls = f"{fm.group(1)}_V{len(defs) + 1}"
-        ps = ", ".join(_vtype(x) for x in _split_top(params)[1:])
-        virt = " ".join(f"virtual void v{i}();" for i in range((d - 8) // 8))
-        base = f"struct {cls}B {{ char pad[{voff}]; }};\n" if voff else ""
-        defs.append(base + f"struct {cls}{f' : {cls}B' if voff else ''} {{ {virt} virtual {_vtype(rt)} f({ps}); }};\n")
-        i, depth = m.end(), 0
-        while i < len(cpp) and not (depth == 0 and cpp[i] in ",)"):
-            depth += cpp[i] in "([" and 1 or cpp[i] in ")]" and -1 or 0
-            i += 1
-        out.append(cpp[pos:m.start()] + f"(({cls} *){this})->f(")
-        pos = i + 1 if cpp[i] == "," else i
-    if not defs:
-        return []
-    body = "".join(out) + cpp[pos:]
-    at = body.index(fm.group(0))
-    return [body[:at] + "".join(defs) + body[at:]]
+    def build(drop):
+        defs, out, pos, dropped = [], [], 0, False
+        for m in call.finditer(cpp):
+            if m.group(1):
+                v, rt, params, off = m.group(1), m.group(2), m.group(3), int(m.group(4), 0)
+            elif m.group(5) in fdef:
+                v, rt, params, off = fdef[m.group(5)]
+            else:
+                continue
+            this, d = m.group(6), int(m.group(8), 0)
+            if m.group(7) != v or d != off - 4 or vdef.get(v, (None,))[0] != this or d < 8 or (d - 8) % 8:
+                continue
+            voff = vdef[v][1]
+            cls = f"{fm.group(1)}_V{len(defs) + 1}"
+            ps = [_vtype(x) for x in _split_top(params)[1:]]
+            i, depth = m.end(), 0
+            while i < len(cpp) and not (depth == 0 and cpp[i] in ",)"):
+                depth += cpp[i] in "([" and 1 or cpp[i] in ")]" and -1 or 0
+                i += 1
+            c, depth = i, 0
+            while c < len(cpp) and not (depth == 0 and cpp[c] == ")"):
+                depth += cpp[c] in "([" and 1 or cpp[c] in ")]" and -1 or 0
+                c += 1
+            args = _split_top(cpp[i + 1:c]) if cpp[i] == "," else []
+            # The object left in an argument register by chance (m2c counts it
+            # as an argument): gcc 2.9's `delete p` through a virtual
+            # destructor is a slot-0 call with flags 3.
+            if drop and args and len(args) == len(ps) and re.fullmatch(rf"(?:\(void \*\) ?)?{this}", args[-1]):
+                args, ps, dropped = args[:-1], ps[:-1], True
+            base = f"struct {cls}B {{ char pad[{voff}]; }};\n" if voff else ""
+            ext = f" : {cls}B" if voff else ""
+            if drop and d == 8 and args == ["3"] and rt.strip() == "void":
+                defs.append(base + f"struct {cls}{ext} {{ virtual ~{cls}(); }};\n")
+                out.append(cpp[pos:m.start()] + f"delete ({cls} *){this}")
+            else:
+                virt = " ".join(f"virtual void v{k}();" for k in range((d - 8) // 8))
+                defs.append(base + f"struct {cls}{ext} {{ {virt} virtual {_vtype(rt)} f({', '.join(ps)}); }};\n")
+                out.append(cpp[pos:m.start()] + f"(({cls} *){this})->f({', '.join(args)})")
+            pos = c + 1
+        if not defs or (drop and not dropped):
+            return None
+        body = "".join(out) + cpp[pos:]
+        at = body.index(fm.group(0))
+        return body[:at] + "".join(defs) + body[at:]
+
+    return [b for b in (build(False), build(True)) if b]
 
 
 DUP_CALL = re.compile(r"\b(?!M2C_FIELD\b|sizeof\b)[A-Za-z_]\w*\s*\(")

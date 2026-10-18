@@ -212,7 +212,33 @@ extern "C" void func_003237CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x124) = func_00304244(func_003C7EA0(0x14), arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323804);
+/* m2c --context */
+struct func_00323804_V1 { virtual ~func_00323804_V1(); };
+struct func_00323804_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void f(); };
+extern "C" void func_00323804(void *arg0) {
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x124);
+    if (M2C_FIELD(temp_6, s8 *, 8) != 0) {
+        goto block_2;
+    }
+    temp_2 = M2C_FIELD(temp_6, void **, 0);
+    goto block_5;
+block_2:
+    if (temp_6 == NULL) {
+        goto block_6;
+    }
+    temp_2_2 = M2C_FIELD(temp_6, void **, 0);
+    delete (func_00323804_V1 *)temp_6;
+    goto block_6;
+block_5:
+    ((func_00323804_V2 *)temp_6)->f();
+block_6:
+    M2C_FIELD(arg0, void **, 0x124) = NULL;
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032386C);
 

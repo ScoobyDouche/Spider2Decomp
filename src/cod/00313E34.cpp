@@ -27,13 +27,50 @@ extern "C" void func_00314468(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_0031449C);
+/* m2c --context */
+struct func_0031449C_V1B { char pad[8]; };
+struct func_0031449C_V1 : func_0031449C_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual f32 f(); };
+extern "C" f32 func_0031449C(void *arg0) {
+    void *temp_2;
+    void *temp_5;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003144E0);
+    temp_5 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 8);
+        return ((func_0031449C_V1 *)temp_5)->f();
+    }
+    return 1.0f;
+}
+
+/* m2c --context */
+struct func_003144E0_V1B { char pad[8]; };
+struct func_003144E0_V1 : func_003144E0_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(); };
+extern "C" void func_003144E0(void *arg0) {
+    void *temp_2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 8);
+        ((func_003144E0_V1 *)temp_5)->f();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314514);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314594);
+/* m2c --context */
+struct func_00314594_V1B { char pad[8]; };
+struct func_00314594_V1 : func_00314594_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f(s32, s32); };
+extern "C" void func_00314594(void *arg0) {
+    void *temp_2;
+    void *temp_7;
+
+    temp_7 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_7 != NULL) {
+        temp_2 = M2C_FIELD(temp_7, void **, 8);
+        ((func_00314594_V1 *)temp_7)->f(0, M2C_FIELD(arg0, s32 *, 4) & 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003145D0);
 
@@ -90,7 +127,31 @@ extern "C" void func_00314824(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314878);
+/* m2c --context */
+struct func_00314878_V1B { char pad[12]; };
+struct func_00314878_V1 : func_00314878_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual s32 f(); };
+struct func_00314878_V2B { char pad[12]; };
+struct func_00314878_V2 : func_00314878_V2B { virtual ~func_00314878_V2(); };
+extern "C" void func_00314878(void *arg0) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_5;
+    void *temp_6;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0xBC);
+    if (temp_5 != NULL) {
+        temp_3 = M2C_FIELD(temp_5, void **, 0xC);
+        if (((func_00314878_V1 *)temp_5)->f() != 0) {
+            temp_6 = M2C_FIELD(arg0, void **, 0xBC);
+            if (temp_6 != NULL) {
+                temp_2 = M2C_FIELD(temp_6, void **, 0xC);
+                delete (func_00314878_V2 *)temp_6;
+            }
+        }
+        M2C_FIELD(arg0, void **, 0xBC) = NULL;
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & ~2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003148F4);
 
@@ -118,7 +179,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315B40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315CC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315DAC);
+/* m2c --context */
+struct func_00315DAC_V1B { char pad[12]; };
+struct func_00315DAC_V1 : func_00315DAC_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual f32 f(); };
+extern "C" f32 func_00315DAC(void *arg0) {
+    void *temp_2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0xBC);
+    if (temp_5 == NULL) {
+        goto block_2;
+    }
+    temp_2 = M2C_FIELD(temp_5, void **, 0xC);
+    goto block_4;
+block_2:
+    return 0.0f;
+block_4:
+    return ((func_00315DAC_V1 *)temp_5)->f();
+}
 
 extern "C" void func_00315DE4(void) {
 }

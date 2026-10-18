@@ -31,14 +31,48 @@ extern "C" void func_002ED524(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002ED52C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002ED7C4);
+/* m2c --context */
+struct func_002ED7C4_V1B { char pad[8]; };
+struct func_002ED7C4_V1 : func_002ED7C4_V1B { virtual void v0(); virtual s32 f(); };
+extern "C" s32 func_002ED7C4(void *arg0) {
+    void *temp_3;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x238);
+    if (temp_5 == NULL) {
+        goto block_2;
+    }
+    temp_3 = M2C_FIELD(temp_5, void **, 8);
+    goto block_4;
+block_2:
+    return -1;
+block_4:
+    return ((func_002ED7C4_V1 *)temp_5)->f();
+}
 
 /* m2c --context */
 extern "C" void func_002ED7FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x240) = (s32) M2C_FIELD((arg0 + (arg1 << 2)), s32 *, 0x200);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002ED810);
+/* m2c --context */
+struct func_002ED810_V1B { char pad[8]; };
+struct func_002ED810_V1 : func_002ED810_V1B { virtual void v0(); virtual s32 f(); };
+extern "C" s32 func_002ED810(void *arg0) {
+    void *temp_3;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x23C);
+    if (temp_5 == NULL) {
+        goto block_2;
+    }
+    temp_3 = M2C_FIELD(temp_5, void **, 8);
+    goto block_4;
+block_2:
+    return -1;
+block_4:
+    return ((func_002ED810_V1 *)temp_5)->f();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002ED848);
 

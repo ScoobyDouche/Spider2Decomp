@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00145BA0);
 
@@ -32,7 +33,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146168);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146210);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_001462C8);
+/* m2c --context */
+struct func_001462C8_V1B { char pad[20]; };
+struct func_001462C8_V1 : func_001462C8_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void f(); };
+extern "C" void func_001462C8(void *arg0) {
+    void *temp_2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x164);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 0x14);
+        ((func_001462C8_V1 *)temp_5)->f();
+    }
+}
 
 extern "C" void func_001462FC(void) {
 }
@@ -43,11 +56,51 @@ INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146428);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_001465AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146800);
+/* m2c --context */
+extern "C" void func_00143A30__00146800(void *) __asm__("func_00143A30");
+struct func_00146800_V1B { char pad[20]; };
+struct func_00146800_V1 : func_00146800_V1B { virtual void v0(); virtual void f(); };
+extern "C" void func_00146800(void *arg0) {
+    void *temp_2;
+    void *temp_5;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146844);
+    func_00143A30__00146800(arg0);
+    temp_5 = M2C_FIELD(arg0, void **, 0x164);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 0x14);
+        ((func_00146800_V1 *)temp_5)->f();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146888);
+/* m2c --context */
+extern "C" void func_00143A18__00146844(void *) __asm__("func_00143A18");
+struct func_00146844_V1B { char pad[20]; };
+struct func_00146844_V1 : func_00146844_V1B {  virtual void f(); };
+extern "C" void func_00146844(void *arg0) {
+    void *temp_2;
+    void *temp_5;
+
+    func_00143A18__00146844(arg0);
+    temp_5 = M2C_FIELD(arg0, void **, 0x164);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 0x14);
+        ((func_00146844_V1 *)temp_5)->f();
+    }
+}
+
+/* m2c --context */
+struct func_00146888_V1B { char pad[20]; };
+struct func_00146888_V1 : func_00146888_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void f(); };
+extern "C" void func_00146888(void *arg0) {
+    void *temp_2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x164);
+    if (temp_5 != NULL) {
+        temp_2 = M2C_FIELD(temp_5, void **, 0x14);
+        ((func_00146888_V1 *)temp_5)->f();
+    }
+}
 
 extern "C" void func_001468BC(void) {
 }

@@ -85,7 +85,20 @@ extern "C" void func_002FFD34(Unk002FFD34_0* a4, float f12) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FFD3C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FFD80);
+/* m2c --context */
+struct func_002FFD80_V1B { char pad[28]; };
+struct func_002FFD80_V1 : func_002FFD80_V1B { virtual ~func_002FFD80_V1(); };
+extern "C" void func_002FFD80(void *arg0) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0xD0);
+    if ((M2C_FIELD(temp_6, s8 *, 0x18) != 0) && (temp_6 != NULL)) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x1C);
+        delete (func_002FFD80_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, void **, 0xD0) = NULL;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002FE174", D_00647E00);
 

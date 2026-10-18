@@ -868,9 +868,29 @@ extern "C" void func_003902D8(void *arg0) {
     ((func_003902D8_V1 *)temp_3)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390304);
+/* m2c --context */
+struct func_00390304_V1B { char pad[76]; };
+struct func_00390304_V1 : func_00390304_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual s32 f(); };
+extern "C" void func_00390304(void *arg0) {
+    void *temp_3;
+    void *temp_5;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390330);
+    temp_5 = M2C_FIELD(arg0, void **, 0x20);
+    temp_3 = M2C_FIELD(temp_5, void **, 0x4C);
+    ((func_00390304_V1 *)temp_5)->f();
+}
+
+/* m2c --context */
+struct func_00390330_V1B { char pad[76]; };
+struct func_00390330_V1 : func_00390330_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual s32 f(); };
+extern "C" void func_00390330(void *arg0) {
+    void *temp_3;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x20);
+    temp_3 = M2C_FIELD(temp_5, void **, 0x4C);
+    ((func_00390330_V1 *)temp_5)->f();
+}
 
 /* m2c --context */
 struct func_0039035C_V1B { char pad[76]; };
@@ -1309,7 +1329,26 @@ extern "C" void func_003908EC(void *arg0) {
     ((func_003908EC_V1 *)arg0)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390914);
+/* m2c --context */
+extern "C" void func_00350B24__00390914(void *, s32) __asm__("func_00350B24");
+extern "C" void func_00457DD0__00390914(s32, s32) __asm__("func_00457DD0");
+extern "C" M2C_UNK D_00657E98__00390914 __asm__("D_00657E98");
+
+struct func_00390914_V1B { char pad[76]; };
+struct func_00390914_V1 : func_00390914_V1B { virtual ~func_00390914_V1(); };
+extern "C" void func_00390914(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_00657E98__00390914;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00390914_V1 *)temp_6;
+    }
+    func_00457DD0__00390914((s32) (arg0 + 0x8C), 2);
+    func_00350B24__00390914(arg0, arg1);
+}
 
 extern "C" void func_00390984(void) {
 }
@@ -1422,7 +1461,28 @@ extern "C" int func_00390BB8(Unk00390BB8_0* a4) {
     return a4->f54;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390BC0);
+/* m2c --context */
+extern "C" void func_003C7EF0__00390BC0(s32) __asm__("func_003C7EF0");
+extern "C" void func_00457DD0__00390BC0(s32, s32) __asm__("func_00457DD0");
+extern "C" M2C_UNK D_00657198__00390BC0 __asm__("D_00657198");
+
+struct func_00390BC0_V1B { char pad[76]; };
+struct func_00390BC0_V1 : func_00390BC0_V1B { virtual ~func_00390BC0_V1(); };
+extern "C" void func_00390BC0(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0);
+    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_00657198__00390BC0;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00390BC0_V1 *)temp_6;
+    }
+    func_00457DD0__00390BC0((s32) (arg0 + 4), 2);
+    if (arg1 & 1) {
+        func_003C7EF0__00390BC0((s32) arg0);
+    }
+}
 
 extern "C" M2C_UNK func_003C7EF0__00390C38(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00657140__00390C38 __asm__("D_00657140");
@@ -1484,7 +1544,28 @@ extern "C" void func_00390CD4(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390D04);
+/* m2c --context */
+extern "C" void func_003C7EF0__00390D04(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00656FE8__00390D04 __asm__("D_00656FE8");
+extern "C" M2C_UNK D_00657100__00390D04 __asm__("D_00657100");
+
+struct func_00390D04_V1B { char pad[76]; };
+struct func_00390D04_V1 : func_00390D04_V1B { virtual ~func_00390D04_V1(); };
+extern "C" void func_00390D04(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x3C);
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00656FE8__00390D04;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00390D04_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657100__00390D04;
+    if (arg1 & 1) {
+        func_003C7EF0__00390D04((s32) arg0);
+    }
+}
 
 extern "C" M2C_UNK func_003C7EF0__00390D78(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00657100__00390D78 __asm__("D_00657100");
@@ -1531,7 +1612,28 @@ extern "C" void func_00390DE0(void *arg0, s32 arg1) {
 extern "C" void func_00390E10(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390E18);
+/* m2c --context */
+extern "C" void func_003C7EF0__00390E18(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00656EE0__00390E18 __asm__("D_00656EE0");
+extern "C" M2C_UNK D_00657100__00390E18 __asm__("D_00657100");
+
+struct func_00390E18_V1B { char pad[76]; };
+struct func_00390E18_V1 : func_00390E18_V1B { virtual ~func_00390E18_V1(); };
+extern "C" void func_00390E18(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00656EE0__00390E18;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00390E18_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657100__00390E18;
+    if (arg1 & 1) {
+        func_003C7EF0__00390E18((s32) arg0);
+    }
+}
 
 extern "C" M2C_UNK func_003C7EF0__00390E8C(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00657100__00390E8C __asm__("D_00657100");
@@ -1621,7 +1723,28 @@ extern "C" void func_00390FA4(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390FD4);
+/* m2c --context */
+extern "C" void func_003C7EF0__00390FD4(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00656C50__00390FD4 __asm__("D_00656C50");
+extern "C" M2C_UNK D_00657100__00390FD4 __asm__("D_00657100");
+
+struct func_00390FD4_V1B { char pad[76]; };
+struct func_00390FD4_V1 : func_00390FD4_V1B { virtual ~func_00390FD4_V1(); };
+extern "C" void func_00390FD4(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 8);
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00656C50__00390FD4;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00390FD4_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657100__00390FD4;
+    if (arg1 & 1) {
+        func_003C7EF0__00390FD4((s32) arg0);
+    }
+}
 
 extern "C" M2C_UNK func_003C7EF0__00391048(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00656C20__00391048 __asm__("D_00656C20");
@@ -1905,7 +2028,19 @@ extern "C" void func_00394584(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_003945D4);
+/* m2c --context */
+struct func_003945D4_V1 { virtual ~func_003945D4_V1(); };
+extern "C" void func_003945D4(void *arg0) {
+    void **temp_6;
+    void *temp_2;
+
+    temp_6 = M2C_FIELD(arg0, void ***, 4);
+    if (temp_6 != NULL) {
+        temp_2 = *temp_6;
+        delete (func_003945D4_V1 *)temp_6;
+        M2C_FIELD(arg0, void ***, 4) = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00394618);
 
@@ -1945,7 +2080,25 @@ extern "C" void func_00394DA0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00394DD0);
+/* m2c --context */
+struct func_00394DD0_V1 { virtual void v0(); virtual void v1(); virtual void f(void *, s32); };
+extern "C" void func_00394DD0(void *arg0, s32 arg1) {
+    s32 temp_6;
+    void **temp_7;
+    void *temp_2;
+
+    if (arg1 != 0) {
+        temp_6 = M2C_FIELD(arg0, s32 *, 0);
+        if (temp_6 != 0) {
+            temp_7 = M2C_FIELD(arg0, void ***, 4);
+            if (temp_7 != NULL) {
+                temp_2 = *temp_7;
+                ((func_00394DD0_V1 *)temp_7)->f(arg0, temp_6);
+            }
+        }
+    }
+    M2C_FIELD(arg0, s8 *, 0xA) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00394E24);
 

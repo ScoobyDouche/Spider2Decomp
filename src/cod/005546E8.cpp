@@ -155,7 +155,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558428);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558594);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_005585FC);
+/* m2c --context */
+extern "C" void **D_00612370__005585FC __asm__("D_00612370");
+
+struct func_005585FC_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void f(s32); };
+extern "C" void func_005585FC(void *arg0) {
+    void *temp_2;
+
+    temp_2 = *D_00612370__005585FC;
+    ((func_005585FC_V1 *)D_00612370__005585FC)->f(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x184));
+}
 
 struct Unk00558634_0;
 struct Unk00558634_0 {

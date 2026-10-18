@@ -5,7 +5,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00251B40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00252110);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00252154);
+/* m2c --context */
+struct func_00252154_V1B { char pad[24]; };
+struct func_00252154_V1 : func_00252154_V1B { virtual ~func_00252154_V1(); };
+extern "C" void func_00252154(void *arg0, void *arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x14);
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x18);
+        delete (func_00252154_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, void **, 0x14) = arg1;
+}
 
 extern "C" void func_002521A4(void) {
 }

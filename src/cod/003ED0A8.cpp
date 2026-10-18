@@ -43,7 +43,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED964);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDA20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDB38);
+/* m2c --context */
+struct func_003EDB38_V1B { char pad[8]; };
+struct func_003EDB38_V1 : func_003EDB38_V1B { virtual ~func_003EDB38_V1(); };
+extern "C" void func_003EDB38(void *arg0) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 8);
+        delete (func_003EDB38_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, void **, 0xA0) = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDB7C);
 

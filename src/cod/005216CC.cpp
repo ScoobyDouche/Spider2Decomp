@@ -180,7 +180,15 @@ extern "C" void func_0052653C(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526548);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526654);
+struct func_00526654_V1 {  virtual void f(); };
+extern "C" void func_00526654(void **arg0) {
+    void *temp_2;
+
+    if (arg0 != NULL) {
+        temp_2 = *arg0;
+        ((func_00526654_V1 *)arg0)->f();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526684);
 
@@ -196,9 +204,26 @@ extern "C" void func_005266F8(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526718);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526748);
+struct func_00526748_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f(); };
+extern "C" void func_00526748(void **arg0) {
+    void *temp_2;
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526778);
+    if (arg0 != NULL) {
+        temp_2 = *arg0;
+        ((func_00526748_V1 *)arg0)->f();
+    }
+}
+
+struct func_00526778_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual s32 f(); };
+extern "C" s32 func_00526778(void **arg0) {
+    void *temp_3;
+
+    if (arg0 != NULL) {
+        temp_3 = *arg0;
+        return ((func_00526778_V1 *)arg0)->f() != 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_005267B4);
 
@@ -229,7 +254,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_005269C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526A4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526AE0);
+/* m2c --context */
+extern "C" M2C_UNK func_0058C0A8__00526AE0(M2C_UNK *, s32) __asm__("func_0058C0A8");
+extern "C" void **D_00612370__00526AE0 __asm__("D_00612370");
+extern "C" M2C_UNK D_006A0A60__00526AE0 __asm__("D_006A0A60");
+
+struct func_00526AE0_V1 { virtual void v0(); virtual void f(void *); };
+extern "C" void func_00526AE0(s32 arg0) {
+    void *temp_2;
+
+    func_0058C0A8__00526AE0(&D_006A0A60__00526AE0, arg0);
+    temp_2 = *D_00612370__00526AE0;
+    ((func_00526AE0_V1 *)D_00612370__00526AE0)->f(&D_006A0A60__00526AE0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526B30);
 

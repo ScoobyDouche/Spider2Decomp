@@ -136,7 +136,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E5CF8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E5D2C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6398);
+/* m2c --context */
+struct func_001E6398_V1B { char pad[16]; };
+struct func_001E6398_V1 : func_001E6398_V1B {  virtual s32 f(s32); };
+extern "C" s32 func_001E6398(void *arg0, s32 arg1) {
+    s32 temp_5;
+    s32 var_2;
+    void *temp_3;
+    void *temp_6;
+
+    temp_5 = M2C_FIELD(({ s32 sm2_m = arg1 * 0x38; arg0 + sm2_m; }), s32 *, 0x2BC);
+    var_2 = 0;
+    if (temp_5 != 0) {
+        temp_6 = M2C_FIELD(arg0, void **, 0x20);
+        if (temp_6 != NULL) {
+            temp_3 = M2C_FIELD(temp_6, void **, 0x10);
+            var_2 = ((func_001E6398_V1 *)temp_6)->f(temp_5) != 0;
+        }
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E63E8);
 

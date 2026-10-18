@@ -5,11 +5,65 @@ INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A3F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A6F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A75C);
+/* m2c --context */
+extern "C" s32 func_00108BBC__0010A75C(void *, void *) __asm__("func_00108BBC");
+struct func_0010A75C_V1B { char pad[16]; };
+struct func_0010A75C_V1 : func_0010A75C_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual s32 f(s32, s32, s32); };
+extern "C" s32 func_0010A75C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 temp_2;
+    void *temp_3;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A7C8);
+    temp_2 = func_00108BBC__0010A75C(arg0, (void *) arg1);
+    if (temp_2 == 0) {
+        goto block_2;
+    }
+    temp_3 = M2C_FIELD(temp_2, void **, 0x10);
+    goto block_4;
+block_2:
+    return 0;
+block_4:
+    return ((func_0010A75C_V1 *)temp_2)->f(arg2, arg3, arg4);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A834);
+/* m2c --context */
+extern "C" s32 func_00108BBC__0010A7C8(void *, void *) __asm__("func_00108BBC");
+struct func_0010A7C8_V1B { char pad[16]; };
+struct func_0010A7C8_V1 : func_0010A7C8_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual s32 f(s32, s32, s32); };
+extern "C" s32 func_0010A7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 temp_2;
+    void *temp_3;
+
+    temp_2 = func_00108BBC__0010A7C8(arg0, (void *) arg1);
+    if (temp_2 == 0) {
+        goto block_2;
+    }
+    temp_3 = M2C_FIELD(temp_2, void **, 0x10);
+    goto block_4;
+block_2:
+    return 0;
+block_4:
+    return ((func_0010A7C8_V1 *)temp_2)->f(arg2, arg3, arg4);
+}
+
+/* m2c --context */
+extern "C" s32 func_00108BBC__0010A834(void *, void *) __asm__("func_00108BBC");
+struct func_0010A834_V1B { char pad[16]; };
+struct func_0010A834_V1 : func_0010A834_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual s32 f(s32, s32, s32); };
+extern "C" s32 func_0010A834(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 temp_2;
+    void *temp_3;
+
+    temp_2 = func_00108BBC__0010A834(arg0, (void *) arg1);
+    if (temp_2 == 0) {
+        goto block_2;
+    }
+    temp_3 = M2C_FIELD(temp_2, void **, 0x10);
+    goto block_4;
+block_2:
+    return 0;
+block_4:
+    return ((func_0010A834_V1 *)temp_2)->f(arg2, arg3, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A8A0);
 

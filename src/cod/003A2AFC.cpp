@@ -77,7 +77,18 @@ block_10:
     return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3650);
+struct func_003A3650_V1 { virtual ~func_003A3650_V1(); };
+extern "C" void func_003A3650(s32, void **arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = *arg1;
+    *arg1 = M2C_FIELD(temp_6, void **, 0x50);
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0);
+        delete (func_003A3650_V1 *)temp_6;
+    }
+}
 
 extern "C" void func_003A368C(void) {
 }

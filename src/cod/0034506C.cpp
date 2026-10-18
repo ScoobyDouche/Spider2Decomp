@@ -78,7 +78,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345684);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345710);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003457C0);
+struct func_003457C0_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual s32 f(s32); };
+extern "C" void func_003457C0(void *arg0, void **arg1) {
+    void *temp_3;
+
+    temp_3 = *arg1;
+    ((func_003457C0_V1 *)arg1)->f(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003457F4);
 

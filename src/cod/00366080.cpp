@@ -201,7 +201,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003687D4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368840);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368AE4);
+/* m2c --context */
+extern "C" void func_00350B24__00368AE4(void *, s32) __asm__("func_00350B24");
+extern "C" M2C_UNK D_00657A18__00368AE4 __asm__("D_00657A18");
+
+struct func_00368AE4_V1B { char pad[76]; };
+struct func_00368AE4_V1 : func_00368AE4_V1B { virtual ~func_00368AE4_V1(); };
+extern "C" void func_00368AE4(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0xB8);
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_00657A18__00368AE4;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_00368AE4_V1 *)temp_6;
+    }
+    func_00350B24__00368AE4(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368B48);
 
@@ -361,7 +378,33 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00366080", D_00654330);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00369A14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_0036A1E4);
+/* m2c --context */
+extern "C" void func_00350B24__0036A1E4(void *, s32) __asm__("func_00350B24");
+extern "C" M2C_UNK D_00657870__0036A1E4 __asm__("D_00657870");
+
+struct func_0036A1E4_V1B { char pad[76]; };
+struct func_0036A1E4_V1 : func_0036A1E4_V1B { virtual ~func_0036A1E4_V1(); };
+struct func_0036A1E4_V2B { char pad[76]; };
+struct func_0036A1E4_V2 : func_0036A1E4_V2B { virtual ~func_0036A1E4_V2(); };
+extern "C" void func_0036A1E4(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_6;
+    void *temp_6_2;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_00657870__0036A1E4;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_0036A1E4_V1 *)temp_6;
+    }
+    temp_6_2 = M2C_FIELD(arg0, void **, 0x64);
+    if (temp_6_2 != NULL) {
+        temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x4C);
+        delete (func_0036A1E4_V2 *)temp_6_2;
+    }
+    func_00350B24__0036A1E4(arg0, arg1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00366080", D_00654350);
 

@@ -25,4 +25,64 @@ INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_003524DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_00352664);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_003526F4);
+/* m2c --context */
+extern "C" void func_003C7EF0__003526F4(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00656980__003526F4 __asm__("D_00656980");
+
+struct func_003526F4_V1B { char pad[388]; };
+struct func_003526F4_V1 : func_003526F4_V1B { virtual ~func_003526F4_V1(); };
+struct func_003526F4_V2B { char pad[60]; };
+struct func_003526F4_V2 : func_003526F4_V2B { virtual ~func_003526F4_V2(); };
+struct func_003526F4_V3B { char pad[60]; };
+struct func_003526F4_V3 : func_003526F4_V3B { virtual ~func_003526F4_V3(); };
+struct func_003526F4_V4B { char pad[76]; };
+struct func_003526F4_V4 : func_003526F4_V4B { virtual ~func_003526F4_V4(); };
+struct func_003526F4_V5B { char pad[76]; };
+struct func_003526F4_V5 : func_003526F4_V5B { virtual ~func_003526F4_V5(); };
+extern "C" void func_003526F4(void *arg0, s32 arg1) {
+    void *temp_16;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_2_5;
+    void *temp_6;
+    void *temp_6_2;
+    void *temp_6_3;
+    void *temp_6_4;
+    void *temp_6_5;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x18);
+    M2C_FIELD(arg0, M2C_UNK **, 0x34) = &D_00656980__003526F4;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x184);
+        delete (func_003526F4_V1 *)temp_6;
+    }
+    temp_6_2 = M2C_FIELD(arg0, void **, 0x1C);
+    if (temp_6_2 != NULL) {
+        temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x3C);
+        delete (func_003526F4_V2 *)temp_6_2;
+    }
+    temp_6_3 = M2C_FIELD(arg0, void **, 0x20);
+    if (temp_6_3 != NULL) {
+        temp_2_3 = M2C_FIELD(temp_6_3, void **, 0x3C);
+        delete (func_003526F4_V3 *)temp_6_3;
+    }
+    temp_16 = M2C_FIELD(arg0, void **, 0x24);
+    if (temp_16 != NULL) {
+        temp_6_4 = M2C_FIELD(temp_16, void **, 0xC);
+        if (temp_6_4 != NULL) {
+            temp_2_4 = M2C_FIELD(temp_6_4, void **, 0x4C);
+            delete (func_003526F4_V4 *)temp_6_4;
+        }
+        func_003C7EF0__003526F4((s32) temp_16);
+    }
+    temp_6_5 = M2C_FIELD(arg0, void **, 0x28);
+    if (temp_6_5 != NULL) {
+        temp_2_5 = M2C_FIELD(temp_6_5, void **, 0x4C);
+        delete (func_003526F4_V5 *)temp_6_5;
+    }
+    if (arg1 & 1) {
+        func_003C7EF0__003526F4((s32) arg0);
+    }
+}

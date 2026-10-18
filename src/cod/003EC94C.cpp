@@ -23,4 +23,20 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003EC94C", D_00661A70);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EC94C", func_003ECF80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EC94C", func_003ED044);
+/* m2c --context */
+extern "C" void func_00313884__003ED044(void *, s32) __asm__("func_00313884");
+extern "C" M2C_UNK D_00665418__003ED044 __asm__("D_00665418");
+
+struct func_003ED044_V1 { virtual ~func_003ED044_V1(); };
+extern "C" void func_003ED044(void *arg0, s32 arg1) {
+    void **temp_6;
+    void *temp_2;
+
+    temp_6 = M2C_FIELD(arg0, void ***, 0xD0);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00665418__003ED044;
+    if (temp_6 != NULL) {
+        temp_2 = *temp_6;
+        delete (func_003ED044_V1 *)temp_6;
+    }
+    func_00313884__003ED044(arg0, arg1);
+}

@@ -39,4 +39,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036D9A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036DD44);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036DDAC);
+/* m2c --context */
+extern "C" void func_003C7EF0__0036DDAC(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_00657070__0036DDAC __asm__("D_00657070");
+extern "C" M2C_UNK D_00657100__0036DDAC __asm__("D_00657100");
+
+struct func_0036DDAC_V1B { char pad[76]; };
+struct func_0036DDAC_V1 : func_0036DDAC_V1B { virtual ~func_0036DDAC_V1(); };
+extern "C" void func_0036DDAC(void *arg0, s32 arg1) {
+    void *temp_2;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x18);
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657070__0036DDAC;
+    if (temp_6 != NULL) {
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        delete (func_0036DDAC_V1 *)temp_6;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657100__0036DDAC;
+    if (arg1 & 1) {
+        func_003C7EF0__0036DDAC((s32) arg0);
+    }
+}
