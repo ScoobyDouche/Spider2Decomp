@@ -7,11 +7,12 @@ gcc $CF -c port/host/boot.c -o build/rco_boot.o
 gcc $CF -c port/host/hle.c -o build/rco_hle.o
 gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
+gcc $CF -c port/host/window.c -o build/rco_window.o
 for g in vu vu0 vif1 gif gs dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
 gcc $CF -c port/host/pad.c -o build/rco_pad.o
 gcc $CF -c port/host/start.c -o build/rco_start.o
 gcc $CF -D_FILE_OFFSET_BITS=64 -c port/host/iso.c -o build/rco_iso.o
 gcc $CF -c port/runtime.c -o build/rco/runtime.o
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_pad.o build/rco_start.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_window.o build/rco_liqd.o build/rco_pad.o build/rco_start.o build/rco_gpu_*.o build/rc/syms.ld /usr/lib/i386-linux-gnu/libSDL2-2.0.so.0 /usr/lib/i386-linux-gnu/libGL.so.1 -lpthread -lm
 exec timeout "${TIMEOUT:-20}" build/sm2_boot "Spider-Man 2 (USA).iso"

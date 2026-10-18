@@ -1,15 +1,18 @@
-/* The Linux host's display: at VSync, the GS's displayed picture is written
- * to build/frames/ every SM2_DUMP VBlanks (PPM), with the GPU counters. */
+/* The Linux host's display: at VSync, the GS's displayed picture goes to the
+ * window (window.c; not with SM2_HEADLESS=1 or without $DISPLAY) and is
+ * written to build/frames/ every SM2_DUMP VBlanks (PPM), with the GPU counters. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 #include "recomp.h"
 #include "gpu/gpu.h"
+#include "window.h"
 
 extern void (*kernel_vsync_hook)(void);
 extern u32 kernel_vblank_count;
 
 static int every;
+static int windowed = -1;
 static u32 pic[1024 * 1024];
 
 void pad_vsync(void);
@@ -27,8 +30,16 @@ static void vsync(void) {
         if (f) { fwrite(gs_vram, 1, sizeof gs_vram, f); fclose(f); }
         fprintf(stderr, "[display] VRAM dumped at vblank %u\n", kernel_vblank_count);
     }
-    if (!every || kernel_vblank_count % every) return;
     int w, h;
+    if (windowed < 0) windowed = getenv("DISPLAY") && !getenv("SM2_HEADLESS") && window_open();
+    if (windowed && gs_display(pic, 1024, 1024, &w, &h) && w && h) {
+        static u64 last_fb;
+        volatile u64 *priv = (volatile u64 *)gpu_host(0x12000000u);
+        u64 fb = priv[0x70 / 8] ^ priv[0x90 / 8] << 1;  /* DISPFB1/2: the game flipped */
+        window_frame(pic, w, h, fb != last_fb);
+        last_fb = fb;
+    }
+    if (!every || kernel_vblank_count % every) return;
     if (!gs_display(pic, 1024, 1024, &w, &h)) { fprintf(stderr, "[display] no circuit enabled\n"); return; }
     char path[64];
     mkdir("build/frames", 0777);

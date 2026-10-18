@@ -124,6 +124,12 @@ Linux host (32-bit, for debugging):
     port/host/run.sh                       # relink after editing port/, run with the ISO in the repo root
     SM2_DUMP=60 port/host/run.sh           # also write the displayed picture every 60 VBlanks to build/frames/
     SM2_PAD="700-706:CROSS,1400-1406:START" port/host/run.sh    # scripted buttons (VBlank ranges)
+    TIMEOUT=0 port/host/run.sh             # no time limit (run.sh stops the game after 20 s by default)
+
+The game opens a window (port/host/window.c; SM2_HEADLESS=1 for none), title bar = game fps.
+Keyboard: WASD left stick, IJKL right stick, arrows D-pad, Space cross, E circle, F square,
+R triangle, Q L1, Left Shift R1, 1 L2, 3 R2, Z L3, C R3, Return start, Backspace select,
+Escape quits. A game controller (SDL mapping) works too.
 
 Debug switches: `SM2_TRACE_LIQD`, `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
 `SM2_GIFLOG`, `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
