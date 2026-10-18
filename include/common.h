@@ -3,7 +3,7 @@
 
 #include "include_asm.h"
 
-#if !defined(M2CTX) && !defined(PERMUTER)
+#if !defined(M2CTX) && !defined(PERMUTER) && !defined(SM2_PORT)
 /* Jump-table targets must be global: the tables still live in the shared
  * .rodata blob, not next to their function. (splat regenerates labels.inc,
  * so the override lives here.) */
@@ -22,8 +22,14 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#ifdef SM2_PORT
+/* The EE's long is 64-bit; a 32-bit port's isn't. */
+typedef signed long long s64;
+typedef unsigned long long u64;
+#else
 typedef signed long s64;
 typedef unsigned long u64;
+#endif
 typedef float f32;
 typedef double f64;
 

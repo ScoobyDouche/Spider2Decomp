@@ -14,20 +14,11 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-
 extern "C" float sqrtf(float);
 
 /* EE FPU max.s / min.s */
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))
-
-/* sync (inline asm in the game) */
-#define M2C_SYNC() __asm__ volatile("sync")
-
-/* COP0 register read (inline asm in the game; $9 is the Count timer) */
-#define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })
 
 /* lwl/lwr (swl/swr as an lvalue): a 4-byte access at alignment below 4 */
 struct M2C_UW { int w; } __attribute__((packed));
@@ -40,6 +31,66 @@ typedef struct { int w[2]; } M2C_U64;
 template <int N> struct M2C_UBYTES { int w[N / 4]; };
 #define M2C_UCOPY(dst, doff, src, soff, n) \
     (*(M2C_UBYTES<n> *)((s8 *)(dst) + (doff)) = *(M2C_UBYTES<n> *)((s8 *)(src) + (soff)))
+
+#ifdef SM2_PORT
+/* A port's stand-ins for the EE-only pieces above: a 128-bit value with the
+ * MMI lane operations written out, sync as a compiler barrier, and the COP0
+ * Count timer from the host (sm2_port_cycles). */
+struct u128 {
+    u32 w[4];
+    u128() {}
+    template <typename T> u128(T v) { u64 x = (u64)(s64)v; w[0] = (u32)x; w[1] = (u32)(x >> 32); w[2] = w[3] = (s64)v < 0 ? ~0u : 0; }
+    template <typename T> operator T() const { return (T)(((u64)w[1] << 32) | w[0]); }
+    u16 h(int i) const { return (u16)(w[i >> 1] >> ((i & 1) * 16)); }
+    void set_h(int i, u16 v) { w[i >> 1] = (w[i >> 1] & ~(0xFFFFu << ((i & 1) * 16))) | ((u32)v << ((i & 1) * 16)); }
+    u8 b(int i) const { return (u8)(w[i >> 2] >> ((i & 3) * 8)); }
+    void set_b(int i, u8 v) { w[i >> 2] = (w[i >> 2] & ~(0xFFu << ((i & 3) * 8))) | ((u32)v << ((i & 3) * 8)); }
+};
+typedef u128 s128;
+static inline u128 m2c_w4(u32 a, u32 b, u32 c, u32 d) { u128 r; r.w[0] = a; r.w[1] = b; r.w[2] = c; r.w[3] = d; return r; }
+static inline u128 M2C_PEXTLW(u128 s, u128 t) { return m2c_w4(t.w[0], s.w[0], t.w[1], s.w[1]); }
+static inline u128 M2C_PEXTUW(u128 s, u128 t) { return m2c_w4(t.w[2], s.w[2], t.w[3], s.w[3]); }
+static inline u128 M2C_PCPYLD(u128 s, u128 t) { return m2c_w4(t.w[0], t.w[1], s.w[0], s.w[1]); }
+static inline u128 M2C_PCPYUD(u128 s, u128 t) { return m2c_w4(s.w[2], s.w[3], t.w[2], t.w[3]); }
+static inline u128 M2C_PXOR(u128 s, u128 t) { return m2c_w4(s.w[0] ^ t.w[0], s.w[1] ^ t.w[1], s.w[2] ^ t.w[2], s.w[3] ^ t.w[3]); }
+static inline u128 M2C_PAND(u128 s, u128 t) { return m2c_w4(s.w[0] & t.w[0], s.w[1] & t.w[1], s.w[2] & t.w[2], s.w[3] & t.w[3]); }
+static inline u128 M2C_POR(u128 s, u128 t) { return m2c_w4(s.w[0] | t.w[0], s.w[1] | t.w[1], s.w[2] | t.w[2], s.w[3] | t.w[3]); }
+static inline u128 M2C_PNOR(u128 s, u128 t) { return m2c_w4(~(s.w[0] | t.w[0]), ~(s.w[1] | t.w[1]), ~(s.w[2] | t.w[2]), ~(s.w[3] | t.w[3])); }
+static inline u128 M2C_PADDW(u128 s, u128 t) { return m2c_w4(s.w[0] + t.w[0], s.w[1] + t.w[1], s.w[2] + t.w[2], s.w[3] + t.w[3]); }
+static inline u128 M2C_PSUBW(u128 s, u128 t) { return m2c_w4(s.w[0] - t.w[0], s.w[1] - t.w[1], s.w[2] - t.w[2], s.w[3] - t.w[3]); }
+static inline u128 M2C_PCGTW(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 4; i++) r.w[i] = (s32)s.w[i] > (s32)t.w[i] ? ~0u : 0; return r; }
+static inline u128 M2C_PEXTLH(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 4; i++) { r.set_h(2 * i, t.h(i)); r.set_h(2 * i + 1, s.h(i)); } return r; }
+static inline u128 M2C_PEXTLB(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 8; i++) { r.set_b(2 * i, t.b(i)); r.set_b(2 * i + 1, s.b(i)); } return r; }
+static inline s16 m2c_sat16(s32 v) { return v > 32767 ? 32767 : v < -32768 ? -32768 : (s16)v; }
+static inline u128 M2C_PADDSH(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 8; i++) r.set_h(i, m2c_sat16((s16)s.h(i) + (s16)t.h(i))); return r; }
+static inline u128 M2C_PSUBSH(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 8; i++) r.set_h(i, m2c_sat16((s16)s.h(i) - (s16)t.h(i))); return r; }
+static inline u128 M2C_PCPYH(u128 t) {
+    u128 r; for (int i = 0; i < 4; i++) { r.set_h(i, t.h(0)); r.set_h(4 + i, t.h(4)); } return r; }
+#define M2C_PSRLW(t, sa) ({ u128 _t = (t); m2c_w4(_t.w[0] >> (sa), _t.w[1] >> (sa), _t.w[2] >> (sa), _t.w[3] >> (sa)); })
+#define M2C_PSLLW(t, sa) ({ u128 _t = (t); m2c_w4(_t.w[0] << (sa), _t.w[1] << (sa), _t.w[2] << (sa), _t.w[3] << (sa)); })
+#define M2C_PSRAW(t, sa) ({ u128 _t = (t); m2c_w4((s32)_t.w[0] >> (sa), (s32)_t.w[1] >> (sa), (s32)_t.w[2] >> (sa), (s32)_t.w[3] >> (sa)); })
+#define M2C_MMI_H(t, expr) ({ u128 _t = (t), _r; for (int _i = 0; _i < 8; _i++) { u16 h = _t.h(_i); _r.set_h(_i, expr); } _r; })
+#define M2C_PSRLH(t, sa) M2C_MMI_H(t, (u16)(h >> (sa)))
+#define M2C_PSLLH(t, sa) M2C_MMI_H(t, (u16)(h << (sa)))
+#define M2C_PSRAH(t, sa) M2C_MMI_H(t, (u16)((s16)h >> (sa)))
+
+#define M2C_SYNC() __asm__ volatile("" ::: "memory")
+extern "C" u32 sm2_port_cycles(void);
+#define M2C_MFC0(n) sm2_port_cycles()
+#else
+/* sync (inline asm in the game) */
+#define M2C_SYNC() __asm__ volatile("sync")
+
+/* COP0 register read (inline asm in the game; $9 is the Count timer) */
+#define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })
+
+typedef int s128 __attribute__((mode(TI)));
+typedef unsigned int u128 __attribute__((mode(TI)));
 
 /* EE MMI ops (inline asm in the game: quadword packing, DMA tags) */
 #define M2C_MMI(op, s, t) \
@@ -67,6 +118,8 @@ template <int N> struct M2C_UBYTES { int w[N / 4]; };
 #define M2C_PSRLH(t, sa) M2C_MMI_SH("psrlh", t, sa)
 #define M2C_PSLLH(t, sa) M2C_MMI_SH("psllh", t, sa)
 #define M2C_PSRAH(t, sa) M2C_MMI_SH("psrah", t, sa)
+
+#endif /* SM2_PORT */
 
 /* VU0 inline asm with one GPR result (qmfc2/cfc2), from tools/m2c_ee.py */
 #define M2C_ASM_OUT(T, stmt...) ({ T _o; stmt; _o; })
