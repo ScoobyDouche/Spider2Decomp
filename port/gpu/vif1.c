@@ -114,6 +114,7 @@ static void execute(u32 code, const u32 *d) {
         if (!n) n = 256;
         for (u32 i = 0; i < n; i++)
             memcpy(vu1.micro + (((at + i) & 0x7FF) << 3), d + i * 2, 8);
+        vu1.micro_gen++;
         gpu_stats.mpg++;
         break;
     }

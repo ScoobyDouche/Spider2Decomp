@@ -16,7 +16,7 @@ ls build/rc/*.c | xargs -P "$(nproc)" -I{} sh -c '
     o='$O'/rco/$(basename {} .c).o
     [ "$o" -nt {} ] || '$CC' '"$CF"' -O1 -c {} -o $o'
 for f in runtime; do $CC $CF -c port/$f.c -o $O/$f.o; done
-for f in vu vu0 vif1 gif gs gsgl glq glr dma; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
+for f in vu vu0 vurc vif1 gif gs gsgl glq glr dma; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
 for f in kernel hle liqd pad iso start; do $CC $CF -c port/host/$f.c -o $O/host_$f.o; done
 for f in main video; do $CC $CF -c port/vita/$f.c -o $O/vita_$f.o; done
 # data symbols the recompiled code still names: their guest addresses

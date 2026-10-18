@@ -31,6 +31,7 @@ typedef struct {
     u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
     u64 vf_ready[32], acc_ready;
     u8 *mem, *micro;
+    u32 micro_gen;              /* bumped by every write to MICRO (VIF1 MPG) */
     u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
     int id;
 } VU;
@@ -39,6 +40,10 @@ extern VU vu0, vu1;
 
 /* Run from instruction PC until the E bit; VU1's XGKICKs go to gif_path1(). */
 void vu_run(VU *u, u32 pc);
+/* The interpreter, from PC with a branch to BRANCH pending (-1: none) and,
+ * if ENDING, one more instruction to go; then vu_finish. */
+void vu_interp(VU *u, u32 pc, int branch, int ending);
+void vu_finish(VU *u);
 #define vu1_run(pc) vu_run(&vu1, (pc))
 
 #endif

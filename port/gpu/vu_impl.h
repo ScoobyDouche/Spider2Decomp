@@ -1,0 +1,602 @@
+/* The VU micro-mode instruction semantics, shared by the interpreter (vu.c)
+ * and the microprograms translated to C (tools/vurc.py): every helper takes
+ * the unit and is always inlined, so a call with a constant instruction word
+ * folds down to that instruction's code. See vu.c for what is modelled.
+ *
+ * A translation unit may define VU_MAC_LIVE / VU_CLIP_LIVE as 0 when its
+ * program never reads the MAC/status or clip flags. */
+#ifndef VU_IMPL_H
+#define VU_IMPL_H
+#include <math.h>
+#include <string.h>
+#include "vu.h"
+#include "gpu.h"
+
+#ifndef VU_MAC_LIVE
+#define VU_MAC_LIVE 1
+#endif
+#ifndef VU_CLIP_LIVE
+#define VU_CLIP_LIVE 1
+#endif
+#define VU_INLINE inline __attribute__((always_inline))
+
+#define vf_ready (v->vf_ready)
+#define acc_ready (v->acc_ready)
+#define mac_l (v->mac_l)
+#define stat_l (v->stat_l)
+#define clip_l (v->clip_l)
+
+extern int vu_nokick;                   /* XGKICK does nothing (vurc check runs) */
+
+static VU_INLINE u32 FB(float f) { u32 u; memcpy(&u, &f, 4); return u; }
+static VU_INLINE float BF(u32 u) { float f; memcpy(&f, &u, 4); return f; }
+
+/* A register value as the VU reads it. */
+static VU_INLINE float F(u32 u) {
+    u32 e = u & 0x7F800000;
+    if (!e) u &= 0x80000000;
+    else if (e == 0x7F800000) u = (u & 0x80000000) | 0x7F7FFFFF;
+    return BF(u);
+}
+
+/* A result for field C (0 = x), with its MAC bits. */
+static VU_INLINE u32 OUT(float f, int c, u32 *mac) {
+    u32 u = FB(f), e = u & 0x7F800000, s = u & 0x80000000, b = 3 - c;
+    if (e == 0x7F800000) { u = s | 0x7F7FFFFF; *mac |= 0x1000u << b; }
+    else if (!e) { if (u & 0x7FFFFF) *mac |= 0x100u << b; u = s; }
+    if (!(u & 0x7FFFFFFF)) *mac |= 1u << b;
+    if (s) *mac |= 0x10u << b;
+    return u;
+}
+
+static VU_INLINE u32 clampu(u32 u) {     /* clamp without flags */
+    u32 e = u & 0x7F800000;
+    if (e == 0x7F800000) return (u & 0x80000000) | 0x7F7FFFFF;
+    if (!e) return u & 0x80000000;
+    return u;
+}
+
+/* -- flag pipeline ---------------------------------------------------------- */
+
+
+static VU_INLINE void flags_push(VU *v) {
+    if (v->nfl == 8) {                  /* never more than 4 in flight, but be safe */
+        v->mac = v->fl[0].mac; v->status = v->fl[0].status; v->clip = v->fl[0].clip;
+        memmove(v->fl, v->fl + 1, 7 * sizeof v->fl[0]);
+        v->nfl--;
+    }
+    v->fl[v->nfl].at = v->cycle + 4;
+    v->fl[v->nfl].mac = mac_l;
+    v->fl[v->nfl].status = stat_l;
+    v->fl[v->nfl].clip = clip_l;
+    v->nfl++;
+}
+
+static VU_INLINE void flags_land(VU *v) {
+    int k = 0;
+    while (k < v->nfl && v->fl[k].at <= v->cycle) {
+        v->mac = v->fl[k].mac;
+        v->status = (v->status & 0x30) | (v->fl[k].status & ~0x30u);
+        v->clip = v->fl[k].clip;
+        k++;
+    }
+    if (k) { memmove(v->fl, v->fl + k, (v->nfl - k) * sizeof v->fl[0]); v->nfl -= k; }
+}
+
+static VU_INLINE void set_mac(VU *v, u32 mac) {
+    if (!VU_MAC_LIVE) return;
+    u32 st = (mac & 0x000F ? 1 : 0) | (mac & 0x00F0 ? 2 : 0) | (mac & 0x0F00 ? 4 : 0) | (mac & 0xF000 ? 8 : 0);
+    mac_l = mac;
+    stat_l = (stat_l & ~0xFu) | st | (st << 6);
+    flags_push(v);
+}
+
+static VU_INLINE void pipes_land(VU *v) {
+    if (v->nfl) flags_land(v);
+    if (v->q_at && v->cycle >= v->q_at) { v->q = v->q_next; v->q_at = 0; }
+    if (v->p_at && v->cycle >= v->p_at) { v->p = v->p_next; v->p_at = 0; }
+}
+
+static VU_INLINE void need_vf(VU *v, int r) {
+    if (r && vf_ready[r] > v->cycle) v->cycle = vf_ready[r];
+}
+
+/* -- upper ------------------------------------------------------------------ */
+
+typedef struct { int reg; u32 dest; Vec v; int acc; int has; } UpOut;
+
+enum { K_ADD, K_SUB, K_MUL, K_MADD, K_MSUB, K_MAX, K_MINI };
+
+static VU_INLINE void arith(VU *v, UpOut *o, int kind, int fs, int ft, int bc, int src, u32 dest, int to_acc, int fd) {
+    u32 mac = 0;
+    float other = 0;
+    if (src == 1) other = F(v->i);
+    else if (src == 2) other = F(v->q);
+    if (kind >= K_MAX) {                 /* sign-magnitude compares of the raw bits (no flush, no flags) */
+        u32 ob = src == 1 ? v->i : v->q;
+        for (int c = 0; c < 4; c++) {
+            u32 a = v->vf[fs].u[c], b = src ? ob : v->vf[ft].u[bc >= 0 ? bc : c];
+            s32 ka = (a & 0x80000000) ? -(s32)(a & 0x7FFFFFFF) : (s32)a;
+            s32 kb = (b & 0x80000000) ? -(s32)(b & 0x7FFFFFFF) : (s32)b;
+            o->v.u[c] = (kind == K_MAX ? ka >= kb : ka <= kb) ? a : b;
+        }
+        o->reg = fd; o->acc = 0; o->dest = dest; o->has = 1;
+        return;
+    }
+    for (int c = 0; c < 4; c++) {
+        if (!(dest & (8 >> c))) continue;
+        float a = F(v->vf[fs].u[c]);
+        float b = src ? other : F(v->vf[ft].u[bc >= 0 ? bc : c]);
+        float r;
+        u32 dummy = 0;
+        switch (kind) {
+        case K_ADD: r = a + b; break;
+        case K_SUB: r = a - b; break;
+        case K_MUL: r = a * b; break;
+        case K_MADD: r = F(v->acc.u[c]) + BF(OUT(a * b, c, &dummy)); break;
+        case K_MSUB: r = F(v->acc.u[c]) - BF(OUT(a * b, c, &dummy)); break;
+        default: r = 0; break;
+        }
+        o->v.u[c] = OUT(r, c, &mac);
+    }
+    o->reg = to_acc ? 0 : fd;
+    o->acc = to_acc;
+    o->dest = dest;
+    o->has = 1;
+    set_mac(v, mac);
+}
+
+/* The upper instructions, by group; each takes the whole word (constant in
+ * translated code, so its fields fold). upper() picks the group. */
+#define UF u32 op = u & 0x3F, fd = (u >> 6) & 31, fs = (u >> 11) & 31, ft = (u >> 16) & 31, dest = (u >> 21) & 15; \
+           (void)op; (void)fd; (void)fs; (void)ft; (void)dest
+#define SPF u32 sp = (fd << 2) | (op & 3); (void)sp
+
+static VU_INLINE void up_stall(VU *v, u32 u) {        /* operand stalls, op < 0x3C */
+    UF;
+    need_vf(v, fs);
+    if (op < 0x1C || op >= 0x28) need_vf(v, ft);
+}
+
+static VU_INLINE void up_stall_sp(VU *v, u32 u) {     /* operand stalls, op >= 0x3C */
+    UF; SPF;
+    need_vf(v, fs);
+    if (sp < 0x10 || (sp >= 0x18 && sp < 0x1C) || sp >= 0x28) need_vf(v, ft);
+}
+
+static VU_INLINE void up_bc(VU *v, u32 u, UpOut *o) { /* op < 0x1C: xxxbc */
+    UF;
+    static const int kinds[7] = { K_ADD, K_SUB, K_MADD, K_MSUB, K_MAX, K_MINI, K_MUL };
+    up_stall(v, u);
+    if (op >= 0x08 && op < 0x10) { if (acc_ready > v->cycle) v->cycle = acc_ready; }
+    arith(v, o, kinds[op >> 2], fs, ft, op & 3, 0, dest, 0, fd);
+}
+
+static VU_INLINE void up_fmt(VU *v, u32 u, UpOut *o) { /* 0x1C <= op < 0x3C */
+    UF;
+    up_stall(v, u);
+    switch (op) {
+    case 0x1C: arith(v, o, K_MUL, fs, ft, -1, 2, dest, 0, fd); return;
+    case 0x1D: arith(v, o, K_MAX, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x1E: arith(v, o, K_MUL, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x1F: arith(v, o, K_MINI, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x20: arith(v, o, K_ADD, fs, ft, -1, 2, dest, 0, fd); return;
+    case 0x21: arith(v, o, K_MADD, fs, ft, -1, 2, dest, 0, fd); return;
+    case 0x22: arith(v, o, K_ADD, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x23: arith(v, o, K_MADD, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x24: arith(v, o, K_SUB, fs, ft, -1, 2, dest, 0, fd); return;
+    case 0x25: arith(v, o, K_MSUB, fs, ft, -1, 2, dest, 0, fd); return;
+    case 0x26: arith(v, o, K_SUB, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x27: arith(v, o, K_MSUB, fs, ft, -1, 1, dest, 0, fd); return;
+    case 0x28: arith(v, o, K_ADD, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x29: arith(v, o, K_MADD, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x2A: arith(v, o, K_MUL, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x2B: arith(v, o, K_MAX, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x2C: arith(v, o, K_SUB, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x2D: arith(v, o, K_MSUB, fs, ft, -1, 0, dest, 0, fd); return;
+    case 0x2E: {                                         /* OPMSUB */
+        u32 mac = 0, d = 0;
+        static const int a1[3] = { 1, 2, 0 }, a2[3] = { 2, 0, 1 };
+        for (int c = 0; c < 3; c++) {
+            float r = F(v->acc.u[c]) - BF(OUT(F(v->vf[fs].u[a1[c]]) * F(v->vf[ft].u[a2[c]]), c, &d));
+            o->v.u[c] = OUT(r, c, &mac);
+        }
+        o->reg = fd; o->acc = 0; o->dest = 0xE; o->has = 1;
+        set_mac(v, mac);
+        return;
+    }
+    case 0x2F: arith(v, o, K_MINI, fs, ft, -1, 0, dest, 0, fd); return;
+    }
+}
+
+static VU_INLINE void up_abc(VU *v, u32 u, UpOut *o) { /* xxxAbc */
+    UF; SPF;
+    static const int kinds[7] = { K_ADD, K_SUB, K_MADD, K_MSUB, 0, 0, K_MUL };
+    up_stall_sp(v, u);
+    arith(v, o, kinds[sp >> 2], fs, ft, sp & 3, 0, dest, 1, 0);
+}
+
+static VU_INLINE void up_cvt(VU *v, u32 u, UpOut *o) { /* ITOF0/4/12/15, FTOI0/4/12/15 */
+    UF; SPF;
+    up_stall_sp(v, u);
+    if (sp < 0x14) {
+        static const float sc[4] = { 1.0f, 1.0f / 16, 1.0f / 4096, 1.0f / 32768 };
+        for (int c = 0; c < 4; c++) o->v.u[c] = FB((float)v->vf[fs].s[c] * sc[sp & 3]);
+    } else {
+        static const float sc[4] = { 1.0f, 16.0f, 4096.0f, 32768.0f };
+        for (int c = 0; c < 4; c++) {
+            float x = F(v->vf[fs].u[c]) * sc[sp & 3];
+            o->v.s[c] = x >= 2147483520.0f ? 0x7FFFFFFF : x <= -2147483648.0f ? (s32)0x80000000 : (s32)x;
+        }
+    }
+    o->reg = ft; o->acc = 0; o->dest = dest; o->has = 1;
+}
+
+static VU_INLINE void up_acc(VU *v, u32 u, UpOut *o) { /* the other xxxA forms, ABS, CLIP, OPMULA, NOP */
+    UF; SPF;
+    up_stall_sp(v, u);
+    switch (sp) {
+    case 0x1C: arith(v, o, K_MUL, fs, ft, -1, 2, dest, 1, 0); return;   /* MULAq */
+    case 0x1D:                                                       /* ABS */
+        for (int c = 0; c < 4; c++) o->v.u[c] = clampu(v->vf[fs].u[c]) & 0x7FFFFFFF;
+        o->reg = ft; o->acc = 0; o->dest = dest; o->has = 1;
+        return;
+    case 0x1E: arith(v, o, K_MUL, fs, ft, -1, 1, dest, 1, 0); return;   /* MULAi */
+    case 0x1F: {                                                     /* CLIP */
+        if (!VU_CLIP_LIVE) return;
+        float w = fabsf(F(v->vf[ft].u[3]));
+        u32 b = 0;
+        float x = F(v->vf[fs].u[0]), y = F(v->vf[fs].u[1]), z = F(v->vf[fs].u[2]);
+        if (x > w) b |= 1;
+        if (x < -w) b |= 2;
+        if (y > w) b |= 4;
+        if (y < -w) b |= 8;
+        if (z > w) b |= 16;
+        if (z < -w) b |= 32;
+        clip_l = ((clip_l << 6) | b) & 0xFFFFFF;
+        flags_push(v);
+        return;
+    }
+    case 0x20: arith(v, o, K_ADD, fs, ft, -1, 2, dest, 1, 0); return;
+    case 0x21: arith(v, o, K_MADD, fs, ft, -1, 2, dest, 1, 0); return;
+    case 0x22: arith(v, o, K_ADD, fs, ft, -1, 1, dest, 1, 0); return;
+    case 0x23: arith(v, o, K_MADD, fs, ft, -1, 1, dest, 1, 0); return;
+    case 0x24: arith(v, o, K_SUB, fs, ft, -1, 2, dest, 1, 0); return;
+    case 0x25: arith(v, o, K_MSUB, fs, ft, -1, 2, dest, 1, 0); return;
+    case 0x26: arith(v, o, K_SUB, fs, ft, -1, 1, dest, 1, 0); return;
+    case 0x27: arith(v, o, K_MSUB, fs, ft, -1, 1, dest, 1, 0); return;
+    case 0x28: arith(v, o, K_ADD, fs, ft, -1, 0, dest, 1, 0); return;
+    case 0x29: arith(v, o, K_MADD, fs, ft, -1, 0, dest, 1, 0); return;
+    case 0x2A: arith(v, o, K_MUL, fs, ft, -1, 0, dest, 1, 0); return;
+    case 0x2C: arith(v, o, K_SUB, fs, ft, -1, 0, dest, 1, 0); return;
+    case 0x2D: arith(v, o, K_MSUB, fs, ft, -1, 0, dest, 1, 0); return;
+    case 0x2E: {                                                     /* OPMULA */
+        u32 mac = 0;
+        static const int a1[3] = { 1, 2, 0 }, a2[3] = { 2, 0, 1 };
+        for (int c = 0; c < 3; c++)
+            o->v.u[c] = OUT(F(v->vf[fs].u[a1[c]]) * F(v->vf[ft].u[a2[c]]), c, &mac);
+        o->reg = 0; o->acc = 1; o->dest = 0xE; o->has = 1;
+        set_mac(v, mac);
+        return;
+    }
+    }
+}
+
+/* Which group: 0 bc, 1 fmt, 2 abc, 3 cvt, 4 acc. */
+static inline int up_group(u32 u) {
+    u32 op = u & 0x3F;
+    if (op < 0x1C) return 0;
+    if (op < 0x3C) return 1;
+    u32 sp = (((u >> 6) & 31) << 2) | (op & 3);
+    if (sp < 0x10 || (sp >= 0x18 && sp < 0x1C)) return 2;
+    if (sp < 0x18) return 3;
+    return 4;
+}
+
+static VU_INLINE void upper(VU *v, u32 u, UpOut *o) {
+    o->has = 0;
+    o->reg = 0;
+    switch (up_group(u)) {
+    case 0: up_bc(v, u, o); return;
+    case 1: up_fmt(v, u, o); return;
+    case 2: up_abc(v, u, o); return;
+    case 3: up_cvt(v, u, o); return;
+    default: up_acc(v, u, o); return;
+    }
+}
+
+static VU_INLINE void up_commit(VU *v, const UpOut *o, u32 inst) {
+    if (!o->has) return;
+    Vec *d = o->acc ? &v->acc : &v->vf[o->reg];
+    if (!o->acc && !o->reg) return;
+    for (int c = 0; c < 4; c++) if (o->dest & (8 >> c)) d->u[c] = o->v.u[c];
+    (void)inst;
+    if (o->acc) acc_ready = v->cycle + 4;
+    else vf_ready[o->reg] = v->cycle + 4;
+}
+
+/* -- lower ------------------------------------------------------------------ */
+
+static VU_INLINE Vec *qw(VU *v, u32 a) { return (Vec *)(v->mem + ((a & v->qmask) << 4)); }
+static VU_INLINE s32 s11(u32 l) { return (s32)(l << 21) >> 21; }
+
+static VU_INLINE void wvi(VU *v, int r, u32 val) { if (r) v->vi[r] = (u16)val; }
+
+static VU_INLINE void wvf(VU *v, int r, u32 dest, const Vec *src) {
+    if (!r) return;
+    for (int c = 0; c < 4; c++) if (dest & (8 >> c)) v->vf[r].u[c] = src->u[c];
+    vf_ready[r] = v->cycle + 4;
+}
+
+static VU_INLINE void q_issue(VU *v, u32 val, int lat) {
+    if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; }
+    v->q_next = val;
+    v->q_at = v->cycle + lat;
+}
+
+static VU_INLINE void p_issue(VU *v, float val, int lat) {
+    if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; }
+    v->p_next = clampu(FB(val));
+    v->p_at = v->cycle + lat;
+}
+
+/* Returns the branch target (instruction index) or -1. */
+/* The lower instructions, by group (as the upper ones); those that branch
+ * return the target instruction index, all others -1. */
+#define LF u32 op = l >> 25, ft = (l >> 16) & 31, fs = (l >> 11) & 31, fd = (l >> 6) & 31; \
+           u32 it = ft & 15, is = fs & 15, id = fd & 15, dest = (l >> 21) & 15; \
+           u32 fsf = (l >> 21) & 3, ftf = (l >> 23) & 3; \
+           u16 *vi = v->vi; \
+           (void)op; (void)ft; (void)fs; (void)fd; (void)it; (void)is; (void)id; (void)dest; (void)fsf; (void)ftf; (void)vi
+#define LSP u32 f = l & 0x3F, sp = (fd << 2) | (f & 3); (void)f; (void)sp
+
+static VU_INLINE int lo_mem(VU *v, u32 l, u32 pc) {
+    LF;
+    (void)pc;
+    switch (op) {
+    case 0x00: { Vec t = *qw(v, vi[is] + s11(l)); wvf(v, ft, dest, &t); } return -1;   /* LQ */
+    case 0x01: {                                                                         /* SQ */
+        need_vf(v, fs);
+        Vec *m = qw(v, vi[it] + s11(l));
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
+        return -1;
+    }
+    case 0x04: {                                                                         /* ILW */
+        Vec *m = qw(v, vi[is] + s11(l));
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) { wvi(v, it, m->u[c]); break; }
+        return -1;
+    }
+    case 0x05: {                                                                         /* ISW */
+        Vec *m = qw(v, vi[is] + s11(l));
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = vi[it];
+        return -1;
+    }
+    case 0x08: wvi(v, it, vi[is] + (((l >> 10) & 0x7800) | (l & 0x7FF))); return -1;     /* IADDIU */
+    case 0x09: wvi(v, it, vi[is] - (((l >> 10) & 0x7800) | (l & 0x7FF))); return -1;     /* ISUBIU */
+    }
+    return -1;
+}
+
+static VU_INLINE int lo_flags(VU *v, u32 l, u32 pc) {
+    LF;
+    (void)pc;
+    switch (op) {
+    case 0x10: wvi(v, 1, (v->clip & 0xFFFFFF) == (l & 0xFFFFFF)); return -1;             /* FCEQ */
+    case 0x11: clip_l = v->clip = l & 0xFFFFFF; return -1;                              /* FCSET */
+    case 0x12: wvi(v, 1, (v->clip & l & 0xFFFFFF) != 0); return -1;                        /* FCAND */
+    case 0x13: wvi(v, 1, ((v->clip | l) & 0xFFFFFF) == 0xFFFFFF); return -1;               /* FCOR */
+    case 0x14: wvi(v, it, (v->status & 0xFFF) == (((l >> 10) & 0x800) | (l & 0x7FF))); return -1;   /* FSEQ */
+    case 0x15: {                                                                         /* FSSET */
+        u32 s = (((l >> 10) & 0x800) | (l & 0x7FF)) & 0xFC0;
+        v->status = (v->status & 0x3F) | s;
+        stat_l = (stat_l & 0x3F) | s;
+        return -1;
+    }
+    case 0x16: wvi(v, it, v->status & (((l >> 10) & 0x800) | (l & 0x7FF))); return -1;   /* FSAND */
+    case 0x17: wvi(v, it, ((v->status | (((l >> 10) & 0x800) | (l & 0x7FF))) & 0xFFF) == 0xFFF); return -1;   /* FSOR */
+    case 0x18: wvi(v, it, (vi[is] & 0xFFFF) == (v->mac & 0xFFFF)); return -1;              /* FMEQ */
+    case 0x1A: wvi(v, it, vi[is] & v->mac); return -1;                                     /* FMAND */
+    case 0x1B: wvi(v, it, ((vi[is] | v->mac) & 0xFFFF) == 0xFFFF); return -1;             /* FMOR */
+    case 0x1C: wvi(v, it, v->clip & 0xFFF); return -1;                                     /* FCGET */
+    }
+    return -1;
+}
+
+static VU_INLINE int lo_branch(VU *v, u32 l, u32 pc) {
+    LF;
+    (void)pc;
+    switch (op) {
+    case 0x20: return (int)((pc + 1 + s11(l)) & v->imask);                                 /* B */
+    case 0x21: wvi(v, it, pc + 2); return (int)((pc + 1 + s11(l)) & v->imask);               /* BAL */
+    case 0x24: return vi[is] & v->imask;                                                   /* JR */
+    case 0x25: { int t = vi[is] & v->imask; wvi(v, it, pc + 2); return t; }                  /* JALR */
+    case 0x28: return vi[it] == vi[is] ? (int)((pc + 1 + s11(l)) & v->imask) : -1;        /* IBEQ */
+    case 0x29: return vi[it] != vi[is] ? (int)((pc + 1 + s11(l)) & v->imask) : -1;        /* IBNE */
+    case 0x2C: return (int16_t)vi[is] < 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;     /* IBLTZ */
+    case 0x2D: return (int16_t)vi[is] > 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;     /* IBGTZ */
+    case 0x2E: return (int16_t)vi[is] <= 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;    /* IBLEZ */
+    case 0x2F: return (int16_t)vi[is] >= 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;    /* IBGEZ */
+    }
+    return -1;
+}
+
+static VU_INLINE int lo_iarith(VU *v, u32 l, u32 pc) {
+    LF; u32 f = l & 0x3F;
+    (void)pc;
+    switch (f) {
+    case 0x30: wvi(v, id, vi[is] + vi[it]); return -1;                                     /* IADD */
+    case 0x31: wvi(v, id, vi[is] - vi[it]); return -1;                                     /* ISUB */
+    case 0x32: wvi(v, it, vi[is] + ((s32)(fd << 27) >> 27)); return -1;                    /* IADDI */
+    case 0x34: wvi(v, id, vi[is] & vi[it]); return -1;                                     /* IAND */
+    case 0x35: wvi(v, id, vi[is] | vi[it]); return -1;                                     /* IOR */
+    }
+    return -1;
+}
+
+static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
+    LF; LSP;
+    (void)pc;
+    switch (sp) {
+    case 0x30: need_vf(v, fs); wvf(v, ft, dest, &v->vf[fs]); return -1;                       /* MOVE */
+    case 0x31: {                                                                         /* MR32 */
+        need_vf(v, fs);
+        Vec t = { .u = { v->vf[fs].u[1], v->vf[fs].u[2], v->vf[fs].u[3], v->vf[fs].u[0] } };
+        wvf(v, ft, dest, &t);
+        return -1;
+    }
+    case 0x34: { Vec t = *qw(v, vi[is]); wvf(v, ft, dest, &t); wvi(v, is, vi[is] + 1); return -1; }   /* LQI */
+    case 0x35: {                                                                         /* SQI */
+        need_vf(v, fs);
+        Vec *m = qw(v, vi[it]);
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
+        wvi(v, it, vi[it] + 1);
+        return -1;
+    }
+    case 0x36: { wvi(v, is, vi[is] - 1); Vec t = *qw(v, vi[is]); wvf(v, ft, dest, &t); return -1; }   /* LQD */
+    case 0x37: {                                                                         /* SQD */
+        need_vf(v, fs);
+        wvi(v, it, vi[it] - 1);
+        Vec *m = qw(v, vi[it]);
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
+        return -1;
+    }
+    case 0x38: case 0x39: case 0x3A: {                                                  /* DIV SQRT RSQRT */
+        need_vf(v, fs); need_vf(v, ft);
+        float a = F(v->vf[fs].u[fsf]), b = F(v->vf[ft].u[ftf]), r;
+        v->status &= ~0x30u; stat_l &= ~0x30u;
+        if (sp == 0x39) {
+            if (b < 0) { v->status |= 0x410; stat_l |= 0x410; }
+            r = sqrtf(fabsf(b));
+            q_issue(v, clampu(FB(r)), 7);
+            return -1;
+        }
+        if (sp == 0x3A) {
+            if (b < 0) { v->status |= 0x410; stat_l |= 0x410; }
+            b = sqrtf(fabsf(b));
+        }
+        if (b == 0) {
+            u32 bits = a == 0 ? 0x410 : 0x820;
+            v->status |= bits; stat_l |= bits;
+            q_issue(v, ((FB(a) ^ FB(F(v->vf[ft].u[ftf]))) & 0x80000000) | 0x7F7FFFFF, sp == 0x3A ? 13 : 7);
+            return -1;
+        }
+        r = a / b;
+        q_issue(v, clampu(FB(r)), sp == 0x3A ? 13 : 7);
+        return -1;
+    }
+    case 0x3B: if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; v->q_at = 0; } return -1;   /* WAITQ */
+    case 0x3C: need_vf(v, fs); wvi(v, it, v->vf[fs].u[fsf]); return -1;                       /* MTIR */
+    case 0x3D: {                                                                         /* MFIR */
+        Vec t;
+        s32 x = (int16_t)vi[is];
+        for (int c = 0; c < 4; c++) t.s[c] = x;
+        wvf(v, ft, dest, &t);
+        return -1;
+    }
+    case 0x3E: {                                                                         /* ILWR */
+        Vec *m = qw(v, vi[is]);
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) { wvi(v, it, m->u[c]); break; }
+        return -1;
+    }
+    case 0x3F: {                                                                         /* ISWR */
+        Vec *m = qw(v, vi[is]);
+        for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = vi[it];
+        return -1;
+    }
+    case 0x40: case 0x41: {                                                             /* RNEXT RGET */
+        if (sp == 0x40) {
+            u32 x = (v->r >> 4) & 1, y = (v->r >> 22) & 1;
+            v->r = ((v->r << 1) ^ x ^ y) & 0x7FFFFF;
+            v->r |= 0x3F800000;
+        }
+        Vec t = { .u = { v->r, v->r, v->r, v->r } };
+        wvf(v, ft, dest, &t);
+        return -1;
+    }
+    case 0x42: v->r = 0x3F800000 | (v->vf[fs].u[fsf] & 0x7FFFFF); return -1;          /* RINIT */
+    case 0x43: v->r = 0x3F800000 | ((v->r ^ v->vf[fs].u[fsf]) & 0x7FFFFF); return -1; /* RXOR */
+    case 0x64: { Vec t = { .u = { v->p, v->p, v->p, v->p } }; wvf(v, ft, dest, &t); return -1; }   /* MFP */
+    case 0x68: wvi(v, it, v->top & 0x3FF); return -1;                                      /* XTOP */
+    case 0x69: wvi(v, it, v->itop & 0x3FF); return -1;                                     /* XITOP */
+    case 0x6C: if (v->id && !vu_nokick) gif_path1(v->mem, (vi[is] & 0x3FF) << 4); return -1;          /* XGKICK */
+    case 0x7B: if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; v->p_at = 0; } return -1;   /* WAITP */
+    }
+    return -1;
+}
+
+static VU_INLINE int lo_efu(VU *v, u32 l, u32 pc) {
+    LF; LSP;
+    (void)pc;
+    /* EFU */
+    need_vf(v, fs);
+    const Vec *s = &v->vf[fs];
+    float x = F(s->u[0]), y = F(s->u[1]), z = F(s->u[2]), w = F(s->u[3]), a = F(s->u[fsf]);
+    switch (sp) {
+    case 0x70: p_issue(v, x * x + y * y + z * z, 11); break;                               /* ESADD */
+    case 0x71: p_issue(v, 1.0f / (x * x + y * y + z * z), 18); break;                      /* ERSADD */
+    case 0x72: p_issue(v, sqrtf(x * x + y * y + z * z), 18); break;                        /* ELENG */
+    case 0x73: p_issue(v, 1.0f / sqrtf(x * x + y * y + z * z), 24); break;                 /* ERLENG */
+    case 0x74: p_issue(v, atanf(y / x), 54); break;                                         /* EATANxy */
+    case 0x75: p_issue(v, atanf(z / x), 54); break;                                         /* EATANxz */
+    case 0x76: p_issue(v, x + y + z + w, 12); break;                                       /* ESUM */
+    case 0x78: p_issue(v, sqrtf(fabsf(a)), 12); break;                                     /* ESQRT */
+    case 0x79: p_issue(v, 1.0f / sqrtf(fabsf(a)), 18); break;                              /* ERSQRT */
+    case 0x7A: p_issue(v, 1.0f / a, 12); break;                                            /* ERCPR */
+    case 0x7C: p_issue(v, sinf(a), 29); break;                                             /* ESIN */
+    case 0x7D: p_issue(v, atanf(a), 54); break;                                            /* EATAN */
+    case 0x7E: p_issue(v, expf(-a), 44); break;                                            /* EEXP */
+    }
+    return -1;
+}
+
+/* Which group: 0 none, 1 mem, 2 flags, 3 branch, 4 iarith, 5 sp, 6 efu. */
+static inline int lo_group(u32 l) {
+    u32 op = l >> 25;
+    if (op <= 0x09) return op == 0x00 || op == 0x01 || op == 0x04 || op == 0x05 || op == 0x08 || op == 0x09 ? 1 : 0;
+    if (op >= 0x10 && op <= 0x1C) return op == 0x19 ? 0 : 2;
+    if (op >= 0x20 && op <= 0x2F) return 3;
+    if (op != 0x40) return 0;
+    u32 f = l & 0x3F;
+    if (f < 0x3C) return f == 0x30 || f == 0x31 || f == 0x32 || f == 0x34 || f == 0x35 ? 4 : 0;
+    u32 sp = (((l >> 6) & 31) << 2) | (f & 3);
+    if ((sp >= 0x30 && sp <= 0x43 && sp != 0x32 && sp != 0x33) || sp == 0x64 || sp == 0x68 || sp == 0x69 ||
+        sp == 0x6C || sp == 0x7B) return 5;
+    return 6;
+}
+
+static VU_INLINE int lower(VU *v, u32 l, u32 pc) {
+    switch (lo_group(l)) {
+    case 1: return lo_mem(v, l, pc);
+    case 2: return lo_flags(v, l, pc);
+    case 3: return lo_branch(v, l, pc);
+    case 4: return lo_iarith(v, l, pc);
+    case 5: return lo_sp(v, l, pc);
+    case 6: return lo_efu(v, l, pc);
+    }
+    return -1;
+}
+
+/* One instruction pair: returns the lower's branch target, or -1. */
+static VU_INLINE int vu_step(VU *v, u32 lo, u32 up, u32 pc) {
+    v->cycle++;
+    pipes_land(v);
+    UpOut o;
+    upper(v, up, &o);
+    int jump = -1;
+    if (up >> 31) {                                      /* I bit: lower is LOI */
+        up_commit(v, &o, up);
+        v->i = lo;
+    } else {
+        jump = lower(v, lo, pc);
+        up_commit(v, &o, up);
+    }
+    return jump;
+}
+
+/* Lower opcodes that branch. */
+static inline int vu_is_branch(u32 lo, u32 up) {
+    u32 op = lo >> 25;
+    return !(up >> 31) && (op == 0x20 || op == 0x21 || op == 0x24 || op == 0x25 || (op >= 0x28 && op <= 0x2F && op != 0x2A && op != 0x2B));
+}
+
+#endif
