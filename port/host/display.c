@@ -12,7 +12,21 @@ extern u32 kernel_vblank_count;
 static int every;
 static u32 pic[1024 * 1024];
 
+void pad_vsync(void);
+
 static void vsync(void) {
+    pad_vsync();
+    extern int gs_log;
+    static int log_at = -1;
+    if (log_at < 0) log_at = getenv("SM2_GSLOG_AT") ? atoi(getenv("SM2_GSLOG_AT")) : 0;
+    if (log_at) gs_log = kernel_vblank_count >= (u32)log_at && kernel_vblank_count < (u32)log_at + 2;
+    static int vram_at = -1;
+    if (vram_at < 0) vram_at = getenv("SM2_VRAM") ? atoi(getenv("SM2_VRAM")) : 0;
+    if (vram_at && kernel_vblank_count == (u32)vram_at) {
+        FILE *f = fopen("build/vram.bin", "wb");
+        if (f) { fwrite(gs_vram, 1, sizeof gs_vram, f); fclose(f); }
+        fprintf(stderr, "[display] VRAM dumped at vblank %u\n", kernel_vblank_count);
+    }
     if (!every || kernel_vblank_count % every) return;
     int w, h;
     if (!gs_display(pic, 1024, 1024, &w, &h)) { fprintf(stderr, "[display] no circuit enabled\n"); return; }

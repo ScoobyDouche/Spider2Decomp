@@ -11,7 +11,7 @@
 #include <string.h>
 #include "gpu.h"
 
-static int gs_log = -1;
+int gs_log = -1;
 #define GSLOG(...) do { if (gs_log < 0) gs_log = getenv("SM2_GSLOG") != NULL; if (gs_log) fprintf(stderr, __VA_ARGS__); } while (0)
 
 u32 gs_vram[1 << 20];
@@ -187,7 +187,7 @@ static void clut_load(u64 tex0) {
     case 5: if (cbp == G.cbp1) return; G.cbp1 = cbp; break;
     default: return;
     }
-    u32 cps = cpsm == 0 ? CT32 : cpsm == 2 ? CT16 : CT16S;
+    u32 cps = cpsm == 0 || cpsm == 1 ? CT32 : cpsm == 2 ? CT16 : CT16S;    /* CT24 palettes sit in CT32 layout */
     if (BITS(tex0, 55, 1)) {                                    /* CSM2: a line at TEXCLUT */
         u32 cbw = BITS(G.texclut, 0, 6), cou = BITS(G.texclut, 6, 6) * 16, cov = BITS(G.texclut, 12, 10);
         u32 n = (psm == T8 || psm == T8H) ? 256 : 16;
@@ -198,10 +198,10 @@ static void clut_load(u64 tex0) {
         for (u32 i = 0; i < 256; i++) {
             u32 p = (i & ~0x18u) | ((i & 8) << 1) | ((i & 0x10) >> 1);
             u32 v = rd(cps, cbp, 1, p & 15, p >> 4);
-            if (cps == CT32) clut[i] = v; else clut[i] = v;
+            clut[i] = v;
         }
     } else {
-        u32 off = (cps == CT32 ? (csa & 15) : csa) * 16;
+        u32 off = (cpsm < 2 ? (csa & 15) : csa) * 16;
         for (u32 i = 0; i < 16; i++) clut[(off + i) & 511] = rd(cps, cbp, 1, i & 7, i >> 3);
     }
 }
@@ -373,9 +373,11 @@ static u32 texel(int u, int v) {
     case CT16: case CT16S: return c16to32(raw, 1);
     case T8: case T8H: case T4: case T4HL: case T4HH: {
         u32 idx = raw;
-        if (D.tpsm != T8 && D.tpsm != T8H) idx += (D.cpsm == 0 ? (D.csa & 15) : D.csa) * 16;
+        if (D.tpsm != T8 && D.tpsm != T8H) idx += (D.cpsm < 2 ? (D.csa & 15) : D.csa) * 16;
         u32 e = clut[idx & 511];
-        return D.cpsm == 0 ? e : c16to32(e, 1);
+        if (D.cpsm == 0) return e;
+        if (D.cpsm == 1) return (e & 0xFFFFFF) | ((D.aem && !(e & 0xFFFFFF)) ? 0 : D.ta0 << 24);
+        return c16to32(e, 1);
     }
     }
     return raw;

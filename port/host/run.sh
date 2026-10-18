@@ -9,7 +9,8 @@ gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
 for g in vu1 vif1 gif gs dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
+gcc $CF -c port/host/pad.c -o build/rco_pad.o
 gcc $CF -D_FILE_OFFSET_BITS=64 -c port/host/iso.c -o build/rco_iso.o
 gcc $CF -c port/runtime.c -o build/rco/runtime.o
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_pad.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
 exec timeout "${TIMEOUT:-20}" build/sm2_boot baserom/SLUS_207.76.rom

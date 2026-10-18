@@ -32,6 +32,9 @@ void rc_func_0059B0F0(void) {                                             /* sce
     RET(1);
 }
 
+/* sceSifAddCmdHandler(cmd, func, data): the host IOP sends no SIF commands. */
+void rc_func_00598890(void) { TRACE("sceSifAddCmdHandler(%08X, %08X)\n", A(0), A(1)); }
+
 /* sceSifBindRpc(cd, sid, mode): connect to a (pretend) server at once.
  * SifRpcClientData: +0x10 command, +0x24 server. */
 static struct { u32 cd, sid; } binds[64];
@@ -51,6 +54,7 @@ static u32 sid_of(u32 cd) {
 }
 
 int liqd_call(u32 fno, u32 send, u32 ssize, u32 recv, u32 rsize);   /* liqd.c */
+void pad_rpc(u32 sid, u32 fno, u32 send, u32 recv, u32 rsize);       /* pad.c */
 
 /* sceSifCallRpc(cd, fno, mode, send, ssize, recv, rsize, end_func, end_param) */
 void rc_func_00599530(void) {
@@ -60,6 +64,7 @@ void rc_func_00599530(void) {
     if (!seen[sid & 63][fno & 63]++)
         TRACE("sceSifCallRpc(sid %08X, fno %u, send %08X/%u, recv %08X/%u)\n", sid, fno, send, ssize, recv, rsize);
     if (sid == 0x4C495144) liqd_call(fno, send, ssize, recv, rsize);
+    else if (sid == 0x80000100 || sid == 0x80000101) pad_rpc(sid, fno, send, recv, rsize);
     else if (recv && rsize) memset(PTR(recv), 0, rsize);
     if (end) {
         u32 param = MEM(u32, (u32)R(29));       /* 9th argument: on the stack */
