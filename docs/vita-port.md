@@ -103,6 +103,19 @@ backend, shared by Linux (SDL2 + desktop GL, `port/host/sdl_min.h` declares SDL 
   GL-drawn target read it back first;
 - GL context: release it in kernel schedule() before a host thread waits (one GL thread at a time).
 
+## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
+
+Guest EE threads must stay serialised (the `big` baton in kernel.c): the game assumes one EE core.
+What can move off it, once the GL renderer exists:
+- core 1: GS/renderer thread consuming a GIF packet queue filled at kernel_dma_hook (packets
+  copied or the source pages pinned until consumed; FINISH/SIGNAL/CSR reads and VRAM readbacks
+  drain the queue first). The GL context then lives only on this thread, which replaces the
+  release-in-schedule() rule above;
+- VU1 microprograms with it (on the PS2 they run concurrently with the EE anyway; the EE only
+  syncs via VIF1 FLUSH/stat polling, which become queue drains);
+- core 2: sound driver/IOP RPC HLE and ISO streaming reads, so disc waits don't stall a frame.
+Measure first (per-frame EE vs. GS vs. VU1 time) to confirm the split is worth it.
+
 ## Building and running
 
 Linux host (32-bit, for debugging):
