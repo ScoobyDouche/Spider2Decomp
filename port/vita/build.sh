@@ -30,5 +30,13 @@ $CC -Wl,-q -Wl,--gc-sections -o $O/sm2.elf $O/rco/*.o $O/*.o $O/syms.ld \
 vita-elf-create $O/sm2.elf $O/sm2.velf
 vita-make-fself -s -c $O/sm2.velf $O/eboot.bin
 vita-mksfoex -s TITLE_ID=SPMN00002 -d ATTRIBUTE2=12 "Spider-Man 2" $O/param.sfo
-vita-pack-vpk -s $O/param.sfo -b $O/eboot.bin $O/sm2.vpk
+# LiveArea images, if made (port/vita/livearea.py ICON BACKGROUND)
+SYS=""
+if [ -d $O/sce_sys ]; then
+    SYS="-a $O/sce_sys/icon0.png=sce_sys/icon0.png"
+    for f in bg.png startup.png template.xml; do
+        SYS="$SYS -a $O/sce_sys/livearea/contents/$f=sce_sys/livearea/contents/$f"
+    done
+fi
+vita-pack-vpk -s $O/param.sfo -b $O/eboot.bin $SYS $O/sm2.vpk
 ls -la $O/sm2.vpk

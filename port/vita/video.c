@@ -45,6 +45,12 @@ static void controls(void) {
     pad_sticks[0] = c.rx; pad_sticks[1] = c.ry; pad_sticks[2] = c.lx; pad_sticks[3] = c.ly;
 }
 
+/* A blinking square in the corner: the game is alive (however slow). */
+static void heartbeat(u32 *d, int n) {
+    u32 c = (n >> 4) & 1 ? 0xFF00FF00 : 0xFF004000;
+    for (int y = 4; y < 14; y++) for (int x = 4; x < 14; x++) d[y * W + x] = c;
+}
+
 static void vsync(void) {
     controls();
     pad_vsync();
@@ -52,7 +58,7 @@ static void vsync(void) {
     if (++n & 1) return;                        /* the game draws at 30 Hz */
     int w, h;
     u32 *d = fb[cur];
-    if (!gs_display(pic, 640, 512, &w, &h) || !w || !h) { memset(d, 0, W * H * 4); flip(); return; }
+    if (!gs_display(pic, 640, 512, &w, &h) || !w || !h) { memset(d, 0, W * H * 4); heartbeat(d, n); flip(); return; }
     int dw = H * 4 / 3, x0 = (W - dw) / 2;      /* 725 x 544, 4:3 */
     for (int y = 0; y < H; y++) {
         const u32 *s = pic + (y * h / H) * w;
@@ -61,6 +67,7 @@ static void vsync(void) {
         for (int x = 0; x < dw; x++) o[x0 + x] = s[x * w / dw];
         for (int x = x0 + dw; x < W; x++) o[x] = 0xFF000000;
     }
+    heartbeat(d, n);
     flip();
 }
 

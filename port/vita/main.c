@@ -7,6 +7,7 @@
 #include <string.h>
 #include <psp2/kernel/processmgr.h>
 #include <psp2/power.h>
+#include <psp2/io/stat.h>
 #include "recomp.h"
 #include "host/start.h"
 #include "video.h"
@@ -25,6 +26,10 @@ static void fpu_like_ee(void) {
 }
 
 int main(void) {
+    /* everything the port prints, for reading back over FTP */
+    sceIoMkdir("ux0:data/sm2", 0777);
+    if (freopen("ux0:data/sm2/log.txt", "w", stderr)) setvbuf(stderr, NULL, _IONBF, 0);
+    fprintf(stderr, "Spider-Man 2 Vita port starting\n");
     scePowerSetArmClockFrequency(444);
     scePowerSetBusClockFrequency(222);
     scePowerSetGpuClockFrequency(222);
@@ -46,6 +51,7 @@ int main(void) {
     sm2_iso_path = "ux0:data/sm2/sm2.iso";
     sm2_data_dir = "ux0:data/sm2";
     if (!sm2_load_game()) { video_fatal("put the game's disc image at ux0:data/sm2/sm2.iso"); return 1; }
+    fprintf(stderr, "game loaded from the disc image, starting\n");
     sm2_start();
     sceKernelExitProcess(0);
     return 0;
