@@ -13,9 +13,10 @@ gcc $CF -c port/host/boot.c -o build/rco_boot.o
 gcc $CF -c port/host/hle.c -o build/rco_hle.o
 gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
-for g in vu1 vif1 gif gs dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
+for g in vu vu0 vif1 gif gs dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
 gcc $CF -c port/host/pad.c -o build/rco_pad.o
+gcc $CF -c port/host/start.c -o build/rco_start.o
 gcc $CF -D_FILE_OFFSET_BITS=64 -c port/host/iso.c -o build/rco_iso.o
 # symbols referenced by the recompiled code, at their original addresses
 .venv/bin/mips-linux-gnu-nm build/SLUS_207.76.elf | awk '$1 ~ /^[0-9a-f]+$/ {print $3, $1}' | sort -u > build/rc/elf_syms.txt
@@ -25,5 +26,5 @@ awk 'NR==FNR {addr[$1]=$2; next}
      match($1, /_[0-9A-F]{8}$/) {printf "%s = 0x%s;\n", $1, substr($1, RSTART + 1)}' \
     build/rc/elf_syms.txt build/rc/undef.txt > build/rc/syms.ld
 gcc -m32 -no-pie -o build/rc_harness build/rco/*.o build/rco_harness.o build/rc/syms.ld -lm
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_pad.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_pad.o build/rco_start.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
 echo built build/rc_harness build/sm2_boot

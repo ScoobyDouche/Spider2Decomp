@@ -1,5 +1,5 @@
-#ifndef VU1_H
-#define VU1_H
+#ifndef VU_H
+#define VU_H
 #include <stdint.h>
 
 typedef uint8_t u8;
@@ -10,6 +10,9 @@ typedef uint64_t u64;
 
 typedef union { float f[4]; u32 u[4]; s32 s[4]; } Vec;
 
+/* One vector unit in micro mode. VU0: 4 KB code and data, shares its
+ * registers with the EE's COP2 (macro mode); VU1: 16 KB each, XGKICKs to
+ * the GIF. MEM/MICRO point at the unit's memories. */
 typedef struct {
     Vec vf[32];
     u16 vi[16];
@@ -21,18 +24,21 @@ typedef struct {
     u32 top, itop;              /* from VIF1 double buffering */
     u32 pc;                     /* next instruction (index), for MSCNT */
     u64 cycle;
-    struct { u64 at; u32 mac, status, clip; int what; } fl[8];   /* pending flag updates */
+    struct { u64 at; u32 mac, status, clip; } fl[8];   /* pending flag updates */
     int nfl;
     u64 q_at, p_at;             /* cycles when the pending Q / P land */
     u32 q_next, p_next;
-    u32 status_next_sticky;
-    _Alignas(16) u8 mem[0x4000];
-    _Alignas(16) u8 micro[0x4000];
-} VU1;
+    u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
+    u64 vf_ready[32], acc_ready;
+    u8 *mem, *micro;
+    u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
+    int id;
+} VU;
 
-extern VU1 vu1;
+extern VU vu0, vu1;
 
-/* Run from instruction PC until the E bit; XGKICKs go to gif_path1(). */
-void vu1_run(u32 pc);
+/* Run from instruction PC until the E bit; VU1's XGKICKs go to gif_path1(). */
+void vu_run(VU *u, u32 pc);
+#define vu1_run(pc) vu_run(&vu1, (pc))
 
 #endif

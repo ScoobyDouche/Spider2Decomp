@@ -74,9 +74,34 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    2026-10-18: first screen rendered correctly (the "no memory card" notice, fonts and CLUTs
    right). Next: pad input and memory card HLE to get past it; then the Vita backend (GS -> GL,
    VU1 microprograms recompiled to C like the EE code).
-7. [ ] Vita build: same objects with arm-vita-eabi-gcc, data from splat's data files, guest heap in
-   a Vita memory block. Uncached mirrors (game ORs 0x20000000/0x30000000 into pointers, 45
-   functions) must become no-ops there, since a Vita can't alias memory at those addresses.
+7. [ ] Vita build: same objects with arm-vita-eabi-gcc, the game image loaded into a 32 MB block.
+   Memory model (2026-10-18, used on Linux too): guest addresses stay 32-bit EE addresses
+   everywhere, and every access goes through `HOST(a)` = `ee_lut[a >> 24] + (a & 0xFFFFFF)`, a
+   table of 16 MB regions (RAM and its 0x20/0x30/0x80/0xA0 mirrors, scratchpad, registers, VU
+   memory, GS registers). This keeps game pointers, data and function addresses as on the PS2
+   and makes the uncached mirrors free. `SM2_IDENTITY=1` maps everything at its own address on
+   Linux instead (for gdb).
+
+## Building and running
+
+Linux host (32-bit, for debugging):
+
+    port/test/build.sh                     # recompile everything (build/rc) and link build/sm2_boot
+    port/host/run.sh                       # relink after editing port/, run with the ISO in the repo root
+    SM2_DUMP=60 port/host/run.sh           # also write the displayed picture every 60 VBlanks to build/frames/
+    SM2_PAD="700-706:CROSS,1400-1406:START" port/host/run.sh    # scripted buttons (VBlank ranges)
+
+Debug switches: `SM2_TRACE_LIQD`, `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
+`SM2_GIFLOG`, `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
+addresses, for gdb).
+
+PS Vita (needs VitaSDK with vitaGL in ~/vitasdk, and build/rc from port/test/build.sh):
+
+    port/vita/build.sh                     # -> build/vita/sm2.vpk
+
+Install the VPK with VitaShell, then copy your own disc image of the game (NTSC-U, SLUS-20776)
+to `ux0:data/sm2/sm2.iso`. Saves go to `ux0:data/sm2/memcard/`. The VPK contains code derived
+from the game: keep it to yourself, like the rest of build/.
 
 ## Notes
 

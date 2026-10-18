@@ -5,9 +5,27 @@
 #include <ctype.h>
 #include "iso.h"
 
+#ifdef __vita__
+/* newlib's off_t is 32-bit and the disc is 4 GB: sceIo has 64-bit offsets */
+#include <psp2/io/fcntl.h>
+static SceUID iso = -1;
+
+int iso_open(const char *path) {
+    if (iso >= 0) return 1;
+    iso = sceIoOpen(path, SCE_O_RDONLY, 0);
+    return iso >= 0;
+}
+
+int iso_read(u32 lsn, u32 count, void *buf) {
+    if (iso < 0) return 0;
+    if (sceIoLseek(iso, (SceOff)lsn * 2048, SCE_SEEK_SET) < 0) return 0;
+    return sceIoRead(iso, buf, count * 2048) == (int)(count * 2048);
+}
+#else
 static FILE *iso;
 
 int iso_open(const char *path) {
+    if (iso) return 1;
     iso = fopen(path, "rb");
     return iso != NULL;
 }
@@ -17,6 +35,7 @@ int iso_read(u32 lsn, u32 count, void *buf) {
     if (fseeko(iso, (off_t)lsn * 2048, SEEK_SET)) return 0;
     return fread(buf, 2048, count, iso) == count;
 }
+#endif
 
 static u32 le32(const u8 *p) { return p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; }
 

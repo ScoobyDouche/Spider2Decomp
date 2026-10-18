@@ -22,7 +22,7 @@
 #include "recomp.h"
 #include "iso.h"
 
-#define PTR(a) ((void *)(uintptr_t)(u32)(a))
+#define PTR(a) HOST(a)
 
 typedef struct { int used; u32 lsn, size; } LFile;
 typedef struct { u32 id, cb, arg, dest, off, bytes, err; } LDone;

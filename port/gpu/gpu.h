@@ -3,9 +3,13 @@
  * Vita; the GS backend differs (software rasterizer on the host for now). */
 #ifndef GPU_H
 #define GPU_H
-#include "vu1.h"
+#include "vu.h"
 
 typedef int64_t s64;
+
+/* Guest address -> host pointer (the runtime's region table). */
+extern u8 *ee_lut[256];
+static inline void *gpu_host(u32 a) { return ee_lut[a >> 24] + (a & 0xFFFFFFu); }
 
 /* DMA source chain walk (EE DMAC tag semantics); SINK gets the data in
  * order, TTE (VIF only) the upper half of each tag first. */

@@ -20,7 +20,7 @@
 #include <string.h>
 #include "recomp.h"
 
-#define PTR(a) ((void *)(uintptr_t)(u32)(a))
+#define PTR(a) HOST(a)
 
 u16 pad_buttons;                        /* SELECT 0x1 L3 R3 START UP RIGHT DOWN LEFT L2 R2 L1 R1 TRI CIRCLE CROSS SQUARE */
 u8 pad_sticks[4] = { 0x80, 0x80, 0x80, 0x80 };   /* rx ry lx ly */

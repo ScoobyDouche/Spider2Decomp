@@ -1,8 +1,8 @@
 /* EE DMAC source transfers: normal mode, or chain mode following tags. */
 #include "gpu.h"
 
-#define HOST(a) ((const u32 *)(uintptr_t)((a) & 0x01FFFFF0u))
-#define SPR(a) ((const u32 *)(uintptr_t)(0x70000000u + ((a) & 0x3FF0u)))
+#define HOST(a) ((const u32 *)gpu_host((a) & 0x01FFFFF0u))
+#define SPR(a) ((const u32 *)gpu_host(0x70000000u + ((a) & 0x3FF0u)))
 
 static const u32 *src(u32 addr) {
     return (addr & 0x80000000u) ? SPR(addr) : HOST(addr);     /* SPR bit: scratchpad */

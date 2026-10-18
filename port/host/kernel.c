@@ -107,7 +107,7 @@ void (*kernel_vsync_hook)(void);
 static void dma_spr(int ch, u32 b) {
     u32 madr = MEM(u32, b + 0x10) & 0x01FFFFF0u, qwc = MEM(u32, b + 0x20) & 0xFFFF;
     u32 sadr = MEM(u32, b + 0x80) & 0x3FF0;
-    u8 *ram = (u8 *)(uintptr_t)madr, *spr = (u8 *)(uintptr_t)(0x70000000u + sadr);
+    u8 *ram = HOST(madr), *spr = HOST(0x70000000u + sadr);
     if (ch == 8) memcpy(ram, spr, qwc * 16); else memcpy(spr, ram, qwc * 16);
     MEM(u32, b + 0x10) = madr + qwc * 16;
     MEM(u32, b + 0x80) = sadr + qwc * 16;
@@ -124,6 +124,7 @@ static void dma_run(int ch) {
     kernel_dma_count[ch]++;
     if (ch == 8 || ch == 9) dma_spr(ch, b);
     else if (ch == 1) vif1_irqs += vif1_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+    else if (ch == 0 && !(kernel_dma_count[0] & 0xFF)) fprintf(stderr, "VIF0 DMA not handled yet\n");
     else if (ch == 2) gif_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
     if (ch != 8 && ch != 9 && kernel_dma_hook) kernel_dma_hook(ch, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
     MEM(u32, b) = chcr & ~0x100u;
@@ -226,7 +227,11 @@ static void schedule(int yield) {
         cur = next;
         if (!th[next].started) {
             th[next].started = 1;
-            pthread_create(&th[next].host, NULL, thread_main, (void *)(intptr_t)next);
+            pthread_attr_t at;
+            pthread_attr_init(&at);
+            pthread_attr_setstacksize(&at, 2 * 1024 * 1024);      /* recompiled call chains run deep */
+            pthread_create(&th[next].host, &at, thread_main, (void *)(intptr_t)next);
+            pthread_attr_destroy(&at);
         } else {
             pthread_cond_signal(&th[next].go);
         }

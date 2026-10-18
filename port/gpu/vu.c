@@ -1,5 +1,5 @@
-/* VU1 in micro mode: an interpreter for the microprograms the game uploads
- * through VIF1 (MPG) and starts with MSCAL/MSCNT.
+/* VU0/VU1 in micro mode: an interpreter for the microprograms the game uploads
+ * (VU1: VIF1 MPG, started by MSCAL/MSCNT; VU0: written by the EE, started by VCALLMS).
  *
  * Semantics kept from the hardware where microcode can see them:
  * - upper and lower run in parallel: the lower reads registers before the
@@ -15,12 +15,19 @@
 #include <fenv.h>
 #include <math.h>
 #include <string.h>
-#include "vu1.h"
+#include "vu.h"
 #include "gpu.h"
 
-VU1 vu1;
+static _Alignas(16) u8 vu0_mem[0x1000], vu0_micro[0x1000], vu1_mem[0x4000], vu1_micro[0x4000];
+VU vu0 = { .mem = vu0_mem, .micro = vu0_micro, .qmask = 0xFF, .imask = 0x1FF, .id = 0 };
+VU vu1 = { .mem = vu1_mem, .micro = vu1_micro, .qmask = 0x3FF, .imask = 0x7FF, .id = 1 };
 
-static u64 vf_ready[32], acc_ready;
+static VU *v;                           /* the unit running */
+#define vf_ready (v->vf_ready)
+#define acc_ready (v->acc_ready)
+#define mac_l (v->mac_l)
+#define stat_l (v->stat_l)
+#define clip_l (v->clip_l)
 
 static inline u32 FB(float f) { u32 u; memcpy(&u, &f, 4); return u; }
 static inline float BF(u32 u) { float f; memcpy(&f, &u, 4); return f; }
@@ -52,10 +59,8 @@ static inline u32 clampu(u32 u) {     /* clamp without flags */
 
 /* -- flag pipeline ---------------------------------------------------------- */
 
-static u32 mac_l, stat_l, clip_l;       /* latest (all issued instructions) */
 
 static void flags_push(void) {
-    VU1 *v = &vu1;
     if (v->nfl == 8) {                  /* never more than 4 in flight, but be safe */
         v->mac = v->fl[0].mac; v->status = v->fl[0].status; v->clip = v->fl[0].clip;
         memmove(v->fl, v->fl + 1, 7 * sizeof v->fl[0]);
@@ -69,7 +74,6 @@ static void flags_push(void) {
 }
 
 static void flags_land(void) {
-    VU1 *v = &vu1;
     int k = 0;
     while (k < v->nfl && v->fl[k].at <= v->cycle) {
         v->mac = v->fl[k].mac;
@@ -88,14 +92,13 @@ static void set_mac(u32 mac) {
 }
 
 static void pipes_land(void) {
-    VU1 *v = &vu1;
     if (v->nfl) flags_land();
     if (v->q_at && v->cycle >= v->q_at) { v->q = v->q_next; v->q_at = 0; }
     if (v->p_at && v->cycle >= v->p_at) { v->p = v->p_next; v->p_at = 0; }
 }
 
 static inline void need_vf(int r) {
-    if (r && vf_ready[r] > vu1.cycle) vu1.cycle = vf_ready[r];
+    if (r && vf_ready[r] > v->cycle) v->cycle = vf_ready[r];
 }
 
 /* -- upper ------------------------------------------------------------------ */
@@ -105,7 +108,6 @@ typedef struct { int reg; u32 dest; Vec v; int acc; int has; } UpOut;
 enum { K_ADD, K_SUB, K_MUL, K_MADD, K_MSUB, K_MAX, K_MINI };
 
 static void arith(UpOut *o, int kind, int fs, int ft, int bc, int src, u32 dest, int to_acc, int fd) {
-    VU1 *v = &vu1;
     u32 mac = 0;
     float other = 0;
     if (src == 1) other = F(v->i);
@@ -145,7 +147,6 @@ static void arith(UpOut *o, int kind, int fs, int ft, int bc, int src, u32 dest,
 }
 
 static void upper(u32 u, UpOut *o) {
-    VU1 *v = &vu1;
     u32 op = u & 0x3F, fd = (u >> 6) & 31, fs = (u >> 11) & 31, ft = (u >> 16) & 31, dest = (u >> 21) & 15;
     o->has = 0;
     if (op < 0x3C) {
@@ -263,7 +264,6 @@ static void upper(u32 u, UpOut *o) {
 }
 
 static void up_commit(const UpOut *o, u32 inst) {
-    VU1 *v = &vu1;
     if (!o->has) return;
     Vec *d = o->acc ? &v->acc : &v->vf[o->reg];
     if (!o->acc && !o->reg) return;
@@ -275,26 +275,24 @@ static void up_commit(const UpOut *o, u32 inst) {
 
 /* -- lower ------------------------------------------------------------------ */
 
-static inline Vec *qw(u32 a) { return (Vec *)(vu1.mem + ((a & 0x3FF) << 4)); }
+static inline Vec *qw(u32 a) { return (Vec *)(v->mem + ((a & v->qmask) << 4)); }
 static inline s32 s11(u32 l) { return (s32)(l << 21) >> 21; }
 
-static void wvi(int r, u32 val) { if (r) vu1.vi[r] = (u16)val; }
+static void wvi(int r, u32 val) { if (r) v->vi[r] = (u16)val; }
 
 static void wvf(int r, u32 dest, const Vec *src) {
     if (!r) return;
-    for (int c = 0; c < 4; c++) if (dest & (8 >> c)) vu1.vf[r].u[c] = src->u[c];
-    vf_ready[r] = vu1.cycle + 4;
+    for (int c = 0; c < 4; c++) if (dest & (8 >> c)) v->vf[r].u[c] = src->u[c];
+    vf_ready[r] = v->cycle + 4;
 }
 
 static void q_issue(u32 val, int lat) {
-    VU1 *v = &vu1;
     if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; }
     v->q_next = val;
     v->q_at = v->cycle + lat;
 }
 
 static void p_issue(float val, int lat) {
-    VU1 *v = &vu1;
     if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; }
     v->p_next = clampu(FB(val));
     v->p_at = v->cycle + lat;
@@ -302,7 +300,6 @@ static void p_issue(float val, int lat) {
 
 /* Returns the branch target (instruction index) or -1. */
 static int lower(u32 l, u32 pc) {
-    VU1 *v = &vu1;
     u32 op = l >> 25, ft = (l >> 16) & 31, fs = (l >> 11) & 31, fd = (l >> 6) & 31;
     u32 it = ft & 15, is = fs & 15, id = fd & 15, dest = (l >> 21) & 15;
     u32 fsf = (l >> 21) & 3, ftf = (l >> 23) & 3;
@@ -344,16 +341,16 @@ static int lower(u32 l, u32 pc) {
     case 0x1A: wvi(it, vi[is] & v->mac); return -1;                                     /* FMAND */
     case 0x1B: wvi(it, ((vi[is] | v->mac) & 0xFFFF) == 0xFFFF); return -1;             /* FMOR */
     case 0x1C: wvi(it, v->clip & 0xFFF); return -1;                                     /* FCGET */
-    case 0x20: return (int)((pc + 1 + s11(l)) & 0x7FF);                                 /* B */
-    case 0x21: wvi(it, pc + 2); return (int)((pc + 1 + s11(l)) & 0x7FF);               /* BAL */
-    case 0x24: return vi[is] & 0x7FF;                                                   /* JR */
-    case 0x25: { int t = vi[is] & 0x7FF; wvi(it, pc + 2); return t; }                  /* JALR */
-    case 0x28: return vi[it] == vi[is] ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;        /* IBEQ */
-    case 0x29: return vi[it] != vi[is] ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;        /* IBNE */
-    case 0x2C: return (int16_t)vi[is] < 0 ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;     /* IBLTZ */
-    case 0x2D: return (int16_t)vi[is] > 0 ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;     /* IBGTZ */
-    case 0x2E: return (int16_t)vi[is] <= 0 ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;    /* IBLEZ */
-    case 0x2F: return (int16_t)vi[is] >= 0 ? (int)((pc + 1 + s11(l)) & 0x7FF) : -1;    /* IBGEZ */
+    case 0x20: return (int)((pc + 1 + s11(l)) & v->imask);                                 /* B */
+    case 0x21: wvi(it, pc + 2); return (int)((pc + 1 + s11(l)) & v->imask);               /* BAL */
+    case 0x24: return vi[is] & v->imask;                                                   /* JR */
+    case 0x25: { int t = vi[is] & v->imask; wvi(it, pc + 2); return t; }                  /* JALR */
+    case 0x28: return vi[it] == vi[is] ? (int)((pc + 1 + s11(l)) & v->imask) : -1;        /* IBEQ */
+    case 0x29: return vi[it] != vi[is] ? (int)((pc + 1 + s11(l)) & v->imask) : -1;        /* IBNE */
+    case 0x2C: return (int16_t)vi[is] < 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;     /* IBLTZ */
+    case 0x2D: return (int16_t)vi[is] > 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;     /* IBGTZ */
+    case 0x2E: return (int16_t)vi[is] <= 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;    /* IBLEZ */
+    case 0x2F: return (int16_t)vi[is] >= 0 ? (int)((pc + 1 + s11(l)) & v->imask) : -1;    /* IBGEZ */
     case 0x40: break;
     default: return -1;
     }
@@ -449,7 +446,7 @@ static int lower(u32 l, u32 pc) {
     case 0x64: { Vec t = { .u = { v->p, v->p, v->p, v->p } }; wvf(ft, dest, &t); return -1; }   /* MFP */
     case 0x68: wvi(it, v->top & 0x3FF); return -1;                                      /* XTOP */
     case 0x69: wvi(it, v->itop & 0x3FF); return -1;                                     /* XITOP */
-    case 0x6C: gif_path1(v->mem, (vi[is] & 0x3FF) << 4); return -1;                     /* XGKICK */
+    case 0x6C: if (v->id) gif_path1(v->mem, (vi[is] & 0x3FF) << 4); return -1;          /* XGKICK */
     case 0x7B: if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; v->p_at = 0; } return -1;   /* WAITP */
     }
     /* EFU */
@@ -474,13 +471,13 @@ static int lower(u32 l, u32 pc) {
     return -1;
 }
 
-void vu1_run(u32 pc) {
-    VU1 *v = &vu1;
+void vu_run(VU *u, u32 pc) {
+    v = u;
     int old = fegetround();
     fesetround(FE_TOWARDZERO);
     int branch = -1, ending = 0;
     for (long n = 0; n < 4000000; n++) {
-        pc &= 0x7FF;
+        pc &= v->imask;
         u32 lo = ((u32 *)v->micro)[pc * 2], up = ((u32 *)v->micro)[pc * 2 + 1];
         v->cycle++;
         pipes_land();
@@ -495,7 +492,7 @@ void vu1_run(u32 pc) {
             up_commit(&o, up);
         }
         v->vf[0].u[0] = 0; v->vf[0].u[1] = 0; v->vf[0].u[2] = 0; v->vf[0].u[3] = 0x3F800000;
-        if (ending) { v->pc = (pc + 1) & 0x7FF; break; }
+        if (ending) { v->pc = (pc + 1) & v->imask; break; }
         if (up & 0x40000000) ending = 1;                 /* E bit: one more (delay slot) */
         u32 next = pc + 1;
         if (branch >= 0) { next = (u32)branch; branch = -1; }

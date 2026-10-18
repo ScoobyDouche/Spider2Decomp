@@ -44,6 +44,7 @@ void ee_unimpl_fn(const char *name, const char *why) {
 void (*ee_syscall_hook)(u32 addr);
 int (*ee_hw_hook)(u32 addr, u64 *val, int size, int write);
 volatile int ee_irq_pending;
+u8 *ee_lut[256];
 void (*ee_irq_hook)(void);
 
 void ee_irq_poll(void) {
@@ -163,12 +164,12 @@ s32 ee_cvtws(f32 a) {
 
 void ee_lqc2(int ft, u32 a) {
     a &= ~15u;
-    if (ft) memcpy(ee.vf[ft], (void *)(uintptr_t)a, 16);
+    if (ft) memcpy(ee.vf[ft], HOST(a), 16);
 }
 
 void ee_sqc2(int ft, u32 a) {
     a &= ~15u;
-    memcpy((void *)(uintptr_t)a, ee.vf[ft], 16);
+    memcpy(HOST(a), ee.vf[ft], 16);
 }
 
 void ee_qmfc2(int rt, int fs) {
@@ -182,14 +183,19 @@ void ee_qmtc2(int rt, int fs) {
     if (fs) memcpy(ee.vf[fs], b, 16);
 }
 
+void (*ee_vcallms_hook)(u32 pc);
+
 u64 ee_cfc2(int reg) {
     if (reg < 16) return ee.vi[reg];
     if (reg == 22) { u32 b; memcpy(&b, &ee.q, 4); return SX32(b); }
-    return 0;
+    if (reg == 29) return 0;                                /* VPU-STAT: VU0 and VU1 idle */
+    return SX32(ee.vc[reg & 31]);
 }
 
 void ee_ctc2(int reg, u32 v) {
     if (reg > 0 && reg < 16) ee.vi[reg] = v & 0xFFFF;
+    else if (reg == 22) memcpy(&ee.q, &v, 4);
+    else if (reg >= 16) ee.vc[reg & 31] = v;
 }
 
 static void vstore(int reg, const int *mask, const f32 *v) {
@@ -208,6 +214,12 @@ void ee_vu0(u32 w) {
     f32 *S = ee.vf[fs], *T = ee.vf[ft], o[4];
     int i;
     ee.vf[0][0] = ee.vf[0][1] = ee.vf[0][2] = 0; ee.vf[0][3] = 1;
+    if (fn == 0x38 || fn == 0x39) {                         /* VCALLMS imm / VCALLMSR (CMSAR0) */
+        u32 pc = fn == 0x38 ? (w >> 6) & 0x7FFF : ee.vc[27];
+        if (!ee_vcallms_hook) ee_unimpl(0, w);
+        ee_vcallms_hook(pc);
+        return;
+    }
     if (fn < 0x3C) {
         f32 b = T[bc];
         switch (fn >> 2) {

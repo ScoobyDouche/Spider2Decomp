@@ -206,9 +206,12 @@ static void clut_load(u64 tex0) {
     }
 }
 
+static int dirty = 1;                   /* draw setup must be recomputed */
+
 void gs_write(u32 reg, u64 v) {
+    if (reg > 0x05 && reg != 0x0A && reg != 0x0C && reg != 0x0D) dirty = 1;
     switch (reg) {
-    case 0x00: G.prim = v; nv = 0; break;
+    case 0x00: if (v != G.prim) dirty = 1; G.prim = v; nv = 0; break;
     case 0x01: G.rgbaq = v; { u32 qb = (u32)(v >> 32); memcpy(&G.q, &qb, 4); } break;
     case 0x02: G.st = v; break;
     case 0x03: G.uv = v; break;
@@ -257,7 +260,7 @@ void gs_write(u32 reg, u64 v) {
         break;
     }
     case 0x60: case 0x61: case 0x62: {                          /* SIGNAL FINISH LABEL */
-        volatile u32 *csr = (volatile u32 *)(uintptr_t)0x12001000u;
+        volatile u32 *csr = (volatile u32 *)gpu_host(0x12001000u);
         if (reg == 0x60) *csr |= 1;
         if (reg == 0x61) *csr |= 2;
         break;
@@ -318,6 +321,8 @@ typedef struct {
 static Draw D;
 
 static void setup(void) {
+    if (!dirty) return;
+    dirty = 0;
     u64 p = (G.prmodecont & 1) ? G.prim : G.prmode;
     Ctx *c = &G.c[(p >> 9) & 1];
     D.c = c;
@@ -346,6 +351,8 @@ static void setup(void) {
     D.ta0 = BITS(G.texa, 0, 8); D.aem = BITS(G.texa, 15, 1); D.ta1 = BITS(G.texa, 32, 8);
     D.fogr = BITS(G.fogcol, 0, 8); D.fogg = BITS(G.fogcol, 8, 8); D.fogb = BITS(G.fogcol, 16, 8);
 }
+
+static inline int ifloor(float x) { int i = (int)x; return i - (x < (float)i); }
 
 static inline u32 c16to32(u32 v, int tex) {
     u32 r = (v & 0x1F) << 3, g = ((v >> 5) & 0x1F) << 3, b = ((v >> 10) & 0x1F) << 3, a;
@@ -386,9 +393,9 @@ static u32 texel(int u, int v) {
 /* U, V in texels (float). */
 static u32 sample(float u, float v) {
     int lin = D.mmag;                       /* the GS picks by LOD; magnification filter as a stand-in */
-    if (!lin) return texel((int)floorf(u), (int)floorf(v));
+    if (!lin) return texel(ifloor(u), ifloor(v));
     u -= 0.5f; v -= 0.5f;
-    int iu = (int)floorf(u), iv = (int)floorf(v);
+    int iu = ifloor(u), iv = ifloor(v);
     float fu = u - iu, fv = v - iv;
     u32 a = texel(iu, iv), b = texel(iu + 1, iv), c = texel(iu, iv + 1), d = texel(iu + 1, iv + 1);
     u32 out = 0;
@@ -550,6 +557,21 @@ static void sprite(const Vtx *v0, const Vtx *v1) {
     float dsdx = dx > 0 ? (b.s - a.s) / dx : 0, dtdy = dy > 0 ? (b.t - a.t) / dy : 0;
     float q = b.q;
     gpu_stats.prims++;
+    if (D.tme && D.fst && !D.mmag && !D.fge && !D.abe && (!D.ate || D.atst == 1) && !D.date && !D.fbmsk &&
+        D.fpsm == CT32 && (!D.zte || D.ztst == 1) && (D.zmsk || !D.zte) &&
+        (D.tfx == 1 || (D.tfx == 0 && b.r == 128 && b.g == 128 && b.b == 128 && (!D.tcc || b.a == 128)))) {
+        /* plain copy of texels (texture expansion, UI): no blending, tests or fog */
+        u32 av = ((u32)b.a | (D.fba ? 0x80 : 0)) << 24, fb = D.fba ? 0x80000000u : 0;
+        for (int y = y0; y < y1; y++) {
+            int tv = ifloor(a.t + (y - a.y) * dtdy);
+            for (int x = x0; x < x1; x++) {
+                u32 t = texel(ifloor(a.s + (x - a.x) * dsdx), tv);
+                gs_vram[w32(D.fbp, D.fbw, (u32)x, (u32)y, 0)] = D.tcc ? t | fb : (t & 0xFFFFFF) | av;
+            }
+        }
+        gpu_stats.pixels += (u64)(x1 > x0 ? x1 - x0 : 0) * (u64)(y1 > y0 ? y1 - y0 : 0);
+        return;
+    }
     for (int y = y0; y < y1; y++) {
         float t = a.t + (y - a.y) * dtdy;
         for (int x = x0; x < x1; x++) {
@@ -642,6 +664,9 @@ void gs_vertex(u64 xyz, int fog, int kick) {
     if (nv < need[type]) return;
     if (kick) {
         setup();
+        if (gs_log) { Att a0; att(&vq[0], &a0); GSLOG("[gs]   v0 %.1f,%.1f z %.0f scissor %llX xyoff %llX zbuf %llX test %llX alpha %llX\n", a0.x, a0.y, a0.z,
+            (unsigned long long)D.c->scissor, (unsigned long long)D.c->xyoffset, (unsigned long long)D.c->zbuf,
+            (unsigned long long)D.c->test, (unsigned long long)D.c->alpha); }
         GSLOG("[gs] prim %u p %03llX ac %llX prmode %llX tex0 %016llX tex1 %016llX clamp %016llX frame %016llX\n", type,
                          (unsigned long long)G.prim, (unsigned long long)G.prmodecont, (unsigned long long)G.prmode, (unsigned long long)D.c->tex0, (unsigned long long)D.c->tex1,
                          (unsigned long long)D.c->clamp, (unsigned long long)D.c->frame);
@@ -723,7 +748,7 @@ void gs_image(const u32 *q, u32 nqw) {
 
 int gs_display(u32 *rgba, int maxw, int maxh, int *pw, int *ph) {
     tables();
-    volatile u64 *priv = (volatile u64 *)(uintptr_t)0x12000000u;
+    volatile u64 *priv = (volatile u64 *)gpu_host(0x12000000u);
     u64 pmode = priv[0], dispfb, display;
     if (pmode & 2) { dispfb = priv[0x90 / 8]; display = priv[0xA0 / 8]; }
     else if (pmode & 1) { dispfb = priv[0x70 / 8]; display = priv[0x80 / 8]; }

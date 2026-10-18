@@ -30,13 +30,19 @@ typedef struct {
     u32 vi[16];
     f32 vacc[4];
     f32 q;
+    u32 vc[32];         /* COP2 control registers 16-31 (status, MAC, clip, R, I, CMSAR0, ...) */
 } EECtx;
 
 extern EECtx ee;
 
 #define R(n) ee.r[n]
 #define SX32(v) ((u64)(s64)(s32)(u32)(v))
-#define MEM(T, a) (*(volatile T *)(uintptr_t)(u32)(a))
+/* Guest addresses stay 32-bit EE addresses everywhere (registers, data,
+ * pointers in game structures); an access finds host memory through a table
+ * of 16 MB regions: RAM and its uncached mirrors, scratchpad, registers. */
+extern u8 *ee_lut[256];
+#define HOST(a) ((void *)(ee_lut[(u32)(a) >> 24] + ((u32)(a) & 0xFFFFFFu)))
+#define MEM(T, a) (*(volatile T *)HOST(a))
 
 /* Symbols: host addresses. HI/LO split them the way lui/addiu do, so the
  * pair adds back to the address wherever the linker put it. */
@@ -90,6 +96,8 @@ void ee_vu0(u32 w);
 extern volatile int ee_irq_pending;
 extern void (*ee_irq_hook)(void);
 void ee_irq_poll(void);
+/* VCALLMS/VCALLMSR: run VU0 micro code from instruction PC (platform layer). */
+extern void (*ee_vcallms_hook)(u32 pc);
 #define EE_POLL() do { if (ee_irq_pending) ee_irq_poll(); } while (0)
 
 /* Loads/stores in functions that address hardware registers: plain memory

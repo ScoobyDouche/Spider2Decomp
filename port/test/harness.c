@@ -70,6 +70,7 @@ int main(int argc, char **argv) {
     map_fixed((void *)0x10000000, 0x10000, -1, 0);
     map_fixed((void *)0x11000000, 0x10000, -1, 0);
     map_fixed((void *)0x12000000, 0x2000, -1, 0);
+    for (int i = 0; i < 256; i++) ee_lut[i] = (u8 *)(uintptr_t)((u32)i << 24);   /* identity */
 
     FILE *f = fopen(argv[1], "rb");
     if (!f) { perror(argv[1]); return 2; }

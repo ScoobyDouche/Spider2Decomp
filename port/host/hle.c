@@ -8,11 +8,13 @@
 #include <string.h>
 #include "recomp.h"
 #include "iso.h"
+#include "start.h"
 #include <stdlib.h>
+#include <time.h>
 
 #define A(n) ((u32)R(4 + (n)))
 #define RET(v) (R(2) = (u64)(s64)(s32)(v))
-#define PTR(a) ((void *)(uintptr_t)(u32)(a))
+#define PTR(a) HOST(a)
 
 static int trace = 1;
 #define TRACE(...) do { if (trace) fprintf(stderr, __VA_ARGS__); } while (0)
@@ -79,7 +81,7 @@ void rc_func_00599530(void) {
 void rc_func_0057B678(void) {                                             /* sceCdInit(mode) */
     static int opened;
     if (!opened) {
-        opened = iso_open("Spider-Man 2 (USA).iso");
+        opened = iso_open(sm2_iso_path);
         TRACE("sceCdInit: disc image %s\n", opened ? "open" : "MISSING");
     }
     RET(1);
@@ -127,6 +129,22 @@ void rc_func_00578488(void) { RET(0); }
 void rc_func_0038D708(void) { TRACE("intro movie skipped\n"); }
 
 
+/* The game's wait for the next frame: run the per-frame hook, then wait for
+ * the VBlank handler to clear D_0060A99C. As the game spins, but sleeping
+ * between interrupt polls instead of burning the CPU. */
+void rc_func_005176C8(void);
+void rc_func_00504648(void) {
+    rc_func_005176C8();
+    u32 cb = MEM(u32, 0x00612024);
+    if (cb) { R(4) = MEM(u32, 0x00612028); ee_dispatch(cb, 0x00504668); }
+    while (MEM(u32, 0x0060A99C)) {
+        struct timespec d = { 0, 250000 };
+        nanosleep(&d, NULL);
+        ee_irq_pending = 1;
+        ee_irq_poll();
+    }
+}
+
 /* -- stdio (fileio over SIF): sceOpen / sceClose / sceLseek / sceRead / sceWrite --
  * cdrom0: reads the disc image, rom0:ROMVER is a US console's BIOS version,
  * mc0:/mc1: are files under ./memcard/. */
@@ -156,9 +174,10 @@ void rc_func_0059A150(void) {                                             /* sce
     } else if (!strncmp(path, "mc0:", 4) || !strncmp(path, "mc1:", 4)) {
         char host[512];
         const char *mode = (flags & 0x200) ? "w+b" : (flags & 3) ? "r+b" : "rb";   /* O_CREAT, write */
-        mkdir("memcard", 0777);
-        snprintf(host, sizeof host, "memcard/%s", path + 4 + (path[4] == '/'));
-        for (char *c = host + 8; *c; c++) if (*c == '/' && c[1]) { *c = 0; mkdir(host, 0777); *c = '/'; }
+        int base = snprintf(host, sizeof host, "%s/memcard", sm2_data_dir);
+        mkdir(host, 0777);
+        snprintf(host + base, sizeof host - base, "/%s", path + 4 + (path[4] == '/'));
+        for (char *c = host + base + 1; *c; c++) if (*c == '/' && c[1]) { *c = 0; mkdir(host, 0777); *c = '/'; }
         fds[fd].f = fopen(host, mode);
         if (!fds[fd].f) { fds[fd].used = 0; RET(-2); TRACE("sceOpen(%s): no file\n", path); return; }
         fds[fd].kind = 3;

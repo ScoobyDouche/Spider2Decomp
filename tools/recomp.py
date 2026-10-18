@@ -12,7 +12,7 @@ register context `ee` (port/recomp.h).
     .venv/bin/python3 tools/recomp.py FUNC...          # print C for these functions
     .venv/bin/python3 tools/recomp.py --all OUTDIR     # every function, one file per unit
 """
-import glob, os, re, struct, sys
+import glob, os, re, struct, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,13 +32,41 @@ USED_SYMS = set()
 ALL_CALLS = set()
 
 
+_ELF_SYMS = None
+
+
+def sym_addr(name):
+    """A symbol's guest address: from the matching build's ELF, else the
+    address splat put in its name (D_005E20C0); None if neither."""
+    global _ELF_SYMS
+    if _ELF_SYMS is None:
+        _ELF_SYMS = {}
+        elf = ROOT / "build/SLUS_207.76.elf"
+        if elf.exists():
+            out = subprocess.run([str(ROOT / ".venv/bin/mips-linux-gnu-nm"), str(elf)],
+                                 capture_output=True, text=True).stdout
+            for line in out.splitlines():
+                f = line.split()
+                if len(f) == 3 and re.fullmatch(r"[0-9a-f]+", f[0]):
+                    _ELF_SYMS.setdefault(f[2], int(f[0], 16))
+    if name in _ELF_SYMS:
+        return _ELF_SYMS[name]
+    m = re.search(r"_([0-9A-Fa-f]{8})$", name)
+    return int(m.group(1), 16) if m else None
+
+
 def sym_expr(text):
-    """`D_005E20C0 + 0x10` -> C for its host address (u32)."""
+    """`D_005E20C0 + 0x10` -> C for its guest address (u32): a constant, since
+    the game's data stays at its own addresses (ee_lut maps them)."""
     m = re.fullmatch(r"\s*([\w.$]+)\s*(?:([+-])\s*(0x[0-9A-Fa-f]+|\d+))?\s*", text)
     if not m:
         raise Unsupported(f"symbol expression {text!r}")
-    USED_SYMS.add(m.group(1))
-    base = f"SYM({m.group(1)})"
+    a = sym_addr(m.group(1)) if not m.group(1).startswith(".") else None
+    if a is not None:
+        base = f"0x{a:08X}u"
+    else:
+        USED_SYMS.add(m.group(1))
+        base = f"SYM({m.group(1)})"
     if m.group(2):
         return f"({base} {m.group(2)} {m.group(3)})"
     return base
