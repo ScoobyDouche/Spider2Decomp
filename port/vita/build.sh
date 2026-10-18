@@ -16,7 +16,7 @@ ls build/rc/*.c | xargs -P "$(nproc)" -I{} sh -c '
     o='$O'/rco/$(basename {} .c).o
     [ "$o" -nt {} ] || '$CC' '"$CF"' -O1 -c {} -o $o'
 for f in runtime; do $CC $CF -c port/$f.c -o $O/$f.o; done
-for f in vu vu0 vif1 gif gs dma; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
+for f in vu vu0 vif1 gif gs gsgl glq glr dma; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
 for f in kernel hle liqd pad iso start; do $CC $CF -c port/host/$f.c -o $O/host_$f.o; done
 for f in main video; do $CC $CF -c port/vita/$f.c -o $O/vita_$f.o; done
 # data symbols the recompiled code still names: their guest addresses
@@ -26,7 +26,10 @@ awk 'NR==FNR {addr[$1]=$2; next}
      match($1, /_[0-9A-F]{8}$/) {printf "%s = 0x%s;\n", $1, substr($1, RSTART + 1)}' \
     build/rc/elf_syms.txt $O/undef.txt > $O/syms.ld
 $CC -Wl,-q -Wl,--gc-sections -o $O/sm2.elf $O/rco/*.o $O/*.o $O/syms.ld \
-    -lSceDisplay_stub -lSceCtrl_stub -lScePower_stub -lSceSysmem_stub -lSceIofilemgr_stub -lpthread -lm
+    -lvitaGL -lvitashark -lSceShaccCgExt -lSceShaccCg_stub -ltaihen_stub -lmathneon \
+    -lSceGxm_stub -lSceDisplay_stub -lSceKernelDmacMgr_stub -lSceAppMgr_stub \
+    -lSceCommonDialog_stub -lSceRtc_stub -lSceLibKernel_stub \
+    -lSceCtrl_stub -lScePower_stub -lSceSysmem_stub -lSceIofilemgr_stub -lstdc++ -lpthread -lm
 vita-elf-create $O/sm2.elf $O/sm2.velf
 vita-make-fself -s -c $O/sm2.velf $O/eboot.bin
 vita-mksfoex -s TITLE_ID=SPMN00002 -d ATTRIBUTE2=12 "Spider-Man 2" $O/param.sfo

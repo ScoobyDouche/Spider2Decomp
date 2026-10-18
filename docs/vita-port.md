@@ -108,6 +108,9 @@ with AFAIL keep only, no DATE/FBA/fog in the front end and first level load.
 - Result: menus identical to the software GS; in the level the GS no longer shows in profiles,
   the VU1 interpreter (~60%) does. `SM2_SOFTGS=1` keeps the software GS in the window.
 Not done: AFAIL modes, DATE, FBA, PABE, fog, mipmaps, 16-bit targets, resolution scaling.
+Vita: `port/vita/video.c` runs glr.c on a vitaGL render thread (vitaGL's GLSL translator, needs
+`ur0:data/libshacccg.suprx`); linked with vitaGL, vitashark, ShaccCg and libstdc++. Quick update
+of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bin`.
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
 
