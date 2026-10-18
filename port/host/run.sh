@@ -6,9 +6,10 @@ CF="-m32 -msse2 -mfpmath=sse -O1 -g -w -fno-strict-aliasing -fno-pie -fno-pic -f
 gcc $CF -c port/host/boot.c -o build/rco_boot.o
 gcc $CF -c port/host/hle.c -o build/rco_hle.o
 gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
-gcc $CF -c port/host/vif.c -o build/rco_vif.o
+gcc $CF -c port/host/display.c -o build/rco_display.o
+for g in vu1 vif1 gif gs dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
 gcc $CF -D_FILE_OFFSET_BITS=64 -c port/host/iso.c -o build/rco_iso.o
 gcc $CF -c port/runtime.c -o build/rco/runtime.o
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_vif.o build/rco_liqd.o build/rc/syms.ld -lpthread -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_liqd.o build/rco_gpu_*.o build/rc/syms.ld -lpthread -lm
 exec timeout "${TIMEOUT:-20}" build/sm2_boot baserom/SLUS_207.76.rom

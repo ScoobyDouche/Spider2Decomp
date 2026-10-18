@@ -65,7 +65,15 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    through ee_hw_* in functions that address hardware, COP0 Status EIE for EI/DI, Count timer.
 4. [ ] IOP services behind SIF RPC: CD/file reads from the extracted disc, pad, sound, memory card.
 5. [ ] Threads (EE kernel threads on host threads, one guest thread running at a time).
-6. [ ] Graphics: the DMA/VIF/GIF packets the game sends -> vitaGL.
+6. [~] Graphics (`port/gpu/`, shared by host and Vita): DMA chain walk, VIF1 (UNPACK with
+   masks/modes/cycles, MPG, MSCAL/MSCNT with double buffering, DIRECT), a VU1 micro-mode
+   interpreter (`vu1.c`: full instruction set, 4-cycle flag latency, Q/P latency, VU float rules;
+   MAX/MINI compare raw bits: the microcode loads integers with MAXi on denormal I values), GIF
+   PATH1/2/3, and a software GS (`gs.c`: all local-memory layouts, CLUTs, texturing, tests,
+   blending, transfers). Host frames: `SM2_DUMP=N port/host/run.sh` writes build/frames/*.ppm.
+   2026-10-18: first screen rendered correctly (the "no memory card" notice, fonts and CLUTs
+   right). Next: pad input and memory card HLE to get past it; then the Vita backend (GS -> GL,
+   VU1 microprograms recompiled to C like the EE code).
 7. [ ] Vita build: same objects with arm-vita-eabi-gcc, data from splat's data files, guest heap in
    a Vita memory block. Uncached mirrors (game ORs 0x20000000/0x30000000 into pointers, 45
    functions) must become no-ops there, since a Vita can't alias memory at those addresses.

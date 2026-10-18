@@ -14,7 +14,7 @@
 #include <time.h>
 #include "recomp.h"
 #include "kernel.h"
-#include "vif.h"
+#include "gpu/gpu.h"
 
 #define MAX_THREADS 64
 #define MAX_SEMAS 256
@@ -102,6 +102,7 @@ static const u32 dma_base[10] = { 0x10008000, 0x10009000, 0x1000A000, 0x1000B000
 static u32 dmac_enabled = 0xFFFFFFFF;
 u32 kernel_dma_count[10];
 void (*kernel_dma_hook)(int ch, u32 madr, u32 qwc, u32 tadr, u32 chcr);
+void (*kernel_vsync_hook)(void);
 
 static void dma_spr(int ch, u32 b) {
     u32 madr = MEM(u32, b + 0x10) & 0x01FFFFF0u, qwc = MEM(u32, b + 0x20) & 0xFFFF;
@@ -122,7 +123,8 @@ static void dma_run(int ch) {
     u32 chcr = MEM(u32, b);
     kernel_dma_count[ch]++;
     if (ch == 8 || ch == 9) dma_spr(ch, b);
-    else if (ch == 1) vif1_irqs += vif_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+    else if (ch == 1) vif1_irqs += vif1_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+    else if (ch == 2) gif_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
     if (ch != 8 && ch != 9 && kernel_dma_hook) kernel_dma_hook(ch, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
     MEM(u32, b) = chcr & ~0x100u;
     MEM(u32, b + 0x20) = 0;
@@ -173,6 +175,7 @@ static void poll_interrupts(void) {
     if (t < next_vblank) return;
     next_vblank = t + 16667;
     kernel_vblank_count++;
+    if (kernel_vsync_hook) kernel_vsync_hook();
     if (kernel_vblank_count % 120 == 0) {
         fprintf(stderr, "[status] vblank %u  dma vif0 %u vif1 %u gif %u ipu %u/%u spr %u/%u\n", kernel_vblank_count,
                 kernel_dma_count[0], kernel_dma_count[1], kernel_dma_count[2], kernel_dma_count[3],
