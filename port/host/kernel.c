@@ -227,11 +227,17 @@ static void schedule(int yield) {
         cur = next;
         if (!th[next].started) {
             th[next].started = 1;
-            pthread_attr_t at;
-            pthread_attr_init(&at);
-            pthread_attr_setstacksize(&at, 2 * 1024 * 1024);      /* recompiled call chains run deep */
-            pthread_create(&th[next].host, &at, thread_main, (void *)(intptr_t)next);
-            pthread_attr_destroy(&at);
+            /* recompiled call chains run deep: big host stacks, smaller if refused */
+            int rc = -1;
+            for (size_t st = 2u << 20; st >= 256u << 10 && rc; st >>= 1) {
+                pthread_attr_t at;
+                pthread_attr_init(&at);
+                pthread_attr_setstacksize(&at, st);
+                rc = pthread_create(&th[next].host, &at, thread_main, (void *)(intptr_t)next);
+                pthread_attr_destroy(&at);
+                if (rc) fprintf(stderr, "host thread for EE thread %d, %u KB stack: error %d\n", next, (unsigned)(st >> 10), rc);
+            }
+            if (rc) { fprintf(stderr, "can't create a host thread\n"); abort(); }
         } else {
             pthread_cond_signal(&th[next].go);
         }
@@ -272,6 +278,7 @@ static void *thread_main(void *arg) {
     int id = (int)(intptr_t)arg;
     pthread_mutex_lock(&big);
     while (cur != id) pthread_cond_wait(&th[id].go, &big);
+    fprintf(stderr, "thread %d running\n", id);
     memset(&ee, 0, sizeof ee);
     ee.vf[0][3] = 1.0f;
     ee.q = 1.0f;
@@ -343,8 +350,9 @@ static void syscall(u32 addr) {
     case 0x20: {                                /* CreateThread(ThreadParam *) */
         for (int i = 2; i < MAX_THREADS; i++) if (th[i].state == T_FREE) {
             Thread *p = &th[i];
+            pthread_cond_t go = p->go;                  /* keep the initialised condition */
             memset(p, 0, sizeof *p);
-            pthread_cond_init(&p->go, NULL);
+            p->go = go;
             p->state = T_DORMANT;
             p->entry = MEM(u32, a0 + 4);
             p->stack = MEM(u32, a0 + 8);
@@ -510,6 +518,8 @@ void kernel_init(void) {
     ee_syscall_hook = syscall;
     ee_hw_hook = hw_access;
     ee_irq_hook = poll_interrupts;
+    /* the main thread's too: zeroed memory is only a valid condition variable on glibc */
+    for (int i = 0; i < MAX_THREADS; i++) pthread_cond_init(&th[i].go, NULL);
     pthread_create(&t, NULL, irq_timer, NULL);
     next_vblank = now_us() + 16667;
     pthread_mutex_lock(&big);
