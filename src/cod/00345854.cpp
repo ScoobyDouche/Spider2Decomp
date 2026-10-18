@@ -79,7 +79,13 @@ extern "C" void func_00345E4C(void *arg0, f32 fparg0)
   *((f32 *) (((s8 *) arg0) + 0x88)) = temp_f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E64);
+/* m2c --context */
+extern "C" f32 func_00345E64(void *arg0) {
+    f32 temp_f0;
+
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x84);
+    return temp_f0 - (f32) (s32) temp_f0;
+}
 
 struct Unk00345E80_0;
 struct Unk00345E80_0 {

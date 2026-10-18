@@ -59,7 +59,7 @@ for (my $i = 0; $i < @lines; $i++) {
     my $n = $lines[$j];
     next if $n =~ /^\s*\./ || $n =~ /^\S/ || $n =~ /^\s*\$?\w+:/;   # directive or label
     next if $n =~ /^\s*(b\w*|j\w*)\s/;                               # branches keep reorder
-    $before{$i} = 1;
+    $before{$i} = 1 unless delete $after{$i};   # a move right after a move: one region
     $after{$j} = 1;
     $i = $j - 1;
 }
