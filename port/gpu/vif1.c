@@ -8,6 +8,18 @@
 
 GpuStats gpu_stats;
 
+void gpu_perf_tick(u32 vblank, u32 flips) {
+    static u64 t0, vu0, gs0, gl0;
+    static u32 f0;
+    if (vblank % 120) return;
+    u64 t = gpu_now_us(), dt = t - t0;
+    if (t0 && dt)
+        fprintf(stderr, "[perf] vblank %u: %.1f game fps; vu1 %u%% (with kicks), gs %u%%, gl thread %u%%\n", vblank,
+                (flips - f0) * 1e6 / (double)dt, (unsigned)((gpu_stats.vu_us - vu0) * 100 / dt),
+                (unsigned)((gpu_stats.gs_us - gs0) * 100 / dt), (unsigned)((gpu_stats.gl_us - gl0) * 100 / dt));
+    t0 = t; vu0 = gpu_stats.vu_us; gs0 = gpu_stats.gs_us; gl0 = gpu_stats.gl_us; f0 = flips;
+}
+
 static struct {
     u32 cl, wl, mode, mask, row[4], col[4];
     u32 base, ofst, tops, itops, dbf, mark;
@@ -97,8 +109,9 @@ static void vu_start(int cont, u32 pc) {
     V.dbf ^= 1;
     V.tops = V.base + (V.dbf ? V.ofst : 0);
     gpu_stats.vu1_runs++;
-    u64 c0 = vu1.cycle;
+    u64 c0 = vu1.cycle, t0 = gpu_now_us();
     vu1_run(cont ? vu1.pc : pc);
+    gpu_stats.vu_us += gpu_now_us() - t0;
     gpu_stats.vu1_cycles += vu1.cycle - c0;
 }
 

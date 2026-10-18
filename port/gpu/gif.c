@@ -77,15 +77,29 @@ static void stream(Gif *g, const u32 *w, u32 count) {
     while (i < count) g->part[g->npart++] = w[i++];
 }
 
-void gif_path2(const u32 *words, u32 count) { stream(&p2, words, count); }
+void gif_path2(const u32 *words, u32 count) {
+    u64 t0 = gpu_now_us();
+    stream(&p2, words, count);
+    gpu_stats.gs_us += gpu_now_us() - t0;
+}
 
 static void p3sink(const u32 *w, u32 count) { stream(&p3, w, count); }
 
 void gif_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr) {
+    u64 t0 = gpu_now_us();
     dma_walk(madr, qwc, tadr, chcr, p3sink, 0);
+    gpu_stats.gs_us += gpu_now_us() - t0;
 }
 
+static void path1(const u8 *mem, u32 addr);
+
 void gif_path1(const u8 *mem, u32 addr) {
+    u64 t0 = gpu_now_us();
+    path1(mem, addr);
+    gpu_stats.gs_us += gpu_now_us() - t0;
+}
+
+static void path1(const u8 *mem, u32 addr) {
     Gif g;
     memset(&g, 0, sizeof g);
     gpu_stats.kicks++;

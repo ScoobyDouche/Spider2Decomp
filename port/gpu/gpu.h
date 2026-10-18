@@ -3,6 +3,7 @@
  * Vita; the GS backend differs (software rasterizer on the host for now). */
 #ifndef GPU_H
 #define GPU_H
+#include <time.h>
 #include "vu.h"
 
 typedef int64_t s64;
@@ -40,7 +41,16 @@ void gsgl_vsync(void);                           /* show the displayed picture *
 
 typedef struct {
     u64 prims, pixels, kicks, vu1_runs, vu1_cycles, mpg, unpacks, directs, images;
+    u64 vu_us, gs_us, gl_us;                    /* time in VU1 programs (with their XGKICKs), GIF/GS, GL thread */
 } GpuStats;
 extern GpuStats gpu_stats;
+
+static inline u64 gpu_now_us(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (u64)t.tv_sec * 1000000u + (u64)t.tv_nsec / 1000u;
+}
+/* At every VSync: every 120, log where the time went (and FLIPS, game frames). */
+void gpu_perf_tick(u32 vblank, u32 flips);
 
 #endif

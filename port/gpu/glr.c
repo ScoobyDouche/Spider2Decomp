@@ -278,6 +278,36 @@ static void show(GLuint tex, float u1, float v0, float v1) {
     glDrawArrays(GL_TRIANGLES, 0, 6);
 }
 
+volatile int glr_shot;
+const char *glr_shot_path = "build/shot.bmp";
+
+/* The window's picture as a BMP (bottom-up rows, as GL reads them). */
+static void screenshot(void) {
+    int w = win_w, h = win_h, stride = (w * 3 + 3) & ~3;
+    u8 *px = malloc((size_t)w * h * 4), *row = malloc((size_t)stride);
+    FILE *f = fopen(glr_shot_path, "wb");
+    if (px && row && f) {
+        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px);
+        u32 size = 54 + (u32)(stride * h);
+        u8 hd[54] = { 'B', 'M' };
+        u32 v[] = { size, 0, 54, 40, (u32)w, (u32)h };
+        memcpy(hd + 2, v, sizeof v);
+        hd[26] = 1; hd[28] = 24;
+        fwrite(hd, 1, 54, f);
+        for (int y = 0; y < h; y++) {
+            memset(row, 0, (size_t)stride);
+            for (int x = 0; x < w; x++) {
+                const u8 *p = px + ((size_t)y * w + x) * 4;
+                row[x * 3] = p[2]; row[x * 3 + 1] = p[1]; row[x * 3 + 2] = p[0];
+            }
+            fwrite(row, 1, (size_t)stride, f);
+        }
+        fprintf(stderr, "[glr] screenshot %s\n", glr_shot_path);
+    }
+    if (f) fclose(f);
+    free(px); free(row);
+}
+
 static int exec(const GlqHdr *h) {
     const void *p = h + 1;
     switch (h->type) {
@@ -317,6 +347,7 @@ static int exec(const GlqHdr *h) {
         if (c->id >= NT || !T[c->id].tex) break;
         float th = (float)T[c->id].h;
         show(T[c->id].tex, (float)(c->x + c->w) / (float)T[c->id].w, (float)c->y / th, (float)(c->y + c->h) / th);
+        if (glr_shot) { screenshot(); glr_shot = 0; }
         return 1;
     }
     case GLC_PRESENT_PIXELS: {
@@ -326,6 +357,7 @@ static int exec(const GlqHdr *h) {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         show(pictex, 1, 0, 1);
+        if (glr_shot) { screenshot(); glr_shot = 0; }
         return 1;
     }
     }
@@ -335,7 +367,9 @@ static int exec(const GlqHdr *h) {
 int glr_run(int wait_ms) {
     const GlqHdr *h;
     for (int n = 0; n < 4000 && (h = glq_peek(wait_ms)); n++) {     /* (and back to the caller's events) */
+        u64 t0 = gpu_now_us();
         int shown = exec(h);
+        gpu_stats.gl_us += gpu_now_us() - t0;
         glq_pop();
         if (shown) return 1;
     }

@@ -38,7 +38,10 @@ static void vsync(void) {
         volatile u64 *priv = (volatile u64 *)gpu_host(0x12000000u);
         u64 fb = priv[0x70 / 8] ^ priv[0x90 / 8] << 1;  /* DISPFB1/2: the game flipped */
         int flipped = fb != last_fb;
+        static u32 flips;
         last_fb = fb;
+        flips += flipped;
+        gpu_perf_tick(kernel_vblank_count, flips);
         if (flipped) window_flip();
         if (flipped || kernel_vblank_count - last_shown >= 30) {
             last_shown = kernel_vblank_count;
