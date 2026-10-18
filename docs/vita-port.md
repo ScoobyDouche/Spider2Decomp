@@ -42,6 +42,21 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
 ## Steps
 
 1. [x] Census + `SM2_PORT` header mode.
-2. [ ] Port build (CMake, VitaSDK + host -m32): src + data, stubs for missing symbols.
-3. [ ] Recompiler for the remaining asm (differential-tested against tools/ee.py).
-4. [ ] Platform layer: kernel/threads, file I/O, pad; then graphics; then audio, FMV.
+2. [x] Recompiler (`tools/recomp.py`): all 14,211 functions -> C; runtime `port/runtime.c` (unaligned and
+   quadword memory, FPU edge cases, VU0 macro ops, full MMI); functions are weak so the platform
+   layer can replace any of them. Differential test (`port/test/build.sh`, `tools/rc_test.py`):
+   every function that ran to completion on random inputs matched `tools/ee.py` exactly
+   (registers, FPU, all of RAM). The EE flushes denormals: hosts need FTZ/DAZ (Vita: FPSCR.FZ).
+3. [~] Native boot on 32-bit Linux (`port/host/boot.c`, `port/host/run.sh`): _start's setup, kernel
+   syscalls (thread setup, heap, semaphores, interrupt/DMA handlers), libkernel's BIOS patch
+   replaced (`port/host/hle.c`). Reaches `main` and the SIF (IOP) initialisation.
+4. [ ] IOP services behind SIF RPC: CD/file reads from the extracted disc, pad, sound, memory card.
+5. [ ] Threads (EE kernel threads on host threads, one guest thread running at a time).
+6. [ ] Graphics: the DMA/VIF/GIF packets the game sends -> vitaGL.
+7. [ ] Vita build: same objects with arm-vita-eabi-gcc, data from splat's data files, guest heap in
+   a Vita memory block. Uncached mirrors (game ORs 0x20000000/0x30000000 into pointers, 45
+   functions) must become no-ops there, since a Vita can't alias memory at those addresses.
+
+## Notes
+
+- `build/` holds everything generated from the game (recompiled C, objects, binaries): never commit it.

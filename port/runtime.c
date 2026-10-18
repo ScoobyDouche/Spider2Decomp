@@ -41,7 +41,11 @@ void ee_unimpl_fn(const char *name, const char *why) {
     abort();
 }
 
-void ee_syscall(u32 addr) { (void)addr; }
+void (*ee_syscall_hook)(u32 addr);
+
+void ee_syscall(u32 addr) {
+    if (ee_syscall_hook) ee_syscall_hook(addr);
+}
 
 void ee_break(u32 addr, u32 word) {
     fprintf(stderr, "BREAK %08X at %08X\n", word, addr);
@@ -268,21 +272,218 @@ void ee_vu0(u32 w) {
     ee_unimpl(0, w);
 }
 
-/* -- MMI -------------------------------------------------------------------- */
+/* -- MMI ------------------------------------------------------------------ */
+/* The R5900's 128-bit integer ops: rs, rt, rd are full 128-bit registers
+ * (R(r) low half, ee.rh[r] high half); HI/LO are 128-bit too (hi/lo, hi1/lo1). */
 
-typedef struct { u64 lo, hi; } Q;
-static Q getq(int r) { Q q = { R(r), ee.rh[r] }; return q; }
-static void setq(int r, Q q) { if (r) { R(r) = q.lo; ee.rh[r] = q.hi; } }
-static u32 qw(Q q, int i) { return (u32)((i < 2 ? q.lo : q.hi) >> (32 * (i & 1))); }
-static Q q4(u32 a, u32 b, u32 c, u32 d) { Q q = { a | (u64)b << 32, c | (u64)d << 32 }; return q; }
+typedef union { u64 d[2]; u32 w[4]; u16 h[8]; u8 b[16]; s32 sw[4]; s16 sh[8]; s8 sb[16]; } V128;
+
+static V128 vget(int r) { V128 v; v.d[0] = R(r); v.d[1] = ee.rh[r]; return v; }
+static void vset(int r, V128 v) { if (r) { R(r) = v.d[0]; ee.rh[r] = v.d[1]; } }
+static s32 sat32(s64 x) { return x > 0x7FFFFFFF ? 0x7FFFFFFF : x < -0x80000000LL ? (s32)0x80000000 : (s32)x; }
+static s16 sat16(s32 x) { return x > 32767 ? 32767 : x < -32768 ? -32768 : (s16)x; }
+static s8 sat8(s32 x) { return x > 127 ? 127 : x < -128 ? -128 : (s8)x; }
+static u32 usat32(s64 x) { return x > 0xFFFFFFFFLL ? 0xFFFFFFFFu : x < 0 ? 0 : (u32)x; }
+static u16 usat16(s32 x) { return x > 0xFFFF ? 0xFFFF : x < 0 ? 0 : (u16)x; }
+static u8 usat8(s32 x) { return x > 0xFF ? 0xFF : x < 0 ? 0 : (u8)x; }
+
+static void mmi0(int sa, V128 a, V128 b, V128 *o) {
+    int i;
+    switch (sa) {
+    case 0x00: for (i = 0; i < 4; i++) o->w[i] = a.w[i] + b.w[i]; return;              /* PADDW */
+    case 0x01: for (i = 0; i < 4; i++) o->w[i] = a.w[i] - b.w[i]; return;              /* PSUBW */
+    case 0x02: for (i = 0; i < 4; i++) o->w[i] = a.sw[i] > b.sw[i] ? ~0u : 0; return;   /* PCGTW */
+    case 0x03: for (i = 0; i < 4; i++) o->sw[i] = a.sw[i] > b.sw[i] ? a.sw[i] : b.sw[i]; return; /* PMAXW */
+    case 0x04: for (i = 0; i < 8; i++) o->h[i] = a.h[i] + b.h[i]; return;              /* PADDH */
+    case 0x05: for (i = 0; i < 8; i++) o->h[i] = a.h[i] - b.h[i]; return;              /* PSUBH */
+    case 0x06: for (i = 0; i < 8; i++) o->h[i] = a.sh[i] > b.sh[i] ? 0xFFFF : 0; return; /* PCGTH */
+    case 0x07: for (i = 0; i < 8; i++) o->sh[i] = a.sh[i] > b.sh[i] ? a.sh[i] : b.sh[i]; return; /* PMAXH */
+    case 0x08: for (i = 0; i < 16; i++) o->b[i] = a.b[i] + b.b[i]; return;             /* PADDB */
+    case 0x09: for (i = 0; i < 16; i++) o->b[i] = a.b[i] - b.b[i]; return;             /* PSUBB */
+    case 0x0A: for (i = 0; i < 16; i++) o->b[i] = a.sb[i] > b.sb[i] ? 0xFF : 0; return; /* PCGTB */
+    case 0x10: for (i = 0; i < 4; i++) o->sw[i] = sat32((s64)a.sw[i] + b.sw[i]); return; /* PADDSW */
+    case 0x11: for (i = 0; i < 4; i++) o->sw[i] = sat32((s64)a.sw[i] - b.sw[i]); return; /* PSUBSW */
+    case 0x12: o->w[0] = b.w[0]; o->w[1] = a.w[0]; o->w[2] = b.w[1]; o->w[3] = a.w[1]; return; /* PEXTLW */
+    case 0x13: o->w[0] = b.w[0]; o->w[1] = b.w[2]; o->w[2] = a.w[0]; o->w[3] = a.w[2]; return; /* PPACW */
+    case 0x14: for (i = 0; i < 8; i++) o->sh[i] = sat16(a.sh[i] + b.sh[i]); return;     /* PADDSH */
+    case 0x15: for (i = 0; i < 8; i++) o->sh[i] = sat16(a.sh[i] - b.sh[i]); return;     /* PSUBSH */
+    case 0x16: for (i = 0; i < 4; i++) { o->h[2 * i] = b.h[i]; o->h[2 * i + 1] = a.h[i]; } return; /* PEXTLH */
+    case 0x17: for (i = 0; i < 4; i++) { o->h[i] = b.h[2 * i]; o->h[4 + i] = a.h[2 * i]; } return; /* PPACH */
+    case 0x18: for (i = 0; i < 16; i++) o->sb[i] = sat8(a.sb[i] + b.sb[i]); return;     /* PADDSB */
+    case 0x19: for (i = 0; i < 16; i++) o->sb[i] = sat8(a.sb[i] - b.sb[i]); return;     /* PSUBSB */
+    case 0x1A: for (i = 0; i < 8; i++) { o->b[2 * i] = b.b[i]; o->b[2 * i + 1] = a.b[i]; } return; /* PEXTLB */
+    case 0x1B: for (i = 0; i < 8; i++) { o->b[i] = b.b[2 * i]; o->b[8 + i] = a.b[2 * i]; } return; /* PPACB */
+    case 0x1E:                                                                             /* PEXT5 */
+        for (i = 0; i < 4; i++) {
+            u32 x = b.w[i];
+            o->w[i] = ((x & 0x1F) << 3) | (((x >> 5) & 0x1F) << 11) | (((x >> 10) & 0x1F) << 19) | (((x >> 15) & 1) << 31);
+        }
+        return;
+    case 0x1F:                                                                             /* PPAC5 */
+        for (i = 0; i < 4; i++) {
+            u32 x = b.w[i];
+            o->w[i] = ((x >> 3) & 0x1F) | (((x >> 11) & 0x1F) << 5) | (((x >> 19) & 0x1F) << 10) | ((x >> 31) << 15);
+        }
+        return;
+    }
+    ee_unimpl(0, 0x70000008 | sa << 6);
+}
+
+static void mmi1(int sa, V128 a, V128 b, V128 *o) {
+    int i;
+    switch (sa) {
+    case 0x01: for (i = 0; i < 4; i++) o->sw[i] = b.sw[i] == (s32)0x80000000 ? 0x7FFFFFFF : b.sw[i] < 0 ? -b.sw[i] : b.sw[i]; return; /* PABSW */
+    case 0x02: for (i = 0; i < 4; i++) o->w[i] = a.w[i] == b.w[i] ? ~0u : 0; return;   /* PCEQW */
+    case 0x03: for (i = 0; i < 4; i++) o->sw[i] = a.sw[i] < b.sw[i] ? a.sw[i] : b.sw[i]; return; /* PMINW */
+    case 0x04: for (i = 0; i < 8; i++) o->h[i] = i & 1 ? a.h[i] + b.h[i] : a.h[i] - b.h[i]; return; /* PADSBH */
+    case 0x05: for (i = 0; i < 8; i++) o->sh[i] = b.sh[i] == -32768 ? 32767 : b.sh[i] < 0 ? -b.sh[i] : b.sh[i]; return; /* PABSH */
+    case 0x06: for (i = 0; i < 8; i++) o->h[i] = a.h[i] == b.h[i] ? 0xFFFF : 0; return; /* PCEQH */
+    case 0x07: for (i = 0; i < 8; i++) o->sh[i] = a.sh[i] < b.sh[i] ? a.sh[i] : b.sh[i]; return; /* PMINH */
+    case 0x0A: for (i = 0; i < 16; i++) o->b[i] = a.b[i] == b.b[i] ? 0xFF : 0; return;  /* PCEQB */
+    case 0x10: for (i = 0; i < 4; i++) o->w[i] = usat32((s64)a.w[i] + b.w[i]); return;  /* PADDUW */
+    case 0x11: for (i = 0; i < 4; i++) o->w[i] = usat32((s64)a.w[i] - b.w[i]); return;  /* PSUBUW */
+    case 0x12: o->w[0] = b.w[2]; o->w[1] = a.w[2]; o->w[2] = b.w[3]; o->w[3] = a.w[3]; return; /* PEXTUW */
+    case 0x14: for (i = 0; i < 8; i++) o->h[i] = usat16(a.h[i] + b.h[i]); return;       /* PADDUH */
+    case 0x15: for (i = 0; i < 8; i++) o->h[i] = usat16(a.h[i] - b.h[i]); return;       /* PSUBUH */
+    case 0x16: for (i = 0; i < 4; i++) { o->h[2 * i] = b.h[4 + i]; o->h[2 * i + 1] = a.h[4 + i]; } return; /* PEXTUH */
+    case 0x18: for (i = 0; i < 16; i++) o->b[i] = usat8(a.b[i] + b.b[i]); return;      /* PADDUB */
+    case 0x19: for (i = 0; i < 16; i++) o->b[i] = usat8(a.b[i] - b.b[i]); return;      /* PSUBUB */
+    case 0x1A: for (i = 0; i < 8; i++) { o->b[2 * i] = b.b[8 + i]; o->b[2 * i + 1] = a.b[8 + i]; } return; /* PEXTUB */
+    case 0x1B: {                                                                           /* QFSRV */
+        u8 cat[32];
+        memcpy(cat, b.b, 16);
+        memcpy(cat + 16, a.b, 16);
+        memcpy(o->b, cat + (ee.sa & 15), 16);
+        return;
+    }
+    }
+    ee_unimpl(0, 0x70000028 | sa << 6);
+}
+
+static void hilo_set(V128 hi, V128 lo) { ee.hi = hi.d[0]; ee.hi1 = hi.d[1]; ee.lo = lo.d[0]; ee.lo1 = lo.d[1]; }
+static V128 hi128(void) { V128 v; v.d[0] = ee.hi; v.d[1] = ee.hi1; return v; }
+static V128 lo128(void) { V128 v; v.d[0] = ee.lo; v.d[1] = ee.lo1; return v; }
+
+static void mmi2(int sa, int rd, V128 a, V128 b, V128 *o) {
+    int i;
+    V128 hi = hi128(), lo = lo128();
+    switch (sa) {
+    case 0x00: case 0x04: case 0x0C:                         /* PMADDW, PMSUBW, PMULTW */
+        for (i = 0; i < 2; i++) {
+            s64 acc = sa == 0x0C ? 0 : (s64)(((u64)hi.w[2 * i] << 32) | lo.w[2 * i]);
+            s64 p = (s64)a.sw[2 * i] * b.sw[2 * i];
+            acc = sa == 0x04 ? acc - p : acc + p;
+            lo.d[i] = (u64)(s64)(s32)acc; hi.d[i] = (u64)(s64)(s32)(acc >> 32);
+            o->d[i] = (u64)acc;
+        }
+        hilo_set(hi, lo);
+        return;
+    case 0x02: for (i = 0; i < 2; i++) o->d[i] = (u64)(s64)(s32)(a.w[2 * i] << (b.w[2 * i] & 31)); return; /* PSLLVW */
+    case 0x03: for (i = 0; i < 2; i++) o->d[i] = (u64)(s64)(s32)(a.w[2 * i] >> (b.w[2 * i] & 31)); return; /* PSRLVW */
+    case 0x08: *o = hi; return;                                                          /* PMFHI */
+    case 0x09: *o = lo; return;                                                          /* PMFLO */
+    case 0x0A: for (i = 0; i < 4; i++) { o->h[2 * i] = b.h[i]; o->h[2 * i + 1] = a.h[4 + i]; } return; /* PINTH */
+    case 0x0D:                                                                           /* PDIVW */
+        for (i = 0; i < 2; i++) if (b.sw[2 * i]) {
+            lo.d[i] = (u64)(s64)(a.sw[2 * i] / b.sw[2 * i]); hi.d[i] = (u64)(s64)(a.sw[2 * i] % b.sw[2 * i]);
+        }
+        hilo_set(hi, lo);
+        return;
+    case 0x0E: o->d[0] = b.d[0]; o->d[1] = a.d[0]; return;                              /* PCPYLD */
+    case 0x10: case 0x14: case 0x1C:                         /* PMADDH, PMSUBH, PMULTH */
+        for (i = 0; i < 8; i++) {
+            s32 p = (s32)a.sh[i] * b.sh[i];
+            int hl = (i >> 1) & 1, k = (i & 1) | ((i >> 2) << 1);    /* lanes 0,1,4,5 -> LO; 2,3,6,7 -> HI */
+            u32 *dst = hl ? &hi.w[k] : &lo.w[k];
+            s32 acc = sa == 0x1C ? 0 : (s32)*dst;
+            *dst = (u32)(sa == 0x14 ? acc - p : acc + p);
+        }
+        o->w[0] = lo.w[0]; o->w[1] = hi.w[0]; o->w[2] = lo.w[2]; o->w[3] = hi.w[2];
+        hilo_set(hi, lo);
+        return;
+    case 0x11: case 0x15:                                    /* PHMADH, PHMSBH */
+        for (i = 0; i < 4; i++) {
+            s32 x = (s32)a.sh[2 * i + 1] * b.sh[2 * i + 1], y = (s32)a.sh[2 * i] * b.sh[2 * i];
+            s32 r = sa == 0x11 ? x + y : x - y;
+            if (i & 1) hi.w[(i >> 1) * 2] = (u32)r; else lo.w[(i >> 1) * 2] = (u32)r;
+            o->w[i] = (u32)r;
+        }
+        hilo_set(hi, lo);
+        return;
+    case 0x12: o->d[0] = a.d[0] & b.d[0]; o->d[1] = a.d[1] & b.d[1]; return;             /* PAND */
+    case 0x13: o->d[0] = a.d[0] ^ b.d[0]; o->d[1] = a.d[1] ^ b.d[1]; return;             /* PXOR */
+    case 0x1A: *o = b; o->h[0] = b.h[2]; o->h[2] = b.h[0]; o->h[4] = b.h[6]; o->h[6] = b.h[4]; return; /* PEXEH */
+    case 0x1B: for (i = 0; i < 4; i++) { o->h[i] = b.h[3 - i]; o->h[4 + i] = b.h[7 - i]; } return; /* PREVH */
+    case 0x1E: *o = b; o->w[0] = b.w[2]; o->w[2] = b.w[0]; return;                      /* PEXEW */
+    case 0x1F: o->w[0] = b.w[1]; o->w[1] = b.w[2]; o->w[2] = b.w[0]; o->w[3] = b.w[3]; return; /* PROT3W */
+    }
+    (void)rd;
+    ee_unimpl(0, 0x70000009 | sa << 6);
+}
+
+static void mmi3(int sa, V128 a, V128 b, V128 *o) {
+    int i;
+    switch (sa) {
+    case 0x03: for (i = 0; i < 2; i++) o->d[i] = (u64)(s64)(a.sw[2 * i] >> (b.w[2 * i] & 31)); return; /* PSRAVW */
+    case 0x08: ee.hi = a.d[0]; ee.hi1 = a.d[1]; *o = vget(0); return;                     /* PMTHI */
+    case 0x09: ee.lo = a.d[0]; ee.lo1 = a.d[1]; *o = vget(0); return;                     /* PMTLO */
+    case 0x0A: for (i = 0; i < 4; i++) { o->h[2 * i] = b.h[2 * i]; o->h[2 * i + 1] = a.h[2 * i]; } return; /* PINTEH */
+    case 0x0C: case 0x00: {                                  /* PMULTUW, PMADDUW */
+        V128 hi = hi128(), lo = lo128();
+        for (i = 0; i < 2; i++) {
+            u64 acc = sa == 0x0C ? 0 : ((u64)hi.w[2 * i] << 32) | lo.w[2 * i];
+            acc += (u64)a.w[2 * i] * b.w[2 * i];
+            lo.d[i] = (u64)(s64)(s32)(u32)acc; hi.d[i] = (u64)(s64)(s32)(u32)(acc >> 32);
+            o->d[i] = acc;
+        }
+        hilo_set(hi, lo);
+        return;
+    }
+    case 0x0D: {                                                                           /* PDIVUW */
+        V128 hi = hi128(), lo = lo128();
+        for (i = 0; i < 2; i++) if (b.w[2 * i]) {
+            lo.d[i] = (u64)(s64)(s32)(a.w[2 * i] / b.w[2 * i]); hi.d[i] = (u64)(s64)(s32)(a.w[2 * i] % b.w[2 * i]);
+        }
+        hilo_set(hi, lo);
+        return;
+    }
+    case 0x0E: o->d[0] = a.d[1]; o->d[1] = b.d[1]; return;                              /* PCPYUD */
+    case 0x12: o->d[0] = a.d[0] | b.d[0]; o->d[1] = a.d[1] | b.d[1]; return;             /* POR */
+    case 0x13: o->d[0] = ~(a.d[0] | b.d[0]); o->d[1] = ~(a.d[1] | b.d[1]); return;       /* PNOR */
+    case 0x1A: *o = b; o->h[1] = b.h[2]; o->h[2] = b.h[1]; o->h[5] = b.h[6]; o->h[6] = b.h[5]; return; /* PEXCH */
+    case 0x1B: for (i = 0; i < 4; i++) { o->h[i] = b.h[0]; o->h[4 + i] = b.h[4]; } return; /* PCPYH */
+    case 0x1E: *o = b; o->w[1] = b.w[2]; o->w[2] = b.w[1]; return;                      /* PEXCW */
+    }
+    ee_unimpl(0, 0x70000029 | sa << 6);
+}
 
 void ee_mmi(u32 w) {
     int rs = (w >> 21) & 31, rt = (w >> 16) & 31, rd = (w >> 11) & 31, sa = (w >> 6) & 31, fn = w & 63;
-    Q a = getq(rs), b = getq(rt), o;
+    V128 a = vget(rs), b = vget(rt), o;
     int i;
+    memset(&o, 0, sizeof o);
     switch (fn) {
+    case 0x00: case 0x01: case 0x20: case 0x21: {            /* MADD(U)(1) */
+        int one = fn >= 0x20, u = fn & 1;
+        u64 *h = one ? &ee.hi1 : &ee.hi, *l = one ? &ee.lo1 : &ee.lo;
+        s64 acc = (s64)(((u64)(u32)*h << 32) | (u32)*l);
+        acc += u ? (s64)((u64)(u32)R(rs) * (u32)R(rt)) : (s64)(s32)R(rs) * (s32)R(rt);
+        *l = SX32(acc); *h = SX32((u64)acc >> 32);
+        if (rd) R(rd) = *l;
+        return;
+    }
+    case 0x04:                                               /* PLZCW */
+        for (i = 0; i < 2; i++) {
+            u32 v = (u32)(R(rs) >> (32 * i)), sign = v >> 31, n = 0;
+            for (int bit = 30; bit >= 0 && ((v >> bit) & 1) == sign; bit--) n++;
+            o.w[i] = n;
+        }
+        if (rd) R(rd) = o.d[0];
+        return;
     case 0x10: if (rd) R(rd) = ee.hi1; return;
+    case 0x11: ee.hi1 = R(rs); return;
     case 0x12: if (rd) R(rd) = ee.lo1; return;
+    case 0x13: ee.lo1 = R(rs); return;
     case 0x18: case 0x19: {
         s64 p = fn == 0x18 ? (s64)(s32)R(rs) * (s32)R(rt) : (s64)((u64)(u32)R(rs) * (u32)R(rt));
         ee.lo1 = SX32(p); ee.hi1 = SX32((u64)p >> 32);
@@ -291,43 +492,42 @@ void ee_mmi(u32 w) {
     }
     case 0x1A: case 0x1B:
         if ((u32)R(rt) == 0) return;
-        if (fn == 0x1A) { ee.lo1 = SX32((s32)R(rs) / (s32)R(rt)); ee.hi1 = SX32((s32)R(rs) % (s32)R(rt)); }
-        else { ee.lo1 = SX32((u32)R(rs) / (u32)R(rt)); ee.hi1 = SX32((u32)R(rs) % (u32)R(rt)); }
+        if (fn == 0x1A) {
+            s32 x = (s32)R(rs), y = (s32)R(rt);
+            if (x == (s32)0x80000000 && y == -1) { ee.lo1 = SX32(x); ee.hi1 = 0; return; }
+            ee.lo1 = SX32(x / y); ee.hi1 = SX32(x % y);
+        } else { ee.lo1 = SX32((u32)R(rs) / (u32)R(rt)); ee.hi1 = SX32((u32)R(rs) % (u32)R(rt)); }
         return;
-    case 0x00: {                                            /* MADD */
-        s64 acc = (s64)(((u64)(u32)ee.hi << 32) | (u32)ee.lo);
-        acc += (s64)(s32)R(rs) * (s32)R(rt);
-        ee.lo = SX32(acc); ee.hi = SX32((u64)acc >> 32);
-        if (rd) R(rd) = ee.lo;
+    case 0x08: mmi0(sa, a, b, &o); vset(rd, o); return;
+    case 0x28: mmi1(sa, a, b, &o); vset(rd, o); return;
+    case 0x09: mmi2(sa, rd, a, b, &o); if (sa != 0x0D) vset(rd, o); return;
+    case 0x29: mmi3(sa, a, b, &o); if (sa != 0x08 && sa != 0x09 && sa != 0x0D) vset(rd, o); return;
+    case 0x30: {                                             /* PMFHL */
+        V128 hi = hi128(), lo = lo128();
+        switch (sa) {
+        case 0: o.w[0] = lo.w[0]; o.w[1] = hi.w[0]; o.w[2] = lo.w[2]; o.w[3] = hi.w[2]; break;   /* .LW */
+        case 1: o.w[0] = lo.w[1]; o.w[1] = hi.w[1]; o.w[2] = lo.w[3]; o.w[3] = hi.w[3]; break;   /* .UW */
+        case 2: for (i = 0; i < 2; i++) o.d[i] = (u64)(s64)sat32((s64)(((u64)hi.w[2 * i] << 32) | lo.w[2 * i])); break; /* .SLW */
+        case 3: for (i = 0; i < 2; i++) { o.h[4 * i] = lo.h[4 * i]; o.h[4 * i + 1] = lo.h[4 * i + 2];
+                    o.h[4 * i + 2] = hi.h[4 * i]; o.h[4 * i + 3] = hi.h[4 * i + 2]; } break;     /* .LH */
+        case 4: for (i = 0; i < 4; i++) { o.sh[2 * i] = sat16(lo.sw[i]); o.sh[2 * i + 1] = sat16(hi.sw[i]); } break; /* .SH */
+        default: ee_unimpl(0, w); return;
+        }
+        vset(rd, o);
         return;
     }
-    case 0x29:                                              /* MMI3 */
-        if (sa == 0x12) { o.lo = a.lo | b.lo; o.hi = a.hi | b.hi; setq(rd, o); return; }
-        if (sa == 0x13) { o.lo = ~(a.lo | b.lo); o.hi = ~(a.hi | b.hi); setq(rd, o); return; }
-        if (sa == 0x0E) { o.lo = a.hi; o.hi = b.hi; setq(rd, o); return; }
-        if (sa == 0x1B) {
-            o.lo = (b.lo & 0xFFFF) * 0x0001000100010001ull; o.hi = (b.hi & 0xFFFF) * 0x0001000100010001ull;
-            setq(rd, o); return;
-        }
-        break;
-    case 0x09:                                              /* MMI2 */
-        if (sa == 0x0E) { o.lo = b.lo; o.hi = a.lo; setq(rd, o); return; }
-        if (sa == 0x12) { o.lo = a.lo & b.lo; o.hi = a.hi & b.hi; setq(rd, o); return; }
-        if (sa == 0x13) { o.lo = a.lo ^ b.lo; o.hi = a.hi ^ b.hi; setq(rd, o); return; }
-        break;
-    case 0x08:                                              /* MMI0 */
-        if (sa == 0x12) { setq(rd, q4(qw(b, 0), qw(a, 0), qw(b, 1), qw(a, 1))); return; }
-        if (sa == 0x13) { setq(rd, q4(qw(b, 0), qw(b, 2), qw(a, 0), qw(a, 2))); return; }
-        if (sa == 0x00 || sa == 0x01) {
-            u32 r4[4];
-            for (i = 0; i < 4; i++) r4[i] = sa == 0 ? qw(a, i) + qw(b, i) : qw(a, i) - qw(b, i);
-            setq(rd, q4(r4[0], r4[1], r4[2], r4[3]));
-            return;
-        }
-        break;
-    case 0x28:                                              /* MMI1 */
-        if (sa == 0x12) { setq(rd, q4(qw(b, 2), qw(a, 2), qw(b, 3), qw(a, 3))); return; }
-        break;
+    case 0x31: {                                             /* PMTHL.LW */
+        V128 hi = hi128(), lo = lo128();
+        lo.w[0] = a.w[0]; hi.w[0] = a.w[1]; lo.w[2] = a.w[2]; hi.w[2] = a.w[3];
+        hilo_set(hi, lo);
+        return;
+    }
+    case 0x34: for (i = 0; i < 8; i++) o.h[i] = b.h[i] << (sa & 15); vset(rd, o); return;    /* PSLLH */
+    case 0x36: for (i = 0; i < 8; i++) o.h[i] = b.h[i] >> (sa & 15); vset(rd, o); return;    /* PSRLH */
+    case 0x37: for (i = 0; i < 8; i++) o.sh[i] = b.sh[i] >> (sa & 15); vset(rd, o); return;  /* PSRAH */
+    case 0x3C: for (i = 0; i < 4; i++) o.w[i] = b.w[i] << sa; vset(rd, o); return;           /* PSLLW */
+    case 0x3E: for (i = 0; i < 4; i++) o.w[i] = b.w[i] >> sa; vset(rd, o); return;           /* PSRLW */
+    case 0x3F: for (i = 0; i < 4; i++) o.sw[i] = b.sw[i] >> sa; vset(rd, o); return;         /* PSRAW */
     }
     ee_unimpl(0, w);
 }

@@ -8,13 +8,16 @@ CF="-m32 -msse2 -mfpmath=sse -O1 -g -w -fno-strict-aliasing -fno-pie -fno-pic -f
 mkdir -p build/rco
 ls build/rc/*.c | xargs -P "$(nproc)" -I{} sh -c "gcc $CF -c {} -o build/rco/\$(basename {} .c).o"
 gcc $CF -c port/runtime.c -o build/rco/runtime.o
-gcc $CF -c port/test/harness.c -o build/rco/harness.o
+gcc $CF -c port/test/harness.c -o build/rco_harness.o
+gcc $CF -c port/host/boot.c -o build/rco_boot.o
+gcc $CF -c port/host/hle.c -o build/rco_hle.o
 # symbols referenced by the recompiled code, at their original addresses
 .venv/bin/mips-linux-gnu-nm build/SLUS_207.76.elf | awk '$1 ~ /^[0-9a-f]+$/ {print $3, $1}' | sort -u > build/rc/elf_syms.txt
-nm -u build/rco/*.o | awk '{print $NF}' | grep -v -e ":" -e "^rc_" -e "^ee_" | sort -u > build/rc/undef.txt
+nm -u build/rco/*.o build/rco_*.o | awk '{print $NF}' | grep -v -e ":" -e "^rc_" -e "^ee_" | sort -u > build/rc/undef.txt
 awk 'NR==FNR {addr[$1]=$2; next}
      ($1 in addr) {printf "%s = 0x%s;\n", $1, addr[$1]; next}
      match($1, /_[0-9A-F]{8}$/) {printf "%s = 0x%s;\n", $1, substr($1, RSTART + 1)}' \
     build/rc/elf_syms.txt build/rc/undef.txt > build/rc/syms.ld
-gcc -m32 -no-pie -o build/rc_harness build/rco/*.o build/rc/syms.ld -lm
-echo built build/rc_harness
+gcc -m32 -no-pie -o build/rc_harness build/rco/*.o build/rco_harness.o build/rc/syms.ld -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rc/syms.ld -lm
+echo built build/rc_harness build/sm2_boot

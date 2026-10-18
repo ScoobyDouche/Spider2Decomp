@@ -1,0 +1,10 @@
+#!/bin/sh
+# relink the boot program (after editing port/host/*.c) and run it
+set -e
+cd "$(dirname "$0")/../.."
+CF="-m32 -msse2 -mfpmath=sse -O1 -g -w -fno-strict-aliasing -fno-pie -fno-pic -fwrapv -Iport"
+gcc $CF -c port/host/boot.c -o build/rco_boot.o
+gcc $CF -c port/host/hle.c -o build/rco_hle.o
+gcc $CF -c port/runtime.c -o build/rco/runtime.o
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rc/syms.ld -lm
+exec timeout "${TIMEOUT:-20}" build/sm2_boot baserom/SLUS_207.76.rom

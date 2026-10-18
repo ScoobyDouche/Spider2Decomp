@@ -113,7 +113,8 @@ class Fn:
         """C for the function; with `entry`, an alternate entry point (a call
         into the middle of this function's code) that jumps there first."""
         name = self.name if entry is None else f"func_{entry:08X}"
-        out = [f"void rc_{name}(void) {{"]
+        # weak: the port's platform layer replaces functions by defining them
+        out = [f"__attribute__((weak)) void rc_{name}(void) {{"]
         if entry is not None:
             self.targets.add(entry)
             out.append(f"    goto {lab(entry)};")
@@ -149,7 +150,9 @@ class Fn:
         op, rs, rt, fn = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 63
         if op == 0 and fn in (8, 9):
             return True
-        if op in (1, 2, 3, 4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17):
+        if op == 1:
+            return rt not in (0x18, 0x19)              # mtsab / mtsah
+        if op in (2, 3, 4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17):
             return True
         if op == 0x11 and rs == 8:
             return True
@@ -314,6 +317,9 @@ class Fn:
                         f"ee.hi = SX32((u32)R({rs}) % (u32)R({rt})); }}")
             raise Unsupported(mn)
 
+        if op == 1 and rt in (0x18, 0x19):                  # MTSAB / MTSAH: SA in bytes
+            return (f"ee.sa = (((u32)R({rs}) ^ 0x{imm:X}) & 15);" if rt == 0x18 else
+                    f"ee.sa = (((u32)R({rs}) ^ 0x{imm:X}) & 7) * 2;")
         if op in (8, 9):                                    # ADDI(U)
             return set_(rt, f"SX32(R({rs}) + {self.imm_lo(args, simm)})")
         if op in (0x18, 0x19):                              # DADDI(U)

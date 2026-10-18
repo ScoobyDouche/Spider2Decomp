@@ -57,6 +57,7 @@ void ee_bad_jump(u32 target, u32 from);
 void ee_unimpl(u32 addr, u32 word);
 void ee_unimpl_fn(const char *name, const char *why);
 void ee_syscall(u32 addr);
+extern void (*ee_syscall_hook)(u32 addr);   /* EE kernel calls: number in $v1 */
 void ee_break(u32 addr, u32 word);
 u32 ee_mfc0(int reg);
 
