@@ -15,6 +15,11 @@ gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
 gcc $CF -c port/host/window.c -o build/rco_window.o
 for g in vu vu0 vurc vif1 gif gs gsgl glq glr dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
+# VU1 programs translated to C (tools/vurc.py), if any: only what changed
+mkdir -p build/rco_vurc
+rm -f build/rco_vurc/*.o.stale
+[ -d build/vurc ] && ls build/vurc/*.c | xargs -r -P "$(nproc)" -I{} sh -c 'o=build/rco_vurc/$(basename {} .c).o; [ "$o" -nt {} ] || gcc '"$CF"' -O2 -ffp-contract=off -c {} -o $o'
+for o in build/rco_vurc/*.o; do [ -f "build/vurc/$(basename "$o" .o).c" ] || rm -f "$o"; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
 gcc $CF -c port/host/pad.c -o build/rco_pad.o
 gcc $CF -c port/host/start.c -o build/rco_start.o
@@ -27,5 +32,5 @@ awk 'NR==FNR {addr[$1]=$2; next}
      match($1, /_[0-9A-F]{8}$/) {printf "%s = 0x%s;\n", $1, substr($1, RSTART + 1)}' \
     build/rc/elf_syms.txt build/rc/undef.txt > build/rc/syms.ld
 gcc -m32 -no-pie -o build/rc_harness build/rco/*.o build/rco_harness.o build/rc/syms.ld -lm
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_window.o build/rco_liqd.o build/rco_pad.o build/rco_start.o build/rco_gpu_*.o build/rc/syms.ld /usr/lib/i386-linux-gnu/libSDL2-2.0.so.0 /usr/lib/i386-linux-gnu/libGL.so.1 -lpthread -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rco_display.o build/rco_window.o build/rco_liqd.o build/rco_pad.o build/rco_start.o build/rco_gpu_*.o $(ls build/rco_vurc/*.o 2>/dev/null) build/rc/syms.ld /usr/lib/i386-linux-gnu/libSDL2-2.0.so.0 /usr/lib/i386-linux-gnu/libGL.so.1 -lpthread -lm
 echo built build/rc_harness build/sm2_boot

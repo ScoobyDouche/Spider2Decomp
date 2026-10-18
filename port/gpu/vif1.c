@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "gpu.h"
+#include "vurc.h"
 
 GpuStats gpu_stats;
 
@@ -125,9 +126,12 @@ static void execute(u32 code, const u32 *d) {
     case 0x4A: {                                                        /* MPG */
         u32 n = (code >> 16) & 0xFF, at = code & 0xFFFF;
         if (!n) n = 256;
-        for (u32 i = 0; i < n; i++)
-            memcpy(vu1.micro + (((at + i) & 0x7FF) << 3), d + i * 2, 8);
-        vu1.micro_gen++;
+        for (u32 i = 0; i < n; i++) {
+            u8 *m = vu1.micro + (((at + i) & 0x7FF) << 3);
+            if (!memcmp(m, d + i * 2, 8)) continue;    /* the same code again: nothing changes */
+            memcpy(m, d + i * 2, 8);
+            vurc_written(&vu1, (at + i) & 0x7FF);
+        }
         gpu_stats.mpg++;
         break;
     }

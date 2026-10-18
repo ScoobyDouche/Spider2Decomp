@@ -19,5 +19,6 @@ extern const VurcProg vurc_progs[];     /* generated (build/vurc/index.c, sorted
 extern const int vurc_count;
 
 int vurc_run(VU *u, u32 pc);            /* 1: ran the program to its end */
+void vurc_written(VU *u, u32 inst);     /* instruction INST of U's micro memory changed */
 
 #endif

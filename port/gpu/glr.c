@@ -25,7 +25,7 @@ static struct { GLuint tex, fbo; u32 w, h, depth; } T[NT];
 static struct { GLuint rb, fbo, color; u32 w, h; } Z[NZ];
 static GLuint texname[NTEX], pictex;
 static GLuint prog, pprog;
-static GLint u_scale, u_tex_mode, u_st, u_region, u_atest;
+static GLint u_scale, u_tex_mode, u_st, u_region, u_atest, u_repeat;
 static int win_w = 640, win_h = 480;
 
 static const char *vs_src =
@@ -48,6 +48,7 @@ static const char *fs_src =
     "uniform vec4 u_tex_mode;\n"   /* textured, tfx, tcc, fix alpha (< 0: none) */
     "uniform vec4 u_st;\n"         /* S/Q, T/Q scale to texels; 1 / texture size */
     "uniform vec4 u_region;\n"     /* region clamp in texels */
+    "uniform vec2 u_repeat;\n"     /* 1: the axis repeats */
     "uniform vec2 u_atest;\n"      /* ATST, AREF */
     "varying vec4 v_col;\n"
     "varying vec3 v_stq;\n"
@@ -55,6 +56,8 @@ static const char *fs_src =
     "  vec4 c = floor(v_col * 255.0 + 0.5);\n"
     "  if (u_tex_mode.x > 0.5) {\n"
     "    vec2 uv = clamp(v_stq.xy / v_stq.z * u_st.xy, u_region.xy, u_region.zw);\n"
+    /* repeating axes wrapped here: the Vita's texture unit loses precision on large coordinates */
+    "    uv -= floor(uv * u_st.zw) / u_st.zw * u_repeat;\n"
     "    vec4 t = floor(texture2D(u_tex, uv * u_st.zw) * 255.0 + 0.5);\n"
     "    vec4 r;\n"
     "    if (u_tex_mode.y < 0.5) r = floor(t * c / 128.0);\n"
@@ -133,6 +136,7 @@ void glr_init(void) {
     u_st = glGetUniformLocation(prog, "u_st");
     u_region = glGetUniformLocation(prog, "u_region");
     u_atest = glGetUniformLocation(prog, "u_atest");
+    u_repeat = glGetUniformLocation(prog, "u_repeat");
     glUseProgram(pprog);
     glUniform1i(glGetUniformLocation(pprog, "u_tex"), 0);
     glGenTextures(1, &pictex);
@@ -238,6 +242,7 @@ static void draw(const GlcDraw *c) {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, s->wrap_t == 0 ? GL_REPEAT : GL_CLAMP_TO_EDGE);
         glUniform4f(u_tex_mode, 1, s->tfx, s->tcc, afix);
         glUniform4f(u_st, s->st_scale_s, s->st_scale_t, 1.0f / s->texw, 1.0f / s->texh);
+        glUniform2f(u_repeat, s->wrap_s == 0, s->wrap_t == 0);
         if (s->wrap_s == 2 || s->wrap_t == 2) glUniform4f(u_region, s->region[0], s->region[1], s->region[2], s->region[3]);
         else glUniform4f(u_region, -1e9f, -1e9f, 1e9f, 1e9f);
     } else glUniform4f(u_tex_mode, 0, 0, 0, afix);

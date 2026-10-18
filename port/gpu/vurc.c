@@ -14,8 +14,11 @@
 __attribute__((weak)) const VurcProg vurc_progs[1];
 __attribute__((weak)) const int vurc_count;
 
-static int dump = -1, check;
-static struct { u32 gen; const VurcProg *p; u64 hash; } slot[2048];
+static int dump = -1, check, off;
+/* Programs found per entry point, until an instruction in LO..HI changes. */
+static struct { int valid; u16 lo, hi; const VurcProg *p; u64 hash; } slot[2048];
+static u16 live[2048];                  /* entries with a valid slot */
+static int nlive;
 
 static void fnv32(u64 *h, u32 x) {
     for (int k = 0; k < 4; k++) *h = (*h ^ ((x >> (8 * k)) & 0xFF)) * 1099511628211ull;
@@ -25,7 +28,7 @@ static void fnv32(u64 *h, u32 x) {
  * end at an E bit (its delay slot included) and after unconditional
  * branches (their delay slots included); branch targets and the return
  * points of BAL/JALR are followed; JR targets are not known here. */
-static u64 walk(const u32 *w, u32 imask, u32 entry) {
+static u64 walk(const u32 *w, u32 imask, u32 entry, u16 *plo, u16 *phi) {
     static u8 inc[2048], seen[2048];
     static u32 stack[4096];
     memset(inc, 0, imask + 1);
@@ -50,8 +53,13 @@ static u64 walk(const u32 *w, u32 imask, u32 entry) {
         }
     }
     u64 h = 14695981039346656037ull;
+    *plo = (u16)imask; *phi = 0;
     for (u32 pc = 0; pc <= imask; pc++)
-        if (inc[pc]) { fnv32(&h, pc); fnv32(&h, w[pc * 2]); fnv32(&h, w[pc * 2 + 1]); }
+        if (inc[pc]) {
+            fnv32(&h, pc); fnv32(&h, w[pc * 2]); fnv32(&h, w[pc * 2 + 1]);
+            if (pc < *plo) *plo = (u16)pc;
+            *phi = (u16)pc;
+        }
     return h;
 }
 
@@ -95,13 +103,28 @@ static void compare(const VU *a, const u8 *amem, const VU *b, const u8 *bmem, u3
     fprintf(stderr, "[vurc] %04u_%016llx differs: %s\n", pc, (unsigned long long)hash, what);
 }
 
+void vurc_written(VU *u, u32 inst) {
+    if (u->id != 1) return;
+    for (int i = 0; i < nlive;) {
+        u16 e = live[i];
+        if (inst >= slot[e].lo && inst <= slot[e].hi) { slot[e].valid = 0; live[i] = live[--nlive]; }
+        else i++;
+    }
+}
+
 int vurc_run(VU *u, u32 pc) {
     if (u->id != 1) return 0;
-    if (dump < 0) { dump = getenv("SM2_VUDUMP") != NULL; check = getenv("SM2_VURC_CHECK") != NULL; }
+    if (dump < 0) {
+        dump = getenv("SM2_VUDUMP") != NULL;
+        check = getenv("SM2_VURC_CHECK") != NULL;
+        off = getenv("SM2_NOVURC") != NULL;
+    }
+    if (off) return 0;
     pc &= u->imask;
-    if (slot[pc].gen != u->micro_gen + 1) {
-        slot[pc].gen = u->micro_gen + 1;
-        slot[pc].hash = walk((const u32 *)u->micro, u->imask, pc);
+    if (!slot[pc].valid) {
+        slot[pc].valid = 1;
+        live[nlive++] = (u16)pc;
+        slot[pc].hash = walk((const u32 *)u->micro, u->imask, pc, &slot[pc].lo, &slot[pc].hi);
         slot[pc].p = find(pc, slot[pc].hash);
         if (dump) dump_image(u, pc, slot[pc].hash);
     }

@@ -136,7 +136,11 @@ static void dma_run(int ch) {
 
 static void poll_dma(void) {
     for (int ch = 0; ch < 10; ch++)
-        if (MEM(u32, dma_base[ch]) & 0x100) dma_run(ch);  /* started by code that bypassed ee_hw */
+        if (MEM(u32, dma_base[ch]) & 0x100) {            /* started by code that bypassed ee_hw */
+            static u32 late[10];
+            if (!(late[ch]++ & 0x3FF)) fprintf(stderr, "[dma] channel %d started outside ee_hw (%u times)\n", ch, late[ch]);
+            dma_run(ch);
+        }
     while (vif1_irqs > 0) {
         vif1_irqs--;
         if (intc_mask & (1 << 5)) run_handlers(intc, 5);

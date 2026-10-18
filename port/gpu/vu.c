@@ -21,8 +21,9 @@
 #include "vurc.h"
 
 static _Alignas(16) u8 vu0_mem[0x1000], vu0_micro[0x1000], vu1_mem[0x4000], vu1_micro[0x4000];
-VU vu0 = { .mem = vu0_mem, .micro = vu0_micro, .qmask = 0xFF, .imask = 0x1FF, .id = 0 };
-VU vu1 = { .mem = vu1_mem, .micro = vu1_micro, .qmask = 0x3FF, .imask = 0x7FF, .id = 1 };
+/* VF0 is (0, 0, 0, 1) and nothing writes it */
+VU vu0 = { .vf[0].f = { 0, 0, 0, 1 }, .mem = vu0_mem, .micro = vu0_micro, .qmask = 0xFF, .imask = 0x1FF, .id = 0 };
+VU vu1 = { .vf[0].f = { 0, 0, 0, 1 }, .mem = vu1_mem, .micro = vu1_micro, .qmask = 0x3FF, .imask = 0x7FF, .id = 1 };
 int vu_nokick;
 
 void vu_interp(VU *v, u32 pc, int branch, int ending) {

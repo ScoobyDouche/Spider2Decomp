@@ -17,8 +17,33 @@ static u32 pic[1024 * 1024];
 
 void pad_vsync(void);
 
+/* SM2_PEEK="ADDR[+OFF...],...": log these guest words every 120 VBlanks; each
+ * +OFF first loads the pointer at the address so far (e.g. 608940+304 is the
+ * word 0x304 into the object D_00608940 points at). Hex. */
+static void peek(void) {
+    static const char *spec;
+    static int init;
+    if (!init) { spec = getenv("SM2_PEEK"); init = 1; }
+    if (!spec || kernel_vblank_count % 120) return;
+    char line[512];
+    int n = snprintf(line, sizeof line, "[peek] vblank %u:", kernel_vblank_count);
+    for (const char *p = spec; *p && n < (int)sizeof line - 40;) {
+        char *e;
+        u32 a = (u32)strtoul(p, &e, 16);
+        while (*e == '+') {
+            a = MEM(u32, a);
+            a += (u32)strtoul(e + 1, &e, 16);
+        }
+        n += snprintf(line + n, sizeof line - n, " %.*s=%08X", (int)(e - p), p, MEM(u32, a));
+        p = *e == ',' ? e + 1 : e;
+        if (e == p && *p) break;
+    }
+    fprintf(stderr, "%s\n", line);
+}
+
 static void vsync(void) {
     pad_vsync();
+    peek();
     extern int gs_log;
     static int log_at = -1;
     if (log_at < 0) log_at = getenv("SM2_GSLOG_AT") ? atoi(getenv("SM2_GSLOG_AT")) : 0;

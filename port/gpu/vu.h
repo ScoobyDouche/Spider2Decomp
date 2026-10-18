@@ -31,7 +31,6 @@ typedef struct {
     u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
     u64 vf_ready[32], acc_ready;
     u8 *mem, *micro;
-    u32 micro_gen;              /* bumped by every write to MICRO (VIF1 MPG) */
     u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
     int id;
 } VU;
