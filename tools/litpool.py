@@ -69,17 +69,15 @@ def mem0_syms(path):
     return out
 
 
-def other_refs(sym, name):
-    hits = subprocess.run(['grep', '-rlw', sym, 'asm/nonmatchings/cod', 'src/cod'], capture_output=True, text=True).stdout.split()
-    return [h for h in hits if not h.endswith(f'/{name}.s') and not h.endswith(f'/{sym}.s') and not h.startswith('src/')] , hits
-
-
 def candidates():
     for e in S:
         if e.get('status') != 'dist' or e['dist'] > MAXD:
             continue
         name = e['name']
         path = glob.glob(f'asm/nonmatchings/cod/*/{name}.s')[0]
+        unit = path.split('/')[-2]
+        if f'{name});' not in open(f'src/cod/{unit}.cpp').read():
+            continue    # placed already
         syms = set(re.findall(r'extern "C" f32 (D_[0-9A-F]{8})__\w+ __asm__', e['cpp'])) & mem0_syms(path)
         if not syms:
             continue
@@ -109,7 +107,8 @@ def text_match(e, cpp):
 
 def rodata_block(ipath, drop):
     lines = [l.rstrip() for l in open(ipath)]
-    data = [re.sub(r'/\*.*?\*/\s*', '', l).strip() for l in lines if W.match(l)]
+    data = [f'.word 0x{int.from_bytes(bytes.fromhex(m.group(1)), "little"):08X}'
+            for l in lines if (m := W.match(l))]
     rest = data[drop:]
     if not rest:
         return ''
