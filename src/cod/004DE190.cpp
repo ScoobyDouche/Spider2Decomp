@@ -20,6 +20,22 @@ extern "C" int func_004DE23C(int a4) {
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DE190", func_004DE244);
+/* m2c --context */
 
-INCLUDE_RODATA("asm/nonmatchings/cod/004DE190", D_00677F10);
+extern "C" f32 func_004DE244() {
+    return 1.0f;
+}
+
+__asm__(".section .rodata\n"
+        "    .float 0\n"
+        "    .float 0\n"
+        "    .float 0\n"
+        "    .float 1.645654227e+19\n"
+        "    .float 7.316948438e+28\n"
+        "    .float 1.38728548e-43\n"
+        "    .float 0\n"
+        "    .float 1.844011859e+28\n"
+        "    .float 1.692874389e+22\n"
+        "    .float 8.688050479e-44\n"
+        "    .float 0\n"
+        ".section .text");

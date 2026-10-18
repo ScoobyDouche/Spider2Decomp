@@ -37,7 +37,19 @@ extern "C" void func_003F67D8(void *arg0, f32 fparg0) {
     M2C_FIELD(arg0, f32 *, 0x2C) = 1e10f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6828);
+/* m2c --context */
+
+extern "C" void func_003F6828(void *arg0, f32 fparg0) {
+    f32 temp_f2;
+
+    temp_f2 = fparg0 - M2C_FIELD(arg0, f32 *, 0x24);
+    M2C_FIELD(arg0, f32 *, 0x28) = fparg0;
+    if (temp_f2 != 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (1.0f / temp_f2);
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) 1e+10f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6878);
 
@@ -83,4 +95,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6C34);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6CB8);
 
-INCLUDE_RODATA("asm/nonmatchings/cod/003F4F40", D_00661E4C);
+__asm__(".section .rodata\n"
+        "    .float 1\n"
+        ".section .text");

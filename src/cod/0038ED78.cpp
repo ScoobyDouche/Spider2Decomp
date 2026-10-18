@@ -147,7 +147,11 @@ extern "C" void func_0038F840(Unk0038F840_0* a4, float f12) {
     a4->f74 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F848);
+/* m2c --context */
+
+extern "C" void func_0038F848(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, s8 *, 0x8B) = (s8) (s32) (fparg0 * 255.0f);
+}
 
 struct Unk0038F868_0;
 struct Unk0038F868_0 {
@@ -1739,7 +1743,31 @@ extern "C" void func_003913EC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0039144C);
 
-INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659B30);
+__asm__(".section .rodata\n"
+        "    .float 1\n"
+        "    .float 3.402823466e+38\n"
+        "    .float 0.200000003\n"
+        "    .float 4.222857191e-31\n"
+        "    .float 0\n"
+        "    .float 8.407790786e-44\n"
+        "    .float 0\n"
+        "    .float 6.165713243e-44\n"
+        "    .float 0\n"
+        "    .float 8.688050479e-44\n"
+        "    .float 0\n"
+        "    .float 4.484155086e-44\n"
+        "    .float 0\n"
+        "    .float 1.401298464e-44\n"
+        "    .float 0\n"
+        "    .float 1.154109415e-41\n"
+        "    .float 0\n"
+        "    .float 1.645654227e+19\n"
+        "    .float 7.316948438e+28\n"
+        "    .float 1.38728548e-43\n"
+        "    .float 0\n"
+        "    .float 2.115387042e+23\n"
+        "    .float 4.484155086e-44\n"
+        ".section .text");
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659B90);
 

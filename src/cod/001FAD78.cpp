@@ -157,7 +157,11 @@ extern "C" int func_001FB70C(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FAD78", func_001FB714);
+/* m2c --context */
+
+extern "C" f32 func_001FB714() {
+    return 1.0f;
+}
 
 struct Unk001FB724_0;
 struct Unk001FB724_0 {
@@ -524,7 +528,28 @@ extern "C" float func_001FBE3C(Unk001FBE3C_0* a4) {
     return a4->f13C;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/cod/001FAD78", D_006384CC);
+__asm__(".section .rodata\n"
+        "    .float 9.313225746e-10\n"
+        "    .float 1\n"
+        "    .float 9.313225746e-10\n"
+        "    .float 1\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.999999747e-05\n"
+        "    .float 9.313225746e-10\n"
+        "    .float 1\n"
+        "    .float 0\n"
+        "    .float 0\n"
+        "    .float 0\n"
+        ".section .text");
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001FAD78", D_00638520);
 

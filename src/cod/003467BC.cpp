@@ -161,9 +161,34 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348E40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348EF4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348F64);
+/* m2c --context */
+extern "C" void func_00346954__00348F64(void *, s32, f32, f32, f32) __asm__("func_00346954");
 
-INCLUDE_RODATA("asm/nonmatchings/cod/003467BC", D_00651E3C);
+extern "C" void func_00348F64(void *arg0, s32 arg1, f32 fparg0, f32 fparg1) {
+    f32 var_f12;
+
+    var_f12 = fparg0;
+    if (arg1 != 0) {
+        if (var_f12 < 0.0f) {
+            var_f12 = 0.0f;
+        }
+        if (1.0f < var_f12) {
+            var_f12 = 1.0f;
+        }
+        func_00346954__00348F64(M2C_FIELD(arg0, void **, 0x5C), arg1, var_f12, fparg1, M2C_FIELD(arg0, f32 *, 0x74));
+    }
+}
+
+__asm__(".section .rodata\n"
+        "    .float 0.6366197467\n"
+        "    .float 0.001000000047\n"
+        "    .float -0.001000000047\n"
+        "    .float 6.283185482\n"
+        "    .float 1.570796371\n"
+        "    .float 0.009999999776\n"
+        "    .float 1.580796361\n"
+        "    .float 1.56079638\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348FB8);
 
