@@ -22,7 +22,15 @@ extern "C" void func_0030DAF0(Unk0030DAF0_0* a4, int a5) {
     a4->f5B = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030DAF8);
+/* m2c --context */
+extern "C" void func_0030DAF8(void *arg0, s32 arg1) {
+
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8)) | 0x200);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8)) & ~0x200);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030DB1C);
 

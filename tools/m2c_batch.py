@@ -802,7 +802,7 @@ def attempt(path, verbose=False):
                 if got and A.matches(got, addr, size):
                     return name, cpp
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + real_vcalls(cpp)
-                            if got else ()):
+                            + dup_temps(cpp, name) if got else ()):
                     got2 = A.compile_words(PRELUDE + alt, wd, addr)
                     if got2 and A.matches(got2, addr, size):
                         return name, alt
@@ -887,6 +887,30 @@ def real_vcalls(cpp):
     body = "".join(out) + cpp[pos:]
     at = body.index(fm.group(0))
     return [body[:at] + "".join(defs) + body[at:]]
+
+
+DUP_CALL = re.compile(r"\b(?!M2C_FIELD\b|sizeof\b)[A-Za-z_]\w*\s*\(")
+
+
+def dup_temps(cpp, name):
+    """m2c's common-subexpression temps written out at each use. m2c keeps a
+    value read once and used on several paths (`t = p->x; if (c) return
+    T[t]; return U[t];`) in one temp; the game's source read it on each path.
+    One candidate per temp assigned once from a call-free expression."""
+    m = re.search(rf"\b{name}\([^;{{]*\)\s*\{{", cpp)
+    if not m:
+        return []
+    head, body = cpp[:m.end()], cpp[m.end():]
+    out = []
+    for t in sorted(set(re.findall(r"\b((?:temp|var)_\w+) = ", body))):
+        rhs = re.findall(rf"^\s*{t} = (.+?);$", body, re.M)
+        if (len(rhs) != 1 or re.search(rf"\b{t}\b\s*(?:[-+*/|&^]=|\+\+|--)", body)
+                or DUP_CALL.search(rhs[0].replace("M2C_FIELD(", "(")) or "++" in rhs[0] or "--" in rhs[0]):
+            continue
+        b = re.sub(rf"^[ \t]*{t} = .+?;\n", "", body, count=1, flags=re.M)
+        b = re.sub(rf"^[ \t]*\w[\w *]*\b{t};\n", "", b, count=1, flags=re.M)
+        out.append(head + re.sub(rf"\b{t}\b", lambda _: f"({rhs[0]})", b))
+    return out
 
 
 def rotate_stores(cpp, limit=8):

@@ -67,13 +67,45 @@ extern "C" int func_00343A84(Unk00343A84_0* a4) {
     return a4->f54;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343A8C);
+/* m2c --context */
+extern "C" void func_00343A8C(void *arg0, s32 arg1, s32 arg2) {
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343AB0);
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) | arg1);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) & ~arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343AD4);
+/* m2c --context */
+extern "C" void func_00343AB0(void *arg0, s32 arg1, s32 arg2) {
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343A04", func_00343AF8);
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8)) | arg1);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8)) & ~arg1);
+}
+
+/* m2c --context */
+extern "C" void func_00343AD4(void *arg0, s32 arg1) {
+
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) | 0x2000);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) & ~0x2000);
+}
+
+/* m2c --context */
+extern "C" void func_00343AF8(void *arg0, s32 arg1) {
+
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) | 0x200);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4)) & ~0x200);
+}
 
 extern "C" int func_00343B1C(void) {
     return 1;

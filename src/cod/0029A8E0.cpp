@@ -40,7 +40,17 @@ extern "C" void func_0029B220(Unk0029B220_0* a4) {
     a4->f18 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0029A8E0", func_0029B238);
+/* m2c --context */
+extern "C" M2C_UNK D_005E0C78__0029B238 __asm__("D_005E0C78");
+extern "C" M2C_UNK D_005E0CA8__0029B238 __asm__("D_005E0CA8");
+
+extern "C" s32 func_0029B238(void *arg0, s32 arg1) {
+
+    if (arg1 == 0) {
+        return *((M2C_UNK *)((u8 *)&D_005E0C78__0029B238 + ((M2C_FIELD(arg0, s32 *, 0x14)) * 4)));
+    }
+    return *((M2C_UNK *)((u8 *)&D_005E0CA8__0029B238 + ((M2C_FIELD(arg0, s32 *, 0x14)) * 4)));
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0029A8E0", D_00642C60);
 

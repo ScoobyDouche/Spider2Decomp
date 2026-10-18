@@ -81,7 +81,15 @@ extern "C" void func_0038F758(Unk0038F758_0* a4, int a5) {
     a4->f54 = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F760);
+/* m2c --context */
+extern "C" void func_0038F760(void *arg0, s32 arg1) {
+
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x90) = (s32) ((M2C_FIELD(arg0, s32 *, 0x90)) | 4);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x90) = (s32) ((M2C_FIELD(arg0, s32 *, 0x90)) & ~4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F784);
 

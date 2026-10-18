@@ -119,7 +119,19 @@ extern "C" s32 func_002180D4(s32 arg0, s32 arg1) {
     return (temp_2 >= arg1) ? 0 : temp_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_002180E4);
+/* m2c --context */
+extern "C" s32 func_002180D4__002180E4(s32, s32) __asm__("func_002180D4");
+extern "C" void func_002180E4(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+    void *temp_2;
+
+    temp_2 = (func_002180D4__002180E4(arg1, 4) * 0xC) + arg0;
+    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(((arg1 * 0xC) + arg0), f32 *, 0);
+    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(((arg1 * 0xC) + arg0), f32 *, 4);
+    M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(((arg1 * 0xC) + arg0), f32 *, 8);
+    M2C_FIELD(arg3, f32 *, 0) = (f32) M2C_FIELD(temp_2, f32 *, 0);
+    M2C_FIELD(arg3, f32 *, 4) = (f32) M2C_FIELD(temp_2, f32 *, 4);
+    M2C_FIELD(arg3, f32 *, 8) = (f32) M2C_FIELD(temp_2, f32 *, 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218178);
 
