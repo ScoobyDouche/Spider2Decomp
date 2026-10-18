@@ -15,6 +15,12 @@
 #   code in the low code field (0x000001cd); modern gas puts it in the high
 #   one. `break 0,7` is the game's encoding.
 #
+# * A floating-point compare and the bc1 branch on it: the game's assembler
+#   padded that hazard with a nop only when the branch's delay slot was
+#   filled (~7,300 times). When the slot was left empty, the slot's nop is
+#   the only one (`c.lt.s; bc1f; nop`, ~270 times; never `c; nop; bc1;
+#   nop`). Modern gas emits both nops; write the unfilled case out.
+#
 #   perl tools/ee_gas.pl FILE.s      (edits FILE.s in place)
 use strict;
 use warnings;
@@ -27,12 +33,24 @@ s/^\s*cvt\.w\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x460000
     for @lines;
 s/^(\s*)break\s+(\d+)\s*$/${1}break\t0,$2\n/ for @lines;
 my $noreorder = 0;
-my (%before, %after);
+my (%before, %after, %slot);
 for (my $i = 0; $i < @lines; $i++) {
     my $l = $lines[$i];
     if ($l =~ /^\s*\.set\s+noreorder\b/) { $noreorder = 1; next; }
     if ($l =~ /^\s*\.set\s+reorder\b/)   { $noreorder = 0; next; }
     next if $noreorder;
+    if ($l =~ /^\s*c\.\w+\.[sd]\s/) {
+        # the branch on it, past gcc's `#nop`; still in reorder mode = unfilled
+        my $j = $i + 1;
+        $j++ while $j < @lines && $lines[$j] =~ /^\s*(#.*)?$/;
+        if ($j < @lines && $lines[$j] =~ /^\s*bc1[tf]l?\s/) {
+            # an mtc1 just before has the compare end its region: extend it
+            $before{$i} = 1 unless delete $after{$i};
+            $slot{$j} = 1;
+            $i = $j;
+        }
+        next;
+    }
     next unless $l =~ /^\s*(mtc1|mfc1|cfc1|dmtc1|dmfc1|cfc2(?:\.ni|\.i)?|qmfc2(?:\.ni|\.i)?)\s/;
     # the next instruction, past comments (gcc's `#nop`) and #APP markers
     my $j = $i + 1;
@@ -50,5 +68,6 @@ for (my $i = 0; $i < @lines; $i++) {
     print $out "\t.set\tnoreorder\n" if $before{$i};
     print $out $lines[$i];
     print $out "\t.set\treorder\n" if $after{$i};
+    print $out "\tnop\n\t.set\treorder\n" if $slot{$i};
 }
 close($out);

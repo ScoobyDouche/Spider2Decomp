@@ -606,6 +606,8 @@ def fix_stack(code, name, path):
     for u, o in missing.items():
         if u in repl or o in bases:
             continue
+        if o not in kinds and re.search(rf"M2C_ULD\({u}\)", stmts):
+            kinds[o] = "s32"    # only read by an unaligned struct copy (never written)
         if o not in kinds:
             return code
         new.append((o, f"    {kinds[o]} {u};"))

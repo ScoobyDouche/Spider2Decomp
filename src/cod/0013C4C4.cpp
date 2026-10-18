@@ -959,7 +959,15 @@ extern "C" void func_0013D2F8(Unk0013D2F8_0* a4, float f12) {
     a4->f290 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D300);
+/* m2c --context */
+extern "C" void func_0013D300(void *arg0, f32 fparg0) {
+    f32 temp_f1;
+
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x28C);
+    if (temp_f1 > 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x288) = (f32) (M2C_FIELD(arg0, f32 *, 0x288) + (fparg0 * temp_f1));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D32C);
 
