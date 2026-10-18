@@ -270,7 +270,13 @@ block_8:
 
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00105BA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00105CA8);
+struct func_00105CA8_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual s32 f(s32); };
+extern "C" s32 func_00105CA8(void **arg0) {
+    void *temp_6;
+
+    temp_6 = *arg0;
+    return ((func_00105CA8_V1 *)arg0)->f(5) != 0;
+}
 
 extern "C" void func_00105CD8(void **arg0) {
     void *temp_3;

@@ -885,10 +885,10 @@ def real_vcalls(cpp):
                 depth += cpp[c] in "([" and 1 or cpp[c] in ")]" and -1 or 0
                 c += 1
             args = _split_top(cpp[i + 1:c]) if cpp[i] == "," else []
-            # The object left in an argument register by chance (m2c counts it
-            # as an argument): gcc 2.9's `delete p` through a virtual
+            # The object (or its vtable) left in an argument register by chance
+            # (m2c counts it as an argument): gcc 2.9's `delete p` through a virtual
             # destructor is a slot-0 call with flags 3.
-            if drop and args and len(args) == len(ps) and re.fullmatch(rf"(?:\(void \*\) ?)?{this}", args[-1]):
+            while drop and args and len(args) == len(ps) and re.fullmatch(rf"(?:\(\w+ \*\) ?)?(?:{this}|{v})", args[-1]):
                 args, ps, dropped = args[:-1], ps[:-1], True
             base = f"struct {cls}B {{ char pad[{voff}]; }};\n" if voff else ""
             ext = f" : {cls}B" if voff else ""
