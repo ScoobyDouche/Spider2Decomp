@@ -89,6 +89,20 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    and makes the uncached mirrors free. `SM2_IDENTITY=1` maps everything at its own address on
    Linux instead (for gdb).
 
+## Next: GPU renderer (started 2026-10-18)
+
+Vita build boots to the title screen on hardware (software GS: very slow). Plan for the GL
+backend, shared by Linux (SDL2 + desktop GL, `port/host/sdl_min.h` declares SDL since only the
+32-bit runtime is installed) and Vita (vitaGL, GLSL translator; needs libshacccg.suprx):
+- draws into wide targets (FBW >= 8, the framebuffers) -> batched GL triangles in an FBO per
+  target; small offscreen targets (VQ texture expansion writes CT32, reads T8) stay software;
+- fragment shader: TFX modulate/decal/highlight (x2 scale), TCC, alpha test, fog; GL alpha holds
+  PS2 alpha / 128; blend (A-B)*C+D mapped to glBlendFuncSeparate (alpha channel written = As);
+- textures decoded from VRAM into a GL cache keyed by TEX0/CLUT/TEXA, invalidated by per-8KB-page
+  VRAM version counters; software writes into a GL target re-upload it, textures overlapping a
+  GL-drawn target read it back first;
+- GL context: release it in kernel schedule() before a host thread waits (one GL thread at a time).
+
 ## Building and running
 
 Linux host (32-bit, for debugging):
