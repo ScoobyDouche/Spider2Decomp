@@ -53,7 +53,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7EC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7F40);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7F9C);
+/* m2c --context */
+struct func_001C7F9C_V1B { char pad[16]; };
+struct func_001C7F9C_V1 : func_001C7F9C_V1B {  virtual s32 f(s32); };
+extern "C" s32 func_001C7F9C(void *arg0, void *arg1, s32 arg2) {
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0x10);
+    return ((func_001C7F9C_V1 *)arg0)->f(M2C_FIELD(arg1, s32 *, 4)) ^ 1;
+}
 
 extern "C" int func_001C7FCC(void) {
     return 0;

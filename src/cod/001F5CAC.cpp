@@ -79,4 +79,22 @@ extern "C" void func_001F78E0(void) {
     func_001ECDF4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F78FC);
+/* m2c --context */
+struct func_001F78FC_V1B { char pad[16]; };
+struct func_001F78FC_V1 : func_001F78FC_V1B {  virtual s32 f(s32); };
+extern "C" s32 func_001F78FC(void *arg0) {
+    s32 var_2;
+    void *temp_3;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        var_2 = 0;
+        if (((func_001F78FC_V1 *)arg0)->f(M2C_FIELD(arg0, s32 *, 0x178)) != 0) {
+            goto block_2;
+        }
+    } else {
+block_2:
+        var_2 = 1;
+    }
+    return var_2;
+}

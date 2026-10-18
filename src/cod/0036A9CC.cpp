@@ -5,7 +5,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036A9CC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036AB28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036AC6C);
+/* m2c --context */
+struct func_0036AC6C_V1B { char pad[60]; };
+struct func_0036AC6C_V1 : func_0036AC6C_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(s32); };
+extern "C" void func_0036AC6C(void *arg0) {
+    void *temp_2;
+    void *temp_6;
+
+    if (M2C_FIELD(arg0, s8 *, 0x254) != 0) {
+        temp_6 = M2C_FIELD(arg0, void **, 0x10);
+        temp_2 = M2C_FIELD(temp_6, void **, 0x3C);
+        ((func_0036AC6C_V1 *)temp_6)->f(3);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036ACA4);
 

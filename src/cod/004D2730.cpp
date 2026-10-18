@@ -136,7 +136,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3744);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D385C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3944);
+/* m2c --context */
+extern "C" void **D_0060A524__004D3944 __asm__("D_0060A524");
+
+struct func_004D3944_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void f(s32, s32, s32); };
+extern "C" void func_004D3944() {
+    void *temp_2;
+
+    temp_2 = *D_0060A524__004D3944;
+    ((func_004D3944_V1 *)D_0060A524__004D3944)->f(0, 0, 1);
+}
 
 /* m2c --context */
 extern "C" void **D_0060A528__004D3980 __asm__("D_0060A528");

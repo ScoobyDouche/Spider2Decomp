@@ -39,6 +39,36 @@ extern "C" void func_0036F708(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036F64C", func_0036F794);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036F64C", func_0036F87C);
+/* m2c --context */
+extern "C" s32 func_00457AB0__0036F87C(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" s32 func_0058C1C0__0036F87C(s32) __asm__("func_0058C1C0");
+
+struct func_0036F87C_V1B { char pad[76]; };
+struct func_0036F87C_V1 : func_0036F87C_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void f(s32); };
+struct func_0036F87C_V2B { char pad[76]; };
+struct func_0036F87C_V2 : func_0036F87C_V2B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void f(void *); };
+extern "C" void func_0036F87C(void *arg0, s32 arg1) {
+    s64 sp[2];
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_6;
+    void *temp_6_2;
+
+    if (func_0058C1C0__0036F87C(arg1) == 0) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    temp_6 = M2C_FIELD(arg0, void **, 0xC);
+    temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+    ((func_0036F87C_V1 *)temp_6)->f(0x66);
+    return;
+block_4:
+    func_00457AB0__0036F87C((s32) sp, arg1, -1);
+    temp_6_2 = M2C_FIELD(arg0, void **, 0xC);
+    temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x4C);
+    ((func_0036F87C_V2 *)temp_6_2)->f(sp);
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036F64C", func_0036F904);

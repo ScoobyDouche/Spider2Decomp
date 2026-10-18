@@ -1,7 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/002269A8", func_002269A8);
+extern "C" M2C_UNK func_00105170__002269A8(s32, s32, f32) __asm__("func_00105170");
+
+struct func_002269A8_V1B { char pad[16]; };
+struct func_002269A8_V1 : func_002269A8_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual s32 f(); };
+extern "C" void func_002269A8(void *arg0, s32 arg1) {
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x10);
+    func_00105170__002269A8(((func_002269A8_V1 *)arg0)->f(), arg1, 1.0f);
+}
 
 extern "C" void func_002269F4(void) {
 }

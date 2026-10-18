@@ -43,7 +43,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F91A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F9250);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F92D4);
+/* m2c --context */
+extern "C" void **D_0060A830__004F92D4 __asm__("D_0060A830");
+
+struct func_004F92D4_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void f(s32, s32, s32); };
+extern "C" void func_004F92D4() {
+    void *temp_2;
+
+    temp_2 = *D_0060A830__004F92D4;
+    ((func_004F92D4_V1 *)D_0060A830__004F92D4)->f(0, 0, 1);
+}
 
 extern "C" u8 D_0060A530;
 extern "C" u8 D_0069B4E3;
@@ -62,7 +71,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F9358);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F93B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F9488);
+/* m2c --context */
+struct func_004F9488_V1 { virtual void v0(); virtual void v1(); virtual void f(void *, s32); };
+extern "C" void func_004F9488(void *arg0, void *arg1) {
+    s32 *temp_2;
+    void **temp_7;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_5;
+
+    if (arg1 != NULL) {
+        temp_2 = M2C_FIELD(arg1, s32 **, -0x10);
+        temp_5 = arg1 - 0x10;
+        if (temp_2 != NULL) {
+            *temp_2 = 0;
+        }
+        temp_3 = M2C_FIELD(temp_5, void **, 4);
+        temp_2_2 = M2C_FIELD(temp_5, void **, 8);
+        if (temp_3 != NULL) {
+            M2C_FIELD(temp_3, void **, 8) = temp_2_2;
+        } else {
+            M2C_FIELD(arg0, void **, 8) = temp_2_2;
+        }
+        temp_3_2 = M2C_FIELD(temp_5, void **, 8);
+        temp_2_3 = M2C_FIELD(temp_5, void **, 4);
+        if (temp_3_2 != NULL) {
+            M2C_FIELD(temp_3_2, void **, 4) = temp_2_3;
+        } else {
+            M2C_FIELD(arg0, void **, 4) = temp_2_3;
+        }
+        temp_7 = M2C_FIELD(arg0, void ***, 0);
+        temp_2_4 = *temp_7;
+        ((func_004F9488_V1 *)temp_7)->f(temp_5, M2C_FIELD(temp_5, s32 *, 0xC));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F94FC);
 

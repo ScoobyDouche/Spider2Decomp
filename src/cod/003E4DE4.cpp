@@ -66,7 +66,36 @@ extern "C" void func_003E67B0(void *arg0) {
     func_003E5724__003E67B0(arg0, var_5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E6810);
+/* m2c --context */
+extern "C" void func_003E5724__003E6810(void *) __asm__("func_003E5724");
+extern "C" void func_003E6810(void *arg0, s32 arg1) {
+    s32 var_6;
+    u16 temp_5;
+    void *temp_3;
+
+    var_6 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0xC) <= 0) {
+        goto block_5;
+    }
+loop_1:
+    temp_3 = *(s32 *)((var_6 * 4) + M2C_FIELD(arg0, s32 *, 0));
+    if (temp_3 == NULL) {
+        goto block_4;
+    }
+    temp_5 = M2C_FIELD(temp_3, u16 *, 0x60);
+    if ((temp_5 >> 7) & 1) {
+        goto block_4;
+    }
+    M2C_FIELD(temp_3, u16 *, 0x60) = (u16) (temp_5 & 0xFFFE);
+block_4:
+    var_6 += 1;
+    if (var_6 < M2C_FIELD(arg0, s32 *, 0xC)) {
+        goto loop_1;
+    }
+block_5:
+    func_003E5724__003E6810(arg0);
+    return;
+}
 
 extern "C" M2C_UNK func_003E33AC(s32);
 
