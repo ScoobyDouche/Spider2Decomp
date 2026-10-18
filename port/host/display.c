@@ -32,12 +32,19 @@ static void vsync(void) {
     }
     int w, h;
     if (windowed < 0) windowed = getenv("DISPLAY") && !getenv("SM2_HEADLESS") && window_open();
-    if (windowed && gs_display(pic, 1024, 1024, &w, &h) && w && h) {
+    if (windowed) {
         static u64 last_fb;
+        static u32 last_shown;
         volatile u64 *priv = (volatile u64 *)gpu_host(0x12000000u);
         u64 fb = priv[0x70 / 8] ^ priv[0x90 / 8] << 1;  /* DISPFB1/2: the game flipped */
-        window_frame(pic, w, h, fb != last_fb);
+        int flipped = fb != last_fb;
         last_fb = fb;
+        if (flipped) window_flip();
+        if (flipped || kernel_vblank_count - last_shown >= 30) {
+            last_shown = kernel_vblank_count;
+            if (gs_gl) gsgl_vsync();
+            else if (gs_display(pic, 1024, 1024, &w, &h) && w && h) window_frame(pic, w, h);
+        }
     }
     if (!every || kernel_vblank_count % every) return;
     if (!gs_display(pic, 1024, 1024, &w, &h)) { fprintf(stderr, "[display] no circuit enabled\n"); return; }

@@ -34,6 +34,10 @@ int gs_display(u32 *rgba, int maxw, int maxh, int *w, int *h);
 
 extern u32 gs_vram[1 << 20];                     /* 4 MB local memory, as words */
 
+/* The GL backend (gsgl.c front end, glr.c on the render thread); off unless gs_gl. */
+extern int gs_gl;
+void gsgl_vsync(void);                           /* show the displayed picture */
+
 typedef struct {
     u64 prims, pixels, kicks, vu1_runs, vu1_cycles, mpg, unpacks, directs, images;
 } GpuStats;

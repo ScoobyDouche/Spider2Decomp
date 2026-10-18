@@ -89,28 +89,33 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    and makes the uncached mirrors free. `SM2_IDENTITY=1` maps everything at its own address on
    Linux instead (for gdb).
 
-## Next: GPU renderer (started 2026-10-18)
+## GPU renderer (2026-10-18: working on the Linux host)
 
-Vita build boots to the title screen on hardware (software GS: very slow). Plan for the GL
-backend, shared by Linux (SDL2 + desktop GL, `port/host/sdl_min.h` declares SDL since only the
-32-bit runtime is installed) and Vita (vitaGL, GLSL translator; needs libshacccg.suprx):
-- draws into wide targets (FBW >= 8, the framebuffers) -> batched GL triangles in an FBO per
-  target; small offscreen targets (VQ texture expansion writes CT32, reads T8) stay software;
-- fragment shader: TFX modulate/decal/highlight (x2 scale), TCC, alpha test, fog; GL alpha holds
-  PS2 alpha / 128; blend (A-B)*C+D mapped to glBlendFuncSeparate (alpha channel written = As);
-- textures decoded from VRAM into a GL cache keyed by TEX0/CLUT/TEXA, invalidated by per-8KB-page
-  VRAM version counters; software writes into a GL target re-upload it, textures overlapping a
-  GL-drawn target read it back first;
-- GL context: release it in kernel schedule() before a host thread waits (one GL thread at a time).
+`port/gpu/gsgl.c` (game thread, no GL) -> `glq` command ring -> `port/gpu/glr.c` (render thread,
+owns the GL context: the window thread on Linux). Measured first (`SM2_GSSTATS=1` prints what GS
+features the game uses): two 512x448 CT32 framebuffers (E00, 1C00), Z24 at 0, Z cleared through
+the colour path (FRAME at 0 with ZBUF at 700), effect/VQ buffers at 2C00+ (FBW 1..32), CT32/T8/T4
+textures with CT32/CT24 palettes, blends 0101 0201 0211 0221 0222 1202 2000, ATST GEQUAL/GREATER
+with AFAIL keep only, no DATE/FBA/fog in the front end and first level load.
+- GL targets: CT32/CT24 colour buffers with FBW 8..16, at most 512 lines and never overlapping the
+  next known buffer (scissors can be 2048 high); everything else stays software in GS memory.
+- Depth surfaces per ZBP; a draw whose FRAME (or ZBUF) lies inside one is a depth fill.
+- Coherency per 8 KB page: software reads of a GL target's pages read it back (glReadPixels),
+  software writes also make GL re-upload; page versions invalidate the texture cache, which keys on
+  TEX0, the CLUT contents, TEXA and region-repeat sub-rectangles (decoded as their own texture).
+- Shader: TFX/TCC on 0..255 values, alpha test by discard, region clamp; alpha in GL = PS2 / 128;
+  FIX blends output FIX as alpha (vitaGL has no glBlendColor).
+- Result: menus identical to the software GS; in the level the GS no longer shows in profiles,
+  the VU1 interpreter (~60%) does. `SM2_SOFTGS=1` keeps the software GS in the window.
+Not done: AFAIL modes, DATE, FBA, PABE, fog, mipmaps, 16-bit targets, resolution scaling.
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
 
 Guest EE threads must stay serialised (the `big` baton in kernel.c): the game assumes one EE core.
 What can move off it, once the GL renderer exists:
-- core 1: GS/renderer thread consuming a GIF packet queue filled at kernel_dma_hook (packets
-  copied or the source pages pinned until consumed; FINISH/SIGNAL/CSR reads and VRAM readbacks
-  drain the queue first). The GL context then lives only on this thread, which replaces the
-  release-in-schedule() rule above;
+- core 1: the GL render thread (done: glr.c behind the glq ring). Next to move there: GIF/VU1
+  work itself, as a packet queue filled at kernel_dma_hook (FINISH/SIGNAL/CSR reads and GS memory
+  readbacks drain the queue first);
 - VU1 microprograms with it (on the PS2 they run concurrently with the EE anyway; the EE only
   syncs via VIF1 FLUSH/stat polling, which become queue drains);
 - core 2: sound driver/IOP RPC HLE and ISO streaming reads, so disc waits don't stall a frame.

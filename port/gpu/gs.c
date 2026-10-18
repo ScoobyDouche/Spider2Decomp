@@ -6,10 +6,14 @@
  * game's textures. Coordinates are 12.4 fixed point, pixel centres sampled at
  * integers with a top-left fill rule. */
 #include <math.h>
+#include <signal.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "gpu.h"
+#include "gs_priv.h"
 
 int gs_log = -1;
 #define GSLOG(...) do { if (gs_log < 0) gs_log = getenv("SM2_GSLOG") != NULL; if (gs_log) fprintf(stderr, __VA_ARGS__); } while (0)
@@ -99,8 +103,6 @@ static void tables(void) {
         t4[y][x] = blk16[y >> 4][x >> 5] * 512 + col4[y & 7][x & 31] + ((y & 8) ? 256 : 0);
 }
 
-enum { CT32 = 0, CT24 = 1, CT16 = 2, CT16S = 0xA, T8 = 0x13, T4 = 0x14, T8H = 0x1B, T4HL = 0x24, T4HH = 0x2C,
-       Z32 = 0x30, Z24 = 0x31, Z16 = 0x32, Z16S = 0x3A };
 
 static inline u32 w32(u32 bp, u32 bw, u32 x, u32 y, int z) {
     u32 page = (x >> 6) + (y >> 5) * bw;
@@ -138,6 +140,8 @@ static u32 rd(u32 psm, u32 bp, u32 bw, u32 x, u32 y) {
     return gs_vram[w32(bp, bw, x, y, 0)];
 }
 
+u32 gs_rd(u32 psm, u32 bp, u32 bw, u32 x, u32 y) { return rd(psm, bp, bw, x, y); }
+
 static void wr(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 v) {
     switch (psm) {
     case CT32: case Z32: gs_vram[w32(bp, bw, x, y, psm == Z32)] = v; return;
@@ -154,9 +158,10 @@ static void wr(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 v) {
     }
 }
 
+void gs_wr(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 v) { wr(psm, bp, bw, x, y, v); }
+
 /* -- registers ------------------------------------------------------------------ */
 
-typedef struct { u64 frame, zbuf, tex0, tex1, clamp, xyoffset, scissor, alpha, test, fba, miptbp1, miptbp2; } Ctx;
 
 static struct {
     u64 prim, prmode, prmodecont, rgbaq, st, uv, fog, texclut, texa, fogcol, dimx, dthe, colclamp, pabe, scanmsk;
@@ -166,13 +171,13 @@ static struct {
     u32 cbp0, cbp1;
 } G = { .prmodecont = 1 };
 
-static u32 clut[512];       /* raw entries: CT32 values or CT16 values */
+u32 gs_clut[512];           /* raw entries: CT32 values or CT16 values */
+#define clut gs_clut
 
 typedef struct { s32 x, y; u32 z; u8 r, g, b, a, f; float s, t, q; u32 u, v; } Vtx;
 static Vtx vq[3];
 static int nv;
 
-#define BITS(v, lo, n) ((u32)(((v) >> (lo)) & ((1ull << (n)) - 1)))
 
 static void clut_load(u64 tex0) {
     u32 psm = BITS(tex0, 20, 6), cbp = BITS(tex0, 37, 14), cpsm = BITS(tex0, 51, 4), csa = BITS(tex0, 56, 5);
@@ -304,21 +309,8 @@ void gs_packed(u32 reg, const u32 *q) {
 
 /* -- pixel pipeline ---------------------------------------------------------------- */
 
-typedef struct {
-    Ctx *c;
-    u32 fbp, fbw, fpsm, fbmsk, zbp, zpsm, zmsk;
-    u32 tme, fge, abe, fst, iip;
-    u32 ate, atst, aref, afail, date, datm, zte, ztst;
-    u32 ba, bb, bc, bd, fix, pabe, colclamp, fba;
-    u32 sx0, sx1, sy0, sy1;
-    /* texture */
-    u32 tbp, tbw, tpsm, tw, th, tcc, tfx, cpsm, csa;
-    u32 wms, wmt, minu, maxu, minv, maxv, mmag, mmin;
-    u32 ta0, ta1, aem;
-    u32 fogr, fogg, fogb;
-} Draw;
-
-static Draw D;
+Draw gs_draw;
+#define D gs_draw
 
 static void setup(void) {
     if (!dirty) return;
@@ -350,6 +342,7 @@ static void setup(void) {
     D.mmag = BITS(c->tex1, 5, 1); D.mmin = BITS(c->tex1, 6, 3);
     D.ta0 = BITS(G.texa, 0, 8); D.aem = BITS(G.texa, 15, 1); D.ta1 = BITS(G.texa, 32, 8);
     D.fogr = BITS(G.fogcol, 0, 8); D.fogg = BITS(G.fogcol, 8, 8); D.fogb = BITS(G.fogcol, 16, 8);
+    D.gl = gs_gl && gsgl_setup();
 }
 
 static inline int ifloor(float x) { int i = (int)x; return i - (x < (float)i); }
@@ -370,9 +363,7 @@ static inline int wrap(int c, int size, u32 mode, u32 mn, u32 mx) {
     }
 }
 
-static u32 texel(int u, int v) {
-    u = wrap(u, 1 << D.tw, D.wms, D.minu, D.maxu);
-    v = wrap(v, 1 << D.th, D.wmt, D.minv, D.maxv);
+u32 gs_texel_at(int u, int v) {
     u32 raw = rd(D.tpsm, D.tbp, D.tbw, (u32)u, (u32)v);
     switch (D.tpsm) {
     case CT32: return raw;
@@ -388,6 +379,10 @@ static u32 texel(int u, int v) {
     }
     }
     return raw;
+}
+
+static u32 texel(int u, int v) {
+    return gs_texel_at(wrap(u, 1 << D.tw, D.wms, D.minu, D.maxu), wrap(v, 1 << D.th, D.wmt, D.minv, D.maxv));
 }
 
 /* U, V in texels (float). */
@@ -647,6 +642,68 @@ static void line(const Vtx *v0, const Vtx *v1) {
     }
 }
 
+/* SM2_GSSTATS=1: which GS features the game uses (primitive counts per
+ * feature value), printed at exit. */
+static struct { char k[40]; u64 n; } stat_tab[1024];
+static int stats_on = -1;
+
+static void stat(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+static void stat(const char *fmt, ...) {
+    char k[40];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(k, sizeof k, fmt, ap);
+    va_end(ap);
+    u32 h = 5381;
+    for (const char *p = k; *p; p++) h = h * 33 + (u8)*p;
+    for (u32 i = 0; i < 1024; i++) {
+        u32 j = (h + i) & 1023;
+        if (!stat_tab[j].k[0]) { strcpy(stat_tab[j].k, k); stat_tab[j].n = 1; return; }
+        if (!strcmp(stat_tab[j].k, k)) { stat_tab[j].n++; return; }
+    }
+}
+
+static int stat_cmp(const void *a, const void *b) { return strcmp(((const char *)a), ((const char *)b)); }
+
+static void stats_print(void) {
+    qsort(stat_tab, 1024, sizeof stat_tab[0], stat_cmp);
+    for (int i = 0; i < 1024; i++)
+        if (stat_tab[i].k[0]) fprintf(stderr, "[gsstats] %-40s %llu\n", stat_tab[i].k, (unsigned long long)stat_tab[i].n);
+}
+
+static void stats_signal(int sig) { (void)sig; stats_print(); _exit(0); }
+
+static void stats(u32 type) {
+    if (stats_on < 0) {
+        stats_on = getenv("SM2_GSSTATS") != NULL;
+        if (stats_on) { atexit(stats_print); signal(SIGTERM, stats_signal); }   /* run.sh's timeout */
+    }
+    if (!stats_on) return;
+    stat("prim %u", type);
+    stat("target fbp %X fbw %u psm %X", D.fbp, D.fbw, D.fpsm);
+    if (D.fbmsk) stat("fbmsk %08X", D.fbmsk);
+    if (D.tme) {
+        stat("tex psm %X tw %u th %u tfx %u tcc %u", D.tpsm, D.tw, D.th, D.tfx, D.tcc);
+        stat("tex wrap %u %u mag %u min %u fst %u", D.wms, D.wmt, D.mmag, D.mmin, D.fst);
+        if (D.tpsm >= T8) stat("tex cpsm %u", D.cpsm);
+        if (D.tpsm < T8) stat("tex direct tbp %X tbw %u -> fbp %X", D.tbp, D.tbw, D.fbp);
+    }
+    if (D.abe) stat("blend %u%u%u%u fix %u pabe %u", D.ba, D.bb, D.bc, D.bd, D.bc == 2 ? D.fix : 0, D.pabe);
+    if (D.ate) stat("atest %u ref %u fail %u", D.atst, D.atst > 1 ? D.aref : 0, D.afail);
+    if (D.date) stat("date %u", D.datm);
+    if (D.fba) stat("fba");
+    if (!D.colclamp) stat("colclamp off");
+    if (D.fge) stat("fog");
+    stat("z te %u tst %u msk %u psm %X zbp %X", D.zte, D.ztst, D.zmsk, D.zpsm, D.zbp);
+}
+
+static void glvert(const Vtx *v, GsVert *o) {
+    Att a;
+    att(v, &a);
+    o->x = a.x; o->y = a.y; o->s = a.s; o->t = a.t; o->q = a.q;
+    o->z = v->z; o->r = v->r; o->g = v->g; o->b = v->b; o->a = v->a; o->f = v->f;
+}
+
 void gs_vertex(u64 xyz, int fog, int kick) {
     Vtx v;
     v.x = (s32)(xyz & 0xFFFF);
@@ -664,18 +721,27 @@ void gs_vertex(u64 xyz, int fog, int kick) {
     if (nv < need[type]) return;
     if (kick) {
         setup();
+        stats(type);
         if (gs_log) { Att a0; att(&vq[0], &a0); GSLOG("[gs]   v0 %.1f,%.1f z %.0f scissor %llX xyoff %llX zbuf %llX test %llX alpha %llX\n", a0.x, a0.y, a0.z,
             (unsigned long long)D.c->scissor, (unsigned long long)D.c->xyoffset, (unsigned long long)D.c->zbuf,
             (unsigned long long)D.c->test, (unsigned long long)D.c->alpha); }
         GSLOG("[gs] prim %u p %03llX ac %llX prmode %llX tex0 %016llX tex1 %016llX clamp %016llX frame %016llX\n", type,
                          (unsigned long long)G.prim, (unsigned long long)G.prmodecont, (unsigned long long)G.prmode, (unsigned long long)D.c->tex0, (unsigned long long)D.c->tex1,
                          (unsigned long long)D.c->clamp, (unsigned long long)D.c->frame);
-        switch (type) {
+        static const u8 gltype[8] = { 0, 1, 1, 3, 3, 3, 6, 7 };
+        GsVert gv[3];
+        int n = type == 0 ? 1 : type == 6 || type == 1 || type == 2 ? 2 : 3;
+        const Vtx *first = type == 1 || type == 2 ? &vq[nv - 2] : &vq[0];
+        if (gs_gl) for (int i = 0; i < n; i++) glvert(first + i, &gv[i]);
+        if (D.gl) {
+            if (type < 7) gsgl_prim(gltype[type], gv);
+        } else switch (type) {
         case 0: { Att a; att(&vq[0], &a); shade((int)ceilf(a.x), (int)ceilf(a.y), a.r, a.g, a.b, a.a, a.z, a.f, a.s, a.t, a.q); break; }
         case 1: case 2: line(&vq[nv - 2], &vq[nv - 1]); break;
         case 3: case 4: case 5: triangle(&vq[0], &vq[1], &vq[2]); break;
         case 6: sprite(&vq[0], &vq[1]); break;
         }
+        if (gs_gl && !D.gl) gsgl_sw_prim(gv, n);
     }
     switch (type) {                                             /* what stays queued */
     case 0: case 1: case 3: case 6: case 7: nv = 0; break;
@@ -700,11 +766,14 @@ void gs_transfer_start(u32 dir) {
         X.x0 = BITS(p, 32, 11); X.y0 = BITS(p, 48, 11);
         X.w = BITS(r, 0, 12); X.h = BITS(r, 32, 12);
         X.x = 0; X.y = 0; X.npart = 0;
+        gsgl_vram_write(X.psm, X.bp, X.bw, X.x0, X.y0, X.w, X.h);
     } else if (dir == 2) {                                      /* local -> local */
         u32 sbp = BITS(b, 0, 14), sbw = BITS(b, 16, 6), spsm = BITS(b, 24, 6);
         u32 dbp = BITS(b, 32, 14), dbw = BITS(b, 48, 6), dpsm = BITS(b, 56, 6);
         u32 sx = BITS(p, 0, 11), sy = BITS(p, 16, 11), dx = BITS(p, 32, 11), dy = BITS(p, 48, 11);
         u32 w = BITS(r, 0, 12), h = BITS(r, 32, 12);
+        gsgl_vram_read(spsm, sbp, sbw, sx, sy, w, h);
+        gsgl_vram_write(dpsm, dbp, dbw, dx, dy, w, h);
         for (u32 y = 0; y < h; y++)
             for (u32 x = 0; x < w; x++)
                 wr(dpsm, dbp, dbw, dx + x, dy + y, rd(spsm, sbp, sbw, sx + x, sy + y));
@@ -759,6 +828,7 @@ int gs_display(u32 *rgba, int maxw, int maxh, int *pw, int *ph) {
     int w = (int)((BITS(display, 32, 12) + 1) / magh), h = (int)((BITS(display, 44, 11) + 1) / magv);
     if (w > maxw) w = maxw;
     if (h > maxh) h = maxh;
+    gsgl_vram_read(psm, fbp, fbw, dbx, dby, w, h);
     for (int y = 0; y < h; y++)
         for (int x = 0; x < w; x++) {
             u32 v = rd(psm, fbp, fbw, dbx + x, dby + y);

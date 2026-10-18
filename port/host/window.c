@@ -1,7 +1,9 @@
-/* The Linux host's window: SDL2 + OpenGL on a thread of its own. The game
- * thread hands over the displayed picture at VSync (display.c); this thread
- * shows the latest one (4:3, letterboxed) and turns the keyboard or a game
- * controller into the pad. Escape or closing the window quits.
+/* The Linux host's window: SDL2 + OpenGL on a thread of its own, which is
+ * also the GL backend's render thread (port/gpu/glr.c runs the GS commands
+ * the game thread queues). With SM2_SOFTGS=1 the software GS draws instead
+ * and the game thread hands over the displayed picture at VSync. Pictures
+ * are shown 4:3, letterboxed. The keyboard or a game controller is the pad;
+ * Escape or closing the window quits.
  *
  * Keyboard: WASD left stick, IJKL right stick, arrows D-pad, Space cross,
  * E circle, F square, R triangle, Q L1, Left Shift R1, 1 L2, 3 R2, Z L3, C R3,
@@ -12,6 +14,9 @@
 #include <string.h>
 #include <GL/gl.h>
 #include "recomp.h"
+#include "gpu/gpu.h"
+#include "gpu/glq.h"
+#include "gpu/glr.h"
 #include "sdl_min.h"
 #include "window.h"
 
@@ -24,6 +29,7 @@ extern u8 pad_sticks[4];
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t ready = PTHREAD_COND_INITIALIZER;
 static int state;                       /* 0 starting, 1 open, -1 failed */
+static int want_gl;
 static u32 staged[MAXW * MAXH];
 static int staged_w, staged_h, staged_new;
 static unsigned flips;                  /* game frames (DISPFB changes) */
@@ -31,13 +37,14 @@ static unsigned flips;                  /* game frames (DISPFB changes) */
 static SDL_Window *win;
 static SDL_GameController *pad;
 
-void window_frame(const u32 *rgba, int w, int h, int flipped) {
+void window_frame(const u32 *rgba, int w, int h) {
     pthread_mutex_lock(&lock);
     memcpy(staged, rgba, (size_t)w * h * 4);
     staged_w = w; staged_h = h; staged_new = 1;
-    flips += flipped;
     pthread_mutex_unlock(&lock);
 }
+
+void window_flip(void) { flips++; }
 
 static void find_pad(void) {
     if (pad && SDL_GameControllerGetAttached(pad)) return;
@@ -139,6 +146,7 @@ static void *window_main(void *arg) {
     if (!ok) return NULL;
 
     SDL_GL_SetSwapInterval(1);
+    if (want_gl) glr_init();
     GLuint tex;
     glGenTextures(1, &tex);
     glBindTexture(GL_TEXTURE_2D, tex);
@@ -155,7 +163,12 @@ static void *window_main(void *arg) {
         if (SDL_GetKeyboardState(NULL)[SC_ESCAPE]) exit(0);
         if (n % 60 == 0) find_pad();
         controls();
-        draw(tex, &tw, &th);
+        if (want_gl) {
+            int dw, dh;
+            SDL_GL_GetDrawableSize(win, &dw, &dh);
+            glr_window(dw, dh);
+            if (!glr_run(8)) { n--; continue; }
+        } else draw(tex, &tw, &th);
         SDL_GL_SwapWindow(win);
         if (n % 60 == 0) {                              /* game frames per second in the title */
             extern u32 kernel_vblank_count;
@@ -174,9 +187,12 @@ static void *window_main(void *arg) {
 
 int window_open(void) {
     pthread_t t;
+    want_gl = !getenv("SM2_SOFTGS");
+    if (want_gl) glq_init(32u << 20);
     if (pthread_create(&t, NULL, window_main, NULL)) return 0;
     pthread_mutex_lock(&lock);
     while (!state) pthread_cond_wait(&ready, &lock);
     pthread_mutex_unlock(&lock);
+    if (state > 0) gs_gl = want_gl;
     return state > 0;
 }
