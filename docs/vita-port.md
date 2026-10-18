@@ -54,12 +54,13 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
    memory card and sound RPC binds, SetGsCrt, the sound worker thread, VIF1/GIF/SPR DMA, VBlank
    and VIF1 interrupts. Movies skipped (`hle.c`: 0038D708 intro, 003B4F18 player, 0038D5D8
    logos, 003BCCB0/003BCE4C pre-title screens waiting on a sound stream).
-   BLOCKER: the game loads data through Treyarch's IOP streaming module `liquid_f.irx`, RPC sid
-   0x4C495144 ('LIQD'), answered with zeros now, so resource tables stay null (crash in
-   003B5E14). Seen: fno 0x25 = open (send: file name "AMALGA.PAK"/"SOUNDS.PAK", recv 16),
-   0x1021 (recv 4352), 0x1028, 0x1044 (2816-byte state block), 0x22 (stream/sound jobs).
-   Next: reverse the client (segment 00570BAC, RPC calls from func_00570BAC..00576xxx) and
-   implement LIQD reads from the ISO (`SM2_TRACE_LIQD=1` dumps requests).
+   LIQD (Treyarch's IOP streaming module `liquid_f.irx`, sid 0x4C495144) is answered in
+   `port/host/liqd.c`: file opens, stream opens, reads done at once from the ISO and reported
+   through the polled status block (protocol notes at the top of the file), sound upload jobs
+   finish at once (no SPU2 yet). With it the resource loader (003B4F18), localized text
+   (0038D5D8) and sound stream setup (003BCCB0/003BCE4C) run unstubbed; only the intro movie
+   (0038D708) is skipped. 2026-10-18: boot reaches the game's frame loop (30 fps, VIF1 + GIF
+   packets every frame, ~38 AMALGA/SOUNDS reads), nothing displayed yet.
    Runtime pieces: back-edge interrupt polling (EE_POLL), hardware register accesses routed
    through ee_hw_* in functions that address hardware, COP0 Status EIE for EI/DI, Count timer.
 4. [ ] IOP services behind SIF RPC: CD/file reads from the extracted disc, pad, sound, memory card.

@@ -50,6 +50,8 @@ static u32 sid_of(u32 cd) {
     return 0;
 }
 
+int liqd_call(u32 fno, u32 send, u32 ssize, u32 recv, u32 rsize);   /* liqd.c */
+
 /* sceSifCallRpc(cd, fno, mode, send, ssize, recv, rsize, end_func, end_param) */
 void rc_func_00599530(void) {
     u32 cd = A(0), fno = A(1), send = A(3), ssize = A(4), recv = A(5), rsize = A(6), end = A(7);
@@ -57,12 +59,8 @@ void rc_func_00599530(void) {
     u32 sid = sid_of(cd);
     if (!seen[sid & 63][fno & 63]++)
         TRACE("sceSifCallRpc(sid %08X, fno %u, send %08X/%u, recv %08X/%u)\n", sid, fno, send, ssize, recv, rsize);
-    if (sid == 0x4C495144 && getenv("SM2_TRACE_LIQD")) {
-        fprintf(stderr, "LIQD fno %u (0x%X) send %u:", fno, fno, ssize);
-        for (u32 i = 0; i < ssize && i < 64; i += 4) fprintf(stderr, " %08X", MEM(u32, send + i));
-        fprintf(stderr, "\n");
-    }
-    if (recv && rsize) memset(PTR(recv), 0, rsize);
+    if (sid == 0x4C495144) liqd_call(fno, send, ssize, recv, rsize);
+    else if (recv && rsize) memset(PTR(recv), 0, rsize);
     if (end) {
         u32 param = MEM(u32, (u32)R(29));       /* 9th argument: on the stack */
         R(4) = param;
@@ -123,9 +121,6 @@ void rc_func_00578488(void) { RET(0); }
  * interrupts). Skipped until the port has an MPEG path. */
 void rc_func_0038D708(void) { TRACE("intro movie skipped\n"); }
 
-/* Plays a movie to the end, calling a per-frame callback (logos, cutscene
- * FMVs). Skipped like the intro until there is an MPEG path. */
-void rc_func_003B4F18(void) { TRACE("movie skipped (%08X)\n", A(0)); }
 
 /* -- stdio (fileio over SIF): sceOpen / sceClose / sceLseek / sceRead / sceWrite --
  * cdrom0: reads the disc image, rom0:ROMVER is a US console's BIOS version,
@@ -219,11 +214,4 @@ void rc_func_0059AA08(void) {                                             /* sce
     RET(-9);
 }
 
-/* The logo / legal-screen movie sequence before the title. Skipped. */
-void rc_func_0038D5D8(void) { TRACE("logo movies skipped\n"); }
 
-/* Screens shown once after the movies that wait for a streamed sound to finish
- * (stream state comes from the IOP sound driver). Skipped until there is a
- * sound driver HLE. */
-void rc_func_003BCCB0(void) { TRACE("pre-title screen skipped (%u)\n", A(0)); }
-void rc_func_003BCE4C(void) { TRACE("pre-title screen 2 skipped (%u)\n", A(0)); }
