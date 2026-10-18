@@ -26,11 +26,80 @@ extern "C" void func_001FAC18(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FAC40);
+/* m2c --context */
+extern "C" void func_001395AC__001FAC40(void *, s32) __asm__("func_001395AC");
+extern "C" void func_001FAC40(void *arg0) {
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *var_16;
+    M2C_UNK *var_4;
 
-INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FACA8);
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    var_16 = M2C_FIELD(temp_2, M2C_UNK **, 0);
+    if (var_16 != temp_2) {
+        var_4 = var_16;
+        do {
+            var_16 = *var_16;
+            if (var_4 != NULL) {
+                func_001395AC__001FAC40(var_4, 0x10);
+            }
+            var_4 = var_16;
+        } while (var_16 != M2C_FIELD(arg0, M2C_UNK **, 4));
+    }
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0) = M2C_FIELD(arg0, M2C_UNK **, 4);
+    temp_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/001F9AD8", func_001FAD10);
+/* m2c --context */
+extern "C" void func_001395AC__001FACA8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_001FACA8(void *arg0) {
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *var_16;
+    M2C_UNK *var_4;
+
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    var_16 = M2C_FIELD(temp_2, M2C_UNK **, 0);
+    if (var_16 != temp_2) {
+        var_4 = var_16;
+        do {
+            var_16 = *var_16;
+            if (var_4 != NULL) {
+                func_001395AC__001FACA8(var_4, 0xC);
+            }
+            var_4 = var_16;
+        } while (var_16 != M2C_FIELD(arg0, M2C_UNK **, 4));
+    }
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0) = M2C_FIELD(arg0, M2C_UNK **, 4);
+    temp_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
+}
+
+/* m2c --context */
+extern "C" void func_001395AC__001FAD10(void *, s32) __asm__("func_001395AC");
+extern "C" void func_001FAD10(void *arg0) {
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *var_16;
+    M2C_UNK *var_4;
+
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    var_16 = M2C_FIELD(temp_2, M2C_UNK **, 0);
+    if (var_16 != temp_2) {
+        var_4 = var_16;
+        do {
+            var_16 = *var_16;
+            if (var_4 != NULL) {
+                func_001395AC__001FAD10(var_4, 0xC);
+            }
+            var_4 = var_16;
+        } while (var_16 != M2C_FIELD(arg0, M2C_UNK **, 4));
+    }
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0) = M2C_FIELD(arg0, M2C_UNK **, 4);
+    temp_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001F9AD8", D_00632F50);
 

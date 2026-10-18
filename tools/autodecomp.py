@@ -26,6 +26,7 @@ VRAM = 0x100000
 CC_DIR = Path(os.environ.get("SM2_CC_DIR", ROOT / "compilers/ps2/ee-gcc2.9-991111-sm2"))
 BIN = ROOT / ".venv/bin"
 FLAGS = "-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2 -malign-functions=2 -fpermissive -w".split()
+FLAGS += os.environ.get("SM2_CFLAGS", "").split()   # extra flags, as tools/cc.sh
 
 # The Sony libraries after this were built by another toolchain (8-byte
 # function alignment); leave them alone.

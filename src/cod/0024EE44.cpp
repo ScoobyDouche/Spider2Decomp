@@ -112,7 +112,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251860);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_002518E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_0025197C);
+/* m2c --context */
+extern "C" void func_001395AC__0025197C(void *, s32) __asm__("func_001395AC");
+extern "C" void func_0025197C(void *arg0) {
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *var_16;
+    M2C_UNK *var_4;
+
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    var_16 = M2C_FIELD(temp_2, M2C_UNK **, 0);
+    if (var_16 != temp_2) {
+        var_4 = var_16;
+        do {
+            var_16 = *var_16;
+            if (var_4 != NULL) {
+                func_001395AC__0025197C(var_4, 0x30);
+            }
+            var_4 = var_16;
+        } while (var_16 != M2C_FIELD(arg0, M2C_UNK **, 4));
+    }
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0) = M2C_FIELD(arg0, M2C_UNK **, 4);
+    temp_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_002519E4);
 
@@ -132,7 +155,30 @@ extern "C" void func_00251A88(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251AD8);
+/* m2c --context */
+extern "C" void func_001395AC__00251AD8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_00251AD8(void *arg0) {
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *var_16;
+    M2C_UNK *var_4;
+
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    var_16 = M2C_FIELD(temp_2, M2C_UNK **, 0);
+    if (var_16 != temp_2) {
+        var_4 = var_16;
+        do {
+            var_16 = *var_16;
+            if (var_4 != NULL) {
+                func_001395AC__00251AD8(var_4, 0xC);
+            }
+            var_4 = var_16;
+        } while (var_16 != M2C_FIELD(arg0, M2C_UNK **, 4));
+    }
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0) = M2C_FIELD(arg0, M2C_UNK **, 4);
+    temp_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
+    M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0024EE44", D_0063B2F0);
 
