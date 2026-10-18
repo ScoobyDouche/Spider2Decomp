@@ -50,6 +50,14 @@ Bring-up order: 32-bit Linux host first (`-m32`, SDL2 + GL) for debugging, then 
 3. [~] Native boot on 32-bit Linux (`port/host/boot.c`, `port/host/run.sh`): _start's setup, kernel
    syscalls (thread setup, heap, semaphores, interrupt/DMA handlers), libkernel's BIOS patch
    replaced (`port/host/hle.c`). Reaches `main` and the SIF (IOP) initialisation.
+   2026-10-18 status: boots through IOP reboot, module loads, GAME.INI read from the ISO,
+   pad/sound RPC binds, SetGsCrt; intro movie skipped (`rc_func_0038D708`). Stuck in the game's
+   DMA queue wait (`func_00576070`): its worker thread 3 (entry 00575FD8, created in
+   func_00575E0C) is started through func_00596BB8, not the 0x22 syscall stub; find what that
+   does (likely StartThread via a wrapper or a kernel call our syscall table misses).
+   `port/host/kernel.c`: threads (one guest thread at a time, context swapped at kernel calls),
+   semaphores, alarms, VBlank at 60 Hz, DMA controller emulated by polling CHCR.STR
+   (scratchpad copies done; VIF1/GIF only complete; renderer hooks `kernel_dma_hook`).
 4. [ ] IOP services behind SIF RPC: CD/file reads from the extracted disc, pad, sound, memory card.
 5. [ ] Threads (EE kernel threads on host threads, one guest thread running at a time).
 6. [ ] Graphics: the DMA/VIF/GIF packets the game sends -> vitaGL.

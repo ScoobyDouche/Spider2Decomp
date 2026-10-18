@@ -1,9 +1,8 @@
 /* Boot the recompiled game on a 32-bit Linux host (bring-up before the Vita).
  *
  * Maps EE memory at its own addresses, loads the game image, does what
- * _start (asm/cod/handwritten.s) does and calls the recompiled main. EE
- * kernel calls are implemented in ee_kernel(); every new syscall number is
- * logged so the next missing piece is obvious.
+ * _start (asm/cod/handwritten.s) does and calls the recompiled main. The EE
+ * kernel is port/host/kernel.c, the replaced libraries port/host/hle.c.
  *
  *   boot IMAGE
  */
@@ -16,12 +15,12 @@
 #include <signal.h>
 #include <xmmintrin.h>
 #include "recomp.h"
+#include "kernel.h"
 
 #define RAM_SIZE 0x02000000u
 #define LOW 0x00010000u
 #define BSS_START 0x00680600u   /* D_00680600 */
 #define BSS_END 0x006B9CB0u     /* D_6B9CB0 */
-#define STACK_SIZE 0x10000u
 
 void rc_func_0059BCD0(void);    /* libc / kernel library init */
 void rc_func_00595F60(void);    /* FlushCache(0) */
@@ -40,78 +39,6 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
     (void)sig; (void)uc;
     write(2, buf, n);
     _exit(3);
-}
-
-/* -- EE kernel ------------------------------------------------------------ */
-
-static u32 heap_start, heap_end, stack_top;
-static u32 imr;
-static u32 sif_reg[32];
-
-typedef struct { int used; s32 count, max; } Sema;
-static Sema sema[256];
-
-static int seen[512];
-
-static void ret(s64 v) { R(2) = (u64)v; }
-
-static void ee_kernel(u32 addr) {
-    s32 n = (s32)(u32)R(3);
-    u32 a0 = (u32)R(4), a1 = (u32)R(5), a2 = (u32)R(6);
-    if (!seen[(n + 256) & 511]++)
-        fprintf(stderr, "syscall %s0x%02X at %08X (a0 %08X a1 %08X a2 %08X)\n",
-                n < 0 ? "-" : "", n < 0 ? -n : n, addr, a0, a1, a2);
-    switch (n < 0 ? -n : n) {
-    case 0x3C:                                  /* SetupThread(gp, stack, size, args, root) */
-        stack_top = (a1 == 0xFFFFFFFFu ? RAM_SIZE : a1 + a2) - 0x10;
-        ret(stack_top);
-        return;
-    case 0x3D:                                  /* SetupHeap(start, size) */
-        heap_start = a0;
-        heap_end = a1 == 0xFFFFFFFFu ? stack_top - STACK_SIZE : a0 + a1;
-        ret(heap_end);
-        return;
-    case 0x3E: ret(heap_end); return;            /* EndOfHeap */
-    case 0x64: case 0x68: ret(0); return;        /* FlushCache, iFlushCache */
-    case 0x7F: ret(RAM_SIZE); return;            /* GetMemorySize */
-    case 0x02: ret(0); return;                   /* SetGsCrt */
-    case 0x70: ret(imr); return;                 /* GsGetIMR */
-    case 0x71: imr = a0; ret(0); return;         /* GsPutIMR */
-    case 0x10: case 0x12: { static int id = 1; ret(id++); return; }   /* Add{Intc,Dmac}Handler */
-    case 0x11: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: ret(1); return;
-    case 0x2F: ret(1); return;                   /* GetThreadId: the main thread */
-    case 0x29: ret(0); return;                   /* ChangeThreadPriority */
-    case 0x40: {                                 /* CreateSema(param) */
-        for (int i = 1; i < 256; i++) if (!sema[i].used) {
-            sema[i].used = 1;
-            sema[i].count = MEM(s32, a0 + 4);     /* init_count */
-            sema[i].max = MEM(s32, a0 + 8);       /* max_count */
-            ret(i);
-            return;
-        }
-        ret(-1);
-        return;
-    }
-    case 0x41: if (a0 < 256) sema[a0].used = 0; ret(a0); return;
-    case 0x42: case 0x43:                        /* (i)SignalSema */
-        if (a0 < 256) sema[a0].count++;
-        ret(a0);
-        return;
-    case 0x44:                                   /* WaitSema */
-        if (a0 < 256 && sema[a0].count > 0) { sema[a0].count--; ret(a0); return; }
-        fprintf(stderr, "WaitSema(%d) would block forever (single thread)\n", a0);
-        exit(4);
-    case 0x45: case 0x46:                        /* (i)PollSema */
-        if (a0 < 256 && sema[a0].count > 0) { sema[a0].count--; ret(a0); return; }
-        ret(-1);
-        return;
-    case 0x79: sif_reg[a0 & 31] = a1; ret(1); return;     /* SifSetReg */
-    case 0x7A: ret(sif_reg[a0 & 31]); return;              /* SifGetReg */
-    case 0x76: ret(-1); return;                  /* SifDmaStat: done */
-    case 0x77: case 0x78: ret(1); return;        /* SifSetDma / SifSetDChain */
-    case 0x7C: case 0x7D: case 0x7E: ret(0); return;
-    }
-    ret(0);
 }
 
 int main(int argc, char **argv) {
@@ -139,7 +66,7 @@ int main(int argc, char **argv) {
     if (!fread((void *)0x00100000, 1, RAM_SIZE - 0x00100000, f)) return 2;
     fclose(f);
 
-    ee_syscall_hook = ee_kernel;
+    kernel_init();
     memset(&ee, 0, sizeof ee);
     ee.vf[0][3] = 1.0f;
     ee.q = 1.0f;
@@ -147,12 +74,12 @@ int main(int argc, char **argv) {
     /* _start */
     memset((void *)BSS_START, 0, BSS_END - BSS_START);
     R(28) = 0x006885F0;                          /* gp = D_006885F0 */
-    R(3) = 0x3C; R(4) = 0x006885F0; R(5) = 0xFFFFFFFFu; R(6) = 0x10000; R(7) = 0x0069B140;
-    ee_kernel(0x00100160);
+    R(4) = 0x006885F0; R(5) = 0xFFFFFFFFu; R(6) = 0x10000; R(7) = 0x0069B140;
+    kernel_call(0x3C, 0x00100160);              /* SetupThread */
     R(29) = R(2);
-    R(3) = 0x3D; R(4) = BSS_END; R(5) = 0xFFFFFFFFu;
-    ee_kernel(0x00100178);
-    fprintf(stderr, "stack %08X, heap %08X-%08X\n", (u32)R(29), heap_start, heap_end);
+    R(4) = BSS_END; R(5) = 0xFFFFFFFFu;
+    kernel_call(0x3D, 0x00100178);              /* SetupHeap */
+    fprintf(stderr, "stack %08X, heap %08X-%08X\n", (u32)R(29), kernel_heap_start(), kernel_heap_end());
     rc_func_0059BCD0();
     R(4) = 0;
     rc_func_00595F60();

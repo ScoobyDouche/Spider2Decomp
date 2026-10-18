@@ -5,6 +5,8 @@ cd "$(dirname "$0")/../.."
 CF="-m32 -msse2 -mfpmath=sse -O1 -g -w -fno-strict-aliasing -fno-pie -fno-pic -fwrapv -Iport"
 gcc $CF -c port/host/boot.c -o build/rco_boot.o
 gcc $CF -c port/host/hle.c -o build/rco_hle.o
+gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
+gcc $CF -D_FILE_OFFSET_BITS=64 -c port/host/iso.c -o build/rco_iso.o
 gcc $CF -c port/runtime.c -o build/rco/runtime.o
-gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rc/syms.ld -lm
+gcc -m32 -no-pie -o build/sm2_boot build/rco/*.o build/rco_boot.o build/rco_hle.o build/rco_iso.o build/rco_kernel.o build/rc/syms.ld -lpthread -lm
 exec timeout "${TIMEOUT:-20}" build/sm2_boot baserom/SLUS_207.76.rom
