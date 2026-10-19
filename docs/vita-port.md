@@ -112,6 +112,25 @@ Vita: `port/vita/video.c` runs glr.c on a vitaGL render thread (vitaGL's GLSL tr
 `ur0:data/libshacccg.suprx`); linked with vitaGL, vitashark, ShaccCg and libstdc++. Quick update
 of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bin`.
 
+## Status 2026-10-18 evening, and next
+
+- Vita: GL build runs the front end at ~8 fps (perf log: GS front end ~80% of the game thread,
+  VU1 ~20%); glyph noise fixed in 941b3b9 (repeat coordinates wrapped in the shader), not yet
+  confirmed on hardware. PC: 30 fps in the menus.
+- VU1 programs translated to C (vurc, 108 programs from one capture run): SM2_VURC_CHECK=1 matches
+  the interpreter through the level load. Speed gain not measured yet (the first measurement
+  was dominated by re-hashing on every MPG, fixed). Recapture with SM2_VUDUMP=1 + tools/vurc.py
+  after reaching new areas.
+- Next for speed: the small effect buffers (FBW 1..4, 32 at 2C00+) still use the software
+  rasterizer (`shade`/`texel` ~25% on PC in the menus): make them GL targets, sampling GL
+  targets directly as textures instead of reading back.
+- The hang after "Normal swinging": state 5's handler (func_00395DF8) skips the whole game
+  update while func_004326F8(*D_00608940, 0xB) is nonzero, i.e. config int 0xB = FORCE_WIN
+  (names at D_00608810, defaults at D_006088A8: 0). Check it at the hang with
+  `SM2_PEEK=608940+304` (and the state object's 0x20C/0x210/0x218/0x21C/0x234 flags); if it is
+  set, find who writes it (config parser func_00432848, func_004B6BD8).
+- Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
+
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
 
 Guest EE threads must stay serialised (the `big` baton in kernel.c): the game assumes one EE core.
