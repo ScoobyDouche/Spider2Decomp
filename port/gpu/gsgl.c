@@ -23,6 +23,7 @@
 int gs_gl;
 
 static u32 page_ver[512], ver_clock;
+u32 gsgl_epoch;                         /* moves whenever a draw setup could come out differently */
 
 /* Pages [*p0, *p1] holding the rectangle (inclusive), conservatively. */
 static void span(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 w, u32 h, u32 *p0, u32 *p1) {
@@ -44,6 +45,7 @@ static int overlap(u32 a0, u32 a1, u32 b0, u32 b1) { return a0 <= b1 && b0 <= a1
 
 static void bump(u32 p0, u32 p1) {
     ver_clock++;
+    gsgl_epoch++;
     for (u32 p = p0; p <= p1; p++) page_ver[p] = ver_clock;
 }
 
@@ -106,6 +108,7 @@ static void upload(Target *t) {
 }
 
 static void drop(Target *t) {
+    gsgl_epoch++;
     readback(t);
     t->used = 0;
     if (cur_valid && cur.target == (u16)(t - tg + 1)) { flush(); cur_valid = 0; }
@@ -115,6 +118,7 @@ static void drop(Target *t) {
 static void sync(u32 p0, u32 p1, int write) {
     for (int i = 0; i < NT; i++)
         if (tg[i].used && overlap(p0, p1, tg[i].p0, tg[i].p1)) {
+            gsgl_epoch++;
             readback(&tg[i]);
             if (!write) continue;
             tg[i].gpu = 0;
@@ -201,6 +205,7 @@ static Target *target(u32 fbp, u32 fbw, u32 psm, u32 h) {
             drop(t);
         }
     }
+    gsgl_epoch++;
     t->used = 1; t->fbp = fbp; t->fbw = fbw; t->psm = psm; t->w = fbw * 64; t->h = h;
     span(psm, fbp, fbw, 0, 0, t->w, h, &t->p0, &t->p1);
     t->gpu = 0; t->vram = 1;
@@ -230,6 +235,7 @@ static Depth *depth(u32 zbp, u32 fbw, u32 h) {
     if (z && z->h >= h) return z;
     if (!z) for (int i = 0; i < 4 && !z; i++) if (!dp[i].used) z = &dp[i];
     if (!z) { fprintf(stderr, "[gsgl] out of depth surfaces\n"); return NULL; }
+    gsgl_epoch++;
     z->used = 1; z->zbp = zbp; z->fbw = fbw; z->w = fbw * 64; z->h = h;
     span(Z32, zbp, fbw, 0, 0, z->w, h, &z->p0, &z->p1);
     for (int i = 0; i < NT; i++)                        /* colour targets in its memory (Z clears) */
@@ -261,6 +267,7 @@ static void tex_init(void) {
 }
 
 static void tex_evict(void) {
+    gsgl_epoch++;
     /* drop the entries used longer ago than the average */
     u64 sum = 0;
     for (u32 b = 0; b < 1024; b++)
@@ -388,6 +395,7 @@ int gsgl_setup(void) {
             if (!once++) fprintf(stderr, "[gsgl] odd Z alias at %X\n", d->fbp);
             flush();
             cur_valid = 0;                              /* dropped */
+            gsgl_epoch++;
             return 1;
         }
         alias_fbp = d->fbp; alias_zbp = d->zbp;

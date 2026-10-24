@@ -179,6 +179,8 @@ static Vtx vq[3];
 static int nv;
 
 
+static u32 clut_epoch;                  /* palette loads */
+
 static void clut_load(u64 tex0) {
     u32 psm = BITS(tex0, 20, 6), cbp = BITS(tex0, 37, 14), cpsm = BITS(tex0, 51, 4), csa = BITS(tex0, 56, 5);
     u32 cld = BITS(tex0, 61, 3);
@@ -192,6 +194,7 @@ static void clut_load(u64 tex0) {
     case 5: if (cbp == G.cbp1) return; G.cbp1 = cbp; break;
     default: return;
     }
+    clut_epoch++;
     u32 cps = cpsm == 0 || cpsm == 1 ? CT32 : cpsm == 2 ? CT16 : CT16S;    /* CT24 palettes sit in CT32 layout */
     if (BITS(tex0, 55, 1)) {                                    /* CSM2: a line at TEXCLUT */
         u32 cbw = BITS(G.texclut, 0, 6), cou = BITS(G.texclut, 6, 6) * 16, cov = BITS(G.texclut, 12, 10);
@@ -342,6 +345,16 @@ static void setup(void) {
     dirty = 0;
     u64 p = (G.prmodecont & 1) ? G.prim : G.prmode;
     Ctx *c = &G.c[(p >> 9) & 1];
+    /* the game rewrites its registers with the same values for every packet: when nothing
+     * that goes into the setup changed (nor GS memory, the palette, the GL targets), keep it */
+    extern u32 gsgl_epoch;
+    static u64 sig[17];
+    static int sig_ok;
+    u64 now[17] = { p & 0x7F8, c->frame, c->zbuf, c->test, c->alpha, c->scissor, c->tex0, c->clamp, c->tex1, c->fba,
+                    G.pabe, G.colclamp, G.texa, G.fogcol, (u64)gs_gl | (u64)gs_log << 1, gsgl_epoch, clut_epoch };
+    if (sig_ok && !memcmp(now, sig, sizeof now)) return;
+    memcpy(sig, now, sizeof now);
+    sig_ok = 1;
     D.c = c;
     D.iip = (p >> 3) & 1; D.tme = (p >> 4) & 1; D.fge = (p >> 5) & 1; D.abe = (p >> 6) & 1; D.fst = (p >> 8) & 1;
     D.fbp = BITS(c->frame, 0, 9) * 32; D.fbw = BITS(c->frame, 16, 6); D.fpsm = BITS(c->frame, 24, 6);
@@ -368,6 +381,7 @@ static void setup(void) {
     D.ta0 = BITS(G.texa, 0, 8); D.aem = BITS(G.texa, 15, 1); D.ta1 = BITS(G.texa, 32, 8);
     D.fogr = BITS(G.fogcol, 0, 8); D.fogg = BITS(G.fogcol, 8, 8); D.fogb = BITS(G.fogcol, 16, 8);
     D.gl = gs_gl && gsgl_setup();
+    sig[15] = gsgl_epoch;                                       /* (what the setup itself changed) */
     if (gs_log && D.tme && getenv("SM2_TEXDUMP")) tex_dump();
 }
 
