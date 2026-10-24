@@ -12,6 +12,12 @@
 #include "vu.h"
 #include "gpu.h"
 
+/* VU_STATIC: the translator (tools/vurc.py) worked the timing out ahead of time: stalls,
+ * when Q, P and flags land (it emits that code itself), and the cycle count. The helpers
+ * then only compute; flags_push leaves its snapshot in mac_l/stat_l/clip_l for it. */
+#ifndef VU_STATIC
+#define VU_STATIC 0
+#endif
 #ifndef VU_MAC_LIVE
 #define VU_MAC_LIVE 1
 #endif
@@ -62,6 +68,7 @@ static VU_INLINE u32 clampu(u32 u) {     /* clamp without flags */
 static VU_INLINE int vu_due(u32 at, u32 now) { return (s32)(now - at) >= 0; }
 
 static VU_INLINE void flags_push(VU *v) {
+    if (VU_STATIC) return;
     if (v->nfl == 8) {                  /* never more than 4 in flight, but be safe */
         v->mac = v->fl[0].mac; v->status = v->fl[0].status; v->clip = v->fl[0].clip;
         memmove(v->fl, v->fl + 1, 7 * sizeof v->fl[0]);
@@ -96,7 +103,7 @@ static VU_INLINE void set_mac(VU *v, u32 mac) {
 }
 
 static VU_INLINE void pipes_land(VU *v) {
-    if (!v->pend) return;
+    if (VU_STATIC || !v->pend) return;
     if (v->pend & 1) flags_land(v);
     if ((v->pend & 2) && vu_due(v->q_at, v->cycle)) { v->q = v->q_next; v->pend &= ~2; }
     if ((v->pend & 4) && vu_due(v->p_at, v->cycle)) { v->p = v->p_next; v->pend &= ~4; }
@@ -105,7 +112,7 @@ static VU_INLINE void pipes_land(VU *v) {
 /* Operand stall: the fields read (FLD: x = 8 .. w = 1) are checked one by one, so reading
  * vf.y right after a write of vf.w goes on at once. ACC never stalls (MADD chains). */
 static VU_INLINE void need_vf(VU *v, int r, u32 fld) {
-    if (!r || v->vf_last[r] - v->cycle - 1u >= 64u) return;   /* nothing of it in flight */
+    if (VU_STATIC || !r || v->vf_last[r] - v->cycle - 1u >= 64u) return;   /* nothing of it in flight */
     for (int c = 0; c < 4; c++) {
         u32 d = vf_ready[r][c] - v->cycle;
         if ((fld & (8 >> c)) && d - 1u < 64u) v->cycle += d;
@@ -113,6 +120,7 @@ static VU_INLINE void need_vf(VU *v, int r, u32 fld) {
 }
 
 static VU_INLINE void vf_written(VU *v, int r, u32 dest) {
+    if (VU_STATIC) return;
     for (int c = 0; c < 4; c++) if (dest & (8 >> c)) vf_ready[r][c] = v->cycle + 4;
     v->vf_last[r] = v->cycle + 4;
 }
@@ -222,7 +230,7 @@ static VU_INLINE void up_fmt(VU *v, u32 u, UpOut *o) { /* 0x1C <= op < 0x3C */
             o->v.u[c] = OUT(r, c, &mac);
         }
         o->reg = fd; o->acc = 0; o->dest = 0xE; o->has = 1;
-        set_mac(v, mac);
+        if (!o->nf) set_mac(v, mac);
         return;
     }
     case 0x2F: arith(v, o, K_MINI, fs, ft, -1, 0, dest, 0, fd); return;
@@ -296,7 +304,7 @@ static VU_INLINE void up_acc(VU *v, u32 u, UpOut *o) { /* the other xxxA forms, 
         for (int c = 0; c < 3; c++)
             o->v.u[c] = OUT(F(v->vf[fs].u[a1[c]]) * F(v->vf[ft].u[a2[c]]), c, &mac);
         o->reg = 0; o->acc = 1; o->dest = 0xE; o->has = 1;
-        set_mac(v, mac);
+        if (!o->nf) set_mac(v, mac);
         return;
     }
     }
@@ -348,20 +356,21 @@ static VU_INLINE void wvf(VU *v, int r, u32 dest, const Vec *src) {
 }
 
 static VU_INLINE void q_wait(VU *v) {
-    if (!(v->pend & 2)) return;
+    if (VU_STATIC || !(v->pend & 2)) return;
     if (!vu_due(v->q_at, v->cycle)) v->cycle = v->q_at;
     v->q = v->q_next;
     v->pend &= ~2;
 }
 
 static VU_INLINE void p_wait(VU *v) {
-    if (!(v->pend & 4)) return;
+    if (VU_STATIC || !(v->pend & 4)) return;
     if (!vu_due(v->p_at, v->cycle)) v->cycle = v->p_at;
     v->p = v->p_next;
     v->pend &= ~4;
 }
 
 static VU_INLINE void q_issue(VU *v, u32 val, int lat) {
+    if (VU_STATIC) { v->q_next = val; return; }
     q_wait(v);
     v->q_next = val;
     v->q_at = v->cycle + lat;
@@ -369,6 +378,7 @@ static VU_INLINE void q_issue(VU *v, u32 val, int lat) {
 }
 
 static VU_INLINE void p_issue(VU *v, float val, int lat) {
+    if (VU_STATIC) { v->p_next = clampu(FB(val)); return; }
     p_wait(v);
     v->p_next = clampu(FB(val));
     v->p_at = v->cycle + lat;
