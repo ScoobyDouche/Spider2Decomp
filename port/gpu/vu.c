@@ -78,7 +78,14 @@ void vu_run(VU *u, u32 pc) {
     int old = fegetround();
     u32 c0 = u->cycle;
     fesetround(FE_TOWARDZERO);
-    if (!vurc_run(u, pc)) vu_interp(u, pc, -1, 0);
+    int tr = vurc_run(u, pc);
+    if (!tr) vu_interp(u, pc, -1, 0);
     fesetround(old);
-    if (u->id == 1) prof(pc, (u32)(u->cycle - c0));
+    u32 n = u->cycle - c0;
+    if (u->id == 1) prof(pc, n);
+    if (n > 500000) {                                   /* far beyond any real program: a loop gone wrong */
+        static int reports;
+        if (reports++ < 50) fprintf(stderr, "[vu] long run: VU%d program at %03X, %u cycles (%s)\n", u->id, pc, n,
+                                    tr ? "translated" : "interpreter");
+    }
 }
