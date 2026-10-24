@@ -87,6 +87,7 @@ static void p3sink(const u32 *w, u32 count) { stream(&p3, w, count); }
 
 void gif_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr) {
     u64 t0 = gpu_now_us();
+    { extern int gs_log; if (gs_log) fprintf(stderr, "[dma] GIF kick %08X qwc %u tadr %08X chcr %08X\n", madr, qwc, tadr, chcr); }
     dma_walk(madr, qwc, tadr, chcr, p3sink, 0);
     gpu_stats.gs_us += gpu_now_us() - t0;
 }

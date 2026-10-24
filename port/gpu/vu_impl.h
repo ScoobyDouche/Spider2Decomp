@@ -21,7 +21,6 @@
 #define VU_INLINE inline __attribute__((always_inline))
 
 #define vf_ready (v->vf_ready)
-#define acc_ready (v->acc_ready)
 #define mac_l (v->mac_l)
 #define stat_l (v->stat_l)
 #define clip_l (v->clip_l)
@@ -97,8 +96,16 @@ static VU_INLINE void pipes_land(VU *v) {
     if (v->p_at && v->cycle >= v->p_at) { v->p = v->p_next; v->p_at = 0; }
 }
 
-static VU_INLINE void need_vf(VU *v, int r) {
-    if (r && vf_ready[r] > v->cycle) v->cycle = vf_ready[r];
+/* Operand stall: the fields read (FLD: x = 8 .. w = 1) are checked one by one, so reading
+ * vf.y right after a write of vf.w goes on at once. ACC never stalls (MADD chains). */
+static VU_INLINE void need_vf(VU *v, int r, u32 fld) {
+    if (!r) return;
+    for (int c = 0; c < 4; c++)
+        if ((fld & (8 >> c)) && vf_ready[r][c] > v->cycle) v->cycle = vf_ready[r][c];
+}
+
+static VU_INLINE void vf_written(VU *v, int r, u32 dest) {
+    for (int c = 0; c < 4; c++) if (dest & (8 >> c)) vf_ready[r][c] = v->cycle + 4;
 }
 
 /* -- upper ------------------------------------------------------------------ */
@@ -154,21 +161,23 @@ static VU_INLINE void arith(VU *v, UpOut *o, int kind, int fs, int ft, int bc, i
 
 static VU_INLINE void up_stall(VU *v, u32 u) {        /* operand stalls, op < 0x3C */
     UF;
-    need_vf(v, fs);
-    if (op < 0x1C || op >= 0x28) need_vf(v, ft);
+    need_vf(v, fs, dest);
+    if (op < 0x1C) need_vf(v, ft, 8 >> (op & 3));     /* broadcast field */
+    else if (op >= 0x28) need_vf(v, ft, dest);
 }
 
 static VU_INLINE void up_stall_sp(VU *v, u32 u) {     /* operand stalls, op >= 0x3C */
     UF; SPF;
-    need_vf(v, fs);
-    if (sp < 0x10 || (sp >= 0x18 && sp < 0x1C) || sp >= 0x28) need_vf(v, ft);
+    need_vf(v, fs, sp == 0x1F ? 0xE : dest);
+    if (sp < 0x10 || (sp >= 0x18 && sp < 0x1C)) need_vf(v, ft, 8 >> (sp & 3));
+    else if (sp == 0x1F) need_vf(v, ft, 1);             /* CLIP: w */
+    else if (sp >= 0x28) need_vf(v, ft, dest);
 }
 
 static VU_INLINE void up_bc(VU *v, u32 u, UpOut *o) { /* op < 0x1C: xxxbc */
     UF;
     static const int kinds[7] = { K_ADD, K_SUB, K_MADD, K_MSUB, K_MAX, K_MINI, K_MUL };
     up_stall(v, u);
-    if (op >= 0x08 && op < 0x10) { if (acc_ready > v->cycle) v->cycle = acc_ready; }
     arith(v, o, kinds[op >> 2], fs, ft, op & 3, 0, dest, 0, fd);
 }
 
@@ -311,8 +320,7 @@ static VU_INLINE void up_commit(VU *v, const UpOut *o, u32 inst) {
     if (!o->acc && !o->reg) return;
     for (int c = 0; c < 4; c++) if (o->dest & (8 >> c)) d->u[c] = o->v.u[c];
     (void)inst;
-    if (o->acc) acc_ready = v->cycle + 4;
-    else vf_ready[o->reg] = v->cycle + 4;
+    if (!o->acc) vf_written(v, o->reg, o->dest);
 }
 
 /* -- lower ------------------------------------------------------------------ */
@@ -325,7 +333,7 @@ static VU_INLINE void wvi(VU *v, int r, u32 val) { if (r) v->vi[r] = (u16)val; }
 static VU_INLINE void wvf(VU *v, int r, u32 dest, const Vec *src) {
     if (!r) return;
     for (int c = 0; c < 4; c++) if (dest & (8 >> c)) v->vf[r].u[c] = src->u[c];
-    vf_ready[r] = v->cycle + 4;
+    vf_written(v, r, dest);
 }
 
 static VU_INLINE void q_issue(VU *v, u32 val, int lat) {
@@ -356,7 +364,7 @@ static VU_INLINE int lo_mem(VU *v, u32 l, u32 pc) {
     switch (op) {
     case 0x00: { Vec t = *qw(v, vi[is] + s11(l)); wvf(v, ft, dest, &t); } return -1;   /* LQ */
     case 0x01: {                                                                         /* SQ */
-        need_vf(v, fs);
+        need_vf(v, fs, dest);
         Vec *m = qw(v, vi[it] + s11(l));
         for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
         return -1;
@@ -437,16 +445,16 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
     LF; LSP;
     (void)pc;
     switch (sp) {
-    case 0x30: need_vf(v, fs); wvf(v, ft, dest, &v->vf[fs]); return -1;                       /* MOVE */
+    case 0x30: need_vf(v, fs, dest); wvf(v, ft, dest, &v->vf[fs]); return -1;                       /* MOVE */
     case 0x31: {                                                                         /* MR32 */
-        need_vf(v, fs);
+        need_vf(v, fs, 0xF);
         Vec t = { .u = { v->vf[fs].u[1], v->vf[fs].u[2], v->vf[fs].u[3], v->vf[fs].u[0] } };
         wvf(v, ft, dest, &t);
         return -1;
     }
     case 0x34: { Vec t = *qw(v, vi[is]); wvf(v, ft, dest, &t); wvi(v, is, vi[is] + 1); return -1; }   /* LQI */
     case 0x35: {                                                                         /* SQI */
-        need_vf(v, fs);
+        need_vf(v, fs, dest);
         Vec *m = qw(v, vi[it]);
         for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
         wvi(v, it, vi[it] + 1);
@@ -454,14 +462,14 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
     }
     case 0x36: { wvi(v, is, vi[is] - 1); Vec t = *qw(v, vi[is]); wvf(v, ft, dest, &t); return -1; }   /* LQD */
     case 0x37: {                                                                         /* SQD */
-        need_vf(v, fs);
+        need_vf(v, fs, dest);
         wvi(v, it, vi[it] - 1);
         Vec *m = qw(v, vi[it]);
         for (int c = 0; c < 4; c++) if (dest & (8 >> c)) m->u[c] = v->vf[fs].u[c];
         return -1;
     }
     case 0x38: case 0x39: case 0x3A: {                                                  /* DIV SQRT RSQRT */
-        need_vf(v, fs); need_vf(v, ft);
+        need_vf(v, fs, 8 >> fsf); need_vf(v, ft, 8 >> ftf);
         float a = F(v->vf[fs].u[fsf]), b = F(v->vf[ft].u[ftf]), r;
         v->status &= ~0x30u; stat_l &= ~0x30u;
         if (sp == 0x39) {
@@ -485,7 +493,7 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
         return -1;
     }
     case 0x3B: if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; v->q_at = 0; } return -1;   /* WAITQ */
-    case 0x3C: need_vf(v, fs); wvi(v, it, v->vf[fs].u[fsf]); return -1;                       /* MTIR */
+    case 0x3C: need_vf(v, fs, 8 >> fsf); wvi(v, it, v->vf[fs].u[fsf]); return -1;                       /* MTIR */
     case 0x3D: {                                                                         /* MFIR */
         Vec t;
         s32 x = (int16_t)vi[is];
@@ -528,7 +536,7 @@ static VU_INLINE int lo_efu(VU *v, u32 l, u32 pc) {
     LF; LSP;
     (void)pc;
     /* EFU */
-    need_vf(v, fs);
+    need_vf(v, fs, 0xF);
     const Vec *s = &v->vf[fs];
     float x = F(s->u[0]), y = F(s->u[1]), z = F(s->u[2]), w = F(s->u[3]), a = F(s->u[fsf]);
     switch (sp) {

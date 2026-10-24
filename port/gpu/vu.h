@@ -29,7 +29,7 @@ typedef struct {
     u64 q_at, p_at;             /* cycles when the pending Q / P land */
     u32 q_next, p_next;
     u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
-    u64 vf_ready[32], acc_ready;
+    u64 vf_ready[32][4];        /* cycle each field's pending write lands */
     u8 *mem, *micro;
     u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
     int id;

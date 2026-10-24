@@ -312,6 +312,31 @@ void gs_packed(u32 reg, const u32 *q) {
 Draw gs_draw;
 #define D gs_draw
 
+/* SM2_TEXDUMP (with the GS log on): each texture as first drawn, palette applied, to build/tex/
+ * (which must exist) */
+static void tex_dump(void) {
+    static u64 seen[4096];
+    static int nseen;
+    u64 key = D.c->tex0 & ~(7ull << 61);
+    for (int i = 0; i < nseen; i++) if (seen[i] == key) return;
+    if (nseen == 4096) return;
+    seen[nseen++] = key;
+    int w = 1 << D.tw, h = 1 << D.th;
+    char path[96];
+    snprintf(path, sizeof path, "build/tex/%04d_%04X_p%02X_%dx%d_c%04X_%u.ppm", nseen, D.tbp, D.tpsm, w, h,
+             (u32)BITS(D.c->tex0, 37, 14), D.cpsm);
+    FILE *f = fopen(path, "wb");
+    if (!f) return;
+    fprintf(f, "P6\n%d %d\n255\n", w, h);
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) {
+            u32 t = gs_texel_at(x, y);
+            u8 px[3] = { t & 255, (t >> 8) & 255, (t >> 16) & 255 };
+            fwrite(px, 1, 3, f);
+        }
+    fclose(f);
+}
+
 static void setup(void) {
     if (!dirty) return;
     dirty = 0;
@@ -343,6 +368,7 @@ static void setup(void) {
     D.ta0 = BITS(G.texa, 0, 8); D.aem = BITS(G.texa, 15, 1); D.ta1 = BITS(G.texa, 32, 8);
     D.fogr = BITS(G.fogcol, 0, 8); D.fogg = BITS(G.fogcol, 8, 8); D.fogb = BITS(G.fogcol, 16, 8);
     D.gl = gs_gl && gsgl_setup();
+    if (gs_log && D.tme && getenv("SM2_TEXDUMP")) tex_dump();
 }
 
 static inline int ifloor(float x) { int i = (int)x; return i - (x < (float)i); }

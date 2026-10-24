@@ -144,6 +144,16 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
   ever wrote the reply; liqd.c snd_block now reports streams ready at once and finished after
   their length. Plain voices still never report ending (no SPU2). Next: the city renders with
   garbled textures.
+- City textures fixed (2026-10-24): the game uploads each texture group from its VIF1
+  interrupt handler (func_005179D4: I-bit VIFcode -> next PATH3 batch from a callback list,
+  then VIF1_FBRST.STC). VIF1 ran the whole chain before delivering interrupts, so every draw
+  sampled whatever the last upload left. vif1.c now runs the handler at the I-bit command
+  (kernel.c vif1_irq_now; deferred as before when interrupts are off).
+- Hang in the opening flyover (VBlank ~2400, VU1 program at 0 looping forever): its strip loop
+  exits on FSAND of the SUBw.y at 0x53D, 4 cycles earlier. Our stalls were per register and
+  on ACC, so ADDAx.y after MULy.w (different fields) and MADD after ADDA stalled, later flags
+  landed first and hid the sign bit. Stalls are now per field and ACC never stalls (as
+  PCSX2's microVU). The opening now plays with correct textures (headless; software GS).
 - Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
@@ -174,7 +184,7 @@ R triangle, Q L1, Left Shift R1, 1 L2, 3 R2, Z L3, C R3, Return start, Backspace
 Escape quits. A game controller (SDL mapping) works too.
 
 Debug switches: `SM2_TRACE_LIQD`, `SM2_PEEK=ADDR+OFF` / `SM2_POKE=ADDR+OFF=VAL` (read/force guest words), `SM2_EEDUMP=N` (EE RAM to build/ee.bin at VBlank N), `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
-`SM2_GIFLOG`, `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
+`SM2_GIFLOG`, `SM2_TEXDUMP` (with the GS log: each texture as first drawn to build/tex/, which must exist), `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
 addresses, for gdb).
 
 PS Vita (needs VitaSDK with vitaGL in ~/vitasdk, and build/rc from port/test/build.sh):

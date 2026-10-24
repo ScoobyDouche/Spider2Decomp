@@ -117,6 +117,16 @@ static void dma_spr(int ch, u32 b) {
 static u32 dma_pending;                 /* completion interrupts not yet delivered */
 static int vif1_irqs;                   /* VIF1 interrupts (I bit) not yet delivered */
 
+/* A VIF1 I-bit stall: run the VIF1 interrupt handlers now when interrupts are on (they
+ * restart VIF1, so the transfer then goes on); the handler's EI must not outlive it. */
+static int vif1_irq_now(void) {
+    if (in_interrupt || !(ee_cop0_status & 0x10000) || !(intc_mask & (1 << 5))) return 0;
+    u32 status = ee_cop0_status;
+    run_handlers(intc, 5);
+    ee_cop0_status = status;
+    return 1;
+}
+
 /* Carry out a started transfer now; its interrupt comes at the next delivery point. */
 static void dma_run(int ch) {
     u32 b = dma_base[ch];
@@ -522,6 +532,7 @@ void kernel_init(void) {
     ee_syscall_hook = syscall;
     ee_hw_hook = hw_access;
     ee_irq_hook = poll_interrupts;
+    vif1_irq_hook = vif1_irq_now;
     /* the main thread's too: zeroed memory is only a valid condition variable on glibc */
     for (int i = 0; i < MAX_THREADS; i++) pthread_cond_init(&th[i].go, NULL);
     pthread_create(&t, NULL, irq_timer, NULL);

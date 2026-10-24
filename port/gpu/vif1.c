@@ -28,8 +28,20 @@ static struct {
     u32 need, have;             /* data words owed / gathered */
     u32 direct;                 /* DIRECT words still to pass on */
     u32 buf[1024 + 16];
+    int irq;                    /* the command has the I bit */
     int irqs;
 } V = { .cl = 1, .wl = 1 };
+
+int (*vif1_irq_hook)(void);
+
+/* A command is complete. With the I bit, VIF1 stalls here until the game's
+ * interrupt handler restarts it (VIF1_FBRST.STC): the handler runs now, so what it
+ * starts (SM2 kicks the next PATH3 texture upload) comes before the rest of the chain. */
+static void done(void) {
+    if (!V.irq) return;
+    V.irq = 0;
+    if (!vif1_irq_hook || !vif1_irq_hook()) V.irqs++;               /* interrupts off: deliver later */
+}
 
 static u32 unpack_words(u32 code) {
     u32 cmd = (code >> 24) & 0x7F, num = (code >> 16) & 0xFF;
@@ -145,17 +157,18 @@ static void words(const u32 *w, u32 count) {
             gif_path2(w + i, k);
             V.direct -= k;
             i += k;
+            if (!V.direct) done();
             continue;
         }
         if (V.need) {
             u32 k = count - i < V.need ? count - i : V.need;
             memcpy(V.buf + V.have, w + i, k * 4);
             V.have += k; V.need -= k; i += k;
-            if (!V.need) execute(V.code, V.buf);
+            if (!V.need) { execute(V.code, V.buf); done(); }
             continue;
         }
         u32 code = w[i++], cmd = (code >> 24) & 0x7F, imm = code & 0xFFFF;
-        if (code >> 31) V.irqs++;
+        V.irq = code >> 31;
         V.code = code; V.have = 0;
         switch (cmd) {
         case 0x00: break;                                               /* NOP */
@@ -181,11 +194,13 @@ static void words(const u32 *w, u32 count) {
         }
         if (V.need > 1024 + 16) V.need = 1024 + 16;                     /* corrupt stream guard */
         if (!V.need && cmd >= 0x60) execute(code, V.buf);
+        if (!V.need && !V.direct) done();
     }
 }
 
 int vif1_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr) {
     V.irqs = 0;
+    { extern int gs_log; if (gs_log) fprintf(stderr, "[dma] VIF1 kick %08X qwc %u tadr %08X chcr %08X\n", madr, qwc, tadr, chcr); }
     dma_walk(madr, qwc, tadr, chcr, words, (chcr & 0x40) != 0);
     return V.irqs;
 }

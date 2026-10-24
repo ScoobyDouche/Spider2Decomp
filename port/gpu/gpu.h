@@ -17,8 +17,10 @@ static inline void *gpu_host(u32 a) { return ee_lut[a >> 24] + (a & 0xFFFFFFu); 
 typedef void (*DmaSink)(const u32 *words, u32 count);
 void dma_walk(u32 madr, u32 qwc, u32 tadr, u32 chcr, DmaSink sink, int tte);
 
-/* VIF1: a DMA channel 1 transfer; returns how many VIFcodes had the I bit. */
+/* VIF1: a DMA channel 1 transfer; returns how many I-bit interrupts are still to deliver
+ * (those VIF1_IRQ_HOOK did not take at once; it returns nonzero when it ran the handlers). */
 int vif1_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr);
+extern int (*vif1_irq_hook)(void);
 /* GIF: a DMA channel 2 (PATH3) transfer. */
 void gif_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr);
 

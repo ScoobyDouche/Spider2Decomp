@@ -5,8 +5,9 @@
  * - upper and lower run in parallel: the lower reads registers before the
  *   upper writes, and the upper wins when both write one register;
  * - MAC/status/clip flags become readable 4 cycles after the instruction that
- *   set them, and VF reads stall until a result is ready (so the cycle count,
- *   and with it what FMAND/FCAND see, follows the hardware closely);
+ *   set them, and VF reads stall until the fields they read are ready (per
+ *   field: a stall that is not on the hardware lets later flags land before an
+ *   FSAND and changes a loop exit); ACC feeds MADD/MSUB without a stall;
  * - Q lands 7 (DIV, SQRT) or 13 (RSQRT) cycles after issue, P after the EFU
  *   latency; reading them earlier gives the old value;
  * - floats: no inf/NaN (clamped to +-max), denormals are zero, rounding
