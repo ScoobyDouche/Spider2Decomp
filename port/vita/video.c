@@ -38,12 +38,6 @@ static void controls(void) {
         { SCE_CTRL_CIRCLE, 0x2000 }, { SCE_CTRL_CROSS, 0x4000 }, { SCE_CTRL_SQUARE, 0x8000 } };
     u16 b = 0;
     for (unsigned i = 0; i < sizeof map / sizeof map[0]; i++) if (c.buttons & map[i].vita) b |= map[i].ps2;
-    static int held;                                    /* L + R + SELECT: screenshot */
-    int combo = (c.buttons & (SCE_CTRL_LTRIGGER | SCE_CTRL_RTRIGGER | SCE_CTRL_SELECT)) ==
-                (SCE_CTRL_LTRIGGER | SCE_CTRL_RTRIGGER | SCE_CTRL_SELECT);
-    if (combo && !held) glr_shot = 1;
-    held = combo;
-    if (combo) b = 0;
     pad_buttons = b;
     pad_sticks[0] = c.rx; pad_sticks[1] = c.ry; pad_sticks[2] = c.lx; pad_sticks[3] = c.ly;
 }
@@ -70,7 +64,6 @@ static void *render_main(void *arg) {
     vglInitExtended(0x80000, W, H, 16 * 1024 * 1024, SCE_GXM_MULTISAMPLE_NONE);
     glr_init();
     glr_window(W, H);
-    glr_shot_path = "ux0:data/sm2/shot.bmp";
     fprintf(stderr, "render thread: vitaGL up\n");
     pthread_mutex_lock(&lock);
     started = 1;
