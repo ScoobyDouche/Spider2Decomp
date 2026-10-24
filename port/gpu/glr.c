@@ -17,7 +17,7 @@
 #include "glq.h"
 #include "glr.h"
 
-#define NT 9
+#define NT (GLQ_TARGETS + 1)
 #define NZ 5
 #define NTEX 4097
 
@@ -25,7 +25,7 @@ static struct { GLuint tex, fbo; u32 w, h, depth; } T[NT];
 static struct { GLuint rb, fbo, color; u32 w, h; } Z[NZ];
 static GLuint texname[NTEX], pictex;
 static GLuint prog, pprog;
-static GLint u_scale, u_tex_mode, u_st, u_region, u_atest, u_repeat;
+static GLint u_scale, u_tex_mode, u_st, u_region, u_atest, u_repeat, u_talpha, u_wrap;
 static int win_w = 640, win_h = 480;
 
 static const char *vs_src =
@@ -49,7 +49,9 @@ static const char *fs_src =
     "uniform vec4 u_st;\n"         /* S/Q, T/Q scale to texels; 1 / texture size */
     "uniform vec4 u_region;\n"     /* region clamp in texels */
     "uniform vec2 u_repeat;\n"     /* 1: the axis repeats */
+    "uniform vec2 u_wrap;\n"       /* repeat period in texels */
     "uniform vec2 u_atest;\n"      /* ATST, AREF */
+    "uniform float u_talpha;\n"    /* texel alpha to GS units: 1, or 128/255 for a colour target */
     "varying vec4 v_col;\n"
     "varying vec3 v_stq;\n"
     "void main() {\n"
@@ -57,8 +59,9 @@ static const char *fs_src =
     "  if (u_tex_mode.x > 0.5) {\n"
     "    vec2 uv = clamp(v_stq.xy / v_stq.z * u_st.xy, u_region.xy, u_region.zw);\n"
     /* repeating axes wrapped here: the Vita's texture unit loses precision on large coordinates */
-    "    uv -= floor(uv * u_st.zw) / u_st.zw * u_repeat;\n"
+    "    uv -= floor(uv / u_wrap) * u_wrap * u_repeat;\n"
     "    vec4 t = floor(texture2D(u_tex, uv * u_st.zw) * 255.0 + 0.5);\n"
+    "    t.a = floor(t.a * u_talpha + 0.5);\n"
     "    vec4 r;\n"
     "    if (u_tex_mode.y < 0.5) r = floor(t * c / 128.0);\n"
     "    else if (u_tex_mode.y < 1.5) r = t;\n"
@@ -137,6 +140,8 @@ void glr_init(void) {
     u_region = glGetUniformLocation(prog, "u_region");
     u_atest = glGetUniformLocation(prog, "u_atest");
     u_repeat = glGetUniformLocation(prog, "u_repeat");
+    u_talpha = glGetUniformLocation(prog, "u_talpha");
+    u_wrap = glGetUniformLocation(prog, "u_wrap");
     glUseProgram(pprog);
     glUniform1i(glGetUniformLocation(pprog, "u_tex"), 0);
     glGenTextures(1, &pictex);
@@ -233,8 +238,10 @@ static void draw(const GlcDraw *c) {
     glUniform2f(u_scale, 2.0f / (float)w, 2.0f / (float)h);
     glUniform2f(u_atest, s->atst, s->aref);
     float afix = s->afix ? (float)s->fix : -1.0f;
-    if (s->tex && s->tex < NTEX && texname[s->tex]) {
-        glBindTexture(GL_TEXTURE_2D, texname[s->tex]);
+    GLuint tex = s->tex_target ? (s->tex < NT ? T[s->tex].tex : 0) : s->tex < NTEX ? texname[s->tex] : 0;
+    if (s->tex && tex) {
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glUniform1f(u_talpha, s->tex_target ? 128.0f / 255.0f : 1.0f);
         GLint f = s->linear ? GL_LINEAR : GL_NEAREST;
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, f);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, f);
@@ -243,6 +250,7 @@ static void draw(const GlcDraw *c) {
         glUniform4f(u_tex_mode, 1, s->tfx, s->tcc, afix);
         glUniform4f(u_st, s->st_scale_s, s->st_scale_t, 1.0f / s->texw, 1.0f / s->texh);
         glUniform2f(u_repeat, s->wrap_s == 0, s->wrap_t == 0);
+        glUniform2f(u_wrap, s->wrapw, s->wraph);
         if (s->wrap_s == 2 || s->wrap_t == 2) glUniform4f(u_region, s->region[0], s->region[1], s->region[2], s->region[3]);
         else glUniform4f(u_region, -1e9f, -1e9f, 1e9f, 1e9f);
     } else glUniform4f(u_tex_mode, 0, 0, 0, afix);

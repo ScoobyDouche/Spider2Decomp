@@ -30,6 +30,7 @@ typedef struct {
     u32 q_next, p_next;
     u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
     u64 vf_ready[32][4];        /* cycle each field's pending write lands */
+    u64 vf_last[32];            /* the latest of them */
     u8 *mem, *micro;
     u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
     int id;

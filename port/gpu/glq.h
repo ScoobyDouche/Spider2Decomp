@@ -5,6 +5,8 @@
 #define GLQ_H
 #include "gpu.h"
 
+#define GLQ_TARGETS 32                   /* colour targets (ids 1..32) */
+
 enum { GLC_WRAP, GLC_FENCE, GLC_TARGET, GLC_DEPTH, GLC_TEX, GLC_TEXFREE, GLC_DRAW, GLC_UPLOAD,
        GLC_READBACK, GLC_PRESENT, GLC_PRESENT_PIXELS };
 
@@ -22,6 +24,7 @@ typedef struct { u32 w, h; u32 px[]; } GlcPresentPixels;          /* show a pict
 typedef struct {
     u16 target, depth;                  /* ids; depth 0: no depth buffer */
     u16 tex;                            /* 0: untextured */
+    u8 tex_target;                      /* TEX is a colour target id: sample it in place */
     u8 tfx, tcc, linear, wrap_s, wrap_t; /* wrap: 0 repeat, 1 clamp, 2 region clamp */
     u8 atst, aref;                      /* alpha test as TEST.ATST, 1 = always */
     u8 blend, bsrc, bdst, beq;          /* factors: 0 zero 1 one 2 as 3 1-as 4 ad 5 1-ad; eq 0 add 1 sub 2 rsub */
@@ -31,6 +34,7 @@ typedef struct {
     u8 depthfill;                       /* depth-only write of the vertex z (Z clears) */
     u16 sx0, sy0, sx1, sy1;             /* scissor, inclusive */
     float texw, texh;                   /* GL texture size in texels */
+    float wrapw, wraph;                 /* repeat period in texels */
     float st_scale_s, st_scale_t;       /* S/Q, T/Q -> texels (1 with FST) */
     float region[4];                    /* region clamp: min u, v, max u, v in texels */
 } GlState;

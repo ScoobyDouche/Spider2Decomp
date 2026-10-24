@@ -1,10 +1,11 @@
 /* The GS front end of the GL backend, on the game thread (no GL calls here;
  * commands go through glq to glr.c on the render thread).
  *
- * Colour buffers 512-1024 pixels wide (FBW 8..16, CT32/CT24: the game's
- * framebuffers) become GL targets; everything else (the small effect and
- * texture-expansion buffers) stays with the software rasterizer in GS
- * memory. Z buffers of GL draws are GL depth surfaces; draws whose FRAME
+ * Colour buffers 128-1024 pixels wide (FBW 2..16, CT32/CT24: the game's
+ * framebuffers and its glow/blur buffers) become GL targets; a CT32 texture
+ * that is exactly such a target is sampled in place, without a readback.
+ * Everything else (the 2048-wide texture-expansion strips, 64-wide buffers)
+ * stays with the software rasterizer in GS memory. Z buffers of GL draws are GL depth surfaces; draws whose FRAME
  * lands inside one are the PS2 trick of clearing Z through the colour path,
  * and become depth fills.
  *
@@ -48,12 +49,13 @@ static void bump(u32 p0, u32 p1) {
 
 /* -- targets ------------------------------------------------------------------ */
 
-typedef struct { int used; u32 fbp, fbw, psm, w, h, p0, p1; int gpu, vram; } Target;
+typedef struct { int used; u32 fbp, fbw, psm, w, h, p0, p1, last; int gpu, vram; } Target;
 typedef struct { int used; u32 zbp, fbw, w, h, p0, p1; } Depth;
-#define NT 8
+#define NT GLQ_TARGETS
 static Target tg[NT];                   /* id = index + 1 */
 static Depth dp[4];
 
+static u32 target_clock;
 static GlState cur;                     /* state of the batch being built */
 static int cur_valid;
 static GlVert vb[30000];
@@ -168,10 +170,16 @@ void gsgl_sw_prim(const GsVert *v, int n) {
 
 static u32 fit(u32 bp, u32 fbw, u32 h) {
     if (h > GL_ROWS) h = GL_ROWS;
-    for (int i = 0; i < NT; i++)
-        if (tg[i].used && tg[i].p0 > bp / 32 && (tg[i].p0 - bp / 32) / fbw * 32 < h) h = (tg[i].p0 - bp / 32) / fbw * 32;
-    for (int i = 0; i < 4; i++)
-        if (dp[i].used && dp[i].p0 > bp / 32 && (dp[i].p0 - bp / 32) / fbw * 32 < h) h = (dp[i].p0 - bp / 32) / fbw * 32;
+    /* (a buffer starting within the first row of pages is the same memory used another way:
+     * it is dropped instead) */
+    for (int i = 0; i < NT; i++) {
+        u32 r = tg[i].used && tg[i].p0 > bp / 32 ? (tg[i].p0 - bp / 32) / fbw * 32 : h;
+        if (r && r < h) h = r;
+    }
+    for (int i = 0; i < 4; i++) {
+        u32 r = dp[i].used && dp[i].p0 > bp / 32 ? (dp[i].p0 - bp / 32) / fbw * 32 : h;
+        if (r && r < h) h = r;
+    }
     return h;
 }
 
@@ -187,11 +195,17 @@ static Target *target(u32 fbp, u32 fbw, u32 psm, u32 h) {
         if (cur_valid && cur.target == (u16)(t - tg + 1)) { flush(); cur_valid = 0; }
     } else {
         for (int i = 0; i < NT && !t; i++) if (!tg[i].used) t = &tg[i];
-        if (!t) { fprintf(stderr, "[gsgl] out of targets\n"); return NULL; }
+        if (!t) {                                       /* all taken: the least recently drawn goes */
+            t = &tg[0];
+            for (int i = 1; i < NT; i++) if (tg[i].last < t->last) t = &tg[i];
+            drop(t);
+        }
     }
     t->used = 1; t->fbp = fbp; t->fbw = fbw; t->psm = psm; t->w = fbw * 64; t->h = h;
     span(psm, fbp, fbw, 0, 0, t->w, h, &t->p0, &t->p1);
     t->gpu = 0; t->vram = 1;
+    /* another target in the same memory (buffers are reused at other widths): GS memory has the say */
+    for (int i = 0; i < NT; i++) if (&tg[i] != t && tg[i].used && overlap(t->p0, t->p1, tg[i].p0, tg[i].p1)) drop(&tg[i]);
     /* a colour buffer over a depth surface's memory: that surface is gone */
     for (int i = 0; i < 4; i++) if (dp[i].used && overlap(t->p0, t->p1, dp[i].p0, dp[i].p1)) dp[i].used = 0;
     flush();
@@ -318,6 +332,22 @@ static Depth *alias;                    /* this draw writes into a depth surface
 static u32 alias_fbp, alias_zbp, alias_zwrite;
 static float zscale;                    /* PS2 z -> 0..1 */
 
+/* The texture is exactly a GL target (CT32 at its base, same width, no region
+ * repeat) and not the one being drawn: that target, current on the GPU. */
+static Target *tex_target(const Target *dst) {
+    const Draw *d = &gs_draw;
+    if (d->tpsm != CT32 || d->wms == 3 || d->wmt == 3) return NULL;
+    for (int i = 0; i < NT; i++) {
+        Target *t = &tg[i];
+        if (!t->used || t->fbp != d->tbp || t->fbw != d->tbw || t->psm != CT32 || t == dst) continue;
+        if ((1u << d->tw) > t->w) return NULL;
+        upload(t);                                      /* GS memory may be newer */
+        t->last = ++target_clock;
+        return t;
+    }
+    return NULL;
+}
+
 static void blend(GlState *s, const Draw *d) {
     if (!d->abe || (d->ba == d->bb && d->bd == 0)) return;     /* plain write */
     s->blend = 1;
@@ -337,7 +367,7 @@ int gsgl_setup(void) {
     const Draw *d = &gs_draw;
     tex_init();
     alias = depth_at(d->fbp);
-    int gl_target = (d->fpsm == CT32 || d->fpsm == CT24) && d->fbw >= 8 && d->fbw <= 16;
+    int gl_target = (d->fpsm == CT32 || d->fpsm == CT24) && d->fbw >= 2 && d->fbw <= 16;
     if (!alias && !gl_target) {
         /* software: its texture, frame and Z must be current in GS memory */
         u32 p0, p1;
@@ -368,9 +398,10 @@ int gsgl_setup(void) {
         zscale = 1.0f / 16777216.0f;
     } else {
         u32 h = d->sy1 + 1;
-        if (h < 224) h = 224;
+        if (h < 224 && d->fbw >= 8) h = 224;
         Target *t = target(d->fbp, d->fbw, d->fpsm, h);
         if (!t) return 0;
+        t->last = ++target_clock;
         s.target = (u16)(t - tg + 1);
         if (d->zte && (d->ztst >= 2 || !d->zmsk)) {
             Depth *z = depth(d->zbp, d->fbw, t->h);
@@ -379,13 +410,20 @@ int gsgl_setup(void) {
             s.zwrite = !d->zmsk;
         } else s.ztst = 4;
         zscale = d->zpsm == Z32 ? 1.0f / 4294967296.0f : d->zpsm == Z24 ? 1.0f / 16777216.0f : 1.0f / 65536.0f;
+        Target *src = d->tme ? tex_target(t) : NULL;
+        if (src) {                                      /* a colour target as the texture: sampled in place */
+            s.tex = (u16)(src - tg + 1); s.tex_target = 1;
+        }
         if (d->tme) {
             u32 w, h2, u0, v0;
-            s.tex = (u16)tex_lookup(&w, &h2, &u0, &v0);
+            if (src) { w = src->w; h2 = GL_ROWS; u0 = v0 = 0; }
+            else s.tex = (u16)tex_lookup(&w, &h2, &u0, &v0);
             s.tfx = (u8)d->tfx; s.tcc = (u8)d->tcc; s.linear = (u8)d->mmag;
             s.wrap_s = d->wms == 1 ? 1 : d->wms == 2 ? 2 : 0;
             s.wrap_t = d->wmt == 1 ? 1 : d->wmt == 2 ? 2 : 0;
             s.texw = (float)w; s.texh = (float)h2;
+            s.wrapw = src ? (float)(1u << d->tw) : (float)w;    /* repeat period: the GS texture size */
+            s.wraph = src ? (float)(1u << d->th) : (float)h2;
             s.st_scale_s = d->fst ? 1.0f : (float)(1u << d->tw);
             s.st_scale_t = d->fst ? 1.0f : (float)(1u << d->th);
             if (s.wrap_s == 2 || s.wrap_t == 2) {

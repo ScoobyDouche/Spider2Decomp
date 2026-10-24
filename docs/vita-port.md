@@ -154,6 +154,15 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
   on ACC, so ADDAx.y after MULy.w (different fields) and MADD after ADDA stalled, later flags
   landed first and hid the sign bit. Stalls are now per field and ACC never stalls (as
   PCSX2's microVU). The opening now plays with correct textures (headless; software GS).
+- City speed (2026-10-24, PC, perf line now also gives per-frame VU1 runs/cycles, kicks, prims): a
+  city frame is ~2-3k VU1 runs, 2.5-4.6M VU1 cycles (normal PS2 work). It ran at 3-5 fps: ~37%
+  software GS (a glow/blur chain: the frame downsampled into 256-wide CT32 buffers at 2C00+, sprites
+  bounced between them, ~8M software pixels a frame, plus a readback of the frame), ~37% VU1.
+  Now FBW 2..16 colour buffers are GL targets (32 of them, LRU) and a CT32 texture that is exactly
+  a target is sampled in place: 6-11 fps. What is left is mostly VU1 emulation (~70% of samples:
+  arith, operand stalls, flag pipeline per instruction) and the 2048-wide T8 expansion sprites
+  (~1M software pixels a frame). The Vita needs much more: VU1 cost per instruction (static
+  stall/flag scheduling in vurc) and VU1+GS on another core.
 - Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
@@ -184,7 +193,7 @@ R triangle, Q L1, Left Shift R1, 1 L2, 3 R2, Z L3, C R3, Return start, Backspace
 Escape quits. A game controller (SDL mapping) works too.
 
 Debug switches: `SM2_TRACE_LIQD`, `SM2_PEEK=ADDR+OFF` / `SM2_POKE=ADDR+OFF=VAL` (read/force guest words), `SM2_EEDUMP=N` (EE RAM to build/ee.bin at VBlank N), `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
-`SM2_GIFLOG`, `SM2_TEXDUMP` (with the GS log: each texture as first drawn to build/tex/, which must exist), `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
+`SM2_GIFLOG`, `SM2_VUPROF` (VU1 cycles by program entry), `SM2_GSSTATS` (also software-drawn pixels by target), `SM2_TEXDUMP` (with the GS log: each texture as first drawn to build/tex/, which must exist), `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
 addresses, for gdb).
 
 PS Vita (needs VitaSDK with vitaGL in ~/vitasdk, and build/rc from port/test/build.sh):

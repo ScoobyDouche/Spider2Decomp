@@ -673,8 +673,8 @@ static void line(const Vtx *v0, const Vtx *v1) {
 static struct { char k[40]; u64 n; } stat_tab[1024];
 static int stats_on = -1;
 
-static void stat(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
-static void stat(const char *fmt, ...) {
+static void stat_n(u64 n, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+static void stat_n(u64 n, const char *fmt, ...) {
     char k[40];
     va_list ap;
     va_start(ap, fmt);
@@ -684,10 +684,11 @@ static void stat(const char *fmt, ...) {
     for (const char *p = k; *p; p++) h = h * 33 + (u8)*p;
     for (u32 i = 0; i < 1024; i++) {
         u32 j = (h + i) & 1023;
-        if (!stat_tab[j].k[0]) { strcpy(stat_tab[j].k, k); stat_tab[j].n = 1; return; }
-        if (!strcmp(stat_tab[j].k, k)) { stat_tab[j].n++; return; }
+        if (!stat_tab[j].k[0]) { strcpy(stat_tab[j].k, k); stat_tab[j].n = n; return; }
+        if (!strcmp(stat_tab[j].k, k)) { stat_tab[j].n += n; return; }
     }
 }
+#define stat(...) stat_n(1, __VA_ARGS__)
 
 static int stat_cmp(const void *a, const void *b) { return strcmp(((const char *)a), ((const char *)b)); }
 
@@ -759,6 +760,7 @@ void gs_vertex(u64 xyz, int fog, int kick) {
         int n = type == 0 ? 1 : type == 6 || type == 1 || type == 2 ? 2 : 3;
         const Vtx *first = type == 1 || type == 2 ? &vq[nv - 2] : &vq[0];
         if (gs_gl) for (int i = 0; i < n; i++) glvert(first + i, &gv[i]);
+        u64 px0 = gpu_stats.pixels;
         if (D.gl) {
             if (type < 7) gsgl_prim(gltype[type], gv);
         } else switch (type) {
@@ -768,6 +770,7 @@ void gs_vertex(u64 xyz, int fog, int kick) {
         case 6: sprite(&vq[0], &vq[1]); break;
         }
         if (gs_gl && !D.gl) gsgl_sw_prim(gv, n);
+        if (stats_on > 0 && !D.gl) stat_n(gpu_stats.pixels - px0, "sw px fbp %X fbw %u psm %X", D.fbp, D.fbw, D.fpsm);
     }
     switch (type) {                                             /* what stays queued */
     case 0: case 1: case 3: case 6: case 7: nv = 0; break;

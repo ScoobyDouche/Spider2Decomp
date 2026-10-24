@@ -99,13 +99,14 @@ static VU_INLINE void pipes_land(VU *v) {
 /* Operand stall: the fields read (FLD: x = 8 .. w = 1) are checked one by one, so reading
  * vf.y right after a write of vf.w goes on at once. ACC never stalls (MADD chains). */
 static VU_INLINE void need_vf(VU *v, int r, u32 fld) {
-    if (!r) return;
+    if (!r || v->vf_last[r] <= v->cycle) return;       /* nothing of it in flight */
     for (int c = 0; c < 4; c++)
         if ((fld & (8 >> c)) && vf_ready[r][c] > v->cycle) v->cycle = vf_ready[r][c];
 }
 
 static VU_INLINE void vf_written(VU *v, int r, u32 dest) {
     for (int c = 0; c < 4; c++) if (dest & (8 >> c)) vf_ready[r][c] = v->cycle + 4;
+    v->vf_last[r] = v->cycle + 4;
 }
 
 /* -- upper ------------------------------------------------------------------ */

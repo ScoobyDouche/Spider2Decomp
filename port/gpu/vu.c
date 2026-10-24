@@ -18,6 +18,9 @@
  * ahead of time (vurc.c, tools/vurc.py) run instead of this interpreter
  * when the micro memory matches one of them. */
 #include <fenv.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "vu_impl.h"
 #include "vurc.h"
 
@@ -49,9 +52,33 @@ void vu_finish(VU *v) {
     pipes_land(v);
 }
 
+/* SM2_VUPROF: VU1 cycles and runs by entry point, the top ones every 2^28 cycles. */
+static void prof(u32 pc, u64 cycles) {
+    static int on = -1;
+    static u64 cyc[0x800], total;
+    static u32 runs[0x800];
+    if (on < 0) on = getenv("SM2_VUPROF") != NULL;
+    if (!on) return;
+    cyc[pc & 0x7FF] += cycles; runs[pc & 0x7FF]++;
+    if ((total += cycles) < (1u << 28)) return;
+    fprintf(stderr, "[vuprof] %llu cycles:", (unsigned long long)total);
+    for (int k = 0; k < 6; k++) {
+        int best = 0;
+        for (int i = 1; i < 0x800; i++) if (cyc[i] > cyc[best]) best = i;
+        if (!cyc[best]) break;
+        fprintf(stderr, "  %03X %u%% %u runs %llu/run", best, (unsigned)(cyc[best] * 100 / total), runs[best],
+                (unsigned long long)(cyc[best] / runs[best]));
+        cyc[best] = 0;
+    }
+    fprintf(stderr, "\n");
+    memset(cyc, 0, sizeof cyc); memset(runs, 0, sizeof runs); total = 0;
+}
+
 void vu_run(VU *u, u32 pc) {
     int old = fegetround();
+    u64 c0 = u->cycle;
     fesetround(FE_TOWARDZERO);
     if (!vurc_run(u, pc)) vu_interp(u, pc, -1, 0);
     fesetround(old);
+    if (u->id == 1) prof(pc, u->cycle - c0);
 }
