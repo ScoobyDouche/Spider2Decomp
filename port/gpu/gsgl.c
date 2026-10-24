@@ -160,8 +160,14 @@ void gsgl_sw_prim(const GsVert *v, int n) {
 
 /* At most 512 lines, and short of the next buffer in GS memory (a scissor
  * can be larger than the buffer it guards). */
+/* GL surfaces are always this tall (fit() never asks for more), whatever height the GS
+ * memory leaves them: a target and the depth surface it draws with must be the same size
+ * to be attached together, and a 512-row scissor regrew a target past its 448-row Z buffer
+ * (so the city drew with no depth test at all). */
+#define GL_ROWS 512
+
 static u32 fit(u32 bp, u32 fbw, u32 h) {
-    if (h > 512) h = 512;
+    if (h > GL_ROWS) h = GL_ROWS;
     for (int i = 0; i < NT; i++)
         if (tg[i].used && tg[i].p0 > bp / 32 && (tg[i].p0 - bp / 32) / fbw * 32 < h) h = (tg[i].p0 - bp / 32) / fbw * 32;
     for (int i = 0; i < 4; i++)
@@ -190,7 +196,7 @@ static Target *target(u32 fbp, u32 fbw, u32 psm, u32 h) {
     for (int i = 0; i < 4; i++) if (dp[i].used && overlap(t->p0, t->p1, dp[i].p0, dp[i].p1)) dp[i].used = 0;
     flush();
     GlcSurface *c = glq_begin(GLC_TARGET, sizeof *c);
-    c->id = (u32)(t - tg) + 1; c->w = t->w; c->h = h;
+    c->id = (u32)(t - tg) + 1; c->w = t->w; c->h = GL_ROWS;
     glq_end();
     fprintf(stderr, "[gsgl] target %u: fbp %X %ux%u psm %X\n", c->id, fbp, t->w, h, psm);
     return t;
@@ -216,7 +222,7 @@ static Depth *depth(u32 zbp, u32 fbw, u32 h) {
         if (tg[i].used && overlap(z->p0, z->p1, tg[i].p0, tg[i].p1)) drop(&tg[i]);
     flush();
     GlcSurface *c = glq_begin(GLC_DEPTH, sizeof *c);
-    c->id = (u32)(z - dp) + 1; c->w = z->w; c->h = h;
+    c->id = (u32)(z - dp) + 1; c->w = z->w; c->h = GL_ROWS;
     glq_end();
     fprintf(stderr, "[gsgl] depth %u: zbp %X %ux%u\n", c->id, zbp, z->w, h);
     return z;

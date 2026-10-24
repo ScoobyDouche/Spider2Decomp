@@ -11,6 +11,7 @@ name they declare is already declared differently in that file.
     python3 tools/m2c_batch.py              # all remaining functions
     python3 tools/m2c_batch.py --dry-run
     python3 tools/m2c_batch.py func_XXXXXXXX   # one, verbose
+    SM2_JOBS=8 python3 tools/m2c_batch.py      # fewer worker processes
 
 The output is raw m2c (M2C_FIELD accesses, temp_N names): matching but
 unreadable until someone gives it types. That's the point: it pins the
@@ -26,6 +27,7 @@ import autodecomp as A
 ROOT = A.ROOT
 # m2c plus the EE FPU accumulator instructions (tools/m2c_ee.py)
 M2C = [str(ROOT / ".venv/bin/python3"), str(ROOT / "tools/m2c_ee.py")]
+JOBS = int(os.environ.get("SM2_JOBS", 0)) or os.cpu_count()      # worker processes (SM2_JOBS=8: half of 16)
 PRELUDE = '#include "common.h"\n#include "m2c_macros.h"\n\n'
 
 # m2c's markers for things it couldn't express; such output never matches.
@@ -1349,7 +1351,7 @@ def main():
         paths = [p for p in paths if only.search(Path(p).read_text())]
     print(f"{len(paths)} asm functions to try")
     results, t0 = [], time.time()
-    with Pool(os.cpu_count()) as pool:
+    with Pool(JOBS) as pool:
         for i, r in enumerate(pool.imap_unordered(attempt, paths, chunksize=8), 1):
             if r:
                 results.append(r)
@@ -1378,7 +1380,7 @@ def place_all(results, log="matches"):
     for n, c in results:
         unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name
         by_file.setdefault(unit, []).append((n, c))
-    with Pool(os.cpu_count()) as pool:
+    with Pool(JOBS) as pool:
         return sum(pool.map(_place_file, sorted(by_file.values())))
 
 
