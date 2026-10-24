@@ -44,7 +44,7 @@ extern int gs_gl;
 void gsgl_vsync(u64 pmode, u64 dispfb, u64 display);   /* show the picture of that display circuit */
 
 /* The GPU worker (gpuq.c): VIF1/GIF transfers and the flip on their own thread. */
-extern int gpuq_on;                              /* 0: SM2_SYNCGPU, all on the game thread */
+extern int gpuq_on;                              /* SM2_GPUWORKER=1; else all on the game thread */
 extern volatile int gpuq_inflight[10];           /* transfers queued per DMA channel */
 extern volatile int gpuq_vif1_irqs;              /* VIF1 I-bit stalls for the game's handler */
 extern volatile u32 gpuq_done;                   /* channels done: completion handlers due */

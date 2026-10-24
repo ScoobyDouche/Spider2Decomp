@@ -9,7 +9,10 @@
  * (still running the GIF transfers queued meanwhile: the game's VIF1 handler
  * starts one) until VIF1_FBRST.STC restarts it, as on the hardware.
  *
- * SM2_SYNCGPU=1: everything at once on the game thread instead (the old way). */
+ * Off unless SM2_GPUWORKER=1: with it, textures still come out wrong now and then (the
+ * game's texture uploads depend on VIF1 being done sooner than the worker manages; one
+ * cause, MSKPATH3, is handled) and the Vita hung loading the city. Off, everything runs at
+ * once on the game thread. */
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -139,7 +142,7 @@ static void *worker(void *arg) {
 }
 
 void gpuq_init(void) {
-    if (getenv("SM2_SYNCGPU")) return;
+    if (!getenv("SM2_GPUWORKER")) return;
     pthread_t t;
     pthread_attr_t at;
     pthread_attr_init(&at);

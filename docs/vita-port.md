@@ -167,8 +167,12 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
   and the flip run on their own thread in kick order; CHCR.STR stays set until the worker is
   done (it clears STR and sets D_STAT, the kernel runs the completion handlers); a VIF1 I-bit
   stalls the worker until the game's handler writes VIF1_FBRST.STC (GIF transfers queued
-  meanwhile still run; VIF1 transfers wait). SM2_SYNCGPU=1 = the old synchronous way. The
-  worker is now the bottleneck (~75% VU1) on PC: 13-15 fps in the city.
+  meanwhile still run; VIF1 transfers wait). The worker is now the bottleneck (~75% VU1) on
+  PC: 13-15 fps in the city. OFF by default since (SM2_GPUWORKER=1 turns it on): the Vita hung
+  loading the city with it, and the software GS showed garbage textures now and then (one
+  cause fixed: MSKPATH3 must hold GIF transfers back while VIF1 is stalled; also VIF1 kicks now
+  wait for the previous transfer). Still racy under load - the game's texture upload list
+  assumes VIF1 is done much sooner than the worker manages.
 - Vita measurement (2026-10-24, same scripted route): city 0.4-0.9 fps, VU1 ~80%: about
   2.5M VU1 cycles/s against 3-4M needed per frame (~170 ARM cycles per VU instruction).
   Playable speed needs VU1 an order of magnitude cheaper: statically scheduled translation

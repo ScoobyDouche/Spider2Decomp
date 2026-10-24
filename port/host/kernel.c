@@ -135,6 +135,35 @@ static void gpu_event(void) {
     pthread_cond_signal(&idle_cv);
 }
 
+/* The worker's VIF1 stalled on I bits: run the game's VIF1 handlers (they restart it, or
+ * nobody would). Returns how many. */
+static int vif1_irqs_run(void) {
+    int n = __atomic_exchange_n(&gpuq_vif1_irqs, 0, __ATOMIC_ACQUIRE);
+    for (int k = 0; k < n; k++) {
+        fbrst_seen = 0;
+        if (intc_mask & (1 << 5)) {
+            u32 status = ee_cop0_status;
+            run_handlers(intc, 5);
+            ee_cop0_status = status;
+        }
+        if (!fbrst_seen) gpuq_resume();
+    }
+    return n;
+}
+
+/* A new VIF1 transfer while the worker still has the last one: wait for it, as the game
+ * expects (the hardware finishes a frame's drawing early in the next one, so all its VIF1
+ * interrupts - which start texture uploads from a list the game is about to reset - come
+ * before the next transfer). Not when the handlers can't run now. */
+static void vif1_idle(void) {
+    if (in_interrupt || !(ee_cop0_status & 0x10000)) return;
+    while (__atomic_load_n(&gpuq_inflight[1], __ATOMIC_ACQUIRE) > 0) {
+        if (vif1_irqs_run()) continue;
+        struct timespec d = { 0, 20000 };
+        nanosleep(&d, NULL);
+    }
+}
+
 /* Carry out a started transfer now (VIF1 and GIF: queue it for the GPU worker, which
  * clears STR when done); its interrupt comes at the next delivery point. */
 static void dma_run(int ch) {
@@ -142,6 +171,7 @@ static void dma_run(int ch) {
     u32 chcr = MEM(u32, b);
     kernel_dma_count[ch]++;
     if ((ch == 1 || ch == 2) && gpuq_on) {
+        if (ch == 1) vif1_idle();
         gpuq_dma(ch, b, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
         return;
     }
@@ -168,12 +198,7 @@ static void poll_dma(void) {
         vif1_irqs--;
         if (intc_mask & (1 << 5)) run_handlers(intc, 5);
     }
-    for (int n = __atomic_exchange_n(&gpuq_vif1_irqs, 0, __ATOMIC_ACQUIRE); n > 0; n--) {
-        /* the worker's VIF1 stalled on an I bit: the handler restarts it (or nobody would) */
-        fbrst_seen = 0;
-        if (intc_mask & (1 << 5)) run_handlers(intc, 5);
-        if (!fbrst_seen) gpuq_resume();
-    }
+    vif1_irqs_run();
     dma_pending |= __atomic_exchange_n(&gpuq_done, 0, __ATOMIC_ACQUIRE);
     for (int ch = 0; ch < 10; ch++)
         if (dma_pending & (1u << ch)) {
