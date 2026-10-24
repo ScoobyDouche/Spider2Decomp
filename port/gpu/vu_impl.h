@@ -58,6 +58,9 @@ static VU_INLINE u32 clampu(u32 u) {     /* clamp without flags */
 /* -- flag pipeline ---------------------------------------------------------- */
 
 
+/* AT has come (it is at most a few dozen cycles from NOW either way). */
+static VU_INLINE int vu_due(u32 at, u32 now) { return (s32)(now - at) >= 0; }
+
 static VU_INLINE void flags_push(VU *v) {
     if (v->nfl == 8) {                  /* never more than 4 in flight, but be safe */
         v->mac = v->fl[0].mac; v->status = v->fl[0].status; v->clip = v->fl[0].clip;
@@ -69,17 +72,19 @@ static VU_INLINE void flags_push(VU *v) {
     v->fl[v->nfl].status = stat_l;
     v->fl[v->nfl].clip = clip_l;
     v->nfl++;
+    v->pend |= 1;
 }
 
 static VU_INLINE void flags_land(VU *v) {
     int k = 0;
-    while (k < v->nfl && v->fl[k].at <= v->cycle) {
+    while (k < v->nfl && vu_due(v->fl[k].at, v->cycle)) {
         v->mac = v->fl[k].mac;
         v->status = (v->status & 0x30) | (v->fl[k].status & ~0x30u);
         v->clip = v->fl[k].clip;
         k++;
     }
     if (k) { memmove(v->fl, v->fl + k, (v->nfl - k) * sizeof v->fl[0]); v->nfl -= k; }
+    if (!v->nfl) v->pend &= ~1;
 }
 
 static VU_INLINE void set_mac(VU *v, u32 mac) {
@@ -91,17 +96,20 @@ static VU_INLINE void set_mac(VU *v, u32 mac) {
 }
 
 static VU_INLINE void pipes_land(VU *v) {
-    if (v->nfl) flags_land(v);
-    if (v->q_at && v->cycle >= v->q_at) { v->q = v->q_next; v->q_at = 0; }
-    if (v->p_at && v->cycle >= v->p_at) { v->p = v->p_next; v->p_at = 0; }
+    if (!v->pend) return;
+    if (v->pend & 1) flags_land(v);
+    if ((v->pend & 2) && vu_due(v->q_at, v->cycle)) { v->q = v->q_next; v->pend &= ~2; }
+    if ((v->pend & 4) && vu_due(v->p_at, v->cycle)) { v->p = v->p_next; v->pend &= ~4; }
 }
 
 /* Operand stall: the fields read (FLD: x = 8 .. w = 1) are checked one by one, so reading
  * vf.y right after a write of vf.w goes on at once. ACC never stalls (MADD chains). */
 static VU_INLINE void need_vf(VU *v, int r, u32 fld) {
-    if (!r || v->vf_last[r] <= v->cycle) return;       /* nothing of it in flight */
-    for (int c = 0; c < 4; c++)
-        if ((fld & (8 >> c)) && vf_ready[r][c] > v->cycle) v->cycle = vf_ready[r][c];
+    if (!r || v->vf_last[r] - v->cycle - 1u >= 64u) return;   /* nothing of it in flight */
+    for (int c = 0; c < 4; c++) {
+        u32 d = vf_ready[r][c] - v->cycle;
+        if ((fld & (8 >> c)) && d - 1u < 64u) v->cycle += d;
+    }
 }
 
 static VU_INLINE void vf_written(VU *v, int r, u32 dest) {
@@ -339,16 +347,32 @@ static VU_INLINE void wvf(VU *v, int r, u32 dest, const Vec *src) {
     vf_written(v, r, dest);
 }
 
+static VU_INLINE void q_wait(VU *v) {
+    if (!(v->pend & 2)) return;
+    if (!vu_due(v->q_at, v->cycle)) v->cycle = v->q_at;
+    v->q = v->q_next;
+    v->pend &= ~2;
+}
+
+static VU_INLINE void p_wait(VU *v) {
+    if (!(v->pend & 4)) return;
+    if (!vu_due(v->p_at, v->cycle)) v->cycle = v->p_at;
+    v->p = v->p_next;
+    v->pend &= ~4;
+}
+
 static VU_INLINE void q_issue(VU *v, u32 val, int lat) {
-    if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; }
+    q_wait(v);
     v->q_next = val;
     v->q_at = v->cycle + lat;
+    v->pend |= 2;
 }
 
 static VU_INLINE void p_issue(VU *v, float val, int lat) {
-    if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; }
+    p_wait(v);
     v->p_next = clampu(FB(val));
     v->p_at = v->cycle + lat;
+    v->pend |= 4;
 }
 
 /* Returns the branch target (instruction index) or -1. */
@@ -495,7 +519,7 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
         q_issue(v, clampu(FB(r)), sp == 0x3A ? 13 : 7);
         return -1;
     }
-    case 0x3B: if (v->q_at) { if (v->cycle < v->q_at) v->cycle = v->q_at; v->q = v->q_next; v->q_at = 0; } return -1;   /* WAITQ */
+    case 0x3B: q_wait(v); return -1;                                                     /* WAITQ */
     case 0x3C: need_vf(v, fs, 8 >> fsf); wvi(v, it, v->vf[fs].u[fsf]); return -1;                       /* MTIR */
     case 0x3D: {                                                                         /* MFIR */
         Vec t;
@@ -530,7 +554,7 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
     case 0x68: wvi(v, it, v->top & 0x3FF); return -1;                                      /* XTOP */
     case 0x69: wvi(v, it, v->itop & 0x3FF); return -1;                                     /* XITOP */
     case 0x6C: if (v->id && !vu_nokick) gif_path1(v->mem, (vi[is] & 0x3FF) << 4); return -1;          /* XGKICK */
-    case 0x7B: if (v->p_at) { if (v->cycle < v->p_at) v->cycle = v->p_at; v->p = v->p_next; v->p_at = 0; } return -1;   /* WAITP */
+    case 0x7B: p_wait(v); return -1;                                                     /* WAITP */
     }
     return -1;
 }

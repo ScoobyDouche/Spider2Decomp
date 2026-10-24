@@ -128,10 +128,11 @@ static void vu_start(int cont, u32 pc) {
     V.dbf ^= 1;
     V.tops = V.base + (V.dbf ? V.ofst : 0);
     gpu_stats.vu1_runs++;
-    u64 c0 = vu1.cycle, t0 = gpu_now_us();
+    u32 c0 = vu1.cycle;
+    u64 t0 = gpu_now_us();
     vu1_run(cont ? vu1.pc : pc);
     gpu_stats.vu_us += gpu_now_us() - t0;
-    gpu_stats.vu1_cycles += vu1.cycle - c0;
+    gpu_stats.vu1_cycles += (u32)(vu1.cycle - c0);
 }
 
 static void execute(u32 code, const u32 *d) {

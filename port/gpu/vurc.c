@@ -95,7 +95,7 @@ static void compare(const VU *a, const u8 *amem, const VU *b, const u8 *bmem, u3
     } else if (memcmp(a->vi, b->vi, sizeof a->vi)) strcpy(what, "vi");
     else if (memcmp(&a->acc, &b->acc, 16)) strcpy(what, "acc");
     else if (a->q != b->q || a->p != b->p || a->i != b->i) strcpy(what, "q/p/i");
-    else if (a->cycle != b->cycle) snprintf(what, sizeof what, "cycle %llu vs %llu", (unsigned long long)a->cycle, (unsigned long long)b->cycle);
+    else if (a->cycle != b->cycle) snprintf(what, sizeof what, "cycle %u vs %u", a->cycle, b->cycle);
     else if (a->pc != b->pc) strcpy(what, "pc");
     else if (memcmp(amem, bmem, (a->qmask + 1) * 16)) strcpy(what, "data memory");
     if (!what[0]) return;

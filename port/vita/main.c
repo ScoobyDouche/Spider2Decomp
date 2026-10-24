@@ -1,7 +1,8 @@
 /* PS Vita entry: guest memory in ordinary allocations (see recomp.h, HOST),
  * the game loaded from the user's disc image, then the same start as on the
  * Linux host. Files: ux0:data/sm2/sm2.iso (the game disc), ux0:data/sm2/
- * for memory card saves. */
+ * for memory card saves, ux0:data/sm2/env.txt (optional: the host's SM2_*
+ * debug switches, one NAME=value per line, e.g. an SM2_PAD button script). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,11 +26,28 @@ static void fpu_like_ee(void) {
     __asm__ volatile("vmsr fpscr, %0" : : "r"(x));
 }
 
+/* The debug switches the host takes from its environment. */
+static void load_env(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) return;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        line[strcspn(line, "\r\n")] = 0;
+        char *eq = strchr(line, '=');
+        if (line[0] == '#' || !eq) continue;
+        *eq = 0;
+        setenv(line, eq + 1, 1);
+        fprintf(stderr, "env %s=%s\n", line, eq + 1);
+    }
+    fclose(f);
+}
+
 int main(void) {
     /* everything the port prints, for reading back over FTP */
     sceIoMkdir("ux0:data/sm2", 0777);
     if (freopen("ux0:data/sm2/log.txt", "w", stderr)) setvbuf(stderr, NULL, _IONBF, 0);
     fprintf(stderr, "Spider-Man 2 Vita port starting\n");
+    load_env("ux0:data/sm2/env.txt");
     scePowerSetArmClockFrequency(444);
     scePowerSetBusClockFrequency(222);
     scePowerSetGpuClockFrequency(222);

@@ -23,14 +23,17 @@ typedef struct {
     u32 r;                      /* random */
     u32 top, itop;              /* from VIF1 double buffering */
     u32 pc;                     /* next instruction (index), for MSCNT */
-    u64 cycle;
-    struct { u64 at; u32 mac, status, clip; } fl[8];   /* pending flag updates */
+    /* Cycle times are 32-bit (cheap on the Vita's ARM) and compared by difference: what is
+     * pending is never more than a few dozen cycles ahead, so wrapping is harmless. */
+    u32 cycle;
+    struct { u32 at, mac, status, clip; } fl[8];   /* pending flag updates */
     int nfl;
-    u64 q_at, p_at;             /* cycles when the pending Q / P land */
+    int pend;                   /* something pending: 1 flags, 2 Q, 4 P */
+    u32 q_at, p_at;             /* cycles when the pending Q / P land */
     u32 q_next, p_next;
     u32 mac_l, stat_l, clip_l;  /* flags after every issued instruction */
-    u64 vf_ready[32][4];        /* cycle each field's pending write lands */
-    u64 vf_last[32];            /* the latest of them */
+    u32 vf_ready[32][4];        /* cycle each field's pending write lands */
+    u32 vf_last[32];            /* the latest of them */
     u8 *mem, *micro;
     u32 qmask, imask;           /* data qwords - 1, instructions - 1 */
     int id;

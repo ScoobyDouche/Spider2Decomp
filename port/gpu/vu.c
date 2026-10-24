@@ -76,9 +76,9 @@ static void prof(u32 pc, u64 cycles) {
 
 void vu_run(VU *u, u32 pc) {
     int old = fegetround();
-    u64 c0 = u->cycle;
+    u32 c0 = u->cycle;
     fesetround(FE_TOWARDZERO);
     if (!vurc_run(u, pc)) vu_interp(u, pc, -1, 0);
     fesetround(old);
-    if (u->id == 1) prof(pc, u->cycle - c0);
+    if (u->id == 1) prof(pc, (u32)(u->cycle - c0));
 }
