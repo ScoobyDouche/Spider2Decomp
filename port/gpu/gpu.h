@@ -21,6 +21,8 @@ void dma_walk(u32 madr, u32 qwc, u32 tadr, u32 chcr, DmaSink sink, int tte);
  * (those VIF1_IRQ_HOOK did not take at once; it returns nonzero when it ran the handlers). */
 int vif1_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr);
 extern int (*vif1_irq_hook)(void);
+extern void (*vif1_path3_hook)(void);            /* VIF1 unmasked PATH3 */
+int vif1_path3_masked(void);
 /* GIF: a DMA channel 2 (PATH3) transfer. */
 void gif_transfer(u32 madr, u32 qwc, u32 tadr, u32 chcr);
 

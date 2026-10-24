@@ -35,10 +35,13 @@ static struct {
     u32 direct;                 /* DIRECT words still to pass on */
     u32 buf[1024 + 16];
     int irq;                    /* the command has the I bit */
+    int mskpath3;               /* PATH3 (GIF DMA) held back */
     int irqs;
 } V = { .cl = 1, .wl = 1 };
 
 int (*vif1_irq_hook)(void);
+void (*vif1_path3_hook)(void);
+int vif1_path3_masked(void) { return V.mskpath3; }
 
 /* A command is complete. With the I bit, VIF1 stalls here until the game's
  * interrupt handler restarts it (VIF1_FBRST.STC): the handler runs now, so what it
@@ -184,7 +187,10 @@ static void words(const u32 *w, u32 count) {
         case 0x03: V.base = imm & 0x3FF; break;                         /* BASE */
         case 0x04: V.itops = imm & 0x3FF; break;                        /* ITOP */
         case 0x05: V.mode = imm & 3; break;                             /* STMOD */
-        case 0x06: break;                                               /* MSKPATH3 */
+        case 0x06:                                                      /* MSKPATH3 */
+            V.mskpath3 = (imm >> 15) & 1;
+            if (!V.mskpath3 && vif1_path3_hook) vif1_path3_hook();
+            break;
         case 0x07: V.mark = imm; break;                                 /* MARK */
         case 0x10: case 0x11: case 0x13: break;                         /* FLUSHE/FLUSH/FLUSHA */
         case 0x14: case 0x15: vu_start(0, imm); break;                  /* MSCAL/MSCALF */

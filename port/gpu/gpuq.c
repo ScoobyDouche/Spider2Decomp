@@ -17,7 +17,7 @@
 #include "gpu.h"
 
 enum { Q_VIF1, Q_GIF, Q_RESUME, Q_PRESENT, Q_FENCE };
-typedef struct { int type; u32 a, b, c, d, e; u64 x, y, z; } Cmd;
+typedef struct { int type; u32 a, b, c, d, e; u64 x, y, z; unsigned seq; } Cmd;
 
 #define QN 1024
 static Cmd q[QN];
@@ -36,7 +36,9 @@ void (*gpuq_notify)(void);                /* the kernel: look at the above soon 
 static void push(const Cmd *c) {
     pthread_mutex_lock(&qm);
     while (qtail - qhead == QN) pthread_cond_wait(&qspace, &qm);
-    q[qtail++ % QN] = *c;
+    q[qtail % QN] = *c;
+    q[qtail % QN].seq = qtail;
+    qtail++;
     pthread_cond_signal(&qcv);
     pthread_mutex_unlock(&qm);
 }
@@ -63,8 +65,21 @@ static void complete(int ch, u32 base) {
 static void exec(const Cmd *c);
 
 /* VIF1 transfers started while VIF1 was stalled (the DMA part of the stalled one can
- * be over on the hardware): run after it. */
-static Cmd later[16];
+ * be over on the hardware): run after it. GIF transfers while VIF1 masks PATH3
+ * (MSKPATH3): run when it unmasks it, or after the transfer - before, they would
+ * overwrite textures the rest of it still draws with. */
+static Cmd masked[64];
+static int nmasked;
+
+static void path3_unmasked(void) {
+    while (nmasked) {
+        Cmd n = masked[0];
+        memmove(masked, masked + 1, --nmasked * sizeof masked[0]);
+        exec(&n);
+    }
+}
+
+static Cmd later[64];
 static int nlater;
 
 /* VIF1 reached a VIFcode with the I bit: wait for the game to restart it. */
@@ -75,7 +90,8 @@ static int vif1_stall(void) {
         Cmd c;
         pop(&c);
         if (c.type == Q_RESUME) return 1;
-        if (c.type == Q_VIF1 && nlater < 16) { later[nlater++] = c; continue; }
+        if (c.type == Q_VIF1 && nlater < 64) { later[nlater++] = c; continue; }
+        if (c.type == Q_GIF && vif1_path3_masked() && nmasked < 64) { masked[nmasked++] = c; continue; }
         exec(&c);
     }
 }
@@ -88,6 +104,7 @@ static void exec(const Cmd *c) {
             if (!once++) fprintf(stderr, "[gpuq] VIF1 interrupt left over\n");
         }
         complete(1, c->e);
+        path3_unmasked();
         while (nlater) {
             Cmd n = later[0];
             memmove(later, later + 1, --nlater * sizeof later[0]);
@@ -130,6 +147,7 @@ void gpuq_init(void) {
     if (pthread_create(&t, &at, worker, NULL)) { fprintf(stderr, "[gpuq] no worker thread: synchronous\n"); return; }
     pthread_attr_destroy(&at);
     vif1_irq_hook = vif1_stall;
+    vif1_path3_hook = path3_unmasked;
     gpuq_on = 1;
     fprintf(stderr, "[gpuq] GPU work on its own thread\n");
 }
