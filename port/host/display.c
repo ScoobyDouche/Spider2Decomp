@@ -41,9 +41,34 @@ static void peek(void) {
     fprintf(stderr, "%s\n", line);
 }
 
+/* SM2_POKE="ADDR[+OFF...]=VAL,...": write these guest words every VBlank
+ * (addresses as for SM2_PEEK; skipped while a pointer on the way is null). Hex. */
+static void poke(void) {
+    static const char *spec;
+    static int init;
+    if (!init) { spec = getenv("SM2_POKE"); init = 1; }
+    if (!spec) return;
+    for (const char *p = spec; *p;) {
+        char *e;
+        u32 a = (u32)strtoul(p, &e, 16);
+        int ok = 1;
+        while (*e == '+') {
+            a = MEM(u32, a);
+            ok &= a != 0;
+            a += (u32)strtoul(e + 1, &e, 16);
+        }
+        if (*e != '=') break;
+        u32 v = (u32)strtoul(e + 1, &e, 16);
+        if (ok) MEM(u32, a) = v;
+        if (*e != ',') break;
+        p = e + 1;
+    }
+}
+
 static void vsync(void) {
     pad_vsync();
     peek();
+    poke();
     extern int gs_log;
     static int log_at = -1;
     if (log_at < 0) log_at = getenv("SM2_GSLOG_AT") ? atoi(getenv("SM2_GSLOG_AT")) : 0;
@@ -54,6 +79,13 @@ static void vsync(void) {
         FILE *f = fopen("build/vram.bin", "wb");
         if (f) { fwrite(gs_vram, 1, sizeof gs_vram, f); fclose(f); }
         fprintf(stderr, "[display] VRAM dumped at vblank %u\n", kernel_vblank_count);
+    }
+    static int ee_at = -1;
+    if (ee_at < 0) ee_at = getenv("SM2_EEDUMP") ? atoi(getenv("SM2_EEDUMP")) : 0;
+    if (ee_at && kernel_vblank_count == (u32)ee_at) {
+        FILE *f = fopen("build/ee.bin", "wb");
+        if (f) { fwrite(HOST(0), 1, 16 << 20, f); fwrite(HOST(16 << 20), 1, 16 << 20, f); fclose(f); }
+        fprintf(stderr, "[display] EE RAM dumped at vblank %u\n", kernel_vblank_count);
     }
     int w, h;
     if (windowed < 0) windowed = getenv("DISPLAY") && !getenv("SM2_HEADLESS") && window_open();

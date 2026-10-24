@@ -124,11 +124,21 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
 - Next for speed: the small effect buffers (FBW 1..4, 32 at 2C00+) still use the software
   rasterizer (`shade`/`texel` ~25% on PC in the menus): make them GL targets, sampling GL
   targets directly as textures instead of reading back.
-- The hang after "Normal swinging": state 5's handler (func_00395DF8) skips the whole game
-  update while func_004326F8(*D_00608940, 0xB) is nonzero, i.e. config int 0xB = FORCE_WIN
-  (names at D_00608810, defaults at D_006088A8: 0). Check it at the hang with
-  `SM2_PEEK=608940+304` (and the state object's 0x20C/0x210/0x218/0x21C/0x234 flags); if it is
-  set, find who writes it (config parser func_00432848, func_004B6BD8).
+- The hang after "Normal swinging" (2026-10-24): on the PC build the game froze inside the first
+  state-5 frame because run.sh/build.sh never rebuilt build/rco_vurc after vu.h dropped
+  `micro_gen` (stale objects read qmask/imask at old offsets, VU1 looped forever); they now
+  also rebuild when vu.h/vu_impl.h/gpu.h change. The Vita build always rebuilt them.
+- Still on "LOADING..." after that (Vita and PC): state 5 (game object *D_00608314 =
+  01A2E9A8) runs its full update every frame; ruled out: FORCE_WIN (0), the skip flags
+  0x20C/0x210/0x218/0x21C/0x234 (0), the frame time, NO_MOVIES (forcing it changes nothing),
+  libcdvd S-commands (only sceCdStatus polled by a tray watchdog), LIQD reads (all 55 complete,
+  then none requested). Differences from PCSX2 gameplay saves (heap 0x800 lower here; saves are
+  later in the story): game object 0x200/0x204 = 1, set by level-script natives
+  func_0046F514/func_0046F4B4 (readers func_003722C0, func_00372B38 / func_003539A4,
+  func_00374514, func_00382084, func_003827D0); 0xE4/0xE8 differ. Leads: a PCSX2 save at the
+  same point of a new game to diff against; the LIQD 0x1044 sound-state block is in/out
+  (2816 bytes, EE side func_0057346C) and we echo it unchanged, so streams never report
+  progress or completion.
 - Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
@@ -158,7 +168,7 @@ Keyboard: WASD left stick, IJKL right stick, arrows D-pad, Space cross, E circle
 R triangle, Q L1, Left Shift R1, 1 L2, 3 R2, Z L3, C R3, Return start, Backspace select,
 Escape quits. A game controller (SDL mapping) works too.
 
-Debug switches: `SM2_TRACE_LIQD`, `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
+Debug switches: `SM2_TRACE_LIQD`, `SM2_PEEK=ADDR+OFF` / `SM2_POKE=ADDR+OFF=VAL` (read/force guest words), `SM2_EEDUMP=N` (EE RAM to build/ee.bin at VBlank N), `SM2_GSLOG` / `SM2_GSLOG_AT=N` (GS primitives and transfers),
 `SM2_GIFLOG`, `SM2_VRAM=N` (dump GS memory to build/vram.bin), `SM2_IDENTITY` (guest = host
 addresses, for gdb).
 

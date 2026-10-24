@@ -15,10 +15,10 @@ gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
 gcc $CF -c port/host/window.c -o build/rco_window.o
 for g in vu vu0 vurc vif1 gif gs gsgl glq glr dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
-# VU1 programs translated to C (tools/vurc.py), if any: only what changed
+# VU1 programs translated to C (tools/vurc.py), if any: only what changed (or the VU headers they include)
 mkdir -p build/rco_vurc
 rm -f build/rco_vurc/*.o.stale
-[ -d build/vurc ] && ls build/vurc/*.c | xargs -r -P "$(nproc)" -I{} sh -c 'o=build/rco_vurc/$(basename {} .c).o; [ "$o" -nt {} ] || gcc '"$CF"' -O2 -ffp-contract=off -c {} -o $o'
+[ -d build/vurc ] && ls build/vurc/*.c | xargs -r -P "$(nproc)" -I{} sh -c 'o=build/rco_vurc/$(basename {} .c).o; ok=1; for d in {} port/gpu/vu.h port/gpu/vu_impl.h port/gpu/gpu.h; do [ "$o" -nt $d ] || ok=0; done; [ $ok = 1 ] || gcc '"$CF"' -O2 -ffp-contract=off -c {} -o $o'
 for o in build/rco_vurc/*.o; do [ -f "build/vurc/$(basename "$o" .o).c" ] || rm -f "$o"; done
 gcc $CF -c port/host/liqd.c -o build/rco_liqd.o
 gcc $CF -c port/host/pad.c -o build/rco_pad.o
