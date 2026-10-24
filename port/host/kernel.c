@@ -127,11 +127,24 @@ static int vif1_irq_now(void) {
     return 1;
 }
 
-/* Carry out a started transfer now; its interrupt comes at the next delivery point. */
+static pthread_cond_t idle_cv = PTHREAD_COND_INITIALIZER;   /* GPU worker events wake an idle kernel */
+static int fbrst_seen;                  /* the VIF1 handler restarted VIF1 */
+
+static void gpu_event(void) {
+    ee_irq_pending = 1;
+    pthread_cond_signal(&idle_cv);
+}
+
+/* Carry out a started transfer now (VIF1 and GIF: queue it for the GPU worker, which
+ * clears STR when done); its interrupt comes at the next delivery point. */
 static void dma_run(int ch) {
     u32 b = dma_base[ch];
     u32 chcr = MEM(u32, b);
     kernel_dma_count[ch]++;
+    if ((ch == 1 || ch == 2) && gpuq_on) {
+        gpuq_dma(ch, b, MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
+        return;
+    }
     if (ch == 8 || ch == 9) dma_spr(ch, b);
     else if (ch == 1) vif1_irqs += vif1_transfer(MEM(u32, b + 0x10), MEM(u32, b + 0x20), MEM(u32, b + 0x30), chcr);
     else if (ch == 0 && !(kernel_dma_count[0] & 0xFF)) fprintf(stderr, "VIF0 DMA not handled yet\n");
@@ -146,7 +159,7 @@ static void dma_run(int ch) {
 
 static void poll_dma(void) {
     for (int ch = 0; ch < 10; ch++)
-        if (MEM(u32, dma_base[ch]) & 0x100) {            /* started by code that bypassed ee_hw */
+        if ((MEM(u32, dma_base[ch]) & 0x100) && !gpuq_inflight[ch]) {   /* started by code that bypassed ee_hw */
             static u32 late[10];
             if (!(late[ch]++ & 0x3FF)) fprintf(stderr, "[dma] channel %d started outside ee_hw (%u times)\n", ch, late[ch]);
             dma_run(ch);
@@ -155,6 +168,13 @@ static void poll_dma(void) {
         vif1_irqs--;
         if (intc_mask & (1 << 5)) run_handlers(intc, 5);
     }
+    for (int n = __atomic_exchange_n(&gpuq_vif1_irqs, 0, __ATOMIC_ACQUIRE); n > 0; n--) {
+        /* the worker's VIF1 stalled on an I bit: the handler restarts it (or nobody would) */
+        fbrst_seen = 0;
+        if (intc_mask & (1 << 5)) run_handlers(intc, 5);
+        if (!fbrst_seen) gpuq_resume();
+    }
+    dma_pending |= __atomic_exchange_n(&gpuq_done, 0, __ATOMIC_ACQUIRE);
     for (int ch = 0; ch < 10; ch++)
         if (dma_pending & (1u << ch)) {
             dma_pending &= ~(1u << ch);
@@ -168,9 +188,14 @@ static int hw_access(u32 a, u64 *v, int size, int write) {
     if (p < 0x10000000 || p >= 0x12002000) return 0;
     if (!write) return 0;                                  /* reads: the register memory */
     if (p == 0x1000E010) {                                 /* D_STAT: clear / toggle mask */
-        u32 old = MEM(u32, 0x1000E010), w = (u32)*v;
-        MEM(u32, 0x1000E010) = ((old & 0xFFFF) & ~(w & 0xFFFF)) | ((old ^ w) & 0xFFFF0000);
+        u32 w = (u32)*v, old = __atomic_load_n(&MEM(u32, 0x1000E010), __ATOMIC_ACQUIRE), nw;
+        do nw = ((old & 0xFFFF) & ~(w & 0xFFFF)) | ((old ^ w) & 0xFFFF0000);   /* (the GPU worker sets bits) */
+        while (!__atomic_compare_exchange_n(&MEM(u32, 0x1000E010), &old, nw, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE));
         return 1;
+    }
+    if (p == 0x10003C10 && (*v & 8) && gpuq_on) {         /* VIF1_FBRST.STC: VIF1 goes on */
+        fbrst_seen = 1;
+        gpuq_resume();
     }
     for (int ch = 0; ch < 10; ch++)
         if (p == dma_base[ch]) {
@@ -226,12 +251,14 @@ static void schedule(int yield) {
         int next = pick(yield);
         if (next < 0 && th[cur].state == T_READY) return;      /* nobody else: keep going */
         if (next < 0) {                                         /* all waiting: idle until a VBlank */
-            u64 t = now_us();
-            if (next_vblank > t) {
-                struct timespec d = { 0, (long)(next_vblank - t) * 1000 };
-                pthread_mutex_unlock(&big);
-                nanosleep(&d, NULL);
-                pthread_mutex_lock(&big);
+            u64 t = now_us();                                   /* (or a GPU worker event, 2 ms at most) */
+            if (next_vblank > t && !ee_irq_pending) {
+                u64 until = next_vblank < t + 2000 ? next_vblank : t + 2000;
+                struct timespec d;
+                clock_gettime(CLOCK_REALTIME, &d);
+                u64 ns = (u64)d.tv_nsec + (until - t) * 1000;
+                d.tv_sec += (time_t)(ns / 1000000000u); d.tv_nsec = (long)(ns % 1000000000u);
+                pthread_cond_timedwait(&idle_cv, &big, &d);
             }
             continue;
         }
@@ -533,6 +560,8 @@ void kernel_init(void) {
     ee_hw_hook = hw_access;
     ee_irq_hook = poll_interrupts;
     vif1_irq_hook = vif1_irq_now;
+    gpuq_notify = gpu_event;
+    gpuq_init();                        /* (replaces vif1_irq_hook with its own) */
     /* the main thread's too: zeroed memory is only a valid condition variable on glibc */
     for (int i = 0; i < MAX_THREADS; i++) pthread_cond_init(&th[i].go, NULL);
     pthread_create(&t, NULL, irq_timer, NULL);

@@ -76,6 +76,7 @@ static void vsync(void) {
     static int vram_at = -1;
     if (vram_at < 0) vram_at = getenv("SM2_VRAM") ? atoi(getenv("SM2_VRAM")) : 0;
     if (vram_at && kernel_vblank_count == (u32)vram_at) {
+        gpuq_drain();
         FILE *f = fopen("build/vram.bin", "wb");
         if (f) { fwrite(gs_vram, 1, sizeof gs_vram, f); fclose(f); }
         fprintf(stderr, "[display] VRAM dumped at vblank %u\n", kernel_vblank_count);
@@ -102,11 +103,12 @@ static void vsync(void) {
         if (flipped) window_flip();
         if (flipped || kernel_vblank_count - last_shown >= 30) {
             last_shown = kernel_vblank_count;
-            if (gs_gl) gsgl_vsync();
-            else if (gs_display(pic, 1024, 1024, &w, &h) && w && h) window_frame(pic, w, h);
+            if (gs_gl) gpuq_present();
+            else { gpuq_drain(); if (gs_display(pic, 1024, 1024, &w, &h) && w && h) window_frame(pic, w, h); }
         }
     }
     if (!every || kernel_vblank_count % every) return;
+    gpuq_drain();
     if (!gs_display(pic, 1024, 1024, &w, &h)) { fprintf(stderr, "[display] no circuit enabled\n"); return; }
     char path[64];
     mkdir("build/frames", 0777);

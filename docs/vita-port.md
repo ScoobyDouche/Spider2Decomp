@@ -163,6 +163,16 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
   arith, operand stalls, flag pipeline per instruction) and the 2048-wide T8 expansion sprites
   (~1M software pixels a frame). The Vita needs much more: VU1 cost per instruction (static
   stall/flag scheduling in vurc) and VU1+GS on another core.
+- GPU worker (2026-10-24, port/gpu/gpuq.c): VIF1/GIF transfers, their VU1 programs and GS work,
+  and the flip run on their own thread in kick order; CHCR.STR stays set until the worker is
+  done (it clears STR and sets D_STAT, the kernel runs the completion handlers); a VIF1 I-bit
+  stalls the worker until the game's handler writes VIF1_FBRST.STC (GIF transfers queued
+  meanwhile still run; VIF1 transfers wait). SM2_SYNCGPU=1 = the old synchronous way. The
+  worker is now the bottleneck (~75% VU1) on PC: 13-15 fps in the city.
+- Vita measurement (2026-10-24, same scripted route): city 0.4-0.9 fps, VU1 ~80%: about
+  2.5M VU1 cycles/s against 3-4M needed per frame (~170 ARM cycles per VU instruction).
+  Playable speed needs VU1 an order of magnitude cheaper: statically scheduled translation
+  (no per-instruction pipeline model, registers in locals, NEON for the 4-wide ops).
 - Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)

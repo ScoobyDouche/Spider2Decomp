@@ -530,12 +530,8 @@ void gsgl_prim(u32 type, const GsVert *v) {
 
 static u32 pic[1024 * 1024];
 
-void gsgl_vsync(void) {
-    volatile u64 *priv = (volatile u64 *)gpu_host(0x12000000u);
-    u64 pmode = priv[0], dispfb, display;
-    if (pmode & 2) { dispfb = priv[0x90 / 8]; display = priv[0xA0 / 8]; }
-    else if (pmode & 1) { dispfb = priv[0x70 / 8]; display = priv[0x80 / 8]; }
-    else return;
+void gsgl_vsync(u64 pmode, u64 dispfb, u64 display) {
+    (void)pmode;
     u32 fbp = BITS(dispfb, 0, 9) * 32, dbx = BITS(dispfb, 32, 11), dby = BITS(dispfb, 43, 11);
     u32 magh = BITS(display, 23, 4) + 1, magv = BITS(display, 27, 2) + 1;
     u32 w = (BITS(display, 32, 12) + 1) / magh, h = (BITS(display, 44, 11) + 1) / magv;

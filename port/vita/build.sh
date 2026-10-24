@@ -16,7 +16,7 @@ ls build/rc/*.c | xargs -P "$(nproc)" -I{} sh -c '
     o='$O'/rco/$(basename {} .c).o
     [ "$o" -nt {} ] || '$CC' '"$CF"' -O1 -c {} -o $o'
 for f in runtime; do $CC $CF -c port/$f.c -o $O/$f.o; done
-for f in vu vu0 vurc vif1 gif gs gsgl glq glr dma; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
+for f in vu vu0 vurc vif1 gif gs gsgl glq glr dma gpuq; do $CC $CF -ffp-contract=off -c port/gpu/$f.c -o $O/gpu_$f.o; done
 # VU1 programs translated to C (tools/vurc.py), if any
 mkdir -p $O/vurc
 rm -f $O/vurc/*.o

@@ -8,7 +8,7 @@ gcc $CF -c port/host/hle.c -o build/rco_hle.o
 gcc $CF -c port/host/kernel.c -o build/rco_kernel.o
 gcc $CF -c port/host/display.c -o build/rco_display.o
 gcc $CF -c port/host/window.c -o build/rco_window.o
-for g in vu vu0 vurc vif1 gif gs gsgl glq glr dma; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
+for g in vu vu0 vurc vif1 gif gs gsgl glq glr dma gpuq; do gcc $CF -O2 -ffp-contract=off -c port/gpu/$g.c -o build/rco_gpu_$g.o; done
 # VU1 programs translated to C (tools/vurc.py), if any: only what changed (or the VU headers they include)
 mkdir -p build/rco_vurc
 rm -f build/rco_vurc/*.o.stale

@@ -55,7 +55,7 @@ static void vsync(void) {
     gpu_perf_tick(kernel_vblank_count, flips);
     if (flipped || kernel_vblank_count - last_shown >= 30) {
         last_shown = kernel_vblank_count;
-        gsgl_vsync();
+        gpuq_present();
     }
 }
 

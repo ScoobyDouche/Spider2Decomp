@@ -39,7 +39,19 @@ extern u32 gs_vram[1 << 20];                     /* 4 MB local memory, as words 
 
 /* The GL backend (gsgl.c front end, glr.c on the render thread); off unless gs_gl. */
 extern int gs_gl;
-void gsgl_vsync(void);                           /* show the displayed picture */
+void gsgl_vsync(u64 pmode, u64 dispfb, u64 display);   /* show the picture of that display circuit */
+
+/* The GPU worker (gpuq.c): VIF1/GIF transfers and the flip on their own thread. */
+extern int gpuq_on;                              /* 0: SM2_SYNCGPU, all on the game thread */
+extern volatile int gpuq_inflight[10];           /* transfers queued per DMA channel */
+extern volatile int gpuq_vif1_irqs;              /* VIF1 I-bit stalls for the game's handler */
+extern volatile u32 gpuq_done;                   /* channels done: completion handlers due */
+extern void (*gpuq_notify)(void);                /* set by the kernel: an event above */
+void gpuq_init(void);
+void gpuq_dma(int ch, u32 base, u32 madr, u32 qwc, u32 tadr, u32 chcr);   /* ch 1 or 2 */
+void gpuq_resume(void);                          /* VIF1_FBRST.STC */
+void gpuq_present(void);                         /* the flip (gsgl_vsync), in order */
+void gpuq_drain(void);                           /* wait for the worker (debug paths) */
 
 typedef struct {
     u64 prims, pixels, kicks, vu1_runs, vu1_cycles, mpg, unpacks, directs, images;
