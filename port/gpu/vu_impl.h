@@ -111,7 +111,9 @@ static VU_INLINE void vf_written(VU *v, int r, u32 dest) {
 
 /* -- upper ------------------------------------------------------------------ */
 
-typedef struct { int reg; u32 dest; Vec v; int acc; int has; } UpOut;
+/* NF: nothing can ever read this instruction's MAC/status flags (tools/vurc.py works that out),
+ * so they are not computed. */
+typedef struct { int reg; u32 dest; Vec v; int acc; int has; int nf; } UpOut;
 
 enum { K_ADD, K_SUB, K_MUL, K_MADD, K_MSUB, K_MAX, K_MINI };
 
@@ -141,17 +143,17 @@ static VU_INLINE void arith(VU *v, UpOut *o, int kind, int fs, int ft, int bc, i
         case K_ADD: r = a + b; break;
         case K_SUB: r = a - b; break;
         case K_MUL: r = a * b; break;
-        case K_MADD: r = F(v->acc.u[c]) + BF(OUT(a * b, c, &dummy)); break;
-        case K_MSUB: r = F(v->acc.u[c]) - BF(OUT(a * b, c, &dummy)); break;
+        case K_MADD: r = F(v->acc.u[c]) + BF(o->nf ? clampu(FB(a * b)) : OUT(a * b, c, &dummy)); break;
+        case K_MSUB: r = F(v->acc.u[c]) - BF(o->nf ? clampu(FB(a * b)) : OUT(a * b, c, &dummy)); break;
         default: r = 0; break;
         }
-        o->v.u[c] = OUT(r, c, &mac);
+        o->v.u[c] = o->nf ? clampu(FB(r)) : OUT(r, c, &mac);
     }
     o->reg = to_acc ? 0 : fd;
     o->acc = to_acc;
     o->dest = dest;
     o->has = 1;
-    set_mac(v, mac);
+    if (!o->nf) set_mac(v, mac);
 }
 
 /* The upper instructions, by group; each takes the whole word (constant in
@@ -590,6 +592,7 @@ static VU_INLINE int vu_step(VU *v, u32 lo, u32 up, u32 pc) {
     v->cycle++;
     pipes_land(v);
     UpOut o;
+    o.nf = 0;
     upper(v, up, &o);
     int jump = -1;
     if (up >> 31) {                                      /* I bit: lower is LOI */

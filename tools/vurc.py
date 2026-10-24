@@ -110,6 +110,89 @@ def walk(w, entry):
     return inc, seen
 
 
+def mac_writer(up):
+    """The upper instruction sets the MAC/status flags (vu_impl.h set_mac)."""
+    op = up & 0x3F
+    if op < 0x1C:
+        return (op >> 2) not in (4, 5)                   # not MAX/MINI
+    if op < 0x3C:
+        return op in (0x1C, 0x1E, 0x2C, 0x2D, 0x2E) or 0x20 <= op <= 0x2A
+    sp = (((up >> 6) & 31) << 2) | (op & 3)
+    return sp < 0x10 or 0x18 <= sp < 0x1C or sp in (0x1C, 0x1E, 0x2C, 0x2D, 0x2E) or 0x20 <= sp <= 0x2A
+
+
+def dead_flags(w, inc):
+    """Instructions whose MAC/status flags nothing can read. A flag reader sees the
+    flags landed 4 cycles after their instruction, so another flag writer at least
+    4 instructions before it (every instruction takes a cycle or more) hides an
+    earlier one. Backward over the program: D(x) = the distances (capped at 4) from
+    x to a reader along paths no writer hides. Program ends, JR and the interpreter
+    fallbacks count as readers (flags may be read there); reading the sticky status
+    bits keeps everything."""
+    def reader(pc):
+        lo, up = w[pc]
+        if up & I_BIT:
+            return False
+        op = lo >> 25
+        return op in MAC_READERS
+
+    for pc in inc:
+        lo, up = w[pc]
+        op = lo >> 25
+        if reader(pc) and op != 0x18 and op != 0x1A and op != 0x1B:
+            imm = ((lo >> 10) & 0x800) | (lo & 0x7FF)
+            if op != 0x16 or imm & 0xFC0:                # FSEQ/FSOR, or FSAND of sticky bits
+                return set()
+    END = -1
+    succ = {}
+    for pc in inc:
+        lo, up = w[pc]
+        k1 = (pc + 1) & IMASK
+        succ.setdefault(pc, set())
+        if up & E_BIT:
+            succ[pc].add(k1)
+            succ.setdefault(k1, set()).add(END)
+        elif is_branch(lo, up):
+            succ[pc].add(k1)
+            lo1, up1 = w[k1]
+            s = succ.setdefault(k1, set())
+            op = lo >> 25
+            if (up1 & E_BIT) or is_branch(lo1, up1) or op in (0x24, 0x25):
+                s.add(END)                               # interpreter, or JR's unknown target
+            else:
+                if op not in (0x20, 0x21):
+                    s.add((pc + 2) & IMASK)
+                s.add((pc + 1 + s11(lo)) & IMASK)
+        else:
+            succ[pc].add(k1)
+    D = {pc: 0 for pc in succ}
+    D[END] = 1                                           # bit d: a reader at distance d
+    changed = True
+    while changed:
+        changed = False
+        for pc in succ:
+            out = 0
+            for t in succ[pc]:
+                out |= D.get(t, 1) if t in D else 1      # outside the program: assume a reader
+            sh = ((out << 1) | (out >> 4 & 1) << 4) & 0x1F   # d -> min(d + 1, 4)
+            if mac_writer(w[pc][1]):
+                sh &= 0xF                                # distance >= 4: hidden by this writer
+            new = sh | (1 if reader(pc) else 0)
+            if new != D[pc]:
+                D[pc] = new
+                changed = True
+    dead = set()
+    for pc in succ:
+        if pc == END or not mac_writer(w[pc][1]):
+            continue
+        out = 0
+        for t in succ[pc]:
+            out |= D.get(t, 1) if t in D else 1
+        if not out:
+            dead.add(pc)
+    return dead
+
+
 def fnv(w, inc):
     h = 14695981039346656037
     for pc in sorted(inc):
@@ -124,6 +207,7 @@ def translate(w, entry, name):
     ops = [w[pc][0] >> 25 for pc in inc if not (w[pc][1] & I_BIT)]
     mac_live = any(op in MAC_READERS for op in ops)
     clip_live = any(op in CLIP_READERS for op in ops)
+    dead = dead_flags(w, inc) if mac_live else set(inc) | set(exp)
     order = sorted(exp)
 
     def step(pc, var=None):
@@ -132,7 +216,7 @@ def translate(w, entry, name):
         out = 'v->cycle++; pipes_land(v);'
         upc = up_call(up)
         if upc:
-            out += ' { UpOut o; o.has = 0; o.reg = 0; ' + upc
+            out += ' { UpOut o; o.has = 0; o.reg = 0; o.nf = %d; ' % (pc in dead and mac_writer(up)) + upc
         if up & I_BIT:
             if upc:
                 out += ' up_commit(v, &o, 0);'
@@ -240,6 +324,8 @@ def translate(w, entry, name):
     emit('        }')
     emit('    }')
     emit('}')
+    translate.dead += sum(1 for k in exp if k in dead and mac_writer(w[k][1]))
+    translate.writers += sum(1 for k in exp if mac_writer(w[k][1]))
     return '\n'.join(out) + '\n', len(exp), mac_live, clip_live
 
 
@@ -279,9 +365,12 @@ def main():
         if name.startswith('vurc_') and name[:-2] not in {p[2] for p in progs}:
             os.remove(os.path.join(dst, name))
     insts = sum(p[3] for p in progs)
+    print('flag writers %d, flags never read %d' % (translate.writers, translate.dead))
     print('%d programs, %d instructions; MAC flags live in %d, clip in %d' %
           (len(progs), insts, sum(p[4] for p in progs), sum(p[5] for p in progs)))
 
+
+translate.dead = translate.writers = 0
 
 if __name__ == '__main__':
     main()
