@@ -58,6 +58,7 @@ void gpuq_drain(void);                           /* wait for the worker (debug p
 typedef struct {
     u64 prims, pixels, kicks, vu1_runs, vu1_cycles, mpg, unpacks, directs, images;
     u64 vu_us, gs_us, gl_us;                    /* time in VU1 programs (with their XGKICKs), GIF/GS, GL thread */
+    u64 kick_us;                                /* the XGKICK part of both */
 } GpuStats;
 extern GpuStats gpu_stats;
 

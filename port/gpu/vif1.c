@@ -10,21 +10,22 @@
 GpuStats gpu_stats;
 
 void gpu_perf_tick(u32 vblank, u32 flips) {
-    static u64 t0, vu0, gs0, gl0, runs0, cyc0, prims0, kicks0;
+    static u64 t0, vu0, gs0, gl0, runs0, cyc0, prims0, kicks0, kus0;
     static u32 f0;
     if (vblank % 120) return;
     GpuStats *s = &gpu_stats;
     u64 t = gpu_now_us(), dt = t - t0;
     u32 nf = flips - f0 ? flips - f0 : 1;
     if (t0 && dt)
-        fprintf(stderr, "[perf] vblank %u: %.1f game fps; vu1 %u%% (with kicks), gs %u%%, gl thread %u%%; per frame: "
+        fprintf(stderr, "[perf] vblank %u: %.1f game fps; vu1 %u%% (with kicks), gs %u%% (kicks %u%%), gl thread %u%%; per frame: "
                 "vu1 %llu runs %lluk cycles, %llu kicks, %llu prims\n", vblank,
                 (flips - f0) * 1e6 / (double)dt, (unsigned)((s->vu_us - vu0) * 100 / dt),
-                (unsigned)((s->gs_us - gs0) * 100 / dt), (unsigned)((s->gl_us - gl0) * 100 / dt),
+                (unsigned)((s->gs_us - gs0) * 100 / dt), (unsigned)((s->kick_us - kus0) * 100 / dt),
+                (unsigned)((s->gl_us - gl0) * 100 / dt),
                 (unsigned long long)((s->vu1_runs - runs0) / nf), (unsigned long long)((s->vu1_cycles - cyc0) / nf / 1000),
                 (unsigned long long)((s->kicks - kicks0) / nf), (unsigned long long)((s->prims - prims0) / nf));
     t0 = t; vu0 = s->vu_us; gs0 = s->gs_us; gl0 = s->gl_us; f0 = flips;
-    runs0 = s->vu1_runs; cyc0 = s->vu1_cycles; prims0 = s->prims; kicks0 = s->kicks;
+    runs0 = s->vu1_runs; cyc0 = s->vu1_cycles; prims0 = s->prims; kicks0 = s->kicks; kus0 = s->kick_us;
 }
 
 static struct {

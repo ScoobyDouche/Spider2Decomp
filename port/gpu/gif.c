@@ -97,7 +97,9 @@ static void path1(const u8 *mem, u32 addr);
 void gif_path1(const u8 *mem, u32 addr) {
     u64 t0 = gpu_now_us();
     path1(mem, addr);
-    gpu_stats.gs_us += gpu_now_us() - t0;
+    u64 dt = gpu_now_us() - t0;
+    gpu_stats.gs_us += dt;
+    gpu_stats.kick_us += dt;
 }
 
 static void path1(const u8 *mem, u32 addr) {
