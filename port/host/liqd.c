@@ -21,6 +21,7 @@
 #include <stdarg.h>
 #include "recomp.h"
 #include "iso.h"
+#include "kernel.h"
 
 #define PTR(a) HOST(a)
 
@@ -124,6 +125,59 @@ static void status(u32 recv) {
     }
 }
 
+/* The sound driver's per-frame exchange (fno 0x1044, EE side func_0057346C).
+ * send: 0 key-off[2], 8 key-on[2] (24 voice bits per SPU2 core), 0x20 voices[48] x 0x14,
+ *       0x3E0 stream commands[16] x 0x1C {0 cmd (1 start, 4 play, 5 stop; one-shot, the EE
+ *       clears it next frame), 1 loop, 3 channels, 4 first voice, C disc offset, 10 bytes}.
+ * reply at +0x5A0: 8 ENDX[2], 0x10 voices[2][24] x 0x1C {C envelope != 0},
+ *       0x550 stream state[16] (3 ready/playing, 5 finished).
+ * There is no SPU2: streams report ready at once and finish after their length
+ * (2-channel ADPCM at 48 kHz, 16 bytes = 28 samples), their voices then end. */
+static u32 snd_end[16];
+static u8 snd_v[16], snd_ch[16];
+
+static void snd_voices(u32 r, int v, int ch, int ended) {
+    for (int i = 0; i < ch && v + i < 48; i++) {
+        int c = (v + i) / 24, b = (v + i) % 24;
+        if (ended) MEM(u32, r + 8 + c * 4) |= 1u << b;
+        else MEM(u32, r + 8 + c * 4) &= ~(1u << b);
+        MEM(u16, r + 0x1C + c * 0x2A0 + b * 0x1C) = 1;
+    }
+}
+
+static void snd_block(u32 send, u32 recv) {
+    u32 r = recv + 0x5A0, now = kernel_vblank_count;
+    for (int s = 0; s < 16; s++) {
+        u32 c = send + 0x3E0 + s * 0x1C;
+        int ch = MEM(u8, c + 3) ? MEM(u8, c + 3) : 1, v = MEM(u8, c + 4);
+        switch (MEM(u8, c)) {
+        case 1:
+            snd_v[s] = v; snd_ch[s] = ch;
+            MEM(u8, r + 0x550 + s) = 3;
+            snd_end[s] = 0;
+            snd_voices(r, v, ch, 0);
+            break;
+        case 4:
+            if (!MEM(u8, c + 1)) {
+                u64 smp = (u64)MEM(u32, c + 16) / ch / 16 * 28;
+                snd_end[s] = now + 1 + (u32)(smp * 60 / 48000);
+            }
+            break;
+        case 5:
+            MEM(u8, r + 0x550 + s) = 5;
+            snd_end[s] = 0;
+            snd_voices(r, v, ch, 1);
+            break;
+        }
+        if (snd_end[s] && (s32)(now - snd_end[s]) >= 0) {
+            tr("LIQD stream %d finished\n", s);
+            MEM(u8, r + 0x550 + s) = 5;
+            snd_end[s] = 0;
+            snd_voices(r, snd_v[s], snd_ch[s], 1);
+        }
+    }
+}
+
 /* Returns 1 if recv was filled (or must be left alone). */
 int liqd_call(u32 fno, u32 send, u32 ssize, u32 recv, u32 rsize) {
     switch (fno) {
@@ -147,8 +201,17 @@ int liqd_call(u32 fno, u32 send, u32 ssize, u32 recv, u32 rsize) {
         if (fh < 64) files[fh].used = 0;
         return 1;
     }
-    case 0x1044: {                                         /* sound state block (debug dump) */
+    case 0x1044: {                                         /* sound state block (in/out, one buffer) */
         static int n;
+        if (recv && rsize >= 0xB00) snd_block(send, recv);
+        if (getenv("SM2_TRACE_SND")) {
+            if (n == 0) fprintf(stderr, "SND call send %08X/%u recv %08X/%u\n", send, ssize, recv, rsize);
+            for (int s = 0; s < 16; s++) {
+                u32 c = send + 0x3E0 + s * 0x1C;
+                if (MEM(u8, c)) fprintf(stderr, "SND %d stream %d cmd %u loop %u ch %u voice %u %08X %08X %08X\n", n, s,
+                    MEM(u8, c), MEM(u8, c + 1), MEM(u8, c + 3), MEM(u8, c + 4), MEM(u32, c + 8), MEM(u32, c + 12), MEM(u32, c + 16));
+            }
+        }
         if (getenv("SM2_TRACE_SND") && (++n % 60) == 0) {
             fprintf(stderr, "SND block:");
             for (u32 o = 0; o < ssize; o += 4) if (MEM(u32, send + o)) fprintf(stderr, " %03X=%08X", o, MEM(u32, send + o));

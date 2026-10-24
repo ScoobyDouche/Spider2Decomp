@@ -139,6 +139,11 @@ of an installed build: FTP `build/vita/eboot.bin` to `ux0:app/SPMN00002/eboot.bi
   same point of a new game to diff against; the LIQD 0x1044 sound-state block is in/out
   (2816 bytes, EE side func_0057346C) and we echo it unchanged, so streams never report
   progress or completion.
+- LOADING fixed (2026-10-24): the level start waits for a one-shot sound stream to report
+  ready. The LIQD 0x1044 block is one buffer in/out (0061B9C0, reply at +0x5A0) and nothing
+  ever wrote the reply; liqd.c snd_block now reports streams ready at once and finished after
+  their length. Plain voices still never report ending (no SPU2). Next: the city renders with
+  garbled textures.
 - Seen once: a windowed scripted run stopped advancing at VBlank 1080 (not reproduced).
 
 ## Then: use more cores (Vita apps get 3 Cortex-A9 cores)
