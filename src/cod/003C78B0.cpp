@@ -385,7 +385,7 @@ extern "C" void func_003C8C9C(s32 *arg0, s32, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8CB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8D2C);
+extern "C" void *func_003C8D2C(s32 *arg0, s32 *arg1) { if (*arg1 == *arg0) return (char *) arg0 + 4; return 0; }
 
 extern "C" s32 func_003C8D2C__003C8D4C(s32, s32, s32) __asm__("func_003C8D2C");
 

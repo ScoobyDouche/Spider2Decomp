@@ -19,11 +19,11 @@ extern "C" int func_001EAC0C(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAC14);
+extern "C" f32 func_001EAC14(void *arg0, s32 arg1) { if (arg1 != -1) return M2C_FIELD(arg0, f32 **, 0xF4)[arg1]; return 0.0f; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAC38);
+extern "C" f32 func_001EAC38(void *arg0, s32 arg1) { if (arg1 != -1) return M2C_FIELD(arg0, f32 **, 0xF0)[arg1]; return 0.0f; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAC5C);
+extern "C" f32 func_001EAC5C(void *arg0, s32 arg1) { if (arg1 != -1) return M2C_FIELD(arg0, f32 **, 0xF8)[arg1]; return 0.0f; }
 
 extern "C" s32 func_001EAC80(void *arg0) {
     s32 temp_3_2;

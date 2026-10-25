@@ -856,9 +856,9 @@ def real_vcalls(cpp):
             for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), void \*\*, (0x\w+|\d+)\);$", cpp, re.M)}
     vdef.update({m.group(1): (m.group(2), 0) for m in re.finditer(r"^\s+(\w+) = \*(\w+);$", cpp, re.M)})
     fdef = {m.group(1): (m.group(2), m.group(3), m.group(4), int(m.group(5), 0))
-            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), ([^,]*?) \(\*\*\)\(([^()]*)\), (0x\w+|\d+)\);$",
+            for m in re.finditer(r"^\s+(\w+) = M2C_FIELD\((\w+), ([^,]*?) ?\(\*\*\)\(([^()]*)\), (0x\w+|\d+)\);$",
                                  cpp, re.M)}
-    call = re.compile(r"(?:M2C_FIELD\((\w+), ([^,()]*?) \(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)|\b(temp_\w+))"
+    call = re.compile(r"(?:M2C_FIELD\((\w+), ([^,()]*?) ?\(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)|\b(temp_\w+))"
                       r"\((?:\(void \*\))?(\w+) \+ M2C_FIELD\((\w+), s16 \*, (0x\w+|\d+)\)")
     fm = re.search(r'^extern "C" [^\n]*\b(func_\w+)\([^;]*\) \{$', cpp, re.M)
     if not fm:

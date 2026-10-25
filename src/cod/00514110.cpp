@@ -33,7 +33,29 @@ extern "C" void func_005146FC() {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00514110", func_0051473C);
+/* m2c --context */
+extern "C" void **D_00611D70__0051473C __asm__("D_00611D70");
+
+struct func_0051473C_V1 { virtual void v0(); virtual void v1(); virtual void * f(s32); };
+struct func_0051473C_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void * f(s32); };
+extern "C" s32 *func_0051473C(s32 arg0) {
+    s32 *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3_2 = *D_00611D70__0051473C;
+    temp_2 = ((func_0051473C_V1 *)D_00611D70__0051473C)->f(arg0);
+    if (temp_2 == NULL) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    temp_3 = *D_00611D70__0051473C;
+    return ((func_0051473C_V2 *)D_00611D70__0051473C)->f(arg0);
+block_4:
+    M2C_FIELD(temp_2, s32 *, 0xB4) = (s32) (M2C_FIELD(temp_2, s32 *, 0xB4) + 1);
+    return temp_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00514110", func_005147C0);
 

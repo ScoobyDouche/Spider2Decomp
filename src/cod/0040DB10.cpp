@@ -125,7 +125,7 @@ extern "C" int func_0040E2C8(void) {
     return 200;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E2D0);
+extern "C" s32 func_0040E2D0(void *arg0, void *arg1) { s32 a = M2C_FIELD(arg0, s32 *, 0x80); s32 b = M2C_FIELD(arg1, s32 *, 0x80); if (b >= a) return a < b; return -1; }
 
 extern "C" u32 func_0040E2F4(void *arg0, void *arg1)
 {
