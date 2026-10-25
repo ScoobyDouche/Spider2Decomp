@@ -74,7 +74,17 @@ extern "C" void func_0046EF6C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046E6A8", func_0046EF88);
+/* m2c --context */
+extern "C" M2C_UNK func_003C729C__0046EF88(s32) __asm__("func_003C729C");
+
+extern "C" s32 func_0046EF88(s32 arg0, void *arg1) {
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
+    func_003C729C__0046EF88((s32) M2C_FIELD(temp_3, f32 *, -4));
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
