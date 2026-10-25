@@ -398,12 +398,24 @@ def translate_static(w, entry, name, blocks, leaders, exp, dead, mac_live, clip_
             nonlocal t, q, pq
             lo, up = w[pc]
             t += 1
-            land_start()
             upc = up_call(up)
             ur, uw = up_timing(up)
-            line = []
+            # the pair stalls as one (upper and lower operands, WAITQ/WAITP, a DIV
+            # or EFU op behind the last one), then what is due by then lands:
+            # `MADDq ... | WAITQ` uses the new Q
             if upc:
                 stall(ur)
+            if not up & I_BIT:
+                lr, lw, iss, wait = lo_timing(lo)
+                stall(lr)
+                kind = wait or (iss[0] if iss else None)
+                if kind == 'q' and q is not None and q > t:
+                    t = q
+                if kind == 'p' and pq is not None and pq > t:
+                    t = pq
+            land_start()
+            line = []
+            if upc:
                 nf = 1 if (pc in dead and mac_writer(up)) else 0
                 line.append('{ UpOut o; o.has = 0; o.reg = 0; o.nf = %d; %s' % (nf, upc))
                 if pushes(pc):
@@ -422,17 +434,6 @@ def translate_static(w, entry, name, blocks, leaders, exp, dead, mac_live, clip_
                 if var:
                     line.append('%s = -1;' % var)
             else:
-                lr, lw, iss, wait = lo_timing(lo)
-                stall(lr)
-                kind = wait or (iss[0] if iss else None)
-                if kind == 'q' and q is not None:
-                    if q > t:
-                        t = q
-                    line.append('v->q = v->q_next;'); q = None
-                if kind == 'p' and pq is not None:
-                    if pq > t:
-                        t = pq
-                    line.append('v->p = v->p_next;'); pq = None
                 loc = lo_call(lo, pc)
                 if var:
                     line.append('%s = %s' % (var, loc or '-1;'))

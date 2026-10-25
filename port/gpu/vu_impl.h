@@ -621,9 +621,34 @@ static VU_INLINE int lower(VU *v, u32 l, u32 pc) {
     return -1;
 }
 
+/* The lower's stalls: operands, and waits for Q/P (WAITQ, WAITP, a DIV or EFU op
+ * behind the last one). The pair stalls as one, so these come before the upper runs:
+ * `MADDq ... | WAITQ` uses the new Q. */
+static VU_INLINE void lo_prestall(VU *v, u32 l) {
+    LF; LSP;
+    switch (lo_group(l)) {
+    case 1: if (op == 0x01) need_vf(v, fs, dest); break;                                 /* SQ */
+    case 5:
+        switch (sp) {
+        case 0x30: case 0x35: case 0x37: need_vf(v, fs, dest); break;
+        case 0x31: need_vf(v, fs, 0xF); break;
+        case 0x38: case 0x39: case 0x3A: need_vf(v, fs, 8 >> fsf); need_vf(v, ft, 8 >> ftf); q_wait(v); break;
+        case 0x3B: q_wait(v); break;
+        case 0x3C: need_vf(v, fs, 8 >> fsf); break;
+        case 0x7B: p_wait(v); break;
+        }
+        break;
+    case 6: need_vf(v, fs, 0xF); p_wait(v); break;
+    }
+}
+
 /* One instruction pair: returns the lower's branch target, or -1. */
 static VU_INLINE int vu_step(VU *v, u32 lo, u32 up, u32 pc) {
     v->cycle++;
+    if (!VU_STATIC) {                                    /* stall, then land what is due by then */
+        if ((up & 0x3F) < 0x3C) up_stall(v, up); else up_stall_sp(v, up);
+        if (!(up >> 31)) lo_prestall(v, lo);
+    }
     pipes_land(v);
     UpOut o;
     o.nf = 0;
