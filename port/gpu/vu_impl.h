@@ -152,6 +152,58 @@ static VU_INLINE v4f vfadd(v4f a, v4f b) { return a + b; }
 static VU_INLINE v4f vfsub(v4f a, v4f b) { return a - b; }
 static VU_INLINE v4f vfmul(v4f a, v4f b) { return a * b; }
 #endif
+
+/* The VU rounds toward zero, and SM2 depends on it (textures turn to noise otherwise).
+ * NEON always rounds to nearest, so there (VU_EMU_RZ) each result is corrected: the
+ * rounding error is found exactly (TwoSum; Dekker's product, split by masking off 12
+ * mantissa bits), and a result rounded away from zero steps back one ulp. */
+#ifndef VU_EMU_RZ
+#ifdef __ARM_NEON
+#define VU_EMU_RZ 1
+#else
+#define VU_EMU_RZ 0
+#endif
+#endif
+
+/* S rounded to nearest, ERR the exact remainder: S toward zero */
+static VU_INLINE v4f vtozero(v4f s, v4f err) {
+    v4u e = (v4u)err & vsplat(0x7FFFFFFF);
+    v4u fix = (v4u)(e != vsplat(0)) & (v4u)(e < vsplat(0x7F800000))       /* nonzero, not NaN */
+            & (v4u)((((v4u)s ^ (v4u)err) & vsplat(0x80000000)) != vsplat(0));  /* signs differ */
+    v4u inf = (v4u)(((v4u)s & vsplat(0x7FFFFFFF)) == vsplat(0x7F800000));   /* overflow: toward zero is max */
+    return (v4f)((v4u)s - ((fix | inf) & vsplat(1)));
+}
+
+static VU_INLINE v4f vzadd(v4f a, v4f b) {
+    v4f s = vfadd(a, b);
+    if (!VU_EMU_RZ) return s;
+    v4f bb = vfsub(s, a);
+    return vtozero(s, vfadd(vfsub(a, vfsub(s, bb)), vfsub(b, bb)));
+}
+
+static VU_INLINE v4f vzsub(v4f a, v4f b) {
+    if (!VU_EMU_RZ) return vfsub(a, b);
+    return vzadd(a, (v4f)((v4u)b ^ vsplat(0x80000000)));
+}
+
+static VU_INLINE v4f vzmul(v4f a, v4f b) {
+    v4f p = vfmul(a, b);
+    if (!VU_EMU_RZ) return p;
+    v4f ah = (v4f)((v4u)a & vsplat(0xFFFFF000)), bh = (v4f)((v4u)b & vsplat(0xFFFFF000));
+    v4f al = vfsub(a, ah), bl = vfsub(b, bh);
+    v4f err = vfadd(vfadd(vfadd(vfsub(vfmul(ah, bh), p), vfmul(ah, bl)), vfmul(al, bh)), vfmul(al, bl));
+    return vtozero(p, err);
+}
+
+/* int to float, toward zero */
+static VU_INLINE v4f vzitof(v4s i) {
+    v4f f = __builtin_convertvector(i, v4f);
+    if (!VU_EMU_RZ) return f;
+    v4u big = (v4u)((v4s)f >= (v4s)vsplat(0x4F000000));     /* f >= 2^31: above any int */
+    v4s back = __builtin_convertvector((v4f)((v4u)f & ~big), v4s);  /* exact (f is integral) */
+    v4u away = big | (v4u)((i >= (v4s)vsplat(0) & back > i) | (i < (v4s)vsplat(0) & back < i));
+    return (v4f)((v4u)f - (away & vsplat(1)));
+}
 static VU_INLINE v4u vload(const u32 *p) { v4u r; memcpy(&r, p, 16); return r; }
 
 /* clampu() on every field */
@@ -194,11 +246,11 @@ static VU_INLINE void arith(VU *v, UpOut *o, int kind, int fs, int ft, int bc, i
         v4f a = (v4f)vclamp(ra), b = (v4f)vclamp(rb);
         v4f r;
         switch (kind) {
-        case K_ADD: r = vfadd(a, b); break;
-        case K_SUB: r = vfsub(a, b); break;
-        case K_MUL: r = vfmul(a, b); break;
-        case K_MADD: r = vfadd((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vfmul(a, b))); break;
-        default: r = vfsub((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vfmul(a, b))); break;
+        case K_ADD: r = vzadd(a, b); break;
+        case K_SUB: r = vzsub(a, b); break;
+        case K_MUL: r = vzmul(a, b); break;
+        case K_MADD: r = vzadd((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vzmul(a, b))); break;
+        default: r = vzsub((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vzmul(a, b))); break;
         }
         out = vclamp((v4u)r);
         if (!o->nf) set_mac(v, vmac((v4u)r, out, dest));
@@ -288,7 +340,7 @@ static VU_INLINE void up_cvt(VU *v, u32 u, UpOut *o) { /* ITOF0/4/12/15, FTOI0/4
     v4u out;
     if (sp < 0x14) {
         static const float sc[4] = { 1.0f, 1.0f / 16, 1.0f / 4096, 1.0f / 32768 };
-        out = (v4u)vfmul(__builtin_convertvector((v4s)vload(v->vf[fs].u), v4f), (v4f)vsplat(FB(sc[sp & 3])));
+        out = (v4u)vfmul(vzitof((v4s)vload(v->vf[fs].u)), (v4f)vsplat(FB(sc[sp & 3])));   /* exact scale */
     } else {
         static const float sc[4] = { 1.0f, 16.0f, 4096.0f, 32768.0f };
         v4f x = vfmul((v4f)vclamp(vload(v->vf[fs].u)), (v4f)vsplat(FB(sc[sp & 3])));
