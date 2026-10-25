@@ -203,8 +203,29 @@ static void vstore(int reg, const int *mask, const f32 *v) {
     for (int i = 0; i < 4; i++) if (mask[i]) ee.vf[reg][i] = v[i];
 }
 
-static void vacc(const int *mask, const f32 *v) {
+static void vflags(const int *mask, const f32 *v);
+
+static void vacc(const int *mask, const f32 *v) {          /* (only FMAC ops write ACC: they set the flags) */
     for (int i = 0; i < 4; i++) if (mask[i]) ee.vacc[i] = v[i];
+    vflags(mask, v);
+}
+
+/* MAC flags (zero, sign, underflow, overflow; x in the high bit of each nibble)
+ * of an FMAC result, and status (current ZSUO and the sticky copies). The game
+ * reads them with CFC2 $vi17, e.g. VSUB to vf0 as a compare (003DCB2C). */
+static void vflags(const int *mask, const f32 *v) {
+    u32 mac = 0;
+    for (int i = 0; i < 4; i++) {
+        if (!mask[i]) continue;
+        u32 b, bit = 3 - i;
+        memcpy(&b, &v[i], 4);
+        if (!(b & 0x7F800000)) mac |= (b & 0x7FFFFF ? 0x101u : 1u) << bit;
+        else if ((b & 0x7F800000) == 0x7F800000) mac |= 0x1000u << bit;
+        if (b >> 31) mac |= 0x10u << bit;
+    }
+    u32 st = (mac & 0xF ? 1 : 0) | (mac & 0xF0 ? 2 : 0) | (mac & 0xF00 ? 4 : 0) | (mac & 0xF000 ? 8 : 0);
+    ee.vc[17] = mac;
+    ee.vc[16] = (ee.vc[16] & 0xFF0u) | st | st << 6;
 }
 
 void ee_vu0(u32 w) {
@@ -247,6 +268,7 @@ void ee_vu0(u32 w) {
             default: ee_unimpl(0, w); return;
             }
         }
+        if (fn >> 2 != 4 && fn >> 2 != 5 && fn != 0x2B && fn != 0x2F) vflags(mask, o);   /* not MAX, MINI */
         vstore(fd, mask, o);
         return;
     }
