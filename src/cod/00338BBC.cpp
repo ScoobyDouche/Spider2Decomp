@@ -48,7 +48,22 @@ extern "C" void func_003390E4(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339178);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339238);
+extern "C" void func_00328B3C__00339238(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" void func_0033AC28__00339238(void *) __asm__("func_0033AC28");
+extern "C" s32 D_005E1CB8__00339238 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0064F528__00339238 __asm__("D_0064F528");
+
+extern "C" void *func_00339238(void *arg0) {
+    func_0033AC28__00339238(arg0);
+    M2C_SFIELD(arg0, s8 *, 0x124) = 0;
+    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_0064F528__00339238;
+    M2C_SFIELD(arg0, s32 *, 0x114) = 0;
+    M2C_SFIELD(arg0, s32 *, 0x120) = 0;
+    if (D_005E1CB8__00339238 == 0) {
+        func_00328B3C__00339238(((void *)"handheld_item::handheld_item(const entity_id &, unsigned int = 0)"));
+    }
+    return arg0;
+}
 
 extern "C" M2C_UNK func_00328B3C__00339290(M2C_UNK *) __asm__("func_00328B3C");
 extern "C" M2C_UNK func_0033AC98__00339290(M2C_UNK **, s32) __asm__("func_0033AC98");
@@ -286,7 +301,28 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00338BBC", D_00649EF4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_0033A910);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_0033AC28);
+/* m2c --context */
+extern "C" s32 * func_00313808__0033AC28(void *, s32, s32) __asm__("func_00313808");
+extern "C" void func_00328B3C__0033AC28(s32) __asm__("func_00328B3C");
+extern "C" s32 func_00457A7C__0033AC28(s32) __asm__("func_00457A7C");
+extern "C" s32 D_005E1CB8__0033AC28 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_006500A0__0033AC28 __asm__("D_006500A0");
+
+extern "C" s32 *func_0033AC28(void *arg0, s32 arg1, s32 arg2) {
+    func_00313808__0033AC28(arg0, arg1, arg2);
+    M2C_SFIELD(arg0, s8 *, 0xD8) = 0;
+    M2C_SFIELD(arg0, s8 *, 0xD9) = 0;
+    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_006500A0__0033AC28;
+    M2C_SFIELD(arg0, s8 *, 0xDA) = 0;
+    M2C_SFIELD(arg0, s8 *, 0xDB) = 0;
+    M2C_SFIELD(arg0, s8 *, 0xDC) = 0;
+    func_00457A7C__0033AC28((s32) (arg0 + 0xE4));
+    M2C_SFIELD(arg0, s32 *, 0x104) = 0;
+    if (D_005E1CB8__0033AC28 == 0) {
+        func_00328B3C__0033AC28((s32) ((void *)"item::item(const entity_id &, unsigned int = 0)"));
+    }
+    return (s32 *) arg0;
+}
 
 extern "C" void func_00313884__0033AC98(M2C_UNK **, s32) __asm__("func_00313884");
 extern "C" void func_00328B3C__0033AC98(M2C_UNK *) __asm__("func_00328B3C");

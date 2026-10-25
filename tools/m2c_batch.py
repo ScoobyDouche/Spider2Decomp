@@ -805,12 +805,62 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
-                for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + real_vcalls(cpp)
-                            + dup_temps(cpp, name) if got else ()):
+                vc = real_vcalls(cpp)
+                for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
+                            + dup_temps(cpp, name) + struct_fields(cpp)
+                            + [x for v in vc for x in struct_fields(v)] if got else ()):
                     got2 = A.compile_words(PRELUDE + alt, wd, addr)
                     if got2 and A.matches(got2, addr, size):
                         return name, alt
     return None
+
+
+FIELD_SIZES = {"s8 *": 1, "u8 *": 1, "s16 *": 2, "u16 *": 2, "s32 *": 4, "u32 *": 4, "f32 *": 4,
+               "s64 *": 8, "u64 *": 8, "f64 *": 8}
+
+
+def struct_fields(cpp):
+    """m2c's fields as struct members (M2C_SFIELD): gcc 2.9's alias analysis
+    lets a global load move above a store to a struct member through a
+    pointer, but not above one through M2C_FIELD's cast; the game's source
+    used structs. Only fields at an offset aligned for their type."""
+    def rewrite(text):
+        out, i, n = [], 0, 0
+        while True:
+            j = text.find("M2C_FIELD(", i)
+            if j < 0:
+                out.append(text[i:])
+                return "".join(out), n
+            out.append(text[i:j])
+            k, depth, args, cur = j + len("M2C_FIELD("), 0, [], ""
+            while k < len(text):
+                ch = text[k]
+                if ch == ")" and depth == 0:
+                    break
+                depth += (ch == "(") - (ch == ")")
+                if ch == "," and depth == 0:
+                    args.append(cur)
+                    cur = ""
+                else:
+                    cur += ch
+                k += 1
+            args.append(cur)
+            inner, m = rewrite(args[0])
+            n += m
+            t, off = args[1].strip(), args[2].strip()
+            try:
+                o = int(off, 0)
+            except ValueError:
+                o = None
+            size = FIELD_SIZES.get(t, 4 if t.endswith("**") else None)
+            if len(args) == 3 and o is not None and o >= 0 and size and o % size == 0:
+                out.append(f"M2C_SFIELD({inner}, {t}, {off})")
+                n += 1
+            else:
+                out.append(f"M2C_FIELD({inner},{','.join(args[1:])})")
+            i = k + 1
+    new, n = rewrite(cpp)
+    return [new] if n else []
 
 
 STORE = re.compile(r"^(\s+)(?:M2C_FIELD\(|\*|[\w.]+(?:->|\[)).* = [^;]*;$")

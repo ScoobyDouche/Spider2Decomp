@@ -127,4 +127,14 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 #define M2C_FIELD(expr, type, offset) (*(type)((s8 *)(expr) + (offset)))
 
+/* A field as a member of a struct: gcc 2.9's alias analysis takes a store
+   to a struct member through a pointer to miss a fixed scalar (a global),
+   so a global load can move above it, as in the game's code; through
+   M2C_FIELD's cast it can't. */
+template <class P> struct M2C_D;
+template <class T> struct M2C_D<T *> { typedef T t; };
+template <class P, int O> struct M2C_S { char p[O]; typename M2C_D<P>::t v; };
+template <class P> struct M2C_S<P, 0> { typename M2C_D<P>::t v; };
+#define M2C_SFIELD(expr, type, offset) (((M2C_S<type, (offset)> *)(expr))->v)
+
 #endif /* M2C_MACROS_H */

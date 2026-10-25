@@ -237,4 +237,17 @@ extern "C" void func_00304208(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC)) & ~0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00304244);
+/* m2c --context */
+extern "C" void func_00328B3C__00304244(s32) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__00304244 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0064BF18__00304244 __asm__("D_0064BF18");
+
+extern "C" s32 *func_00304244(void *arg0, s32 arg1) {
+    M2C_SFIELD(arg0, s8 *, 8) = 1;
+    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_0064BF18__00304244;
+    M2C_SFIELD(arg0, s32 *, 4) = arg1;
+    if (D_005E1CB8__00304244 == 0) {
+        func_00328B3C__00304244((s32) ((void *)"skeleton_interface::skeleton_interface(conglomerate *)"));
+    }
+    return (s32 *) arg0;
+}

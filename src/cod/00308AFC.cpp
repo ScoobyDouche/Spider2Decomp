@@ -53,7 +53,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/00308AFC", func_00309F14);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00308AFC", D_006483C4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00308AFC", func_00309F60);
+/* m2c --context */
+extern "C" s32 * func_00313808__00309F60(void *, s32, s32) __asm__("func_00313808");
+extern "C" void func_00328B3C__00309F60(s32) __asm__("func_00328B3C");
+extern "C" void func_003B239C__00309F60(void *) __asm__("func_003B239C");
+extern "C" s32 D_005E1CB8__00309F60 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0064B480__00309F60 __asm__("D_0064B480");
+
+extern "C" s32 *func_00309F60(void *arg0, s32 arg1, s32 arg2) {
+    func_00313808__00309F60(arg0, arg1, arg2);
+    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_0064B480__00309F60;
+    func_003B239C__00309F60(arg0 + 0xD8);
+    M2C_SFIELD(arg0, s32 *, 0xFC) = 0;
+    if (D_005E1CB8__00309F60 == 0) {
+        func_00328B3C__00309F60((s32) ((void *)"switch_obj::switch_obj(const entity_id &, unsigned int = 0)"));
+    }
+    return (s32 *) arg0;
+}
 
 extern "C" int func_00309FBC(void) {
     return 0;
