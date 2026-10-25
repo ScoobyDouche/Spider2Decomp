@@ -133,43 +133,81 @@ typedef struct { int reg; u32 dest; Vec v; int acc; int has; int nf; } UpOut;
 
 enum { K_ADD, K_SUB, K_MUL, K_MADD, K_MSUB, K_MAX, K_MINI };
 
+/* The FMAC works on whole vectors (GCC vector types: SSE on the PC, NEON on the Vita).
+ * SSE rounds as MXCSR says (toward zero, set in vu_run); NEON always rounds to nearest
+ * and flushes denormals, so the Vita can be an ulp off. */
+typedef u32 v4u __attribute__((vector_size(16)));
+typedef s32 v4s __attribute__((vector_size(16)));
+typedef float v4f __attribute__((vector_size(16)));
+
+static VU_INLINE v4u vsplat(u32 x) { return (v4u){ x, x, x, x }; }
+#ifdef __ARM_NEON
+#include <arm_neon.h>
+/* GCC only puts float vector maths on NEON with -funsafe-math-optimizations */
+static VU_INLINE v4f vfadd(v4f a, v4f b) { return (v4f)vaddq_f32((float32x4_t)a, (float32x4_t)b); }
+static VU_INLINE v4f vfsub(v4f a, v4f b) { return (v4f)vsubq_f32((float32x4_t)a, (float32x4_t)b); }
+static VU_INLINE v4f vfmul(v4f a, v4f b) { return (v4f)vmulq_f32((float32x4_t)a, (float32x4_t)b); }
+#else
+static VU_INLINE v4f vfadd(v4f a, v4f b) { return a + b; }
+static VU_INLINE v4f vfsub(v4f a, v4f b) { return a - b; }
+static VU_INLINE v4f vfmul(v4f a, v4f b) { return a * b; }
+#endif
+static VU_INLINE v4u vload(const u32 *p) { v4u r; memcpy(&r, p, 16); return r; }
+
+/* clampu() on every field */
+static VU_INLINE v4u vclamp(v4u u) {
+    v4u s = u & vsplat(0x80000000), e = u & vsplat(0x7F800000);
+    v4u z = (v4u)(e == vsplat(0)), x = (v4u)(e == vsplat(0x7F800000));
+    u = (u & ~z) | (s & z);
+    return (u & ~x) | ((s | vsplat(0x7F7FFFFF)) & x);
+}
+
+/* OUT()'s MAC bits for the fields in DEST: R the raw results, OUT them clamped. */
+static VU_INLINE u32 vmac(v4u r, v4u out, u32 dest) {
+    const v4u lane = { 8, 4, 2, 1 };
+    v4u e = r & vsplat(0x7F800000);
+    v4u in = (v4u)((vsplat(dest) & lane) != vsplat(0));
+    v4u zr = (v4u)((out & vsplat(0x7FFFFFFF)) == vsplat(0));
+    v4u sg = (v4u)((r & vsplat(0x80000000)) != vsplat(0));
+    v4u un = (v4u)(e == vsplat(0)) & (v4u)((r & vsplat(0x7FFFFF)) != vsplat(0));
+    v4u ov = (v4u)(e == vsplat(0x7F800000));
+    v4u m = ((zr & lane) | ((sg & lane) << 4) | ((un & lane) << 8) | ((ov & lane) << 12)) & in;
+    return m[0] | m[1] | m[2] | m[3];
+}
+
+/* MAX/MINI: sign-magnitude compare of the raw bits as a signed integer */
+static VU_INLINE v4s vkey(v4u a) {
+    v4s neg = (v4s)a >> 31;
+    return ((v4s)(a & vsplat(0x7FFFFFFF)) ^ neg) - neg;
+}
+
 static VU_INLINE void arith(VU *v, UpOut *o, int kind, int fs, int ft, int bc, int src, u32 dest, int to_acc, int fd) {
-    u32 mac = 0;
-    float other = 0;
-    if (src == 1) other = F(v->i);
-    else if (src == 2) other = F(v->q);
-    if (kind >= K_MAX) {                 /* sign-magnitude compares of the raw bits (no flush, no flags) */
-        u32 ob = src == 1 ? v->i : v->q;
-        for (int c = 0; c < 4; c++) {
-            u32 a = v->vf[fs].u[c], b = src ? ob : v->vf[ft].u[bc >= 0 ? bc : c];
-            s32 ka = (a & 0x80000000) ? -(s32)(a & 0x7FFFFFFF) : (s32)a;
-            s32 kb = (b & 0x80000000) ? -(s32)(b & 0x7FFFFFFF) : (s32)b;
-            o->v.u[c] = (kind == K_MAX ? ka >= kb : ka <= kb) ? a : b;
-        }
-        o->reg = fd; o->acc = 0; o->dest = dest; o->has = 1;
-        return;
-    }
-    for (int c = 0; c < 4; c++) {
-        if (!(dest & (8 >> c))) continue;
-        float a = F(v->vf[fs].u[c]);
-        float b = src ? other : F(v->vf[ft].u[bc >= 0 ? bc : c]);
-        float r;
-        u32 dummy = 0;
+    v4u ra = vload(v->vf[fs].u);
+    v4u rb = src == 1 ? vsplat(v->i) : src == 2 ? vsplat(v->q)
+           : bc >= 0 ? vsplat(v->vf[ft].u[bc]) : vload(v->vf[ft].u);
+    v4u out;
+    if (kind >= K_MAX) {                 /* no flush, no flags */
+        v4u ge = (v4u)(kind == K_MAX ? vkey(ra) >= vkey(rb) : vkey(ra) <= vkey(rb));
+        out = (ra & ge) | (rb & ~ge);
+        to_acc = 0;
+    } else {
+        v4f a = (v4f)vclamp(ra), b = (v4f)vclamp(rb);
+        v4f r;
         switch (kind) {
-        case K_ADD: r = a + b; break;
-        case K_SUB: r = a - b; break;
-        case K_MUL: r = a * b; break;
-        case K_MADD: r = F(v->acc.u[c]) + BF(o->nf ? clampu(FB(a * b)) : OUT(a * b, c, &dummy)); break;
-        case K_MSUB: r = F(v->acc.u[c]) - BF(o->nf ? clampu(FB(a * b)) : OUT(a * b, c, &dummy)); break;
-        default: r = 0; break;
+        case K_ADD: r = vfadd(a, b); break;
+        case K_SUB: r = vfsub(a, b); break;
+        case K_MUL: r = vfmul(a, b); break;
+        case K_MADD: r = vfadd((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vfmul(a, b))); break;
+        default: r = vfsub((v4f)vclamp(vload(v->acc.u)), (v4f)vclamp((v4u)vfmul(a, b))); break;
         }
-        o->v.u[c] = o->nf ? clampu(FB(r)) : OUT(r, c, &mac);
+        out = vclamp((v4u)r);
+        if (!o->nf) set_mac(v, vmac((v4u)r, out, dest));
     }
+    memcpy(o->v.u, &out, 16);
     o->reg = to_acc ? 0 : fd;
     o->acc = to_acc;
     o->dest = dest;
     o->has = 1;
-    if (!o->nf) set_mac(v, mac);
 }
 
 /* The upper instructions, by group; each takes the whole word (constant in
@@ -247,16 +285,19 @@ static VU_INLINE void up_abc(VU *v, u32 u, UpOut *o) { /* xxxAbc */
 static VU_INLINE void up_cvt(VU *v, u32 u, UpOut *o) { /* ITOF0/4/12/15, FTOI0/4/12/15 */
     UF; SPF;
     up_stall_sp(v, u);
+    v4u out;
     if (sp < 0x14) {
         static const float sc[4] = { 1.0f, 1.0f / 16, 1.0f / 4096, 1.0f / 32768 };
-        for (int c = 0; c < 4; c++) o->v.u[c] = FB((float)v->vf[fs].s[c] * sc[sp & 3]);
+        out = (v4u)vfmul(__builtin_convertvector((v4s)vload(v->vf[fs].u), v4f), (v4f)vsplat(FB(sc[sp & 3])));
     } else {
         static const float sc[4] = { 1.0f, 16.0f, 4096.0f, 32768.0f };
-        for (int c = 0; c < 4; c++) {
-            float x = F(v->vf[fs].u[c]) * sc[sp & 3];
-            o->v.s[c] = x >= 2147483520.0f ? 0x7FFFFFFF : x <= -2147483648.0f ? (s32)0x80000000 : (s32)x;
-        }
+        v4f x = vfmul((v4f)vclamp(vload(v->vf[fs].u)), (v4f)vsplat(FB(sc[sp & 3])));
+        v4u big = (v4u)(x >= 2147483520.0f), small = (v4u)(x <= -2147483648.0f);
+        v4f xs = (v4f)((v4u)x & ~(big | small));          /* in range for the conversion */
+        out = ((v4u)__builtin_convertvector(xs, v4s) & ~(big | small))
+            | (big & vsplat(0x7FFFFFFF)) | (small & vsplat(0x80000000));
     }
+    memcpy(o->v.u, &out, 16);
     o->reg = ft; o->acc = 0; o->dest = dest; o->has = 1;
 }
 

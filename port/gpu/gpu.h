@@ -59,6 +59,7 @@ typedef struct {
     u64 prims, pixels, kicks, vu1_runs, vu1_cycles, mpg, unpacks, directs, images;
     u64 vu_us, gs_us, gl_us;                    /* time in VU1 programs (with their XGKICKs), GIF/GS, GL thread */
     u64 kick_us;                                /* the XGKICK part of both */
+    u64 vu1_icycles;                            /* VU1 cycles run by the interpreter (no translation) */
 } GpuStats;
 extern GpuStats gpu_stats;
 
