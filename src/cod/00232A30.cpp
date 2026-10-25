@@ -5,7 +5,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/00232A30", func_00232A30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00232A30", func_0023317C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00232A30", func_00233200);
+extern "C" s32 D_005E06EC__00233200 __asm__("D_005E06EC");
+extern "C" M2C_UNK D_0063F928__00233200 __asm__("D_0063F928");
+extern "C" void *func_00233200(void *arg0, s32 arg1)
+{
+  s32 htmp_0;
+  s32 temp_3;
+  htmp_0 = D_005E06EC__00233200;
+  *((M2C_UNK **) (((s8 *) arg0) + 0x18)) = &D_0063F928__00233200;
+  temp_3 = htmp_0 + 1;
+  D_005E06EC__00233200 = temp_3;
+  *((s32 *) (((s8 *) arg0) + 0xC)) = temp_3;
+  if (temp_3 == 0)
+  {
+    D_005E06EC__00233200 = 1;
+    *((s32 *) (((s8 *) arg0) + 0xC)) = 1;
+  }
+  *((s32 *) (((s8 *) arg0) + 0x10)) = arg1;
+  *((s32 *) (((s8 *) arg0) + 0x14)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0)) = 0;
+  *((s32 *) (((s8 *) arg0) + 4)) = 0;
+  *((s32 *) (((s8 *) arg0) + 8)) = 0;
+  return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00232A30", func_0023324C);
 

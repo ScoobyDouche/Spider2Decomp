@@ -26,7 +26,24 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0036EBB0", D_006547F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036ECBC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EDC0);
+extern "C" void func_0036EDC0(void *arg0)
+{
+  void *var_2;
+  s32 var_3;
+  var_3 = 4;
+  *((u32 *) (((s8 *) arg0) + 8)) = 0;
+  *((u32 *) (((u8 *) arg0) + 0xC)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x38)) = 0;
+  var_2 = arg0 + 0x24;
+  do
+  {
+    *((s32 *) ((-0x14) + ((u8 *) var_2))) = 0;
+    var_3 -= 1;
+    *((u32 *) (((s32 *) var_2) + 0)) = 0;
+    var_2 += 4;
+  }
+  while (var_3 >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EDF8);
 
