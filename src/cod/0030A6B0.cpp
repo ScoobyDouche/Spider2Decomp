@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A6B0);
 
@@ -25,7 +26,21 @@ extern "C" void func_0030A810(u32 *param_1,u32 param_2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A890);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A900);
+/* m2c --context */
+extern "C" void func_0030A900(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x4B) = 1;
+    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+    M2C_FIELD(arg0, s8 *, 0x5A) = 2;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s8 *, 0x5F) = 0;
+    M2C_FIELD(arg0, s16 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 0x40);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A948);
 

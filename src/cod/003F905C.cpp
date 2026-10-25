@@ -24,7 +24,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9708);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9800);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9920);
+/* m2c --context */
+extern "C" void func_003F9920(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s16 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = -1;
+    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD4) = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9970);
 

@@ -1142,15 +1142,20 @@ def rotate_stores(cpp, limit=8):
             runs.append((i, j))
         i = j
 
-    def rot(rs):
+    def rot(rs, k=0):
         out = lines[:]
         for a, b in rs:
-            out[a:b] = lines[a + 1:b] + [lines[a]]
+            if b - a - k >= 2:
+                out[a + k:b] = lines[a + k + 1:b] + [lines[a + k]]
         return "\n".join(out)
 
     cands = [rot([r]) for r in runs[:limit]]
     if len(runs) > 1:
         cands.append(rot(runs))
+    # the run's first store or two may stay put (another width, a store the
+    # scheduler had no reason to move): rotate the rest
+    for k in (1, 2):
+        cands += [c for c in (rot([r], k) for r in runs[:limit] if r[1] - r[0] - k >= 2) if c not in cands]
     return cands
 
 
