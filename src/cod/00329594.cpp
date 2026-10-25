@@ -7,7 +7,49 @@ INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_003299A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329A74);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329AF8);
+/* ghidra */
+typedef void code(...);
+extern "C" int * D_005E1DD8;
+extern "C" int * D_005E1DDC;
+
+extern "C" void func_00329AF8(int *param_1)
+{
+  int iVar1;
+  if (!(((int *) param_1[1]) == ((int *) 0x0)))
+  {
+    *((int *) param_1[1]) = *param_1;
+  }
+  else
+  {
+    if (D_005E1DD8 == param_1)
+    {
+      D_005E1DD8 = (int *) (*param_1);
+    }
+    else
+    {
+      if (D_005E1DDC != param_1)
+      {
+        iVar1 = *param_1;
+        goto LAB_00329b40;
+      }
+      D_005E1DDC = (int *) (*param_1);
+    }
+  }
+  iVar1 = *param_1;
+  LAB_00329b40:
+  if (!(iVar1 == 0))
+  {
+    *((int *) (iVar1 + 4)) = param_1[1];
+    param_1[1] = 0;
+  }
+  else
+  {
+    param_1[1] = 0;
+  }
+
+  *param_1 = 0;
+  return;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00329594", D_00649BE8);
 

@@ -201,7 +201,17 @@ extern "C" s32 func_00443CC0(void *arg0, s32, void *arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00443CF4);
+/* ghidra */
+typedef void code(...);
+
+extern "C" s32 func_00443CF4(int param_1)
+{
+  if (((2 & (*((u32 *) (0x2c + param_1)))) == 0) && (0 == (4 & (*((s32 *) (param_1 + 0x2c))))))
+  {
+    return 0;
+  }
+  return *((s32 *) (param_1 + 0xc));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00443D1C);
 

@@ -84,7 +84,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B670);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B6F4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B778);
+/* ghidra */
+typedef void code(...);
+extern "C" f32 func_00315DAC__0031B778(void *) __asm__("func_00315DAC");
+extern "C" s32 func_0040FE40__0031B778(void *) __asm__("func_0040FE40");
+
+extern "C" void func_0031B778(s32 param_1)
+{
+  int iVar1;
+  s32 lVar2;
+  lVar2 = func_0040FE40__0031B778((*((int *) (0xd0 + ((int) param_1)))) + 0x24);
+  if (!(lVar2 == 0))
+  {
+    iVar1 = *((int *) lVar2);
+    (*(*((code **) (iVar1 + 0x4cc))))(((int) ((int *) lVar2)) + ((int) (*((short *) (iVar1 + 0x4c8)))));
+  }
+  else
+  {
+    func_00315DAC__0031B778(param_1);
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B7D4);
 

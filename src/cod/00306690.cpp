@@ -38,7 +38,49 @@ extern "C" void func_00306BC0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00306690", func_00306C20);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E1978;
+extern "C" int D_005E197C;
+
+extern "C" void func_00306C20(int param_1)
+{
+  int iVar1;
+  if (!(0 == (*((int *) (param_1 + 0xd4)))))
+  {
+    *((s32 *) ((*((int *) (param_1 + 0xd4))) + 0xd0)) = *((s32 *) (0xd0 + param_1));
+  }
+  else
+  {
+    if (D_005E1978 == param_1)
+    {
+      D_005E1978 = *((int *) (0xd0 + param_1));
+    }
+    else
+    {
+      if (D_005E197C != param_1)
+      {
+        iVar1 = *((int *) (0xd0 + param_1));
+        goto LAB_00306c68;
+      }
+      D_005E197C = *((int *) (0xd0 + param_1));
+    }
+  }
+  iVar1 = *((int *) (0xd0 + param_1));
+  LAB_00306c68:
+  if (!(!(!(iVar1 == 0))))
+  {
+    *((s32 *) (iVar1 + 0xd4)) = *((s32 *) (param_1 + 0xd4));
+    *((s32 *) (param_1 + 0xd4)) = 0;
+  }
+  else
+  {
+    *((s32 *) (param_1 + 0xd4)) = 0;
+  }
+
+  *((u32 *) (param_1 + 0xd0)) = 0;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00306690", func_00306C84);
 

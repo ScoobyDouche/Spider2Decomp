@@ -79,7 +79,28 @@ extern "C" void func_0051C944(void *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C9A4);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_0051C9A4(int param_1, u32 *param_2, int param_3)
+{
+  u32 uVar1;
+  s32 *puVar2;
+  __typeof__(-8) xtmp_2 = -8;
+  __typeof__(8 * param_3) xtmp_0 = 8 * param_3;
+  uVar1 = 0;
+  puVar2 = (u32 *) (param_1 + (xtmp_0 + xtmp_2));
+  for (; param_3 != 0; param_3 = param_3 + (-1))
+  {
+    *((u32 *) (*puVar2)) = uVar1;
+    uVar1 = *puVar2;
+    __typeof__(-2) xtmp_1 = -2;
+    puVar2 = puVar2 + xtmp_1;
+  }
+
+  *param_2 = uVar1;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C9DC);
 

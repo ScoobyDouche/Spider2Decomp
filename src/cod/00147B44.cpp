@@ -39,7 +39,24 @@ extern "C" s32 func_0014847C(void *arg0) {
     return M2C_FIELD(temp_2, s32 *, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00147B44", func_00148498);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 * func_00140230__00148498(void *) __asm__("func_00140230");
+
+extern "C" u32 func_00148498(s32 param_1, int param_2)
+{
+  int iVar1;
+  iVar1 = *((int *) (param_2 + 0x164));
+  if (!(iVar1 == 0))
+  {
+    (*(*((code **) ((*((int *) (iVar1 + 0x14))) + 0xa4))))(param_1, iVar1 + (*((short *) ((*((int *) (iVar1 + 0x14))) + 0xa0))));
+  }
+  else
+  {
+    func_00140230__00148498(param_1);
+  }
+  return param_1;
+}
 
 /* m2c --context */
 struct func_001484E8_V1B { char pad[20]; };

@@ -1947,7 +1947,49 @@ extern "C" void func_003913EC(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0039144C);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E2450;
+extern "C" int D_005E2454;
+
+extern "C" void func_0039144C(int param_1)
+{
+  int iVar1;
+  if (!((*((int *) (param_1 + 0x94))) == 0))
+  {
+    *((u32 *) ((*((int *) (param_1 + 0x94))) + 0x90)) = *((u32 *) (param_1 + 0x90));
+  }
+  else
+  {
+    if (D_005E2450 == param_1)
+    {
+      D_005E2450 = *((int *) (param_1 + 0x90));
+    }
+    else
+    {
+      if (D_005E2454 != param_1)
+      {
+        iVar1 = *((int *) (param_1 + 0x90));
+        goto LAB_00391494;
+      }
+      D_005E2454 = *((int *) (param_1 + 0x90));
+    }
+  }
+  iVar1 = *((int *) (param_1 + 0x90));
+  LAB_00391494:
+  if (iVar1 == 0)
+  {
+    *((u32 *) (param_1 + 0x94)) = 0;
+  }
+  else
+  {
+    *((u32 *) (0x94 + iVar1)) = *((u32 *) (param_1 + 0x94));
+    *((u32 *) (param_1 + 0x94)) = 0;
+  }
+
+  *((u32 *) (param_1 + 0x90)) = 0;
+  return;
+}
 
 __asm__(".section .rodata\n"
         "    .float 1\n"
@@ -2262,10 +2304,10 @@ extern "C" void func_0039509C(void *arg0) {
 }
 
 extern "C" M2C_UNK func_00310098(s32);
-extern "C" M2C_UNK func_0039144C();
+extern "C" M2C_UNK func_0039144C__ext() __asm__("func_0039144C");
 
 extern "C" void func_003950D0(s32 arg0) {
-    func_0039144C();
+    func_0039144C__ext();
     func_00310098(arg0);
 }
 

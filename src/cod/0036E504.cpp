@@ -68,7 +68,21 @@ extern "C" void func_0036E7FC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036E8AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036E9F8);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_0034BE34__0036E9F8(void *, s32, s32) __asm__("func_0034BE34");
+
+extern "C" void func_0036E9F8(u8 *param_1, s32 param_2)
+{
+  *((u32 *) (param_1 + 0x20)) = param_2;
+  param_1[0x30] = 1;
+  *param_1 = 1;
+  if (0 != (*((int *) (param_1 + 8))))
+  {
+    func_0034BE34__0036E9F8(*((s32 *) (0x1c + param_1)), 0, 0);
+  }
+  return;
+}
 
 extern "C" void **func_0040FCB8__0036EA34(void *) __asm__("func_0040FCB8");
 

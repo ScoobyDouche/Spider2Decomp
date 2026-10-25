@@ -123,7 +123,41 @@ extern "C" void func_003F6C34(void *arg0, s32 arg1, s32, s32 *arg3) {
     func_003F6878__003F6C34((M2C_FIELD(arg0, s32 *, 0x90)), arg1, (M2C_FIELD(arg0, s32 *, 0x90)), arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6CB8);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E545C;
+
+extern "C" void func_003F6CB8(int param_1)
+{
+  int iVar1;
+  if (!((*((int *) (param_1 + 8))) == 0))
+  {
+    *((u32 *) ((*((int *) (param_1 + 8))) + 4)) = *((u32 *) (param_1 + 4));
+  }
+  else
+  {
+    if (D_005E545C != param_1)
+    {
+      iVar1 = *((int *) (param_1 + 4));
+      goto LAB_003f6ce8;
+    }
+    D_005E545C = *((int *) (param_1 + 4));
+  }
+  iVar1 = *((int *) (param_1 + 4));
+  LAB_003f6ce8:
+  if (!(!(iVar1 == 0)))
+  {
+    *((u32 *) (param_1 + 8)) = 0;
+  }
+  else
+  {
+    *((u32 *) (iVar1 + 8)) = *((u32 *) (8 + param_1));
+    *((u32 *) (param_1 + 8)) = 0;
+  }
+
+  *((u32 *) (param_1 + 4)) = 0;
+  return;
+}
 
 __asm__(".section .rodata\n"
         "    .float 1\n"

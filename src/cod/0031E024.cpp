@@ -69,7 +69,49 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E570);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E848);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E8F0);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E1BFC;
+extern "C" int D_005E1C00;
+
+extern "C" void func_0031E8F0(int param_1)
+{
+  int iVar1;
+  if (!((*((int *) (0x94 + param_1))) == 0))
+  {
+    *((u32 *) ((*((int *) (param_1 + 0x94))) + 0x90)) = *((u32 *) (param_1 + 0x90));
+  }
+  else
+  {
+    if (D_005E1BFC == param_1)
+    {
+      D_005E1BFC = *((int *) (param_1 + 0x90));
+    }
+    else
+    {
+      if (D_005E1C00 != param_1)
+      {
+        iVar1 = *((int *) (param_1 + 0x90));
+        goto LAB_0031e938;
+      }
+      D_005E1C00 = *((int *) (param_1 + 0x90));
+    }
+  }
+  iVar1 = *((int *) (param_1 + 0x90));
+  LAB_0031e938:
+  if (iVar1 == 0)
+  {
+    *((u32 *) (0x94 + param_1)) = 0;
+  }
+  else
+  {
+    *((u32 *) (iVar1 + 0x94)) = *((u32 *) (0x94 + param_1));
+    *((u32 *) (param_1 + 0x94)) = 0;
+  }
+
+  *((u32 *) (param_1 + 0x90)) = 0;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E954);
 

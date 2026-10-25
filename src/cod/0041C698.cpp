@@ -210,7 +210,20 @@ extern "C" void func_0041EE24(void) {
     func_0041EE78();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EE40);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003C7EA0__0041EE40(s32) __asm__("func_003C7EA0");
+
+extern "C" void func_0041EE40(int param_1)
+{
+  u32 *puVar1;
+  puVar1 = (u32 *) func_003C7EA0__0041EE40(0xc);
+  *((u32 **) (0x58 + param_1)) = puVar1;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  *puVar1 = 0;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EE78);
 
