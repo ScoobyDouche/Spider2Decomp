@@ -579,7 +579,9 @@ def place(name, code):
     line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
     if line not in t:
         return False
-    have = decls(t)
+    # (only declarations ahead of the function count: one further down,
+    # from a function placed after it, isn't visible yet)
+    have = decls(t.partition(line)[0])
     keep = []
     for l in code.rstrip("\n").split("\n"):
         m = decl_re.match(l)

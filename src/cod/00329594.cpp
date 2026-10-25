@@ -5,7 +5,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329594);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_003299A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329A74);
+/* ghidra */
+typedef void code(...);
+extern "C" int * D_005E1DDC;
+extern "C" int * D_005E1DD8;
+extern "C" void func_00329AF8__00329A74(void *) __asm__("func_00329AF8");
+extern "C" s32 func_00331148__00329A74(void *) __asm__("func_00331148");
+
+extern "C" void func_00329A74(int *param_1)
+{
+  int iVar1;
+  func_00329AF8__00329A74(param_1);
+  if (!(((((*((char *) (((int) param_1) + 0x27))) == '\0') && ((*((char *) (((int) param_1) + 0x25))) == '\0')) && ((*((char *) (((int) param_1) + 0x29))) == '\0')) && ((iVar1 = func_00331148__00329A74(param_1), iVar1 == 0))))
+  {
+    *param_1 = (int) D_005E1DDC;
+    D_005E1DDC = param_1;
+  }
+  else
+  {
+    *param_1 = (int) D_005E1DD8;
+    D_005E1DD8 = param_1;
+  }
+  if ((*param_1) != 0)
+  {
+    *((int **) ((*param_1) + 4)) = param_1;
+  }
+  return;
+}
 
 /* ghidra */
 typedef void code(...);

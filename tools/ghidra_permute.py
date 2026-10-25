@@ -29,11 +29,12 @@ def search(entry):
     name = entry["name"]
     addr = int(name[5:], 16)
     head, body = split(entry["cpp"], name)
-    ast = P.parse("typedef int code();\n" + body.replace("typedef s32 code(...);", "")) if head else None
+    code = re.search(r"\bcode(?:_[0-9A-F]{8})?\b", entry["cpp"])
+    skip = f"typedef int {code.group(0) if code else 'code'}();\n"
+    ast = P.parse(skip + body) if head else None
     if ast is None:
         return None
     # the extra typedef is the first ext after TYPEDEFS; render() keeps it, drop it
-    skip = "typedef int code();\n"
 
     def cpp_of(a):
         text = P.render(a)

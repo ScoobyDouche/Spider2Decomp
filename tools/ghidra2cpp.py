@@ -258,15 +258,126 @@ def symbolize(name, cpp):
     return head[:k + 1] + "\n".join(dict.fromkeys(decls)) + ("\n" if decls else "") + head[k + 1:] + body
 
 
+GVCALL = re.compile(r"\(\*\*\(code \*\*\)\(([^()]+?|\*\([^()]*\)\([^()]*\)) \+ (0x[0-9a-f]+|\d+)\)\)\s*\(")
+CAST = re.compile(r"^\((?:int|s32|u32|void \*|char \*|int \*|int \*\*)\) ?")
+
+
+def strip_cast(x):
+    x = CAST.sub("", x.strip())
+    while x.startswith("(") and x.endswith(")") and _balanced(x[1:-1]):
+        x = x[1:-1].strip()
+    return x
+
+
+def _balanced(x):
+    depth = 0
+    for ch in x:
+        depth += (ch == "(") - (ch == ")")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def _top_split(x, sep):
+    """x split at its last top-level `sep`, or None."""
+    depth, cut = 0, -1
+    for k, ch in enumerate(x):
+        depth += (ch in "([") - (ch in ")]")
+        if depth == 0 and x.startswith(sep, k):
+            cut = k
+    return (x[:cut], x[cut + len(sep):]) if cut >= 0 else None
+
+
+def ghidra_vcalls(cpp, name):
+    """Ghidra's vtable walks as real C++ virtual calls (see
+    m2c_batch.real_vcalls: the game's virtual calls load the delta before the
+    function pointer, which only a real virtual call reproduces)."""
+    # v = *(T *)(obj + off) or v = *(T *)obj: v is obj's vtable pointer
+    vdef = {}
+    for m in re.finditer(r"^\s+(\w+) = \*(.+);$", cpp, re.M):
+        rest = m.group(2).strip()
+        cm = re.match(r"^\([\w ]+\*+\)", rest)
+        addr = strip_cast(rest[cm.end():] if cm else rest)
+        sp = _top_split(addr, " + ")
+        if sp and re.fullmatch(r"0x[0-9a-f]+|\d+", sp[1].strip()):
+            vdef[m.group(1)] = (strip_cast(sp[0]), int(sp[1].strip(), 0))
+        else:
+            vdef[m.group(1)] = (addr, 0)
+    fm = re.search(rf'^extern "C" [^\n]*\b{name}\([^;]*\) \{{$', cpp, re.M)
+    if not fm:
+        return None
+    defs, out, pos = [], [], 0
+    for m in GVCALL.finditer(cpp):
+        vt, f = m.group(1).strip(), int(m.group(2), 0)
+        c, depth = m.end(), 0     # the call's closing paren
+        while c < len(cpp) and not (depth == 0 and cpp[c] == ")"):
+            depth += (cpp[c] in "([") - (cpp[c] in ")]")
+            c += 1
+        args = M.split_args(cpp[m.end():c])
+        if not args:
+            continue
+        sp = _top_split(args[0], " + ")
+        dm = sp and re.fullmatch(r"(?:\(int\) ?)?\*\(short \*\)\((.+) \+ (0x[0-9a-f]+|\d+)\)", sp[1].strip())
+        if not dm or dm.group(1).strip() != vt:
+            continue
+        this, d = strip_cast(sp[0]), int(dm.group(2), 0)
+        if d != f - 4 or d < 8 or (d - 8) % 8:
+            continue
+        if strip_cast(vt.lstrip("*")) == this and vt.startswith("*"):
+            voff = 0
+        elif vdef.get(vt, (None,))[0] == this:
+            voff = vdef[vt][1]
+        else:
+            continue
+        line = cpp[cpp.rfind("\n", 0, m.start()) + 1:m.start()]
+        rt = "s32" if re.search(r"[=(,]\s*(\([\w *]+\))?\s*$", line) or "return" in line else "void"
+        cls = f"{name}_GV{len(defs) + 1}"
+        base = f"struct {cls}B {{ char pad[{voff}]; }};\n" if voff else ""
+        virt = " ".join(f"virtual void v{k}();" for k in range((d - 8) // 8))
+        defs.append(base + f"struct {cls}{' : ' + cls + 'B' if voff else ''} {{ {virt} virtual {rt} "
+                    f"f({', '.join(['s32'] * (len(args) - 1))}); }};\n")
+        out.append(cpp[pos:m.start()] + f"(({cls} *)({this}))->f({', '.join(args[1:])})")
+        pos = c + 1
+    if not defs:
+        return None
+    body = "".join(out) + cpp[pos:]
+    at = body.index(fm.group(0))
+    return body[:at] + "".join(defs) + body[at:]
+
+
+IFELSE = re.compile(r"^( *)if \((.*)\) \{\n((?:\1  .*\n|\n)*?)\1\}\n\1else \{\n((?:\1  .*\n|\n)*?)\1\}\n", re.M)
+
+
+def invert_ifs(cpp):
+    """Each `if (c) {A} else {B}` written `if (!(c)) {B} else {A}` (one
+    variant per if, and one with all): gcc 2.9 lays the then-block out
+    first, and Ghidra doesn't keep the source's choice."""
+    sites = list(IFELSE.finditer(cpp))
+
+    def flip(ms):
+        out = cpp
+        for m in sorted(ms, key=lambda m: -m.start()):
+            ind = m.group(1)
+            out = (out[:m.start()] + f"{ind}if (!({m.group(2)})) {{\n{m.group(4)}{ind}}}\n{ind}else {{\n"
+                   f"{m.group(3)}{ind}}}\n" + out[m.end():])
+        return out
+    alts = [flip([m]) for m in sites[:6]]
+    if len(sites) > 1:
+        alts.append(flip(sites))
+    return alts
+
+
 def variants(name, text):
     out = []
     for wide in (False, True):
         for fnret in ("void", "s32"):
             c = convert(name, text, wide, fnret)
             for v in (symbolize(name, c), c) if c else ():
-                if v not in out:
-                    out.append(v)
-    return out
+                for v2 in (v, ghidra_vcalls(v, name)):
+                    if v2 and v2 not in out:
+                        out.append(v2)
+    # a typedef per function: two functions in one file may disagree on it
+    return [re.sub(r"\bcode\b", f"code_{name[5:]}", v) for v in out]
 
 
 def survey(item):

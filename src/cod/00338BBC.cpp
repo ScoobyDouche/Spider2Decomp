@@ -272,7 +272,7 @@ extern "C" void func_0033A820(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0xC6) = (u16) (M2C_FIELD(arg0, u16 *, 0xC6) & 0x7FFF);
 }
 
-extern "C" M2C_UNK func_0033A8AC();
+extern "C" M2C_UNK func_0033A8AC__ext() __asm__("func_0033A8AC");
 extern "C" s32 func_0033B5F8(void *);
 extern "C" void *D_005E1ED4;
 extern "C" void *D_005E1ED8;
@@ -281,7 +281,7 @@ extern "C" void func_0033A830(void *arg0) {
     void *temp_2;
     void *temp_3;
 
-    func_0033A8AC();
+    func_0033A8AC__ext();
     if ((func_0033B5F8(arg0) == 0) || (temp_3 = M2C_FIELD(arg0, void **, 0), (M2C_FIELD(temp_3, s32 (**)(void *), 0x19C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x198)) != 0))) {
         M2C_FIELD(arg0, void **, 0xD0) = (void *) D_005E1ED8;
         D_005E1ED8 = arg0;
@@ -295,7 +295,49 @@ extern "C" void func_0033A830(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_0033A8AC);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E1ED4__0033A8AC __asm__("D_005E1ED4");
+extern "C" int D_005E1ED8__0033A8AC __asm__("D_005E1ED8");
+
+extern "C" void func_0033A8AC(int param_1)
+{
+  int iVar1;
+  if (!(0 == (*((int *) (param_1 + 0xd4)))))
+  {
+    *((u32 *) ((*((int *) (param_1 + 0xd4))) + 0xd0)) = *((u32 *) (0xd0 + param_1));
+  }
+  else
+  {
+    if (D_005E1ED4__0033A8AC == param_1)
+    {
+      D_005E1ED4__0033A8AC = *((int *) (0xd0 + param_1));
+    }
+    else
+    {
+      if (D_005E1ED8__0033A8AC != param_1)
+      {
+        iVar1 = *((int *) (param_1 + 0xd0));
+        goto LAB_0033a8f4;
+      }
+      D_005E1ED8__0033A8AC = *((int *) (0xd0 + param_1));
+    }
+  }
+  iVar1 = *((int *) (param_1 + 0xd0));
+  LAB_0033a8f4:
+  if (0 == iVar1)
+  {
+    *((u32 *) (0xd4 + param_1)) = 0;
+  }
+  else
+  {
+    *((s32 *) (0xd4 + iVar1)) = *((s32 *) (param_1 + 0xd4));
+    *((s32 *) (param_1 + 0xd4)) = 0;
+  }
+
+  *((s32 *) (param_1 + 0xd0)) = 0;
+  return;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00338BBC", D_00649EF4);
 
