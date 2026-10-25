@@ -23,6 +23,20 @@ extern "C" void func_0020E060(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fpar
 
 INCLUDE_ASM("asm/nonmatchings/cod/0020DC24", func_0020E0B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0020DC24", func_0020E6F4);
+/* ghidra */
+typedef s32 code(...);
+extern "C" void func_002F9E1C__0020E6F4(s32) __asm__("func_002F9E1C");
+extern "C" s32 func_0040FD8C__0020E6F4(void *) __asm__("func_0040FD8C");
+
+extern "C" int func_0020E6F4(int *param_1,int param_2) {
+  int iVar1;
+  
+  iVar1 = (**(code **)(*param_1 + 0x224))((int)param_1 + (int)*(short *)(*param_1 + 0x220));
+  if (*(char *)(param_2 + 0x73) == '\0') {
+    func_002F9E1C__0020E6F4(iVar1);
+    iVar1 = func_0040FD8C__0020E6F4((void *)(param_2 + 0x48));
+  }
+  return iVar1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0020DC24", func_0020E744);

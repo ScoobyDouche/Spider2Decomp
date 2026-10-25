@@ -79,8 +79,10 @@ def safe(entry):
 
 def main():
     maxd = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    left = set(re.findall(r'INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\)',
+                          "".join(p.read_text() for p in (A.ROOT / "src/cod").glob("*.cpp"))))
     todo = [e for e in json.loads((A.ROOT / "build/ghidra_survey.json").read_text())
-            if e.get("dist") and e["dist"] <= maxd]
+            if e.get("dist") and e["dist"] <= maxd and e["name"] in left]
     todo.sort(key=lambda e: e["dist"])
     print(f"{len(todo)} functions", file=sys.stderr)
     res = []
