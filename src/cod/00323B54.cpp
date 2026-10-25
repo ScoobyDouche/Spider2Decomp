@@ -245,7 +245,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328AAC);
 extern "C" void func_00328B3C(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00328B44);
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_0068060C;
+__asm__(".set D_0068060C, D_00680600 + 0xc");
+extern "C" void func_00328BBC__00328B44() __asm__("func_00328BBC");
+extern "C" s32 func_0033EED8__00328B44(s32) __asm__("func_0033EED8");
+extern "C" s32 func_003C7EC8__00328B44(s32) __asm__("func_003C7EC8");
+
+extern "C" u8 D_005E1CD8;
+extern "C" void func_00328B44() {
+  D_0068060C = func_003C7EC8__00328B44(0x14000);
+  func_00328BBC__00328B44();
+  func_0033EED8__00328B44(((s32)&D_005E1CD8));
+  return;
+}
 
 extern "C" M2C_UNK func_003C7F0C(s32);
 extern "C" M2C_UNK D_00680600;

@@ -3,6 +3,7 @@
 Group survey near misses by what differs.
 
     .venv/bin/python3 tools/survey_diff.py [MAXDIST]      # default 4
+    SURVEY=ghidra_survey .venv/bin/python3 tools/survey_diff.py 6   # another survey file
 
 Recompiles each build/survey.json entry with dist <= MAXDIST, aligns our
 instructions with the original (relocated fields masked as in permute.py) and
@@ -20,6 +21,7 @@ import m2c_batch as M
 import permute as P
 
 ROOT = Path(__file__).resolve().parent.parent
+SURVEY = os.environ.get("SURVEY", "survey")
 OBJDUMP = ROOT / ".venv/bin/mips-linux-gnu-objdump"
 
 
@@ -74,11 +76,11 @@ def main():
     left = set()
     for f in (ROOT / "src").rglob("*.cpp"):
         left |= set(re.findall(r'^INCLUDE_ASM\("[^"]+", (func_\w+)\);', f.read_text(), re.M))
-    entries = [e for e in json.loads((ROOT / "build/survey.json").read_text())
+    entries = [e for e in json.loads((ROOT / f"build/{SURVEY}.json").read_text())
                if e["status"] == "dist" and e["dist"] <= maxd and e["name"] in left]
     with Pool(os.cpu_count()) as pool:
         res = [r for r in pool.imap_unordered(diff_entry, entries, chunksize=4) if r]
-    (ROOT / "build/survey_diff.json").write_text(json.dumps(dict(res), indent=0))
+    (ROOT / f"build/{SURVEY}_diff.json").write_text(json.dumps(dict(res), indent=0))
     # sole: functions where this is the only kind of difference (fix it, they match)
     count, sole, ex = collections.Counter(), collections.Counter(), {}
     for name, hunks in res:

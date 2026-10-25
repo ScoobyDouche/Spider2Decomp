@@ -102,6 +102,7 @@ def convert(name, text, wide=False, fnret="void"):
     for pat, rep in TYPES:
         body = re.sub(pat, rep.format(w=w, wb=wb), body)
     decls = [f"typedef {fnret} code(...);"]
+    syms = asm_symbols(name)
     for gname, addr, size, gtype in globs:
         sym = f"D_{addr.upper()}"
         for pat, rep in TYPES:
@@ -116,6 +117,13 @@ def convert(name, text, wide=False, fnret="void"):
         if base not in KNOWN:   # Ghidra's own names (pointer, addr, string, ...)
             gtype = gtype.replace(base, {1: "u8", 2: "u16"}.get(int(size), "u32") if base != "pointer"
                                   else "void *").replace("void * *", "void **")
+        a = int(addr, 16)
+        if a in syms and syms[a][1]:
+            # inside a bigger object: the link only knows that object's
+            # symbol; define ours in the assembly as symbol + offset (writing
+            # it as an offset in C changes gcc's code)
+            base_sym, off = syms[a]
+            decls.append(f'__asm__(".set {sym}, {base_sym} + {off:#x}");')
         body = re.sub(rf"\b_?{re.escape(gname)}\b", sym, body)
         decls.append(f'extern "C" {gtype} {sym}{arr};')
     # the function itself
@@ -208,13 +216,56 @@ def call_args(text, i):
     return M.split_args(inner) if inner else []
 
 
+def asm_symbols(name):
+    """address -> (symbol, offset) for every %lo() the function's asm uses."""
+    paths = list((ROOT / "asm/nonmatchings/cod").glob(f"*/{name}.s"))
+    out = {}
+    for sym, off in re.findall(r"%lo\(((?:D|func)_[0-9A-F]{8})(?: \+ (0x[0-9A-F]+|\d+))?\)",
+                               paths[0].read_text() if paths else ""):
+        o = int(off, 0) if off else 0
+        out[int(sym[-8:], 16) + o] = (sym, o)
+    return out
+
+
+def symbolize(name, cpp):
+    """Ghidra writes a global's address it has no symbol for as a number;
+    the game built it as %hi/%lo of the symbol (addiu, not ori)."""
+    syms = asm_symbols(name)
+    if not syms:
+        return cpp
+    i = cpp.find(f" {name}(")
+    head, body = cpp[:i], cpp[i:]
+    decls = []
+
+    def rep(m):
+        v = int(m.group(0), 16)
+        if v not in syms:
+            return m.group(0)
+        sym, o = syms[v]
+        if sym.startswith("func_"):
+            alias = f"{sym}__p{name[5:]}"
+            decls.append(f'extern "C" void {alias}() __asm__("{sym}");')
+            ref = f"(s32){alias}"
+        else:
+            if not re.search(rf"\b{sym}\b", head):
+                decls.append(f'extern "C" u8 {sym};')
+            ref = f"(s32)&{sym}"
+        return f"({ref} + {o})" if o else f"({ref})"
+    body = re.sub(r"\b0x[0-9a-f]{6,8}\b", rep, body)
+    if not decls and body == cpp[i:]:
+        return cpp
+    k = head.rfind("\n", 0, len(head) - 1)
+    return head[:k + 1] + "\n".join(dict.fromkeys(decls)) + ("\n" if decls else "") + head[k + 1:] + body
+
+
 def variants(name, text):
     out = []
     for wide in (False, True):
         for fnret in ("void", "s32"):
             c = convert(name, text, wide, fnret)
-            if c and c not in out:
-                out.append(c)
+            for v in (symbolize(name, c), c) if c else ():
+                if v not in out:
+                    out.append(v)
     return out
 
 

@@ -21,7 +21,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402548);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402C4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402CC0);
+extern "C" f32 func_00584F88__00402CC0(f32, f32) __asm__("func_00584F88");
+extern "C" f32 func_00402CC0(f32 x, void *p) {
+    return func_00584F88__00402CC0(x, *(f32 *)((char *)p + 0x1C));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402CDC);
 

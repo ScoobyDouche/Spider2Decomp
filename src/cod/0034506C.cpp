@@ -81,7 +81,27 @@ extern "C" s32 func_00345398(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 << 2)), s32 *, 0xEC);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003453A8);
+__asm__(".section .rodata\n"
+        "dlabel D_00651948\n"
+        "    .float 1\n"
+        "enddlabel D_00651948\n"
+        ".section .text");
+/* ghidra */
+typedef void code(...);
+extern "C" f32 D_00651948;
+extern "C" s32 * func_00341C3C__003453A8(void *, void *) __asm__("func_00341C3C");
+
+extern "C" f32 func_003453A8(int param_1) {
+  f32 *puVar1;
+  
+  if (*(int *)(param_1 + 0xac) == 0) {
+    puVar1 = &D_00651948;
+  }
+  else {
+    puVar1 = (f32 *)func_00341C3C__003453A8(param_1 + 0x174,param_1 + 0xac);
+  }
+  return *puVar1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003453E0);
 
