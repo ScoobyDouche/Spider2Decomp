@@ -617,14 +617,53 @@ def place(name, code):
                 tops = [m.start() for m in re.finditer(r"^[^\s}{#/]", t[:use.start()], re.M)]
                 at = tops[-1] if tops else 0
                 t = t[:at] + decl.group(0) + "\n" + t[at:]
-    new = t.replace(line, block)
-    if "M2C_" in block and '#include "m2c_macros.h"' not in new:
-        new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+    def full(block):
+        new = t.replace(line, block)
+        if "M2C_" in block and '#include "m2c_macros.h"' not in new:
+            new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+        return new
+    new = full(block)
+    old_ro = rodata_size(ROOT / f"build/src/cod/{unit}.o")
     with tempfile.TemporaryDirectory() as wd:
         if not file_matches(new, unit, wd):
             return False
+        # .text matching isn't enough: the function's literals must fill its
+        # rodata as the .s did. Its item may end in zero words (padding up to
+        # the next item, emitted by no literal): write those after it.
+        if old_ro is not None:
+            short = old_ro - rodata_size(os.path.join(wd, "t.o"))
+            zeros = trailing_rodata_zeros(Path(s).read_text())
+            if short and (short < 0 or short % 4 or short // 4 > zeros):
+                return False
+            if short:
+                block += ('\n__asm__(".section .rodata\\n"\n'
+                          + '        "    .word 0x00000000\\n"\n' * (short // 4) + '        ".section .text");')
+                new = full(block)
+                if not file_matches(new, unit, wd) or rodata_size(os.path.join(wd, "t.o")) != old_ro:
+                    return False
     p.write_text(new)
     return True
+
+
+def rodata_size(obj):
+    """Size of an object's .rodata, None if there is no such object."""
+    if not os.path.exists(obj):
+        return None
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".rodata", str(obj), "/dev/stdout"],
+                         capture_output=True).stdout
+    return len(out)
+
+
+def trailing_rodata_zeros(asm):
+    """Zero words at the end of a function's own rodata in its .s."""
+    head = asm.partition("\nglabel ")[0]
+    if ".section .rodata" not in head:
+        return 0
+    vals = re.findall(r"\*/ \.(?:word|float) (\S+)", head.split(".section .rodata", 1)[1])
+    n = 0
+    while vals and vals.pop() in ("0", "0x00000000"):
+        n += 1
+    return n
 
 
 def main():
