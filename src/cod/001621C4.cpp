@@ -151,9 +151,10 @@ extern "C" void func_001663FC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001664A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_00166590);
+extern "C" void func_003B23C4(void *, void *);
+extern "C" void func_00166590(s32 arg0, s32 arg1, s32 arg2) { s32 t = (arg1 << 5) + arg0; t += 0x30; if (arg2 != t) func_003B23C4((void *) t, (void *) arg2); }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001665BC);
+extern "C" void func_001665BC(s32 arg0, s32 arg1, s32 arg2) { s32 t = (arg1 << 5) + arg0; t += 0xB0; if (arg2 != t) func_003B23C4((void *) t, (void *) arg2); }
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001621C4", D_0062A868);
 

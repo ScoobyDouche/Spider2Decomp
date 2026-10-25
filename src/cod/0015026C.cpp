@@ -31,7 +31,7 @@ extern "C" void func_00150438(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015026C", func_00150454);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015026C", func_00150E54);
+extern "C" f32 func_00150E54(void *arg0) { f32 b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x50); f32 a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), f32 *, 0xC); return a * b; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015026C", func_00150E6C);
 

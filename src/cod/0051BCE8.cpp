@@ -123,7 +123,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D228);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D284);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D2FC);
+/* m2c --context */
+extern "C" void func_0051D284__0051D2FC(s32, s32, s32) __asm__("func_0051D284");
+extern "C" M2C_UNK func_0051CFD4__0051D2FC(s32, s32, M2C_UNK, s32, M2C_UNK) __asm__("func_0051CFD4");
+
+extern "C" void func_0051D2FC(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_3;
+    s32 var_7;
+
+    if (arg0 != arg1) {
+        var_3 = (s32) (arg1 - arg0) >> 3;
+        var_7 = 0;
+        if (var_3 != 1) {
+            do {
+                var_3 = var_3 >> 1;
+                var_7 += 1;
+            } while (var_3 != 1);
+        }
+        func_0051CFD4__0051D2FC(arg0, arg1, 0, var_7 * 2, 0);
+        func_0051D284__0051D2FC(arg0, arg1, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D384);
 
@@ -153,4 +173,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DD68);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DDC4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DE3C);
+/* m2c --context */
+extern "C" void func_0051DDC4__0051DE3C(s32, s32, s32) __asm__("func_0051DDC4");
+extern "C" M2C_UNK func_0051D9F4__0051DE3C(s32, s32, M2C_UNK, s32, M2C_UNK) __asm__("func_0051D9F4");
+
+extern "C" void func_0051DE3C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_3;
+    s32 var_7;
+
+    if (arg0 != arg1) {
+        var_3 = (s32) (arg1 - arg0) >> 3;
+        var_7 = 0;
+        if (var_3 != 1) {
+            do {
+                var_3 = var_3 >> 1;
+                var_7 += 1;
+            } while (var_3 != 1);
+        }
+        func_0051D9F4__0051DE3C(arg0, arg1, 0, var_7 * 2, 0);
+        func_0051DDC4__0051DE3C(arg0, arg1, 0);
+    }
+}

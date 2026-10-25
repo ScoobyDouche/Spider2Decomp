@@ -101,7 +101,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8C8C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8E04);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8E6C);
+extern "C" void func_003C8C44(void *, s32 *);
+extern "C" void func_003A8E6C(void *arg0, s32 arg1) { func_003C8C44(M2C_FIELD(arg0, void **, 0x24), &arg1); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8E90);
 

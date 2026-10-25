@@ -99,7 +99,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E524C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E53F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E5478);
+/* m2c --context */
+extern "C" void func_001E5478(s32 arg0) {
+    s32 var_2;
+    s8 *var_4;
+
+    var_4 = arg0 + 0x2B8;
+    var_2 = 2;
+    do {
+        *var_4 = 0;
+        var_2 -= 1;
+        var_4 += 1;
+    } while (var_2 >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E54A4);
 

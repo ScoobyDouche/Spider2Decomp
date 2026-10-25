@@ -282,7 +282,27 @@ extern "C" void func_0045AC50(s32 *arg0, s32 arg1, s32, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045ACA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045AD28);
+/* m2c --context */
+extern "C" void func_0045ACA8__0045AD28(s32, s32, s32) __asm__("func_0045ACA8");
+extern "C" M2C_UNK func_0045A9F0__0045AD28(s32, s32, M2C_UNK, s32, s32) __asm__("func_0045A9F0");
+
+extern "C" void func_0045AD28(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_3;
+    s32 var_7;
+
+    if (arg0 != arg1) {
+        var_3 = (s32) (arg1 - arg0) >> 2;
+        var_7 = 0;
+        if (var_3 != 1) {
+            do {
+                var_3 = var_3 >> 1;
+                var_7 += 1;
+            } while (var_3 != 1);
+        }
+        func_0045A9F0__0045AD28(arg0, arg1, 0, var_7 * 2, arg2);
+        func_0045ACA8__0045AD28(arg0, arg1, arg2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045ADBC);
 

@@ -96,7 +96,34 @@ extern "C" void func_0042EB10(s32, void *arg1, u8 **arg2, u8 **arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042EB60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042EBE8);
+extern "C" void func_0042EBE8(s32, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, f32 fparg0) {
+    s32 var_5;
+    u8 *var_6;
+    u8 *var_7;
+    u8 *var_8;
+
+    var_5 = arg1;
+    var_6 = arg2;
+    var_7 = arg3;
+    var_8 = arg4;
+    if (fparg0 < 1.0f) {
+        if (var_5 > 0) {
+            do {
+                var_5 -= 1;
+                *var_6 = *var_7;
+                var_7 += 1;
+                var_6 += 1;
+            } while (var_5 != 0);
+        }
+    } else if (var_5 > 0) {
+        do {
+            var_5 -= 1;
+            *var_6 = *var_8;
+            var_8 += 1;
+            var_6 += 1;
+        } while (var_5 != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042EC58);
 

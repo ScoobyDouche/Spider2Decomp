@@ -15,7 +15,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    final USE, so the copy into the return register issues early
  - an entry copy of an argument register into a temporary counts one
    priority level higher (derived destructors: copy of `this' first)
- - R5900 short-loop padding stops at six insns before the branch, not seven
+ - R5900 short-loop padding runs after delayed-branch scheduling: a loop shorter
+   than seven insns, counting the branch and its delay slot, gets nops before
+   the branch (so a body insn can still fill the slot)
  - R5900 FPU restored where the public sources were sanitized: an accumulator
    register (facc) with mula.s/madda.s/msuba.s/madd.s/msub.s, built from sums of
    products by combine-time splits; div.s/sqrt.s/rsqrt.s with the two leading nops and
@@ -64,7 +66,7 @@ index c4e29c77..5ad2d89b 100644
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..635917f9 100644
+index ead57073..94b06fd2 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
 @@ -348,7 +348,7 @@ char mips_reg_names[][8] =
@@ -318,19 +320,127 @@ index ead57073..635917f9 100644
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
-@@ -8746,7 +8857,10 @@ mips_r5900_lengthen_loops (first)
- 		  int distance 
- 		    = n - seen_before [INSN_UID (XEXP (target, 0))];
+@@ -8713,58 +8824,77 @@ mips_find_symbol (addr)
  
+    */
+ 
+-static void
+-mips_r5900_lengthen_loops (first)
++/* SM2: the short-loop padding as the game's compiler did it, after
++   delayed-branch scheduling: a loop of fewer than seven insns, counting
++   the branch and its delay slot (filled or not), gets nops before the
++   branch.  */
++
++void
++sm2_r5900_lengthen_loops_post (first)
+   rtx first;
+ {
+   rtx insn;
+   int n = 1;
+   int max_uid = get_max_uid ();
+-  int *seen_before = alloca (sizeof seen_before[0] * max_uid);
+-      
++  int *seen_before;
++
++  if (!TARGET_MIPS5900)
++    return;
++  seen_before = alloca (sizeof seen_before[0] * max_uid);
+   bzero ((char *) seen_before, sizeof seen_before[0] * max_uid);
+-      
++
+   for (insn = first; insn; insn = NEXT_INSN (insn))
+     {
++      rtx jump = NULL_RTX;
++      int len = 1;
++
+       switch (GET_CODE (insn))
+ 	{
+ 	case CODE_LABEL:
+-	  seen_before [INSN_UID (insn)] = n;
+-	  break;
+-
++	  if (INSN_UID (insn) < max_uid)
++	    seen_before [INSN_UID (insn)] = n;
++	  continue;
+ 	case INSN:
+-	  n++;
+-	  break;
+-
+-	case JUMP_INSN:
+-	  if (condjump_p (insn))
++	  if (GET_CODE (PATTERN (insn)) == SEQUENCE)
+ 	    {
+-	      rtx target = condjump_label (insn);
+-
+-	      if (seen_before [INSN_UID (XEXP (target, 0))])
+-		{
+-		  int distance 
+-		    = n - seen_before [INSN_UID (XEXP (target, 0))];
+-
 -		  for (; distance <= 6; distance++)
-+		  /* SM2: the game's compiler pads a loop only up to six
-+		     insns before the branch (seven with the delay slot),
-+		     one fewer than this port.  */
-+		  for (; distance < 6; distance++)
- 		    {
- 		      emit_insn_before (gen_nop (), insn);
- 		    }
-@@ -9200,6 +9314,10 @@ r5900_madd_profitable_p (insn)
+-		    {
+-		      emit_insn_before (gen_nop (), insn);
+-		    }
+-		}
++	      rtx first_in = XVECEXP (PATTERN (insn), 0, 0);
++	      len = XVECLEN (PATTERN (insn), 0);
++	      if (GET_CODE (first_in) == JUMP_INSN || GET_CODE (first_in) == CALL_INSN)
++		jump = first_in;
+ 	    }
+-
+-	  /* Falls through */
+-
++	  else if (GET_CODE (PATTERN (insn)) == USE
++		   || GET_CODE (PATTERN (insn)) == CLOBBER)
++	    continue;
++	  break;
++	case JUMP_INSN:
+ 	case CALL_INSN:
+-	  bzero ((char *) seen_before, sizeof seen_before[0] * max_uid);
++	  jump = insn;
++	  len = 2;	/* the branch and its unfilled delay slot */
+ 	  break;
+-	    
+ 	default:
+-	  break;
++	  continue;
+ 	}
++
++      if (jump == NULL_RTX)
++	{
++	  n += len;
++	  continue;
++	}
++      if (GET_CODE (jump) == JUMP_INSN && condjump_p (jump))
++	{
++	  rtx target = condjump_label (jump);
++	  if (target && INSN_UID (XEXP (target, 0)) < max_uid
++	      && seen_before [INSN_UID (XEXP (target, 0))])
++	    {
++	      int distance = n + len - seen_before [INSN_UID (XEXP (target, 0))];
++	      for (; distance < 7; distance++)
++		emit_insn_before (gen_nop (), insn);
++	    }
++	}
++      n += len;
++      bzero ((char *) seen_before, sizeof seen_before[0] * max_uid);
+     }
+ }
+- 
+ 
+ /* Exported to toplev.c.
+ 
+@@ -8779,9 +8909,6 @@ machine_dependent_reorg (first)
+   rtx insn;
+   struct constant *constants;
+ 
+-  if (TARGET_MIPS5900)
+-    mips_r5900_lengthen_loops (first);
+-      
+   if (! TARGET_MIPS16)
+     return;
+ 
+@@ -9200,6 +9327,10 @@ r5900_madd_profitable_p (insn)
  {
    rtx temp, madd_reg, link;
  
@@ -1369,4 +1479,20 @@ index e42115a9..686376e4 100644
 +
        /* debug info */
        if (sched_verbose)
+ 	{
+diff --git a/ee/gcc/toplev.c b/ee/gcc/toplev.c
+index f3a5d54b..375677a5 100644
+--- a/ee/gcc/toplev.c
++++ b/ee/gcc/toplev.c
+@@ -4365,6 +4365,11 @@ rest_of_compilation (decl)
+   if (optimize > 0 && flag_delayed_branch)
+     {
+       TIMEVAR (dbr_sched_time, dbr_schedule (insns, rtl_dump_file));
++      /* SM2: R5900 short-loop padding after delay slots are filled.  */
++      {
++	extern void sm2_r5900_lengthen_loops_post PROTO ((rtx));
++	sm2_r5900_lengthen_loops_post (insns);
++      }
+ 
+       if (dbr_sched_dump)
  	{

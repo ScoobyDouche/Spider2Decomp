@@ -20,7 +20,7 @@ extern "C" void func_003468F4(void *arg0, void *arg1) {
     } while ((s32) var_4 < temp_3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00346928);
+extern "C" void func_00346928(f32 *arg0, f32 fparg0) { s32 i; for (i = 3; i >= 0; i--) arg0[i + 0xC] = fparg0; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00346954);
 
