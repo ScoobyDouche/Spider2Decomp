@@ -82,42 +82,55 @@ INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]+ [0-9A-F]+ \*/\s+(\S+)\s*(.*)$")
 NO_DEST = re.compile(r"^(s[bhwdq]|s[wd][lr]|s[wd]c1|sqc2|b|j|mt|dmt|ct|qmt|mult|div|madd|msub|teq|tne|tge|tlt|cache|sync|pref|c\.|nop)")
 
 
+FP_NO_DEST = re.compile(r"^(swc1|sdc1|mfc1|dmfc1|cfc1|c\.|bc1)")
+
+
 def call_args():
-    """{callee: [highest integer argument register written, per call site]}"""
-    seen = collections.defaultdict(list)
+    """{callee: [highest integer argument register written, per call site]},
+    and the same for the float argument registers $f12..$f19"""
+    seen, fseen = collections.defaultdict(list), collections.defaultdict(list)
     for f in (ROOT / "asm/nonmatchings/cod").glob("*/func_*.s"):
-        written, pending = set(), None
+        written, fwritten, pending = set(), set(), None
         for line in f.read_text().splitlines():
             if line.startswith(".L") or line.startswith("glabel"):
-                written = set()
+                written, fwritten = set(), set()
                 continue
             m = INSN.match(line)
             if not m:
                 continue
             op, args = m.groups()
-            regs = [int(r) for r in re.findall(r"\$(\d+)\b", args.split("#")[0])]
+            text = args.split("#")[0]
+            regs = [int(r) for r in re.findall(r"\$(\d+)\b", text)]
             dest = regs[0] if regs and not NO_DEST.match(op) else None
             written -= set(regs[1:] if dest is not None else regs)   # read: a scratch, not an argument
             if dest is not None and 4 <= dest <= 11:
                 written.add(dest)
+            fregs = [int(r) for r in re.findall(r"\$f(\d+)\b", text)]
+            fdest = (fregs[-1] if op in ("mtc1", "dmtc1") else fregs[0]) if fregs and not FP_NO_DEST.match(op) else None
+            fwritten -= set(r for r in fregs if r != fdest) if op not in ("mtc1", "dmtc1") else set()
+            if fdest is not None and 12 <= fdest <= 19:
+                fwritten.add(fdest)
             if pending:   # this was the jal's delay slot
                 seen[pending].append(max(written, default=3) - 3)
-                written, pending = set(), None
+                fseen[pending].append(max(fwritten, default=11) - 11)
+                written, fwritten, pending = set(), set(), None
             elif op == "jal":
                 pending = args.strip()
             elif op in ("jalr", "jr") or op.startswith("b"):
-                written = set()
-    return seen
+                written, fwritten = set(), set()
+    return seen, fseen
 
 
-def widen(p, n):
-    """Append s32 parameters until p has n non-float ones."""
+def widen(p, n, nf=0):
+    """Append s32 parameters until p has n non-float ones, then f32 ones
+    until it has nf float ones."""
     m = re.match(r"^(.*?\()(.*)\);$", p)
     ps = [] if m.group(2) == "void" else [x.strip() for x in m.group(2).split(",")]
     if "..." in ps:
         return p
     have = sum(x not in ("f32", "f64") for x in ps)
     ps += ["s32"] * max(0, n - have)
+    ps += ["f32"] * max(0, nf - sum(x in ("f32", "f64") for x in ps))
     return f"{m.group(1)}{', '.join(ps) or 'void'});"
 
 
@@ -169,10 +182,13 @@ def main():
         for m in DEF.finditer(src.read_text()):
             protos[m.group(2)] = proto(m.group(1), m.group(2), m.group(3))
     widened = 0
-    for name, counts in call_args().items():
+    seen, fseen = call_args()
+    for name, counts in seen.items():
         if name in protos and protos[name]:
             n = max(k for k in counts if 4 * sum(c >= k for c in counts) >= len(counts))
-            w = widen(protos[name], n)
+            fc = fseen[name]
+            nf = max(k for k in fc if 4 * sum(c >= k for c in fc) >= len(fc))
+            w = widen(protos[name], n, nf)
             widened += w != protos[name]
             protos[name] = w
     print(f"{widened} prototypes widened to their callers' argument count")
