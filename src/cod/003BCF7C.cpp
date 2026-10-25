@@ -44,7 +44,26 @@ extern "C" void func_003BDD20(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDD4C);
+/* m2c --context */
+extern "C" void func_005731C4__003BDD4C(void) __asm__("func_005731C4");
+extern "C" s32 D_005E38F0__003BDD4C __asm__("D_005E38F0");
+extern "C" s32 D_00608318__003BDD4C __asm__("D_00608318");
+
+extern "C" void func_003BDD4C(void *arg0) {
+    s32 *var_2;
+    s32 var_4;
+
+    if (D_00608318__003BDD4C == 0) {
+        func_005731C4__003BDD4C();
+        var_4 = 0x7F;
+        var_2 = D_005E38F0__003BDD4C + 0x4C;
+        do {
+            *var_2 = 0;
+            var_4 -= 1;
+            var_2 += 20;
+        } while (var_4 >= 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDDA4);
 

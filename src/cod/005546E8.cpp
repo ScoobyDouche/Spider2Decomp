@@ -79,7 +79,19 @@ extern "C" int func_0055596C(Unk0055596C_0* a4) {
     return a4->f4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555974);
+/* m2c --context */
+extern "C" void func_00555974(s32 arg0) {
+    s32 *var_4;
+    s32 var_2;
+
+    var_4 = arg0 + 0x18;
+    var_2 = 0;
+    do {
+        *var_4 = 0;
+        var_2 -= 1;
+        var_4 -= 1;
+    } while (var_2 >= 0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005546E8", D_0067C150);
 

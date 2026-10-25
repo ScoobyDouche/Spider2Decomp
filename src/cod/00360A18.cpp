@@ -82,7 +82,20 @@ extern "C" void func_0036173C(void *arg0) {
     func_0036214C__0036173C(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361770);
+/* m2c --context */
+extern "C" void func_00361770(void *arg0) {
+    s32 *var_4;
+    s32 var_2;
+
+    M2C_FIELD(arg0, s32 *, 0x6ABC) = 4;
+    var_4 = arg0 + 0x678C;
+    var_2 = 3;
+    do {
+        *var_4 = 0;
+        var_2 -= 1;
+        var_4 -= 1;
+    } while (var_2 >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003617A4);
 

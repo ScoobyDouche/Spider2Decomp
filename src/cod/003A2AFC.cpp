@@ -24,7 +24,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A30F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A314C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A31DC);
+/* m2c --context */
+extern "C" void func_0033A5C4__003A31DC(void *, s32, s32, void *) __asm__("func_0033A5C4");
+extern "C" void func_003A31DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 *var_16;
+    s32 var_2;
+
+    func_0033A5C4__003A31DC((void *) arg0, arg1, arg2, (void *) arg3);
+    var_16 = arg0 + 0x130;
+    var_2 = 1;
+    do {
+        *var_16 = 0;
+        var_2 -= 1;
+        var_16 += 1;
+    } while (var_2 >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3224);
 

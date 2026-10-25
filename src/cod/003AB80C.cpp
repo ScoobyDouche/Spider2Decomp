@@ -251,7 +251,18 @@ extern "C" u32 func_003B2374(u32 arg0, u32 arg1)
   return (temp_3 >> 8) | ((0xFF & temp_3) << 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B239C);
+extern "C" void func_003B239C(s64 *arg0) {
+    s64 *var_4;
+    u32 var_3;
+
+    var_4 = arg0;
+    var_3 = 0;
+    do {
+        *var_4 = 0;
+        var_3 += 1;
+        var_4 += 1;
+    } while (var_3 < 4U);
+}
 
 extern "C" void func_003B23C4(s64 *arg0, s64 *arg1) {
     s64 *var_4;
