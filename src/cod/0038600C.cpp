@@ -5,7 +5,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_0038600C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_003861E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_00386230);
+extern "C" void func_0038625C(s32 *, void *);
+struct V3z { f32 x, y, z; };
+extern "C" void func_00386230(s32 *arg0, s32 arg1) { V3z v; *arg0 = arg1; v.x = 0; v.y = 0; v.z = 0; func_0038625C(arg0, &v); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_0038625C);
 

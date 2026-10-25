@@ -154,7 +154,7 @@ extern "C" void func_00352D88(void *arg0) {
     M2C_FIELD(arg0, void **, 0x28) = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00352E54);
+extern "C" s32 func_00352E54(s32 *arg0, s32 arg1) { if ((u32) (arg1 - 6) < 2U) return 0; return *(s32 *)((char *) arg0 + (arg1 << 2)); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00352E78);
 

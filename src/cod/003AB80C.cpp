@@ -391,7 +391,8 @@ extern "C" s32 func_003B3658(s32 arg0) {
     return D_00680640 + (arg0 << 5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B366C);
+extern "C" s32 **D_005E37F0;
+extern "C" s32 func_003B366C(s32 arg0) { return *(s32 *)((char *) *D_005E37F0 + (arg0 << 2)); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3688);
 
