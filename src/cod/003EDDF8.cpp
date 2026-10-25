@@ -24,15 +24,26 @@ extern "C" void func_003EF5AC(s32 arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF5DC);
 
-extern "C" M2C_UNK func_003EF664();
+extern "C" M2C_UNK func_003EF664__ext() __asm__("func_003EF664");
 
 extern "C" void *func_003EF638(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1A) = 0;
-    func_003EF664();
+    func_003EF664__ext();
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF664);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_003EF664(u32 *param_1) {
+  *(u16 *)(param_1 + 6) = 0xffff;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  *(u8 *)((int)param_1 + 0x1a) = 0;
+  return;
+}
 
 extern "C" void func_003EF684(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x18) = (s16) (arg1 | 8);

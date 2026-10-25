@@ -241,7 +241,40 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6F80);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B7078);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B711C);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003B51E8__003B711C(void *) __asm__("func_003B51E8");
+
+extern "C" s32 func_003B711C(int *param_1)
+{
+  int iVar3;
+  u32 lVar1;
+  int iVar2;
+  iVar3 = 0;
+  if ((*param_1) != 0)
+  {
+    if (0 != param_1[1])
+    {
+      return 0;
+    }
+    iVar2 = 0;
+    if (0 < param_1[7])
+    {
+      do
+      {
+        lVar1 = func_003B51E8__003B711C(*((s32 *) (iVar2 + param_1[8])));
+        if (0 == lVar1)
+        {
+          return 0;
+        }
+        iVar3 = 1 + iVar3;
+        iVar2 = 0xc + iVar2;
+      }
+      while (iVar3 < param_1[7]);
+    }
+  }
+  return 1;
+}
 
 /* m2c --context */
 extern "C" s32 func_003B71A0(void *arg0, void *arg1) {

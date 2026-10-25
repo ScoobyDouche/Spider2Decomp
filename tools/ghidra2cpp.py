@@ -26,13 +26,17 @@ ROOT = Path(__file__).resolve().parent.parent
 # Ghidra output we can't express (unset registers, partial-register
 # pieces, bad data)
 SKIP = re.compile(r"\b(in_\w+|unaff_\w+|extraout_\w+|CONCAT\d+|SUB\d+|ZEXT\d+|SEXT\d+|halt_baddata|"
-                  r"trap|software_bkpt|syscall|SBORROW\d|SCARRY\d|CARRY\d|POPCOUNT)\b|\._\d+_\d+_|__\w+\(")
+                  r"trap|software_bkpt|syscall|SBORROW\d|SCARRY\d|CARRY\d|POPCOUNT)\b|\._\d+_\d+_|__\w+\(|\b\w+Ram[0-9a-f]{8}\b")
 
 TYPES = [(r"\bundefined8\b", "{w}"), (r"\bundefined4\b", "u32"), (r"\bundefined2\b", "u16"),
          (r"\bundefined1\b", "u8"), (r"\bundefined\b", "u8"), (r"\bulonglong\b", "u64"),
          (r"\blonglong\b", "s64"), (r"\bulong\b", "u{wb}"), (r"\blong\b", "{w}"), (r"\buint\b", "u32"),
          (r"\bushort\b", "u16"), (r"\buchar\b", "u8"), (r"\bbyte\b", "u8"), (r"\bdword\b", "u32"),
          (r"\bword\b", "u16"), (r"\bfloat10\b", "f64")]
+
+
+KNOWN = {"s8", "u8", "s16", "u16", "s32", "u32", "s64", "u64", "f32", "f64", "char", "short", "int",
+         "float", "double", "void", "bool", "code"}
 
 
 def protos():
@@ -45,6 +49,23 @@ def protos():
 
 
 PROTOS = protos()
+GPROTOS = {}   # unplaced function -> (ret, [param types]) from Ghidra's own signature
+
+
+def ghidra_protos(funcs):
+    for name, text in funcs.items():
+        sig = "\n".join(l for l in text.splitlines() if not l.startswith("//")).split("{", 1)[0]
+        m = re.search(rf"^\s*(.*?)\b{name}\((.*?)\)\s*$", sig, re.S)
+        if not m:
+            continue
+        sig = m.group(0)
+        for pat, rep in TYPES:
+            sig = re.sub(pat, rep.format(w="s32", wb="32"), sig)
+        m = re.search(rf"^\s*(.*?)\b{name}\((.*?)\)\s*$", sig, re.S)
+        params = [re.sub(r"\s*\b\w+$", "", p.strip()) for p in m.group(2).split(",")
+                  if p.strip() and p.strip() != "void"]
+        if all(re.fullmatch(r"[\w *]+", t) for t in params + [m.group(1).strip()]):
+            GPROTOS[name] = (m.group(1).strip(), params)
 
 
 def parse_dump(path):
@@ -91,12 +112,17 @@ def convert(name, text, wide=False, fnret="void"):
             gtype, arr = m.group(1).strip(), "[]"
         if not re.fullmatch(r"[\w *]+", gtype):
             return fail(name, "global type " + gtype)
+        base = gtype.replace("*", "").strip()
+        if base not in KNOWN:   # Ghidra's own names (pointer, addr, string, ...)
+            gtype = gtype.replace(base, {1: "u8", 2: "u16"}.get(int(size), "u32") if base != "pointer"
+                                  else "void *").replace("void * *", "void **")
         body = re.sub(rf"\b_?{re.escape(gname)}\b", sym, body)
         decls.append(f'extern "C" {gtype} {sym}{arr};')
     # the function itself
     m = re.match(r"^(.*?)\b" + name + r"\((.*?)\)\s*\{", body, re.S)
     if not m:
         return fail(name, "no signature")
+    body = re.sub(r"^(\s*\w+:)(\s*\n\s*\})", r"\1;\2", body, flags=re.M)
     params = m.group(2).strip()
     body = body[:m.start()] + f'extern "C" {m.group(1).strip()} {name}({"" if params == "void" else params})' \
         + " {" + body[m.end():]
@@ -104,13 +130,20 @@ def convert(name, text, wide=False, fnret="void"):
         return fail(name, "fnptr result")   # the s32 variant covers it
     # callees: private alias with the context prototype (s32 return when used)
     for callee in sorted(set(re.findall(r"\b(func_[0-9A-F]{8})\(", body)) - {name}):
-        ret, args = PROTOS.get(callee, ("s32", ""))
-        # as many params as Ghidra's widest call passes (the context's guess
-        # is often short); extra ones s32
-        n = max(len(call_args(body, m.end())) for m in re.finditer(rf"\b{callee}\(", body))
-        types = [] if args in ("", "void", "...") else [t.strip() for t in M.split_args(args)]
-        types = (types + ["s32"] * n)[:n]
-        args = ", ".join(types) if "..." not in types else args
+        if callee in GPROTOS:   # not decompiled yet: Ghidra's signature (it sees float params)
+            ret, types = GPROTOS[callee]
+            ret = {"u8": "s32", "u32": "s32"}.get(ret, ret)
+        else:                   # decompiled: the context has its real signature
+            ret, args = PROTOS.get(callee, ("s32", ""))
+            types = [] if args in ("", "void", "...") else [t.strip() for t in M.split_args(args)]
+        if "..." in types:
+            args = ", ".join(types)
+        else:
+            # as many params as Ghidra's calls pass (the guesses are often
+            # short; extra ones s32); calls that disagree -> variadic tail
+            ns = [len(call_args(body, m.end())) for m in re.finditer(rf"\b{callee}\(", body)]
+            types = (types + ["s32"] * max(ns))[:max(ns)]
+            args = ", ".join(types[:min(ns)] + (["..."] if min(ns) != max(ns) else []))
         # used as a value unless every call is a statement of its own
         used = len(re.findall(rf"\b{callee}\(", body)) != len(re.findall(rf"^\s*{callee}\(", body, re.M))
         if ret == "void" and used:
@@ -122,6 +155,42 @@ def convert(name, text, wide=False, fnret="void"):
     if m:   # a reference Ghidra didn't list as a global
         return fail(name, "ref " + m.group(0)[:4])
     return "/* ghidra */\n" + "\n".join(decls) + "\n\n" + body + "\n"
+
+
+FIELD_TYPE = {"int": "s32", "short": "s16", "char": "s8", "float": "f32", "double": "f64"}
+CAST_FIELD = re.compile(r"\*\((\w+(?: \w+)?) (\*+)\)\(")
+
+
+def as_fields(cpp):
+    """Ghidra's `*(T *)(x + 0x10)` as `M2C_FIELD(x, T *, 0x10)`, so
+    m2c_batch.struct_fields can turn them into struct members."""
+    out, i, n = [], 0, 0
+    while True:
+        m = CAST_FIELD.search(cpp, i)
+        if not m:
+            out.append(cpp[i:])
+            return "".join(out), n
+        j, depth = m.end(), 0
+        while j < len(cpp) and not (cpp[j] == ")" and depth == 0):
+            depth += (cpp[j] in "([") - (cpp[j] in ")]")
+            j += 1
+        inner = cpp[m.end():j]
+        # top-level `base + const`
+        k, depth, cut = 0, 0, -1
+        for k, ch in enumerate(inner):
+            depth += (ch in "([") - (ch in ")]")
+            if depth == 0 and inner.startswith(" + ", k):
+                cut = k
+        off = inner[cut + 3:].strip() if cut >= 0 else ""
+        if not re.fullmatch(r"0x[0-9a-fA-F]+|\d+", off):
+            out.append(cpp[i:m.end()])
+            i = m.end()
+            continue
+        base, _ = as_fields(inner[:cut])
+        t = FIELD_TYPE.get(m.group(1), m.group(1))
+        out.append(cpp[i:m.start()] + f"M2C_FIELD({base}, {t} {m.group(2)}, {off})")
+        n += 1
+        i = j + 1
 
 
 def call_args(text, i):
@@ -176,6 +245,7 @@ def survey(item):
 
 def main():
     funcs = parse_dump(sys.argv[1] if len(sys.argv) > 1 else ROOT / "build/ghidra_decomp.txt")
+    ghidra_protos(funcs)
     print(f"{len(funcs)} functions in the dump", file=sys.stderr)
     res = []
     with Pool(M.JOBS) as pool:
