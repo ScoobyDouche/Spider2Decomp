@@ -922,12 +922,35 @@ def attempt(path, verbose=False):
                     return name, cpp
                 vc = real_vcalls(cpp)
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
-                            + dup_temps(cpp, name) + struct_fields(cpp)
+                            + dup_temps(cpp, name) + struct_fields(cpp) + loop_inits(cpp)
                             + [x for v in vc for x in struct_fields(v)] if got else ()):
                     got2 = A.compile_words(PRELUDE + alt, wd, addr)
                     if got2 and A.matches(got2, addr, size):
                         return name, alt
     return None
+
+
+LOOP_INIT = re.compile(r"^(\s*)(\w+) = (.+?) \+ (0x[0-9A-F]+|\d+);\n((?:.*\n)?)(\s*do \{\n(?:.*\n){0,12}?\s*)\2 \+= \4;",
+                       re.M)
+
+
+def loop_inits(cpp):
+    """`v = x + k; do { ... v += k; } while (...)`: the loop's delay slot
+    holds a copy of its `v += k` (reorg stole it from the loop head), and
+    m2c counts that copy once more on entry. The source started at x."""
+    sites = list(LOOP_INIT.finditer(cpp))
+    if not sites:
+        return []
+
+    def drop(ms):
+        out = cpp
+        for m in sorted(ms, key=lambda m: -m.start()):
+            out = out[:m.start()] + f"{m.group(1)}{m.group(2)} = {m.group(3)};\n" + out[m.end(4) + 2:]
+        return out
+    alts = [drop(sites)]
+    if len(sites) > 1:
+        alts += [drop([m]) for m in sites]
+    return alts
 
 
 FIELD_SIZES = {"s8 *": 1, "u8 *": 1, "s16 *": 2, "u16 *": 2, "s32 *": 4, "u32 *": 4, "f32 *": 4,
@@ -1509,6 +1532,10 @@ def main():
     if "--limit" in sys.argv:
         i = sys.argv.index("--limit")
         limit = int(sys.argv.pop(i + 1))
+    skip = 0
+    if "--skip" in sys.argv:   # resume a stopped run: drop the first N (smallest)
+        i = sys.argv.index("--skip")
+        skip = int(sys.argv.pop(i + 1))
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:
         for n in args:
@@ -1524,6 +1551,7 @@ def main():
         paths = [p for p in paths if only.search(Path(p).read_text())]
     # smallest first: they're likeliest to match, so a cut-short run still pays
     paths.sort(key=lambda p: Path(p).stat().st_size)
+    paths = paths[skip:]
     if limit:
         paths = paths[:limit]
     print(f"{len(paths)} asm functions to try")

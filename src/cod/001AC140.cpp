@@ -38,7 +38,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ACEB4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ACEEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD030);
+/* m2c --context */
+extern "C" void func_001AD030(void *arg0) {
+    s32 temp_3;
+    s32 temp_4;
+    s32 var_2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x1E4);
+    temp_4 = M2C_FIELD(temp_5, s32 *, 0);
+    temp_3 = M2C_FIELD(temp_5, s32 *, 4);
+    if (temp_4 != temp_3) {
+        var_2 = temp_4;
+        do {
+            var_2 += 0x18;
+        } while (var_2 != temp_3);
+    }
+    M2C_FIELD(temp_5, s32 *, 4) = temp_4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD06C);
 
