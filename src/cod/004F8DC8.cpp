@@ -315,7 +315,7 @@ extern "C" void func_004FF5E8(void) {
     func_004FF384(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FF608);
+extern "C" s32 func_004FF608(s32, char *arg1, s32 arg2, s32 arg3) { while (arg3 != 0) { *(s32 *) arg1 = 0; arg3--; arg1 += arg2; } return 0; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FF634);
 
@@ -405,10 +405,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005033E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00503514);
 
-extern "C" M2C_UNK func_004FF608();
+extern "C" M2C_UNK func_004FF608__ext() __asm__("func_004FF608");
 
 extern "C" void func_00503638(void) {
-    func_004FF608();
+    func_004FF608__ext();
 }
 
 extern "C" u8 D_0060A530;
@@ -459,7 +459,9 @@ extern "C" void func_00503CF0(void) {
     func_00503CC8(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00503D10);
+struct F503 { u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 5; u32 b8 : 1; u32 b9 : 1; };
+extern "C" F503 *D_0060A960;
+extern "C" void func_00503D10() { F503 *p = D_0060A960; p->b1 = 0; p->b2 = 1; p->b8 = 0; p->b9 = 0; }
 
 extern "C" M2C_UNK func_00578488(M2C_UNK, M2C_UNK);
 
