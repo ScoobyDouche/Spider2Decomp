@@ -161,7 +161,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004437E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044389C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004438DC);
+extern "C" s32 D_00698BE8__004438DC __asm__("D_00698BE8");
+extern "C" s32 func_004438DC(void)
+{
+  __typeof__((s32) (((u32) D_00698BE8__004438DC) / 60U)) xtmp_0 = (s32) (((u32) D_00698BE8__004438DC) / 60U);
+  return ((s32) (xtmp_0 / 60)) % 24;
+}
 
 /* m2c --context */
 extern "C" u32 D_00698BE8__00443914 __asm__("D_00698BE8");
@@ -258,9 +263,20 @@ extern "C" s32 func_00446698(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x18) + ((arg1 & 0xFFFF) * 0x30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466B0);
+extern "C" u32 func_004466B0(void *arg0, u32 arg1)
+{
+  __typeof__((s8 *) arg0) xtmp_0 = (s8 *) arg0;
+  __typeof__(*((u32 *) (xtmp_0 + 0x20))) xtmp_4 = *((u32 *) (xtmp_0 + 0x20));
+  __typeof__((arg1 & 0xFFFF) * 4) xtmp_2 = 4 * (arg1 & 0xFFFF);
+  return xtmp_4 + xtmp_2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004466C4);
+extern "C" s32 func_004466C4(void *arg0, u32 arg1)
+{
+  __typeof__(*((s32 *) (((u8 *) arg0) + 0x28))) xtmp_2 = *((s32 *) (((u8 *) arg0) + 0x28));
+  __typeof__(arg1 & 0xFFFF) xtmp_0 = arg1 & 0xFFFF;
+  return xtmp_2 + (xtmp_0 * 4);
+}
 
 extern "C" s32 func_004466D8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x30) + ((arg1 & 0xFFFF) * 0xC);

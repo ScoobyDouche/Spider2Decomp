@@ -5,11 +5,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_0038600C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_003861E0);
 
-extern "C" void func_0038625C(s32 *, void *);
+extern "C" void func_0038625C__ext(s32 *, void *) __asm__("func_0038625C");
 struct V3z { f32 x, y, z; };
-extern "C" void func_00386230(s32 *arg0, s32 arg1) { V3z v; *arg0 = arg1; v.x = 0; v.y = 0; v.z = 0; func_0038625C(arg0, &v); }
+extern "C" void func_00386230(s32 *arg0, s32 arg1) { V3z v; *arg0 = arg1; v.x = 0; v.y = 0; v.z = 0; func_0038625C__ext(arg0, &v); }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_0038625C);
+extern "C" void func_0038625C(void *arg0, void *arg1, s32 arg2, s32 arg3)
+{
+  void *temp_2;
+  __typeof__((s8 *) arg1) xtmp_2 = (s8 *) arg1;
+  *((f32 *) (((s8 *) arg0) + 4)) = (f32) (*((f32 *) (xtmp_2 + 0)));
+  temp_2 = 4 + arg0;
+  *((f32 *) (4 + ((s8 *) temp_2))) = (f32) (*((f32 *) (4 + ((s8 *) arg1))));
+  __typeof__((s8 *) arg1) xtmp_0 = (s8 *) arg1;
+  *((f32 *) (((s8 *) temp_2) + 8)) = (f32) (*((f32 *) (xtmp_0 + 8)));
+  *((u32 *) (0x18 + ((s8 *) arg0))) = arg2;
+  *((s32 *) (((s8 *) arg0) + 0x1C)) = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_00386284);
 

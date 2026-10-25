@@ -57,9 +57,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B298);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B3C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B570);
+extern "C" s32 func_0030B570(void *arg0)
+{
+  __typeof__((s8 *) arg0) xtmp_2 = (s8 *) arg0;
+  __typeof__((*((u8 *) (((s8 *) arg0) + 0x5E))) - 1) xtmp_0 = (*((u8 *) (((s8 *) arg0) + 0x5E))) - 1;
+  __typeof__((s8 *) (*((void **) (xtmp_2 + 0x50)))) xtmp_4 = (s8 *) (*((void **) (xtmp_2 + 0x50)));
+  __typeof__(*((s32 *) (xtmp_4 + 0xF0))) xtmp_6 = *((s32 *) (xtmp_4 + 0xF0));
+  return xtmp_6 + ((xtmp_0 & 0xFFFF) << 6);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B590);
+extern "C" u32 func_0030B590(void *arg0)
+{
+  __typeof__((s8 *) (*((void **) (((s8 *) arg0) + 0x50)))) xtmp_2 = (u8 *) (*((void **) (((s8 *) arg0) + 0x50)));
+  __typeof__(*((s32 *) (0xF0 + xtmp_2))) xtmp_4 = *((u32 *) (xtmp_2 + 0xF0));
+  __typeof__(((*((u8 *) (((s8 *) arg0) + 0x5E))) - 1) & 0xFFFF) xtmp_0 = 0xFFFF & ((*((u8 *) (0x5E + ((s8 *) arg0)))) - 1);
+  __typeof__(xtmp_0 << 6) xtmp_6 = xtmp_0 << 6;
+  return xtmp_4 + xtmp_6;
+}
 
 extern "C" M2C_UNK func_0030AD58(void *);
 

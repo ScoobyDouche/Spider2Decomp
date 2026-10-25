@@ -17,7 +17,18 @@ extern "C" u32 func_003EBAC4(s32 arg0, s32 arg1)
   return (arg0 + 0x668) + (arg1 * 0x3C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBAEC);
+extern "C" s32 func_00421CDC__003EBAEC(M2C_UNK) __asm__("func_00421CDC");
+extern "C" s32 func_003EBAEC(void *arg0)
+{
+  s32 var_2;
+  var_2 = 1;
+  if (!((*((s32 *) (((s8 *) arg0) + 0x808))) == 0))
+  {
+    return var_2;
+  }
+  var_2 = func_00421CDC__003EBAEC(0) != 0;
+  return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBB18);
 

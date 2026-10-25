@@ -2351,7 +2351,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00396360);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00396404);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00396480);
+extern "C" s32 func_00356A80__00396480(s32) __asm__("func_00356A80");
+extern "C" s32 D_005E20C8__00396480 __asm__("D_005E20C8");
+extern "C" s32 func_00396480(void)
+{
+  s32 var_2;
+  var_2 = 0;
+  if (!(D_005E20C8__00396480 != 0))
+  {
+    return var_2;
+  }
+  var_2 = func_00356A80__00396480(D_005E20C8__00396480);
+  return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_003964AC);
 

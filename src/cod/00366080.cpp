@@ -7,7 +7,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00366390);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003663D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00366418);
+extern "C" s32 func_003EBC10__00366418(s32) __asm__("func_003EBC10");
+extern "C" s32 func_003EBCD0__00366418(s32) __asm__("func_003EBCD0");
+extern "C" void *D_00608314__00366418 __asm__("D_00608314");
+extern "C" s32 func_00366418(void)
+{
+  s32 var_2;
+  var_2 = 0;
+  if (!(func_003EBCD0__00366418(*((s32 *) (((s8 *) D_00608314__00366418) + 0x138))) == 0))
+  {
+    return var_2;
+  }
+  var_2 = func_003EBC10__00366418(*((s32 *) (((s8 *) D_00608314__00366418) + 0x138))) ^ 1;
+  return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_0036645C);
 

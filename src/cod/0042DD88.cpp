@@ -40,7 +40,21 @@ extern "C" void func_0042DDE8(M2C_UNK **arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DD88", func_0042DE18);
+extern "C" s32 func_004D34D4__0042DE18(s32, s32, M2C_UNK) __asm__("func_004D34D4");
+extern "C" s32 func_0042DE18(void *arg0, s32 arg1, s32 arg2)
+{
+  s32 temp_3;
+  s32 var_2;
+  temp_3 = (*((s32 *) (((s8 *) arg0) + 8))) + arg1;
+  var_2 = 0;
+  if (!((*((s32 *) (((s8 *) arg0) + 4))) >= temp_3))
+  {
+    return var_2;
+  }
+  *((s32 *) (((s8 *) arg0) + 8)) = temp_3;
+  var_2 = func_004D34D4__0042DE18(arg1, arg2, 0);
+  return var_2;
+}
 
 extern "C" M2C_UNK func_004D3514(s32);
 
