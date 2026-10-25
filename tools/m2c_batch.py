@@ -1152,11 +1152,19 @@ def rotate_stores(cpp, limit=8):
     cands = [rot([r]) for r in runs[:limit]]
     if len(runs) > 1:
         cands.append(rot(runs))
-    # the run's first store or two may stay put (another width, a store the
-    # scheduler had no reason to move): rotate the rest
-    for k in (1, 2):
-        cands += [c for c in (rot([r], k) for r in runs[:limit] if r[1] - r[0] - k >= 2) if c not in cands]
-    return cands
+    # the run's first stores may stay put (another width, a store the
+    # scheduler had no reason to move): move any one store to the run's end,
+    # or to its front
+    for a, b in runs[:6]:
+        for k in range(a + 1, min(b - 1, a + 14)):
+            out = lines[:]
+            out[k:b] = lines[k + 1:b] + [lines[k]]
+            cands.append("\n".join(out))
+        for k in range(a + 1, min(b, a + 14)):
+            out = lines[:]
+            out[a:k + 1] = [lines[k]] + lines[a:k]
+            cands.append("\n".join(out))
+    return list(dict.fromkeys(cands))
 
 
 def fix_return_this(code, name, path):
