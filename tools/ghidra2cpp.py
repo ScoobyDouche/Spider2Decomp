@@ -9,7 +9,7 @@ Converts each function in the dump (Ghidra types -> ours, DAT_ globals ->
 D_XXXXXXXX externs with Ghidra's type, callees declared from
 build/m2c_context.h under a private alias), compiles every variant and keeps
 the closest. Prints a distance histogram and saves build/ghidra_survey.json
-(same entry shape as build/survey.json); exact matches also go to
+(same entry shape as build/survey.json; merged with earlier runs, best kept); exact matches also go to
 build/ghidra_matches.json for `m2c_batch.py --replace ghidra_matches`.
 """
 import json, re, sys, tempfile
@@ -255,12 +255,19 @@ def main():
             if i % 100 == 0:
                 print(f"\r{i}/{len(funcs)}", end="", file=sys.stderr, flush=True)
     print(file=sys.stderr)
-    (ROOT / "build/ghidra_survey.json").write_text(json.dumps(res, indent=0))
+    # merge with earlier runs (other dumps, older converter): keep each function's best
+    out = ROOT / "build/ghidra_survey.json"
+    best = {e["name"]: e for e in (json.loads(out.read_text()) if out.exists() else [])}
+    rank = lambda e: (e["status"] != "dist", e.get("dist", 0))
+    for r in res:
+        if r["name"] not in best or rank(r) < rank(best[r["name"]]):
+            best[r["name"]] = r
+    out.write_text(json.dumps(list(best.values()), indent=0))
     from collections import Counter
     print(Counter(r["status"] for r in res))
     for lo, hi in ((0, 0), (1, 4), (5, 12), (13, 30)):
         print(f"dist {lo}-{hi}: {sum(1 for r in res if r['status'] == 'dist' and lo <= r['dist'] <= hi)}")
-    matches = {r["name"]: r["cpp"] for r in res if r.get("dist") == 0}
+    matches = {r["name"]: r["cpp"] for r in best.values() if r.get("dist") == 0}
     (ROOT / "build/ghidra_matches.json").write_text(json.dumps(matches, indent=0))
 
 
