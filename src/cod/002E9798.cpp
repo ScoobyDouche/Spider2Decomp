@@ -214,9 +214,9 @@ extern "C" void func_002EDDB4(void *arg0) {
     ((func_002EDDB4_V1 *)temp_3)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EDDE0);
+extern "C" void func_002EDDE0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) { void *p = M2C_FIELD(arg0, void **, 0x210); if (M2C_FIELD(arg0, s8 *, 0xA8D) == 0) M2C_FIELD(p, f32 *, 0x90) = fparg0; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EDDF8);
+extern "C" void func_002EDDF8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) { void *p = M2C_FIELD(arg0, void **, 0x210); if (M2C_FIELD(arg0, s8 *, 0xA8D) == 0) M2C_FIELD(p, f32 *, 0x94) = fparg0; }
 
 /* m2c --context */
 struct func_002EDE10_V1B { char pad[8]; };

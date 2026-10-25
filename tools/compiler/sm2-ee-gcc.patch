@@ -48,6 +48,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - edge-based PRE removes a load only where it is fully redundant: a load that
    would need an insertion (e.g. after a store that kills it on one path) stays
    where the source has it
+ - LEGITIMIZE_ADDRESS: an offset that is a small negative number once truncated to
+   32 bits (sizetype -4 from `p[-1]--') stays a plain offset, not lui/addiu-split
  - single-float `a < b ? a : b' folds to MIN/MAX (sminsf3/smaxsf3 -> min.s/max.s;
    the sanitized sources only had unreachable minsf3/maxsf3)
  - a true dependence through the FPU accumulator costs nothing, so mula ranks
@@ -454,7 +456,7 @@ index ead57073..94b06fd2 100644
  
    /* Verify we have an madd pattern and that the second operand to the
 diff --git a/ee/gcc/config/mips/mips.h b/ee/gcc/config/mips/mips.h
-index 1324d53a..98ee6520 100644
+index 1324d53a..e5378f1f 100644
 --- a/ee/gcc/config/mips/mips.h
 +++ b/ee/gcc/config/mips/mips.h
 @@ -215,6 +215,7 @@ extern int		mips_epilogue_delay_slots ();
@@ -538,7 +540,31 @@ index 1324d53a..98ee6520 100644
  	goto ADDR;							\
      }									\
  									\
-@@ -3915,7 +3921,9 @@ while (0)
+@@ -3220,6 +3226,23 @@ mips_valid_type_attribute_p (DECL, ATTRIBUTES, IDENTIFIER, ARGS)
+ 	  code1 = GET_CODE (xplus1);					\
+ 	}								\
+ 									\
++      /* SM2: a negative offset computed in unsigned sizetype (an	\
++	 array index of -1 in a read-modify-write) arrives as a	\
++	 zero-extended 32-bit constant; with 32-bit pointers it is the	\
++	 small negative offset the game's code uses.  */		\
++      if (code0 == REG && REG_MODE_OK_FOR_BASE_P (xplus0, MODE)		\
++	  && code1 == CONST_INT && Pmode == SImode				\
++	  && !SMALL_INT (xplus1)						\
++	  && ((unsigned HOST_WIDE_INT)					\
++	      ((((INTVAL (xplus1) & 0xffffffff) ^ 0x80000000) - 0x80000000) \
++	       + 0x8000) < 0x10000))						\
++	{								\
++	  X = gen_rtx (PLUS, Pmode, xplus0,				\
++		       GEN_INT (((INTVAL (xplus1) & 0xffffffff)		\
++				 ^ 0x80000000) - 0x80000000));		\
++	  goto WIN;							\
++	}								\
++									\
+       if (code0 == REG && REG_MODE_OK_FOR_BASE_P (xplus0, MODE)		\
+ 	  && code1 == CONST_INT && !SMALL_INT (xplus1))			\
+ 	{								\
+@@ -3915,7 +3938,9 @@ while (0)
     output-dependencies.  */
  
  #define ADJUST_COST(INSN,LINK,DEP_INSN,COST)				\
@@ -549,7 +575,7 @@ index 1324d53a..98ee6520 100644
      (COST) = 0; /* Anti or output dependence.  */
  
  #define ISSUE_RATE (TARGET_MIPS5400 ? 2 : 1) /* CYGNUS LOCAL vr5400/raeburn */
-@@ -4114,6 +4122,7 @@ while (0)
+@@ -4114,6 +4139,7 @@ while (0)
    &mips_reg_names[76][0],						\
    &mips_reg_names[77][0],						\
    &mips_reg_names[78][0],						\
@@ -557,7 +583,7 @@ index 1324d53a..98ee6520 100644
  }
  
  /* print-rtl.c can't use REGISTER_NAMES, since it depends on mips.c.
-@@ -4130,7 +4139,7 @@ while (0)
+@@ -4130,7 +4156,7 @@ while (0)
    "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",	\
    "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",	\
    "$fcc5","$fcc6","$fcc7","$rap"					\
