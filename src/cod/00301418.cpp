@@ -5,7 +5,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00301418);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00301594);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00301784);
+/* m2c --context */
+extern "C" s32 *func_00301784(void *arg0) {
+    void *temp_3;
+    void *temp_5;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    temp_3 = arg0 + 4;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp_5 = arg0 + 0x10;
+    M2C_FIELD(temp_3, s32 *, 4) = 0;
+    M2C_FIELD(temp_3, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(temp_5, s32 *, 4) = 0;
+    M2C_FIELD(temp_5, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x30) = 0;
+    return (s32 *) arg0;
+}
 
 extern "C" void func_003017C8(void *arg0, u32 arg1) {
     if (arg1 < 0xAU) {
