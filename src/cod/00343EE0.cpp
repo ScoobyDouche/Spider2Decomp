@@ -399,7 +399,8 @@ extern "C" int func_003446EC(void) {
     return 9;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_003446F4);
+extern "C" f32 func_00315A64(void *);
+extern "C" f32 func_003446F4(void *arg0) { f32 r = func_00315A64(arg0); return r > 0.25f ? r : 0.25f; }
 
 extern "C" int func_00344720(void) {
     return 1;
@@ -493,4 +494,14 @@ extern "C" int func_00344804(void) {
     return 296;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/cod/00343EE0", D_00651920);
+__asm__(".section .rodata\n"
+        "    .word 0x3E19999A\n"
+        "    .word 0x3F59999A\n"
+        "    .word 0x3F000000\n"
+        "    .word 0x3F800000\n"
+        "    .word 0x3F800000\n"
+        "    .word 0x38D1B717\n"
+        "    .word 0x3F800000\n"
+        "    .word 0x4F800000\n"
+        "    .word 0x3F800000\n"
+        ".section .text");

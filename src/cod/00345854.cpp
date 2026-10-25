@@ -47,7 +47,31 @@ extern "C" f32 func_00345D74(void *arg0) {
     return *M2C_FIELD(arg0, f32 **, 0x7C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345D80);
+/* m2c --context */
+struct func_00345D80_V1B { char pad[112]; };
+struct func_00345D80_V1 : func_00345D80_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual f32 f(); };
+struct func_00345D80_V2B { char pad[112]; };
+struct func_00345D80_V2 : func_00345D80_V2B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual f32 f(); };
+extern "C" f32 func_00345D80(void *arg0) {
+    f32 temp_f1;
+    f32 temp_f20;
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x84);
+    temp_f20 = temp_f1 - (f32) (s32) temp_f1;
+    if (!(M2C_FIELD(arg0, s32 *, 0x10) & 2)) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x70);
+        return temp_f20 * ((func_00345D80_V1 *)arg0)->f();
+    }
+    temp_2 = M2C_FIELD(arg0, void **, 0x70);
+    return (1.0f - temp_f20) * ((func_00345D80_V2 *)arg0)->f();
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 struct Unk00345E08_0;
 struct Unk00345E08_0 {

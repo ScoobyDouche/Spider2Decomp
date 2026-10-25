@@ -262,7 +262,10 @@ extern "C" s32 func_0041F674(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 **, 0x38)[arg1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F688);
+extern "C" s32 func_0041F688(void *arg0, s32 arg1) {
+    s32 t = M2C_FIELD(arg0, s32 *, 0x20);
+    return t + (((u32) arg1 >> 1) * 2);
+}
 
 extern "C" M2C_UNK func_0041F6B8();
 

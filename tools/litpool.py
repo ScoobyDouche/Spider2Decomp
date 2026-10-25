@@ -78,10 +78,16 @@ def candidates():
         unit = path.split('/')[-2]
         if f'{name});' not in open(f'src/cod/{unit}.cpp').read():
             continue    # placed already
-        syms = set(re.findall(r'extern "C" f32 (D_[0-9A-F]{8})__\w+ __asm__', e['cpp'])) & mem0_syms(path)
-        if not syms:
-            continue
+        mem0 = mem0_syms(path)
+        syms = set(re.findall(r'extern "C" f32 (D_[0-9A-F]{8})__\w+ __asm__', e['cpp'])) & mem0
         cpp, edits = e['cpp'], []
+        # m2c already wrote the literal itself: the item still holds it
+        for sym in sorted(mem0 - syms):
+            ipath, words = item_words(sym)
+            if words and sym not in cpp and re.search(rf'(?<![\w.]){re.escape(lit(words[0]))}', cpp):
+                edits.append((sym, ipath))
+        if not syms and not edits:
+            continue
         ok = True
         for sym in sorted(syms):
             ipath, words = item_words(sym)

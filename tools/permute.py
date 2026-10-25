@@ -221,6 +221,18 @@ def mutate(ast, rng):
             for i in range(1, len(items)):
                 for g in global_reads(items[i], globals_):
                     options.append(("hoist", (n, i, g)))
+            for i in range(len(items)):
+                s = items[i]
+                e = s.expr if isinstance(s, c_ast.Return) else s.rvalue if isinstance(s, c_ast.Assignment) else None
+                if e is None:
+                    continue
+                sub = Collect()
+                sub.visit(e)
+                for b in sub.nodes:
+                    if isinstance(b, c_ast.BinaryOp) and b.op not in ("&&", "||"):
+                        for side in ("left", "right"):
+                            if not isinstance(getattr(b, side), (c_ast.ID, c_ast.Constant)):
+                                options.append(("extract", (n, i, b, side)))
             for i in range(len(items) - 1):
                 a, b = items[i], items[i + 1]
                 if isinstance(a, c_ast.Decl) == isinstance(b, c_ast.Decl) and not any(
@@ -244,6 +256,16 @@ def mutate(ast, rng):
         inner = call.args.exprs[j]
         call.args.exprs[j] = c_ast.ID(name)
         n.block_items.insert(i, c_ast.Assignment("=", c_ast.ID(name), inner))
+    elif kind == "extract":     # a + b -> tmp = a; tmp + b (the operand is computed first, winning ties)
+        n, i, b, side = n
+        fn = next(e for e in ast.ext if isinstance(e, c_ast.FuncDef))
+        k = sum(1 for d in fn.body.block_items or [] if isinstance(d, c_ast.Decl) and d.name.startswith("xtmp_"))
+        k += sum(1 for d in n.block_items if isinstance(d, c_ast.Decl) and d.name.startswith("xtmp_"))
+        name = f"xtmp_{k}"
+        e = getattr(b, side)
+        ty = c_ast.TypeDecl(name, [], None, c_ast.IdentifierType([f"__typeof__({c_generator.CGenerator().visit(e)})"]))
+        n.block_items.insert(i, c_ast.Decl(name, [], [], [], [], [], ty, e, None, None))
+        setattr(b, side, c_ast.ID(name))
     elif kind == "hoist":       # read of a global -> tmp = g; earlier (the game loads it before some stores)
         n, i, g = n
         nd = sum(1 for d in n.block_items if isinstance(d, c_ast.Decl))
