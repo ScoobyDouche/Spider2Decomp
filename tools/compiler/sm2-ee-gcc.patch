@@ -48,6 +48,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - edge-based PRE removes a load only where it is fully redundant: a load that
    would need an insertion (e.g. after a store that kills it on one path) stays
    where the source has it
+ - single-float `a < b ? a : b' folds to MIN/MAX (sminsf3/smaxsf3 -> min.s/max.s;
+   the sanitized sources only had unreachable minsf3/maxsf3)
  - a true dependence through the FPU accumulator costs nothing, so mula ranks
    below the loads of a sum of products' later operands (the game loads them
    all first)
@@ -565,7 +567,7 @@ index 1324d53a..98ee6520 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..32c1eb23 100644
+index e9eda13b..fd56d173 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -771,6 +773,35 @@ index e9eda13b..32c1eb23 100644
  
  ;;
  ;;  ....................
+@@ -3465,6 +3603,28 @@
+   [(set_attr "type"     "move")
+    (set_attr "mode"     "SF")
+    (set_attr "length"   "1")])
++
++;; SM2: the standard names, so a MIN_EXPR/MAX_EXPR of floats (the game's
++;; `a < b ? a : b') expands to min.s/max.s.
++(define_insn "sminsf3"
++  [(set (match_operand:SF 0 "register_operand" "=f")
++        (smin:SF (match_operand:SF 1 "register_operand" "f")
++                 (match_operand:SF 2 "register_operand" "f")))]
++  "TARGET_HARD_FLOAT && TARGET_MIPS5900"
++  "min.s\\t%0,%1,%2"
++  [(set_attr "type"     "fabs")
++   (set_attr "mode"     "SF")
++   (set_attr "length"   "1")])
++
++(define_insn "smaxsf3"
++  [(set (match_operand:SF 0 "register_operand" "=f")
++        (smax:SF (match_operand:SF 1 "register_operand" "f")
++                 (match_operand:SF 2 "register_operand" "f")))]
++  "TARGET_HARD_FLOAT && TARGET_MIPS5900"
++  "max.s\\t%0,%1,%2"
++  [(set_attr "type"     "fabs")
++   (set_attr "mode"     "SF")
++   (set_attr "length"   "1")])
+ ;; end-sanitize-r5900
+ 
+ 
 diff --git a/ee/gcc/expr.c b/ee/gcc/expr.c
 index 3f7a99b7..860cc028 100644
 --- a/ee/gcc/expr.c
@@ -789,6 +820,22 @@ index 3f7a99b7..860cc028 100644
  	{
  	  /* Don't define the builtin FP instructions
  	     if your machine is not IEEE.  */
+diff --git a/ee/gcc/fold-const.c b/ee/gcc/fold-const.c
+index 378bbfe3..fd24b008 100644
+--- a/ee/gcc/fold-const.c
++++ b/ee/gcc/fold-const.c
+@@ -6485,7 +6485,10 @@ fold (expr)
+       if (TREE_CODE_CLASS (TREE_CODE (arg0)) == '<'
+ 	  && (TARGET_FLOAT_FORMAT != IEEE_FLOAT_FORMAT
+ 	      || ! FLOAT_TYPE_P (TREE_TYPE (TREE_OPERAND (arg0, 0)))
+-	      || flag_fast_math)
++	      || flag_fast_math
++	      /* SM2: the game's compiler makes min.s/max.s of single
++		 floats (`a < b ? a : b').  */
++	      || TYPE_MODE (TREE_TYPE (TREE_OPERAND (arg0, 0))) == SFmode)
+ 	  && operand_equal_for_comparison_p (TREE_OPERAND (arg0, 0),
+ 					     arg1, TREE_OPERAND (arg0, 1)))
+ 	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
 index b9dd73a3..6e1595d0 100644
 --- a/ee/gcc/gcse.c
