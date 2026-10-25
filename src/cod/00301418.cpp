@@ -115,7 +115,15 @@ extern "C" void func_00302E94(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302EC8);
+/* m2c --context */
+extern "C" s32 func_00302900__00302EC8(void *) __asm__("func_00302900");
+extern "C" s32 func_00302EC8(s32 arg0) {
+    if (!(func_00302900__00302EC8((void *) arg0) != 0)) {
+        return 0;
+    }
+    func_00302900__00302EC8((void *) arg0);
+    return 0;
+}
 
 extern "C" M2C_UNK func_00424A30();
 

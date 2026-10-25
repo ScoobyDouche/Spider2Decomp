@@ -32,6 +32,23 @@ extern "C" int func_003B55F0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B55A0", func_003B55F8);
+/* m2c --context */
+extern "C" void func_003B6104__003B55F8(s32) __asm__("func_003B6104");
+extern "C" s32 func_003B55F8(void *arg0, s32 arg1) {
+    s32 temp_3;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0x7C);
+    if (!((temp_3 ^ 2) != 0)) {
+        return 0;
+    }
+    if (temp_3 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x7C) = 1;
+    }
+    if ((M2C_FIELD(arg0, s32 *, 0x7C) ^ 2) != 0) {
+        func_003B6104__003B55F8(M2C_FIELD(arg0, s32 *, 0x30));
+        M2C_FIELD(arg0, s32 *, 0x7C) = 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B55A0", func_003B565C);

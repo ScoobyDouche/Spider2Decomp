@@ -516,7 +516,19 @@ extern "C" int func_005044B0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005044BC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00504648);
+extern "C" void func_005176C8__00504648(void) __asm__("func_005176C8");
+extern "C" volatile s32 D_0060A99C__00504648 __asm__("D_0060A99C");
+extern "C" void (*D_00612024__00504648)(s32) __asm__("D_00612024");
+extern "C" s32 D_00612028__00504648 __asm__("D_00612028");
+
+extern "C" void func_00504648(void) {
+    func_005176C8__00504648();
+    if (D_00612024__00504648 != NULL) {
+        D_00612024__00504648(D_00612028__00504648);
+    }
+    while (D_0060A99C__00504648 != 0) {
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00504698);
 

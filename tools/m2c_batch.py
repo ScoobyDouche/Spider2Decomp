@@ -590,6 +590,35 @@ def fix_sp_local(code):
     return "\n".join(out) if n else code
 
 
+def fix_byval_param(code, name, k):
+    """The game stored parameter k at 0(sp) first thing and passed sp on: a
+    small struct passed by value whose address is taken (`f(.., T x) {
+    g(&x); }`). m2c declares an `s64 sp[]` local, passes `sp`, and often
+    passes argk in the same call too."""
+    m = re.search(rf"^(.*\b{name}\()([^()]*)(\) \{{)$", code, re.M)
+    if not m or not re.search(r"^\s+s64 sp\[\d+\];$", code, re.M):
+        return code
+    params = [p.strip() for p in m.group(2).split(",")]
+    if k >= len(params) or params[k] not in (f"s32 arg{k}", "s32", f"void *arg{k}"):
+        return code
+    t = f"Unk{name[5:]}_byval"
+    params[k] = f"{t} arg{k}"
+    head = code[:m.start()] + f"struct {t} {{ s32 x; }};\n"
+    body = re.sub(r"^[ \t]+s64 sp\[\d+\];\n", "", code[m.end():], count=1, flags=re.M)
+
+    def call(cm):
+        args = split_args(cm.group(2))
+        if "sp" not in args:
+            return cm.group(0)
+        args = [f"(void *) &arg{k}" if a == "sp" else a for a in args if a != f"arg{k}"]
+        return f"{cm.group(1)}({', '.join(args)})"
+    body = re.sub(r"\b(\w+)\(((?:[^()]|\([^()]*\))*)\)", call, body)
+    if re.search(r"(?<![\w.>])sp(?![\w])", body):
+        return code
+    body = re.sub(rf"(?<!&)\barg{k}\b", f"arg{k}.x", body)
+    return head + m.group(1) + ", ".join(params) + m.group(3) + body
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1455,7 +1484,8 @@ def fixups(code, name, path):
                 fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path),
                 early_return, lambda c: early_return(fix_return_const(c, name, path)),
                 fix_sp_local, lambda c: repair(fix_sp_local(c)), fix_double_deref,
-                fix_ptr_sub, fix_arity, lambda c: fix_arity(fix_double_deref(c))):
+                fix_ptr_sub, fix_arity, lambda c: fix_arity(fix_double_deref(c)),
+                *[lambda c, k=k: fix_byval_param(c, name, k) for k in (0, 1, 2, 3)]):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
@@ -1475,6 +1505,10 @@ def main():
     if "--only" in sys.argv:   # only functions whose asm matches this regex
         i = sys.argv.index("--only")
         only = re.compile(sys.argv.pop(i + 1))
+    limit = None
+    if "--limit" in sys.argv:
+        i = sys.argv.index("--limit")
+        limit = int(sys.argv.pop(i + 1))
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:
         for n in args:
@@ -1488,12 +1522,22 @@ def main():
             paths.append(str(ROOT / f"asm/nonmatchings/cod/{unit}/{n}.s"))
     if only:
         paths = [p for p in paths if only.search(Path(p).read_text())]
+    # smallest first: they're likeliest to match, so a cut-short run still pays
+    paths.sort(key=lambda p: Path(p).stat().st_size)
+    if limit:
+        paths = paths[:limit]
     print(f"{len(paths)} asm functions to try")
+    # each match is saved as it's found, so a killed run can still be placed
+    # with --replace partial
+    import json
+    partial = ROOT / "build/partial.json"
+    partial.write_text("{}")
     results, t0 = [], time.time()
     with Pool(JOBS) as pool:
         for i, r in enumerate(pool.imap_unordered(attempt, paths, chunksize=8), 1):
             if r:
                 results.append(r)
+                partial.write_text(json.dumps(dict(results), indent=0))
             if i % 25 == 0 or i == len(paths):
                 eta = (time.time() - t0) / i * (len(paths) - i)
                 print(f"\r[{'#' * (30 * i // len(paths)):<30}] {i}/{len(paths)} {100 * i // len(paths)}%"

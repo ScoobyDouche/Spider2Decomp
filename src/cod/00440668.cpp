@@ -159,7 +159,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004436D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004437E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044389C);
+/* m2c --context */
+extern "C" s32 func_004438DC__0044389C(void) __asm__("func_004438DC");
+extern "C" s32 func_0044389C(void *arg0) {
+    s32 var_2;
+
+    if (!((func_004438DC__0044389C() < 8) || (var_2 = 1, ((func_004438DC__0044389C() < 0x13) == 0)))) {
+        return var_2;
+    }
+    var_2 = 2;
+    return var_2;
+}
 
 extern "C" s32 D_00698BE8__004438DC __asm__("D_00698BE8");
 extern "C" s32 func_004438DC(void)

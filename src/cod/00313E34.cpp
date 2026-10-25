@@ -9,7 +9,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314098);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003141F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314334);
+struct Unk00314334 { s32 x; };
+extern "C" void *func_00419D04__00314334(Unk00314334 *) __asm__("func_00419D04");
+
+extern "C" void func_00314334(s32, Unk00314334 arg1, s32, s32 arg3) {
+    void *temp_2;
+    void *temp_3;
+
+    if (func_00419D04__00314334(&arg1) != NULL) {
+        temp_2 = func_00419D04__00314334(&arg1);
+        temp_3 = M2C_FIELD(temp_2, void **, 0x70);
+        M2C_FIELD(temp_3, void (**)(void *, s32), 0xAC)(temp_2 + M2C_FIELD(temp_3, s16 *, 0xA8), arg3);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314388);
 
