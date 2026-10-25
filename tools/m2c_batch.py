@@ -518,10 +518,13 @@ def early_return(code):
 
 
 def fix_double_deref(code):
-    """`**x` where x is an `s32 *` (m2c's context typed a pointer to a
-    pointer as a pointer to int): read the int as the pointer it holds."""
+    """`**x` where x is an `s32 *`, or `*x` where x is an `s32` (m2c's
+    context typed a pointer as an int): read the int as the pointer it holds."""
     for v in set(re.findall(r"\b[su]32 \*(\w+)\b", code)):
         code = re.sub(rf"\*\*{v}\b", f"*(s32 *)*{v}", code)
+    # `*x` with x an int (unary: m2c spaces a binary `*`)
+    for v in set(re.findall(r"\b[su]32 (\w+)\b(?! *\()", code)):
+        code = re.sub(rf"(?<![\w)\]*]) ?\*{v}\b", lambda m: m.group(0)[:-len(v) - 1] + f"*(s32 *){v}", code)
     return code
 
 
@@ -531,6 +534,36 @@ def fix_ptr_sub(code):
     for v in set(re.findall(r"\b(?:void|[su](?:8|16|32)) \*+(\w+)\b", code)):
         code = re.sub(rf"(?<=[\w)]) - {v}\b(?!\s*(?:->|\[|\())", f" - (s32) {v}", code)
     return code
+
+
+def fix_arity(code):
+    """Calls with fewer arguments than the callee's prototype (m2c only
+    passes the registers it saw set; the rest pass the caller's own
+    parameters through) or more (trailing ones it guessed): fit them."""
+    protos = {}
+    for m in re.finditer(r'^(?:extern "C" )?[^\s(=][^\n(=]*?\b(func_\w+)\(([^()]*)\)', code, re.M):
+        ps = [p.strip() for p in m.group(2).split(",") if p.strip() not in ("", "void", "...")]
+        if "..." not in m.group(2):
+            protos.setdefault(m.group(1), ps)
+    d = re.search(r'^(?:extern "C" )?[^\s(=][^\n(=]*?\b(func_[0-9A-F]{8})\(([^()]*)\) \{', code, re.M)
+    own = [re.findall(r"(\w+)$", p.strip()) for p in d.group(2).split(",")] if d else []
+    own = [o[0] if o else None for o in own]
+
+    def fit(m):
+        f, args = m.group(1), split_args(m.group(2))
+        ps = protos.get(f)
+        if ps is None or len(args) == len(ps):
+            return m.group(0)
+        if len(args) > len(ps):
+            args = args[:len(ps)]
+        else:
+            for k in range(len(args), len(ps)):
+                args.append(own[k] if k < len(own) and own[k] and own[k].startswith("arg") else "0")
+        return f"{f}({', '.join(args)})"
+    body = code[d.end():] if d else ""
+    for _ in range(3):
+        body = re.sub(r"\b(func_\w+)\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", fit, body)
+    return code[:d.end()] + body if d else code
 
 
 def fix_sp_local(code):
@@ -1422,7 +1455,7 @@ def fixups(code, name, path):
                 fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path),
                 early_return, lambda c: early_return(fix_return_const(c, name, path)),
                 fix_sp_local, lambda c: repair(fix_sp_local(c)), fix_double_deref,
-                fix_ptr_sub):
+                fix_ptr_sub, fix_arity, lambda c: fix_arity(fix_double_deref(c))):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
