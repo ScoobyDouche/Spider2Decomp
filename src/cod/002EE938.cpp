@@ -46,7 +46,14 @@ extern "C" int func_002EE9A8(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EE938", func_002EE9B0);
+/* ghidra */
+typedef void code(...);
+
+extern "C" s32 func_002EE9B0(s32 param_1,int param_2) {
+  (**(code **)(*(int *)(param_2 + 8) + 0x8c))
+            (param_1,param_2 + *(short *)(*(int *)(param_2 + 8) + 0x88));
+  return param_1;
+}
 
 struct Unk002EE9E8_0;
 struct Unk002EE9E8_1;

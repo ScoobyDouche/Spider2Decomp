@@ -22,7 +22,19 @@ extern "C" void func_0038625C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   *((s32 *) (((s8 *) arg0) + 0x1C)) = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_00386284);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_00386284(int param_1,int param_2) {
+  if (param_2 < 0) {
+    param_2 = 0;
+  }
+  if (2 < param_2) {
+    param_2 = 2;
+  }
+  *(int *)(param_1 + 0x20) = param_2;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_003862A4);
 

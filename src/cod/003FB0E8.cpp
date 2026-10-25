@@ -57,7 +57,15 @@ extern "C" f32 func_003FBF60(void *arg0) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FBF78);
+/* ghidra */
+typedef void code(...);
+
+extern "C" u32 func_003FBF78(int param_1) {
+  if ((*(u16 *)(param_1 + 0x60) >> 3 & 1) == 0) {
+    return 0;
+  }
+  return *(u32 *)(param_1 + 0x10c);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FBF9C);
 

@@ -414,7 +414,33 @@ extern "C" s32 func_0055AA50(void) {
     return sp4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AAA4);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0055AC80__0055AAA4(s32) __asm__("func_0055AC80");
+extern "C" s32 func_0055C2AC__0055AAA4(s32) __asm__("func_0055C2AC");
+extern "C" void * func_0055C2DC__0055AAA4(s32) __asm__("func_0055C2DC");
+extern "C" s32 func_0055C2F4__0055AAA4() __asm__("func_0055C2F4");
+
+extern "C" u32 func_0055AAA4() {
+  s32 lVar1;
+  s32 uVar2;
+  
+  lVar1 = func_0055C2F4__0055AAA4();
+  uVar2 = 0xfffffffffffffff6;
+  if (-1 < lVar1) {
+    lVar1 = func_0055C2DC__0055AAA4(0xfffffffffffffff6);
+    uVar2 = 0xffffffffffffff99;
+    if (lVar1 != 0) {
+      lVar1 = func_0055AC80__0055AAA4(0xffffffffffffff99);
+      uVar2 = 0xffffffffffffffef;
+      if (lVar1 == 0) {
+        return 1;
+      }
+    }
+  }
+  func_0055C2AC__0055AAA4(uVar2);
+  return 0;
+}
 
 extern "C" s32 D_00619468;
 

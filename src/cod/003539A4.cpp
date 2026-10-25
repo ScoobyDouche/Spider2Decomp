@@ -50,7 +50,21 @@ extern "C" void func_003541D4(void *arg0) {
     ((func_003541D4_V1 *)temp_5)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003539A4", func_0035420C);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_0035420C(int param_1) {
+  int iVar1;
+  int iVar2;
+  
+  *(u8 *)(param_1 + 99) = 0;
+  iVar1 = *(int *)(*(int *)(param_1 + 0xc) + 0x30);
+  iVar2 = *(int *)(iVar1 + 0x5c);
+  (**(code **)(iVar2 + 0x6c))
+            (iVar1 + *(short *)(iVar2 + 0x68),
+             *(u32 *)(*(int *)(param_1 + 0x14) * 4 + *(int *)(param_1 + 0xc)));
+  return;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003539A4", D_00652370);
 

@@ -49,7 +49,14 @@ extern "C" int func_002513B8(int a4) {
     return (a4 + 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_002513C0);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_002513B8__002513C0(s32, s32, s32) __asm__("func_002513B8");
+
+extern "C" void func_002513C0(u32 *param_1,u32 *param_2) {
+  func_002513B8__002513C0(param_1[3] + (*param_2 & *param_1) * 0x1c,param_2,*param_1);
+  return;
+}
 
 extern "C" s32 func_002513F8(s32 *arg0, s32 arg1) {
     return (*arg0 & arg1) != 0;

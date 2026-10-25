@@ -130,13 +130,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D4470);
 extern "C" void func_003D4680(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D4688);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003D48E0__003D4688(s32, s32, s32, s32) __asm__("func_003D48E0");
+
+extern "C" void func_003D4688(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
+                  s32 param_5) {
+  func_003D48E0__003D4688(param_1,param_2,param_5,0);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D46A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D48A0);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003D48E0__003D48A0(s32, s32, s32, s32) __asm__("func_003D48E0");
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D48C0);
+extern "C" void func_003D48A0(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
+  func_003D48E0__003D48A0(param_1,param_2,param_4,0);
+  return;
+}
+
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003D48E0__003D48C0(s32, s32, s32, s32) __asm__("func_003D48E0");
+
+extern "C" void func_003D48C0(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
+  func_003D48E0__003D48C0(param_1,param_2,param_4,0);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D48E0);
 

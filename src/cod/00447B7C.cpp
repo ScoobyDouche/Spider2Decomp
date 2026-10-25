@@ -52,4 +52,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00447B7C", func_00448354);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00447B7C", func_004483E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00447B7C", func_00448494);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_00448494(int param_1) {
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar1 = *(int **)(param_1 + 0xc);
+  piVar3 = *(int **)(param_1 + 8);
+  if (piVar3 != piVar1) {
+    iVar2 = *piVar3;
+    while( true ) {
+      piVar3 = piVar3 + 1;
+      (**(code **)(*(int *)(iVar2 + 4) + 0x4c))(iVar2 + *(short *)(*(int *)(iVar2 + 4) + 0x48));
+      if (piVar3 == piVar1) break;
+      iVar2 = *piVar3;
+    }
+  }
+  return;
+}

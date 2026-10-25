@@ -19,7 +19,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BD8F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BD938);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDA30);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E38F8;
+extern "C" s32 func_003BAB84__003BDA30(void *) __asm__("func_003BAB84");
+extern "C" void func_003BB834__003BDA30(void *) __asm__("func_003BB834");
+
+extern "C" void func_003BDA30(u32 param_1) {
+  s32 lVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  auStack_20[0] = param_1;
+  lVar1 = func_003BAB84__003BDA30(auStack_20);
+  if (lVar1 != 0) {
+    iVar2 = D_005E38F8 + (auStack_20[0] & 0xffff) * 0x40;
+    func_003BB834__003BDA30(iVar2);
+    *(u32 *)(iVar2 + 0x3c) = 0;
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDA7C);
 

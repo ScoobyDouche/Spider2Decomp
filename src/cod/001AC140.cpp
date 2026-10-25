@@ -111,4 +111,28 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001AC140", D_00630B4C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AE11C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AE28C);
+/* ghidra */
+typedef s32 code(...);
+extern "C" int D_005E1CB8;
+extern "C" s32 func_0013E0E4__001AE28C(void *) __asm__("func_0013E0E4");
+extern "C" void func_002F7784__001AE28C(s32, s32) __asm__("func_002F7784");
+extern "C" s32 func_003BABC0__001AE28C(void *) __asm__("func_003BABC0");
+
+extern "C" void func_001AE28C(s32 param_1) {
+  int *piVar1;
+  s32 lVar2;
+  s32 uVar3;
+  int iVar4;
+  
+  if (D_005E1CB8 == 0) {
+    iVar4 = (int)param_1;
+    lVar2 = func_003BABC0__001AE28C(iVar4 + 500);
+    if (lVar2 != 0) {
+      piVar1 = (int *)func_0013E0E4__001AE28C(param_1);
+      uVar3 = (**(code **)(*piVar1 + 0x24))((int)piVar1 + (int)*(short *)(*piVar1 + 0x20));
+      func_002F7784__001AE28C(uVar3,*(u32 *)(iVar4 + 500));
+      *(u32 *)(iVar4 + 500) = 0;
+    }
+  }
+  return;
+}

@@ -58,9 +58,37 @@ block_6:
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FE14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FEA0);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_00443914__0030FEA0() __asm__("func_00443914");
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FEEC);
+extern "C" bool func_0030FEA0(int *param_1) {
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = func_00443914__0030FEA0();
+  bVar2 = false;
+  if (*param_1 <= iVar1) {
+    bVar2 = iVar1 <= *param_1 + param_1[2];
+  }
+  return bVar2;
+}
+
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_00443914__0030FEEC() __asm__("func_00443914");
+
+extern "C" bool func_0030FEEC(int param_1) {
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = func_00443914__0030FEEC();
+  bVar2 = false;
+  if (*(int *)(param_1 + 4) <= iVar1) {
+    bVar2 = iVar1 <= *(int *)(param_1 + 4) + *(int *)(param_1 + 8);
+  }
+  return bVar2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FF38);
 

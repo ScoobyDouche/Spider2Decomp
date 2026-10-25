@@ -58,7 +58,28 @@ extern "C" void func_00385EA4(void *arg0, f32 fparg0) {
     func_00385D48();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385EC0);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_003851C8__00385EC0(void *, s32, s32) __asm__("func_003851C8");
+
+extern "C" void func_00385EC0(int param_1,s32 param_2,s32 param_3) {
+  char *pcVar1;
+  int iVar2;
+  
+  pcVar1 = (char *)(param_1 + 0x5c);
+  iVar2 = 0;
+  param_1 = param_1 + 0x48;
+  do {
+    iVar2 = iVar2 + 1;
+    if (*pcVar1 == '\0') {
+      func_003851C8__00385EC0(param_1,param_3,param_2);
+      return;
+    }
+    param_1 = param_1 + 0x18;
+    pcVar1 = pcVar1 + 0x18;
+  } while (iVar2 < 5);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385F14);
 

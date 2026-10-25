@@ -216,7 +216,23 @@ extern "C" void func_0048A874(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048A890);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048A890(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048A890(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -4);
+  func_0058BA2C__0048A890(iVar2,auStack_20,0xc);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 0xc;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -312,7 +328,23 @@ extern "C" void func_0048AFE4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B000);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048B000(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048B000(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -4);
+  func_0058BA2C__0048B000(iVar2,auStack_20,0xc);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 0xc;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -393,7 +425,23 @@ extern "C" void func_0048B618(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B634);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048B634(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048B634(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -4);
+  func_0058BA2C__0048B634(iVar2,auStack_20,0xc);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 0xc;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -401,7 +449,23 @@ extern "C" void func_0048B688(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B6A4);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048B6A4(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048B6A4(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = *(u32 *)(*(int *)(iVar1 + -4) + 4);
+  func_0058BA2C__0048B6A4(iVar2,auStack_20,0xc);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 0xc;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -478,7 +542,23 @@ extern "C" void func_0048B8F0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B90C);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048B90C(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048B90C(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -0xc;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -0xc);
+  func_0058BA2C__0048B90C(iVar2,auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1961,7 +2041,23 @@ extern "C" void func_0048FBC8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048FBE4);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048FBE4(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048FBE4(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -4);
+  func_0058BA2C__0048FBE4(iVar2,auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1969,7 +2065,23 @@ extern "C" void func_0048FC38(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048FC54);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048FC54(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048FC54(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = *(u32 *)(*(int *)(iVar1 + -4) + 4);
+  func_0058BA2C__0048FC54(iVar2,auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1993,7 +2105,23 @@ extern "C" void func_0048FE50(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048FE6C);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048FE6C(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048FE6C(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = **(u32 **)(iVar1 + -4);
+  func_0058BA2C__0048FE6C(iVar2,auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2001,7 +2129,23 @@ extern "C" void func_0048FEC0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048FEDC);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BA2C__0048FEDC(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_0048FEDC(s32 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  u32 auStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  iVar2 = iVar1 + -4;
+  *(int *)(param_2 + 0x104) = iVar2;
+  auStack_20[0] = *(u32 *)(*(int *)(iVar1 + -4) + 4);
+  func_0058BA2C__0048FEDC(iVar2,auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

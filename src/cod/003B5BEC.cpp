@@ -5,7 +5,20 @@ extern "C" M2C_UNK func_003B6214__ext(void *) __asm__("func_003B6214");
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5BEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5DC0);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003B5F48__003B5DC0(s32, s32) __asm__("func_003B5F48");
+
+extern "C" u32 func_003B5DC0(s32 param_1,int param_2,s32 param_3) {
+  u32 uVar1;
+  
+  func_003B5F48__003B5DC0(param_1,*(u8 *)(param_2 + 0x20));
+  uVar1 = *(u32 *)(param_2 + 0x24);
+  if (param_3 != 0) {
+    *(u32 *)param_3 = *(u32 *)((int)param_1 + 0x50);
+  }
+  return uVar1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5E14);
 

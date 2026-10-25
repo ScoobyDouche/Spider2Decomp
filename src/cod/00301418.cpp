@@ -221,7 +221,28 @@ extern "C" void func_00303C70(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303D08);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303D88);
+/* ghidra */
+typedef void code(...);
+
+extern "C" int func_00303D88(int param_1) {
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  piVar1 = (int *)(param_1 + 0xec);
+  iVar2 = 0;
+  iVar3 = 4;
+  do {
+    iVar3 = iVar3 + -1;
+    if (*piVar1 != 0) {
+      if (*(char *)(*piVar1 + 0x30) != '\0') {
+        iVar2 = iVar2 + 1;
+      }
+    }
+    piVar1 = piVar1 + 1;
+  } while (-1 < iVar3);
+  return iVar2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303DBC);
 

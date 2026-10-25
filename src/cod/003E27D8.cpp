@@ -22,7 +22,19 @@ extern "C" void func_003E2CE8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E2CF0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E2DEC);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003DCB2C__003E2DEC(s32, s32) __asm__("func_003DCB2C");
+
+extern "C" bool func_003E2DEC(int *param_1,int param_2) {
+  s32 lVar1;
+  u8 auStack_30 [16];
+  
+  (**(code **)(*param_1 + 0x4d4))(auStack_30,(int)param_1 + (int)*(short *)(*param_1 + 0x4d0));
+  (**(code **)(*param_1 + 0x4cc))((int)param_1 + (int)*(short *)(*param_1 + 0x4c8));
+  lVar1 = func_003DCB2C__003E2DEC(*(u32 *)(param_2 + 0x70),auStack_30);
+  return lVar1 != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E2E54);
 

@@ -5,7 +5,73 @@ INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00431D24);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432074);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432118);
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_00608940;
+extern "C" int * D_00608D28;
+extern "C" int * D_005F2C58;
+extern "C" int * D_005E2700;
+extern "C" int * D_005E1AC0;
+extern "C" int * D_005E5440;
+extern "C" int * D_005F2C68;
+extern "C" void func_00324D78__00432118() __asm__("func_00324D78");
+extern "C" void func_003B28D4__00432118() __asm__("func_003B28D4");
+extern "C" void func_003BD2F0__00432118() __asm__("func_003BD2F0");
+extern "C" void func_003BEAF0__00432118() __asm__("func_003BEAF0");
+extern "C" void func_003C03A8__00432118() __asm__("func_003C03A8");
+extern "C" void func_003C715C__00432118() __asm__("func_003C715C");
+extern "C" void func_003F8658__00432118() __asm__("func_003F8658");
+extern "C" s32 func_004326D8__00432118(s32, s32) __asm__("func_004326D8");
+extern "C" void func_00440430__00432118() __asm__("func_00440430");
+extern "C" void func_00461904__00432118() __asm__("func_00461904");
+extern "C" void func_004654C0__00432118() __asm__("func_004654C0");
+extern "C" void func_005146FC__00432118() __asm__("func_005146FC");
+extern "C" void func_0051EFC0__00432118() __asm__("func_0051EFC0");
+
+extern "C" void func_00432118() {
+  s32 lVar1;
+  
+  func_00324D78__00432118();
+  func_003C715C__00432118();
+  lVar1 = func_004326D8__00432118(D_00608940,0x70);
+  if (lVar1 == 0) {
+    func_003BEAF0__00432118();
+  }
+  func_003C03A8__00432118();
+  func_00461904__00432118();
+  func_003BD2F0__00432118();
+  if (D_00608D28 != (int *)0x0) {
+    (**(code **)(*D_00608D28 + 0xc))((int)D_00608D28 + (int)*(short *)(*D_00608D28 + 8),3);
+    D_00608D28 = (int *)0x0;
+  }
+  if (D_005F2C58 != (int *)0x0) {
+    (**(code **)(*D_005F2C58 + 0xc))((int)D_005F2C58 + (int)*(short *)(*D_005F2C58 + 8),3);
+    D_005F2C58 = (int *)0x0;
+  }
+  if (D_005E2700 != (int *)0x0) {
+    (**(code **)(*D_005E2700 + 0xc))((int)D_005E2700 + (int)*(short *)(*D_005E2700 + 8),3);
+    D_005E2700 = (int *)0x0;
+  }
+  if (D_005E1AC0 != (int *)0x0) {
+    (**(code **)(*D_005E1AC0 + 0xc))((int)D_005E1AC0 + (int)*(short *)(*D_005E1AC0 + 8),3);
+    D_005E1AC0 = (int *)0x0;
+  }
+  func_004654C0__00432118();
+  func_00440430__00432118();
+  if (D_005E5440 != (int *)0x0) {
+    (**(code **)(*D_005E5440 + 0xc))((int)D_005E5440 + (int)*(short *)(*D_005E5440 + 8),3);
+    D_005E5440 = (int *)0x0;
+  }
+  if (D_005F2C68 != (int *)0x0) {
+    (**(code **)(*D_005F2C68 + 0xc))((int)D_005F2C68 + (int)*(short *)(*D_005F2C68 + 8),3);
+    D_005F2C68 = (int *)0x0;
+  }
+  func_003F8658__00432118();
+  func_003B28D4__00432118();
+  func_0051EFC0__00432118();
+  func_005146FC__00432118();
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432294);
 
