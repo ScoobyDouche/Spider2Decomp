@@ -956,7 +956,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..cbdc432d 100644
+index e42115a9..c50dea6f 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -982,7 +982,7 @@ index e42115a9..cbdc432d 100644
    if (unit == 0)
      {
        recog_memoized (insn);
-@@ -3022,12 +3031,87 @@ potential_hazard (unit, insn, cost)
+@@ -3022,12 +3031,101 @@ potential_hazard (unit, insn, cost)
     This is the number of cycles between instruction issue and
     instruction results.  */
  
@@ -1034,6 +1034,9 @@ index e42115a9..cbdc432d 100644
 +
 +/* Nonzero if INSN sets the R5900 FPU accumulator (hard register 79).  */
 +
++/* Nonzero if the region being scheduled contains a call.  */
++static int sm2_rgn_has_call;
++
 +static int
 +sm2_sets_facc (insn)
 +     rtx insn;
@@ -1066,11 +1069,22 @@ index e42115a9..cbdc432d 100644
 +     loads all of a sum of products' operands before mula/madda/madd.  */
 +  if (used && link && REG_NOTE_KIND (link) == 0 && sm2_sets_facc (insn))
 +    return 0;
++  /* SM2: after reload, in a region without calls, the `lui' of an
++     address counts no latency to the `addiu' that completes it (the game
++     sets up a shorter chain first: `sll; lui; addiu; addu').  */
++  if (used && link && REG_NOTE_KIND (link) == 0 && reload_completed
++      && ! sm2_rgn_has_call)
++    {
++      rtx pat = PATTERN (insn), up = PATTERN (used);
++      if (GET_CODE (pat) == SET && GET_CODE (SET_SRC (pat)) == HIGH
++	  && GET_CODE (up) == SET && GET_CODE (SET_SRC (up)) == LO_SUM)
++	return 0;
++    }
 +
    if (cost == 0)
      {
        recog_memoized (insn);
-@@ -3869,16 +3953,11 @@ sched_analyze (head, tail)
+@@ -3869,16 +3967,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -1088,7 +1102,7 @@ index e42115a9..cbdc432d 100644
  		  }
  	    }
  
-@@ -4051,6 +4130,263 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4144,263 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1352,7 +1366,7 @@ index e42115a9..cbdc432d 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,9 +4405,54 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4419,54 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1407,7 +1421,7 @@ index e42115a9..cbdc432d 100644
    /* prefer an insn with smaller contribution to registers-pressure */
    if (!reload_completed &&
        (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
-@@ -4124,20 +4505,47 @@ rank_for_schedule (x, y)
+@@ -4124,20 +4519,47 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1458,7 +1472,7 @@ index e42115a9..cbdc432d 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4412,13 +4820,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4834,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1475,7 +1489,7 @@ index e42115a9..cbdc432d 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7234,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7248,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -1508,7 +1522,7 @@ index e42115a9..cbdc432d 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7276,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7290,59 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1570,7 +1584,7 @@ index e42115a9..cbdc432d 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7399,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7413,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -1617,7 +1631,7 @@ index e42115a9..cbdc432d 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7451,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7465,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
@@ -1631,6 +1645,27 @@ index e42115a9..cbdc432d 100644
        /* debug info */
        if (sched_verbose)
  	{
+@@ -7596,6 +8128,20 @@ schedule_region (rgn)
+       init_rgn_data_dependences (current_nr_blocks);
+     }
+ 
++  sm2_rgn_has_call = 0;
++  for (bb = 0; bb < current_nr_blocks; bb++)
++    {
++      rtx h, t, x;
++      get_block_head_tail (bb, &h, &t);
++      for (x = h; x; x = NEXT_INSN (x))
++	{
++	  if (GET_CODE (x) == CALL_INSN)
++	    sm2_rgn_has_call = 1;
++	  if (x == t)
++	    break;
++	}
++    }
++
+   /* compute LOG_LINKS */
+   for (bb = 0; bb < current_nr_blocks; bb++)
+     compute_block_backward_dependences (bb);
 diff --git a/ee/gcc/toplev.c b/ee/gcc/toplev.c
 index f3a5d54b..375677a5 100644
 --- a/ee/gcc/toplev.c
