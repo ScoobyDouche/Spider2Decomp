@@ -59,9 +59,31 @@ extern "C" void func_003BB658(s32 *arg0) {
     func_003BB5C8(func_00570F88(*arg0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB67C);
+extern "C" s32 func_00571124__003BB67C(s32) __asm__("func_00571124");
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB6AC);
+extern "C" s32 func_003BB67C(s32 *arg0) {
+    s32 temp_4;
+
+    temp_4 = *arg0;
+    if (!(temp_4 == -1)) {
+        return func_00571124__003BB67C(temp_4) != 0;
+    }
+    return 0;
+    return func_00571124__003BB67C(temp_4) != 0;
+}
+
+extern "C" s32 func_00571154__003BB6AC(s32) __asm__("func_00571154");
+
+extern "C" s32 func_003BB6AC(s32 *arg0) {
+    s32 temp_4;
+
+    temp_4 = *arg0;
+    if (!(temp_4 == -1)) {
+        return func_00571154__003BB6AC(temp_4) != 0;
+    }
+    return 0;
+    return func_00571154__003BB6AC(temp_4) != 0;
+}
 
 extern "C" void *func_00570EE8(s32);
 

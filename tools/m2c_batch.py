@@ -504,6 +504,19 @@ def fix_return_const(code, name, path):
     return head + m.group(1) + "s32 " + m.group(2) + body
 
 
+def early_return(code):
+    """`if (c) { body } return k;` at a function's end, written as
+    `if (!c) return k; body return k;`: the game's source returned early
+    (its `li v0,k' then comes ahead of the `ld ra' it shares a block with,
+    and a branch-likely takes it into its delay slot)."""
+    m = re.search(r"^    if \((.*)\) \{\n((?:        .*\n|\n)*?)    \}\n    (return [^;\n]+;)\n\}", code, re.M)
+    if not m or "else" in code[m.end() - 1:m.end() + 8]:
+        return code
+    body = re.sub(r"^    ", "", m.group(2), flags=re.M)
+    return (code[:m.start()] + f"    if (!({m.group(1)})) {{\n        {m.group(3)}\n    }}\n" + body
+            + f"    {m.group(3)}\n}}" + code[m.end():])
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1366,7 +1379,8 @@ def fixups(code, name, path):
                 *[lambda c, j=j, r=r: fix_first_call_arg(c, name, j, r) for j in (1, 2, 3) for r in (0, 1)],
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
                   for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test, fix_mul_temp, fix_sym_base,
-                fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path)):
+                fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path),
+                early_return, lambda c: early_return(fix_return_const(c, name, path))):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)

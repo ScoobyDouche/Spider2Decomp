@@ -64,7 +64,14 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00301418", D_0064807C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_003026B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302900);
+/* m2c --context */
+extern "C" s32 func_00302900(void *arg0) {
+    if (!(M2C_FIELD(arg0, s32 *, 0xC) & 0x80000)) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x150);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302924);
 

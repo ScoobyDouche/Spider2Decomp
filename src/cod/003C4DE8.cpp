@@ -176,7 +176,17 @@ extern "C" int func_003C72A8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C72B4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C74B4);
+/* m2c --context */
+extern "C" s32 func_003C74EC__003C74B4(s32) __asm__("func_003C74EC");
+extern "C" s32 func_003C725C__003C74B4() __asm__("func_003C725C");
+
+extern "C" s32 func_003C74B4(s32 arg0) {
+    if (!(func_003C725C__003C74B4() == 0)) {
+        return func_003C74EC__003C74B4(arg0) != 0;
+    }
+    return 1;
+    return func_003C74EC__003C74B4(arg0) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C74EC);
 

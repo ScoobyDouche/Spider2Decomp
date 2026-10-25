@@ -53,7 +53,16 @@ extern "C" s32 func_0040FCB8(s32 *arg0) {
     return var_6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0040FCF4);
+extern "C" s32 func_0040FCF4(s32 *arg0) {
+    s32 temp_2;
+
+    temp_2 = *arg0 & 0x3FFF;
+    if (!(temp_2 < 0)) {
+        return temp_2 < 0x2800;
+    }
+    return 0;
+    return temp_2 < 0x2800;
+}
 
 extern "C" s32 func_0040FD14(s32 *arg0) {
     s32 temp_5;

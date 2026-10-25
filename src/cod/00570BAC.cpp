@@ -53,9 +53,31 @@ extern "C" s32 func_00570F88(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570FB4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571124);
+/* m2c --context */
+extern "C" s32 func_00570EE8__00571124(s32) __asm__("func_00570EE8");
+extern "C" s32 func_00571124(void *arg0) {
+    s32 temp_2;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571154);
+    temp_2 = func_00570EE8__00571124((s32) arg0);
+    if (!(temp_2 == 0)) {
+        return ((u8) M2C_FIELD(temp_2, u8 *, 5) >> 1) & 1;
+    }
+    return 0;
+    return ((u8) M2C_FIELD(temp_2, u8 *, 5) >> 1) & 1;
+}
+
+/* m2c --context */
+extern "C" s32 func_00570EE8__00571154(s32) __asm__("func_00570EE8");
+extern "C" s32 func_00571154(void *arg0) {
+    s32 temp_2;
+
+    temp_2 = func_00570EE8__00571154((s32) arg0);
+    if (!(temp_2 == 0)) {
+        return ((u8) M2C_FIELD(temp_2, u8 *, 5) >> 3) & 1;
+    }
+    return 0;
+    return ((u8) M2C_FIELD(temp_2, u8 *, 5) >> 3) & 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571184);
 
