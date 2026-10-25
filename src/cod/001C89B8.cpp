@@ -26,7 +26,11 @@ extern "C" void func_001C8B80(s32 arg0, f32 *arg1, f32 fparg0) {
 }
 __asm__(".set noreorder\n\tnop\n\tnop\n\t.set reorder");
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C89B8", func_001C8B94);
+extern "C" f32 func_001C8B94(f32 x) {
+    f32 r;
+    __asm__("sqrt.s %0,%1" : "=f"(r) : "f"(x));
+    return r;
+}
 
 extern "C" M2C_UNK func_00159E50(s32);
 extern "C" M2C_UNK func_001C83D4();

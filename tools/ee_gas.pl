@@ -3,6 +3,8 @@
 #
 # * cvt.w.s: modern gas rejects it for the R5900 (the EE's always truncates);
 #   emit its encoding.
+# * sqrt.s: the EE encodes its operand in the ft field (fs is 0); modern
+#   gas puts it in fs. Emit the game's encoding.
 # * The EE interlocks its coprocessor moves, and the game's assembler knew it:
 #   the game uses an mtc1/mfc1/cfc1/cfc2/qmfc2 result in the very next
 #   instruction thousands of times, never with a nop between. Modern gas
@@ -30,6 +32,8 @@ open(my $in, "<", $file) or die "$file: $!";
 my @lines = <$in>;
 close($in);
 s/^\s*cvt\.w\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x46000024 | ($2 << 11) | ($1 << 6))/e
+    for @lines;
+s/^\s*sqrt\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x46000004 | ($2 << 16) | ($1 << 6))/e
     for @lines;
 s/^(\s*)break\s+(\d+)\s*$/${1}break\t0,$2\n/ for @lines;
 my $noreorder = 0;

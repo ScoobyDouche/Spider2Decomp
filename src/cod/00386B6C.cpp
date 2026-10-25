@@ -13,7 +13,11 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00386B6C", D_00656048);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_00387420);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_00387634);
+extern "C" void func_00386230(void *);
+extern "C" s32 func_00387634(void *arg0) {
+    func_00386230(arg0 + ((M2C_FIELD(arg0, s32 *, 0x4EE0) * 0x28) + 4));
+    return M2C_FIELD(arg0, s32 *, 0x4EE0)++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_0038767C);
 

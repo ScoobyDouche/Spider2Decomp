@@ -46,6 +46,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - edge-based PRE removes a load only where it is fully redundant: a load that
    would need an insertion (e.g. after a store that kills it on one path) stays
    where the source has it
+ - a true dependence through the FPU accumulator costs nothing, so mula ranks
+   below the loads of a sum of products' later operands (the game loads them
+   all first)
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -725,7 +728,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..bf568616 100644
+index e42115a9..686376e4 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -751,7 +754,7 @@ index e42115a9..bf568616 100644
    if (unit == 0)
      {
        recog_memoized (insn);
-@@ -3022,12 +3031,51 @@ potential_hazard (unit, insn, cost)
+@@ -3022,12 +3031,68 @@ potential_hazard (unit, insn, cost)
     This is the number of cycles between instruction issue and
     instruction results.  */
  
@@ -782,6 +785,17 @@ index e42115a9..bf568616 100644
 +	  && GET_CODE (XEXP (XEXP (x, 0), 0)) == REG);
 +}
 +
++/* Nonzero if INSN sets the R5900 FPU accumulator (hard register 79).  */
++
++static int
++sm2_sets_facc (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  return (set && GET_CODE (SET_DEST (set)) == REG
++	  && REGNO (SET_DEST (set)) == 79);
++}
++
  HAIFA_INLINE static int
  insn_cost (insn, link, used)
       rtx insn, link, used;
@@ -800,10 +814,16 @@ index e42115a9..bf568616 100644
 +      && sm2_indirect_call_p (used) && sm2_arg_sum_p (insn))
 +    return 0;
 +
++  /* SM2: a true dependence through the R5900 FPU accumulator costs
++     nothing, so `mula' ranks below loads of the later operands: the game
++     loads all of a sum of products' operands before mula/madda/madd.  */
++  if (used && link && REG_NOTE_KIND (link) == 0 && sm2_sets_facc (insn))
++    return 0;
++
    if (cost == 0)
      {
        recog_memoized (insn);
-@@ -3869,16 +3917,11 @@ sched_analyze (head, tail)
+@@ -3869,16 +3934,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -821,7 +841,7 @@ index e42115a9..bf568616 100644
  		  }
  	    }
  
-@@ -4051,6 +4094,263 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4111,263 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1085,7 +1105,7 @@ index e42115a9..bf568616 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,9 +4369,54 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4386,54 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1140,7 +1160,7 @@ index e42115a9..bf568616 100644
    /* prefer an insn with smaller contribution to registers-pressure */
    if (!reload_completed &&
        (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
-@@ -4124,16 +4469,33 @@ rank_for_schedule (x, y)
+@@ -4124,16 +4486,33 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1177,7 +1197,7 @@ index e42115a9..bf568616 100644
  
    val = depend_count2 - depend_count1;
    if (val)
-@@ -4412,13 +4774,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4791,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1194,7 +1214,7 @@ index e42115a9..bf568616 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7188,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7205,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -1227,7 +1247,7 @@ index e42115a9..bf568616 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7230,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7247,59 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1289,7 +1309,7 @@ index e42115a9..bf568616 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7353,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7370,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -1336,7 +1356,7 @@ index e42115a9..bf568616 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7405,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7422,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

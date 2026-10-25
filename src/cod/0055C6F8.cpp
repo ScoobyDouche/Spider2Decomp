@@ -302,7 +302,21 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D1DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00562BB4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056325C);
+/* m2c --context */
+extern "C" void func_0056325C(void *arg0, f32 fparg0) {
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(arg0, void **, 0x2C);
+    if (temp_5 != NULL) {
+        temp_f1 = M2C_FIELD(temp_5, f32 *, 0x48);
+        temp_f2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), f32 *, 0x48);
+        temp_f0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), f32 *, 0x48);
+        M2C_FIELD(arg0, f32 *, 0x48) = (f32) (((temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / (fparg0 * fparg0));
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D1FC);
 
