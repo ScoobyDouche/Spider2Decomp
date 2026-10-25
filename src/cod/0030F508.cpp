@@ -95,7 +95,21 @@ extern "C" void func_00310098(s32 arg0) {
     func_0030ED64(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_003100C4);
+/* m2c --context */
+extern "C" void func_003100C4(void *arg0) {
+    s32 *var_2;
+    s32 var_3;
+
+    var_3 = 1;
+    var_2 = arg0 + 0x74;
+    do {
+        *var_2 = 0;
+        var_3 -= 1;
+        var_2 -= 1;
+    } while (var_3 >= 0);
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+}
 
 /* m2c --context */
 extern "C" void func_0030FDAC__003100F4(void *) __asm__("func_0030FDAC");

@@ -221,7 +221,22 @@ extern "C" void func_001E7884(Unk001E7884_0* a4, int a5) {
     a4->f20 = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E788C);
+/* m2c --context */
+extern "C" void func_001E788C(void *arg0) {
+    s32 *var_2;
+    s32 var_3;
+
+    var_3 = 1;
+    var_2 = arg0 + 0x2F4;
+    do {
+        *var_2 = 0;
+        var_3 -= 1;
+        var_2 -= 14;
+    } while (var_3 >= 0);
+    M2C_FIELD(arg0, s32 *, 0x330) = 0;
+    M2C_FIELD(arg0, s32 *, 0x350) = 0;
+    M2C_FIELD(arg0, s32 *, 0x334) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E78C0);
 

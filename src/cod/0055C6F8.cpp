@@ -204,7 +204,23 @@ extern "C" void func_0055EAA0(void) {
     func_0055E650(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055EAC0);
+/* m2c --context */
+extern "C" void func_0055EAC0(void *arg0, void *arg1) {
+    void *var_6;
+
+    var_6 = arg1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), void **, 0x20) = arg1;
+    M2C_FIELD(arg0, void **, 0x24) = (void *) M2C_FIELD(arg1, void **, 0x24);
+    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) + M2C_FIELD(arg1, s32 *, 0x28));
+    if (arg1 != NULL) {
+        do {
+            M2C_FIELD(M2C_FIELD(var_6, void **, 0x1C), void **, 0x104) = arg0;
+            var_6 = M2C_FIELD(var_6, void **, 0x20);
+        } while (var_6 != NULL);
+    }
+    M2C_FIELD(arg1, void **, 0x24) = NULL;
+    M2C_FIELD(arg1, s32 *, 0x28) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055EB18);
 
