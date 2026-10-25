@@ -517,6 +517,46 @@ def early_return(code):
             + f"    {m.group(3)}\n}}" + code[m.end():])
 
 
+def fix_double_deref(code):
+    """`**x` where x is an `s32 *` (m2c's context typed a pointer to a
+    pointer as a pointer to int): read the int as the pointer it holds."""
+    for v in set(re.findall(r"\b[su]32 \*(\w+)\b", code)):
+        code = re.sub(rf"\*\*{v}\b", f"*(s32 *)*{v}", code)
+    return code
+
+
+def fix_ptr_sub(code):
+    """`x - p` with p a pointer that m2c's types can't subtract (an int,
+    or a pointer of another type, minus it): subtract the pointer's value."""
+    for v in set(re.findall(r"\b(?:void|[su](?:8|16|32)) \*+(\w+)\b", code)):
+        code = re.sub(rf"(?<=[\w)]) - {v}\b(?!\s*(?:->|\[|\())", f" - (s32) {v}", code)
+    return code
+
+
+def fix_sp_local(code):
+    """m2c passes `sp` (undeclared) and one argument more than the callee
+    takes: the game stored that value at 0(sp) and passed its address, a
+    local initialised from it (`T p = x; f(.., &p, ..)`)."""
+    if re.search(r"\bsp\s*\[", code) or not re.search(r"(?<![\w.>])sp(?!\w)", code):
+        return code
+    protos = {m.group(1): m.group(2) for m in re.finditer(r'^(?:extern "C" )?[^\s(=][^\n(=]*?\b(func_\w+)\(([^()]*)\)[^\n{]*;$', code, re.M)}
+    out, n = [], 0
+    for line in code.split("\n"):
+        m = re.match(r"^(\s*)(.*?\b(func_\w+)\()(.*)\);$", line)
+        if m and m.group(3) in protos and re.search(r"(?<![\w.>])sp(?!\w)", m.group(4)):
+            args = split_args(m.group(4))
+            ps = [p for p in protos[m.group(3)].split(",") if p.strip() not in ("", "void")]
+            if len(args) == len(ps) + 1 and args.count("sp") == 1:
+                x = args.pop()
+                name = f"sp_local{n or ''}"
+                n += 1
+                args = [f"&{name}" if a == "sp" else a for a in args]
+                out.append(f"{m.group(1)}__typeof__({x}) {name} = {x};")
+                line = f"{m.group(1)}{m.group(2)}{', '.join(args)});"
+        out.append(line)
+    return "\n".join(out) if n else code
+
+
 def fix_this_adjust(code):
     """A virtual call adds the vtable entry's s16 delta to `this` in bytes;
     m2c writes `arg0 + delta` even when it typed arg0 as a pointer to
@@ -1380,7 +1420,9 @@ def fixups(code, name, path):
                 *[lambda c, j=j, r=r: fix_first_call_arg(fix_void_fnptr(c), name, j, r)
                   for j in (1, 2, 3) for r in (0, 1)], fix_sp_value, fix_bit_test, fix_mul_temp, fix_sym_base,
                 fix_global_base, fix_arg_reuse, lambda c: fix_return_const(c, name, path),
-                early_return, lambda c: early_return(fix_return_const(c, name, path))):
+                early_return, lambda c: early_return(fix_return_const(c, name, path)),
+                fix_sp_local, lambda c: repair(fix_sp_local(c)), fix_double_deref,
+                fix_ptr_sub):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
