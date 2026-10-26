@@ -1,7 +1,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F368);
+/* m2c --context */
+extern "C" void func_0031F1DC__0031F368(void *, void *) __asm__("func_0031F1DC");
+extern "C" void func_003C7EF0__0031F368(s32) __asm__("func_003C7EF0");
+extern "C" s32 func_00457AB0__0031F368(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0031F368(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_003C7EA0__0031F368(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" M2C_UNK D_00649180__0031F368 __asm__("D_00649180");
+
+extern "C" void func_0031F368(void *arg0, s32 arg1, s32 arg2) {
+    s64 sp[2];
+    s32 temp_2;
+    s32 temp_2_2;
+    s32 temp_4;
+
+    if (arg1 != 0) {
+        temp_2 = M2C_FIELD(arg0, s32 *, 0xFC);
+        if (temp_2 == 0) {
+            temp_2_2 = func_003C7EA0__0031F368(0x28);
+            M2C_UCOPY(temp_2_2, 0, arg1, 0, 40);
+            M2C_FIELD(arg0, s32 *, 0xFC) = temp_2_2;
+            return;
+        }
+        M2C_UCOPY(temp_2, 0, arg1, 0, 40);
+        return;
+    }
+    temp_4 = M2C_FIELD(arg0, s32 *, 0xFC);
+    if (temp_4 != 0) {
+        func_003C7EF0__0031F368(temp_4);
+        M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    }
+    func_00457AB0__0031F368((s32) sp, (s32) &D_00649180__0031F368, -1);
+    func_0031F1DC__0031F368(arg0, sp);
+    func_00457DD0__0031F368((s32) sp, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F49C);
 

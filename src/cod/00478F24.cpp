@@ -231,7 +231,33 @@ extern "C" void func_0047B050(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00478F24", func_0047B06C);
+/* m2c --context */
+extern "C" s32 func_00328DC0__0047B06C(void *, s32, s32) __asm__("func_00328DC0");
+extern "C" void func_003B239C__0047B06C(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__0047B06C(void *, s32, s32) __asm__("func_003B2608");
+extern "C" M2C_UNK func_0058BA2C__0047B06C(void *, f32 *, M2C_UNK) __asm__("func_0058BA2C");
+
+extern "C" s32 func_0047B06C(s32 arg0, void *arg1) {
+    s64 sp[4];
+    f32 sp20;
+    s32 temp_16;
+    void *temp_2;
+
+    temp_2 = M2C_FIELD(arg1, void **, 0x104);
+    sp20 = 0.0f;
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_2 - 4);
+    temp_16 = M2C_FIELD(temp_2, s32 *, -4);
+    func_003B239C__0047B06C(sp);
+    func_003B2608__0047B06C(sp, temp_16, 0x2C);
+    if (func_00328DC0__0047B06C(sp, 0x1F, 1) != 0) {
+        sp20 = 1.0f;
+    } else {
+        sp20 = 0.0f;
+    }
+    func_0058BA2C__0047B06C(M2C_FIELD(arg1, void **, 0x104), &sp20, 4);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -473,7 +499,22 @@ extern "C" void func_0047B8A0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00478F24", func_0047B8BC);
+/* m2c --context */
+extern "C" s32 func_0038AB08__0047B8BC(void *, s32) __asm__("func_0038AB08");
+extern "C" M2C_UNK func_0058BA2C__0047B8BC(void *, void *, M2C_UNK) __asm__("func_0058BA2C");
+extern "C" void *D_005E20C0__0047B8BC __asm__("D_005E20C0");
+
+extern "C" s32 func_0047B8BC(s32 arg0, void *arg1) {
+    s64 sp[2];
+    void *temp_4;
+
+    temp_4 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_4 - 4);
+    M2C_FIELD(sp, s32 *, 0) = func_0038AB08__0047B8BC(M2C_FIELD(D_005E20C0__0047B8BC, void **, 0x68), M2C_FIELD(temp_4, s32 *, -4));
+    func_0058BA2C__0047B8BC(M2C_FIELD(arg1, void **, 0x104), sp, 4);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

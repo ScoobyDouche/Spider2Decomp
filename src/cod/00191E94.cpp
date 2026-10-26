@@ -65,11 +65,55 @@ extern "C" void func_00192470(s32 arg0, s32 arg1, s32, s32, s32 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00191E94", func_001924D4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00191E94", func_00192570);
+extern "C" s32 func_001C8A4C__00192570(void *) __asm__("func_001C8A4C");
+extern "C" M2C_UNK func_00457AB0__00192570(void *, s32, M2C_UNK) __asm__("func_00457AB0");
+extern "C" M2C_UNK func_00457DD0__00192570(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" M2C_UNK func_00466C90__00192570(s32, s32) __asm__("func_00466C90");
+extern "C" M2C_UNK func_00466DBC__00192570(void *) __asm__("func_00466DBC");
+extern "C" M2C_UNK func_00466FA0__00192570(s32) __asm__("func_00466FA0");
+
+extern "C" s32 func_00192570(void *arg0, s32 arg1, s32 arg2) {
+    s64 sp[2];
+    if (func_001C8A4C__00192570(arg0) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x104) == -1) {
+            return 0;
+        }
+        func_00457AB0__00192570(sp, arg1, -1);
+        func_00466C90__00192570(M2C_FIELD(arg0, s32 *, 0x104), M2C_FIELD(arg0, s32 *, 0xDC));
+        func_00466DBC__00192570(sp);
+        func_00466FA0__00192570(arg2);
+        func_00457DD0__00192570(sp, 2);
+        
+        return 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00191E94", func_00192604);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00191E94", func_001926BC);
+extern "C" s32 func_001C8B68__001926BC(void *) __asm__("func_001C8B68");
+extern "C" M2C_UNK func_00457AB0__001926BC(void *, s32, M2C_UNK) __asm__("func_00457AB0");
+extern "C" M2C_UNK func_00457DD0__001926BC(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" M2C_UNK func_00466C90__001926BC(s32, s32) __asm__("func_00466C90");
+extern "C" M2C_UNK func_00466DBC__001926BC(void *) __asm__("func_00466DBC");
+extern "C" M2C_UNK func_00467090__001926BC(s32) __asm__("func_00467090");
+
+extern "C" s32 func_001926BC(void *arg0, s32 arg1, s32 arg2) {
+    s64 sp[2];
+    if (func_001C8B68__001926BC(arg0) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x10C) == -1) {
+            return 0;
+        }
+        func_00457AB0__001926BC(sp, arg1, -1);
+        func_00466C90__001926BC(M2C_FIELD(arg0, s32 *, 0x10C), M2C_FIELD(arg0, s32 *, 0xDC));
+        func_00466DBC__001926BC(sp);
+        func_00467090__001926BC(arg2);
+        func_00457DD0__001926BC(sp, 2);
+        
+        return 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00191E94", func_00192750);
 
