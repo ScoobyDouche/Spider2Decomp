@@ -83,7 +83,16 @@ extern "C" void func_002FFD34(Unk002FFD34_0* a4, float f12) {
     a4->f98 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FFD3C);
+/* m2c --context */
+extern "C" s32 func_003B08A8__002FFD3C(void *, s32) __asm__("func_003B08A8");
+extern "C" void *func_003C7EA0__002FFD3C(M2C_UNK) __asm__("func_003C7EA0");
+
+extern "C" s32 func_002FFD3C(void *arg0, s32 arg1) {
+    if (arg1 == 1) {
+        M2C_FIELD(arg0, s32 *, 0xD0) = func_003B08A8__002FFD3C(func_003C7EA0__002FFD3C(0x94), (s32) arg0);
+    }
+    return M2C_FIELD(arg0, s32 *, 0xD0);
+}
 
 /* m2c --context */
 struct func_002FFD80_V1B { char pad[28]; };

@@ -43,7 +43,21 @@ extern "C" void func_0011D4A0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D518);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D8C8);
+/* m2c --context */
+extern "C" s32 * func_0011F7FC__0011D8C8(void *, s32) __asm__("func_0011F7FC");
+extern "C" void func_0011FDD4__0011D8C8(void *, s32) __asm__("func_0011FDD4");
+extern "C" void *func_003C7EA0__0011D8C8(M2C_UNK) __asm__("func_003C7EA0");
+
+extern "C" s32 func_0011D8C8(void *arg0) {
+    s32 *temp_2;
+
+    if (M2C_FIELD(arg0, s32 **, 0x2B4) == NULL) {
+        temp_2 = func_0011F7FC__0011D8C8(func_003C7EA0__0011D8C8(0x148), (s32) arg0);
+        M2C_FIELD(arg0, s32 **, 0x2B4) = temp_2;
+        func_0011FDD4__0011D8C8(temp_2, 1);
+    }
+    return (s32) M2C_FIELD(arg0, s32 **, 0x2B4);
+}
 
 /* m2c --context */
 struct func_0011D91C_V1B { char pad[16]; };

@@ -89,7 +89,21 @@ extern "C" void func_00320EE4(Unk00320EE4_0* a4) {
     a4->f130 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00320EF0);
+extern "C" s32 func_0022D688__00320EF0(s32, M2C_UNK) __asm__("func_0022D688");
+extern "C" M2C_UNK func_00232740__00320EF0(s32, void *) __asm__("func_00232740");
+extern "C" M2C_UNK func_0031E848__00320EF0(void *) __asm__("func_0031E848");
+extern "C" s32 func_003C7EA0__00320EF0(M2C_UNK) __asm__("func_003C7EA0");
+
+extern "C" void func_00320EF0(void *arg0) {
+    s32 temp_2;
+
+    if (M2C_FIELD(arg0, s32 *, 0x140) == 0) {
+        temp_2 = func_0022D688__00320EF0(func_003C7EA0__00320EF0(0xF0), 0);
+        M2C_FIELD(arg0, s32 *, 0x140) = temp_2;
+        func_00232740__00320EF0(temp_2, arg0);
+        func_0031E848__00320EF0(arg0);
+    }
+}
 
 extern "C" M2C_UNK func_0022D82C(s32, M2C_UNK);
 extern "C" M2C_UNK func_0031E848(void *);

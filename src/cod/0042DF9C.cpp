@@ -305,7 +305,12 @@ extern "C" void func_004310E4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004310EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004311D0);
+/* m2c --context */
+extern "C" s32 * func_0030A3C8__004311D0(void *) __asm__("func_0030A3C8");
+extern "C" s32 func_00328DC0__004311D0(void *, s32, s32) __asm__("func_00328DC0");
+extern "C" void func_004311D0(s32 arg0, s32 arg1) {
+    func_00328DC0__004311D0(func_0030A3C8__004311D0((void *) arg1), 0x1F, 1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0042DF9C", D_00668690);
 
