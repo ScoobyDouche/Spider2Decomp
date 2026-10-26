@@ -42,6 +42,21 @@ extern "C" void func_001C214C(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x2C) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C1834", func_001C2174);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_006344C8;
+extern "C" s32 * func_001C0B54__001C2174() __asm__("func_001C0B54");
+
+extern "C" s32 func_001C2174(s32 param_1) {
+  int iVar1;
+  
+  func_001C0B54__001C2174();
+  iVar1 = (int)param_1;
+  *(u8 *)(iVar1 + 0x78) = 0;
+  *(u8 *)(iVar1 + 0x79) = 0;
+  *(u8 *)(iVar1 + 0x7a) = 0;
+  *(u8 **)(iVar1 + 0x10) = &D_006344C8;
+  return param_1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C1834", func_001C21B4);

@@ -168,7 +168,23 @@ block_13:
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3CFC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3FC8);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_0065E978;
+extern "C" s32 func_0030ECE0__003A3FC8(s32, s32, s32, s32) __asm__("func_0030ECE0");
+
+extern "C" s32 func_003A3FC8(s32 param_1,s32 param_2) {
+  u32 *puVar1;
+  
+  func_0030ECE0__003A3FC8(param_1,param_2,0x2000,1);
+  puVar1 = (u32 *)param_1;
+  puVar1[3] = 0;
+  puVar1[0x14] = 0;
+  puVar1[0x13] = 0;
+  *puVar1 = &D_0065E978;
+  puVar1[0xc] = 0;
+  return param_1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4014);
 

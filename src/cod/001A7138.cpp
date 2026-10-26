@@ -1350,7 +1350,30 @@ extern "C" void func_001A9900(void) {
     func_001A7138(0, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A9920);
+/* m2c --context */
+extern "C" void * func_0013DD94__001A9920(void *, s32, s32) __asm__("func_0013DD94");
+extern "C" M2C_UNK D_00638050__001A9920 __asm__("D_00638050");
+
+extern "C" s32 *func_001A9920(void *arg0, s32 arg1, s32 arg2) {
+    func_0013DD94__001A9920(arg0, arg1, arg2);
+    M2C_FIELD(arg0, s8 *, 0x1D4) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1D5) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1D6) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_00638050__001A9920;
+    M2C_FIELD(arg0, s8 *, 0x1D7) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1D8) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1D9) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DA) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DB) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DC) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DD) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DE) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1DF) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1E0) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1E1) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1E2) = 0;
+    return (s32 *) arg0;
+}
 
 extern "C" M2C_UNK func_0013DE4C__001A9990(void *) __asm__("func_0013DE4C");
 extern "C" M2C_UNK D_00638050__001A9990 __asm__("D_00638050");

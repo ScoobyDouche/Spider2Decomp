@@ -30,7 +30,22 @@ extern "C" void func_001E4584(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xEC) = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E45B4);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_00634BB8;
+extern "C" s32 * func_001D54E8__001E45B4() __asm__("func_001D54E8");
+
+extern "C" s32 func_001E45B4(s32 param_1) {
+  int iVar1;
+  
+  func_001D54E8__001E45B4();
+  iVar1 = (int)param_1;
+  *(u32 *)(iVar1 + 0xc4) = 0;
+  *(u32 *)(iVar1 + 0xcc) = 0;
+  *(u32 *)(iVar1 + 200) = 0;
+  *(u8 **)(iVar1 + 0x10) = &D_00634BB8;
+  return param_1;
+}
 
 extern "C" M2C_UNK func_001D564C__001E45F4(void *) __asm__("func_001D564C");
 extern "C" M2C_UNK D_00634BB8__001E45F4 __asm__("D_00634BB8");
