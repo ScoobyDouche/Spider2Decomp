@@ -3,7 +3,34 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0014A098", func_0014A098);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0014A098", func_0014A12C);
+/* ghidra */
+typedef s32 code(...);
+extern "C" void * func_00108C30__0014A12C(void *, s32) __asm__("func_00108C30");
+extern "C" s32 func_0013E0E4__0014A12C(void *) __asm__("func_0013E0E4");
+extern "C" s32 func_0040FD8C__0014A12C(void *) __asm__("func_0040FD8C");
+
+extern "C" void * func_0014A12C(u32 *param_1) {
+  int iVar1;
+  void *pvVar2;
+  s32 lVar3;
+  u32 auStack_20 [4];
+  
+  if ((void *)*param_1 != (void *)0x0) {
+    lVar3 = func_0013E0E4__0014A12C((void *)*param_1);
+    auStack_20[0] = *(u32 *)((int)lVar3 + 0x38);
+    lVar3 = func_0040FD8C__0014A12C(auStack_20);
+    if (lVar3 != 0) {
+      iVar1 = *(int *)lVar3;
+      pvVar2 = (void *)(**(code **)(iVar1 + 0x214))
+                                 ((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x210));
+      pvVar2 = func_00108C30__0014A12C(pvVar2,0x32);
+      if (pvVar2 != (void *)0x0) {
+        return pvVar2;
+      }
+    }
+  }
+  return (void *)0x0;
+}
 
 /* m2c --context */
 extern "C" s32 func_0014A12C__0014A1A0(void *) __asm__("func_0014A12C");

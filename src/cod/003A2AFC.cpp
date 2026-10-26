@@ -287,7 +287,23 @@ extern "C" s32 func_003A50E4(void *arg0, void *arg1, f32 *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A5158);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A51F8);
+/* ghidra */
+typedef void code_003A51F8(...);
+extern "C" u8 D_0065E048;
+extern "C" s32 func_003A3FC8__003A51F8() __asm__("func_003A3FC8");
+
+extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+s32 * func_003A51F8(void *param_1,s32 param_2,void *param_3,float param_4) {
+  u32 uVar1;
+  
+  func_003A3FC8__003A51F8();
+  *(u8 **)param_1 = &D_0065E048;
+  uVar1 = *(u32 *)((int)param_3 + 0x38);
+  *(float *)((int)param_1 + 0xc) = param_4;
+  *(u32 *)((int)param_1 + 0x70) = uVar1;
+  return param_1;
+}
 
 extern "C" void func_003A5250(void) {
 }

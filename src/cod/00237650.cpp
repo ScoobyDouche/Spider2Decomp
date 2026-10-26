@@ -75,7 +75,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_0023828C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238434);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_002384AC);
+/* ghidra */
+typedef s32 code(...);
+extern "C" void func_001B92C4__002384AC(void *, s32) __asm__("func_001B92C4");
+extern "C" s32 func_00238174__002384AC() __asm__("func_00238174");
+
+extern "C" void func_002384AC(int param_1,s32 param_2) {
+  int iVar1;
+  int iVar2;
+  s32 lVar3;
+  s32 uVar4;
+  
+  lVar3 = func_00238174__002384AC();
+  if (lVar3 == 0) {
+    iVar1 = *(int *)(*(int *)(param_1 + 0x14) + 0x44);
+    iVar2 = *(int *)(iVar1 + 0x150);
+    uVar4 = (**(code **)(iVar2 + 0x2cc))(iVar1 + *(short *)(iVar2 + 0x2c8));
+    func_001B92C4__002384AC(uVar4,param_2);
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_0023850C);
 

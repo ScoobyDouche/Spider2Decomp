@@ -538,13 +538,24 @@ def own_strings(code, asm):
     gcc emits it 8-aligned in the same place (a trailing `.asciz ""` in the
     item is the padding up to the next string)."""
     head = asm.partition("\nglabel ")[0]
+    tail = ""
     for m in re.finditer(r"^dlabel (D_[0-9A-F]{8})\n(.*?)^enddlabel \1", head, re.M | re.S):
         strs = re.findall(r'^\s*/\* [^*]*\*/ \.asciz (".*")$', m.group(2), re.M)
         if not strs or any(x != '""' for x in strs[1:]):
             continue
+        # Words after the string (splat's item ran on into data nothing names)
+        # stay as data right after it.
+        words = re.findall(r"\*/ \.word (0x[0-9A-F]{8})$", m.group(2), re.M)
+        if words and len(strs) == 1:
+            tail += "".join(f'        "    .word {w}\\n"\n' for w in words)
+        elif words:
+            continue
         sym = m.group(1)
         code = re.sub(rf'^extern "C" [^\n]*\b{sym}\w*\s+__asm__\("{sym}"\);\n', "", code, flags=re.M)
+        code = re.sub(rf'^extern "C" [^\n(]*\b{sym}(?:\[\d*\])?;\n', "", code, flags=re.M)   # (Ghidra's)
         code = re.sub(rf"&{sym}(?:__\w+)?\b", lambda _: f"((void *){strs[0]})", code)
+    if tail:
+        code = code.rstrip("\n") + '\n__asm__(".section .rodata\\n"\n' + tail + '        ".section .text");\n'
     return code
 
 
@@ -637,12 +648,12 @@ def place(name, code):
             zeros = trailing_rodata_zeros(Path(s).read_text())
             # A string literal last in the file ends unpadded; the .s padded
             # its item to 4.
-            if 0 < short < 4 and old_ro % 4 == 0:
+            if short % 4 and old_ro % 4 == 0:
                 block += '\n__asm__(".section .rodata\\n\\t.align 2\\n\\t.section .text");'
                 new = full(block)
-                if not file_matches(new, unit, wd) or rodata_size(os.path.join(wd, "t.o")) != old_ro:
+                if not file_matches(new, unit, wd):
                     return False
-                short = 0
+                short = old_ro - rodata_size(os.path.join(wd, "t.o"))
             if short and (short < 0 or short % 4 or short // 4 > zeros):
                 return False
             if short:

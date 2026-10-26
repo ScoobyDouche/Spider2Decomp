@@ -443,7 +443,54 @@ extern "C" void func_00470A90(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00470AAC);
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_005E0660;
+extern "C" u32 D_005E2940;
+extern "C" u32 D_005E2944;
+extern "C" s32 func_0058BF5C__00470AAC(s32, s32) __asm__("func_0058BF5C");
+
+extern "C" u8 D_0066B020;
+extern "C" u8 D_0066B038;
+extern "C" u8 D_0066B050;
+extern "C" u8 D_0066B070;
+extern "C" u8 D_0066B090;
+extern "C" u32 func_00470AAC(s64 param_1,int param_2) {
+  int iVar1;
+  s64 lVar2;
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  *(int *)(param_2 + 0x104) = iVar1 + -8;
+  lVar2 = func_0058BF5C__00470AAC(*(u32 *)(iVar1 + -8),((s32)&D_0066B020));
+  if (lVar2 == 0) {
+    D_005E0660 = 1;
+  }
+  else {
+    lVar2 = func_0058BF5C__00470AAC(*(u32 *)(iVar1 + -8),((s32)&D_0066B038));
+    if (lVar2 == 0) {
+      D_005E0660 = 0;
+    }
+    else {
+      lVar2 = func_0058BF5C__00470AAC(*(u32 *)(iVar1 + -8),((s32)&D_0066B050));
+      if (lVar2 == 0) {
+        D_005E2940 = 0;
+      }
+      else {
+        lVar2 = func_0058BF5C__00470AAC(*(u32 *)(iVar1 + -8),((s32)&D_0066B070));
+        if (lVar2 == 0) {
+          D_005E2940 = 1;
+        }
+        else {
+          lVar2 = func_0058BF5C__00470AAC(*(u32 *)(iVar1 + -8),((s32)&D_0066B090));
+          if (lVar2 == 0) {
+            D_005E2944 = 1;
+          }
+        }
+      }
+    }
+  }
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -451,7 +498,24 @@ extern "C" void func_00470B88(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00470BA4);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_0045F1A8__00470BA4(void *, s32, s32) __asm__("func_0045F1A8");
+extern "C" s32 func_0058BA2C__00470BA4(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_00470BA4(s32 param_1,int param_2) {
+  int iVar1;
+  u32 auStack_20 [4];
+  
+  auStack_20[0] = 0;
+  iVar1 = *(int *)(param_2 + 0x104);
+  *(int *)(param_2 + 0x104) = iVar1 + -4;
+  func_0045F1A8__00470BA4(*(u32 *)(*(int *)(**(int **)(param_2 + 0x108) + 0x20) + 0x30),
+                *(u32 *)(iVar1 + -4),auStack_20);
+  func_0058BA2C__00470BA4(*(u32 *)(param_2 + 0x104),auStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

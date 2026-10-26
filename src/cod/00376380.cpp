@@ -1,7 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00376380);
+extern "C" s32 func_0034A930__00376380(s32, M2C_UNK *) __asm__("func_0034A930");
+
+extern "C" void func_00376380(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = func_0034A930__00376380(arg1, ((void *)"lock_on_top_left_a"));
+    M2C_FIELD(arg0, s32 *, 0xC) = func_0034A930__00376380(arg1, ((void *)"lock_on_top_left_b"));
+    M2C_FIELD(arg0, s32 *, 0x10) = func_0034A930__00376380(arg1, ((void *)"lock_on_top_right_a"));
+    M2C_FIELD(arg0, s32 *, 0x14) = func_0034A930__00376380(arg1, ((void *)"lock_on_top_right_b"));
+    M2C_FIELD(arg0, s32 *, 0x18) = func_0034A930__00376380(arg1, ((void *)"lock_on_btm_right_a"));
+    M2C_FIELD(arg0, s32 *, 0x1C) = func_0034A930__00376380(arg1, ((void *)"lock_on_btm_right_b"));
+    M2C_FIELD(arg0, s32 *, 0x20) = func_0034A930__00376380(arg1, ((void *)"lock_on_btm_left_a"));
+    M2C_FIELD(arg0, s32 *, 0x24) = func_0034A930__00376380(arg1, ((void *)"lock_on_btm_left_b"));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037644C);
 

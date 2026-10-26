@@ -24,7 +24,50 @@ extern "C" void func_0036EC54(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0036EBB0", D_006547F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036ECBC);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0034A930__0036ECBC(int, s32) __asm__("func_0034A930");
+extern "C" s32 func_0034AA94__0036ECBC(void *, s32) __asm__("func_0034AA94");
+
+extern "C" u8 D_006547F8;
+extern "C" u8 D_00654808;
+extern "C" u8 D_00654820;
+extern "C" u8 D_00654840;
+extern "C" u8 D_00654860;
+extern "C" u8 D_00654880;
+extern "C" void func_0036ECBC(int param_1,s32 param_2) {
+  u32 uVar1;
+  
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)&D_006547F8));
+  *(u32 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)((void *)"pizza_counter_icon")));
+  *(u32 *)(param_1 + 0x10) = uVar1;
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)((void *)"pizza_counter_icon_lev_2")));
+  *(u32 *)(param_1 + 0x14) = uVar1;
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)((void *)"pizza_counter_icon_lev_3")));
+  *(u32 *)(param_1 + 0x18) = uVar1;
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)((void *)"pizza_counter_icon_lev_4")));
+  *(u32 *)(param_1 + 0x1c) = uVar1;
+  uVar1 = func_0034A930__0036ECBC(param_2,((s32)((void *)"pizza_counter_icon_lev_5")));
+  *(u32 *)(param_1 + 0x20) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,0);
+  *(u32 *)(param_1 + 0x38) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,1);
+  *(u32 *)(param_1 + 0x24) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,2);
+  *(u32 *)(param_1 + 0x28) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,3);
+  *(u32 *)(param_1 + 0x2c) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,4);
+  *(u32 *)(param_1 + 0x30) = uVar1;
+  uVar1 = func_0034AA94__0036ECBC(param_2,5);
+  *(u32 *)(param_1 + 0x34) = uVar1;
+  return;
+}
+__asm__(".section .rodata\n\t.align 2\n\t.section .text");
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 extern "C" void func_0036EDC0(void *arg0)
 {

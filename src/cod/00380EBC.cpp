@@ -3,7 +3,17 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00380EBC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_0038105C);
+extern "C" s32 func_0034A930__0038105C(s32, M2C_UNK *) __asm__("func_0034A930");
+extern "C" M2C_UNK func_00382CF0__0038105C(void *, M2C_UNK) __asm__("func_00382CF0");
+
+extern "C" void func_0038105C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xA0) = func_0034A930__0038105C(arg1, ((void *)"arcade_db_back"));
+    M2C_FIELD(arg0, s32 *, 0xA4) = func_0034A930__0038105C(arg1, ((void *)"arcade_db_scroll_arrow_up"));
+    M2C_FIELD(arg0, s32 *, 0xA8) = func_0034A930__0038105C(arg1, ((void *)"arcade_db_scroll_arrow_down"));
+    M2C_FIELD(arg0, s32 *, 0xAC) = func_0034A930__0038105C(arg1, ((void *)"arcade_db_scroll_bar"));
+    M2C_FIELD(arg0, s32 *, 0xB0) = func_0034A930__0038105C(arg1, ((void *)"arcade_db_scroll_indicator"));
+    func_00382CF0__0038105C(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003810F8);
 

@@ -9,7 +9,29 @@ extern "C" void func_001D9F24(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x4C) = 2.1f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9F38);
+/* ghidra */
+typedef s32 code(...);
+extern "C" void func_00104D80__001D9F38(void *, s32) __asm__("func_00104D80");
+extern "C" void func_001D78F0__001D9F38() __asm__("func_001D78F0");
+
+extern "C" void func_001D9F38(int param_1) {
+  int iVar1;
+  int *piVar2;
+  s32 uVar3;
+  
+  func_001D78F0__001D9F38();
+  iVar1 = (**(code **)(*(int *)(param_1 + 0x10) + 100))
+                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  *(u32 *)(iVar1 + 0x18) = *(u32 *)(iVar1 + 0x18) | 0x40000;
+  piVar2 = (int *)(**(code **)(*(int *)(param_1 + 0x10) + 100))
+                            (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  (**(code **)(*piVar2 + 0x94))((int)piVar2 + (int)*(short *)(*piVar2 + 0x90));
+  uVar3 = (**(code **)(*(int *)(param_1 + 0x10) + 100))
+                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  func_00104D80__001D9F38(uVar3,1);
+  *(u32 *)(param_1 + 0xbc) = 0;
+  return;
+}
 
 /* m2c --context */
 extern "C" void func_00104D80__001D9FCC(void *, s32) __asm__("func_00104D80");

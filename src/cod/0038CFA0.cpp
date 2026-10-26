@@ -1,7 +1,27 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038CFA0", func_0038CFA0);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0034A930__0038CFA0(int, s32) __asm__("func_0034A930");
+
+extern "C" u8 D_00656540;
+extern "C" u8 D_00656550;
+extern "C" u8 D_00656560;
+extern "C" u8 D_00656578;
+extern "C" void func_0038CFA0(int param_1,s32 param_2) {
+  u32 uVar1;
+  
+  uVar1 = func_0034A930__0038CFA0(param_2,((s32)((void *)"SO_icon_normal")));
+  *(u32 *)(param_1 + 0x6c) = uVar1;
+  uVar1 = func_0034A930__0038CFA0(param_2,((s32)((void *)"SO_icon_easy")));
+  *(u32 *)(param_1 + 0x70) = uVar1;
+  uVar1 = func_0034A930__0038CFA0(param_2,((s32)((void *)"SO_icon_normal_hilite")));
+  *(u32 *)(param_1 + 0x74) = uVar1;
+  uVar1 = func_0034A930__0038CFA0(param_2,((s32)((void *)"SO_icon_easy_hilite")));
+  *(u32 *)(param_1 + 0x78) = uVar1;
+  return;
+}
 
 /* m2c --context */
 extern "C" void func_00351328__0038D01C(void *) __asm__("func_00351328");

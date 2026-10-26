@@ -1,7 +1,26 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00370268", func_00370268);
+extern "C" s32 func_0034A930__00370268(s32, M2C_UNK *) __asm__("func_0034A930");
+extern "C" s32 func_0034AA94__00370268(s32, M2C_UNK) __asm__("func_0034AA94");
+
+extern "C" void func_00370268(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x18) = func_0034A930__00370268(arg1, ((void *)"bc_icon_spidey"));
+    M2C_FIELD(arg0, s32 *, 8) = func_0034A930__00370268(arg1, ((void *)"bc_distant_marker_a"));
+    M2C_FIELD(arg0, s32 *, 0xC) = func_0034A930__00370268(arg1, ((void *)"bc_distant_marker_b"));
+    M2C_FIELD(arg0, s32 *, 0x10) = func_0034A930__00370268(arg1, ((void *)"bc_distant_marker_c"));
+    M2C_FIELD(arg0, s32 *, 0x14) = func_0034A930__00370268(arg1, ((void *)"bc_icon_blackcat"));
+    M2C_FIELD(arg0, s32 *, 0x1C) = func_0034A930__00370268(arg1, ((void *)"bc_2_distant_marker_a"));
+    M2C_FIELD(arg0, s32 *, 0x20) = func_0034A930__00370268(arg1, ((void *)"bc_2_distant_marker_b"));
+    M2C_FIELD(arg0, s32 *, 0x24) = func_0034A930__00370268(arg1, ((void *)"bc_2_distant_marker_c"));
+    M2C_FIELD(arg0, s32 *, 0x28) = func_0034A930__00370268(arg1, ((void *)"bc_2_distant_marker_d"));
+    M2C_FIELD(arg0, s32 *, 0x2C) = func_0034A930__00370268(arg1, ((void *)"bc_2_icon_spidey"));
+    M2C_FIELD(arg0, s32 *, 0x30) = func_0034A930__00370268(arg1, ((void *)"bc_2_icon_spidey_arrow"));
+    M2C_FIELD(arg0, s32 *, 0x34) = func_0034A930__00370268(arg1, ((void *)"bc_2_icon_blackcat"));
+    M2C_FIELD(arg0, s32 *, 0x38) = func_0034A930__00370268(arg1, ((void *)"bc_2_icon_blackcat_arrow"));
+    M2C_FIELD(arg0, s32 *, 0x3C) = func_0034AA94__00370268(arg1, 9);
+    M2C_FIELD(arg0, s32 *, 0x40) = func_0034AA94__00370268(arg1, 0xA);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00370268", func_003703B8);
 

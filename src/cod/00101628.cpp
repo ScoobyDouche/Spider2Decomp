@@ -24,7 +24,27 @@ extern "C" void func_0010326C(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00101628", D_00626168);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103298);
+/* m2c --context */
+extern "C" void func_0030D400__00103298(void *, void *, s32) __asm__("func_0030D400");
+extern "C" s32 func_00457AB0__00103298(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00103298(s32, s32) __asm__("func_00457DD0");
+
+extern "C" void func_00103298(void *arg0) {
+    s64 sp[2];
+    s32 temp_2;
+
+    temp_2 = M2C_FIELD(arg0, s32 *, 0x64) - 1;
+    M2C_FIELD(arg0, s32 *, 0x64) = temp_2;
+    if (temp_2 < 0) {
+        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4) & 0x200)) {
+            func_00457AB0__00103298((s32) sp, (s32) ((void *)"Unsuspending invisible entity."), -1);
+            func_0030D400__00103298(M2C_FIELD(arg0, void **, 4), sp, 0);
+            func_00457DD0__00103298((s32) sp, 2);
+        }
+    }
+}
+__asm__(".section .rodata\n\t.align 2\n\t.section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103310);
 

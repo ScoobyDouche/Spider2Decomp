@@ -19,4 +19,20 @@ extern "C" void func_0035AFF4(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0035AE90", func_0035B038);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0035AE90", func_0035B1E0);
+/* ghidra */
+typedef s32 code(...);
+extern "C" void func_00355204__0035B1E0(void *, s32) __asm__("func_00355204");
+extern "C" void func_0035B334__0035B1E0(void *, s32) __asm__("func_0035B334");
+
+extern "C" void func_0035B1E0(s32 param_1) {
+  int iVar1;
+  int iVar2;
+  s32 uVar3;
+  
+  iVar1 = *(int *)((int)param_1 + 0x60);
+  iVar2 = *(int *)(iVar1 + 0x3c);
+  uVar3 = (**(code **)(iVar2 + 0xac))(iVar1 + *(short *)(iVar2 + 0xa8));
+  func_00355204__0035B1E0(uVar3,0);
+  func_0035B334__0035B1E0(param_1,1);
+  return;
+}

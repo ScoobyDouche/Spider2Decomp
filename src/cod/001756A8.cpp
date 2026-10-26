@@ -5,7 +5,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_001756A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175708);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_0017575C);
+/* ghidra */
+typedef s32 code_0017575C(...);
+
+extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void func_0017575C(void *param_1,float param_2) {
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = (**(code_0017575C **)(*(int *)((int)param_1 + 0x10) + 100))
+                    ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
+  iVar2 = *(int *)(*(int *)(iVar1 + 0x44) + 0x150);
+  iVar2 = (**(code_0017575C **)(iVar2 + 0x2cc))(*(int *)(iVar1 + 0x44) + (int)*(short *)(iVar2 + 0x2c8));
+  *(float *)(iVar2 + 0x58) = param_2;
+  return;
+}
 
 /* m2c --context */
 struct func_001757AC_V1B { char pad[16]; };

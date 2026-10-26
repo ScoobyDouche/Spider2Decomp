@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036E504);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0034A930__0036E504(int, s32) __asm__("func_0034A930");
+extern "C" s32 func_0034AA94__0036E504(void *, s32) __asm__("func_0034AA94");
+
+extern "C" u8 D_00654750;
+extern "C" u8 D_00654768;
+extern "C" u8 D_00654780;
+extern "C" u8 D_00654790;
+extern "C" void func_0036E504(int param_1,s32 param_2) {
+  u32 uVar1;
+  
+  uVar1 = func_0034A930__0036E504(param_2,((s32)((void *)"car_health_meter_a")));
+  *(u32 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0034A930__0036E504(param_2,((s32)((void *)"car_health_meter_b")));
+  *(u32 *)(param_1 + 0x10) = uVar1;
+  uVar1 = func_0034A930__0036E504(param_2,((s32)((void *)"car_icon_car")));
+  *(u32 *)(param_1 + 0x14) = uVar1;
+  uVar1 = func_0034A930__0036E504(param_2,((s32)((void *)"car_health_meter_c")));
+  *(u32 *)(param_1 + 0x18) = uVar1;
+  uVar1 = func_0034AA94__0036E504(param_2,0);
+  *(u32 *)(param_1 + 0x1c) = uVar1;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036E590);
 

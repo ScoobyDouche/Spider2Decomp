@@ -1,7 +1,41 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036FCB4", func_0036FCB4);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0034A930__0036FCB4(int, s32) __asm__("func_0034A930");
+extern "C" s32 func_0034AA94__0036FCB4(void *, s32) __asm__("func_0034AA94");
+
+extern "C" void func_0036FCB4(int param_1,s32 param_2) {
+  u32 uVar1;
+  
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_horizontal_base")));
+  *(u32 *)(param_1 + 8) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_horizontal_arw_a")));
+  *(u32 *)(param_1 + 0x10) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_horizontal_arw_b")));
+  *(u32 *)(param_1 + 0x18) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_vertical_base")));
+  *(u32 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_vertical_arw_a")));
+  *(u32 *)(param_1 + 0x14) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_vertical_arw_b")));
+  *(u32 *)(param_1 + 0x1c) = uVar1;
+  uVar1 = func_0034A930__0036FCB4(param_2,((s32)((void *)"bm_indicator_shared")));
+  *(u32 *)(param_1 + 0x20) = uVar1;
+  uVar1 = func_0034AA94__0036FCB4(param_2,5);
+  *(u32 *)(param_1 + 0x24) = uVar1;
+  uVar1 = func_0034AA94__0036FCB4(param_2,6);
+  *(u32 *)(param_1 + 0x28) = uVar1;
+  return;
+}
+__asm__(".section .rodata\n"
+        "    .word 0xBF800000\n"
+        "    .word 0x3F800000\n"
+        "    .word 0x43A00000\n"
+        "    .word 0x42BC0000\n"
+        "    .word 0x42200000\n"
+        ".section .text");
 
 extern "C" void func_0036FD8C(void) {
 }
