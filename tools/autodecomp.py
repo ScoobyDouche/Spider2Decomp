@@ -669,10 +669,19 @@ def trailing_rodata_zeros(asm):
     head = asm.partition("\nglabel ")[0]
     if ".section .rodata" not in head:
         return 0
-    vals = re.findall(r"\*/ \.(?:word|float) (\S+)", head.split(".section .rodata", 1)[1])
+    # (an `.asciz ""' item is zero padding after a string: its hex comment
+    # gives its length)
+    vals = re.findall(r'\*/ \.(?:word|float) (\S+)|\*/ \.asciz ""\n\s*/\* ((?:00)+) \*/',
+                      head.split(".section .rodata", 1)[1])
     n = 0
-    while vals and vals.pop() in ("0", "0x00000000"):
-        n += 1
+    while vals:
+        word, pad = vals.pop()
+        if pad and len(pad) % 8 == 0:
+            n += len(pad) // 8
+        elif word in ("0", "0x00000000"):
+            n += 1
+        else:
+            break
     return n
 
 

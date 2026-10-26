@@ -1,7 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036F9CC", func_0036F9CC);
+extern "C" s32 func_0034A930__0036F9CC(s32, M2C_UNK *) __asm__("func_0034A930");
+extern "C" s32 func_0034AA94__0036F9CC(s32, M2C_UNK) __asm__("func_0034AA94");
+extern "C" M2C_UNK D_006547F8__0036F9CC __asm__("D_006547F8");
+
+extern "C" void func_0036F9CC(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = func_0034A930__0036F9CC(arg1, &D_006547F8__0036F9CC);
+    M2C_FIELD(arg0, s32 *, 0xC) = func_0034A930__0036F9CC(arg1, ((void *)"monitor_counter_icon"));
+    M2C_FIELD(arg0, s32 *, 0x18) = func_0034AA94__0036F9CC(arg1, 6);
+    M2C_FIELD(arg0, s32 *, 0x10) = func_0034A930__0036F9CC(arg1, ((void *)"camera_counter_icon"));
+    M2C_FIELD(arg0, s32 *, 0x1C) = func_0034AA94__0036F9CC(arg1, 7);
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 /* m2c --context */
 extern "C" void func_0034BC58__0036FA54(void *, f32) __asm__("func_0034BC58");
