@@ -210,7 +210,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4660);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A46E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4720);
+/* m2c --context */
+extern "C" s32 * func_003A3FC8__003A4720(void *) __asm__("func_003A3FC8");
+extern "C" M2C_UNK D_0065E668__003A4720 __asm__("D_0065E668");
+
+extern "C" s32 *func_003A4720(void *arg0, s32 arg1, void *arg2, f32 fparg0) {
+    void *temp_4;
+
+    func_003A3FC8__003A4720(arg0);
+    temp_4 = arg0 + 0x70;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0065E668__003A4720;
+    M2C_FIELD(arg0, f32 *, 0x70) = (f32) M2C_FIELD(arg2, f32 *, 0);
+    M2C_FIELD(temp_4, f32 *, 4) = (f32) M2C_FIELD(arg2, f32 *, 4);
+    M2C_FIELD(temp_4, f32 *, 8) = (f32) M2C_FIELD(arg2, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0xC) = fparg0;
+    return (s32 *) arg0;
+}
 
 extern "C" void func_003A478C(void) {
 }

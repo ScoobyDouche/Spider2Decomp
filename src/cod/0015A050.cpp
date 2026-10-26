@@ -68,7 +68,45 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0015A050", jtbl_0062A1C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015C548);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015C910);
+/* m2c --context */
+extern "C" void func_001596C4__0015C910(void *, f32) __asm__("func_001596C4");
+extern "C" s32 func_0015A2D4__0015C910(void *, f32) __asm__("func_0015A2D4");
+extern "C" s32 func_0015A6EC__0015C910(void *, f32) __asm__("func_0015A6EC");
+extern "C" s32 func_0015B624__0015C910(void *, f32) __asm__("func_0015B624");
+extern "C" s32 func_0015C548__0015C910(void *, f32) __asm__("func_0015C548");
+
+extern "C" s32 func_0015C910(void *arg0, f32 fparg0) {
+    s32 temp_3;
+
+    func_001596C4__0015C910(arg0, fparg0);
+    temp_3 = M2C_FIELD(arg0, s32 *, 0xB4);
+    if (temp_3 == 1) {
+        goto block_8;
+    }
+    if (temp_3 >= 2) {
+        goto block_4;
+    }
+    if (temp_3 == 0) {
+        goto block_7;
+    }
+    return 1;
+block_4:
+    if (temp_3 == 2) {
+        goto block_9;
+    }
+    if (temp_3 == 3) {
+        goto block_10;
+    }
+    return 1;
+block_7:
+    return func_0015A2D4__0015C910(arg0, fparg0);
+block_8:
+    return func_0015A6EC__0015C910(arg0, fparg0);
+block_9:
+    return func_0015B624__0015C910(arg0, fparg0);
+block_10:
+    return func_0015C548__0015C910(arg0, fparg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0015A050", D_0062A200);
 

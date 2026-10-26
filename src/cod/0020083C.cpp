@@ -26,7 +26,30 @@ extern "C" s32 *func_0020083C(void *arg0, s32 arg1) {
     return (s32 *) arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0020083C", func_002008B0);
+/* m2c --context */
+extern "C" s32 func_00457E14__002008B0(s32, void *) __asm__("func_00457E14");
+extern "C" void func_002008B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 fparg0) {
+    func_00457E14__002008B0((s32) (arg0 + 0x34), (void *) arg1);
+    M2C_FIELD(arg0, s32 *, 0x2C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x40) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    if (arg5 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x4A) = 1;
+    } else {
+        M2C_FIELD(arg0, s8 *, 0x4A) = 0;
+    }
+    if (arg6 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x4C) = 1;
+    } else {
+        M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    }
+    M2C_FIELD(arg0, f32 *, 0x44) = fparg0;
+    if (arg4 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x4D) = 1;
+        return;
+    }
+    M2C_FIELD(arg0, s8 *, 0x4D) = 0;
+}
 
 /* m2c --context */
 extern "C" void func_002008B0__0020096C(void *, s32, s32, s32, s32, s32, s32, f32) __asm__("func_002008B0");

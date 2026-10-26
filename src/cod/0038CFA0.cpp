@@ -37,6 +37,14 @@ extern "C" void func_0038D01C(void *arg0) {
     ((func_0038D01C_V3 *)temp_3_3)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038CFA0", func_0038D088);
+/* m2c --context */
+extern "C" void func_00351464__0038D088(void *, f32) __asm__("func_00351464");
+extern "C" s32 func_003565F0__0038D088(void *) __asm__("func_003565F0");
+extern "C" void *D_005E20C8__0038D088 __asm__("D_005E20C8");
+
+extern "C" void func_0038D088(s32 arg0, f32 fparg0) {
+    func_003565F0__0038D088(D_005E20C8__0038D088);
+    func_00351464__0038D088((void *) arg0, fparg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038CFA0", func_0038D0CC);

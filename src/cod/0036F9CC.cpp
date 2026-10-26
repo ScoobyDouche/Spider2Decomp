@@ -3,7 +3,26 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036F9CC", func_0036F9CC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036F9CC", func_0036FA54);
+/* m2c --context */
+extern "C" void func_0034BC58__0036FA54(void *, f32) __asm__("func_0034BC58");
+extern "C" void func_0036FA54(void *arg0, f32 fparg0) {
+    void *temp_4;
+    void *temp_4_2;
+
+    if (M2C_FIELD(arg0, s8 *, 0) != 0) {
+        temp_4 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_4 != NULL) {
+            if (M2C_FIELD(arg0, s8 *, 0x20) != 0) {
+                func_0034BC58__0036FA54(temp_4, fparg0);
+            }
+        }
+        if ((M2C_FIELD(arg0, s8 *, 0) != 0) && (temp_4_2 = M2C_FIELD(arg0, void **, 0x1C), (temp_4_2 != NULL))) {
+            if (M2C_FIELD(arg0, s8 *, 0x20) == 0) {
+                func_0034BC58__0036FA54(temp_4_2, fparg0);
+            }
+        }
+    }
+}
 
 /* m2c --context */
 struct func_0036FAD4_V1B { char pad[76]; };
