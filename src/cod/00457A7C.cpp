@@ -5,7 +5,14 @@ extern "C" M2C_UNK func_00457EA4__ext() __asm__("func_00457EA4");
 
 extern "C" M2C_UNK func_00457C9C__ext() __asm__("func_00457C9C");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457A7C);
+/* m2c --context */
+extern "C" void func_00457B38__00457A7C(void *, s32, s32) __asm__("func_00457B38");
+extern "C" M2C_UNK D_006684D8__00457A7C __asm__("D_006684D8");
+
+extern "C" s32 func_00457A7C(s32 arg0) {
+    func_00457B38__00457A7C((void *) arg0, (s32) &D_006684D8__00457A7C, -1);
+    return arg0;
+}
 
 extern "C" s32 func_00457AB0(s32 arg0) {
     func_00457B38();

@@ -3,7 +3,20 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_00227138);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00227138", func_0022725C);
+extern "C" void func_00138CE0__0022725C(void *) __asm__("func_00138CE0");
+extern "C" M2C_UNK D_0063D748__0022725C __asm__("D_0063D748");
+
+extern "C" void *func_0022725C(void *arg0) {
+    func_00138CE0__0022725C(arg0);
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xD) = 1;
+    M2C_FIELD(arg0, f32 *, 8) = 1000.0f;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0063D748__0022725C;
+    return arg0;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 extern "C" M2C_UNK func_00138D14__002272AC(void *) __asm__("func_00138D14");
 extern "C" M2C_UNK D_0063D748__002272AC __asm__("D_0063D748");

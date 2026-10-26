@@ -35,7 +35,60 @@ extern "C" void func_002219D8(s32 arg0) {
     func_002204DC(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00220BD0", func_00221A04);
+extern "C" M2C_UNK func_001C89B0__00221A04(void *, s32, s32 *) __asm__("func_001C89B0");
+extern "C" s32 func_0058C4C0__00221A04(s32, M2C_UNK *, M2C_UNK) __asm__("func_0058C4C0");
+extern "C" s32 D_00608318__00221A04 __asm__("D_00608318");
+
+extern "C" void func_00221A04(void *arg0, s32 arg1, s32 *arg2) {
+    s32 (*temp_6)(void *, M2C_UNK);
+    s32 (*temp_6_2)(void *, M2C_UNK);
+    void **temp_2;
+    void **temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+
+    if (func_0058C4C0__00221A04(*arg2, ((void *)"shock_cylinder"), 0x400) == 0) {
+        goto block_2;
+    }
+    goto block_6;
+block_2:
+    M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 1);
+    if (M2C_FIELD(arg0, s32 *, 0x58) != 0) {
+        goto block_11;
+    }
+    if (D_00608318__00221A04 == 0) {
+        goto block_11;
+    }
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_2 = M2C_FIELD(temp_3, void **(**)(void *), 0x64)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
+    temp_3_2 = *temp_2;
+    temp_6 = M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x74);
+    M2C_FIELD(arg0, s32 *, 0x58) = temp_6((void *)temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x70), 4);
+    return;
+block_6:
+    if (func_0058C4C0__00221A04(*arg2, ((void *)"shock_cone"), 0x400) != 0) {
+        goto block_10;
+    }
+    M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 2);
+    if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
+        goto block_11;
+    }
+    if (D_00608318__00221A04 == 0) {
+        goto block_11;
+    }
+    temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_2_2 = M2C_FIELD(temp_3_3, void **(**)(void *), 0x64)((void *)arg0 + M2C_FIELD(temp_3_3, s16 *, 0x60));
+    temp_3_4 = *temp_2_2;
+    temp_6_2 = M2C_FIELD(temp_3_4, s32 (**)(void *, M2C_UNK), 0x74);
+    M2C_FIELD(arg0, s32 *, 0x5C) = temp_6_2((void *)temp_2_2 + M2C_FIELD(temp_3_4, s16 *, 0x70), 3);
+    return;
+block_10:
+    func_001C89B0__00221A04(arg0, arg1, arg2);
+block_11:
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00220BD0", func_00221B2C);
 

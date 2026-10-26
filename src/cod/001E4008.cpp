@@ -298,7 +298,49 @@ extern "C" void func_001E7FE8(void) {
     D_005E0594();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E800C);
+extern "C" M2C_UNK func_003B2608__001E800C(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_006325B8__001E800C __asm__("D_006325B8");
+
+extern "C" s32 func_001E800C(void *arg0, s64 *arg1, void *arg2) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_16;
+    s64 *var_4;
+    u32 var_5;
+    void *temp_3;
+
+    var_16 = arg1;
+    func_003B2608__001E800C(sp, &D_006325B8__001E800C, 0x33);
+    var_5 = 0;
+    var_4 = sp;
+loop_1:
+    var_5 += 1;
+    if (*var_16 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 1;
+    var_16 += 1;
+    if (var_5 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_6;
+    }
+    goto block_9;
+block_6:
+    return 0;
+block_8:
+    var_2 = 0;
+    goto block_4;
+block_9:
+    temp_3 = arg0 + 0x3A4;
+    M2C_FIELD(arg0, f32 *, 0x3A4) = (f32) M2C_FIELD(arg2, f32 *, 0);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg2, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg2, f32 *, 8);
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001E4008", D_006325A4);
 

@@ -24,20 +24,20 @@ extern "C" M2C_UNK **func_0030ECE0(M2C_UNK **arg0)
 }
 
 extern "C" M2C_UNK func_0030A810(M2C_UNK **, s32);
-extern "C" M2C_UNK func_0030EDA0();
+extern "C" M2C_UNK func_0030EDA0__ext() __asm__("func_0030EDA0");
 extern "C" M2C_UNK D_00651000;
 
 extern "C" void func_0030ED1C(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_00651000;
-    func_0030EDA0();
+    func_0030EDA0__ext();
     func_0030A810(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_0030A890(s32);
-extern "C" M2C_UNK func_0030EDA0();
+extern "C" M2C_UNK func_0030EDA0__ext() __asm__("func_0030EDA0");
 
 extern "C" void func_0030ED64(s32 arg0) {
-    func_0030EDA0();
+    func_0030EDA0__ext();
     func_0030A890(arg0);
 }
 
@@ -55,7 +55,13 @@ extern "C" void func_0030ED90(Unk0030ED90_0* a4) {
     a4->f60 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EDA0);
+/* m2c --context */
+extern "C" void func_0030EE50__0030EDA0(void *, s32) __asm__("func_0030EE50");
+extern "C" void func_0030EF08__0030EDA0(void *, s32, s32) __asm__("func_0030EF08");
+extern "C" void func_0030EDA0(s32 arg0, s32 arg1, s32 arg2) {
+    func_0030EF08__0030EDA0((void *) arg0, arg1, arg2);
+    func_0030EE50__0030EDA0((void *) arg0, -0x21524111);
+}
 
 extern "C" s32 D_005E1AB4;
 

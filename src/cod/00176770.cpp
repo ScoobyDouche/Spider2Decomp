@@ -43,4 +43,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00176E68);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00177A38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00177B68);
+/* m2c --context */
+extern "C" s32 func_00457E60__00177B68(s32, s32) __asm__("func_00457E60");
+
+extern "C" void func_00177B68(void *arg0, s32 arg1, s32 arg2) {
+    u8 temp_3;
+
+    if (M2C_FIELD(arg0, u8 *, 0xAC) != 0) {
+        func_00457E60__00177B68(arg1, (s32) ((void *)"ON_CAR_TRANS_BACK_TO_MID"));
+        func_00457E60__00177B68(arg2, (s32) ((void *)"ON_CAR_TRANS_MID_TO_FRONT"));
+    } else {
+        temp_3 = M2C_FIELD(arg0, u8 *, 0xAE);
+        switch (temp_3) {
+        case 0:
+            func_00457E60__00177B68(arg2, (s32) ((void *)"SM2CARMID2FRONTA"));
+            break;
+        case 1:
+            func_00457E60__00177B68(arg2, (s32) ((void *)"SM2CARMID2FRONTB"));
+            break;
+        }
+        switch ((s32) M2C_FIELD(arg0, u8 *, 0xAF)) {
+        case 0:
+            func_00457E60__00177B68(arg1, (s32) ((void *)"SM2CARREARA2MID"));
+            return;
+        case 1:
+            func_00457E60__00177B68(arg1, (s32) ((void *)"SM2CARREARB2MID"));
+            break;
+        case 2:
+            func_00457E60__00177B68(arg1, (s32) ((void *)"SM2CARREARC2MID"));
+            break;
+        }
+    }
+}

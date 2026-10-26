@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0020083C", func_0020083C);
+/* m2c --context */
+extern "C" void * func_001C09C8__0020083C(void *, s32) __asm__("func_001C09C8");
+extern "C" s32 func_00457A7C__0020083C(s32) __asm__("func_00457A7C");
+extern "C" s32 func_00457E60__0020083C(s32, s32) __asm__("func_00457E60");
+extern "C" M2C_UNK D_006385A0__0020083C __asm__("D_006385A0");
+extern "C" M2C_UNK D_0063F390__0020083C __asm__("D_0063F390");
+
+extern "C" s32 *func_0020083C(void *arg0, s32 arg1) {
+    void *temp_17;
+
+    temp_17 = arg0 + 0x34;
+    func_001C09C8__0020083C(arg0, arg1);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063F390__0020083C;
+    func_00457A7C__0020083C((s32) temp_17);
+    M2C_FIELD(arg0, s8 *, 0x48) = 0;
+    M2C_FIELD(arg0, s8 *, 0x49) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4D) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    func_00457E60__0020083C((s32) temp_17, (s32) &D_006385A0__0020083C);
+    return (s32 *) arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0020083C", func_002008B0);
 

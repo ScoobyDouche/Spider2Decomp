@@ -91,11 +91,73 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0015E520", D_0062A5A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015F9B4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015FAD8);
+extern "C" M2C_UNK func_003B2608__0015FAD8(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_0062A5A0__0015FAD8 __asm__("D_0062A5A0");
+
+extern "C" s32 func_0015FAD8(void *arg0, s64 *arg1, void *arg2) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_16;
+    s64 *var_4;
+    u32 var_5;
+    void *temp_3;
+
+    var_16 = arg1;
+    func_003B2608__0015FAD8(sp, &D_0062A5A0__0015FAD8, 0x33);
+    var_5 = 0;
+    var_4 = sp;
+loop_1:
+    var_5 += 1;
+    if (*var_16 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 1;
+    var_16 += 1;
+    if (var_5 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_6;
+    }
+    goto block_9;
+block_6:
+    return 0;
+block_8:
+    var_2 = 0;
+    goto block_4;
+block_9:
+    temp_3 = arg0 + 0x24;
+    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x24);
+    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(temp_3, f32 *, 4);
+    M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(temp_3, f32 *, 8);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015FB84);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015FCD8);
+/* m2c --context */
+extern "C" void * func_001C09C8__0015FCD8(void *, s32) __asm__("func_001C09C8");
+extern "C" M2C_UNK D_00629EC8__0015FCD8 __asm__("D_00629EC8");
+extern "C" M2C_UNK D_0062DF68__0015FCD8 __asm__("D_0062DF68");
+extern "C" M2C_UNK D_0062E030__0015FCD8 __asm__("D_0062E030");
+extern "C" M2C_UNK D_00663700__0015FCD8 __asm__("D_00663700");
+
+extern "C" s32 *func_0015FCD8(void *arg0, s32 arg1) {
+    void *temp_5;
+
+    func_001C09C8__0015FCD8(arg0, arg1);
+    temp_5 = arg0 + 0x30;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062DF68__0015FCD8;
+    M2C_FIELD(temp_5, M2C_UNK **, 4) = &D_00663700__0015FCD8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x30) = &D_00629EC8__0015FCD8;
+    M2C_FIELD(temp_5, void **, 8) = arg0;
+    M2C_FIELD(temp_5, M2C_UNK **, 4) = &D_0062E030__0015FCD8;
+    M2C_FIELD(temp_5, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    return (s32 *) arg0;
+}
 
 struct Unk0015FD40_0;
 struct Unk0015FD40_0 {

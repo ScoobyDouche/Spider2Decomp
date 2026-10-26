@@ -7,7 +7,14 @@ extern "C" void* func_00343EE0(void) {
     return &D_00647668;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00343EEC);
+/* m2c --context */
+extern "C" s32 func_00457AB0__00343EEC(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" M2C_UNK D_00647668__00343EEC __asm__("D_00647668");
+
+extern "C" s32 func_00343EEC(s32 arg0) {
+    func_00457AB0__00343EEC(arg0, (s32) &D_00647668__00343EEC, -1);
+    return arg0;
+}
 
 extern "C" s32 func_00343F20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80) != 0;

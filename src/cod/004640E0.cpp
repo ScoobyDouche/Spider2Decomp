@@ -1,7 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_004640E0);
+extern "C" s32 func_0058C4C0__004640E0(s32, M2C_UNK *, M2C_UNK) __asm__("func_0058C4C0");
+extern "C" void *D_00608314__004640E0 __asm__("D_00608314");
+extern "C" M2C_UNK D_0066AF68__004640E0 __asm__("D_0066AF68");
+
+extern "C" s32 func_004640E0(s32, s32 *arg1) {
+    if ((func_0058C4C0__004640E0(*arg1, &D_0066AF68__004640E0, 0x400) == 0) || (func_0058C4C0__004640E0(*arg1, ((void *)"MFG"), 0x400) != 0)) {
+        return 0;
+    }
+    return M2C_FIELD(D_00608314__004640E0, s32 *, 0xB8);
+}
 
 extern "C" void func_00464144(void) {
 }

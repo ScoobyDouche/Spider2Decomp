@@ -37,7 +37,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/001DDC90", func_001DEC5C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DDC90", func_001DED18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DDC90", func_001DEDEC);
+extern "C" M2C_UNK func_003B2608__001DEDEC(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK func_00457E60__001DEDEC(s32, s32) __asm__("func_00457E60");
+extern "C" M2C_UNK D_00632310__001DEDEC __asm__("D_00632310");
+
+extern "C" s32 func_001DEDEC(s32 arg0, s64 *arg1, s32 arg2) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_16;
+    s64 *var_4;
+    u32 var_5;
+
+    var_16 = arg1;
+    func_003B2608__001DEDEC(sp, &D_00632310__001DEDEC, 0x33);
+    var_5 = 0;
+    var_4 = sp;
+loop_1:
+    var_5 += 1;
+    if (*var_16 != *var_4) {
+        goto block_6;
+    }
+    var_4 += 1;
+    var_16 += 1;
+    if (var_5 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 != 0) {
+        goto block_7;
+    }
+    return 0;
+block_6:
+    var_2 = 0;
+    goto block_4;
+block_7:
+    func_00457E60__001DEDEC(arg2, arg0 + 0x58);
+    return 1;
+}
 
 extern "C" M2C_UNK func_001C8BA0();
 
