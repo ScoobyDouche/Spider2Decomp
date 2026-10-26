@@ -238,7 +238,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B0E2C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B1324);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B22F4);
+extern "C" M2C_UNK func_0030AD58__003B22F4(void *) __asm__("func_0030AD58");
+extern "C" void *func_0040FD8C__003B22F4(void *) __asm__("func_0040FD8C");
+
+extern "C" void func_003B22F4(void *arg0, s32 *arg1) {
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_3;
+
+    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) *arg1;
+    temp_2 = func_0040FD8C__003B22F4(arg0 + 0x2C);
+    if (temp_2 != NULL) {
+        if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+            func_0030AD58__003B22F4(temp_2);
+        }
+        temp_2_2 = M2C_FIELD(temp_2, void **, 0x30);
+        temp_3 = arg0 + 0x20;
+        M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x30);
+        temp_2_3 = temp_2_2 + 0x30;
+        M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(temp_2_3, f32 *, 4);
+        M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(temp_2_3, f32 *, 8);
+    }
+}
 
 extern "C" u32 func_003B2374(u32 arg0, u32 arg1)
 {

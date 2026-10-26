@@ -62,6 +62,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - before reload, an insn that starts a register's life only gets the "birthing"
    priority boost when something in its own block uses it: a loop invariant
    hoisted into the preheader stays after the loop's own setup, as in the game
+ - with exactly two call-saved GPRs to save, if the lower one is first set from
+   a call's value ($2), the saves go in register order whatever their priorities
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -959,7 +961,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..f3ad5e39 100644
+index e42115a9..b60dc457 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1105,7 +1107,7 @@ index e42115a9..f3ad5e39 100644
  		  }
  	    }
  
-@@ -4051,6 +4144,263 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4144,323 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1366,10 +1368,70 @@ index e42115a9..f3ad5e39 100644
 +  return -1;
 +}
 +
++/* The number of call-saved GPRs ($31 aside) the prologue saves.  */
++
++static int
++sm2_n_sreg_saves ()
++{
++  rtx p;
++  int n = 0;
++  for (p = get_insns (); p; p = NEXT_INSN (p))
++    if (GET_RTX_CLASS (GET_CODE (p)) == 'i' && RTX_FRAME_RELATED_P (p)
++	&& GET_CODE (PATTERN (p)) == SET
++	&& GET_CODE (SET_DEST (PATTERN (p))) == MEM
++	&& GET_CODE (SET_SRC (PATTERN (p))) == REG
++	&& GP_REG_P (REGNO (SET_SRC (PATTERN (p))))
++	&& REGNO (SET_SRC (PATTERN (p))) != 31)
++      n++;
++  return n;
++}
++
++/* Nonzero if the first insn after INSN that sets register R copies it
++   from $2 after a call (the call's value).  */
++
++static int
++sm2_set_from_call_value (insn, r)
++     rtx insn;
++     int r;
++{
++  rtx p;
++  int call = 0;
++  for (p = NEXT_INSN (insn); p; p = NEXT_INSN (p))
++    {
++      rtx pat;
++      if (GET_CODE (p) == CALL_INSN)
++	{
++	  call = 1;
++	  continue;
++	}
++      if (GET_RTX_CLASS (GET_CODE (p)) != 'i')
++	continue;
++      pat = PATTERN (p);
++      if (reg_set_p (gen_rtx_REG (SImode, r), p))
++	return (call && GET_CODE (pat) == SET && GET_CODE (SET_SRC (pat)) == REG
++		&& REGNO (SET_SRC (pat)) == 2);
++    }
++  return 0;
++}
++
++/* If INSN is a prologue save of a GPR, that register's number, else -1.  */
++
++static int
++sm2_gp_save (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  if (! (RTX_FRAME_RELATED_P (insn) && GET_CODE (pat) == SET
++	 && GET_CODE (SET_DEST (pat)) == MEM && GET_CODE (SET_SRC (pat)) == REG
++	 && GP_REG_P (REGNO (SET_SRC (pat)))))
++    return -1;
++  return REGNO (SET_SRC (pat));
++}
++
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,9 +4419,54 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4479,63 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1383,6 +1445,15 @@ index e42115a9..f3ad5e39 100644
 +	return c1 - c2;
 +      c1 = sm2_copied_save (tmp), c2 = sm2_copied_save (tmp2);
 +      if (c1 >= 0 && c2 >= 0)
++	return c1 - c2;
++      /* SM2: with two call-saved registers, if the lower one is first set
++	 from a call's value, their saves go in register order (the game:
++	 always, in matched code and near misses alike; with three or more
++	 saves it follows priority).  */
++      c1 = sm2_gp_save (tmp), c2 = sm2_gp_save (tmp2);
++      if (c1 >= 0 && c2 >= 0 && c1 != 31 && c2 != 31
++	  && sm2_n_sreg_saves () == 2
++	  && sm2_set_from_call_value (c1 < c2 ? tmp : tmp2, c1 < c2 ? c1 : c2))
 +	return c1 - c2;
 +    }
 +  /* SM2: such an argument copy counts one priority level higher, except
@@ -1424,7 +1495,7 @@ index e42115a9..f3ad5e39 100644
    /* prefer an insn with smaller contribution to registers-pressure */
    if (!reload_completed &&
        (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
-@@ -4124,20 +4519,47 @@ rank_for_schedule (x, y)
+@@ -4124,20 +4588,47 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1475,7 +1546,7 @@ index e42115a9..f3ad5e39 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +4698,10 @@ adjust_priority (prev)
+@@ -4276,7 +4767,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -1487,7 +1558,7 @@ index e42115a9..f3ad5e39 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +4837,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +4906,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1504,7 +1575,7 @@ index e42115a9..f3ad5e39 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7251,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7320,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -1537,7 +1608,7 @@ index e42115a9..f3ad5e39 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7293,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7362,59 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1599,7 +1670,7 @@ index e42115a9..f3ad5e39 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7416,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7485,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -1646,7 +1717,7 @@ index e42115a9..f3ad5e39 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7468,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7537,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
@@ -1660,7 +1731,7 @@ index e42115a9..f3ad5e39 100644
        /* debug info */
        if (sched_verbose)
  	{
-@@ -7596,6 +8131,20 @@ schedule_region (rgn)
+@@ -7596,6 +8200,20 @@ schedule_region (rgn)
        init_rgn_data_dependences (current_nr_blocks);
      }
  
