@@ -18,7 +18,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F0EF8", func_003F10D4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F0EF8", func_003F124C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F0EF8", func_003F29D8);
+/* m2c --context */
+extern "C" s32 D_005E5404__003F29D8 __asm__("D_005E5404");
+extern "C" s32 D_005E5408__003F29D8 __asm__("D_005E5408");
+extern "C" s32 D_005E540C__003F29D8 __asm__("D_005E540C");
+
+extern "C" s32 func_003F29D8() {
+    D_005E5404__003F29D8 = 0;
+    D_005E5408__003F29D8 = 0;
+    D_005E540C__003F29D8 = 0;
+    return 1;
+}
 
 extern "C" int func_003F29F8(void) {
     return 1;

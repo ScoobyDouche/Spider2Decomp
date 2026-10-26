@@ -74,6 +74,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    been issued since the call, priority decides
  - right after a call, a constant argument goes ahead of an equally urgent copy
    of $sp into an argument register
+ - after reload, an ordinary store goes ahead of an exactly tied constant or `lui'
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -971,7 +972,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..fa48c0ce 100644
+index e42115a9..e81ebbe1 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1508,7 +1509,7 @@ index e42115a9..fa48c0ce 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,9 +4546,99 @@ rank_for_schedule (x, y)
+@@ -4069,9 +4546,117 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1580,6 +1581,24 @@ index e42115a9..fa48c0ce 100644
 +      if (k1 && k2 && k1 != k2)
 +	return k2 - k1;
 +    }
++  /* SM2: an ordinary store goes ahead of an exactly tied constant or
++     `lui' (the game: `sw $0,48($16); lui $3' after a call).  */
++  if (reload_completed && ! priority_val)
++    {
++      rtx p1 = PATTERN (tmp), p2 = PATTERN (tmp2);
++      int s1 = (GET_CODE (p1) == SET && GET_CODE (SET_DEST (p1)) == MEM
++		&& ! RTX_FRAME_RELATED_P (tmp));
++      int s2 = (GET_CODE (p2) == SET && GET_CODE (SET_DEST (p2)) == MEM
++		&& ! RTX_FRAME_RELATED_P (tmp2));
++      int k1 = (GET_CODE (p1) == SET && GET_CODE (SET_DEST (p1)) == REG
++		&& (GET_CODE (SET_SRC (p1)) == CONST_INT
++		    || GET_CODE (SET_SRC (p1)) == HIGH));
++      int k2 = (GET_CODE (p2) == SET && GET_CODE (SET_DEST (p2)) == REG
++		&& (GET_CODE (SET_SRC (p2)) == CONST_INT
++		    || GET_CODE (SET_SRC (p2)) == HIGH));
++      if ((s1 && k2) || (s2 && k1))
++	return s2 - s1;
++    }
 +  /* SM2: right after a call, the copy of its value into an argument
 +     register for the next call goes after the other argument setup that
 +     needs no load and no $sp (`li $5,1; jal; move $4,$2'); after loads or
@@ -1608,7 +1627,7 @@ index e42115a9..fa48c0ce 100644
    /* prefer an insn with smaller contribution to registers-pressure */
    if (!reload_completed &&
        (weight_val = INSN_REG_WEIGHT (tmp) - INSN_REG_WEIGHT (tmp2)))
-@@ -4124,20 +4691,47 @@ rank_for_schedule (x, y)
+@@ -4124,20 +4709,47 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1659,7 +1678,7 @@ index e42115a9..fa48c0ce 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +4870,10 @@ adjust_priority (prev)
+@@ -4276,7 +4888,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -1671,7 +1690,7 @@ index e42115a9..fa48c0ce 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5009,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5027,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1688,7 +1707,7 @@ index e42115a9..fa48c0ce 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7423,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7441,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -1721,7 +1740,7 @@ index e42115a9..fa48c0ce 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7465,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7483,59 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1783,7 +1802,7 @@ index e42115a9..fa48c0ce 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7588,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7606,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -1830,7 +1849,7 @@ index e42115a9..fa48c0ce 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7640,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7658,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
