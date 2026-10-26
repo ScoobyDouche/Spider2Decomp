@@ -285,7 +285,29 @@ extern "C" s32 func_003A50E4(void *arg0, void *arg1, f32 *arg2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A5158);
+extern "C" M2C_UNK func_0030AD58__003A5158(void *) __asm__("func_0030AD58");
+extern "C" void *func_0040FCB8__003A5158(s32) __asm__("func_0040FCB8");
+
+extern "C" s32 func_003A5158(void *arg0, void *arg1, f32 *arg2) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_2 = func_0040FCB8__003A5158(arg0 + 0x70);
+    if (temp_2 != NULL) {
+        if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+            func_0030AD58__003A5158(temp_2);
+        }
+        temp_3 = M2C_FIELD(temp_2, void **, 0x30);
+        M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(temp_3, f32 *, 0x30);
+        temp_3_2 = temp_3 + 0x30;
+        M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(temp_3_2, f32 *, 4);
+        M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(temp_3_2, f32 *, 8);
+        *arg2 = M2C_FIELD(arg0, f32 *, 0xC);
+        return 1;
+    }
+    return 0;
+}
 
 /* ghidra */
 typedef void code_003A51F8(...);
