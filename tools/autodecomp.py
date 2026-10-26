@@ -635,6 +635,14 @@ def place(name, code):
         if old_ro is not None:
             short = old_ro - rodata_size(os.path.join(wd, "t.o"))
             zeros = trailing_rodata_zeros(Path(s).read_text())
+            # A string literal last in the file ends unpadded; the .s padded
+            # its item to 4.
+            if 0 < short < 4 and old_ro % 4 == 0:
+                block += '\n__asm__(".section .rodata\\n\\t.align 2\\n\\t.section .text");'
+                new = full(block)
+                if not file_matches(new, unit, wd) or rodata_size(os.path.join(wd, "t.o")) != old_ro:
+                    return False
+                short = 0
             if short and (short < 0 or short % 4 or short // 4 > zeros):
                 return False
             if short:
