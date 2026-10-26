@@ -5,7 +5,50 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021E460);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021E9A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021EA70);
+extern "C" s32 func_001E9CFC__0021EA70(void *, s64 *, void *, s32) __asm__("func_001E9CFC");
+extern "C" M2C_UNK func_003B2608__0021EA70(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_006398C0__0021EA70 __asm__("D_006398C0");
+
+extern "C" s32 func_0021EA70(void *arg0, s64 *arg1, void *arg2, s32 arg3) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+    void *temp_3;
+
+    func_003B2608__0021EA70(sp, &D_006398C0__0021EA70, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_6;
+    }
+    goto block_9;
+block_6:
+    return func_001E9CFC__0021EA70(arg0, arg1, arg2, arg3);
+block_8:
+    var_2 = 0;
+    goto block_4;
+block_9:
+    temp_3 = arg0 + 0x168;
+    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x168);
+    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(temp_3, f32 *, 4);
+    M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(temp_3, f32 *, 8);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021EB40);
 

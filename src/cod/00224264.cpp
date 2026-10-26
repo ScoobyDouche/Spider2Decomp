@@ -90,4 +90,48 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00224264", D_00639E40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_00224B64);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_00224C7C);
+extern "C" s32 func_001C8B78__00224C7C(void *, s64 *, void *, s32) __asm__("func_001C8B78");
+extern "C" M2C_UNK func_003B2608__00224C7C(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" void *func_0044B994__00224C7C(s32, s32, u32) __asm__("func_0044B994");
+
+extern "C" s32 func_00224C7C(void *arg0, s64 *arg1, void *arg2, s32 arg3) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+    void *temp_2;
+
+    func_003B2608__00224C7C(sp, ((void *)"NODE_POSITION"), 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_6;
+    }
+    goto block_9;
+block_6:
+    return func_001C8B78__00224C7C(arg0, arg1, arg2, arg3);
+block_8:
+    var_2 = 0;
+    goto block_4;
+block_9:
+    temp_2 = func_0044B994__00224C7C(M2C_FIELD(arg0, s32 *, 0xB8), M2C_FIELD(arg0, s32 *, 0xCC), var_6);
+    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(temp_2, f32 *, 0);
+    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(temp_2, f32 *, 4);
+    M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(temp_2, f32 *, 8);
+    return 1;
+}
+__asm__(".section .rodata\n\t.align 2\n\t.section .text");

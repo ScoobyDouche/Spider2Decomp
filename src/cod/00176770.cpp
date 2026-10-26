@@ -73,7 +73,39 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00176770", D_0062ACF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00176E68);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00177A38);
+/* m2c --context */
+extern "C" s32 func_00457E60__00177A38(s32, s32) __asm__("func_00457E60");
+
+extern "C" void func_00177A38(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u8 temp_3;
+
+    func_00457E60__00177A38(arg2, (s32) ((void *)"ROOF"));
+    if (M2C_FIELD(arg0, u8 *, 0xAC) != 0) {
+        func_00457E60__00177A38(arg1, (s32) ((void *)"HOOD"));
+        func_00457E60__00177A38(arg3, (s32) ((void *)"TRUNK"));
+    } else {
+        temp_3 = M2C_FIELD(arg0, u8 *, 0xAE);
+        switch (temp_3) {
+        case 0:
+            func_00457E60__00177A38(arg1, (s32) ((void *)"HOOD_A"));
+            break;
+        case 1:
+            func_00457E60__00177A38(arg1, (s32) ((void *)"HOOD_B"));
+            break;
+        }
+        switch ((s32) M2C_FIELD(arg0, u8 *, 0xAF)) {
+        case 0:
+            func_00457E60__00177A38(arg3, (s32) ((void *)"TRUNK_A"));
+            return;
+        case 1:
+            func_00457E60__00177A38(arg3, (s32) ((void *)"TRUNK_B"));
+            break;
+        case 2:
+            func_00457E60__00177A38(arg3, (s32) ((void *)"TRUNK_C"));
+            break;
+        }
+    }
+}
 
 /* m2c --context */
 extern "C" s32 func_00457E60__00177B68(s32, s32) __asm__("func_00457E60");
