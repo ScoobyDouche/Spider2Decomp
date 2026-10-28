@@ -29,7 +29,26 @@ extern "C" void func_0028EEA0(void *arg0) {
     func_0028EE40__0028EEA0(arg0, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EF1C);
+/* m2c --context */
+extern "C" s32 * func_0028BC40__0028EF1C(void *, void *, f32) __asm__("func_0028BC40");
+extern "C" void func_0028D180__0028EF1C(void *, f32) __asm__("func_0028D180");
+extern "C" void func_0028EF1C(void *arg0, f32 fparg0) {
+    s64 sp[2];
+    f32 temp_f1;
+    f32 temp_f2;
+
+    func_0028BC40__0028EF1C(sp, arg0 + 0x1DB4, fparg0);
+    func_0028D180__0028EF1C(arg0, sqrtf(((*(f32 *)((u8 *)sp + 0x0)) * (*(f32 *)((u8 *)sp + 0x0))) + ((*(f32 *)((u8 *)sp + 0x4)) * (*(f32 *)((u8 *)sp + 0x4))) + ((*(f32 *)((u8 *)sp + 0x8)) * (*(f32 *)((u8 *)sp + 0x8)))));
+    temp_f2 = M2C_FIELD(arg0, f32 *, 0x71C);
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x1DF8) + (temp_f2 * 0.4f);
+    M2C_FIELD(arg0, f32 *, 0x1DF8) = temp_f1;
+    if (temp_f2 <= temp_f1) {
+        M2C_FIELD(arg0, f32 *, 0x1DF8) = temp_f2;
+    }
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EFA4);
 

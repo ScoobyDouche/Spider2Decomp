@@ -637,6 +637,7 @@ def place(name, code):
         return new
     new = full(block)
     old_ro = rodata_size(ROOT / f"build/src/cod/{unit}.o")
+    old_bytes = rodata_bytes(ROOT / f"build/src/cod/{unit}.o")
     with tempfile.TemporaryDirectory() as wd:
         if not file_matches(new, unit, wd):
             return False
@@ -656,12 +657,18 @@ def place(name, code):
                 short = old_ro - rodata_size(os.path.join(wd, "t.o"))
             if short and (short < 0 or short % 4 or short // 4 > zeros):
                 return False
+            # (a later 8-aligned item can absorb a missing pad word: same
+            # size, but everything between moved, so the bytes must match)
+            if not short and rodata_bytes(os.path.join(wd, "t.o")) != old_bytes:
+                short = 4 * zeros
             if short:
                 block += ('\n__asm__(".section .rodata\\n"\n'
                           + '        "    .word 0x00000000\\n"\n' * (short // 4) + '        ".section .text");')
                 new = full(block)
                 if not file_matches(new, unit, wd) or rodata_size(os.path.join(wd, "t.o")) != old_ro:
                     return False
+            if rodata_bytes(os.path.join(wd, "t.o")) != old_bytes:
+                return False
     p.write_text(new)
     return True
 
@@ -673,6 +680,14 @@ def rodata_size(obj):
     out = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".rodata", str(obj), "/dev/stdout"],
                          capture_output=True).stdout
     return len(out)
+
+
+def rodata_bytes(obj):
+    """An object's .rodata contents, None if there is no such object."""
+    if not os.path.exists(obj):
+        return None
+    return subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".rodata", str(obj), "/dev/stdout"],
+                          capture_output=True).stdout
 
 
 def trailing_rodata_zeros(asm):
