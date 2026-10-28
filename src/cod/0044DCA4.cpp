@@ -57,17 +57,28 @@ block_7:
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EE08);
+/* ghidra */
+typedef void code_0044EE08(...);
 
-extern "C" s32 func_0044EE08();
-extern "C" s32 func_00450894(s32);
+extern "C" s64 func_0044EE08(void *param_1,s64 param_2,s64 param_3) {
+  u64 uVar1;
+  
+  uVar1 = 0;
+  if (((param_1 != (void *)0x0) && (*(int *)param_1 != 0)) && (0 < *(int *)((int)param_1 + 4))) {
+    uVar1 = (u64)(*(int *)((int)param_1 + 4) < 8);
+  }
+  return uVar1;
+}
+
+extern "C" s32 func_0044EE08__ext() __asm__("func_0044EE08");
+extern "C" s32 func_00450894__ext(s32) __asm__("func_00450894");
 
 extern "C" s32 func_0044EE30(void *arg0) {
     s32 var_2;
 
     var_2 = 0;
-    if (func_0044EE08() != 0) {
-        var_2 = func_00450894(M2C_FIELD(arg0, s32 *, 0x68)) != 0;
+    if (func_0044EE08__ext() != 0) {
+        var_2 = func_00450894__ext(M2C_FIELD(arg0, s32 *, 0x68)) != 0;
     }
     return var_2;
 }
@@ -145,7 +156,19 @@ extern "C" void func_00450850(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450894);
+/* ghidra */
+typedef void code_00450894(...);
+
+extern "C" s64 func_00450894(void *param_1) {
+  u64 uVar1;
+  
+  uVar1 = 0;
+  if ((((param_1 != (void *)0x0) && (-1 < *(int *)((int)param_1 + 4))) &&
+      (*(int *)((int)param_1 + 4) < 8)) && (-1 < *(int *)((int)param_1 + 0xc))) {
+    uVar1 = (u64)(*(int *)((int)param_1 + 0xc) < 8);
+  }
+  return uVar1;
+}
 
 extern "C" void func_004508C4(void *arg0) {
     func_0044F0EC(*M2C_FIELD(arg0, s32 **, 0x10));
