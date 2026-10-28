@@ -1,7 +1,46 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440668);
+/* m2c --context */
+extern "C" s32 func_00421BDC__00440668(void *, void *, s32) __asm__("func_00421BDC");
+extern "C" void func_00441B64__00440668(void) __asm__("func_00441B64");
+extern "C" s32 func_00457AB0__00440668(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00440668(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 D_00608E98__00440668 __asm__("D_00608E98");
+extern "C" M2C_UNK D_00668518__00440668 __asm__("D_00668518");
+extern "C" M2C_UNK D_00669F78__00440668 __asm__("D_00669F78");
+extern "C" s32 D_00698888__00440668 __asm__("D_00698888");
+extern "C" s32 D_00698BEC__00440668 __asm__("D_00698BEC");
+extern "C" s32 D_00698BF8__00440668 __asm__("D_00698BF8");
+extern "C" s32 D_00698BFC__00440668 __asm__("D_00698BFC");
+
+extern "C" void func_00440668(void *arg0) {
+    s64 sp[2];
+    if (D_00698888__00440668 == 0) {
+        func_00441B64__00440668();
+    }
+    if (D_00608E98__00440668 == 0) {
+        func_00457AB0__00440668((s32) sp, (s32) &D_00669F78__00440668, -1);
+        D_00608E98__00440668 = func_00421BDC__00440668(sp, NULL, 0);
+        func_00457DD0__00440668((s32) sp, 2);
+        *(s32 *)D_00608E98__00440668 = 0;
+    }
+    if (D_00698BEC__00440668 == 0) {
+        func_00457AB0__00440668((s32) sp, (s32) &D_00668518__00440668, -1);
+        D_00698BEC__00440668 = func_00421BDC__00440668(sp, NULL, 0);
+        func_00457DD0__00440668((s32) sp, 2);
+    }
+    if (D_00698BFC__00440668 == 0) {
+        func_00457AB0__00440668((s32) sp, (s32) ((void *)"game_day_of_the_week"), -1);
+        D_00698BFC__00440668 = func_00421BDC__00440668(sp, NULL, 0);
+        func_00457DD0__00440668((s32) sp, 2);
+    }
+    if (D_00698BF8__00440668 == 0) {
+        func_00457AB0__00440668((s32) sp, (s32) ((void *)"game_days"), -1);
+        D_00698BF8__00440668 = func_00421BDC__00440668(sp, NULL, 0);
+        func_00457DD0__00440668((s32) sp, 2);
+    }
+}
 
 struct Unk004407B0_0;
 struct Unk004407B0_0 {

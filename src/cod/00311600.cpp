@@ -51,7 +51,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/00311600", func_00312714);
 extern "C" void func_003128C8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00311600", func_003128D0);
+/* ghidra */
+typedef void code_003128D0(...);
+extern "C" s32 func_00100DE0__003128D0(s32, s32, s32) __asm__("func_00100DE0");
+extern "C" s32 func_00112DF8__003128D0(void *, s32) __asm__("func_00112DF8");
+extern "C" s32 func_003C7EA0__003128D0(s32) __asm__("func_003C7EA0");
+
+extern "C" u32 func_003128D0(s32 param_1,s32 param_2) {
+  u32 uVar1;
+  s32 uVar2;
+  int iVar3;
+  
+  iVar3 = (int)param_1;
+  if (!(param_2 == 0)) {
+    uVar2 = func_003C7EA0__003128D0(0x2b8);
+    uVar1 = func_00112DF8__003128D0(uVar2,param_1);
+    *(u32 *)(iVar3 + 0x90) = uVar1;
+  }
+  else {
+    uVar2 = func_003C7EA0__003128D0(0x1c0);
+    uVar1 = func_00100DE0__003128D0(uVar2,param_1,0);
+    *(u32 *)(iVar3 + 0x90) = uVar1;
+  }
+  return *(u32 *)(iVar3 + 0x90);
+}
 
 /* m2c --context */
 struct func_00312930_V1 { virtual ~func_00312930_V1(); };

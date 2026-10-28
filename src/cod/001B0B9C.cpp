@@ -101,4 +101,21 @@ extern "C" void func_001B14C0(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001B0B9C", D_00630E34);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B0B9C", func_001B14C8);
+/* m2c --context */
+extern "C" void * func_001B0B50__001B14C8(void *) __asm__("func_001B0B50");
+extern "C" void func_00328B3C__001B14C8(s32) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__001B14C8 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00634A98__001B14C8 __asm__("D_00634A98");
+
+extern "C" s32 *func_001B14C8(void *arg0, s32 arg1, s32 arg2) {
+    func_001B0B50__001B14C8(arg0);
+    M2C_SFIELD(arg0, s8 *, 0x24) = 0;
+    M2C_SFIELD(arg0, s8 *, 0x25) = 0;
+    M2C_SFIELD(arg0, s8 *, 0x26) = 0;
+    M2C_SFIELD(arg0, M2C_UNK **, 0x14) = &D_00634A98__001B14C8;
+    M2C_SFIELD(arg0, s8 *, 0x27) = 0;
+    if (D_005E1CB8__001B14C8 == 0) {
+        func_00328B3C__001B14C8((s32) ((void *)"ai_locomotion_walk_commander::ai_locomotion_walk_commander(ai_locomotion_command_processor *, eLocomotionCommanderType)"));
+    }
+    return (s32 *) arg0;
+}

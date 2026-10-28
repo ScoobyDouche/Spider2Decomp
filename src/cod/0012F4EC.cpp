@@ -49,7 +49,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_0012F628);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_0012FCF0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_00130390);
+/* m2c --context */
+extern "C" f32 func_001303FC__00130390(void *) __asm__("func_001303FC");
+extern "C" void func_00130390(void *arg0, f32 fparg0, f32 fparg1) {
+    M2C_FIELD(arg0, f32 *, 0x50) = fparg0;
+    if (fparg1 <= 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
+        M2C_FIELD(arg0, f32 *, 0x38) = fparg0;
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x54) = (f32) ((M2C_FIELD(arg0, f32 *, 0x50) - func_001303FC__00130390(arg0)) / fparg1);
+}
 
 struct Unk001303FC_0;
 struct Unk001303FC_0 {
