@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029D4A0);
 
@@ -31,7 +32,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029EB98);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029ED58);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029EEAC);
+/* m2c --context */
+extern "C" s32 func_0013E0E4__0029EEAC(void *) __asm__("func_0013E0E4");
+extern "C" void func_003153C4__0029EEAC(void *, void *) __asm__("func_003153C4");
+extern "C" void func_0029EEAC(void *arg0, void *arg1) {
+    s64 sp[2];
+    s32 var_3;
+
+    func_003153C4__0029EEAC(func_0013E0E4__0029EEAC(arg0), sp);
+    var_3 = 0;
+    if (M2C_FIELD(arg0, s8 *, 0x61C) != 0) {
+        var_3 = M2C_FIELD(arg0, s8 *, 0x674) != 0;
+    }
+    if ((var_3 == 0) && (M2C_FIELD(arg0, f32 *, 0x1A68) < 1.5f) && ((*(f32 *)((u8 *)sp + 0x4)) > 0.0f)) {
+        M2C_FIELD(arg1, f32 *, 4) = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029EF38);
 

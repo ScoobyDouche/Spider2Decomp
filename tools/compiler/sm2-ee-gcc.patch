@@ -86,6 +86,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    of an argument register up to one priority level more urgent
  - before reload, the register-pressure tie-break is skipped between two stores when
    one stores an address built by lui/addiu (vtable pointers keep source order)
+ - after reload, a cycle opens with a ready float load rather than a `lui' at most one
+   priority level more urgent (field load before a literal-pool address)
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -983,7 +985,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..89e108de 100644
+index e42115a9..e33da0fb 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1943,7 +1945,7 @@ index e42115a9..89e108de 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7670,59 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7670,86 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -1986,6 +1988,33 @@ index e42115a9..89e108de 100644
 +		  ready[i] = t;
 +		}
 +	    }
++	  /* SM2: a cycle opens with a ready float load rather than a `lui'
++	     at most one priority level more urgent: the game loads a field
++	     before forming a literal-pool address (lwc1; lui; addiu;
++	     lwc1 0(r)) when both are ready.  Integer loads keep priority
++	     order (matched code relies on it).  */
++	  if (reload_completed && sm2_first_unit < 0 && i > 0
++	      && sm2_high_p (ready[i]))
++	    {
++	      int k;
++	      for (k = i - 1; k >= 0; k--)
++		{
++		  rtx p = PATTERN (ready[k]);
++		  if (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
++		      && GET_CODE (SET_SRC (p)) == MEM
++		      && GET_MODE (SET_DEST (p)) == SFmode
++		      && INSN_PRIORITY (ready[i]) - INSN_PRIORITY (ready[k]) <= 1
++		      && insn_unit (ready[k]) != insn_unit (ready[i])
++		      && actual_hazard (insn_unit (ready[k]), ready[k], clock_var, 0) == 0)
++		    break;
++		}
++	      if (k >= 0)
++		{
++		  rtx t = ready[k];
++		  memmove (&ready[k], &ready[k + 1], (i - k) * sizeof (rtx));
++		  ready[i] = t;
++		}
++	    }
 +	  if (reload_completed && sm2_first_unit >= 0)
 +	    {
 +	      int k;
@@ -2005,7 +2034,7 @@ index e42115a9..89e108de 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7793,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7820,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -2052,7 +2081,7 @@ index e42115a9..89e108de 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7845,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7872,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

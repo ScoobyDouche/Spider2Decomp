@@ -1,9 +1,49 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002B9FFC);
+/* m2c --context */
+extern "C" f32 func_002B9FFC(void *arg0, f32 fparg0) {
+    f32 temp_f0;
 
-INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA070);
+    M2C_FIELD(arg0, f32 *, 0x588) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x588) = 0.0f;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x588) > 1.0f) {
+        M2C_FIELD(arg0, f32 *, 0x588) = 1.0f;
+    }
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x588) + M2C_FIELD(arg0, f32 *, 0x58C);
+    M2C_FIELD(arg0, f32 *, 0x590) = temp_f0;
+    if (temp_f0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x590) = 0.0f;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x590) > 1.0f) {
+        M2C_FIELD(arg0, f32 *, 0x590) = 1.0f;
+    }
+    return M2C_FIELD(arg0, f32 *, 0x590);
+}
+
+/* m2c --context */
+extern "C" f32 func_002BA070(void *arg0, f32 fparg0) {
+    f32 temp_f0;
+
+    M2C_FIELD(arg0, f32 *, 0x58C) = fparg0;
+    if (fparg0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x58C) = 0.0f;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x58C) > 1.0f) {
+        M2C_FIELD(arg0, f32 *, 0x58C) = 1.0f;
+    }
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x588) + M2C_FIELD(arg0, f32 *, 0x58C);
+    M2C_FIELD(arg0, f32 *, 0x590) = temp_f0;
+    if (temp_f0 < 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x590) = 0.0f;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x590) > 1.0f) {
+        M2C_FIELD(arg0, f32 *, 0x590) = 1.0f;
+    }
+    return M2C_FIELD(arg0, f32 *, 0x590);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA0E4);
 
