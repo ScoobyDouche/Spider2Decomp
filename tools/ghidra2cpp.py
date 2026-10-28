@@ -126,7 +126,9 @@ def convert(name, text, wide=False, fnret="void"):
             decls.append(f'__asm__(".set {sym}, {base_sym} + {off:#x}");')
         body = re.sub(rf"\b_?{re.escape(gname)}\b", sym, body)
         decls.append(f'extern "C" {gtype} {sym}{arr};')
-    # the function itself
+    # the function itself (Ghidra's `/* WARNING: ... */` lines ahead of the
+    # signature would end up between extern "C" and the definition)
+    body = re.sub(r"\A(?:\s*/\*[^\n]*?\*/\s*\n)+", "", body)
     m = re.match(r"^(.*?)\b" + name + r"\((.*?)\)\s*\{", body, re.S)
     if not m:
         return fail(name, "no signature")

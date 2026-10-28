@@ -330,9 +330,7 @@ typedef void code_003A51F8(...);
 extern "C" u8 D_0065E048;
 extern "C" s32 func_003A3FC8__003A51F8() __asm__("func_003A3FC8");
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-s32 * func_003A51F8(void *param_1,s32 param_2,void *param_3,float param_4) {
+extern "C" s32 * func_003A51F8(void *param_1,s32 param_2,void *param_3,float param_4) {
   u32 uVar1;
   
   func_003A3FC8__003A51F8();

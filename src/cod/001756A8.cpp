@@ -8,9 +8,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001756A8", func_00175708);
 /* ghidra */
 typedef s32 code_0017575C(...);
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_0017575C(void *param_1,float param_2) {
+extern "C" void func_0017575C(void *param_1,float param_2) {
   int iVar1;
   int iVar2;
   

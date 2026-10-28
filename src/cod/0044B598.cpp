@@ -110,7 +110,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C378);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C4F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C534);
+__asm__(".section .rodata\n"
+        "dlabel D_0066A434\n"
+        "    .float -3.402823466e+38\n"
+        "enddlabel D_0066A434\n"
+        ".section .text");
+/* ghidra */
+typedef void code_0044C534(...);
+extern "C" float D_0066A434;
+extern "C" s32 func_0044BC80__0044C534(void *, void *, s32, s32, f32) __asm__("func_0044BC80");
+
+extern "C" void func_0044C534(void *param_1,s32 param_2,s32 param_3) {
+  func_0044BC80__0044C534(param_1,(void *)param_2,param_3,0,D_0066A434);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C558);
 

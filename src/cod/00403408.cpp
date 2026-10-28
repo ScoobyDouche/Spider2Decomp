@@ -107,7 +107,37 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A5A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040AC40);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040AD84);
+/* ghidra */
+typedef void code_0040AD84(...);
+extern "C" void func_003C7EF0__0040AD84(s32) __asm__("func_003C7EF0");
+
+extern "C" void func_0040AD84(void *param_1,void *param_2,s32 param_3) {
+  u32 *puVar1;
+  s32 lVar2;
+  s32 lVar3;
+  
+  if (*(void **)param_2 != (void *)0x0) {
+    func_0040AD84(param_1,*(void **)param_2,param_3);
+    func_0040AD84(param_1,(void *)(*(int *)param_2 + 4),param_3);
+    lVar2 = (s32)*(int *)param_2;
+    if ((param_3 != 0) && (lVar3 = (s32)*(int *)(*(int *)param_2 + 0xc), lVar3 != 0)) {
+      func_003C7EF0__0040AD84(lVar3);
+      lVar2 = (s32)*(int *)param_2;
+    }
+    if (lVar2 != 0) {
+      puVar1 = (u32 *)lVar2;
+      puVar1[2] = 0;
+      puVar1[1] = 0;
+      *puVar1 = 0;
+      puVar1[3] = 0;
+      *(u8 *)(puVar1 + 4) = 0;
+      func_003C7EF0__0040AD84(lVar2);
+    }
+    *(u32 *)param_2 = 0;
+    *(int *)((int)param_1 + 4) = *(int *)((int)param_1 + 4) + -1;
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040AE30);
 

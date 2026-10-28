@@ -173,7 +173,20 @@ extern "C" void func_003E9B8C(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9BD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9CBC);
+/* ghidra */
+typedef void code_003E9CBC(...);
+extern "C" s32 func_0058BBD4__003E9CBC(s32, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_0058C688__003E9CBC(s32, s32, s32) __asm__("func_0058C688");
+
+extern "C" u8 D_00661900;
+extern "C" void func_003E9CBC(void *param_1) {
+  func_0058BBD4__003E9CBC(param_1,0,0xc);
+  *(u32 *)((int)param_1 + 0x10) = 0;
+  *(u32 *)((int)param_1 + 0xc) = 0;
+  func_0058C688__003E9CBC((int)param_1 + 0x14,((s32)&D_00661900),0x19);
+  func_0058BBD4__003E9CBC((int)param_1 + 0x2e,0,0xc);
+  return;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E8688", D_006618E8);
 
