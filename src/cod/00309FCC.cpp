@@ -45,7 +45,28 @@ extern "C" void func_0030A258(s32 arg0) {
     func_003138CC(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00309FCC", func_0030A284);
+struct U30A284 { s32 v; } __attribute__((packed));
+/* m2c --context */
+extern "C" M2C_UNK func_00319248__0030A284() __asm__("func_00319248");
+extern "C" void *D_005E1988__0030A284 __asm__("D_005E1988");
+
+extern "C" void func_0030A284(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+    void *temp_6;
+
+    func_00319248__0030A284();
+    ((U30A284 *)((u8 *)arg0 + 0x104))->v = ((U30A284 *)M2C_FIELD(arg3, void **, 4))->v;
+    temp_6 = D_005E1988__0030A284;
+    M2C_FIELD(arg3, void **, 4) = (void *) (M2C_FIELD(arg3, void **, 4) + 4);
+    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x104) = (s32) (M2C_FIELD(arg0, s32 *, 0x104) & ~1);
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, void **, 0xD0) = temp_6;
+    D_005E1988__0030A284 = arg0;
+    if (temp_6 != NULL) {
+        M2C_FIELD(temp_6, void **, 0xD4) = arg0;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00309FCC", D_00648440);
 

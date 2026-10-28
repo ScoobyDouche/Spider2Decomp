@@ -55,7 +55,36 @@ def ghidra_code(cpp, name):
     return re.sub(r"\bcode\b", f"code_{name[5:]}", cpp)
 
 
+INT_T = r"(?:s32|u32|M2C_UNK32|M2C_UNK)"
+COPY = re.compile(rf"^(\s+)M2C_FIELD\(([^;]+?), {INT_T} \*, (\w+)\) = (?:\({INT_T}\) )?(.+);$", re.M)
+
+
+def float_copies(cpp):
+    """m2c types a memory-to-memory copy as int when nothing else says what
+    it holds; the game's lwc1/swc1 copy was a float. Each such copy (and all
+    of them at once) retyped to f32."""
+    def retype(m):
+        src = m.group(4)
+        f = re.fullmatch(rf"M2C_FIELD\((.+), {INT_T} \*, (\w+)\)", src)
+        if f:
+            src = f"M2C_FIELD({f.group(1)}, f32 *, {f.group(2)})"
+        elif src.startswith("*") and re.fullmatch(r"\*\w+", src):
+            src = f"*(f32 *){src[1:]}"
+        else:
+            return None
+        return f"{m.group(1)}M2C_FIELD({m.group(2)}, f32 *, {m.group(3)}) = {src};"
+    sites = [(m, r) for m in COPY.finditer(cpp) if (r := retype(m))]
+    alts = [cpp[:m.start()] + r + cpp[m.end():] for m, r in sites]
+    if len(sites) > 1:
+        out = cpp
+        for m, r in reversed(sites):
+            out = out[:m.start()] + r + out[m.end():]
+        alts.append(out)
+    return alts
+
+
 REWRITES = {
+    "fcopy": lambda c, n: float_copies(c),
     "stores": lambda c, n: M.rotate_stores(c),
     "stmts": lambda c, n: move_stmts(c),
     "struct_stmts": lambda c, n: [y for x in M.struct_fields(c) for y in move_stmts(x)],
