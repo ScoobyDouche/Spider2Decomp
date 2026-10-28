@@ -61,6 +61,9 @@ REWRITES = {
     "struct_stmts": lambda c, n: [y for x in M.struct_fields(c) for y in move_stmts(x)],
     "struct_stores": lambda c, n: [y for x in M.struct_fields(c) + M.dup_temps(c, n) for y in M.rotate_stores(x)],
     "loops": lambda c, n: M.loop_inits(c),
+    "countdown": lambda c, n: M.countdown_inits(c),
+    "ptrsteps": lambda c, n: [x for x in [M.fix_ptr_steps(c)] if x != c],
+    "byval":lambda c, n: [x for k in range(4) if (x := M.fix_byval_param(c, n, k)) != c],
     "ifs": lambda c, n: G.invert_ifs(ghidra_code(c, n)),
 }
 

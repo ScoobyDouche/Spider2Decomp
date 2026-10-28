@@ -29,7 +29,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE39C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE784);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FEA28);
+/* m2c --context */
+extern "C" s32 func_003017DC__002FEA28(void *) __asm__("func_003017DC");
+extern "C" s32 func_002FEA28(s32 arg0) {
+    s32 var_17;
+    s32 var_2;
+    void **var_16;
+    void *temp_4;
+
+    var_16 = arg0 + 0xEC;
+    var_17 = 0;
+loop_1:
+    temp_4 = *var_16;
+    if (!((temp_4 == NULL) || (M2C_FIELD(temp_4, s8 *, 0x30) == 0) || (var_2 = 1, (func_003017DC__002FEA28(temp_4) == 0)))) {
+        return var_2;
+    }
+    var_17 += 1;
+    var_16 += 1;
+    if (var_17 >= 5) {
+        var_2 = 0;
+    } else {
+        goto loop_1;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FEA90);
 

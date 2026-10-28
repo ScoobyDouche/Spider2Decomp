@@ -85,7 +85,15 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0021E460", D_006398D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021ED38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021EF10);
+struct Unk0021EF10_byval { s32 x; };
+extern "C" s32 func_002518E4__0021EF10(void *, s32, s32, void *) __asm__("func_002518E4");
+extern "C" s32 func_0044B994__0021EF10(...) __asm__("func_0044B994");
+extern "C" s32 func_0021EF10(s32 arg0, s32 arg1, Unk0021EF10_byval arg2) {
+    void *temp_5;
+
+    temp_5 = M2C_FIELD(func_0044B994__0021EF10(M2C_FIELD((arg0 + (arg1 << 2)), void **, 0x1DC), 0, arg2), void **, 0x14);
+    return func_002518E4__0021EF10((void *) &arg2, (s32) (temp_5 + 0x40), M2C_FIELD(temp_5, s32 *, 0xA0), NULL) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021EF58);
 

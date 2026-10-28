@@ -543,7 +543,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042D308);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042D384);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042D4EC);
+/* m2c --context */
+extern "C" s32 func_0042D4EC(s32 arg0) {
+    s32 var_3;
+
+    var_3 = 3;
+    do {
+        var_3 -= 1;
+    } while (var_3 != -1);
+    return arg0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0042A378", D_00667E78);
 

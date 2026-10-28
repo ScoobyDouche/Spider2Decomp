@@ -953,6 +953,21 @@ def loop_inits(cpp):
     return alts
 
 
+COUNT_INIT = re.compile(r"^(\s+)(\w+) = (-?\d+);\n(?=(?:\s+\w+ = [^;\n]*;\n)*\s+do \{)", re.M)
+
+
+def countdown_inits(cpp):
+    """`v = K; do { v -= 1; } while (v != -1);` (an empty array's ctor or
+    dtor loop): m2c's K is often one off, the decrement copy in the delay
+    slot counted or not. Each literal set just ahead of a `do` tried at
+    K+1 and K-1."""
+    alts = []
+    for m in COUNT_INIT.finditer(cpp):
+        for d in (1, -1):
+            alts.append(cpp[:m.start()] + f"{m.group(1)}{m.group(2)} = {int(m.group(3)) + d};\n" + cpp[m.end():])
+    return alts
+
+
 FIELD_SIZES = {"s8 *": 1, "u8 *": 1, "s16 *": 2, "u16 *": 2, "s32 *": 4, "u32 *": 4, "f32 *": 4,
                "s64 *": 8, "u64 *": 8, "f64 *": 8}
 
