@@ -21,6 +21,44 @@ extern "C" void func_003BACD4(void) {
     func_003BB34C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BAC80", func_003BACF0);
+/* m2c --context */
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BAC80", func_003BAD64);
+extern "C" s32 *func_003BACF0(s32 arg0) {
+    switch (arg0) {
+    case 0:
+        return ((void *)"EN");
+    case 1:
+        return ((void *)"PL");
+    case 2:
+        return ((void *)"FR");
+    case 3:
+        return ((void *)"DE");
+    case 4:
+        return ((void *)"ES");
+    case 5:
+        return ((void *)"IT");
+    default:
+        return NULL;
+    }
+}
+
+/* m2c --context */
+
+extern "C" s32 *func_003BAD64(s32 arg0) {
+    switch (arg0) {
+    case 0:
+        return ((void *)"ENGLISH");
+    case 1:
+        return ((void *)"PIG_LATIN");
+    case 2:
+        return ((void *)"FRENCH");
+    case 3:
+        return ((void *)"GERMAN");
+    case 4:
+        return ((void *)"SPANISH");
+    case 5:
+        return ((void *)"ITALIAN");
+    default:
+        return NULL;
+    }
+}

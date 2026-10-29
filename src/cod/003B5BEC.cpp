@@ -22,7 +22,32 @@ extern "C" u32 func_003B5DC0(s32 param_1,int param_2,s32 param_3) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5E14);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5F48);
+/* m2c --context */
+extern "C" s32 func_003B5F48(s32 arg0, s32 arg1) {
+    switch (arg1) {
+    case 1:
+    case 10:
+    case 11:
+    case 12:
+        return arg0 + 0x10;
+    case 2:
+        return arg0 + 0x18;
+    case 3:
+        return arg0 + 0x20;
+    case 4:
+        return arg0 + 0x28;
+    case 5:
+        return arg0 + 0x30;
+    case 6:
+        return arg0 + 0x38;
+    case 7:
+        return arg0 + 0x40;
+    case 8:
+        return arg0 + 0x48;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B5FBC);
 

@@ -46,7 +46,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_00129E34);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_00129EB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A4A8);
+/* m2c --context */
+extern "C" s32 func_0012A4A8(s32 arg0, s32 arg1) {
+    switch (arg1) {
+    case 1:
+    case 2:
+    case 3:
+        return 0x1A;
+    case 4:
+        return 0x1B;
+    case 5:
+        return 0x1C;
+    case 6:
+        return 0x1D;
+    case 7:
+        return 0x1E;
+    case 8:
+        return 0x1F;
+    case 9:
+        return 0x20;
+    case 10:
+        return 0x21;
+    case 13:
+        return 0x23;
+    case 14:
+        return 0x22;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A528);
 

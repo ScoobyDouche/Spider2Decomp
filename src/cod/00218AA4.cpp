@@ -111,7 +111,41 @@ extern "C" void func_00219A70(s32, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219A90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219B78);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_00219B78(int param_1,u32 *param_2,u32 *param_3,u32 *param_4) {
+  u32 uVar1;
+  u32 uVar2;
+  
+  *param_3 = 0;
+  *param_4 = 1;
+  *param_2 = 2;
+  switch(*(u8 *)(param_1 + 0x4c)) {
+  case 1:
+  case 2:
+    *param_2 = 0;
+    *param_3 = 1;
+    *param_4 = 2;
+    return;
+  default:
+    goto switchD_00219bb0_caseD_3;
+  case 4:
+  case 8:
+    uVar1 = 1;
+    uVar2 = 2;
+    break;
+  case 0x10:
+  case 0x20:
+    uVar1 = 2;
+    uVar2 = 1;
+  }
+  *param_2 = uVar1;
+  *param_3 = 0;
+  *param_4 = uVar2;
+switchD_00219bb0_caseD_3:
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219BF8);
 

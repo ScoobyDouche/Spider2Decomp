@@ -106,4 +106,10 @@ extern "C" void func_0040F144(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040F14C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040F244);
+/* m2c --context */
+extern "C" M2C_UNK D_006681C0__0040F244 __asm__("D_006681C0");
+extern "C" M2C_UNK *D_00686C00__0040F244 __asm__("D_00686C00");
+
+extern "C" void func_0040F244() {
+    D_00686C00__0040F244 = &D_006681C0__0040F244;
+}

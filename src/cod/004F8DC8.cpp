@@ -658,7 +658,31 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679B20);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00509218);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005093E8);
+/* m2c --context */
+extern "C" s32 func_005093E8(s32 arg0) {
+    switch (arg0) {
+    case 20:
+    case 36:
+    case 44:
+        return 4;
+    case 19:
+    case 27:
+        return 8;
+    case 2:
+    case 10:
+        return 0x10;
+    case 1:
+        return 0x18;
+    case 0:
+        return 0x20;
+    default:
+        return 0;
+    }
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050943C);
 

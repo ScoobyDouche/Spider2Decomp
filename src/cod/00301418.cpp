@@ -209,7 +209,28 @@ extern "C" void func_003036AC() {
     D_005E1958__003036AC = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_003036DC);
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E1958;
+extern "C" u32 D_005E1164;
+
+extern "C" int func_003036DC(int param_1) {
+  int iVar1;
+  int *piVar2;
+  
+  iVar1 = 0;
+  if (0 < D_005E1958) {
+    piVar2 = &D_005E1164;
+    do {
+      if (*piVar2 == param_1) {
+        return iVar1;
+      }
+      iVar1 = iVar1 + 1;
+      piVar2 = piVar2 + 4;
+    } while (iVar1 < D_005E1958);
+  }
+  return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303720);
 

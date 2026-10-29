@@ -210,4 +210,62 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CD10);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CD18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C5A4);
+/* m2c --context */
+
+extern "C" s32 *func_0055C5A4(s32 arg0) {
+    switch (arg0) {
+    case 0:
+        return ((void *)"Success");
+    case -1:
+        return ((void *)"Generic failure");
+    case -2:
+        return ((void *)"Unformatted medium");
+    case -3:
+        return ((void *)"Medium full");
+    case -4:
+        return ((void *)"Not enough free space");
+    case -5:
+        return ((void *)"File cannot be opened for reading");
+    case -6:
+        return ((void *)"File cannot be opened for writing");
+    case -7:
+        return ((void *)"Incorrect medium");
+    case -8:
+        return ((void *)"Too many files open");
+    case -9:
+        return ((void *)"Incorrect padding");
+    case -10:
+        return ((void *)"No medium");
+    case -11:
+        return ((void *)"Damaged medium");
+    case -12:
+        return ((void *)"CRC failure");
+    case -13:
+        return ((void *)"File does not exist");
+    case -14:
+        return ((void *)"File already exists");
+    case -15:
+        return ((void *)"Directory is not empty");
+    case -16:
+        return ((void *)"Empty string");
+    case -17:
+        return ((void *)"Device busy");
+    case -18:
+        return ((void *)"Invalid device ID");
+    case -100:
+        return ((void *)"Queue full");
+    case -101:
+        return ((void *)"Queue underflow");
+    case -102:
+        return ((void *)"Invalid Icon Index");
+    case -103:
+        return ((void *)"No Title Prefix Set");
+    case -104:
+        return ((void *)"Initialize not called");
+    default:
+        return ((void *)"Unknown error");
+    }
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
