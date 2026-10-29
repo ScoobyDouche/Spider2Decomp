@@ -90,8 +90,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    priority level more urgent (field load before a literal-pool address)
  - likewise an integer load ahead of a constant load when the loaded value is the base
    of a further load and the constant only feeds stores
- - in a leaf function, lui->addiu (HIGH->LO_SUM) also costs no latency before reload, so
-   a shift/add of an argument ties with the address's lui and keeps source order
+ - in a leaf function, or a later call-free block, lui->addiu (HIGH->LO_SUM) also costs no
+   latency before reload, so a shift/add of an argument ties with the address's lui and keeps source order
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -989,7 +989,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..c11a7295 100644
+index e42115a9..1beba9af 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1015,7 +1015,7 @@ index e42115a9..c11a7295 100644
    if (unit == 0)
      {
        recog_memoized (insn);
-@@ -3022,12 +3031,129 @@ potential_hazard (unit, insn, cost)
+@@ -3022,12 +3031,160 @@ potential_hazard (unit, insn, cost)
     This is the number of cycles between instruction issue and
     instruction results.  */
  
@@ -1033,6 +1033,36 @@ index e42115a9..c11a7295 100644
 +}
 +
 +/* Nonzero if INSN is a call through a register.  */
++
++/* Nonzero if INSN's basic block makes no call and is not the function's
++   first block.  */
++
++static int
++sm2_callfree_later_block (insn)
++     rtx insn;
++{
++  rtx p;
++  for (p = insn; p && GET_CODE (p) != CODE_LABEL; p = PREV_INSN (p))
++    {
++      if (GET_CODE (p) == CALL_INSN
++	  || (GET_CODE (p) == NOTE
++	      && NOTE_LINE_NUMBER (p) == NOTE_INSN_FUNCTION_BEG))
++	return 0;
++      if (p != insn && GET_CODE (p) == JUMP_INSN)
++	break;
++    }
++  if (! p)
++    return 0;
++  for (p = insn; p && GET_CODE (p) != CODE_LABEL && GET_CODE (p) != BARRIER;
++       p = NEXT_INSN (p))
++    {
++      if (GET_CODE (p) == CALL_INSN)
++	return 0;
++      if (GET_CODE (p) == JUMP_INSN)
++	break;
++    }
++  return 1;
++}
 +
 +/* Nonzero if the current function makes no calls.  */
 +
@@ -1128,13 +1158,14 @@ index e42115a9..c11a7295 100644
 +	  && GET_CODE (XEXP (SET_SRC (up), 1)) == CONST_INT)
 +	return 0;
 +    }
-+  /* SM2: in a leaf function the same holds before reload, so a shift or
-+     add of an argument ties with the address's `lui' and keeps source
-+     order (`sll $4,$4,5; lui $2; addiu $2; addu': 182 such sites in the
-+     game, never produced before; with calls around it the changed sched1
-+     order swaps call-saved registers).  */
++  /* SM2: in a leaf function, or in a later block without calls, the same
++     holds before reload, so a shift or add of an argument ties with the
++     address's `lui' and keeps source order (`sll $4,$4,5; lui $2; addiu
++     $2; addu': 182 such sites in the game, never produced before; in the
++     entry block or next to a call of a non-leaf function the changed
++     sched1 order swaps call-saved registers).  */
 +  if (used && link && REG_NOTE_KIND (link) == 0 && ! reload_completed
-+      && sm2_leaf_p ())
++      && (sm2_leaf_p () || sm2_callfree_later_block (insn)))
 +    {
 +      rtx pat = PATTERN (insn), up = PATTERN (used);
 +      if (GET_CODE (pat) == SET && GET_CODE (SET_SRC (pat)) == HIGH
@@ -1145,7 +1176,7 @@ index e42115a9..c11a7295 100644
    if (cost == 0)
      {
        recog_memoized (insn);
-@@ -3869,16 +3995,11 @@ sched_analyze (head, tail)
+@@ -3869,16 +4026,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -1163,7 +1194,7 @@ index e42115a9..c11a7295 100644
  		  }
  	    }
  
-@@ -4051,6 +4172,572 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,6 +4203,572 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1736,7 +1767,7 @@ index e42115a9..c11a7295 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,12 +4756,159 @@ rank_for_schedule (x, y)
+@@ -4069,12 +4787,159 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1898,7 +1929,7 @@ index e42115a9..c11a7295 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4124,20 +4958,47 @@ rank_for_schedule (x, y)
+@@ -4124,20 +4989,47 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1949,7 +1980,7 @@ index e42115a9..c11a7295 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5137,10 @@ adjust_priority (prev)
+@@ -4276,7 +5168,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -1961,7 +1992,7 @@ index e42115a9..c11a7295 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5276,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5307,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -1978,7 +2009,7 @@ index e42115a9..c11a7295 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7690,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7721,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -2011,7 +2042,7 @@ index e42115a9..c11a7295 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7732,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7763,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -2104,7 +2135,7 @@ index e42115a9..c11a7295 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7886,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7917,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -2151,7 +2182,7 @@ index e42115a9..c11a7295 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7938,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7969,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

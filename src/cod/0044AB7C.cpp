@@ -3,7 +3,64 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044AB7C", func_0044AB7C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044AB7C", func_0044AC00);
+/* m2c --context */
+extern "C" void * func_00138AC0__0044AC00(void *, s32) __asm__("func_00138AC0");
+extern "C" void * func_00138CE0__0044AC00(void *, s32) __asm__("func_00138CE0");
+extern "C" void * func_00138F00__0044AC00(void *, s32) __asm__("func_00138F00");
+extern "C" s32 * func_00139184__0044AC00(void *, s32) __asm__("func_00139184");
+extern "C" s32 * func_0021FB10__0044AC00(void *, s32) __asm__("func_0021FB10");
+extern "C" s32 func_0021FDB0__0044AC00(void *, s32) __asm__("func_0021FDB0");
+extern "C" s32 func_00226F2C__0044AC00(void *, s32) __asm__("func_00226F2C");
+extern "C" s32 * func_0022725C__0044AC00(void *, s32) __asm__("func_0022725C");
+extern "C" void * func_002275B4__0044AC00(void *, s32) __asm__("func_002275B4");
+extern "C" s32 * func_002279A0__0044AC00(void *, s32) __asm__("func_002279A0");
+extern "C" s32 func_00227CAC__0044AC00(void *, s32) __asm__("func_00227CAC");
+extern "C" void *func_003C7EA0__0044AC00(M2C_UNK) __asm__("func_003C7EA0");
+
+extern "C" s32 func_0044AC00(s32 arg0, s32 arg1) {
+    s32 var_2;
+    s32 var_3;
+
+    var_3 = 0;
+    switch (arg0) {
+    case 0:
+        var_2 = func_00226F2C__0044AC00(func_003C7EA0__0044AC00(0x10), arg1);
+block_13:
+        var_3 = var_2;
+        break;
+    case 1:
+        var_2 = func_0022725C__0044AC00(func_003C7EA0__0044AC00(0x10), arg1);
+        goto block_13;
+    case 2:
+        var_2 = func_002275B4__0044AC00(func_003C7EA0__0044AC00(0x30), arg1);
+        goto block_13;
+    case 3:
+        var_2 = func_002279A0__0044AC00(func_003C7EA0__0044AC00(0x14), arg1);
+        goto block_13;
+    case 4:
+        var_2 = func_00227CAC__0044AC00(func_003C7EA0__0044AC00(0x2C), arg1);
+        goto block_13;
+    case 5:
+        var_2 = func_0021FDB0__0044AC00(func_003C7EA0__0044AC00(0xC0), arg1);
+        goto block_13;
+    case 6:
+        var_2 = func_0021FB10__0044AC00(func_003C7EA0__0044AC00(0x18), arg1);
+        goto block_13;
+    case 7:
+        var_2 = func_00138AC0__0044AC00(func_003C7EA0__0044AC00(8), arg1);
+        goto block_13;
+    case 8:
+        var_2 = func_00138CE0__0044AC00(func_003C7EA0__0044AC00(8), arg1);
+        goto block_13;
+    case 9:
+        var_2 = func_00138F00__0044AC00(func_003C7EA0__0044AC00(8), arg1);
+        goto block_13;
+    case 10:
+        var_2 = func_00139184__0044AC00(func_003C7EA0__0044AC00(0x14), arg1);
+        goto block_13;
+    }
+    return var_3;
+}
 
 extern "C" void func_0044AD7C(void) {
 }

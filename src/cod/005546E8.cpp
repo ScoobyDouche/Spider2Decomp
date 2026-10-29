@@ -477,7 +477,54 @@ extern "C" s32 func_0055AB54(void)
   return D_00619470__0055AB54;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AB74);
+/* m2c --context */
+extern "C" s32 func_0055A6F4__0055AB74(s32, ...) __asm__("func_0055A6F4");
+extern "C" void func_0055AD90__0055AB74(void) __asm__("func_0055AD90");
+extern "C" void func_0055AE34__0055AB74(void) __asm__("func_0055AE34");
+extern "C" void func_0055AE9C__0055AB74(void) __asm__("func_0055AE9C");
+extern "C" void func_0055AF08__0055AB74(void) __asm__("func_0055AF08");
+extern "C" void func_0055AF90__0055AB74(void) __asm__("func_0055AF90");
+extern "C" void func_0055AFE4__0055AB74(void) __asm__("func_0055AFE4");
+extern "C" void func_0055B064__0055AB74(void) __asm__("func_0055B064");
+extern "C" s32 func_0055AB54__0055AB74() __asm__("func_0055AB54");
+
+extern "C" s32 func_0055AB74(void *arg0) {
+    s32 temp_2;
+
+    temp_2 = func_0055AB54__0055AB74();
+    switch (temp_2) {
+    case 2:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Open...\n"));
+        func_0055AD90__0055AB74();
+        return 1;
+    case 3:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Close...\n"));
+        func_0055AE34__0055AB74();
+        return 1;
+    case 5:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Read...\n"));
+        func_0055AFE4__0055AB74();
+        return 1;
+    case 6:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Write...\n"));
+        func_0055B064__0055AB74();
+        return 1;
+    case 15:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Delete...\n"));
+        func_0055AF08__0055AB74();
+        return 1;
+    case 16:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting Format...\n"));
+        func_0055AF90__0055AB74();
+        return 1;
+    case 11:
+        func_0055A6F4__0055AB74((s32) ((void *)"StartCmd: Starting MkDir...\n"));
+        func_0055AE9C__0055AB74();
+        return 1;
+    default:
+        return 0;
+    }
+}
 
 struct Unk0055AC80_0;
 struct Unk0055AC80_0 {

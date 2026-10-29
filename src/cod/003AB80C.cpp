@@ -1143,7 +1143,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B44E8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003AB80C", D_0065BD3C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4570);
+/* m2c --context */
+extern "C" void func_003B4624__003B4570(s32, s32, f32) __asm__("func_003B4624");
+extern "C" void func_003B4774__003B4570(void *, void *, f32) __asm__("func_003B4774");
+extern "C" void func_003B497C__003B4570(void *, void *, f32) __asm__("func_003B497C");
+extern "C" void func_003B4A84__003B4570(void *, void *, f32) __asm__("func_003B4A84");
+extern "C" void func_003B4BE8__003B4570(void *, void *, f32) __asm__("func_003B4BE8");
+extern "C" void func_003B4D18__003B4570(void *, void *, f32) __asm__("func_003B4D18");
+extern "C" void func_003B4E24__003B4570(void *, void *, f32) __asm__("func_003B4E24");
+extern "C" void func_003B4570(void *arg0, s32 arg1, f32 fparg0) {
+    u32 temp_3;
+
+    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+        temp_3 = M2C_FIELD(arg0, u32 *, 4);
+        switch (temp_3) {
+        case 0:
+            func_003B4624__003B4570((s32) arg0, arg1, fparg0);
+            break;
+        case 1:
+            func_003B4774__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        case 2:
+            func_003B497C__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        case 3:
+            func_003B4A84__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        case 4:
+            func_003B4BE8__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        case 5:
+            func_003B4D18__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        case 6:
+            func_003B4E24__003B4570(arg0, (void *) arg1, fparg0);
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4624);
 

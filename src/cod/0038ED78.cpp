@@ -2396,7 +2396,49 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659CE8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659E38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395A58);
+extern "C" M2C_UNK func_003959EC__00395A58(s32) __asm__("func_003959EC");
+extern "C" s32 func_00395A18__00395A58(void *) __asm__("func_00395A18");
+extern "C" M2C_UNK func_00395A38__00395A58(s32) __asm__("func_00395A38");
+extern "C" M2C_UNK func_00395B40__00395A58(s32, f32) __asm__("func_00395B40");
+extern "C" M2C_UNK func_00395C70__00395A58(s32, f32) __asm__("func_00395C70");
+extern "C" M2C_UNK func_00395C8C__00395A58(s32, f32) __asm__("func_00395C8C");
+extern "C" M2C_UNK func_00395CA8__00395A58(s32, f32) __asm__("func_00395CA8");
+extern "C" M2C_UNK func_00395D98__00395A58(s32, f32) __asm__("func_00395D98");
+extern "C" M2C_UNK func_00395DF8__00395A58(s32, f32) __asm__("func_00395DF8");
+
+extern "C" void func_00395A58(s32 arg0, f32 *arg1) {
+    s32 temp_2;
+
+    temp_2 = func_00395A18__00395A58(arg0);
+    switch (temp_2) {
+    case 1:
+        func_00395B40__00395A58(arg0, *arg1);
+        return;
+    case 2:
+        func_00395C70__00395A58(arg0, *arg1);
+        return;
+    case 3:
+        func_00395C8C__00395A58(arg0, *arg1);
+        return;
+    case 4:
+        func_00395CA8__00395A58(arg0, *arg1);
+        return;
+    case 6:
+        func_00395D98__00395A58(arg0, *arg1);
+        return;
+    case 5:
+        func_00395DF8__00395A58(arg0, *arg1);
+        return;
+    case 7:
+        func_00395A38__00395A58(arg0);
+        return;
+    case 8:
+        func_003959EC__00395A58(arg0);
+        
+    default:
+        return;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395B40);
 
