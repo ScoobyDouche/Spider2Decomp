@@ -117,7 +117,7 @@ def jobs():
         if len(p) < 4:
             continue
         a = p[3]
-        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.sh)", a)
+        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.sh)|\b(cc1plus)\b", a)
         if not m or "dashboard.py" in a or a.startswith("/bin/bash -c source"):
             continue
         name = next(g for g in m.groups() if g)
@@ -131,6 +131,8 @@ def jobs():
     for n, et, c, st in out:
         a = agg.setdefault(n, {"name": n, "procs": 0, "cpu": 0.0, "secs": 0, "stopped": True})
         a["procs"] += 1; a["cpu"] += c; a["secs"] = max(a["secs"], et); a["stopped"] &= st
+    for a in agg.values():
+        a["cpu"] /= os.cpu_count() or 1   # share of the whole machine, not ps's per-core sum
     return sorted(agg.values(), key=lambda x: -x["cpu"])
 
 
@@ -309,7 +311,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();
- $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% CPU</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
+ $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% of machine</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-6).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
