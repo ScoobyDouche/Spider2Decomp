@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""
+Live decomp dashboard in the browser: progress, a map of every game function
+by status, survey distance histograms, CPU/memory, running jobs, log tails,
+the newest placed C++ and Ghidra's latest output. Standard library only.
+
+    .venv/bin/python3 tools/dashboard.py [PORT]     # default 8765
+    then open http://localhost:8765
+
+Read-only: it never writes to the repo. State is gathered in a background
+thread every few seconds; the page polls /api/state.
+"""
+import glob, json, os, re, subprocess, sys, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import progress as P
+
+GAME_END = 0x576CB0
+inc_re = re.compile(r'^INCLUDE_ASM\("[^"]+", func_([0-9A-F]{8})\);', re.M)
+bar_re = re.compile(r"(\d+)/(\d+)")
+STATE = {}
+LOCK = threading.Lock()
+
+
+def sh(*cmd):
+    try:
+        return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return ""
+
+
+# ---- static: every game function's address and size (from the split asm) ----
+def load_funcs():
+    out = []
+    for f in glob.glob(str(ROOT / "asm/nonmatchings/*/*/func_*.s")):
+        a = int(f[-10:-2], 16)
+        if a >= GAME_END:
+            continue
+        with open(f) as fh:
+            m = re.match(r"nonmatching \w+, 0x([0-9A-Fa-f]+)", fh.readline())
+        out.append((a, int(m.group(1), 16) if m else 4))
+    out.sort()
+    return out
+
+
+FUNCS = load_funcs()
+
+# ---- cached by mtime ----
+_cache = {}
+
+
+def cached(path, fn):
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        return None
+    c = _cache.get(path)
+    if not c or c[0] != mt:
+        c = (mt, fn(path))
+        _cache[path] = c
+    return c[1]
+
+
+def survey_best(path):
+    best = {}
+    for e in json.load(open(path)):
+        if e.get("status") == "dist":
+            a = int(e["name"][5:], 16)
+            if a not in best or e["dist"] < best[a]:
+                best[a] = e["dist"]
+    return best
+
+
+def ghidra_dump(path):
+    t = open(path, errors="replace").read()
+    blocks = re.findall(r"=== SM2DECOMP (func_\w+)\n(.*?)(?==== END)", t, re.S)
+    bad = re.compile(r"\b(in_\w+|unaff_\w+|extraout_\w+|CONCAT\d+|SUB\d+|ZEXT\d+|SEXT\d+|halt_baddata)\b")
+    return {"file": os.path.basename(path), "n": len(blocks),
+            "clean": sum(1 for _, b in blocks if not bad.search(b)),
+            "float": sum("float" in b for _, b in blocks),
+            "vcall": sum("(**(code **)" in b for _, b in blocks),
+            "last_name": blocks[-1][0] if blocks else "", "last": blocks[-1][1].strip()[:2500] if blocks else ""}
+
+
+def rom_ok(path):
+    want = (ROOT / "SLUS_207.76.rom.sha1").read_text().split()[0]
+    got = sh("sha1sum", str(path)).split()
+    return bool(got) and got[0] == want
+
+
+# ---- dynamic ----
+_cpu_prev = None
+
+
+def cpu():
+    global _cpu_prev
+    rows = [l.split() for l in open("/proc/stat") if re.match(r"cpu\d", l)]
+    cur = [(sum(map(int, r[1:])), int(r[4]) + int(r[5])) for r in rows]
+    prev, _cpu_prev = _cpu_prev, cur
+    if not prev:
+        return [0] * len(cur)
+    return [round(100 * (1 - (i1 - i0) / max(1, t1 - t0))) for (t0, i0), (t1, i1) in zip(prev, cur)]
+
+
+def mem():
+    m = dict((l.split(":")[0], int(l.split()[1])) for l in open("/proc/meminfo"))
+    return round(100 * (1 - m["MemAvailable"] / m["MemTotal"])), round(m["MemTotal"] / 1048576, 1)
+
+
+def jobs():
+    out = []
+    for l in sh("ps", "-eo", "pid,etimes,pcpu,args", "--sort=-pcpu").splitlines()[1:]:
+        p = l.split(None, 3)
+        if len(p) < 4:
+            continue
+        a = p[3]
+        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.sh)", a)
+        if not m or "dashboard.py" in a or a.startswith("/bin/bash -c source"):
+            continue
+        name = next(g for g in m.groups() if g)
+        stopped = False
+        try:
+            stopped = open(f"/proc/{p[0]}/stat").read().split(") ")[1][0] == "T"
+        except OSError:
+            pass
+        out.append((name, int(p[1]), float(p[2]), stopped))
+    agg = {}
+    for n, et, c, st in out:
+        a = agg.setdefault(n, {"name": n, "procs": 0, "cpu": 0.0, "secs": 0, "stopped": True})
+        a["procs"] += 1; a["cpu"] += c; a["secs"] = max(a["secs"], et); a["stopped"] &= st
+    return sorted(agg.values(), key=lambda x: -x["cpu"])
+
+
+def logs():
+    files = [p for p in glob.glob(str(ROOT / "build/*.log")) if time.time() - os.path.getmtime(p) < 6 * 3600]
+    files.sort(key=os.path.getmtime, reverse=True)
+    out = []
+    for p in files[:4]:
+        with open(p, "rb") as f:
+            f.seek(max(0, os.path.getsize(p) - 16384))
+            t = f.read().decode(errors="replace")
+        lines = [l.split("\r")[-1] for l in t.split("\n")]
+        prog = None
+        last = t.replace("\n", "\r").split("\r")
+        for seg in reversed(last):
+            m = re.search(r"(\d+)/(\d+)", seg)
+            if m and int(m.group(2)) > 1:
+                prog = [int(m.group(1)), int(m.group(2))]
+                break
+        out.append({"name": os.path.basename(p), "age": round(time.time() - os.path.getmtime(p)),
+                    "tail": [l[:160] for l in lines if l.strip()][-14:], "prog": prog})
+    return out
+
+
+def counts():
+    left = set()
+    for f in (ROOT / "src").rglob("*.cpp"):
+        left |= {int(a, 16) for a in inc_re.findall(f.read_text(errors="replace"))}
+    return left
+
+
+def newest_code():
+    d = sh("git", "diff", "HEAD", "-U0", "--", "src")
+    src = "working tree"
+    if not d.strip():
+        h = sh("git", "log", "-1", "--format=%h", "--", "src").strip()
+        d = sh("git", "show", h, "-U0", "--format=", "--", "src")
+        src = "commit " + h
+    added = [l[1:] for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
+    body = "\n".join(added)
+    fns = re.findall(r'^extern "C"[^\n;]*\b(func_[0-9A-F]{8})\([^;]*?\{', body, re.M)
+    # show the last function defined in the added text
+    m = list(re.finditer(r'^extern "C"[^\n;]*\bfunc_[0-9A-F]{8}\([^;]*?\{.*?^\}', body, re.M | re.S))
+    return {"src": src, "names": fns[-12:], "code": (m[-1].group(0) if m else body[-2500:])[:3000]}
+
+
+def commits():
+    out = []
+    for l in sh("git", "log", "--since=36 hours ago", "--format=%ct|%h|%s").splitlines():
+        t, h, s = l.split("|", 2)
+        g = re.search(r"\(\+(\d+)\)|^\+(\d+)\b|\+(\d+)\)", s)
+        out.append({"t": int(t), "h": h, "s": s[:110], "gain": int(next(x for x in g.groups() if x)) if g else 0})
+    return out[::-1]
+
+
+HIST, CPUHIST = [], []
+
+
+def gather():
+    while True:
+        try:
+            left = counts()
+            m2c = cached(str(ROOT / "build/survey.json"), survey_best) or {}
+            gh = cached(str(ROOT / "build/ghidra_survey.json"), survey_best) or {}
+            status = []
+            for a, size in FUNCS:
+                if a not in left:
+                    s = 0
+                else:
+                    d = min(m2c.get(a, 1e9), gh.get(a, 1e9))
+                    s = 1 if d <= 4 else 2 if d <= 12 else 3 if d <= 30 else 4 if d < 1e9 else 5
+                status.append(s)
+            done, total = P.counts()   # same count as tools/progress.py
+
+            def hist(best):
+                b = [0] * 7
+                for a, d in best.items():
+                    if a in left and a < GAME_END:
+                        b[0 if d <= 2 else 1 if d <= 4 else 2 if d <= 8 else 3 if d <= 12 else 4 if d <= 30 else 5 if d <= 100 else 6] += 1
+                return b
+            dumps = sorted(glob.glob(str(ROOT / "build/ghidra_decomp*.txt")), key=os.path.getmtime)
+            c = cpu()
+            mp, mt = mem()
+            now = time.time()
+            HIST.append([now, done]); del HIST[:-2000]
+            CPUHIST.append([now, sum(c) / max(1, len(c)), mp]); del CPUHIST[:-600]
+            rom = ROOT / "build/SLUS_207.76.rom"
+            st = {
+                "time": now, "done": done, "total": total,
+                "map": "".join(map(str, status)), "sizes": [s for _, s in FUNCS], "addrs": [a for a, _ in FUNCS],
+                "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
+                "near": sum(1 for s in status if s == 1),
+                "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
+                "jobs": jobs(), "logs": logs(), "code": newest_code(), "commits": commits(),
+                "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
+                "rom": cached(str(rom), rom_ok) if rom.exists() else None,
+                "rom_age": round(now - os.path.getmtime(rom)) if rom.exists() else None,
+            }
+            with LOCK:
+                STATE.clear(); STATE.update(st)
+        except Exception as e:  # keep the dashboard alive whatever a source does
+            with LOCK:
+                STATE["error"] = repr(e)
+        time.sleep(3)
+
+
+PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>SM2 decomp</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--line:#262c36;--fg:#d6dde6;--dim:#7d8590;--acc:#3fb950;--y:#d29922;--o:#db6d28;--r:#a1403a;--g:#2a313c;--b:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 ui-sans-serif,system-ui,sans-serif}
+header{display:flex;align-items:baseline;gap:24px;padding:14px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0;font-weight:600}.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px 20px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.p h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 8px;font-weight:600}
+canvas{width:100%;display:block}pre{margin:0;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:hidden}
+.bar{height:8px;background:var(--g);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
+table{width:100%;border-collapse:collapse}td{padding:3px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;color:var(--dim)}.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.ok{color:var(--acc)}.bad{color:#f85149}.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--g);color:var(--dim)}
+#tip{position:fixed;pointer-events:none;background:#000c;padding:4px 8px;border-radius:4px;font:12px ui-monospace,monospace;display:none}
+</style></head><body>
+<header><h1>Spider-Man 2 PS2 decomp</h1><div><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
+<div style="flex:1"><div class="bar" style="height:12px"><i id="pbar" style="width:0"></i></div><div class="dim" id="goal" style="margin-top:4px"></div></div>
+<div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
+<div class="grid">
+ <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
+  <canvas id="map" data-h="150" style="height:150px;"></canvas>
+  <div class="leg" style="margin-top:8px"><span><i style="background:var(--acc)"></i>in C++</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
+ <div class="p" style="grid-column:span 4"><h2>Candidate distance, unplaced functions</h2><canvas id="hist" data-h="170" style="height:170px;"></canvas>
+  <div class="leg"><span><i style="background:var(--b)"></i>m2c survey</span><span><i style="background:#bc8cff"></i>Ghidra survey</span></div></div>
+ <div class="p" style="grid-column:span 4"><h2>Placed, last 36 h (from commit messages)</h2><canvas id="gains" data-h="170" style="height:170px;"></canvas></div>
+ <div class="p" style="grid-column:span 4"><h2>CPU / memory</h2><canvas id="cpu" data-h="90" style="height:90px;"></canvas><canvas id="cpuh" data-h="70" style="height:70px;margin-top:6px"></canvas><div class="dim" id="memt"></div></div>
+ <div class="p" style="grid-column:span 5"><h2>Running jobs</h2><table id="jobs"></table></div>
+ <div class="p" style="grid-column:span 7"><h2>Logs</h2><div id="logs"></div></div>
+ <div class="p" style="grid-column:span 6"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:6px"></div><pre id="code"></pre></div>
+ <div class="p" style="grid-column:span 6"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:6px"></div><pre id="gcode"></pre></div>
+ <div class="p" style="grid-column:span 12"><h2>Recent commits</h2><table id="commits"></table></div>
+</div><div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), C={0:'#3fb950',1:'#d29922',2:'#db6d28',3:'#a1403a',4:'#3b4350',5:'#20252d'};
+const NAMES=['in C++','near miss ≤4','dist 5–12','dist 13–30','surveyed, far','no candidate'];
+function ctx(c){const r=window.devicePixelRatio||1,w=c.clientWidth,h=+c.dataset.h;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,h]}
+let S=null,cells=[];
+function drawMap(){const c=$('map');const[x,w,h]=ctx(c);const n=S.sizes.length,tot=S.sizes.reduce((a,b)=>a+b,0);
+ const rows=6,rowW=tot/rows;let pos=0;cells=[];x.clearRect(0,0,w,h);const rh=h/rows;
+ for(let i=0;i<n;i++){const s=S.sizes[i];let p=pos;pos+=s;while(s>0&&p<pos){const r=Math.floor(p/rowW),re=Math.min(pos,(r+1)*rowW);
+  const x0=(p-r*rowW)/rowW*w,x1=(re-r*rowW)/rowW*w;x.fillStyle=C[S.map[i]];x.fillRect(x0,r*rh+1,Math.max(.6,x1-x0),rh-2);cells.push([x0,x1,r*rh,r*rh+rh,i]);p=re;if(r>=rows-1)break}}}
+$('map').onmousemove=e=>{if(!S)return;const b=e.target.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;
+ const c=cells.find(c=>mx>=c[0]&&mx<=c[1]+.5&&my>=c[2]&&my<c[3]);const t=$('tip');if(!c){t.style.display='none';return}
+ const i=c[4];t.style.display='block';t.style.left=e.clientX+12+'px';t.style.top=e.clientY+12+'px';
+ t.textContent='func_'+S.addrs[i].toString(16).toUpperCase().padStart(8,'0')+'  '+S.sizes[i]+' bytes  '+NAMES[S.map[i]]};
+$('map').onmouseleave=()=>$('tip').style.display='none';
+function bars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);const m=Math.max(1,...series.flat()),g=w/labels.length,bw=(g-10)/series.length;
+ x.font='11px system-ui';labels.forEach((l,i)=>{series.forEach((s,j)=>{const bh=(h-34)*s[i]/m;x.fillStyle=cols[j];x.fillRect(i*g+5+j*bw,h-20-bh,bw-2,bh);
+  x.fillStyle='#d6dde6';x.textAlign='center';if(s[i])x.fillText(s[i],i*g+5+j*bw+bw/2-1,h-24-bh)});x.fillStyle='#7d8590';x.textAlign='center';x.fillText(l,i*g+g/2,h-6)})}
+function line(id,pts,keys,cols,max){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);if(pts.length<2)return;const t0=pts[0][0],t1=pts[pts.length-1][0];
+ keys.forEach((k,j)=>{x.strokeStyle=cols[j];x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0||1)*w,Y=h-2-(h-4)*p[k]/max;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
+function gains(){const cs=S.commits.filter(c=>c.gain>0);const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
+ let cum=0;const pts=cs.map(c=>[c.t,cum+=c.gain]);const t0=pts[0][0]-600,t1=Math.max(S.time,pts[pts.length-1][0]),m=cum;
+ x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,h-18);pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.lineTo(X,Y)});x.lineTo(w,h-18-(h-34));x.stroke();
+ x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
+ x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions',8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
+ x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
+let FIRST=/*STATE*/null;
+async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch('/api/state')).json()}catch(e){return}
+ if(!S||S.done==null)return;
+ if(S.error)console.warn(S.error);const pct=100*S.done/S.total;$('pct').textContent=pct.toFixed(2)+'%';
+ $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions';$('pbar').style.width=pct+'%';
+ const goal=Math.ceil(S.total/2);$('goal').textContent=S.done>=goal?'50% reached':(goal-S.done)+' to 50%  ·  '+S.near+' unplaced within distance 4';
+ $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
+ $('clock').textContent=new Date().toLocaleTimeString();drawMap();
+ bars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
+ bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
+ $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
+ gains();
+ $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% CPU</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
+ $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-6).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
+ $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
+ if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,10).map(c=>'<tr><td class="dim">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</td><td class="dim">'+c.h+'</td><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'</td></tr>').join('')}
+tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
+</script></body></html>"""
+
+
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/api/state"):
+            with LOCK:
+                body = json.dumps(STATE).encode()
+            ctype = "application/json"
+        else:
+            with LOCK:
+                first = json.dumps(STATE) if "done" in STATE else "null"
+            body, ctype = PAGE.replace("/*STATE*/null", first.replace("</", "<\\/")).encode(), "text/html; charset=utf-8"
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
+def main():
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    threading.Thread(target=gather, daemon=True).start()
+    print(f"dashboard on http://localhost:{port}  ({len(FUNCS)} game functions)")
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+
+
+if __name__ == "__main__":
+    main()
