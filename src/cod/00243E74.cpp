@@ -76,7 +76,51 @@ INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_0024684C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_00246928);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_00246A54);
+/* m2c --context */
+extern "C" void func_003FCC74__00246A54(void *) __asm__("func_003FCC74");
+extern "C" M2C_UNK D_00682990__00246A54 __asm__("D_00682990");
+extern "C" M2C_UNK D_006829A0__00246A54 __asm__("D_006829A0");
+
+extern "C" void func_00246A54(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *temp_10;
+    void *temp_11;
+    void *temp_6;
+    void *temp_7;
+    void *temp_8;
+
+    temp_11 = arg0 + 0x34;
+    temp_10 = arg0 + 0x70;
+    M2C_FIELD(arg0, s32 *, 0xA4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x98) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x2C) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x30) = arg4;
+    temp_6 = arg0 + 0x58;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    temp_7 = arg0 + 0x4C;
+    M2C_FIELD(arg0, s8 *, 0x94) = 0;
+    temp_8 = arg0 + 0x64;
+    M2C_FIELD(arg0, s8 *, 0x95) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x58) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 0);
+    M2C_FIELD(temp_6, f32 *, 4) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 4);
+    M2C_FIELD(temp_6, f32 *, 8) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 0);
+    M2C_FIELD(temp_7, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 4);
+    M2C_FIELD(temp_7, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 0);
+    M2C_FIELD(temp_8, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 4);
+    M2C_FIELD(temp_8, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246A54, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x70) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 0);
+    M2C_FIELD(temp_10, f32 *, 4) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 4);
+    M2C_FIELD(temp_10, f32 *, 8) = (f32) M2C_FIELD(&D_00682990__00246A54, f32 *, 8);
+    M2C_FIELD(temp_11, s32 *, 0x48) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x50) = 0;
+    if (M2C_FIELD(arg0, s8 *, 0x96) != 0) {
+        func_003FCC74__00246A54(temp_11);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_00246B30);
 
