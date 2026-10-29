@@ -146,7 +146,16 @@ extern "C" void func_003645CC(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003645FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364668);
+/* m2c --context */
+extern "C" void func_00351464__00364668(void *, f32) __asm__("func_00351464");
+extern "C" void func_00365178__00364668(void *, f32) __asm__("func_00365178");
+extern "C" void *D_005E20C4__00364668 __asm__("D_005E20C4");
+
+extern "C" void func_00364668(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (M2C_FIELD(arg0, f32 *, 0x6C) + fparg0);
+    func_00351464__00364668(arg0, fparg0);
+    func_00365178__00364668(M2C_FIELD(M2C_FIELD(M2C_FIELD(D_005E20C4__00364668, void **, 0xC), void **, 0x28), void **, 0xCC), fparg0);
+}
 
 /* m2c --context */
 extern "C" void func_00351328__003646B8(void *) __asm__("func_00351328");

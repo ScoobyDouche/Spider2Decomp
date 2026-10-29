@@ -77,7 +77,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - after reload, an ordinary store goes ahead of an exactly tied constant or `lui'
  - at entry, an argument copy into a call-saved FPR goes ahead of anything else
    ready; with a direct first call and no locals in the frame, the FPR save goes
-   ahead of the GPR saves (tuned on 23 near misses against only 6 matched
+   ahead of the GPR saves, and of the return-address save when no other GPR is saved
+   (tuned on 23 near misses against only 6 matched
    functions with both saves ready: revisit if it ever misfires)
  - with three or more call-saved GPRs, the saves ascend too when the lowest is
    first set after a call within the first block and neither register of the pair
@@ -989,7 +990,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..1beba9af 100644
+index e42115a9..7ff242e4 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1767,7 +1768,7 @@ index e42115a9..1beba9af 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,12 +4787,159 @@ rank_for_schedule (x, y)
+@@ -4069,12 +4787,161 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -1803,13 +1804,15 @@ index e42115a9..1beba9af 100644
 +  /* SM2: at entry, an argument copy into a call-saved FPR goes ahead of
 +     anything else ready; and when the function's first call is a direct
 +     one and its frame holds no locals, the FPR's save goes ahead of the
-+     GPR saves (the game, from 23 near misses; with a virtual call first
-+     or locals on the stack the GPR saves lead, as priority says).  */
++     GPR saves -- and of the return-address save when no other GPR is
++     saved (the game, from 23 near misses; with a virtual call first or
++     locals on the stack the GPR saves lead, as priority says).  */
 +  if (reload_completed)
 +    {
 +      int f1 = sm2_fp_save (tmp), f2 = sm2_fp_save (tmp2);
 +      if (f1 != f2 && sm2_gp_save (f1 ? tmp2 : tmp) >= 0
-+	  && sm2_gp_save (f1 ? tmp2 : tmp) != 31
++	  && (sm2_gp_save (f1 ? tmp2 : tmp) != 31
++	      || sm2_n_sreg_saves () == 0)
 +	  && sm2_first_call_direct () && get_frame_size () == 0)
 +	return f2 - f1;
 +      f1 = sm2_fp_entry_copy (tmp), f2 = sm2_fp_entry_copy (tmp2);
@@ -1929,7 +1932,7 @@ index e42115a9..1beba9af 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4124,20 +4989,47 @@ rank_for_schedule (x, y)
+@@ -4124,20 +4991,47 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -1980,7 +1983,7 @@ index e42115a9..1beba9af 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5168,10 @@ adjust_priority (prev)
+@@ -4276,7 +5170,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -1992,7 +1995,7 @@ index e42115a9..1beba9af 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5307,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5309,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -2009,7 +2012,7 @@ index e42115a9..1beba9af 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7721,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7723,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -2042,7 +2045,7 @@ index e42115a9..1beba9af 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7763,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7765,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -2135,7 +2138,7 @@ index e42115a9..1beba9af 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +7917,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +7919,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -2182,7 +2185,7 @@ index e42115a9..1beba9af 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +7969,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +7971,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
