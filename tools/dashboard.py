@@ -322,6 +322,12 @@ tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
+        # Loopback only (see main), and refuse other Host names so a web page
+        # can't read this through DNS rebinding.
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        if host not in ("localhost", "127.0.0.1"):
+            self.send_error(403)
+            return
         if self.path.startswith("/api/state"):
             with LOCK:
                 body = json.dumps(STATE).encode()
