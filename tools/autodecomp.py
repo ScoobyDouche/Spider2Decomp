@@ -32,6 +32,14 @@ FLAGS += os.environ.get("SM2_CFLAGS", "").split()   # extra flags, as tools/cc.s
 # function alignment); leave them alone.
 GAME_END = 0x576CB0
 
+
+def include_asm_names():
+    """Names of the functions still INCLUDE_ASM in src/ (not yet C++)."""
+    names = set()
+    for src in (ROOT / "src").glob("*/*.cpp"):
+        names.update(re.findall(r'^INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);', src.read_text(), re.M))
+    return names
+
 INT_ARGS = list(range(4, 12))          # $a0-$a3, $t0-$t3 (EABI)
 FLT_ARGS = list(range(12, 20))         # $f12-$f19
 

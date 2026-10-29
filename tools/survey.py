@@ -82,7 +82,14 @@ def main():
                 print(f"\r[{bar:<30}] {i}/{len(todo)} {100 * i // len(todo)}%  eta {eta / 60:.0f} min ",
                       end="", file=sys.stderr, flush=True)
     print(file=sys.stderr)
-    (ROOT / "build/survey.json").write_text(json.dumps(sorted(res, key=lambda e: e["name"]), indent=0))
+    out = ROOT / "build/survey.json"
+    if out.exists():   # keep the previous survey (survey-YYYY-MM-DD.json, by its date)
+        day = time.strftime("%Y-%m-%d", time.localtime(out.stat().st_mtime))
+        keep = ROOT / f"build/survey-{day}.json"
+        if not keep.exists():
+            out.rename(keep)
+            print(f"previous survey kept as {keep.name}", file=sys.stderr)
+    out.write_text(json.dumps(sorted(res, key=lambda e: e["name"]), indent=0))
     st = {}
     for e in res:
         st[e["status"]] = st.get(e["status"], 0) + 1
