@@ -289,9 +289,49 @@ INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003656B4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003657BC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365A70);
+/* m2c --context */
+extern "C" s32 func_00352E78__00365A70(s32, f32) __asm__("func_00352E78");
+extern "C" void func_00354B60__00365A70(void *, s32, s32) __asm__("func_00354B60");
+extern "C" M2C_UNK D_00652A30__00365A70 __asm__("D_00652A30");
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365AFC);
+extern "C" void func_00365A70(void *arg0) {
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+    void *temp_5;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x5C);
+    temp_16 = M2C_FIELD(arg0, void **, 0xC);
+    M2C_FIELD(temp_2, void (**)(void *), 0x164)(arg0 + M2C_FIELD(temp_2, s16 *, 0x160));
+    if (temp_16 != M2C_FIELD(arg0, void **, 0xC)) {
+        func_00352E78__00365A70((s32) &D_00652A30__00365A70, 1.0f);
+    }
+    temp_5 = M2C_FIELD(arg0, void **, 0x60);
+    temp_3 = M2C_FIELD(temp_5, void **, 0x3C);
+    func_00354B60__00365A70(M2C_FIELD(temp_3, void * (**)(void *), 0xAC)(temp_5 + M2C_FIELD(temp_3, s16 *, 0xA8)), M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x1C), -1);
+}
+
+/* m2c --context */
+extern "C" s32 func_00352E78__00365AFC(s32, f32) __asm__("func_00352E78");
+extern "C" void func_00354B60__00365AFC(void *, s32, s32) __asm__("func_00354B60");
+extern "C" M2C_UNK D_00652A30__00365AFC __asm__("D_00652A30");
+
+extern "C" void func_00365AFC(void *arg0) {
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+    void *temp_5;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0x5C);
+    temp_16 = M2C_FIELD(arg0, void **, 0xC);
+    M2C_FIELD(temp_2, void (**)(void *), 0x15C)(arg0 + M2C_FIELD(temp_2, s16 *, 0x158));
+    if (temp_16 != M2C_FIELD(arg0, void **, 0xC)) {
+        func_00352E78__00365AFC((s32) &D_00652A30__00365AFC, 1.0f);
+    }
+    temp_5 = M2C_FIELD(arg0, void **, 0x60);
+    temp_3 = M2C_FIELD(temp_5, void **, 0x3C);
+    func_00354B60__00365AFC(M2C_FIELD(temp_3, void * (**)(void *), 0xAC)(temp_5 + M2C_FIELD(temp_3, s16 *, 0xA8)), M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x1C), -1);
+}
 
 extern "C" void *D_005E20C4__00365B88 __asm__("D_005E20C4");
 extern "C" void func_00365B88(void *arg0)

@@ -104,6 +104,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    halve-and-double path against double rounding)
  - right after a call, an argument load for the next call goes ahead of a `lui' one priority level
    more urgent
+ - before reload, a virtual call's `this' delta load (lh) goes ahead of the address of its
+   vtable entry (addiu from the same base and offset) up to two priority levels more urgent
+   (game 291 to 29), so the entry address reuses the vtable pointer's register
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -1001,7 +1004,7 @@ index b9dd73a3..6e1595d0 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..a703a859 100644
+index e42115a9..dd83a9c3 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,12 @@ static int target_units = 0;
@@ -1206,7 +1209,7 @@ index e42115a9..a703a859 100644
  		  }
  	    }
  
-@@ -4051,6 +4203,655 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,10 +4203,687 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1862,7 +1865,39 @@ index e42115a9..a703a859 100644
  /* Returns a positive value if x is preferred; returns a negative value if
     y is preferred.  Should never return 0, since that will make the sort
     unstable.  */
-@@ -4069,12 +4870,203 @@ rank_for_schedule (x, y)
+ 
++/* SM2: nonzero if LD is a sign-extending halfword load from BASE+K and
++   ADD sets a register to the same BASE+K.  */
++
++static int
++sm2_vt_delta_first (ld, add)
++     rtx ld, add;
++{
++  rtx p = PATTERN (ld), q = PATTERN (add), m, a;
++  if (GET_CODE (p) != SET || GET_CODE (q) != SET
++      || GET_CODE (SET_DEST (q)) != REG)
++    return 0;
++  m = SET_SRC (p);
++  if (GET_CODE (m) == SIGN_EXTEND)
++    m = XEXP (m, 0);
++  else
++    return 0;
++  if (GET_CODE (m) != MEM || GET_MODE (m) != HImode)
++    return 0;
++  m = XEXP (m, 0);
++  a = SET_SRC (q);
++  if (GET_CODE (m) != PLUS || GET_CODE (a) != PLUS
++      || GET_CODE (XEXP (m, 1)) != CONST_INT
++      || GET_CODE (XEXP (a, 1)) != CONST_INT)
++    return 0;
++  return rtx_equal_p (XEXP (m, 0), XEXP (a, 0))
++	 && INTVAL (XEXP (m, 1)) == INTVAL (XEXP (a, 1));
++}
++
+ static int
+ rank_for_schedule (x, y)
+      const GENERIC_PTR x;
+@@ -4069,12 +4898,213 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -2043,6 +2078,16 @@ index e42115a9..a703a859 100644
 +      if (a1 != a2 && sm2_simple_argset (a1 ? tmp2 : tmp))
 +	return a1 - a2;
 +    }
++  /* SM2: a virtual call's `this' delta load goes ahead of the address of
++     its vtable entry even when that is up to two levels more urgent
++     (`lh $3,48($2); addiu $2,$2,48': game 291 to 29, so the entry address
++     can reuse the vtable pointer's register).  */
++  if (! reload_completed && abs (priority_val) <= 2)
++    {
++      int v = sm2_vt_delta_first (tmp2, tmp) - sm2_vt_delta_first (tmp, tmp2);
++      if (v)
++	return v;
++    }
    if (priority_val)
      return priority_val;
  
@@ -2068,7 +2113,7 @@ index e42115a9..a703a859 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4124,20 +5116,60 @@ rank_for_schedule (x, y)
+@@ -4124,20 +5154,60 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -2132,7 +2177,7 @@ index e42115a9..a703a859 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5308,10 @@ adjust_priority (prev)
+@@ -4276,7 +5346,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -2144,7 +2189,7 @@ index e42115a9..a703a859 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5447,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5485,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -2161,7 +2206,7 @@ index e42115a9..a703a859 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7861,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7899,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -2194,7 +2239,7 @@ index e42115a9..a703a859 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7903,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +7941,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -2287,7 +2332,7 @@ index e42115a9..a703a859 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +8057,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +8095,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -2334,7 +2379,7 @@ index e42115a9..a703a859 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +8109,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +8147,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

@@ -33,6 +33,8 @@ Rewrites (names for --only):
   emptyloop m2c's count-down of an empty loop -> for (i = 0; i < n; i++) {}
   globalbase global base pointer used repeatedly -> one load into a local
   rotate   m2c_batch.rotate_stores
+  vcargs   virtual call: drop trailing args m2c read from leftover registers
+           (one call at a time, 1..n), each also as a real C++ virtual call
 """
 import glob, json, re, struct, sys
 from pathlib import Path
@@ -565,6 +567,38 @@ def retarg(cpp, name, asm):
     return [c]
 
 
+VCALL = re.compile(r"M2C_FIELD\((\w+), ([^,()]*?) ?\(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)\(")
+
+
+def _close(s, i):
+    d = 0
+    while i < len(s):
+        d += (s[i] in "([") - (s[i] in ")]")
+        if d < 0:
+            return i
+        i += 1
+    return -1
+
+
+def vcargs(cpp, name, asm):
+    out = []
+    for m in VCALL.finditer(cpp):
+        e = _close(cpp, m.end())
+        if e < 0:
+            continue
+        args = _split_args(cpp[m.end():e])
+        ps = _split_args(m.group(3))
+        if len(args) < 2 or len(ps) != len(args):
+            continue
+        for k in range(1, len(args)):
+            a, q = args[:len(args) - k], ps[:len(ps) - k]
+            v = (cpp[:m.start()] + f"M2C_FIELD({m.group(1)}, {m.group(2)} (**)({', '.join(q)}), {m.group(4)})("
+                 + ", ".join(a) + cpp[e:])
+            out.append(v)
+            out.extend(M.real_vcalls(v)[:1])
+    return out[:12]
+
+
 def sfield(cpp, name, asm):
     return M.struct_fields(cpp)
 
@@ -575,7 +609,8 @@ def rotate(cpp, name, asm):
 
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
-             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate)}
+             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate,
+             vcargs)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 

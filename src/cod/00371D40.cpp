@@ -251,4 +251,29 @@ extern "C" void func_003739A4(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00371D40", func_003739D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00371D40", func_00373A54);
+/* m2c --context */
+extern "C" void * func_00457CF8__00373A54(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__00373A54(s32, s32) __asm__("func_00457DD0");
+struct func_00373A54_V1B { char pad[76]; };
+struct func_00373A54_V1 : func_00373A54_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void f(void *); };
+struct func_00373A54_V2B { char pad[76]; };
+struct func_00373A54_V2 : func_00373A54_V2B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void f(s32); };
+extern "C" void func_00373A54(void *arg0, s32 arg1, f32 fparg0) {
+    s64 sp[2];
+    void (*temp_6_2)(void *, M2C_UNK);
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_3;
+    void *temp_6;
+
+    func_00457CF8__00373A54(sp, (void *) arg1);
+    temp_6 = M2C_FIELD(arg0, void **, 0x8C);
+    temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+    ((func_00373A54_V1 *)temp_6)->f(sp);
+    M2C_FIELD(arg0, f32 *, 0x144) = fparg0;
+    temp_3 = M2C_FIELD(arg0, void **, 0x8C);
+    temp_2_2 = M2C_FIELD(temp_3, void **, 0x4C);
+    temp_6_2 = M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0x1E4);
+    ((func_00373A54_V2 *)temp_3)->f(1);
+    func_00457DD0__00373A54(arg1, 2);
+}
