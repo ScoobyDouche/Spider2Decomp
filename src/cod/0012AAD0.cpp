@@ -11,7 +11,80 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B2EC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B380);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B438);
+extern "C" M2C_UNK func_003B2608__0012B438(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+
+extern "C" s32 func_0012B438(void *arg0, s64 *arg1, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s32 var_2_2;
+    s64 *var_16;
+    s64 *var_4;
+    u32 var_5;
+
+    var_16 = arg1;
+    func_003B2608__0012B438(sp, ((void *)"ENABLE_VOICE"), 0x33);
+    var_5 = 0;
+    var_4 = sp;
+loop_1:
+    var_5 += 1;
+    if (*var_16 != *var_4) {
+        goto block_7;
+    }
+    var_4 += 1;
+    var_16 += 1;
+    if (var_5 < 4U) {
+        goto loop_1;
+    }
+    var_2_2 = 1;
+block_4:
+    var_2 = 0;
+    if (var_2_2 == 0) {
+        return var_2;
+    }
+    if ((s32) fparg0 == 0) {
+        goto block_8;
+    }
+    M2C_FIELD(arg0, s8 *, 0x7D) = 1;
+    goto block_9;
+block_7:
+    var_2_2 = 0;
+    goto block_4;
+block_8:
+    M2C_FIELD(arg0, s8 *, 0x7D) = 0;
+block_9:
+    var_2 = 1;
+block_10:
+    return var_2;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        "    .word 0x00000001\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B4E4);
 

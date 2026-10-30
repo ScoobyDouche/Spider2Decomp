@@ -35,6 +35,11 @@ Rewrites (names for --only):
   rotate   m2c_batch.rotate_stores
   vcargs   virtual call: drop trailing args m2c read from leftover registers
            (one call at a time, 1..n), each also as a real C++ virtual call
+  flagret  `v = 1; if (c) { v = 0; }` -> `v = !(c)` (`== 0.0f` -> `!= 0.0f`); and/or a
+           void function whose tail sets $2 to a constant K -> `return K;`
+  hret     void function whose tail sets $2 = K: return K, with the first wrapping
+           `if (x != 0) {` turned into `if (x == 0) return K;` (handlers' null checks)
+  gotoret  m2c `goto L;` where L only returns -> that return in place (each goto alone, then all)
   dcargs   direct call to a function declared here (`func_X__Y`): drop trailing
            args, in the declaration and every call
 """
@@ -569,6 +574,81 @@ def retarg(cpp, name, asm):
     return [c]
 
 
+def gotoret(cpp, name, asm):
+    rets = {m.group(1): m.group(2) for m in re.finditer(r"^(block_\w+):\n\s+(return[^;]*;)\n\}", cpp, re.M)}
+    out = []
+    for lab, ret in rets.items():
+        sites = [m.start() for m in re.finditer(rf"goto {lab};", cpp)]
+        for st in sites:
+            out.append(cpp[:st] + ret + cpp[st + len(f"goto {lab};"):])
+        if len(sites) > 1:
+            out.append(cpp.replace(f"goto {lab};", ret))
+    return out[:10]
+
+
+FLAG = re.compile(r"^( +)(\w+) = ([01]);\n\1if \((.*)\) \{\n\1    \2 = ([01]);\n\1\}$", re.M)
+
+
+def _flag(cpp):
+    def sub(m):
+        if m.group(3) == m.group(5):
+            return m.group(0)
+        c = m.group(4)
+        mm = re.fullmatch(r"(.*) (==|!=) (0\.0f|0|NULL)", c)
+        if mm:
+            c = f"{mm.group(1)} {'!=' if mm.group(2) == '==' else '=='} {mm.group(3)}"
+            if m.group(3) == "0":
+                c = f"{mm.group(1)} {mm.group(2)} {mm.group(3)}"
+        elif m.group(3) == "1":
+            c = f"!({c})"
+        return f"{m.group(1)}{m.group(2)} = {c};"
+    return FLAG.sub(sub, cpp)
+
+
+def _ret_const(cpp, name, asm):
+    ins = _insns(asm)
+    k = [a.split(",")[2] for o, a in ins[-10:] if o == "addiu" and a.startswith("$2,$0,")]
+    if not k:
+        return None
+    m = re.search(rf'extern "C" void\s*\b{name}\(', cpp)
+    if not m:
+        return None
+    L = cpp.split("\n")
+    ends = [i for i, l in enumerate(L) if l == "}"]
+    if not ends:
+        return None
+    c = "\n".join(L[:ends[-1]] + [f"    return {int(k[-1], 0)};"] + L[ends[-1]:])
+    c = c.replace(m.group(0), f'extern "C" s32 {name}(', 1)
+    return re.sub(r"^(\s+)return;$", rf"\1return {int(k[-1], 0)};", c, flags=re.M)
+
+
+def hret(cpp, name, asm):
+    r = _ret_const(cpp, name, asm)
+    if not r:
+        return []
+    k = re.search(r"return (-?\d+);\n\}\s*$", r)
+    if not k:
+        return [r]
+    out = [r]
+    for m in re.finditer(r"^    if \((\w+) != (0|NULL)\) \{$", r, re.M):
+        out.append(r[:m.start()] + f"    if ({m.group(1)} == {m.group(2)}) return {k.group(1)};\n    {{" + r[m.end():])
+        break
+    for m in re.finditer(r"^    if \(\((\w+) != (0|NULL)\) && ", r, re.M):
+        out.append(r[:m.start()] + f"    if ({m.group(1)} == {m.group(2)}) return {k.group(1)};\n    if ((1) && " + r[m.end():])
+        break
+    return out
+
+
+def flagret(cpp, name, asm):
+    out = []
+    f = _flag(cpp)
+    r = _ret_const(cpp, name, asm)
+    for v in (f, r, _ret_const(f, name, asm)):
+        if v and v != cpp and v not in out:
+            out.append(v)
+    return out
+
+
 VCALL = re.compile(r"M2C_FIELD\((\w+), ([^,()]*?) ?\(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)\(")
 
 
@@ -638,7 +718,7 @@ def rotate(cpp, name, asm):
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
              retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate,
-             vcargs, dcargs)}
+             vcargs, dcargs, flagret, gotoret, hret)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 

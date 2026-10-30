@@ -17,7 +17,14 @@ extern "C" void func_00490798(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00490638", func_004907B4);
+extern "C" void *D_005E1094__004907B4 __asm__("D_005E1094");
+extern "C" void func_002EDB24__004907B4(void *, s32) __asm__("func_002EDB24");
+extern "C" s32 func_004907B4(s32 arg0, void *arg1) {
+    f32 *p = M2C_FIELD(arg1, f32 **, 0x104);
+    M2C_FIELD(arg1, f32 **, 0x104) = p - 1;
+    func_002EDB24__004907B4(D_005E1094__004907B4, p[-1] != 0.0f);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
