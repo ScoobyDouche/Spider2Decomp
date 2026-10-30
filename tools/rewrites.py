@@ -586,14 +586,14 @@ def gotoret(cpp, name, asm):
     return out[:10]
 
 
-FLAG = re.compile(r"^( +)(\w+) = ([01]);\n\1if \((.*)\) \{\n\1    \2 = ([01]);\n\1\}$", re.M)
+FLAG = re.compile(r"^( +)(\w+) = ([01]);\n((?:\1(?!.*\b\2\b)[^\n]*\n)*?)\1if \((.*)\) \{\n\1    \2 = ([01]);\n\1\}$", re.M)
 
 
 def _flag(cpp):
     def sub(m):
-        if m.group(3) == m.group(5):
+        if m.group(3) == m.group(6):
             return m.group(0)
-        c = m.group(4)
+        c = m.group(5)
         mm = re.fullmatch(r"(.*) (==|!=) (0\.0f|0|NULL)", c)
         if mm:
             c = f"{mm.group(1)} {'!=' if mm.group(2) == '==' else '=='} {mm.group(3)}"
@@ -601,7 +601,7 @@ def _flag(cpp):
                 c = f"{mm.group(1)} {mm.group(2)} {mm.group(3)}"
         elif m.group(3) == "1":
             c = f"!({c})"
-        return f"{m.group(1)}{m.group(2)} = {c};"
+        return f"{m.group(4)}{m.group(1)}{m.group(2)} = {c};"
     return FLAG.sub(sub, cpp)
 
 
@@ -639,8 +639,25 @@ def hret(cpp, name, asm):
     return out
 
 
+def _flag_inline(cpp):
+    f = _flag(cpp)
+    for m in re.finditer(r"^( +)(\w+) = ([^;\n]*(?:==|!=)[^;\n]*);\n", f, re.M):
+        v = m.group(2)
+        rest = f[m.end():]
+        if len(re.findall(rf"\b{v}\b", rest)) == 1 and len(re.findall(rf"\b{v}\b", f[:m.start()])) <= 1:
+            g = f[:m.start()] + re.sub(rf"\b{v}\b", f"({m.group(3)})", rest, count=1)
+            return re.sub(rf"^\s+\w+ {v};\n", "", g, count=1, flags=re.M)
+    return None
+
+
 def flagret(cpp, name, asm):
     out = []
+    fi = _flag_inline(cpp)
+    if fi:
+        out.append(fi)
+        r = _ret_const(fi, name, asm)
+        if r:
+            out.append(r)
     f = _flag(cpp)
     r = _ret_const(cpp, name, asm)
     for v in (f, r, _ret_const(f, name, asm)):
