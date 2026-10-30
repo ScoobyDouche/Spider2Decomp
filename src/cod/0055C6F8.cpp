@@ -698,7 +698,19 @@ extern "C" s32 func_005706FC() {
     return v < 0 ? -v : v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00570714);
+/* m2c --context */
+extern "C" s32 D_00619818__00570714 __asm__("D_00619818");
+
+extern "C" void func_00570714(s32 arg0) {
+    s32 var_4;
+
+    var_4 = arg0;
+    s32 sm2_b7 = var_4 < 0;
+    if (sm2_b7) {
+        var_4 = -var_4;
+    }
+    D_00619818__00570714 = -var_4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0057072C);
 

@@ -29,7 +29,23 @@ extern "C" void func_003E7334(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E69F8", func_003E733C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E69F8", func_003E7534);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003A7590__003E7534(s32, s32) __asm__("func_003A7590");
+
+extern "C" int func_003E7534(int param_1,s32 param_2) {
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = func_003A7590__003E7534(*(u32 *)(param_1 + 0x60),0);
+  iVar2 = *(int *)(param_1 + 0x6c);
+  s32 sm2_b10 = !(iVar2 == iVar1);
+  if (!(!sm2_b10)) {
+    return iVar2;
+  }
+  iVar2 = func_003A7590__003E7534(*(u32 *)(param_1 + 0x60),param_2);
+  return iVar2;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E69F8", D_00661688);
 

@@ -212,7 +212,22 @@ extern "C" void func_00421F8C(s32 arg0) {
     D_00607254 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421F98);
+extern "C" void func_00457AB0__00421F98(void *, s32, M2C_UNK) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00421F98(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" void func_00457F78__00421F98(s32, void *, M2C_UNK, s32) __asm__("func_00457F78");
+extern "C" s32 func_00458088__00421F98(void *, M2C_UNK *, M2C_UNK) __asm__("func_00458088");
+
+extern "C" s32 func_00421F98(s32 arg0, void *arg1) {
+    s64 sp[2];
+    func_00457AB0__00421F98(sp, M2C_FIELD(arg1, s32 *, 4), -1);
+    func_00457F78__00421F98(arg0, sp, 0, func_00458088__00421F98(sp, ((void *)"("), 0));
+    func_00457DD0__00421F98(sp, 2);
+    return arg0;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00422000);
 

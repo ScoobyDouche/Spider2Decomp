@@ -159,6 +159,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467384);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004673C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004674B8);
+/* m2c --context */
+extern "C" void func_0030EFEC__004674B8(void *, s32) __asm__("func_0030EFEC");
+extern "C" s32 func_003B2AD8__004674B8(s32) __asm__("func_003B2AD8");
+extern "C" s32 func_003B2C6C__004674B8(void) __asm__("func_003B2C6C");
+extern "C" s32 D_00608314__004674B8 __asm__("D_00608314");
+extern "C" void *D_00608F08__004674B8 __asm__("D_00608F08");
+
+extern "C" void func_004674B8(s32 arg0, s32 arg1, s32 arg2) {
+    switch (arg0) {
+    case 1:
+        func_0030EFEC__004674B8(D_00608314__004674B8 + 0x80, arg1);
+        func_0030EFEC__004674B8(D_00608F08__004674B8, arg1);
+        func_0030EFEC__004674B8(D_00608F08__004674B8 + 0x70, arg1);
+    default:
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    case 6:
+        if (arg2 != 0) {
+            func_003B2AD8__004674B8(arg2);
+        }
+        break;
+    case 7:
+        func_003B2C6C__004674B8();
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467560);
