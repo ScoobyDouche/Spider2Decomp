@@ -18,7 +18,221 @@ extern "C" void func_001367D8(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001367FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00136980);
+__asm__(".section .rodata\n"
+        ".align 3\n"
+        "nonmatching D_00627468\n"
+        "dlabel D_00627468\n"
+        "    /* 527468 00627468 */ .asciz \"DODGE_CHANCE\"\n"
+        "    /* 444F4447455F4348414E434500000000 */\n"
+        ".align 2\n"
+        "enddlabel D_00627468\n"
+        ".align 3\n"
+        "nonmatching D_00627478\n"
+        "dlabel D_00627478\n"
+        "    /* 527478 00627478 */ .asciz \"BLOCK_CHANCE\"\n"
+        "    /* 424C4F434B5F4348414E434500000000 */\n"
+        ".align 2\n"
+        "enddlabel D_00627478\n"
+        ".align 3\n"
+        "nonmatching D_00627488\n"
+        "dlabel D_00627488\n"
+        "    /* 527488 00627488 */ .asciz \"BLOCK_DAMAGE_MOD\"\n"
+        "    /* 424C4F434B5F44414D4147455F4D4F4400000000 */\n"
+        ".align 2\n"
+        "    /* 52749C 0062749C */ .asciz \"\"\n"
+        "    /* 00000000 */\n"
+        ".align 2\n"
+        "enddlabel D_00627488\n"
+        ".align 3\n"
+        "nonmatching D_006274A0\n"
+        "dlabel D_006274A0\n"
+        "    /* 5274A0 006274A0 */ .asciz \"REDIRECT_CHANCE\"\n"
+        "    /* 52454449524543545F4348414E434500 */\n"
+        ".align 2\n"
+        "enddlabel D_006274A0\n"
+        ".align 3\n"
+        "nonmatching D_006274B0\n"
+        "dlabel D_006274B0\n"
+        "    /* 5274B0 006274B0 */ .asciz \"COUNTER_ATTACK_CHANCE\"\n"
+        "    /* 434F554E5445525F41545441434B5F4348414E4345000000 */\n"
+        ".align 2\n"
+        ".align 3\n"
+        "    /* 5274C8 006274C8 */ .asciz \"COUNTER_ATTACK_ANIM\"\n"
+        "    /* 434F554E5445525F41545441434B5F414E494D00 */\n"
+        ".align 2\n"
+        "    /* 5274DC 006274DC */ .asciz \"\"\n"
+        "    /* 00000000 */\n"
+        ".align 2\n"
+        ".align 3\n"
+        "    /* 5274E0 006274E0 */ .asciz \"REDIRECT_ANIM\"\n"
+        "    /* 52454449524543545F414E494D000000 */\n"
+        ".align 2\n"
+        ".align 3\n"
+        "    /* 5274F0 006274F0 */ .asciz \"DODGE_PREFIX\"\n"
+        "    /* 444F4447455F50524546495800000000 */\n"
+        ".align 2\n"
+        "enddlabel D_006274B0\n"
+        ".section .text");
+extern "C" M2C_UNK func_003B2608__00136980(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00627468__00136980 __asm__("D_00627468");
+extern "C" M2C_UNK D_00627478__00136980 __asm__("D_00627478");
+extern "C" M2C_UNK D_00627488__00136980 __asm__("D_00627488");
+extern "C" M2C_UNK D_006274A0__00136980 __asm__("D_006274A0");
+extern "C" M2C_UNK D_006274B0__00136980 __asm__("D_006274B0");
+
+extern "C" s32 func_00136980(void *arg0, s64 *arg1, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_2_3;
+    s32 var_2_4;
+    s32 var_2_5;
+    s64 *var_4;
+    s64 *var_4_2;
+    s64 *var_4_3;
+    s64 *var_4_4;
+    s64 *var_4_5;
+    s64 *var_5;
+    s64 *var_5_2;
+    s64 *var_5_3;
+    s64 *var_5_4;
+    s64 *var_5_5;
+    u32 var_6;
+    u32 var_6_2;
+    u32 var_6_3;
+    u32 var_6_4;
+    u32 var_6_5;
+
+    func_003B2608__00136980(sp, &D_00627468__00136980, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_6;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_8;
+    }
+    M2C_SFIELD(arg0, f32 *, 0x84) = fparg0;
+    goto block_37;
+block_6:
+    var_2 = 0;
+    goto block_4;
+block_7:
+    var_2_2 = 0;
+    goto block_12;
+block_8:
+    func_003B2608__00136980(sp, &D_00627478__00136980, 0x33);
+    var_6_2 = 0;
+    var_5_2 = arg1;
+    var_4_2 = sp;
+loop_9:
+    var_6_2 += 1;
+    if (*var_5_2 != *var_4_2) {
+        goto block_7;
+    }
+    var_4_2 += 1;
+    var_5_2 += 1;
+    if (var_6_2 < 4U) {
+        goto loop_9;
+    }
+    var_2_2 = 1;
+block_12:
+    if (var_2_2 == 0) {
+        goto block_15;
+    }
+    M2C_SFIELD(arg0, f32 *, 0x88) = fparg0;
+    goto block_37;
+block_14:
+    var_2_3 = 0;
+    goto block_19;
+block_15:
+    func_003B2608__00136980(sp, &D_00627488__00136980, 0x33);
+    var_6_3 = 0;
+    var_5_3 = arg1;
+    var_4_3 = sp;
+loop_16:
+    var_6_3 += 1;
+    if (*var_5_3 != *var_4_3) {
+        goto block_14;
+    }
+    var_4_3 += 1;
+    var_5_3 += 1;
+    if (var_6_3 < 4U) {
+        goto loop_16;
+    }
+    var_2_3 = 1;
+block_19:
+    if (var_2_3 == 0) {
+        goto block_22;
+    }
+    M2C_SFIELD(arg0, f32 *, 0x8C) = fparg0;
+    goto block_37;
+block_21:
+    var_2_4 = 0;
+    goto block_26;
+block_22:
+    func_003B2608__00136980(sp, &D_006274A0__00136980, 0x33);
+    var_6_4 = 0;
+    var_5_4 = arg1;
+    var_4_4 = sp;
+loop_23:
+    var_6_4 += 1;
+    if (*var_5_4 != *var_4_4) {
+        goto block_21;
+    }
+    var_4_4 += 1;
+    var_5_4 += 1;
+    if (var_6_4 < 4U) {
+        goto loop_23;
+    }
+    var_2_4 = 1;
+block_26:
+    if (var_2_4 == 0) {
+        goto block_29;
+    }
+    M2C_SFIELD(arg0, f32 *, 0x90) = fparg0;
+    goto block_37;
+block_28:
+    var_2_5 = 0;
+    goto block_33;
+block_29:
+    func_003B2608__00136980(sp, &D_006274B0__00136980, 0x33);
+    var_5_5 = arg1;
+    var_6_5 = 0;
+    var_4_5 = sp;
+loop_30:
+    var_6_5 += 1;
+    if (*var_5_5 != *var_4_5) {
+        goto block_28;
+    }
+    var_4_5 += 1;
+    var_5_5 += 1;
+    if (var_6_5 < 4U) {
+        goto loop_30;
+    }
+    var_2_5 = 1;
+block_33:
+    if (var_2_5 == 0) {
+        goto block_35;
+    }
+    M2C_SFIELD(arg0, f32 *, 0x94) = fparg0;
+    goto block_37;
+block_35:
+    return 0;
+block_37:
+    return 1;
+}
+
 
 /* m2c --context */
 extern "C" s32 *func_00136B78(void *arg0, s32 arg1) {
