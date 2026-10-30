@@ -164,7 +164,14 @@ extern "C" void func_0023EEE8(void) {
     func_001ECDF4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023EF04);
+extern "C" s32 func_0023DDB4__0023EF04(void *, s32, f32) __asm__("func_0023DDB4");
+extern "C" s32 func_0023EF04(void *arg0, s32 arg1, f32 fparg0) {
+    s32 r = 0;
+    if (func_0023DDB4__0023EF04(arg0, arg1, fparg0) == 0) {
+        if (M2C_FIELD(arg0, f32 *, 0x174) > 0.0f) r = 1;
+    }
+    return r;
+}
 
 struct Unk0023EF58_0;
 struct Unk0023EF58_0 {
