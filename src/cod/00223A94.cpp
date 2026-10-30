@@ -45,7 +45,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00223A94", func_00223F90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00223A94", func_00224088);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00223A94", func_00224114);
+/* m2c --context */
+extern "C" s32 * func_001599C8__00224114(void *, s32) __asm__("func_001599C8");
+extern "C" void func_00224114(void *arg0, f32 fparg0) {
+    s64 sp[2];
+    s32 *temp_2;
+    void *temp_2_2;
+    void *temp_3;
+
+    temp_2 = func_001599C8__00224114(arg0, M2C_FIELD(arg0, s32 *, 0x17C));
+    if (!(temp_2 != NULL)) {
+        return;
+    }
+    temp_3 = M2C_FIELD(temp_2, void **, 0x10);
+    if ((M2C_FIELD(temp_3, s32 (**)(void *), 0xA4)((char *)temp_2 + M2C_FIELD(temp_3, s16 *, 0xA0)) == 0x38) && (M2C_FIELD(temp_2, s32 *, 0xB4) != 3)) {
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, void *, s32), 0x24)(sp, (char *)arg0 + M2C_FIELD(temp_2_2, s16 *, 0x20), M2C_FIELD(arg0, s32 *, 0x17C));
+    }
+}
 
 /* m2c --context */
 extern "C" s32 * func_001F2578__00224198(void *, s32, s32, s32) __asm__("func_001F2578");

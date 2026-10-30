@@ -9,7 +9,20 @@ extern "C" M2C_UNK func_00421EDC__ext() __asm__("func_00421EDC");
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420698);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420964);
+/* m2c --context */
+extern "C" s32 func_0041F658__00420964(void *) __asm__("func_0041F658");
+extern "C" void *D_00607234__00420964 __asm__("D_00607234");
+
+extern "C" s32 func_00420964() {
+    s32 var_2;
+
+    if (D_00607234__00420964 != NULL) {
+        var_2 = func_0041F658__00420964(D_00607234__00420964);
+    } else {
+        var_2 = 0;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420998);
 

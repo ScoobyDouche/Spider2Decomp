@@ -58,7 +58,28 @@ extern "C" void func_001CF1C8(void *arg0) {
     func_001C8888__001CF1C8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001CE82C", func_001CF1F0);
+/* ghidra */
+typedef s32 code(...);
+extern "C" s32 func_00302E54__001CF1F0(void *) __asm__("func_00302E54");
+
+extern "C" bool func_001CF1F0(s32 param_1,int *param_2) {
+  s32 lVar1;
+  s32 lVar2;
+  bool bVar3;
+  
+  lVar1 = (**(code **)(*param_2 + 0x22c))((int)param_2 + (int)*(short *)(*param_2 + 0x228));
+  if (lVar1 != 0) {
+    lVar2 = (**(code **)(*param_2 + 0x234))((int)param_2 + (int)*(short *)(*param_2 + 0x230));
+  } else {
+    lVar2 = 0;
+  }
+  bVar3 = false;
+  if (lVar2 != 0) {
+    lVar1 = func_00302E54__001CF1F0(lVar2);
+    bVar3 = lVar1 != 0;
+  }
+  return bVar3;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001CE82C", D_00631C40);
 

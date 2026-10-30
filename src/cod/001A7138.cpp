@@ -480,7 +480,43 @@ extern "C" void func_001A82A4(void *arg0) {
     func_00159650__001A82A4(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A82CC);
+/* m2c --context */
+extern "C" void func_003B239C__001A82CC(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__001A82CC(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_001A82CC(s32 arg0, s32 arg1) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+    void *temp_16;
+
+    var_2 = 0;
+    if (arg1 != 0) {
+        temp_16 = arg1 + 0x18;
+        func_003B239C__001A82CC(sp);
+        if (temp_16 != sp) {
+            func_003B23C4__001A82CC(sp, temp_16);
+        }
+        var_4 = arg0 + 0x18;
+        var_6 = 0;
+        var_5 = sp;
+loop_4:
+        if (*var_5 == *var_4) {
+            var_6 += 1;
+            var_4 += 1;
+            var_5 += 1;
+            if (var_6 >= 4U) {
+                var_2 = 1;
+            } else {
+                goto loop_4;
+            }
+        } else {
+                var_2 = 0;
+        }
+    }
+    return var_2;
+}
 
 extern "C" void func_00159E20__001A834C(void *) __asm__("func_00159E20");
 

@@ -25,7 +25,21 @@ extern "C" void func_00314334(s32, Unk00314334 arg1, s32, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314388);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_0031442C);
+/* m2c --context */
+extern "C" s32 func_0031442C(void *arg0, s32 arg1) {
+    s32 var_2;
+    void *temp_3;
+    void *temp_6;
+
+    temp_6 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_6 != NULL) {
+        temp_3 = M2C_FIELD(temp_6, void **, 8);
+        var_2 = M2C_FIELD(temp_3, s32 (**)(void *, s32), 0x6C)((char *)temp_6 + M2C_FIELD(temp_3, s16 *, 0x68), arg1);
+    } else {
+        var_2 = 0;
+    }
+    return var_2;
+}
 
 /* m2c --context */
 extern "C" void func_00314468(void *arg0, s32 arg1) {
