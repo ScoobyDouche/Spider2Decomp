@@ -1,7 +1,22 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046244C", func_0046244C);
+extern "C" char *func_00328DC0__0046244C(void *, s32, s32) __asm__("func_00328DC0");
+extern "C" M2C_UNK func_003B239C__0046244C(void *) __asm__("func_003B239C");
+extern "C" M2C_UNK func_003B2608__0046244C(void *, s32, M2C_UNK) __asm__("func_003B2608");
+extern "C" s32 func_0058C4C0__0046244C(s32, M2C_UNK *, M2C_UNK) __asm__("func_0058C4C0");
+extern "C" M2C_UNK D_0066AF68__0046244C __asm__("D_0066AF68");
+
+extern "C" s32 func_0046244C(s32, s32 *arg1) {
+    s64 sp[4];
+    if (func_0058C4C0__0046244C(*arg1, &D_0066AF68__0046244C, 0x400) != 0) {
+        s32 temp_16 = *arg1;
+        func_003B239C__0046244C(sp);
+        func_003B2608__0046244C(sp, temp_16, 0x2C);
+        return *(s32 *)(func_00328DC0__0046244C(sp, 0x1F, 1) + 0x38);
+    }
+    return 0;
+}
 
 extern "C" void func_004624B8(void) {
 }
