@@ -31,6 +31,7 @@ Rewrites (names for --only):
   u2f      spelled-out unsigned->float conversion -> (f32)(u32)y
   unaligned M2C_UNALIGNED32 load -> char-struct copy
   emptyloop m2c's count-down of an empty loop -> for (i = 0; i < n; i++) {}
+  globalbase global base pointer used repeatedly -> one load into a local
   rotate   m2c_batch.rotate_stores
 """
 import glob, json, re, struct, sys
@@ -457,6 +458,25 @@ def emptyloop(cpp, name, asm):
     return [c] if c != cpp else []
 
 
+def globalbase(cpp, name, asm):
+    """A global pointer used as a base several times is loaded once, before
+    the outermost statement that first uses it (`lw v1,%lo(D)` then both
+    branches store through v1)."""
+    out = []
+    L = cpp.split("\n")
+    for d in sorted(set(re.findall(r"M2C_S?FIELD\((D_[0-9A-F]{8}__[0-9A-F]{8}),", cpp))):
+        uses = [i for i, l in enumerate(L) if f"M2C_FIELD({d}," in l or f"M2C_SFIELD({d}," in l]
+        if len(uses) < 2:
+            continue
+        i = uses[0]
+        while i > 0 and not re.match(r"^    \S", L[i]):
+            i -= 1
+        body = [l.replace(f"M2C_FIELD({d},", "M2C_FIELD(sm2_g,").replace(f"M2C_SFIELD({d},", "M2C_SFIELD(sm2_g,")
+                for l in L[i:]]
+        out.append("\n".join(L[:i] + [f"    char *sm2_g = (char *) {d};"] + body))
+    return out
+
+
 def _split_args(s):
     out, d, cur = [], 0, ""
     for ch in s:
@@ -555,7 +575,7 @@ def rotate(cpp, name, asm):
 
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
-             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, sfield, rotate)}
+             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 
