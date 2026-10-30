@@ -109,6 +109,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    (game 291 to 29), so the entry address reuses the vtable pointer's register
  - EABI varargs on the R5900 reserve no FP-register save area (the FP argument registers are never
    saved there): the frame holds only the unnamed GPR argument slots, as in the game
+ - PRE leaves a register-plus-constant expression alone (no edge insertion) unless an occurrence it
+   would delete lies on a CFG cycle: a loop invariant is hoisted, but `this + 4' computed once after a
+   loop stays put (block-local loop notes made it look loop-resident)
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -971,16 +974,45 @@ index 378bbfe3..fd24b008 100644
  					     arg1, TREE_OPERAND (arg0, 1)))
  	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
-index b9dd73a3..6e1595d0 100644
+index b9dd73a3..14a8c1d2 100644
 --- a/ee/gcc/gcse.c
 +++ b/ee/gcc/gcse.c
-@@ -4449,6 +4449,35 @@ free_pre_mem ()
+@@ -4449,6 +4449,75 @@ free_pre_mem ()
    u_bitmap = NULL;
  }
  
 +/* SM2: the game's PRE removes a load only where it is fully redundant;
 +   a load that would need an insertion (on an edge, e.g. after a store
-+   that kills it) is left where it is.  */
++   that kills it) is left where it is.  Likewise a register-plus-constant
++   address, unless one of the occurrences it would delete is on a cycle
++   (a loop invariant, which the game does hoist): computed once after a
++   loop, `this + 4' stays where the source puts it.  */
++
++/* SM2: nonzero if basic block B can reach itself.  */
++
++static int
++sm2_on_cycle (b)
++     int b;
++{
++  int *stack = (int *) alloca (n_basic_blocks * sizeof (int));
++  char *seen = (char *) alloca (n_basic_blocks);
++  int sp = 0, found = 0;
++  edge e;
++  memset (seen, 0, n_basic_blocks);
++  for (e = BASIC_BLOCK (b)->succ; e; e = e->succ_next)
++    if (e->dest != EXIT_BLOCK_PTR && ! seen[e->dest->index])
++      seen[e->dest->index] = 1, stack[sp++] = e->dest->index;
++  while (sp && ! found)
++    {
++      int x = stack[--sp];
++      if (x == b)
++	found = 1;
++      for (e = BASIC_BLOCK (x)->succ; e; e = e->succ_next)
++	if (e->dest != EXIT_BLOCK_PTR && ! seen[e->dest->index])
++	  seen[e->dest->index] = 1, stack[sp++] = e->dest->index;
++    }
++  return found;
++}
 +
 +static void
 +sm2_full_redundant_loads_only ()
@@ -994,7 +1026,18 @@ index b9dd73a3..6e1595d0 100644
 +      {
 +	int idx = expr->bitmap_index, ins = 0;
 +	if (GET_CODE (expr->expr) != MEM)
-+	  continue;
++	  {
++	    int in_loop = 0;
++	    if (! (GET_CODE (expr->expr) == PLUS
++		   && GET_CODE (XEXP (expr->expr, 0)) == REG
++		   && GET_CODE (XEXP (expr->expr, 1)) == CONST_INT))
++	      continue;
++	    for (b = 0; b < n_basic_blocks; b++)
++	      if (TEST_BIT (pre_delete_map[b], idx) && sm2_on_cycle (b))
++		in_loop = 1;
++	    if (in_loop)
++	      continue;
++	  }
 +	for (e = 0; e < num_edges; e++)
 +	  if (TEST_BIT (pre_insert_map[e], idx))
 +	    ins = 1;
@@ -1010,7 +1053,7 @@ index b9dd73a3..6e1595d0 100644
  /* Top level routine to do the dataflow analysis needed by PRE.  */
  
  static void
-@@ -4463,6 +4492,7 @@ compute_pre_data (using_edges)
+@@ -4463,6 +4532,7 @@ compute_pre_data (using_edges)
        compute_ae_kill (comp, ae_kill);
        edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc, 
  				ae_kill, &pre_insert_map, &pre_delete_map);

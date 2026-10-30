@@ -1,7 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B42DC", func_004B42DC);
+extern "C" s32 func_0058B900__004B42DC(s8) __asm__("func_0058B900");
+extern "C" s8 func_0058B948__004B42DC(s8) __asm__("func_0058B948");
+extern "C" void func_0058C688__004B42DC(s8 *, const s8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004B42DC(s8 *) __asm__("func_0058F980");
+extern "C" s8 D_00672A48__004B42DC __asm__("D_00672A48");
+static inline void name_init__004B42DC(u32 *n, const s8 *s) {
+    s32 i;
+    for (i = 3; i >= 0; i--) ((s64 *)n)[i] = 0;
+    *n = 0;
+    const s8 *p = s;
+    s8 *str = (s8 *)(n + 1);
+    while (*p != 0) {
+        u32 h = *n;
+        *n = ((h << 5) | (h >> 27)) ^ (func_0058B900__004B42DC(*p) ? func_0058B948__004B42DC(*p) : *p);
+        p++;
+    }
+    func_0058C688__004B42DC(str, s, 0x1B);
+    func_0058F980__004B42DC(str);
+}
+extern "C" u32 *func_004B42DC(u32 *arg0) {
+    name_init__004B42DC(arg0, &D_00672A48__004B42DC);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B42DC", func_004B43C0);
 

@@ -42,7 +42,54 @@ extern "C" void func_0030A900(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 0x40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A948);
+extern "C" void func_0030A514__0030A948(void *) __asm__("func_0030A514");
+extern "C" void func_0030BFA0__0030A948(void *) __asm__("func_0030BFA0");
+extern "C" void func_0030C020__0030A948(void *) __asm__("func_0030C020");
+extern "C" void func_0030C37C__0030A948(void *, s32) __asm__("func_0030C37C");
+extern "C" void func_00328D44__0030A948(void *) __asm__("func_00328D44");
+extern "C" void func_00329180__0030A948(void *) __asm__("func_00329180");
+extern "C" void func_0032A1FC__0030A948(s32, M2C_UNK) __asm__("func_0032A1FC");
+extern "C" void func_003C7EF0__0030A948(s32) __asm__("func_003C7EF0");
+extern "C" void func_004612B8__0030A948(s32) __asm__("func_004612B8");
+
+extern "C" void func_0030A948(void *arg0) {
+    s32 temp_3;
+    s32 temp_4;
+    s32 temp_4_2;
+    void *temp_3_2;
+
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        do {
+            func_0030C37C__0030A948(arg0, M2C_FIELD(arg0, s32 *, 0x40));
+        } while (M2C_FIELD(arg0, s32 *, 0x40) != 0);
+    }
+    func_0030C020__0030A948(arg0);
+    func_0030BFA0__0030A948(arg0);
+    temp_4 = M2C_FIELD(arg0, s32 *, 0x34);
+    if (temp_4 != 0) {
+        func_0032A1FC__0030A948(temp_4, 3);
+        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    }
+    temp_3 = M2C_FIELD(arg0, s32 *, 8);
+    if (!(temp_3 & 0x20000)) {
+        if (!(temp_3 & 0x40000000)) {
+            temp_4_2 = M2C_FIELD(arg0, s32 *, 0x30);
+            if (temp_4_2 != M2C_FIELD(arg0, s32 *, 0xC)) {
+                func_003C7EF0__0030A948(temp_4_2);
+                M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            }
+        }
+        if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
+            func_00329180__0030A948(arg0);
+        }
+    }
+    temp_3_2 = M2C_FIELD(arg0, void **, 0);
+    if (M2C_FIELD(temp_3_2, s32 (**)(void *), 0x1C)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x18)) != 0) {
+        func_0030A514__0030A948(arg0);
+    }
+    func_00328D44__0030A948(arg0 + 0x38);
+    func_004612B8__0030A948(M2C_FIELD(arg0, s32 *, 0x38));
+}
 
 extern "C" void func_0030AA40(void) {
 }

@@ -1,7 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B19C0);
+extern "C" s32 func_0058B900__004B19C0(s8) __asm__("func_0058B900");
+extern "C" s8 func_0058B948__004B19C0(s8) __asm__("func_0058B948");
+extern "C" void func_0058C688__004B19C0(s8 *, const s8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004B19C0(s8 *) __asm__("func_0058F980");
+extern "C" s8 D_006725C8__004B19C0 __asm__("D_006725C8");
+static inline void name_init__004B19C0(u32 *n, const s8 *s) {
+    s32 i;
+    for (i = 3; i >= 0; i--) ((s64 *)n)[i] = 0;
+    *n = 0;
+    const s8 *p = s;
+    s8 *str = (s8 *)(n + 1);
+    while (*p != 0) {
+        u32 h = *n;
+        *n = ((h << 5) | (h >> 27)) ^ (func_0058B900__004B19C0(*p) ? func_0058B948__004B19C0(*p) : *p);
+        p++;
+    }
+    func_0058C688__004B19C0(str, s, 0x1B);
+    func_0058F980__004B19C0(str);
+}
+extern "C" u32 *func_004B19C0(u32 *arg0) {
+    name_init__004B19C0(arg0, &D_006725C8__004B19C0);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B1AA4);
 
@@ -36,7 +58,29 @@ extern "C" void func_004B1E14(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B1E44);
+extern "C" s32 func_0058B900__004B1E44(s8) __asm__("func_0058B900");
+extern "C" s8 func_0058B948__004B1E44(s8) __asm__("func_0058B948");
+extern "C" void func_0058C688__004B1E44(s8 *, const s8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004B1E44(s8 *) __asm__("func_0058F980");
+extern "C" s8 D_006725E0__004B1E44 __asm__("D_006725E0");
+static inline void name_init__004B1E44(u32 *n, const s8 *s) {
+    s32 i;
+    for (i = 3; i >= 0; i--) ((s64 *)n)[i] = 0;
+    *n = 0;
+    const s8 *p = s;
+    s8 *str = (s8 *)(n + 1);
+    while (*p != 0) {
+        u32 h = *n;
+        *n = ((h << 5) | (h >> 27)) ^ (func_0058B900__004B1E44(*p) ? func_0058B948__004B1E44(*p) : *p);
+        p++;
+    }
+    func_0058C688__004B1E44(str, s, 0x1B);
+    func_0058F980__004B1E44(str);
+}
+extern "C" u32 *func_004B1E44(u32 *arg0) {
+    name_init__004B1E44(arg0, &D_006725E0__004B1E44);
+    return arg0;
+}
 
 extern "C" void func_004B1F28(void) {
 }
@@ -76,7 +120,29 @@ extern "C" void func_004B1F78(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B1FA8);
+extern "C" s32 func_0058B900__004B1FA8(s8) __asm__("func_0058B900");
+extern "C" s8 func_0058B948__004B1FA8(s8) __asm__("func_0058B948");
+extern "C" void func_0058C688__004B1FA8(s8 *, const s8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004B1FA8(s8 *) __asm__("func_0058F980");
+extern "C" s8 D_006725F8__004B1FA8 __asm__("D_006725F8");
+static inline void name_init__004B1FA8(u32 *n, const s8 *s) {
+    s32 i;
+    for (i = 3; i >= 0; i--) ((s64 *)n)[i] = 0;
+    *n = 0;
+    const s8 *p = s;
+    s8 *str = (s8 *)(n + 1);
+    while (*p != 0) {
+        u32 h = *n;
+        *n = ((h << 5) | (h >> 27)) ^ (func_0058B900__004B1FA8(*p) ? func_0058B948__004B1FA8(*p) : *p);
+        p++;
+    }
+    func_0058C688__004B1FA8(str, s, 0x1B);
+    func_0058F980__004B1FA8(str);
+}
+extern "C" u32 *func_004B1FA8(u32 *arg0) {
+    name_init__004B1FA8(arg0, &D_006725F8__004B1FA8);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B208C);
 
@@ -122,7 +188,29 @@ extern "C" void func_004B2274(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B22A4);
+extern "C" s32 func_0058B900__004B22A4(s8) __asm__("func_0058B900");
+extern "C" s8 func_0058B948__004B22A4(s8) __asm__("func_0058B948");
+extern "C" void func_0058C688__004B22A4(s8 *, const s8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004B22A4(s8 *) __asm__("func_0058F980");
+extern "C" s8 D_00672608__004B22A4 __asm__("D_00672608");
+static inline void name_init__004B22A4(u32 *n, const s8 *s) {
+    s32 i;
+    for (i = 3; i >= 0; i--) ((s64 *)n)[i] = 0;
+    *n = 0;
+    const s8 *p = s;
+    s8 *str = (s8 *)(n + 1);
+    while (*p != 0) {
+        u32 h = *n;
+        *n = ((h << 5) | (h >> 27)) ^ (func_0058B900__004B22A4(*p) ? func_0058B948__004B22A4(*p) : *p);
+        p++;
+    }
+    func_0058C688__004B22A4(str, s, 0x1B);
+    func_0058F980__004B22A4(str);
+}
+extern "C" u32 *func_004B22A4(u32 *arg0) {
+    name_init__004B22A4(arg0, &D_00672608__004B22A4);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B19C0", func_004B2388);
 
