@@ -3,7 +3,20 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6B50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6C54);
+struct Name_004A6C54 { u32 hash; s8 str[28]; };
+struct ObjB_004A6C54 { s32 a; };
+struct ObjV_004A6C54 : ObjB_004A6C54 { virtual void v0(); virtual Name_004A6C54 GetName(); };
+struct Obj_004A6C54 : ObjV_004A6C54 { s32 id; };
+extern "C" s32 D_006110D4__004A6C54 __asm__("D_006110D4");
+extern "C" s8 D_00612050__004A6C54 __asm__("D_00612050");
+extern "C" void func_004D2E74__004A6C54(void *, Name_004A6C54 *, Obj_004A6C54 *) __asm__("func_004D2E74");
+static inline void reg__004A6C54(void *list, Obj_004A6C54 *o) {
+    o->id = D_006110D4__004A6C54;
+    D_006110D4__004A6C54++;
+    Name_004A6C54 n = o->GetName();
+    func_004D2E74__004A6C54(list, &n, o);
+}
+extern "C" void func_004A6C54(Obj_004A6C54 *o) { reg__004A6C54(&D_00612050__004A6C54, o); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CC0);
 
@@ -26,7 +39,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A71B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A7E44);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A7EF0);
+struct Name_004A7EF0 { u32 hash; s8 str[28]; };
+struct ObjB_004A7EF0 { s32 a; };
+struct ObjV_004A7EF0 : ObjB_004A7EF0 { virtual void v0(); virtual Name_004A7EF0 GetName(); };
+struct Obj_004A7EF0 : ObjV_004A7EF0 { s32 id; };
+extern "C" s32 D_006110D4__004A7EF0 __asm__("D_006110D4");
+extern "C" s8 D_00612050__004A7EF0 __asm__("D_00612050");
+extern "C" void func_004D2E74__004A7EF0(void *, Name_004A7EF0 *, Obj_004A7EF0 *) __asm__("func_004D2E74");
+static inline void reg__004A7EF0(void *list, Obj_004A7EF0 *o) {
+    o->id = D_006110D4__004A7EF0;
+    D_006110D4__004A7EF0++;
+    Name_004A7EF0 n = o->GetName();
+    func_004D2E74__004A7EF0(list, &n, o);
+}
+extern "C" void func_004A7EF0(Obj_004A7EF0 *o) { reg__004A7EF0(&D_00612050__004A7EF0, o); }
 
 struct Unk004A7F5C_0;
 struct Unk004A7F5C_0 {

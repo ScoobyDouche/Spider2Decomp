@@ -23,6 +23,19 @@ block_5:
     return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0049AB94", func_0049B2D4);
+struct Name_0049B2D4 { u32 hash; s8 str[28]; };
+struct ObjB_0049B2D4 { s32 a; };
+struct ObjV_0049B2D4 : ObjB_0049B2D4 { virtual void v0(); virtual Name_0049B2D4 GetName(); };
+struct Obj_0049B2D4 : ObjV_0049B2D4 { s32 id; };
+extern "C" s32 D_006110D4__0049B2D4 __asm__("D_006110D4");
+extern "C" s8 D_00612050__0049B2D4 __asm__("D_00612050");
+extern "C" void func_004D2E74__0049B2D4(void *, Name_0049B2D4 *, Obj_0049B2D4 *) __asm__("func_004D2E74");
+static inline void reg__0049B2D4(void *list, Obj_0049B2D4 *o) {
+    o->id = D_006110D4__0049B2D4;
+    D_006110D4__0049B2D4++;
+    Name_0049B2D4 n = o->GetName();
+    func_004D2E74__0049B2D4(list, &n, o);
+}
+extern "C" void func_0049B2D4(Obj_0049B2D4 *o) { reg__0049B2D4(&D_00612050__0049B2D4, o); }
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0049AB94", D_006725C8);
