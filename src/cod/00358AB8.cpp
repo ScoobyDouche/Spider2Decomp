@@ -189,11 +189,72 @@ INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A724);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A794);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A854);
+/* ghidra */
+typedef void code_0035A854(...);
+extern "C" int D_00608314;
+extern "C" s32 func_0038D464__0035A854(void *, s32) __asm__("func_0038D464");
+extern "C" s32 func_00457AB0__0035A854(s32, s32, s32) __asm__("func_00457AB0");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A8C4);
+extern "C" void func_0035A854(void *param_1) {
+  int iVar1;
+  s32 lVar2;
+  u8 auStack_20 [16];
+  
+  lVar2 = 0x15;
+  if (*(int *)(*(int *)(D_00608314 + 0x138) + 0x768) != 0) {
+    lVar2 = 0x14;
+  }
+  lVar2 = func_0038D464__0035A854(*(void **)(D_00608314 + 0x100),lVar2);
+  func_00457AB0__0035A854((s32)(int)auStack_20,lVar2,-1);
+  iVar1 = *(int *)(*(int *)((int)param_1 + 0xa8) + 0x4c);
+  (**(code_0035A854 **)(iVar1 + 0xf4))
+            (*(int *)((int)param_1 + 0xa8) + (int)*(short *)(iVar1 + 0xf0),(s32)(int)auStack_20);
+  return;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A934);
+/* ghidra */
+typedef void code_0035A8C4(...);
+extern "C" s32 func_0038D464__0035A8C4(void *, s32) __asm__("func_0038D464");
+extern "C" s32 func_00457AB0__0035A8C4(s32, s32, s32) __asm__("func_00457AB0");
+
+extern "C" void func_0035A8C4(void *param_1) {
+  int iVar1;
+  s32 lVar2;
+  u8 auStack_20 [16];
+  
+  lVar2 = 0x15;
+  if (*(int *)(*(int *)(D_00608314 + 0x138) + 0x76c) != 0) {
+    lVar2 = 0x14;
+  }
+  lVar2 = func_0038D464__0035A8C4(*(void **)(D_00608314 + 0x100),lVar2);
+  func_00457AB0__0035A8C4((s32)(int)auStack_20,lVar2,-1);
+  iVar1 = *(int *)(*(int *)((int)param_1 + 0xac) + 0x4c);
+  (**(code_0035A8C4 **)(iVar1 + 0xf4))
+            (*(int *)((int)param_1 + 0xac) + (int)*(short *)(iVar1 + 0xf0),(s32)(int)auStack_20);
+  return;
+}
+
+/* ghidra */
+typedef void code_0035A934(...);
+extern "C" s32 func_0038D464__0035A934(void *, s32) __asm__("func_0038D464");
+extern "C" s32 func_00457AB0__0035A934(s32, s32, s32) __asm__("func_00457AB0");
+
+extern "C" void func_0035A934(void *param_1) {
+  int iVar1;
+  s32 lVar2;
+  u8 auStack_20 [16];
+  
+  lVar2 = 0x15;
+  if (*(int *)(*(int *)(D_00608314 + 0x138) + 0x770) != 0) {
+    lVar2 = 0x14;
+  }
+  lVar2 = func_0038D464__0035A934(*(void **)(D_00608314 + 0x100),lVar2);
+  func_00457AB0__0035A934((s32)(int)auStack_20,lVar2,-1);
+  iVar1 = *(int *)(*(int *)((int)param_1 + 0xb0) + 0x4c);
+  (**(code_0035A934 **)(iVar1 + 0xf4))
+            (*(int *)((int)param_1 + 0xb0) + (int)*(short *)(iVar1 + 0xf0),(s32)(int)auStack_20);
+  return;
+}
 
 /* m2c --context */
 extern "C" void func_0035A664__0035A9A4(void *) __asm__("func_0035A664");
