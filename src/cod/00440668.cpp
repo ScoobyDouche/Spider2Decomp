@@ -330,7 +330,17 @@ extern "C" s32 func_00446248(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446294);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446348);
+struct E446 { char pad[0x24]; s32 flags; };
+struct IB446 { E446 *p; IB446(E446 *x) : p(x) {} IB446() {} bool operator!=(const IB446 &o) const { return p != o.p; } };
+struct I446 : IB446 { I446(E446 *x) : IB446(x) {} I446() {} I446(const I446 &o) : IB446(o.p) {} E446 &operator*() const { return *p; } I446 &operator++() { p++; return *this; } };
+struct A446 { E446 *data; u16 n; I446 begin() { return data; } I446 end() { return data ? data + n : 0; } };
+struct O446 { char pad[0x38]; A446 arr; s32 flags; };
+extern "C" void func_00446348(O446 *o) {
+    I446 it = o->arr.begin();
+    o->flags |= 2;
+    I446 e = o->arr.end();
+    for (; it != e; ++it) (*it).flags |= 0x1000000;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004463C0);
 
