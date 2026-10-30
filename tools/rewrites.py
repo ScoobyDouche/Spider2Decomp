@@ -30,6 +30,7 @@ Rewrites (names for --only):
   ptrstep  typed pointer stepped by bytes -> by elements
   u2f      spelled-out unsigned->float conversion -> (f32)(u32)y
   unaligned M2C_UNALIGNED32 load -> char-struct copy
+  emptyloop m2c's count-down of an empty loop -> for (i = 0; i < n; i++) {}
   rotate   m2c_batch.rotate_stores
 """
 import glob, json, re, struct, sys
@@ -443,6 +444,19 @@ def unaligned(cpp, name, asm):
     return [c[:j] + "struct sm2_b4 { char c[4]; };\n" + c[j:]]
 
 
+EL1 = re.compile(r"^(\s+)(\w+) = (\w+) - 1;\n\s+if \(\3 > 0\) \{\n\s+do \{\n\s+\2 -= 1;\n"
+                 r"\s+\} while \(\2 != 0\);\n\s+\}", re.M)
+EL2 = re.compile(r"^(\s+)(\w+) = (0x[0-9A-Fa-f]+|\d+);\n\s+do \{\n\s+\2 -= 1;\n\s+\} while \(\2 != -1\);", re.M)
+
+
+def emptyloop(cpp, name, asm):
+    """m2c's count-down of an empty loop (inlined trivial ctor/dtor over an
+    array) -> `for (i = 0; i < n; i++) {}`."""
+    c = EL1.sub(lambda m: f"{m.group(1)}for (s32 sm2_i = 0; sm2_i < {m.group(3)}; sm2_i++) {{\n{m.group(1)}}}", cpp)
+    c = EL2.sub(lambda m: f"{m.group(1)}for (s32 sm2_i = 0; sm2_i < {int(m.group(3), 0) + 1}; sm2_i++) {{\n{m.group(1)}}}", c)
+    return [c] if c != cpp else []
+
+
 def _split_args(s):
     out, d, cur = [], 0, ""
     for ch in s:
@@ -541,7 +555,7 @@ def rotate(cpp, name, asm):
 
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
-             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, sfield, rotate)}
+             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, sfield, rotate)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 
