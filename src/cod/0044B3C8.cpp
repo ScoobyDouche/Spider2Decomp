@@ -13,7 +13,34 @@ extern "C" s32 func_0044B400(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B418);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B474);
+/* m2c --context */
+extern "C" void sm2v_free__0044B474(void *) __asm__("func_003C7EF0");
+extern "C" void sm2v_pool__0044B474(void *, s32) __asm__("func_001395AC");
+struct Alloc_0044B474 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) sm2v_free__0044B474(p);
+        else sm2v_pool__0044B474(p, n);
+    }
+};
+struct Vec_0044B474 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_0044B474() { if (start) Alloc_0044B474::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_001395AC__0044B474(void *, s32) __asm__("func_001395AC");
+extern "C" void func_00217768__0044B474(void *, s32) __asm__("func_00217768");
+extern "C" void func_003C7EF0__0044B474(s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK func_0044B4FC__0044B474() __asm__("func_0044B4FC");
+extern "C" M2C_UNK D_0066AA80__0044B474 __asm__("D_0066AA80");
+
+extern "C" void func_0044B474(void *arg0, s32 arg1) {
+    s32 temp_4;
+    u32 temp_5;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &D_0066AA80__0044B474;
+    func_0044B4FC__0044B474();
+    ((Vec_0044B474 *)((char *)arg0 + 0x28))->~Vec_0044B474();
+    func_00217768__0044B474(arg0, arg1);
+}
 
 extern "C" void func_0044B4FC(void *arg0)
 {

@@ -1071,7 +1071,28 @@ extern "C" s32 *func_003B3894(void *arg0) {
     return (s32 *) arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B38F8);
+extern "C" void func_001395AC__003B38F8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003B3988__003B38F8(void *) __asm__("func_003B3988");
+extern "C" void func_003B3E5C__003B38F8(void *, s32) __asm__("func_003B3E5C");
+extern "C" void func_003C7EF0__003B38F8(void *) __asm__("func_003C7EF0");
+struct Alloc_003B38F8 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__003B38F8(p);
+        else func_001395AC__003B38F8(p, n);
+    }
+};
+struct Vec_003B38F8 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_003B38F8() { if (start) Alloc_003B38F8::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_003B38F8(char *arg0, s32 arg1) {
+    func_003B3988__003B38F8(arg0);
+    func_003B3E5C__003B38F8(arg0 + 0x18, 2);
+    ((Vec_003B38F8 *)(arg0 + 4))->~Vec_003B38F8();
+    if (arg1 & 1) {
+        func_003C7EF0__003B38F8(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3988);
 

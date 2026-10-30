@@ -368,7 +368,18 @@ extern "C" void func_00318654(s32 param_1,s32 param_2) {
   return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003186E4);
+extern "C" s32 func_003186E4(void **arg0) {
+    s32 var_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3 = *arg0;
+    var_2 = 0;
+    if ((M2C_FIELD(temp_3, s32 (**)(void *), 0x21C)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x218)) == 0) || (temp_3_2 = *arg0, (M2C_FIELD(M2C_FIELD(temp_3_2, void *(**)(void *), 0x224)((void *)arg0 + M2C_FIELD(temp_3_2, s16 *, 0x220)), s32 *, 0x178) > 0))) {
+        var_2 = 1;
+    }
+    return var_2;
+}
 
 extern "C" M2C_UNK func_0010326C(s32);
 

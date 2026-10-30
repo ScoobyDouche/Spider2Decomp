@@ -88,7 +88,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_0021742C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217694);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217768);
+extern "C" void func_001395AC__00217768(void *, s32) __asm__("func_001395AC");
+extern "C" void func_00217A14__00217768(void *) __asm__("func_00217A14");
+extern "C" void func_003C7EF0__00217768(void *) __asm__("func_003C7EF0");
+extern "C" char D_0063F960__00217768 __asm__("D_0063F960");
+struct Alloc_00217768 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__00217768(p);
+        else func_001395AC__00217768(p, n);
+    }
+};
+struct Vec_00217768 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_00217768() { if (start) Alloc_00217768::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_00217768(char *arg0, s32 arg1) {
+    *(char **)(arg0 + 0x24) = &D_0063F960__00217768;
+    func_00217A14__00217768(arg0);
+    ((Vec_00217768 *)(arg0 + 4))->~Vec_00217768();
+    if (arg1 & 1) {
+        func_003C7EF0__00217768(arg0);
+    }
+}
 
 /* ghidra */
 typedef void code(...);

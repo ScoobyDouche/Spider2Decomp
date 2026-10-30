@@ -336,4 +336,41 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00376380", D_00655500);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003797E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00379A90);
+/* m2c --context */
+extern "C" void sm2v_free__00379A90(void *) __asm__("func_003C7EF0");
+extern "C" void sm2v_pool__00379A90(void *, s32) __asm__("func_001395AC");
+struct Alloc_00379A90 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) sm2v_free__00379A90(p);
+        else sm2v_pool__00379A90(p, n);
+    }
+};
+struct Vec_00379A90 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_00379A90() { if (start) Alloc_00379A90::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_001395AC__00379A90(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__00379A90(s32) __asm__("func_003C7EF0");
+extern "C" void func_00493F70__00379A90(void *, s32) __asm__("func_00493F70");
+extern "C" void func_005084D8__00379A90(void *) __asm__("func_005084D8");
+extern "C" M2C_UNK D_00656CD8__00379A90 __asm__("D_00656CD8");
+extern "C" M2C_UNK D_00657100__00379A90 __asm__("D_00657100");
+
+extern "C" void func_00379A90(void *arg0, s32 arg1) {
+    s32 temp_4;
+    u32 temp_5;
+
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00656CD8__00379A90;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    func_005084D8__00379A90(M2C_FIELD(arg0, void **, 0x24));
+    func_00493F70__00379A90(arg0 + 0x8C, 2);
+    func_00493F70__00379A90(arg0 + 0x5C, 2);
+    func_00493F70__00379A90(arg0 + 0x2C, 2);
+    ((Vec_00379A90 *)((char *)arg0 + 8))->~Vec_00379A90();
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00657100__00379A90;
+    if (arg1 & 1) {
+        func_003C7EF0__00379A90((s32) arg0);
+    }
+}

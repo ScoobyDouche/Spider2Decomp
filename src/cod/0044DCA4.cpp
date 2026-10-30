@@ -23,7 +23,17 @@ extern "C" void func_0044EB28(s32 arg0, s32 arg1) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0044DCA4", D_0066A468);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EB6C);
+/* m2c --context */
+extern "C" s32 func_0044F148__0044EB6C(void *, s32, f32) __asm__("func_0044F148");
+extern "C" s32 func_0044EB6C(void *arg0, s32 arg1, s32 arg2) {
+    s32 var_2;
+
+    var_2 = 0;
+    if ((M2C_FIELD(arg0, s32 *, 8) >= 0x11) || ((func_0044F148__0044EB6C(arg0, 0, 10.0f) == 0))) {
+        var_2 = 1;
+    }
+    return var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EBBC);
 
