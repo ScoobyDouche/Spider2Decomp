@@ -41,14 +41,38 @@ extern "C" void func_004668D4(void) {
 extern "C" void func_004668DC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004668E4);
+struct LNodeB_004668E4 { LNodeB_004668E4 *next; LNodeB_004668E4 *prev; };
+struct LNode_004668E4 : LNodeB_004668E4 { s32 data; };
+struct LIterB_004668E4 {
+    LNodeB_004668E4 *node;
+    LIterB_004668E4(LNodeB_004668E4 *x) : node(x) {}
+    LIterB_004668E4() {}
+    void incr() { node = node->next; }
+    bool operator==(const LIterB_004668E4 &x) const { return node == x.node; }
+    bool operator!=(const LIterB_004668E4 &x) const { return node != x.node; }
+};
+struct LIter_004668E4 : LIterB_004668E4 {
+    LIter_004668E4(LNode_004668E4 *x) : LIterB_004668E4(x) {}
+    LIter_004668E4() {}
+    LIter_004668E4(const LIter_004668E4 &x) : LIterB_004668E4(x.node) {}
+    s32 &operator*() const { return ((LNode_004668E4 *)node)->data; }
+    LIter_004668E4 &operator++() { incr(); return *this; }
+};
+struct List_004668E4 { LNode_004668E4 *node; LIter_004668E4 begin() { return (LNode_004668E4 *)node->next; } LIter_004668E4 end() { return node; } };
+struct Own_004668E4 { s32 a; List_004668E4 l; };
+extern "C" void func_0018A3A0__004668E4(s32) __asm__("func_0018A3A0");
+extern "C" void func_004668E4(s32 arg0, Own_004668E4 *o) {
+    LIter_004668E4 it = o->l.begin();
+    LIter_004668E4 e = o->l.end();
+    for (; it != e; ++it) func_0018A3A0__004668E4(*it);
+}
 
 extern "C" s32 func_0042047C(M2C_UNK *);
 extern "C" s32 D_006090D0;
-extern "C" M2C_UNK func_004668E4;
+extern "C" M2C_UNK func_004668E4__ext __asm__("func_004668E4");
 
 extern "C" void func_0046692C(void) {
-    D_006090D0 = func_0042047C(&func_004668E4);
+    D_006090D0 = func_0042047C(&func_004668E4__ext);
 }
 
 extern "C" void func_00466954(void) {
