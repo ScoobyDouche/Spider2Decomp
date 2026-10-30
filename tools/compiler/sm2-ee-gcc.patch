@@ -100,6 +100,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - the FPR-save-first rule also applies with locals on the stack when the FPR is an entry copy of a float argument
  - right after a call, an argument copy out of a call-saved register goes ahead of an equally urgent copy of $sp
    (`move $5,$16; jal; move $4,$sp'), regardless of dependent counts
+ - unsigned int to float converts as signed and adds 2**32 when the sign bit was set (no
+   halve-and-double path against double rounding)
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -2323,6 +2325,25 @@ index e42115a9..42c9ecb1 100644
        /* debug info */
        if (sched_verbose)
  	{
+diff --git a/ee/gcc/optabs.c b/ee/gcc/optabs.c
+index e36ea092..c7b5cc2f 100644
+--- a/ee/gcc/optabs.c
++++ b/ee/gcc/optabs.c
+@@ -3639,9 +3639,12 @@ expand_float (to, from, unsignedp)
+ 	  /* There is no such mode.  Pretend the target is wide enough.  */
+ 	  fmode = GET_MODE (to);
+ 
+-	  /* Avoid double-rounding when TO is narrower than FROM.  */
++	  /* Avoid double-rounding when TO is narrower than FROM.
++	     (SM2: not on the R5900: the game's compiler converts as signed
++	     and adds 2**32 when the sign bit was set.)  */
+ 	  if ((significand_size (fmode) + 1)
+-	      < GET_MODE_BITSIZE (GET_MODE (from)))
++	      < GET_MODE_BITSIZE (GET_MODE (from))
++	      && ! TARGET_MIPS5900)
+ 	    {
+ 	      rtx temp1;
+ 	      rtx neglabel = gen_label_rtx ();
 diff --git a/ee/gcc/toplev.c b/ee/gcc/toplev.c
 index f3a5d54b..375677a5 100644
 --- a/ee/gcc/toplev.c

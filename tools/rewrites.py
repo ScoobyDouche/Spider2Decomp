@@ -25,6 +25,10 @@ Rewrites (names for --only):
   sfield   M2C_FIELD -> M2C_SFIELD (struct member: MEM_IN_STRUCT alias rules)
   retvoid  no $2/$f0 set in the tail -> void function
   retarg   epilogue copies a saved argument into $2 -> `return argN;`
+  sign     flip the signedness of one narrow field access
+  addrconst data-range integer constant -> &D_x
+  ptrstep  typed pointer stepped by bytes -> by elements
+  u2f      spelled-out unsigned->float conversion -> (f32)(u32)y
   rotate   m2c_batch.rotate_stores
 """
 import glob, json, re, struct, sys
@@ -354,6 +358,76 @@ def fpool(cpp, name, asm):
     return [c] if c != cpp else []
 
 
+SIGNPAT = re.compile(r"(M2C_S?FIELD\([^;]*?, )(s8|u8|s16|u16)( \*, )|(\*\()(char|u8|short|u16|s8|s16)( \*\))")
+
+
+def sign(cpp, name, asm):
+    """Flip the signedness of one narrow access (lh vs lhu, lb vs lbu, a
+    missing or extra andi/sign extension)."""
+    if not re.search(r"\b(lhu?|lbu?|andi|sll|sra)\b", asm):
+        return []
+    out = []
+    for m in SIGNPAT.finditer(cpp):
+        if m.group(2):
+            t, a, b = m.group(2), m.start(2), m.end(2)
+        else:
+            t, a, b = m.group(5), m.start(5), m.end(5)
+        nt = {"s8": "u8", "u8": "s8", "s16": "u16", "u16": "s16", "char": "u8", "short": "u16"}[t]
+        out.append(cpp[:a] + nt + cpp[b:])
+    return out[:8]
+
+
+ADDR = re.compile(r"(?<![\w&])0x(0*)([5-6][0-9A-Fa-f]{5})\b")
+
+
+def addrconst(cpp, name, asm):
+    """A data-range integer constant was an address: `&D_x` (lui/addiu with
+    %lo, not lui/ori)."""
+    out = []
+    for m in ADDR.finditer(cpp):
+        addr = int(m.group(2), 16)
+        if not 0x5D0000 <= addr < 0x700000:
+            continue
+        d = f"D_{addr:08X}"
+        if f"%lo({d}" not in asm:
+            continue
+        c = cpp[:m.start()] + f"(s32)&{d}__{name[5:]}" + cpp[m.end():]
+        decl = f'extern "C" char {d}__{name[5:]} __asm__("{d}");\n'
+        if decl not in c:
+            j = c.find('extern "C"')
+            c = c[:j] + decl + c[j:]
+        out.append(c)
+    return out[:4]
+
+
+PSIZE = {"s64": 8, "u64": 8, "f64": 8, "s32": 4, "u32": 4, "f32": 4, "s16": 2, "u16": 2}
+
+
+def ptrstep(cpp, name, asm):
+    """m2c steps a typed pointer by bytes (`s64 *p; p += 8` = 64 bytes):
+    divide by the element size (the 4x ld/ld/bne name compare, ...)."""
+    c = cpp
+    for m in re.finditer(r"^\s+(s64|u64|f64|s32|u32|f32|s16|u16) \*(\w+);$", cpp, re.M):
+        t, v = m.group(1), m.group(2)
+        sz = PSIZE[t]
+        c = re.sub(rf"\b{v} ([+-])= (0x[0-9A-Fa-f]+|\d+);",
+                   lambda mm: f"{v} {mm.group(1)}= {int(mm.group(2), 0) // sz};"
+                   if int(mm.group(2), 0) % sz == 0 and int(mm.group(2), 0) >= sz else mm.group(0), c)
+    return [c] if c != cpp else []
+
+
+U2F_GOTO = re.compile(r"^(\s+)(\w+) = \(f32\) (\w+);\n\s+if \(\3 >= 0\) \{\n\s+goto (\w+);\n\s+\}\n"
+                      r"\s+\2 \+= 4294967296\.0f;\n(\4:)", re.M)
+U2F_IF = re.compile(r"^(\s+)(\w+) = \(f32\) (\w+);\n\s+if \(\3 < 0\) \{\n\s+\2 \+= 4294967296\.0f;\n\s+\}", re.M)
+
+
+def u2f(cpp, name, asm):
+    """m2c spells gcc's unsigned->float expansion out: `(f32)(u32)y`."""
+    c = U2F_GOTO.sub(lambda m: f"{m.group(1)}{m.group(2)} = (f32) (u32) {m.group(3)};\n{m.group(5)}", cpp)
+    c = U2F_IF.sub(lambda m: f"{m.group(1)}{m.group(2)} = (f32) (u32) {m.group(3)};", c)
+    return [c] if c != cpp else []
+
+
 def _split_args(s):
     out, d, cur = [], 0, ""
     for ch in s:
@@ -452,7 +526,7 @@ def rotate(cpp, name, asm):
 
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
-             retvoid, retarg, sfield, rotate)}
+             retvoid, retarg, sign, addrconst, ptrstep, u2f, sfield, rotate)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 

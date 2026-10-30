@@ -369,7 +369,27 @@ extern "C" void func_00423EFC(Unk00423EFC_0* a4, float f12) {
     a4->f138 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00423F04);
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_00605D1C;
+extern "C" u32 D_00605D24;
+extern "C" u32 D_00605D28;
+extern "C" s32 func_003C7EA0__00423F04(s32) __asm__("func_003C7EA0");
+extern "C" void * func_0041BF48__00423F04(void *, s32, s32, void *, s32) __asm__("func_0041BF48");
+extern "C" void * func_0041C600__00423F04(void *, s32, s32, s32) __asm__("func_0041C600");
+extern "C" void * func_0041C638__00423F04(void *, s32, s32, s32) __asm__("func_0041C638");
+
+extern "C" void func_00423F04() {
+  s32 uVar1;
+  
+  uVar1 = func_003C7EA0__00423F04(0x20);
+  D_00605D1C = func_0041BF48__00423F04(uVar1,(s32)((void *)"_global_slc"),0,0,0);
+  uVar1 = func_003C7EA0__00423F04(0x20);
+  D_00605D24 = func_0041C600__00423F04(uVar1,(s32)((void *)"num"),4,0);
+  uVar1 = func_003C7EA0__00423F04(0x20);
+  D_00605D28 = func_0041C638__00423F04(uVar1,(s32)((void *)"str"),4,0);
+  return;
+}
 
 extern "C" M2C_UNK func_0045F260();
 extern "C" M2C_UNK func_0045F2A0();
