@@ -1,7 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBB3C);
+/* m2c --context */
+
+extern "C" f32 func_003CBB3C(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0xD0) * 0.5f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBB54);
 
@@ -120,4 +124,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBD94);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBDC0);
 
-INCLUDE_RODATA("asm/nonmatchings/cod/003CBB3C", D_00660C10);
+/* D_00660C10 was {0.5f, 0.001f}: the 0.5f is func_003CBB3C's literal; the
+   0.001f is referenced by nothing (a leftover pool entry). */
+__asm__(".section .rodata\n"
+        "    .word 0x3A83126F\n"
+        ".section .text");

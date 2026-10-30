@@ -95,7 +95,23 @@ extern "C" int func_0040DC0C(void) {
 extern "C" void func_0040DC14(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DC1C);
+extern "C" void func_001395AC__0040DC1C(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0040DC1C(void *) __asm__("func_003C7EF0");
+extern "C" void func_00217768__0040DC1C(void *, s32) __asm__("func_00217768");
+struct Alloc_0040DC1C {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__0040DC1C(p);
+        else func_001395AC__0040DC1C(p, n);
+    }
+};
+struct Vec_0040DC1C {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_0040DC1C() { if (start) Alloc_0040DC1C::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_0040DC1C(char *arg0, s32 arg1) {
+    ((Vec_0040DC1C *)(arg0 + 0x28))->~Vec_0040DC1C();
+    func_00217768__0040DC1C(arg0, arg1);
+}
 
 extern "C" M2C_UNK func_003D8F14();
 

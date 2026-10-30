@@ -36,7 +36,23 @@ extern "C" int func_002531B0(void) {
     return 24;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00253154", func_002531B8);
+extern "C" void func_001395AC__002531B8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__002531B8(void *) __asm__("func_003C7EF0");
+extern "C" void func_00217768__002531B8(void *, s32) __asm__("func_00217768");
+struct Alloc_002531B8 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__002531B8(p);
+        else func_001395AC__002531B8(p, n);
+    }
+};
+struct Vec_002531B8 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_002531B8() { if (start) Alloc_002531B8::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_002531B8(char *arg0, s32 arg1) {
+    ((Vec_002531B8 *)(arg0 + 0x2C))->~Vec_002531B8();
+    func_00217768__002531B8(arg0, arg1);
+}
 
 extern "C" void func_002177F8__00253230(void *, s32, M2C_UNK, s32, s32) __asm__("func_002177F8");
 

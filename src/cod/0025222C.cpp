@@ -104,7 +104,23 @@ extern "C" int func_002524F0(void) {
     return 11;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025222C", func_002524F8);
+extern "C" void func_001395AC__002524F8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__002524F8(void *) __asm__("func_003C7EF0");
+extern "C" void func_001C0A44__002524F8(void *, s32) __asm__("func_001C0A44");
+struct Alloc_002524F8 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__002524F8(p);
+        else func_001395AC__002524F8(p, n);
+    }
+};
+struct Vec_002524F8 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_002524F8() { if (start) Alloc_002524F8::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_002524F8(char *arg0, s32 arg1) {
+    ((Vec_002524F8 *)(arg0 + 0x30))->~Vec_002524F8();
+    func_001C0A44__002524F8(arg0, arg1);
+}
 
 /* m2c --context */
 extern "C" void func_00252570(void *arg0) {
@@ -478,7 +494,23 @@ extern "C" void func_00252F90(void) {
     func_003D8F14();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025222C", func_00252FAC);
+extern "C" void func_001395AC__00252FAC(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__00252FAC(void *) __asm__("func_003C7EF0");
+extern "C" void func_00217768__00252FAC(void *, s32) __asm__("func_00217768");
+struct Alloc_00252FAC {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__00252FAC(p);
+        else func_001395AC__00252FAC(p, n);
+    }
+};
+struct Vec_00252FAC {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_00252FAC() { if (start) Alloc_00252FAC::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_00252FAC(char *arg0, s32 arg1) {
+    ((Vec_00252FAC *)(arg0 + 0x28))->~Vec_00252FAC();
+    func_00217768__00252FAC(arg0, arg1);
+}
 
 /* m2c --context */
 extern "C" void func_002177F8__00253024(void *, s32, s32, s32, void *) __asm__("func_002177F8");
@@ -486,7 +518,23 @@ extern "C" void func_00253024(s32 arg0, s32 arg1, s32 arg2) {
     func_002177F8__00253024((void *) arg0, arg1, arg2, arg0 + 0x28, NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025222C", func_00253044);
+extern "C" void func_001395AC__00253044(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__00253044(void *) __asm__("func_003C7EF0");
+extern "C" void func_00217768__00253044(void *, s32) __asm__("func_00217768");
+struct Alloc_00253044 {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__00253044(p);
+        else func_001395AC__00253044(p, n);
+    }
+};
+struct Vec_00253044 {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_00253044() { if (start) Alloc_00253044::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_00253044(char *arg0, s32 arg1) {
+    ((Vec_00253044 *)(arg0 + 0x28))->~Vec_00253044();
+    func_00217768__00253044(arg0, arg1);
+}
 
 /* m2c --context */
 extern "C" void func_002177F8__002530BC(void *, s32, s32, s32, void *) __asm__("func_002177F8");
@@ -494,4 +542,20 @@ extern "C" void func_002530BC(s32 arg0, s32 arg1, s32 arg2) {
     func_002177F8__002530BC((void *) arg0, arg1, arg2, arg0 + 0x28, NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025222C", func_002530DC);
+extern "C" void func_001395AC__002530DC(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__002530DC(void *) __asm__("func_003C7EF0");
+extern "C" void func_00217768__002530DC(void *, s32) __asm__("func_00217768");
+struct Alloc_002530DC {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__002530DC(p);
+        else func_001395AC__002530DC(p, n);
+    }
+};
+struct Vec_002530DC {
+    s32 *start, *finish, *x, *end_of_storage;
+    ~Vec_002530DC() { if (start) Alloc_002530DC::deallocate(start, (((s32)end_of_storage - (s32)start) >> 2) * 4); }
+};
+extern "C" void func_002530DC(char *arg0, s32 arg1) {
+    ((Vec_002530DC *)(arg0 + 0x28))->~Vec_002530DC();
+    func_00217768__002530DC(arg0, arg1);
+}

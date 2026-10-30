@@ -190,7 +190,15 @@ extern "C" int func_0055C4BC(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C4C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C540);
+/* m2c --context */
+extern "C" s32 func_0055BBE4__0055C540(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0055BBE4");
+extern "C" s32 func_0055C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s64 sp[6];
+    if (func_0055BBE4__0055C540((s32) sp, arg1, arg2, arg3, arg4, arg5, arg6, arg7) > 0) {
+        return *(s32 *)sp;
+    }
+    return -1;
+}
 
 extern "C" s32 func_0055B0F4();
 extern "C" s32 func_0055B9C8();
