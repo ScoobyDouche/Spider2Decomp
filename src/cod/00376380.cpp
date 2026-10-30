@@ -14,13 +14,67 @@ extern "C" void func_00376380(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = func_0034A930__00376380(arg1, ((void *)"lock_on_btm_left_b"));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037644C);
+struct V3_0037644C { f32 x, y, z; };
+extern "C" V3_0037644C *func_0037644C(V3_0037644C *arg0, V3_0037644C *arg1, V3_0037644C *arg2) {
+    f32 a = arg1->x;
+    f32 b = arg2->x;
+    if (b < a) {
+        arg0->x = a;
+        arg0->y = arg1->y;
+        arg0->z = arg1->z;
+    } else {
+        arg0->x = b;
+        arg0->y = arg2->y;
+        arg0->z = arg2->z;
+    }
+    return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00376494);
+struct V3_00376494 { f32 x, y, z; };
+extern "C" V3_00376494 *func_00376494(V3_00376494 *arg0, V3_00376494 *arg1, V3_00376494 *arg2) {
+    f32 a = arg1->x;
+    f32 b = arg2->x;
+    if (a < b) {
+        arg0->x = a;
+        arg0->y = arg1->y;
+        arg0->z = arg1->z;
+    } else {
+        arg0->x = b;
+        arg0->y = arg2->y;
+        arg0->z = arg2->z;
+    }
+    return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003764DC);
+struct V3_003764DC { f32 x, y, z; };
+extern "C" V3_003764DC *func_003764DC(V3_003764DC *arg0, V3_003764DC *arg1, V3_003764DC *arg2) {
+    f32 a = arg1->y;
+    f32 b = arg2->y;
+    if (b < a) {
+        arg0->x = arg1->x;
+        arg0->y = arg1->y;
+        arg0->z = arg1->z;
+    } else {
+        arg0->x = arg2->x;
+        arg0->y = arg2->y;
+        arg0->z = arg2->z;
+    }
+    return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037652C);
+struct V3_0037652C { f32 x, y, z; };
+extern "C" V3_0037652C *func_0037652C(V3_0037652C *arg0, V3_0037652C *arg1, V3_0037652C *arg2) {
+    if (arg1->y < arg2->y) {
+        arg0->x = arg1->x;
+        arg0->y = arg1->y;
+        arg0->z = arg1->z;
+    } else {
+        arg0->x = arg2->x;
+        arg0->y = arg2->y;
+        arg0->z = arg2->z;
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037657C);
 
