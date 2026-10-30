@@ -19,7 +19,17 @@ extern "C" s32 func_0029B1C4(void *arg0) {
     return M2C_FIELD(arg0, s8 *, 0x1F33) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0029A8E0", func_0029B1D0);
+extern "C" s32 func_0029B1D0(void *arg0) {
+    s32 var_2 = 0;
+    char *o;
+    char *vt;
+    if ((M2C_FIELD(arg0, s8 *, 0x1F34) != 0)
+        || (o = M2C_FIELD(arg0, char **, 0x20), vt = *(char **)o,
+            (*(s32 (**)(void *))(vt + 0x284))(o + *(s16 *)(vt + 0x280)) != 0)) {
+        var_2 = 1;
+    }
+    return var_2;
+}
 
 struct Unk0029B220_0;
 struct Unk0029B220_0 {
