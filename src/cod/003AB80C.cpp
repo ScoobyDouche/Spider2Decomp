@@ -320,7 +320,19 @@ extern "C" void func_003B26F4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2710);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B27A0);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_003B23C4__003B27A0(void *, ...) __asm__("func_003B23C4");
+extern "C" void func_003B26F4__003B27A0(s32, s32) __asm__("func_003B26F4");
+
+extern "C" s32 func_003B27A0(s32 param_1,s32 param_2,s32 param_3) {
+  u8 auStack_40 [32];
+  
+  func_003B23C4__003B27A0(auStack_40);
+  func_003B26F4__003B27A0(auStack_40,param_3);
+  func_003B23C4__003B27A0(param_1,auStack_40);
+  return param_1;
+}
 
 extern "C" M2C_UNK func_003B2664();
 

@@ -157,11 +157,54 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004581F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004582A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00458338);
+/* ghidra */
+typedef void code_00458338(...);
+extern "C" void * func_00457CF8__00458338(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__00458338(s32, s32) __asm__("func_00457DD0");
+extern "C" void func_00457EA4__00458338(void *, void *) __asm__("func_00457EA4");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00458394);
+extern "C" s32 func_00458338(void *param_1,s32 param_2,s32 param_3) {
+  u8 auStack_30 [16];
+  
+  func_00457CF8__00458338(auStack_30,(void *)param_2);
+  func_00457EA4__00458338(auStack_30,(void *)param_3);
+  func_00457CF8__00458338(param_1,auStack_30);
+  func_00457DD0__00458338((s32)(int)auStack_30,2);
+  return (s32)(int)param_1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004583F4);
+/* ghidra */
+typedef void code_00458394(...);
+extern "C" s32 func_00457AB0__00458394(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void * func_00457CF8__00458394(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__00458394(s32, s32) __asm__("func_00457DD0");
+extern "C" void func_00457EA4__00458394(void *, void *) __asm__("func_00457EA4");
+
+extern "C" s32 func_00458394(s32 param_1,s32 param_2,s32 param_3) {
+  u8 auStack_30 [16];
+  
+  func_00457AB0__00458394((s32)(int)auStack_30,param_2,-1);
+  func_00457EA4__00458394(auStack_30,(void *)param_3);
+  func_00457CF8__00458394((void *)param_1,auStack_30);
+  func_00457DD0__00458394((s32)(int)auStack_30,2);
+  return param_1;
+}
+
+/* ghidra */
+typedef void code_004583F4(...);
+extern "C" void * func_00457CF8__004583F4(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__004583F4(s32, s32) __asm__("func_00457DD0");
+extern "C" void func_00457EC4__004583F4(void *, void *, s32) __asm__("func_00457EC4");
+
+extern "C" s32 func_004583F4(void *param_1,s32 param_2,s32 param_3) {
+  u8 auStack_30 [16];
+  
+  func_00457CF8__004583F4(auStack_30,(void *)param_2);
+  func_00457EC4__004583F4(auStack_30,(void *)param_3,-1);
+  func_00457CF8__004583F4(param_1,auStack_30);
+  func_00457DD0__004583F4((s32)(int)auStack_30,2);
+  return (s32)(int)param_1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00458454);
 
