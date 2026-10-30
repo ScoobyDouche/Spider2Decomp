@@ -122,7 +122,12 @@ extern "C" void func_003CBD74(void *arg0, s32, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBD94);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CBB3C", func_003CBDC0);
+extern "C" void func_003CBDC0(void *arg0) {
+    f32 t = M2C_FIELD(arg0, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg0, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0xC) = -M2C_FIELD(arg0, f32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 8) = t;
+}
 
 /* D_00660C10 was {0.5f, 0.001f}: the 0.5f is func_003CBB3C's literal; the
    0.001f is referenced by nothing (a leftover pool entry). */

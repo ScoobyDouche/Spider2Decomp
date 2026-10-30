@@ -144,7 +144,14 @@ extern "C" s32 func_0044F0F8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044F148);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044F42C);
+extern "C" s32 func_0044F42C(void *arg0) {
+    u16 temp_4;
+    temp_4 = M2C_FIELD(arg0, u16 *, 0x6C);
+    if (!(temp_4 & 2)) {
+        return ((temp_4 & 1) == 0) ? 1 : 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044F454);
 

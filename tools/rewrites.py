@@ -29,6 +29,7 @@ Rewrites (names for --only):
   addrconst data-range integer constant -> &D_x
   ptrstep  typed pointer stepped by bytes -> by elements
   u2f      spelled-out unsigned->float conversion -> (f32)(u32)y
+  unaligned M2C_UNALIGNED32 load -> char-struct copy
   rotate   m2c_batch.rotate_stores
 """
 import glob, json, re, struct, sys
@@ -428,6 +429,20 @@ def u2f(cpp, name, asm):
     return [c] if c != cpp else []
 
 
+UNAL = re.compile(r"^(\s+)(.+?) = M2C_UNALIGNED32\((.*)\);$", re.M)
+
+
+def unaligned(cpp, name, asm):
+    """`x = M2C_UNALIGNED32(y)` -> a 4-byte char-struct copy (lwl/lwr, swl/swr)."""
+    if "M2C_UNALIGNED32" not in cpp:
+        return []
+    c = UNAL.sub(lambda m: f"{m.group(1)}*(sm2_b4 *)&({m.group(2)}) = *(sm2_b4 *)&({m.group(3)});", cpp)
+    if c == cpp:
+        return []
+    j = c.find('extern "C"')
+    return [c[:j] + "struct sm2_b4 { char c[4]; };\n" + c[j:]]
+
+
 def _split_args(s):
     out, d, cur = [], 0, ""
     for ch in s:
@@ -526,7 +541,7 @@ def rotate(cpp, name, asm):
 
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
-             retvoid, retarg, sign, addrconst, ptrstep, u2f, sfield, rotate)}
+             retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, sfield, rotate)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 
