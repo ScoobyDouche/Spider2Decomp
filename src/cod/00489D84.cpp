@@ -1945,7 +1945,20 @@ extern "C" void func_0048E628(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E644);
+extern "C" void *D_005E20C0__0048E644 __asm__("D_005E20C0");
+extern "C" void *func_0038BB20__0048E644(void *, s32) __asm__("func_0038BB20");
+extern "C" void func_0038A35C__0048E644(void *, void *) __asm__("func_0038A35C");
+struct V3_0048E644 { f32 x, y, z; V3_0048E644() {} V3_0048E644(const V3_0048E644 &o) { x = o.x; y = o.y; z = o.z; } };
+extern "C" s32 func_0048E644(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 4;
+    void *o = func_0038BB20__0048E644(M2C_FIELD(D_005E20C0__0048E644, void **, 0x68), p[-4]);
+    if (o != 0) {
+        V3_0048E644 v(*(V3_0048E644 *)(p - 3));
+        func_0038A35C__0048E644(o, &v);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

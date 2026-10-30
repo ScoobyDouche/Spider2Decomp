@@ -336,7 +336,16 @@ extern "C" void func_004F38F8(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F3940);
+struct S12_4F3940 { s32 a, b, c; };
+extern "C" void func_004F3940(s32, void *arg1, s32 *dst, s32 *src) {
+    *dst = (*dst + 3) & ~3;
+    *src = (*src + 3) & ~3;
+    for (s32 i = 0; i < M2C_FIELD(arg1, s32 *, 0x28); i++) {
+        *(S12_4F3940 *)*dst = *(S12_4F3940 *)*src;
+        *dst += 0xC;
+        *src += 0xC;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F39C4);
 
@@ -391,7 +400,16 @@ extern "C" void func_004F509C(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F50E4);
+struct S12_4F50E4 { s32 a, b, c; };
+extern "C" void func_004F50E4(s32, void *arg1, s32 *dst, s32 *src) {
+    *dst = (*dst + 3) & ~3;
+    *src = (*src + 3) & ~3;
+    for (s32 i = 0; i < M2C_FIELD(arg1, s32 *, 0x28); i++) {
+        *(S12_4F50E4 *)*dst = *(S12_4F50E4 *)*src;
+        *dst += 0xC;
+        *src += 0xC;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F5168);
 
@@ -435,7 +453,16 @@ extern "C" void func_004F6600(s32, void *arg1, s32 *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F6648);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F6698);
+struct S12_4F6698 { s32 a, b, c; };
+extern "C" void func_004F6698(s32, void *arg1, s32 *dst, s32 *src) {
+    *dst = (*dst + 3) & ~3;
+    *src = (*src + 3) & ~3;
+    for (s32 i = 0; i < M2C_FIELD(arg1, s32 *, 0x28); i++) {
+        *(S12_4F6698 *)*dst = *(S12_4F6698 *)*src;
+        *dst += 0xC;
+        *src += 0xC;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F671C);
 
@@ -490,7 +517,16 @@ extern "C" void func_004F6C70(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F6CB8);
+struct S12_4F6CB8 { s32 a, b, c; };
+extern "C" void func_004F6CB8(s32, void *arg1, s32 *dst, s32 *src) {
+    *dst = (*dst + 3) & ~3;
+    *src = (*src + 3) & ~3;
+    for (s32 i = 0; i < M2C_FIELD(arg1, s32 *, 0x28); i++) {
+        *(S12_4F6CB8 *)*dst = *(S12_4F6CB8 *)*src;
+        *dst += 0xC;
+        *src += 0xC;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F6D3C);
 
