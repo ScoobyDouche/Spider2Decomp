@@ -91,11 +91,32 @@ extern "C" void func_0038F760(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = (s32) ((M2C_FIELD(arg0, s32 *, 0x90)) & ~4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F784);
+struct V2_0038F784 { f32 x, y; };
+extern "C" void func_0038F784(void *arg0, f32 fparg0) {
+    V2_0038F784 v;
+    v.x = fparg0;
+    v.y = fparg0;
+    M2C_FIELD(arg0, f32 *, 0x78) = v.x;
+    M2C_FIELD(arg0, f32 *, 0x7C) = fparg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F7A0);
+struct V2_0038F7A0 { f32 x, y; };
+extern "C" void func_0038F7A0(void *arg0, f32 fparg0, f32 fparg1) {
+    V2_0038F7A0 v;
+    v.x = fparg0;
+    v.y = fparg1;
+    M2C_FIELD(arg0, f32 *, 0x78) = fparg0;
+    M2C_FIELD(arg0, f32 *, 0x7C) = fparg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F7BC);
+struct V2_0038F7BC { f32 x, y; };
+extern "C" void func_0038F7BC(void *arg0, f32 fparg0, f32 fparg1) {
+    V2_0038F7BC v;
+    v.x = fparg0;
+    v.y = fparg1;
+    M2C_FIELD(arg0, f32 *, 0x80) = fparg0;
+    M2C_FIELD(arg0, f32 *, 0x84) = fparg1;
+}
 
 struct Unk0038F7D8_0;
 struct Unk0038F7D8_0 {
@@ -125,7 +146,14 @@ extern "C" void func_0038F7E8(s32 arg0, s32 arg1) {
     func_00457DD0(arg1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038F81C);
+struct V2_0038F81C { f32 x, y; };
+extern "C" void func_0038F81C(void *arg0, f32 fparg0, f32 fparg1) {
+    V2_0038F81C v;
+    v.x = fparg0;
+    v.y = fparg1;
+    M2C_FIELD(arg0, f32 *, 0x70) = fparg0;
+    M2C_FIELD(arg0, f32 *, 0x74) = fparg1;
+}
 
 struct Unk0038F838_0;
 struct Unk0038F838_0 {
