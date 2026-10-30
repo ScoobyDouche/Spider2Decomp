@@ -224,7 +224,51 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6A5C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6C54);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E7768);
+/* m2c --context */
+extern "C" void func_0030245C__001E7768(void *, s32) __asm__("func_0030245C");
+extern "C" void func_001E7768(void *arg0) {
+    void **temp_5_3;
+    void **temp_6;
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_4;
+    void *temp_4_2;
+    void *temp_4_3;
+    void *temp_4_4;
+    void *temp_5;
+    void *temp_5_2;
+
+    temp_4 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_4, s32 *, 0x1C) | 0x20000000);
+    temp_3 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_3, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_3, s32 *, 0x1C) | 0x10000000);
+    temp_4_2 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_4_2, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_4_2, s32 *, 0x1C) | 0x02000000);
+    temp_3_2 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_3_2, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_3_2, s32 *, 0x1C) | 0x40000000);
+    temp_4_3 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_4_3, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_4_3, s32 *, 0x1C) | 0x10);
+    temp_3_3 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_3_3, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_3_3, s32 *, 0x1C) | 0x40);
+    temp_4_4 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_4_4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_4_4, s32 *, 0x1C) | 0x02000000);
+    temp_5 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_5, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_5, s32 *, 0x1C) | 0x200);
+    temp_6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void ***, 4);
+    temp_5_2 = *temp_6;
+    if (M2C_FIELD(temp_5_2, s32 (**)(void *), 0x22C)((void *)temp_6 + M2C_FIELD(temp_5_2, s16 *, 0x228)) != 0) {
+        temp_5_3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void ***, 4);
+        temp_3_4 = *temp_5_3;
+        temp_2 = M2C_FIELD(temp_3_4, void * (**)(void *), 0x234)((void *)temp_5_3 + M2C_FIELD(temp_3_4, s16 *, 0x230));
+        if (M2C_FIELD(temp_2, s32 *, 0xC) & 0x80000) {
+            func_0030245C__001E7768(temp_2, 0);
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x200);
+}
 
 struct Unk001E7884_0;
 struct Unk001E7884_0 {

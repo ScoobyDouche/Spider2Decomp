@@ -35,6 +35,8 @@ Rewrites (names for --only):
   rotate   m2c_batch.rotate_stores
   vcargs   virtual call: drop trailing args m2c read from leftover registers
            (one call at a time, 1..n), each also as a real C++ virtual call
+  dcargs   direct call to a function declared here (`func_X__Y`): drop trailing
+           args, in the declaration and every call
 """
 import glob, json, re, struct, sys
 from pathlib import Path
@@ -599,6 +601,32 @@ def vcargs(cpp, name, asm):
     return out[:12]
 
 
+DECL = re.compile(r'^extern "C" (.*?)\b(func_\w+__\w+)\((.*)\) __asm__\("func_\w+"\);$', re.M)
+
+
+def dcargs(cpp, name, asm):
+    out = []
+    for d in DECL.finditer(cpp):
+        f, ps = d.group(2), _split_args(d.group(3))
+        if not ps or ps == ["void"] or ps[-1] == "...":
+            continue
+        calls = []
+        for m in re.finditer(rf"\b{f}\(", cpp[d.end():]):
+            st = d.end() + m.end()
+            e = _close(cpp, st)
+            calls.append((st, e))
+        if not calls or any(len(_split_args(cpp[st:e])) != len(ps) for st, e in calls if e > st):
+            continue
+        for k in range(1, len(ps) + 1):
+            v, pos = cpp[:d.start(3)] + (", ".join(ps[:len(ps) - k]) or "void") + cpp[d.end(3):d.end()], d.end()
+            for st, e in calls:
+                a = _split_args(cpp[st:e])
+                v += cpp[pos:st] + ", ".join(a[:len(a) - k])
+                pos = e
+            out.append(v + cpp[pos:])
+    return out[:12]
+
+
 def sfield(cpp, name, asm):
     return M.struct_fields(cpp)
 
@@ -610,7 +638,7 @@ def rotate(cpp, name, asm):
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
              retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate,
-             vcargs)}
+             vcargs, dcargs)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 

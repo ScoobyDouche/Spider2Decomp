@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdarg.h>
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E08F4);
 
@@ -6,9 +7,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E09DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E0A40);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1310);
+extern "C" void func_002E1310(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    va_end(ap);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1338);
+extern "C" void func_002E1338(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    va_end(ap);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1360);
 

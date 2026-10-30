@@ -107,6 +107,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - before reload, a virtual call's `this' delta load (lh) goes ahead of the address of its
    vtable entry (addiu from the same base and offset) up to two priority levels more urgent
    (game 291 to 29), so the entry address reuses the vtable pointer's register
+ - EABI varargs on the R5900 reserve no FP-register save area (the FP argument registers are never
+   saved there): the frame holds only the unnamed GPR argument slots, as in the game
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -121,6 +123,19 @@ index c4e29c77..5ad2d89b 100644
  	      || ! stmt_loop_nest_empty ()
  		 /* The structure value address is used and modified in the
  		    loop below.  It does not seem worth th effort to save and
+diff --git a/ee/gcc/config/mips/abi64.h b/ee/gcc/config/mips/abi64.h
+index aed62fe5..84f1b0a4 100644
+--- a/ee/gcc/config/mips/abi64.h
++++ b/ee/gcc/config/mips/abi64.h
+@@ -112,7 +112,7 @@ extern struct rtx_def *mips_function_value ();
+       int mips_save_gp_regs =						\
+         MAX_ARGS_IN_REGISTERS - (CUM).arg_words - mips_off;		\
+       int mips_save_fp_regs =						\
+-        (mips_abi != ABI_EABI ? 0					\
++        (mips_abi != ABI_EABI || TARGET_MIPS5900 ? 0			\
+ 	 : MAX_ARGS_IN_REGISTERS - (CUM).fp_arg_words - mips_fp_off);	\
+ 									\
+       if (mips_save_gp_regs < 0)					\
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
 index ead57073..94b06fd2 100644
 --- a/ee/gcc/config/mips/mips.c

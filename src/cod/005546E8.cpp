@@ -389,7 +389,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A55C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A648);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A6F4);
+#include <stdarg.h>
+extern "C" s32 func_0055A6F4(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    va_end(ap);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A720);
 

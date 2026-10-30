@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdarg.h>
 #include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BA738);
@@ -35,7 +36,11 @@ extern "C" void func_003BAB38(void *arg0, void *arg1, s32 *arg2) {
     *arg2 = (temp_3 + (M2C_FIELD(arg0, s32 *, 0x28) * 0x24)) - (s32) arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB5C);
+extern "C" void func_003BAB5C(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    va_end(ap);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB84);
 
