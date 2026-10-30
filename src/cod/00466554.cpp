@@ -78,19 +78,102 @@ extern "C" void func_0046692C(void) {
 extern "C" void func_00466954(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_0046695C);
+/* m2c --context */
+extern "C" void func_003C7EF0__0046695C(s32) __asm__("func_003C7EF0");
+struct LNB_0046695C { LNB_0046695C *next; LNB_0046695C *prev; };
+struct LN_0046695C : LNB_0046695C { s32 data; };
+struct LIB_0046695C {
+    LNB_0046695C *node;
+    LIB_0046695C(LNB_0046695C *x) : node(x) {}
+    LIB_0046695C() {}
+    void incr() { node = node->next; }
+    bool operator!=(const LIB_0046695C &x) const { return node != x.node; }
+};
+struct LI_0046695C : LIB_0046695C {
+    LI_0046695C(LN_0046695C *x) : LIB_0046695C(x) {}
+    LI_0046695C() {}
+    LI_0046695C(const LI_0046695C &x) : LIB_0046695C(x.node) {}
+    s32 &operator*() const { return ((LN_0046695C *)node)->data; }
+    LI_0046695C &operator++() { incr(); return *this; }
+};
+struct LL_0046695C { LN_0046695C *node; LI_0046695C begin() { return (LN_0046695C *)node->next; } LI_0046695C end() { return node; } };
+extern "C" void func_0046695C(s32 arg0, void *arg1) {
+    M2C_UNK *sp0;
+    M2C_UNK **sp10;
+    M2C_UNK **temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *temp_3_2;
+    void *temp_16;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_004669D0);
+    LI_0046695C it = ((LL_0046695C *)((char *)arg1 + 4))->begin();
+    LI_0046695C e = ((LL_0046695C *)((char *)arg1 + 4))->end();
+    for (; it != e; ++it) {
+        temp_16 = (*(void * *)&*it);
+        if (temp_16 != NULL) {
+            if (M2C_FIELD(temp_16, s32 *, 8) & 8) {
+                func_003C7EF0__0046695C(M2C_FIELD(temp_16, s32 *, 0));
+            }
+            func_003C7EF0__0046695C((s32) temp_16);
+        }
+    }
+}
+
+/* m2c --context */
+extern "C" void func_001395AC__004669D0(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__004669D0(s32) __asm__("func_003C7EF0");
+extern "C" void func_0046E3D0__004669D0(void *) __asm__("func_0046E3D0");
+struct LNB_004669D0 { LNB_004669D0 *next; LNB_004669D0 *prev; };
+struct LN_004669D0 : LNB_004669D0 { s32 data; };
+struct LIB_004669D0 {
+    LNB_004669D0 *node;
+    LIB_004669D0(LNB_004669D0 *x) : node(x) {}
+    LIB_004669D0() {}
+    void incr() { node = node->next; }
+    bool operator!=(const LIB_004669D0 &x) const { return node != x.node; }
+};
+struct LI_004669D0 : LIB_004669D0 {
+    LI_004669D0(LN_004669D0 *x) : LIB_004669D0(x) {}
+    LI_004669D0() {}
+    LI_004669D0(const LI_004669D0 &x) : LIB_004669D0(x.node) {}
+    s32 &operator*() const { return ((LN_004669D0 *)node)->data; }
+    LI_004669D0 &operator++() { incr(); return *this; }
+};
+struct LL_004669D0 { LN_004669D0 *node; LI_004669D0 begin() { return (LN_004669D0 *)node->next; } LI_004669D0 end() { return node; } };
+extern "C" void func_004669D0(s32 arg0, void *arg1) {
+    M2C_UNK *sp0;
+    M2C_UNK **sp10;
+    M2C_UNK **temp_2;
+    M2C_UNK *temp_3;
+    M2C_UNK *temp_3_2;
+    s32 temp_17;
+    void *temp_16;
+    void *temp_4;
+
+    LI_004669D0 it = ((LL_004669D0 *)((char *)arg1 + 4))->begin();
+    LI_004669D0 e = ((LL_004669D0 *)((char *)arg1 + 4))->end();
+    for (; it != e; ++it) {
+        temp_17 = (*(s32 *)&*it);
+        temp_16 = temp_17 + 0x18;
+        if (temp_17 != 0) {
+            func_0046E3D0__004669D0(temp_16);
+            temp_4 = M2C_FIELD(temp_16, void **, 4);
+            if (temp_4 != NULL) {
+                func_001395AC__004669D0(temp_4, 0xC);
+            }
+            func_003C7EF0__004669D0(temp_17);
+        }
+    }
+}
 
 extern "C" s32 func_0042047C(M2C_UNK *);
 extern "C" s32 D_006090D4;
 extern "C" s32 D_006090D8;
-extern "C" M2C_UNK func_0046695C;
-extern "C" M2C_UNK func_004669D0;
+extern "C" M2C_UNK func_0046695C__ext __asm__("func_0046695C");
+extern "C" M2C_UNK func_004669D0__ext __asm__("func_004669D0");
 
 extern "C" void func_00466A50(void) {
-    D_006090D4 = func_0042047C(&func_0046695C);
-    D_006090D8 = func_0042047C(&func_004669D0);
+    D_006090D4 = func_0042047C(&func_0046695C__ext);
+    D_006090D8 = func_0042047C(&func_004669D0__ext);
 }
 
 extern "C" void func_00466A8C(void) {

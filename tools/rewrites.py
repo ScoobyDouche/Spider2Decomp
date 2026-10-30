@@ -40,6 +40,8 @@ Rewrites (names for --only):
   hret     void function whose tail sets $2 = K: return K, with the first wrapping
            `if (x != 0) {` turned into `if (x == 0) return K;` (handlers' null checks)
   gotoret  m2c `goto L;` where L only returns -> that return in place (each goto alone, then all)
+  listiter m2c's walk of an SGI list<T> (`sp0 = node->next; do {..} while (sp0 != sp10)`) ->
+           begin()/end() iterator objects on the stack (base-class iterator, as in the game's STL)
   dcargs   direct call to a function declared here (`func_X__Y`): drop trailing
            args, in the declaration and every call
 """
@@ -586,6 +588,51 @@ def gotoret(cpp, name, asm):
     return out[:10]
 
 
+LISTHDR = """struct LNB_{a} {{ LNB_{a} *next; LNB_{a} *prev; }};
+struct LN_{a} : LNB_{a} {{ s32 data; }};
+struct LIB_{a} {{
+    LNB_{a} *node;
+    LIB_{a}(LNB_{a} *x) : node(x) {{}}
+    LIB_{a}() {{}}
+    void incr() {{ node = node->next; }}
+    bool operator!=(const LIB_{a} &x) const {{ return node != x.node; }}
+}};
+struct LI_{a} : LIB_{a} {{
+    LI_{a}(LN_{a} *x) : LIB_{a}(x) {{}}
+    LI_{a}() {{}}
+    LI_{a}(const LI_{a} &x) : LIB_{a}(x.node) {{}}
+    s32 &operator*() const {{ return ((LN_{a} *)node)->data; }}
+    LI_{a} &operator++() {{ incr(); return *this; }}
+}};
+struct LL_{a} {{ LN_{a} *node; LI_{a} begin() {{ return (LN_{a} *)node->next; }} LI_{a} end() {{ return node; }} }};
+"""
+LISTPAT = re.compile(r"^( +)(\w+) = M2C_FIELD\((\w+), [^,]*\*\*\*, (0x\w+|\d+)\);\n"
+                     r"\1(\w+) = \*\2;\n\1(sp\w+) = \2;\n\1(sp\w+) = \5;\n"
+                     r"\1if \(\5 != \2\) \{\n\1    do \{\n(.*?)"
+                     r"\1        (\w+) = M2C_FIELD\(\7, [^,]*, 0\);\n\1        \7 = \9;\n"
+                     r"\1    \} while \(\9 != \6\);\n\1\}\n", re.S | re.M)
+
+
+def listiter(cpp, name, asm):
+    m = LISTPAT.search(cpp)
+    if not m:
+        return []
+    a, ind, base, off, it = name[5:], m.group(1), m.group(3), m.group(4), m.group(7)
+    body = m.group(8)
+    body = re.sub(rf"M2C_FIELD\({it}, ([^,]*?) ?\*, 8\)", r"(*(\1 *)&*it)", body)
+    body = re.sub(rf"\b{it}\b", "it.node", body)
+    body = "\n".join(l[4:] if l.startswith(ind + "        ") else l for l in body.split("\n"))
+    lst = f"((LL_{a} *)((char *){base} + {off}))"
+    new = (f"{ind}LI_{a} it = {lst}->begin();\n{ind}LI_{a} e = {lst}->end();\n"
+           f"{ind}for (; it != e; ++it) {{\n{body}{ind}}}\n")
+    c = cpp[:m.start()] + new + cpp[m.end():]
+    fm = re.search(rf'^extern "C" [^\n]*\b{name}\(', c, re.M)
+    if not fm:
+        return []
+    c = c[:fm.start()] + LISTHDR.format(a=a) + c[fm.start():]
+    return [c]
+
+
 FLAG = re.compile(r"^( +)(\w+) = ([01]);\n((?:\1(?!.*\b\2\b)[^\n]*\n)*?)\1if \((.*)\) \{\n\1    \2 = ([01]);\n\1\}$", re.M)
 
 
@@ -735,7 +782,7 @@ def rotate(cpp, name, asm):
 REWRITES = {f.__name__.replace("else_default", "else"): f for f in
             (early, else_default, comma, andsplit, boolvar, tern, vcbyte, vecdtor, fpool, arghoist,
              retvoid, retarg, sign, addrconst, ptrstep, u2f, unaligned, emptyloop, globalbase, sfield, rotate,
-             vcargs, dcargs, flagret, gotoret, hret)}
+             vcargs, dcargs, flagret, gotoret, hret, listiter)}
 REWRITES["bool"] = REWRITES.pop("boolvar")
 
 
