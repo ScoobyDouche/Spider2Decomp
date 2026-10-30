@@ -316,7 +316,16 @@ extern "C" void func_0048AAD8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048AAF4);
+extern "C" void func_0058BA2C__0048AAF4(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048AAF4 { f32 x, y, z; V3_0048AAF4() {} V3_0048AAF4(const V3_0048AAF4 &o) { x = o.x; y = o.y; z = o.z; } };
+extern "C" s32 func_0048AAF4(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 3;
+    V3_0048AAF4 v(*(V3_0048AAF4 *)p[-3]);
+    func_0058BA2C__0048AAF4(p - 3, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1481,7 +1490,16 @@ extern "C" void func_0048DA58(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DA74);
+extern "C" void func_0058BA2C__0048DA74(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DA74 { f32 x, y, z; V3_0048DA74() {} V3_0048DA74(const V3_0048DA74 &o) { x = o.x; y = o.y; z = o.z; } };
+extern "C" s32 func_0048DA74(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DA74 v(*(V3_0048DA74 *)p[-1]);
+    func_0058BA2C__0048DA74(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1489,7 +1507,17 @@ extern "C" void func_0048DAD8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DAF4);
+extern "C" void func_0058BA2C__0048DAF4(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DAF4 { f32 x, y, z; V3_0048DAF4() {} V3_0048DAF4(const V3_0048DAF4 &o) { x = o.x; y = o.y; z = o.z; } };
+struct O_0048DAF4 { char pad[0xC]; V3_0048DAF4 pos; };
+extern "C" s32 func_0048DAF4(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DAF4 v(((O_0048DAF4 *)p[-1])->pos);
+    func_0058BA2C__0048DAF4(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1525,7 +1553,16 @@ extern "C" void func_0048DC14(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DC30);
+extern "C" void func_0058BA2C__0048DC30(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DC30 { f32 x, y, z; V3_0048DC30() {} V3_0048DC30(const V3_0048DC30 &o) { x = o.x; y = o.y; z = o.z; } };
+extern "C" s32 func_0048DC30(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DC30 v(*(V3_0048DC30 *)p[-1]);
+    func_0058BA2C__0048DC30(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1533,7 +1570,17 @@ extern "C" void func_0048DC94(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DCB0);
+extern "C" void func_0058BA2C__0048DCB0(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DCB0 { f32 x, y, z; V3_0048DCB0() {} V3_0048DCB0(const V3_0048DCB0 &o) { x = o.x; y = o.y; z = o.z; } };
+struct O_0048DCB0 { char pad[0xC]; V3_0048DCB0 pos; };
+extern "C" s32 func_0048DCB0(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DCB0 v(((O_0048DCB0 *)p[-1])->pos);
+    func_0058BA2C__0048DCB0(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1541,7 +1588,17 @@ extern "C" void func_0048DD18(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DD34);
+extern "C" void func_0058BA2C__0048DD34(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DD34 { f32 x, y, z; V3_0048DD34() {} V3_0048DD34(const V3_0048DD34 &o) { x = o.x; y = o.y; z = o.z; } };
+struct O_0048DD34 { char pad[0x18]; V3_0048DD34 pos; };
+extern "C" s32 func_0048DD34(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DD34 v(((O_0048DD34 *)p[-1])->pos);
+    func_0058BA2C__0048DD34(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1577,7 +1634,16 @@ extern "C" void func_0048DE54(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048DE70);
+extern "C" void func_0058BA2C__0048DE70(void *, void *, s32) __asm__("func_0058BA2C");
+struct V3_0048DE70 { f32 x, y, z; V3_0048DE70() {} V3_0048DE70(const V3_0048DE70 &o) { x = o.x; y = o.y; z = o.z; } };
+extern "C" s32 func_0048DE70(s32 arg0, void *arg1) {
+    s32 *p = M2C_FIELD(arg1, s32 **, 0x104);
+    M2C_FIELD(arg1, s32 **, 0x104) = p - 1;
+    V3_0048DE70 v(*(V3_0048DE70 *)p[-1]);
+    func_0058BA2C__0048DE70(p - 1, &v, 0xc);
+    M2C_FIELD(arg1, s32 *, 0x104) += 0xc;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1689,7 +1755,22 @@ extern "C" void func_0048E120(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E13C);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_003E5734__0048E13C(f32, s32) __asm__("func_003E5734");
+
+extern "C" u32 func_0048E13C(s32 param_1,s32 param_2) {
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = D_005E2710;
+  iVar1 = *(int *)((int)param_2 + 0x104);
+  *(int *)((int)param_2 + 0x104) = iVar1 + -4;
+  if ((s32)*(int *)(iVar2 + 0x1c4) != 0) {
+    func_003E5734__0048E13C(*(float *)(iVar1 + -4), (s32)*(int *)(iVar2 + 0x1c4));
+  }
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
