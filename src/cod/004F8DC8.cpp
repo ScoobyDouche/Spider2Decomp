@@ -664,7 +664,17 @@ extern "C" s32 *func_00508B5C(void *arg0, s32 arg1) {
     return (s32 *)var_4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00508B94);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_00679B20;
+
+extern "C" int func_00508B94(int param_1) {
+  if (!((u32)*(u16 *)(param_1 + 0xc) == (s32)(char)(&D_00679B20)[*(u8 *)(param_1 + 0x11)])) {
+    return param_1 + (char)(&D_00679B20)[*(u8 *)(param_1 + 0x11)];
+  }
+  return 0;
+  return param_1 + (char)(&D_00679B20)[*(u8 *)(param_1 + 0x11)];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00508BC8);
 

@@ -64,7 +64,30 @@ extern "C" void func_0047EBD4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0047E760", func_0047EBF0);
+/* ghidra */
+typedef s32 code_0047EBF0(...);
+extern "C" void * func_00108C30__0047EBF0(void *, s32) __asm__("func_00108C30");
+extern "C" void func_0017923C__0047EBF0(void *) __asm__("func_0017923C");
+extern "C" s32 func_0040FCB8__0047EBF0(void *) __asm__("func_0040FCB8");
+
+extern "C" s32 func_0047EBF0(s32 param_1,void *param_2) {
+  int iVar1;
+  s32 lVar2;
+  void *pvVar3;
+  
+  pvVar3 = (void *)(*(int *)((int)param_2 + 0x104) + -4);
+  *(void **)((int)param_2 + 0x104) = pvVar3;
+  lVar2 = func_0040FCB8__0047EBF0(pvVar3);
+  if (lVar2 == 0) {
+    return 1;
+  }
+  iVar1 = *(int *)lVar2;
+  pvVar3 = (void *)(**(code_0047EBF0 **)(iVar1 + 0x214))
+                             ((int)(int *)lVar2 + (int)*(short *)(iVar1 + 0x210));
+  pvVar3 = func_00108C30__0047EBF0(pvVar3,0x32);
+  func_0017923C__0047EBF0(pvVar3);
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

@@ -204,7 +204,12 @@ extern "C" void func_00526654(void **arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526684);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_005266C8);
+extern "C" void func_005266C8(void **arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        char *vt = (char *)*arg0;
+        (*(void (**)(void *, s32))(vt + 0x2C))((char *)arg0 + *(s16 *)(vt + 0x28), arg1);
+    }
+}
 
 extern "C" M2C_UNK func_00558664();
 
@@ -214,7 +219,12 @@ extern "C" void func_005266F8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526718);
+extern "C" void func_00526718(void **arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        char *vt = (char *)*arg0;
+        (*(void (**)(void *, s32))(vt + 0x3C))((char *)arg0 + *(s16 *)(vt + 0x38), arg1);
+    }
+}
 
 struct func_00526748_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f(); };
 extern "C" void func_00526748(void **arg0) {

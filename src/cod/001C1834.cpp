@@ -27,7 +27,29 @@ extern "C" void func_001C1FB8(Unk001C1FB8_0* a4, float f12) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C1834", func_001C1FC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C1834", func_001C20AC);
+/* m2c --context */
+extern "C" void func_001596C4__001C20AC(void *, f32) __asm__("func_001596C4");
+extern "C" s32 func_001C1FC0__001C20AC(void *) __asm__("func_001C1FC0");
+extern "C" s32 func_001C20AC(void *arg0, f32 fparg0) {
+    M2C_UNK (*temp_6)(void *, s32);
+    s32 temp_2;
+    void **temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    func_001596C4__001C20AC(arg0, fparg0);
+    temp_2 = func_001C1FC0__001C20AC(arg0);
+    if (!((temp_2 != 0) && (M2C_FIELD(arg0, s8 *, 0x2C) == 0))) {
+        return 1;
+    }
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(arg0, s8 *, 0x2C) = 1;
+    temp_2_2 = M2C_FIELD(temp_3, void **(**)(void *), 0x6C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x68));
+    temp_3_2 = *temp_2_2;
+    temp_6 = M2C_FIELD(temp_3_2, M2C_UNK (**)(void *, s32), 0x53C);
+    temp_6((char *)temp_2_2 + M2C_FIELD(temp_3_2, s16 *, 0x538), temp_2);
+    return 1;
+}
 
 extern "C" M2C_UNK func_001C0A84();
 
