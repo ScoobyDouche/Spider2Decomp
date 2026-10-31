@@ -306,38 +306,39 @@ def gather():
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>SM2 decomp</title>
 <style>
 :root{--bg:#0e1117;--panel:#161b22;--line:#262c36;--fg:#d6dde6;--dim:#7d8590;--acc:#3fb950;--y:#d29922;--o:#db6d28;--r:#a1403a;--g:#2a313c;--b:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 ui-sans-serif,system-ui,sans-serif}
-header{display:flex;align-items:baseline;gap:24px;padding:14px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:16px;margin:0;font-weight:600}.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
-.dim{color:var(--dim)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px 20px}
-.p{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
-.p h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 8px;font-weight:600}
-canvas{width:100%;display:block}pre{margin:0;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:hidden}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font:12px/1.35 ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:18px;padding:6px 14px;border-bottom:1px solid var(--line);flex:none}
+h1{font-size:14px;margin:0;font-weight:600;white-space:nowrap}.big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:8px 14px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.p h2{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin:0 0 5px;font-weight:600;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{flex:1;min-height:0;overflow:auto}
+canvas{width:100%;display:block;flex:none}pre{margin:0;font:11px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap}
 .bar{height:8px;background:var(--g);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
-table{width:100%;border-collapse:collapse}td{padding:3px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;color:var(--dim)}.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.ok{color:var(--acc)}.bad{color:#f85149}.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--g);color:var(--dim)}
+table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+.leg{flex:none}.leg span{display:inline-flex;align-items:center;gap:4px;margin-right:9px;color:var(--dim);font-size:11px}.leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.ok{color:var(--acc)}.bad{color:#f85149}.tag{font-size:10px;padding:1px 6px;border-radius:9px;background:var(--g);color:var(--dim);text-transform:none;letter-spacing:0}
 #tip{position:fixed;pointer-events:none;background:#000c;padding:4px 8px;border-radius:4px;font:12px ui-monospace,monospace;display:none}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
 </style></head><body>
-<header><h1>Spider-Man 2 PS2 decomp</h1><div><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
-<div style="flex:1"><div class="bar" style="height:12px"><i id="pbar" style="width:0"></i></div><div class="dim" id="goal" style="margin-top:4px"></div></div>
+<header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
+<div style="flex:1;min-width:120px"><div class="bar" style="height:10px"><i id="pbar" style="width:0"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
 <div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
-  <canvas id="map" data-h="150" style="height:150px;"></canvas>
-  <div class="leg" style="margin-top:8px"><span><i style="background:var(--acc)"></i>in C++</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
- <div class="p" style="grid-column:span 4"><h2>Candidate distance, unplaced functions</h2><canvas id="hist" data-h="170" style="height:170px;"></canvas>
-  <div class="leg"><span><i style="background:var(--b)"></i>m2c survey</span><span><i style="background:#bc8cff"></i>Ghidra survey</span></div></div>
- <div class="p" style="grid-column:span 4"><h2>Placed, last 36 h (from commit messages)</h2><canvas id="gains" data-h="170" style="height:170px;"></canvas></div>
- <div class="p" style="grid-column:span 4"><h2>CPU / memory</h2><canvas id="cpu" data-h="90" style="height:90px;"></canvas><canvas id="cpuh" data-h="70" style="height:70px;margin-top:6px"></canvas><div class="dim" id="memt"></div></div>
- <div class="p" style="grid-column:span 5"><h2>Running jobs</h2><table id="jobs"></table></div>
- <div class="p" style="grid-column:span 7"><h2>Logs</h2><div id="logs"></div></div>
- <div class="p" style="grid-column:span 6"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:6px"></div><pre id="code"></pre></div>
- <div class="p" style="grid-column:span 6"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:6px"></div><pre id="gcode"></pre></div>
- <div class="p" style="grid-column:span 12"><h2>Claude Code tokens, last 7 days (from local transcripts, all projects)</h2>
-  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px"><canvas id="tok" data-h="170" style="height:170px;"></canvas><div><table id="toksum"></table><table id="tokmod" style="margin-top:8px"></table></div></div>
-  <div class="leg" style="margin-top:6px"><span><i style="background:#3fb950"></i>output</span><span><i style="background:#58a6ff"></i>input (uncached)</span><span><i style="background:#d29922"></i>cache write</span><span><i style="background:#3b4350"></i>cache read</span><span class="dim">· plan-limit % isn't stored locally; use /usage for that</span></div></div>
- <div class="p" style="grid-column:span 12"><h2>Recent commits</h2><table id="commits"></table></div>
+  <canvas id="map" data-h="84" style="height:84px;"></canvas>
+  <div class="leg" style="margin-top:5px"><span><i style="background:var(--acc)"></i>in C++</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Candidate distance, unplaced</h2><canvas id="hist" data-h="120" style="height:120px;"></canvas>
+  <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
+ <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
+ <div class="p" style="grid-column:span 4"><h2>Claude tokens, 7 days <span class="tag">/usage for plan %</span></h2>
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
+  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span><i style="background:#3b4350"></i>cache r</span></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
+ <div class="p" style="grid-column:span 3"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:4px;flex:none"></div><pre id="gcode" class="sc"></pre></div>
 </div><div id="tip"></div>
 <script>
 const $=id=>document.getElementById(id), C={0:'#3fb950',1:'#d29922',2:'#db6d28',3:'#a1403a',4:'#3b4350',5:'#20252d'};
@@ -370,7 +371,7 @@ function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clea
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   x.fillStyle='#d6dde6';x.fillText(fmt(tot(d)),i*g+g/2,y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(i==6?'today':d.day,i*g+g/2,h-6)});
  const sum=a=>K.reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
- const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim">out '+fmt(o.out)+' · in '+fmt(o.in)+' · cache w '+fmt(o.cw)+' · r '+fmt(o.cr)+'</td></tr>';
+ const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim">out '+fmt(o.out)+'</td></tr>';
  $('toksum').innerHTML=row('Today',T)+row('7 days',W);
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
@@ -388,10 +389,10 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
  $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% of machine</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
- $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-6).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
+ $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
- $('commits').innerHTML=S.commits.slice().reverse().slice(0,10).map(c=>'<tr><td class="dim">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</td><td class="dim">'+c.h+'</td><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'</td></tr>').join('')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td class="dim" style="white-space:nowrap">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</td><td class="dim">'+c.h+'</td><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'</td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
 
