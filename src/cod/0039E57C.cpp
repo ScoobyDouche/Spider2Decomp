@@ -119,4 +119,46 @@ extern "C" void func_003A2A0C(void) {
     func_00328B3C__003A2A0C((void *)"void melee_item::init_defaults()");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A2A2C);
+/* m2c --context */
+extern "C" void func_00328B3C__003A2A2C(s32) __asm__("func_00328B3C");
+extern "C" void * func_00339238__003A2A2C(void *, s32, s32) __asm__("func_00339238");
+extern "C" s32 D_005E1CB8__003A2A2C __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0065C658__003A2A2C __asm__("D_0065C658");
+
+extern "C" s32 *func_003A2A2C(void *arg0, s32 arg1, s32 arg2) {
+    s32 *var_2;
+    s32 *var_2_2;
+    s32 var_2_3;
+    s32 var_3;
+    s32 var_4;
+
+    func_00339238__003A2A2C(arg0, arg1, arg2);
+    var_2 = arg0 + 0x130;
+    var_4 = 1;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0065C658__003A2A2C;
+    do {
+        *var_2 = 0;
+        var_4 -= 1;
+        var_2 += 1;
+    } while (var_4 != -1);
+    var_2_2 = arg0 + 0x138;
+    var_3 = 1;
+    do {
+        *var_2_2 = 0;
+        var_3 -= 1;
+        var_2_2 += 1;
+    } while (var_3 != -1);
+    var_2_3 = 1;
+    do {
+        var_2_3 -= 1;
+    } while (var_2_3 != -1);
+    M2C_FIELD(arg0, s8 *, 0x15C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x15D) = 0;
+    if (D_005E1CB8__003A2A2C == 0) {
+        func_00328B3C__003A2A2C((s32) ((void *)"melee_item::melee_item(const entity_id &, unsigned int = 0)"));
+    }
+    return (s32 *) arg0;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
