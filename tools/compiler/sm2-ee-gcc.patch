@@ -114,6 +114,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    loop stays put (block-local loop notes made it look loop-resident)
  - with two call-saved GPRs, the saves also ascend when the lower is first set by a constant or
    `lui' in the entry block and the higher is an entry copy of an argument (game 43 to 3)
+ - in the entry block, a copy of $sp into an argument register nothing touched before goes ahead
+   of an equally urgent `lui' (`move $4,$sp; lui $5; jal; addiu $5': game 14 to 2)
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -1064,10 +1066,10 @@ index b9dd73a3..14a8c1d2 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..f890b80e 100644
+index e42115a9..e06c9a7a 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
-@@ -187,6 +187,12 @@ static int target_units = 0;
+@@ -187,6 +187,14 @@ static int target_units = 0;
     otherwise we set it to 1.  */
  
  static int issue_rate;
@@ -1077,10 +1079,12 @@ index e42115a9..f890b80e 100644
 +static rtx sm2_deferred[SM2_MAX_DEFERRED];
 +static int sm2_n_deferred;
 +static int sm2_noop_arg_copy PROTO ((rtx));
++static int sm2_entry_free_dest PROTO ((rtx));
++static int sm2_sp_copy PROTO ((rtx));
  
  #ifndef ISSUE_RATE
  #define ISSUE_RATE 1
-@@ -2751,6 +2757,9 @@ insn_unit (insn)
+@@ -2751,6 +2759,9 @@ insn_unit (insn)
  {
    register int unit = INSN_UNIT (insn);
  
@@ -1090,7 +1094,7 @@ index e42115a9..f890b80e 100644
    if (unit == 0)
      {
        recog_memoized (insn);
-@@ -3022,12 +3031,160 @@ potential_hazard (unit, insn, cost)
+@@ -3022,12 +3033,160 @@ potential_hazard (unit, insn, cost)
     This is the number of cycles between instruction issue and
     instruction results.  */
  
@@ -1251,7 +1255,7 @@ index e42115a9..f890b80e 100644
    if (cost == 0)
      {
        recog_memoized (insn);
-@@ -3869,16 +4026,11 @@ sched_analyze (head, tail)
+@@ -3869,16 +4028,11 @@ sched_analyze (head, tail)
  		  {
  		    for (u = reg_last_uses[i]; u; u = XEXP (u, 1))
  		      add_dependence (insn, XEXP (u, 0), REG_DEP_ANTI);
@@ -1269,7 +1273,7 @@ index e42115a9..f890b80e 100644
  		  }
  	    }
  
-@@ -4051,10 +4203,727 @@ do { if ((N_READY) == 2)				             \
+@@ -4051,10 +4205,747 @@ do { if ((N_READY) == 2)				             \
           qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
  while (0)
  
@@ -1724,6 +1728,26 @@ index e42115a9..f890b80e 100644
 +  return 0;
 +}
 +
++/* Nonzero if INSN is in the function's entry block (no call, label or
++   jump before it) and no earlier insn mentions the register it sets.  */
++
++static int
++sm2_entry_free_dest (insn)
++     rtx insn;
++{
++  rtx p, d = SET_DEST (PATTERN (insn));
++  for (p = PREV_INSN (insn); p; p = PREV_INSN (p))
++    {
++      if (GET_CODE (p) == CALL_INSN || GET_CODE (p) == CODE_LABEL
++	  || GET_CODE (p) == JUMP_INSN)
++	return 0;
++      if (GET_RTX_CLASS (GET_CODE (p)) == 'i'
++	  && reg_mentioned_p (d, PATTERN (p)))
++	return 0;
++    }
++  return 1;
++}
++
 +/* Nonzero if the function's first call is to a named function.  */
 +
 +static int
@@ -1997,7 +2021,7 @@ index e42115a9..f890b80e 100644
  static int
  rank_for_schedule (x, y)
       const GENERIC_PTR x;
-@@ -4069,12 +4938,222 @@ rank_for_schedule (x, y)
+@@ -4069,12 +4960,229 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -2112,7 +2136,14 @@ index e42115a9..f890b80e 100644
 +	  && GET_CODE (SET_SRC (op)) == REG
 +	  && (REGNO (SET_SRC (op)) == STACK_POINTER_REGNUM
 +	      || sm2_entry_sreg_copy (o) >= 0))
-+	return sm2_high_p (tmp2) - sm2_high_p (tmp);
++	{
++	  /* ...except a copy of $sp into an argument register that nothing
++	     in the entry block touched before (`move $4,$sp; lui $5; jal;
++	     addiu $5': the game 14 to 2 there).  */
++	  if (sm2_sp_copy (o) && sm2_entry_free_dest (o))
++	    return sm2_high_p (tmp) - sm2_high_p (tmp2);
++	  return sm2_high_p (tmp2) - sm2_high_p (tmp);
++	}
 +    }
 +  /* SM2: right after a call, a constant argument goes ahead of an equally
 +     urgent copy of $sp into an argument register (`li $6,-1; move $4,$sp;
@@ -2222,7 +2253,7 @@ index e42115a9..f890b80e 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4124,20 +5203,60 @@ rank_for_schedule (x, y)
+@@ -4124,20 +5232,60 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -2286,7 +2317,7 @@ index e42115a9..f890b80e 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5395,10 @@ adjust_priority (prev)
+@@ -4276,7 +5424,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -2298,7 +2329,7 @@ index e42115a9..f890b80e 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5534,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5563,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -2315,7 +2346,7 @@ index e42115a9..f890b80e 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +7948,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +7977,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -2348,7 +2379,7 @@ index e42115a9..f890b80e 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +7990,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +8019,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -2441,7 +2472,7 @@ index e42115a9..f890b80e 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +8144,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +8173,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -2488,7 +2519,7 @@ index e42115a9..f890b80e 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +8196,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +8225,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
