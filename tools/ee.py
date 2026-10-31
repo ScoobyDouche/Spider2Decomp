@@ -496,8 +496,8 @@ class EE:
             0x00: lambda: put(fd, S(fs) + S(ft)),
             0x01: lambda: put(fd, S(fs) - S(ft)),
             0x02: lambda: put(fd, S(fs) * S(ft)),
-            0x03: lambda: put(fd, S(fs) / S(ft) if S(ft) != 0 else
-                              (3.4028234663852886e38 if (S(fs) >= 0) == (F[ft] >> 31 == 0) else -3.4028234663852886e38)),
+            0x03: lambda: put(fd, S(fs) / S(ft) if F[ft] & 0x7F800000 else
+                              (3.4028234663852886e38 if (F[fs] >> 31) == (F[ft] >> 31) else -3.4028234663852886e38)),
             0x04: lambda: put(fd, abs(S(ft)) ** 0.5),
             0x05: lambda: F.__setitem__(fd, F[fs] & 0x7FFFFFFF),
             0x06: lambda: F.__setitem__(fd, F[fs]),

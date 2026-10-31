@@ -221,3 +221,21 @@ from the game: keep it to yourself, like the rest of build/.
 ## Notes
 
 - `build/` holds everything generated from the game (recompiled C, objects, binaries): never commit it.
+
+## PS2Recomp PR cross-check (2026-10-31)
+
+Hardware-accuracy fixes from github.com/ran-j/PS2Recomp pull requests (GPL-3: used as notes only),
+checked against our port:
+- Already right here: SQRT.S reads ft (#382/#277); LQ/SQ/LQC2/SQC2 mask the low 4 bits (#400/#319);
+  CVT.W.S truncates + saturates (#316/#215); MMI permutation lanes and the second HI/LO pipeline
+  (#291/#322); VU1 EFU sub-opcodes (#312); VU1 CLIP bits vs |w| (#293); VIF V4-5 scaling and V2 z/w
+  (#300); GIF FLG=3 as IMAGE (#301); software GS AFAIL modes and ZTE=0 (#188/#280); vf0 constant.
+- Not needed: sign-magnitude float compares/MIN/MAX (#321): our divide returns a finite FMAX, so
+  no NaN patterns appear. VU branch "old VI" rule (#305/#418): SM2's microcode does flag ops
+  (FCOR/FCAND/FMAND, ~2,300 sites) and ILW/IAND (222 sites) immediately before IBxx on the result and
+  expects the NEW value; we read the current VI everywhere.
+- Fixed: zero divisors (exponent 0, so denormals too) give +-FMAX signed by sign(a)^sign(b) from the
+  bits (ee_divs read -0.0 as positive); VU0 macro DIV uses it; VU0/VU1 RSQRT 0/0 is a signed zero
+  (#198/#317, PCSX2 _vuRSQRT).
+- Still worth reading when we get there: movies (#345 IPU, #412/#414/#376 libmpeg), SPU2 (#308),
+  GS fill rule / sprite sub-pixel (#364/#366/#377), interlace (#375/#344), DMA MFIFO (#372).

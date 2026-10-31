@@ -144,9 +144,14 @@ void ee_sdr(int rt, u32 a) {
 
 /* -- FPU ------------------------------------------------------------------ */
 
+/* The EE flushes denormals: an exponent field of 0 is a (signed) zero. */
+static int fzero(f32 x) { u32 b; memcpy(&b, &x, 4); return !(b & 0x7F800000); }
+
+/* Zero divisor: +-max, signed by sign(a) ^ sign(b) read from the bits
+ * (-0.0f >= 0 is true in C), as the FPU and VU FDIV unit do. */
 f32 ee_divs(f32 a, f32 b) {
-    if (b != 0) return a / b;
-    return ((a >= 0) == !signbit(b)) ? FMAX : -FMAX;
+    if (!fzero(b)) return a / b;
+    return signbit(a) != signbit(b) ? -FMAX : FMAX;
 }
 
 f32 ee_rsqrts(f32 a, f32 b) {
@@ -318,9 +323,11 @@ void ee_vu0(u32 w) {
         case 0x38: case 0x39: case 0x3A: {
             int fsf = (w >> 21) & 3, ftf = (w >> 23) & 3;
             f32 a = S[fsf], d = T[ftf];
-            if (op2 == 0x38) ee.q = d != 0 ? a / d : FMAX;
+            if (op2 == 0x38) ee.q = ee_divs(a, d);
             else if (op2 == 0x39) ee.q = sqrtf(fabsf(d));
-            else { f32 r = sqrtf(fabsf(d)); ee.q = r != 0 ? a / r : FMAX; }
+            else if (!fzero(d)) ee.q = a / sqrtf(fabsf(d));
+            else if (fzero(a)) ee.q = signbit(a) != signbit(d) ? -0.0f : 0.0f;  /* 0/0: signed zero */
+            else ee.q = signbit(a) != signbit(d) ? -FMAX : FMAX;
             return;
         }
         }

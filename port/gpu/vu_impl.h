@@ -613,9 +613,10 @@ static VU_INLINE int lo_sp(VU *v, u32 l, u32 pc) {
             b = sqrtf(fabsf(b));
         }
         if (b == 0) {
-            u32 bits = a == 0 ? 0x410 : 0x820;
+            u32 bits = a == 0 ? 0x410 : 0x820, sign = (FB(a) ^ FB(F(v->vf[ft].u[ftf]))) & 0x80000000;
             v->status |= bits; stat_l |= bits;
-            q_issue(v, ((FB(a) ^ FB(F(v->vf[ft].u[ftf]))) & 0x80000000) | 0x7F7FFFFF, sp == 0x3A ? 13 : 7);
+            /* RSQRT 0/0 is a signed zero, every other zero divisor +-max (PCSX2 _vuRSQRT) */
+            q_issue(v, sp == 0x3A && a == 0 ? sign : sign | 0x7F7FFFFF, sp == 0x3A ? 13 : 7);
             return -1;
         }
         r = a / b;
