@@ -33,7 +33,40 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031AF28);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B0CC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B288);
+struct LNB_0031B288 { LNB_0031B288 *next; LNB_0031B288 *prev; };
+struct LN_0031B288 : LNB_0031B288 { s32 data; };
+struct LIB_0031B288 {
+    LNB_0031B288 *node;
+    LIB_0031B288(LNB_0031B288 *x) : node(x) {}
+    void incr() { node = node->next; }
+    bool operator!=(const LIB_0031B288 &x) const { return node != x.node; }
+};
+struct LI_0031B288 : LIB_0031B288 {
+    LI_0031B288(LN_0031B288 *x) : LIB_0031B288(x) {}
+    LI_0031B288(const LI_0031B288 &x) : LIB_0031B288(x.node) {}
+    s32 &operator*() const { return ((LN_0031B288 *)node)->data; }
+    s32 *operator->() const { return &((LN_0031B288 *)node)->data; }
+    LI_0031B288 &operator++() { incr(); return *this; }
+};
+struct LL_0031B288 { LN_0031B288 *node; LI_0031B288 begin() { return (LN_0031B288 *)node->next; } LI_0031B288 end() { return node; } };
+struct H_0031B288 { s32 a; LL_0031B288 l; };
+struct O_0031B288 { char pad[0xD0]; char *p; H_0031B288 *h; };
+extern "C" s32 func_0040FE40__0031B288(char *) __asm__("func_0040FE40");
+static inline LI_0031B288 find_0031B288(LI_0031B288 first, LI_0031B288 last, const s32 &v) {
+    while (first != last && *first != v) ++first;
+    return first;
+}
+extern "C" s32 func_0031B288(O_0031B288 *arg0, s32 arg1) {
+    if (arg0->h != 0) {
+        if (arg1 != 0 && func_0040FE40__0031B288(arg0->p + 0x24) != 0) {
+            LI_0031B288 it = arg0->h->l.begin(); LI_0031B288 e = arg0->h->l.end();
+            while (it != e && *it != arg1) ++it;
+            return it != e;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B324);
 
@@ -65,7 +98,7 @@ extern "C" void func_0031B468(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern "C" s32 func_0031B288(void *, s32);
+extern "C" s32 func_0031B288__ext(void *, s32) __asm__("func_0031B288");
 extern "C" s32 func_003244C0(s32, s32, M2C_UNK);
 extern "C" s32 func_0040FE40(s32);
 
@@ -76,7 +109,7 @@ extern "C" s32 func_0031B4D0(void *arg0, s32 arg1) {
     if (temp_2 == 0) {
         return 0;
     }
-    return func_0031B288(arg0, func_003244C0(temp_2, arg1, 0));
+    return func_0031B288__ext(arg0, func_003244C0(temp_2, arg1, 0));
 }
 
 /* m2c --context */

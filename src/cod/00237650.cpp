@@ -127,7 +127,29 @@ block_6:
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238610);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238870);
+struct E_00238870 { char d[0xF0]; };
+struct AIB_00238870 {
+    E_00238870 *p;
+    AIB_00238870(E_00238870 *x) : p(x) {}
+    bool operator!=(const AIB_00238870 &x) const { return p != x.p; }
+};
+struct AI_00238870 : AIB_00238870 {
+    AI_00238870(E_00238870 *x) : AIB_00238870(x) {}
+    AI_00238870(const AI_00238870 &x) : AIB_00238870(x.p) {}
+    E_00238870 &operator*() const { return *p; }
+    AI_00238870 &operator++() { p++; return *this; }
+};
+struct AR_00238870 {
+    E_00238870 *data; u16 n;
+    AI_00238870 begin() { return data; }
+    AI_00238870 end() { return data ? data + n : 0; }
+};
+struct S_00238870 { char pad[0xC]; AR_00238870 a; };
+extern "C" void func_00231D78__00238870(E_00238870 *, void *) __asm__("func_00231D78");
+extern "C" void func_00238870(S_00238870 *arg0, void *arg1) {
+    AI_00238870 it = arg0->a.begin(); AI_00238870 e = arg0->a.end();
+    for (; it != e; ++it) func_00231D78__00238870(&*it, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_002388E8);
 
