@@ -6,7 +6,8 @@
 Lines in IN.cpp of the form `//NAME key=val ...` are replaced by
 tools/tmpl/NAME.h with XXX -> the function's address and each key -> val
 (e.g. `//SL ELEM=E_XXX`, `//NL NEXTOFS=0x2C`, `//AR ELEM=s32`, `//STR`).
-`XXX` in IN.cpp itself is substituted too. The expanded file is written
+`XXX` in IN.cpp itself is substituted too. `@VSLOT(0x2B0)` inside a class
+expands to padding virtuals so the next virtual uses vtable entry 0x2B0. The expanded file is written
 next to IN as out_FUNC.cpp; place always uses the expanded file.
 """
 import os, re, subprocess, sys
@@ -25,6 +26,13 @@ for line in open(src).read().splitlines():
     else:
         out.append(line)
 text = "\n".join(out).replace("XXX", addr) + "\n"
+# @VSLOT(0x2B0) -> dummy virtuals so the next one declared sits at that
+# vtable entry offset (g++ 2.9: 8-byte entries {delta, index; fn}, entry 0 unused)
+_n = [0]
+def _vslot(m):
+    _n[0] += 1
+    return "".join(f"virtual void _v{_n[0]}_{i}();" for i in range((int(m.group(1), 0) - 8) // 8))
+text = re.sub(r"@VSLOT\((\w+)\)", _vslot, text)
 dst = os.path.join(os.path.dirname(os.path.abspath(src)), f"out_{func}.cpp")
 open(dst, "w").write(text)
 if mode == "show": print(text); sys.exit(0)

@@ -1864,7 +1864,34 @@ extern "C" void func_0048E268(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048E284);
+struct Str_0048E284;
+extern "C" void func_00457DD0__0048E284(Str_0048E284 *, s32) __asm__("func_00457DD0");
+struct Str_0048E284 {
+    const char *p; s32 len; s32 cap;
+    Str_0048E284() __asm__("func_00457A7C");
+    Str_0048E284(const char *s, s32 n = -1) __asm__("func_00457AB0");
+    Str_0048E284(const Str_0048E284 &) __asm__("func_00457CF8");
+    ~Str_0048E284() { func_00457DD0__0048E284(this, 2); }
+    Str_0048E284 &operator=(const Str_0048E284 &) __asm__("func_00457E14");
+    Str_0048E284 &operator=(const char *) __asm__("func_00457E60");
+    Str_0048E284 &operator+=(const Str_0048E284 &) __asm__("func_00457FF4");
+    Str_0048E284 &operator+=(const char *) __asm__("func_0045801C");
+    void append(const char *, s32) __asm__("func_00457EC4");
+    Str_0048E284 substr(s32 pos, s32 n) const __asm__("func_00457F78");
+    const char *c_str() const { return p; }
+    s32 length() const { return len; }
+};
+Str_0048E284 operator+(const Str_0048E284 &, const Str_0048E284 &) __asm__("func_00458338");
+Str_0048E284 operator+(const char *, const Str_0048E284 &) __asm__("func_00458394");
+Str_0048E284 operator+(const Str_0048E284 &, const char *) __asm__("func_004583F4");
+struct VM_0048E284 { char pad[0x104]; const char **sp; };
+extern "C" void *D_00608314__0048E284 __asm__("D_00608314");
+extern "C" void func_00396604__0048E284(void *, const Str_0048E284 &) __asm__("func_00396604");
+extern "C" s32 func_0048E284(void *arg0, VM_0048E284 *arg1) {
+    const char **p = arg1->sp; arg1->sp = p - 1;
+    func_00396604__0048E284(D_00608314__0048E284, Str_0048E284(p[-1]));
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
