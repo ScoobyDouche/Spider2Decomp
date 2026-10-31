@@ -319,6 +319,9 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 .leg{flex:none}.leg span{display:inline-flex;align-items:center;gap:4px;margin-right:9px;color:var(--dim);font-size:11px}.leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .ok{color:var(--acc)}.bad{color:#f85149}.tag{font-size:10px;padding:1px 6px;border-radius:9px;background:var(--g);color:var(--dim);text-transform:none;letter-spacing:0}
 #tip{position:fixed;pointer-events:none;background:#000c;padding:4px 8px;border-radius:4px;font:12px ui-monospace,monospace;display:none}
+*{scrollbar-width:thin;scrollbar-color:#30363d transparent}
+.p{container-type:inline-size}
+@container (max-width:340px){.tokg{grid-template-columns:1fr 1fr!important}.tokg .o{display:none}}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
@@ -333,7 +336,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
  <div class="p" style="grid-column:span 4"><h2>Claude tokens, 7 days <span class="tag">/usage for plan %</span></h2>
-  <div style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
+  <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
   <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span><i style="background:#3b4350"></i>cache r</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
@@ -356,7 +359,13 @@ $('map').onmousemove=e=>{if(!S)return;const b=e.target.getBoundingClientRect(),m
 $('map').onmouseleave=()=>$('tip').style.display='none';
 function bars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);const m=Math.max(1,...series.flat()),g=w/labels.length,bw=(g-10)/series.length;
  x.font='11px system-ui';labels.forEach((l,i)=>{series.forEach((s,j)=>{const bh=(h-34)*s[i]/m;x.fillStyle=cols[j];x.fillRect(i*g+5+j*bw,h-20-bh,bw-2,bh);
-  x.fillStyle='#d6dde6';x.textAlign='center';if(s[i])x.fillText(s[i],i*g+5+j*bw+bw/2-1,h-24-bh)});x.fillStyle='#7d8590';x.textAlign='center';x.fillText(l,i*g+g/2,h-6)})}
+  x.fillStyle='#d6dde6';x.textAlign='center';if(s[i]&&x.measureText(s[i]).width<=bw+2)x.fillText(s[i],i*g+5+j*bw+bw/2-1,h-24-bh)});x.fillStyle='#7d8590';x.textAlign='center';const k=Math.ceil((x.measureText(String(labels[labels.length-1])).width+4)/g);if(i%k==0)x.fillText(l,i*g+g/2,h-6)})}
+function hbars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);x.font='11px system-ui';const m=Math.max(1,...series.flat()),rh=h/labels.length,lw=42,sep=' · ',
+ txt=i=>series.map(s=>s[i]).join(sep),tw=Math.max(...labels.map((_,i)=>x.measureText(txt(i)).width))+8,bwMax=w-lw-tw;x.textBaseline='middle';
+ labels.forEach((l,i)=>{const y=i*rh,bh=(rh-4)/series.length;x.fillStyle='#7d8590';x.textAlign='right';x.fillText(l,lw-6,y+rh/2);let e=lw;
+  series.forEach((s,j)=>{const bl=s[i]?Math.max(1,bwMax*s[i]/m):0;x.fillStyle=cols[j];x.fillRect(lw,y+2+j*bh,bl,bh-1);e=Math.max(e,lw+bl)});
+  x.textAlign='left';let o=e+5;series.forEach((s,j)=>{if(j){x.fillStyle='#7d8590';x.fillText(sep,o,y+rh/2);o+=x.measureText(sep).width}x.fillStyle=cols[j];x.fillText(String(s[i]),o,y+rh/2);o+=x.measureText(String(s[i])).width})});
+ x.textBaseline='alphabetic'}
 function line(id,pts,keys,cols,max){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);if(pts.length<2)return;const t0=pts[0][0],t1=pts[pts.length-1][0];
  keys.forEach((k,j)=>{x.strokeStyle=cols[j];x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0||1)*w,Y=h-2-(h-4)*p[k]/max;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
 function gains(){const cs=S.commits.filter(c=>c.gain>0);const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
@@ -369,11 +378,11 @@ function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'
 function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U.days,K=['out','in','cw','cr'],col=['#3fb950','#58a6ff','#d29922','#3b4350'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
-  x.fillStyle='#d6dde6';x.fillText(fmt(tot(d)),i*g+g/2,y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(i==6?'today':d.day,i*g+g/2,h-6)});
+  const lb=i==6?'today':d.day,sl=x.measureText(lb).width>g-2?(i==6?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
  const sum=a=>K.reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
- const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim">out '+fmt(o.out)+'</td></tr>';
+ const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim o">out '+fmt(o.out)+'</td></tr>';
  $('toksum').innerHTML=row('Today',T)+row('7 days',W);
- $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim">out '+fmt(v[1])+'</td></tr>').join('')}
+ $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
 let FIRST=/*STATE*/null;
@@ -384,15 +393,15 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  const goal=Math.ceil(S.total/2);$('goal').textContent=S.done>=goal?'50% reached':(goal-S.done)+' to 50%  ·  '+S.near+' unplaced within distance 4';
  $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
  $('clock').textContent=new Date().toLocaleTimeString();drawMap();
- bars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
+ hbars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
- $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% of machine</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
+ $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'%</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
- $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td class="dim" style="white-space:nowrap">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</td><td class="dim">'+c.h+'</td><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'</td></tr>').join('')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
 
