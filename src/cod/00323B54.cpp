@@ -58,9 +58,47 @@ INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_003244C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324558);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_003245F0);
+struct AIB_003245F0 {
+    s32 *p;
+    AIB_003245F0(s32 *x) : p(x) {}
+    bool operator!=(const AIB_003245F0 &x) const { return p != x.p; }
+};
+struct AI_003245F0 : AIB_003245F0 {
+    AI_003245F0(s32 *x) : AIB_003245F0(x) {}
+    AI_003245F0(const AI_003245F0 &x) : AIB_003245F0(x.p) {}
+    s32 &operator*() const { return *p; }
+    AI_003245F0 &operator++() { p++; return *this; }
+};
+struct AR_003245F0 {
+    s32 *data; u16 n;
+    AI_003245F0 begin() { return data; }
+    AI_003245F0 end() { return data ? data + n : 0; }
+};
+extern "C" s32 func_00324674__003245F0(void *, s32, s32) __asm__("func_00324674");
+extern "C" s32 func_003245F0(void *arg0, s32 arg1, s32 arg2) {
+    if (arg1 != 0) { AR_003245F0 *a = (AR_003245F0 *)((char *)arg0 + 0xD0); AI_003245F0 it = a->begin(); AI_003245F0 e = a->end(); for (; it != e; ++it) if (*it == arg1) return 1; } if (arg2 != 0) return func_00324674__003245F0(arg0, arg1, 0); return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324674);
+struct AIB_00324674 {
+    s32 *p;
+    AIB_00324674(s32 *x) : p(x) {}
+    bool operator!=(const AIB_00324674 &x) const { return p != x.p; }
+};
+struct AI_00324674 : AIB_00324674 {
+    AI_00324674(s32 *x) : AIB_00324674(x) {}
+    AI_00324674(const AI_00324674 &x) : AIB_00324674(x.p) {}
+    s32 &operator*() const { return *p; }
+    AI_00324674 &operator++() { p++; return *this; }
+};
+struct AR_00324674 {
+    s32 *data; u16 n;
+    AI_00324674 begin() { return data; }
+    AI_00324674 end() { return data ? data + n : 0; }
+};
+extern "C" s32 func_003245F0__00324674(void *, s32, s32) __asm__("func_003245F0");
+extern "C" s32 func_00324674(void *arg0, s32 arg1, s32 arg2) {
+    if (arg1 != 0) { AR_00324674 *a = (AR_00324674 *)((char *)arg0 + 0xD8); AI_00324674 it = a->begin(); AI_00324674 e = a->end(); for (; it != e; ++it) if (*it == arg1) return 1; } if (arg2 != 0) return func_003245F0__00324674(arg0, arg1, 0); return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_003246F8);
 

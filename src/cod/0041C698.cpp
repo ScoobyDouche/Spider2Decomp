@@ -122,7 +122,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DC44);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DD04);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DD88);
+struct N_0041DD88 { char pad[0x13C]; s32 v; N_0041DD88 *next; };
+struct IB_0041DD88 {
+    N_0041DD88 *node;
+    IB_0041DD88(N_0041DD88 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_0041DD88 &x) const { return node != x.node; }
+};
+struct I_0041DD88 : IB_0041DD88 {
+    I_0041DD88(N_0041DD88 *x) : IB_0041DD88(x) {}
+    I_0041DD88(const I_0041DD88 &x) : IB_0041DD88(x.node) {}
+    I_0041DD88 &operator++() { incr(); return *this; }
+};
+extern "C" s32 func_0041DD88(void *arg0, N_0041DD88 *arg1, s32 arg2) {
+    I_0041DD88 it(M2C_FIELD(arg0, N_0041DD88 **, 0x10));
+    I_0041DD88 e(0);
+    for (; it != e; ++it)
+        if (it.node == arg1)
+            return it.node->v == arg2;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DDE4);
 
@@ -179,7 +198,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041E9C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EAC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EB28);
+struct N_0041EB28 { char pad[0x18]; s32 v; char pad2[0x24]; N_0041EB28 *next; };
+struct IB_0041EB28 {
+    N_0041EB28 *node;
+    IB_0041EB28(N_0041EB28 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_0041EB28 &x) const { return node != x.node; }
+};
+struct I_0041EB28 : IB_0041EB28 {
+    I_0041EB28(N_0041EB28 *x) : IB_0041EB28(x) {}
+    I_0041EB28(const I_0041EB28 &x) : IB_0041EB28(x.node) {}
+    I_0041EB28 &operator++() { incr(); return *this; }
+};
+extern "C" s32 func_0041EB28(void *arg0) {
+    N_0041EB28 **o = M2C_FIELD(arg0, N_0041EB28 ***, 0x58);
+    if (o != NULL) {
+        I_0041EB28 it(*o);
+        I_0041EB28 e(0);
+        for (; it != e; ++it)
+            if (it.node->v != 0)
+                return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EB80);
 

@@ -49,7 +49,27 @@ extern "C" void func_0022E594(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022E5C8);
+struct N_0022E5C8 { N_0022E5C8 *next; s32 pad[4]; s32 v; };
+struct IB_0022E5C8 {
+    N_0022E5C8 *node;
+    IB_0022E5C8(N_0022E5C8 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_0022E5C8 &x) const { return node != x.node; }
+};
+struct I_0022E5C8 : IB_0022E5C8 {
+    I_0022E5C8(N_0022E5C8 *x) : IB_0022E5C8(x) {}
+    I_0022E5C8(const I_0022E5C8 &x) : IB_0022E5C8(x.node) {}
+    I_0022E5C8 &operator++() { incr(); return *this; }
+};
+extern "C" void func_0022E5C8(void *arg0, s32 *arg1) {
+    void *o = M2C_FIELD(arg0, void **, 0x24);
+    if (o != NULL) {
+        I_0022E5C8 it(M2C_FIELD(o, N_0022E5C8 **, 0x144));
+        I_0022E5C8 e(0);
+        for (; it != e; ++it)
+            it.node->v = *arg1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022E61C);
 

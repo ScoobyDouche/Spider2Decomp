@@ -46,13 +46,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_001597E4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_001598F4);
 
-extern "C" s32 func_001599C8();
+extern "C" s32 func_001599C8__001599A8() __asm__("func_001599C8");
 
 extern "C" s32 func_001599A8(void) {
-    return func_001599C8() != 0;
+    return func_001599C8__001599A8() != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_001599C8);
+struct N_001599C8 { char pad[0x18]; N_001599C8 *next; char pad2[8]; s32 v; };
+struct IB_001599C8 {
+    N_001599C8 *node;
+    IB_001599C8(N_001599C8 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_001599C8 &x) const { return node != x.node; }
+};
+struct I_001599C8 : IB_001599C8 {
+    I_001599C8(N_001599C8 *x) : IB_001599C8(x) {}
+    I_001599C8(const I_001599C8 &x) : IB_001599C8(x.node) {}
+    I_001599C8 &operator++() { incr(); return *this; }
+};
+extern "C" N_001599C8 *func_001599C8(void *arg0, s32 arg1) {
+    if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0xC) != 0) { I_001599C8 it(M2C_FIELD(arg0, N_001599C8 **, 0x4)); I_001599C8 e(0); for (; it != e; ++it) if (it.node->v == arg1) return it.node; }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_00159A28);
 

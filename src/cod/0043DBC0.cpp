@@ -32,7 +32,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EBC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EC4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043ECCC);
+struct N_0043ECCC { char pad[0x2C]; N_0043ECCC *next; };
+struct IB_0043ECCC {
+    N_0043ECCC *node;
+    IB_0043ECCC(N_0043ECCC *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_0043ECCC &x) const { return node != x.node; }
+};
+struct I_0043ECCC : IB_0043ECCC {
+    I_0043ECCC(N_0043ECCC *x) : IB_0043ECCC(x) {}
+    I_0043ECCC(const I_0043ECCC &x) : IB_0043ECCC(x.node) {}
+    I_0043ECCC &operator++() { incr(); return *this; }
+};
+extern "C" N_0043ECCC *D_00608BA8__0043ECCC __asm__("D_00608BA8");
+extern "C" N_0043ECCC *func_0043ECCC(u32 arg0) {
+    I_0043ECCC it(D_00608BA8__0043ECCC);
+    I_0043ECCC e(0);
+    for (u32 i = 0; it != e && i < arg0; i++)
+        ++it;
+    return it.node;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043ED28);
 

@@ -171,7 +171,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00232450);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_002324AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_002324D0);
+struct N_002324D0 { N_002324D0 *next; s32 pad[2]; s32 v; };
+struct IB_002324D0 {
+    N_002324D0 *node;
+    IB_002324D0(N_002324D0 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_002324D0 &x) const { return node != x.node; }
+};
+struct I_002324D0 : IB_002324D0 {
+    I_002324D0(N_002324D0 *x) : IB_002324D0(x) {}
+    I_002324D0(const I_002324D0 &x) : IB_002324D0(x.node) {}
+    I_002324D0 &operator++() { incr(); return *this; }
+};
+extern "C" N_002324D0 *func_002324D0(void *arg0, s32 arg1) {
+    I_002324D0 it(M2C_FIELD(arg0, N_002324D0 **, 0xC4));
+    I_002324D0 e(0);
+    for (; it != e; ++it)
+        if (it.node->v == arg1)
+            return it.node;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00232520);
 

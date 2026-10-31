@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0037DD48", func_0037DD48);
 
@@ -10,7 +11,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/0037DD48", func_0037F0DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0037DD48", func_0037F440);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0037DD48", func_0037F680);
+struct N_0037F680 { char pad[0x20]; N_0037F680 *next; char pad2[0x30]; s32 v; };
+struct IB_0037F680 {
+    N_0037F680 *node;
+    IB_0037F680(N_0037F680 *x) : node(x) {}
+    void incr() { if (node) node = node->next; }
+    bool operator!=(const IB_0037F680 &x) const { return node != x.node; }
+};
+struct I_0037F680 : IB_0037F680 {
+    I_0037F680(N_0037F680 *x) : IB_0037F680(x) {}
+    I_0037F680(const I_0037F680 &x) : IB_0037F680(x.node) {}
+    I_0037F680 &operator++() { incr(); return *this; }
+};
+extern "C" N_0037F680 *func_0037F680(void *arg0, s32 arg1) {
+    for (I_0037F680 it(M2C_FIELD(arg0, N_0037F680 **, 0x8)); it != I_0037F680(0); ++it)
+        if (it.node->v == arg1)
+            return it.node;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0037DD48", func_0037F6D0);
 
