@@ -81,7 +81,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004216FC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421818);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421B54);
+struct RN_00421B54 { s32 color; RN_00421B54 *parent; RN_00421B54 *left; RN_00421B54 *right; };
+extern "C" RN_00421B54 *func_0033D2E8__00421B54(RN_00421B54 *) __asm__("func_0033D2E8");
+struct RIB_00421B54 {
+    RN_00421B54 *node;
+    RIB_00421B54(RN_00421B54 *x) : node(x) {}
+    void incr() { node = func_0033D2E8__00421B54(node); }
+    bool operator!=(const RIB_00421B54 &x) const { return node != x.node; }
+};
+struct RI_00421B54 : RIB_00421B54 {
+    RI_00421B54(RN_00421B54 *x) : RIB_00421B54(x) {}
+    RI_00421B54(const RI_00421B54 &x) : RIB_00421B54(x.node) {}
+    RI_00421B54 &operator++() { incr(); return *this; }
+};
+struct RT_00421B54 { s32 a; RN_00421B54 *header; RI_00421B54 begin() { return header->left; } RI_00421B54 end() { return header; } };
+extern "C" void *D_00607234__00421B54 __asm__("D_00607234");
+extern "C" RT_00421B54 *D_00607230__00421B54 __asm__("D_00607230");
+extern "C" void func_0041FF20__00421B54(void *, f32) __asm__("func_0041FF20");
+extern "C" void func_00421B54(s32 arg0, f32 arg1) {
+    if (arg0) { func_0041FF20__00421B54(D_00607234__00421B54, arg1); return; } RT_00421B54 *t = D_00607230__00421B54; RI_00421B54 it = t->begin(); RI_00421B54 e = t->end(); for (; it != e; ++it) func_0041FF20__00421B54(M2C_FIELD(it.node, void **, 0x50), arg1);
+}
 
 extern "C" f32 D_00697D60;
 

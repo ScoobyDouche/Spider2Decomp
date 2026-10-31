@@ -16,7 +16,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00111054);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_0011113C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00111248);
+struct E_00111248 { s32 a; s32 key; s32 flag; };
+struct LNB_00111248 { LNB_00111248 *next; LNB_00111248 *prev; };
+struct LN_00111248 : LNB_00111248 { E_00111248 data; };
+struct LIB_00111248 {
+    LNB_00111248 *node;
+    LIB_00111248(LNB_00111248 *x) : node(x) {}
+    void incr() { node = node->next; }
+    bool operator!=(const LIB_00111248 &x) const { return node != x.node; }
+};
+struct LI_00111248 : LIB_00111248 {
+    LI_00111248(LN_00111248 *x) : LIB_00111248(x) {}
+    LI_00111248(const LI_00111248 &x) : LIB_00111248(x.node) {}
+    E_00111248 &operator*() const { return ((LN_00111248 *)node)->data; }
+    E_00111248 *operator->() const { return &((LN_00111248 *)node)->data; }
+    LI_00111248 &operator++() { incr(); return *this; }
+};
+struct LL_00111248 { LN_00111248 *node; LI_00111248 begin() { return (LN_00111248 *)node->next; } LI_00111248 end() { return node; } };
+struct H_00111248 { s32 a; LL_00111248 l; };
+extern "C" H_00111248 *D_005DED08__00111248 __asm__("D_005DED08");
+extern "C" s32 func_00111248(s32 arg0) {
+    for (LI_00111248 it = D_005DED08__00111248->l.begin(); it != D_005DED08__00111248->l.end(); ++it) { E_00111248 &e = *it; if (e.flag && e.key == arg0) return 1; }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_001112B4);
 

@@ -102,7 +102,26 @@ extern "C" s32 func_00324674(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_003246F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324790);
+struct AIB_00324790 {
+    s32 *p;
+    AIB_00324790(s32 *x) : p(x) {}
+    bool operator!=(const AIB_00324790 &x) const { return p != x.p; }
+};
+struct AI_00324790 : AIB_00324790 {
+    AI_00324790(s32 *x) : AIB_00324790(x) {}
+    AI_00324790(const AI_00324790 &x) : AIB_00324790(x.p) {}
+    s32 &operator*() const { return *p; }
+    AI_00324790 &operator++() { p++; return *this; }
+};
+struct AR_00324790 {
+    s32 *data; u16 n;
+    AI_00324790 begin() { return data; }
+    AI_00324790 end() { return data ? data + n : 0; }
+};
+extern "C" void func_0030C500__00324790(s32) __asm__("func_0030C500");
+extern "C" void func_00324790(void *arg0) {
+    AR_00324790 *a = (AR_00324790 *)((char *)arg0 + 0xD0); AI_00324790 it = a->begin(); AI_00324790 e = a->end(); for (; it != e; ++it) func_0030C500__00324790(*it);
+}
 
 /* m2c --context */
 extern "C" void func_0031087C__003247F8(void *, s32, s32, s32) __asm__("func_0031087C");
