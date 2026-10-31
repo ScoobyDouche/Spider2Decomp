@@ -10,7 +10,7 @@ the newest placed C++ and Ghidra's latest output. Standard library only.
 Read-only: it never writes to the repo. State is gathered in a background
 thread every few seconds; the page polls /api/state.
 """
-import glob, json, os, re, subprocess, sys, threading, time
+import calendar, glob, json, os, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -189,6 +189,70 @@ def commits():
 
 
 HIST, CPUHIST = [], []
+USAGE_FILES = {}   # path -> (mtime, size, {msg_id: (ts, model, in, out, cw, cr)})
+USAGE_AT = [0, None]
+
+
+def token_usage():
+    """Claude Code token use per local day for the last 7 days, from the
+    transcripts in ~/.claude/projects (every assistant message carries usage).
+    Streamed messages repeat their id, so keep one record per id."""
+    if time.time() - USAGE_AT[0] < 60 and USAGE_AT[1]:
+        return USAGE_AT[1]
+    base = Path.home() / ".claude/projects"
+    cutoff = time.time() - 8 * 86400
+    seen = set()
+    for f in base.rglob("*.jsonl"):
+        try:
+            st = f.stat()
+        except OSError:
+            continue
+        if st.st_mtime < cutoff:
+            continue
+        seen.add(f)
+        old = USAGE_FILES.get(f)
+        if old and old[0] == st.st_mtime and old[1] == st.st_size:
+            continue
+        recs = {}
+        try:
+            with open(f, errors="replace") as fh:
+                for line in fh:
+                    if '"usage"' not in line:
+                        continue
+                    try:
+                        d = json.loads(line)
+                    except ValueError:
+                        continue
+                    m = d.get("message") or {}
+                    u = m.get("usage")
+                    if d.get("type") != "assistant" or not u or not d.get("timestamp"):
+                        continue
+                    ts = calendar.timegm(time.strptime(d["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))
+                    recs[m.get("id") or d.get("uuid")] = (ts, m.get("model") or "?", u.get("input_tokens") or 0,
+                        u.get("output_tokens") or 0, u.get("cache_creation_input_tokens") or 0,
+                        u.get("cache_read_input_tokens") or 0)
+        except OSError:
+            continue
+        USAGE_FILES[f] = (st.st_mtime, st.st_size, recs)
+    for f in list(USAGE_FILES):
+        if f not in seen:
+            del USAGE_FILES[f]
+    today = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
+    days = [{"day": time.strftime("%a %d", time.localtime(today - i * 86400)), "in": 0, "out": 0, "cw": 0, "cr": 0}
+            for i in range(6, -1, -1)]
+    models = {}
+    uniq = {}
+    for _, _, recs in USAGE_FILES.values():
+        uniq.update(recs)
+    for ts, model, i, o, cw, cr in uniq.values():
+        k = 6 - int((today + 86400 - 1e-6 - ts) // 86400) if ts < today + 86400 else 6
+        if 0 <= k <= 6:
+            d = days[k]
+            d["in"] += i; d["out"] += o; d["cw"] += cw; d["cr"] += cr
+            mm = models.setdefault(model, [0, 0])
+            mm[0] += i + o + cw + cr; mm[1] += o
+    USAGE_AT[:] = [time.time(), {"days": days, "models": sorted(models.items(), key=lambda x: -x[1][0])}]
+    return USAGE_AT[1]
 
 
 def gather():
@@ -226,7 +290,7 @@ def gather():
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "logs": logs(), "code": newest_code(), "commits": commits(),
+                "jobs": jobs(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
                 "rom_age": round(now - os.path.getmtime(rom)) if rom.exists() else None,
@@ -270,6 +334,9 @@ table{width:100%;border-collapse:collapse}td{padding:3px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 7"><h2>Logs</h2><div id="logs"></div></div>
  <div class="p" style="grid-column:span 6"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:6px"></div><pre id="code"></pre></div>
  <div class="p" style="grid-column:span 6"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:6px"></div><pre id="gcode"></pre></div>
+ <div class="p" style="grid-column:span 12"><h2>Claude Code tokens, last 7 days (from local transcripts, all projects)</h2>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px"><canvas id="tok" data-h="170" style="height:170px;"></canvas><div><table id="toksum"></table><table id="tokmod" style="margin-top:8px"></table></div></div>
+  <div class="leg" style="margin-top:6px"><span><i style="background:#3fb950"></i>output</span><span><i style="background:#58a6ff"></i>input (uncached)</span><span><i style="background:#d29922"></i>cache write</span><span><i style="background:#3b4350"></i>cache read</span><span class="dim">· plan-limit % isn't stored locally; use /usage for that</span></div></div>
  <div class="p" style="grid-column:span 12"><h2>Recent commits</h2><table id="commits"></table></div>
 </div><div id="tip"></div>
 <script>
@@ -297,6 +364,15 @@ function gains(){const cs=S.commits.filter(c=>c.gain>0);const[x,w,h]=ctx($('gain
  x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
  x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions',8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
+function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
+function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U.days,K=['out','in','cw','cr'],col=['#3fb950','#58a6ff','#d29922','#3b4350'];
+ const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
+ D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
+  x.fillStyle='#d6dde6';x.fillText(fmt(tot(d)),i*g+g/2,y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(i==6?'today':d.day,i*g+g/2,h-6)});
+ const sum=a=>K.reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
+ const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim">out '+fmt(o.out)+' · in '+fmt(o.in)+' · cache w '+fmt(o.cw)+' · r '+fmt(o.cr)+'</td></tr>';
+ $('toksum').innerHTML=row('Today',T)+row('7 days',W);
+ $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
 let FIRST=/*STATE*/null;
@@ -310,7 +386,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  bars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
- gains();
+ gains();tokens();
  $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% of machine</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-6).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
