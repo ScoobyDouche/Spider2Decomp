@@ -300,7 +300,42 @@ extern "C" void func_004812C4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0048005C", func_004812E0);
+struct Str_004812E0;
+extern "C" void func_00457DD0__004812E0(Str_004812E0 *, s32) __asm__("func_00457DD0");
+struct Str_004812E0 {
+    const char *p; s32 len; s32 cap;
+    Str_004812E0() __asm__("func_00457A7C");
+    Str_004812E0(const char *s, s32 n = -1) __asm__("func_00457AB0");
+    Str_004812E0(const Str_004812E0 &) __asm__("func_00457CF8");
+    ~Str_004812E0() { func_00457DD0__004812E0(this, 2); }
+    Str_004812E0 &operator=(const Str_004812E0 &) __asm__("func_00457E14");
+    Str_004812E0 &operator=(const char *) __asm__("func_00457E60");
+    Str_004812E0 &operator+=(const Str_004812E0 &) __asm__("func_00457FF4");
+    Str_004812E0 &operator+=(const char *) __asm__("func_0045801C");
+    void append(const char *, s32) __asm__("func_00457EC4");
+    Str_004812E0 substr(s32 pos, s32 n) const __asm__("func_00457F78");
+    const char *c_str() const { return p; }
+    s32 length() const { return len; }
+};
+Str_004812E0 operator+(const Str_004812E0 &, const Str_004812E0 &) __asm__("func_00458338");
+Str_004812E0 operator+(const char *, const Str_004812E0 &) __asm__("func_00458394");
+Str_004812E0 operator+(const Str_004812E0 &, const char *) __asm__("func_004583F4");
+struct R_004812E0 { char pad[0x38]; s32 h; };
+struct O_004812E0 { virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10();virtual void a11();virtual void a12();virtual void a13();virtual void a14(); virtual s32 isA(); virtual void b16();virtual void b17();virtual void b18();virtual void b19();virtual void b20();virtual void b21();virtual void b22();virtual void b23();virtual void b24();virtual void b25();virtual void b26();virtual void b27();virtual void b28();virtual void b29();virtual void b30();virtual void b31();virtual void b32();virtual void b33();virtual void b34();virtual void b35();virtual void b36();virtual void b37();virtual void b38();virtual void b39();virtual void b40();virtual void b41();virtual void b42();virtual void b43();virtual void b44();virtual void b45();virtual void b46();virtual void b47();virtual void b48();virtual void b49();virtual void b50();virtual void b51();virtual void b52();virtual void b53();virtual void b54();virtual void b55();virtual void b56();virtual void b57();virtual void b58();virtual void b59();virtual void b60();virtual void b61();virtual void b62();virtual void b63(); virtual s32 isB(); virtual R_004812E0 *get(); };
+extern "C" O_004812E0 *func_0040FCB8__004812E0(void *) __asm__("func_0040FCB8");
+extern "C" void func_0012AFA8__004812E0(s32, Str_004812E0 *, s32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AFA8");
+struct V_004812E0 { s32 id; const char *s; f32 f; };
+extern "C" s32 func_004812E0(void *arg0, void *arg1) {
+    V_004812E0 *v = M2C_FIELD(arg1, V_004812E0 **, 0x104) - 1; M2C_FIELD(arg1, V_004812E0 **, 0x104) = v;
+    O_004812E0 *o = func_0040FCB8__004812E0(v);
+    if (!o) return 1;
+    if (!o->isA()) return 1;
+    if (!o->isB()) return 1;
+    s32 h = o->get()->h;
+    Str_004812E0 s(v->s);
+    func_0012AFA8__004812E0(h, &s, 0, v->f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
