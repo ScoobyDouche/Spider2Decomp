@@ -3,7 +3,31 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001366B4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00136744);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_003B239C__00136744() __asm__("func_003B239C");
+extern "C" void func_003B2608__00136744(s32, s32, u8) __asm__("func_003B2608");
+
+extern "C" u8 D_006259C8;
+extern "C" s32 func_00136744(s32 param_1,u32 *param_2) {
+  u32 uVar1;
+  int iVar2;
+  
+  uVar1 = *param_2;
+  func_003B239C__00136744();
+  func_003B2608__00136744(param_1,uVar1,0x2f);
+  iVar2 = (int)param_1;
+  func_003B2608__00136744(iVar2 + 0x20,((s32)&D_006259C8),1);
+  func_003B2608__00136744(iVar2 + 0x40,((s32)&D_006259C8),1);
+  func_003B2608__00136744(iVar2 + 0x60,((s32)&D_006259C8),1);
+  *(u32 *)(iVar2 + 0x80) = 0;
+  *(u32 *)(iVar2 + 0x84) = 0;
+  *(u32 *)(iVar2 + 0x88) = 0;
+  *(u32 *)(iVar2 + 0x8c) = 0;
+  *(u32 *)(iVar2 + 0x90) = 0;
+  *(u32 *)(iVar2 + 0x94) = 0;
+  return param_1;
+}
 
 extern "C" M2C_UNK func_003C7EF0__001367D8(void *, s32) __asm__("func_003C7EF0");
 
