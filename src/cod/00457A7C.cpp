@@ -56,7 +56,16 @@ extern "C" Unk00457CF8_A* func_00457CF8(Unk00457CF8_A* a, Unk00457CF8_B* b) {
     return a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457D28);
+extern "C" M2C_UNK func_003FCFB8__00457D28(void *, M2C_UNK, M2C_UNK *, s32) __asm__("func_003FCFB8");
+extern "C" M2C_UNK func_00457B38__00457D28(s32, void *, M2C_UNK) __asm__("func_00457B38");
+extern "C" s32 func_0059FDF0__00457D28(void *) __asm__("func_0059FDF0");
+
+extern "C" s32 func_00457D28(s32 arg0) {
+    s64 sp[128];
+    func_003FCFB8__00457D28(sp, 0x400, ((void *)"%f"), func_0059FDF0__00457D28(arg0));
+    func_00457B38__00457D28(arg0, sp, -1);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457D84);
 
