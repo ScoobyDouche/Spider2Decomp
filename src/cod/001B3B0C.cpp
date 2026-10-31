@@ -133,7 +133,28 @@ extern "C" void func_001B9428(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001B9444);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001B9DDC);
+extern "C" void func_001B36C0__001B9DDC(void *, s32) __asm__("func_001B36C0");
+struct T_001B9DDC {
+    char d[0x30];
+    T_001B9DDC() __asm__("func_001B364C");
+    ~T_001B9DDC() { func_001B36C0__001B9DDC(this, 2); }
+    void set(void *, f32) __asm__("func_001B36E4");
+};
+struct O_001B9DDC { char pad[8]; u32 flags; char pad2[0x24]; char *m; };
+struct A_001B9DDC { void *g; };
+extern "C" s32 func_001BA090__001B9DDC(A_001B9DDC *) __asm__("func_001BA090");
+extern "C" O_001B9DDC *func_0013E0E4__001B9DDC(void *) __asm__("func_0013E0E4");
+extern "C" void func_0030AD58__001B9DDC(O_001B9DDC *) __asm__("func_0030AD58");
+extern "C" void func_001B9444__001B9DDC(A_001B9DDC *, T_001B9DDC *, s32, s32, s32, f32) __asm__("func_001B9444");
+extern "C" void func_001B9DDC(A_001B9DDC *a, s32 x, s32 y, f32 f) {
+    if (func_001BA090__001B9DDC(a) == 0) {
+        T_001B9DDC t;
+        O_001B9DDC *o = func_0013E0E4__001B9DDC(a->g);
+        if (o->flags & 0x10000000) func_0030AD58__001B9DDC(o);
+        t.set(o->m + 0x30, 8.0f);
+        func_001B9444__001B9DDC(a, &t, x, y, 0, f);
+    }
+}
 
 extern "C" M2C_UNK func_001B2DA0();
 

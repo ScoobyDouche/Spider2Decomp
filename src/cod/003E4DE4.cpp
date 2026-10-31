@@ -37,7 +37,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E635C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E63E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E650C);
+extern "C" void func_003D8F14__003E650C(void *, s32) __asm__("func_003D8F14");
+struct Q_003E650C {
+    s32 a, b, ok, v; char pad[0x60];
+    Q_003E650C(s32, s32) __asm__("func_003E24F4");
+    ~Q_003E650C() { func_003D8F14__003E650C(this, 2); }
+};
+extern "C" s32 D_005E54B0__003E650C __asm__("D_005E54B0");
+extern "C" void func_003E2380__003E650C() __asm__("func_003E2380");
+extern "C" void func_003E23F0__003E650C() __asm__("func_003E23F0");
+extern "C" void func_003D6BF8__003E650C(s32, s32, Q_003E650C *) __asm__("func_003D6BF8");
+struct A_003E650C { s32 x; s32 p; };
+extern "C" s32 func_003E650C(A_003E650C *a, s32 k) {
+    Q_003E650C q(k, 1);
+    D_005E54B0__003E650C++;
+    func_003E2380__003E650C();
+    func_003D6BF8__003E650C(a->p, k, &q);
+    func_003E23F0__003E650C();
+    if (q.ok) return q.v;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E65A0);
 
