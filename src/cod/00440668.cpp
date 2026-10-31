@@ -224,7 +224,19 @@ extern "C" s32 func_00443914() {
     return (s32) ((u32) D_00698BE8__00443914 % 86400U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00443938);
+/* m2c --context */
+extern "C" s32 D_00698BE8__00443938 __asm__("D_00698BE8");
+extern "C" f32 D_00698BF0__00443938 __asm__("D_00698BF0");
+
+extern "C" f32 func_00443938() {
+    f32 var_f1;
+
+    var_f1 = (f32) D_00698BE8__00443938;
+    if (D_00698BE8__00443938 < 0) {
+        var_f1 += 4294967296.0f;
+    }
+    return var_f1 + D_00698BF0__00443938;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044396C);
 

@@ -90,7 +90,11 @@ extern "C" bool func_0030FEEC(int param_1) {
   return bVar2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FF38);
+/* m2c --context */
+extern "C" s32 func_00443914__0030FF38(void) __asm__("func_00443914");
+extern "C" f32 func_0030FF38(void *arg0) {
+    return (f32) (func_00443914__0030FF38() - M2C_FIELD(arg0, s32 *, 0)) / (f32) M2C_FIELD(arg0, s32 *, 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FF80);
 

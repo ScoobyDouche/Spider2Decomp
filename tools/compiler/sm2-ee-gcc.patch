@@ -56,6 +56,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    equally ranked one into an integer argument register (game: 330 to 15)
  - float-to-int conversion into a GPR splits after reload into cvt.w.s and a
    separate mfc1, which the scheduler and the delay-slot filler move on its own
+ - int-to-float conversion from a GPR or memory splits after reload into an
+   mtc1/lwc1 (an unspec, so it is never deleted as a redundant copy) and a
+   separate cvt.s.w, which the scheduler moves apart (game: 2540 such sites)
  - a true dependence through the FPU accumulator costs nothing, so mula ranks
    below the loads of a sum of products' later operands (the game loads them
    all first)
@@ -681,7 +684,7 @@ index 1324d53a..e5378f1f 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..767aa8fa 100644
+index e9eda13b..93ae3564 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -939,11 +942,72 @@ index e9eda13b..767aa8fa 100644
  (define_insn "fix_truncsfsi2"
    [(set (match_operand:SI 0 "general_operand" "=d,*f,R,To")
  	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
-@@ -6102,6 +6278,17 @@ move\\t%0,%z4\\n\\
+@@ -4844,6 +5020,49 @@ move\\t%0,%z4\\n\\
+    (set_attr "length"	"3,4,3")])
+ 
+ 
++;; SM2: int-to-float from a GPR (or memory) splits after reload into an mtc1
++;; (lwc1) to the destination FPR and a separate cvt.s.w, so the scheduler can
++;; move the transfer away from the conversion. The game does (2349 mtc1 and
++;; 191 lwc1 sites with other insns between); the stock template can't. The
++;; transfer is an unspec so no later pass deletes it as a copy the FPR already
++;; holds (`trunc.w.s; mfc1 v1; mtc1 v1; cvt.s.w` round trips keep the mtc1).
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "")
++	(float:SF (match_operand:SI 1 "register_operand" "")))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
++   && FP_REG_P (REGNO (operands[0])) && GP_REG_P (REGNO (operands[1]))"
++  [(set (match_dup 2) (unspec:SI [(match_dup 1)] 47))
++   (set (match_dup 0) (float:SF (match_dup 2)))]
++  "operands[2] = gen_rtx_REG (SImode, REGNO (operands[0]));")
++
++(define_split
++  [(set (match_operand:SF 0 "register_operand" "")
++	(float:SF (match_operand:SI 1 "memory_operand" "")))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
++   && FP_REG_P (REGNO (operands[0]))"
++  [(set (match_dup 2) (unspec:SI [(match_dup 1)] 47))
++   (set (match_dup 0) (float:SF (match_dup 2)))]
++  "operands[2] = gen_rtx_REG (SImode, REGNO (operands[0]));")
++
++(define_insn "*sm2_lwc1_si"
++  [(set (match_operand:SI 0 "register_operand" "=f")
++	(unspec:SI [(match_operand:SI 1 "memory_operand" "m")] 47))]
++  "TARGET_MIPS5900 && reload_completed && FP_REG_P (REGNO (operands[0]))"
++  "l.s\\t%0,%1"
++  [(set_attr "type"	"load")
++   (set_attr "mode"	"SI")
++   (set_attr "length"	"1")])
++
++(define_insn "*sm2_cvtsw"
++  [(set (match_operand:SF 0 "register_operand" "=f")
++	(float:SF (match_operand:SI 1 "register_operand" "f")))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
++   && FP_REG_P (REGNO (operands[1]))"
++  "cvt.s.w\\t%0,%1"
++  [(set_attr "type"	"fcvt")
++   (set_attr "mode"	"SF")
++   (set_attr "length"	"1")])
++
+ (define_insn "floatsisf2"
+   [(set (match_operand:SF 0 "register_operand" "=f,f,f")
+ 	(float:SF (match_operand:SI 1 "nonimmediate_operand" "d,R,m")))]
+@@ -6102,6 +6321,28 @@ move\\t%0,%z4\\n\\
  ;; in FP registers (off by default, use -mdebugh to enable).
  
  ;; CYGNUS LOCAL law
 +;; SM2: the move half of the split fix_truncsfsi2 (mfc1 of the converted word).
++;; SM2: the move half of the split floatsisf2 (mtc1 of the integer word).
++(define_insn "*sm2_mtc1_si"
++  [(set (match_operand:SI 0 "register_operand" "=f")
++	(unspec:SI [(match_operand:SI 1 "register_operand" "d")] 47))]
++  "TARGET_MIPS5900 && reload_completed
++   && FP_REG_P (REGNO (operands[0])) && GP_REG_P (REGNO (operands[1]))"
++  "mtc1\\t%1,%0"
++  [(set_attr "type"	"xfer")
++   (set_attr "mode"	"SI")
++   (set_attr "length"	"1")])
++
 +(define_insn "*sm2_mfc1_si"
 +  [(set (match_operand:SI 0 "register_operand" "=d")
 +	(match_operand:SI 1 "register_operand" "f"))]
