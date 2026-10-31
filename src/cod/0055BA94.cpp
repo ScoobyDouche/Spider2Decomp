@@ -60,7 +60,13 @@ extern "C" void func_0055C2AC(s32 arg0)
   D_0061951C__0055C2AC = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C2B8);
+/* m2c --context */
+extern "C" M2C_UNK func_0058C0A8__0055C2B8(M2C_UNK *, s32) __asm__("func_0058C0A8");
+extern "C" M2C_UNK D_00619528__0055C2B8 __asm__("D_00619528");
+
+extern "C" void func_0055C2B8(s32 arg0) {
+    func_0058C0A8__0055C2B8(&D_00619528__0055C2B8, arg0);
+}
 
 extern "C" char D_00619528;
 

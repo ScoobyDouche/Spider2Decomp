@@ -550,9 +550,21 @@ extern "C" void func_0055AD18(void)
   D_00619480__0055AD18 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AD24);
+/* m2c --context */
+extern "C" M2C_UNK func_0058C0A8__0055AD24(M2C_UNK *, s32) __asm__("func_0058C0A8");
+extern "C" M2C_UNK D_00619488__0055AD24 __asm__("D_00619488");
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AD48);
+extern "C" void func_0055AD24(s32 arg0) {
+    func_0058C0A8__0055AD24(&D_00619488__0055AD24, arg0);
+}
+
+/* m2c --context */
+extern "C" M2C_UNK func_0058C0A8__0055AD48(M2C_UNK *, s32) __asm__("func_0058C0A8");
+extern "C" M2C_UNK D_006194C8__0055AD48 __asm__("D_006194C8");
+
+extern "C" void func_0055AD48(s32 arg0) {
+    func_0058C0A8__0055AD48(&D_006194C8__0055AD48, arg0);
+}
 
 extern "C" char D_006194C8;
 
