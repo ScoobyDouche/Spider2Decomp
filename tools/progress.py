@@ -19,6 +19,8 @@ WIDTH = 40
 
 inc_re = re.compile(r'^INCLUDE_ASM\("[^"]+", func_([0-9A-F]{8})\);', re.M)
 def_re = re.compile(r'^[^\s#/][^;{}]*?\bfunc_([0-9A-F]{8})\s*\([^;{]*\)\s*\{', re.M)
+# hand matches defined as class members carry the symbol in an asm label
+asm_re = re.compile(r'__asm__\("func_([0-9A-F]{8})"\)')
 bar_re = re.compile(r"\[[# ]+\] (\d+)/(\d+) \d+%(?:\s+eta [^\[\r\n]*)?")
 
 
@@ -33,6 +35,7 @@ def counts():
         t = f.read_text(errors="replace")
         left |= {int(a, 16) for a in inc_re.findall(t)}
         done |= {int(a, 16) for a in def_re.findall(t)}
+        done |= {int(a, 16) for a in asm_re.findall(t)}
     done -= left
     game = lambda s: sum(1 for a in s if a < GAME_END)
     return game(done), game(done) + game(left)
