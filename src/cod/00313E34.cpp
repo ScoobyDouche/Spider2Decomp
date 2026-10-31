@@ -328,7 +328,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00317EE8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00317F54);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00318010);
+struct O_00318010 { char pad[0xE4]; const char *name; };
+struct H_00318010 { s32 id; };
+extern "C" O_00318010 *func_0040FF30__00318010(H_00318010 *) __asm__("func_0040FF30");
+extern "C" s32 func_0058C4C0__00318010(const char *, const char *, s32) __asm__("func_0058C4C0");
+struct V_00318010 { H_00318010 *b, *e; };
+struct C_00318010 { V_00318010 *v; };
+struct S_00318010 { char pad[0xA4]; C_00318010 *c; bool ok() { return c && c->v; } };
+extern "C" s32 func_00318010(S_00318010 *arg0, const char **arg1) {
+    if (arg0->ok()) {
+        H_00318010 *it = arg0->c->v->b, *e = arg0->c->v->e;
+        for (; it != e; it++) {
+            H_00318010 h = *it;
+            O_00318010 *o = func_0040FF30__00318010(&h);
+            if (o && func_0058C4C0__00318010(o->name, *arg1, 0x400) == 0) return h.id;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003180B4);
 

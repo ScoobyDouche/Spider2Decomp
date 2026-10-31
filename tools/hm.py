@@ -32,7 +32,8 @@ elif cmd == "try":
     with tempfile.TemporaryDirectory() as wd:
         got = A.compile_words(M.PRELUDE + cpp, wd, addr)
         if not got:
-            subprocess.run(["bash", "-c", f"{ROOT}/tools/cc.sh {sys.argv[3]} {wd}/x.o 2>&1 | head -20"]); sys.exit(1)
+            open(f"{wd}/x.cpp", "w").write(M.PRELUDE + cpp)  # same source compile_words saw
+            subprocess.run(["bash", "-c", f"{ROOT}/tools/cc.sh {wd}/x.cpp {wd}/x.o 2>&1 | head -20"]); sys.exit(1)
     if A.matches(got, addr, size):
         print("MATCH"); sys.exit(0)
     want = list(struct.unpack_from(f"<{size // 4}I", A.ROM, addr - A.VRAM))

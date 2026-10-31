@@ -2140,7 +2140,25 @@ extern "C" void func_0048EAA0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048EABC);
+struct X_0048EABC;
+extern "C" void func_00457A7C__0048EABC(X_0048EABC *) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__0048EABC(X_0048EABC *, s32) __asm__("func_00457DD0");
+extern "C" X_0048EABC *func_00457E14__0048EABC(X_0048EABC *, const X_0048EABC *) __asm__("func_00457E14");
+struct X_0048EABC {
+    s32 a[3];
+    X_0048EABC() { func_00457A7C__0048EABC(this); }
+    ~X_0048EABC() { func_00457DD0__0048EABC(this, 2); }
+    X_0048EABC &operator=(const X_0048EABC &x) { func_00457E14__0048EABC(this, &x); return *this; }
+};
+struct T_0048EABC { X_0048EABC x; s32 c; s32 d; T_0048EABC() : c(0), d(0) {} };
+struct O_0048EABC { char pad[0x13C]; T_0048EABC t[13]; };
+struct H_0048EABC { char pad[0xC]; O_0048EABC **o; };
+extern "C" H_0048EABC *D_005E20C4__0048EABC __asm__("D_005E20C4");
+extern "C" s32 func_0048EABC(void) {
+    O_0048EABC *o = *D_005E20C4__0048EABC->o;
+    T_0048EABC *p = o->t; do { *p = T_0048EABC(); p++; } while ((s32)p < (s32)(o->t + 13));
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
