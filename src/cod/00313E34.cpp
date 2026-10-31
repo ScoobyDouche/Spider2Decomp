@@ -476,4 +476,15 @@ extern "C" s32 func_00319C8C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00319CA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00319D44);
+extern "C" s32 * func_00313808__00319D44(void *, s32, s32) __asm__("func_00313808");
+extern "C" void func_00328B3C__00319D44(s32) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__00319D44 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0064C5A0__00319D44 __asm__("D_0064C5A0");
+extern "C" s32 *func_00319D44(void *arg0, s32 arg1, s32 arg2) {
+    func_00313808__00319D44(arg0, arg1, arg2);
+    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_0064C5A0__00319D44;
+    if (D_005E1CB8__00319D44 == 0) {
+        func_00328B3C__00319D44((s32) ((void *)"conglomerate_clone::conglomerate_clone(const entity_id &, unsigned int)"));
+    }
+    return (s32 *) arg0;
+}

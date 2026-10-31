@@ -50,4 +50,12 @@ extern "C" void func_0039A774(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00399EB4", func_0039A794);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00399EB4", func_0039AA88);
+extern "C" int func_003C7EA0__0039AA88(int) __asm__("func_003C7EA0");
+extern "C" void func_0039AA88(int p) {
+  int pad[4];
+  u32 *q = (u32 *) func_003C7EA0__0039AA88(0x10);
+  *(u32 **)(p + 0x41C) = q;
+  q[1] = 0;
+  q[3] = 0;
+  q[0] = 0;
+}
