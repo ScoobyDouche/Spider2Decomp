@@ -155,7 +155,38 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004581C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004581F4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004582A4);
+struct Str_004582A4;
+extern "C" void func_00457DD0__004582A4(Str_004582A4 *, s32) __asm__("func_00457DD0");
+struct Str_004582A4 {
+    const char *p; s32 len; s32 cap;
+    Str_004582A4() __asm__("func_00457A7C");
+    Str_004582A4(const char *s, s32 n = -1) __asm__("func_00457AB0");
+    Str_004582A4(const Str_004582A4 &) __asm__("func_00457CF8");
+    ~Str_004582A4() { func_00457DD0__004582A4(this, 2); }
+    Str_004582A4 &operator=(const Str_004582A4 &) __asm__("func_00457E14");
+    Str_004582A4 &operator=(const char *) __asm__("func_00457E60");
+    Str_004582A4 &operator+=(const Str_004582A4 &) __asm__("func_00457FF4");
+    Str_004582A4 &operator+=(const char *) __asm__("func_0045801C");
+    void append(const char *, s32) __asm__("func_00457EC4");
+    Str_004582A4 substr(s32 pos, s32 n) const __asm__("func_00457F78");
+    const char *c_str() const { return p; }
+    s32 length() const { return len; }
+};
+Str_004582A4 operator+(const Str_004582A4 &, const Str_004582A4 &) __asm__("func_00458338");
+Str_004582A4 operator+(const char *, const Str_004582A4 &) __asm__("func_00458394");
+Str_004582A4 operator+(const Str_004582A4 &, const char *) __asm__("func_004583F4");
+extern "C" s32 func_004581C0__004582A4(const char *, char) __asm__("func_004581C0");
+struct S_004582A4 : Str_004582A4 {
+    void assign(const Str_004582A4 &) __asm__("func_00458048");
+    Str_004582A4 left(s32 n) const { if (n < 0) n += len; return substr(0, n); }
+    S_004582A4 &trimRight(const char *set) __asm__("func_004582A4");
+};
+S_004582A4 &S_004582A4::trimRight(const char *set) {
+    s32 n = len;
+    while (n > 0 && func_004581C0__004582A4(set, p[n - 1])) n--;
+    assign(left(n));
+    return *this;
+}
 
 /* ghidra */
 typedef void code_00458338(...);
