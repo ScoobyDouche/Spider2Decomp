@@ -1,7 +1,37 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0048782C", func_0048782C);
+struct Str_0048782C;
+extern "C" void func_00457DD0__0048782C(Str_0048782C *, s32) __asm__("func_00457DD0");
+struct Str_0048782C {
+    const char *p; s32 len; s32 cap;
+    Str_0048782C() __asm__("func_00457A7C");
+    Str_0048782C(const char *s, s32 n = -1) __asm__("func_00457AB0");
+    Str_0048782C(const Str_0048782C &) __asm__("func_00457CF8");
+    ~Str_0048782C() { func_00457DD0__0048782C(this, 2); }
+    Str_0048782C &operator=(const Str_0048782C &) __asm__("func_00457E14");
+    Str_0048782C &operator=(const char *) __asm__("func_00457E60");
+    Str_0048782C &operator+=(const Str_0048782C &) __asm__("func_00457FF4");
+    Str_0048782C &operator+=(const char *) __asm__("func_0045801C");
+    void append(const char *, s32) __asm__("func_00457EC4");
+    Str_0048782C substr(s32 pos, s32 n) const __asm__("func_00457F78");
+    const char *c_str() const { return p; }
+    s32 length() const { return len; }
+};
+Str_0048782C operator+(const Str_0048782C &, const Str_0048782C &) __asm__("func_00458338");
+Str_0048782C operator+(const char *, const Str_0048782C &) __asm__("func_00458394");
+Str_0048782C operator+(const Str_0048782C &, const char *) __asm__("func_004583F4");
+struct VM_0048782C { char pad[0x104]; f32 *sp; };
+extern "C" char D_0066B460__0048782C[] __asm__("D_0066B460");
+extern "C" void *D_005E20CC__0048782C __asm__("D_005E20CC");
+extern "C" f32 *func_00421BDC__0048782C(const Str_0048782C &, s32, s32) __asm__("func_00421BDC");
+extern "C" void func_0038C254__0048782C(void *, s32, f32) __asm__("func_0038C254");
+extern "C" s32 func_0048782C(void *arg0, VM_0048782C *arg1) {
+    f32 *p = arg1->sp; arg1->sp = p - 1;
+    f32 *v = func_00421BDC__0048782C(Str_0048782C(D_0066B460__0048782C), 0, 0);
+    if (*v == 0.0f) func_0038C254__0048782C(D_005E20CC__0048782C, 0, p[-1]);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
