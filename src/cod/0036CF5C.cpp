@@ -78,7 +78,19 @@ extern "C" void func_0036D0B8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036CF5C", func_0036D0F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036CF5C", func_0036D204);
+extern "C" s8 func_0036D94C__0036D204(void *) __asm__("func_0036D94C");
+extern "C" M2C_UNK D_006570B0__0036D204 __asm__("D_006570B0");
+extern "C" void *func_0036D204(void *arg0)
+{
+  *((M2C_UNK **) (4 + ((u8 *) arg0))) = &D_006570B0__0036D204;
+  *((u8 *) (((s8 *) arg0) + 0)) = 1;
+  *((s32 *) (((u8 *) arg0) + 0x50)) = 0;
+  *((s32 *) (((s8 *) arg0) + 0x54)) = 0;
+  func_0036D94C__0036D204(arg0);
+  *((u8 *) (0 + ((u8 *) arg0))) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x58)) = 8;
+  return arg0;
+}
 
 /* m2c --context */
 extern "C" void func_003C7EF0__0036D254(s32) __asm__("func_003C7EF0");

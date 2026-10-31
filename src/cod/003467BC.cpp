@@ -485,7 +485,74 @@ extern "C" void *func_0034C444(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C4A8);
+extern "C" void func_00346168__0034C4A8(void *) __asm__("func_00346168");
+extern "C" s32 func_003C7EA0__0034C4A8(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0034C4A8(s32) __asm__("func_003C7EF0");
+extern "C" void func_00457E14__0034C4A8(void *, void *) __asm__("func_00457E14");
+extern "C" void func_0034C4A8(void *arg0, void *arg1)
+{
+  u8 temp_2_3;
+  u8 temp_5;
+  s32 temp_2;
+  s32 temp_3;
+  void *temp_3_2;
+  void *temp_2_2;
+  func_00346168__0034C4A8(arg0);
+  func_003C7EF0__0034C4A8(*((u32 *) (0x50 + ((s8 *) arg0))));
+  if (!(0 == (*((s32 *) (0x50 + ((u8 *) arg1))))))
+  {
+    temp_2 = func_003C7EA0__0034C4A8(0x10);
+    temp_3 = *((s32 *) (((u8 *) arg1) + 0x50));
+    M2C_UCOPY(temp_2, 0, temp_3, 0, 16);
+    *((s32 *) (0x50 + ((u8 *) arg0))) = temp_2;
+  }
+  else
+  {
+    *((s32 *) (((u8 *) arg0) + 0x50)) = 0;
+  }
+  *((s32 *) (0x54 + ((u8 *) arg0))) = (u32) (*((s32 *) (0x54 + ((s8 *) arg1))));
+  func_00457E14__0034C4A8(0x58 + arg0, arg1 + 0x58);
+  temp_2_2 = arg1 + 0x64;
+  temp_3_2 = arg0 + 0x64;
+  __typeof__((s8 *) arg1) xtmp_0 = (u8 *) arg1;
+  *((f32 *) (0x64 + ((u8 *) arg0))) = (f32) (*((f32 *) (0x64 + xtmp_0)));
+  *((f32 *) (4 + ((s8 *) temp_3_2))) = (f32) (*((f32 *) (4 + ((u8 *) temp_2_2))));
+  __typeof__((s8 *) temp_2_2) xtmp_16 = (s8 *) temp_2_2;
+  *((f32 *) (8 + ((u8 *) temp_3_2))) = (f32) (*((f32 *) (8 + xtmp_16)));
+  __typeof__((u8 *) arg1) xtmp_2 = (u8 *) arg1;
+  *((f32 *) (((s8 *) arg0) + 0x70)) = (f32) (*((f32 *) (xtmp_2 + 0x70)));
+  __typeof__((s8 *) arg1) xtmp_8 = (u8 *) arg1;
+  *((f32 *) (((s8 *) arg0) + 0x74)) = (f32) (*((f32 *) (0x74 + xtmp_8)));
+  __typeof__((s8 *) arg1) xtmp_4 = (s8 *) arg1;
+  *((f32 *) (0x78 + ((u8 *) arg0))) = (f32) (*((f32 *) (0x78 + xtmp_4)));
+  __typeof__((s8 *) arg1) xtmp_18 = (s8 *) arg1;
+  *((f32 *) (((u8 *) arg0) + 0x7C)) = (f32) (*((f32 *) (xtmp_18 + 0x7C)));
+  __typeof__((s8 *) arg1) xtmp_14 = (s8 *) arg1;
+  *((f32 *) (0x80 + ((s8 *) arg0))) = (f32) (*((f32 *) (0x80 + xtmp_14)));
+  __typeof__((s8 *) arg1) xtmp_12 = (s8 *) arg1;
+  *((f32 *) (((s8 *) arg0) + 0x84)) = (f32) (*((f32 *) (0x84 + xtmp_12)));
+  __typeof__((s8 *) arg1) xtmp_20 = (s8 *) arg1;
+  *((s32 *) (0x88 + ((u8 *) arg0))) = (s32) (*((s32 *) (xtmp_20 + 0x88)));
+  __typeof__((u8 *) arg1) xtmp_10 = (u8 *) arg1;
+  *((s32 *) (0x8C + ((s8 *) arg0))) = (s32) (*((u32 *) (0x8C + xtmp_10)));
+  *((u32 *) (0x90 + ((s8 *) arg0))) = (u32) (*((u32 *) (0x90 + ((s8 *) arg1))));
+  __typeof__((u8 *) arg1) xtmp_22 = (s8 *) arg1;
+  *((u32 *) (((u8 *) arg0) + 0x94)) = (s32) (*((s32 *) (0x94 + xtmp_22)));
+  *((s32 *) (0x98 + ((s8 *) arg0))) = (u32) (*((s32 *) (((s8 *) arg1) + 0x98)));
+  *((f32 *) (0x9C + ((s8 *) arg0))) = (f32) (*((f32 *) (((u8 *) arg1) + 0x9C)));
+  *((f32 *) (((u8 *) arg0) + 0xA0)) = (f32) (*((f32 *) (((u8 *) arg1) + 0xA0)));
+  temp_2_3 = *((u32 *) (0xA4 + ((s8 *) arg1)));
+  if (temp_2_3 != (*((u8 *) (((s8 *) arg0) + 0xA4))))
+  {
+    *((u8 *) (0xA4 + ((u8 *) arg0))) = temp_2_3;
+  }
+  __typeof__((u8 *) arg1) xtmp_6 = (u8 *) arg1;
+  temp_5 = *((u8 *) (xtmp_6 + 0xA5));
+  if (temp_5 != (*((u8 *) (((u8 *) arg0) + 0xA5))))
+  {
+    *((s8 *) (0xA5 + ((s8 *) arg0))) = temp_5;
+  }
+}
 
 extern "C" M2C_UNK func_003460A8(void *, s32);
 extern "C" M2C_UNK func_003C7EF0(s32);
