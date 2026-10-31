@@ -1419,7 +1419,27 @@ extern "C" void func_001A9990(void *arg0) {
     func_0013DE4C__001A9990(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A99B8);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003C7EA0__001A99B8(s32) __asm__("func_003C7EA0");
+extern "C" s32 * func_0044B418__001A99B8(void *) __asm__("func_0044B418");
+
+extern "C" void func_001A99B8(int param_1) {
+    int sm2pad[2];
+  s32 uVar1;
+  u32 *puVar2;
+  u32 uVar3;
+  
+  puVar2 = (u32 *)func_003C7EA0__001A99B8(0x10);
+  *(u32 **)(param_1 + 0x1e4) = puVar2;
+  puVar2[1] = 0;
+  puVar2[3] = 0;
+  *puVar2 = 0;
+  uVar1 = func_003C7EA0__001A99B8(0x40);
+  uVar3 = func_0044B418__001A99B8(uVar1);
+  *(u32 *)(param_1 + 0x17c) = uVar3;
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A9A04);
 

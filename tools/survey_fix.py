@@ -51,6 +51,13 @@ def move_stmts(cpp, limit=150):
     return list(dict.fromkeys(out))[:limit]
 
 
+def pad_local(cpp, name, sizes=(2, 4, 8)):
+    """An unused local array: the game's frame is 16/32 bytes bigger than the
+    code needs (a dead local that still got its stack slot)."""
+    pat = re.compile(r"(\b" + name + r"\([^;{]*\)\s*\{\n)")
+    return [pat.sub(lambda m: m.group(1) + "    int sm2pad[%d];\n" % n, cpp, count=1) for n in sizes]
+
+
 def ghidra_code(cpp, name):
     return re.sub(r"\bcode\b", f"code_{name[5:]}", cpp)
 
@@ -94,6 +101,8 @@ REWRITES = {
     "ptrsteps": lambda c, n: [x for x in [M.fix_ptr_steps(c)] if x != c],
     "byval":lambda c, n: [x for k in range(4) if (x := M.fix_byval_param(c, n, k)) != c],
     "ifs": lambda c, n: G.invert_ifs(ghidra_code(c, n)),
+    "pad": lambda c, n: pad_local(c, n),
+    "padstores": lambda c, n: [y for x in pad_local(c, n) for y in M.rotate_stores(x)],
 }
 
 GEN = None
