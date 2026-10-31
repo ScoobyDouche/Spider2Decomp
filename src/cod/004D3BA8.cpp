@@ -30,9 +30,60 @@ extern "C" void func_004D3D98(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D3DB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D3EAC);
+extern "C" void func_004D3EAC(s32, s32 arg1, s8 *arg2, u8 *arg3, u8 *arg4, f32 fparg0) {
+    s32 var_5;
+    s8 *var_6;
+    u8 *var_7;
+    u8 *var_8;
+    u8 temp_f0;
+    u8 temp_f1;
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D3F08);
+    var_5 = arg1;
+    var_6 = arg2;
+    var_7 = arg3;
+    var_8 = arg4;
+    f32 sm2h0 = 1.0f - fparg0;
+    if (var_5 > 0) {
+        do {
+            var_5 -= 1;
+            temp_f1 = *var_7;
+            var_7 += 1;
+            temp_f0 = *var_8;
+            var_8 += 1;
+            *var_6 = (s8) (s32) (((f32) temp_f1 * sm2h0) + ((f32) temp_f0 * fparg0));
+            var_6 += 1;
+        } while (var_5 != 0);
+    }
+}
+
+extern "C" void func_004D3F08(s32, s32 arg1, s8 *arg2, u8 *arg3, u8 *arg4, f32 **arg5) {
+    f32 temp_f3;
+    s32 var_5;
+    s8 *var_6;
+    u8 *var_7;
+    u8 *var_8;
+    u8 temp_3;
+    u8 temp_4;
+
+    var_5 = arg1;
+    var_6 = arg2;
+    var_7 = arg3;
+    var_8 = arg4;
+    if (var_5 > 0) {
+        f32 sm2k = 1.0f;
+        do {
+            temp_3 = *var_7;
+            var_5 -= 1;
+            temp_4 = *var_8;
+            var_7 += 1;
+            temp_f3 = **arg5;
+            var_8 += 1;
+            *var_6 = (s8) (s32) (((f32) temp_3 * (sm2k - temp_f3)) + ((f32) temp_4 * temp_f3));
+            var_6 += 1;
+            *arg5 += 1;
+        } while (var_5 != 0);
+    }
+}
 
 extern "C" void func_004D3F78(s32, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, f32 fparg0) {
     s32 var_5;
@@ -65,13 +116,57 @@ extern "C" void func_004D3F78(s32, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, f32 f
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D3FE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D403C);
+extern "C" void func_004D403C(s32, s32 arg1, s8 *arg2, u8 *arg3, u8 *arg4, f32 fparg0) {
+    s32 var_5;
+    s8 *var_6;
+    u8 *var_7;
+    u8 *var_8;
+    u8 temp_f0;
+    u8 temp_f1;
+
+    var_5 = arg1;
+    var_6 = arg2;
+    var_7 = arg3;
+    var_8 = arg4;
+    f32 sm2h0 = 1.0f - fparg0;
+    if (var_5 > 0) {
+        f32 sm2k = 0.5f;
+        do {
+            var_5 -= 1;
+            temp_f1 = *var_7;
+            var_7 += 1;
+            temp_f0 = *var_8;
+            var_8 += 1;
+            *var_6 = (s8) (s32) (((f32) temp_f1 * sm2h0) + ((f32) temp_f0 * fparg0) + sm2k);
+            var_6 += 1;
+        } while (var_5 != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D40A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D4124);
+extern "C" void func_004D4124(void *self, s32 n, f32 *out, f32 *a, f32 *b, f32 t) {
+    f32 s = 1.0f - t;
+    if (n > 0) {
+        do {
+            n--;
+            *out++ = *a++ * s + *b++ * t;
+        } while (n != 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D4168);
+extern "C" void func_004D4168(void *self, s32 n, f32 *out, f32 *a, f32 *b, f32 **w) {
+    if (n > 0) {
+        f32 one = 1.0f;
+        do {
+            f32 t;
+            n--;
+            t = **w;
+            *out++ = *a++ * (one - t) + *b++ * t;
+            (*w)++;
+        } while (n != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D41C0);
 

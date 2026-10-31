@@ -90,7 +90,90 @@ def float_copies(cpp):
     return alts
 
 
+LOOP = re.compile(r"^(\s*)(?:do \{|while \(.*\) \{|for \(.*\) \{)$", re.M)
+ASSIGNED = re.compile(r"\b(\w+)\s*(?:[-+*/|&^]|<<|>>)?=(?!=)|\b(\w+)(?:\+\+|--)|(?:\+\+|--)(\w+)")
+WORD = re.compile(r"\b[A-Za-z_]\w*\b")
+
+
+def hoist_invariants(cpp):
+    """m2c inlines a single-use temp into its use, even when the value was
+    computed once before a loop and only used inside it (`s = 1.0f - t` in a
+    blez delay slot). gcc doesn't hoist it back, so the loop recomputes it.
+    Each parenthesized loop-body expression built only from never-assigned
+    names and literals moves to a temp before the loop (and its guarding
+    `if`), one at a time and all together."""
+    body = cpp[cpp.index("{") + 1:] if "{" in cpp else cpp
+    assigned = {g for m in ASSIGNED.finditer(body) for g in m.groups() if g}
+    sites = []
+    for m in LOOP.finditer(cpp):
+        ind, depth, i = m.group(1), 0, m.end() - 1
+        while i < len(cpp):
+            depth += {"{": 1, "}": -1}.get(cpp[i], 0)
+            if depth == 0:
+                break
+            i += 1
+        start = m.start()
+        prev = cpp.rfind("\n", 0, max(start - 1, 0))
+        pl = cpp[prev + 1:start - 1] if start else ""
+        if re.match(r"^\s*if \(.*\) \{$", pl) and len(ind) > len(pl) - len(pl.lstrip()):
+            start = prev + 1
+        loop = cpp[m.end():i]
+        for e in re.finditer(r"\(([^()]*[-+*/][^()]*)\)", loop):
+            expr = e.group(1).strip()
+            names = [w for w in WORD.findall(expr) if not re.fullmatch(r"\d.*", w)]
+            if not names or any(w in assigned for w in names) or re.search(r"\b(?:s|u|f)(?:8|16|32|64)\b|M2C|\w+\(", expr):
+                continue
+            if re.search(r"(?<![\w.])\*\w", expr) and not re.search(r"\w\s*\*\s*\w", expr):
+                continue
+            fl = bool(re.search(r"fparg|\d\.\d*f|\.\d+f", expr))
+            sites.append((start, m.end() + e.start(), m.end() + e.end(), expr, "f32" if fl else "s32"))
+    def apply(chosen):
+        edits = []
+        for n, (start, a, b, expr, t) in enumerate(chosen):
+            ind = re.match(r"[ \t]*", cpp[start:]).group(0)
+            edits.append((a, b, f"sm2h{n}"))
+            edits.append((start, start, f"{ind}{t} sm2h{n} = {expr};\n"))
+        out = cpp
+        for a, b, text in sorted(edits, key=lambda e: (-e[0], -e[1])):
+            out = out[:a] + text + out[b:]
+        return out
+    alts = [apply([s]) for s in sites[:12]]
+    if len(sites) > 1:
+        alts.append(apply(sites))
+    return alts
+
+
+def hoist_literals(cpp):
+    """A float literal used inside a loop: the game loads the pool constant
+    once before the loop (the source kept it in a local), ours reloads it
+    every iteration. Each literal -> a local declared before the loop's
+    guarding `if`, or right before the loop inside it."""
+    alts = []
+    for m in LOOP.finditer(cpp):
+        ind, depth, i = m.group(1), 0, m.end() - 1
+        while i < len(cpp):
+            depth += {"{": 1, "}": -1}.get(cpp[i], 0)
+            if depth == 0:
+                break
+            i += 1
+        lits = list(dict.fromkeys(re.findall(r"(?<![\w.])(-?\d+\.\d*f)\b", cpp[m.end():i])))
+        prev = cpp.rfind("\n", 0, max(m.start() - 1, 0))
+        pl = cpp[prev + 1:m.start() - 1] if m.start() else ""
+        starts = [m.start()]
+        if re.match(r"^\s*if \(.*\) \{$", pl):
+            starts.append(prev + 1)
+        for lit in lits[:4]:
+            for start in starts:
+                body = re.sub(r"(?<![\w.])" + re.escape(lit) + r"\b", "sm2k", cpp[m.end():i])
+                pre = re.match(r"[ \t]*", cpp[start:]).group(0)
+                alts.append(cpp[:start] + f"{pre}f32 sm2k = {lit};\n" + cpp[start:m.end()] + body + cpp[i:])
+    return alts
+
+
 REWRITES = {
+    "hoist": lambda c, n: hoist_invariants(c),
+    "hoistk": lambda c, n: hoist_literals(c),
+    "hoist2": lambda c, n: [y for x in hoist_invariants(c) for y in hoist_literals(x)],
     "fcopy": lambda c, n: float_copies(c),
     "stores": lambda c, n: M.rotate_stores(c),
     "stmts": lambda c, n: move_stmts(c),
