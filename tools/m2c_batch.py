@@ -590,6 +590,42 @@ def fix_sp_local(code):
     return "\n".join(out) if n else code
 
 
+def fix_v3_temps(code, ordered=False):
+    """Three f32 stack slots at o, o+4, o+8 are a V3 temporary (`V3 d = *a -
+    *b; d.lenSq()`): its stores are dead, so m2c's scalars vanish under -O2
+    while the game's struct keeps them. Make them one struct. ordered: also
+    put the three stores of each run of assignments in x, y, z order."""
+    decl = {int(m.group(1), 16): m for m in re.finditer(r"^\s+f32 sp([0-9A-F]+);\n", code, re.M)}
+    groups = [o for o in sorted(decl) if o % 4 == 0 and o + 4 in decl and o + 8 in decl]
+    used, picked = set(), []
+    for o in groups:
+        if not used & {o, o + 4, o + 8}:
+            picked.append(o)
+            used |= {o, o + 4, o + 8}
+    if not picked:
+        return code
+    for o in picked:
+        names = [f"sp{o + 4 * k:X}" for k in range(3)]
+        v = f"spv{o:X}"
+        code = code.replace(decl[o].group(0), f"    struct {{ f32 x, y, z; }} {v};\n", 1)
+        for k in (1, 2):
+            code = code.replace(decl[o + 4 * k].group(0), "", 1)
+        for k, f in enumerate("xyz"):
+            code = re.sub(rf"\b{names[k]}\b", f"{v}.{f}", code)
+        if ordered:
+            lines = code.split("\n")
+            i = 0
+            while i < len(lines):
+                j = i
+                while j < len(lines) and re.match(rf"^\s+{v}\.[xyz] = [^;]*;$", lines[j]):
+                    j += 1
+                if j - i >= 2:
+                    lines[i:j] = sorted(lines[i:j], key=lambda l: l.split(f"{v}.")[1][0])
+                i = max(j, i + 1)
+            code = "\n".join(lines)
+    return code
+
+
 def fix_byval_param(code, name, k):
     """The game stored parameter k at 0(sp) first thing and passed sp on: a
     small struct passed by value whose address is taken (`f(.., T x) {
@@ -1536,6 +1572,8 @@ def fixups(code, name, path):
                 early_return, lambda c: early_return(fix_return_const(c, name, path)),
                 fix_sp_local, lambda c: repair(fix_sp_local(c)), fix_double_deref,
                 fix_ptr_sub, fix_arity, lambda c: fix_arity(fix_double_deref(c)),
+                fix_v3_temps, lambda c: fix_v3_temps(c, True), lambda c: fix_v3_temps(repair(c), True),
+                lambda c: fix_v3_temps(early_return(c), True),
                 *[lambda c, k=k: fix_byval_param(c, name, k) for k in (0, 1, 2, 3)]):
         fixed = fix(code)
         if fixed not in out:
