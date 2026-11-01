@@ -1257,7 +1257,7 @@ index b9dd73a3..91c0a203 100644
    gcse_create_count++;
  
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..f3edc20d 100644
+index e42115a9..39c6f9f9 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,14 @@ static int target_units = 0;
@@ -1464,7 +1464,7 @@ index e42115a9..f3edc20d 100644
  		  }
  	    }
  
-@@ -3938,122 +4092,1002 @@ sched_analyze (head, tail)
+@@ -3938,122 +4092,1044 @@ sched_analyze (head, tail)
  					loop_notes);
  	  CONST_CALL_P (loop_notes) = CONST_CALL_P (insn);
  	}
@@ -1853,6 +1853,29 @@ index e42115a9..f3edc20d 100644
 +  return REGNO (SET_DEST (pat));
 +}
 +
++/* SM2: nonzero if INSN copies a pseudo set by a `lui' (HIGH).  */
++
++static int
++sm2_hi_copy_p (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), l;
++  if (! (GET_CODE (pat) == SET && GET_CODE (SET_DEST (pat)) == REG
++	 && GET_CODE (SET_SRC (pat)) == REG))
++    return 0;
++  for (l = LOG_LINKS (insn); l; l = XEXP (l, 1))
++    {
++      rtx d = XEXP (l, 0), dp;
++      if (GET_RTX_CLASS (GET_CODE (d)) != 'i')
++	continue;
++      dp = PATTERN (d);
++      if (GET_CODE (dp) == SET && SET_DEST (dp) == SET_SRC (pat)
++	  && GET_CODE (SET_SRC (dp)) == HIGH)
++	return 1;
++    }
++  return 0;
++}
++
 +/* If INSN saves a call-saved register that an entry copy of an argument
 +   register then sets, that register's number, else -1.  */
 +
@@ -2211,6 +2234,25 @@ index e42115a9..f3edc20d 100644
 +  return r;
 +}
 +
++/* SM2: nonzero if register R is set (prologue aside) before the first
++   jump or label.  */
++
++static int
++sm2_set_in_1st_block (r)
++     int r;
++{
++  rtx p;
++  for (p = get_insns (); p; p = NEXT_INSN (p))
++    {
++      if (GET_CODE (p) == CODE_LABEL || GET_CODE (p) == JUMP_INSN)
++	return 0;
++      if (GET_CODE (p) == INSN && ! RTX_FRAME_RELATED_P (p)
++	  && reg_set_p (gen_rtx_REG (SImode, r), p))
++	return 1;
++    }
++  return 0;
++}
++
 +/* Nonzero if register R is first set after a call, before any jump or
 +   label.  */
 +
@@ -2557,7 +2599,7 @@ index e42115a9..f3edc20d 100644
  
  static int
  rank_for_schedule (x, y)
-@@ -4069,12 +5103,351 @@ rank_for_schedule (x, y)
+@@ -4069,12 +5145,369 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -2578,6 +2620,20 @@ index e42115a9..f3edc20d 100644
 +	  if (h1 >= 0 && h2 < 0 && h1 == (int) REGNO (SET_DEST (s2))
 +	      && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (s2))))
 +	    return -1;
++	}
++    }
++  /* SM2: before reload, a copy of a register that holds a `lui' (PRE's
++     copy, see gcse.c) goes after a load through that register, so the
++     `lui' gets the lower register (`lui $2; lw $3,%lo($2); beqz $3;
++     move $8,$2').  */
++  if (! reload_completed)
++    {
++      int h1 = sm2_hi_copy_p (tmp), h2 = sm2_hi_copy_p (tmp2);
++      if (h1 != h2)
++	{
++	  rtx o = h1 ? tmp2 : tmp, op = PATTERN (o);
++	  if (GET_CODE (op) == SET && GET_CODE (SET_SRC (op)) == MEM)
++	    return h1 ? 1 : -1;
 +	}
 +    }
 +  /* SM2: after reload, a copy into a float argument register goes ahead
@@ -2637,7 +2693,11 @@ index e42115a9..f3edc20d 100644
 +      if (c1 >= 0 && c2 >= 0 && c1 != 31 && c2 != 31
 +	  && sm2_n_sreg_saves () >= 3
 +	  && ! sm2_first_set_const (c1) && ! sm2_first_set_const (c2)
-+	  && sm2_set_after_call_1st_block (sm2_lowest_sreg_save ()))
++	  && sm2_set_after_call_1st_block (sm2_lowest_sreg_save ())
++	  /* (not when only one of them is set in the first block: that save
++	     waits, as priority says -- `sd $20; sd $21; ...; sd $19' with
++	     $19 first set in the loop)  */
++	  && sm2_set_in_1st_block (c1) == sm2_set_in_1st_block (c2))
 +	return c1 - c2;
 +    }
 +  /* SM2: with three or more saves, the save of a register first set by a
@@ -2911,7 +2971,7 @@ index e42115a9..f3edc20d 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4096,6 +5469,16 @@ rank_for_schedule (x, y)
+@@ -4096,6 +5529,16 @@ rank_for_schedule (x, y)
  	return (prob_val);
      }
  
@@ -2928,7 +2988,7 @@ index e42115a9..f3edc20d 100644
    /* compare insns based on their relation to the last-scheduled-insn */
    if (last_scheduled_insn)
      {
-@@ -4105,7 +5488,9 @@ rank_for_schedule (x, y)
+@@ -4105,7 +5548,9 @@ rank_for_schedule (x, y)
           3) Independent of last scheduled insn, or has latency of one.
           Choose the insn from the highest numbered class if different.  */
        link = find_insn_list (tmp, INSN_DEPEND (last_scheduled_insn));
@@ -2939,7 +2999,7 @@ index e42115a9..f3edc20d 100644
  	tmp_class = 3;
        else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
  	tmp_class = 1;
-@@ -4113,7 +5498,9 @@ rank_for_schedule (x, y)
+@@ -4113,7 +5558,9 @@ rank_for_schedule (x, y)
  	tmp_class = 2;
  
        link = find_insn_list (tmp2, INSN_DEPEND (last_scheduled_insn));
@@ -2950,7 +3010,7 @@ index e42115a9..f3edc20d 100644
  	tmp2_class = 3;
        else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
  	tmp2_class = 1;
-@@ -4124,20 +5511,75 @@ rank_for_schedule (x, y)
+@@ -4124,20 +5571,75 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -3029,7 +3089,7 @@ index e42115a9..f3edc20d 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5718,10 @@ adjust_priority (prev)
+@@ -4276,7 +5778,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -3041,7 +3101,7 @@ index e42115a9..f3edc20d 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5857,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5917,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -3058,7 +3118,7 @@ index e42115a9..f3edc20d 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +8271,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +8331,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -3091,7 +3151,7 @@ index e42115a9..f3edc20d 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +8313,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +8373,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -3184,7 +3244,7 @@ index e42115a9..f3edc20d 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +8467,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +8527,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -3231,7 +3291,7 @@ index e42115a9..f3edc20d 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +8519,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +8579,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

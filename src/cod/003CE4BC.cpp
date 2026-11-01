@@ -21,7 +21,25 @@ extern "C" void* func_003CE66C(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CE678);
+struct Mgr_003CE678 { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CE678 { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CE678(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CE678 *D_005E3890__003CE678 __asm__("D_005E3890");
+extern "C" s32 D_005E38B0__003CE678 __asm__("D_005E38B0");
+extern "C" s32 func_003CE678(Obj_003CE678 *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CE678(o->x4, k, 0x8);
+    if (!r) {
+        if (D_005E3890__003CE678) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E3890__003CE678->find(k);
+        }
+        if (!r) r = D_005E38B0__003CE678;
+    }
+    return r;
+}
 
 extern "C" int func_003CE728(void) {
     return 0;
@@ -41,7 +59,36 @@ extern "C" void func_003CE740(void) {
     func_004F9250();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CE75C);
+struct Key_003CE75C { s64 k[4]; Key_003CE75C() {} Key_003CE75C(const Key_003CE75C &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CE75C { char pad[0x8]; Key_003CE75C key; };
+struct It_003CE75C {
+    virtual ~It_003CE75C();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CE75C *cur();
+};
+struct T_003CE75C {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CE75C *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CE75C *e, s32 i, s32 x);
+};
+extern "C" void func_003CE75C(T_003CE75C *t, s32 unused, s32 x, s32 n) {
+    It_003CE75C *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CE75C *e = it->cur();
+            Key_003CE75C key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CE8B8(void) {
     return 0;
@@ -57,7 +104,25 @@ extern "C" void* func_003CE8C8(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CE8D4);
+struct Mgr_003CE8D4 { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CE8D4 { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CE8D4(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CE8D4 *D_005E388C__003CE8D4 __asm__("D_005E388C");
+extern "C" s32 D_005E38AC__003CE8D4 __asm__("D_005E38AC");
+extern "C" s32 func_003CE8D4(Obj_003CE8D4 *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CE8D4(o->x4, k, 0x7);
+    if (!r) {
+        if (D_005E388C__003CE8D4) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E388C__003CE8D4->find(k);
+        }
+        if (!r) r = D_005E38AC__003CE8D4;
+    }
+    return r;
+}
 
 extern "C" int func_003CE984(void) {
     return 0;
@@ -77,7 +142,36 @@ extern "C" void func_003CE99C(void) {
     func_004D3CB8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CE9B8);
+struct Key_003CE9B8 { s64 k[4]; Key_003CE9B8() {} Key_003CE9B8(const Key_003CE9B8 &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CE9B8 { char pad[0x10]; Key_003CE9B8 key; };
+struct It_003CE9B8 {
+    virtual ~It_003CE9B8();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CE9B8 *cur();
+};
+struct T_003CE9B8 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CE9B8 *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CE9B8 *e, s32 i, s32 x);
+};
+extern "C" void func_003CE9B8(T_003CE9B8 *t, s32 unused, s32 x, s32 n) {
+    It_003CE9B8 *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CE9B8 *e = it->cur();
+            Key_003CE9B8 key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CEB14(void) {
     return 0;
@@ -99,7 +193,25 @@ extern "C" void* func_003CEB40(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CEB4C);
+struct Mgr_003CEB4C { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CEB4C { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CEB4C(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CEB4C *D_005E3888__003CEB4C __asm__("D_005E3888");
+extern "C" s32 D_005E38A8__003CEB4C __asm__("D_005E38A8");
+extern "C" s32 func_003CEB4C(Obj_003CEB4C *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CEB4C(o->x4, k, 0x6);
+    if (!r) {
+        if (D_005E3888__003CEB4C) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E3888__003CEB4C->find(k);
+        }
+        if (!r) r = D_005E38A8__003CEB4C;
+    }
+    return r;
+}
 
 extern "C" int func_003CEBFC(void) {
     return 0;
@@ -119,7 +231,36 @@ extern "C" void func_003CEC14(void) {
     func_004D3598();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CEC30);
+struct Key_003CEC30 { s64 k[4]; Key_003CEC30() {} Key_003CEC30(const Key_003CEC30 &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CEC30 { char pad[0x8]; Key_003CEC30 key; };
+struct It_003CEC30 {
+    virtual ~It_003CEC30();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CEC30 *cur();
+};
+struct T_003CEC30 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CEC30 *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CEC30 *e, s32 i, s32 x);
+};
+extern "C" void func_003CEC30(T_003CEC30 *t, s32 unused, s32 x, s32 n) {
+    It_003CEC30 *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CEC30 *e = it->cur();
+            Key_003CEC30 key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CED8C(void) {
     return 0;
@@ -141,7 +282,25 @@ extern "C" void* func_003CEDB8(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CEDC4);
+struct Mgr_003CEDC4 { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CEDC4 { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CEDC4(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CEDC4 *D_005E3884__003CEDC4 __asm__("D_005E3884");
+extern "C" s32 D_005E38A4__003CEDC4 __asm__("D_005E38A4");
+extern "C" s32 func_003CEDC4(Obj_003CEDC4 *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CEDC4(o->x4, k, 0x5);
+    if (!r) {
+        if (D_005E3884__003CEDC4) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E3884__003CEDC4->find(k);
+        }
+        if (!r) r = D_005E38A4__003CEDC4;
+    }
+    return r;
+}
 
 extern "C" int func_003CEE74(void) {
     return 0;
@@ -161,7 +320,36 @@ extern "C" void func_003CEE8C(void) {
     func_004D385C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CEEA8);
+struct Key_003CEEA8 { s64 k[4]; Key_003CEEA8() {} Key_003CEEA8(const Key_003CEEA8 &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CEEA8 { char pad[0x10]; Key_003CEEA8 key; };
+struct It_003CEEA8 {
+    virtual ~It_003CEEA8();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CEEA8 *cur();
+};
+struct T_003CEEA8 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CEEA8 *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CEEA8 *e, s32 i, s32 x);
+};
+extern "C" void func_003CEEA8(T_003CEEA8 *t, s32 unused, s32 x, s32 n) {
+    It_003CEEA8 *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CEEA8 *e = it->cur();
+            Key_003CEEA8 key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CF004(void) {
     return 0;
@@ -183,7 +371,25 @@ extern "C" void* func_003CF030(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF03C);
+struct Mgr_003CF03C { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CF03C { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CF03C(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CF03C *D_005E3880__003CF03C __asm__("D_005E3880");
+extern "C" s32 D_005E38A0__003CF03C __asm__("D_005E38A0");
+extern "C" s32 func_003CF03C(Obj_003CF03C *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CF03C(o->x4, k, 0x4);
+    if (!r) {
+        if (D_005E3880__003CF03C) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E3880__003CF03C->find(k);
+        }
+        if (!r) r = D_005E38A0__003CF03C;
+    }
+    return r;
+}
 
 extern "C" int func_003CF0EC(void) {
     return 0;
@@ -225,7 +431,25 @@ extern "C" void* func_003CF2A8(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF2B4);
+struct Mgr_003CF2B4 { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CF2B4 { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CF2B4(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CF2B4 *D_005E387C__003CF2B4 __asm__("D_005E387C");
+extern "C" s32 D_005E389C__003CF2B4 __asm__("D_005E389C");
+extern "C" s32 func_003CF2B4(Obj_003CF2B4 *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CF2B4(o->x4, k, 0x3);
+    if (!r) {
+        if (D_005E387C__003CF2B4) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E387C__003CF2B4->find(k);
+        }
+        if (!r) r = D_005E389C__003CF2B4;
+    }
+    return r;
+}
 
 extern "C" int func_003CF364(void) {
     return 0;
@@ -267,7 +491,25 @@ extern "C" void* func_003CF520(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF52C);
+struct Mgr_003CF52C { virtual void a0(); virtual void a1(); virtual s32 find(s64 *k); };
+struct Obj_003CF52C { s32 x0; s32 x4; };
+extern "C" s32 func_003B5B9C__003CF52C(s32, s64 *, s32) __asm__("func_003B5B9C");
+extern "C" Mgr_003CF52C *D_005E3878__003CF52C __asm__("D_005E3878");
+extern "C" s32 D_005E3898__003CF52C __asm__("D_005E3898");
+extern "C" s32 func_003CF52C(Obj_003CF52C *o, s64 *k) {
+    s32 r = 0;
+    if (o->x4) r = func_003B5B9C__003CF52C(o->x4, k, 0x2);
+    if (!r) {
+        if (D_005E3878__003CF52C) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++)
+                if (k[i]) any = 1;
+            if (any) r = D_005E3878__003CF52C->find(k);
+        }
+        if (!r) r = D_005E3898__003CF52C;
+    }
+    return r;
+}
 
 extern "C" int func_003CF5DC(void) {
     return 0;
@@ -287,7 +529,36 @@ extern "C" void func_003CF5F4(void) {
     func_0051EDEC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF610);
+struct Key_003CF610 { s64 k[4]; Key_003CF610() {} Key_003CF610(const Key_003CF610 &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CF610 { Key_003CF610 key; };
+struct It_003CF610 {
+    virtual ~It_003CF610();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CF610 *cur();
+};
+struct T_003CF610 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CF610 *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CF610 *e, s32 i, s32 x);
+};
+extern "C" void func_003CF610(T_003CF610 *t, s32 unused, s32 x, s32 n) {
+    It_003CF610 *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CF610 *e = it->cur();
+            Key_003CF610 key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CF76C(void) {
     return 0;
@@ -329,7 +600,36 @@ extern "C" void func_003CF87C(void) {
     func_00513C20();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF898);
+struct Key_003CF898 { s64 k[4]; Key_003CF898() {} Key_003CF898(const Key_003CF898 &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_003CF898 { char pad[0x80]; Key_003CF898 key; };
+struct It_003CF898 {
+    virtual ~It_003CF898();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_003CF898 *cur();
+};
+struct T_003CF898 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_003CF898 *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_003CF898 *e, s32 i, s32 x);
+};
+extern "C" void func_003CF898(T_003CF898 *t, s32 unused, s32 x, s32 n) {
+    It_003CF898 *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_003CF898 *e = it->cur();
+            Key_003CF898 key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" int func_003CF9F4(void) {
     return 0;
