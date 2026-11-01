@@ -238,7 +238,33 @@ extern "C" void *func_0043CE98(void *arg0, s32 arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043CEEC);
+extern "C" void func_001395AC__0043CEEC(void *, u32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0043CEEC(void *) __asm__("func_003C7EF0");
+struct Alloc_0043CEEC {
+    static void deallocate(void *p, u32 n) {
+        if (n > 128) func_003C7EF0__0043CEEC(p);
+        else func_001395AC__0043CEEC(p, n);
+    }
+};
+struct E_0043CEEC { char d[0x8]; ~E_0043CEEC() {} };
+static inline void destroy_0043CEEC(E_0043CEEC *first, E_0043CEEC *last) { for (; first != last; ++first) first->~E_0043CEEC(); }
+struct Vec_0043CEEC {
+    E_0043CEEC *start, *finish, *x, *end_of_storage;
+    ~Vec_0043CEEC() {
+        destroy_0043CEEC(start, finish);
+        if (start) Alloc_0043CEEC::deallocate(start, (end_of_storage - start) * sizeof(E_0043CEEC));
+    }
+};
+struct X_0043CEEC { char pad[0xc]; Vec_0043CEEC *v; };
+extern "C" void func_0043CEEC(X_0043CEEC *x, s32 flags) {
+    Vec_0043CEEC *v = x->v;
+    if (v) {
+        v->~Vec_0043CEEC();
+        func_003C7EF0__0043CEEC(v);
+    }
+    x->v = 0;
+    if (flags & 1) func_003C7EF0__0043CEEC(x);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004378FC", D_006698CC);
 

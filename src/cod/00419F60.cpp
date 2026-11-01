@@ -7,7 +7,64 @@ INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041A1A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041A614);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041A73C);
+/* ghidra */
+typedef s32 code(...);
+extern "C" int * D_0060A524;
+extern "C" s32 func_003B2AD8__0041A73C(s32) __asm__("func_003B2AD8");
+extern "C" s32 func_003B2C6C__0041A73C() __asm__("func_003B2C6C");
+extern "C" s32 func_003B2D8C__0041A73C(s32) __asm__("func_003B2D8C");
+extern "C" s32 func_003B366C__0041A73C(s32) __asm__("func_003B366C");
+extern "C" s32 func_004D35A0__0041A73C(void *) __asm__("func_004D35A0");
+
+extern "C" s32 func_0041A73C(s32 param_1) {
+  int *piVar1;
+  s32 lVar2;
+  s32 lVar3;
+  s32 uVar4;
+  int iVar5;
+  
+  lVar2 = (**(code **)(*D_0060A524 + 0x1c))
+                    ((int)D_0060A524 + (int)*(short *)(*D_0060A524 + 0x18),param_1);
+  if (lVar2 == 0) {
+    lVar3 = func_003B366C__0041A73C(3);
+    if (lVar3 != 0) {
+      piVar1 = *(int **)((int)lVar3 + 4);
+      iVar5 = 0;
+      if (piVar1 != *(int **)((int)lVar3 + 8)) {
+        iVar5 = *piVar1;
+      }
+      if ((iVar5 != 0) && (*(int *)(iVar5 + 0x20) - 2U < 2)) {
+        uVar4 = func_003B2D8C__0041A73C(3);
+        func_003B2AD8__0041A73C(uVar4);
+        lVar2 = (**(code **)(*D_0060A524 + 0x1c))
+                          ((int)D_0060A524 + (int)*(short *)(*D_0060A524 + 0x18),param_1);
+        func_003B2C6C__0041A73C();
+      }
+    }
+    if (lVar2 == 0) {
+      lVar3 = func_003B366C__0041A73C(4);
+      if (lVar3 != 0) {
+        piVar1 = *(int **)((int)lVar3 + 4);
+        iVar5 = 0;
+        if (piVar1 != *(int **)((int)lVar3 + 8)) {
+          iVar5 = *piVar1;
+        }
+        if ((iVar5 != 0) && (*(int *)(iVar5 + 0x20) - 2U < 2)) {
+          uVar4 = func_003B2D8C__0041A73C(4);
+          func_003B2AD8__0041A73C(uVar4);
+          lVar2 = (**(code **)(*D_0060A524 + 0x1c))
+                            ((int)D_0060A524 + (int)*(short *)(*D_0060A524 + 0x18),param_1);
+          func_003B2C6C__0041A73C();
+        }
+      }
+      if (lVar2 == 0) {
+        return 0;
+      }
+    }
+  }
+  uVar4 = func_004D35A0__0041A73C(lVar2);
+  return uVar4;
+}
 
 extern "C" M2C_UNK func_00457E14(s32);
 

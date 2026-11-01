@@ -5,7 +5,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_003851C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385268);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_003852B4);
+/* m2c --context */
+extern "C" s32 * func_0038500C__003852B4(void *) __asm__("func_0038500C");
+extern "C" void func_00385FBC__003852B4(void *) __asm__("func_00385FBC");
+extern "C" s32 *func_003852B4(void *arg0) {
+    s32 var_18;
+    void *var_16;
+
+    var_18 = 4;
+    var_16 = arg0 + 0x48;
+    do {
+        var_18 -= 1;
+        func_0038500C__003852B4(var_16);
+        var_16 += 0x18;
+    } while (var_18 != -1);
+    M2C_FIELD(arg0, s8 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC5) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    func_00385FBC__003852B4(arg0);
+    M2C_FIELD(arg0, s8 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC5) = 0;
+    return (s32 *) arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385330);
 

@@ -80,7 +80,27 @@ extern "C" void func_003EC3BC(void **arg0) {
     ((func_003EC3BC_V1 *)arg0)->f( 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC3E8);
+/* m2c --context */
+extern "C" void func_00310098__003EC3E8(s32) __asm__("func_00310098");
+extern "C" void func_005148CC__003EC3E8(s32) __asm__("func_005148CC");
+extern "C" void func_003EC3E8(s32 arg0) {
+    s32 *var_16;
+    s32 temp_4;
+    s32 var_17;
+
+    var_17 = 0xF;
+    var_16 = arg0 + 0xA8;
+    do {
+        temp_4 = *var_16;
+        var_17 -= 1;
+        if (temp_4 != 0) {
+            func_005148CC__003EC3E8(temp_4);
+            *var_16 = 0;
+        }
+        var_16 += 8;
+    } while (var_17 >= 0);
+    func_00310098__003EC3E8(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC448);
 

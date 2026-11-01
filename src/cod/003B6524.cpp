@@ -229,7 +229,24 @@ extern "C" s32 *func_003B6B60(void *arg0) {
     return (s32 *) arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6BD0);
+struct LN { LN *next; LN *prev; s32 data; };
+extern "C" void func_001395AC__003B6BD0(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__003B6BD0(void *) __asm__("func_003C7EF0");
+struct L {
+    s32 x0; LN *node;
+    void clear() __asm__("func_003CA080");
+    ~L() { clear(); if (node) func_001395AC(node, sizeof(LN)); }
+};
+struct X {
+    char pad[0x14];
+    L list;
+    void f() __asm__("func_003B6C3C");
+};
+extern "C" void func_003B6BD0(X *x, s32 flags) {
+    x->f();
+    x->list.~L();
+    if (flags & 1) func_003C7EF0__003B6BD0(x);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6C3C);
 
