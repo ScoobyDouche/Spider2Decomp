@@ -67,12 +67,60 @@ extern "C" void func_003516E8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351754);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_0035180C);
+struct N_0035180C { char pad0[0xC]; N_0035180C *next; char pad1[0x40 - 0xC - 4]; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual s32 ok(); };
+struct O_0035180C { char pad0[0xC]; N_0035180C *head; char pad1[0x48 - 0x10]; s32 flags; char pad2[0x5C - 0x4C]; virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void f(N_0035180C *n, s32 x); };
+extern "C" void func_0035180C(O_0035180C *o) {
+    N_0035180C *n = o->head->next;
+    if (!(o->flags & 8)) {
+        while (n && n->ok()) {
+            if (n == o->head) break;
+            n = n->next;
+        }
+        if (n == o->head) return;
+    }
+    if (n) o->f(n, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_003518A0);
+struct N_003518A0 { char pad0[0x10]; N_003518A0 *next; char pad1[0x40 - 0x10 - 4]; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual s32 ok(); };
+struct O_003518A0 { char pad0[0xC]; N_003518A0 *head; char pad1[0x48 - 0x10]; s32 flags; char pad2[0x5C - 0x4C]; virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void f(N_003518A0 *n, s32 x); };
+extern "C" void func_003518A0(O_003518A0 *o) {
+    N_003518A0 *n = o->head->next;
+    if (!(o->flags & 8)) {
+        while (n && n->ok()) {
+            if (n == o->head) break;
+            n = n->next;
+        }
+        if (n == o->head) return;
+    }
+    if (n) o->f(n, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351934);
+struct N_00351934 { char pad0[0x14]; N_00351934 *next; char pad1[0x40 - 0x14 - 4]; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual s32 ok(); };
+struct O_00351934 { char pad0[0xC]; N_00351934 *head; char pad1[0x48 - 0x10]; s32 flags; char pad2[0x5C - 0x4C]; virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void f(N_00351934 *n, s32 x); };
+extern "C" void func_00351934(O_00351934 *o) {
+    N_00351934 *n = o->head->next;
+    if (!(o->flags & 8)) {
+        while (n && n->ok()) {
+            if (n == o->head) break;
+            n = n->next;
+        }
+        if (n == o->head) return;
+    }
+    if (n) o->f(n, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_003519C8);
+struct N_003519C8 { char pad0[0x18]; N_003519C8 *next; char pad1[0x40 - 0x18 - 4]; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual s32 ok(); };
+struct O_003519C8 { char pad0[0xC]; N_003519C8 *head; char pad1[0x48 - 0x10]; s32 flags; char pad2[0x5C - 0x4C]; virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void f(N_003519C8 *n, s32 x); };
+extern "C" void func_003519C8(O_003519C8 *o) {
+    N_003519C8 *n = o->head->next;
+    if (!(o->flags & 8)) {
+        while (n && n->ok()) {
+            if (n == o->head) break;
+            n = n->next;
+        }
+        if (n == o->head) return;
+    }
+    if (n) o->f(n, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351A5C);
