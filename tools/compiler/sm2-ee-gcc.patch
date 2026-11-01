@@ -133,6 +133,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    of the `lui' of an address kept in a call-saved register (game 8 of 8)
  - an argument computed as a call-saved register plus a constant (`addiu $5,$16,K') counts as a
    copy out of a call-saved register for the argument-copy ordering rules
+ - R5900 FPU latency: add/mul/madd and int<->float conversions take 4 cycles (abs/neg/compare
+   stay at 3); the game's sched2 ties a `lbu; mtc1; cvt.s.w' chain with a `lw; l.s; sub.s' one
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -684,7 +686,7 @@ index 1324d53a..e5378f1f 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..93ae3564 100644
+index e9eda13b..5eb94845 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -708,7 +710,24 @@ index e9eda13b..93ae3564 100644
  		(const_string "yes")
  		(const_string "no")))
  
-@@ -1773,6 +1777,126 @@
+@@ -590,8 +594,15 @@
+ ;; load/store -- load store and transfer unit
+ ;;
+ ;; It appears that fmac/fdiv can dual issue with load/store.
++;; SM2: add/mul/madd and conversions have the R5900's 4-cycle latency
++;; (the game's sched2 ties `lbu; mtc1; cvt.s.w' against `lw; l.s; sub.s'
++;; feeding the same madd); abs/neg/compare stay at 3.
+ (define_function_unit "fmac" 1 0
+-  (and (eq_attr "type" "fadd,fmul,fmadd,fabs,fneg,fcmp,fcvt")
++  (and (eq_attr "type" "fadd,fmul,fmadd,fcvt")
++       (eq_attr "cpu" "r5900")) 4 0)
++
++(define_function_unit "fmac" 1 0
++  (and (eq_attr "type" "fabs,fneg,fcmp")
+        (eq_attr "cpu" "r5900")) 3 0)
+ 
+ (define_function_unit "fdiv" 1 1
+@@ -1773,6 +1784,126 @@
     (set_attr "mode"	"SF")
     (set_attr "length"	"1")])
  
@@ -835,7 +854,7 @@ index e9eda13b..93ae3564 100644
  (define_insn "mulsf3_r4300"
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(mult:SF (match_operand:SF 1 "register_operand" "f")
-@@ -2690,10 +2814,17 @@
+@@ -2690,10 +2821,17 @@
  	(div:SF (match_operand:SF 1 "register_operand" "f")
  		(match_operand:SF 2 "register_operand" "f")))]
    "TARGET_HARD_FLOAT"
@@ -855,7 +874,7 @@ index e9eda13b..93ae3564 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3324,10 +3455,17 @@
+@@ -3324,10 +3462,17 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(sqrt:SF (match_operand:SF 1 "register_operand" "f")))]
    "TARGET_HARD_FLOAT && HAVE_SQRT_P()"
@@ -875,7 +894,7 @@ index e9eda13b..93ae3564 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3353,11 +3491,11 @@
+@@ -3353,11 +3498,11 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
        (div:SF (match_operand:SF 1 "register_operand" "f")
  	      (sqrt:SF (match_operand:SF 2 "register_operand" "f"))))]
@@ -890,7 +909,7 @@ index e9eda13b..93ae3564 100644
  
  ;;
  ;;  ....................
-@@ -3465,6 +3603,28 @@
+@@ -3465,6 +3610,28 @@
    [(set_attr "type"     "move")
     (set_attr "mode"     "SF")
     (set_attr "length"   "1")])
@@ -919,7 +938,7 @@ index e9eda13b..93ae3564 100644
  ;; end-sanitize-r5900
  
  
-@@ -4710,6 +4870,22 @@ move\\t%0,%z4\\n\\
+@@ -4710,6 +4877,22 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"11,9,10,11")])
  
  
@@ -942,7 +961,7 @@ index e9eda13b..93ae3564 100644
  (define_insn "fix_truncsfsi2"
    [(set (match_operand:SI 0 "general_operand" "=d,*f,R,To")
  	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
-@@ -4844,6 +5020,49 @@ move\\t%0,%z4\\n\\
+@@ -4844,6 +5027,49 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"3,4,3")])
  
  
@@ -992,7 +1011,7 @@ index e9eda13b..93ae3564 100644
  (define_insn "floatsisf2"
    [(set (match_operand:SF 0 "register_operand" "=f,f,f")
  	(float:SF (match_operand:SI 1 "nonimmediate_operand" "d,R,m")))]
-@@ -6102,6 +6321,28 @@ move\\t%0,%z4\\n\\
+@@ -6102,6 +6328,28 @@ move\\t%0,%z4\\n\\
  ;; in FP registers (off by default, use -mdebugh to enable).
  
  ;; CYGNUS LOCAL law
