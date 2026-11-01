@@ -39,7 +39,29 @@ extern "C" void func_003AB32C(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB350);
+/* m2c --context */
+extern "C" s8 D_005E27E9__003AB350 __asm__("D_005E27E9");
+
+extern "C" void func_003AB350(void *arg0, f32 fparg0) {
+    M2C_FIELD(arg0, f32 *, 0x18) = fparg0;
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 1);
+    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) + fparg0);
+    M2C_FIELD(arg0, f32 *, 0x10) = (f32) (M2C_FIELD(arg0, f32 *, 0x10) + fparg0);
+    if (D_005E27E9__003AB350 != 0) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    return;
+block_4:
+    if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {
+        goto block_6;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+block_6:
+    return;
+}
 
 struct Unk003AB3A4_0;
 struct Unk003AB3A4_0 {

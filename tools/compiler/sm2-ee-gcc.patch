@@ -135,6 +135,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    copy out of a call-saved register for the argument-copy ordering rules
  - R5900 FPU latency: add/mul/madd and int<->float conversions take 4 cycles (abs/neg/compare
    stay at 3); the game's sched2 ties a `lbu; mtc1; cvt.s.w' chain with a `lw; l.s; sub.s' one
+ - after reload, FPR loads/stores take the single FPU issue slot (no pairing with FPU arithmetic),
+   and the tie-break treats a store's anti-dependence on the load it follows as independence
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -686,7 +688,7 @@ index 1324d53a..e5378f1f 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..5eb94845 100644
+index e9eda13b..0de93546 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -710,7 +712,7 @@ index e9eda13b..5eb94845 100644
  		(const_string "yes")
  		(const_string "no")))
  
-@@ -590,8 +594,15 @@
+@@ -590,10 +594,27 @@
  ;; load/store -- load store and transfer unit
  ;;
  ;; It appears that fmac/fdiv can dual issue with load/store.
@@ -726,8 +728,20 @@ index e9eda13b..5eb94845 100644
 +  (and (eq_attr "type" "fabs,fneg,fcmp")
         (eq_attr "cpu" "r5900")) 3 0)
  
++;; SM2: after reload, an FPR load or store also takes the one-per-cycle FPU
++;; issue slot (lwc1/swc1 are COP1 instructions): the game never pairs them
++;; with FPU arithmetic, e.g. a dead V3 temp's `swc1's follow the whole
++;; `mula; madda; madd' chain.  Before reload they pair as before.
++(define_function_unit "flop" 1 0
++  (and (eq_attr "type" "load,store")
++       (and (eq_attr "mode" "SF")
++	    (and (eq_attr "cpu" "r5900")
++		 (eq (symbol_ref "reload_completed") (const_int 1))))) 1 0)
++
  (define_function_unit "fdiv" 1 1
-@@ -1773,6 +1784,126 @@
+   (and (eq_attr "type" "fdiv,fsqrt,frsqrt") (eq_attr "cpu" "r5900")) 6 0)
+   
+@@ -1773,6 +1794,126 @@
     (set_attr "mode"	"SF")
     (set_attr "length"	"1")])
  
@@ -854,7 +868,7 @@ index e9eda13b..5eb94845 100644
  (define_insn "mulsf3_r4300"
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(mult:SF (match_operand:SF 1 "register_operand" "f")
-@@ -2690,10 +2821,17 @@
+@@ -2690,10 +2831,17 @@
  	(div:SF (match_operand:SF 1 "register_operand" "f")
  		(match_operand:SF 2 "register_operand" "f")))]
    "TARGET_HARD_FLOAT"
@@ -874,7 +888,7 @@ index e9eda13b..5eb94845 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3324,10 +3462,17 @@
+@@ -3324,10 +3472,17 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
  	(sqrt:SF (match_operand:SF 1 "register_operand" "f")))]
    "TARGET_HARD_FLOAT && HAVE_SQRT_P()"
@@ -894,7 +908,7 @@ index e9eda13b..5eb94845 100644
  
  (define_insn ""
    [(set (match_operand:DF 0 "register_operand" "=f")
-@@ -3353,11 +3498,11 @@
+@@ -3353,11 +3508,11 @@
    [(set (match_operand:SF 0 "register_operand" "=f")
        (div:SF (match_operand:SF 1 "register_operand" "f")
  	      (sqrt:SF (match_operand:SF 2 "register_operand" "f"))))]
@@ -909,7 +923,7 @@ index e9eda13b..5eb94845 100644
  
  ;;
  ;;  ....................
-@@ -3465,6 +3610,28 @@
+@@ -3465,6 +3620,28 @@
    [(set_attr "type"     "move")
     (set_attr "mode"     "SF")
     (set_attr "length"   "1")])
@@ -938,7 +952,7 @@ index e9eda13b..5eb94845 100644
  ;; end-sanitize-r5900
  
  
-@@ -4710,6 +4877,22 @@ move\\t%0,%z4\\n\\
+@@ -4710,6 +4887,22 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"11,9,10,11")])
  
  
@@ -961,7 +975,7 @@ index e9eda13b..5eb94845 100644
  (define_insn "fix_truncsfsi2"
    [(set (match_operand:SI 0 "general_operand" "=d,*f,R,To")
  	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
-@@ -4844,6 +5027,49 @@ move\\t%0,%z4\\n\\
+@@ -4844,6 +5037,49 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"3,4,3")])
  
  
@@ -1011,7 +1025,7 @@ index e9eda13b..5eb94845 100644
  (define_insn "floatsisf2"
    [(set (match_operand:SF 0 "register_operand" "=f,f,f")
  	(float:SF (match_operand:SI 1 "nonimmediate_operand" "d,R,m")))]
-@@ -6102,6 +6328,28 @@ move\\t%0,%z4\\n\\
+@@ -6102,6 +6338,28 @@ move\\t%0,%z4\\n\\
  ;; in FP registers (off by default, use -mdebugh to enable).
  
  ;; CYGNUS LOCAL law
@@ -1163,7 +1177,7 @@ index b9dd73a3..14a8c1d2 100644
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..55fcb509 100644
+index e42115a9..0459e66c 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,14 @@ static int target_units = 0;
@@ -1370,7 +1384,7 @@ index e42115a9..55fcb509 100644
  		  }
  	    }
  
-@@ -3930,130 +4084,977 @@ sched_analyze (head, tail)
+@@ -3930,130 +4084,991 @@ sched_analyze (head, tail)
  		   || (NOTE_LINE_NUMBER (insn) == NOTE_INSN_SETJMP
  		       && GET_CODE (PREV_INSN (insn)) != CALL_INSN)))
  	{
@@ -2433,21 +2447,33 @@ index e42115a9..55fcb509 100644
 -
 -/* Macros and functions for keeping the priority queue sorted, and
 -   dealing with queueing and dequeueing of instructions.  */
--
+ 
 -#define SCHED_SORT(READY, N_READY)                                   \
 -do { if ((N_READY) == 2)				             \
 -       swap_sort (READY, N_READY);			             \
 -     else if ((N_READY) > 2)                                         \
 -         qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
 -while (0)
--
++/* SM2: LINK is an anti-dependence of the store USED on the load INSN (a
++   store back to the slot just read).  After reload the game's tie-break
++   treats it as independent of the load, so stores keep source order
++   (`l.s $f1,8($4); s.s $f2,8($4); s.s $f1,4($4); s.s $f0,12($4)').  */
+ 
 -/* Returns a positive value if x is preferred; returns a negative value if
 -   y is preferred.  Should never return 0, since that will make the sort
 -   unstable.  */
++static int
++sm2_load_store_anti (insn, link, used)
++     rtx insn, link, used;
++{
++  rtx ps = single_set (insn), us = single_set (used);
++  return (REG_NOTE_KIND (link) == REG_DEP_ANTI && ps && us
++	  && GET_CODE (SET_SRC (ps)) == MEM && GET_CODE (SET_DEST (us)) == MEM);
++}
  
  static int
  rank_for_schedule (x, y)
-@@ -4069,12 +5070,319 @@ rank_for_schedule (x, y)
+@@ -4069,12 +5084,319 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -2769,7 +2795,7 @@ index e42115a9..55fcb509 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4096,6 +5404,16 @@ rank_for_schedule (x, y)
+@@ -4096,6 +5418,16 @@ rank_for_schedule (x, y)
  	return (prob_val);
      }
  
@@ -2786,7 +2812,29 @@ index e42115a9..55fcb509 100644
    /* compare insns based on their relation to the last-scheduled-insn */
    if (last_scheduled_insn)
      {
-@@ -4124,20 +5442,75 @@ rank_for_schedule (x, y)
+@@ -4105,7 +5437,9 @@ rank_for_schedule (x, y)
+          3) Independent of last scheduled insn, or has latency of one.
+          Choose the insn from the highest numbered class if different.  */
+       link = find_insn_list (tmp, INSN_DEPEND (last_scheduled_insn));
+-      if (link == 0 || insn_cost (last_scheduled_insn, link, tmp) == 1)
++      if (link == 0 || insn_cost (last_scheduled_insn, link, tmp) == 1
++	  || (reload_completed
++	      && sm2_load_store_anti (last_scheduled_insn, link, tmp)))
+ 	tmp_class = 3;
+       else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
+ 	tmp_class = 1;
+@@ -4113,7 +5447,9 @@ rank_for_schedule (x, y)
+ 	tmp_class = 2;
+ 
+       link = find_insn_list (tmp2, INSN_DEPEND (last_scheduled_insn));
+-      if (link == 0 || insn_cost (last_scheduled_insn, link, tmp2) == 1)
++      if (link == 0 || insn_cost (last_scheduled_insn, link, tmp2) == 1
++	  || (reload_completed
++	      && sm2_load_store_anti (last_scheduled_insn, link, tmp2)))
+ 	tmp2_class = 3;
+       else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
+ 	tmp2_class = 1;
+@@ -4124,20 +5460,75 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -2865,7 +2913,7 @@ index e42115a9..55fcb509 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +5649,10 @@ adjust_priority (prev)
+@@ -4276,7 +5667,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -2877,7 +2925,7 @@ index e42115a9..55fcb509 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +5788,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +5806,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -2894,7 +2942,7 @@ index e42115a9..55fcb509 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +8202,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +8220,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -2927,7 +2975,7 @@ index e42115a9..55fcb509 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +8244,90 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +8262,90 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -3020,7 +3068,7 @@ index e42115a9..55fcb509 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +8398,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +8416,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -3067,7 +3115,7 @@ index e42115a9..55fcb509 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +8450,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +8468,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  

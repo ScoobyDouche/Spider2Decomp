@@ -88,7 +88,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C170);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C214);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C25C);
+struct V3_0044C25C { f32 x, y, z;
+  V3_0044C25C() {}
+  V3_0044C25C(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_0044C25C operator-(const V3_0044C25C &o) const { return V3_0044C25C(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_0044C25C(s32 a0, V3_0044C25C *a, V3_0044C25C *b) {
+    if (a != b) {
+        V3_0044C25C d = *a - *b;
+        return d.lenSq();
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C2B0);
 
