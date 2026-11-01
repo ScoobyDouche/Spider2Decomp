@@ -56,7 +56,23 @@ extern "C" void func_00513794(Unk00513794_0* a4, int a5) {
     a4->f4C = a5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005137A8);
+/* m2c --context */
+extern "C" void func_005137FC__005137A8(void *, f32, f32, f32, f32) __asm__("func_005137FC");
+extern "C" void func_005137A8(void *arg0, f32 fparg0, f32 fparg1) {
+    f32 var_f0;
+    f32 var_f1;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x60);
+    if (temp_3 != NULL) {
+        var_f1 = (f32) M2C_FIELD(temp_3, u16 *, 0x5E);
+        var_f0 = (f32) M2C_FIELD(temp_3, u16 *, 0x60);
+    } else {
+        var_f0 = 50.0f;
+        var_f1 = 50.0f;
+    }
+    func_005137FC__005137A8(arg0, fparg0, fparg1, fparg0 + var_f1, fparg1 + var_f0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005137FC);
 

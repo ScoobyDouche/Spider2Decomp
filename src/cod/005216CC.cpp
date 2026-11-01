@@ -202,7 +202,23 @@ extern "C" void func_00526654(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526684);
+/* ghidra */
+typedef s32 code_00526684(...);
+
+extern "C" float func_00526684(s32 param_1) {
+  int iVar1;
+  float fVar2;
+  
+  if (!(param_1 == 0)) {
+    iVar1 = *(int *)param_1;
+    iVar1 = (**(code_00526684 **)(iVar1 + 0x14))((int)(int *)param_1 + (int)*(short *)(iVar1 + 0x10));
+    fVar2 = (float)*(u16 *)(iVar1 + 0x1c);
+  }
+  else {
+    fVar2 = 0.0;
+  }
+  return fVar2;
+}
 
 extern "C" void func_005266C8(void **arg0, s32 arg1) {
     if (arg0 != NULL) {
