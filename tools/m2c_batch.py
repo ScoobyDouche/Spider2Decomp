@@ -626,6 +626,146 @@ def fix_v3_temps(code, ordered=False):
     return code
 
 
+def v3_sites(path):
+    """Each `mula.s a,a; madda.s b,b; madd.s d,c,c' in the asm whose three
+    registers are also stored to o, o+4, o+8 of $sp nearby: the field index
+    (0-2) of a, b and c in that V3 temporary, in asm order."""
+    ops = [l.split("*/", 1)[1].strip() for l in Path(path).read_text().splitlines()
+           if l.strip().startswith("/*") and "*/" in l]
+    sites = []
+    for i, o in enumerate(ops):
+        m = re.match(r"mula\.s\s+(\$f\d+), \1$", o)
+        if not m:
+            continue
+        regs = [m.group(1)]
+        for o2 in ops[i + 1:i + 6]:
+            m2 = (re.match(r"madda\.s\s+(\$f\d+), \1$", o2) if len(regs) == 1
+                  else re.match(r"madd\.s\s+\$f\d+, (\$f\d+), \1$", o2))
+            if m2:
+                regs.append(m2.group(1))
+                if len(regs) == 3:
+                    break
+        if len(regs) != 3:
+            continue
+        win = ops[max(0, i - 12):i + 12]
+        offs = []
+        for r in regs:
+            s = [int(m3.group(1), 16) for w in win
+                 if (m3 := re.match(rf"swc1\s+{re.escape(r)}, 0x([0-9A-F]+)\(\$29\)$", w))]
+            offs.append(s[0] if len(s) == 1 else None)
+        if None in offs or sorted(offs) != [min(offs), min(offs) + 4, min(offs) + 8]:
+            continue
+        sites.append((min(offs), [(x - min(offs)) // 4 for x in offs]))
+    return sites
+
+
+def fix_v3_insert(code, path, ordered=True):
+    """m2c drops the dead stores of a V3 temporary whose squared length is
+    taken (`V3 d = *a - *b; d.lenSq()`). Put them back from the asm: a struct
+    local stored from the three terms right before the statement using
+    `(a * a) + (b * b) + (c * c)'."""
+    sites = v3_sites(path)
+    if not sites:
+        return code
+    pat = re.compile(r"\((\w+) \* \1\) \+ \((\w+) \* \2\) \+ \((\w+) \* \3\)")
+    lines = code.split("\n")
+    hits = [(i, m) for i, l in enumerate(lines) for m in pat.finditer(l)]
+    if len(hits) != len(sites):
+        return code
+    head = next((i for i, l in enumerate(lines) if re.match(r"^(extern \"C\" )?\S.*\) \{$", l)), None)
+    if head is None:
+        return code
+    decls, done = [], set()
+    for (i, m), (base, fields) in reversed(list(zip(hits, sites))):
+        if lines[i].lstrip().startswith("}"):
+            return code
+        v = f"spv{base:X}"
+        if v not in done:
+            decls.append(f"    struct {{ f32 x, y, z; }} {v};")
+            done.add(v)
+        ind = re.match(r"\s*", lines[i]).group(0)
+        st = [(fields[k], f"{ind}{v}.{'xyz'[fields[k]]} = {m.group(k + 1)};") for k in range(3)]
+        if ordered:
+            st.sort()
+        lines[i:i] = [s for _, s in st]
+    lines[head + 1:head + 1] = decls
+    return "\n".join(lines)
+
+
+V3SUB = re.compile(r"^(\s+)(temp_f\w+) = M2C_FIELD\((\w+), f32 \*, (0x[0-9A-F]+|\d+)\) - "
+                   r"M2C_FIELD\((\w+), f32 \*, (0x[0-9A-F]+|\d+)\);$")
+
+
+def fix_v3_sub(code, name):
+    """The game's `V3 d = *a - *b; ... d.lenSq()' (inline V3 operator- and
+    lenSq; d's dead stores stay): m2c shows three float differences of fields
+    o, o+4, o+8 of two pointers and (dx * dx) + (dy * dy) + (dz * dz).
+    Rebuild that source shape with a V3 type local to the function."""
+    lines = code.split("\n")
+    alias = {m.group(1): (m.group(2), int(m.group(3), 0)) for m in
+             re.finditer(r"^\s+(temp_\w+) = (\w+) \+ (0x[0-9A-F]+|\d+);$", code, re.M)}
+
+    def base(v, o):
+        return (alias[v][0], alias[v][1] + o) if v in alias else (v, o)
+
+    def scan():
+        out = {}
+        for i, l in enumerate(lines):
+            m = V3SUB.match(l)
+            if m:
+                p_, a_ = base(m.group(3), int(m.group(4), 0))
+                q_, b_ = base(m.group(5), int(m.group(6), 0))
+                out[m.group(2)] = (i, p_, a_, q_, b_, m.group(1))
+        return out
+    subs = scan()
+    pat = re.compile(r"\((\w+) \* \1\) \+ \((\w+) \* \2\) \+ \((\w+) \* \3\)")
+    t = f"V3_{name[5:]}"
+    n = 0
+    for _ in range(4):
+        found = False
+        for i, l in enumerate(lines):
+            m = pat.search(l)
+            if not m or not all(v in subs for v in m.groups()):
+                continue
+            s = [subs[v] for v in m.groups()]
+            p, a, q, b = s[0][1], s[0][2], s[0][3], s[0][4]
+            if any((x[1], x[2], x[3], x[4]) != (p, a + 4 * k, q, b + 4 * k) for k, x in enumerate(s)):
+                continue
+            dead = {j for j, x in enumerate(lines)
+                    if (mm := re.match(r"^\s+(sp[0-9A-F]+) = (temp_f\w+);$", x)) and mm.group(2) in m.groups()
+                    and len(re.findall(rf"\b{mm.group(1)}\b", code)) == 2}
+            rest = "\n".join(x for j, x in enumerate(lines) if j not in {y[0] for y in s} and j != i
+                             and j not in dead and not re.match(r"^\s+f32 temp_f\w+;$", x))
+            if any(re.search(rf"\b{v}\b", rest) for v in m.groups()) or any(re.search(rf"\b{v}\b", l[:m.start()] + l[m.end():]) for v in m.groups()):
+                continue
+            d = f"v3d{n or ''}"
+            n += 1
+            first = min(y[0] for y in s)
+            lines[i] = l[:m.start()] + f"{d}.lenSq()" + l[m.end():]
+            for j in sorted({y[0] for y in s} | dead, reverse=True):
+                if j == first:
+                    lines[j] = (f"{s[0][5]}{t} {d} = *({t} *)((char *){p} + {a}) - "
+                                f"*({t} *)((char *){q} + {b});")
+                else:
+                    del lines[j]
+            subs = scan()
+            found = True
+            break
+        if not found:
+            break
+    if not n:
+        return code
+    code = "\n".join(lines)
+    for v in set(re.findall(r"^\s+f32 ((?:temp_f\w+)|(?:sp[0-9A-F]+));$", code, re.M)):
+        if len(re.findall(rf"\b{v}\b", code)) == 1:
+            code = re.sub(rf"^\s+f32 {v};\n", "", code, flags=re.M)
+    struct = (f"struct {t} {{ f32 x, y, z;\n  {t}() {{}}\n  {t}(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {{}}\n"
+              f"  {t} operator-(const {t} &o) const {{ return {t}(x - o.x, y - o.y, z - o.z); }}\n"
+              f"  f32 lenSq() const {{ return x*x + y*y + z*z; }} }};\n")
+    head = re.search(r"^(extern \"C\" )?\S[^\n]*\b" + name + r"\(", code, re.M)
+    return code[:head.start()] + struct + code[head.start():] if head else code
+
+
 def fix_byval_param(code, name, k):
     """The game stored parameter k at 0(sp) first thing and passed sp on: a
     small struct passed by value whose address is taken (`f(.., T x) {
@@ -1578,6 +1718,11 @@ def fixups(code, name, path):
         fixed = fix(code)
         if fixed not in out:
             out.append(fixed)
+    if v3_sites(path):
+        for c in list(out):
+            for fixed in (fix_v3_sub(c, name), fix_v3_insert(c, path, True), fix_v3_insert(c, path, False)):
+                if fixed not in out:
+                    out.append(fixed)
     return out
 
 
