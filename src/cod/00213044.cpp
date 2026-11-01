@@ -15,15 +15,66 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_002140F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_0021422C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_002142E8);
+struct W_002142E8;
+struct A_002142E8 { char pad0[0x10]; virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10(); virtual W_002142E8 *getW(); };
+extern "C" void func_003B2608__002142E8(char *, const char *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__002142E8(W_002142E8 *, char *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" const char D_006390F8__002142E8[] __asm__("D_006390F8");
+extern "C" void func_002142E8(A_002142E8 *o, s32 a1) {
+    s32 one = 1;
+    char buf[32];
+    W_002142E8 *w = o->getW();
+    func_003B2608__002142E8(buf, D_006390F8__002142E8, 1);
+    func_00106CC4__002142E8(w, buf, a1, 0x209, 0, 0, 0, 0, one);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214370);
+struct W_00214370;
+struct A_00214370 { char pad0[0x10]; virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10(); virtual W_00214370 *getW(); };
+extern "C" void func_003B2608__00214370(char *, const char *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__00214370(W_00214370 *, char *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_00214370(A_00214370 *o, s32 a1) {
+    s32 one = 1;
+    char buf[32];
+    W_00214370 *w = o->getW();
+    func_003B2608__00214370(buf, "GRAPPLE_ATTACK_HIT", 1);
+    func_00106CC4__00214370(w, buf, a1, 0x209, 0, 0, 0, 0, one);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_002143F8);
+struct W_002143F8;
+struct A_002143F8 { char pad0[0x10]; virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10(); virtual W_002143F8 *getW(); };
+extern "C" void func_003B2608__002143F8(char *, const char *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__002143F8(W_002143F8 *, char *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_002143F8(A_002143F8 *o, s32 a1) {
+    s32 one = 1;
+    char buf[32];
+    W_002143F8 *w = o->getW();
+    func_003B2608__002143F8(buf, "GRAPPLE_ATTACK_MISS", 1);
+    func_00106CC4__002143F8(w, buf, a1, 0x209, 0, 0, 0, 0, one);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214480);
+struct W_00214480;
+struct A_00214480 { char pad0[0x10]; virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10(); virtual W_00214480 *getW(); };
+extern "C" void func_003B2608__00214480(char *, const char *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__00214480(W_00214480 *, char *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_00214480(A_00214480 *o, s32 a1) {
+    s32 one = 1;
+    char buf[32];
+    W_00214480 *w = o->getW();
+    func_003B2608__00214480(buf, "GRAPPLE_ATTACK_IDLE", 1);
+    func_00106CC4__00214480(w, buf, a1, 0x205, 0, 0, 0, 0, one);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214508);
+struct W_00214508;
+struct A_00214508 { char pad0[0x10]; virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7();virtual void a8();virtual void a9();virtual void a10(); virtual W_00214508 *getW(); };
+extern "C" void func_003B2608__00214508(char *, const char *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__00214508(W_00214508 *, char *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_00214508(A_00214508 *o, s32 a1) {
+    s32 one = 1;
+    char buf[32];
+    W_00214508 *w = o->getW();
+    func_003B2608__00214508(buf, "GRAPPLE_ATTACK_RELEASE", 1);
+    func_00106CC4__00214508(w, buf, a1, 0x209, 0, 0, 0, 0, one);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214590);
 
