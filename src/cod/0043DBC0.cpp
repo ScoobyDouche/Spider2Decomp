@@ -24,7 +24,43 @@ extern "C" void func_0043E8BC() {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043E900);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EA98);
+/* m2c --context */
+extern "C" void func_0043CEEC__0043EA98(void *, s32) __asm__("func_0043CEEC");
+extern "C" M2C_UNK func_0058BAD8__0043EA98(s32 *, void *, s32) __asm__("func_0058BAD8");
+extern "C" void *D_00608BA4__0043EA98 __asm__("D_00608BA4");
+
+extern "C" void func_0043EA98(s32 arg0) {
+    s32 *var_16;
+    s32 temp_6;
+    void *temp_17;
+    void *temp_5;
+
+    var_16 = M2C_FIELD(D_00608BA4__0043EA98, s32 **, 0);
+    if ((s32) (var_16) != (s32) (M2C_FIELD(D_00608BA4__0043EA98, s32 *, 4))) {
+loop_1:
+        if (*var_16 == arg0) {
+            if (arg0 != 0) {
+                func_0043CEEC__0043EA98((void *) arg0, 3);
+            }
+            temp_17 = D_00608BA4__0043EA98;
+            temp_5 = var_16 + 1;
+            temp_6 = M2C_FIELD(temp_17, s32 *, 4);
+            if ((s32) (temp_5) != (s32) (temp_6)) {
+                if ((s32) (temp_6) != (s32) (temp_5)) {
+                    func_0058BAD8__0043EA98(var_16, temp_5,(s32) (temp_6) - (s32) (temp_5));
+                }
+            }
+            M2C_FIELD(temp_17, s32 *, 4) = (s32) (M2C_FIELD(temp_17, s32 *, 4) - 4);
+            return;
+        }
+        var_16 += 1;
+        if ((s32) (var_16) == (s32) (M2C_FIELD(D_00608BA4__0043EA98, s32 *, 4))) {
+
+        } else {
+            goto loop_1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EB38);
 
@@ -53,7 +89,20 @@ extern "C" N_0043ECCC *func_0043ECCC(u32 arg0) {
     return it.node;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043ED28);
+extern "C" M2C_UNK func_0043D890__0043ED28(s32) __asm__("func_0043D890");
+extern "C" void *D_00608BA4__0043ED28 __asm__("D_00608BA4");
+
+extern "C" void func_0043ED28(void) {
+    s32 *var_16;
+
+    var_16 = M2C_FIELD(D_00608BA4__0043ED28, s32 **, 0);
+    if ((s32) (var_16) != (s32) (M2C_FIELD(D_00608BA4__0043ED28, s32 *, 4))) {
+        do {
+            func_0043D890__0043ED28(*var_16);
+            var_16 += 1;
+        } while ((s32) (var_16) != (s32) (M2C_FIELD(D_00608BA4__0043ED28, s32 *, 4)));
+    }
+}
 
 extern "C" void func_0043EDA4(void);
 

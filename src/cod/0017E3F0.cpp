@@ -26,7 +26,23 @@ extern "C" void func_0017EB08(int param_1) {
   return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0017E3F0", func_0017EB70);
+/* m2c --context */
+extern "C" void func_0017EB08__0017EB70(s32) __asm__("func_0017EB08");
+extern "C" void *D_005DF948__0017EB70 __asm__("D_005DF948");
+
+extern "C" void func_0017EB70() {
+    s32 *var_16;
+
+    if (D_005DF948__0017EB70 != NULL) {
+        var_16 = M2C_FIELD(D_005DF948__0017EB70, s32 **, 0);
+        if ((s32) (var_16) != (s32) (M2C_FIELD(D_005DF948__0017EB70, s32 *, 4))) {
+            do {
+                func_0017EB08__0017EB70(*var_16);
+                var_16 += 1;
+            } while ((s32) (var_16) != (s32) (M2C_FIELD(D_005DF948__0017EB70, s32 *, 4)));
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0017E3F0", func_0017EBD0);
 

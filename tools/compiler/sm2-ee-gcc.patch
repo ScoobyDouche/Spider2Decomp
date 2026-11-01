@@ -1089,10 +1089,50 @@ index 378bbfe3..fd24b008 100644
  					     arg1, TREE_OPERAND (arg0, 1)))
  	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
-index b9dd73a3..14a8c1d2 100644
+index b9dd73a3..91c0a203 100644
 --- a/ee/gcc/gcse.c
 +++ b/ee/gcc/gcse.c
-@@ -4449,6 +4449,75 @@ free_pre_mem ()
+@@ -166,6 +166,13 @@ Boston, MA 02111-1307, USA.  */
+ /* Maximum number of passes to perform.  */
+ #define MAX_PASSES 1
+ 
++/* SM2: the first register number PRE created (its reaching registers).
++   The game's final copy propagation leaves uses of them alone: the copy
++   PRE makes of an available expression survives (`lui $2; lw $3,%lo($2);
++   beqz $3; move $8,$2' -- 287 unplaced functions keep such a copy of a
++   `lui', 0 placed).  */
++static int sm2_pre_first_reg = 0x7fffffff;
++
+ /* Propagate flow information through back edges and thus enable PRE's
+    moving loop invariant calculations out of loops.
+ 
+@@ -842,6 +849,7 @@ gcse_main (f, file)
+ 	changed |= one_classic_gcse_pass (pass + 1);
+       else
+         {
++	  sm2_pre_first_reg = max_reg_num ();
+ 	  changed |= one_pre_gcse_pass (pass + 1);
+ 	  /* If we used edge_lcm, we have to recompute preds and succs.  */
+ 	  if (flag_edge_lcm && changed)
+@@ -902,6 +910,7 @@ gcse_main (f, file)
+   alloc_gcse_mem (f);
+   /* This time, go ahead and allow cprop to alter jumps.  */
+   one_cprop_pass (pass + 1, 1);
++  sm2_pre_first_reg = 0x7fffffff;
+   free_gcse_mem ();
+ 
+   if (file)
+@@ -4234,7 +4243,8 @@ cprop_insn (insn, alter_jumps)
+ 	}
+       else if (GET_CODE (src) == REG
+ 	       && REGNO (src) >= FIRST_PSEUDO_REGISTER
+-	       && REGNO (src) != regno)
++	       && REGNO (src) != regno
++	       && (int) regno < sm2_pre_first_reg)
+ 	{
+ 	  /* We know the set is available.
+ 	     Now check that SET_SRC is ANTLOC (i.e. none of the source operands
+@@ -4449,6 +4459,75 @@ free_pre_mem ()
    u_bitmap = NULL;
  }
  
@@ -1168,7 +1208,7 @@ index b9dd73a3..14a8c1d2 100644
  /* Top level routine to do the dataflow analysis needed by PRE.  */
  
  static void
-@@ -4463,6 +4532,7 @@ compute_pre_data (using_edges)
+@@ -4463,6 +4542,7 @@ compute_pre_data (using_edges)
        compute_ae_kill (comp, ae_kill);
        edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc, 
  				ae_kill, &pre_insert_map, &pre_delete_map);
@@ -1176,6 +1216,46 @@ index b9dd73a3..14a8c1d2 100644
      }
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
+@@ -4977,14 +5057,31 @@ pre_insert_copy_insn (expr, insn)
+ 
+   if (!set)
+     abort ();
+-  new_insn = emit_insn_after (gen_rtx_SET (VOIDmode, reg, SET_DEST (set)),
+-			      insn);
+-  /* Keep block number table up to date.  */
+-  set_block_num (new_insn, bb);
+-  /* Keep register set table up to date.  */
+-  record_one_set (regno, new_insn);
+-  if (insn == BLOCK_END (bb))
+-    BLOCK_END (bb) = new_insn;
++  {
++    /* SM2: a copy of a `lui' goes at the end of the block (ahead of its
++       jump) when nothing in between sets the copied register, so the
++       block's own uses keep the original register (with the copy after
++       the load, in the branch's delay slot).  */
++    rtx at = insn, end = BLOCK_END (bb);
++    if (GET_CODE (expr->expr) == HIGH)
++      {
++	rtx last = GET_CODE (end) == JUMP_INSN ? PREV_INSN (end) : end;
++	if (last != insn && INSN_UID (last) && GET_CODE (last) != NOTE
++	    && GET_CODE (SET_DEST (set)) == REG
++	    && ! reg_set_between_p (SET_DEST (set), insn, NEXT_INSN (last)))
++	  at = last;
++	else if (last != insn && GET_CODE (last) == NOTE)
++	  at = insn;
++      }
++    new_insn = emit_insn_after (gen_rtx_SET (VOIDmode, reg, SET_DEST (set)),
++				at);
++    /* Keep block number table up to date.  */
++    set_block_num (new_insn, bb);
++    /* Keep register set table up to date.  */
++    record_one_set (regno, new_insn);
++    if (at == BLOCK_END (bb))
++      BLOCK_END (bb) = new_insn;
++  }
+ 
+   gcse_create_count++;
+ 
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
 index e42115a9..f3edc20d 100644
 --- a/ee/gcc/haifa-sched.c

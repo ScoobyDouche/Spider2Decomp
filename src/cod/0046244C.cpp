@@ -74,7 +74,27 @@ extern "C" void func_00462854(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0046244C", func_0046285C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046244C", func_004628D8);
+/* ghidra */
+typedef void code(...);
+extern "C" int * D_00608F08;
+extern "C" void func_003C7F0C__004628D8(s32) __asm__("func_003C7F0C");
+
+extern "C" void func_004628D8() {
+  int *piVar1;
+  
+  if (D_00608F08 != (int *)0x0) {
+    piVar1 = D_00608F08 + D_00608F08[-4] * 0x1c;
+    if (D_00608F08 != piVar1) {
+      do {
+        piVar1 = piVar1 + -0x1c;
+        (**(code **)(*piVar1 + 0xc))((int)piVar1 + (int)*(short *)(*piVar1 + 8),0);
+      } while (D_00608F08 != piVar1);
+    }
+    func_003C7F0C__004628D8(D_00608F08 + -4);
+  }
+  D_00608F08 = (int *)0x0;
+  return;
+}
 
 extern "C" void func_0046295C(void) {
 }
