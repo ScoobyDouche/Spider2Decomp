@@ -3325,10 +3325,20 @@ index e36ea092..c7b5cc2f 100644
  	      rtx temp1;
  	      rtx neglabel = gen_label_rtx ();
 diff --git a/ee/gcc/toplev.c b/ee/gcc/toplev.c
-index f3a5d54b..27b4ee75 100644
+index f3a5d54b..4f7c6263 100644
 --- a/ee/gcc/toplev.c
 +++ b/ee/gcc/toplev.c
-@@ -3851,8 +3851,10 @@ rest_of_compilation (decl)
+@@ -3821,7 +3821,8 @@ rest_of_compilation (decl)
+   /* CYGNUS LOCAL law */
+   if (optimize > 1)
+     {
+-      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
++      /* SM2: the game keeps a null check after a dereference (list erase:
++	     if (n) deallocate (n)), so no delete_null_pointer_checks.  */
+       TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+     }
+   /* END CYGNUS LOCAL */
+@@ -3851,8 +3852,10 @@ rest_of_compilation (decl)
  	/* Hacks by tiemann & kenner.  */
  	TIMEVAR (jump_time, thread_jumps (insns, max_reg_num (), 1));
  
@@ -3339,7 +3349,16 @@ index f3a5d54b..27b4ee75 100644
        TIMEVAR (cse_time, delete_trivially_dead_insns (insns, max_reg_num ()));
  
        /* CYGNUS LOCAL law */
-@@ -3896,7 +3898,9 @@ rest_of_compilation (decl)
+@@ -3863,7 +3866,7 @@ rest_of_compilation (decl)
+ 					     !JUMP_AFTER_REGSCAN));
+ 	  if (optimize > 1)
+ 	    {
+-	      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
++	      /* SM2: (no delete_null_pointer_checks, as above)  */
+ 	      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+ 	    }
+ 	}
+@@ -3896,7 +3899,9 @@ rest_of_compilation (decl)
        if (gcse_dump)
  	open_dump_file (".gcse", IDENTIFIER_POINTER (DECL_NAME (decl)));
        
@@ -3349,7 +3368,7 @@ index f3a5d54b..27b4ee75 100644
  
        /* If gcse altered any jumps, rerun jump optimizations to clean
  	 things up.  */
-@@ -3977,8 +3981,10 @@ rest_of_compilation (decl)
+@@ -3977,8 +3982,10 @@ rest_of_compilation (decl)
  					     JUMP_AFTER_REGSCAN));
  	  
  	  TIMEVAR (cse2_time, reg_scan (insns, max_reg_num (), 0));
@@ -3360,7 +3379,7 @@ index f3a5d54b..27b4ee75 100644
  	  /* CYGNUS LOCAL law */
  	  if (tem)
  	    {
-@@ -4365,6 +4371,11 @@ rest_of_compilation (decl)
+@@ -4365,6 +4372,11 @@ rest_of_compilation (decl)
    if (optimize > 0 && flag_delayed_branch)
      {
        TIMEVAR (dbr_sched_time, dbr_schedule (insns, rtl_dump_file));

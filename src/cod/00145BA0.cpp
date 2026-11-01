@@ -21,7 +21,52 @@ extern "C" void func_00145C3C(void *arg0)
   *((f32 *) (8 + ((s8 *) temp_3))) = (f32) (*((f32 *) (((s8 *) temp_2_2) + 8)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00145C90);
+struct Obj;
+struct LNB { LNB *next; LNB *prev; };
+struct LN : LNB { Obj *data; };
+extern "C" void func_001395AC__00145C90(void *, s32) __asm__("func_001395AC");
+struct LIB {
+    LNB *node;
+    LIB(LNB *x) : node(x) {}
+    LIB() {}
+    void incr() { node = node->next; }
+    bool operator!=(const LIB &x) const { return node != x.node; }
+};
+struct LI : LIB {
+    LI(LN *x) : LIB(x) {}
+    LI() {}
+    LI(const LI &x) : LIB(x.node) {}
+    Obj *&operator*() const { return ((LN *)node)->data; }
+    LI &operator++() { incr(); return *this; }
+};
+static inline void put_node(LN *p) { if (p) func_001395AC(p, sizeof(LN)); }
+struct LL {
+    s32 x0; LN *node;
+    LI begin() { return (LN *)node->next; }
+    LI end() { return node; }
+    LI erase(LI pos) {
+        LN *n = (LN *)pos.node;
+        LNB *next = n->next;
+        LNB *prev = n->prev;
+        prev->next = next;
+        next->prev = prev;
+        put_node(n);
+        return LI((LN *)next);
+    }
+};
+extern "C" void func_00147028__00145C90(Obj *, s32) __asm__("func_00147028");
+extern "C" void func_001480B8__00145C90(Obj *, Obj *) __asm__("func_001480B8");
+extern "C" LL *D_005DF84C__00145C90 __asm__("D_005DF84C");
+extern "C" void func_00145C90(Obj *o) {
+    func_00147028__00145C90(o, 1);
+    func_001480B8__00145C90(o, 0);
+    for (LI it = D_005DF84C__00145C90->begin(); it != D_005DF84C__00145C90->end(); ++it) {
+        if (*it == o) {
+            it = D_005DF84C__00145C90->erase(it);
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00145D38);
 

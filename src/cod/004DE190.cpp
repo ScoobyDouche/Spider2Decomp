@@ -1,7 +1,31 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/004DE190", func_004DE190);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_00677E98;
+extern "C" u8 D_00677EF8;
+extern "C" void func_004D3514__004DE190(s32) __asm__("func_004D3514");
+
+extern "C" void func_004DE190(s32 param_1,u32 param_2) {
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = (int)param_1;
+  piVar1 = *(int **)(iVar3 + 8);
+  *(u8 **)(iVar3 + 4) = &D_00677E98;
+  iVar2 = *piVar1;
+  *piVar1 = iVar2 + -1;
+  if ((iVar2 + -1 == 0) && (piVar1 != (int *)0x0)) {
+    (**(code **)(piVar1[1] + 0xc))((int)piVar1 + (int)*(short *)(piVar1[1] + 8),3);
+  }
+  *(u8 **)(iVar3 + 4) = &D_00677EF8;
+  if ((param_2 & 1) != 0) {
+    func_004D3514__004DE190(param_1);
+  }
+  return;
+}
 
 extern "C" void func_004DE214(void *arg0, void *arg1) {
     s32 *temp_3;
