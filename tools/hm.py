@@ -16,7 +16,7 @@ def asm_path(name):
 def dis(words, addr):
     with tempfile.NamedTemporaryFile(suffix=".bin") as f:
         f.write(struct.pack(f"<{len(words)}I", *words)); f.flush()
-        out = subprocess.run([f"{ROOT}/.venv/bin/mips-linux-gnu-objdump", "-D", "-b", "binary", "-mmips:5900",
+        out = subprocess.run([f"{ROOT}/.venv/bin/mips-linux-gnu-objdump", "-D", "-z", "-b", "binary", "-mmips:5900",
                               "-EL", f"--adjust-vma=0x{addr:x}", f.name], capture_output=True, text=True).stdout
     return [l.split("\t", 2)[-1].strip() for l in out.splitlines() if l[:1] == " " and ":\t" in l]
 
