@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016AC80);
 
@@ -8,7 +9,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016B91C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016D42C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0016AC80", func_0016D558);
+/* m2c --context */
+extern "C" void func_00166854__0016D558(void *) __asm__("func_00166854");
+extern "C" void func_0016D558(void *arg0, void *arg1, f32 fparg0, f32 fparg1) {
+    void *temp_2;
+
+    func_00166854__0016D558(arg0);
+    M2C_FIELD(arg0, f32 *, 0x148) = fparg0;
+    temp_2 = arg0 + 0x150;
+    M2C_FIELD(arg0, f32 *, 0x14C) = fparg1;
+    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x150) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(arg0, s8 *, 0x169) = 0;
+    M2C_FIELD(arg0, s8 *, 0x16A) = 0;
+}
 
 extern "C" s16 func_00166854__0016D5D0(void *) __asm__("func_00166854");
 extern "C" s32 D_006817C8__0016D5D0 __asm__("D_006817C8");
