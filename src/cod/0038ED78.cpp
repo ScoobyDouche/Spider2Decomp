@@ -2412,7 +2412,12 @@ extern "C" void func_003959EC(s32 arg0) {
     func_003956E8__ext(temp_4, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395A18);
+struct S_00395A18 { s32 a; u32 *base; s32 idx; };
+extern "C" u32 func_00395A18(void *arg0) {
+    S_00395A18 *s = (S_00395A18 *)(M2C_FIELD(arg0, u8 **, 0xF4) - 0x18);
+    u32 *b = s->base;
+    return b[s->idx];
+}
 
 extern "C" M2C_UNK func_0039570C__00395A38(s32) __asm__("func_0039570C");
 
