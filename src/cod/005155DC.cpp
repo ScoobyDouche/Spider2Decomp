@@ -42,7 +42,36 @@ extern "C" void func_00515B10(void) {
     func_00516FA4();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005155DC", func_00515B2C);
+struct Key_00515B2C { s64 k[4]; Key_00515B2C() {} Key_00515B2C(const Key_00515B2C &o) { for (s32 i = 0; i < 4; i++) k[i] = o.k[i]; } };
+struct Ent_00515B2C { Key_00515B2C key; };
+struct It_00515B2C {
+    virtual ~It_00515B2C();
+    virtual void next();
+    virtual s32 valid();
+    virtual void remove();
+    virtual Ent_00515B2C *cur();
+};
+struct T_00515B2C {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+    virtual It_00515B2C *iter();
+    virtual void a6(); virtual void a7();
+    virtual s32 test(Ent_00515B2C *e, s32 i, s32 x);
+};
+extern "C" void func_00515B2C(T_00515B2C *t, s32 unused, s32 x, s32 n) {
+    It_00515B2C *it = t->iter();
+    for (s32 i = 1; i <= n; i++) {
+        it->next();
+        while (it->valid()) {
+            Ent_00515B2C *e = it->cur();
+            Key_00515B2C key = e->key;
+            if (t->test(e, i, x) <= 0)
+                it->next();
+            else
+                it->remove();
+        }
+    }
+    delete it;
+}
 
 extern "C" M2C_UNK func_00516E90();
 
