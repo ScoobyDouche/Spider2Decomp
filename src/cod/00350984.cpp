@@ -3,7 +3,32 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00350984", func_00350984);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00350984", func_00350B24);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_00658B18;
+extern "C" void func_003C7EF0__00350B24(s32) __asm__("func_003C7EF0");
+extern "C" void func_00457DD0__00350B24(s32, s32) __asm__("func_00457DD0");
+
+extern "C" void func_00350B24(s32 param_1,u32 param_2) {
+  u32 *puVar1;
+  u32 *puVar2;
+  u32 *puVar3;
+  
+  puVar3 = (u32 *)param_1;
+  puVar3[0x17] = &D_00658B18;
+  puVar1 = (u32 *)*puVar3;
+  while (puVar2 = puVar1, puVar2 != (u32 *)0x0) {
+    puVar1 = (u32 *)*puVar2;
+    if (puVar2 != (u32 *)0x0) {
+      (**(code **)(puVar2[0x10] + 0xc))((int)puVar2 + (int)*(short *)(puVar2[0x10] + 8),3);
+    }
+  }
+  func_00457DD0__00350B24(puVar3 + 8,2);
+  if ((param_2 & 1) != 0) {
+    func_003C7EF0__00350B24(param_1);
+  }
+  return;
+}
 
 /* m2c --context */
 struct func_00350BB8_V1B { char pad[64]; };
