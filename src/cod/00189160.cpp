@@ -29,7 +29,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A3A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A4B4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A5EC);
+extern "C" void **D_005DF9CC__0018A5EC __asm__("D_005DF9CC");
+
+extern "C" s32 func_0018A5EC(s32 id) {
+    s32 r = -1;
+    if (D_005DF9CC__0018A5EC != NULL) {
+        for (s32 i = 0; i < 100; i++) {
+            void *p = D_005DF9CC__0018A5EC[i];
+            if (p != NULL && M2C_FIELD(p, s32 *, 0x28) == id) {
+                r = i;
+                break;
+            }
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A65C);
 

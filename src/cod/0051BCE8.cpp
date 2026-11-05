@@ -186,7 +186,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D928);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D9F4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DBF8);
+struct E_0051DBF8 { u32 k; f32 f; };
+
+static inline int lt_0051DBF8(const E_0051DBF8 &a, const E_0051DBF8 &b) {
+    if (a.f > b.f) return 1;
+    if (a.f < b.f) return 0;
+    return a.k < b.k;
+}
+
+extern "C" void func_0051DBF8(E_0051DBF8 *last, E_0051DBF8 *val) {
+    E_0051DBF8 *next = last - 1;
+    while (lt_0051DBF8(*val, *next)) {
+        *last = *next;
+        last = next;
+        next--;
+    }
+    *last = *val;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DC68);
 

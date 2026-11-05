@@ -288,7 +288,21 @@ INCLUDE_RODATA("asm/nonmatchings/cod/005216CC", D_0067B280);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005216CC", D_0067B2C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_005269C8);
+extern "C" char *func_00526A4C__005269C8(void *) __asm__("func_00526A4C");
+
+extern "C" char *func_005269C8(u32 id) {
+    char *buf = func_00526A4C__005269C8(((void *)"...."));
+    s32 i = 0;
+    do {
+        s32 c = (char)id;
+        if ((u32)(c - 'a') < 26 || (u32)(c - 'A') < 26 || (u32)(c - '0') < 10) {
+            buf[i] = c;
+        }
+        i++;
+        id >>= 8;
+    } while (i < 4);
+    return buf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526A4C);
 
