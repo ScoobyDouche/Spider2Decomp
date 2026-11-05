@@ -179,6 +179,14 @@ def newest_code():
     return {"src": src, "names": fns[-12:], "code": (m[-1].group(0) if m else body[-2500:])[:3000]}
 
 
+def uncommitted():
+    """Functions placed in the working tree but not committed yet."""
+    d = sh("git", "diff", "HEAD", "-U0", "--", "src")
+    rm = sum(1 for l in d.splitlines() if l.startswith("-INCLUDE_ASM("))
+    add = sum(1 for l in d.splitlines() if l.startswith("+INCLUDE_ASM("))
+    return rm - add
+
+
 def commits():
     out = []
     for l in sh("git", "log", "--since=36 hours ago", "--format=%ct|%h|%s").splitlines():
@@ -250,7 +258,7 @@ def token_usage():
             d = days[k]
             d["in"] += i; d["out"] += o; d["cw"] += cw; d["cr"] += cr
             mm = models.setdefault(model, [0, 0])
-            mm[0] += i + o + cw + cr; mm[1] += o
+            mm[0] += i + o + cw; mm[1] += o
     USAGE_AT[:] = [time.time(), {"days": days, "models": sorted(models.items(), key=lambda x: -x[1][0])}]
     return USAGE_AT[1]
 
@@ -290,7 +298,7 @@ def gather():
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(),
+                "jobs": jobs(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
                 "rom_age": round(now - os.path.getmtime(rom)) if rom.exists() else None,
@@ -337,7 +345,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
  <div class="p" style="grid-column:span 4"><h2>Claude tokens, 7 days <span class="tag">/usage for plan %</span></h2>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
-  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span><i style="background:#3b4350"></i>cache r</span></div></div>
+  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">cache reads not in totals</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
@@ -368,19 +376,19 @@ function hbars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,
  x.textBaseline='alphabetic'}
 function line(id,pts,keys,cols,max){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);if(pts.length<2)return;const t0=pts[0][0],t1=pts[pts.length-1][0];
  keys.forEach((k,j)=>{x.strokeStyle=cols[j];x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0||1)*w,Y=h-2-(h-4)*p[k]/max;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
-function gains(){const cs=S.commits.filter(c=>c.gain>0);const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
+function gains(){const cs=S.commits.filter(c=>c.gain>0).slice();const U=S.uncommitted||0;if(U>0)cs.push({t:S.time,gain:U});const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
  let cum=0;const pts=cs.map(c=>[c.t,cum+=c.gain]);const t0=pts[0][0]-600,t1=Math.max(S.time,pts[pts.length-1][0]),m=cum;
  x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,h-18);pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.lineTo(X,Y)});x.lineTo(w,h-18-(h-34));x.stroke();
  x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
- x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions',8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
+ x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions'+(U>0?'  ('+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
-function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U.days,K=['out','in','cw','cr'],col=['#3fb950','#58a6ff','#d29922','#3b4350'];
+function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U.days,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   const lb=i==6?'today':d.day,sl=x.measureText(lb).width>g-2?(i==6?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
- const sum=a=>K.reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
- const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim o">out '+fmt(o.out)+'</td></tr>';
+ const sum=a=>K.concat(['cr']).reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
+ const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim o">out '+fmt(o.out)+' · cache read '+fmt(o.cr)+'</td></tr>';
  $('toksum').innerHTML=row('Today',T)+row('7 days',W);
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}

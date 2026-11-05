@@ -47,7 +47,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A0A18);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A0E30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A1798);
+extern "C" s32 func_001A2C20__001A1798(void *) __asm__("func_001A2C20");
+extern "C" s32 func_001A1798(void *arg0) {
+    bool r = false; if (func_001A2C20__001A1798(arg0) == 0) { bool any = ~*(s32 *)((u8 *)arg0 + 0xC8) != 0 || ~*(s32 *)((u8 *)arg0 + 0xC0) != 0; r = !any; } return r;
+}
 
 extern "C" s32 func_001A2C20();
 

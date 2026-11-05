@@ -258,7 +258,14 @@ extern "C" void func_003109B4(void *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_00310A04);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_00310AC8);
+extern "C" void * func_0030B618__00310AC8(void *) __asm__("func_0030B618");
+#define G func_0030B618__00310AC8
+typedef f32 code_00310AC8(...);
+extern "C" f32 func_00310AC8(void *param_1) {
+int *p;
+if ((*(u32 *)((int)param_1 + 4) & 0x8004) == 0 || (p = (int *)G(param_1)) == 0) return 0.0f; return (**(code_00310AC8 **)(*p + 0x364))((int)p + (int)*(short *)(*p + 0x360));
+}
+#undef G
 
 /* m2c --context */
 extern "C" void func_0030AD58__00310B18(void *) __asm__("func_0030AD58");

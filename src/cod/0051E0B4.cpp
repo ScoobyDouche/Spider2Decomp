@@ -175,4 +175,12 @@ block_9:
     return func_0051E42C__0051E4C4(arg0, 1, var_6, var_7, var_8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051E0B4", func_0051E540);
+struct Nm51E { s64 w[4]; bool operator==(const Nm51E &o) const { s32 i = 0; const s64 *a = w; const s64 *b = o.w; do { i++; if (*a != *b) return false; b++; a++; } while (i < 4); return true; } };
+struct E51E { Nm51E *name; s32 x4; s32 x8; E51E *next; };
+struct O51E { char p[0x3C]; E51E *head; };
+extern "C" E51E *func_0051E540(Nm51E *key, O51E *o) {
+    for (E51E *e = o->head; e; e = e->next) {
+        if (*e->name == *key) return e;
+    }
+    return 0;
+}

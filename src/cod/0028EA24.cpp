@@ -3,7 +3,16 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EA24);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EE40);
+struct V_0028EE40 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64();virtual void _v1_65();virtual void _v1_66();virtual void _v1_67();virtual void _v1_68(); virtual void *f(); };
+extern "C" V_0028EE40 *func_0013E0E4__0028EE40(void *) __asm__("func_0013E0E4");
+extern "C" void func_00303644__0028EE40(void *, s32) __asm__("func_00303644");
+extern "C" void func_0028EE40(void *arg0, s32 arg1) {
+    V_0028EE40 *v = func_0013E0E4__0028EE40(arg0);
+    func_00303644__0028EE40(v->f(), 1);
+    void *temp_3_2 = (char *)arg0 + 0x18C0;
+    M2C_FIELD(arg0, s32 *, 0x18C0) = (s32) M2C_FIELD(temp_3_2, s32 *, 4);
+    M2C_FIELD(temp_3_2, s32 *, 4) = arg1;
+}
 
 /* m2c --context */
 extern "C" s32 func_0013E0E4__0028EEA0(void *) __asm__("func_0013E0E4");

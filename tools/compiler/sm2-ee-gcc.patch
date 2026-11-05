@@ -165,7 +165,7 @@ index aed62fe5..84f1b0a4 100644
  									\
        if (mips_save_gp_regs < 0)					\
 diff --git a/ee/gcc/config/mips/mips.c b/ee/gcc/config/mips/mips.c
-index ead57073..94b06fd2 100644
+index ead57073..794b81b4 100644
 --- a/ee/gcc/config/mips/mips.c
 +++ b/ee/gcc/config/mips/mips.c
 @@ -348,7 +348,7 @@ char mips_reg_names[][8] =
@@ -253,7 +253,7 @@ index ead57073..94b06fd2 100644
  	  else if (MD1_REG_P (regno))
  	    temp = (class == MODE_INT
  		    && (size <= UNITS_PER_WORD
-@@ -5768,6 +5798,72 @@ mips_output_float (stream, value)
+@@ -5768,6 +5798,78 @@ mips_output_float (stream, value)
  
  */
  
@@ -323,10 +323,16 @@ index ead57073..94b06fd2 100644
 +  return off;
 +}
 +
++/* SM2: the R5900's single-float FPR saves take 4-byte slots
++   (the game puts $f21 4 bytes above $f20), not UNITS_PER_FPREG.  */
++#define SM2_FP_SLOT(INC) \
++  ((TARGET_MIPS5900 && TARGET_SINGLE_FLOAT) \
++   ? 4 : (INC) * UNITS_PER_FPREG)
++
  HOST_WIDE_INT
  compute_frame_size (size)
       HOST_WIDE_INT size;	/* # of var. bytes allocated */
-@@ -5787,6 +5883,8 @@ compute_frame_size (size)
+@@ -5787,6 +5889,8 @@ compute_frame_size (size)
  
    gp_reg_size = 0;
    fp_reg_size = 0;
@@ -335,7 +341,7 @@ index ead57073..94b06fd2 100644
    mask = 0;
    fmask	= 0;
    extra_size = MIPS_STACK_ALIGN (((TARGET_ABICALLS) ? UNITS_PER_WORD : 0));
-@@ -5827,7 +5925,7 @@ compute_frame_size (size)
+@@ -5827,7 +5931,7 @@ compute_frame_size (size)
  		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
  		      <= 4))))
  	{
@@ -344,7 +350,13 @@ index ead57073..94b06fd2 100644
  	  mask |= 1L << (regno - GP_REG_FIRST);
  
  	  /* The entry and exit pseudo instructions can not save $17
-@@ -5867,8 +5965,10 @@ compute_frame_size (size)
+@@ -5862,13 +5966,15 @@ compute_frame_size (size)
+     {
+       if (regs_ever_live[regno] && !call_used_regs[regno])
+ 	{
+-	  fp_reg_size += fp_inc * UNITS_PER_FPREG;
++	  fp_reg_size += SM2_FP_SLOT (fp_inc);
+ 	  fmask |= fp_bits << (regno - FP_REG_FIRST);
  	}
      }
  
@@ -357,7 +369,16 @@ index ead57073..94b06fd2 100644
  
    /* The gp reg is caller saved in the 32 bit ABI, so there is no need
       for leaf routines (total_size == extra_size) to save the gp reg.
-@@ -5919,9 +6019,9 @@ compute_frame_size (size)
+@@ -5909,7 +6015,7 @@ compute_frame_size (size)
+   current_frame_info.fmask = fmask;
+   current_frame_info.initialized = reload_completed;
+   current_frame_info.num_gp = gp_reg_size / UNITS_PER_WORD;
+-  current_frame_info.num_fp = fp_reg_size / (fp_inc * UNITS_PER_FPREG);
++  current_frame_info.num_fp = fp_reg_size / SM2_FP_SLOT (fp_inc);
+ 
+   if (mask)
+     {
+@@ -5919,9 +6025,9 @@ compute_frame_size (size)
           top of the stack.  */
        if (! mips_entry)
  	offset = (args_size + extra_size + var_size
@@ -369,7 +390,16 @@ index ead57073..94b06fd2 100644
  
        current_frame_info.gp_sp_offset = offset;
        current_frame_info.gp_save_offset = offset - total_size;
-@@ -6070,7 +6170,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -5936,7 +6042,7 @@ compute_frame_size (size)
+     {
+       unsigned long offset = (args_size + extra_size + var_size
+ 			      + gp_reg_rounded + fp_reg_size
+-			      - fp_inc * UNITS_PER_FPREG);
++			      - SM2_FP_SLOT (fp_inc));
+       current_frame_info.fp_sp_offset = offset;
+       current_frame_info.fp_save_offset = offset - total_size;
+     }
+@@ -6070,7 +6176,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
        gp_offset = current_frame_info.gp_sp_offset;
        end_offset
  	= gp_offset - (current_frame_info.gp_reg_size
@@ -378,7 +408,7 @@ index ead57073..94b06fd2 100644
  
        if (gp_offset < 0 || end_offset < 0)
  	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
-@@ -6177,9 +6277,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6177,9 +6283,18 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  	  && large_offset <= 32767)
  	base_offset += current_function_outgoing_args_size;
  
@@ -398,7 +428,7 @@ index ead57073..94b06fd2 100644
  	    if (file == 0)
  	      {
  		rtx reg_rtx;
-@@ -6261,7 +6370,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6261,7 +6376,9 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  			  }
  		      }
  		    fprintf (file, "\t%s\t%s,",
@@ -409,7 +439,7 @@ index ead57073..94b06fd2 100644
  			      ? (store_p) ? "sd" : "ld"
  			      : (store_p) ? "sw" : "lw"),
  			     reg_names[r]);
-@@ -6277,8 +6388,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+@@ -6277,8 +6394,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
  		  }
  
  	      }
@@ -419,7 +449,16 @@ index ead57073..94b06fd2 100644
      }
    else
      base_reg_rtx = 0, base_offset  = 0;
-@@ -8713,58 +8824,77 @@ mips_find_symbol (addr)
+@@ -6287,7 +6404,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+   if (fmask)
+     {
+       int fp_inc = (TARGET_FLOAT64 || TARGET_SINGLE_FLOAT) ? 1 : 2;
+-      int fp_size = fp_inc * UNITS_PER_FPREG;
++      int fp_size = SM2_FP_SLOT (fp_inc);
+ 
+       /* Pick which pointer to use as a base register.  */
+       fp_offset = current_frame_info.fp_sp_offset;
+@@ -8713,58 +8830,77 @@ mips_find_symbol (addr)
  
     */
  
@@ -529,7 +568,7 @@ index ead57073..94b06fd2 100644
  
  /* Exported to toplev.c.
  
-@@ -8779,9 +8909,6 @@ machine_dependent_reorg (first)
+@@ -8779,9 +8915,6 @@ machine_dependent_reorg (first)
    rtx insn;
    struct constant *constants;
  
@@ -539,7 +578,7 @@ index ead57073..94b06fd2 100644
    if (! TARGET_MIPS16)
      return;
  
-@@ -9200,6 +9327,10 @@ r5900_madd_profitable_p (insn)
+@@ -9200,6 +9333,10 @@ r5900_madd_profitable_p (insn)
  {
    rtx temp, madd_reg, link;
  

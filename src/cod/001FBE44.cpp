@@ -114,7 +114,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/001FBE44", func_001FCDD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FBE44", func_001FD8BC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FBE44", func_001FD9C4);
+struct N1F { N1F *next; N1F *prev; s32 val; };
+struct It1F { N1F *n; It1F(N1F *x) : n(x) {} bool operator!=(const It1F &o) const { return n != o.n; } void operator++() { n = n->next; } s32 &operator*() const { return n->val; } };
+struct L1F { N1F *node; It1F begin() { return It1F(node->next); } It1F end() { return It1F(node); } };
+struct O1F { char p[0xB4]; L1F list; };
+extern "C" s32 func_001FD9C4(O1F *arg0, s32 arg1) {
+    It1F e = arg0->list.end();
+    for (It1F it = arg0->list.begin(); it != e; ++it) {
+        if (*it == arg1) return 1;
+    }
+    return 0;
+}
 
 extern "C" M2C_UNK func_0013A6CC(s32);
 

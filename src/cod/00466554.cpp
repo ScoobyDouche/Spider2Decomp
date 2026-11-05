@@ -187,7 +187,18 @@ extern "C" void func_00466C48(void) {
 extern "C" void func_00466C50(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466C58);
+/* m2c --context */
+extern "C" s32 func_0041E1C8__00466C58(s32, s32) __asm__("func_0041E1C8");
+
+extern "C" s32 func_00466C58(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg1 != 0) {
+        s32 r = func_0041E1C8__00466C58(arg1, arg0);
+        if (r >= 0) {
+            return r;
+        }
+    }
+    return -0x1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466C90);
 

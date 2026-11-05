@@ -45,6 +45,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5AB4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B7C);
+extern "C" s32 func_003B5B7C(u8 *arg0, u8 *arg1, s32 *arg2) {
+    s32 r = *(s32 *)(arg0 + 0x54) + *(s32 *)(arg1 + 0x20);
+    if (arg2 != NULL) *arg2 = *(s32 *)(arg0 + 0x50);
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B9C);

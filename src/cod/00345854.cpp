@@ -109,7 +109,10 @@ extern "C" int func_00345E10(Unk00345E10_0* a4) {
     return a4->fA8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E18);
+struct O_00345E18 { char p[0x10]; s32 f; char q[0x7C]; f32 a; f32 b; };
+extern "C" s32 func_00345E18(O_00345E18 *o) {
+if (o->f & 0x800) { s32 r = 1; if (!(o->a < o->b)) r = 0; return r; } return 0;
+}
 
 extern "C" void func_00345E4C(void *arg0, f32 fparg0)
 {

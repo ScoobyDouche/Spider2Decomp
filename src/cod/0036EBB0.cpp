@@ -113,7 +113,23 @@ extern "C" void func_0036EDF8(void *arg0, f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EE88);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EF3C);
+struct VB_0036EF3C { char pad[0x4C]; };
+struct V_0036EF3C : VB_0036EF3C { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28(); virtual void f(void *); };
+extern "C" void func_0034BE34__0036EF3C(void *, s32, s32) __asm__("func_0034BE34");
+extern "C" s32 func_00457D84__0036EF3C(void *, s32) __asm__("func_00457D84");
+struct O_0036EF3C { char a; char p1[7]; s32 b; char p2[0x38 - 0xC]; void *c; V_0036EF3C *v; char p3[4]; char d; };
+extern "C" void func_0036EF3C(O_0036EF3C *o, s32 param_2) {
+  u8 buf[16];
+  if (o->a == 0 || o->b == 0) {
+    func_0034BE34__0036EF3C(o->c, 0, 0);
+    o->d = 0;
+    o->a = 1;
+  }
+  if (o->v != 0) {
+    func_00457D84__0036EF3C(buf, param_2);
+    o->v->f(buf);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EFCC);
 

@@ -59,7 +59,38 @@ extern "C" void func_0018FD70(s32 param_1) {
   return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_0018FE38);
+/* ghidra */
+typedef s32 code_0018FE38(...);
+extern "C" int * D_005DFA60;
+extern "C" s32 * func_0018FF10__0018FE38(void *, s32, void *, void *, void *, s32, s32, s32) __asm__("func_0018FF10");
+extern "C" s32 func_0058E6C8__0018FE38() __asm__("func_0058E6C8");
+
+struct func_0018FE38_GV1B { char pad[16]; };
+struct func_0018FE38_GV1 : func_0018FE38_GV1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void f(); };
+extern "C" s32 *func_0018FE38(void *param_1) {
+  int iVar1;
+  s64 lVar2;
+  s64 lVar3;
+  
+  if (D_005DFA60[1] - *D_005DFA60 >> 4 != 0) {
+    lVar2 = (**(code_0018FE38 **)(*(int *)((int)param_1 + 0x10) + 0x1cc))
+                      ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x1c8));
+    lVar3 = (**(code_0018FE38 **)(*(int *)((int)param_1 + 0x10) + 0x1dc))
+                      ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x1d8));
+    if (lVar2 < lVar3) {
+      func_0058E6C8__0018FE38();
+      iVar1 = *(int *)((int)param_1 + 0x10);
+    }
+    else {
+      func_0058E6C8__0018FE38();
+      iVar1 = *(int *)((int)param_1 + 0x10);
+    }
+    ((func_0018FE38_GV1 *)(param_1))->f();
+    return func_0018FF10__0018FE38(param_1,(s64)*(int *)((int)param_1 + 0x80),(void *)((int)param_1 + 0x74),
+                  (void *)((int)param_1 + 0x60),(void *)((int)param_1 + 100),0,0,1);
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_0018FF10);
 
@@ -86,7 +117,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00191108);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00191550);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00191584);
+extern "C" void func_0018A938__00191584(s32, s32) __asm__("func_0018A938");
+extern "C" s8 D_005DFAC0__00191584 __asm__("D_005DFAC0");
+extern "C" void func_00191584(s32 arg0) {
+    if (arg0 != 0) {
+        if (D_005DFAC0__00191584 == 0) goto doit;
+    } else {
+        if (D_005DFAC0__00191584 != 0) goto doit;
+    }
+    return;
+doit:
+    func_0018A938__00191584(arg0, 0);
+    if (arg0 != 0) {
+        D_005DFAC0__00191584 = 1;
+        return;
+    }
+    D_005DFAC0__00191584 = 0;
+}
 
 extern "C" M2C_UNK func_0018F7D8__001915F8(void *, s32) __asm__("func_0018F7D8");
 extern "C" s32 func_0018FE38__001915F8(void *) __asm__("func_0018FE38");

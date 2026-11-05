@@ -9,7 +9,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022AC6C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022ACDC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022AE10);
+/* ghidra */
+typedef s32 code(...);
+extern "C" int D_005E06C8;
+extern "C" void func_001ECDF4__0022AE10(void *, s32) __asm__("func_001ECDF4");
+
+extern "C" void func_0022AE10(s32 param_1,s32 param_2) {
+  int *piVar1;
+  int iVar2;
+  
+  iVar2 = (int)param_1;
+  if (*(char *)(iVar2 + 0x1ab) != '\0') {
+    *(u8 *)(iVar2 + 0x1ab) = 0;
+    D_005E06C8 = D_005E06C8 + -1;
+  }
+  piVar1 = (int *)(**(code **)(*(int *)(iVar2 + 0x10) + 0x6c))
+                            (iVar2 + *(short *)(*(int *)(iVar2 + 0x10) + 0x68));
+  iVar2 = (**(code **)(*piVar1 + 0x224))((int)piVar1 + (int)*(short *)(*piVar1 + 0x220));
+  *(f32 *)(iVar2 + 0x1a4) = 0.1f;
+  func_001ECDF4__0022AE10(param_1,param_2);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022AE9C);
 

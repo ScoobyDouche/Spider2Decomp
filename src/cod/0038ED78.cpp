@@ -513,7 +513,15 @@ extern "C" void func_0038FB40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x108) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038FB58);
+extern "C" void *func_0038FB58(void *arg0, void *arg1) {
+    f32 x = M2C_FIELD(arg1, f32 *, 0xF0);
+    f32 y = M2C_FIELD(arg1, f32 *, 0xF4);
+    f32 z = M2C_FIELD(arg1, f32 *, 0xF8);
+    M2C_FIELD(arg0, f32 *, 0) = x;
+    M2C_FIELD(arg0, f32 *, 4) = y;
+    M2C_FIELD(arg0, f32 *, 8) = z;
+    return arg0;
+}
 
 extern "C" int func_0038FB78(void) {
     return 4;

@@ -51,7 +51,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A92C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042AA24);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042AC18);
+/* m2c --context */
+extern "C" void func_0042ACA0__0042AC18(void *) __asm__("func_0042ACA0");
+extern "C" void func_0042AC18(void *arg0, s32 arg1, void *arg2, f32 fparg0) {
+    f32 temp_f1;
+    s32 temp_2;
+    void *temp_3;
+    void *var_3;
+
+    temp_3 = arg0 + 0xC8;
+    M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+    M2C_FIELD(arg0, f32 *, 0xC8) = (f32) M2C_FIELD(arg2, f32 *, 0);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg2, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg2, f32 *, 8);
+    var_3 = M2C_FIELD(arg0, void **, 0x58);
+    M2C_FIELD(arg0, f32 *, 0xC0) = fparg0;
+    M2C_FIELD(arg0, f32 *, 0xC4) = fparg0;
+    temp_2 = (s32)(M2C_FIELD(arg0, s32 *, 0x5C) * 0x2C) + (s32)var_3;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    if ((s32) (temp_2) != (s32) (var_3)) {
+        do {
+            temp_f1 = M2C_FIELD(var_3, f32 *, 0x24);
+            if (temp_f1 < M2C_FIELD(arg0, f32 *, 0xC4)) {
+                M2C_FIELD(arg0, f32 *, 0xC4) = temp_f1;
+            }
+            var_3 += 0x2C;
+        } while ((s32) (temp_2) != (s32) (var_3));
+    }
+    func_0042ACA0__0042AC18(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042ACA0);
 

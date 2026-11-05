@@ -628,7 +628,15 @@ extern "C" int func_001E9FEC(void) {
     return -4294967297;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9FF4);
+struct O1E9 { char p[0xC]; s32 c; char p2[0x18-0x10]; s32 f18; char p3[0xC0-0x1C]; s32 c0; char p4[4]; s32 c8; };
+extern "C" s32 func_001E9FF4(O1E9 *arg0, s32 arg1) {
+    if (arg0->c != 0 || ((arg0->f18 >> 3) & 1) == 0) return 0;
+    s32 v = 0;
+    if (~arg0->c8 != 0 || ~arg0->c0 != 0) v = 1;
+    if (v) return 0;
+    if (arg1 == 6 || arg1 == 8) return 1;
+    return 0;
+}
 
 extern "C" s32 func_001EA068(void *arg0, s32 arg1) {
     s32 temp_3;

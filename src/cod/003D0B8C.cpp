@@ -45,7 +45,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D2240);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D2310);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D26D0);
+struct N_003D26D0 { N_003D26D0 *next; };
+struct V_003D26D0 { virtual s32 f(N_003D26D0 *); };
+struct FL_003D26D0 { s32 a; N_003D26D0 *fr; };
+extern "C" FL_003D26D0 D_005E3CA8__003D26D0 __asm__("D_005E3CA8");
+extern "C" void func_003D26D0(N_003D26D0 **p, V_003D26D0 *pred) {
+    while (*p != 0) { if (pred->f(*p) != 0) { p = &(*p)->next; } else { N_003D26D0 *t = *p; *p = t->next; t->next = D_005E3CA8__003D26D0.fr; D_005E3CA8__003D26D0.fr = t; } }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D275C);
 

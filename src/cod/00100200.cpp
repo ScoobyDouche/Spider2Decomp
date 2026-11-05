@@ -9,7 +9,30 @@ extern "C" void func_001003AC(void) {
 extern "C" void func_001003B4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00100200", func_001003BC);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_001004EC__001003BC(void *, s32) __asm__("func_001004EC");
+extern "C" void func_003C7EF0__001003BC(s32) __asm__("func_003C7EF0");
+
+extern "C" void func_001003BC(s32 param_1,u32 param_2) {
+  int *piVar1;
+  int iVar2;
+  
+  iVar2 = (int)param_1;
+  piVar1 = *(int **)(iVar2 + 0x28);
+  if (piVar1 != (int *)0x0) {
+    *piVar1 = *piVar1 + -1;
+    int *p2 = *(int **)(iVar2 + 0x28);
+    if (*p2 == 0) {
+      if (p2 != 0) func_001004EC__001003BC(p2,3);
+      *(u32 *)(iVar2 + 0x28) = 0;
+    }
+  }
+  if ((param_2 & 1) != 0) {
+    func_003C7EF0__001003BC(param_1);
+  }
+  return;
+}
 
 extern "C" void func_00100558(s32 arg0);
 
@@ -65,7 +88,30 @@ extern "C" void func_00100574(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_002F0350__00100574(temp_4, arg1, (s32) temp_4, (void *) arg3, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00100200", func_00100598);
+/* ghidra */
+typedef void code(...);
+extern "C" void func_00100714__00100598(void *, s32) __asm__("func_00100714");
+extern "C" void func_003C7EF0__00100598(s32) __asm__("func_003C7EF0");
+
+extern "C" void func_00100598(s32 param_1,u32 param_2) {
+  int *piVar1;
+  int iVar2;
+  
+  iVar2 = (int)param_1;
+  piVar1 = *(int **)(iVar2 + 0x28);
+  if (piVar1 != (int *)0x0) {
+    *piVar1 = *piVar1 + -1;
+    int *p2 = *(int **)(iVar2 + 0x28);
+    if (*p2 == 0) {
+      if (p2 != 0) func_00100714__00100598(p2,3);
+      *(u32 *)(iVar2 + 0x28) = 0;
+    }
+  }
+  if ((param_2 & 1) != 0) {
+    func_003C7EF0__00100598(param_1);
+  }
+  return;
+}
 
 extern "C" void func_00100780(s32 arg0);
 

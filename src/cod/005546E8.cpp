@@ -401,7 +401,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A720);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A7B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AA04);
+extern "C" s32 func_0055AA04(s32 arg0) {
+    switch (arg0) { case 0: return 0; case -100: return -0x68; case -210: return -0x10; } return -1;
+}
 
 extern "C" s32 func_0055A7B8__0055AA50(s32, s32) __asm__("func_0055A7B8");
 extern "C" M2C_UNK func_0055C2AC__0055AA50(...) __asm__("func_0055C2AC");

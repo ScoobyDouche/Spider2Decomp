@@ -45,6 +45,28 @@ extern "C" s32 func_002E48FC(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E4144", func_002E4924);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002E4144", func_002E4A88);
+/* ghidra */
+typedef s32 code(...);
+extern "C" s32 func_00286E78__002E4A88(void *) __asm__("func_00286E78");
+extern "C" f32 func_002EDD5C__002E4A88(void *) __asm__("func_002EDD5C");
+extern "C" f32 func_002EDD88__002E4A88(void *) __asm__("func_002EDD88");
+
+struct S_2E4A88 { void *o; char pad[0x8C]; f32 a; f32 b; };
+extern "C" void func_002E4A88(int *param_1) {
+  int iVar1;
+  s32 lVar2;
+  
+  iVar1 = **(int **)(*param_1 + 0x16c);
+  iVar1 = (**(code **)(iVar1 + 0x214))
+                    ((int)*(int **)(*param_1 + 0x16c) + (int)*(short *)(iVar1 + 0x210));
+  lVar2 = func_00286E78__002E4A88(*(u32 *)(iVar1 + 0x44));
+  if (lVar2 != 0) {
+    f32 fa = func_002EDD5C__002E4A88(((S_2E4A88 *)param_1)->o);
+    void *o2 = ((S_2E4A88 *)param_1)->o;
+    ((S_2E4A88 *)param_1)->a = fa;
+    ((S_2E4A88 *)param_1)->b = func_002EDD88__002E4A88(o2);
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E4144", func_002E4AEC);
