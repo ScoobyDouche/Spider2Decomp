@@ -15,7 +15,19 @@ extern "C" int func_003EACE0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EACE8);
+/* m2c --context */
+extern "C" void func_003EB4B8__003EACE8(void *) __asm__("func_003EB4B8");
+extern "C" s32 func_003C7EC8__003EACE8(s32) __asm__("func_003C7EC8");
+
+extern "C" void func_003EACE8(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x7E8) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x808) == 0) {
+            func_003EB4B8__003EACE8(arg0);
+        }
+        M2C_FIELD(arg0, s32 *, 0x7E8) = func_003C7EC8__003EACE8(M2C_FIELD(arg0, s32 *, 0x808));
+        M2C_FIELD(arg0, s32 *, 0x7EC) = func_003C7EC8__003EACE8(M2C_FIELD(arg0, s32 *, 0x808));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EAD40);
 
@@ -52,11 +64,11 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003EA9EC", D_00661990);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EB1E0);
 
-extern "C" M2C_UNK func_003EACE8();
+extern "C" M2C_UNK func_003EACE8__ext() __asm__("func_003EACE8");
 extern "C" M2C_UNK func_00421CDC(s32);
 
 extern "C" void func_003EB408(void *arg0) {
-    func_003EACE8();
+    func_003EACE8__ext();
     func_00421CDC(M2C_FIELD(arg0, s32 *, 0x7E8));
     func_00421CDC(M2C_FIELD(arg0, s32 *, 0x7EC));
 }
