@@ -832,7 +832,24 @@ extern "C" void func_0050CA80(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050CB14);
+/* m2c --context */
+extern "C" s32 func_005959C0__0050CB14(M2C_UNK, M2C_UNK *, M2C_UNK) __asm__("func_005959C0");
+extern "C" M2C_UNK func_00596750__0050CB14(M2C_UNK) __asm__("func_00596750");
+extern "C" s32 D_0060AAFC__0050CB14 __asm__("D_0060AAFC");
+extern "C" s32 D_0060AB00__0050CB14 __asm__("D_0060AB00");
+extern "C" M2C_UNK func_00504774__0050CB14 __asm__("func_00504774");
+extern "C" M2C_UNK func_005179D4__0050CB14 __asm__("func_005179D4");
+
+extern "C" void func_0050CB14() {
+    if (D_0060AAFC__0050CB14 == -1) {
+        D_0060AAFC__0050CB14 = func_005959C0__0050CB14(5, &func_005179D4__0050CB14, -1);
+        func_00596750__0050CB14(5);
+    }
+    if (D_0060AB00__0050CB14 == -1) {
+        D_0060AB00__0050CB14 = func_005959C0__0050CB14(2, &func_00504774__0050CB14, 0);
+        func_00596750__0050CB14(2);
+    }
+}
 
 extern "C" M2C_UNK func_004D32BC__0050CB9C() __asm__("func_004D32BC");
 extern "C" M2C_UNK func_00504CFC__0050CB9C() __asm__("func_00504CFC");
