@@ -21,7 +21,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00381138);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_0038142C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00381914);
+struct B_00381914 { char pad[0x4C]; };
+struct V_00381914 : B_00381914 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();  virtual void f(); };
+extern "C" u8 *D_005E20C0__00381914 __asm__("D_005E20C0");
+extern "C" void func_00381914(u8 *self) {
+    if (*(s8 *)(*(u8 **)(D_005E20C0__00381914 + 0x4C) + 0xC4) != 0) {
+        V_00381914 *o = *(V_00381914 **)(self + 0xA0);
+        if (o != 0) {
+            o->f();
+            return;
+        }
+    }
+    V_00381914 **p = (V_00381914 **)(self + 0x60);
+    s32 i = 10;
+    do {
+        i--;
+        (*p)->f();
+        p++;
+    } while (i >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003819A8);
 
