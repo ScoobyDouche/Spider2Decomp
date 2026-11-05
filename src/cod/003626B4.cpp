@@ -84,7 +84,27 @@ extern "C" void func_00363444(void *arg0, f32 fparg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_0036347C);
+struct B_0036347C { char pad[0x4C]; };
+struct V_0036347C : B_0036347C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();  virtual void f(); };
+extern "C" void func_003650D4__0036347C(void *) __asm__("func_003650D4");
+extern "C" void func_0036347C(u8 *self) {
+    func_003650D4__0036347C(*(void **)(self + 0xCC));
+    s8 *x = *(s8 **)(self + 0xCC);
+    s32 ok = 0;
+    if (*(s32 *)x != 0) ok = x[0x4C] == 0;
+    if (ok) {
+        V_0036347C **q = (V_0036347C **)(self + 0x138);
+        V_0036347C **p = (V_0036347C **)(self + 0x114);
+        s32 i = 8;
+        do {
+            i--;
+            (*p)->f();
+            p++;
+            (*q)->f();
+            q++;
+        } while (i >= 0);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003626B4", D_00653C60);
 
@@ -343,7 +363,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365434);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365500);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365660);
+struct B_00365660 { char pad[0x4C]; };
+struct V_00365660 : B_00365660 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();  virtual void f(); };
+extern "C" void func_00365660(u8 *self) {
+    V_00365660 **p = (V_00365660 **)(self + 0x68);
+    s32 i = 2;
+    do {
+        i--;
+        (*p)->f();
+        p++;
+    } while (i >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003656B4);
 

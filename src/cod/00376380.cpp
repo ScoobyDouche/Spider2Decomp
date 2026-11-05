@@ -78,7 +78,22 @@ extern "C" V3_0037652C *func_0037652C(V3_0037652C *arg0, V3_0037652C *arg1, V3_0
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037657C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003768F8);
+struct B_003768F8 { char pad[0x4C]; };
+struct V_003768F8 : B_003768F8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();  virtual void f(); };
+extern "C" void func_003768F8(s8 *self) {
+    if (self[0] != 0 && self[0xA8] != 0) {
+        V_003768F8 **q = (V_003768F8 **)(self + 0xC);
+        V_003768F8 **p = (V_003768F8 **)(self + 8);
+        s32 i = 3;
+        do {
+            i--;
+            (*p)->f();
+            p += 2;
+            (*q)->f();
+            q += 2;
+        } while (i >= 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00376988);
 
