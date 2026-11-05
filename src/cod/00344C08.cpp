@@ -26,7 +26,13 @@ extern "C" void func_00344C38(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg3 = M2C_FIELD(temp_3, f32 *, 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00344C08", func_00344C64);
+extern "C" void func_00344C64(void *arg0, f32 x, f32 y, f32 z) {
+    u8 *base = M2C_FIELD(arg0, u8 **, 0x18);
+    f32 *v = (f32 *)(base + M2C_FIELD(arg0, s32 *, 0x1C) * 0x10);
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
 
 extern "C" void func_00344C84(void *arg0, s32 *arg1) {
     {
@@ -54,7 +60,12 @@ extern "C" void func_00344CB8(void *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = M2C_FIELD(temp_3, f32 *, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00344C08", func_00344CDC);
+extern "C" void func_00344CDC(void *arg0, f32 x, f32 y) {
+    u8 *base = M2C_FIELD(arg0, u8 **, 0x10);
+    f32 *v = (f32 *)(base + M2C_FIELD(arg0, s32 *, 0x1C) * 8);
+    v[0] = x;
+    v[1] = y;
+}
 
 extern "C" s8 func_00344CF8(void *arg0, void *arg1)
 {

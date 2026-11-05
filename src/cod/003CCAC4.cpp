@@ -26,7 +26,18 @@ extern "C" void func_003CCAF4(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg3 = M2C_FIELD(temp_3, f32 *, 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCB20);
+/* m2c --context */
+extern "C" void func_003CCB20(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    void *temp_3;
+
+    {
+    s32 sm2_base = (s32)M2C_FIELD(arg0, s32 *, 0x18);
+    temp_3 = (sm2_base + (M2C_FIELD(arg0, s32 *, 0x1C) * 0x10));
+    }
+    M2C_FIELD(temp_3, f32 *, 0) = fparg0;
+    M2C_FIELD(temp_3, f32 *, 4) = fparg1;
+    M2C_FIELD(temp_3, f32 *, 8) = fparg2;
+}
 
 struct Unk003CCB40_0;
 struct Unk003CCB40_0 {
