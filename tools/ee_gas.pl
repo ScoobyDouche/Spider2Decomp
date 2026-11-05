@@ -23,6 +23,10 @@
 #   the only one (`c.lt.s; bc1f; nop`, ~270 times; never `c; nop; bc1;
 #   nop`). Modern gas emits both nops; write the unfilled case out.
 #
+# * div.s and rsqrt.s: the game's assembler never moved one into a delay
+#   slot (0 of ~1,900); modern gas fills a following jump's slot with it.
+#   A noreorder toggle right after it keeps it in place.
+#
 #   perl tools/ee_gas.pl FILE.s      (edits FILE.s in place)
 use strict;
 use warnings;
@@ -36,6 +40,14 @@ s/^\s*cvt\.w\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x460000
 s/^\s*sqrt\.s\s+\$f(\d+),\s*\$f(\d+)\s*$/sprintf("\t.word\t0x%08x\n", 0x46000004 | ($2 << 16) | ($1 << 6))/e
     for @lines;
 s/^(\s*)break\s+(\d+)\s*$/${1}break\t0,$2\n/ for @lines;
+{
+    my $nr = 0;
+    for (@lines) {
+        $nr = 1 if /^\s*\.set\s+noreorder\b/;
+        $nr = 0 if /^\s*\.set\s+reorder\b/;
+        s/^(\s*(?:div|rsqrt)\.s\s.*\n)\z/$1\t.set\tnoreorder\n\t.set\treorder\n/ unless $nr;
+    }
+}
 my $noreorder = 0;
 my (%before, %after, %slot);
 for (my $i = 0; $i < @lines; $i++) {

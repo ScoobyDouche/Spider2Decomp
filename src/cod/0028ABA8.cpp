@@ -70,7 +70,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028BC40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028BCC4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028BD7C);
+/* m2c --context */
+extern "C" f32 func_0028BD7C(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x10) / (2.0f * M2C_FIELD(arg0, f32 *, 0x18));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028BD9C);
 

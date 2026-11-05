@@ -1,10 +1,18 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_00255E8C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_00256218);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_0025626C);
+extern "C" f32 func_0025626C(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 3: return M2C_FIELD(arg0, f32 *, 0x24);
+    case 5: return M2C_FIELD(arg0, f32 *, 0x28);
+    case 10: return M2C_FIELD(arg0, f32 *, 0x20);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_002562C4);
 
