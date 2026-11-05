@@ -23,13 +23,65 @@ extern "C" void func_001446F0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_00144754);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_001447B0);
+/* m2c --context */
+extern "C" s32 func_0013E174__001447B0(void *) __asm__("func_0013E174");
+extern "C" struct V3_001447B0 { f32 x, y, z;
+  V3_001447B0() {}
+  V3_001447B0(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_001447B0 operator-(const V3_001447B0 &o) const { return V3_001447B0(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_001447B0(void *arg0, void *arg1) {
+    void *temp_2;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_0014481C);
+    temp_2 = func_0013E174__001447B0(arg0);
+    V3_001447B0 v3d = *(V3_001447B0 *)((char *)arg1 + 0) - *(V3_001447B0 *)((char *)temp_2 + 0);
+    return sqrtf(v3d.lenSq());
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_0014487C);
+/* m2c --context */
+extern "C" s32 func_0013E174__0014481C(void *) __asm__("func_0013E174");
+extern "C" struct V3_0014481C { f32 x, y, z;
+  V3_0014481C() {}
+  V3_0014481C(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_0014481C operator-(const V3_0014481C &o) const { return V3_0014481C(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_0014481C(void *arg0, void *arg1) {
+    void *temp_2;
 
-INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_001448E8);
+    temp_2 = func_0013E174__0014481C(arg0);
+    V3_0014481C v3d = *(V3_0014481C *)((char *)arg1 + 0) - *(V3_0014481C *)((char *)temp_2 + 0);
+    return v3d.lenSq();
+}
+
+/* m2c --context */
+extern "C" s32 func_0013E174__0014487C(void *) __asm__("func_0013E174");
+extern "C" struct V3_0014487C { f32 x, y, z;
+  V3_0014487C() {}
+  V3_0014487C(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_0014487C operator-(const V3_0014487C &o) const { return V3_0014487C(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_0014487C(void *arg0, void *arg1) {
+    void *temp_2;
+
+    temp_2 = func_0013E174__0014487C(arg0);
+    V3_0014487C v3d = *(V3_0014487C *)((char *)arg1 + 0) - *(V3_0014487C *)((char *)temp_2 + 0);
+    return sqrtf(v3d.lenSq());
+}
+
+/* m2c --context */
+extern "C" s32 func_0013E174__001448E8(void *) __asm__("func_0013E174");
+extern "C" struct V3_001448E8 { f32 x, y, z;
+  V3_001448E8() {}
+  V3_001448E8(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_001448E8 operator-(const V3_001448E8 &o) const { return V3_001448E8(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_001448E8(void *arg0, void *arg1) {
+    void *temp_2;
+
+    temp_2 = func_0013E174__001448E8(arg0);
+    V3_001448E8 v3d = *(V3_001448E8 *)((char *)arg1 + 0) - *(V3_001448E8 *)((char *)temp_2 + 0);
+    return v3d.lenSq();
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_00144948);
 

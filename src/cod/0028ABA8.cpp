@@ -98,4 +98,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028CB44);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028D010);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028D104);
+extern "C" s32 func_0013E0E4__0028D104(void *) __asm__("func_0013E0E4");
+extern "C" void func_0028D460__0028D104(void *, f32) __asm__("func_0028D460");
+extern "C" void func_0030C9E8__0028D104(s32, void *) __asm__("func_0030C9E8");
+extern "C" void func_004172B8__0028D104(void *, void *, f32) __asm__("func_004172B8");
+
+extern "C" void func_0028D104(void *arg0, f32 fparg0, f32 fparg1) {
+    s64 sp[8];
+    s32 temp_17;
+
+    temp_17 = func_0013E0E4__0028D104(arg0);
+    func_004172B8__0028D104(sp, arg0 + 0x1D78, fparg0 / M2C_FIELD(arg0, f32 *, 0x704));
+    func_0030C9E8__0028D104(temp_17, sp);
+    func_0028D460__0028D104(arg0, fparg1);
+}

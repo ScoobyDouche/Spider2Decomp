@@ -3,7 +3,31 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_002290A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_00229708);
+/* m2c --context */
+extern "C" s32 func_00159BD0__00229708(void *) __asm__("func_00159BD0");
+extern "C" void func_0030AD58__00229708(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0040FD8C__00229708(void *) __asm__("func_0040FD8C");
+extern "C" struct V3_00229708 { f32 x, y, z;
+  V3_00229708() {}
+  V3_00229708(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_00229708 operator-(const V3_00229708 &o) const { return V3_00229708(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_00229708(void *arg0) {
+    void *temp_16;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_3;
+
+    temp_2 = func_0040FD8C__00229708(M2C_FIELD(arg0, s32 *, 0x100) + 0x5C);
+    if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+        func_0030AD58__00229708(temp_2);
+    }
+    temp_16 = M2C_FIELD(temp_2, void **, 0x30);
+    temp_2_2 = func_00159BD0__00229708(arg0);
+    temp_3 = temp_16 + 0x30;
+    V3_00229708 v3d = *(V3_00229708 *)((char *)temp_16 + 48) - *(V3_00229708 *)((char *)temp_2_2 + 0);
+    return sqrtf(v3d.lenSq());
+}
 
 extern "C" void func_002297B4(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x110) = 3000.0f;
