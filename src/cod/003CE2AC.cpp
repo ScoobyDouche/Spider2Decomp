@@ -70,6 +70,21 @@ extern "C" s32 *func_003CE36C(s32 *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE2AC", func_003CE3BC);
+/* m2c --context */
+extern "C" void func_001395AC__003CE3BC(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003CA23C__003CE3BC(void *) __asm__("func_003CA23C");
+extern "C" void func_003D8F14__003CE3BC(void *, s32) __asm__("func_003D8F14");
+extern "C" void func_003CE3BC(s32 arg0, s32 arg1) {
+    void *temp_16;
+    void *temp_4;
+
+    temp_16 = arg0 + 0x14;
+    func_003CA23C__003CE3BC(temp_16);
+    temp_4 = M2C_FIELD(temp_16, void **, 4);
+    if (temp_4 != NULL) {
+        func_001395AC__003CE3BC(temp_4, 0xC);
+    }
+    func_003D8F14__003CE3BC((void *) arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CE2AC", func_003CE41C);
