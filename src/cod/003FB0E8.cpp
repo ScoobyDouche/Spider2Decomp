@@ -239,7 +239,22 @@ extern "C" void func_003FD00C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FD024);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FD08C);
+struct E_003FD08C { s32 a, b; };
+struct T_003FD08C { E_003FD08C e[31]; s32 cur; s32 n; s8 flag; };
+extern "C" void func_003FD00C__003FD08C(void *) __asm__("func_003FD00C");
+extern "C" void func_003FD08C(T_003FD08C *t) {
+    t->flag = 1;
+    t->n = 30;
+    t->cur = 0;
+    E_003FD08C *p = t->e;
+    s32 i = 29;
+    do {
+        func_003FD00C__003FD08C(p);
+        i--;
+        p++;
+    } while (i >= 0);
+    t->e[t->cur].b = 0;
+}
 
 /* m2c --context */
 extern "C" void func_003FD0FC(void *arg0, f32 fparg0) {
