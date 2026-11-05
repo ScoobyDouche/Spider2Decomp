@@ -80,7 +80,15 @@ extern "C" void func_00447548(s32 arg0, s8 *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00447584);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00447718);
+/* m2c --context */
+extern "C" s32 func_004127AC__00447718(void *, void *, s32, s32) __asm__("func_004127AC");
+extern "C" void func_00447718(void *arg0) {
+    s32 temp_2;
+
+    temp_2 = func_004127AC__00447718(arg0, M2C_FIELD(arg0, void **, 0x50), 0x800, 0);
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = temp_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00447750);
 
