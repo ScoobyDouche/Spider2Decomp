@@ -332,7 +332,48 @@ extern "C" void func_003BC064(void *arg0) {
     func_003BC080__003BC064(arg0, 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BC080);
+/* m2c --context */
+extern "C" void func_003BAB5C__003BC080(s32, ...) __asm__("func_003BAB5C");
+extern "C" s32 func_003BAB84__003BC080(void *) __asm__("func_003BAB84");
+extern "C" void func_003BC34C__003BC080(void *) __asm__("func_003BC34C");
+extern "C" s32 func_004326F8__003BC080(s32, s32) __asm__("func_004326F8");
+extern "C" void func_00572290__003BC080(s32) __asm__("func_00572290");
+extern "C" void func_00572634__003BC080(s32, s32) __asm__("func_00572634");
+extern "C" void func_005728CC__003BC080(s32, s32) __asm__("func_005728CC");
+extern "C" M2C_UNK func_003BCBC4__003BC080(void *) __asm__("func_003BCBC4");
+extern "C" s32 func_00571F54__003BC080(s32) __asm__("func_00571F54");
+extern "C" s32 func_0059FD28__003BC080(f32) __asm__("func_0059FD28");
+extern "C" s32 D_00608940__003BC080 __asm__("D_00608940");
+
+extern "C" void func_003BC080(void *arg0, f32 fparg0) {
+    s32 temp_2;
+    s32 temp_4;
+    void *temp_17;
+
+    temp_4 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_4 == -1) {
+        if (func_004326F8__003BC080(D_00608940__003BC080, 9) == 0) {
+            func_003BAB5C__003BC080((s32) ((void *)"Cannot queue a sound instance whose source has not been set!"));
+        }
+        func_003BC34C__003BC080(arg0);
+        return;
+    }
+    temp_2 = func_00571F54__003BC080(temp_4);
+    M2C_FIELD(arg0, s32 *, 4) = temp_2;
+    if (temp_2 == -1) {
+        M2C_FIELD(arg0, f32 *, 0x30) = fparg0;
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) | 0x40);
+    } else {
+        temp_17 = arg0 + 0xC;
+        func_00572634__003BC080(M2C_FIELD(arg0, s32 *, 4), func_0059FD28__003BC080(fparg0));
+        if (func_003BAB84__003BC080(temp_17) != 0) {
+            func_005728CC__003BC080(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(func_003BAB84__003BC080(temp_17), s32 *, 4));
+        }
+        func_00572290__003BC080(M2C_FIELD(arg0, s32 *, 4));
+    }
+    func_003BCBC4__003BC080(arg0);
+}
 
 /* m2c --context */
 extern "C" void func_003BC180__003BC164(void *, f32) __asm__("func_003BC180");
