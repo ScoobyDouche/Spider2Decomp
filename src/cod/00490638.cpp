@@ -365,7 +365,33 @@ extern "C" void func_00491214(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00490638", func_00491230);
+/* ghidra */
+typedef s32 code(...);
+extern "C" int D_00608314;
+extern "C" s32 func_0029A8E0__00491230(void *, s32, s32, s32) __asm__("func_0029A8E0");
+
+extern "C" u32 func_00491230() {
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = 0;
+  if (0 < *(int *)(D_005E2710 + 0x1e8)) {
+    do {
+      int off = iVar3 * 4;
+      if (*(int *)(*(int *)(D_00608314 + 0x60) + off + 0x1c8) != 0) {
+        piVar1 = *(int **)(D_005E2710 + off + 0x1c8);
+        iVar2 = *piVar1;
+        iVar2 = (**(code **)(iVar2 + 0x214))((int)piVar1 + (int)*(short *)(iVar2 + 0x210));
+        if (*(int *)(iVar2 + 0x44) != 0) {
+          func_0029A8E0__00491230(*(int *)(iVar2 + 0x44),0,0,1);
+        }
+      }
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < *(int *)(D_005E2710 + 0x1e8));
+  }
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
