@@ -1,7 +1,32 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_00489D84);
+struct V489 { char pad[0x98]; s16 d98; s16 p9a; void (*f9c)(void *, s32, s32, s32, s32, s32); };
+struct O489 { char pad[0x3c]; V489 *vt; };
+struct B489 { char pad[0x1e]; s8 b1e; };
+struct G489 { char pad[0x1c]; O489 *o; char pad2[4]; B489 *b; };
+struct H489 { char pad[0x204]; s32 w204; };
+extern "C" f32 *func_00421BDC__00489D84(void *, s32, s32) __asm__("func_00421BDC");
+extern "C" void func_00457AB0__00489D84(void *, const char *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00489D84(void *, s32) __asm__("func_00457DD0");
+extern "C" G489 D_005E20A8__00489D84 __asm__("D_005E20A8");
+extern "C" H489 *D_00608314__00489D84 __asm__("D_00608314");
+extern "C" char D_0066B488[];
+
+extern "C" s32 func_00489D84(void) {
+    s64 sp[2];
+    func_00457AB0__00489D84(sp, D_0066B488, -1);
+    f32 *f = func_00421BDC__00489D84(sp, 0, 0);
+    func_00457DD0__00489D84(sp, 2);
+    if (*f != 0.0f) return 0;
+    if (D_005E20A8__00489D84.b->b1e == 0) {
+        D_00608314__00489D84->w204 = 0;
+        V489 *vt = D_005E20A8__00489D84.o->vt;
+        vt->f9c((char *)D_005E20A8__00489D84.o + vt->d98, 0, 0xb, 0, 0, 0);
+        return 1;
+    }
+    return 0;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1553,7 +1578,19 @@ extern "C" void func_0048D844(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048D860);
+struct E48 { f32 f0; s32 w4; f32 f8; s32 *pc; };
+struct M48 { char pad[0x104]; E48 *top; };
+extern "C" void func_003B2514__0048D860(void *, s32) __asm__("func_003B2514");
+extern "C" void func_004437E8__0048D860(s32, void *, s32, s32 *) __asm__("func_004437E8");
+extern "C" s32 func_0048D860(s32 arg0, M48 *arg1) {
+    s64 sp[4];
+    E48 *e = arg1->top; e--; arg1->top = e;
+    e->pc[1] = e->pc[0];
+    s32 a = (s32)e->f0;
+    func_003B2514__0048D860(sp, e->w4);
+    func_004437E8__0048D860(a, sp, (s32)e->f8, e->pc);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

@@ -23,19 +23,72 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6D94);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6DE4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6EB8);
+struct L_3D6 { char pad[0x400]; s32 arr[5]; s32 n; };
+extern "C" s32 func_003D5B8C__003D6EB8(s32, s32, s32, s32) __asm__("func_003D5B8C");
+extern "C" s32 func_003D6EB8(L_3D6 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 i; s32 *p;
+    i = 0;
+    if (i < arg0->n) {
+        p = arg0->arr;
+        do {
+            s32 r = func_003D5B8C__003D6EB8(*p, arg1, arg2, arg3);
+            if (r != 0) return r;
+            p++;
+        } while (++i < arg0->n);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6F50);
+struct L_3D6F { char pad[0x400]; s32 arr[5]; s32 n; };
+extern "C" s32 func_003D6840__003D6F50(s32, void *, s32, f32) __asm__("func_003D6840");
+extern "C" s32 func_003D6F50(L_3D6F *arg0, void *arg1, s32 arg2, f32 f) {
+    s32 i; s32 *p;
+    i = 0;
+    if (i < arg0->n) {
+        p = arg0->arr;
+        do {
+            s32 r = func_003D6840__003D6F50(*p, arg1, arg2, f);
+            if (r != 0) return r;
+            p++;
+        } while (++i < arg0->n);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6FE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D70F8);
+struct L_3D70 { char pad[0x400]; s32 arr[5]; s32 n; };
+extern "C" void func_003D6D78__003D70F8(s32) __asm__("func_003D6D78");
+extern "C" void func_003D70F8(L_3D70 *arg0) {
+    s32 i; s32 *p;
+    i = 0;
+    if (i < arg0->n) {
+        p = arg0->arr;
+        do {
+            func_003D6D78__003D70F8(*p);
+            *p = 0;
+            p++;
+        } while (++i < arg0->n);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7158);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7254);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D733C);
+struct L_3D7 { char pad[0x400]; s32 arr[5]; s32 n; };
+extern "C" void func_003D52E0__003D733C(s32, void *, s32) __asm__("func_003D52E0");
+extern "C" void func_003D733C(L_3D7 *arg0, void *arg1, s32 arg2) {
+    s32 i; s32 *p;
+    i = 0;
+    if (i < arg0->n) {
+        p = arg0->arr;
+        do {
+            func_003D52E0__003D733C(*p, arg1, arg2);
+            p++;
+        } while (++i < arg0->n);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003D5970", D_0066113C);
 
@@ -56,7 +109,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7D48);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7DD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7E80);
+struct G_3D7E { u32 n; u32 a[1]; };
+extern "C" G_3D7E D_005E4ED8__003D7E80 __asm__("D_005E4ED8");
+extern "C" void func_003D7C80__003D7E80(void *) __asm__("func_003D7C80");
+extern "C" void func_003D89B8__003D7E80(u32) __asm__("func_003D89B8");
+extern "C" void func_003D7E80(void *arg0) {
+    u32 i;
+    func_003D7C80__003D7E80(arg0);
+    for (i = 0; i < D_005E4ED8__003D7E80.n; i++) func_003D89B8__003D7E80(D_005E4ED8__003D7E80.a[i]);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003D5970", D_006611A4);
 

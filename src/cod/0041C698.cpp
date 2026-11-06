@@ -131,7 +131,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DA80);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DB5C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DC04);
+struct P8_41DC04 { s32 a, b; P8_41DC04() {} P8_41DC04 &operator=(const P8_41DC04 &o) { a = o.a; b = o.b; return *this; } };
+extern P8_41DC04 func_0042C4EC__0041DC04(void *, const s32 &) __asm__("func_0042C4EC");
+extern "C" void func_0041DC04(void *p, s32 a1, s32 a2) {
+    P8_41DC04 r;
+    M2C_FIELD(p, s32 *, 0x28) = a1;
+    r = func_0042C4EC__0041DC04((u8 *)p + 0x2C, a2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DC44);
 

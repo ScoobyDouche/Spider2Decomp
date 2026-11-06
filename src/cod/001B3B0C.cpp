@@ -123,7 +123,12 @@ extern "C" void func_001B93D4(void) {
     func_001B2028();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001B93F0);
+struct V3_1B { f32 x, y, z; V3_1B() {} V3_1B(const V3_1B &o) : x(o.x), y(o.y), z(o.z) {} };
+extern "C" s32 func_001B0C68__001B93F0(void *, V3_1B *, s32, s32, s32, f32) __asm__("func_001B0C68");
+extern "C" void func_001B93F0(void *a, const V3_1B *v, s32 b, s32 c, s32 d, f32 f) {
+    V3_1B t(*v);
+    func_001B0C68__001B93F0(a, &t, b, c, d, f);
+}
 
 extern "C" M2C_UNK func_001B267C();
 

@@ -32,7 +32,12 @@ extern "C" void func_001B350C(void) {
     func_001B2028();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3484", func_001B3528);
+struct V3_1B3528 { f32 x, y, z; V3_1B3528() {} V3_1B3528(const V3_1B3528 &o) : x(o.x), y(o.y), z(o.z) {} };
+extern "C" s32 func_001B25E4__001B3528(void *, V3_1B3528 *, s32, s32, f32) __asm__("func_001B25E4");
+extern "C" void func_001B3528(void *arg0, V3_1B3528 *v, s32 arg2, s32 arg3, f32 f) {
+    V3_1B3528 t(*v);
+    func_001B25E4__001B3528(arg0, &t, arg2, arg3, f);
+}
 
 extern "C" M2C_UNK func_001B267C();
 

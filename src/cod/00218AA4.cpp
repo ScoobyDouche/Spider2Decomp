@@ -171,7 +171,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A5A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A7E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A900);
+struct St21 { s32 *base; s32 *top; s32 pop() { s32 v = top[-1]; top--; return v; } };
+struct P21 { char pad[0x30]; St21 st; };
+extern "C" s32 func_0021B0A8__0021A900(P21 *) __asm__("func_0021B0A8");
+extern "C" s32 func_0021A900(P21 *p) {
+    if (func_0021B0A8__0021A900(p) != 0) return p->st.pop();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A944);
 

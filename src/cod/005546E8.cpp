@@ -148,14 +148,26 @@ extern "C" void func_00555D70(Unk00555D70_0* a4) {
     a4->f20 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555D78);
+struct G55 { s32 magic; s32 w4; };
+extern "C" s32 D_006806A0__00555D78 __asm__("D_006806A0");
+extern "C" G55 D_006B98A0__00555D78 __asm__("D_006B98A0");
+extern "C" void func_00555D78(s32 arg0, s32 arg1) {
+    if (arg1 == 0xFFFF && arg0 != 0) {
+        if (++D_006806A0__00555D78 == 1) {
+            G55 *g = &D_006B98A0__00555D78;
+            s32 n = 16; while (--n != -1) {}
+            g->w4 = 0;
+            g->magic = 0x41425350;
+        }
+    }
+}
 
 extern "C" M2C_UNK func_0055552C(M2C_UNK, M2C_UNK);
-extern "C" M2C_UNK func_00555D78(M2C_UNK, M2C_UNK);
+extern "C" M2C_UNK func_00555D78__ext(M2C_UNK, M2C_UNK) __asm__("func_00555D78");
 
 extern "C" void func_00555DE8(void) {
     func_0055552C(1, 0xFFFF);
-    func_00555D78(1, 0xFFFF);
+    func_00555D78__ext(1, 0xFFFF);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555E14);

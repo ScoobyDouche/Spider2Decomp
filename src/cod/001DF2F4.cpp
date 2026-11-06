@@ -1,7 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DF2F4", func_001DF2F4);
+typedef s32 code(...);
+extern "C" void func_001DF2F4(void *arg0) {
+    void *t = M2C_FIELD(arg0, void **, 0x10);
+    int *p = (int *)(*(code **)((char *)t + 100))((char *)arg0 + *(s16 *)((char *)t + 0x60));
+    s32 r = (**(code **)(*p + 0x2d4))((char *)p + *(s16 *)(*p + 0x2d0));
+    if (r != 0) M2C_FIELD(arg0, f32 *, 0x4C) = 1002.0f; else M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
+}
 
 extern "C" M2C_UNK func_00104D80__001DF358(void **, M2C_UNK) __asm__("func_00104D80");
 extern "C" M2C_UNK func_001C8910__001DF358(void *) __asm__("func_001C8910");

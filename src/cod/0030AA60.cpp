@@ -92,7 +92,18 @@ extern "C" void *func_0030B5B0(void *arg0, void *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B618);
+struct O_30B618 { s32 a; u32 flags; u8 pad[0x3C - 8]; O_30B618 *parent; u8 pad2[0x50 - 0x40]; O_30B618 *x50; };
+extern "C" O_30B618 *func_0030B618__self(O_30B618 *) __asm__("func_0030B618");
+extern "C" O_30B618 *func_0030B618(O_30B618 *o) {
+    u32 f = o->flags;
+    s32 b = f & 0x8000;
+    if (b || (f & 4)) {
+        if (o->x50 != 0) return o->x50;
+        if (f & 4) return o;
+        if (b && o->parent != 0) return func_0030B618__self(o->parent);
+    }
+    return 0;
+}
 
 extern "C" void *func_0030B684(void *arg0) {
     void *temp_2;

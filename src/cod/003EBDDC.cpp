@@ -68,7 +68,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC288);
 extern "C" void func_003EC318(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC320);
+extern "C" void func_00310028__003EC320(void *, s32) __asm__("func_00310028");
+extern "C" void func_005148CC__003EC320(s32) __asm__("func_005148CC");
+extern "C" s32 D_005E1CB8__003EC320 __asm__("D_005E1CB8");
+extern "C" char D_00662B60__003EC320[] __asm__("D_00662B60");
+extern "C" void func_003EC320(void *arg0, s32 arg1) {
+    s32 *p;
+    s32 i;
+    M2C_FIELD(arg0, void **, 0) = D_00662B60__003EC320;
+    if (D_005E1CB8__003EC320 == 0) {
+        i = 0;
+        if (i < M2C_FIELD(arg0, s32 *, 0x98)) {
+            p = (s32 *)((char *)arg0 + 0xA8);
+            do {
+                if (*p != 0) {
+                    func_005148CC__003EC320(*p);
+                    *p = 0;
+                }
+                p += 8;
+            } while (++i < M2C_FIELD(arg0, s32 *, 0x98));
+        }
+    }
+    func_00310028__003EC320(arg0, arg1);
+}
 
 struct func_003EC3BC_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void f(s32); };
 extern "C" void func_003EC3BC(void **arg0) {

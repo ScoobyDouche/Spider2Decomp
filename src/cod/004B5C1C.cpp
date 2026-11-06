@@ -28,4 +28,13 @@ extern "C" s32 func_004B5FA0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B5FCC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B60E0);
+struct E_4B60E0 { s32 a, b, c, d, e; };
+struct S_4B60E0 { s32 x; s32 f4; u32 n; E_4B60E0 *arr; };
+extern "C" void func_004B60E0(S_4B60E0 *arg0, s32 arg1) {
+    u32 i;
+    arg0->f4 += arg1;
+    *(s32 *)&arg0->arr += arg1;
+    for (i = 0; i < arg0->n; i++) {
+        arg0->arr[i].d += arg1;
+    }
+}

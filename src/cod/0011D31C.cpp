@@ -87,7 +87,16 @@ extern "C" void func_0011D95C(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D99C);
+struct V11 { s32 *b; s32 *e; };
+extern "C" s32 func_0011D99C(char *p, s32 v) {
+    V11 *l = *(V11 **)(p + 0x2b0);
+    if (l != 0) {
+        for (s32 *it = l->b; it != l->e; it++) {
+            if (*it == v) return 1;
+        }
+    }
+    return 0;
+}
 
 /* m2c --context */
 extern "C" void func_0011D9DC(void *arg0) {

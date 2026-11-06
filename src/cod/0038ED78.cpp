@@ -2536,7 +2536,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395CA8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0038ED78", D_00659E90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395D98);
+struct V395 { char pad[0x28]; s16 d28; s16 p2a; void (*f2c)(void *, f32); };
+struct O395 { char pad[0x3c]; V395 *vt; };
+struct G395 { char pad[0x1c]; O395 *o; char pad2[0xc]; f32 f2c; };
+extern "C" G395 D_005E20A8__00395D98 __asm__("D_005E20A8");
+extern "C" void func_003E9A90__00395D98(void *, f32) __asm__("func_003E9A90");
+extern "C" void func_00395D98(void *arg0, f32 f) {
+    func_003E9A90__00395D98(arg0, f);
+    G395 *g = &D_005E20A8__00395D98;
+    g->o->vt->f2c((char *)g->o + g->o->vt->d28, f);
+    g->f2c = 0.2f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395DF8);
 

@@ -35,6 +35,21 @@ extern "C" void func_0010116C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010116C", func_0010120C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0010116C", func_00101354);
+extern "C" char D_005DECF8;
+extern "C" void func_0010120C__00101354(void *) __asm__("func_0010120C");
+extern "C" void func_001113F0__00101354(void *) __asm__("func_001113F0");
+struct Q_00101354 {  virtual void g(s32); };
+struct PB_00101354 { virtual void _v2_0();virtual void _v2_1();virtual void _v2_2();virtual void _v2_3();virtual void _v2_4();virtual void _v2_5();virtual void _v2_6();virtual void _v2_7();virtual void _v2_8();virtual void _v2_9();virtual void _v2_10(); virtual void f(); };
+struct P_00101354 : PB_00101354 { s32 x4, x8, xc, x10; void *x14; s32 x18, x1c, x20, x24, x28, x2c; Q_00101354 *x30; };
+extern "C" void func_00101354(P_00101354 *p) {
+    void *ty = &D_005DECF8; bool ok = false; if (p) ok = p->x14 == ty;
+    if (ok) p->f();
+    func_0010120C__00101354(p);
+    func_001113F0__00101354(p);
+    if (p->x30 != 0) {
+        p->x30->g(3);
+        p->x30 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010116C", func_001013E0);

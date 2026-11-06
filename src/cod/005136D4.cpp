@@ -35,7 +35,16 @@ extern "C" void func_00513764(Unk00513764_0* a4, int a5, int a6) {
     a4->f5C = a6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513770);
+extern "C" void func_00513770(f32 *m, f32 a, f32 b, f32 c, f32 d) {
+    m[2] = a;
+    m[3] = b;
+    m[7] = c;
+    m[13] = d;
+    m[8] = b;
+    m[17] = c;
+    m[18] = d;
+    m[12] = a;
+}
 
 struct Unk00513794_0;
 struct Unk00513794_0 {
@@ -74,7 +83,16 @@ extern "C" void func_005137A8(void *arg0, f32 fparg0, f32 fparg1) {
     func_005137FC__005137A8(arg0, fparg0, fparg1, fparg0 + var_f1, fparg1 + var_f0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_005137FC);
+extern "C" void func_005137FC(f32 *m, f32 a, f32 b, f32 c, f32 d) {
+    m[0] = a;
+    m[1] = b;
+    m[5] = c;
+    m[11] = d;
+    m[6] = b;
+    m[15] = c;
+    m[16] = d;
+    m[10] = a;
+}
 
 struct Unk00513820_0;
 struct Unk00513820_0 {

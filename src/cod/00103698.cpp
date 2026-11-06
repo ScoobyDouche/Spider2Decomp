@@ -119,7 +119,17 @@ extern "C" s32 func_00104CEC(void *arg0) {
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00104D14);
+struct VT_104D14 { u8 pad[0x2D8]; s16 d; s16 p; void *(*fn)(void *); };
+struct O_104D14 { VT_104D14 *vt; u8 pad[0x40]; void *x44; };
+extern "C" f32 func_00104D14__self(void *) __asm__("func_00104D14");
+extern "C" f32 func_00104D14(O_104D14 *o) {
+    if (o->vt->fn((u8 *)o + o->vt->d) != 0) {
+        return func_00104D14__self(o->vt->fn((u8 *)o + o->vt->d));
+    }
+    f32 r = 0.0f;
+    if (o->x44 != 0) r = M2C_FIELD(o->x44, f32 *, 0x44);
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00104D80);
 

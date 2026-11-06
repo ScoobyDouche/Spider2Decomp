@@ -251,7 +251,29 @@ extern "C" s32 func_0038A5E8(void *arg0)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A624);
+/* m2c --context */
+extern "C" s32 * func_00139810__0038A624(s32) __asm__("func_00139810");
+extern "C" s32 func_0038E610__0038A624(void *, s32) __asm__("func_0038E610");
+extern "C" s32 *func_0038A624(void *arg0) {
+    s32 *temp_2;
+    s32 *temp_2_2;
+    s32 *temp_3;
+    char pad[32];
+
+    M2C_FIELD(arg0, s32 **, 4) = NULL;
+    temp_2 = func_00139810__0038A624(0x18);
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 **, 4) = temp_2;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    *temp_2 = 0;
+    M2C_FIELD(M2C_FIELD(arg0, s32 **, 4), s32 *, 4) = 0;
+    temp_2_2 = M2C_FIELD(arg0, s32 **, 4);
+    M2C_FIELD(temp_2_2, s32 **, 8) = temp_2_2;
+    temp_3 = M2C_FIELD(arg0, s32 **, 4);
+    M2C_FIELD(temp_3, s32 **, 0xC) = temp_3;
+    func_0038E610__0038A624(arg0 + 0x10, 0x80);
+    return (s32 *) arg0;
+}
 
 /* ghidra */
 typedef void code(...);

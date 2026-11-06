@@ -48,10 +48,10 @@ extern "C" void func_003E2050(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2058);
 
-extern "C" M2C_UNK func_003E2484(s32, s32);
+extern "C" M2C_UNK func_003E2484__ext(s32, s32) __asm__("func_003E2484");
 
 extern "C" void func_003E2094(s32, s32 arg1, s32 arg2) {
-    func_003E2484(arg1, arg2);
+    func_003E2484__ext(arg1, arg2);
 }
 
 /* m2c --context */
@@ -86,4 +86,12 @@ extern "C" void func_003E23F0() {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2430);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E2484);
+struct S3E2 { u8 b0; u8 n; u16 a[1]; };
+extern "C" u16 func_003B2374__003E2484(u16, s32) __asm__("func_003B2374");
+extern "C" void func_003E2484(S3E2 *s, s32 arg1) {
+    s32 i;
+    for (i = 0; i < s->n; i++) {
+        u16 *p = &s->a[i];
+        *p = func_003B2374__003E2484(*p, arg1);
+    }
+}

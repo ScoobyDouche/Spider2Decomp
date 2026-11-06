@@ -322,7 +322,26 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0044DCA4", D_0066A4F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00451F1C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00452C24);
+extern "C" s32 func_00454298__00452C24(s32, void *, void *) __asm__("func_00454298");
+extern "C" s32 func_00452C24__self(void *, s32) __asm__("func_00452C24");
+struct O_00452C24 { char pad[0x3C]; s32 slot[4]; char pad2[0x4C - 0x4C]; void *x4c; u16 x50; };
+extern "C" s32 func_00452C24(O_00452C24 *arg0, s32 arg1) {
+    s32 i = 0;
+    s32 *p = arg0->slot;
+    do {
+        i++;
+        if (*p != 0) return 1;
+        p++;
+    } while (i < 4);
+    if (arg1 != 0) {
+        if (arg0->x50 != 0) {
+            void *e = arg0->x4c;
+            s32 r = func_00454298__00452C24(*(s32 *)((char *)e + 0x18), arg0, e);
+            if (r != 0) return func_00452C24__self((void *)r, 0);
+        }
+    }
+    return 0;
+}
 
 extern "C" s8 func_00454298__00452C9C(u32, void *, void *) __asm__("func_00454298");
 extern "C" u32 func_00452C9C(void *arg0, s32 arg1)

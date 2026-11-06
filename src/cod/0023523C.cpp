@@ -70,4 +70,14 @@ extern "C" void func_00235900(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fpar
 
 INCLUDE_ASM("asm/nonmatchings/cod/0023523C", func_00235A10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0023523C", func_00235B50);
+struct V3_00235B50 { f32 x, y, z; };
+struct O_00235B50 { char pad[0x10]; V3_00235B50 v; };
+extern "C" void func_00235B50(char *arg0, V3_00235B50 *src) {
+    O_00235B50 *o = *(O_00235B50 **)(arg0 + 0x1C);
+    if (o != 0) {
+        V3_00235B50 *d = &o->v;
+        d->x = src->x;
+        d->y = src->y;
+        d->z = src->z;
+    }
+}

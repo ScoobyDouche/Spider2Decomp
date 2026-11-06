@@ -1000,7 +1000,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050DDAC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050DE48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050DFD8);
+struct E_50DF { s32 flags; s32 p; };
+struct T_50DF { s32 x[2]; u32 n; E_50DF *tbl; };
+extern "C" void func_0050DA5C__0050DFD8(T_50DF *, s32, void *, s32) __asm__("func_0050DA5C");
+extern "C" void func_0050DFD8(T_50DF *arg0, void *arg1) {
+    u32 i;
+    for (i = 0; i < arg0->n; i++) {
+        if (arg0->tbl[i].flags & 1) func_0050DA5C__0050DFD8(arg0, i, arg1, i);
+    }
+}
 
 extern "C" s32 func_0050D954(s32);
 

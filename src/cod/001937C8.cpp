@@ -176,7 +176,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001967D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001968B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196D30);
+struct V19 { char pad[0x60]; s16 d60; s16 p62; void *(*f64)(void *); };
+struct S19 { char pad[0x10]; V19 *vt; char pad2[0x13c - 0x14]; f32 a; f32 b; };
+extern "C" f32 func_00104244__00196D30(void *, void *, s32) __asm__("func_00104244");
+
+extern "C" s32 func_00196D30(S19 *s, s32 flip, void *p) {
+    f32 lo = -(flip == 0 ? s->b : s->a);
+    f32 hi = flip == 0 ? s->a : s->b;
+    f32 v = func_00104244__00196D30(s->vt->f64((char *)s + s->vt->d60), p, 0);
+    s32 r = 0;
+    if (lo <= v && v <= hi) r = 1;
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196DCC);
 

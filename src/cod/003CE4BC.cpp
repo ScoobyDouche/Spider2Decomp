@@ -580,7 +580,34 @@ extern "C" void* func_003CF798(void) {
     return &D_0065F770;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF7A4);
+struct VT_3CF7A4 { u8 pad[0x18]; s16 delta; s16 pad2; s32 (*fn)(void *, s64 *); };
+struct O_3CF7A4 { VT_3CF7A4 *vt; };
+extern "C" O_3CF7A4 *D_005E3874;
+extern "C" int D_00611D64;
+extern "C" int D_005E3894;
+extern "C" s32 func_003B5B9C__003CF7A4(void *, s64 *, s32) __asm__("func_003B5B9C");
+
+extern "C" s32 func_003CF7A4(void *a, s64 *v) {
+    s32 r = 0;
+    if (M2C_FIELD(a, void **, 4) != 0) {
+        r = func_003B5B9C__003CF7A4(M2C_FIELD(a, void **, 4), v, 1);
+    }
+    if (r == 0) {
+        if (D_005E3874 != 0) {
+            s32 any = 0;
+            for (s32 i = 0; i < 4; i++) {
+                if (v[i] != 0) any = 1;
+            }
+            if (any) {
+                r = D_005E3874->vt->fn((u8 *)D_005E3874 + D_005E3874->vt->delta, v);
+            } else {
+                r = D_00611D64;
+            }
+        }
+        if (r == 0) r = D_005E3894;
+    }
+    return r;
+}
 
 extern "C" int func_003CF864(void) {
     return 0;

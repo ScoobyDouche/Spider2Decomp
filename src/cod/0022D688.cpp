@@ -10,7 +10,12 @@ extern "C" void func_0022D958(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022D960);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022DB60);
+struct S20 { s32 a; s32 b; };
+struct A { u8 pad[0x20]; S20 *p20; s32 p24; u8 pad2[0xC0-0x28]; u32 flags; };
+extern "C" s32 func_0022DB60(A *a) {
+    if (a->p20 != 0) return a->p20->b;
+    if (a->p24 != 0 && (a->flags & 0x100)) return a->p24; return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022DB90);
 
@@ -20,14 +25,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022DDD4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022DFC0);
 
-extern "C" void *func_0022DB60();
+extern "C" void *func_0022DB60__ext() __asm__("func_0022DB60");
 
 extern "C" void *func_0022E560(void *arg0) {
     void *temp_2;
     void *temp_3;
     void *var_2;
 
-    var_2 = func_0022DB60();
+    var_2 = func_0022DB60__ext();
     temp_3 = M2C_FIELD(arg0, void **, 0x68);
     if (temp_3 != NULL) {
         temp_2 = M2C_FIELD(temp_3, void **, 0x3C);

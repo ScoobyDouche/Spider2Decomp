@@ -153,7 +153,26 @@ block_10:
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005170CC);
+extern "C" char *func_004D34D4__005170CC(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" void func_004D3514__005170CC(void *) __asm__("func_004D3514");
+extern "C" s32 func_00516C78__005170CC(void *, void *) __asm__("func_00516C78");
+extern "C" void func_0058C0A8__005170CC(void *, void *) __asm__("func_0058C0A8");
+extern "C" char D_00611D78[];
+extern "C" char *func_005170CC(s64 *arg0, s32 arg1) {
+    char *p = func_004D34D4__005170CC(0x140, 4, 0);
+    *(s32 *)(p + 0x124) = 1;
+    *(s32 *)(p + 0x120) = 1;
+    func_0058C0A8__005170CC(p + 0x20, D_00611D78);
+    s64 *d = (s64 *)p;
+    s64 *s = arg0;
+    for (s32 i = 3; i >= 0; i--) *d++ = *s++;
+    *(s32 *)(p + 0x128) = arg1;
+    if (func_00516C78__005170CC(arg0, p) == 0) {
+        func_004D3514__005170CC(p);
+        return 0;
+    }
+    return p;
+}
 
 /* m2c --context */
 extern "C" s32 func_005170CC__0051717C(void *, s32) __asm__("func_005170CC");

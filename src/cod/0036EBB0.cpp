@@ -111,7 +111,28 @@ extern "C" void func_0036EDF8(void *arg0, f32 fparg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EE88);
+struct V36 { char pad[0x80]; s16 d80; s16 p82; void (*f84)(void *); char pad2[0x8]; s16 d90; s16 p92; void (*f94)(void *); };
+struct O36 { char pad[0x4c]; V36 *vt; };
+struct S36 { char b0; char pad[7]; s32 w8; O36 *c; O36 *arr[10]; char *p38; O36 *p3c; s32 idx; };
+
+extern "C" void func_0036EE88(S36 *p) {
+    if (p->b0 != 0 && p->w8 != 0) {
+        O36 *o = p->c;
+        if (o != 0) {
+            o->vt->f94((char *)o + o->vt->d90);
+        }
+        if (p->p38[0x21] == 0) {
+            o = p->arr[p->idx];
+            if (o != 0) {
+                o->vt->f94((char *)o + o->vt->d90);
+            }
+            o = p->p3c;
+            if (o != 0) {
+                o->vt->f84((char *)o + o->vt->d80);
+            }
+        }
+    }
+}
 
 struct VB_0036EF3C { char pad[0x4C]; };
 struct V_0036EF3C : VB_0036EF3C { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28(); virtual void f(void *); };

@@ -14,7 +14,14 @@ extern "C" void func_004B06CC(M2C_UNK **arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B06CC", func_004B06FC);
+struct E_4B06FC { s32 a, b, c, d, e; };
+struct S_4B06FC { s32 x; s32 f4; u32 n; E_4B06FC *arr; };
+extern "C" void func_004B06FC(S_4B06FC *arg0, s32 arg1) {
+    u32 i;
+    for (i = 0; i < arg0->n; i++) {
+        arg0->arr[i].d += arg1;
+    }
+}
 
 extern "C" M2C_UNK func_003C7EF0__004B0740(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_006516F8__004B0740 __asm__("D_006516F8");

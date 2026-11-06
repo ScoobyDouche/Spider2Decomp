@@ -15,4 +15,14 @@ extern "C" s32 func_00344E20(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00344DA0", func_00344E4C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00344DA0", func_00344F50);
+struct E_00344F50 { s32 a, b, c, d; };
+struct O_00344F50 { s32 a; s32 b; u32 n; E_00344F50 *p; };
+extern "C" void func_00344F50(O_00344F50 *o, s32 d) {
+    o->b += d;
+    *(s32 *)&o->p += d;
+    for (u32 i = 0; i < o->n; i++) {
+        o->p[i].b += d;
+        o->p[i].c += d;
+        o->p[i].d += d;
+    }
+}

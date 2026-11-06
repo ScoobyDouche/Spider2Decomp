@@ -18,7 +18,20 @@ extern "C" s32 *func_003AAE94(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AAED8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AAFF4);
+struct K3A { s64 w[4]; };
+static inline s32 eq3A(const K3A *a, const K3A *b) {
+    for (u32 i = 0; i < 4; i++) {
+        if (a->w[i] != b->w[i]) return 0;
+    }
+    return 1;
+}
+struct L3A { K3A **b; K3A **e; };
+extern "C" s32 func_003AAFF4(L3A *l, K3A *k) {
+    for (K3A **it = l->b; it != l->e; it++) {
+        if (*it != 0 && eq3A(*it, k)) return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB068);
 

@@ -1,7 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0035B29C", func_0035B29C);
+struct S35 { char pad[0x68]; s32 n; };
+extern "C" void func_00352E78__0035B29C(const char *, f32) __asm__("func_00352E78");
+extern "C" void func_0035B334__0035B29C(S35 *, s32) __asm__("func_0035B334");
+extern "C" char D_00652A88__0035B29C[] __asm__("D_00652A88");
+extern "C" void func_0035B29C(S35 *s) {
+    s32 old = s->n;
+    if (old > 0) s->n = 1; else s->n = old + 1;
+    func_0035B334__0035B29C(s, 0);
+    if (old != s->n) {
+        func_00352E78__0035B29C(D_00652A88__0035B29C, 1.0f);
+    }
+}
 
 /* m2c --context */
 struct func_0035B304_V1B { char pad[60]; };

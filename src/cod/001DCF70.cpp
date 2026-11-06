@@ -67,7 +67,14 @@ extern "C" void func_001DD224(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DCF70", func_001DD24C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DCF70", func_001DD768);
+struct VT_1DD768 { u8 pad[0x60]; s16 delta; s16 pad2; void *(*fn)(void *); };
+struct O_1DD768 { u8 pad[0x10]; VT_1DD768 *vt; u8 pad2[0x4C - 0x14]; f32 f; };
+extern "C" void func_001DD768(O_1DD768 *p) {
+    void *r = p->vt->fn((u8 *)p + p->vt->delta);
+    f32 v = 0.0f;
+    if (M2C_FIELD(r, s32 *, 0x6C) != 0) v = 0.02f;
+    p->f = v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DCF70", func_001DD7B8);
 

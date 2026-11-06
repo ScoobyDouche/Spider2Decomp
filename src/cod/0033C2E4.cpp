@@ -119,7 +119,24 @@ extern "C" void func_0033CBA0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033CC08);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033CD50);
+extern "C" s32 func_0033CD50(s32 key, s32 base, s32 lo, s32 hi, s32 *out, s32 (*cmp)(s32, s32)) {
+    s32 found = 0;
+    while (lo < hi) {
+        s32 mid = (lo + hi) / 2;
+        s32 c = cmp(key, base + mid * 4);
+        if (c < 0) {
+            hi = mid;
+        } else if (c > 0) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            if (out != NULL) *out = mid;
+            break;
+        }
+    }
+    if (!found && out != NULL) *out = hi;
+    return found;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033CE20);
 

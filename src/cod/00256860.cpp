@@ -58,7 +58,21 @@ extern "C" s32 func_0025706C(void *arg0) {
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_002570A4);
+struct M_2570A4 { s64 v[4];
+  M_2570A4 &operator=(const M_2570A4 &o) { if (&o != this) { for (u32 i = 0; i < 4; i++) v[i] = o.v[i]; } return *this; } };
+struct E_2570A4 { u8 pad[0x20]; M_2570A4 m; };
+struct VT_2570A4 { u8 pad[0x488]; s16 d; s16 p; u32 (*fn)(void *, s32); };
+struct O_2570A4 { VT_2570A4 *vt; };
+extern "C" O_2570A4 *func_0013E0E4__002570A4() __asm__("func_0013E0E4");
+extern "C" E_2570A4 *func_00419D04__002570A4(u32 *) __asm__("func_00419D04");
+extern "C" s32 func_002570A4(s32 a0, s32 key, M_2570A4 *src) {
+    O_2570A4 *o = func_0013E0E4__002570A4();
+    u32 id = o->vt->fn((u8 *)o + o->vt->d, key);
+    E_2570A4 *e = func_00419D04__002570A4(&id);
+    if (e == 0) return 0;
+    e->m = *src;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025713C);
 
@@ -129,7 +143,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00259C74);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00259E20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025ADC0);
+/* m2c --context */
+extern "C" void func_0031E848__0025ADC0(void *) __asm__("func_0031E848");
+extern "C" void func_0025ADC0(void *arg0, f32 fparg0) {
+    s32 var_2;
+    void *temp_2;
+
+    M2C_FIELD(arg0, f32 *, 4) = fparg0;
+    M2C_FIELD(arg0, f32 *, 8) = fparg0;
+    if (fparg0 > 0.0001f) {
+        M2C_FIELD(arg0, f32 *, 0) = (f32) (1.0f / fparg0);
+    }
+    var_2 = 1;
+    M2C_FIELD(arg0, s8 *, 0x38) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3A) = 0;
+    if (!(fparg0 > 0.0f)) {
+        var_2 = 0;
+    }
+    if (var_2 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x3B) = 1;
+    } else {
+        M2C_FIELD(arg0, s8 *, 0x3B) = 0;
+    }
+    temp_2 = M2C_FIELD(arg0, void **, 0x30);
+    f32 z = 0.0f;
+    M2C_FIELD(temp_2, f32 *, 0x110) = -z;
+    func_0031E848__0025ADC0(temp_2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025AE5C);
 

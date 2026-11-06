@@ -25,7 +25,23 @@ extern "C" void func_00488AB0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004889A8", func_00488ACC);
+struct VT_488ACC { u8 pad[0xF0]; s16 d; s16 p; void (*fn)(void *, void *); };
+struct T_488ACC { u8 pad[0x4C]; VT_488ACC *vt; };
+struct M_488ACC { u8 pad[0x14]; T_488ACC *t; };
+struct G_488ACC { u8 pad[0x1C]; M_488ACC *m; };
+extern "C" G_488ACC *D_005E20C0__00488ACC __asm__("D_005E20C0");
+extern "C" s32 func_00457D84__00488ACC(void *, s32) __asm__("func_00457D84");
+
+extern "C" u32 func_00488ACC(s32 param_1, void *vm) {
+    u8 buf[16];
+    f32 *sp = M2C_FIELD(vm, f32 **, 0x104);
+    M2C_FIELD(vm, f32 **, 0x104) = sp - 1;
+    M_488ACC *m = D_005E20C0__00488ACC->m;
+    func_00457D84__00488ACC(buf, (s32)sp[-1]);
+    T_488ACC *t = m->t;
+    t->vt->fn((u8 *)t + t->vt->d, buf);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

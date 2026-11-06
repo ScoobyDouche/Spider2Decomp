@@ -177,9 +177,23 @@ extern "C" void func_00571C54(void *arg0) {
     func_00571BF4__00571C54(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571C70);
+struct B57 { s32 w[3]; };
+struct T57 { s64 flags; char pad[0x54 - 8]; B57 b; };
+extern "C" T57 *func_00571BDC__00571C70(void) __asm__("func_00571BDC");
+extern "C" void func_00571C70(B57 *a) {
+    T57 *t = func_00571BDC__00571C70();
+    t->b = *a;
+    t->flags |= 0x380000;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571CBC);
+struct B57b { s32 w[3]; };
+struct T57b { s64 flags; char pad[0x60 - 8]; B57b b; };
+extern "C" T57b *func_00571BDC__00571CBC(void) __asm__("func_00571BDC");
+extern "C" void func_00571CBC(B57b *a) {
+    T57b *t = func_00571BDC__00571CBC();
+    t->b = *a;
+    t->flags |= 0x01C00000;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D488);
 

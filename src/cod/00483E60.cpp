@@ -510,7 +510,20 @@ extern "C" void func_0048581C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_00485838);
+extern "C" void *func_00410188__00485838(void *) __asm__("func_00410188");
+extern "C" s32 func_00485838(s32 arg0, void *arg1) {
+    char *p = M2C_FIELD(arg1, char **, 0x104) - 8;
+    void *o;
+    M2C_FIELD(arg1, char **, 0x104) = p;
+    o = func_00410188__00485838(p);
+    if (o == NULL) return 1;
+    if (M2C_FIELD(p, f32 *, 4) != 0.0f) {
+        M2C_FIELD(o, s32 *, 0x104) |= 4;
+    } else {
+        M2C_FIELD(o, s32 *, 0x104) &= ~4;
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

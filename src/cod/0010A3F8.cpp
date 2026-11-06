@@ -154,7 +154,16 @@ extern "C" u32 func_0010B900(void *arg0, s32 arg1)
   return ((*((u32 *) (((s8 *) arg0) + 0x34))) + 4) + (arg1 * 0xC);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010B918);
+struct E_10B9 { s32 id; char pad[0x34]; };
+struct O_10B9 { char pad[0x1B0]; E_10B9 *arr; u16 n; };
+extern "C" E_10B9 *func_0010B918(O_10B9 *o, s32 arg1) {
+    s32 i;
+    for (i = 0; i < o->n; i++) {
+        E_10B9 *e = &o->arr[(u16)i];
+        if (e->id == arg1) return e;
+    }
+    return 0;
+}
 
 extern "C" s32 func_003C7EA0(M2C_UNK);
 extern "C" s32 func_0043ABF8(s32, s32);

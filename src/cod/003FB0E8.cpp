@@ -5,7 +5,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB0E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB1B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB228);
+struct E3FB { s32 id; s32 pad[6]; };
+extern "C" E3FB D_005E5520__003FB228[9] __asm__("D_005E5520");
+extern "C" void func_003FB228(s32 id) {
+    E3FB *e = D_005E5520__003FB228;
+    do {
+        if (e->id == id) {
+            e->id = 0;
+            return;
+        }
+        e++;
+    } while ((s32)e < (s32)(D_005E5520__003FB228 + 9));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB25C);
 
@@ -43,7 +54,12 @@ extern "C" s32 func_003FBE1C(void *arg0) {
     return (s32) (M2C_FIELD(arg0, s32 *, 0x78) - M2C_FIELD(arg0, s32 *, 0x74)) >> 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FBE30);
+struct G3F { char pad[0x1c4]; s32 **tbl; };
+struct P3F { char pad[0x74]; u16 *ids; };
+extern "C" G3F *D_005E2710__003FBE30 __asm__("D_005E2710");
+extern "C" s32 func_003FBE30(P3F *p, s32 i) {
+    s32 off = i * 2; return (*D_005E2710__003FBE30->tbl)[*(u16 *)((char *)p->ids + off)];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FBE60);
 

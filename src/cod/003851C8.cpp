@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_003851C8);
+/* ghidra */
+typedef void code_003851C8(...);
+extern "C" int D_005E20C0;
+extern "C" s32 * func_003475AC__003851C8(void *, s32) __asm__("func_003475AC");
+extern "C" s32 func_003C7F50__003851C8(s32, s32) __asm__("func_003C7F50");
+
+extern "C" u8 D_00651D58;
+extern "C" void func_003851C8(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
+  int iVar1;
+  void *pvVar2;
+  
+  *(int *)((int)param_1 + 4) = (int)param_3;
+  *(u8 *)((int)param_1 + 0x14) = 1;
+  pvVar2 = (void *)func_003C7F50__003851C8(0x10,0x80);
+  pvVar2 = func_003475AC__003851C8(pvVar2,((s32)&D_00651D58));
+  *(void **)param_1 = pvVar2;
+  int off = param_2 * 4;
+  (**(code_003851C8 **)(*(int *)((int)pvVar2 + 0x4c) + 0x74))
+            ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0x4c) + 0x70),
+             *(u32 *)(*(int *)(D_005E20C0 + 0x4c) + off + 0x34));
+  iVar1 = *(int *)(*(int *)param_1 + 0x4c);
+  (**(code_003851C8 **)(iVar1 + 0x9c))(*(int *)param_1 + (int)*(short *)(iVar1 + 0x98),1);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385268);
 

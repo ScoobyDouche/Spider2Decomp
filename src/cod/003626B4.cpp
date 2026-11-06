@@ -543,7 +543,22 @@ extern "C" void func_00365E3C(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00365ED4);
+struct VB_365ED4 { char pad[0x3C]; };
+struct V_365ED4 : VB_365ED4 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2(); virtual void f(s32); };
+extern "C" char *D_005E20C4__00365ED4 __asm__("D_005E20C4");
+extern "C" void func_00365ED4(void *p) {
+    switch (M2C_FIELD(p, u32 *, 0x74)) {
+    case 0: case 1: case 2: case 3: case 4: case 5: case 7: case 8: case 9:
+        M2C_FIELD(p, V_365ED4 **, 0x60)->f(3);
+        M2C_FIELD(p, u32 *, 0x74) = 10;
+        break;
+    case 6:
+        M2C_FIELD(p, V_365ED4 **, 0x60)->f(3);
+        M2C_FIELD(p, u32 *, 0x74) = 10;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(D_005E20C4__00365ED4, char **, 0xC), char **, 0x18), u8 *, 0xED) = 0;
+        break;
+    }
+}
 
 extern "C" M2C_UNK func_003694FC__00365F7C(s32, f32) __asm__("func_003694FC");
 extern "C" s32 func_0055B0F4__00365F7C(void *) __asm__("func_0055B0F4");

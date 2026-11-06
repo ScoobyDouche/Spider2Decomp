@@ -57,7 +57,18 @@ extern "C" void func_0010615C(void **arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00105ED8", func_001061A0);
+struct V3_10 { f32 x, y, z; };
+struct V10 { char pad[0x430]; s16 d430; s16 p432; char *(*f434)(void *); };
+struct O10 { V10 *vt; };
+extern "C" void func_001061A0(O10 *o, V3_10 *v) {
+    char *p = o->vt->f434((char *)o + o->vt->d430);
+    if (p != 0) {
+        V3_10 *d = (V3_10 *)(p + 0x68);
+        d->x = v->x;
+        d->y = v->y;
+        d->z = v->z;
+    }
+}
 
 extern "C" s32 func_001061F8(void **arg0) {
     void *temp_3;

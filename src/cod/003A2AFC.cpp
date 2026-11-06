@@ -222,7 +222,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4208);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4300);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4660);
+struct O_003A4660 {
+    virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64();virtual void _v1_65();virtual void _v1_66();virtual void _v1_67();virtual void _v1_68();virtual void _v1_69();virtual void _v1_70();virtual void _v1_71();virtual void _v1_72();virtual void _v1_73();virtual void _v1_74();virtual void _v1_75();virtual void _v1_76();virtual void _v1_77();virtual void _v1_78();virtual void _v1_79();virtual void _v1_80();virtual void _v1_81();virtual void _v1_82();virtual void _v1_83();
+    virtual void f(s32);
+};
+struct B_003A4660 {
+    u32 lo : 12;
+    u32 b12 : 1;
+    u32 b13 : 1;
+    u32 hi : 18;
+};
+struct P_003A4660 : O_003A4660 {
+    union { B_003A4660 b; s32 w; };
+};
+extern "C" void func_003A4660(P_003A4660 *p, s32 on) {
+    if (on != 0) p->b.b13 = 1;
+    else p->b.b13 = 0;
+    if (on == 0 && ((p->w >> 12) & 1)) {
+        p->f(1);
+        p->w &= 0xFFFFEFFF;
+    }
+}
 
 extern "C" s32 func_0040FD8C__003A46E0(s32 *) __asm__("func_0040FD8C");
 extern "C" s32 func_003A46E0(void *arg0) {

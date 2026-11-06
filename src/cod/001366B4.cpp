@@ -286,7 +286,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00137158);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00137360);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001375B4);
+struct V_001375B4 { s32 *begin; s32 *end; };
+extern "C" s32 func_001375B4(char *a, s32 x) {
+    V_001375B4 *v = *(V_001375B4 **)(a + 0x24);
+    if (v != 0 && x != 0) {
+        for (s32 *it = v->begin; it != v->end; it++) {
+            if (*it == x) return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001375FC);
 
