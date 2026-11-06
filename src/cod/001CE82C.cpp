@@ -30,11 +30,103 @@ extern "C" void func_001CEDF0(void *arg0, s32 arg1) {
 extern "C" void func_001CEE78(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001CE82C", func_001CEE80);
+extern "C" s32 func_001C89B8__001CEE80(void *, s64 *, s32, f32) __asm__("func_001C89B8");
+extern "C" M2C_UNK func_003B2608__001CEE80(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00631C10__001CEE80 __asm__("D_00631C10");
+
+extern "C" s32 func_001CEE80(void *arg0, s64 *arg1, s32 arg2, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    func_003B2608__001CEE80(sp, &D_00631C10__001CEE80, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_7;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_10;
+    }
+    if ((s32) fparg0 == 0) {
+        goto block_8;
+    }
+    M2C_FIELD(arg0, s8 *, 0x58) = 1;
+    goto block_9;
+block_7:
+    var_2 = 0;
+    goto block_4;
+block_8:
+    M2C_FIELD(arg0, s8 *, 0x58) = 0;
+block_9:
+    return 1;
+block_10:
+    return func_001C89B8__001CEE80(arg0, arg1, arg2, fparg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001CE82C", D_00631C10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001CE82C", func_001CEF50);
+extern "C" s32 func_001C8A4C__001CEF50(void *, s64 *, f32 *, s32) __asm__("func_001C8A4C");
+extern "C" M2C_UNK func_003B2608__001CEF50(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00631C10__001CEF50 __asm__("D_00631C10");
+
+extern "C" s32 func_001CEF50(void *arg0, s64 *arg1, f32 *arg2, s32 arg3) {
+    s64 sp[4];
+    f32 var_f1;
+    s32 temp_2;
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    func_003B2608__001CEF50(sp, &D_00631C10__001CEF50, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_10;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 != 0) {
+        goto block_6;
+    }
+    goto block_11;
+block_6:
+    temp_2 = M2C_FIELD(arg0, s8 *, 0x58) != 0;
+    var_f1 = (f32) temp_2;
+    if (temp_2 >= 0) {
+        goto block_9;
+    }
+    var_f1 += 4294967296.0f;
+block_9:
+    *arg2 = var_f1;
+    return 1;
+block_10:
+    var_2 = 0;
+    goto block_4;
+block_11:
+    return func_001C8A4C__001CEF50(arg0, arg1, arg2, arg3);
+}
 
 extern "C" M2C_UNK func_001C8BA0();
 

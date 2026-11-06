@@ -191,7 +191,111 @@ extern "C" void func_00191854(void *arg0) {
 extern "C" void func_00191870(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00191878);
+extern "C" s32 func_001C89B8__00191878(void *, s64 *, s32, f32) __asm__("func_001C89B8");
+extern "C" M2C_UNK func_003B2608__00191878(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_0062B840__00191878 __asm__("D_0062B840");
+extern "C" M2C_UNK D_0062B858__00191878 __asm__("D_0062B858");
+extern "C" M2C_UNK D_0062B870__00191878 __asm__("D_0062B870");
+
+extern "C" s32 func_00191878(void *arg0, s64 *arg1, s32 arg2, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_2_3;
+    s64 *var_4;
+    s64 *var_4_2;
+    s64 *var_4_3;
+    s64 *var_5;
+    s64 *var_5_2;
+    s64 *var_5_3;
+    u32 var_6;
+    u32 var_6_2;
+    u32 var_6_3;
+
+    func_003B2608__00191878(sp, &D_0062B840__00191878, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_7;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_9;
+    }
+    M2C_FIELD(arg0, f32 *, 0x84) = fparg0;
+block_6:
+    return 1;
+block_7:
+    var_2 = 0;
+    goto block_4;
+block_8:
+    var_2_2 = 0;
+    goto block_13;
+block_9:
+    func_003B2608__00191878(sp, &D_0062B858__00191878, 0x33);
+    var_6_2 = 0;
+    var_5_2 = arg1;
+    var_4_2 = sp;
+loop_10:
+    var_6_2 += 1;
+    if (*var_5_2 != *var_4_2) {
+        goto block_8;
+    }
+    var_4_2 += 1;
+    var_5_2 += 1;
+    if (var_6_2 < 4U) {
+        goto loop_10;
+    }
+    var_2_2 = 1;
+block_13:
+    if (var_2_2 == 0) {
+        goto block_16;
+    }
+    M2C_FIELD(arg0, f32 *, 0x88) = fparg0;
+    goto block_6;
+block_15:
+    var_2_3 = 0;
+    goto block_20;
+block_16:
+    func_003B2608__00191878(sp, &D_0062B870__00191878, 0x33);
+    var_6_3 = 0;
+    var_5_3 = arg1;
+    var_4_3 = sp;
+loop_17:
+    var_6_3 += 1;
+    if (*var_5_3 != *var_4_3) {
+        goto block_15;
+    }
+    var_4_3 += 1;
+    var_5_3 += 1;
+    if (var_6_3 < 4U) {
+        goto loop_17;
+    }
+    var_2_3 = 1;
+block_20:
+    if (var_2_3 == 0) {
+        goto block_24;
+    }
+    if ((s32) fparg0 == 0) {
+        goto block_23;
+    }
+    M2C_FIELD(arg0, s8 *, 0x94) = 1;
+    goto block_6;
+block_23:
+    M2C_FIELD(arg0, s8 *, 0x94) = 0;
+    goto block_6;
+block_24:
+    return func_001C89B8__00191878(arg0, arg1, arg2, fparg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0018F1D4", D_0062B840);
 

@@ -1,9 +1,99 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DA378", func_001DA378);
+extern "C" s32 func_001D7C90__001DA378(void *, s64 *, s32, f32) __asm__("func_001D7C90");
+extern "C" M2C_UNK func_003B2608__001DA378(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00632128__001DA378 __asm__("D_00632128");
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DA378", func_001DA448);
+extern "C" s32 func_001DA378(void *arg0, s64 *arg1, s32 arg2, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    func_003B2608__001DA378(sp, &D_00632128__001DA378, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_7;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_10;
+    }
+    if ((s32) fparg0 == 0) {
+        goto block_8;
+    }
+    M2C_FIELD(arg0, s8 *, 0xB8) = 1;
+    goto block_9;
+block_7:
+    var_2 = 0;
+    goto block_4;
+block_8:
+    M2C_FIELD(arg0, s8 *, 0xB8) = 0;
+block_9:
+    return 1;
+block_10:
+    return func_001D7C90__001DA378(arg0, arg1, arg2, fparg0);
+}
+
+extern "C" s32 func_001D8098__001DA448(void *, s64 *, f32 *, s32) __asm__("func_001D8098");
+extern "C" M2C_UNK func_003B2608__001DA448(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00632128__001DA448 __asm__("D_00632128");
+
+extern "C" s32 func_001DA448(void *arg0, s64 *arg1, f32 *arg2, s32 arg3) {
+    s64 sp[4];
+    f32 var_f0;
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    func_003B2608__001DA448(sp, &D_00632128__001DA448, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_10;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 != 0) {
+        goto block_6;
+    }
+    goto block_11;
+block_6:
+    var_f0 = 0.0f;
+    if (M2C_FIELD(arg0, s8 *, 0xB8) == 0) {
+        goto block_9;
+    }
+    var_f0 = 1.0f;
+block_9:
+    *arg2 = var_f0;
+    return 1;
+block_10:
+    var_2 = 0;
+    goto block_4;
+block_11:
+    return func_001D8098__001DA448(arg0, arg1, arg2, arg3);
+}
 
 extern "C" M2C_UNK func_001D8494();
 
