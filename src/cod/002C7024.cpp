@@ -3,7 +3,9 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/002C7024", func_002C7024);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002C7024", func_002C8BFC);
+extern "C" void func_002C8BFC(s32 arg0, s32 arg1, s32 arg2) {
+    s8 *p = (s8 *)arg1 + arg0; p += 0x524; if (arg2 != 0) *p = 1; else *p = 0;
+}
 
 extern "C" s32 func_002C8C1C(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg1 + arg0), s8 *, 0x524) != 0;

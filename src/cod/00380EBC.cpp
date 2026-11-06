@@ -216,7 +216,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384154);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384410);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384678);
+/* m2c --context */
+extern "C" void func_00384678(void *arg0, s32 arg1) {
+    if ((M2C_FIELD(arg0, s8 *, 0x3D) != 0) != arg1) {
+        if (arg1 != 0) {
+            M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
+            M2C_FIELD(arg0, s8 *, 0x3D) = 1;
+            goto block_6;
+        }
+        if (!(M2C_FIELD(arg0, f32 *, 0x34) >= 0.0f) || (M2C_FIELD(arg0, s8 *, 0x3F) != 0)) {
+            M2C_FIELD(arg0, f32 *, 0x34) = 0.15f;
+block_6:
+            if (arg1 != 0) {
+                M2C_FIELD(arg0, s8 *, 0x3F) = 1;
+            } else {
+                M2C_FIELD(arg0, s8 *, 0x3F) = 0;
+            }
+        }
+    }
+}
 
 /* m2c --context */
 struct func_003846E8_V1B { char pad[76]; };

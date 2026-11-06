@@ -64,7 +64,10 @@ extern "C" void func_00385904(void *arg0, f32 fparg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385950);
+extern "C" void func_00385058__00385950(void *) __asm__("func_00385058");
+extern "C" void func_00385950(void *arg0) {
+    if (M2C_FIELD(arg0, s8 *, 0xC4) != 0 && M2C_FIELD(arg0, s32 *, 0) != 0) { u8 *p = (u8 *)arg0 + 0x48; for (s32 i = 0; i < 5; i++) { func_00385058__00385950(p); p += 0x18; } }
+}
 
 extern "C" void *D_00608314;
 

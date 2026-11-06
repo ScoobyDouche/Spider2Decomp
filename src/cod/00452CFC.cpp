@@ -3,7 +3,25 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00452CFC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00453858);
+extern "C" s32 func_00454298__00453858(s32, void *, void *) __asm__("func_00454298");
+extern "C" s32 func_00453858(void *arg0, s32 arg1) {
+    s32 n = M2C_FIELD(arg0, s32 *, 0x10);
+    if (n < 0xA) {
+        M2C_FIELD(((n * 4) + arg0), s32 *, 0x14) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x10) = n + 1;
+        if (M2C_FIELD(arg0, u16 *, 0x50) != 0) {
+            void *p = M2C_FIELD(arg0, void **, 0x4C);
+            s32 o = func_00454298__00453858(M2C_FIELD(p, s32 *, 0x18), arg0, p);
+            if (o != 0) {
+                s32 m = M2C_FIELD(o, s32 *, 0x10);
+                M2C_FIELD(((m * 4) + o), s32 *, 0x14) = arg1;
+                M2C_FIELD(o, s32 *, 0x10) = m + 1;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_004538E0);
 

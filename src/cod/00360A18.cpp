@@ -11,7 +11,15 @@ extern "C" void func_00360D28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x6ABC) = 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360D34);
+extern "C" void func_0034A864__00360D34(void *, f32) __asm__("func_0034A864");
+extern "C" void func_00351464__00360D34(void *, f32) __asm__("func_00351464");
+extern "C" void func_003619D8__00360D34(void *, s32) __asm__("func_003619D8");
+extern "C" void func_00360D34(void *arg0, f32 fparg0) {
+    if (M2C_FIELD(arg0, void **, 0x69E8) != NULL) {
+        func_00351464__00360D34(arg0, fparg0);
+        func_0034A864__00360D34(M2C_FIELD(arg0, void **, 0x69E8), fparg0);
+if (M2C_FIELD(arg0, s32 *, 0x6AB8) > 0) { if (--M2C_FIELD(arg0, s32 *, 0x6AB8) == 0) {
+func_003619D8__00360D34(arg0, M2C_FIELD(arg0, s8 *, 0x6AC4) != 0); M2C_FIELD(arg0, s32 *, 0x6AB8) = -1; } } } }
 
 /* m2c --context */
 extern "C" void func_0034A764__00360DA8(void *) __asm__("func_0034A764");

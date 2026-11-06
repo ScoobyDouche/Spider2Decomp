@@ -53,4 +53,18 @@ extern "C" void func_0044B510(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B520);
+struct E_0044B520 { f32 x, y, z; s32 w; };
+struct S_0044B520 { u8 pad[0x28]; E_0044B520 **begin; E_0044B520 **end; u8 pad2[0xC]; s32 idx; };
+struct V3_0044B520 { f32 x, y, z; };
+extern "C" s32 func_0044B520(S_0044B520 *s, V3_0044B520 *out, s32 *w) {
+    *w = 0;
+    if (s->begin != s->end) {
+        if (s->idx < s->end - s->begin) {
+            E_0044B520 *e = *(E_0044B520 **)((u8 *)s->begin + (s->idx << 2));
+            out->x = e->x; out->y = e->y; out->z = e->z;
+            E_0044B520 **b = s->begin; *w = (*(E_0044B520 **)((s32)b + (s->idx << 2)))->w;
+            return 1;
+        }
+    }
+    return 0;
+}

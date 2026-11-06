@@ -3,7 +3,10 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351464);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351528);
+extern "C" void func_00351528(void *arg0) {
+    void *p = M2C_FIELD(arg0, void **, 0);
+while (p != 0) { if (M2C_FIELD(M2C_FIELD(p, void **, 0x40), s32 (**)(void *), 0x54)((u8 *)p + M2C_FIELD(M2C_FIELD(p, void **, 0x40), s16 *, 0x50)) == 0) { { void *t = M2C_FIELD(arg0, void **, 0x5C); M2C_FIELD(t, void (**)(void *, void *, s32), 0xF4)((u8 *)arg0 + M2C_FIELD(t, s16 *, 0xF0), p, 0); } break; } p = M2C_FIELD(p, void **, 0); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351594);
 

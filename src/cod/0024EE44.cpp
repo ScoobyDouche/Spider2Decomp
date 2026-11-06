@@ -109,7 +109,16 @@ extern "C" void func_0025167C(s32 *arg0, s32, s32 arg2) {
     *arg0 &= ~arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251690);
+extern "C" void func_0025167C__00251690(void *, s32, s32) __asm__("func_0025167C");
+extern "C" void func_00251690(u32 *param_1,u32 *param_2) {
+  u32 b = *param_1; u32 a = *param_2; u32 h = a & b;
+  func_0025167C__00251690((void *)(param_1[3] + h * 0x1c), (s32)param_2, param_1[2]);
+  if ((int)param_1[0xe] < 8) {
+    u32 *q = param_1 + param_1[0xe]; q[6] = h;
+    param_1[0xe] = param_1[0xe] + 1;
+  }
+  param_1[4] = param_1[4] - 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_0025170C);
 

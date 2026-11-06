@@ -289,7 +289,12 @@ extern "C" f32 func_0043D628(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043D65C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043D704);
+/* m2c --context */
+struct E43 { s32 a, b; };
+struct V { E43 *begin, *end; u32 size() { return end - begin; } bool empty() { return begin == end; } E43 &back() { return *(end - 1); } };
+extern "C" s32 func_0043D704(void *arg0) {
+    V *v = M2C_FIELD(arg0, V **, 0xC); E43 *b = v->begin; v = (V*)v->end; if ((E43*)v - b != 0) return ((E43*)v)[-1].a; return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043D730);
 
