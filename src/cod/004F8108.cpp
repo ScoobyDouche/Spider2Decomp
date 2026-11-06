@@ -181,7 +181,8 @@ extern "C" s32 func_004F82C0(void *arg0) {
 extern "C" void func_004F82D8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8108", func_004F82E0);
+struct H_004F82E0 { s32 a; s32 n; s64 d[1]; };
+extern "C" void func_004F82E0(s32, s32 *a) { H_004F82E0 *t = (H_004F82E0 *)((*a + 3) & ~3); *a = (s32)t; *a = (s32)&t->d[t->n]; }
 
 extern "C" void func_004F830C(s32, s32 *arg1) {
     *arg1 = ((*arg1 + 3) & ~3) + 4;

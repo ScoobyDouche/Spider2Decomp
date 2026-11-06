@@ -5,7 +5,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003626B4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00362824);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00363200);
+extern "C" M2C_UNK func_00350984__00363200(void *, s32, s32, s32, s32, s32) __asm__("func_00350984");
+extern "C" s32 func_00364E4C__00363200(s32) __asm__("func_00364E4C");
+extern "C" s32 func_003C7EA0__00363200(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" M2C_UNK D_006573F0__00363200 __asm__("D_006573F0");
+
+extern "C" void *func_00363200(void *arg0, s32 arg1) {
+    s32 var_2_2;
+    s32 var_4;
+    void *var_2;
+
+    func_00350984__00363200(arg0, arg1, 0, 0, 8, 0);
+    var_2 = arg0 + 0x60;
+    var_4 = 8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_006573F0__00363200;
+    do {
+        M2C_FIELD(var_2, s32 *, 0) = 0;
+        var_4 -= 1;
+        M2C_FIELD(var_2, s32 *, 4) = 0;
+        M2C_FIELD(var_2, s8 *, 8) = 0;
+        var_2 += 0xC;
+    } while (var_4 != -1);
+    M2C_FIELD(arg0, s32 *, 0xCC) = func_00364E4C__00363200(func_003C7EA0__00363200(0x50));
+    var_2_2 = 8;
+    while (--var_2_2 >= 0) { }
+    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x100) = 0;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    return arg0;
+}
 
 /* ghidra */
 typedef void code(...);

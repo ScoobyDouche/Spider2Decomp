@@ -34,7 +34,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AC628);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ACA94);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ACEB4);
+struct E_001ACEB4 { s32 id; s32 pad[5]; };
+struct V_001ACEB4 { E_001ACEB4 *b; E_001ACEB4 *e; };
+extern "C" u32 func_001ACEB4(char *p, s32 id) {
+    V_001ACEB4 *v = *(V_001ACEB4 **)(p + 0x1e4);
+    E_001ACEB4 *it;
+    for (it = v->b; it != v->e; it++)
+        if (it->id == id) return 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ACEEC);
 

@@ -24,6 +24,11 @@ extern "C" void *func_004E0A9C(s32 arg0) {
     return temp_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004E0A9C", func_004E0B04);
+extern "C" M2C_UNK func_004DD748__004E0B04(s32 *, s32) __asm__("func_004DD748");
+extern "C" void func_004E0B04(s32, char *arg1, s32 *arg2, s32 arg3) {
+    s32 i;
+    *arg2 = (*arg2 + 3) & ~3;
+    for (i = 0; i < *(s32 *)(arg1 + 0x28); i++) func_004DD748__004E0B04(arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004E0A9C", func_004E0B84);

@@ -268,7 +268,16 @@ extern "C" void func_002F1A10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1A18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1B14);
+typedef void code(...);
+struct L_002F1B14 { char **data; u16 count; };
+extern "C" void func_002F1B14(L_002F1B14 *l) {
+  s32 i;
+  for (i = 0; i < l->count; i++) {
+    char *o = l->data[i];
+    char *vt = *(char **)(o + 0x14);
+    (**(code **)(vt + 0xac))(o + *(short *)(vt + 0xa8));
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1B80);
 
@@ -376,11 +385,29 @@ extern "C" void func_002F2A58(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F2A60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F2B6C);
+typedef void code(...);
+struct L_002F2B6C { char **data; u16 count; };
+extern "C" void func_002F2B6C(L_002F2B6C *l) {
+  s32 i;
+  for (i = 0; i < l->count; i++) {
+    char *o = l->data[i];
+    char *vt = *(char **)(o + 0x4c);
+    (**(code **)(vt + 0x5c))(o + *(short *)(vt + 0x58));
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F2BD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F2E70);
+typedef void code(...);
+struct L_002F2E70 { char **data; u16 count; };
+extern "C" void func_002F2E70(L_002F2E70 *l) {
+  s32 i;
+  for (i = 0; i < l->count; i++) {
+    char *o = l->data[i];
+    char *vt = *(char **)(o + 0x4c);
+    (**(code **)(vt + 0x5c))(o + *(short *)(vt + 0x58));
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F2EDC);
 

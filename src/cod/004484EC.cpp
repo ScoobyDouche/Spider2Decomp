@@ -5,7 +5,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_004484EC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_004487C4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_00448B18);
+struct V4_00448B18 { f32 x, y, z, w; };
+struct L_00448B18 { s32 n; V4_00448B18 v[1]; };
+extern "C" void func_00448B18(L_00448B18 *l, V4_00448B18 *s) {
+    V4_00448B18 *d = (V4_00448B18 *)(l->n * 16 + (s32)l); d = (V4_00448B18 *)((char *)d + 4);
+    d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w;
+    l->n++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_00448B58);
 

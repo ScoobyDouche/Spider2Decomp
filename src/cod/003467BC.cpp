@@ -434,7 +434,19 @@ extern "C" void func_0034BF08(void *arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fp
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) (fparg1 - fparg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034BF50);
+struct E_0034BF50 { s32 x0, x4; char *x8; s32 xc; };
+struct S_0034BF50 { E_0034BF50 *a; u16 n; };
+extern "C" void func_0034BF50(S_0034BF50 *p) {
+  u32 i;
+  ((u8 *)p)[0x21] = 0;
+  i = 0; if (p->n != 0) do {
+    s32 base = (s32)p->a; s32 off = (u16)i * 16; char *o = *(char **)(base + off + 8);
+    if (o) {
+      char *vt = *(char **)(o + 0x4c);
+      ((void (*)(void *, s32))*(void **)(vt + 0x1c))(o + *(s16 *)(vt + 0x18), 0);
+    }
+  } while (++i < p->n);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034BFCC);
 

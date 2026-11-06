@@ -5,7 +5,36 @@ INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_005546E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00554AD4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00554BDC);
+/* m2c --context */
+extern "C" s32 func_00554BDC(s32 arg0) {
+    s32 var_3;
+    s32 var_3_2;
+    s32 var_3_3;
+    s32 var_3_4;
+    s32 var_3_5;
+
+    var_3 = 1;
+    do {
+        var_3 -= 1;
+    } while (var_3 != -1);
+    var_3_2 = 1;
+    do {
+        var_3_2 -= 1;
+    } while (var_3_2 != -1);
+    var_3_3 = 1;
+    do {
+        var_3_3 -= 1;
+    } while (var_3_3 != -1);
+    var_3_4 = 1;
+    do {
+        var_3_4 -= 1;
+    } while (var_3_4 != -1);
+    var_3_5 = 1;
+    do {
+        var_3_5 -= 1;
+    } while (var_3_5 != -1);
+    return arg0;
+}
 
 extern "C" int func_00554CB0(void) {
     return 1497646416;
@@ -332,7 +361,24 @@ extern "C" void func_0055A1F4(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005546E8", D_0067C53C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055A214);
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0058BBD4__0055A214(s32, s32, s32) __asm__("func_0058BBD4");
+
+extern "C" s32 func_0055A214(s32 param_1) {
+  func_0058BBD4__0055A214(param_1,0,0x3c4);
+  __builtin_memcpy((u32 *)param_1, ((void *)"PS2D"), 5);
+  ((u32 *)param_1)[0xf1] = 0;
+  ((u32 *)param_1)[0xf2] = 0;
+  ((u32 *)param_1)[0xf3] = 0;
+  return param_1;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x04C11DB7\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 extern "C" M2C_UNK func_003C7EF0__0055A268(s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK func_0058BBD4__0055A268(void *, M2C_UNK, M2C_UNK) __asm__("func_0058BBD4");

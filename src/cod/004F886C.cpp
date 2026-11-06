@@ -66,7 +66,33 @@ extern "C" void func_004F8B38(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8B58);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F886C", func_004F8C20);
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_006795E0;
+extern "C" void func_004D3514__004F8C20(s32) __asm__("func_004D3514");
+
+extern "C" void func_004F8C20(s32 param_1,u32 param_2) {
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = (int)param_1;
+  *(u8 **)(iVar3 + 0x18) = &D_006795E0;
+  while (*(volatile int *)(iVar3 + 4) != 0) {
+    iVar1 = *(int *)(iVar3 + 4);
+    *(u32 *)(iVar3 + 4) = *(u32 *)(iVar1 + 0xc);
+    iVar2 = *(int *)(iVar1 + 8);
+    if (iVar2 != 0) {
+      (**(code **)(*(int *)(iVar2 + 0x10) + 0xc))
+                (iVar2 + *(short *)(*(int *)(iVar2 + 0x10) + 8),3);
+    }
+    func_004D3514__004F8C20(iVar1);
+  }
+  if ((param_2 & 1) != 0) {
+    func_004D3514__004F8C20(param_1);
+  }
+  return;
+}
 
 extern "C" void *func_004D34D4__004F8CBC(u32, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
 extern "C" void func_004F8CBC(void *arg0, s32 arg1, s32 arg2)

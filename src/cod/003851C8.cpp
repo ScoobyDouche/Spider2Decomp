@@ -172,7 +172,16 @@ extern "C" void func_00385DC4(int param_1) {
   return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385E38);
+extern "C" void func_00385E38(char *p, s32 n) {
+  s32 i;
+  for (i = 0; i < 3; i++) {
+    char *o = ((char **)(p + 0x28))[i];
+    if (o) {
+      char *vt = *(char **)(o + 0x4c);
+      ((void (*)(void *, s32))*(void **)(vt + 0x9c))(o + *(s16 *)(vt + 0x98), i < n);
+    }
+  }
+}
 
 extern "C" M2C_UNK func_00385D48();
 

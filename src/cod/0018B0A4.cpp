@@ -57,7 +57,8 @@ extern "C" void func_0018CEB0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CEDC);
+extern "C" s32 D_005DF9F4__0018CEDC __asm__("D_005DF9F4");
+extern "C" void func_0018CEDC(s32 x) { s32 m = 40; if (x <= m) { if (x < 0) D_005DF9F4__0018CEDC = 0; else D_005DF9F4__0018CEDC = x; } else D_005DF9F4__0018CEDC = m; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CF0C);
 

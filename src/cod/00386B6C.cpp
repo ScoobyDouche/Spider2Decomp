@@ -35,7 +35,15 @@ extern "C" void func_003876E4(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_0038770C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_00387738);
+extern "C" void func_003861E0__00387738(void *) __asm__("func_003861E0");
+struct E_00387738 { char b[0x28]; };
+extern "C" void func_00387738(char *arg0) {
+    s32 i;
+    for (i = 0; i < *(s32 *)(arg0 + 0x4EE0); i++)
+        func_003861E0__00387738(&((E_00387738 *)(arg0 + 4))[i]);
+    *(s32 *)(arg0 + 0x4EE0) = 0;
+    *(s32 *)(arg0 + 0x4EE4) = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_003877A0);
 

@@ -4,10 +4,10 @@
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021C208);
 
 extern "C" M2C_UNK func_001ECDF4(s32, s32);
-extern "C" M2C_UNK func_0021DF08();
+extern "C" M2C_UNK func_0021DF08__ext() __asm__("func_0021DF08");
 
 extern "C" void func_0021C878(s32 arg0, s32 arg1) {
-    func_0021DF08();
+    func_0021DF08__ext();
     func_001ECDF4(arg0, arg1);
 }
 
@@ -173,7 +173,14 @@ extern "C" void func_0021DEA0(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DF08);
+extern "C" void func_0021DF08(char *arg0) {
+    s32 i;
+    for (i = 0; i < *(s32 *)(arg0 + 0x290); i++) {
+        char *o = ((char **)(arg0 + 0x250))[i];
+        *(s32 *)(o + 0xDC) -= 1;
+    }
+    *(s32 *)(arg0 + 0x290) = 0;
+}
 
 extern "C" void func_0021DF48(void) {
 }

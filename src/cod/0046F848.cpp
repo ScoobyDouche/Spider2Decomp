@@ -1777,7 +1777,15 @@ extern "C" void func_0047862C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00478648);
+extern "C" s32 func_0040FCB8__00478648(void *) __asm__("func_0040FCB8");
+extern "C" s32 func_00478648(s32 arg0, char *arg1) {
+    f32 *v = (f32 *)(*(char **)(arg1 + 0x104) - 8);
+    *(f32 **)(arg1 + 0x104) = v;
+    s32 *o = (s32 *)func_0040FCB8__00478648(v);
+    if (o == 0) return 1;
+    if (v[1] != 0.0f) o[2] |= 0x4000; else o[2] &= ~0x4000;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

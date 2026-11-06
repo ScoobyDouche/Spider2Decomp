@@ -31,7 +31,25 @@ extern "C" void func_001E2E84(void *arg0, s32 arg1)
   func_001D78F0(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E248C", func_001E2F08);
+/* m2c --context */
+extern "C" void func_001D7B8C__001E2F08(void *, s32) __asm__("func_001D7B8C");
+extern "C" void func_001E2F08(void *arg0, s32 arg1) {
+    s32 temp_2;
+    s32 var_2;
+    void *temp_3;
+    void *temp_4;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_4 = M2C_FIELD(M2C_FIELD(temp_3, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3, s16 *, 0x60)), void **, 0x34);
+    if (temp_4 != NULL) {
+        if (M2C_FIELD(arg0, s8 *, 0xF0) != 0) {
+            M2C_FIELD(temp_4, s32 *, 0x2BC) |= 2;
+        } else {
+            M2C_FIELD(temp_4, s32 *, 0x2BC) &= ~2;
+        }
+    }
+    func_001D7B8C__001E2F08(arg0, arg1);
+}
 
 extern "C" void func_001E2F80(void) {
 }

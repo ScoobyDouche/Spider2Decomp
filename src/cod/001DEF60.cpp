@@ -1,7 +1,24 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DEF60", func_001DEF60);
+/* ghidra */
+typedef s32 code_001DEF60(...);
+
+extern "C" void func_001DEF60(int param_1) {
+  int *piVar1;
+  s32 lVar2;
+  
+  piVar1 = (int *)(**(code_001DEF60 **)(*(int *)(param_1 + 0x10) + 100))
+                            (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  lVar2 = (**(code_001DEF60 **)(*piVar1 + 0x28c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x288));
+  if (lVar2 != 0) {
+    *(f32 *)(param_1 + 0x4c) = 1000.5f;
+  }
+  else {
+    *(f32 *)(param_1 + 0x4c) = 0.0f;
+  }
+  return;
+}
 
 /* m2c --context */
 extern "C" void func_00104D80__001DEFC4(void *, s32) __asm__("func_00104D80");

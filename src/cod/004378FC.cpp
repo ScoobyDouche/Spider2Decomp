@@ -64,9 +64,11 @@ extern "C" void func_0043ADC4(void *arg0, s32 arg1, s32 arg2) { s32 old = M2C_FI
 
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043ADEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043AE50);
+struct S_0043AE50 { char p[0x44]; s32 a[10]; f32 f[13]; char q; char on; };
+extern "C" void func_0043AE50(S_0043AE50 *s, s32 i, s32 v, f32 f) { s->a[i] = v; s->f[i] = f; s->on = 1; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043AE70);
+struct S_0043AE70 { char p[0x58]; s32 a[10]; f32 f[8]; char q; char on; };
+extern "C" void func_0043AE70(S_0043AE70 *s, s32 i, s32 v, f32 f) { s->a[i] = v; s->f[i] = f; s->on = 1; }
 
 struct Unk0043AE90_0;
 struct Unk0043AE90_0 {

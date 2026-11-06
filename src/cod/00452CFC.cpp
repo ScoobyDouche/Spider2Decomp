@@ -90,7 +90,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00456DBC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00456F30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_004574E4);
+__asm__(".section .rodata\n"
+        "dlabel D_0066A578\n"
+        "    .float 3.402823466e+38\n"
+        "enddlabel D_0066A578\n"
+        ".section .text");
+extern "C" f32 D_0066A578__004574E4 __asm__("D_0066A578");
+extern "C" s32 func_004574E4(s32 param_1) { char *p = (char *)param_1; s32 i; u32 *q; *(u32 *)(p + 8) = 0; f32 v = D_0066A578__004574E4; i = 1; q = (u32 *)(p + 4); *(f32 *)(p + 0xc) = v; *(f32 *)(p + 0x10) = v; do { *q = 0; i--; q--; } while (i >= 0); return param_1; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00457524);
 

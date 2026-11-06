@@ -173,6 +173,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BF48);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BFA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025C01C);
+typedef void code(...);
+extern "C" s32 func_00286BD8__0025C01C() __asm__("func_00286BD8");
+extern "C" int func_0025C01C(int param_1) {
+  if (func_00286BD8__0025C01C() != 0) {
+    int i = 0;
+    int e = param_1 + 0x40c;
+    char *f = (char *)(param_1 + 0x444);
+    do {
+      if (*f != 0) return e;
+      i++; e += 0x3c; f += 0x3c;
+    } while (i < 8);
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025C078);

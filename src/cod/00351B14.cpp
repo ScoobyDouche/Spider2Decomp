@@ -12,7 +12,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351C5C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351CE0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351D9C);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_00351D9C(int param_1) {
+  int iVar1;
+  int vt;
+  if (-1 < *(int *)(param_1 + 0x14)) {
+    iVar1 = *(int *)(*(int *)(param_1 + 0x14) * 4 + *(int *)(param_1 + 0xc));
+    if (iVar1 != 0) {
+      (**(code **)(*(int *)(iVar1 + 0x5c) + 0x4c))(iVar1 + *(short *)(*(int *)(iVar1 + 0x5c) + 0x48));
+    }
+  }
+  vt = *(int *)(param_1 + 0x3c);
+  (**(code **)(vt + 0x34))(param_1 + *(short *)(vt + 0x30));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351E04);
 

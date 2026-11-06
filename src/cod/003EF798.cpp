@@ -32,7 +32,14 @@ extern "C" void func_003F044C(Unk003F044C_0* a4, float f12) {
     a4->f218 = f12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0454);
+struct V3_003F0454 { f32 x, y, z; };
+extern "C" void func_003F0454(char *arg0, s32 arg1, V3_003F0454 *arg2) {
+    if (arg1 != 0) arg0[0x21D] = 1; else arg0[0x21D] = 0;
+    if (arg0[0x21D] != 0) {
+        V3_003F0454 *d = (V3_003F0454 *)(arg0 + 0x220);
+        d->x = arg2->x; d->y = arg2->y; d->z = arg2->z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0494);
 
