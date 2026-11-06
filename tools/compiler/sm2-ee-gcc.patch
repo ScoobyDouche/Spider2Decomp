@@ -142,6 +142,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    (`move $17,$5; move $4,$sp; move $18,$6; li $6,51'; the 003B2608 name-ctor callers)
  - a cycle after the $sp copy opens with a `lui' that has waited rather than an equally urgent
    constant argument that only just became ready (`move $18,$6; lui $5; li $6,51')
+ - a constant argument that only just became ready yields to an equally urgent $sp copy that has
+   waited (opening a cycle), else to an entry copy into a call-saved register
+   (`move $4,$sp; move $19,$7; li $6,51; lui $5')
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -1305,7 +1308,7 @@ index b9dd73a3..eb18197f 100644
    gcse_create_count++;
  
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..22f8b42f 100644
+index e42115a9..641b382c 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,14 @@ static int target_units = 0;
@@ -2591,6 +2594,19 @@ index e42115a9..22f8b42f 100644
 +  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
 +	  && REGNO (SET_DEST (p)) == 2 && GET_CODE (SET_SRC (p)) != MEM
 +	  && reg_mentioned_p (SET_DEST (p), SET_SRC (p)));
++}
++
++/* SM2: nonzero if INSN copies $2 into a call-saved register.  */
++
++static int
++sm2_v0_save_copy (insn)
++     rtx insn;
++{
++  rtx p = PATTERN (insn);
++  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
++	  && GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2
++	  && GP_REG_P (REGNO (SET_DEST (p)))
++	  && ! call_used_regs[REGNO (SET_DEST (p))]);
  }
 -
 -/* Called when we see a set of a register.  If death is true, then we are
@@ -2602,10 +2618,10 @@ index e42115a9..22f8b42f 100644
 -sched_note_set (x, death)
 -     rtx x;
 -     int death;
-+/* SM2: nonzero if INSN copies $2 into a call-saved register.  */
++/* SM2: nonzero if INSN sets an argument register (not from $2).  */
 +
 +static int
-+sm2_v0_save_copy (insn)
++sm2_arg_set_p (insn)
 +     rtx insn;
  {
 -  register int regno;
@@ -2613,14 +2629,13 @@ index e42115a9..22f8b42f 100644
 -  int subreg_p = 0;
 +  rtx p = PATTERN (insn);
 +  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
-+	  && GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2
-+	  && GP_REG_P (REGNO (SET_DEST (p)))
-+	  && ! call_used_regs[REGNO (SET_DEST (p))]);
++	  && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (p)))
++	  && ! (GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2));
 +}
  
 -  if (reg == 0)
 -    return;
-+/* SM2: nonzero if INSN sets an argument register (not from $2).  */
++/* SM2: nonzero if INSN is a non-memory set computed from a call-saved GPR.  */
  
 -  if (GET_CODE (reg) == PARALLEL
 -      && GET_MODE (reg) == BLKmode)
@@ -2629,30 +2644,6 @@ index e42115a9..22f8b42f 100644
 -      for (i = XVECLEN (reg, 0) - 1; i >= 0; i--)
 -	sched_note_set (XVECEXP (reg, 0, i), death);
 -      return;
--    }
-+static int
-+sm2_arg_set_p (insn)
-+     rtx insn;
-+{
-+  rtx p = PATTERN (insn);
-+  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
-+	  && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (p)))
-+	  && ! (GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2));
-+}
- 
--  while (GET_CODE (reg) == SUBREG || GET_CODE (reg) == STRICT_LOW_PART
--	 || GET_CODE (reg) == SIGN_EXTRACT || GET_CODE (reg) == ZERO_EXTRACT)
--    {
--      /* Must treat modification of just one hardware register of a multi-reg
--         value or just a byte field of a register exactly the same way that
--         mark_set_1 in flow.c does, i.e. anything except a paradoxical subreg
--         does not kill the entire register.  */
--      if (GET_CODE (reg) != SUBREG
--	  || REG_SIZE (SUBREG_REG (reg)) > REG_SIZE (reg))
--	subreg_p = 1;
-+/* SM2: nonzero if INSN is a non-memory set computed from a call-saved GPR.  */
- 
--      reg = SUBREG_REG (reg);
 -    }
 +static int
 +sm2_reads_sreg_alu (insn)
@@ -2673,13 +2664,21 @@ index e42115a9..22f8b42f 100644
 +  return GP_REG_P (r) && ! call_used_regs[r] && r != STACK_POINTER_REGNUM;
 +}
  
--  if (GET_CODE (reg) != REG)
--    return;
+-  while (GET_CODE (reg) == SUBREG || GET_CODE (reg) == STRICT_LOW_PART
+-	 || GET_CODE (reg) == SIGN_EXTRACT || GET_CODE (reg) == ZERO_EXTRACT)
+-    {
+-      /* Must treat modification of just one hardware register of a multi-reg
+-         value or just a byte field of a register exactly the same way that
+-         mark_set_1 in flow.c does, i.e. anything except a paradoxical subreg
+-         does not kill the entire register.  */
+-      if (GET_CODE (reg) != SUBREG
+-	  || REG_SIZE (SUBREG_REG (reg)) > REG_SIZE (reg))
+-	subreg_p = 1;
 +/* SM2: nonzero if INSN loads an argument register from memory addressed
 +   off $2.  */
  
--  /* Global registers are always live, so the code below does not apply
--     to them.  */
+-      reg = SUBREG_REG (reg);
+-    }
 +static int
 +sm2_callval_argload (insn)
 +     rtx insn;
@@ -2695,11 +2694,13 @@ index e42115a9..22f8b42f 100644
 +  return GET_CODE (a) == REG && REGNO (a) == 2;
 +}
  
--  regno = REGNO (reg);
--  if (regno >= FIRST_PSEUDO_REGISTER || !global_regs[regno])
+-  if (GET_CODE (reg) != REG)
+-    return;
 +/* SM2: nonzero if LD is a sign-extending halfword load from BASE+K and
 +   ADD sets a register to the same BASE+K.  */
-+
+ 
+-  /* Global registers are always live, so the code below does not apply
+-     to them.  */
 +static int
 +sm2_vt_delta_first (ld, add)
 +     rtx ld, add;
@@ -2724,7 +2725,9 @@ index e42115a9..22f8b42f 100644
 +  return rtx_equal_p (XEXP (m, 0), XEXP (a, 0))
 +	 && INTVAL (XEXP (m, 1)) == INTVAL (XEXP (a, 1));
 +}
-+
+ 
+-  regno = REGNO (reg);
+-  if (regno >= FIRST_PSEUDO_REGISTER || !global_regs[regno])
 +/* SM2: nonzero if call-saved register R is first set, within the entry
 +   block, by a constant or `lui'.  */
 +
@@ -3554,7 +3557,7 @@ index e42115a9..22f8b42f 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +8726,142 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +8726,166 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -3668,6 +3671,30 @@ index e42115a9..22f8b42f 100644
 +		  ready[i] = t;
 +		}
 +	    }
++	  /* SM2: a constant argument that only just became ready yields to an
++	     equally urgent copy of $sp that has waited (opening a cycle), else
++	     to an entry copy into a call-saved register (`move $4,$sp; move
++	     $19,$7; li $6,51; lui $5': 001CB7BC).  */
++	  if (reload_completed
++	      && sm2_const_argset (ready[i]) && INSN_TICK (ready[i]) >= clock_var)
++	    {
++	      int k, pass;
++	      for (pass = 0, k = -1; pass < 2 && k < 0; pass++)
++		for (k = i - 1; k >= 0; k--)
++		  if ((pass == 0
++		       ? sm2_first_unit < 0 && sm2_sp_copy (ready[k])
++			 && INSN_TICK (ready[k]) < clock_var
++		       : sm2_entry_sreg_copy (ready[k]) >= 0)
++		      && INSN_PRIORITY (ready[k]) == INSN_PRIORITY (ready[i])
++		      && actual_hazard (insn_unit (ready[k]), ready[k], clock_var, 0) == 0)
++		    break;
++	      if (k >= 0)
++		{
++		  rtx t = ready[k];
++		  memmove (&ready[k], &ready[k + 1], (i - k) * sizeof (rtx));
++		  ready[i] = t;
++		}
++	    }
 +	  /* SM2: a cycle after the $sp copy opens with a `lui' that has
 +	     waited rather than an equally urgent constant argument that only
 +	     just became ready (`move $4,$sp; move $18,$6; lui $5; li $6,51':
@@ -3699,7 +3726,7 @@ index e42115a9..22f8b42f 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +8932,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +8956,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -3746,7 +3773,7 @@ index e42115a9..22f8b42f 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +8984,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +9008,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
