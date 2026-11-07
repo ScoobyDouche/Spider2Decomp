@@ -139,7 +139,20 @@ extern "C" Unk003D8BB0_0* func_003D8BB0(Unk003D8BB0_0* a4) {
     return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8BBC);
+extern "C" s32 D_005E4574__003D8BBC[] __asm__("D_005E4574");
+extern "C" s32 *D_005E4F7C__003D8BBC __asm__("D_005E4F7C");
+extern "C" s32 D_005E4F80__003D8BBC __asm__("D_005E4F80");
+extern "C" s32 func_003D8BBC(s32 *arg0) {
+    if (D_005E4F80__003D8BBC < 600) {
+        s32 *p = D_005E4F7C__003D8BBC;
+        s32 i = ++*arg0;
+        if (p != 0) {
+            return p[i - 1];
+        }
+        return D_005E4574__003D8BBC[i];
+    }
+    return 0;
+}
 
 extern "C" s32 D_005E4F80;
 
@@ -217,7 +230,23 @@ extern "C" void func_003D8E80(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8ED0);
+struct N_3D8ED0 { u8 *obj; N_3D8ED0 *next; };
+struct P_3D8ED0 { s32 a; N_3D8ED0 *free; };
+extern "C" P_3D8ED0 D_005E4F90__003D8ED0 __asm__("D_005E4F90");
+extern "C" void func_003D8ED0(N_3D8ED0 **arg0) {
+    N_3D8ED0 *n = *arg0;
+    if (n != 0) {
+        P_3D8ED0 *pool = &D_005E4F90__003D8ED0;
+        do {
+            *n->obj &= 0x7F;
+            N_3D8ED0 *f = pool->free;
+            N_3D8ED0 *next = n->next;
+            n->obj = (u8 *)f;
+            pool->free = n;
+            n = next;
+        } while (n != 0);
+    }
+}
 
 /* m2c --context */
 extern "C" void func_003C7EF0__003D8F14(s32) __asm__("func_003C7EF0");

@@ -272,7 +272,19 @@ extern "C" void func_0046F5C4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046E6A8", func_0046F5E0);
+extern "C" f32 func_00421BD0__0046F5E0(void) __asm__("func_00421BD0");
+struct VM46F { char pad[0x104]; f32 *sp; };
+extern "C" s32 func_0046F5E0(void *arg0, VM46F *vm, s32 arg2) {
+    f32 *p = vm->sp;
+    vm->sp = p - 1;
+    if (arg2 != 0) {
+        *p += func_00421BD0__0046F5E0();
+        if (p[-1] <= *p) return 1;
+        return 0;
+    }
+    *p = 0.0f;
+    return 0;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

@@ -602,7 +602,19 @@ extern "C" void func_0034C750(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C7AC);
+struct V_34C7ACB { char pad[76]; };
+struct V_34C7AC : V_34C7ACB { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10();virtual void _v11();virtual void _v12();virtual void _v13();virtual void _v14();virtual void _v15();virtual void _v16();virtual void _v17();virtual void _v18();virtual void _v19();virtual void _v20();virtual void _v21();virtual void _v22();virtual void _v23();virtual void _v24();virtual void _v25();virtual void _v26();virtual void _v27();virtual void _v28();virtual void _v29();virtual void _v30();virtual void _v31();virtual void _v32();virtual void _v33();virtual void _v34();virtual void _v35();virtual void _v36();virtual void _v37();virtual void _v38();virtual void _v39();virtual void _v40();virtual void _v41();virtual void _v42();virtual void _v43();virtual void _v44();virtual void _v45();virtual void _v46();virtual void _v47();virtual void _v48();virtual void _v49();virtual void _v50();virtual void _v51();virtual void _v52();virtual void _v53();virtual void _v54();virtual void _v55();virtual void _v56();virtual void _v57();virtual void _v58();virtual void _v59();virtual void _v60();virtual void _v61();virtual void _v62();virtual void _v63(); virtual void f(s32); };
+struct S_34C7AC : V_34C7AC { char p0[0x90-0x50]; s32 flags; char p1[8]; f32 f9c; f32 fa0; };
+extern "C" void func_0034C7AC(S_34C7AC *s, s32 on, s32 b, f32 v) {
+    if (on) {
+        s->fa0 = v;
+        if (b) {
+            if (!(s->flags & 0x2000)) { s->f(0x2000); s->f9c = 0.0f; }
+        } else if (!(s->flags & 0x4000)) { s->f(0x4000); s->f9c = 1.0f; }
+    } else {
+        s->f(0x1000);
+    }
+}
 
 /* m2c --context */
 extern "C" s32 func_0038D450__0034C85C(void *, s32) __asm__("func_0038D450");

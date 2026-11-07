@@ -22,7 +22,28 @@ extern "C" s32 func_0042DFDC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042DFE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042E080);
+extern "C" M2C_UNK func_003C7EF0__0042E080(void *, s32, void *, s32) __asm__("func_003C7EF0");
+
+struct A42 { char pad[0x2C]; s32 n; };
+
+extern "C" void func_0042E080(void *arg0, s32 arg1) {
+    s32 i;
+    for (i = 0; i < ((A42 *)((char *)arg0 + 0x408))->n; i++) {}
+    {
+    s32 n2 = ((A42 *)((char *)arg0 + 0x90))->n;
+    s32 t5 = arg1 & 1;
+    s32 t7 = M2C_FIELD(arg0, s32 *, 0x2C);
+    A42 *t60 = (A42 *)((char *)arg0 + 0x60);
+    A42 *t6 = (A42 *)((char *)arg0 + 0x30);
+    for (i = 0; i < n2; i++) {}
+    for (i = 0; i < t60->n; i++) {}
+    for (i = 0; i < t6->n; i++) {}
+    for (i = 0; i < t7; i++) {}
+    if (t5) {
+        func_003C7EF0__0042E080(arg0, t5, t6, t7);
+    }
+    }
+}
 
 extern "C" s32 func_003DD78C(s32, s32, f32);
 

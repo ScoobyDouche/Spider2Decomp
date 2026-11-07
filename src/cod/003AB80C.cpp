@@ -50,7 +50,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003ADAC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003ADD28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AE24C);
+/* m2c --context */
+extern "C" u32 *D_005E2930__003AE24C __asm__("D_005E2930");
+
+extern "C" void func_003AE24C() {
+    u32 i;
+    for (i = 0; i < *D_005E2930__003AE24C; i++) { }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AE28C);
 

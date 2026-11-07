@@ -87,7 +87,13 @@ extern "C" s32 func_001B902C(s32 arg0, s32 arg1) {
     return M2C_FIELD(M2C_FIELD((arg0 + (arg1 << 2)), void **, 0x7C), s32 *, 0x1C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001B9040);
+struct I1B9 { char pad[0x84]; s32 v; };
+struct S1B9 { char pad[0x8C]; I1B9 *p[4]; s32 st[4]; };
+extern "C" s32 func_001B9040(S1B9 *arg0, s32 i) {
+    s32 r = 0;
+    if (arg0->p[i]->v != 0 || arg0->st[i] == 5) r = 1;
+    return r;
+}
 
 /* m2c --context */
 extern "C" void func_001B9078(s32 arg0, s32 arg1, s32 arg2) {

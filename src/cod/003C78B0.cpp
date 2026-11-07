@@ -235,7 +235,17 @@ extern "C" s32 func_003C8228(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8238);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C82E0);
+extern "C" void func_003C8220__003C82E0(void *, s32) __asm__("func_003C8220");
+extern "C" void func_003C8238__003C82E0(void *) __asm__("func_003C8238");
+struct E_3C82E0 { s32 a, b; };
+struct S_3C82E0 { char pad[0xC]; E_3C82E0 *arr; s32 f10; s32 n; char p2[0x38-0x18]; s32 f38; };
+extern "C" void func_003C82E0(S_3C82E0 *s) {
+    s32 i;
+    s->f10 = 0;
+    s->f38 = 0;
+    for (i = 0; i < s->n; i++) func_003C8220__003C82E0(&s->arr[i], i);
+    func_003C8238__003C82E0(s);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C834C);
 

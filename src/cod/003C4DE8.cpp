@@ -7,7 +7,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C4DE8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C6708);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C67EC);
+extern "C" void * func_003C69CC__003C67EC(void *, s32) __asm__("func_003C69CC");
+extern "C" void *func_003C7EA0__003C67EC(s32) __asm__("func_003C7EA0");
+struct N3C { s32 key; s32 a, b; u8 ref; u8 p[3]; N3C *next; };
+extern "C" N3C *D_005E3AA0__003C67EC __asm__("D_005E3AA0");
+
+extern "C" N3C *func_003C67EC(s32 arg0) {
+    N3C *n;
+    for (n = D_005E3AA0__003C67EC; n != 0; n = n->next) {
+        if (n->key == arg0) goto found;
+    }
+    n = (N3C *)func_003C69CC__003C67EC(func_003C7EA0__003C67EC(0x14), arg0);
+    if (D_005E3AA0__003C67EC != 0) {
+        n->next = D_005E3AA0__003C67EC;
+    }
+    goto store;
+found:
+    n->ref++;
+    return n;
+store:
+    D_005E3AA0__003C67EC = n;
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C687C);
 
@@ -42,11 +63,11 @@ extern "C" void *func_003C6908(s32 arg0)
 
 }
 
-extern "C" s32 func_003C67EC(s32);
+extern "C" s32 func_003C67EC__ext(s32) __asm__("func_003C67EC");
 extern "C" M2C_UNK func_003C6AD8(s32, s32, s32);
 
 extern "C" void func_003C693C(s32 arg0, s32 arg1, s32 arg2) {
-    func_003C6AD8(func_003C67EC(arg1), arg0, arg2);
+    func_003C6AD8(func_003C67EC__ext(arg1), arg0, arg2);
 }
 
 struct Unk003C6980_A;

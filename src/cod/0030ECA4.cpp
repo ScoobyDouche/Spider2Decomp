@@ -78,7 +78,17 @@ extern "C" void func_0030EDE8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x6C) = t;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EE00);
+extern "C" s32 D_005E1AB4__30EE00 __asm__("D_005E1AB4");
+struct O_30EE00 { s32 a; u32 fl; char pad[0x64]; s32 id; };
+extern "C" O_30EE00 *func_0030B618__0030EE00(void *) __asm__("func_0030B618");
+extern "C" s32 self_30EE00(void *) __asm__("func_0030EE00");
+extern "C" s32 func_0030EE00(void *param_1) {
+  O_30EE00 *o = func_0030B618__0030EE00(param_1);
+  if (o->fl & 0x8000) {
+    return self_30EE00(o);
+  }
+  return o->id != D_005E1AB4__30EE00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EE50);
 

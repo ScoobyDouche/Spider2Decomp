@@ -39,9 +39,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5794);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B57E4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5A68);
+struct A3B { s32 *data; u16 n; };
+extern "C" void func_003B5A68(A3B *a, s32 v) {
+u32 i = 0; if (a->n != 0) { do { s32 *d = a->data; s32 *p = &d[(u16)i]; if (*p == 0) { *p = v; return; } i++; } while ((s32)i < a->n); }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5AB4);
+struct A3B2 { s32 *data; u16 n; };
+extern "C" void func_003B5AB4(A3B2 *a, s32 v) {
+u32 i = 0; if (a->n != 0) { do { s32 *d = a->data; s32 *p = &d[(u16)i]; if (*p == v) { *p = 0; return; } i++; } while ((s32)i < a->n); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B00);
 
@@ -51,4 +57,15 @@ extern "C" s32 func_003B5B7C(u8 *arg0, u8 *arg1, s32 *arg2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B9C);
+extern "C" s32 func_003B5BEC__003B5B9C(void *, s32, s32, s32 *, s32 *) __asm__("func_003B5BEC");
+extern "C" s32 func_003B5DC0__003B5B9C(s32, s32, s32) __asm__("func_003B5DC0");
+
+extern "C" s32 func_003B5B9C(void *param_1, s32 param_2, s32 param_3) {
+    s32 a = 0;
+    s32 r = 0;
+    s32 b = 0;
+    if (func_003B5BEC__003B5B9C(param_1, param_2, param_3, &a, &b) != 0) {
+        r = func_003B5DC0__003B5B9C(a, b, 0);
+    }
+    return r;
+}

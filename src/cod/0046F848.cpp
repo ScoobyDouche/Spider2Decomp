@@ -1345,7 +1345,25 @@ extern "C" void func_00473E70(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00473E8C);
+struct V_473E8C { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10();virtual void _v11();virtual void _v12();virtual void _v13();virtual void _v14();virtual void _v15();virtual void _v16();virtual void _v17();virtual void _v18();virtual void _v19();virtual void _v20();virtual void _v21();virtual void _v22();virtual void _v23();virtual void _v24();virtual void _v25();virtual void _v26();virtual void _v27();virtual void _v28();virtual void _v29();virtual void _v30();virtual void _v31();virtual void _v32();virtual void _v33();virtual void _v34();virtual void _v35();virtual void _v36();virtual void _v37();virtual void _v38();virtual void _v39();virtual void _v40();virtual void _v41();virtual void _v42();virtual void _v43();virtual void _v44();virtual void _v45();virtual void _v46();virtual void _v47();virtual void _v48();virtual void _v49();virtual void _v50();virtual void _v51();virtual void _v52();virtual void _v53();virtual void _v54();virtual void _v55();virtual void _v56();virtual void _v57();virtual void _v58();virtual void _v59();virtual void _v60();virtual void _v61();virtual void _v62();virtual void _v63(); virtual s32 g(); };
+struct O_473E8C : V_473E8C { char pad[0x34]; s32 v; };
+extern "C" O_473E8C *func_0040FCB8__00473E8C(void *) __asm__("func_0040FCB8");
+extern "C" void func_0058BA2C__00473E8C(void *, void *, s32) __asm__("func_0058BA2C");
+struct VM_473E8C { char pad[0x104]; char *sp; };
+extern "C" s32 func_00473E8C(s32, VM_473E8C *vm) {
+    s32 buf[4];
+    O_473E8C *o;
+    buf[0] = 0;
+    vm->sp -= 4;
+    o = func_0040FCB8__00473E8C(vm->sp);
+    if (o) {
+        if (o->g()) buf[0] = o->v;
+        else o->g();
+    }
+    func_0058BA2C__00473E8C(vm->sp, buf, 4);
+    vm->sp += 4;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

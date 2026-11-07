@@ -794,6 +794,17 @@ block_8:
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576AB8);
+struct X576 { char pad[0x35]; u8 b35, b36, b37, b38, b39; };
+extern "C" X576 *func_00576B20__00576AB8(void *) __asm__("func_00576B20");
+
+extern "C" s32 func_00576AB8(void *arg0) {
+    X576 *x = func_00576B20__00576AB8(arg0);
+    if (x == 0) return -1;
+    if (x->b36 == 0) return -1;
+    if (x->b38 != 0) return 2;
+    if (x->b39 != 0) return 3;
+    if (x->b37 == 0) return x->b35 ? 0 : 4;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576B20);

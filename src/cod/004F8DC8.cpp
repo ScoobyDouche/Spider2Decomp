@@ -477,7 +477,14 @@ extern "C" void func_00503E80(void) {
     func_00503D60(1, 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00503EA0);
+struct T503 { s32 a[3]; };
+extern "C" s32 D_0060A9A0__00503EA0 __asm__("D_0060A9A0");
+extern "C" T503 D_00679930__00503EA0 __asm__("D_00679930");
+
+extern "C" void func_00503EA0(s32 arg0) {
+    T503 t = D_00679930__00503EA0;
+    D_0060A9A0__00503EA0 = t.a[arg0];
+}
 
 extern "C" void func_005084D8__00503EE0(s32) __asm__("func_005084D8");
 extern "C" s32 D_0060A9AC__00503EE0 __asm__("D_0060A9AC");
@@ -1095,7 +1102,13 @@ extern "C" void func_0050FED0(void *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050FF08);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050FFE8);
+extern "C" s64 func_00593978__0050FFE8(char *, char **, s32) __asm__("func_00593978");
+
+extern "C" s32 func_0050FFE8(char **pp, s32 base) {
+    u8 c = **pp;
+    while (c != 0 && (u32)(c - '0') > 9) c = *++*pp;
+    return func_00593978__0050FFE8(*pp, pp, base);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_0067A104);
 

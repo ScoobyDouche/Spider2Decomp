@@ -64,7 +64,42 @@ loop_1:
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EB38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EBC0);
+extern "C" M2C_UNK D_00608BA8__0043EBC0 __asm__("D_00608BA8");
+
+struct N43;
+struct L43 { N43 *head; N43 *tail; s32 n;
+    int has(N43 *x);
+    void remove(N43 *x);
+};
+struct N43 { char pad[0x2C]; N43 *next; N43 *prev; L43 *list; };
+inline int L43::has(N43 *x) { int r = 0; if (x != NULL) r = x->list == this; return r; }
+inline void L43::remove(N43 *x) {
+    if (x != NULL) {
+        N43 *p = x->prev;
+        N43 *nx = x->next;
+        if (p != NULL) {
+            p->next = nx;
+        } else {
+            x->list->head = nx;
+        }
+        if (x->next != NULL) {
+            x->next->prev = x->prev;
+        } else {
+            x->list->tail = x->prev;
+        }
+        x->list->n--;
+        x->next = 0;
+        x->prev = 0;
+        x->list = 0;
+    }
+}
+
+extern "C" void func_0043EBC0(N43 *n) {
+    L43 *l = (L43 *)&D_00608BA8__0043EBC0;
+    if (l->has(n)) {
+        l->remove(n);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EC4C);
 

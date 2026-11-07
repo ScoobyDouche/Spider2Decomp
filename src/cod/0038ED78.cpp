@@ -580,7 +580,17 @@ extern "C" void func_0038FC24(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00346FA4__0038FC24(M2C_FIELD(arg0, s32 *, 0x5C) + ((arg1 & 0xFFFF) * 0xA8), arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038FC58);
+struct V2_38F { f32 x, y; };
+struct O38F;
+struct VT38F { char pad[0x188]; s16 off; s16 pad2; void (*fn)(O38F *, V2_38F *); };
+struct O38F { char pad[0x4C]; VT38F *vt; s32 x50; f32 px, py; };
+
+extern "C" void func_0038FC58(O38F *o, V2_38F *v) {
+    V2_38F t;
+    t.x = v->x - o->px;
+    t.y = v->y - o->py;
+    o->vt->fn((O38F *)((char *)o + o->vt->off), &t);
+}
 
 extern "C" f32 func_0038FCA8(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), f32 *, 0x90);
@@ -837,7 +847,20 @@ extern "C" void func_0038FFEC(int param_1,s32 param_2) {
   return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00390050);
+struct V39 { f32 x, y, z; };
+struct O39;
+struct VT39 { char pad[0x1C0]; s16 off; s16 pad2; void (*fn)(O39 *, V39 *); };
+struct O39 { char pad[0x4C]; VT39 *vt; };
+struct P39 { char pad[0x20]; O39 *o; };
+
+extern "C" void func_00390050(P39 *arg0, V39 *v) {
+    V39 t;
+    t.x = v->x;
+    t.y = v->y;
+    t.z = v->z;
+    O39 *o = arg0->o;
+    o->vt->fn((O39 *)((char *)o + o->vt->off), &t);
+}
 
 /* m2c --context */
 extern "C" void func_0039009C(void *arg0, s32 arg1) {

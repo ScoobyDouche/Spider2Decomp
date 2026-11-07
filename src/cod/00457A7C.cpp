@@ -142,7 +142,15 @@ extern "C" s32 func_00458088(s32 *arg0, s32, s32 arg2) {
     return var_2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_004580C8);
+struct S4580 { u8 *d; };
+extern "C" s32 func_004580C8(S4580 *arg0, s32 arg1, char arg2) {
+    u8 *p = arg0->d + arg1;
+    while (*p != 0) {
+        if ((char)*p == arg2) return p - *(u8 *volatile *)&arg0->d;
+        p++;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00458110);
 
@@ -348,7 +356,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A954);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A9F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045AB30);
+extern "C" void func_0045AB30(s32 *last, s32 val, s32 (*comp)(s32, s32)) {
+    s32 *next = last;
+    --next;
+    while (comp(val, *next)) {
+        *last = *next;
+        last = next;
+        --next;
+    }
+    *last = val;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045AB98);
 

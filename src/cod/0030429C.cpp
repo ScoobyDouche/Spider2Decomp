@@ -128,7 +128,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_003044F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_00304514);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_00304534);
+extern "C" void func_00304494__00304534(s32, s32, s32, void *) __asm__("func_00304494");
+extern "C" void func_0030449C__00304534(s32, s32, s32, void *) __asm__("func_0030449C");
+struct B_304534 { s32 a; s32 pos; };
+struct O_304534 { char pad[0x2C]; s32 p2C; s32 p30; char pad2[3]; u8 fl; };
+static inline void al_304534(B_304534 *b, u32 n) {
+    u32 d = n - (b->pos & (n - 1));
+    if (d < n) b->pos = b->pos + d;
+}
+extern "C" void func_00304534(O_304534 *arg0, s32 arg1, s32 arg2, s32 arg3, B_304534 *arg4) {
+    if (arg0->fl & 2) {
+        al_304534(arg4, 8);
+        al_304534(arg4, 4);
+        arg0->p2C = arg4->pos;
+        arg4->pos += 0x28;
+        func_00304494__00304534(arg0->p2C, arg1, arg0->p2C, arg4);
+    } else {
+        arg0->p2C = 0;
+    }
+    if (arg0->fl & 4) {
+        al_304534(arg4, 4);
+        arg0->p30 = arg4->pos;
+        arg4->pos += 0x34;
+        func_0030449C__00304534(arg0->p30, arg1, arg0->p30, arg4);
+    } else {
+        arg0->p30 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_0030464C);
 

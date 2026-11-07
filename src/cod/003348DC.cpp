@@ -47,7 +47,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_003376BC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_0033786C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_00337A10);
+extern "C" s32 func_0040FE04__00337A10(void *) __asm__("func_0040FE04");
+struct N_337A10 { N_337A10 *next, *prev; char *data; };
+struct It_337A10 { N_337A10 *n; It_337A10(N_337A10 *x) : n(x) {} It_337A10(const It_337A10 &o) : n(o.n) {} It_337A10 &operator--() { n = n->prev; return *this; } char *&operator*() const { return n->data; } };
+struct L_337A10 { s32 x; N_337A10 *h; It_337A10 end() { return h; } bool empty() const { return h->next == h; } char *&back() { It_337A10 t = end(); return *--t; } };
+struct S_337A10 { char pad[0x11C]; s32 flags; char p2[0x3AC - 0x120]; L_337A10 *l; };
+extern "C" s32 func_00337A10(S_337A10 *s) {
+    if (s->flags & 0x800) {
+        if (!s->l->empty()) return func_0040FE04__00337A10(s->l->back() + 4);
+    }
+    return 0;
+}
 
 extern "C" M2C_UNK func_0033200C__00337A68(void *, M2C_UNK, void *, void *, void *, M2C_UNK) __asm__("func_0033200C");
 extern "C" M2C_UNK func_003376BC__00337A68(void *, void *) __asm__("func_003376BC");

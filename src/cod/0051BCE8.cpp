@@ -26,7 +26,16 @@ extern "C" void func_0051C0A4(void *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C0EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C2AC);
+struct P_51C2AC { s32 a, b; };
+struct G_51C2AC { char pad[0x1D0]; P_51C2AC p[3]; };
+extern "C" G_51C2AC *D_00611FFC__0051C2AC __asm__("D_00611FFC");
+extern "C" void func_0051C2AC(s32 arg0, s32 arg1, s32 arg2) {
+    switch (arg0) {
+    case 0: D_00611FFC__0051C2AC->p[0].a = arg1; D_00611FFC__0051C2AC->p[0].b = arg2; return;
+    case 1: D_00611FFC__0051C2AC->p[1].a = arg1; D_00611FFC__0051C2AC->p[1].b = arg2; return;
+    case 2: D_00611FFC__0051C2AC->p[2].a = arg1; D_00611FFC__0051C2AC->p[2].b = arg2; return;
+    }
+}
 
 extern "C" s32 D_0061202C;
 extern "C" s32 D_00612030;

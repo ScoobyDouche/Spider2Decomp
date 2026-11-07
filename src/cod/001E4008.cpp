@@ -107,7 +107,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E461C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E472C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4A64);
+struct V3_1E { f32 x, y, z;
+    V3_1E &operator=(const V3_1E &o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+extern "C" V3_1E D_00681F60__001E4A64 __asm__("D_00681F60");
+static inline bool ne1E(const V3_1E &a, const V3_1E &b) { return a.x != b.x || a.y != b.y || a.z != b.z; }
+struct Q1E;
+struct QVT1E { char pad[0x220]; s16 off; s16 p; void (*get)(V3_1E *, Q1E *); };
+struct Q1E { QVT1E *vt; };
+struct O1E;
+struct OVT1E { char pad[0x60]; s16 off; s16 p; Q1E *(*q)(O1E *); };
+struct O1E { char pad[0x10]; OVT1E *vt; char pad2[0x38]; f32 x4C; char pad3[0x68]; V3_1E pos; };
+
+extern "C" void func_001E4A64(O1E *o) {
+    o->x4C = 0.0f;
+    Q1E *q = o->vt->q((O1E *)((char *)o + o->vt->off));
+    V3_1E t;
+    q->vt->get(&t, (Q1E *)((char *)q + q->vt->off));
+    o->pos = t;
+    if (ne1E(o->pos, D_00681F60__001E4A64)) {
+        o->x4C = 0.02f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4B2C);
 
@@ -150,7 +171,35 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001E4008", D_006324E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4DB4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E51A4);
+/* m2c --context */
+extern "C" void func_00136540__001E51A4(void *, s32) __asm__("func_00136540");
+extern "C" void func_00322AF8__001E51A4(s32) __asm__("func_00322AF8");
+extern "C" void func_003FC198__001E51A4(s32) __asm__("func_003FC198");
+extern "C" M2C_UNK func_001E859C__001E51A4() __asm__("func_001E859C");
+extern "C" s32 D_005E1CB8__001E51A4 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00634088__001E51A4 __asm__("D_00634088");
+
+extern "C" void func_001E51A4(void *arg0, s32 arg1) {
+    void *temp_16;
+    void *temp_17;
+    void *var_16;
+
+    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_00634088__001E51A4;
+    if (D_005E1CB8__001E51A4 == 0) {
+        func_001E859C__001E51A4();
+    }
+    temp_17 = arg0 + 0x54;
+
+    if (temp_17 != NULL) {
+        var_16 = (char *)arg0 + 0x288;
+        while (temp_17 != var_16) {
+            var_16 = (char *)var_16 - 0xBC;
+            func_00322AF8__001E51A4((s32) var_16);
+            func_003FC198__001E51A4((s32) ((char *)var_16 + 0x54));
+        }
+    }
+    func_00136540__001E51A4(arg0, arg1);
+}
 
 extern "C" s32 D_005E0580;
 

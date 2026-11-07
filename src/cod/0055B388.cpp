@@ -3,7 +3,90 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055B388", func_0055B388);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0055B388", func_0055B630);
+/* m2c --context */
+extern "C" s32 func_0055A6F4__0055B630(s32, ...) __asm__("func_0055A6F4");
+extern "C" s32 func_0055A720__0055B630(s32, void *, void *) __asm__("func_0055A720");
+extern "C" s32 func_0055AA04__0055B630(s32) __asm__("func_0055AA04");
+extern "C" s32 func_0055AA50__0055B630(void) __asm__("func_0055AA50");
+extern "C" s32 func_0055AAA4__0055B630(void) __asm__("func_0055AAA4");
+extern "C" s64 func_0055C248__0055B630(s32) __asm__("func_0055C248");
+extern "C" s32 func_0055C2A0__0055B630(void) __asm__("func_0055C2A0");
+extern "C" M2C_UNK func_0055C2AC__0055B630(s32) __asm__("func_0055C2AC");
+extern "C" s32 func_00577ED8__0055B630(s32, s32, s32 *, s32 *, s32 *) __asm__("func_00577ED8");
+extern "C" M2C_UNK func_0058BBD4__0055B630(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 D_00619520__0055B630 __asm__("D_00619520");
+
+extern "C" s32 func_0055B630(void *arg0) {
+    s32 sp[1];
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    s32 temp_2;
+    s64 temp_2_2;
+
+    func_0058BBD4__0055B630(arg0, 0, 0x20);
+    if (func_0055A720__0055B630(D_00619520__0055B630, sp, &sp4) == 0) {
+        goto block_4;
+    }
+    if (func_0055AAA4__0055B630() == 0) {
+        goto block_4;
+    }
+    func_0055A6F4__0055B630((s32) ((void *)"GetMemoryUnitInfo: Getting Storage Device Information for port %d slot %d..."), (*(s32 *)((u8 *)sp + 0x0)), sp4);
+    func_0055AA50__0055B630();
+    temp_2 = func_00577ED8__0055B630((*(s32 *)((u8 *)sp + 0x0)), sp4, &sp8, &spC, &sp10);
+    if (temp_2 >= 0) {
+        goto block_5;
+    }
+    func_0055C2AC__0055B630(func_0055AA04__0055B630(temp_2));
+block_4:
+    return func_0055C2A0__0055B630();
+block_5:
+    if ((u32) (func_0055AA50__0055B630() + 2) >= 3U) {
+        goto block_20;
+    }
+    if (sp8 == 2) {
+        goto block_17;
+    }
+    if (sp8 >= 3) {
+        goto block_12;
+    }
+    if (sp8 != 1) {
+        goto block_10;
+    }
+    goto block_16;
+block_10:
+    goto block_19;
+block_12:
+    if (sp8 != 3) {
+        goto block_14;
+    }
+    goto block_18;
+block_14:
+    goto block_19;
+block_16:
+    func_0055A6F4__0055B630((s32) ((void *)"PS1 "));
+    goto block_19;
+block_17:
+    func_0055A6F4__0055B630((s32) ((void *)"PS2 "));
+    goto block_19;
+block_18:
+    func_0055A6F4__0055B630((s32) ((void *)"Pocket Station "));
+block_19:
+    func_0055A6F4__0055B630((s32) ((void *)"Card Found!\n"));
+    temp_2_2 = func_0055C248__0055B630(spC);
+    M2C_FIELD(arg0, s32 *, 0x10) = spC;
+    M2C_FIELD(arg0, s64 *, 0) = temp_2_2;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0x1F3E;
+    M2C_FIELD(arg0, s64 *, 8) = func_0055C248__0055B630(0x1F3E);
+    M2C_FIELD(arg0, s32 *, 0x18) = sp10;
+    func_0055C2AC__0055B630(0);
+    return 0;
+block_20:
+    func_0055A6F4__0055B630((s32) ((void *)"No Card Found!\n"));
+    func_0055C2AC__0055B630(-0xA);
+    return -0xA;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055B388", func_0055B7C0);
 

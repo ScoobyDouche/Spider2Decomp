@@ -323,7 +323,18 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003626B4", D_00653E34);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364CDC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00364E4C);
+struct S364 { s32 a, b, c; s32 arr[16]; s8 f; };
+extern "C" S364 *func_00364E4C(S364 *p) {
+    s32 i;
+    p->a = 0;
+    p->b = 0;
+    p->c = 0;
+    p->f = 0;
+    for (i = 15; i >= 0; i--) {
+        p->arr[i] = 0;
+    }
+    return p;
+}
 
 extern "C" M2C_UNK func_0034B09C__00364E8C(s32) __asm__("func_0034B09C");
 extern "C" M2C_UNK func_003C7EF0__00364E8C(s32 *) __asm__("func_003C7EF0");

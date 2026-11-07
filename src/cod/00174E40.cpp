@@ -5,7 +5,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/00174E40", func_00174E40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00174E40", func_00174F98);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00174E40", func_001750D4);
+struct O175;
+struct R175 { char pad[0x38]; s32 v; };
+struct VT175 { char pad[0x68]; s16 adj; s16 p; R175 *(*fn)(O175 *); };
+struct O175 { char pad[0x10]; VT175 *vt; };
+extern "C" s32 D_005DF970__001750D4 __asm__("D_005DF970");
+
+extern "C" void func_001750D4(O175 *p) {
+    s32 *g = &D_005DF970__001750D4;
+    s32 v;
+    if (p != 0) {
+        v = p->vt->fn((O175 *)((char *)p + p->vt->adj))->v;
+    } else {
+        v = 0;
+    }
+    *g = v;
+}
 
 /* ghidra */
 typedef s32 code(...);

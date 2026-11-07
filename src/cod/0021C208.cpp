@@ -144,7 +144,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DCEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DD78);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DE00);
+struct V21D { f32 x, y, z; };
+extern "C" void func_0021DD78__0021DE00(V21D *, s32, V21D *) __asm__("func_0021DD78");
+extern "C" V21D *func_0021DE00(V21D *out, s32 arg1, V21D *v) {
+    V21D t;
+    func_0021DD78__0021DE00(&t, arg1, v);
+    f32 x = v->x + t.x;
+    f32 y = v->y + t.y;
+    f32 z = v->z + t.z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+    return out;
+}
 
 extern "C" void *func_0021DCEC();
 

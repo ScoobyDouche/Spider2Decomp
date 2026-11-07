@@ -141,7 +141,30 @@ INCLUDE_RODATA("asm/nonmatchings/cod/002AFA6C", D_006443E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B10B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B1C6C);
+__asm__(".section .rodata\n"
+        "dlabel D_00644410\n"
+        "    .float 1001.150024\n"
+        "enddlabel D_00644410\n"
+        "dlabel D_00644414\n"
+        "    .float 4.550000191\n"
+        "enddlabel D_00644414\n"
+        ".section .text");
+struct I_2B1C6C { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10();virtual void _v11();virtual void _v12();virtual void _v13();virtual void _v14();virtual void _v15();virtual void _v16();virtual void _v17();virtual void _v18();virtual void _v19();virtual void _v20();virtual void _v21();virtual void _v22();virtual void _v23();virtual void _v24();virtual void _v25();virtual void _v26();virtual void _v27();virtual void _v28();virtual void _v29();virtual void _v30();virtual void _v31();virtual void _v32();virtual void _v33();virtual void _v34();virtual void _v35();virtual void _v36();virtual void _v37();virtual void _v38();virtual void _v39();virtual void _v40();virtual void _v41();virtual void _v42();virtual void _v43();virtual void _v44();virtual void _v45();virtual void _v46();virtual void _v47();virtual void _v48();virtual void _v49();virtual void _v50();virtual void _v51();virtual void _v52();virtual void _v53();virtual void _v54();virtual void _v55();virtual void _v56();virtual void _v57();virtual void _v58();virtual void _v59();virtual void _v60();virtual void _v61();virtual void _v62();virtual void _v63();virtual void _v64();virtual void _v65();virtual void _v66();virtual void _v67();virtual void _v68();virtual void _v69();virtual void _v70();virtual void _v71();virtual void _v72();virtual void _v73();virtual void _v74();virtual void _v75();virtual void _v76();virtual void _v77();virtual void _v78();virtual void _v79(); virtual s32 g(); };
+struct T0B_2B1C6C { char pad[16]; };
+struct T0_2B1C6C : T0B_2B1C6C { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10(); virtual I_2B1C6C *get(); };
+extern "C" f32 D_00644410;
+extern "C" f32 D_00644414;
+extern "C" s32 func_001E3EB4__002B1C6C(void *) __asm__("func_001E3EB4");
+struct T_2B1C6C : T0_2B1C6C { char p0[4]; s32 flags; char p1[0x4C-0x1C]; f32 f4c; char p2[0xD0-0x50]; s32 d0; char p3[0xE4-0xD4]; s8 e4; char p4[4]; s8 e9; };
+extern "C" void func_002B1C6C(T_2B1C6C *self) {
+    s32 r = func_001E3EB4__002B1C6C(self->get());
+    if (r) self->d0 = 0;
+    else if (((self->flags >> 3) & 1) == 0 && !self->e4) self->d0 = 0;
+    if (!self->e4 && !self->e9) { self->f4c = 0; return; }
+    if (self->get()->g() == 0 && r == 0)
+        self->f4c = *((self->e4 && !self->e9) ? &D_00644410 : &D_00644414);
+    else self->f4c = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B1D5C);
 

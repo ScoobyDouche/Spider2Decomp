@@ -91,4 +91,16 @@ extern "C" void func_00319EDC(Unk00319EDC_0* a4, int a5) {
 extern "C" void func_00319EE4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319D90", func_00319EEC);
+extern "C" s32 func_0040FE40__00319EEC(void *) __asm__("func_0040FE40");
+struct L319 { L319 *next; };
+struct H319 { s32 x; L319 *l; };
+struct S319 { s32 a; u32 flags; char pad[0xC8]; char *d0; H319 *d4; };
+
+extern "C" s32 func_00319EEC(S319 *p) {
+    if (func_0040FE40__00319EEC(p->d0 + 0x24) != 0 && (p->flags & 0x200) != 0) {
+        if (p->d4 == 0) return 0;
+        L319 *l = p->d4->l;
+        if (l->next != l) return 1;
+    }
+    return 0;
+}
