@@ -31,7 +31,14 @@ extern "C" void func_004845DC(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_004845F8);
+extern "C" char *func_0040FD14__004845F8(void *) __asm__("func_0040FD14");
+extern "C" s32 func_004845F8(s32 param_1, char *param_2) {
+  char *p = *(char **)(param_2 + 0x104) - 4;
+  *(char **)(param_2 + 0x104) = p;
+  char *o = func_0040FD14__004845F8(p);
+  if (o) { *(u32 *)(o + 8) |= 0x80; return 1; }
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

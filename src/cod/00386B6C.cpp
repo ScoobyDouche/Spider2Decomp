@@ -3,7 +3,12 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_00386B6C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_003871BC);
+extern "C" s32 func_003871BC(s32 a, s32 b) {
+    if (a == b || b == 5 || (b == 3 && a == 0)) return 1;
+    s32 r = 1;
+    if (b != 1 || a != 0) r = 0;
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_003871FC);
 

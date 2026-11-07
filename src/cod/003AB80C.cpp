@@ -1195,7 +1195,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4288);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4324);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B443C);
+extern "C" void func_003B4288__003B443C(void *, s32) __asm__("func_003B4288");
+extern "C" void func_003C9DE4__003B443C(void *) __asm__("func_003C9DE4");
+struct E_3B443C { char p[0x20]; s32 m20; };
+struct V_3B443C { E_3B443C **b, **e; u32 size() { return e - b; } };
+struct S_3B443C { char p[8]; V_3B443C *v; };
+extern "C" void func_003B443C(S_3B443C *p) {
+    func_003C9DE4__003B443C((char *)p + 0x40); func_003C9DE4__003B443C((char *)p + 0x48); for (u32 i = 0; i < p->v->size(); i++) { if (((*(E_3B443C **)((s32)p->v->b + (i << 2)))->m20 ^ 3) == 0) func_003B4288__003B443C(p, i); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B44E8);
 

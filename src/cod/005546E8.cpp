@@ -132,7 +132,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_005559A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555ABC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555BC8);
+extern "C" s32 func_00555BC8(char *arg0) {
+    s32 *p = (s32 *)(arg0 + 0x18);
+    s32 z = 0;
+    for (s32 i = 0; i < 1; i++, p++) {
+        if (*p != z) return false;
+    }
+    return true;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555BF8);
 

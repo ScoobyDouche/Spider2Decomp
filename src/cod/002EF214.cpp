@@ -283,7 +283,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1B80);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1E28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F1F24);
+struct E_002F1F24 { char c[0xF0]; };
+struct H_002F1F24 { E_002F1F24 *a; u16 n; };
+extern "C" void func_002325CC__002F1F24(E_002F1F24 *) __asm__("func_002325CC");
+extern "C" void func_002F1F24(H_002F1F24 *p) { for (s32 i = 0; i < p->n; i++) func_002325CC__002F1F24(&p->a[i]); }
 
 struct E_002F1F84 { char x[240]; };
 struct O_002F1F84 { E_002F1F84 *p; u16 n; s8 f; };
@@ -729,6 +732,32 @@ INCLUDE_RODATA("asm/nonmatchings/cod/002EF214", D_00647A90);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002EF214", D_00647AA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F5804);
+extern "C" M2C_UNK func_003B2608__002F5804(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00647A90__002F5804 __asm__("D_00647A90");
+extern "C" M2C_UNK D_00647AA0__002F5804 __asm__("D_00647AA0");
+static inline s32 Eq_002F5804(s64 *x, s64 *y) {
+    u32 i = 0;
+    s64 *a = x;
+    s64 *b = y;
+    for (; i < 4; i++) {
+        if (*a != *b) return 0;
+        b++; a++;
+    }
+    return 1;
+}
+extern "C" s32 func_002F5804(void *arg0, s64 *arg1, f32 *arg2) {
+    s64 sp[4];
+    func_003B2608__002F5804(sp, &D_00647A90__002F5804, 0x33);
+    if (Eq_002F5804(arg1, sp)) {
+        *arg2 = M2C_FIELD(arg0, f32 *, 0xC);
+        return 1;
+    }
+    func_003B2608__002F5804(sp, &D_00647AA0__002F5804, 0x33);
+    if (Eq_002F5804(arg1, sp)) {
+        *arg2 = (f32)M2C_FIELD(arg0, u32 *, 0x2C);
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002EF214", D_00647AB0);

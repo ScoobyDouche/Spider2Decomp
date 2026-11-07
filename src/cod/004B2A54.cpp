@@ -41,7 +41,26 @@ extern "C" void func_004B2C24(s32, void *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004B2A54", func_004B2C4C);
+extern "C" char *func_0051473C__004B2C4C(s32) __asm__("func_0051473C");
+
+extern "C" void func_004B2C4C(s32 param_1, char *p) {
+    *(char **)(p + 0x1c) = func_0051473C__004B2C4C(*(s32 *)(p + 0x18));
+    *(char **)(p + 0x2c) = func_0051473C__004B2C4C(*(s32 *)(p + 0x28));
+    u8 *o = *(u8 **)(p + 0x1c);
+    if (*o == 13) {
+        o = **(u8 ***)(o + 0x6c);
+    }
+    char *q = *(char **)(o + 0xa0);
+    s32 b = 0;
+    if (q != 0) {
+        s32 t = *(s32 *)(q + 8) & 4; b = t != 0;
+    }
+    if (b) {
+        s32 t = *(s32 *)(p + 0x20);
+        *(s32 *)(p + 0x20) = *(s32 *)(p + 0x24);
+        *(s32 *)(p + 0x24) = t;
+    }
+}
 
 extern "C" M2C_UNK func_005148CC__004B2CD0(u32) __asm__("func_005148CC");
 extern "C" void func_004B2CD0(s32, void *arg1)

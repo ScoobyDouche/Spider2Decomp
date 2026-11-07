@@ -32,7 +32,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0030);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C00C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0138);
+extern "C" f32 func_003C0138(f32 *arg0) {
+    f32 t = arg0[6];
+    if (t > 0.0f) t = 1.0f - arg0[5] / t; else t = 1.0f;
+    return arg0[2] + (arg0[3] - arg0[2]) * t;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0190);
 

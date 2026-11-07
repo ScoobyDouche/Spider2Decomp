@@ -234,7 +234,12 @@ extern "C" void func_00198654(void) {
     func_001EA8B8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00198670);
+struct Sub00198670 { s32 a, b, st; };
+static inline s32 call_00198670(char *p) { char *vt = *(char **)(p + 0x10); return (*(s32 (**)(void *, s32))(vt + 0xC))(p + *(s16 *)(vt + 8), *(s32 *)(p + 0x138)); }
+extern "C" s32 func_00198670(char *p) {
+    Sub00198670 *sub = (Sub00198670 *)(p + 4);
+    bool r = false; if (sub->st == 0 || (call_00198670(p) && sub->st == 1)) r = M2C_FIELD(M2C_FIELD(M2C_FIELD(p, void **, 0x100), void **, 0x32C), s32 *, 0xC) == 0; return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001986F0);
 

@@ -1060,7 +1060,17 @@ extern "C" void func_0048C5F4(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048C610);
+extern "C" char *func_0041014C__0048C610(void *) __asm__("func_0041014C");
+extern "C" s32 func_0048C610(s32 arg0, char *arg1) {
+    f32 *t = (f32 *)(*(char **)(arg1 + 0x104) - 8);
+    *(f32 **)(arg1 + 0x104) = t;
+    char *r = func_0041014C__0048C610(t);
+    if (r != 0) {
+        *(f32 *)(r + 0x108) = t[1];
+        return 1;
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1068,7 +1078,17 @@ extern "C" void func_0048C654(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048C670);
+extern "C" char *func_0041014C__0048C670(void *) __asm__("func_0041014C");
+extern "C" s32 func_0048C670(s32 arg0, char *arg1) {
+    f32 *t = (f32 *)(*(char **)(arg1 + 0x104) - 8);
+    *(f32 **)(arg1 + 0x104) = t;
+    char *r = func_0041014C__0048C670(t);
+    if (r != 0) {
+        *(f32 *)(r + 0x10C) = t[1];
+        return 1;
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

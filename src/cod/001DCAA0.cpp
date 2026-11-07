@@ -1,7 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001DCAA0", func_001DCAA0);
+extern "C" s32 func_00103228__001DCAA0(void *) __asm__("func_00103228");
+struct C_1DCAA0;
+struct VT_1DCAA0 { char pad[0x60]; s16 off; s16 pad2; void *(*fn)(void *); };
+struct C_1DCAA0 { char pad[0x10]; VT_1DCAA0 *vt; char pad2[0x4C-0x14]; f32 a; f32 b; };
+extern "C" void func_001DCAA0(C_1DCAA0 *p) {
+  void *o = p->vt->fn((char *)p + p->vt->off);
+  if (func_00103228__001DCAA0(o) != 0) p->a = 999.0f; else p->a = 1.17549435e-38f;
+  p->b = 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DCAA0", func_001DCB0C);
 

@@ -37,7 +37,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB068);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB0DC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB268);
+extern "C" void func_0058BAD8__003AB268(void *, void *, s32) __asm__("func_0058BAD8");
+struct V_3AB268 { s32 *b, *e; };
+static inline s32 *cp_3AB268(s32 *f, s32 *l, s32 *r) { if (l != f) func_0058BAD8__003AB268(r, f, (char *)l - (char *)f); return r + (l - f); }
+extern "C" void func_003AB268(V_3AB268 *v, s32 x) {
+    s32 *pos = v->b;
+    while (pos != v->e) {
+        if (*pos != 0 && *pos == x) { if (pos + 1 != v->e) cp_3AB268(pos + 1, v->e, pos); --v->e; }
+        else pos++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB2EC);
 

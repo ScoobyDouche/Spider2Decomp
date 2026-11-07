@@ -13,7 +13,17 @@ extern "C" void func_0018E5F0(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018E398", func_0018E61C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0018E398", func_0018E670);
+extern "C" s32 func_0044F0EC__0018E670(void *) __asm__("func_0044F0EC");
+struct S_18E670 { char p[0x58]; void *m58; void *m5C; s32 m60; s32 m64; };
+static inline bool chk_18E670(void *o, s32 id) {
+    bool b = false;
+    if (o != 0) b = func_0044F0EC__0018E670(o) == id;
+    return b;
+}
+extern "C" s32 func_0018E670(S_18E670 *p, s32 id) {
+    if (p->m60 == id || p->m64 == id || chk_18E670(p->m5C, id) || chk_18E670(p->m58, id)) return 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018E398", func_0018E700);
 

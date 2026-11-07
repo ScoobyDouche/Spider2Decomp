@@ -49,7 +49,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_00260378);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_00260638);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_002606F8);
+struct E002606F8 { char pad[0x14]; s32 x14; s32 x18; };
+extern "C" s32 func_00260638__002606F8(void *, void *, s32 *) __asm__("func_00260638");
+extern "C" s32 func_00304E0C__002606F8(s32, void *, s32, s32, s32) __asm__("func_00304E0C");
+extern "C" void func_003B239C__002606F8(void *) __asm__("func_003B239C");
+extern "C" E002606F8 *func_00419D04__002606F8(s32 *) __asm__("func_00419D04");
+static inline s32 fb_002606F8(char *o, void *sp) {
+    char *vt = *(char **)o;
+    return func_00304E0C__002606F8((**(s32 (**)(char *))(vt + 0x254))(o + *(s16 *)(vt + 0x250)), sp, -1, 0, 0);
+}
+extern "C" s32 func_002606F8(char *o, s32 *out) {
+    s64 sp[4];
+    s32 id;
+    func_003B239C__002606F8(sp);
+    if (func_00260638__002606F8(o, sp, &id) == 0) return 0;
+    if (out != 0) *out = id;
+    char *vt = *(char **)o;
+    s32 h = (**(s32 (**)(char *, s32))(vt + 0x48C))(o + *(s16 *)(vt + 0x488), id);
+    E002606F8 *e = func_00419D04__002606F8(&h);
+    if (e != 0) { if (e->x14 != 0) return e->x14; if (e->x18 != 0) return e->x18; } return fb_002606F8(o, sp);
+    
+}
 
 /* m2c --context */
 extern "C" s32 func_0013E0E4__002607C4(void *) __asm__("func_0013E0E4");

@@ -817,7 +817,11 @@ extern "C" s32 func_0013CE3C(void *arg0) {
     return (s32) (M2C_FIELD(temp_3, s32 *, 4) - M2C_FIELD(temp_3, s32 *, 0)) >> 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE54);
+struct V0013CE54 { u32 *b; u32 *e; };
+extern "C" u32 func_0013CE54(char *param_1, u32 param_2) {
+  V0013CE54 *v = *(V0013CE54 **)(param_1 + 0x1c0);
+  return (param_2 < (u32)(v->e - v->b)) ? *(u32 *)((char *)v->b + (param_2 << 2)) : 0;
+}
 
 struct Unk0013CE88_0;
 struct Unk0013CE88_0 {

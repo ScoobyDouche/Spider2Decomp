@@ -195,7 +195,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00353724);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00353860);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_003538E4);
+typedef void f1_003538E4(char *);
+typedef void f2_003538E4(char *, char *);
+extern "C" void func_003538E4(char *p) {
+    char *o = *(char **)(p + 0x50);
+    char *vt = *(char **)(o + 0xb4);
+    (**(f1_003538E4 **)(vt + 0x14))(o + *(short *)(vt + 0x10));
+    s32 i = 0;
+    do {
+        if (i == 8) {
+            char *q = *(char **)(*(char **)(p + 0xc) + 0x20);
+            char *v2 = *(char **)(q + 0x5c);
+            (**(f2_003538E4 **)(v2 + 0x194))(q + *(short *)(v2 + 400), *(char **)(p + 0x50));
+        } else if (i != 9) {
+            char *q = (*(char ***)(p + 0xc))[i];
+            char *v2 = *(char **)(q + 0x5c);
+            (**(f1_003538E4 **)(v2 + 0x2c))(q + *(short *)(v2 + 0x28));
+        }
+        i++;
+    } while (i < 0xe);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003527FC", D_006521D8);
 

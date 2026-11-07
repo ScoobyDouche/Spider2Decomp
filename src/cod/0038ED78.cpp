@@ -771,7 +771,7 @@ extern "C" void func_0038FE7C(void *arg0) {
     ((func_0038FE7C_V1 *)temp_3)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038FEA8);
+extern "C" void func_0038FEA8(void *a) { void *o = M2C_FIELD(a, void **, 0x20); void *vt = M2C_FIELD(o, void **, 0x4C); void (*f)(void *) = M2C_FIELD(vt, void (**)(void *), 0x7C); f((char*)o + M2C_FIELD(vt, s16 *, 0x78)); }
 
 /* m2c --context */
 struct func_0038FED4_V1B { char pad[76]; };
@@ -809,7 +809,7 @@ extern "C" void func_0038FF3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_2, void (**)(void *, s32, s32), 0xE4)(temp_7 + M2C_FIELD(temp_2, s16 *, 0xE0), arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0038FF68);
+extern "C" void func_0038FF68(void *a) { void *o = M2C_FIELD(a, void **, 0x20); void *vt = M2C_FIELD(o, void **, 0x4C); void (*f)(void *) = M2C_FIELD(vt, void (**)(void *), 0xFC); f((char*)o + M2C_FIELD(vt, s16 *, 0xF8)); }
 
 /* m2c --context */
 extern "C" void func_0038FF94(void *arg0, s32 arg1) {
@@ -902,7 +902,7 @@ extern "C" void func_00390120(void *arg0, s32 arg1) {
     M2C_FIELD(temp_2, void (**)(void *, s32), 0xAC)(temp_6 + M2C_FIELD(temp_2, s16 *, 0xA8), arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0039014C);
+extern "C" void func_0039014C(void *a) { void *o = M2C_FIELD(a, void **, 0x20); void *vt = M2C_FIELD(o, void **, 0x4C); void (*f)(void *) = M2C_FIELD(vt, void (**)(void *), 0x1CC); f((char*)o + M2C_FIELD(vt, s16 *, 0x1C8)); }
 
 /* m2c --context */
 extern "C" void func_00390178(void *arg0, s32 arg1) {
