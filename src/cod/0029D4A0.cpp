@@ -151,12 +151,29 @@ extern "C" int func_002A0B34(Unk002A0B34_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A0B48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A0CB0);
+/* m2c --context */
+extern "C" s32 *func_002A0CB0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, f32 *, 0xC) = 15.0f;
+    M2C_FIELD(arg0, s8 *, 0x10) = 0;
+    return (s32 *) arg0;
+}
 
 extern "C" void func_002A0CD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A0CE0);
+/* m2c --context */
+extern "C" s32 *func_002A0CE0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, f32 *, 8) = 7.0f;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s8 *, 0x14) = 0;
+    return (s32 *) arg0;
+}
 
 extern "C" void func_002A0D0C(void) {
 }
