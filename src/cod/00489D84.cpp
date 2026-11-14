@@ -545,7 +545,22 @@ extern "C" void func_0048B25C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B278);
+extern "C" s32 func_0058BA2C__0048B278(s32, f32 *, s32) __asm__("func_0058BA2C");
+struct V_0048B278 { s32 *b; s32 *e; };
+extern "C" u32 func_0048B278(s32 param_1, char *param_2) {
+  f32 f[4];
+  s32 p = *(s32 *)(param_2 + 0x104) - 4;
+  *(s32 *)(param_2 + 0x104) = p;
+  V_0048B278 *v = *(V_0048B278 **)p;
+  s32 n = v->e - v->b;
+  f[0] = (f32)n;
+  if (n < 0) {
+    f[0] = f[0] + 4.2949673e+09f;
+  }
+  func_0058BA2C__0048B278(p, f, 4);
+  *(s32 *)(param_2 + 0x104) += 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -750,7 +765,22 @@ extern "C" void func_0048BC28(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048BC44);
+extern "C" s32 func_0058BA2C__0048BC44(s32, f32 *, s32) __asm__("func_0058BA2C");
+struct V_0048BC44 { s32 *b; s32 *e; };
+extern "C" u32 func_0048BC44(s32 param_1, char *param_2) {
+  f32 f[4];
+  s32 p = *(s32 *)(param_2 + 0x104) - 4;
+  *(s32 *)(param_2 + 0x104) = p;
+  V_0048BC44 *v = *(V_0048BC44 **)p;
+  s32 n = v->e - v->b;
+  f[0] = (f32)n;
+  if (n < 0) {
+    f[0] = f[0] + 4.2949673e+09f;
+  }
+  func_0058BA2C__0048BC44(p, f, 4);
+  *(s32 *)(param_2 + 0x104) += 4;
+  return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

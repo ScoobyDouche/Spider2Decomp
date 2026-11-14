@@ -48,7 +48,57 @@ extern "C" void func_00360DA8(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x6AC5) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360E1C);
+/* m2c --context */
+extern "C" s32 func_00352E78__00360E1C(s32, f32) __asm__("func_00352E78");
+extern "C" s32 func_00360754__00360E1C(void *) __asm__("func_00360754");
+extern "C" s32 func_00360770__00360E1C(void *) __asm__("func_00360770");
+extern "C" void func_00361C34__00360E1C(void *) __asm__("func_00361C34");
+extern "C" void func_00361ED8__00360E1C(void *, s32) __asm__("func_00361ED8");
+extern "C" void func_00362064__00360E1C(void *) __asm__("func_00362064");
+extern "C" M2C_UNK func_0036214C__00360E1C(void *) __asm__("func_0036214C");
+
+struct Ent { char pad[0x2c]; };
+struct Blk { Ent e[1]; char pad[0x19c8 - 0x2c]; };
+struct G { char pad[0x60]; Blk b[4]; char p1[0x10]; s32 sel[199]; s32 j; char p2[0xC]; s32 i; };
+extern "C" void func_00360E1C(void *arg0) {
+    void *temp_17;
+
+    if (M2C_FIELD(arg0, s8 *, 0x6AC1) != 0) {
+        goto block_2;
+    }
+    goto block_6;
+block_2:
+    if (M2C_FIELD(arg0, s8 *, 0x6AC2) == 0) {
+        goto block_5;
+    }
+    func_00362064__00360E1C(arg0);
+    func_0036214C__00360E1C(arg0);
+    func_00361C34__00360E1C(arg0);
+block_5:
+    func_00361ED8__00360E1C(arg0, 0);
+    return;
+block_6:
+    if (M2C_FIELD(arg0, s32 *, 0x6AB4) == 0) {
+        goto block_13;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x69EC), s8 *, 0x21) != 0) {
+        goto block_13;
+    }
+    temp_17 = &((G *)arg0)->b[((G *)arg0)->i].e[((G *)arg0)->sel[((G *)arg0)->j]];
+    if (func_00360754__00360E1C(temp_17) == 0) {
+        goto block_11;
+    }
+    if (func_00360770__00360E1C(temp_17) != 0) {
+        goto block_12;
+    }
+block_11:
+    func_00352E78__00360E1C((s32) ((void *)"fx_dontbuythat"), 1.0f);
+    return;
+block_12:
+    func_00361ED8__00360E1C(arg0, 1);
+block_13:
+    return;
+}
 
 /* m2c --context */
 extern "C" void func_00361ED8__00360F18(void *, s32) __asm__("func_00361ED8");

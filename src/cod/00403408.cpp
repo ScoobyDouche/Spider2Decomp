@@ -98,7 +98,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00406708);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_004070B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_004073B8);
+struct P_004073B8 { char pad[0x138]; s32 a; s32 b; char p2[0x15C - 0x140]; P_004073B8 *next; };
+struct N_004073B8 { N_004073B8 *next; s32 a; s32 b; s32 c; s32 on; P_004073B8 *hit; };
+extern "C" void func_004073B8(N_004073B8 *n, P_004073B8 *list) {
+    for (; n != NULL; n = n->next) {
+        if (n->on != 0) {
+            P_004073B8 *p;
+            for (p = list; p != NULL; p = p->next) {
+                s32 a = p->a;
+                if (n->a == a && n->b == p->b) {
+                    n->hit = p;
+                    break;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040741C);
 

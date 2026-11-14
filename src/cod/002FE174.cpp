@@ -23,7 +23,27 @@ extern "C" s32 func_002FE2A8(void *arg0)
   return var_17;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE2EC);
+struct V002FE2EC { f32 x, y, z; };
+struct O002FE2EC { char pad[0x30]; s8 on; };
+extern "C" s32 func_0030184C__002FE2EC(V002FE2EC *, O002FE2EC *, V002FE2EC *) __asm__("func_0030184C");
+extern "C" V002FE2EC *func_002FE2EC(V002FE2EC *out, char *arg1, V002FE2EC *in) {
+    V002FE2EC v;
+    V002FE2EC t;
+    O002FE2EC **pp = (O002FE2EC **)(arg1 + 0xEC);
+    s32 i = 4;
+    v.x = in->x; v.y = in->y; v.z = in->z;
+    do {
+        O002FE2EC *o = *pp;
+        if (o != 0 && o->on != 0) {
+            func_0030184C__002FE2EC(&t, o, &v);
+            v.x = t.x; v.y = t.y; v.z = t.z;
+        }
+        i--;
+        pp++;
+    } while (i >= 0);
+    out->x = v.x; out->y = v.y; out->z = v.z;
+    return out;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE39C);
 

@@ -578,9 +578,17 @@ extern "C" void func_00411780(void *arg0, void *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004117DC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411938);
-
-INCLUDE_RODATA("asm/nonmatchings/cod/0040F99C", D_00666C8C);
+/* matrix: scale(v) */
+extern "C" void func_00411938(f32 *m, f32 *v) {
+    m[0] = v[0];  m[4] = 0;  m[8] = 0;  m[12] = 0;
+    m[1] = 0;  m[5] = v[1];  m[9] = 0;  m[13] = 0;
+    m[2] = 0;  m[6] = 0;  m[10] = v[2];  m[14] = 0;
+    m[3] = 0;  m[7] = 0;  m[11] = 0;  m[15] = 1.0f;
+}
+__asm__(".section .rodata\n"
+        "    .float -2\n"
+        "    .float 1\n"
+        ".section .text");
 
 /* m2c --context */
 extern "C" void func_00411994(void *arg0) {
