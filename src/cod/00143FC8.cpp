@@ -143,4 +143,33 @@ extern "C" void func_00145A88(void *arg0, s32, s32 arg2) {
 extern "C" void func_00145B28(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_00145B30);
+extern "C" void func_0013DD94__00145B30(void *) __asm__("func_0013DD94");
+extern "C" void func_00328B3C__00145B30(M2C_UNK *) __asm__("func_00328B3C");
+extern "C" s32 D_005E1CB8__00145B30 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_0062FFB0__00145B30 __asm__("D_0062FFB0");
+
+extern "C" void *func_00145B30(void *arg0) {
+    void *temp_3;
+
+    func_0013DD94__00145B30(arg0);
+    temp_3 = arg0 + 0x154;
+//P{
+    M2C_SFIELD(arg0, s32 *, 0x154) = 0;
+    M2C_SFIELD(arg0, M2C_UNK **, 0x150) = &D_0062FFB0__00145B30;
+    M2C_SFIELD(temp_3, s32 *, 4) = 0;
+    M2C_SFIELD(temp_3, s32 *, 8) = 0;
+//P}
+    M2C_SFIELD(arg0, s8 *, 0x160) = 0;
+    M2C_SFIELD(arg0, s8 *, 0x16F) = 0;
+    M2C_SFIELD(arg0, s8 *, 0x16E) = 0;
+    M2C_SFIELD(arg0, s32 *, 0x168) = 0;
+    M2C_SFIELD(arg0, s16 *, 0x16C) = 0;
+    if (D_005E1CB8__00145B30 == 0) {
+        func_00328B3C__00145B30(((void *)"ai_locomotion_command_processor::ai_locomotion_command_processor(ai_interface *, eLocomotionType)"));
+    }
+    return arg0;
+}
+__asm__(".section .rodata\n\t.align 2\n\t.section .text");
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");

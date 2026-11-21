@@ -5,7 +5,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A050);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A0FC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0015A050", func_0015A210);
+extern "C" void func_0015A050__0015A210(void *, s32, s32) __asm__("func_0015A050");
+extern "C" void func_0015A294__0015A210(void *, void *) __asm__("func_0015A294");
+struct S0015A210 { char pad[0xa4]; s32 a4; char p2[0xb4-0xa8]; s32 b4; };
+extern "C" void func_0015A210(S0015A210 *p, s32 a, s32 b) {
+  func_0015A050__0015A210(p, b, 1);
+  p->a4 = a;
+  p->b4 = 2;
+  func_0015A294__0015A210(p, ((void *)"lighthouse_charge"));
+}
 
 /* m2c --context */
 extern "C" void func_0015A050__0015A264(void *, s32, s32) __asm__("func_0015A050");

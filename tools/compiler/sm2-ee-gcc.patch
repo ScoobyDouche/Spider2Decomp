@@ -151,6 +151,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    (`move $4,$sp; move $19,$7; li $6,51; lui $5')
  - the post-reload split of a float-to-int conversion drops the GPR scratch clobber, so an
    independent load into that GPR no longer waits out the cvt.w.s latency (`cvt; lw; mfc1')
+ - right after a call, a store goes ahead of a `lui' or constant load at most one priority level
+   more urgent when the store has a dependent through another pointer, or stores a register's
+   value ahead of a later call (`jal; sw $0,340($16); lui $2; addiu $3,$16,340')
 
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
@@ -1326,7 +1329,7 @@ index b9dd73a3..eb18197f 100644
    gcse_create_count++;
  
 diff --git a/ee/gcc/haifa-sched.c b/ee/gcc/haifa-sched.c
-index e42115a9..f054552a 100644
+index e42115a9..59bab7dd 100644
 --- a/ee/gcc/haifa-sched.c
 +++ b/ee/gcc/haifa-sched.c
 @@ -187,6 +187,14 @@ static int target_units = 0;
@@ -1547,19 +1550,15 @@ index e42115a9..f054552a 100644
  		  }
  	    }
  
-@@ -3939,121 +4107,1336 @@ sched_analyze (head, tail)
- 	  CONST_CALL_P (loop_notes) = CONST_CALL_P (insn);
- 	}
- 
--      if (insn == tail)
--	return;
--    }
--  abort ();
-+      if (insn == tail)
-+	return;
-+    }
-+  abort ();
-+}
+@@ -3944,116 +4112,1367 @@ sched_analyze (head, tail)
+     }
+   abort ();
+ }
+-
+-/* Called when we see a set of a register.  If death is true, then we are
+-   scanning backwards.  Mark that register as unborn.  If nobody says
+-   otherwise, that is how things will remain.  If death is false, then we
+-   are scanning forwards.  Mark that register as being born.  */
 +
 +/* Called when we see a set of a register.  If death is true, then we are
 +   scanning backwards.  Mark that register as unborn.  If nobody says
@@ -1823,6 +1822,42 @@ index e42115a9..f054552a 100644
 +}
 +
 +/* Nonzero if INSN is a store.  */
++
++/* Nonzero if the store INSN has a dependent that keeps it early: an access
++   to memory through another base register (not $sp), or, when it stores a
++   register's value, a call.  */
++
++static int
++sm2_store_has_mem_succ (insn)
++     rtx insn;
++{
++  rtx l, src = SET_SRC (PATTERN (insn));
++  rtx a = XEXP (SET_DEST (PATTERN (insn)), 0);
++  if (GET_CODE (a) == PLUS)
++    a = XEXP (a, 0);
++  for (l = INSN_DEPEND (insn); l; l = XEXP (l, 1))
++    {
++      rtx d = XEXP (l, 0), p = PATTERN (d), m, b;
++      if (GET_CODE (d) == CALL_INSN)
++	{
++	  if (GET_CODE (src) == REG && REGNO (src) != 0)
++	    return 1;
++	  continue;
++	}
++      if (GET_CODE (d) != INSN || GET_CODE (p) != SET)
++	continue;
++      m = GET_CODE (SET_DEST (p)) == MEM ? SET_DEST (p)
++	  : GET_CODE (SET_SRC (p)) == MEM ? SET_SRC (p) : 0;
++      if (! m || reg_mentioned_p (stack_pointer_rtx, XEXP (m, 0)))
++	continue;
++      b = XEXP (m, 0);
++      if (GET_CODE (b) == PLUS)
++	b = XEXP (b, 0);
++      if (! rtx_equal_p (a, b))
++	return 1;
++    }
++  return 0;
++}
 +
 +static int
 +sm2_any_store_p (insn)
@@ -2687,33 +2722,15 @@ index e42115a9..f054552a 100644
 +	  && REGNO (SET_DEST (p)) == 2 && GET_CODE (SET_SRC (p)) != MEM
 +	  && reg_mentioned_p (SET_DEST (p), SET_SRC (p)));
 +}
-+
-+/* SM2: nonzero if INSN copies $2 into a call-saved register.  */
-+
-+static int
-+sm2_v0_save_copy (insn)
-+     rtx insn;
-+{
-+  rtx p = PATTERN (insn);
-+  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
-+	  && GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2
-+	  && GP_REG_P (REGNO (SET_DEST (p)))
-+	  && ! call_used_regs[REGNO (SET_DEST (p))]);
- }
--
--/* Called when we see a set of a register.  If death is true, then we are
--   scanning backwards.  Mark that register as unborn.  If nobody says
--   otherwise, that is how things will remain.  If death is false, then we
--   are scanning forwards.  Mark that register as being born.  */
  
 -static void
 -sched_note_set (x, death)
 -     rtx x;
 -     int death;
-+/* SM2: nonzero if INSN sets an argument register (not from $2).  */
++/* SM2: nonzero if INSN copies $2 into a call-saved register.  */
 +
 +static int
-+sm2_arg_set_p (insn)
++sm2_v0_save_copy (insn)
 +     rtx insn;
  {
 -  register int regno;
@@ -2721,13 +2738,14 @@ index e42115a9..f054552a 100644
 -  int subreg_p = 0;
 +  rtx p = PATTERN (insn);
 +  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
-+	  && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (p)))
-+	  && ! (GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2));
++	  && GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2
++	  && GP_REG_P (REGNO (SET_DEST (p)))
++	  && ! call_used_regs[REGNO (SET_DEST (p))]);
 +}
  
 -  if (reg == 0)
 -    return;
-+/* SM2: nonzero if INSN is a non-memory set computed from a call-saved GPR.  */
++/* SM2: nonzero if INSN sets an argument register (not from $2).  */
  
 -  if (GET_CODE (reg) == PARALLEL
 -      && GET_MODE (reg) == BLKmode)
@@ -2736,6 +2754,30 @@ index e42115a9..f054552a 100644
 -      for (i = XVECLEN (reg, 0) - 1; i >= 0; i--)
 -	sched_note_set (XVECEXP (reg, 0, i), death);
 -      return;
+-    }
++static int
++sm2_arg_set_p (insn)
++     rtx insn;
++{
++  rtx p = PATTERN (insn);
++  return (GET_CODE (p) == SET && GET_CODE (SET_DEST (p)) == REG
++	  && FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (p)))
++	  && ! (GET_CODE (SET_SRC (p)) == REG && REGNO (SET_SRC (p)) == 2));
++}
+ 
+-  while (GET_CODE (reg) == SUBREG || GET_CODE (reg) == STRICT_LOW_PART
+-	 || GET_CODE (reg) == SIGN_EXTRACT || GET_CODE (reg) == ZERO_EXTRACT)
+-    {
+-      /* Must treat modification of just one hardware register of a multi-reg
+-         value or just a byte field of a register exactly the same way that
+-         mark_set_1 in flow.c does, i.e. anything except a paradoxical subreg
+-         does not kill the entire register.  */
+-      if (GET_CODE (reg) != SUBREG
+-	  || REG_SIZE (SUBREG_REG (reg)) > REG_SIZE (reg))
+-	subreg_p = 1;
++/* SM2: nonzero if INSN is a non-memory set computed from a call-saved GPR.  */
+ 
+-      reg = SUBREG_REG (reg);
 -    }
 +static int
 +sm2_reads_sreg_alu (insn)
@@ -2756,21 +2798,13 @@ index e42115a9..f054552a 100644
 +  return GP_REG_P (r) && ! call_used_regs[r] && r != STACK_POINTER_REGNUM;
 +}
  
--  while (GET_CODE (reg) == SUBREG || GET_CODE (reg) == STRICT_LOW_PART
--	 || GET_CODE (reg) == SIGN_EXTRACT || GET_CODE (reg) == ZERO_EXTRACT)
--    {
--      /* Must treat modification of just one hardware register of a multi-reg
--         value or just a byte field of a register exactly the same way that
--         mark_set_1 in flow.c does, i.e. anything except a paradoxical subreg
--         does not kill the entire register.  */
--      if (GET_CODE (reg) != SUBREG
--	  || REG_SIZE (SUBREG_REG (reg)) > REG_SIZE (reg))
--	subreg_p = 1;
+-  if (GET_CODE (reg) != REG)
+-    return;
 +/* SM2: nonzero if INSN loads an argument register from memory addressed
 +   off $2.  */
  
--      reg = SUBREG_REG (reg);
--    }
+-  /* Global registers are always live, so the code below does not apply
+-     to them.  */
 +static int
 +sm2_callval_argload (insn)
 +     rtx insn;
@@ -2786,13 +2820,11 @@ index e42115a9..f054552a 100644
 +  return GET_CODE (a) == REG && REGNO (a) == 2;
 +}
  
--  if (GET_CODE (reg) != REG)
--    return;
+-  regno = REGNO (reg);
+-  if (regno >= FIRST_PSEUDO_REGISTER || !global_regs[regno])
 +/* SM2: nonzero if LD is a sign-extending halfword load from BASE+K and
 +   ADD sets a register to the same BASE+K.  */
- 
--  /* Global registers are always live, so the code below does not apply
--     to them.  */
++
 +static int
 +sm2_vt_delta_first (ld, add)
 +     rtx ld, add;
@@ -2817,9 +2849,7 @@ index e42115a9..f054552a 100644
 +  return rtx_equal_p (XEXP (m, 0), XEXP (a, 0))
 +	 && INTVAL (XEXP (m, 1)) == INTVAL (XEXP (a, 1));
 +}
- 
--  regno = REGNO (reg);
--  if (regno >= FIRST_PSEUDO_REGISTER || !global_regs[regno])
++
 +/* SM2: nonzero if call-saved register R is first set, within the entry
 +   block, by a constant or `lui'.  */
 +
@@ -2977,7 +3007,7 @@ index e42115a9..f054552a 100644
  
  static int
  rank_for_schedule (x, y)
-@@ -4069,12 +5452,502 @@ rank_for_schedule (x, y)
+@@ -4069,12 +5488,524 @@ rank_for_schedule (x, y)
  
    /* prefer insn with higher priority */
    priority_val = INSN_PRIORITY (tmp2) - INSN_PRIORITY (tmp);
@@ -3275,6 +3305,28 @@ index e42115a9..f054552a 100644
 +	      return o == tmp2 ? 1 : -1;
 +	}
 +    }
++  /* SM2: right after a call, a store goes ahead of a `lui' or constant load
++     into a register at most one priority level more urgent when the store
++     has a dependent through another pointer, or stores a register's value
++     ahead of a later call (`jal; sw $0,340($16); lui $2; addiu $3,$16,340';
++     `jal; sw $17,164($16); li $2,2').  */
++  if (reload_completed && last_scheduled_insn
++      && GET_CODE (last_scheduled_insn) == CALL_INSN
++      && abs (priority_val) <= 1)
++    {
++      int c1 = sm2_high_p (tmp) || (sm2_const_load_p (tmp)
++				   && GET_CODE (SET_DEST (PATTERN (tmp))) == REG);
++      int c2 = sm2_high_p (tmp2) || (sm2_const_load_p (tmp2)
++				    && GET_CODE (SET_DEST (PATTERN (tmp2))) == REG);
++      int s1 = sm2_any_store_p (tmp) && ! RTX_FRAME_RELATED_P (tmp);
++      int s2 = sm2_any_store_p (tmp2) && ! RTX_FRAME_RELATED_P (tmp2);
++      if ((c1 && s2) || (c2 && s1))
++	{
++	  rtx st = s1 ? tmp : tmp2;
++	  if (sm2_store_has_mem_succ (st))
++	    return st == tmp2 ? 1 : -1;
++	}
++    }
 +  /* SM2: right after a call, a constant argument for a call that also
 +     takes a copy of $sp goes ahead of an equally urgent copy of the call's
 +     value (`jal; li $5,2; move $16,$2; jal; move $4,$sp': game 27 to 0).  */
@@ -3482,7 +3534,7 @@ index e42115a9..f054552a 100644
      return (weight_val);
  
    /* some comparison make sense in interblock scheduling only */
-@@ -4096,6 +5969,16 @@ rank_for_schedule (x, y)
+@@ -4096,6 +6027,16 @@ rank_for_schedule (x, y)
  	return (prob_val);
      }
  
@@ -3499,7 +3551,7 @@ index e42115a9..f054552a 100644
    /* compare insns based on their relation to the last-scheduled-insn */
    if (last_scheduled_insn)
      {
-@@ -4105,7 +5988,9 @@ rank_for_schedule (x, y)
+@@ -4105,7 +6046,9 @@ rank_for_schedule (x, y)
           3) Independent of last scheduled insn, or has latency of one.
           Choose the insn from the highest numbered class if different.  */
        link = find_insn_list (tmp, INSN_DEPEND (last_scheduled_insn));
@@ -3510,7 +3562,7 @@ index e42115a9..f054552a 100644
  	tmp_class = 3;
        else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
  	tmp_class = 1;
-@@ -4113,7 +5998,9 @@ rank_for_schedule (x, y)
+@@ -4113,7 +6056,9 @@ rank_for_schedule (x, y)
  	tmp_class = 2;
  
        link = find_insn_list (tmp2, INSN_DEPEND (last_scheduled_insn));
@@ -3521,7 +3573,7 @@ index e42115a9..f054552a 100644
  	tmp2_class = 3;
        else if (REG_NOTE_KIND (link) == 0)	/* Data dependence.  */
  	tmp2_class = 1;
-@@ -4124,20 +6011,75 @@ rank_for_schedule (x, y)
+@@ -4124,20 +6069,75 @@ rank_for_schedule (x, y)
  	return val;
      }
  
@@ -3600,7 +3652,7 @@ index e42115a9..f054552a 100644
    
    /* If insns are equally good, sort by INSN_LUID (original insn order),
       so that we make the sort stable.  This minimizes instruction movement,
-@@ -4276,7 +6218,10 @@ adjust_priority (prev)
+@@ -4276,7 +6276,10 @@ adjust_priority (prev)
  	  INSN_PRIORITY (prev) >>= 1;
  	  break;
  	case 0:
@@ -3612,7 +3664,7 @@ index e42115a9..f054552a 100644
  	    {
  	      int max = max_priority;
  
-@@ -4412,13 +6357,10 @@ create_reg_dead_note (reg, insn)
+@@ -4412,13 +6415,10 @@ create_reg_dead_note (reg, insn)
       there will be none left at the end.  If we run out early, then there
       is a bug somewhere in flow, combine and/or sched.  */
  
@@ -3629,7 +3681,7 @@ index e42115a9..f054552a 100644
    else
      {
        /* Number of regs killed by REG.  */
-@@ -6829,6 +8771,32 @@ schedule_block (bb, rgn_n_insns)
+@@ -6829,6 +8829,32 @@ schedule_block (bb, rgn_n_insns)
  	  debug_ready_list (ready, n_ready);
  	}
  
@@ -3662,7 +3714,7 @@ index e42115a9..f054552a 100644
        /* Sort the ready list.  */
        SCHED_SORT (ready, n_ready);
  #ifdef MD_SCHED_REORDER
-@@ -6845,10 +8813,177 @@ schedule_block (bb, rgn_n_insns)
+@@ -6845,10 +8871,177 @@ schedule_block (bb, rgn_n_insns)
           It is important to count down from n_ready, because n_ready may change
           as insns are issued.  */
        can_issue_more = issue_rate;
@@ -3842,7 +3894,7 @@ index e42115a9..f054552a 100644
  
  	  if (cost > 1)
  	    {
-@@ -6919,14 +9054,45 @@ schedule_block (bb, rgn_n_insns)
+@@ -6919,14 +9112,45 @@ schedule_block (bb, rgn_n_insns)
  		  sched_target_n_insns++;
  		}
  
@@ -3889,7 +3941,7 @@ index e42115a9..f054552a 100644
  #endif
  
  	      n_ready = schedule_insn (insn, ready, n_ready, clock_var);
-@@ -6940,6 +9106,13 @@ schedule_block (bb, rgn_n_insns)
+@@ -6940,6 +9164,13 @@ schedule_block (bb, rgn_n_insns)
  	    }
  	}
  
