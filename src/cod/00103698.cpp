@@ -368,7 +368,20 @@ block_8:
     return ((func_00105560_V2 *)temp_5_2)->f();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_001055EC);
+#define VC1055EC(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" s32 func_001055EC(char *p, s32 a, f32 x, f32 y) {
+    if (VC1055EC(p, 0x2D8)) {
+        char *r = VC1055EC(p, 0x2D8);
+        char *vt = *(char **)r;
+        return (*(s32 (**)(char *, s32, f32, f32))(vt + 0x3E4))(r + *(s16 *)(vt + 0x3E0), a, x, y);
+    }
+    char *q = *(char **)(p + 0x44);
+    if (q == 0) {
+        return 0;
+    }
+    char *vt = *(char **)(q + 0x150);
+    return (*(s32 (**)(char *, s32, f32, f32))(vt + 0x10C))(q + *(s16 *)(vt + 0x108), a, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_001056B4);
 
@@ -409,7 +422,21 @@ block_8:
     return ((func_00105790_V2 *)temp_6_2)->f(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00105830);
+#define VC00105830(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" void func_00105830(char *p, s32 a0, f32 a1) {
+    if (VC00105830(p, 0x2D8)) {
+        char *r = VC00105830(p, 0x2D8);
+        char *vt = *(char **)r;
+        (*(void (**)(char *, s32, f32))(vt + 0x3fc))(r + *(s16 *)(vt + 0x3f8), a0, a1);
+        return;
+    }
+    char *q = *(char **)(p + 0x44);
+    if (q == 0) {
+        return;
+    }
+    char *vt = *(char **)(q + 0x150);
+    (*(void (**)(char *, s32, f32))(vt + 0x124))(q + *(s16 *)(vt + 0x120), a0, a1);
+}
 
 #define VC001058DC(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
 extern "C" void func_001058DC(char *p) {
@@ -443,7 +470,21 @@ extern "C" void func_00105964(char *p, s32 a0) {
     (*(void (**)(char *, s32))(vt + 0x134))(q + *(s16 *)(vt + 0x130), a0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_001059FC);
+#define VC001059FC(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" void func_001059FC(char *p, f32 a0) {
+    if (VC001059FC(p, 0x2D8)) {
+        char *r = VC001059FC(p, 0x2D8);
+        char *vt = *(char **)r;
+        (*(void (**)(char *, f32))(vt + 0x414))(r + *(s16 *)(vt + 0x410), a0);
+        return;
+    }
+    char *q = *(char **)(p + 0x44);
+    if (q == 0) {
+        return;
+    }
+    char *vt = *(char **)(q + 0x150);
+    (*(void (**)(char *, f32))(vt + 0x13c))(q + *(s16 *)(vt + 0x138), a0);
+}
 
 #define VC00105A94(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
 extern "C" void func_00105A94(char *p) {
