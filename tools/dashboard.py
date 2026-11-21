@@ -110,6 +110,14 @@ def mem():
     return round(100 * (1 - m["MemAvailable"] / m["MemTotal"])), round(m["MemTotal"] / 1048576, 1)
 
 
+def now_doing():
+    try:
+        p = ROOT / "build/now.txt"
+        return {"text": p.read_text().strip()[:300], "age": int(time.time() - p.stat().st_mtime)}
+    except OSError:
+        return None
+
+
 def jobs():
     out = []
     for l in sh("ps", "-eo", "pid,etimes,pcpu,args", "--sort=-pcpu").splitlines()[1:]:
@@ -124,6 +132,13 @@ def jobs():
         stopped = False
         try:
             stopped = open(f"/proc/{p[0]}/stat").read().split(") ")[1][0] == "T"
+        except OSError:
+            pass
+        try:
+            env = open(f"/proc/{p[0]}/environ", "rb").read().split(b"\0")
+            kn = " ".join(e.decode()[5:] for e in env if e.startswith(b"SM2X_"))
+            if kn:
+                name += f" [{kn}]"
         except OSError:
             pass
         out.append((name, int(p[1]), float(p[2]), stopped))
@@ -323,7 +338,7 @@ def gather():
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
+                "jobs": jobs(), "now": now_doing(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
@@ -360,7 +375,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
 <div style="flex:1;min-width:120px"><div class="bar" style="height:10px"><i id="pbar" style="width:0"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
-<div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
+<div id="now" style="color:var(--b);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
   <canvas id="map" data-h="84" style="height:84px;"></canvas>
@@ -431,6 +446,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
+ $('now').textContent=S.now?'Now: '+S.now.text+' ('+dur(S.now.age)+' ago)':'';
  $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'%</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
