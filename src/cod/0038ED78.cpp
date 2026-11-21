@@ -2356,7 +2356,26 @@ extern "C" void func_00394DD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xA) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00394E24);
+typedef s32 code_00394E24(...);
+extern "C" s32 * func_00394544__00394E24(void *, s32) __asm__("func_00394544");
+extern "C" void *func_003C7EA0__00394E24(s32) __asm__("func_003C7EA0");
+
+extern "C" s32 *func_00394E24(char *param_1, s32 param_2) {
+  s32 *r = func_00394544__00394E24(func_003C7EA0__00394E24(0x1c), param_2);
+  int *piVar1 = *(int **)(param_1 + 4);
+  char *p = (char *)r;
+  if (piVar1 != 0) {
+    *(s32 *)(p + 4) = (**(code_00394E24 **)(*piVar1 + 0x34))((char *)piVar1 + *(short *)(*piVar1 + 0x30));
+  } else {
+    *(s32 *)(p + 4) = 0;
+  }
+  *(u16 *)(p + 8) = *(u16 *)(param_1 + 8);
+  *(u8 *)(p + 10) = *(u8 *)(param_1 + 10);
+  *(f32 *)(p + 0xc) = *(f32 *)(param_1 + 0xc);
+  *(f32 *)(p + 0x10) = *(f32 *)(param_1 + 0x10);
+  *(f32 *)(p + 0x14) = *(f32 *)(param_1 + 0x14);
+  return r;
+}
 
 extern "C" void func_00394EBC(void) {
 }

@@ -29,9 +29,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/00319F50", func_00319FF4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00319F50", func_0031A154);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319F50", func_0031A1B0);
+struct T_0031A1B0 { u8 b[0x50]; };
+extern "C" M2C_UNK func_00323204__0031A1B0(T_0031A1B0 *, s32) __asm__("func_00323204");
+extern "C" T_0031A1B0 D_00684560__0031A1B0[32] __asm__("D_00684560");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00319F50", func_0031A204);
+extern "C" void func_0031A1B0(void) {
+    T_0031A1B0 *p;
+    if (D_00684560__0031A1B0 != NULL) {
+        p = D_00684560__0031A1B0 + 32;
+        while (p != D_00684560__0031A1B0) {
+            --p;
+            func_00323204__0031A1B0(p, 0);
+        }
+    }
+}
+
+struct T_0031A204 { u8 b[0x10]; };
+extern "C" M2C_UNK func_003236B0__0031A204(T_0031A204 *, s32) __asm__("func_003236B0");
+extern "C" T_0031A204 D_00684F60__0031A204[32] __asm__("D_00684F60");
+
+extern "C" void func_0031A204(void) {
+    T_0031A204 *p;
+    if (D_00684F60__0031A204 != NULL) {
+        p = D_00684F60__0031A204 + 32;
+        while (p != D_00684F60__0031A204) {
+            --p;
+            func_003236B0__0031A204(p, 0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00319F50", func_0031A258);
 

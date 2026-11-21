@@ -897,9 +897,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D340);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D414);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D4E4);
+extern "C" void func_0050D4E4(void *arg0, s32 **arg1) {
+    s32 *p = *arg1;
+    *p = 0x31000000;
+    p++;
+    *p = M2C_FIELD(arg0, s32 *, 4);
+    p++;
+    *p = M2C_FIELD(arg0, s32 *, 8);
+    p++;
+    *p = M2C_FIELD(arg0, s32 *, 0xC);
+    p++;
+    *p = M2C_FIELD(arg0, s32 *, 0x10);
+    p++;
+    *arg1 = p;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D52C);
+extern "C" void func_0050D52C(void *arg0, s32 **arg1, s32, void **arg3) {
+    void *temp_7 = *arg3;
+    s32 temp_6 = M2C_FIELD(arg0, s32 *, 4);
+    if ((M2C_FIELD(temp_7, s32 *, 0x38) == 0) || (M2C_FIELD(temp_7, s32 *, 0x3C) != temp_6)) {
+        s32 *p = *arg1;
+        *p = 0x20000000;
+        p++;
+        *p = temp_6;
+        p++;
+        *arg1 = p;
+        M2C_FIELD(temp_7, s32 *, 0x38) = 1;
+        M2C_FIELD(temp_7, s32 *, 0x3C) = temp_6;
+    }
+}
 
 /* ghidra */
 typedef void code(...);

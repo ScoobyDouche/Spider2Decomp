@@ -114,7 +114,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114624);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001147D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_0011485C);
+inline void *operator new(unsigned int, void *p) { return p; }
+struct N_11485C;
+extern "C" void func_003B239C__0011485C(N_11485C *) __asm__("func_003B239C");
+extern "C" void func_003B2608__0011485C(N_11485C *, const char *, s32) __asm__("func_003B2608");
+struct N_11485C {
+    s32 x;
+    N_11485C(const char *s, s32 n) { func_003B239C__0011485C(this); func_003B2608__0011485C(this, s, n); }
+};
+extern "C" s32 D_005DF078__0011485C __asm__("D_005DF078");
+extern "C" char D_006259C8__0011485C[] __asm__("D_006259C8");
+extern "C" N_11485C D_00680878__0011485C __asm__("D_00680878");
+struct C_11485C { char pad[0x29C]; N_11485C *n; };
+
+extern "C" N_11485C *func_0011485C(C_11485C *arg0) {
+    if (D_005DF078__0011485C == 0) {
+        new (&D_00680878__0011485C) N_11485C(D_006259C8__0011485C, 0x2F);
+        D_005DF078__0011485C = 1;
+    }
+    return arg0->n ? arg0->n : &D_00680878__0011485C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001148E0);
 

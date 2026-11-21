@@ -120,7 +120,17 @@ extern "C" void func_0023D914(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023D938);
 
-INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023DD54);
+struct C_23DD54 { char pad[0xD0]; s32 d0; };
+extern "C" s32 func_0023EF04__0023DD54(C_23DD54 *) __asm__("func_0023EF04");
+extern "C" s32 func_0023DDB4__0023DD54(C_23DD54 *) __asm__("func_0023DDB4");
+
+extern "C" s32 func_0023DD54(C_23DD54 *arg0) {
+    s32 r = 0;
+    if ((func_0023EF04__0023DD54(arg0) == 0 && func_0023DDB4__0023DD54(arg0) == 0) || arg0->d0 != -1) {
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023DDB4);
 

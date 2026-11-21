@@ -72,9 +72,22 @@ extern "C" void func_00112CA0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112CD4);
+extern "C" s32 func_00112CD4(char *p) {
+    s32 r = 0;
+    if ((*(s32 *)(p + 0x1C) & 0x4000) || ({ char *vt = *(char **)p; (*(s32 (**)(char *))(vt + 0x28C))(p + *(s16 *)(vt + 0x288)); })) {
+        r = 1;
+    }
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112D28);
+#define VC112D28(p, o) ({ char *vt = *(char **)(p); (*(s32 (**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" s32 func_00112D28(char *p) {
+    s32 r = 0;
+    if (!(*(s32 *)(p + 0x1C) & 0x2000) && (VC112D28(p, 0x288) || VC112D28(p, 0x2D8))) {
+        r = 1;
+    }
+    return r;
+}
 
 /* m2c --context */
 extern "C" void func_00112DA0(void *arg0, s32 arg1) {

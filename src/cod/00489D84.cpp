@@ -693,7 +693,18 @@ extern "C" void func_0048B864(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B880);
+extern "C" void func_0058BA2C__0048B880(void *, void *, s32) __asm__("func_0058BA2C");
+struct VM_48B880 { char pad[0x104]; s32 *sp; };
+
+extern "C" s32 func_0048B880(void *arg0, VM_48B880 *vm) {
+    s32 *p = vm->sp;
+    f32 r;
+    vm->sp = p - 6;
+    if (p[-6] != vm->sp[3]) r = 1.0f; else r = 0.0f;
+    func_0058BA2C__0048B880(vm->sp, &r, 4);
+    vm->sp++;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2416,7 +2427,17 @@ extern "C" void func_0048F10C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048F128);
+struct V3_48F128 { f32 x, y, z; V3_48F128(const V3_48F128 &o) : x(o.x), y(o.y), z(o.z) {} };
+extern "C" void func_0018A65C__0048F128(s32, V3_48F128 *) __asm__("func_0018A65C");
+struct VM_48F128 { char pad[0x104]; f32 *sp; };
+
+extern "C" s32 func_0048F128(void *arg0, VM_48F128 *vm) {
+    f32 *p = vm->sp;
+    vm->sp = p - 4;
+    V3_48F128 v(*(V3_48F128 *)(p - 3));
+    func_0018A65C__0048F128((s32)p[-4], &v);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2432,7 +2453,15 @@ extern "C" void func_0048F1F0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048F20C);
+extern "C" void func_0018A748__0048F20C(s32, s32, s32) __asm__("func_0018A748");
+struct VM_48F20C { char pad[0x104]; f32 *sp; };
+
+extern "C" s32 func_0048F20C(void *arg0, VM_48F20C *vm) {
+    f32 *p = vm->sp;
+    vm->sp = p - 3;
+    func_0018A748__0048F20C((s32)p[-3], vm->sp[1] != 0.0f, vm->sp[2] != 0.0f);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2677,7 +2706,19 @@ extern "C" void func_0048FCA8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048FCC4);
+struct O_48FCC4 { s32 a, b; u32 n; };
+extern "C" void func_0058BA2C__0048FCC4(void *, void *, s32) __asm__("func_0058BA2C");
+struct VM_48FCC4 { char pad[0x104]; O_48FCC4 **sp; };
+
+extern "C" s32 func_0048FCC4(void *arg0, VM_48FCC4 *vm) {
+    O_48FCC4 **p = vm->sp;
+    f32 r;
+    vm->sp = p - 1;
+    r = p[-1]->n;
+    func_0058BA2C__0048FCC4(vm->sp, &r, 4);
+    vm->sp++;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

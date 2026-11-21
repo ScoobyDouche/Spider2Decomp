@@ -18,7 +18,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_002245E8);
 extern "C" void func_00224740(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_00224748);
+extern "C" f32 func_001F5174__00224748(void *, s32) __asm__("func_001F5174");
+
+extern "C" f32 func_00224748(void *p, s32 k) {
+    switch (k) {
+    case 0:
+        return func_001F5174__00224748(p, 0);
+    case 2: case 3: case 4: case 5: case 6: case 7: case 8: return 0.0f;
+    case 1:
+        return 1.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_0022479C);
 

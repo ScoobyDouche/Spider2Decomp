@@ -348,6 +348,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384DB0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384EA4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_0038500C);
+struct V3_0038500C {
+    f32 x, y, z;
+    V3_0038500C() {}
+    V3_0038500C(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+    V3_0038500C &operator=(const V3_0038500C &o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+struct O_0038500C {
+    s32 a;
+    s32 b;
+    V3_0038500C v;
+    s8 c;
+};
+
+extern "C" O_0038500C *func_0038500C(O_0038500C *o) {
+    o->a = 0;
+    o->b = 0;
+    o->c = 0;
+    o->v = V3_0038500C(0.0f, 1.2f, 0.0f);
+    return o;
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00385058);
