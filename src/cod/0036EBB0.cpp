@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0036EBB0", func_0036EBB0);
+/* ghidra */
+typedef void code_0036EBB0(...);
+extern "C" int D_005E20C0;
+extern "C" s32 func_0038E404__0036EBB0(u32 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0038E404");
+extern "C" void func_003B2608__0036EBB0(s32, s32, u8) __asm__("func_003B2608");
+extern "C" s32 func_003B2A8C__0036EBB0(s32, s32, s32) __asm__("func_003B2A8C");
+
+extern "C" void func_0036EBB0(int param_1) {
+  int iVar1;
+  s32 uVar2;
+  u8 auStack_40 [32];
+  u8 auStack_20 [16];
+  
+  func_003B2608__0036EBB0(auStack_40,((s32)((void *)"igo_pizza_counter")),0xe);
+  uVar2 = func_003B2A8C__0036EBB0(auStack_40,auStack_20,0);
+  func_0038E404__0036EBB0(param_1 + 8,uVar2,0,0,0,0,0,0);
+  (**(code_0036EBB0 **)(*(int *)(param_1 + 4) + 0x14))
+            (param_1 + *(short *)(*(int *)(param_1 + 4) + 0x10),*(u32 *)(param_1 + 8));
+  iVar1 = *(int *)(*(int *)(D_005E20C0 + 0x1c) + 4);
+  (**(code_0036EBB0 **)(iVar1 + 0x14))
+            (*(int *)(D_005E20C0 + 0x1c) + (int)*(short *)(iVar1 + 0x10),
+             *(u32 *)(param_1 + 8));
+  return;
+}
 
 extern "C" void func_00328A90__0036EC54(s32) __asm__("func_00328A90");
 extern "C" s32 func_00328AAC__0036EC54(s32) __asm__("func_00328AAC");

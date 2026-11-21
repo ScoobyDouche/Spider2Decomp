@@ -1,7 +1,34 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360A18);
+/* ghidra */
+typedef void code_00360A18(...);
+extern "C" s32 func_0034AA94__00360A18(void *, s32) __asm__("func_0034AA94");
+extern "C" void func_00362824__00360A18(int) __asm__("func_00362824");
+extern "C" s32 func_0038E404__00360A18(u32 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0038E404");
+extern "C" void func_003B2608__00360A18(s32, s32, u8) __asm__("func_003B2608");
+extern "C" s32 func_003B2A8C__00360A18(s32, s32, s32) __asm__("func_003B2A8C");
+
+extern "C" void func_00360A18(s32 param_1) {
+  s32 uVar1;
+  u32 uVar2;
+  int iVar3;
+  u8 auStack_40 [32];
+  u8 auStack_20 [16];
+  
+  func_003B2608__00360A18(auStack_40,((s32)((void *)"us_all")),0xe);
+  uVar1 = func_003B2A8C__00360A18(auStack_40,auStack_20,0);
+  iVar3 = (int)param_1;
+  func_0038E404__00360A18(iVar3 + 0x69e8,uVar1,0,0,0,0,0,0);
+  uVar2 = func_0034AA94__00360A18(*(u32 *)(iVar3 + 0x69e8),0);
+  *(u32 *)(iVar3 + 0x69ec) = uVar2;
+  uVar2 = func_0034AA94__00360A18(*(u32 *)(iVar3 + 0x69e8),1);
+  *(u32 *)(iVar3 + 0x69f0) = uVar2;
+  uVar2 = func_0034AA94__00360A18(*(u32 *)(iVar3 + 0x69e8),2);
+  *(u32 *)(iVar3 + 0x69f4) = uVar2;
+  func_00362824__00360A18(param_1);
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360AB8);
 
