@@ -117,7 +117,7 @@ def jobs():
         if len(p) < 4:
             continue
         a = p[3]
-        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.sh)|\b(cc1plus)\b", a)
+        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.(?:sh|py))|\b(cc1plus)\b", a)
         if not m or "dashboard.py" in a or a.startswith("/bin/bash -c source"):
             continue
         name = next(g for g in m.groups() if g)
@@ -259,8 +259,33 @@ def token_usage():
             d["in"] += i; d["out"] += o; d["cw"] += cw; d["cr"] += cr
             mm = models.setdefault(model, [0, 0])
             mm[0] += i + o + cw; mm[1] += o
-    USAGE_AT[:] = [time.time(), {"days": days, "models": sorted(models.items(), key=lambda x: -x[1][0])}]
+    def total(rs):
+        t = {"in": 0, "out": 0, "cw": 0, "cr": 0}
+        for _, _, i, o, cw, cr in rs:
+            t["in"] += i; t["out"] += o; t["cw"] += cw; t["cr"] += cr
+        return t
+    cut5 = time.time() - 5 * 3600
+    win5 = total(r for r in uniq.values() if r[0] >= cut5)
+    live = max(USAGE_FILES, key=lambda f: USAGE_FILES[f][0], default=None)
+    sess = total(USAGE_FILES[live][2].values()) if live else total([])
+    USAGE_AT[:] = [time.time(), {"days": days, "models": sorted(models.items(), key=lambda x: -x[1][0]),
+                                 "win5": win5, "sess": sess}]
     return USAGE_AT[1]
+
+
+def converter_why(path):
+    """Why Ghidra's output doesn't become a candidate (build/g2c_why.py)."""
+    res = json.loads(Path(path).read_text())
+    c = {}
+    for _, kind, why, _ in res:
+        if kind == "ok":
+            k = "converts + compiles"
+        elif kind == "convert":
+            k = "skip: " + re.sub(r"_?(0x[0-9a-f]+|\d+)", "", why.replace("skip ", ""))[:28]
+        else:
+            k = "gcc: " + re.sub(r"`[^']*'|\d+", "X", why)[:28]
+        c[k] = c.get(k, 0) + 1
+    return {"n": len(res), "top": sorted(c.items(), key=lambda x: -x[1])[:9]}
 
 
 def gather():
@@ -300,6 +325,7 @@ def gather():
                 "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
                 "jobs": jobs(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
+                "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
                 "rom_age": round(now - os.path.getmtime(rom)) if rom.exists() else None,
             }
@@ -349,7 +375,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
- <div class="p" style="grid-column:span 3"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:4px;flex:none"></div><pre id="gcode" class="sc"></pre></div>
+ <div class="p" style="grid-column:span 3"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:4px;flex:none"></div><table id="conv" style="flex:none;margin-bottom:4px"></table><pre id="gcode" class="sc"></pre></div>
 </div><div id="tip"></div>
 <script>
 const $=id=>document.getElementById(id), C={0:'#3fb950',1:'#d29922',2:'#db6d28',3:'#a1403a',4:'#3b4350',5:'#20252d'};
@@ -389,7 +415,7 @@ function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clea
   const lb=i==6?'today':d.day,sl=x.measureText(lb).width>g-2?(i==6?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
  const sum=a=>K.concat(['cr']).reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
  const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim o">out '+fmt(o.out)+' · cache read '+fmt(o.cr)+'</td></tr>';
- $('toksum').innerHTML=row('Today',T)+row('7 days',W);
+ $('toksum').innerHTML=(U.sess?row('This session',U.sess):'')+(U.win5?row('Last 5 h',U.win5):'')+row('Today',T)+row('7 days',W);
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
@@ -409,6 +435,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
+ if(S.conv){$('conv').innerHTML='<tr><td colspan=2 class="dim">converter, '+S.conv.n+' unplaced</td></tr>'+S.conv.top.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="o"><b>'+r[1]+'</b></td></tr>').join('')}
  $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""

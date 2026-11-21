@@ -93,6 +93,10 @@ def convert(name, text, wide=False, fnret="void"):
     """One C++ rendering of Ghidra's text, or None."""
     if text.startswith("// failed"):
         return fail(name, "ghidra failed")
+    r = drop_junk_args(text)
+    if r is None:
+        return fail(name, "junk arg mismatch")
+    text, dropped = r
     m = SKIP.search(text)
     if m:
         return fail(name, "skip " + re.sub(r"\d+", "", m.group(0)))
@@ -142,10 +146,13 @@ def convert(name, text, wide=False, fnret="void"):
     for callee in sorted(set(re.findall(r"\b(func_[0-9A-F]{8})\(", body)) - {name}):
         if callee in GPROTOS:   # not decompiled yet: Ghidra's signature (it sees float params)
             ret, types = GPROTOS[callee]
+            types = [t for k, t in enumerate(types) if k not in dropped.get(callee, ())]
             ret = {"u8": "s32", "u32": "s32"}.get(ret, ret)
         else:                   # decompiled: the context has its real signature
             ret, args = PROTOS.get(callee, ("s32", ""))
             types = [] if args in ("", "void", "...") else [t.strip() for t in M.split_args(args)]
+            if "..." not in types:
+                types = [t for k, t in enumerate(types) if k not in dropped.get(callee, ())]
         if "..." in types:
             args = ", ".join(types)
         else:
@@ -216,6 +223,54 @@ def call_args(text, i):
         j += 1
     inner = text[i:j].strip()
     return M.split_args(inner) if inner else []
+
+
+JUNK = re.compile(r"(?:\([\w ]+\*?\))?\s*(?:extraout|in)_(?:[avt]\d|f\d+)\w*")
+NOTCALL = {"if", "while", "for", "switch", "return", "sizeof"}
+
+
+def drop_junk_args(body):
+    """Ghidra passes register leftovers (extraout_a1, in_a2: an integer
+    argument register the call never sets, because the EE passes floats in
+    FPRs) where its callee prototype has a phantom parameter. Drop those
+    arguments: -> (body, {callee: dropped positions}) or None."""
+    calls = []   # (callee or None, start of args, end of args, args)
+    for m in re.finditer(r"(\b\w+|\))\s*\(", body):
+        if m.group(1) in NOTCALL:
+            continue
+        i = m.end()
+        args = call_args(body, i)
+        depth, j = 0, i
+        while j < len(body) and not (body[j] == ")" and depth == 0):
+            depth += body[j] in "(["
+            depth -= body[j] in "])"
+            j += 1
+        callee = m.group(1) if m.group(1).startswith("func_") else None
+        calls.append((callee, i, j, args))
+    drop = {}
+    for callee, i, j, args in calls:
+        pos = {k for k, a in enumerate(args) if JUNK.fullmatch(a.strip())}
+        if pos:
+            drop.setdefault(callee or (i, j), set()).update(pos)
+    if not drop:
+        return body, {}
+    edits = []
+    for callee, i, j, args in calls:
+        pos = drop.get(callee if callee else (i, j))
+        if not pos:
+            continue
+        for k in pos:
+            if k < len(args) and not (JUNK.fullmatch(args[k].strip()) or re.fullmatch(r"\w+", args[k].strip())):
+                return None   # a real value where another call has a leftover
+        keep = [a.strip() for k, a in enumerate(args) if k not in pos]
+        edits.append((i, j, ", ".join(keep)))
+    for i, j, txt in sorted(edits, reverse=True):
+        body = body[:i] + txt + body[j:]
+    # declarations of leftovers no longer used
+    for v in set(re.findall(r"\b((?:extraout|in)_\w+)\b", body)):
+        if len(re.findall(rf"\b{v}\b", body)) == 1:
+            body = re.sub(rf"^\s*[\w ]+\*?\s*{v};\n", "", body, flags=re.M)
+    return body, {c: p for c, p in drop.items() if isinstance(c, str)}
 
 
 def asm_symbols(name):
