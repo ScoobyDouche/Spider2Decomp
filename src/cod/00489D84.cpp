@@ -481,7 +481,19 @@ extern "C" void func_0048B054(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B070);
+struct L_48B070 { f32 *e; f32 &get(s32 i) { return e[i]; } };
+extern "C" void func_0058BA2C__0048B070(void *, void *, s32) __asm__("func_0058BA2C");
+struct VM_48B070 { char pad[0x104]; s32 *sp; };
+
+extern "C" s32 func_0048B070(void *arg0, VM_48B070 *vm) {
+    f32 r = 0.0f;
+    s32 *p = vm->sp;
+    vm->sp = p - 2;
+    r = ((L_48B070 *)p[-2])->get((s32)*(f32 *)&vm->sp[1]);
+    func_0058BA2C__0048B070(vm->sp, &r, 4);
+    vm->sp++;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -736,7 +748,21 @@ extern "C" void func_0048B960(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048B97C);
+struct E_48B97C { s32 a, b, c; };
+struct L_48B97C { E_48B97C *e; E_48B97C &get(s32 i) { return e[i]; } };
+extern "C" s32 func_00422700__0048B97C(s32, s32) __asm__("func_00422700");
+extern "C" void func_0058BA2C__0048B97C(void *, void *, s32) __asm__("func_0058BA2C");
+struct VM_48B97C { char pad[0x104]; s32 *sp; s32 ctx; };
+
+extern "C" s32 func_0048B97C(void *arg0, VM_48B97C *vm) {
+    s32 *p = vm->sp;
+    s32 r;
+    vm->sp = p - 2;
+    r = func_00422700__0048B97C(vm->ctx, ((L_48B97C *)p[-2])->get((s32)*(f32 *)&vm->sp[1]).a);
+    func_0058BA2C__0048B97C(vm->sp, &r, 4);
+    vm->sp++;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

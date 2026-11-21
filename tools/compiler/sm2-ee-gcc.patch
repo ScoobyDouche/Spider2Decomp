@@ -149,6 +149,9 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - a constant argument that only just became ready yields to an equally urgent $sp copy that has
    waited (opening a cycle), else to an entry copy into a call-saved register
    (`move $4,$sp; move $19,$7; li $6,51; lui $5')
+ - the post-reload split of a float-to-int conversion drops the GPR scratch clobber, so an
+   independent load into that GPR no longer waits out the cvt.w.s latency (`cvt; lw; mfc1')
+
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -739,7 +742,7 @@ index 1324d53a..e5378f1f 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..0de93546 100644
+index e9eda13b..946fc053 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -1003,7 +1006,7 @@ index e9eda13b..0de93546 100644
  ;; end-sanitize-r5900
  
  
-@@ -4710,6 +4887,22 @@ move\\t%0,%z4\\n\\
+@@ -4710,6 +4887,33 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"11,9,10,11")])
  
  
@@ -1017,16 +1020,27 @@ index e9eda13b..0de93546 100644
 +   (clobber (match_operand:SF 3 "register_operand" ""))]
 +  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
 +   && GP_REG_P (REGNO (operands[0])) && FP_REG_P (REGNO (operands[3]))"
-+  [(parallel [(set (match_dup 4) (fix:SI (match_dup 1)))
-+	      (clobber (match_dup 2))
-+	      (clobber (match_dup 3))])
++  [(set (match_dup 4) (fix:SI (match_dup 1)))
 +   (set (match_dup 0) (match_dup 4))]
 +  "operands[4] = gen_rtx_REG (SImode, REGNO (operands[3]));")
++
++;; SM2: the conversion half of that split. cvt.w.s needs no GPR scratch on
++;; the R5900, so drop the scratch clobber: its fake output dependence held
++;; independent loads into that GPR behind the conversion's latency.
++(define_insn "*sm2_cvt_w_s"
++  [(set (match_operand:SI 0 "register_operand" "=f")
++	(fix:SI (match_operand:SF 1 "register_operand" "f")))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed"
++  "cvt.w.s\\t%0,%1"
++  [(set_attr "type"	"fcvt")
++   (set_attr "mode"	"SF")
++   ;; as fix_truncsfsi2: the length keeps it out of delay slots
++   (set_attr "length"	"9")])
 +
  (define_insn "fix_truncsfsi2"
    [(set (match_operand:SI 0 "general_operand" "=d,*f,R,To")
  	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
-@@ -4844,6 +5037,49 @@ move\\t%0,%z4\\n\\
+@@ -4844,6 +5048,49 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"3,4,3")])
  
  
@@ -1076,7 +1090,7 @@ index e9eda13b..0de93546 100644
  (define_insn "floatsisf2"
    [(set (match_operand:SF 0 "register_operand" "=f,f,f")
  	(float:SF (match_operand:SI 1 "nonimmediate_operand" "d,R,m")))]
-@@ -6102,6 +6338,28 @@ move\\t%0,%z4\\n\\
+@@ -6102,6 +6349,28 @@ move\\t%0,%z4\\n\\
  ;; in FP registers (off by default, use -mdebugh to enable).
  
  ;; CYGNUS LOCAL law
