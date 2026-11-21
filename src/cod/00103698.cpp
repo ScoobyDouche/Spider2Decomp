@@ -248,9 +248,37 @@ extern "C" V3_104FFC func_00104FFC(char *p) {
     return D_00680D28__00104FFC;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_001050B4);
+#define VC001050B4(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" s32 func_001050B4(char *p, f32 f, s32 a) {
+    if (VC001050B4(p, 0x288)) {
+        return 0;
+    }
+    if (VC001050B4(p, 0x2D8)) {
+        return func_001050B4(VC001050B4(p, 0x2D8), f, a);
+    }
+    char *q = *(char **)(p + 0x44);
+    if (q != 0) {
+        char *vt = *(char **)(q + 0x150);
+        return (*(s32 (**)(char *, s32, s32, f32))(vt + 0xA0 + 4))(q + *(s16 *)(vt + 0xA0), a, 0, f);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00105170);
+#define VC00105170(p, o) ({ char *vt = *(char **)(p); (*(char *(**)(char *))(vt + (o) + 4))((p) + *(s16 *)(vt + (o))); })
+extern "C" s32 func_00105170(char *p, f32 f, s32 a) {
+    if (VC00105170(p, 0x288)) {
+        return 0;
+    }
+    if (VC00105170(p, 0x2D8)) {
+        return func_00105170(VC00105170(p, 0x2D8), f, a);
+    }
+    char *q = *(char **)(p + 0x44);
+    if (q != 0) {
+        char *vt = *(char **)(q + 0x150);
+        return (*(s32 (**)(char *, s32, s32, f32))(vt + 0xA8 + 4))(q + *(s16 *)(vt + 0xA8), a, 0, f);
+    }
+    return 0;
+}
 
 /* m2c --context */
 struct func_0010522C_V1B { char pad[336]; };

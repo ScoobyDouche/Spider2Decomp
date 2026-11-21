@@ -3,7 +3,25 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D31C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D394);
+extern "C" M2C_UNK func_002F9D8C__0011D394(s32, M2C_UNK, f32) __asm__("func_002F9D8C");
+
+extern "C" void func_0011D394(void *arg0, s32 arg1, f32 fparg0) {
+    void **temp_5;
+    void **temp_5_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    M2C_FIELD(arg0, f32 *, 0x2A4) = fparg0;
+    if (arg1 != 0) {
+        temp_5 = M2C_FIELD(arg0, void ***, 4);
+        temp_3 = *temp_5;
+        if (M2C_FIELD(temp_3, s32 (**)(void *), 0x21C)((u8 *)temp_5 + M2C_FIELD(temp_3, s16 *, 0x218)) != 0) {
+            temp_5_2 = M2C_FIELD(arg0, void ***, 4);
+            temp_3_2 = *temp_5_2;
+            func_002F9D8C__0011D394(M2C_FIELD(temp_3_2, s32 (**)(void *), 0x224)((u8 *)temp_5_2 + M2C_FIELD(temp_3_2, s16 *, 0x220)), 0, fparg0);
+        }
+    }
+}
 
 struct Unk0011D410_0;
 struct Unk0011D410_0 {

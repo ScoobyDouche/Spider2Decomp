@@ -202,7 +202,17 @@ extern "C" s32 *func_003AFAA8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFB00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFC5C);
+struct VT003AFC5C { char pad[0x10]; s16 d1; char p1[2]; s32 (*f1)(void *); char p2[0x20-0x18]; s16 d2; char p3[2]; void (*f2)(void *, f32); };
+struct O003AFC5C { s32 x; VT003AFC5C *vt; };
+struct L003AFC5C { O003AFC5C **b; O003AFC5C **e; };
+extern "C" void func_003AFC5C(L003AFC5C *l, f32 t) {
+    O003AFC5C **it;
+    for (it = l->b; it < l->e; it++) {
+        if ((*it)->vt->f1((char *)*it + (*it)->vt->d1)) {
+            (*it)->vt->f2((char *)*it + (*it)->vt->d2, t);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFCEC);
 
