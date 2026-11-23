@@ -421,7 +421,60 @@ extern "C" void func_00365660(u8 *self) {
     } while (i >= 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003656B4);
+/* m2c --context */
+extern "C" s32 func_00352E78__003656B4(s32, f32) __asm__("func_00352E78");
+extern "C" s32 func_00366390__003656B4(void) __asm__("func_00366390");
+extern "C" s32 func_003663D0__003656B4(void) __asm__("func_003663D0");
+extern "C" void func_0036645C__003656B4(s32) __asm__("func_0036645C");
+extern "C" void func_003664B8__003656B4(s32) __asm__("func_003664B8");
+extern "C" void func_00366518__003656B4(s32) __asm__("func_00366518");
+extern "C" void func_003678A0__003656B4(void *) __asm__("func_003678A0");
+extern "C" void func_0036946C__003656B4(s32, s32, s32, s32, s32, s32) __asm__("func_0036946C");
+extern "C" M2C_UNK D_00652348__003656B4 __asm__("D_00652348");
+
+struct func_003656B4_V1B { char pad[60]; };
+struct func_003656B4_V1 : func_003656B4_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(s32); };
+extern "C" void func_003656B4(void *arg0, s32 arg1) {
+    void *temp_18;
+    void *temp_2;
+    void *temp_6;
+
+    func_00352E78__003656B4((s32) &D_00652348__003656B4, 1.0f);
+    if (arg1 == 2) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    func_0036946C__003656B4(M2C_FIELD(arg0, s32 *, 0x64), 0, 0x2F, 0, 1, 0);
+    temp_6 = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, s32 *, 0x74) = 7;
+    temp_2 = M2C_FIELD(temp_6, void **, 0x3C);
+    ((func_003656B4_V1 *)temp_6)->f(7);
+    return;
+block_4:
+    temp_18 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0xC), void **, 0x18);
+    M2C_FIELD(temp_18, s32 *, 0xE4) = arg1;
+    if (func_00366390__003656B4() != 0) {
+        goto block_6;
+    }
+    func_0036645C__003656B4((s32) arg0);
+    return;
+block_6:
+    if (func_003663D0__003656B4() == 0) {
+        goto block_10;
+    }
+    if (arg1 != 1) {
+        goto block_9;
+    }
+    func_00366518__003656B4((s32) arg0);
+    return;
+block_9:
+    func_003664B8__003656B4((s32) arg0);
+    return;
+block_10:
+    func_003678A0__003656B4(temp_18);
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003657BC);
 

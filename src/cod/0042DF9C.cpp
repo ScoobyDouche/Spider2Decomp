@@ -363,7 +363,63 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004306A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004308C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_00430ACC);
+extern "C" M2C_UNK func_00430028__00430ACC(s32, void *) __asm__("func_00430028");
+extern "C" s32 func_004306A0__00430ACC(s32, void *) __asm__("func_004306A0");
+extern "C" s32 func_004308C0__00430ACC(s32, void *) __asm__("func_004308C0");
+
+struct func_00430ACC_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual s32 f(); };
+struct func_00430ACC_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(); };
+struct func_00430ACC_V3 {  virtual void f(s32); };
+struct func_00430ACC_V4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(); };
+extern "C" void func_00430ACC(s32 arg0, void *arg1) {
+    s32 temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0);
+    temp_2 = ((func_00430ACC_V1 *)arg1)->f();
+    if (temp_2 == 7) {
+        goto block_5;
+    }
+    if (temp_2 != 9) {
+        goto block_6;
+    }
+    if (func_004308C0__00430ACC(arg0, arg1) == 0) {
+        goto block_13;
+    }
+    if (M2C_FIELD(arg1, s32 *, 8) < 0) {
+        goto block_10;
+    }
+    temp_2_2 = M2C_FIELD(arg1, void **, 0);
+    ((func_00430ACC_V2 *)arg1)->f();
+    return;
+block_5:
+    func_00430028__00430ACC(arg0, arg1);
+    return;
+block_6:
+    if (func_004306A0__00430ACC(arg0, arg1) == 0) {
+        goto block_13;
+    }
+    if (M2C_FIELD(arg1, s32 *, 8) < 0) {
+        goto block_9;
+    }
+    temp_2_3 = M2C_FIELD(arg1, void **, 0);
+    goto block_12;
+block_9:
+block_10:
+    if (arg1 == NULL) {
+        goto block_13;
+    }
+    temp_2_4 = M2C_FIELD(arg1, void **, 0);
+    ((func_00430ACC_V3 *)arg1)->f(3);
+    return;
+block_12:
+    ((func_00430ACC_V4 *)arg1)->f();
+block_13:
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_00430BC0);
 
