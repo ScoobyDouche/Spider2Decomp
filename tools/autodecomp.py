@@ -429,10 +429,16 @@ def _compile_link(code, workdir, addr=None):
     obj = o
     if addr is not None:
         defs = {}
-        for sym in set(relocs.values()):
+        # (symbols from every section's relocations: rodata jump tables and
+        # data words in INCLUDE_ASM code name functions too)
+        every = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-r", o], capture_output=True, text=True).stdout
+        # (never the object's own symbols: .pdr relocations name the function itself)
+        own = set(subprocess.run([str(BIN / "mips-linux-gnu-nm"), "--defined-only", "-j", o],
+                                 capture_output=True, text=True).stdout.split())
+        for sym in set(relocs.values()) | set(re.findall(r"^[0-9a-f]{8} R_MIPS_\w+\s+(\S+)", every, re.M)):
             m = re.fullmatch(r"\w*?_([0-9A-F]{8})(?:\+0x[0-9a-f]+|-0x[0-9a-f]+)?", sym)
             name = sym.split("+")[0].split("-")[0]
-            if m and not name.startswith("."):
+            if m and not name.startswith(".") and name not in own:
                 defs[name] = int(m.group(1), 16)
         linked = os.path.join(workdir, "t.elf")
         # as cc.sh: gas gives .text 16-byte alignment, the game's code has 4
@@ -441,6 +447,8 @@ def _compile_link(code, workdir, addr=None):
         cmd += [f"--defsym={name}=0x{a:x}" for name, a in defs.items()]
         cmd += ["-o", linked, o]
         r = subprocess.run(cmd, capture_output=True, text=True)
+        with open(os.path.join(workdir, "ld.err"), "w") as f:
+            f.write(r.stderr)
         if r.returncode == 0 and os.path.exists(linked):
             obj = linked
             mask = {off for off, sym in relocs.items() if sym.split("+")[0].split("-")[0] not in defs}
@@ -471,10 +479,35 @@ def compile_image(code, workdir, addr):
     r = _compile_link(code, workdir, addr)
     if r is None or not r[0].endswith(".elf"):
         return None
+    with open(os.path.join(workdir, "ld.err")) as f:
+        if "undefined reference" in f.read():   # a callee/global ld couldn't place (would run as address 0)
+            return None
     img = os.path.join(workdir, "t.img")   # (a file: the gap before .rodata needs a seek)
     subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", "-j", ".rodata", r[0], img],
                    check=True)
-    return open(img, "rb").read()
+    with open(img, "rb") as f:
+        return f.read()
+
+def image_functions(workdir):
+    """{address in the image: game address} for every func_XXXXXXXX the
+    ELF compile_image linked in `workdir` defines itself."""
+    out = subprocess.run([str(BIN / "mips-linux-gnu-nm"), "--defined-only", os.path.join(workdir, "t.elf")],
+                         capture_output=True, text=True).stdout
+    return {int(f[0], 16): int(f[2][5:], 16) for f in (l.split() for l in out.splitlines())
+            if len(f) == 3 and f[1] in "Tt" and re.fullmatch(r"func_[0-9A-F]{8}", f[2])}
+
+
+def image_symbol(workdir, name):
+    """(address, size) of `name` in the ELF compile_image just linked in
+    `workdir`, or None."""
+    out = subprocess.run([str(BIN / "mips-linux-gnu-nm"), "-S", os.path.join(workdir, "t.elf")],
+                         capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        f = line.split()
+        if len(f) == 4 and f[3] == name:
+            return int(f[0], 16), int(f[1], 16)
+    return None
+
 
 def matches(got, addr, size):
     words, mask, _ = got

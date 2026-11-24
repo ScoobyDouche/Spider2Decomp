@@ -76,6 +76,11 @@ class EE:
         self.cache = {}
         self.hooks = {}                      # addr -> fn(cpu); fn must set cpu.pc
         self.count = 0
+        self.trace = None                    # a set: every executed pc is added
+        # (lo, hi): on reaching a pc outside [lo, hi), or lo again by a call
+        # (recursion), on_exit(cpu) runs instead; it must set cpu.pc
+        self.bounds = None
+        self.on_exit = None
 
     # -- memory ----------------------------------------------------------
     def _loc(self, a, n):
@@ -126,7 +131,17 @@ class EE:
         cache = self.cache
         n = 0
         pc = self.pc
+        tr, bounds, link = self.trace, self.bounds, -1
         while pc != RETURN_MAGIC:
+            if bounds is not None and (pc < bounds[0] or pc >= bounds[1]
+                                       or (pc == bounds[0] and n and self.gpr[31] & M32 == link + 8)):
+                self.pc = pc
+                self.on_exit(self)
+                pc = self.pc
+                n += 1
+                continue
+            if tr is not None:
+                tr.add(pc)
             h = self.hooks.get(pc)
             if h is not None:
                 self.pc = pc
@@ -143,7 +158,10 @@ class EE:
                 pc = nxt
             else:                            # branch: run delay slot, then go
                 target = ~nxt
+                link = pc
                 dpc = pc + 4
+                if tr is not None:
+                    tr.add(dpc)
                 dfn = cache.get(dpc)
                 if dfn is None:
                     dfn = cache[dpc] = self.decode(dpc)

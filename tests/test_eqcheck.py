@@ -1,4 +1,5 @@
 import struct
+from pathlib import Path
 import tempfile
 import unittest
 
@@ -26,6 +27,57 @@ class CompileImage(unittest.TestCase):
         hi = next(w for w in words if w >> 26 == 0x0F) & 0xFFFF       # lui
         lo = next(w for w in words if w >> 26 == 0x09) & 0xFFFF       # addiu
         self.assertEqual(((hi << 16) + (lo - 0x10000 if lo & 0x8000 else lo)) & 0xFFFFFFFF, 0x01A00000 + at)
+
+
+
+import eqcheck as Q
+
+F65 = ("func_001A65DC", "001A5E50")
+F67 = ("func_00367194", "00366080")
+
+
+class Checker(unittest.TestCase):
+    def test_self_pass(self):
+        r = Q.check(F65[0], function_cpp(*F65), seeds=16)
+        self.assertEqual(r.status, "pass", r.detail)
+        self.assertGreater(r.cover, 0.9)
+
+    def test_broken_fails(self):
+        cpp = function_cpp(*F65)
+        for bad in (cpp.replace("0x118", "0x11C"),                                   # wrong field
+                    cpp.replace("M2C_FIELD(arg0, s32 *, 0xF0) = 0;", ""),            # dropped store
+                    cpp.replace("(temp_16, 0,", "(temp_16, 1,")):                    # wrong call argument
+            self.assertNotEqual(bad, cpp)
+            r = Q.check(F65[0], bad, seeds=8)
+            self.assertEqual(r.status, "fail", bad)
+
+    def test_stack_arg_by_content(self):
+        cpp = function_cpp(*F67).replace("    s64 sp[2];", "    s64 pad[2];\n    s64 sp[2];\n    pad[0] = 0;")
+        r = Q.check(F67[0], cpp, seeds=8)
+        self.assertEqual(r.status, "pass", r.detail)
+
+    def test_unused_arg_reg(self):
+        cpp = function_cpp(*F67)
+        cpp = ('extern "C" void g4__X(void *, s32, s32, s32) __asm__("func_00366614");\n'
+               + cpp.replace("func_00366614__00367194(temp_16, (s32) sp);", "g4__X(temp_16, (s32) sp, 7, 9);"))
+        r = Q.check(F67[0], cpp, seeds=8)
+        self.assertEqual(r.status, "pass", r.detail)
+
+    def test_recursion_terminates(self):
+        r = Q.check("func_0030B684", function_cpp("func_0030B684", "0030AA60"), seeds=4)
+        self.assertIn(r.status, ("pass", "unsupported"), r.detail)
+        self.assertEqual(r.status, "pass", r.detail)
+
+    def test_whole_file_draft(self):
+        text = (Path(__file__).resolve().parent.parent / f"src/cod/{F65[1]}.cpp").read_text()
+        r = Q.check(F65[0], text, seeds=4)
+        self.assertEqual(r.status, "pass", r.detail)
+
+    def test_undefined_callee_is_no_compile(self):
+        cpp = function_cpp(*F65).replace('extern "C" M2C_UNK func_002B3A00__001A65DC(void *) __asm__("func_002B3A00");',
+                                         'M2C_UNK mangled_callee(void *);').replace("func_002B3A00__001A65DC(", "mangled_callee(")
+        r = Q.check(F65[0], cpp, seeds=2)
+        self.assertEqual(r.status, "no_compile", r.detail)
 
 
 if __name__ == "__main__":

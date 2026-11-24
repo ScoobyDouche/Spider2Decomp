@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""
+Functional-equivalence check of a C++ draft against the game's own code.
+
+The draft is compiled with the EE compiler, loaded at SCRATCH, and run next to
+the original function in tools/ee.py from identical random states (the
+rc_test.py heap and arguments, one state per seed). Every call out of either
+version (jal/jalr/tail jump, or recursion) is intercepted: the callee, its
+arguments (up to the prototype's arity; a pointer argument also by the 64
+bytes it points at, and a pointer into the stack by those bytes only, since
+frame layouts differ) are logged and the call returns the same made-up value
+in both runs. The two runs must agree on the call logs, the return value, all
+of RAM outside the stack, and the callee-saved registers.
+
+    .venv/bin/python3 tools/eqcheck.py FUNC FILE.cpp [-n SEEDS]
+    .venv/bin/python3 tools/eqcheck.py --self-sample N [SEED]   # matched functions vs their own C++
+"""
+import glob
+import random
+import re
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import autodecomp as A
+import ee as E
+import m2c_batch as M
+import rc_test as R
+
+ROOT = A.ROOT
+SCRATCH = 0x01A00000
+STACK_LO = R.SP - 0x10000                     # the stack window: compared by content only
+SAVED_GPR = (16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31)
+SAVED_FPR = tuple(range(20, 32))
+M32 = 0xFFFFFFFF
+STACK_FILL = 0xA5
+SAVED_MARKS = {0x5EED0000 + r for r in SAVED_GPR} | {E.RETURN_MAGIC}
+
+
+@dataclass
+class Result:
+    status: str          # pass | fail | unsupported | no_compile
+    detail: str = ""
+    cover: float = 0.0
+    seeds: int = 0
+
+    def summary(self):
+        if self.status == "pass":
+            return f"eq {self.seeds}/{self.seeds} seeds, cover {self.cover:.2f}"
+        return f"{self.status}: {self.detail}"
+
+
+_RET = None
+
+
+def callee_returns():
+    """func name -> 'void' | 'float' | 'int' from build/m2c_context.h."""
+    global _RET
+    if _RET is None:
+        _RET = {}
+        for m in re.finditer(r"^([\w *]+?)\s*\b(func_[0-9A-F]{8})\(", (ROOT / "build/m2c_context.h").read_text(), re.M):
+            t = m.group(1).strip()
+            _RET[m.group(2)] = "void" if t == "void" else "float" if t in ("f32", "f64") else "int"
+    return _RET
+
+
+def own_returns(name, cpp, insns):
+    """What to compare on return: a set of 'v0'/'f0'. The original's visible
+    return register counts even if the draft says void (a void draft of a
+    value-returning function must not pass)."""
+    out = set()
+    r = M.returns_value(insns)
+    if r == "$2":
+        out.add("v0")
+    elif r == "$f0":
+        out.add("f0")
+    m = re.search(rf'^extern "C" ([^\n(]*?)\b{name}\(', cpp, re.M)
+    t = m.group(1).strip() if m else "int"
+    if t != "void":
+        out.add("f0" if t in ("f32", "f64") else "v0")
+    return out
+
+
+def in_ram(v):
+    return 0x100000 <= v < R.RAM
+
+
+class Run:
+    """One execution of one version (original or draft) for one seed."""
+
+    def __init__(self, ram, entry, size, seed, name, funcs=None):
+        self.cpu = cpu = E.EE(ram)
+        self.funcs = funcs or {}                   # the draft's own copies -> game addresses
+        self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
+        self.entry = entry
+        args, fargs = R.make_state(seed, name)
+        for i, b in enumerate(fargs):
+            cpu.fpr[12 + i] = b
+        for r, v in zip(range(4, 12), args):
+            cpu.gpr[r] = v
+        for r in SAVED_GPR:
+            cpu.gpr[r] = 0x5EED0000 + r
+        for r in SAVED_FPR:
+            cpu.fpr[r] = E.f2b(float(r) + 0.25)
+        cpu.gpr[29] = R.SP
+        cpu.gpr[31] = E.RETURN_MAGIC
+        self.saved = ([cpu.gpr[r] for r in SAVED_GPR], [cpu.fpr[r] for r in SAVED_FPR])
+        cpu.vf[0] = [0.0, 0.0, 0.0, 1.0]
+        cpu.pc = entry
+        cpu.bounds = (entry, entry + size)
+        cpu.on_exit = self.on_call
+
+    def arg(self, v):
+        v &= M32
+        if STACK_LO <= v < R.SP:
+            # frame layouts differ: the object by its identity among the stack
+            # pointers passed so far and by its bytes up to the first saved
+            # register slot (the window is pre-filled, so unset bytes agree)
+            if v not in self.stack_ids:
+                self.stack_ids[v] = len(self.stack_ids)
+            data = bytes(self.cpu.ram[v:v + 64])
+            for k in range(0, 64, 4):
+                if int.from_bytes(data[k:k + 4], "little") in SAVED_MARKS:
+                    data = data[:k]
+                    break
+            return ("stack", self.stack_ids[v], data)
+        if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
+            return ("heap", v, bytes(self.cpu.ram[v:v + 64]))
+        if in_ram(v) and not (SCRATCH <= v < SCRATCH + 0x100000):
+            return ("ptr", bytes(self.cpu.ram[v:v + 64]))
+        if SCRATCH <= v < SCRATCH + 0x100000:      # the draft's own literal
+            return ("ptr", bytes(self.cpu.ram[v:v + 64]))
+        return v
+
+    def on_call(self, cpu):
+        target = cpu.pc & M32
+        if target == self.entry:
+            target = ORIG_ADDR[0]                  # recursion: same callee in both runs
+        target = self.funcs.get(target, target)    # a function compiled along with the draft
+        name = f"func_{target:08X}"
+        kinds = R.protos().get(name)
+        ints = [k for k in kinds if k != "f"] if kinds is not None else ["p"] * 4
+        nf = sum(1 for k in kinds if k == "f") if kinds is not None else 0
+        args = tuple(self.arg(cpu.gpr[4 + i]) for i in range(min(len(ints), 8)))
+        fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
+        self.log.append((target, args, fargs))
+        rng = random.Random(self.seed * 100003 + self.calls)
+        self.calls += 1
+        cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
+        cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
+        cpu.pc = cpu.gpr[31] & M32
+
+
+ORIG_ADDR = [0]
+
+
+def base_ram(seed, image):
+    ram = bytearray(R.RAM)
+    ram[0x100000:0x100000 + len(A.ROM)] = A.ROM
+    R.xorshift_fill(ram, seed)
+    ram[SCRATCH:SCRATCH + len(image)] = image
+    ram[STACK_LO:R.SP] = bytes([STACK_FILL]) * (R.SP - STACK_LO)
+    return ram
+
+
+def compare(a, b, ret):
+    if a.log != b.log:
+        for i, (x, y) in enumerate(zip(a.log, b.log)):
+            if x != y:
+                return f"call {i}: {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:300]
+        return f"{len(a.log)} calls != {len(b.log)} calls"
+    ca, cb = a.cpu, b.cpu
+    if "v0" in ret and ca.gpr[2] & M32 != cb.gpr[2] & M32:
+        return f"v0 {ca.gpr[2] & M32:x} != {cb.gpr[2] & M32:x}"
+    if "f0" in ret and not R.feq(ca.fpr[0], cb.fpr[0]):
+        return f"f0 {E.b2f(ca.fpr[0])} != {E.b2f(cb.fpr[0])}"
+    for i, r in enumerate(SAVED_GPR):
+        if r != 31 and cb.gpr[r] != b.saved[0][i]:
+            return f"callee-saved r{r} not restored"
+    for i, r in enumerate(SAVED_FPR):
+        if cb.fpr[r] != b.saved[1][i]:
+            return f"callee-saved f{r} not restored"
+    ra, rb = ca.ram, cb.ram
+    if ra[:STACK_LO] != rb[:STACK_LO] or ra[R.SP:] != rb[R.SP:]:
+        for lo, hi in ((0, STACK_LO), (R.SP, R.RAM)):
+            if ra[lo:hi] != rb[lo:hi]:
+                i = next(k for k in range(lo, hi, 4) if ra[k:k + 4] != rb[k:k + 4])
+                return f"memory {i:08x}: {ra[i:i + 4].hex()} != {rb[i:i + 4].hex()}"
+    return None
+
+
+def check(name, cpp, seeds=64, limit=2_000_000):
+    path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    p = A.parse(path)
+    if not p:
+        return Result("unsupported", "asm not parsed")
+    _, size, insns, _ = p
+    addr = int(name[5:], 16)
+    ORIG_ADDR[0] = addr
+    with tempfile.TemporaryDirectory() as wd:
+        image = A.compile_image(cpp if cpp.lstrip().startswith("#include") else M.PRELUDE + cpp, wd, SCRATCH)
+        sym = A.image_symbol(wd, name) if image else None
+        funcs = A.image_functions(wd) if image else {}
+    if not image or not sym:
+        return Result("no_compile", "draft doesn't compile" if not image else f"no symbol {name}")
+    entry, text = sym
+    ret = own_returns(name, cpp, insns)
+    trace = set()
+    for seed in range(1, seeds + 1):
+        ram = base_ram(seed, image)
+        orig = Run(bytearray(ram), addr, size, seed, name)
+        draft = Run(ram, entry, text, seed, name, funcs)
+        orig.cpu.trace = trace
+        try:
+            orig.cpu.run(limit)
+            draft.cpu.run(limit)
+        except Exception as e:                     # interpreter gap, limit, bad access
+            return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=seed - 1)
+        why = compare(orig, draft, ret)
+        if why:
+            return Result("fail", f"seed {seed}: {why}", seeds=seed - 1)
+    cover = len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
+    return Result("pass", cover=cover, seeds=seeds)
+
+
+def _self_one(row):
+    name, unit = row
+    try:
+        return name, check(name, (ROOT / f"src/cod/{unit}.cpp").read_text(), seeds=8)
+    except Exception as e:
+        return name, Result("unsupported", f"{type(e).__name__}: {e}")
+
+
+def self_sample(n, seed=1):
+    """Matched functions against their own C++ (the whole file compiled, the
+    function run from its symbol): anything but pass is a checker problem
+    (or an interpreter gap)."""
+    rows = []
+    for s in sorted(glob.glob(str(ROOT / "src/cod/*.cpp"))):
+        for m in re.finditer(r'^extern "C" [^\n;]*\b(func_([0-9A-F]{8}))\([^)]*\)\s*\{', Path(s).read_text(), re.M):
+            if int(m.group(2), 16) < A.GAME_END and glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{m.group(1)}.s")):
+                rows.append((m.group(1), Path(s).stem))
+    random.Random(seed).shuffle(rows)
+    from collections import Counter
+    from multiprocessing import Pool
+    c = Counter()
+    with Pool(M.JOBS) as pool:
+        for name, r in pool.imap_unordered(_self_one, rows[:n]):
+            c[r.status] += 1
+            if r.status != "pass":
+                print(name, r.summary(), flush=True)
+    print(dict(c))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--self-sample":
+        self_sample(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1)
+    else:
+        n = int(sys.argv[sys.argv.index("-n") + 1]) if "-n" in sys.argv else 64
+        print(check(sys.argv[1], Path(sys.argv[2]).read_text(), seeds=n).summary())
