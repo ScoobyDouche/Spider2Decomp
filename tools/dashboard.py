@@ -333,7 +333,7 @@ def gather():
             CPUHIST.append([now, sum(c) / max(1, len(c)), mp]); del CPUHIST[:-600]
             rom = ROOT / "build/SLUS_207.76.rom"
             st = {
-                "time": now, "done": done, "total": total,
+                "time": now, "done": done, "total": total, "equiv": P.equiv_count(),
                 "map": "".join(map(str, status)), "sizes": [s for _, s in FUNCS], "addrs": [a for a, _ in FUNCS],
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
@@ -438,7 +438,7 @@ let FIRST=/*STATE*/null;
 async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch('/api/state')).json()}catch(e){return}
  if(!S||S.done==null)return;
  if(S.error)console.warn(S.error);const pct=100*S.done/S.total;$('pct').textContent=pct.toFixed(2)+'%';
- $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions';$('pbar').style.width=pct+'%';
+ $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';
  const goal=Math.ceil(S.total/2);$('goal').textContent=S.done>=goal?'50% reached':(goal-S.done)+' to 50%  ·  '+S.near+' unplaced within distance 4';
  $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
  $('clock').textContent=new Date().toLocaleTimeString();drawMap();

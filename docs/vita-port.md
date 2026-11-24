@@ -23,6 +23,14 @@ matching decomp stays the source of truth; the port is a second build of the sam
 
 ## Architecture
 
+Port builds of `src/` define both `SM2_PORT` and `NON_MATCHING`. A `#ifdef NON_MATCHING` block holds C++
+that is functionally equivalent to the original but not byte-matched: it was checked by
+`tools/eqcheck.py` (the draft and the game's own code run side by side in `tools/ee.py` on random
+states, with calls intercepted and compared), and `tools/eq_batch.py` places such blocks. The
+matching ROM build never sees them (its `#else` keeps the `INCLUDE_ASM`), and an exact match later
+replaces the whole block. `autodecomp.port_compiles` is the ARM compile check each block passes.
+
+
 1. Decompiled C (`src/`), built with `-DSM2_PORT`.
 2. Not-yet-decompiled functions: a symbolic static recompiler turns each splat `.s` into C
    that works on host pointers (registers are host values; `lui/addiu %hi/%lo(D_x)` = `&D_x`).

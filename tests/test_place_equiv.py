@@ -49,6 +49,14 @@ class PlaceEquivalent(unittest.TestCase):
         self.assertEqual(len(re.findall(rf'^extern "C" [^\n;]*\b{NAME}\([^)]*\)\s*\{{', t, re.M)), 1)
         self.assertTrue(self.matches())
 
+    def test_progress_excludes_nonmatching(self):
+        import progress as P
+        done0, total0 = P.counts()
+        eq0 = P.equiv_count()
+        self.assertTrue(A.place_equivalent(NAME, self.exact, "eq test"))
+        self.assertEqual(P.counts(), (done0, total0))
+        self.assertEqual(P.equiv_count(), eq0 + 1)
+
 
 class Helpers(unittest.TestCase):
     def test_strip_nonmatching(self):

@@ -41,6 +41,19 @@ def counts():
     return game(done), game(done) + game(left)
 
 
+eq_re = re.compile(r"#ifdef NON_MATCHING\n(?:(?!#else\n).)*?\n#else\n"
+                   r'INCLUDE_ASM\("[^"]+", func_([0-9A-F]{8})\);\n#endif', re.S)
+
+
+def equiv_count():
+    """Game functions with a functionally equivalent (NON_MATCHING) body:
+    C++ for the port, not yet byte-matched (counts() leaves them out)."""
+    eq = set()
+    for f in (ROOT / "src").rglob("*.cpp"):
+        eq |= {int(a, 16) for a in eq_re.findall(f.read_text(errors="replace"))}
+    return sum(1 for a in eq if a < GAME_END)
+
+
 def jobs():
     now = time.time()
     for p in sorted((ROOT / "build").glob("*.err")) + sorted((ROOT / "build").glob("*.log")):
@@ -62,6 +75,9 @@ def jobs():
 def report():
     done, total = counts()
     lines = [f"game functions in C++  {bar(done, total)}"]
+    eq = equiv_count()
+    if eq:
+        lines.append(f"C++ for the port       {bar(done + eq, total)}  ({eq:,} equivalent)")
     for name, n, tot, eta in jobs():
         lines.append(f"{name:<22} {bar(n, tot)}" + (f"  eta {eta}" if eta else ""))
     if len(lines) == 1:
