@@ -642,6 +642,61 @@ def own_data(code, asm):
     return f'__asm__(".section .rodata\\n"\n{body}        ".section .text");\n' + code
 
 
+# ---- the functionally equivalent tier (docs/superpowers/specs/2026-11-24-equivalent-tier-design.md)
+
+def NM_BLOCK_RE(name):
+    """A function's `#ifdef NON_MATCHING ... #else INCLUDE_ASM ... #endif` block."""
+    return re.compile(r"#ifdef NON_MATCHING\n(?:(?!#ifdef NON_MATCHING|#else\n).)*?\n#else\n"
+                      rf'INCLUDE_ASM\("[^"]+", {name}\);\n#endif', re.S)
+
+
+def strip_nonmatching(text):
+    """`text` as the matching build sees it: each NON_MATCHING block's #else part only."""
+    return re.sub(r"#ifdef NON_MATCHING\n(?:(?!#else\n).)*?\n#else\n(.*?)\n#endif", r"\1", text, flags=re.S)
+
+
+VITA_GXX = Path.home() / "vitasdk/bin/arm-vita-eabi-g++"
+
+
+def port_compiles(cpp):
+    """Whether a draft compiles for the Vita port (SM2_PORT, NON_MATCHING)."""
+    import m2c_batch
+    with tempfile.TemporaryDirectory() as wd:
+        src = os.path.join(wd, "t.cpp")
+        with open(src, "w") as f:
+            f.write(m2c_batch.PRELUDE + cpp)
+        r = subprocess.run([str(VITA_GXX), "-DSM2_PORT", "-DNON_MATCHING", "-fsigned-char", "-fpermissive", "-w",
+                            "-I", str(ROOT / "include"), "-c", src, "-o", os.path.join(wd, "t.o")],
+                           capture_output=True, text=True)
+        return r.returncode == 0
+
+
+def place_equivalent(name, cpp, summary):
+    """Put `cpp` (checked by tools/eqcheck.py) in `name`'s file as a
+    NON_MATCHING block around its INCLUDE_ASM line. The matching build must
+    still match (it never sees the block) and the draft must compile for the
+    port."""
+    s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    unit = Path(s).parent.name
+    p = ROOT / f"src/cod/{unit}.cpp"
+    t = p.read_text()
+    line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
+    if line not in t or NM_BLOCK_RE(name).search(t):
+        return False
+    code = privatize(cpp, name) if "__asm__" not in cpp else cpp
+    if not port_compiles(code):
+        return False
+    block = f"#ifdef NON_MATCHING\n/* equivalent: {summary} */\n{code.strip()}\n#else\n{line}\n#endif"
+    new = t.replace(line, block, 1)
+    if "M2C_" in code and '#include "m2c_macros.h"' not in new:
+        new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+    with tempfile.TemporaryDirectory() as wd:
+        if not file_matches(new, unit, wd):
+            return False
+    p.write_text(new)
+    return True
+
+
 def place(name, code):
     """Swap `name`'s INCLUDE_ASM line for `code` if the whole file still
     matches. Declarations in `code` of names the file already declares are
@@ -652,11 +707,15 @@ def place(name, code):
     p = ROOT / f"src/cod/{unit}.cpp"
     t = p.read_text()
     line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
+    nm = NM_BLOCK_RE(name).search(t)
+    if nm:                                 # an equivalent body: the exact one replaces the whole block
+        line = nm.group(0)
     if line not in t:
         return False
     # (only declarations ahead of the function count: one further down,
-    # from a function placed after it, isn't visible yet)
-    have = decls(t.partition(line)[0])
+    # from a function placed after it, isn't visible yet; nor one inside a
+    # NON_MATCHING block, which the matching build never sees)
+    have = decls(strip_nonmatching(t.partition(line)[0]))
     keep = []
     for l in code.rstrip("\n").split("\n"):
         m = decl_re.match(l)
