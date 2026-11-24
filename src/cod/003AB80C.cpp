@@ -174,7 +174,31 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003AB80C", D_0065A964);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003AB80C", D_0065A96C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFA38);
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_006090DC;
+extern "C" u32 D_006090E0;
+extern "C" int * func_0041E720__003AFA38(int, u32 *) __asm__("func_0041E720");
+extern "C" s32 func_00420964__003AFA38() __asm__("func_00420964");
+extern "C" s32 func_00457AB0__003AFA38(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__003AFA38(s32, s32) __asm__("func_00457DD0");
+
+extern "C" void func_003AFA38(u32 *param_1) {
+  u32 uVar1;
+  s32 lVar2;
+  u8 auStack_20 [16];
+  
+  lVar2 = (s32)(int)auStack_20;
+  uVar1 = func_00420964__003AFA38();
+  *param_1 = uVar1;
+  func_00457AB0__003AFA38(lVar2,((s32)((void *)"__auto")),-1);
+  uVar1 = func_0041E720__003AFA38(*param_1,lVar2);
+  param_1[1] = uVar1;
+  func_00457DD0__003AFA38(lVar2,2);
+  D_006090DC = *param_1;
+  D_006090E0 = param_1[1];
+  return;
+}
 
 /* m2c --context */
 extern "C" s32 *func_003AFAA8(void *arg0) {
