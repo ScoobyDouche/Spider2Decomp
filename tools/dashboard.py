@@ -373,8 +373,8 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 @container (max-width:340px){.tokg{grid-template-columns:1fr 1fr!important}.tokg .o{display:none}}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
 </style></head><body>
-<header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim" id="cnt"></span></div>
-<div style="flex:1;min-width:120px"><div class="bar" style="height:10px"><i id="pbar" style="width:0"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
+<header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
+<div style="flex:1;min-width:120px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
 <div id="now" style="color:var(--b);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
@@ -438,7 +438,7 @@ let FIRST=/*STATE*/null;
 async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch('/api/state')).json()}catch(e){return}
  if(!S||S.done==null)return;
  if(S.error)console.warn(S.error);const pct=100*S.done/S.total;$('pct').textContent=pct.toFixed(2)+'%';
- $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';
+ $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';const vp=100*(S.done+(S.equiv||0))/S.total;$('vbar').style.width=(vp-pct)+'%';$('vpct').textContent=S.equiv?vp.toFixed(2)+'%':'';$('vlbl').textContent=S.equiv?'for Vita':'';
  const goal=Math.ceil(S.total/2);$('goal').textContent=S.done>=goal?'50% reached':(goal-S.done)+' to 50%  ·  '+S.near+' unplaced within distance 4';
  $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
  $('clock').textContent=new Date().toLocaleTimeString();drawMap();
