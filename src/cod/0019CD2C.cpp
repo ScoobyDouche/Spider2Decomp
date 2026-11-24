@@ -66,6 +66,16 @@ extern "C" s32 func_001A17FC(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A182C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+
+extern "C" bool func_001A2010(s32 param_1,int param_2) {
+  return *(int *)(param_2 + 0x74) < 4 && 0 < *(int *)(param_2 + 0x74);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A2010);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A202C);

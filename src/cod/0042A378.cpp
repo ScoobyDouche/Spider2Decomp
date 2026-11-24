@@ -109,7 +109,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042B958);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042BCCC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+struct E_42BF80 { char pad[0x58]; E_42BF80 *self; s32 a; char p2[0xE4-0x60]; s32 b; s32 c; };
+struct C_42BF80 {
+    char pad[0x970]; E_42BF80 *pool[0x15]; s32 n;
+    E_42BF80 *alloc() {
+        if (n >= 10) return NULL;
+        E_42BF80 *e = pool[n++];
+        if (e != NULL) { e->a = 0; e->b = 0; e->self = e; }
+        return e;
+    }
+};
+extern "C" void func_0042BF80(C_42BF80 *arg0, s32 arg1) {
+    arg0->alloc()->c = arg1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042BF80);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042BFC4);
 

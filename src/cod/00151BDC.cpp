@@ -1,3 +1,29 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_0062EFC8;
+extern "C" s32 func_001501E8__00151BDC() __asm__("func_001501E8");
+extern "C" void func_003B239C__00151BDC(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__00151BDC(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__00151BDC(void *, s32, s32) __asm__("func_003B2608");
+
+extern "C" s64 func_00151BDC(s64 param_1) {
+  u8 *puVar1;
+  u8 auStack_40 [32];
+  
+  func_001501E8__00151BDC();
+  *(u8 **)((int)param_1 + 0x10) = &D_0062EFC8;
+  func_003B239C__00151BDC(auStack_40);
+  func_003B2608__00151BDC(auStack_40,0x629588,0x2f);
+  puVar1 = (u8 *)((int)param_1 + 0x18);
+  if (auStack_40 != puVar1) {
+    func_003B23C4__00151BDC(puVar1,auStack_40);
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00151BDC", func_00151BDC);
+#endif

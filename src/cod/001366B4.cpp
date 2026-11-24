@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003B239C__001366B4(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001366B4(void *, s32, s32) __asm__("func_003B2608");
+extern "C" M2C_UNK D_006259C8__001366B4 __asm__("D_006259C8");
+
+extern "C" s32 *func_001366B4(void *arg0) {
+    func_003B239C__001366B4(arg0);
+    func_003B2608__001366B4(arg0, (s32) &D_006259C8__001366B4, 0x2F);
+    func_003B2608__001366B4(arg0 + 0x20, (s32) &D_006259C8__001366B4, 1);
+    func_003B2608__001366B4(arg0 + 0x40, (s32) &D_006259C8__001366B4, 1);
+    func_003B2608__001366B4(arg0 + 0x60, (s32) &D_006259C8__001366B4, 1);
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x90) = 0;
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001366B4);
+#endif
 
 /* ghidra */
 typedef void code(...);
@@ -276,7 +299,25 @@ extern "C" s32 *func_00136B78(void *arg0, s32 arg1) {
     return (s32 *) arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 *func_00136BB8(void *arg0, s32 arg1) {
+    void *temp_6;
+
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    temp_6 = arg0 + 0xC;
+    M2C_FIELD(temp_6, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(temp_6, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+    M2C_FIELD(arg0, s32 *, 4) = -1;
+    M2C_FIELD(arg0, f32 *, 8) = 1.0f;
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00136BB8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00136BFC);
 
@@ -309,7 +350,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001383EC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001386B8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00138A58(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    if (arg3 < 3) {
+        if (arg3 > 0) {
+            M2C_FIELD(arg0, s32 *, 0x2C) = arg2;
+            M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg1, void **, 0x1C), void **, 4), s32 *, 0x38);
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0x1C) = 1.0f;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00138A58);
+#endif
 
 extern "C" M2C_UNK (*D_005DF730)();
 

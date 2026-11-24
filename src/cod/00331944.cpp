@@ -119,7 +119,37 @@ extern "C" void func_00331F68(void) {
     func_00331F28__ext();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00331F84(...);
+extern "C" int D_005E2710;
+extern "C" s32 * func_0030A308__00331F84(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0030A308");
+extern "C" s32 func_00430518__00331F84(s32, s32, s32, s32) __asm__("func_00430518");
+
+extern "C" void func_00331F84(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
+                  s32 param_7,s32 param_8) {
+  s32 *plVar1;
+  s32 lVar2;
+  int iVar3;
+  int *piVar4;
+  
+  *(u8 *)((int)param_1 + 8) = 0;
+  iVar3 = D_005E2710 + 0xa8;
+  plVar1 = func_0030A308__00331F84((s32)(int)param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8)
+  ;
+  lVar2 = func_00430518__00331F84((s32)iVar3,0,(s32)(int)plVar1,0x2000);
+  piVar4 = (int *)lVar2;
+  piVar4[0x2f] = piVar4[0x2f] | 200;
+  (**(code_00331F84 **)(*piVar4 + 0x7c))((int)piVar4 + (int)*(short *)(*piVar4 + 0x78),0,0);
+  iVar3 = piVar4[0xe];
+  *(u32 *)((int)param_1 + 4) = 0;
+  *(int *)param_1 = iVar3;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331F84);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00331944", D_00649CB8);
 
@@ -139,7 +169,31 @@ extern "C" void func_0033256C(s32 *arg0) {
     *arg0 = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003325AC(...);
+extern "C" int D_005E2710;
+extern "C" void func_00391A80__003325AC(void *, void *, void *) __asm__("func_00391A80");
+extern "C" s32 func_0040FE04__003325AC(void *) __asm__("func_0040FE04");
+
+extern "C" void func_003325AC(void *param_1,s32 param_2,s32 param_3) {
+  s32 lVar1;
+  int *piVar2;
+  
+  lVar1 = func_0040FE04__003325AC(param_1);
+  if (lVar1 != 0) {
+    piVar2 = (int *)lVar1;
+    func_00391A80__003325AC(piVar2,(void *)param_2,(void *)param_3);
+    (**(code_003325AC **)(*piVar2 + 0x2d4))
+              ((int)piVar2 + (int)*(short *)(*piVar2 + 0x2d0),*(u32 *)(D_005E2710 + 0x1c4),
+               0,0);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_003325AC);
+#endif
 
 extern "C" M2C_UNK func_0033264C(s32);
 

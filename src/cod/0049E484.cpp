@@ -86,7 +86,31 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0049E484", D_006728C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049E714);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003C7F94__0049EC14(s32) __asm__("func_003C7F94");
+extern "C" s32 D_006093F4__0049EC14 __asm__("D_006093F4");
+extern "C" s32 D_006093F8__0049EC14 __asm__("D_006093F8");
+extern "C" s32 D_006093FC__0049EC14 __asm__("D_006093FC");
+extern "C" s32 D_00609400__0049EC14 __asm__("D_00609400");
+extern "C" s32 D_00609404__0049EC14 __asm__("D_00609404");
+extern "C" s32 D_00609408__0049EC14 __asm__("D_00609408");
+extern "C" s32 D_00680688__0049EC14 __asm__("D_00680688");
+
+extern "C" void func_0049EC14() {
+    D_006093F4__0049EC14 = 0;
+    D_006093F8__0049EC14 = 0;
+    D_006093FC__0049EC14 = 0;
+    D_00609400__0049EC14 = 0;
+    D_00609404__0049EC14 = 0;
+    func_003C7F94__0049EC14(D_00680688__0049EC14);
+    D_00680688__0049EC14 = 0;
+    D_00609408__0049EC14 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049EC14);
+#endif
 
 extern "C" s32 func_0049EC70(s32 arg0) {
     return arg0 >= 0x12;

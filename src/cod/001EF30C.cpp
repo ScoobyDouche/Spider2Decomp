@@ -5,7 +5,24 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001EF30C", D_00632800);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001EF30C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.92 */
+/* ghidra */
+typedef void code(...);
+
+extern "C" u32 func_001F06EC(int param_1) {
+  u32 uVar1;
+  
+  uVar1 = 1;
+  if ((*(int *)(param_1 + 0xc0) == 4) &&
+     (uVar1 = 0, *(char *)(*(int *)(*(int *)(param_1 + 0x100) + 0x32c) + 0x139) != '\0')) {
+    uVar1 = 1;
+  }
+  return uVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F06EC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F071C);
 

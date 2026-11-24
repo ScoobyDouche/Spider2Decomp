@@ -11,7 +11,33 @@ extern "C" void func_0018E5F0(s32 arg0) {
     func_00191BE0(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" void func_00181174__0018E61C(void *) __asm__("func_00181174");
+extern "C" void func_00191C0C__0018E61C() __asm__("func_00191C0C");
+
+extern "C" void func_0018E61C(s32 param_1) {
+  int iVar1;
+  
+  func_00191C0C__0018E61C();
+  func_00181174__0018E61C(param_1);
+  iVar1 = (int)param_1;
+  *(u32 *)(iVar1 + 0xdc) = 0;
+  *(u32 *)(iVar1 + 0xb4) = 0;
+  *(u8 *)(iVar1 + 0xe2) = 1;
+  *(u32 *)(iVar1 + 0xb8) = 0;
+  *(u32 *)(iVar1 + 0xbc) = 0;
+  *(u32 *)(iVar1 + 0xc0) = 0;
+  *(u8 *)(iVar1 + 0xe1) = 0;
+  *(u8 *)(iVar1 + 0xec) = 0;
+  *(u32 *)(iVar1 + 0xd8) = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018E398", func_0018E61C);
+#endif
 
 extern "C" s32 func_0044F0EC__0018E670(void *) __asm__("func_0044F0EC");
 struct S_18E670 { char p[0x58]; void *m58; void *m5C; s32 m60; s32 m64; };

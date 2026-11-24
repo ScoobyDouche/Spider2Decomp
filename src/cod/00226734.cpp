@@ -1,7 +1,54 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_00226734(...);
+extern "C" void func_001665BC__00226734(s32, s32, s32) __asm__("func_001665BC");
+extern "C" s32 func_0016D42C__00226734(s32, s32) __asm__("func_0016D42C");
+extern "C" s32 func_0016D5D0__00226734(s32) __asm__("func_0016D5D0");
+extern "C" s32 func_00302E54__00226734(void *) __asm__("func_00302E54");
+extern "C" void func_003B2514__00226734(s32, s32) __asm__("func_003B2514");
+extern "C" s32 func_003C7EA0__00226734(s32) __asm__("func_003C7EA0");
+
+extern "C" u8 D_00638B70;
+extern "C" u8 D_00639F10;
+extern "C" void func_00226734(s32 param_1) {
+  int *piVar1;
+  u32 uVar2;
+  s32 uVar3;
+  s32 lVar4;
+  int iVar5;
+  int iVar6;
+  u8 auStack_40 [32];
+  
+  iVar6 = (int)param_1;
+  piVar1 = (int *)(**(code_00226734 **)(*(int *)(iVar6 + 0x10) + 0x6c))
+                            (iVar6 + *(short *)(*(int *)(iVar6 + 0x10) + 0x68));
+  uVar3 = (**(code_00226734 **)(*piVar1 + 0x234))((int)piVar1 + (int)*(short *)(*piVar1 + 0x230));
+  lVar4 = func_00302E54__00226734(uVar3);
+  if (lVar4 == 0) {
+    uVar3 = func_003C7EA0__00226734(0x188);
+    uVar3 = func_0016D42C__00226734(uVar3,param_1);
+    iVar5 = (int)uVar3;
+    (**(code_00226734 **)(*(int *)(iVar5 + 0x10) + 0x94))
+              (iVar5 + *(short *)(*(int *)(iVar5 + 0x10) + 0x90),param_1);
+    (**(code_00226734 **)(*(int *)(iVar5 + 0x10) + 0xb4))(iVar5 + *(short *)(*(int *)(iVar5 + 0x10) + 0xb0));
+    func_0016D5D0__00226734(uVar3);
+    func_003B2514__00226734(auStack_40,((s32)&D_00638B70));
+    func_001665BC__00226734(uVar3,1,auStack_40);
+    func_003B2514__00226734(auStack_40,((s32)&D_00639F10));
+    func_001665BC__00226734(uVar3,3,auStack_40);
+    uVar2 = (**(code_00226734 **)(*(int *)(iVar6 + 0x10) + 0x3c))
+                      (iVar6 + *(short *)(*(int *)(iVar6 + 0x10) + 0x38),uVar3);
+    *(u32 *)(iVar6 + 0xd0) = uVar2;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00226734", func_00226734);
+#endif
 
 /* m2c --context */
 extern "C" void func_0022683C(void *arg0) {

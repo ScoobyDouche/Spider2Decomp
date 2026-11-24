@@ -113,7 +113,28 @@ extern "C" void func_003CCC18(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+struct S3CCC34 { s32 a, b; s32 n; s32 e[15]; };
+extern "C" s32 func_003CCC34(S3CCC34 *s, s32 x) {
+    s32 i = 0;
+    if (s->n > 0) {
+        s32 *p = s->e;
+        do {
+            if (x == *p) goto done;
+            i++;
+            p++;
+        } while (i < s->n);
+    }
+    if (s->n < 15) {
+        s->e[s->n++] = x;
+    }
+done:
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCC34);
+#endif
 
 extern "C" M2C_UNK func_003D8F14__003CCC88(void *) __asm__("func_003D8F14");
 extern "C" M2C_UNK D_0065C618__003CCC88 __asm__("D_0065C618");

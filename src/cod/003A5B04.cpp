@@ -133,7 +133,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8B08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8C8C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.96 */
+/* ghidra */
+typedef void code_003A8E04(...);
+extern "C" s32 * func_003C8B10__003A8E04(void *, void *, void *) __asm__("func_003C8B10");
+extern "C" s32 func_0058BAD8__003A8E04(s32, s32, s32) __asm__("func_0058BAD8");
+
+extern "C" void func_003A8E04(void *param_1,s32 param_2) {
+  void *pvVar1;
+  void *pvVar2;
+  int iVar3;
+  void *pvVar4;
+  u32 auStack_20 [4];
+  
+  auStack_20[0] = (u32)param_2;
+  pvVar2 = func_003C8B10__003A8E04(*(void **)((int)param_1 + 0x28),*(void **)((int)param_1 + 0x2c),auStack_20)
+  ;
+  pvVar1 = *(void **)((int)param_1 + 0x2c);
+  pvVar4 = (void *)((int)pvVar2 + 4);
+  if (pvVar2 != pvVar1) {
+    if (pvVar4 == pvVar1) {
+      iVar3 = *(int *)((int)param_1 + 0x2c);
+    }
+    else {
+      if (pvVar1 != pvVar4) {
+        func_0058BAD8__003A8E04(pvVar2,pvVar4,(int)pvVar1 - (int)pvVar4);
+      }
+      iVar3 = *(int *)((int)param_1 + 0x2c);
+    }
+    *(int *)((int)param_1 + 0x2c) = iVar3 + -4;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8E04);
+#endif
 
 extern "C" void func_003C8C44(void *, s32 *);
 extern "C" void func_003A8E6C(void *arg0, s32 arg1) { func_003C8C44(M2C_FIELD(arg0, void **, 0x24), &arg1); }
@@ -144,4 +179,21 @@ extern "C" void func_003A8E90(void *arg0, s32 arg1) {
     func_003C8CB0__003A8E90(M2C_FIELD(arg0, void **, 0x24), &arg1);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 *func_003C8D4C__003A8EB4(s32, void *) __asm__("func_003C8D4C");
+
+extern "C" s32 func_003A8EB4(void *arg0, s32 arg1) {
+    s32 sp[2];
+    s32 *temp_2;
+
+    sp[0] = arg1;
+    temp_2 = func_003C8D4C__003A8EB4(M2C_FIELD(arg0, s32 *, 0x24), sp);
+    if (!(temp_2 == NULL)) {
+        return *temp_2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8EB4);
+#endif

@@ -1,7 +1,35 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_00211FB8(...);
+extern "C" void func_00104D80__00211FB8(void *, s32) __asm__("func_00104D80");
+extern "C" s32 func_00106CC4__00211FB8(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_001C0AB0__00211FB8() __asm__("func_001C0AB0");
+extern "C" void func_003B2608__00211FB8(s32, s32, u8) __asm__("func_003B2608");
+
+extern "C" u8 D_00639068;
+extern "C" void func_00211FB8(int param_1) {
+  s32 uVar1;
+  u8 auStack_40 [32];
+  
+  func_001C0AB0__00211FB8();
+  uVar1 = (**(code_00211FB8 **)(*(int *)(param_1 + 0x10) + 100))
+                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  func_003B2608__00211FB8(auStack_40,((s32)&D_00639068),1);
+  func_00106CC4__00211FB8(uVar1,auStack_40,7,0x209,0,0,0,0);
+  *(u32 *)(param_1 + 0x48) = 0;
+  *(u8 *)(param_1 + 0x54) = 0;
+  uVar1 = (**(code_00211FB8 **)(*(int *)(param_1 + 0x10) + 100))
+                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
+  func_00104D80__00211FB8(uVar1,1);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00211FB8", func_00211FB8);
+#endif
 
 /* m2c --context */
 extern "C" void func_0021206C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5) {

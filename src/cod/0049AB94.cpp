@@ -1,7 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0049AB94(...);
+extern "C" u32 D_006725B8__0049AB94 __asm__("D_006725B8");
+
+extern "C" s32 func_0049AB94(s32 param_1,void *param_2) {
+  *(u32 *)((int)param_2 + 4) = D_006725B8__0049AB94;
+  *(u32 *)param_2 = 1;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0049AB94", func_0049AB94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049AB94", func_0049ABB0);
 

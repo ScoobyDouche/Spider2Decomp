@@ -45,7 +45,18 @@ extern "C" s32 func_00134824(void *arg0, s32 arg1) {
     return func_0013472C__00134824(arg0, arg1 + 0x10);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_00132BCC__0013484C(void *) __asm__("func_00132BCC");
+extern "C" void func_001348A8__0013484C(void *, s32, void *) __asm__("func_001348A8");
+extern "C" s32 func_00324558__0013484C(void *, s32, s32) __asm__("func_00324558");
+extern "C" void func_0013484C(s32 arg0, s32 arg1, s32 arg2) {
+    func_001348A8__0013484C((void *) arg0, func_00324558__0013484C(func_00132BCC__0013484C((void *) arg0), arg1, 1), (void *) arg2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00132BD8", func_0013484C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00132BD8", D_0062740C);
 

@@ -164,6 +164,34 @@ extern "C" void func_0030474C(s32 arg0) {
     func_002F20A4(arg0 + 0x20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_00304768);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_002F20C8__00304768(s32, s32, s32, s32, s32) __asm__("func_002F20C8");
 
+extern "C" void func_00304768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 t = arg0 + 0x20;
+    func_002F20C8__00304768(t, arg1, t, arg4, arg2);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_00304768);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" int D_005E1CB8;
+extern "C" u8 D_0064E938;
+extern "C" void func_00328B3C__00304790(void *) __asm__("func_00328B3C");
+extern "C" u8 D_00648160;
+struct S_00304790 { void *vt; u32 v; u8 a; u8 pad[3]; s32 c; u16 d; u8 e, f; u8 g; };
+extern "C" S_00304790 *func_00304790(S_00304790 *p, u32 v) {
+  void *vt = &D_0064E938;
+  p->a = 1; p->f = 0; p->e = 0; p->g = 0;
+  p->v = v;
+  p->vt = vt;
+  p->c = 0; p->d = 0;
+  if (D_005E1CB8 == 0) func_00328B3C__00304790(&D_00648160);
+  return p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030429C", func_00304790);
+#endif

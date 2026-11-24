@@ -21,7 +21,14 @@ extern "C" void func_003E8A5C(s32 arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E8688", D_006617B4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 D_00608940;
+extern "C" s32 func_004326F8__003E8A98(s32, s32) __asm__("func_004326F8");
+extern "C" void func_003E8A98(void *self, f32 *out) { s32 n; if ((n = func_004326F8__003E8A98(D_00608940, 13)) > 0) *out = 1.0f / (f32)n; }
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E8A98);
+#endif
 
 extern "C" void func_003BE138__003E8AF0(f32) __asm__("func_003BE138");
 extern "C" void func_003BFC24__003E8AF0(f32) __asm__("func_003BFC24");

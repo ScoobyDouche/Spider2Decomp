@@ -1,8 +1,53 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00373D28", func_00373D28);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00373D28(...);
+extern "C" int D_005E20C4__00373D28 __asm__("D_005E20C4");
+extern "C" void func_00382084__00373D28(s32, s32, s32, s32, s32, s32, s32, int) __asm__("func_00382084");
+extern "C" void func_00382CDC__00373D28(void *) __asm__("func_00382CDC");
+extern "C" s32 func_00457AB0__00373D28(s32, s32, s32) __asm__("func_00457AB0");
 
+extern "C" u8 D_00651D58__00373D28 __asm__("D_00651D58");
+extern "C" void func_00373D28(int param_1) {
+  u8 auStack_40 [16];
+  u8 auStack_30 [16];
+  
+  if (*(char *)(param_1 + 0x178) != '\0') {
+    func_00457AB0__00373D28(auStack_40,*(u32 *)(param_1 + 0x120),0xffffffffffffffff);
+    func_00457AB0__00373D28(auStack_30,((s32)&D_00651D58__00373D28),0xffffffffffffffff);
+    func_00382084__00373D28(*(u32 *)(*(int *)(D_005E20C4__00373D28 + 0xc) + 0x30),auStack_40,0,auStack_30,1,0,0
+                  ,1);
+    func_00382CDC__00373D28(*(u32 *)(*(int *)(D_005E20C4__00373D28 + 0xc) + 0x30));
+    *(u8 *)(param_1 + 0x179) = 1;
+  }
+  return;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00373D28", func_00373D28);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code__00373DD8(...);
+
+extern "C" u32 func_00373DD8(int param_1) {
+  int iVar1;
+  s32 lVar2;
+  
+  iVar1 = *(int *)(param_1 + 0x110);
+  if ((*(int *)(iVar1 + 0x50) == 0) &&
+     (lVar2 = (**(code__00373DD8 **)(*(int *)(iVar1 + 0x4c) + 0xa4))
+                        (iVar1 + *(short *)(*(int *)(iVar1 + 0x4c) + 0xa0)), lVar2 == 0)) {
+    return 0;
+  }
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00373D28", func_00373DD8);
+#endif
 
 struct Str_00373E28;
 extern "C" void func_00457DD0__00373E28(Str_00373E28 *, s32) __asm__("func_00457DD0");

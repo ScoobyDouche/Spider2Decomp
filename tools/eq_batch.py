@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""
+Place functionally equivalent C++ for unmatched game functions (the
+NON_MATCHING tier, docs/superpowers/specs/2026-11-24-equivalent-tier-design.md).
+
+Every unmatched game function's drafts — hand/parked files first, then survey
+and classify entries closest-first — go through tools/eqcheck.py; the first
+that passes (with enough of the original's instructions exercised) and
+compiles for the port is placed with autodecomp.place_equivalent.
+
+    .venv/bin/python3 tools/eq_batch.py [--maxdist 30] [--min-cover 0.75] [--seeds 64] [--dry] [@names.txt]
+
+Results go to build/equivalent.json ({name: {status, detail, cover, source}}).
+"""
+import glob
+import json
+import re
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import autodecomp as A
+import eqcheck as Q
+import m2c_batch as M
+
+ROOT = A.ROOT
+OUT = ROOT / "build/equivalent.json"
+MAX_DRAFTS = 6                      # per function: the closest few
+
+
+def opt(flag, default, kind=float):
+    return kind(sys.argv[sys.argv.index(flag) + 1]) if flag in sys.argv else default
+
+
+def unmatched():
+    names = set()
+    for s in glob.glob(str(ROOT / "src/cod/*.cpp")):
+        t = Path(s).read_text()
+        for n in re.findall(r'^INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);', t, re.M):
+            if int(n[5:], 16) < A.GAME_END and not A.NM_BLOCK_RE(n).search(t):
+                names.add(n)
+    return names
+
+
+def drafts(names, maxdist):
+    """{name: [(rank, source, cpp)]}, best first, distinct texts only."""
+    out = {n: [] for n in names}
+    for d in ("parked", "hw"):
+        for f in glob.glob(str(ROOT / f"build/{d}/func_*.cpp")):
+            n = Path(f).stem
+            if n in out:
+                out[n].append((-1, d, Path(f).read_text()))
+    sources = sorted(glob.glob(str(ROOT / "build/*survey*.json"))) + [str(ROOT / "build/classify_d30.json")]
+    for f in sources:
+        try:
+            data = json.loads(Path(f).read_text())
+        except (OSError, ValueError):
+            continue
+        for e in data if isinstance(data, list) else []:
+            if (isinstance(e, dict) and e.get("name") in out and isinstance(e.get("dist"), int)
+                    and e.get("cpp") and e.get("status", "dist") == "dist" and e["dist"] <= maxdist):
+                out[e["name"]].append((e["dist"], Path(f).stem, e["cpp"]))
+    for n, lst in out.items():
+        seen, keep = set(), []
+        for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
+            if cpp not in seen:
+                seen.add(cpp)
+                keep.append((rank, src, cpp))
+        out[n] = keep[:MAX_DRAFTS]
+    return {n: l for n, l in out.items() if l}
+
+
+def try_one(job):
+    name, cands, seeds, min_cover = job
+    last = None
+    for rank, src, cpp in cands:
+        try:
+            r = Q.check(name, cpp, seeds=seeds)
+        except Exception as e:                       # a converter/compiler oddity: next draft
+            r = Q.Result("unsupported", f"{type(e).__name__}: {e}"[:200])
+        last = (r, src, None)
+        if r.status == "pass" and r.cover >= min_cover and A.port_compiles(cpp):
+            return name, r, src, cpp
+        if r.status == "pass":
+            last = (Q.Result("low_cover" if r.cover < min_cover else "no_port", r.summary(), r.cover), src, None)
+    return name, last[0], last[1], None
+
+
+def main():
+    maxdist, min_cover = opt("--maxdist", 30, int), opt("--min-cover", 0.75)
+    seeds = opt("--seeds", 64, int)
+    names = unmatched()
+    at = [a for a in sys.argv[1:] if a.startswith("@")]
+    if at:
+        names &= set(Path(at[0][1:]).read_text().split())
+    cands = drafts(names, maxdist)
+    print(f"{len(cands)} functions with drafts (of {len(names)} unmatched)", flush=True)
+    results = json.loads(OUT.read_text()) if OUT.exists() else {}
+    passed = []
+    with Pool(M.JOBS) as pool:
+        jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items())]
+        for i, (name, r, src, cpp) in enumerate(pool.imap_unordered(try_one, jobs), 1):
+            results[name] = {"status": r.status, "detail": r.detail, "cover": round(r.cover, 3), "source": src}
+            print(f"{name} {src} {r.summary()}", flush=True)
+            if cpp:
+                passed.append((name, cpp, r.summary()))
+            if i % 25 == 0:
+                print(f"\r[{'#' * (30 * i // len(jobs)):<30}] {i}/{len(jobs)} {100 * i // len(jobs)}%  "
+                      f"{len(passed)} equivalent", file=sys.stderr, flush=True)
+    OUT.write_text(json.dumps(results, indent=0))
+    print(f"{len(passed)} equivalent of {len(cands)}")
+    if "--dry" in sys.argv:
+        return
+    by_file = {}
+    for n, cpp, summ in passed:
+        unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name
+        by_file.setdefault(unit, []).append((n, cpp, summ))
+    with Pool(M.JOBS) as pool:
+        placed = sum(pool.map(_place_file, sorted(by_file.values())))
+    print(f"placed {placed} as equivalent")
+
+
+def _place_file(items):
+    return sum(A.place_equivalent(n, c, s) for n, c, s in sorted(items))
+
+
+if __name__ == "__main__":
+    main()

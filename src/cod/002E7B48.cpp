@@ -1,7 +1,35 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.93 */
+/* m2c --context */
+extern "C" s32 * func_002E1690__002E7B48(void *, f32, f32, f32) __asm__("func_002E1690");
+extern "C" s32 func_002E1AB4__002E7B48(void *, void *, void *) __asm__("func_002E1AB4");
+extern "C" void func_0030AD58__002E7B48(void *) __asm__("func_0030AD58");
+extern "C" void func_002E7B48(void *arg0) {
+    s64 sp[2];
+    struct { f32 x, y, z; } spv10;
+    f32 sp20;
+    void *temp_16;
+    void *temp_16_2;
+    void *temp_16_3;
+
+    temp_16 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x16C);
+    if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
+        func_0030AD58__002E7B48(temp_16);
+    }
+    temp_16_2 = M2C_FIELD(temp_16, void **, 0x30);
+    func_002E1690__002E7B48(sp, 1.0f, M2C_FIELD(arg0, f32 *, 0x10), 1.5707964f);
+    spv10.x = M2C_FIELD(temp_16_2, f32 *, 0x10);
+    temp_16_3 = temp_16_2 + 0x10;
+    spv10.y = M2C_FIELD(temp_16_3, f32 *, 4);
+    spv10.z = M2C_FIELD(temp_16_3, f32 *, 8);
+    func_002E1AB4__002E7B48(&sp20, &spv10.x, sp);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E7B48", func_002E7B48);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E7B48", func_002E7C00);
 

@@ -1,7 +1,41 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_002180D4__00218AA4(s32, s32) __asm__("func_002180D4");
+extern "C" f32 func_00439630__00218AA4(void *, void *, void *, void *) __asm__("func_00439630");
+extern "C" s32 *func_00218AA4(void *arg0, s32 arg1, s32 arg2) {
+    struct { f32 x, y, z; } spv0;
+    struct { f32 x, y, z; } spv10;
+    f32 temp_f0;
+    f32 var_f20;
+    s32 var_16;
+    s32 var_17;
+
+    var_17 = 0;
+    var_f20 = 3.4028235e38f;
+    var_16 = arg1;
+    do {
+        temp_f0 = func_00439630__00218AA4((void *) arg2, (void *) var_16, arg1 + (func_002180D4__00218AA4(var_17, 4) * 0xC), &spv10.x);
+        if (temp_f0 < var_f20) {
+            var_f20 = temp_f0;
+            spv0.x = spv10.x;
+            spv0.y = spv10.y;
+            spv0.z = spv10.z;
+        }
+        var_17 += 1;
+        var_16 += 0xC;
+    } while (var_17 < 4);
+    M2C_FIELD(arg0, f32 *, 0) = spv0.x;
+    M2C_FIELD(arg0, f32 *, 4) = spv0.y;
+    M2C_FIELD(arg0, f32 *, 8) = spv0.z;
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218AA4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218B94);
 
@@ -61,7 +95,21 @@ extern "C" f32 func_00219968(void) {
     return 1.0f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_00219244__00219978(void *, void *, s32, void *, s32, s32) __asm__("func_00219244");
+extern "C" f32 func_00219978(s32 arg0, s32 arg1, s32 arg2) {
+    f32 var_f0;
+    var_f0 = 0.0f;
+    if (!(func_00219244__00219978((void *) arg1, (s32) arg2, -1, 0, 0, 0) == 0)) {
+        return var_f0;
+    }
+    var_f0 = 1.0f;
+    return var_f0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219978);
+#endif
 
 struct Unk002199BC_0;
 struct Unk002199BC_0 {
@@ -163,7 +211,34 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00218AA4", D_006393E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A224);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.96 */
+/* ghidra */
+typedef void code(...);
+
+extern "C" u32 func_0021A3D0(int *param_1) {
+  int iVar1;
+  u32 uVar2;
+  
+  if (param_1[5] - param_1[4] >> 2 == 0) {
+    iVar1 = *param_1;
+  }
+  else {
+    if ((*(u16 *)(*(int *)(param_1[5] + -4) + 0x60) >> 3 & 1) == 0) {
+      return 0;
+    }
+    iVar1 = *param_1;
+  }
+  uVar2 = 1;
+  if ((param_1[1] - iVar1 >> 2 != 0) &&
+     (uVar2 = 0, (*(u16 *)(*(int *)(param_1[1] + -4) + 0x60) >> 3 & 1) != 0)) {
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A3D0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A440);
 

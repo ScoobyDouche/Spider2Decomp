@@ -36,6 +36,31 @@ extern "C" void func_0037DBB0(M2C_UNK *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" M2C_UNK D_00656C90__0037DBD4 __asm__("D_00656C90");
+
+extern "C" s32 *func_0037DBD4(void *arg0) {
+    void *temp_3;
+
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0) = 1;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_00656C90__0037DBD4;
+    temp_3 = arg0 + 8;
+    M2C_FIELD(temp_3, s32 *, 4) = 0;
+    M2C_FIELD(temp_3, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(temp_3, s32 *, 8) = 0;
+    M2C_FIELD(temp_3, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0037DB3C", func_0037DBD4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0037DB3C", func_0037DC1C);

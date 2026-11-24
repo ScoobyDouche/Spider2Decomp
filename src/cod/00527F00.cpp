@@ -14,7 +14,31 @@ extern "C" void func_00527F00(M2C_UNK **arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" int D_0061237C;
+extern "C" u8 D_0067B520;
+extern "C" void func_003C7EF0__00527F30(s32) __asm__("func_003C7EF0");
+
+extern "C" void func_00527F30(s32 param_1,u32 param_2) {
+  int iVar1;
+  u32 *puVar2;
+  
+  iVar1 = D_0061237C;
+  puVar2 = (u32 *)param_1;
+  puVar2[4] = puVar2[4] - D_0061237C;
+  puVar2[3] = puVar2[3] - iVar1;
+  *puVar2 = &D_0067B520;
+  if ((param_2 & 1) != 0) {
+    func_003C7EF0__00527F30(param_1);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00527F00", func_00527F30);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00527F00", func_00527F84);
 

@@ -1,7 +1,25 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_00457E60__00465480(s32, s32) __asm__("func_00457E60");
+extern "C" M2C_UNK D_00609048__00465480 __asm__("D_00609048");
+extern "C" s32 D_00609074__00465480 __asm__("D_00609074");
+extern "C" s32 D_00609078__00465480 __asm__("D_00609078");
+extern "C" s32 D_0060907C__00465480 __asm__("D_0060907C");
+extern "C" M2C_UNK D_0066AE98__00465480 __asm__("D_0066AE98");
+
+extern "C" void func_00465480() {
+    func_00457E60__00465480((s32) &D_00609048__00465480, (s32) &D_0066AE98__00465480);
+    D_00609074__00465480 = 0;
+    D_00609078__00465480 = 0;
+    D_0060907C__00465480 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00465480", func_00465480);
+#endif
 
 extern "C" M2C_UNK func_00457E60(M2C_UNK *, M2C_UNK *);
 extern "C" M2C_UNK D_00609048;

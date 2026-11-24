@@ -61,7 +61,36 @@ extern "C" void func_004922E8(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00492304(...);
+extern "C" int D_00608314;
+extern "C" int D_005E20C4;
+extern "C" s32 func_0038D478__00492304(void *, s32) __asm__("func_0038D478");
+extern "C" s32 func_00457AB0__00492304(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00492304(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457E14__00492304(s32, void *) __asm__("func_00457E14");
+
+extern "C" u32 func_00492304(s64 param_1,int param_2) {
+  int iVar1;
+  int iVar2;
+  s64 uVar3;
+  u8 auStack_20 [16];
+  
+  iVar2 = D_00608314;
+  iVar1 = *(int *)(param_2 + 0x104);
+  *(int *)(param_2 + 0x104) = iVar1 + -4;
+  uVar3 = func_0038D478__00492304(*(u32 *)(iVar2 + 0x100),(int)*(float *)(iVar1 + -4));
+  iVar1 = **(int **)(D_005E20C4 + 0xc);
+  func_00457AB0__00492304(auStack_20,uVar3,0xffffffffffffffff);
+  func_00457E14__00492304(iVar1 + 0x240,auStack_20);
+  func_00457DD0__00492304(auStack_20,2);
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492304);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -211,7 +240,25 @@ extern "C" void func_00492634(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_002EB5EC__00492650(void *) __asm__("func_002EB5EC");
+extern "C" void func_002ED7FC__00492650(void *, s32) __asm__("func_002ED7FC");
+extern "C" s32 func_003A7590__00492650(s32, s32) __asm__("func_003A7590");
+extern "C" void *D_00608308__00492650 __asm__("D_00608308");
+
+extern "C" s32 func_00492650() {
+    void *temp_2;
+
+    temp_2 = func_003A7590__00492650(M2C_FIELD(M2C_FIELD(D_00608308__00492650, void **, 0x78), s32 *, 0x60), 0);
+    func_002ED7FC__00492650(temp_2, 0);
+    func_002EB5EC__00492650(temp_2);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492650);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

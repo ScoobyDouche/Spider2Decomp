@@ -184,7 +184,22 @@ extern "C" void func_00361770(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003617A4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0034BE34__00361984(void *, s32, s32) __asm__("func_0034BE34");
+extern "C" void func_00361984(void *arg0, s32 arg1) {
+    func_0034BE34__00361984(M2C_FIELD(arg0, void **, 0x69F0), arg1 == 0, 0);
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s8 *, 0x6AC4) = 1;
+    } else {
+        M2C_FIELD(arg0, s8 *, 0x6AC4) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x6AB8) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361984);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003619D8);
 

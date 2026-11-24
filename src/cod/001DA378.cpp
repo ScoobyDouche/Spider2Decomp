@@ -108,7 +108,30 @@ extern "C" void func_001DA530(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xB8) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_001C87AC__001DA558(void *) __asm__("func_001C87AC");
+extern "C" s32 D_005E1CB8__001DA558 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00636698__001DA558 __asm__("D_00636698");
+
+extern "C" void *func_001DA558(void *arg0) {
+    func_001C87AC__001DA558(arg0);
+    M2C_FIELD(arg0, s8 *, 0x64) = 0;
+    M2C_FIELD(arg0, s8 *, 0x65) = 0;
+    M2C_FIELD(arg0, s8 *, 0x66) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00636698__001DA558;
+    if (D_005E1CB8__001DA558 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x58) = 0;
+        M2C_FIELD(arg0, s8 *, 0x66) = 0;
+        M2C_FIELD(arg0, s8 *, 0x64) = 0;
+        M2C_FIELD(arg0, f32 *, 0x60) = 0.35f;
+        M2C_FIELD(arg0, f32 *, 0x5C) = -9999.0f;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001DA378", func_001DA558);
+#endif
 
 extern "C" M2C_UNK func_001C8888__001DA5D4(void *) __asm__("func_001C8888");
 extern "C" M2C_UNK D_00636698__001DA5D4 __asm__("D_00636698");

@@ -3,7 +3,32 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001EC830);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+typedef s32 code_001ECDF4(s32);
+typedef s32 code2_001ECDF4(s32, s32);
+extern "C" void func_00104D80__001ECDF4(void *, s32) __asm__("func_00104D80");
+extern "C" void func_00144D38__001ECDF4(void *, f32) __asm__("func_00144D38");
+extern "C" void func_001E8CC4__001ECDF4(void *, s32) __asm__("func_001E8CC4");
+#define VT(p) (*(int *)((int)(p) + 0x10))
+#define VC(p, o) (**(code_001ECDF4 **)(VT(p) + (o)))((int)(p) + (int)*(short *)(VT(p) + (o) - 4))
+extern "C" void func_001ECDF4(void *param_1,s32 param_2) {
+  int iVar1;
+  int *piVar2;
+  if ((*(u32 *)(VC(param_1, 0x6c) + 8) & 0x40000) == 0) {
+    piVar2 = (int *)VC(param_1, 0x6c);
+    (**(code2_001ECDF4 **)(*piVar2 + 0x474))((int)piVar2 + (int)*(short *)(*piVar2 + 0x470),0);
+  }
+  func_00104D80__001ECDF4((void *)VC(param_1, 100),0);
+  if (*(int *)(VC(param_1, 100) + 0x44) != 0) {
+    func_00144D38__001ECDF4(*(void **)(VC(param_1, 100) + 0x44),1.0f);
+  }
+  *(u8 *)((int)param_1 + 0x164) = 0;
+  func_001E8CC4__001ECDF4(param_1,param_2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001ECDF4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001ECEE8);
 

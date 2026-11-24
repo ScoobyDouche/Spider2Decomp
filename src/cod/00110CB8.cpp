@@ -58,7 +58,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112B50);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112BB0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_006286C0;
+extern "C" s32 func_0030ECA4__00112C40(s32, s32) __asm__("func_0030ECA4");
+extern "C" s32 func_003C7EA0__00112C40(s32) __asm__("func_003C7EA0");
+
+extern "C" int func_00112C40(int param_1) {
+  int iVar1;
+  s32 uVar2;
+  
+  iVar1 = *(int *)(param_1 + 0x30);
+  if (iVar1 == 0) {
+    uVar2 = func_003C7EA0__00112C40(0x70);
+    func_0030ECA4__00112C40(uVar2,0);
+    *(u32 **)(param_1 + 0x30) = (u32 *)uVar2;
+    *(u32 *)uVar2 = &D_006286C0;
+    iVar1 = *(int *)(param_1 + 0x30);
+  }
+  return iVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112C40);
+#endif
 
 /* m2c --context */
 extern "C" void func_00112CA0(void *arg0, s32 arg1, s32 arg2) {

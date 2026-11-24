@@ -70,7 +70,21 @@ extern "C" void func_00359758(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.93 */
+/* m2c --context */
+extern "C" s32 func_00359790(f32 fparg0) {
+    s32 var_2;
+
+    var_2 = (s32) fparg0;
+    if ((fparg0 - (f32) var_2) > 0.5f) {
+        var_2 += 1;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_00359790);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_003597C8);
 
@@ -185,9 +199,77 @@ extern "C" void func_0035A6C4(void *arg0) {
     ((func_0035A6C4_V2 *)temp_6_2)->f(M2C_FIELD(arg0, s8 *, 0x1E6) != 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A724);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0035A724(...);
 
+extern "C" void func_0035A724(int param_1) {
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  piVar2 = (int *)(param_1 + 0x9c);
+  iVar1 = *piVar2;
+  iVar3 = 0;
+  while( true ) {
+    piVar2 = piVar2 + 1;
+    (**(code_0035A724 **)(*(int *)(iVar1 + 0x4c) + 0x1e4))
+              (iVar1 + *(short *)(*(int *)(iVar1 + 0x4c) + 0x1e0),*(int *)(param_1 + 0x1c8) == iVar3
+              );
+    if (2 < iVar3 + 1) break;
+    iVar1 = *piVar2;
+    iVar3 = iVar3 + 1;
+  }
+  return;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A724);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_0035A794(int param_1,s32 param_2) {
+  int iVar1;
+  bool bVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  
+  if (param_2 == 0) {
+    iVar7 = *(int *)(param_1 + 0x1cc);
+  }
+  else {
+    iVar7 = *(int *)(param_1 + 0x1d0);
+  }
+  iVar3 = (int)param_2 * 0x50;
+  iVar6 = 0;
+  piVar4 = (int *)(iVar3 + param_1 + 0xc0);
+  piVar5 = (int *)(iVar3 + param_1 + 0xbc);
+  iVar3 = *piVar5;
+  while( true ) {
+    bVar2 = iVar6 < iVar7;
+    iVar6 = iVar6 + 1;
+    piVar5 = piVar5 + 2;
+    (**(code **)(*(int *)(iVar3 + 0x4c) + 0x9c))
+              (iVar3 + *(short *)(*(int *)(iVar3 + 0x4c) + 0x98),!bVar2);
+    iVar3 = *piVar4;
+    iVar1 = *(int *)(iVar3 + 0x4c);
+    piVar4 = piVar4 + 2;
+    (**(code **)(iVar1 + 0x9c))(iVar3 + *(short *)(iVar1 + 0x98),bVar2);
+    if (9 < iVar6) break;
+    iVar3 = *piVar5;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A794);
+#endif
 
 /* ghidra */
 typedef void code_0035A854(...);

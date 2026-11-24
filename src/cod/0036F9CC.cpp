@@ -138,4 +138,33 @@ extern "C" void func_0036FBB0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0036FC5C(...);
+extern "C" u8 D_00656EA0__0036FC5C __asm__("D_00656EA0");
+
+extern "C" s32 * func_0036FC5C(void *param_1) {
+  u32 *puVar1;
+  int iVar2;
+  
+  *(u8 *)((int)param_1 + 0x30) = 0;
+  *(u8 *)param_1 = 1;
+  iVar2 = 2;
+  *(u8 **)((int)param_1 + 4) = &D_00656EA0__0036FC5C;
+  puVar1 = (u32 *)((int)param_1 + 0xc);
+  do {
+    puVar1[-1] = 0;
+    iVar2 = iVar2 + -1;
+    *puVar1 = 0;
+    puVar1 = puVar1 + 2;
+  } while (-1 < iVar2);
+  *(u32 *)((int)param_1 + 0x20) = 0;
+  *(u8 *)((int)param_1 + 0x30) = 1;
+  *(u32 *)((int)param_1 + 0x2c) = 0;
+  *(u8 *)param_1 = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036F9CC", func_0036FC5C);
+#endif

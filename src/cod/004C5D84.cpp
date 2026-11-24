@@ -73,6 +73,54 @@ extern "C" void func_004C927C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004C5D84", func_004C9680);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.84 */
+extern "C" void func_003B2608__004C97AC(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" void func_00457E60__004C97AC(s32, s32, u32) __asm__("func_00457E60");
+extern "C" s32 D_0060A0A8__004C97AC __asm__("D_0060A0A8");
+extern "C" M2C_UNK D_006767C8__004C97AC __asm__("D_006767C8");
+extern "C" s64 D_00699660__004C97AC __asm__("D_00699660");
+
+extern "C" s32 func_004C97AC(s32 arg0, s64 *arg1, s32 arg2) {
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+
+    if (D_0060A0A8__004C97AC != 0) {
+        goto block_2;
+    }
+    func_003B2608__004C97AC(&D_00699660__004C97AC, &D_006767C8__004C97AC, 0x33);
+    D_0060A0A8__004C97AC = 1;
+block_2:
+    var_4 = &D_00699660__004C97AC;
+    var_5 = arg1;
+    var_6 = 0;
+loop_3:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 8;
+    var_5 += 8;
+    if (var_6 < 4U) {
+        goto loop_3;
+    }
+    var_2 = 1;
+block_6:
+    if (var_2 != 0) {
+        goto block_9;
+    }
+    return 0;
+block_8:
+    var_2 = 0;
+    goto block_6;
+block_9:
+    func_00457E60__004C97AC(arg2, arg0 + 0x7C8, var_6);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004C5D84", func_004C97AC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004C5D84", func_004C9874);

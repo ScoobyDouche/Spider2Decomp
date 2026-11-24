@@ -67,4 +67,34 @@ extern "C" void func_0038D088(s32 arg0, f32 fparg0) {
     func_00351464__0038D088((void *) arg0, fparg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E20C8;
+extern "C" void func_00351594__0038D0CC() __asm__("func_00351594");
+extern "C" void func_0035450C__0038D0CC(void *, s32, s32, s32) __asm__("func_0035450C");
+extern "C" void func_003545FC__0038D0CC(void *, s32, s32, s32) __asm__("func_003545FC");
+extern "C" void func_0038D320__0038D0CC(void *, s32) __asm__("func_0038D320");
+extern "C" void * func_00457CF8__0038D0CC(void *, void *) __asm__("func_00457CF8");
+
+extern "C" void func_0038D0CC(s32 param_1) {
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  u8 auStack_20 [16];
+  
+  func_00351594__0038D0CC();
+  func_0038D320__0038D0CC(param_1,1);
+  func_0035450C__0038D0CC(*(u32 *)(D_005E20C8 + 0x44),0,0,0);
+  func_003545FC__0038D0CC(*(u32 *)(D_005E20C8 + 0x44),0,0x11,7);
+  piVar1 = *(int **)(D_005E20C8 + 0x44);
+  func_00457CF8__0038D0CC(auStack_20,piVar1 + 1);
+  iVar2 = *piVar1;
+  iVar3 = *(int *)(iVar2 + 0x4c);
+  (**(code **)(iVar3 + 0xf4))(iVar2 + *(short *)(iVar3 + 0xf0),auStack_20);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038CFA0", func_0038D0CC);
+#endif

@@ -658,13 +658,14 @@ def strip_nonmatching(text):
 VITA_GXX = Path.home() / "vitasdk/bin/arm-vita-eabi-g++"
 
 
-def port_compiles(cpp):
-    """Whether a draft compiles for the Vita port (SM2_PORT, NON_MATCHING)."""
+def port_compiles(cpp, whole=False):
+    """Whether a draft (or, with `whole`, a whole src file's text) compiles
+    for the Vita port (SM2_PORT, NON_MATCHING)."""
     import m2c_batch
     with tempfile.TemporaryDirectory() as wd:
         src = os.path.join(wd, "t.cpp")
         with open(src, "w") as f:
-            f.write(m2c_batch.PRELUDE + cpp)
+            f.write(cpp if whole else m2c_batch.PRELUDE + cpp)
         r = subprocess.run([str(VITA_GXX), "-DSM2_PORT", "-DNON_MATCHING", "-fsigned-char", "-fpermissive", "-w",
                             "-I", str(ROOT / "include"), "-c", src, "-o", os.path.join(wd, "t.o")],
                            capture_output=True, text=True)
@@ -683,7 +684,21 @@ def place_equivalent(name, cpp, summary):
     line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
     if line not in t or NM_BLOCK_RE(name).search(t):
         return False
-    code = privatize(cpp, name) if "__asm__" not in cpp else cpp
+    # every declaration private to the block (privatize leaves lines that
+    # already carry an asm label alone), and Ghidra's `code` typedef too:
+    # blocks share the file with each other and with the matched code
+    tag = name[5:]
+    lines, keep = [], []
+    for l in cpp.splitlines():                  # (privatize would label these twice)
+        if "__asm__(" in l:
+            lines.append(f"/*keep{len(keep)}*/")
+            keep.append(l)
+        else:
+            lines.append(l)
+    code = privatize("\n".join(lines), name)
+    for k, l in enumerate(keep):
+        code = code.replace(f"/*keep{k}*/", l, 1)
+    code = re.sub(r"\bcode\b(?!__)", f"code__{tag}", code)
     if not port_compiles(code):
         return False
     block = f"#ifdef NON_MATCHING\n/* equivalent: {summary} */\n{code.strip()}\n#else\n{line}\n#endif"
@@ -693,6 +708,9 @@ def place_equivalent(name, cpp, summary):
     with tempfile.TemporaryDirectory() as wd:
         if not file_matches(new, unit, wd):
             return False
+    # the file as the port builds it must still compile if it did before
+    if port_compiles(t, whole=True) and not port_compiles(new, whole=True):
+        return False
     p.write_text(new)
     return True
 

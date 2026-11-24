@@ -10,7 +10,25 @@ extern "C" void func_004B66D8(void *arg0) {
     func_004D3514(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_004D34D4__004B6708(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" s32 func_0058BA2C__004B6708(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" void func_004B6708(int *param_1,s32 param_2) {
+  s32 uVar1;
+  
+  uVar1 = func_004D34D4__004B6708(param_1[2] * 0x14,4,0);
+  func_0058BA2C__004B6708(uVar1,param_1[3],param_1[2] * 0x14);
+  param_1[3] = (int)uVar1;
+  (**(code **)(*param_1 + 0x3c))((int)param_1 + (int)*(short *)(*param_1 + 0x38),param_2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B6614", func_004B6708);
+#endif
 
 extern "C" void func_004B6790(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK (**)(), 8)();

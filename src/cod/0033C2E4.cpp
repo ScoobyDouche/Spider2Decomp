@@ -38,7 +38,26 @@ extern "C" void func_0033C36C(void) {
     func_003138CC();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" int D_00611F74;
+extern "C" int D_00612008;
+extern "C" s32 func_00316624__0033C388(s32, s32) __asm__("func_00316624");
+
+extern "C" void func_0033C388(s64 param_1) {
+  s64 *apuStack_20 [4];
+  
+  apuStack_20[0] = (s64 *)(D_00612008 + 7U & 0xfffffff8);
+  D_00612008 = (int)apuStack_20[0] + (D_00611F74 + 2) * 4;
+  *apuStack_20[0] = 0;
+  func_00316624__0033C388(param_1,apuStack_20);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033C388);
+#endif
 
 extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
 

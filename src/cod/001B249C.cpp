@@ -20,13 +20,56 @@ INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B25E4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B267C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" M2C_UNK func_00146918__001B27B0(s32, void *, M2C_UNK, M2C_UNK) __asm__("func_00146918");
+extern "C" void *func_001554A8__001B27B0(s32, s32) __asm__("func_001554A8");
+extern "C" s32 func_003C7EA0__001B27B0(M2C_UNK) __asm__("func_003C7EA0");
+
+extern "C" void *func_001B27B0(s32 *arg0) {
+    s32 temp_17;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+
+    temp_17 = *arg0;
+    temp_2 = func_001554A8__001B27B0(func_003C7EA0__001B27B0(0x50), temp_17);
+    temp_2_2 = M2C_FIELD(temp_2, void **, 0x10);
+    M2C_FIELD(temp_2_2, void (**)(void *, s32), 0x94)(temp_2 + M2C_FIELD(temp_2_2, s16 *, 0x90), temp_17);
+    temp_2_3 = M2C_FIELD(temp_2, void **, 0x10);
+    M2C_FIELD(temp_2_3, void (**)(void *), 0x9C)(temp_2 + M2C_FIELD(temp_2_3, s16 *, 0x98));
+    func_00146918__001B27B0(*arg0, temp_2, 0, 1);
+    return temp_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B27B0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2840);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2934);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_001B2A18(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0) {
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(temp_3, M2C_UNK (**)(void *), 0xFC)(arg0 + M2C_FIELD(temp_3, s16 *, 0xF8));
+    if (arg3 != 0) {
+        temp_3_2 = M2C_FIELD(arg0, void **, 0x14);
+        M2C_FIELD(temp_3_2, M2C_UNK (**)(void *, s32, s32, M2C_UNK, s32, s32, f32), 0x10C)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x108), arg1, arg2, 1, M2C_FIELD(arg0, s8 *, 0x24) != 0, M2C_FIELD(arg0, s8 *, 0x27) != 0, fparg0);
+        return;
+    }
+    temp_3_3 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(temp_3_3, M2C_UNK (**)(void *, s32, s32, M2C_UNK, s32, f32), 0x114)(arg0 + M2C_FIELD(temp_3_3, s16 *, 0x110), arg1, arg2, 1, M2C_FIELD(arg0, s8 *, 0x27) != 0, fparg0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2A18);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2AE4);
 

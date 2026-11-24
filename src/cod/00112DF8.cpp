@@ -100,7 +100,21 @@ extern "C" void func_00113868(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0xFFBFFFFF);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+struct V_113880 { char pad[0x218]; s16 d; char p2[2]; s32 (*f)(void *); };
+struct C_113880 { V_113880 *vt; char pad[0x14]; u32 lo : 31; u32 flag : 1; };
+
+extern "C" void func_00113880(C_113880 *arg0, s32 arg1) {
+    s32 b = 0;
+    if (arg0->vt->f((char *)arg0 + arg0->vt->d) != 0 || arg1 != 0) {
+        b = 1;
+    }
+    arg0->flag = b;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00113880);
+#endif
 
 extern "C" void func_0011390C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0x7FFFFFFF);

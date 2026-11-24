@@ -38,7 +38,19 @@ extern "C" void func_003876E4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_5, s8 *, 0x24) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_00386284__0038770C(void *, s32) __asm__("func_00386284");
+
+extern "C" void func_0038770C(int param_1,int param_2,s32 param_3) {
+  func_00386284__0038770C(param_1 + param_2 * 0x28 + 4,param_3);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00386B6C", func_0038770C);
+#endif
 
 extern "C" void func_003861E0__00387738(void *) __asm__("func_003861E0");
 struct E_00387738 { char b[0x28]; };

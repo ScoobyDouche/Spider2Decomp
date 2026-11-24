@@ -25,4 +25,22 @@ block_6:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" f32 func_00235BD8(void *arg0) {
+    f32 var_f1;
+    s32 temp_3_2;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg0, void **, 0x1C);
+    var_f1 = M2C_FIELD(temp_3, f32 *, 0xC);
+    temp_3_2 = M2C_FIELD(temp_3, s32 *, 4);
+    if (temp_3_2 >= 2) {
+        var_f1 *= (f32) (temp_3_2 - 1);
+    }
+    return var_f1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00235B7C", func_00235BD8);
+#endif

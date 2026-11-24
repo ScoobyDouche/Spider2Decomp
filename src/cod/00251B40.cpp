@@ -3,7 +3,32 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00251B40);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" u8 D_006636A0__00252110 __asm__("D_006636A0");
+
+extern "C" s32 func_00252110(s32 param_1) {
+  u32 *puVar1;
+  
+  puVar1 = (u32 *)param_1;
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[9] = &D_006636A0__00252110;
+  puVar1[2] = 0;
+  puVar1[4] = 0;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[10] = 0;
+  puVar1[0xb] = 0;
+  puVar1[0xd] = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00251B40", func_00252110);
+#endif
 
 /* m2c --context */
 struct func_00252154_V1B { char pad[24]; };

@@ -429,7 +429,28 @@ extern "C" s32 func_001A813C(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001A7138", D_006306CC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0058E6C8__001A814C() __asm__("func_0058E6C8");
+extern "C" f32 D_006306E0__001A814C __asm__("D_006306E0");
+
+extern "C" f32 func_001A814C(void *arg0) {
+    f32 var_f0;
+
+    if (M2C_FIELD(arg0, u16 *, 0x110) & 0x10) {
+        return 40.0f;
+    }
+    var_f0 = 0.0f;
+    if (!(((f32) func_0058E6C8__001A814C() * 4.656613e-10f) < 0.3f)) {
+        return var_f0;
+    }
+    var_f0 = D_006306E0__001A814C;
+    return var_f0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A814C);
+#endif
 
 extern "C" int func_001A81C4(void) {
     return 0;
@@ -452,7 +473,34 @@ extern "C" float func_001A81DC(Unk001A81DC_0* a4) {
     return a4->f58;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0013E0E4__001A81E4(void *) __asm__("func_0013E0E4");
+extern "C" void func_0030AD58__001A81E4(void *) __asm__("func_0030AD58");
+extern "C" s32 *func_001A81E4(void *arg0, void *arg1) {
+    f32 temp_f0;
+    void *temp_16;
+    void *temp_17;
+    void *temp_2;
+    void *temp_2_2;
+
+    temp_2 = func_0013E0E4__001A81E4(M2C_FIELD(arg1, void **, 0));
+    if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+        func_0030AD58__001A81E4(temp_2);
+    }
+    temp_2_2 = M2C_FIELD(arg1, void **, 0x14);
+    temp_16 = M2C_FIELD(temp_2, void **, 0x30);
+    temp_17 = temp_16 + 0x20;
+    temp_f0 = M2C_FIELD(temp_2_2, f32 (**)(void *), 0xF4)(arg1 + M2C_FIELD(temp_2_2, s16 *, 0xF0));
+    M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_f0 * M2C_FIELD(temp_16, f32 *, 0x20));
+    M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_f0 * M2C_FIELD(temp_17, f32 *, 8));
+    M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_f0 * M2C_FIELD(temp_17, f32 *, 4));
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A81E4);
+#endif
 
 struct Unk001A828C_0;
 struct Unk001A828C_0 {

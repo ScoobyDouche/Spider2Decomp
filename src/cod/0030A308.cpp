@@ -1,6 +1,42 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" int D_005E19A8;
+extern "C" int D_005E19A4;
+extern "C" void func_003B2608__0030A308(s32, s32, u8) __asm__("func_003B2608");
+extern "C" s32 func_00457AB0__0030A308(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" s32 func_00457D84__0030A308(s32, s32) __asm__("func_00457D84");
+extern "C" void func_00457DD0__0030A308(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457FF4__0030A308(s32, s32) __asm__("func_00457FF4");
+
+extern "C" u8 D_006844D0;
+extern "C" u8 D_00647630;
+extern "C" u8 D_00648490;
+extern "C" s32 func_0030A308() {
+  int iVar1;
+  u32 auStack_40 [4];
+  u8 auStack_30 [16];
+  
+  if (D_005E19A8 == 0) {
+    func_003B2608__0030A308(((s32)&D_006844D0),((s32)&D_00647630),0x2c);
+    D_005E19A8 = 1;
+  }
+  func_00457AB0__0030A308(auStack_40,((s32)&D_00648490),0xffffffffffffffff);
+  iVar1 = D_005E19A4;
+  D_005E19A4 = D_005E19A4 + 1;
+  func_00457D84__0030A308(auStack_30,iVar1);
+  func_00457FF4__0030A308(auStack_40,auStack_30);
+  func_00457DD0__0030A308(auStack_30,2);
+  func_003B2608__0030A308(((s32)&D_006844D0),auStack_40[0],0x2c);
+  func_00457DD0__0030A308(auStack_40,2);
+  return ((s32)&D_006844D0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030A308", func_0030A308);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0030A308", D_00648498);
 

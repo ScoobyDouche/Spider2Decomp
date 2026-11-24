@@ -59,7 +59,29 @@ extern "C" void *func_002BA624(void *arg0) {
     return arg0 + 0xF0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_002BA650(int param_1) {
+  if (*(char *)(param_1 + 0xe4) != '\0') {
+    *(u8 *)(param_1 + 0xe4) = 0;
+  }
+  if (*(char *)(param_1 + 0x11c) != '\0') {
+    *(u8 *)(param_1 + 0x11c) = 0;
+  }
+  if (*(char *)(param_1 + 0x154) != '\0') {
+    *(u8 *)(param_1 + 0x154) = 0;
+  }
+  *(u32 *)(param_1 + 0xbc) = 0;
+  *(u32 *)(param_1 + 0xf4) = 0;
+  *(u32 *)(param_1 + 300) = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA650);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA6A4);
 

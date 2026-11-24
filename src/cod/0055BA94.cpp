@@ -5,7 +5,32 @@ extern "C" M2C_UNK func_0055C364__ext() __asm__("func_0055C364");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BA94);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0055A6F4__0055BBE4(s32) __asm__("func_0055A6F4");
+extern "C" s32 func_0055BA94__0055BBE4(s32, s32, s32, void *) __asm__("func_0055BA94");
+extern "C" s32 func_0055C2AC__0055BBE4(s32) __asm__("func_0055C2AC");
+
+extern "C" u32 func_0055BBE4(s32 param_1) {
+  s32 lVar1;
+  u32 auStack_20 [4];
+  
+  auStack_20[0] = 0;
+  func_0055A6F4__0055BBE4(0x67c9a8);
+  lVar1 = func_0055BA94__0055BBE4(0,0,param_1,auStack_20);
+  if ((lVar1 == 0) || (lVar1 = func_0055BA94__0055BBE4(4,4,param_1,auStack_20), lVar1 == 0)) {
+    auStack_20[0] = 0xffffffff;
+  }
+  else {
+    func_0055C2AC__0055BBE4(0);
+  }
+  return auStack_20[0];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BBE4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BC5C);
 
@@ -194,7 +219,36 @@ extern "C" int func_0055C4BC(void) {
     return (&D_00619800)->f0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_0055B0E4__0055C4C8() __asm__("func_0055B0E4");
+extern "C" s32 func_0055B0EC__0055C4C8() __asm__("func_0055B0EC");
+extern "C" s32 func_0058C0A8__0055C4C8(s32, s32) __asm__("func_0058C0A8");
+
+extern "C" u8 D_006B9A70;
+extern "C" void func_0055C4C8(int param_1) {
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar1 = func_0055B0E4__0055C4C8();
+  param_1 = iVar1 * 0x40 + param_1;
+  iVar3 = iVar1 * 0x40 + ((s32)&D_006B9A70);
+  while( true ) {
+    iVar2 = func_0055B0EC__0055C4C8();
+    if (iVar2 < iVar1) break;
+    func_0058C0A8__0055C4C8(iVar3,param_1);
+    param_1 = param_1 + 0x40;
+    iVar1 = iVar1 + 1;
+    iVar3 = iVar3 + 0x40;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C4C8);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_0055BBE4__0055C540(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0055BBE4");

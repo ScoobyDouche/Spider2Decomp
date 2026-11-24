@@ -9,7 +9,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00121128);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00121270);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_0040FFA8__001213B8(void *) __asm__("func_0040FFA8");
+
+extern "C" bool func_001213B8(s32 param_1, char *p) {
+  bool r = false;
+  if (p != NULL) {
+    bool ok = false;
+    if (*(int *)(p + 0xc) != 0) {
+      ok = func_0040FFA8__001213B8(p + 0xc) != 0;
+    }
+    if (ok) {
+      r = *(char *)(p + 0x2c) != 0;
+    }
+  }
+  return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_001213B8);
+#endif
 
 struct N_00121418 { N_00121418 *next; };
 struct IB_00121418 {

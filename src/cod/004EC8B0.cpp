@@ -694,7 +694,16 @@ extern "C" int func_004F8044(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_004D2E74__004F804C(void *, s32, s32) __asm__("func_004D2E74");
+extern "C" char D_0060A538__004F804C[] __asm__("D_0060A538");
+extern "C" void func_004F804C(s32 param_1) {
+  func_004D2E74__004F804C(D_0060A538__004F804C, param_1 + 8, param_1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F804C);
+#endif
 
 extern "C" M2C_UNK func_004D3514__004F8078(void *, s32) __asm__("func_004D3514");
 extern "C" M2C_UNK D_00679558__004F8078 __asm__("D_00679558");

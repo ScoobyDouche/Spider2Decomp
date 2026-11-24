@@ -60,7 +60,16 @@ extern "C" void *func_002456BC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00243398__002456F4(void *, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_00243398");
+extern "C" void func_002456F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
+    func_00243398__002456F4(arg0, arg1, 0, arg2, arg3, 0, fparg0, fparg1, fparg2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_002456F4);
+#endif
 
 extern "C" s32 func_002380B4__0024571C(s32, s32) __asm__("func_002380B4");
 extern "C" s32 func_00238174__0024571C(s32, s32) __asm__("func_00238174");
@@ -104,7 +113,67 @@ extern "C" void func_00246830(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_0024684C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.96 */
+extern "C" M2C_UNK func_001C09C8__00246928(void *) __asm__("func_001C09C8");
+extern "C" M2C_UNK func_003FCC74__00246928(void *, M2C_UNK *, void *, void *, void *, void *, void *, void *) __asm__("func_003FCC74");
+extern "C" M2C_UNK D_0063BE88__00246928 __asm__("D_0063BE88");
+extern "C" M2C_UNK D_00682990__00246928 __asm__("D_00682990");
+extern "C" M2C_UNK D_006829A0__00246928 __asm__("D_006829A0");
+
+extern "C" void *func_00246928(void *arg0) {
+    void *temp_10;
+    void *temp_11;
+    void *temp_6;
+    void *temp_7;
+    void *temp_8;
+    void *temp_9;
+
+    func_001C09C8__00246928(arg0);
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063BE88__00246928;
+    temp_11 = arg0 + 0x34;
+    temp_6 = arg0 + 0x40;
+    temp_7 = arg0 + 0x58;
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 0);
+    temp_8 = arg0 + 0x4C;
+    temp_9 = arg0 + 0x64;
+    temp_10 = arg0 + 0x70;
+    M2C_FIELD(temp_11, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 4);
+    M2C_FIELD(temp_11, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x40) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 0);
+    M2C_FIELD(temp_6, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 4);
+    M2C_FIELD(temp_6, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 8);
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s8 *, 0x96) = 0;
+    M2C_FIELD(arg0, s8 *, 0x97) = 0;
+    M2C_FIELD(arg0, s8 *, 0x94) = 0;
+    M2C_FIELD(arg0, s8 *, 0x95) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x58) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 0);
+    M2C_FIELD(temp_7, f32 *, 4) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 4);
+    M2C_FIELD(temp_7, f32 *, 8) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 0);
+    M2C_FIELD(temp_8, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 4);
+    M2C_FIELD(temp_8, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 0);
+    M2C_FIELD(temp_9, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 4);
+    M2C_FIELD(temp_9, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__00246928, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x70) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 0);
+    M2C_FIELD(temp_10, f32 *, 4) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 4);
+    M2C_FIELD(temp_10, f32 *, 8) = (f32) M2C_FIELD(&D_00682990__00246928, f32 *, 8);
+    M2C_FIELD(temp_11, s32 *, 0x48) = 0;
+    M2C_FIELD(temp_11, s32 *, 0x50) = 0;
+    if (M2C_FIELD(arg0, s8 *, 0x96) != 0) {
+        func_003FCC74__00246928(temp_11, &D_00682990__00246928, temp_6, temp_7, temp_8, temp_9, temp_10, temp_11);
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_00246928);
+#endif
 
 /* m2c --context */
 extern "C" void func_003FCC74__00246A54(void *) __asm__("func_003FCC74");

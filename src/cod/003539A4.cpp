@@ -3,7 +3,37 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003539A4", func_003539A4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00353B1C(...);
+extern "C" void func_00354D1C__00353B1C(void *, s32, void *, void *, s32) __asm__("func_00354D1C");
+
+extern "C" void func_00353B1C(void *param_1,s32 param_2,s32 param_3) {
+  u8 auStack_40 [16];
+  u8 auStack_30 [16];
+  
+  if (param_2 == 0) {
+    *(u8 *)((int)param_1 + 0x5e) = 0;
+  }
+  else {
+    *(u8 *)((int)param_1 + 0x5e) = 1;
+  }
+  if (param_2 != 0) {
+    (**(code_00353B1C **)(*(int *)((int)param_1 + 0x3c) + 0x24))
+              ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x3c) + 0x20),
+               *(u32 *)(*(int *)((int)param_1 + 0x40) + (int)param_3 * 4));
+    *(int *)((int)param_1 + 0x58) = (int)param_3;
+    auStack_40[0] = 0;
+    auStack_30[0] = 0;
+    func_00354D1C__00353B1C(*(void **)((int)param_1 + 0x50),param_3,auStack_40,auStack_30,
+                  (u32)(*(char *)((int)param_1 + 0x5e) != '\0'));
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003539A4", func_00353B1C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003539A4", D_00652348);
 

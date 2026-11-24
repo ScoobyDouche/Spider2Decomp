@@ -25,7 +25,39 @@ extern "C" u32 *func_004B38E8(u32 *arg0) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.76 */
+/* ghidra */
+typedef void code(...);
+extern "C" u32 * D_00612008;
+extern "C" int D_00611FFC;
+extern "C" u8 D_00673068;
+extern "C" s32 func_0051A720__004B39CC(s32) __asm__("func_0051A720");
+
+extern "C" void func_004B39CC(s32 param_1,u32 param_2,u32 param_3,u32 param_4) {
+  int iVar1;
+  u32 *puVar2;
+  
+  puVar2 = (u32 *)((int)D_00612008 + 0xfU & 0xfffffff0);
+  D_00612008 = puVar2 + 5;
+  if (puVar2 != (u32 *)0x0) {
+    puVar2[2] = param_2;
+    puVar2[3] = param_3;
+    puVar2[4] = param_4;
+    puVar2[1] = &D_00673068;
+  }
+  if (*(int *)(D_00611FFC + 0x358) != 0) {
+    func_0051A720__004B39CC(0);
+  }
+  iVar1 = D_00611FFC;
+  *puVar2 = *(u32 *)(D_00611FFC + 0x2f0);
+  *(u32 **)(iVar1 + 0x2f0) = puVar2;
+  *(int *)(iVar1 + 0x2f8) = *(int *)(iVar1 + 0x2f8) + 1;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B38E8", func_004B39CC);
+#endif
 
 extern "C" void func_004B3A60(s32, void *arg1, s32 arg2) {
     s32 temp_2;

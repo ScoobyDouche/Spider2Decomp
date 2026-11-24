@@ -1,7 +1,43 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_006299A0__001492D0 __asm__("D_006299A0");
+extern "C" u32 D_0062999C__001492D0 __asm__("D_0062999C");
+extern "C" u32 D_006299A4__001492D0 __asm__("D_006299A4");
+
+extern "C" void func_001492D0(int param_1) {
+  u32 uVar1;
+  u32 uVar2;
+  
+  *(u32 *)(param_1 + 0x80) = 0;
+  *(u32 *)(param_1 + 0x68) = 0;
+  uVar2 = D_006299A0__001492D0;
+  *(u32 *)(param_1 + 0x6c) = 0;
+  uVar1 = D_0062999C__001492D0;
+  *(u32 *)(param_1 + 0x7c) = uVar2;
+  uVar2 = D_006299A4__001492D0;
+  *(u32 *)(param_1 + 0x74) = uVar1;
+  *(u8 *)(param_1 + 100) = 1;
+  *(u32 *)(param_1 + 0x48) = uVar2;
+  *(u8 *)(param_1 + 0x8c) = 1;
+  *(u8 *)(param_1 + 0x92) = 1;
+  *(u8 *)(param_1 + 0x8e) = 1;
+  *(u32 *)(param_1 + 0x70) = 0;
+  *(u32 *)(param_1 + 0x78) = 0;
+  *(u32 *)(param_1 + 0x88) = 0;
+  *(u32 *)(param_1 + 0x58) = 0;
+  *(u32 *)(param_1 + 0x54) = 0;
+  *(u32 *)(param_1 + 0x38) = 0;
+  *(u32 *)(param_1 + 0x40) = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001492D0", func_001492D0);
+#endif
 
 extern "C" M2C_UNK func_00149FC4();
 

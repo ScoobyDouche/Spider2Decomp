@@ -30,7 +30,35 @@ extern "C" void func_00351D9C(int param_1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351E04);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_00352390__00351EF4(s32) __asm__("func_00352390");
+
+extern "C" void func_00351EF4(int param_1) {
+  s64 lVar1;
+  u8 *puVar2;
+  int iVar3;
+  
+  puVar2 = (u8 *)(param_1 + 0x2c);
+  iVar3 = 0;
+  do {
+    lVar1 = func_00352390__00351EF4(iVar3);
+    if (lVar1 == 0) {
+      *puVar2 = 0;
+    }
+    else {
+      *puVar2 = 1;
+    }
+    iVar3 = iVar3 + 1;
+    puVar2 = puVar2 + 1;
+  } while (iVar3 < 0xe);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351EF4);
+#endif
 
 /* m2c --context */
 struct func_00351F50_V1B { char pad[92]; };

@@ -48,7 +48,37 @@ extern "C" s32 func_003EAFB8(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EAFF4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003EB110(...);
+extern "C" s32 func_003EBAB4__003EB110(s32, s32) __asm__("func_003EBAB4");
+extern "C" s32 func_003EBB18__003EB110(void *) __asm__("func_003EBB18");
+extern "C" void func_0055C048__003EB110(void *, s32, void *, void *) __asm__("func_0055C048");
+
+extern "C" void func_003EB110(s32 param_1) {
+  s32 lVar1;
+  s32 lVar2;
+  s32 lVar3;
+  int iVar4;
+  u32 auStack_40 [4];
+  
+  auStack_40[0] = 0;
+  lVar1 = func_003EBB18__003EB110((void *)param_1);
+  iVar4 = (int)lVar1 + -4;
+  lVar1 = 0;
+  do {
+    lVar2 = func_003EBAB4__003EB110(param_1,lVar1);
+    lVar3 = (s32)((int)lVar1 + 1);
+    lVar1 = func_003EBAB4__003EB110(param_1,lVar1);
+    func_0055C048__003EB110((void *)lVar2,(s32)iVar4,(void *)((int)lVar1 + iVar4),auStack_40);
+    lVar1 = lVar3;
+  } while (lVar3 < 3);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EB110);
+#endif
 
 /* m2c --context */
 extern "C" void func_003EACE8__003EB198(void *) __asm__("func_003EACE8");

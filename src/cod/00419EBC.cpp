@@ -15,4 +15,14 @@ extern "C" void *func_00419EBC(void *arg0, s32 arg1, s32 arg2)
   return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" u32 D_005E2710;
+extern "C" u8 D_00667F70;
+struct O { s32 a, b; u8 *vt; };
+extern "C" void func_003A8E04__00419F04(u32, O *) __asm__("func_003A8E04");
+extern "C" void func_003C7EF0__00419F04(O *) __asm__("func_003C7EF0");
+extern "C" void func_00419F04(O *o, u32 fl) { o->vt = &D_00667F70; func_003A8E04__00419F04(D_005E2710, o); if (fl & 1) func_003C7EF0__00419F04(o); }
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00419EBC", func_00419F04);
+#endif

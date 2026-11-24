@@ -1,7 +1,41 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" void func_0013DE4C__00145BA0(void *, s32) __asm__("func_0013DE4C");
+extern "C" void func_00328B3C__00145BA0(s32) __asm__("func_00328B3C");
+extern "C" void func_003C7F0C__00145BA0(s32) __asm__("func_003C7F0C");
+extern "C" s32 D_005E1CB8__00145BA0 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_00629508__00145BA0 __asm__("D_00629508");
+extern "C" M2C_UNK D_0062FFB0__00145BA0 __asm__("D_0062FFB0");
+
+extern "C" void func_00145BA0(void *arg0, s32 arg1) {
+    s32 temp_4;
+    void *temp_2;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_0062FFB0__00145BA0;
+    if (D_005E1CB8__00145BA0 == 0) {
+        func_00328B3C__00145BA0((s32) &D_00629508__00145BA0);
+    }
+    if (M2C_FIELD(arg0, s8 *, 0x16F) == 0) {
+        temp_4 = M2C_FIELD(arg0, s32 *, 0x168);
+        if (temp_4 != 0) {
+            func_003C7F0C__00145BA0(temp_4);
+        }
+    }
+    M2C_FIELD((arg0 + 0x168), s16 *, 4) = 0;
+    temp_2 = arg0 + 0x154;
+    M2C_FIELD(arg0, s32 *, 0x168) = 0;
+    M2C_FIELD(arg0, s32 *, 0x154) = 0;
+    M2C_FIELD(temp_2, s32 *, 8) = 0;
+    M2C_FIELD(temp_2, s32 *, 4) = 0;
+    func_0013DE4C__00145BA0(arg0, arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00145BA0);
+#endif
 
 extern "C" void *func_0013E174__00145C3C(void *) __asm__("func_0013E174");
 extern "C" void func_00145C3C(void *arg0)
@@ -166,7 +200,41 @@ INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_001468C4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146918);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+struct N_00146B94;
+struct L_00146B94 { N_00146B94 *head; N_00146B94 *tail; s32 count; };
+struct N_00146B94 { u8 pad[0x38]; N_00146B94 *next; N_00146B94 *prev; L_00146B94 *list; };
+
+extern "C" s32 func_00146B94(void *arg0, N_00146B94 *node) {
+    L_00146B94 *l = (L_00146B94 *)((u8 *)arg0 + 0x154);
+    N_00146B94 *sp0;
+    if (l->tail == NULL) {
+        N_00146B94 *h = l->head;
+        node->prev = NULL;
+        node->next = h;
+        if (l->head != NULL) {
+            l->head->prev = node;
+        }
+        l->head = node;
+        if (node->next == NULL) {
+            l->tail = node;
+        }
+    } else {
+        l->tail->next = node;
+        N_00146B94 *t = l->tail;
+        node->next = NULL;
+        node->prev = t;
+        l->tail = node;
+    }
+    node->list = l;
+    (*(volatile s32 *)&l->count)++;
+    *(N_00146B94 * volatile *)&sp0 = node;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146B94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146C08);
 

@@ -1,7 +1,28 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 * func_003EDB7C__003F0EF8(void *, s32, s32) __asm__("func_003EDB7C");
+extern "C" f32 D_005E5400__003F0EF8 __asm__("D_005E5400");
+extern "C" f32 D_00661CA0__003F0EF8 __asm__("D_00661CA0");
+extern "C" M2C_UNK D_00663840__003F0EF8 __asm__("D_00663840");
+
+extern "C" s32 *func_003F0EF8(void *arg0, s32 arg1, s32 arg2) {
+    func_003EDB7C__003F0EF8(arg0, arg1, arg2);
+    M2C_FIELD(arg0, s32 *, 0x208) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x200) = 0;
+    M2C_FIELD(arg0, s32 *, 0x204) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00663840__003F0EF8;
+    M2C_FIELD(arg0, s32 *, 0x214) = 0;
+    D_005E5400__003F0EF8 = D_00661CA0__003F0EF8;
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F0EF8", func_003F0EF8);
+#endif
 
 extern "C" void func_003F0F54(void) {
 }

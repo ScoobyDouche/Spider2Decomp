@@ -258,7 +258,24 @@ extern "C" void func_001CE784(void) {
     func_001C8BCC();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_001C87AC__001CE7A0(void *) __asm__("func_001C87AC");
+extern "C" s32 D_005E1CB8__001CE7A0 __asm__("D_005E1CB8");
+extern "C" M2C_UNK D_006375D0__001CE7A0 __asm__("D_006375D0");
+
+extern "C" void *func_001CE7A0(void *arg0) {
+    func_001C87AC__001CE7A0(arg0);
+    M2C_FIELD(arg0, s8 *, 0x58) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006375D0__001CE7A0;
+    if (D_005E1CB8__001CE7A0 == 0) {
+        M2C_FIELD(arg0, s8 *, 0x58) = 0;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001CE474", func_001CE7A0);
+#endif
 
 extern "C" M2C_UNK func_001C8888__001CE7E8(void *) __asm__("func_001C8888");
 extern "C" M2C_UNK D_006375D0__001CE7E8 __asm__("D_006375D0");

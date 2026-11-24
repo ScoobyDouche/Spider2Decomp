@@ -18,7 +18,17 @@ extern "C" void func_002B801C(Unk002B801C_0* a4) {
     a4->fF0 = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0058E6C8__002B802C() __asm__("func_0058E6C8");
+
+extern "C" void func_002B802C(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0xCC) = (f32) (M2C_FIELD(arg0, f32 *, 0xD0) + (M2C_FIELD((arg0 + 0xD0), f32 *, 4) * (((f32) func_0058E6C8__002B802C() * 9.313226e-10f) - 1.0f)));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B7870", func_002B802C);
+#endif
 
 extern "C" M2C_UNK func_001C8BA0(void *);
 extern "C" s32 func_0040FD8C(void *);

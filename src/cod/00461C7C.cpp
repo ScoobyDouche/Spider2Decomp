@@ -76,11 +76,68 @@ extern "C" void func_004621AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003BABC0__004621FC(void *) __asm__("func_003BABC0");
+extern "C" f32 func_003BC4E4__004621FC(void *) __asm__("func_003BC4E4");
+extern "C" M2C_UNK func_0043F7AC__004621FC(s32, M2C_UNK, f32, f32, f32) __asm__("func_0043F7AC");
+
+extern "C" void func_004621FC(s32 arg0, f32 fparg0, f32 fparg1) {
+    s32 temp_2;
+
+    temp_2 = func_003BABC0__004621FC((void *) arg0);
+    if (temp_2 != 0) {
+        func_0043F7AC__004621FC(arg0 + 8, 0, func_003BC4E4__004621FC((void *) temp_2), fparg1, fparg0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_004621FC);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003BABC0__00462260(void *) __asm__("func_003BABC0");
+extern "C" f32 func_003BC4E4__00462260(void *) __asm__("func_003BC4E4");
+extern "C" void func_0043F7AC__00462260(s32, s32, f32, f32, f32) __asm__("func_0043F7AC");
+
+extern "C" void func_00462260(s32 arg0, f32 fparg0) {
+    s32 temp_2;
+
+    temp_2 = func_003BABC0__00462260((void *) arg0);
+    if (!(temp_2 != 0)) {
+        return;
+    }
+    func_0043F7AC__00462260(arg0 + 8, 0, func_003BC4E4__00462260((void *) temp_2), 0.0f, fparg0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00462260);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003BABC0__004622B8(void *) __asm__("func_003BABC0");
+extern "C" void func_003BC164__004622B8(void *) __asm__("func_003BC164");
+extern "C" s32 func_003BC774__004622B8(void *) __asm__("func_003BC774");
+extern "C" void func_0043F7AC__004622B8(s32, s32, f32, f32, f32) __asm__("func_0043F7AC");
+
+extern "C" void func_004622B8(s32 arg0, f32 fparg0, f32 fparg1) {
+    s32 temp_2;
+
+    temp_2 = func_003BABC0__004622B8((void *) arg0);
+    if (!(temp_2 != 0)) {
+        return;
+    }
+    if (func_003BC774__004622B8((void *) temp_2) != 3) {
+        func_003BC164__004622B8((void *) temp_2);
+    }
+    func_0043F7AC__004622B8(arg0 + 8, 0, 0.0f, fparg1, fparg0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_004622B8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_0046233C);
 

@@ -1,7 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00397B4C(...);
+extern "C" u32 D_005E2574;
+extern "C" s32 func_00421BDC__00397B4C(void *, void *, s32) __asm__("func_00421BDC");
+extern "C" s32 func_00457AB0__00397B4C(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00397B4C(s32, s32) __asm__("func_00457DD0");
+
+extern "C" u8 D_00659C18;
+extern "C" void func_00397B4C() {
+  s32 lVar1;
+  u8 auStack_20 [16];
+  
+  func_00457AB0__00397B4C((s32)(int)auStack_20,((s32)&D_00659C18),-1);
+  lVar1 = func_00421BDC__00397B4C(auStack_20,(void *)0x0,0);
+  D_005E2574 = (u32)lVar1;
+  func_00457DD0__00397B4C((s32)(int)auStack_20,2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00397B4C", func_00397B4C);
+#endif
 
 extern "C" M2C_UNK func_00313808__00397BA0(void *) __asm__("func_00313808");
 extern "C" s32 D_005E1CB8__00397BA0 __asm__("D_005E1CB8");

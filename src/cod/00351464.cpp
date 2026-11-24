@@ -68,7 +68,40 @@ extern "C" void func_003516E8(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00351754(...);
+extern "C" u8 D_00658980;
+extern "C" s32 * func_003508F4__00351754(void *) __asm__("func_003508F4");
+
+extern "C" void * func_00351754(void *param_1,void *param_2,s32 param_3) {
+  int iVar1;
+  
+  func_003508F4__00351754(param_1);
+  *(int *)((int)param_1 + 0x48) = (int)param_3;
+  *(void **)((int)param_1 + 0x10) = param_2;
+  *(u32 *)param_1 = 0;
+  *(u32 *)((int)param_1 + 0x3c) = 0x1c;
+  *(u8 **)((int)param_1 + 0x5c) = &D_00658980;
+  *(u32 *)((int)param_1 + 4) = 0;
+  *(u32 *)((int)param_1 + 8) = 0;
+  *(u32 *)((int)param_1 + 0xc) = 0;
+  *(u32 *)((int)param_1 + 0x38) = 0;
+  *(u32 *)((int)param_1 + 0x40) = 0;
+  *(u8 *)((int)param_1 + 0x59) = 0;
+  (**(code_00351754 **)(*(int *)((int)param_2 + 0x3c) + 0x6c))
+            ((int)param_2 + (int)*(short *)(*(int *)((int)param_2 + 0x3c) + 0x68),
+             (int)param_1 + 0x14,(int)param_1 + 0x18,(int)param_1 + 0x1c);
+  iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0x3c);
+  (**(code_00351754 **)(iVar1 + 0x84))
+            (*(int *)((int)param_1 + 0x10) + (int)*(short *)(iVar1 + 0x80),(int)param_1 + 0x4c,
+             (int)param_1 + 0x50);
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351754);
+#endif
 
 struct N_0035180C { char pad0[0xC]; N_0035180C *next; char pad1[0x40 - 0xC - 4]; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual s32 ok(); };
 struct O_0035180C { char pad0[0xC]; N_0035180C *head; char pad1[0x48 - 0x10]; s32 flags; char pad2[0x5C - 0x4C]; virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void f(N_0035180C *n, s32 x); };

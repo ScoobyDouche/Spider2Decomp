@@ -35,7 +35,20 @@ extern "C" void func_003B576C(Unk003B576C_0* a4) {
     a4->f40 = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+struct P3B5794 { s32 x, y; };
+struct S3B5794 { s32 a; P3B5794 b; P3B5794 c[7]; };
+extern "C" void func_003B5794(S3B5794 *p, s32 a) {
+    p->a = a;
+    p->b.y = a;
+    p->b.y = p->a;
+    s32 v = p->a;
+    for (s32 i = 0; i < 7; i++) p->c[i].y = v;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5794);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B57E4);
 

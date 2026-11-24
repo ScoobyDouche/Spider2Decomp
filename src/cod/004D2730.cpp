@@ -58,7 +58,43 @@ extern "C" void func_004D2C88(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_004D2DC0__004D2D2C(s32, s32) __asm__("func_004D2DC0");
+extern "C" s32 func_0058BBD4__004D2D2C(s32, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_0058E6C8__004D2D2C() __asm__("func_0058E6C8");
+
+extern "C" void func_004D2D2C(s32 param_1) {
+  int iVar1;
+  s32 uVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)param_1;
+  if (*piVar4 == 0) {
+    uVar2 = func_004D2DC0__004D2D2C(param_1,0);
+    *piVar4 = (int)uVar2;
+    func_0058BBD4__004D2D2C(uVar2,0xff,0x20);
+    iVar1 = func_0058E6C8__004D2D2C();
+    piVar4[3] = iVar1;
+    piVar4[4] = 0;
+    piVar4[2] = 7;
+    iVar1 = func_004D2DC0__004D2D2C(param_1,0x10);
+    piVar4[1] = iVar1;
+    iVar1 = 0;
+    do {
+      iVar3 = iVar1 * 4;
+      iVar1 = iVar1 + 1;
+      *(int *)(piVar4[1] + iVar3 + 0x28) = *piVar4;
+    } while (iVar1 < 0x10);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D2D2C);
+#endif
 
 extern "C" M2C_UNK func_004D34D4__ext(s32, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
 

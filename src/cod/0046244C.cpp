@@ -72,7 +72,34 @@ extern "C" void func_0046284C(void) {
 extern "C" void func_00462854(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0046285C(...);
+extern "C" u32 * D_00608F08__0046285C __asm__("D_00608F08");
+extern "C" s32 func_003C7EC8__0046285C(s32) __asm__("func_003C7EC8");
+extern "C" void * func_00462A00__0046285C(void *) __asm__("func_00462A00");
+
+extern "C" void func_0046285C() {
+  u32 *puVar1;
+  u32 *puVar2;
+  int iVar3;
+  
+  iVar3 = 1;
+  puVar1 = (u32 *)func_003C7EC8__0046285C(0xf0);
+  *puVar1 = 2;
+  puVar2 = puVar1 + 4;
+  do {
+    iVar3 = iVar3 + -1;
+    func_00462A00__0046285C(puVar2);
+    puVar2 = puVar2 + 0x1c;
+  } while (iVar3 != -1);
+  D_00608F08__0046285C = puVar1 + 4;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046244C", func_0046285C);
+#endif
 
 /* ghidra */
 typedef void code(...);

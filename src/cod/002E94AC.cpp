@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 /* ghidra */
 typedef void code(...);
@@ -74,4 +75,48 @@ extern "C" void func_002E94AC(s32 param_1,s32 param_2) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.96 */
+/* m2c --context */
+extern "C" s32 func_00103228__002E96CC(void *) __asm__("func_00103228");
+extern "C" s32 func_002E96CC(void *arg0) {
+    s32 var_17;
+    s32 var_18;
+    s32 var_19;
+    s32 var_2;
+    void **temp_16;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_4;
+
+    temp_3 = arg0 + 0xA04;
+    temp_16 = M2C_FIELD(arg0, void ***, 0x16C);
+    if (M2C_FIELD(temp_3, s16 *, 0x2A) & 0x10) {
+        var_19 = 0;
+    } else {
+        var_19 = (u16) M2C_FIELD(temp_3, s16 *, 0x2A) & 1;
+    }
+    temp_4 = arg0 + 0xA30;
+    var_18 = 0;
+    if (!(M2C_FIELD(temp_4, s16 *, 0x2A) & 0x10)) {
+        var_18 = (u16) M2C_FIELD(temp_4, s16 *, 0x2A) & 1;
+    }
+    temp_3_2 = *temp_16;
+    var_17 = 0;
+    var_2 = 0;
+    if (func_00103228__002E96CC(M2C_FIELD(temp_3_2, void *(**)(void *), 0x214)((void *)temp_16 + M2C_FIELD(temp_3_2, s16 *, 0x210))) == 0) {
+        temp_3_3 = *temp_16;
+        var_2 = 0;
+        if (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_3_3, void *(**)(void *), 0x214)((void *)temp_16 + M2C_FIELD(temp_3_3, s16 *, 0x210)), void **, 0x4C), s32 *, 0xC) == 0) {
+            if (var_19 == 0) {
+                var_17 = var_18 ^ 1;
+            }
+            var_2 = var_17;
+        }
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E94AC", func_002E96CC);
+#endif

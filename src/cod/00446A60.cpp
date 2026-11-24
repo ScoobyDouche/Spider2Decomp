@@ -62,11 +62,82 @@ extern "C" void func_00446ED4(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.82 */
+/* ghidra */
+typedef void code_00446EFC(...);
+extern "C" void func_00447584__00446EFC(s32) __asm__("func_00447584");
+extern "C" s32 func_00447750__00446EFC(void *) __asm__("func_00447750");
+extern "C" s32 func_00447774__00446EFC(void *) __asm__("func_00447774");
+extern "C" s32 func_004477F4__00446EFC(void *) __asm__("func_004477F4");
+extern "C" s32 func_0058B918__00446EFC(s32) __asm__("func_0058B918");
+
+extern "C" void func_00446EFC(s32 param_1,void *param_2) {
+  bool bVar1;
+  int iVar2;
+  s32 lVar3;
+  void *pvVar4;
+  int iVar5;
+  
+  iVar5 = 0;
+  bVar1 = false;
+  func_00447584__00446EFC(param_1);
+  pvVar4 = (void *)param_1;
+  lVar3 = func_00447750__00446EFC(pvVar4);
+  if (lVar3 == 0x2d) {
+    bVar1 = true;
+    func_00447774__00446EFC(pvVar4);
+  }
+  else {
+    lVar3 = func_00447750__00446EFC(pvVar4);
+    if (lVar3 == 0x2b) {
+      bVar1 = false;
+      func_00447774__00446EFC(pvVar4);
+    }
+  }
+  while (lVar3 = func_004477F4__00446EFC(pvVar4), lVar3 == 0) {
+    lVar3 = func_00447750__00446EFC(pvVar4);
+    lVar3 = func_0058B918__00446EFC(lVar3);
+    if (lVar3 == 0) break;
+    lVar3 = func_00447774__00446EFC(pvVar4);
+    iVar5 = iVar5 * 10 + -0x30 + (int)lVar3;
+  }
+  iVar2 = -iVar5;
+  if (!bVar1) {
+    iVar2 = iVar5;
+  }
+  *(int *)param_2 = iVar2;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00446EFC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00446FE0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" s32 func_003C7EC8__00447310(s32) __asm__("func_003C7EC8");
+extern "C" void func_003C7F0C__00447310(s32) __asm__("func_003C7F0C");
+extern "C" void func_00447374__00447310(s32, void *, s32) __asm__("func_00447374");
+extern "C" s32 func_00457E60__00447310(s32, s32) __asm__("func_00457E60");
+
+extern "C" void func_00447310(s32 param_1,s32 param_2) {
+  s32 lVar1;
+  
+  lVar1 = func_003C7EC8__00447310(0x1000);
+  func_00447374__00447310(param_1,lVar1,0xfff);
+  func_00457E60__00447310(param_2,lVar1);
+  if (lVar1 != 0) {
+    func_003C7F0C__00447310(lVar1);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00447310);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00446A60", func_00447374);
 

@@ -60,4 +60,26 @@ extern "C" void func_00200398(void) {
     func_002001C8__ext();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_002003B4(...);
+extern "C" void func_00200250__002003B4() __asm__("func_00200250");
+
+extern "C" void func_002003B4(int param_1) {
+  float fVar1;
+  
+  func_00200250__002003B4();
+  if (*(int *)(param_1 + 0x48) < 1) {
+    fVar1 = *(float *)(param_1 + 0x3c);
+  }
+  else {
+    fVar1 = (float)*(int *)(param_1 + 0x48) * *(float *)(*(int *)(param_1 + 0x44) + 0x144);
+  }
+  *(float *)(param_1 + 0x74) = fVar1;
+  *(u32 *)(param_1 + 0x70) = *(u32 *)(param_1 + 0x74);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00200040", func_002003B4);
+#endif

@@ -57,6 +57,24 @@ class PlaceEquivalent(unittest.TestCase):
         self.assertEqual(P.counts(), (done0, total0))
         self.assertEqual(P.equiv_count(), eq0 + 1)
 
+    def test_block_declarations_are_private(self):
+        # a ghidra-style draft: callee already aliased, a public global, the `code` typedef
+        cpp = ('typedef void code(...);\n'
+               'extern "C" u8 D_00600000;\n'
+               + self.exact)
+        self.assertTrue(A.place_equivalent(NAME, cpp, "eq test"))
+        block = A.NM_BLOCK_RE(NAME).search(self.path.read_text()).group(0)
+        self.assertNotRegex(block, r"typedef void code\(")
+        self.assertIn("code__001A65DC", block)
+        self.assertNotRegex(block, r'extern "C" u8 D_00600000;')
+
+    def test_refuses_breaking_the_port_file(self):
+        # a block whose declaration conflicts with the file's own one breaks the whole-file ARM compile
+        t = self.path.read_text()
+        self.path.write_text(t.replace(LINE, 'extern "C" s32 clash__T;\n' + LINE))
+        bad = 'extern "C" u8 clash__T;\n' + self.exact
+        self.assertFalse(A.place_equivalent(NAME, bad, "eq test"))
+
 
 class Helpers(unittest.TestCase):
     def test_strip_nonmatching(self):

@@ -90,9 +90,69 @@ extern "C" void func_003F6A1C(void *arg0, s32 arg1) {
 extern "C" void func_003F6A80(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6A88);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.98 */
+/* m2c --context */
+extern "C" void func_0030AD58__003F6A88(void *) __asm__("func_0030AD58");
+extern "C" struct V3_003F6A88 { f32 x, y, z;
+  V3_003F6A88() {}
+  V3_003F6A88(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_003F6A88 operator-(const V3_003F6A88 &o) const { return V3_003F6A88(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_003F6A88(void *arg0, void *arg1) {
+    void *temp_2;
+    void *temp_2_2;
 
+    if (*M2C_FIELD(arg0, s32 **, 0x90) != 2) {
+        if (M2C_FIELD(arg0, s32 *, 8) & 0x10000000) {
+            func_0030AD58__003F6A88(arg0);
+        }
+        temp_2 = M2C_FIELD(arg0, void **, 0x30);
+        temp_2_2 = temp_2 + 0x30;
+        V3_003F6A88 v3d = *(V3_003F6A88 *)((char *)arg1 + 0) - *(V3_003F6A88 *)((char *)temp_2 + 48);
+        return sqrtf(v3d.lenSq());
+    }
+    return 0.0f;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6A88);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0030AD58__003F6B38(void *) __asm__("func_0030AD58");
+extern "C" struct V3_003F6B38 { f32 x, y, z;
+  V3_003F6B38() {}
+  V3_003F6B38(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+  V3_003F6B38 operator-(const V3_003F6B38 &o) const { return V3_003F6B38(x - o.x, y - o.y, z - o.z); }
+  f32 lenSq() const { return x*x + y*y + z*z; } };
+extern "C" f32 func_003F6B38(void *arg0, void *arg1) {
+    f32 temp_f0;
+    f32 temp_f5;
+    void *temp_2;
+    void *temp_2_2;
+
+    if (*M2C_FIELD(arg0, s32 **, 0x90) != 2) {
+        if (M2C_FIELD(arg0, s32 *, 8) & 0x10000000) {
+            func_0030AD58__003F6B38(arg0);
+        }
+        temp_2 = M2C_FIELD(arg0, void **, 0x30);
+        V3_003F6B38 v3d = *(V3_003F6B38 *)((char *)arg1 + 0) - *(V3_003F6B38 *)((char *)temp_2 + 48);
+        temp_2_2 = temp_2 + 0x30;
+        temp_f5 = M2C_FIELD(arg1, f32 *, 0xC);
+        temp_f0 = v3d.lenSq();
+        if ((temp_f5 * temp_f5) < temp_f0) {
+            return sqrtf(temp_f0) - temp_f5;
+        }
+        goto block_5;
+    }
+block_5:
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6B38);
+#endif
 
 extern "C" void func_003F6C00(void) {
 }

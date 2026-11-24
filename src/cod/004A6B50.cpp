@@ -18,7 +18,20 @@ static inline void reg__004A6C54(void *list, Obj_004A6C54 *o) {
 }
 extern "C" void func_004A6C54(Obj_004A6C54 *o) { reg__004A6C54(&D_00612050__004A6C54, o); }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_004A6CC0(...);
+extern "C" u32 D_006729A0__004A6CC0 __asm__("D_006729A0");
+
+extern "C" s32 func_004A6CC0(s32 param_1,void *param_2) {
+  *(u32 *)((int)param_2 + 4) = D_006729A0__004A6CC0;
+  *(u32 *)param_2 = 1;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CC0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CDC);
 

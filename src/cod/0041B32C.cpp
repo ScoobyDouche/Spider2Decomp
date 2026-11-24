@@ -58,9 +58,39 @@ extern "C" s32 func_0041C19C(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 **, 0xC)[arg1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C1B0);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" M2C_UNK func_0041C11C__0041C1B0(s32, M2C_UNK **) __asm__("func_0041C11C");
+extern "C" M2C_UNK D_00668178__0041C1B0 __asm__("D_00668178");
 
+extern "C" M2C_UNK **func_0041C1B0(M2C_UNK **arg0, s32 arg1) {
+    *arg0 = &D_00668178__0041C1B0;
+    func_0041C11C__0041C1B0(arg1, arg0);
+    return arg0;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C1B0);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code(...);
+extern "C" u32 D_00605D1C;
+extern "C" u8 D_00668178;
+extern "C" void func_0041C11C__0041C1EC(void *, s32) __asm__("func_0041C11C");
+
+extern "C" s32 func_0041C1EC(s32 param_1) {
+  u32 uVar1;
+  
+  uVar1 = D_00605D1C;
+  *(u32 *)param_1 = &D_00668178;
+  func_0041C11C__0041C1EC(uVar1,param_1);
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0041B32C", func_0041C1EC);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0__0041C22C(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00668178__0041C22C __asm__("D_00668178");

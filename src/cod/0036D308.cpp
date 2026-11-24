@@ -100,7 +100,27 @@ extern "C" void func_0036D94C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036D9A0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_0036E264__0036DD44(void *) __asm__("func_0036E264");
+extern "C" int D_00657070__0036DD44 __asm__("D_00657070");
+struct S0036DD44 { s8 f0; char p[3]; int *vt; char p2[0x18-8]; s32 f18; s32 f1c; s32 f20; s32 f24; s32 f28; f32 f2c; };
+extern "C" S0036DD44 *func_0036DD44(S0036DD44 *p) {
+p->vt = &D_00657070__0036DD44;
+p->f0 = 1;
+p->f18 = 0;
+    func_0036E264__0036DD44(p);
+p->f20 = 0;
+p->f24 = 0;
+p->f28 = 0;
+p->f1c = 1;
+p->f2c = 1.0f;
+p->f0 = 0;
+    return p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036DD44);
+#endif
 
 /* m2c --context */
 extern "C" void func_003C7EF0__0036DDAC(s32) __asm__("func_003C7EF0");
