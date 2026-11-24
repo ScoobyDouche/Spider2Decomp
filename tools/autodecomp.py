@@ -400,13 +400,9 @@ def privatize(code, name):
     return m2c_batch.privatize(code, name)
 
 
-def compile_words(code, workdir, addr=None):
-    """Compile `code`; return (text words, offsets to mask, asm text) or None.
-
-    With `addr`, the object is linked at that address with every external
-    symbol defined from its name (D_XXXXXXXX, func_XXXXXXXX, ... encode their
-    address), so relocated fields compare exactly, addends included. Only
-    references to the object's own sections (its rodata) stay masked."""
+def _compile_link(code, workdir, addr=None):
+    """compile_words' compile/assemble/link steps: (object or linked ELF
+    path, offsets to mask, asm text), or None."""
     src = os.path.join(workdir, "t.cpp")
     s = os.path.join(workdir, "t.s")
     o = os.path.join(workdir, "t.o")
@@ -448,10 +444,37 @@ def compile_words(code, workdir, addr=None):
         if r.returncode == 0 and os.path.exists(linked):
             obj = linked
             mask = {off for off, sym in relocs.items() if sym.split("+")[0].split("-")[0] not in defs}
+    return obj, mask, txt
+
+
+
+def compile_words(code, workdir, addr=None):
+    """Compile `code`; return (text words, offsets to mask, asm text) or None.
+
+    With `addr`, the object is linked at that address with every external
+    symbol defined from its name (D_XXXXXXXX, func_XXXXXXXX, ... encode their
+    address), so relocated fields compare exactly, addends included. Only
+    references to the object's own sections (its rodata) stay masked."""
+    r = _compile_link(code, workdir, addr)
+    if r is None:
+        return None
+    obj, mask, txt = r
     data = subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", obj, "/dev/stdout"],
                           capture_output=True).stdout
     return list(struct.unpack(f"<{len(data) // 4}I", data)), mask, txt
 
+
+def compile_image(code, workdir, addr):
+    """`code` compiled and linked with its text at `addr` and its own
+    .rodata right after (string and float literals, jump tables), as one
+    image to load at `addr`; None if it doesn't compile or link."""
+    r = _compile_link(code, workdir, addr)
+    if r is None or not r[0].endswith(".elf"):
+        return None
+    img = os.path.join(workdir, "t.img")   # (a file: the gap before .rodata needs a seek)
+    subprocess.run([str(BIN / "mips-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", "-j", ".rodata", r[0], img],
+                   check=True)
+    return open(img, "rb").read()
 
 def matches(got, addr, size):
     words, mask, _ = got
