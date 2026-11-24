@@ -75,6 +75,34 @@ class PlaceEquivalent(unittest.TestCase):
         bad = 'extern "C" u8 clash__T;\n' + self.exact
         self.assertFalse(A.place_equivalent(NAME, bad, "eq test"))
 
+    def test_recheck_removes_failing_block(self):
+        import eq_batch
+        bad = self.exact.replace("0x118", "0x11C")
+        self.assertTrue(A.place_equivalent(NAME, bad, "eq test"))
+        self.assertEqual(eq_batch.recheck_one(NAME, seeds=4), "removed")
+        t = self.path.read_text()
+        self.assertIsNone(A.NM_BLOCK_RE(NAME).search(t))
+        self.assertIn(LINE, t)
+        self.assertTrue(self.matches())
+
+    def test_recheck_keeps_passing_block(self):
+        import eq_batch
+        self.assertTrue(A.place_equivalent(NAME, self.exact, "eq test"))
+        self.assertEqual(eq_batch.recheck_one(NAME, seeds=4), "kept")
+        self.assertRegex(self.path.read_text(), A.NM_BLOCK_RE(NAME))
+
+    def test_recheck_timeout_removes_block(self):
+        import time
+        import eq_batch
+        self.assertTrue(A.place_equivalent(NAME, self.exact, "eq test"))
+        real = eq_batch.Q.check
+        eq_batch.Q.check = lambda *a, **k: time.sleep(30)
+        try:
+            self.assertEqual(eq_batch.recheck_one(NAME, seeds=4, limit_s=1), "removed")
+        finally:
+            eq_batch.Q.check = real
+        self.assertIn(LINE, self.path.read_text())
+
 
 class Helpers(unittest.TestCase):
     def test_strip_nonmatching(self):

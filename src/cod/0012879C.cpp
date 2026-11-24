@@ -192,34 +192,7 @@ LAB_0012a590:
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A528);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0012A5DC(...);
-extern "C" s32 D_005DF168__0012A5DC __asm__("D_005DF168");
-extern "C" void func_003B23C4__0012A5DC(void *, void *) __asm__("func_003B23C4");
-extern "C" s32 func_003B27F0__0012A5DC(s32, s32) __asm__("func_003B27F0");
-
-extern "C" u32 func_0012A5DC(s32 param_1,u32 param_2,s32 param_3,s32 param_4) {
-  u32 uVar1;
-  
-  uVar1 = 0;
-  if (param_2 < 0x26) {
-    uVar1 = 1;
-    if (param_4 != 0) {
-      func_003B27F0__0012A5DC(param_3,(s32)(int)(&D_005DF168__0012A5DC + (int)param_2 * 4));
-      return 1;
-    }
-    if ((int)(&D_005DF168__0012A5DC + (int)param_2 * 4) == param_3) {
-      return 1;
-    }
-    func_003B23C4__0012A5DC((void *)param_3,&D_005DF168__0012A5DC + (int)param_2 * 4);
-  }
-  return uVar1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A5DC);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

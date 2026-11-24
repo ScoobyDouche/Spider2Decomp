@@ -294,25 +294,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/005546E8", D_0067C390);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558664);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code_00558820(...);
-extern "C" u32 D_006123B8__00558820 __asm__("D_006123B8");
-extern "C" u8 D_00612420__00558820 __asm__("D_00612420");
-
-struct func_00558820_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(); };
-extern "C" void func_00558820(u32 param_1,int param_2) {
-  int iVar1;
-  
-  iVar1 = **(int **)(&D_00612420__00558820 + param_2 * 0x70);
-  D_006123B8__00558820 = param_1;
-  ((func_00558820_GV1 *)(*(int **)(&D_00612420__00558820 + param_2 * 0x70)))->f();
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558820);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558868);
 

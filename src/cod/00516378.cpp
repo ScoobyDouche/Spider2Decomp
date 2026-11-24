@@ -376,22 +376,7 @@ block_5:
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517918);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" M2C_UNK func_005178C0__00517998(void *, M2C_UNK *, M2C_UNK, M2C_UNK) __asm__("func_005178C0");
-extern "C" M2C_UNK func_00517918__00517998 __asm__("func_00517918");
-
-extern "C" void func_00517998(s32 **arg0) {
-    s32 *temp_2;
-
-    temp_2 = *arg0;
-    *temp_2 = 0x11000000;
-    *arg0 = temp_2 + 1;
-    func_005178C0__00517998(arg0, &func_00517918__00517998, 0, 0x11000000);
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517998);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005179D4);
 

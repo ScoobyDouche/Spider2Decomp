@@ -185,37 +185,7 @@ extern "C" void func_003D3364() {
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3364);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.97 */
-/* ghidra */
-typedef void code_003D33A4(...);
-extern "C" u32 D_00686BEC;
-extern "C" int D_005F2A4C;
-extern "C" int D_005F2A48;
-extern "C" int D_005F2A44;
-extern "C" u32 D_0060A4E4;
-extern "C" int D_005E44F8;
-extern "C" void func_003D3824__003D33A4() __asm__("func_003D3824");
-extern "C" s32 * func_0058BA2C__003D33A4(s32 *, s32 *, u32) __asm__("func_0058BA2C");
-
-extern "C" u8 D_005E3D18;
-extern "C" void func_003D33A4() {
-  u32 uVar1;
-  
-  func_003D3824__003D33A4();
-  D_00686BEC = 0x7e0;
-  if (D_005F2A4C == D_005F2A48) {
-    D_0060A4E4 = 1;
-  }
-  uVar1 = D_005F2A44 + 0x7dfU & -D_005F2A44;
-  D_005F2A4C = D_005F2A4C + uVar1;
-  D_005E44F8 = D_005F2A4C - uVar1;
-  func_0058BA2C__003D33A4(D_005E44F8,((s32)&D_005E3D18),0x7e0);
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D33A4);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

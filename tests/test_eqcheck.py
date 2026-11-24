@@ -68,6 +68,16 @@ class Checker(unittest.TestCase):
         self.assertIn(r.status, ("pass", "unsupported"), r.detail)
         self.assertEqual(r.status, "pass", r.detail)
 
+    def test_load_hoisted_across_call_fails(self):
+        # the game reads arg0->0x60 after the first call (which may change it); reading it before must fail
+        cpp = function_cpp(*F67).replace(
+            "    func_003676E4__00367194(arg0, 0);\n    temp_16 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0xC), void **, 0xC);",
+            "    void *early = M2C_FIELD(arg0, void **, 0x60);\n    func_003676E4__00367194(arg0, 0);\n"
+            "    temp_16 = M2C_FIELD(M2C_FIELD(early, void **, 0xC), void **, 0xC);")
+        self.assertIn("early", cpp)
+        r = Q.check(F67[0], cpp, seeds=8)
+        self.assertEqual(r.status, "fail", r.detail)
+
     def test_whole_file_draft(self):
         text = (Path(__file__).resolve().parent.parent / f"src/cod/{F65[1]}.cpp").read_text()
         r = Q.check(F65[0], text, seeds=4)

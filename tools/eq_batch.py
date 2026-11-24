@@ -121,9 +121,72 @@ def main():
     print(f"placed {placed} as equivalent")
 
 
+class _Timeout(Exception):
+    pass
+
+
+def _alarm(*_):
+    raise _Timeout()
+
+
+def recheck_one(name, seeds=64, min_cover=0.75, limit_s=0):
+    """Re-run the checker on `name`'s placed NON_MATCHING body; a body that
+    no longer passes goes back to its plain INCLUDE_ASM line. Returns
+    "kept", "removed" or "absent"."""
+    s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    unit = Path(s).parent.name
+    p = ROOT / f"src/cod/{unit}.cpp"
+    t = p.read_text()
+    m = A.NM_BLOCK_RE(name).search(t)
+    if not m:
+        return "absent"
+    body = m.group(0).split("\n", 2)[2].rpartition("\n#else\n")[0]   # past `#ifdef` and the summary
+    import signal
+    if limit_s:                                   # a runaway check counts as a failure
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(limit_s)
+    try:
+        r = Q.check(name, body, seeds=seeds)
+    except _Timeout:
+        r = Q.Result("unsupported", f"over {limit_s}s")
+    except Exception as e:
+        r = Q.Result("unsupported", f"{type(e).__name__}: {e}")
+    finally:
+        if limit_s:
+            signal.alarm(0)
+    if r.status == "pass" and r.cover >= min_cover:
+        return "kept"
+    p.write_text(t.replace(m.group(0), f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});', 1))
+    return "removed"
+
+
+RECHECK_LIMIT = 300                 # seconds per function
+
+
+def _recheck_file(names):
+    return [(n, recheck_one(n, limit_s=RECHECK_LIMIT)) for n in sorted(names)]
+
+
+def recheck():
+    """--recheck: every placed NON_MATCHING body against the current checker."""
+    by_file = {}
+    for f in glob.glob(str(ROOT / "src/cod/*.cpp")):
+        names = re.findall(r'#else\nINCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);\n#endif', Path(f).read_text())
+        if names:
+            by_file[f] = names
+    from collections import Counter
+    c = Counter()
+    with Pool(M.JOBS) as pool:
+        for res in pool.imap_unordered(_recheck_file, by_file.values()):
+            for n, what in res:
+                c[what] += 1
+                print(what, n, flush=True)
+    print(dict(c))
+
+
 def _place_file(items):
     return sum(A.place_equivalent(n, c, s) for n, c, s in sorted(items))
 
 
 if __name__ == "__main__":
-    main()
+    recheck() if "--recheck" in sys.argv else main()

@@ -481,30 +481,4 @@ extern "C" void func_004674B8(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code(...);
-extern "C" void func_0041F24C__00467560(s32) __asm__("func_0041F24C");
-extern "C" void func_00420440__00467560(u32) __asm__("func_00420440");
-extern "C" void func_00421F8C__00467560(s32) __asm__("func_00421F8C");
-extern "C" void func_004226D4__00467560(u32, u32, u32, u32, u32) __asm__("func_004226D4");
-
-extern "C" void func_004674B8__p00467560() __asm__("func_004674B8");
-extern "C" void func_0046727C__p00467560() __asm__("func_0046727C");
-extern "C" void func_00467284__p00467560() __asm__("func_00467284");
-extern "C" void func_004672BC__p00467560() __asm__("func_004672BC");
-extern "C" void func_004672F4__p00467560() __asm__("func_004672F4");
-extern "C" void func_00467348__p00467560() __asm__("func_00467348");
-extern "C" void func_00467384__p00467560() __asm__("func_00467384");
-extern "C" void func_004673C0__p00467560() __asm__("func_004673C0");
-extern "C" void func_00467560() {
-  func_00420440__00467560(((s32)func_004674B8__p00467560));
-  func_0041F24C__00467560(((s32)func_0046727C__p00467560));
-  func_00421F8C__00467560(((s32)func_00467284__p00467560));
-  func_004226D4__00467560(((s32)func_004672BC__p00467560),((s32)func_004672F4__p00467560),((s32)func_00467348__p00467560),((s32)func_00467384__p00467560),((s32)func_004673C0__p00467560));
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467560);
-#endif

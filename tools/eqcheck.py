@@ -16,6 +16,7 @@ of RAM outside the stack, and the callee-saved registers.
     .venv/bin/python3 tools/eqcheck.py --self-sample N [SEED]   # matched functions vs their own C++
 """
 import glob
+import hashlib
 import random
 import re
 import sys
@@ -36,6 +37,7 @@ SAVED_GPR = (16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31)
 SAVED_FPR = tuple(range(20, 32))
 M32 = 0xFFFFFFFF
 STACK_FILL = 0xA5
+SCRIBBLE = 0x400                              # bytes a call may change behind each pointer argument
 SAVED_MARKS = {0x5EED0000 + r for r in SAVED_GPR} | {E.RETURN_MAGIC}
 
 
@@ -126,10 +128,12 @@ class Run:
                     data = data[:k]
                     break
             return ("stack", self.stack_ids[v], data)
+        # (the same window a call may overwrite: a store ahead of the call
+        # must be seen by it, else the overwrite would hide a dropped store)
         if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
-            return ("heap", v, bytes(self.cpu.ram[v:v + 64]))
+            return ("heap", v, hashlib.sha1(self.cpu.ram[v:v + SCRIBBLE]).hexdigest())
         if in_ram(v) and not (SCRATCH <= v < SCRATCH + 0x100000):
-            return ("ptr", bytes(self.cpu.ram[v:v + 64]))
+            return ("ptr", hashlib.sha1(self.cpu.ram[v:v + SCRIBBLE]).hexdigest())
         if SCRATCH <= v < SCRATCH + 0x100000:      # the draft's own literal
             return ("ptr", bytes(self.cpu.ram[v:v + 64]))
         return v
@@ -147,6 +151,15 @@ class Run:
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
         self.log.append((target, args, fargs))
         rng = random.Random(self.seed * 100003 + self.calls)
+        # a callee may change what its pointer arguments point at: overwrite
+        # SCRIBBLE bytes there alike in both runs, so a draft that reads them on the
+        # wrong side of the call sees different data (stack objects are left
+        # alone: their places differ between the two frames)
+        for i in range(min(len(ints), 8)):
+            v = cpu.gpr[4 + i] & M32
+            if in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0:
+                for k in range(0, SCRIBBLE, 4):
+                    cpu.w32(v + k, R.heap_word(rng.getrandbits(32)))
         self.calls += 1
         cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
         cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
