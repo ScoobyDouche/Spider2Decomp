@@ -408,10 +408,26 @@ def main():
     if args and args[0].startswith("@"):        # @FILE: names to search (and place), one per line
         args = open(args[0][1:]).read().split()
     if args and "--place" in sys.argv:
-        paths = [glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0] for n in args]
-        with Pool(os.cpu_count()) as pool:
-            results = [r for r in pool.imap_unordered(safe_search, paths) if r]
-        print(f"{len(results)} of {len(paths)} matched; placed {M.place_all(results, 'permute')} in src/")
+        # resumable: each match is saved as found (build/permute_partial.json,
+        # placed by `m2c_batch.py --replace permute_partial`) and each finished
+        # function noted (build/permute_done.txt), so a stopped run loses nothing
+        import json
+        partial, done_f = ROOT / "build/permute_partial.json", ROOT / "build/permute_done.txt"
+        saved = json.loads(partial.read_text()) if partial.exists() else {}
+        done = set(done_f.read_text().split()) if done_f.exists() else set()
+        todo = [n for n in args if n not in done and n not in saved]
+        print(f"{len(todo)} to search ({len(args) - len(todo)} done earlier)", flush=True)
+        paths = [glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0] for n in todo]
+        with Pool(os.cpu_count()) as pool, open(done_f, "a") as df:
+            for path, r in zip(paths, pool.imap(safe_search, paths)):
+                if r:
+                    saved[r[0]] = r[1]
+                    partial.write_text(json.dumps(saved, indent=0))
+                    print("MATCH", r[0], flush=True)
+                df.write(Path(path).stem + "\n")
+                df.flush()
+        results = list(saved.items())
+        print(f"{len(results)} matched; placed {M.place_all(results, 'permute')} in src/")
         return
     if args:
         for n in args:
