@@ -8,9 +8,12 @@ and classify entries closest-first — go through tools/eqcheck.py; the first
 that passes (with enough of the original's instructions exercised) and
 compiles for the port is placed with autodecomp.place_equivalent.
 
-    .venv/bin/python3 tools/eq_batch.py [--maxdist 30] [--min-cover 0.75] [--seeds 64] [--dry] [@names.txt]
+    .venv/bin/python3 tools/eq_batch.py [--maxdist 30] [--min-cover 0.75] [--seeds 64] [--dry] [--resume] [@names.txt]
 
 Results go to build/equivalent.json ({name: {status, detail, cover, source}}).
+Every CHECKPOINT_EVERY functions the results and the passing drafts are saved
+to build/eq_progress.json; --resume (same other arguments) skips what it lists
+and keeps its passes, so a killed run loses at most one checkpoint's work.
 """
 import glob
 import json
@@ -26,7 +29,9 @@ import m2c_batch as M
 
 ROOT = A.ROOT
 OUT = ROOT / "build/equivalent.json"
+PROGRESS = ROOT / "build/eq_progress.json"
 MAX_DRAFTS = 6                      # per function: the closest few
+CHECKPOINT_EVERY = 25
 
 
 def opt(flag, default, kind=float):
@@ -97,18 +102,33 @@ def main():
     cands = drafts(names, maxdist)
     print(f"{len(cands)} functions with drafts (of {len(names)} unmatched)", flush=True)
     results = json.loads(OUT.read_text()) if OUT.exists() else {}
-    passed = []
+    done, passed = set(), []
+    if "--resume" in sys.argv and PROGRESS.exists():
+        prog = json.loads(PROGRESS.read_text())
+        done = set(prog["done"]) & set(cands)
+        passed = [tuple(p) for p in prog["passed"] if p[0] in done]
+        print(f"resuming: {len(done)} already done, {len(passed)} equivalent so far", flush=True)
+
+    def checkpoint():
+        OUT.write_text(json.dumps(results, indent=0))
+        tmp = PROGRESS.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"done": sorted(done), "passed": passed}))
+        tmp.replace(PROGRESS)               # atomic: a kill mid-write keeps the old file
+
     with Pool(M.JOBS) as pool:
-        jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items())]
-        for i, (name, r, src, cpp) in enumerate(pool.imap_unordered(try_one, jobs), 1):
+        jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
+        total = len(cands)
+        for i, (name, r, src, cpp) in enumerate(pool.imap_unordered(try_one, jobs), len(done) + 1):
             results[name] = {"status": r.status, "detail": r.detail, "cover": round(r.cover, 3), "source": src}
             print(f"{name} {src} {r.summary()}", flush=True)
+            done.add(name)
             if cpp:
                 passed.append((name, cpp, r.summary()))
-            if i % 25 == 0:
-                print(f"\r[{'#' * (30 * i // len(jobs)):<30}] {i}/{len(jobs)} {100 * i // len(jobs)}%  "
+            if i % CHECKPOINT_EVERY == 0:
+                checkpoint()
+                print(f"\r[{'#' * (30 * i // total):<30}] {i}/{total} {100 * i // total}%  "
                       f"{len(passed)} equivalent", file=sys.stderr, flush=True)
-    OUT.write_text(json.dumps(results, indent=0))
+    checkpoint()
     print(f"{len(passed)} equivalent of {len(cands)}")
     if "--dry" in sys.argv:
         return
@@ -119,6 +139,7 @@ def main():
     with Pool(M.JOBS) as pool:
         placed = sum(pool.map(_place_file, sorted(by_file.values())))
     print(f"placed {placed} as equivalent")
+    PROGRESS.unlink(missing_ok=True)
 
 
 class _Timeout(Exception):
