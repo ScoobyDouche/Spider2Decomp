@@ -646,7 +646,24 @@ extern "C" void func_004709D8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004709F4);
+struct X_004709F4 { char pad[0x70]; s32 h; };
+struct G_004709F4 { char pad[0x1C4]; s32 tbl; };
+extern "C" void func_0058BA2C__004709F4(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_004709F4 { char pad[0x104]; char *sp; };
+extern "C" G_004709F4 *D_005E2710__004709F4 __asm__("D_005E2710");
+extern "C" X_004709F4 *func_003E6880__004709F4(s32, s32) __asm__("func_003E6880");
+extern "C" s32 func_003DCB2C__004709F4(s32, void *) __asm__("func_003DCB2C");
+extern "C" s32 func_004709F4(void *self, VM_004709F4 *vm) {
+    G_004709F4 *g = D_005E2710__004709F4;
+    vm->sp -= 16;
+    char *a = vm->sp;
+    f32 r = 0.0f;
+    X_004709F4 *x = func_003E6880__004709F4(g->tbl, (s32)*(f32 *)(a + 12));
+    if (x && func_003DCB2C__004709F4(x->h, a)) r = 1.0f;
+    func_0058BA2C__004709F4(vm->sp, &r, 4);
+    vm->sp += 4;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -974,42 +991,18 @@ extern "C" void func_00471234(void) {
     func_0041C22C();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code_00471250(...);
+struct VT_00471250 { char pad[0x208]; s16 d1; s16 i1; s32 (*f1)(void *); s16 d2; s16 i2; s32 (*f2)(void *); };
+struct E_00471250 { VT_00471250 *vt; };
+extern "C" void func_0058BA2C__00471250(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_00471250 { char pad[0x104]; char *sp; void push(s32 v) { func_0058BA2C__00471250(sp, &v, 4); sp += 4; } };
+extern "C" E_00471250 *func_0040FDC8__00471250(char *) __asm__("func_0040FDC8");
 extern "C" s32 func_001112B4__00471250(s32) __asm__("func_001112B4");
-extern "C" s32 func_0040FDC8__00471250(void *) __asm__("func_0040FDC8");
-extern "C" s32 func_0058BA2C__00471250(s32, s32, s32) __asm__("func_0058BA2C");
-
-extern "C" s32 func_00471250(s32 param_1,void *param_2) {
-  s32 lVar1;
-  void *pvVar2;
-  int *piVar3;
-  u32 auStack_30 [4];
-  
-  pvVar2 = (void *)(*(int *)((int)param_2 + 0x104) + -4);
-  *(void **)((int)param_2 + 0x104) = pvVar2;
-  lVar1 = func_0040FDC8__00471250(pvVar2);
-  if (lVar1 != 0) {
-    piVar3 = (int *)lVar1;
-    lVar1 = (**(code_00471250 **)(*piVar3 + 0x20c))((int)piVar3 + (int)*(short *)(*piVar3 + 0x208));
-    if (lVar1 != 0) {
-      lVar1 = (**(code_00471250 **)(*piVar3 + 0x214))((int)piVar3 + (int)*(short *)(*piVar3 + 0x210));
-      lVar1 = func_001112B4__00471250(lVar1);
-      auStack_30[0] = (u32)lVar1;
-      goto LAB_004712c4;
-    }
-  }
-  auStack_30[0] = 0;
-LAB_004712c4:
-  func_0058BA2C__00471250(*(u32 *)((int)param_2 + 0x104),auStack_30,4);
-  *(int *)((int)param_2 + 0x104) = *(int *)((int)param_2 + 0x104) + 4;
-  return 1;
+extern "C" s32 func_00471250(void *self, VM_00471250 *vm) {
+    vm->sp -= 4;
+    E_00471250 *e = func_0040FDC8__00471250(vm->sp);
+    vm->push((e && e->vt->f1((char *)e + e->vt->d1)) ? func_001112B4__00471250(e->vt->f2((char *)e + e->vt->d2)) : 0);
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00471250);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1495,42 +1488,18 @@ extern "C" void func_00472438(void) {
     func_0041C22C();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code_00472454(...);
-extern "C" float D_00671FE4;
-extern "C" s32 func_0040FDC8__00472454(void *) __asm__("func_0040FDC8");
-extern "C" s32 func_0058BA2C__00472454(s32, s32, s32) __asm__("func_0058BA2C");
-
-extern "C" s32 func_00472454(s32 param_1,void *param_2) {
-  int iVar1;
-  int iVar2;
-  s32 lVar3;
-  void *pvVar4;
-  float afStack_30 [4];
-  
-  iVar2 = *(int *)((int)param_2 + 0x104);
-  pvVar4 = (void *)(iVar2 + -8);
-  *(void **)((int)param_2 + 0x104) = pvVar4;
-  lVar3 = func_0040FDC8__00472454(pvVar4);
-  if (lVar3 == 0) {
-    afStack_30[0] = D_00671FE4;
-  }
-  else {
-    iVar1 = *(int *)lVar3;
-    iVar2 = (**(code_00472454 **)(iVar1 + 0x46c))
-                      ((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x468),
-                       (int)*(float *)(iVar2 + -4));
-    afStack_30[0] = (float)iVar2;
-  }
-  func_0058BA2C__00472454(*(u32 *)((int)param_2 + 0x104),afStack_30,4);
-  *(int *)((int)param_2 + 0x104) = *(int *)((int)param_2 + 0x104) + 4;
-  return 1;
+struct VT_00472454 { char pad[0x468]; s16 d; s16 i; s32 (*f)(void *, s32); };
+struct E_00472454 { VT_00472454 *vt; };
+extern "C" void func_0058BA2C__00472454(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_00472454 { char pad[0x104]; char *sp; void push(f32 v) { func_0058BA2C__00472454(sp, &v, 4); sp += 4; } };
+extern "C" E_00472454 *func_0040FDC8__00472454(char *) __asm__("func_0040FDC8");
+extern "C" s32 func_00472454(void *self, VM_00472454 *vm) {
+    vm->sp -= 8;
+    char *a = vm->sp;
+    E_00472454 *e = func_0040FDC8__00472454(a);
+    vm->push(e ? (f32)e->vt->f((char *)e + e->vt->d, (s32)*(f32 *)(a + 4)) : 1.0f);
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00472454);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1950,7 +1919,32 @@ extern "C" void func_004744D8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004744F4);
+struct V3_004744F4 { f32 x, y, z;
+    V3_004744F4() {}
+    V3_004744F4 &operator=(const V3_004744F4 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct M_004744F4 { char pad[48]; V3_004744F4 pos; };
+struct E_004744F4;
+extern "C" void func_0030AD58__004744F4(E_004744F4 *) __asm__("func_0030AD58");
+struct E_004744F4 { char pad0[8]; u32 flags; char pad1[36]; M_004744F4 *m;
+    const V3_004744F4 &getPos() { if (flags & 0x10000000) func_0030AD58__004744F4(this); return m->pos; } };
+extern "C" void func_0058BA2C__004744F4(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_004744F4 { char pad[0x104]; char *sp; };
+extern "C" E_004744F4 *func_0040FCB8__004744F4(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_004744F4(void *self, VM_004744F4 *vm) {
+    vm->sp -= 4;
+    E_004744F4 *e = func_0040FCB8__004744F4(vm->sp);
+    V3_004744F4 v;
+    if (!e) {
+        v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+        func_0058BA2C__004744F4(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v = e->getPos();
+    func_0058BA2C__004744F4(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2023,7 +2017,31 @@ extern "C" void func_004747E8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00474804);
+struct V3_00474804 { f32 x, y, z;
+    V3_00474804() {}
+    V3_00474804 &operator=(const V3_00474804 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct E_00474804;
+extern "C" void func_0030AD58__00474804(E_00474804 *) __asm__("func_0030AD58");
+struct E_00474804 { s32 a, b; s32 flags; char pad[0x24]; V3_00474804 *pos;
+    const V3_00474804 &getPos() { if (flags & 0x10000000) func_0030AD58__00474804(this); return *pos; } };
+extern "C" void func_0058BA2C__00474804(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_00474804 { char pad[0x104]; char *sp; };
+extern "C" E_00474804 *func_0040FCB8__00474804(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_00474804(void *self, VM_00474804 *vm) {
+    vm->sp -= 4;
+    E_00474804 *e = func_0040FCB8__00474804(vm->sp);
+    V3_00474804 v;
+    if (!e) {
+        v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+        func_0058BA2C__00474804(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v = e->getPos();
+    func_0058BA2C__00474804(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2031,7 +2049,32 @@ extern "C" void func_004748BC(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004748D8);
+struct V3_004748D8 { f32 x, y, z;
+    V3_004748D8() {}
+    V3_004748D8 &operator=(const V3_004748D8 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct M_004748D8 { char pad[16]; V3_004748D8 pos; };
+struct E_004748D8;
+extern "C" void func_0030AD58__004748D8(E_004748D8 *) __asm__("func_0030AD58");
+struct E_004748D8 { char pad0[8]; u32 flags; char pad1[36]; M_004748D8 *m;
+    const V3_004748D8 &getPos() { if (flags & 0x10000000) func_0030AD58__004748D8(this); return m->pos; } };
+extern "C" void func_0058BA2C__004748D8(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_004748D8 { char pad[0x104]; char *sp; };
+extern "C" E_004748D8 *func_0040FCB8__004748D8(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_004748D8(void *self, VM_004748D8 *vm) {
+    vm->sp -= 4;
+    E_004748D8 *e = func_0040FCB8__004748D8(vm->sp);
+    V3_004748D8 v;
+    if (!e) {
+        v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+        func_0058BA2C__004748D8(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v = e->getPos();
+    func_0058BA2C__004748D8(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2039,7 +2082,32 @@ extern "C" void func_00474994(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004749B0);
+struct V3_004749B0 { f32 x, y, z;
+    V3_004749B0() {}
+    V3_004749B0 &operator=(const V3_004749B0 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct M_004749B0 { char pad[32]; V3_004749B0 pos; };
+struct E_004749B0;
+extern "C" void func_0030AD58__004749B0(E_004749B0 *) __asm__("func_0030AD58");
+struct E_004749B0 { char pad0[8]; u32 flags; char pad1[36]; M_004749B0 *m;
+    const V3_004749B0 &getPos() { if (flags & 0x10000000) func_0030AD58__004749B0(this); return m->pos; } };
+extern "C" void func_0058BA2C__004749B0(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_004749B0 { char pad[0x104]; char *sp; };
+extern "C" E_004749B0 *func_0040FCB8__004749B0(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_004749B0(void *self, VM_004749B0 *vm) {
+    vm->sp -= 4;
+    E_004749B0 *e = func_0040FCB8__004749B0(vm->sp);
+    V3_004749B0 v;
+    if (!e) {
+        v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+        func_0058BA2C__004749B0(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v = e->getPos();
+    func_0058BA2C__004749B0(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2055,7 +2123,32 @@ extern "C" void func_00474BA0(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00474BBC);
+struct V3_00474BBC { f32 x, y, z;
+    V3_00474BBC() {}
+    V3_00474BBC &operator=(const V3_00474BBC &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct E_00474BBC;
+extern "C" void func_0030B3C0__00474BBC(E_00474BBC *) __asm__("func_0030B3C0");
+struct M_00474BBC { char pad[0x30]; V3_00474BBC pos; };
+struct E_00474BBC { s32 a, b, c; M_00474BBC *m; char pad[0x4A]; u8 flags;
+    const V3_00474BBC &getPos() { if (flags & 1) func_0030B3C0__00474BBC(this); return m->pos; } };
+extern "C" void func_0058BA2C__00474BBC(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_00474BBC { char pad[0x104]; char *sp; };
+extern "C" E_00474BBC *func_0040FCB8__00474BBC(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_00474BBC(void *self, VM_00474BBC *vm) {
+    vm->sp -= 4;
+    E_00474BBC *e = func_0040FCB8__00474BBC(vm->sp);
+    V3_00474BBC v;
+    if (!e) {
+        v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+        func_0058BA2C__00474BBC(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v = e->getPos();
+    func_0058BA2C__00474BBC(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

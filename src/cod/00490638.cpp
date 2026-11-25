@@ -1,36 +1,27 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-extern "C" int D_005E2710;
-extern "C" s32 func_00108BBC__00490638(void *, void *) __asm__("func_00108BBC");
-extern "C" void func_003B239C__00490638(void *) __asm__("func_003B239C");
-extern "C" void func_003B2608__00490638(void *, s32, s32) __asm__("func_003B2608");
-extern "C" void func_0043D7FC__00490638(void *) __asm__("func_0043D7FC");
-
-extern "C" u32 func_00490638() {
-  int iVar1;
-  s32 uVar2;
-  s32 lVar3;
-  u8 auStack_40 [32];
-  
-  iVar1 = **(int **)(D_005E2710 + 0x1c8);
-  uVar2 = (**(code **)(iVar1 + 0x214))
-                    ((int)*(int **)(D_005E2710 + 0x1c8) + (int)*(short *)(iVar1 + 0x210));
-  func_003B239C__00490638(auStack_40);
-  func_003B2608__00490638(auStack_40,0x66b3e0,0x2f);
-  lVar3 = func_00108BBC__00490638(uVar2,auStack_40);
-  if (lVar3 != 0) {
-    func_0043D7FC__00490638(*(u32 *)((int)lVar3 + 0x6e8));
-  }
-  return 1;
+struct N_490638;
+extern "C" void func_003B239C__00490638(N_490638 *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00490638(N_490638 *, const char *, s32) __asm__("func_003B2608");
+struct N_490638 {
+    s32 x[8];
+    N_490638(const char *s, s32 n) { func_003B239C__00490638(this); func_003B2608__00490638(this, s, n); }
+};
+struct R_490638 { char pad[0x6E8]; s32 h; };
+struct E_490638 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64(); virtual s32 world(); };
+struct W_490638 { char pad[0x1C8]; E_490638 *e[1]; };
+extern "C" W_490638 *D_005E2710__00490638 __asm__("D_005E2710");
+extern "C" R_490638 *func_00108BBC__00490638(s32, N_490638 *) __asm__("func_00108BBC");
+extern "C" void func_0043D7FC__00490638(s32) __asm__("func_0043D7FC");
+extern "C" char D_0066B3E0__00490638[] __asm__("D_0066B3E0");
+extern "C" s32 func_00490638(void) {
+    s32 w = D_005E2710__00490638->e[0]->world();
+    N_490638 n(D_0066B3E0__00490638, 0x2F);
+    R_490638 *r = func_00108BBC__00490638(w, &n);
+    if (r) func_0043D7FC__00490638(r->h);
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00490638", func_00490638);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

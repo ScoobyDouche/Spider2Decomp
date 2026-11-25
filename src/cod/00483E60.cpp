@@ -538,7 +538,26 @@ extern "C" void func_004856D8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_004856F4);
+struct VT_004856F4 { char pad[0x178]; s16 d; s16 i; s32 (*f)(void *); };
+struct E_004856F4 { VT_004856F4 *vt; char pad[0x34]; s32 id; };
+extern "C" void func_0058BA2C__004856F4(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_004856F4 { char pad[0x104]; char *sp; void push(s32 v) { func_0058BA2C__004856F4(sp, &v, 4); sp += 4; } };
+extern "C" E_004856F4 *func_0040FCB8__004856F4(char *) __asm__("func_0040FCB8");
+extern "C" s32 func_004856F4(void *self, VM_004856F4 *vm) {
+    vm->sp -= 4;
+    E_004856F4 *e = func_0040FCB8__004856F4(vm->sp);
+    if (!e) {
+        vm->push(0);
+        return 1;
+    }
+    s32 r;
+    s32 *pr = &r;
+    *pr = 0;
+    if (e->vt->f((char *)e + e->vt->d)) *pr = e->id;
+    func_0058BA2C__004856F4(vm->sp, pr, 4);
+    vm->sp += 4;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -626,7 +645,32 @@ extern "C" void func_00485940(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_0048595C);
+struct V3_0048595C { f32 x, y, z;
+    V3_0048595C() {}
+    V3_0048595C(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+    V3_0048595C(const V3_0048595C &o) { x = o.x; y = o.y; z = o.z; }
+    V3_0048595C &operator=(const V3_0048595C &o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct E_0048595C;
+struct VT_0048595C { char pad[0x2F8]; s16 d; s16 i; V3_0048595C *(*f)(void *); };
+struct E_0048595C { VT_0048595C *vt; };
+extern "C" void func_0058BA2C__0048595C(void *, const void *, s32) __asm__("func_0058BA2C");
+struct VM_0048595C { char pad[0x104]; char *sp; };
+extern "C" E_0048595C *func_0041023C__0048595C(char *) __asm__("func_0041023C");
+extern "C" s32 func_0048595C(void *self, VM_0048595C *vm) {
+    vm->sp -= 4;
+    E_0048595C *e = func_0041023C__0048595C(vm->sp);
+    V3_0048595C v;
+    if (e) {
+        v = *e->vt->f((char *)e + e->vt->d);
+        func_0058BA2C__0048595C(vm->sp, &v, 12);
+        vm->sp += 12;
+        return 1;
+    }
+    v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+    func_0058BA2C__0048595C(vm->sp, &v, 12);
+    vm->sp += 12;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

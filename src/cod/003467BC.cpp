@@ -545,32 +545,24 @@ extern "C" void func_00348D34(void *arg0, f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348E40);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_00348EF4(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
-    s32 temp_5;
-
-    if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
-        return;
-    }
-    M2C_FIELD(arg0, f32 *, 0x6C) = fparg0;
-    if (arg2 != 0) {
-        temp_5 = M2C_FIELD(arg0, s32 *, 0x50);
-        if ((temp_5 != 1) && ((M2C_FIELD(arg0, s8 *, 0x78) == 0) || (temp_5 == 2))) {
-            M2C_FIELD(arg0, s8 *, 0x78) = 1;
-            M2C_FIELD(arg0, s32 *, 0x50) = 1;
-            M2C_FIELD(arg0, M2C_UNK32 *, 0x68) = 0;
+struct O_00348EF4 { char pad[0x50]; s32 state; char pad2[0x14]; f32 t; f32 v; char pad3[8]; s8 flag; };
+extern "C" void func_00348EF4(O_00348EF4 *o, s32 on, s32 b, f32 v) {
+    if (on != 0) {
+        o->v = v;
+        if (b != 0) {
+            if (o->state != 1 && (o->flag == 0 || o->state == 2)) {
+                o->state = 1;
+                o->t = 0.0f;
+                o->flag = 1;
+            }
+        } else if (o->state != 2) {
+            o->state = 2;
+            o->t = 1.0f;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0x50) != 2) {
-        M2C_FIELD(arg0, s32 *, 0x50) = 2;
-        M2C_FIELD(arg0, M2C_UNK32 *, 0x68) = 0x3F800000;
+    } else {
+        o->state = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348EF4);
-#endif
 
 /* m2c --context */
 extern "C" void func_00346954__00348F64(void *, s32, f32, f32, f32) __asm__("func_00346954");

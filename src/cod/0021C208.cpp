@@ -262,34 +262,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DC2C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DCEC);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" s32 func_0021DCEC__0021DD78(void *, s32) __asm__("func_0021DCEC");
-extern "C" M2C_UNK D_006829A0__0021DD78 __asm__("D_006829A0");
-
-extern "C" s32 *func_0021DD78(void *arg0, s32 arg1, s32 arg2) {
-    f32 temp_f0;
-    s32 temp_2;
-    void *temp_2_2;
-
-    temp_2 = func_0021DCEC__0021DD78((void *) arg1, arg2);
-    temp_2_2 = temp_2 + 0x24;
-    if (temp_2 != 0) {
-        temp_f0 = M2C_FIELD(temp_2, f32 *, 0x68);
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_f0 * M2C_FIELD(temp_2, f32 *, 0x24));
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_f0 * M2C_FIELD(temp_2_2, f32 *, 8));
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_f0 * M2C_FIELD(temp_2_2, f32 *, 4));
-    } else {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(&D_006829A0__0021DD78, f32 *, 0);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__0021DD78, f32 *, 4);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__0021DD78, f32 *, 8);
-    }
-    return (s32 *) arg0;
+struct V3_0021DD78 { f32 x, y, z;
+    V3_0021DD78(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+    V3_0021DD78(const V3_0021DD78 &o) { x = o.x; y = o.y; z = o.z; } };
+inline V3_0021DD78 operator*(f32 s, const V3_0021DD78 &v) { return V3_0021DD78(s * v.x, s * v.y, s * v.z); }
+struct T_0021DD78 { char pad[0x24]; V3_0021DD78 v; char pad2[0x68 - 0x30]; f32 s; };
+extern "C" V3_0021DD78 D_006829A0__0021DD78 __asm__("D_006829A0");
+extern "C" T_0021DD78 *func_0021DCEC__0021DD78(s32, s32) __asm__("func_0021DCEC");
+V3_0021DD78 func_0021DD78(s32 a, s32 b) __asm__("func_0021DD78");
+V3_0021DD78 func_0021DD78(s32 a, s32 b) {
+    T_0021DD78 *t = func_0021DCEC__0021DD78(a, b);
+    if (t) return t->s * t->v;
+    return D_006829A0__0021DD78;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021DD78);
-#endif
 
 struct V21D { f32 x, y, z; };
 extern "C" void func_0021DD78__0021DE00(V21D *, s32, V21D *) __asm__("func_0021DD78");

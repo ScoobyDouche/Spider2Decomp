@@ -36,11 +36,13 @@ extern "C" void func_003E5734(f32 fparg0) {
     D_005E50F4 = fparg0 * fparg0;
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00661494\n"
         "    .float 3.402823466e+38\n"
         "enddlabel D_00661494\n"
         ".section .text");
+#endif
 struct I_003E5744 { char pad[0xB0]; f32 v; };
 struct J_003E5744 { char pad[0x24]; f32 v; };
 struct L_003E5744 { I_003E5744 **arr; };

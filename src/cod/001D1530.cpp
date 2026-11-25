@@ -27,30 +27,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/001D1530", func_001D30C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001D1530", func_001D3390);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code_001D35B0(...);
-extern "C" s32 func_00106CC4__001D35B0(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
-extern "C" void func_001C8910__001D35B0() __asm__("func_001C8910");
-extern "C" void func_003B2608__001D35B0(s32, s32, u8) __asm__("func_003B2608");
-
-extern "C" u8 D_00631DA8;
-extern "C" void func_001D35B0(int param_1) {
-  s32 uVar1;
-  u8 auStack_40 [32];
-  
-  func_001C8910__001D35B0();
-  *(u32 *)(param_1 + 0x58) = 0;
-  uVar1 = (**(code_001D35B0 **)(*(int *)(param_1 + 0x10) + 100))
-                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
-  func_003B2608__001D35B0(auStack_40,((s32)&D_00631DA8),1);
-  func_00106CC4__001D35B0(uVar1,auStack_40,9,0x209,0,0,0,0);
-  return;
+struct N_1D35B0 { s32 x[8]; };
+struct B_1D35B0 { char d[0x10]; };
+struct O_1D35B0 : B_1D35B0 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10(); virtual s32 owner(); };
+struct P_1D35B0 : O_1D35B0 { char pad[0x58 - 0x14]; s32 f58; };
+extern "C" void func_001C8910__001D35B0(P_1D35B0 *) __asm__("func_001C8910");
+extern "C" void func_003B2608__001D35B0(N_1D35B0 *, const char *, s32) __asm__("func_003B2608");
+extern "C" void func_00106CC4__001D35B0(s32, N_1D35B0 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_001D35B0(P_1D35B0 *o) {
+    s32 one = 1;
+    func_001C8910__001D35B0(o);
+    o->f58 = 0;
+    s32 w = o->owner();
+    N_1D35B0 n;
+    func_003B2608__001D35B0(&n, "HIT_2_DIZZY", 1);
+    func_00106CC4__001D35B0(w, &n, 9, 0x209, 0, 0, 0, 0, one);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/001D1530", func_001D35B0);
-#endif
 
 extern "C" M2C_UNK func_001C895C();
 
