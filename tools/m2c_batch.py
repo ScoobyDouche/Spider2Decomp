@@ -1097,9 +1097,11 @@ def attempt(path, verbose=False):
                 if got and A.matches(got, addr, size):
                     return name, cpp
                 vc = real_vcalls(cpp)
+                hv = hoist_vcalls(cpp)
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
                             + dup_temps(cpp, name) + struct_fields(cpp) + loop_inits(cpp)
-                            + [x for v in vc for x in struct_fields(v)] if got else ()):
+                            + [x for v in vc for x in struct_fields(v)]
+                            + hv + [x for h in hv[:1] for x in rotate_stores(h) + dup_temps(h, name)] if got else ()):
                     got2 = A.compile_words(PRELUDE + alt, wd, addr)
                     if got2 and A.matches(got2, addr, size):
                         return name, alt
@@ -1288,6 +1290,36 @@ def real_vcalls(cpp):
         return body[:at] + "".join(defs) + body[at:]
 
     return [b for b in (build(False), build(True)) if b]
+
+
+HOIST_CALL = re.compile(r"^([ \t]+)((?:\w+ = )?)M2C_FIELD\((\w+), ([^,()]*?) ?\(\*\*\)\(([^()]*)\), (0x\w+|\d+)\)"
+                        r"(\((?:\(void \*\))?\w+ \+ M2C_FIELD\(\3, s16 \*, (0x\w+|\d+)\))", re.M)
+
+
+def hoist_vcalls(cpp):
+    """m2c's vtable walk with the function pointer read into a local ahead
+    of the call (`f = vt->pfn; f(this + vt->delta)`). The source order of
+    the two vtable loads decides sched1's tie between them (the one that is
+    the vtable's last use wins on register pressure), and with it which of
+    `this' and the function pointer local-alloc favours: 002EDBE4 and
+    siblings match only this way. One candidate with every statement-level
+    call hoisted, and one per call when there are several."""
+    sites = [m for m in HOIST_CALL.finditer(cpp) if int(m.group(8), 0) == int(m.group(6), 0) - 4]
+    if not sites:
+        return []
+
+    def hoist(ms):
+        out = cpp
+        for k, m in sorted(enumerate(ms), key=lambda x: -x[1].start()):
+            ind, lhs, v, rt, ps, off = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
+            fn = f"vfn_{k}"
+            out = (out[:m.start()] + f"{ind}{rt} (*{fn})({ps}) = M2C_FIELD({v}, {rt} (**)({ps}), {off});\n"
+                   + f"{ind}{lhs}{fn}" + m.group(7) + out[m.end():])
+        return out
+    alts = [hoist(sites)]
+    if len(sites) > 1:
+        alts += [hoist([m]) for m in sites[:6]]
+    return alts
 
 
 DUP_CALL = re.compile(r"\b(?!M2C_FIELD\b|sizeof\b)[A-Za-z_]\w*\s*\(")

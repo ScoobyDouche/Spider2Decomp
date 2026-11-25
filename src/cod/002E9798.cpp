@@ -104,37 +104,19 @@ extern "C" void func_002EDBC8(void) {
     func_002ED848();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-
-extern "C" void func_002EDBE4(int param_1) {
-  int iVar1;
-  
-  iVar1 = *(int *)(*(int *)(param_1 + 0x204) + 8);
-  (**(code **)(iVar1 + 0x134))(*(int *)(param_1 + 0x204) + (int)*(short *)(iVar1 + 0x130));
-  return;
+extern "C" void func_002EDBE4(char *p) {
+    char *q = *(char **)(p + 0x204);
+    char *vt = *(char **)(q + 8);
+    void (*f)(char *) = *(void (**)(char *))(vt + 0x134);
+    f(q + *(s16 *)(vt + 0x130));
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EDBE4);
-#endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-
-extern "C" void func_002EDC10(int param_1) {
-  int iVar1;
-  
-  iVar1 = *(int *)(*(int *)(param_1 + 0x204) + 8);
-  (**(code **)(iVar1 + 0x13c))(*(int *)(param_1 + 0x204) + (int)*(short *)(iVar1 + 0x138));
-  return;
+extern "C" void func_002EDC10(char *p) {
+    char *q = *(char **)(p + 0x204);
+    char *vt = *(char **)(q + 8);
+    void (*f)(char *) = *(void (**)(char *))(vt + 0x13C);
+    f(q + *(s16 *)(vt + 0x138));
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EDC10);
-#endif
 
 /* m2c --context */
 struct func_002EDC3C_V1B { char pad[8]; };

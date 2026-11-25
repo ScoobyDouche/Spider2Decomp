@@ -5,23 +5,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00374F88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_003755C4);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-
-extern "C" void func_003756D4(int param_1) {
-  int iVar1;
-  
-  *(u8 *)(param_1 + 0xa1) = 1;
-  *(u32 *)(param_1 + 0x3c) = 2;
-  iVar1 = *(int *)(*(int *)(param_1 + 0x28) + 0x4c);
-  (**(code **)(iVar1 + 0x9c))(*(int *)(param_1 + 0x28) + (int)*(short *)(iVar1 + 0x98),0);
-  return;
+extern "C" void func_003756D4(char *p) {
+    *(u8 *)(p + 0xA1) = 1;
+    *(s32 *)(p + 0x3C) = 2;
+    char *q = *(char **)(p + 0x28);
+    char *vt = *(char **)(q + 0x4C);
+    void (*f)(char *, s32) = *(void (**)(char *, s32))(vt + 0x9C);
+    f(q + *(s16 *)(vt + 0x98), 0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_003756D4);
-#endif
 
 extern "C" void func_00375714(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xA1) = 0;
