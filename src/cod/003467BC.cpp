@@ -332,13 +332,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347190);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003471E8);
 
-extern "C" M2C_UNK func_0034ADD8(s32, s32);
+extern "C" M2C_UNK func_0034ADD8__ext(s32, s32) __asm__("func_0034ADD8");
 
 extern "C" void func_00347240(s32 arg0, s32 arg1) {
     s32 temp_5;
 
     temp_5 = arg1 * 0x14;
-    func_0034ADD8(M2C_FIELD((arg0 + temp_5), s32 *, 0x50), temp_5);
+    func_0034ADD8__ext(M2C_FIELD((arg0 + temp_5), s32 *, 0x50), temp_5);
 }
 
 /* m2c --context */
@@ -921,7 +921,20 @@ extern "C" s32 func_0034ADC0(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034ADD8);
+extern "C" u32 func_0034ADC0__0034ADD8(u8) __asm__("func_0034ADC0");
+extern "C" u32 func_0034ADD8(u32 x) {
+    u8 c = func_0034ADC0__0034ADD8(x);
+    u8 m = func_0034ADC0__0034ADD8(x >> 8);
+    u8 a = func_0034ADC0__0034ADD8(x >> 16);
+    u8 d = func_0034ADC0__0034ADD8(x >> 24);
+    u32 v;
+    u8 *p = (u8 *)&v;
+    p[0] = a;
+    p[1] = m;
+    p[2] = c;
+    p[3] = d;
+    return v;
+}
 
 extern "C" void func_0034AE5C(void) {
 }

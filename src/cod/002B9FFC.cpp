@@ -101,29 +101,25 @@ extern "C" void *func_002BA624(void *arg0) {
     return arg0 + 0xF0;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code(...);
-
-extern "C" void func_002BA650(int param_1) {
-  if (*(char *)(param_1 + 0xe4) != '\0') {
-    *(u8 *)(param_1 + 0xe4) = 0;
-  }
-  if (*(char *)(param_1 + 0x11c) != '\0') {
-    *(u8 *)(param_1 + 0x11c) = 0;
-  }
-  if (*(char *)(param_1 + 0x154) != '\0') {
-    *(u8 *)(param_1 + 0x154) = 0;
-  }
-  *(u32 *)(param_1 + 0xbc) = 0;
-  *(u32 *)(param_1 + 0xf4) = 0;
-  *(u32 *)(param_1 + 300) = 0;
-  return;
+struct E_002BA650 { s32 a; s32 b; char pad[0x24]; };
+struct S_002BA650 { E_002BA650 e; s8 on; char pad2[0xB]; };
+struct O_002BA650 { char pad[0xB8]; S_002BA650 s0, s1, s2; };
+static inline void use_002BA650(s8 *) {}
+extern "C" void func_002BA650(O_002BA650 *o) {
+    s8 t;
+    use_002BA650(&t);
+    t = 0;
+    E_002BA650 *p0 = &o->s0.e;
+    if (o->s0.on) { o->s0.on = 0; t = 0; }
+    E_002BA650 *p1 = &o->s1.e;
+    if (o->s1.on) { o->s1.on = 0; }
+    t = 0;
+    E_002BA650 *p2 = &o->s2.e;
+    if (o->s2.on) { o->s2.on = 0; }
+    p0->b = 0;
+    p1->b = 0;
+    p2->b = 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA650);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA6A4);
 

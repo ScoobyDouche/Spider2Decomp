@@ -116,7 +116,17 @@ extern "C" void func_001C0AB0(void *arg0) {
     func_00159E20__001C0AB0(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/001C03D8", func_001C0AD8);
+struct B_001C0AD8 { char d[0x10]; };
+struct C_001C0AD8 : B_001C0AD8 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12(); virtual s32 isB(); virtual s32 isA(); };
+struct N_001C0AD8 : C_001C0AD8 { N_001C0AD8 *parent; };
+extern "C" N_001C0AD8 *self_001C0AD8(N_001C0AD8 *) __asm__("func_001C0AD8");
+extern "C" N_001C0AD8 *func_001C0AD8(N_001C0AD8 *n) {
+    N_001C0AD8 *p = n->parent;
+    if (p == 0) return 0;
+    if (p->isA()) return n->parent;
+    if (n->parent->isB()) return self_001C0AD8(n->parent);
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001C03D8", D_0063155C);
 

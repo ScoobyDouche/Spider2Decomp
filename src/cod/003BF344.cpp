@@ -219,35 +219,30 @@ extern "C" void func_003C0190(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0190);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" s32 * func_00139810__003C0334(s32) __asm__("func_00139810");
-extern "C" void *func_003C7EA0__003C0334(M2C_UNK) __asm__("func_003C7EA0");
-extern "C" void *D_005E3A18__003C0334 __asm__("D_005E3A18");
-extern "C" void *D_005E3A1C__003C0334 __asm__("D_005E3A1C");
-
-extern "C" void func_003C0334() {
-    s32 *temp_2_2;
-    void *temp_2;
-    void *temp_2_3;
-
-    temp_2 = func_003C7EA0__003C0334(8);
-    M2C_FIELD(temp_2, s32 **, 4) = NULL;
-    temp_2_2 = func_00139810__003C0334(0x30);
-    M2C_FIELD(temp_2_2, s32 **, 0) = temp_2_2;
-    M2C_FIELD(temp_2_2, s32 **, 4) = temp_2_2;
-    D_005E3A18__003C0334 = temp_2;
-    M2C_FIELD(temp_2, s32 **, 4) = temp_2_2;
-    temp_2_3 = func_003C7EA0__003C0334(0x10);
-    D_005E3A1C__003C0334 = temp_2_3;
-    M2C_FIELD(temp_2_3, s32 *, 0) = 0;
-    M2C_FIELD(temp_2_3, s32 *, 4) = 0;
-    M2C_FIELD(temp_2_3, s32 *, 0xC) = 0;
+struct L_003C0334 { void *a; void *b; };
+struct H_003C0334 { void *a; L_003C0334 *l; };
+struct T_003C0334 { s32 a, b, c, d; };
+extern "C" void *func_003C7EA0__003C0334(s32) __asm__("func_003C7EA0");
+extern "C" L_003C0334 *func_00139810__003C0334(s32) __asm__("func_00139810");
+extern "C" H_003C0334 *D_005E3A18__003C0334 __asm__("D_005E3A18");
+extern "C" T_003C0334 *D_005E3A1C__003C0334 __asm__("D_005E3A1C");
+extern "C" void func_003C0334(void) {
+    s32 pad[8];
+    H_003C0334 **ph = &D_005E3A18__003C0334;
+    T_003C0334 **pt = &D_005E3A1C__003C0334;
+    H_003C0334 *h = (H_003C0334 *)func_003C7EA0__003C0334(8);
+    h->l = 0;
+    L_003C0334 *l = func_00139810__003C0334(0x30);
+    l->a = l;
+    l->b = l;
+    *ph = h;
+    h->l = l;
+    T_003C0334 *t = (T_003C0334 *)func_003C7EA0__003C0334(0x10);
+    *pt = t;
+    t->b = 0;
+    t->d = 0;
+    t->a = 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0334);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C03A8);
 

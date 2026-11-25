@@ -7,7 +7,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/0037A970", func_0037D364);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0037A970", func_0037D728);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0037A970", func_0037D8F4);
+extern "C" void *func_0058BAD8__0037D8F4(void *, const void *, u32) __asm__("func_0058BAD8");
+static inline s32 *copy_0037D8F4(s32 *first, s32 *last, s32 *res) {
+    if (last != first) func_0058BAD8__0037D8F4(res, first, (char *)last - (char *)first);
+    return res + (last - first);
+}
+struct V_0037D8F4 { s32 *start, *finish, *eos;
+  s32 *erase(s32 *pos) { if (pos + 1 != finish) copy_0037D8F4(pos + 1, finish, pos); --finish; return pos; } };
+struct O_0037D8F4 { s32 a, b; V_0037D8F4 v; };
+extern "C" void func_0037D8F4(O_0037D8F4 *o, s32 x) {
+    s32 *e = o->v.finish;
+    for (s32 *p = o->v.start; p < e; ++p) {
+        if (x == *p) { o->v.erase(p); return; }
+    }
+}
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

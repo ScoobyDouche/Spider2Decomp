@@ -118,28 +118,12 @@ block_4:
     return M2C_FIELD(M2C_FIELD(temp_3, void *(**)(void *), 0x434)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x430)), s8 *, 0x7A) != 0;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-
-extern "C" u32 func_001062B0(int *param_1) {
-  int iVar1;
-  u32 uVar2;
-  s32 lVar3;
-  
-  lVar3 = (**(code **)(*param_1 + 0x42c))((int)param_1 + (int)*(short *)(*param_1 + 0x428));
-  uVar2 = 0;
-  if ((lVar3 != 0) &&
-     ((iVar1 = (**(code **)(*param_1 + 0x434))((int)param_1 + (int)*(short *)(*param_1 + 0x430)),
-      *(char *)(iVar1 + 0x78) != '\0' || (uVar2 = 0, *(char *)(iVar1 + 0x7a) != '\0')))) {
-    uVar2 = 1;
-  }
-  return uVar2;
+struct Z_001062B0 { char pad[0x78]; s8 a; s8 pad1; s8 b; };
+struct C_001062B0 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64();virtual void _v1_65();virtual void _v1_66();virtual void _v1_67();virtual void _v1_68();virtual void _v1_69();virtual void _v1_70();virtual void _v1_71();virtual void _v1_72();virtual void _v1_73();virtual void _v1_74();virtual void _v1_75();virtual void _v1_76();virtual void _v1_77();virtual void _v1_78();virtual void _v1_79();virtual void _v1_80();virtual void _v1_81();virtual void _v1_82();virtual void _v1_83();virtual void _v1_84();virtual void _v1_85();virtual void _v1_86();virtual void _v1_87();virtual void _v1_88();virtual void _v1_89();virtual void _v1_90();virtual void _v1_91();virtual void _v1_92();virtual void _v1_93();virtual void _v1_94();virtual void _v1_95();virtual void _v1_96();virtual void _v1_97();virtual void _v1_98();virtual void _v1_99();virtual void _v1_100();virtual void _v1_101();virtual void _v1_102();virtual void _v1_103();virtual void _v1_104();virtual void _v1_105();virtual void _v1_106();virtual void _v1_107();virtual void _v1_108();virtual void _v1_109();virtual void _v1_110();virtual void _v1_111();virtual void _v1_112();virtual void _v1_113();virtual void _v1_114();virtual void _v1_115();virtual void _v1_116();virtual void _v1_117();virtual void _v1_118();virtual void _v1_119();virtual void _v1_120();virtual void _v1_121();virtual void _v1_122();virtual void _v1_123();virtual void _v1_124();virtual void _v1_125();virtual void _v1_126();virtual void _v1_127();virtual void _v1_128();virtual void _v1_129();virtual void _v1_130();virtual void _v1_131(); virtual s32 ok(); virtual Z_001062B0 *z(); };
+extern "C" s32 func_001062B0(C_001062B0 *c) {
+    if (c->ok()) { Z_001062B0 *z = c->z(); return z->a || z->b; }
+    return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00105ED8", func_001062B0);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00105ED8", func_00106324);
 

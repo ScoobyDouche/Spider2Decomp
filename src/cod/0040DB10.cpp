@@ -272,29 +272,17 @@ extern "C" void func_0040E570(void) {
     func_003D8F14();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0040E58C(...);
-extern "C" int D_005E4FF0__0040E58C __asm__("D_005E4FF0");
-extern "C" s32 func_003DCB2C__0040E58C(s32, s32) __asm__("func_003DCB2C");
-
-extern "C" u32 func_0040E58C(int param_1,s32 param_2) {
-  s32 lVar1;
-  
-  if (*(int *)((int)param_2 + 0x10) != D_005E4FF0__0040E58C) {
-    *(int *)((int)param_2 + 0x10) = D_005E4FF0__0040E58C;
-    lVar1 = func_003DCB2C__0040E58C(param_2,param_1 + 0xc);
-    if (lVar1 != 0) {
-      *(u32 *)(param_1 + 8) = 1;
-      return 3;
-    }
-  }
-  return 0;
+struct B_0040E58C { char pad[0x10]; s32 stamp; } __attribute__((packed));
+struct A_0040E58C { s32 pad[2]; s32 state; char c[1]; };
+extern "C" s32 D_005E4FF0__0040E58C __asm__("D_005E4FF0");
+extern "C" s32 func_003DCB2C__0040E58C(B_0040E58C *, void *) __asm__("func_003DCB2C");
+extern "C" s32 func_0040E58C(A_0040E58C *a, B_0040E58C *b) {
+    if (b->stamp == D_005E4FF0__0040E58C) return 0;
+    b->stamp = D_005E4FF0__0040E58C;
+    if (func_003DCB2C__0040E58C(b, a->c) == 0) return 0;
+    a->state = 1;
+    return 3;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E58C);
-#endif
 
 extern "C" M2C_UNK func_003D8F14();
 

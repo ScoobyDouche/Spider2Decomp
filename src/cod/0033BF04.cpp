@@ -36,7 +36,18 @@ extern "C" void func_0033C270(void) {
     func_003138CC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0033BF04", func_0033C28C);
+struct O_0033C28C { char pad[0xD0]; u8 name[0x20]; };
+extern "C" void func_00319248__0033C28C(O_0033C28C *, s32, s32, u8 **) __asm__("func_00319248");
+static inline void rd_0033C28C(u8 **s, u8 &c) { c = **s; (*s)++; }
+extern "C" void func_0033C28C(O_0033C28C *o, s32 a1, s32 a2, u8 **s) {
+    s32 i;
+    for (i = 0; i < 0x20; i++) {
+        u8 c;
+        rd_0033C28C(s, c);
+        o->name[i] = c;
+    }
+    func_00319248__0033C28C(o, a1, a2, s);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0033BF04", D_0064A0D8);
 

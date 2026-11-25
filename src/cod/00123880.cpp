@@ -5,28 +5,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00123880);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00123B60);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.81 */
-extern "C" s32 func_0011F638__00123D8C(s32, s32) __asm__("func_0011F638");
-extern "C" s32 func_0040FFA8__00123D8C(void *, M2C_UNK) __asm__("func_0040FFA8");
-
-extern "C" s32 func_00123D8C(s32 arg0, s32 arg1) {
-    s32 var_5;
-    void *temp_2;
-
-    var_5 = 0;
-    temp_2 = (arg1 * 0x30) + arg0 + 0x88;
-    if (M2C_FIELD(temp_2, s32 *, 0xC) != 0) {
-        var_5 = func_0040FFA8__00123D8C(temp_2 + 0xC, 0) != 0;
-    }
-    if (var_5 == 0) {
-        return 0;
-    }
-    return func_0011F638__00123D8C(arg0 + ((arg1 * 0x30) + 0x88), var_5);
+struct V_00123D8C;
+struct H_00123D8C;
+extern "C" V_00123D8C *func_0040FFA8__00123D8C(H_00123D8C *) __asm__("func_0040FFA8");
+struct H_00123D8C { s32 h; bool valid() { bool r = false; if (h) r = func_0040FFA8__00123D8C(this) != 0; return r; } };
+struct E_00123D8C { char pad[0xC]; H_00123D8C h; char pad2[0x30 - 0x10];
+  bool valid() { return h.valid(); } };
+extern "C" s32 func_0011F638__00123D8C(E_00123D8C *) __asm__("func_0011F638");
+struct P_00123D8C { char pad[0x88]; E_00123D8C e[1]; };
+extern "C" s32 func_00123D8C(P_00123D8C *p, s32 i) {
+    if (!p->e[i].valid()) return 0;
+    return func_0011F638__00123D8C(&p->e[i]);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00123D8C);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.75 */

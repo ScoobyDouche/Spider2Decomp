@@ -293,31 +293,17 @@ extern "C" void func_0046F558(void) {
     func_0041C22C();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" M2C_UNK D_005E20A8__0046F574 __asm__("D_005E20A8");
-
-extern "C" s32 func_0046F574(s32 arg0, void *arg1) {
-    s32 var_4;
-    void *temp_3;
-
-    temp_3 = M2C_FIELD(arg1, void **, 0x104);
-    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
-    var_4 = 1;
-    if (M2C_FIELD(temp_3, f32 *, -4) != 0.0f) {
-        var_4 = 0;
-    }
-    if (var_4 != 0) {
-        M2C_FIELD(M2C_FIELD(&D_005E20A8__0046F574, void **, 0x18), s8 *, 0x17B) = 1;
-    } else {
-        M2C_FIELD(M2C_FIELD(&D_005E20A8__0046F574, void **, 0x18), s8 *, 0x17B) = 0;
-    }
+struct VM_0046F574 { char pad[0x104]; f32 *sp; f32 pop() { return *--sp; } };
+struct P_0046F574 { char pad[0x17B]; s8 flag; };
+struct G_0046F574 { char pad[0x18]; P_0046F574 *p; };
+extern "C" G_0046F574 D_005E20A8__0046F574 __asm__("D_005E20A8");
+extern "C" s32 func_0046F574(void *a0, VM_0046F574 *vm) {
+    G_0046F574 *g = &D_005E20A8__0046F574;
+    bool b = vm->pop() == 0.0f;
+    P_0046F574 *p = g->p;
+    if (b) p->flag = 1; else p->flag = 0;
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0046E6A8", func_0046F574);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

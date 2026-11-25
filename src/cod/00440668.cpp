@@ -223,47 +223,18 @@ extern "C" void func_00441B64() {
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441B64);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.85 */
-/* ghidra */
-typedef void code(...);
-extern "C" s64 D_00698868__00441C3C __asm__("D_00698868");
-
-extern "C" u32 func_00441C3C(s64 *param_1) {
-  bool bVar1;
-  s64 *plVar2;
-  s64 *plVar3;
-  u32 uVar4;
-  s64 *plVar5;
-  
-  plVar5 = &D_00698868__00441C3C;
-  do {
-    uVar4 = 0;
-    plVar3 = plVar5;
-    plVar2 = param_1;
-    do {
-      uVar4 = uVar4 + 1;
-      if (*plVar2 != *plVar3) {
-        bVar1 = false;
-        goto LAB_00441c78;
-      }
-      plVar3 = plVar3 + 1;
-      plVar2 = plVar2 + 1;
-    } while (uVar4 < 4);
-    bVar1 = true;
-LAB_00441c78:
-    if (bVar1) {
-      return **(u32 **)(plVar5 + 4);
+struct K_00441C3C { u64 w[4];
+    bool operator==(const K_00441C3C &o) const {
+        for (u32 i = 0; i < 4; i++) if (w[i] != o.w[i]) return false;
+        return true; } };
+struct E_00441C3C { K_00441C3C k; f32 *p; };
+extern "C" E_00441C3C D_00698868__00441C3C[16] __asm__("D_00698868");
+extern "C" f32 func_00441C3C(K_00441C3C *k) {
+    for (s32 i = 0; i < 16; i++) {
+        if (*k == D_00698868__00441C3C[i].k) return *D_00698868__00441C3C[i].p;
     }
-    plVar5 = plVar5 + 5;
-    if (0x698ae7 < (int)plVar5) {
-      return 0;
-    }
-  } while( true );
+    return 0.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441C3C);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441CA8);
 

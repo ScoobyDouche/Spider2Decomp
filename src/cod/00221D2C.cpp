@@ -172,35 +172,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_00222FF8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_0022310C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-extern "C" s32 func_0021DBA0__00223218() __asm__("func_0021DBA0");
-
-extern "C" u32 func_00223218(int param_1) {
-  int *piVar1;
-  u32 uVar2;
-  s32 lVar3;
-  
-  lVar3 = func_0021DBA0__00223218();
-  if (lVar3 == 0) {
-    uVar2 = 0;
-  }
-  else {
-    piVar1 = (int *)(**(code **)(*(int *)(param_1 + 0x10) + 0x6c))
-                              (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
-    lVar3 = (**(code **)(*piVar1 + 0x21c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x218));
-    uVar2 = 1;
-    if (lVar3 == 0) {
-      uVar2 = 0;
+struct X_00223218;
+struct VT2_00223218 { char pad[0x218]; s16 d; s16 i; s32 (*f)(void *); };
+struct X_00223218 { VT2_00223218 *vt; };
+struct VT1_00223218 { char pad[0x68]; s16 d; s16 i; X_00223218 *(*f)(void *); };
+struct O_00223218 { char pad[0x10]; VT1_00223218 *vt; };
+extern "C" s32 func_0021DBA0__00223218(O_00223218 *) __asm__("func_0021DBA0");
+static inline X_00223218 *get_00223218(O_00223218 *o) { VT1_00223218 *v = o->vt; X_00223218 *(*f)(void *) = v->f; return f((char *)o + v->d); }
+static inline s32 test_00223218(X_00223218 *x) { VT2_00223218 *v = x->vt; s32 (*f)(void *) = v->f; return f((char *)x + v->d); }
+extern "C" s32 func_00223218(O_00223218 *o) {
+    if (func_0021DBA0__00223218(o)) {
+        if (test_00223218(get_00223218(o))) return 1;
     }
-  }
-  return uVar2;
+    return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_00223218);
-#endif
 
 extern "C" void func_0022327C(void) {
 }

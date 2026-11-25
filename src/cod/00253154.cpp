@@ -388,37 +388,20 @@ extern "C" void func_00253844(void *arg0, s32 arg1) {
     }
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.81 */
-/* m2c --context */
 extern "C" void func_001395AC__00253874(void *, s32) __asm__("func_001395AC");
-extern "C" void func_001C7DD4__00253874(void *, s32) __asm__("func_001C7DD4");
-extern "C" void func_001FAC40__00253874(void *) __asm__("func_001FAC40");
-extern "C" void func_001FACA8__00253874(void *) __asm__("func_001FACA8");
-extern "C" void func_00253874(s32 arg0, s32 arg1) {
-    void *temp_16;
-    void *temp_4;
-    void *temp_4_2;
-    void *var_16;
-
-    temp_16 = arg0 + 0x44;
-    func_001FACA8__00253874(temp_16);
-    temp_4 = M2C_FIELD(temp_16, void **, 4);
-    var_16 = arg0 + 0x3C;
-    if (temp_4 != NULL) {
-        func_001395AC__00253874(temp_4, 0xC);
-        var_16 = arg0 + 0x3C;
-    }
-    func_001FAC40__00253874(var_16);
-    temp_4_2 = M2C_FIELD(var_16, void **, 4);
-    if (temp_4_2 != NULL) {
-        func_001395AC__00253874(temp_4_2, 0x10);
-    }
-    func_001C7DD4__00253874((void *) arg0, arg1);
+struct A_00253874;
+struct B_00253874;
+extern "C" void func_001FACA8__00253874(A_00253874 *) __asm__("func_001FACA8");
+extern "C" void func_001FAC40__00253874(B_00253874 *) __asm__("func_001FAC40");
+struct A_00253874 { s32 x; void *p; void destroy() { func_001FACA8__00253874(this); if (p) func_001395AC__00253874(p, 0xC); } };
+struct B_00253874 { s32 x; void *p; void destroy() { func_001FAC40__00253874(this); if (p) func_001395AC__00253874(p, 0x10); } };
+struct O_00253874 { char pad[0x3C]; B_00253874 b; A_00253874 a; };
+extern "C" void func_001C7DD4__00253874(O_00253874 *, s32) __asm__("func_001C7DD4");
+extern "C" void func_00253874(O_00253874 *o, s32 flag) {
+    o->a.destroy();
+    o->b.destroy();
+    func_001C7DD4__00253874(o, flag);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00253154", func_00253874);
-#endif
 
 /* m2c --context */
 extern "C" void func_002538F4(void *arg0) {

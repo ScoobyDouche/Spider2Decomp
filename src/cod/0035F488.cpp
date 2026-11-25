@@ -136,22 +136,13 @@ extern "C" s32 func_0035F7E0(s32 arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x60);
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code(...);
-extern "C" s32 func_0035FBA8__0035F7F4(s32, s32, s32) __asm__("func_0035FBA8");
-
-extern "C" u32 func_0035F7F4(s32 param_1,s32 param_2,u32 *param_3) {
-  u32 uVar1;
-  
-  uVar1 = func_0035FBA8__0035F7F4(param_1,(int)param_1 + (int)param_2 * 0x18 + 0x60,param_2);
-  *param_3 = uVar1;
-  return *(u32 *)((int)param_2 * 0xc + (int)param_1 + 0x38f4);
+struct E_0035F7F4 { s32 a[6]; };
+struct P_0035F7F4 { char pad[0x60]; E_0035F7F4 e[1]; };
+extern "C" s32 func_0035FBA8__0035F7F4(P_0035F7F4 *, E_0035F7F4 *, s32) __asm__("func_0035FBA8");
+extern "C" u32 func_0035F7F4(P_0035F7F4 *p, s32 i, u32 *out) {
+  *out = func_0035FBA8__0035F7F4(p, &p->e[i], i);
+  return *(u32 *)(i * 0xc + (char *)p + 0x38f4);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035F7F4);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035F858);
 

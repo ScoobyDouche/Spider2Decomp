@@ -358,32 +358,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023DF00);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023E01C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" s32 func_0023E684(s32, void **arg1) {
-    s32 var_17;
-    s32 var_2;
-    void *temp_3;
-    void *temp_3_2;
-
-    var_17 = 0;
-    if (arg1 != NULL) {
-        temp_3 = *arg1;
-        var_2 = 0;
-        if (M2C_FIELD(temp_3, s32 (**)(void *), 0x20C)((void *)arg1 + M2C_FIELD(temp_3, s16 *, 0x208)) != 0) {
-            temp_3_2 = *arg1;
-            var_17 = (M2C_FIELD(M2C_FIELD(temp_3_2, void *(**)(void *), 0x214)((void *)arg1 + M2C_FIELD(temp_3_2, s16 *, 0x210)), s32 *, 0x20) & 1) ^ 1;
-            goto block_3;
-        }
-    } else {
-block_3:
-        var_2 = var_17;
-    }
-    return var_2;
+struct P_0023E684 { char pad[0x20]; u32 f : 1; };
+struct V_0023E684 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63(); virtual s32 a(); virtual P_0023E684 *b(); };
+extern "C" s32 func_0023E684(s32, V_0023E684 *o) {
+    s32 r = 0;
+    if (o && o->a()) r = o->b()->f ^ 1;
+    return r;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023E684);
-#endif
 
 extern "C" M2C_UNK func_001EAC80();
 

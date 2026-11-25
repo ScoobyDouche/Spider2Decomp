@@ -191,7 +191,20 @@ extern "C" int func_00526134(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_0052614C);
+struct Q_0052614C { char pad[0x14]; s32 tag[4]; char p2[0x70]; s32 head; s32 cur; char p3[8]; s32 busy; };
+extern "C" Q_0052614C *D_00612358__0052614C __asm__("D_00612358");
+extern "C" s32 func_0052614C(void) {
+    Q_0052614C *q = D_00612358__0052614C;
+    if (q->cur != q->head) {
+    *(volatile s32 *)0x1000B420 = 0x4000;
+    *(volatile s32 *)0x1000B410 = q->tag[q->cur];
+    *(volatile s32 *)0x1000B400 = 0x101;
+    q->busy = 0;
+    q->cur = (q->cur + 1) & 3;
+    return 1;
+    }
+    return 0;
+}
 
 /* m2c --context */
 extern "C" void func_00526270__005261C0(void *) __asm__("func_00526270");

@@ -61,7 +61,13 @@ extern "C" s32 func_003AA328(void) {
     return M2C_FIELD(D_00608D28, s8 *, 0x2C) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA33C);
+struct O_003AA33C { char pad[0x38]; f32 *p; };
+extern "C" s32 func_003AA328__003AA33C(O_003AA33C *) __asm__("func_003AA328");
+extern "C" s32 func_003AA33C(O_003AA33C *o) {
+    s32 r = 0;
+    if (func_003AA328__003AA33C(o) || *o->p != 0.0f) r = 1;
+    return r;
+}
 
 extern "C" s32 func_003AA398(void *arg0) {
     s32 var_3;

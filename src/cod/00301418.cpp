@@ -118,45 +118,20 @@ extern "C" void func_003017C8(void *arg0, u32 arg1) {
     }
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code_003017DC(...);
-extern "C" void * func_0030B618__003017DC(void *) __asm__("func_0030B618");
-extern "C" s32 func_0040FCB8__003017DC(void *) __asm__("func_0040FCB8");
-
-extern "C" s32 func_003017DC(void *param_1) {
-  u32 uVar1;
-  void *pvVar2;
-  s32 lVar3;
-  s32 lVar4;
-  
-  lVar3 = func_0040FCB8__003017DC(param_1);
-  if (lVar3 == 0) {
-    lVar4 = 0;
-  }
-  else {
-    uVar1 = *(u32 *)((int)lVar3 + 8);
-    while (lVar4 = 1, (uVar1 & 0x800000) == 0) {
-      pvVar2 = (void *)lVar3;
-      if ((*(u32 *)((int)pvVar2 + 4) & 0x8000) == 0) {
-        pvVar2 = *(void **)((int)pvVar2 + 0x3c);
-      }
-      else {
-        pvVar2 = func_0030B618__003017DC(pvVar2);
-      }
-      lVar3 = (s32)(int)pvVar2;
-      if (lVar3 == 0) {
-        return 0;
-      }
-      uVar1 = *(u32 *)((int)pvVar2 + 8);
-    }
-  }
-  return lVar4;
+struct X_003017DC { s32 a; s32 f4; s32 f8; char pad[0x30]; X_003017DC *parent; };
+extern "C" X_003017DC *func_0040FCB8__003017DC(void) __asm__("func_0040FCB8");
+extern "C" X_003017DC *func_0030B618__003017DC(X_003017DC *) __asm__("func_0030B618");
+extern "C" s32 func_003017DC(void) {
+    X_003017DC *r = func_0040FCB8__003017DC();
+    if (!r) return 0;
+    X_003017DC *p = r;
+    do {
+        if (p->f8 & 0x800000) return 1;
+        if (p->f4 & 0x8000) p = func_0030B618__003017DC(p);
+        else p = p->parent;
+    } while (p);
+    return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_003017DC);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_0030184C);
 

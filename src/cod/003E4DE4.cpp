@@ -36,29 +36,26 @@ extern "C" void func_003E5734(f32 fparg0) {
     D_005E50F4 = fparg0 * fparg0;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.79 */
-/* m2c --context */
-extern "C" s32 func_003E689C__003E5744(void *, s32) __asm__("func_003E689C");
-extern "C" void *D_005E2710__003E5744 __asm__("D_005E2710");
-
-extern "C" f32 func_003E5744(void *arg0) {
-    s32 temp_4;
-    s32 temp_5;
-
-    temp_5 = M2C_FIELD(arg0, s32 *, 4);
-    temp_4 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_4 == 1) {
-        return M2C_FIELD(func_003E689C__003E5744(M2C_FIELD(D_005E2710__003E5744, s32 **, 0x1C4), temp_5), f32 *, 0x24);
-    }
-    if (temp_4 != 2) {
-        return 3.4028235e38f;
-    }
-    return M2C_FIELD(*(s32 *)((temp_5 * 4) + *M2C_FIELD(D_005E2710__003E5744, s32 **, 0x1C4)), f32 *, 0xB0);
+__asm__(".section .rodata\n"
+        "dlabel D_00661494\n"
+        "    .float 3.402823466e+38\n"
+        "enddlabel D_00661494\n"
+        ".section .text");
+struct I_003E5744 { char pad[0xB0]; f32 v; };
+struct J_003E5744 { char pad[0x24]; f32 v; };
+struct L_003E5744 { I_003E5744 **arr; };
+struct W_003E5744 { char pad[0x1C4]; L_003E5744 *l; };
+struct R_003E5744 { s32 type; s32 idx; };
+extern "C" W_003E5744 *D_005E2710__003E5744 __asm__("D_005E2710");
+extern "C" J_003E5744 *func_003E689C__003E5744(L_003E5744 *, s32) __asm__("func_003E689C");
+extern "C" f32 D_00661494__003E5744 __asm__("D_00661494");
+extern "C" f32 func_003E5744(R_003E5744 *r) {
+    s32 t = r->type;
+    s32 idx = r->idx;
+    if (t == 1) return func_003E689C__003E5744(D_005E2710__003E5744->l, idx)->v;
+    if (t != 2) return D_00661494__003E5744;
+    return D_005E2710__003E5744->l->arr[idx]->v;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E5744);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
