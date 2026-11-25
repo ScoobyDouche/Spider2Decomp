@@ -89,6 +89,17 @@ def in_ram(v):
     return 0x100000 <= v < R.RAM
 
 
+def cstr(ram, v):
+    """The string at v if it reads as a printable NUL-terminated literal (the
+    original's sits in .rodata, a draft's in its own scratch literal pool, so
+    pointers to equal strings are told apart only by their text), else None."""
+    data = bytes(ram[v:v + 256])
+    end = data.find(b"\0")
+    if end < 2 or any(not (0x20 <= b < 0x7F or b in (9, 10, 13)) for b in data[:end]):
+        return None
+    return data[:end]
+
+
 class Run:
     """One execution of one version (original or draft) for one seed."""
 
@@ -132,6 +143,8 @@ class Run:
         # must be seen by it, else the overwrite would hide a dropped store)
         if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
             return ("heap", v, hashlib.sha1(self.cpu.ram[v:v + SCRIBBLE]).hexdigest())
+        if in_ram(v) and (s := cstr(self.cpu.ram, v)) is not None:
+            return ("str", s)
         if in_ram(v) and not (SCRATCH <= v < SCRATCH + 0x100000):
             return ("ptr", hashlib.sha1(self.cpu.ram[v:v + SCRIBBLE]).hexdigest())
         if SCRATCH <= v < SCRATCH + 0x100000:      # the draft's own literal
@@ -154,9 +167,12 @@ class Run:
         # a callee may change what its pointer arguments point at: overwrite
         # SCRIBBLE bytes there alike in both runs, so a draft that reads them on the
         # wrong side of the call sees different data (stack objects are left
-        # alone: their places differ between the two frames)
+        # alone: their places differ between the two frames; so are string
+        # literals, which a draft keeps in its own pool)
         for i in range(min(len(ints), 8)):
             v = cpu.gpr[4 + i] & M32
+            if isinstance(args[i], tuple) and args[i][0] == "str":
+                continue
             if in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0:
                 for k in range(0, SCRIBBLE, 4):
                     cpu.w32(v + k, R.heap_word(rng.getrandbits(32)))
@@ -185,7 +201,9 @@ def compare(a, b, ret):
                 return f"call {i}: {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:300]
         return f"{len(a.log)} calls != {len(b.log)} calls"
     ca, cb = a.cpu, b.cpu
-    if "v0" in ret and ca.gpr[2] & M32 != cb.gpr[2] & M32:
+    va, vb = ca.gpr[2] & M32, cb.gpr[2] & M32
+    if "v0" in ret and va != vb and not (in_ram(va) and in_ram(vb)
+                                          and cstr(ca.ram, va) is not None and cstr(ca.ram, va) == cstr(cb.ram, vb)):
         return f"v0 {ca.gpr[2] & M32:x} != {cb.gpr[2] & M32:x}"
     if "f0" in ret and not R.feq(ca.fpr[0], cb.fpr[0]):
         return f"f0 {E.b2f(ca.fpr[0])} != {E.b2f(cb.fpr[0])}"
