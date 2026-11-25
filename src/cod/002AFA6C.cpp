@@ -40,6 +40,8 @@ extern "C" s32 func_002B00EC(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B00EC);
 #endif
 
+extern "C" void func_002B0190(void);
+
 extern "C" void func_002B0170(s32 *arg0, s32, s32 arg2) {
     *arg0 = arg2;
     func_002B0190();
@@ -159,11 +161,11 @@ extern "C" void func_002B0970(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B0970);
 #endif
 
-extern "C" M2C_UNK func_002B0970();
+extern "C" M2C_UNK func_002B0970__ext() __asm__("func_002B0970");
 
 extern "C" void func_002B0A30(void *arg0, s32, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg2;
-    func_002B0970();
+    func_002B0970__ext();
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B0A4C);
@@ -451,6 +453,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/002AFA6C", D_006443E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B10B8);
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00644410\n"
         "    .float 1001.150024\n"
@@ -459,6 +462,7 @@ __asm__(".section .rodata\n"
         "    .float 4.550000191\n"
         "enddlabel D_00644414\n"
         ".section .text");
+#endif
 struct I_2B1C6C { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10();virtual void _v11();virtual void _v12();virtual void _v13();virtual void _v14();virtual void _v15();virtual void _v16();virtual void _v17();virtual void _v18();virtual void _v19();virtual void _v20();virtual void _v21();virtual void _v22();virtual void _v23();virtual void _v24();virtual void _v25();virtual void _v26();virtual void _v27();virtual void _v28();virtual void _v29();virtual void _v30();virtual void _v31();virtual void _v32();virtual void _v33();virtual void _v34();virtual void _v35();virtual void _v36();virtual void _v37();virtual void _v38();virtual void _v39();virtual void _v40();virtual void _v41();virtual void _v42();virtual void _v43();virtual void _v44();virtual void _v45();virtual void _v46();virtual void _v47();virtual void _v48();virtual void _v49();virtual void _v50();virtual void _v51();virtual void _v52();virtual void _v53();virtual void _v54();virtual void _v55();virtual void _v56();virtual void _v57();virtual void _v58();virtual void _v59();virtual void _v60();virtual void _v61();virtual void _v62();virtual void _v63();virtual void _v64();virtual void _v65();virtual void _v66();virtual void _v67();virtual void _v68();virtual void _v69();virtual void _v70();virtual void _v71();virtual void _v72();virtual void _v73();virtual void _v74();virtual void _v75();virtual void _v76();virtual void _v77();virtual void _v78();virtual void _v79(); virtual s32 g(); };
 struct T0B_2B1C6C { char pad[16]; };
 struct T0_2B1C6C : T0B_2B1C6C { virtual void _v0();virtual void _v1();virtual void _v2();virtual void _v3();virtual void _v4();virtual void _v5();virtual void _v6();virtual void _v7();virtual void _v8();virtual void _v9();virtual void _v10(); virtual I_2B1C6C *get(); };

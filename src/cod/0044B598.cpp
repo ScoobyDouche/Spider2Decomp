@@ -191,11 +191,13 @@ extern "C" s32 func_0044C4F0(char *arg0, char *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C4F0);
 #endif
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_0066A434\n"
         "    .float -3.402823466e+38\n"
         "enddlabel D_0066A434\n"
         ".section .text");
+#endif
 /* ghidra */
 typedef void code_0044C534(...);
 extern "C" float D_0066A434;

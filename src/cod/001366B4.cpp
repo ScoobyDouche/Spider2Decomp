@@ -65,6 +65,7 @@ extern "C" void func_001367D8(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001367FC);
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         ".align 3\n"
         "nonmatching D_00627468\n"
@@ -120,6 +121,7 @@ __asm__(".section .rodata\n"
         ".align 2\n"
         "enddlabel D_006274B0\n"
         ".section .text");
+#endif
 extern "C" M2C_UNK func_003B2608__00136980(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 extern "C" M2C_UNK D_00627468__00136980 __asm__("D_00627468");
 extern "C" M2C_UNK D_00627478__00136980 __asm__("D_00627478");

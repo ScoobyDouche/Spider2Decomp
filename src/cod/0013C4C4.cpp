@@ -204,22 +204,26 @@ extern "C" void func_0013C728(void) {
 extern "C" void func_0013C730(void) {
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00628D78\n"
         "    .float 3.402823466e+38\n"
         "enddlabel D_00628D78\n"
         ".section .text");
+#endif
 extern "C" f32 D_00628D78;
 
 extern "C" f32 func_0013C738() {
     return D_00628D78;
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00628D7C\n"
         "    .float 3.402823466e+38\n"
         "enddlabel D_00628D7C\n"
         ".section .text");
+#endif
 extern "C" f32 D_00628D7C;
 
 extern "C" f32 func_0013C744() {
@@ -229,11 +233,13 @@ extern "C" f32 func_0013C744() {
 extern "C" void func_0013C750(void) {
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00628D80\n"
         "    .float 3.402823466e+38\n"
         "enddlabel D_00628D80\n"
         ".section .text");
+#endif
 extern "C" f32 D_00628D80;
 
 extern "C" f32 func_0013C758() {
@@ -1542,6 +1548,7 @@ extern "C" void func_0013D738(void) {
     func_0013B660(0, 0xFFFF);
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "    .float 1\n"
         "    .float 1\n"
@@ -1554,6 +1561,7 @@ __asm__(".section .rodata\n"
         "    .float 0\n"
         "    .float 0\n"
         ".section .text");
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0013C4C4", D_00628DB0);
 

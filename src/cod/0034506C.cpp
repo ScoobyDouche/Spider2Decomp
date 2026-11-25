@@ -122,11 +122,13 @@ extern "C" s32 func_00345398(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 << 2)), s32 *, 0xEC);
 }
 
+#ifndef SM2_PORT
 __asm__(".section .rodata\n"
         "dlabel D_00651948\n"
         "    .float 1\n"
         "enddlabel D_00651948\n"
         ".section .text");
+#endif
 /* ghidra */
 typedef void code(...);
 extern "C" f32 D_00651948;
