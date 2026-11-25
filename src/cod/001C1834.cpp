@@ -25,7 +25,52 @@ extern "C" void func_001C1FB8(Unk001C1FB8_0* a4, float f12) {
     a4->f2C = f12;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.92 */
+/* ghidra */
+typedef s32 code__001C1FC0(...);
+extern "C" s32 func_00317EE8__001C1FC0(void *, s32) __asm__("func_00317EE8");
+extern "C" s32 func_0040FF30__001C1FC0(void *) __asm__("func_0040FF30");
+
+extern "C" u32 func_001C1FC0(int param_1) {
+  int *piVar1;
+  int iVar2;
+  s32 uVar3;
+  s32 lVar4;
+  int iVar5;
+  int iVar6;
+  u32 auStack_40 [4];
+  
+  iVar2 = (**(code__001C1FC0 **)(*(int *)(param_1 + 0x10) + 0x6c))
+                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
+  iVar6 = 0;
+  if ((*(int **)(iVar2 + 0xa4) != (int *)0x0) &&
+     (piVar1 = (int *)**(int **)(iVar2 + 0xa4), piVar1 != (int *)0x0)) {
+    iVar6 = piVar1[1] - *piVar1 >> 2;
+  }
+  iVar2 = 0;
+  if (0 < iVar6) {
+    iVar5 = *(int *)(param_1 + 0x10);
+    while( true ) {
+      uVar3 = (**(code__001C1FC0 **)(iVar5 + 0x6c))(param_1 + *(short *)(iVar5 + 0x68));
+      lVar4 = func_00317EE8__001C1FC0(uVar3,iVar2);
+      auStack_40[0] = (u32)lVar4;
+      if (((lVar4 != 0) && (lVar4 = func_0040FF30__001C1FC0(auStack_40), lVar4 != 0)) &&
+         (iVar5 = *(int *)lVar4,
+         lVar4 = (**(code__001C1FC0 **)(iVar5 + 0x19c))((int)(int *)lVar4 + (int)*(short *)(iVar5 + 0x198)),
+         lVar4 != 0)) {
+        return auStack_40[0];
+      }
+      iVar2 = iVar2 + 1;
+      if (iVar6 <= iVar2) break;
+      iVar5 = *(int *)(param_1 + 0x10);
+    }
+  }
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C1834", func_001C1FC0);
+#endif
 
 /* m2c --context */
 extern "C" void func_001596C4__001C20AC(void *, f32) __asm__("func_001596C4");

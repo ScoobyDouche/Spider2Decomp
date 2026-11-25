@@ -118,4 +118,43 @@ extern "C" s32 func_003EF6B4(void *arg0, s32 arg1) {
     return var_3;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003EF6D4(...);
+extern "C" u32 D_00686500__003EF6D4 __asm__("D_00686500");
+extern "C" u32 D_00686504__003EF6D4 __asm__("D_00686504");
+extern "C" u32 D_00661C74__003EF6D4 __asm__("D_00661C74");
+extern "C" u32 D_00686508__003EF6D4 __asm__("D_00686508");
+extern "C" u8 D_006648D0__003EF6D4 __asm__("D_006648D0");
+extern "C" s32 func_003EDB7C__003EF6D4(s32, s32, int) __asm__("func_003EDB7C");
+
+extern "C" s32 func_003EF6D4(s32 param_1,s32 param_2) {
+  u32 uVar1;
+  u32 *puVar2;
+  
+  func_003EDB7C__003EF6D4(param_1,param_2,0);
+  puVar2 = (u32 *)param_1;
+  *(u8 *)(puVar2 + 0x87) = 0;
+  *(u8 *)((int)puVar2 + 0x21d) = 0;
+  *puVar2 = &D_006648D0__003EF6D4;
+  puVar2[0x80] = D_00686500__003EF6D4;
+  uVar1 = D_00661C74__003EF6D4;
+  puVar2[0x81] = D_00686504__003EF6D4;
+  puVar2[0x82] = D_00686508__003EF6D4;
+  puVar2[0x83] = D_00686500__003EF6D4;
+  puVar2[0x84] = D_00686504__003EF6D4;
+  puVar2[0x85] = D_00686508__003EF6D4;
+  *(u8 *)(puVar2 + 0x87) = 0;
+  *(u8 *)((int)puVar2 + 0x21d) = 0;
+  puVar2[0x88] = 0;
+  puVar2[0x89] = 0;
+  puVar2[0x8a] = 0;
+  puVar2[0x8f] = 0;
+  puVar2[0x8e] = uVar1;
+  puVar2[0x86] = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF6D4);
+#endif

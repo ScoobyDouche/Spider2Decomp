@@ -153,7 +153,66 @@ extern "C" s32 func_003AB3CC(u32 *arg0, u32 *arg1) {
     return (u32) *arg0 < (u32) *arg1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__003AB3DC(...);
+extern "C" u32 D_0065A814__003AB3DC __asm__("D_0065A814");
+extern "C" u32 D_0065A818__003AB3DC __asm__("D_0065A818");
+extern "C" u32 D_0065A81C__003AB3DC __asm__("D_0065A81C");
+extern "C" u32 D_0065A820__003AB3DC __asm__("D_0065A820");
+extern "C" u32 D_0065A824__003AB3DC __asm__("D_0065A824");
+extern "C" u32 D_0065A828__003AB3DC __asm__("D_0065A828");
+extern "C" s32 func_0013A000__003AB3DC(s32, s32) __asm__("func_0013A000");
+extern "C" s32 func_0013A1F8__003AB3DC(s32, s32) __asm__("func_0013A1F8");
+extern "C" s32 func_003AF7A0__003AB3DC(s32) __asm__("func_003AF7A0");
+extern "C" s32 func_003C7EA0__003AB3DC(s32) __asm__("func_003C7EA0");
+
+extern "C" s32 func_003AB3DC(s32 param_1) {
+  u32 uVar1;
+  u32 uVar2;
+  u32 uVar3;
+  s32 uVar4;
+  u32 *puVar5;
+  
+  puVar5 = (u32 *)param_1;
+  puVar5[0xc] = 0;
+  puVar5[0xd] = 0;
+  puVar5[0xf] = 0;
+  puVar5[0x10] = 0;
+  puVar5[0x11] = 0;
+  puVar5[0x13] = 0;
+  func_0013A000__003AB3DC(puVar5 + 0xc,8);
+  func_0013A1F8__003AB3DC(puVar5 + 0x10,0x100);
+  puVar5[0x27] = 0;
+  puVar5[0x29] = 0;
+  puVar5[0x28] = 0;
+  uVar4 = func_003C7EA0__003AB3DC(0x38);
+  uVar3 = func_003AF7A0__003AB3DC(uVar4);
+  uVar1 = D_0065A814__003AB3DC;
+  *puVar5 = uVar3;
+  uVar2 = D_0065A81C__003AB3DC;
+  uVar3 = D_0065A818__003AB3DC;
+  puVar5[9] = uVar1;
+  puVar5[4] = uVar2;
+  puVar5[0x18] = 0;
+  puVar5[5] = D_0065A820__003AB3DC;
+  puVar5[6] = D_0065A824__003AB3DC;
+  puVar5[10] = D_0065A828__003AB3DC;
+  puVar5[0x25] = 0;
+  puVar5[0x26] = 0;
+  puVar5[7] = 0;
+  puVar5[8] = uVar1;
+  puVar5[0xb] = uVar3;
+  puVar5[0x19] = 0;
+  puVar5[0x1a] = 0;
+  puVar5[0x1b] = uVar3;
+  puVar5[0x17] = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB3DC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB50C);
 

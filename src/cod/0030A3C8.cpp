@@ -57,4 +57,72 @@ block_6:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0030A57C(...);
+extern "C" u32 D_0064876C__0030A57C __asm__("D_0064876C");
+extern "C" u8 D_006513D8__0030A57C __asm__("D_006513D8");
+extern "C" void func_0030A900__0030A57C(void *) __asm__("func_0030A900");
+extern "C" s32 func_00328D08__0030A57C(s32) __asm__("func_00328D08");
+extern "C" void func_0032905C__0030A57C(s32) __asm__("func_0032905C");
+extern "C" void func_003B2608__0030A57C(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_003C7F50__0030A57C(s32, s32) __asm__("func_003C7F50");
+
+extern "C" s32 func_0030A57C(s32 param_1,s32 param_2) {
+  u32 *puVar1;
+  u32 uVar2;
+  u32 uVar3;
+  u32 *puVar4;
+  
+  puVar4 = (u32 *)param_1;
+  *puVar4 = &D_006513D8__0030A57C;
+  func_003B2608__0030A57C(puVar4 + 4,0x647630,0x2c);
+  puVar4[0x15] = 0;
+  *(u8 *)((int)puVar4 + 0x5e) = 0xff;
+  uVar3 = 0x80000000;
+  puVar4[1] = 0;
+  if (param_2 != 0) {
+    uVar3 = 0x80020000;
+  }
+  *(u8 *)(puVar4 + 0x17) = 0xff;
+  puVar4[2] = uVar3;
+  *(u16 *)(puVar4 + 0x16) = 0xffff;
+  puVar4[0x14] = 0;
+  puVar4[0xe] = 0;
+  puVar4[3] = 0;
+  if ((uVar3 & 0x20000) == 0) {
+    puVar1 = (u32 *)func_003C7F50__0030A57C(0x10,0x40);
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+    uVar2 = D_0064876C__0030A57C;
+    puVar1[3] = 0;
+    puVar1[0xf] = uVar2;
+    *puVar1 = uVar2;
+    puVar1[4] = 0;
+    puVar1[5] = uVar2;
+    puVar1[6] = 0;
+    puVar1[7] = 0;
+    puVar1[8] = 0;
+    puVar1[9] = 0;
+    puVar1[10] = uVar2;
+    puVar1[0xb] = 0;
+    puVar1[0xc] = 0;
+    puVar1[0xd] = 0;
+    puVar1[0xe] = 0;
+    puVar4[3] = puVar1;
+  }
+  uVar2 = func_00328D08__0030A57C(param_1);
+  puVar4[0xe] = uVar2;
+  *(u8 *)((int)puVar4 + 0x5d) = 0;
+  if ((puVar4[2] & 0x20000) == 0) {
+    func_0032905C__0030A57C(param_1);
+  }
+  *(u8 *)((int)puVar4 + 0x5b) = 0xff;
+  *(u8 *)((int)puVar4 + 0x4a) = 0xff;
+  func_0030A900__0030A57C(param_1);
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030A3C8", func_0030A57C);
+#endif

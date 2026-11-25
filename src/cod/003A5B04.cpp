@@ -3,7 +3,63 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A5B04);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003A5AC0__003A6558(s32, s32, void *, void *, s32, s32, s32) __asm__("func_003A5AC0");
+extern "C" s32 func_003E39F8__003A6558(s32, s32, void *, s32, void *) __asm__("func_003E39F8");
+
+extern "C" s32 func_003A6558(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s64 sp[2];
+    s32 temp_17;
+    s32 temp_18;
+    s32 temp_19;
+    s32 temp_20;
+    s32 temp_3;
+    s32 temp_3_2;
+    s32 temp_5;
+
+    temp_3 = M2C_FIELD(arg4, s32 *, 0);
+    if ((temp_3 ^ 2) == 0) {
+        return 0;
+    }
+    if (temp_3 == 0) {
+        M2C_FIELD(arg4, s32 *, 8) = arg3;
+        M2C_FIELD(arg4, s32 *, 0) = 1;
+        M2C_FIELD(arg4, s32 *, 0xC) = 0;
+        M2C_FIELD(arg4, s32 *, 0x10) = 0;
+        M2C_FIELD(arg4, s32 *, 0x14) = 0;
+        if (func_003A5AC0__003A6558(arg1, arg2, arg4 + 0x10, (void *) arg3, (s32) (arg4 + 0xC), 0x200, 9) != 0) {
+            temp_5 = M2C_FIELD(arg4, s32 *, 0x14);
+            temp_3_2 = *(s32 *)(M2C_FIELD(arg4, s32 *, 0x10) + temp_5);
+            M2C_FIELD(arg4, s32 *, 0x18) = temp_3_2;
+            if (temp_3_2 != 0xD) {
+                M2C_FIELD(arg4, s32 *, 0x14) = (s32) (temp_5 + 4);
+                goto block_6;
+            }
+        }
+        goto block_9;
+    }
+block_6:
+    temp_20 = M2C_FIELD(arg4, s32 *, 0x10);
+    temp_18 = M2C_FIELD(arg4, s32 *, 0x14);
+    temp_19 = M2C_FIELD(arg4, s32 *, 0xC);
+    temp_17 = M2C_FIELD(arg4, s32 *, 0x18);
+    if (func_003E39F8__003A6558(M2C_FIELD(arg0, s32 *, 0x1C4), temp_20 + temp_18, sp, arg2, arg4 + 0x1C) != 0) {
+        M2C_FIELD(arg4, s32 *, 0x18) = temp_17;
+        M2C_FIELD(arg4, s32 *, 8) = arg3;
+        M2C_FIELD(arg4, s32 *, 0xC) = temp_19;
+        M2C_FIELD(arg4, s32 *, 0x10) = temp_20;
+        M2C_FIELD(arg4, s32 *, 0x14) = temp_18;
+        return 1;
+    }
+block_9:
+    M2C_FIELD(arg4, s32 *, 0) = 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A6558);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A667C);
 

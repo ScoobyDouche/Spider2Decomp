@@ -429,7 +429,75 @@ extern "C" void func_003CF104(void) {
     func_0051E2B8();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_003CF120(...);
+
+struct func_003CF120_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual s32 f(); };
+struct func_003CF120_GV2 {  virtual void f(s32); };
+struct func_003CF120_GV3 { virtual void v0(); virtual void f(); };
+struct func_003CF120_GV4 { virtual void v0(); virtual void v1(); virtual s32 f(); };
+struct func_003CF120_GV5 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual s32 f(); };
+struct func_003CF120_GV6 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual s32 f(s32, s32, s32); };
+struct func_003CF120_GV7 { virtual void v0(); virtual void f(); };
+struct func_003CF120_GV8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(); };
+extern "C" void func_003CF120(int *param_1,s64 param_2,s64 param_3,int param_4) {
+  s64 lVar1;
+  s64 uVar2;
+  s64 lVar3;
+  s64 *puVar4;
+  s64 *puVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  s64 auStack_60 [4];
+  
+  lVar1 = ((func_003CF120_GV1 *)(param_1))->f();
+  piVar7 = (int *)lVar1;
+  if (param_4 < 1) {
+LAB_003cf23c:
+    if (lVar1 != 0) {
+      ((func_003CF120_GV2 *)(piVar7))->f(3);
+    }
+    return;
+  }
+  iVar6 = *piVar7;
+  iVar8 = 1;
+LAB_003cf170:
+  ((func_003CF120_GV3 *)(piVar7))->f();
+  do {
+    iVar6 = *piVar7;
+    while( true ) {
+      lVar3 = ((func_003CF120_GV4 *)(piVar7))->f();
+      if (lVar3 == 0) {
+        if (param_4 < iVar8 + 1) goto LAB_003cf23c;
+        iVar6 = *piVar7;
+        iVar8 = iVar8 + 1;
+        goto LAB_003cf170;
+      }
+      uVar2 = ((func_003CF120_GV5 *)(piVar7))->f();
+      iVar6 = 3;
+      puVar5 = (s64 *)*(u32 *)uVar2;
+      puVar4 = auStack_60;
+      do {
+        iVar6 = iVar6 + -1;
+        *puVar4 = *puVar5;
+        puVar5 = puVar5 + 1;
+        puVar4 = puVar4 + 1;
+      } while (-1 < iVar6);
+      lVar3 = ((func_003CF120_GV6 *)(param_1))->f(uVar2, iVar8, param_3);
+      iVar6 = *piVar7;
+      if (0 < lVar3) break;
+      ((func_003CF120_GV7 *)(piVar7))->f();
+      iVar6 = *piVar7;
+    }
+    ((func_003CF120_GV8 *)(piVar7))->f();
+  } while( true );
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF120);
+#endif
 
 extern "C" int func_003CF27C(void) {
     return 0;
@@ -489,7 +557,75 @@ extern "C" void func_003CF37C(void) {
     func_0051E2A8();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_003CF398(...);
+
+struct func_003CF398_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual s32 f(); };
+struct func_003CF398_GV2 {  virtual void f(s32); };
+struct func_003CF398_GV3 { virtual void v0(); virtual void f(); };
+struct func_003CF398_GV4 { virtual void v0(); virtual void v1(); virtual s32 f(); };
+struct func_003CF398_GV5 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual s32 f(); };
+struct func_003CF398_GV6 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual s32 f(s32, s32, s32); };
+struct func_003CF398_GV7 { virtual void v0(); virtual void f(); };
+struct func_003CF398_GV8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f(); };
+extern "C" void func_003CF398(int *param_1,s64 param_2,s64 param_3,int param_4) {
+  s64 lVar1;
+  s64 uVar2;
+  s64 lVar3;
+  s64 *puVar4;
+  s64 *puVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  s64 auStack_60 [4];
+  
+  lVar1 = ((func_003CF398_GV1 *)(param_1))->f();
+  piVar7 = (int *)lVar1;
+  if (param_4 < 1) {
+LAB_003cf4b4:
+    if (lVar1 != 0) {
+      ((func_003CF398_GV2 *)(piVar7))->f(3);
+    }
+    return;
+  }
+  iVar6 = *piVar7;
+  iVar8 = 1;
+LAB_003cf3e8:
+  ((func_003CF398_GV3 *)(piVar7))->f();
+  do {
+    iVar6 = *piVar7;
+    while( true ) {
+      lVar3 = ((func_003CF398_GV4 *)(piVar7))->f();
+      if (lVar3 == 0) {
+        if (param_4 < iVar8 + 1) goto LAB_003cf4b4;
+        iVar6 = *piVar7;
+        iVar8 = iVar8 + 1;
+        goto LAB_003cf3e8;
+      }
+      uVar2 = ((func_003CF398_GV5 *)(piVar7))->f();
+      iVar6 = 3;
+      puVar5 = (s64 *)*(u32 *)uVar2;
+      puVar4 = auStack_60;
+      do {
+        iVar6 = iVar6 + -1;
+        *puVar4 = *puVar5;
+        puVar5 = puVar5 + 1;
+        puVar4 = puVar4 + 1;
+      } while (-1 < iVar6);
+      lVar3 = ((func_003CF398_GV6 *)(param_1))->f(uVar2, iVar8, param_3);
+      iVar6 = *piVar7;
+      if (0 < lVar3) break;
+      ((func_003CF398_GV7 *)(piVar7))->f();
+      iVar6 = *piVar7;
+    }
+    ((func_003CF398_GV8 *)(piVar7))->f();
+  } while( true );
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CF398);
+#endif
 
 extern "C" int func_003CF4F4(void) {
     return 0;

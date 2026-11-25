@@ -1,7 +1,50 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_001DDC90(...);
+extern "C" int D_005E1CB8__001DDC90 __asm__("D_005E1CB8");
+extern "C" u32 D_006322B8__001DDC90 __asm__("D_006322B8");
+extern "C" float D_006322BC__001DDC90 __asm__("D_006322BC");
+extern "C" float D_006322C0__001DDC90 __asm__("D_006322C0");
+extern "C" u8 D_00635C98__001DDC90 __asm__("D_00635C98");
+extern "C" s32 D_006820A0__001DDC90 __asm__("D_006820A0");
+extern "C" s32 func_001C87AC__001DDC90(void *, s32, s32) __asm__("func_001C87AC");
+extern "C" void func_003B23C4__001DDC90(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__001DDC90(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_0058E6C8__001DDC90() __asm__("func_0058E6C8");
+
+extern "C" u8 D_00630770__001DDC90 __asm__("D_00630770");
+extern "C" s32 * func_001DDC90(void *param_1,s32 param_2,s32 param_3) {
+  bool bVar1;
+  int iVar2;
+  s32 *puVar3;
+  
+  puVar3 = (s32 *)((int)param_1 + 0x58);
+  func_001C87AC__001DDC90(param_1,param_2,param_3);
+  *(u8 **)((int)param_1 + 0x10) = &D_00635C98__001DDC90;
+  func_003B2608__001DDC90(puVar3,((s32)&D_00630770__001DDC90),0x2c);
+  *(u8 *)((int)param_1 + 0x7c) = 0;
+  *(u32 *)((int)param_1 + 0x78) = 0;
+  bVar1 = D_005E1CB8__001DDC90 == 0;
+  *(u32 *)((int)param_1 + 0x84) = 0;
+  if (bVar1) {
+    *(u32 *)((int)param_1 + 0x78) = 0;
+    *(u32 *)((int)param_1 + 0x80) = D_006322B8__001DDC90;
+    if (puVar3 != &D_006820A0__001DDC90) {
+      func_003B23C4__001DDC90(puVar3,&D_006820A0__001DDC90);
+    }
+    iVar2 = func_0058E6C8__001DDC90();
+    *(u8 *)((int)param_1 + 0x7c) = 0;
+    *(float *)((int)param_1 + 0x84) = (float)iVar2 * D_006322BC__001DDC90 + D_006322C0__001DDC90;
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001DDC90", func_001DDC90);
+#endif
 
 extern "C" M2C_UNK func_001C8888__001DDD5C(void *) __asm__("func_001C8888");
 extern "C" M2C_UNK D_00635C98__001DDD5C __asm__("D_00635C98");

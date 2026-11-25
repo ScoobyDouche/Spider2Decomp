@@ -92,7 +92,153 @@ extern "C" s32 func_00175230(void *arg0) {
     return func_00175250__00175230(arg0, 1) ^ 1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.82 */
+/* ghidra */
+typedef void code_00175250(...);
+extern "C" s32 func_001751BC__00175250() __asm__("func_001751BC");
+extern "C" s32 func_0044EE30__00175250(void *, s32) __asm__("func_0044EE30");
+extern "C" s32 func_0044F0CC__00175250(void *, s32) __asm__("func_0044F0CC");
+extern "C" s32 func_0044F0E4__00175250(void *) __asm__("func_0044F0E4");
+
+extern "C" u8 func_00175250(int param_1,s32 param_2) {
+  short sVar1;
+  int iVar2;
+  bool bVar3;
+  bool bVar4;
+  s32 lVar5;
+  s32 lVar6;
+  s32 lVar7;
+  s32 lVar8;
+  int iVar9;
+  
+  lVar5 = func_001751BC__00175250();
+  if (lVar5 == 0) {
+    return 0;
+  }
+  iVar9 = (int)lVar5;
+  if (param_2 == 0) {
+    iVar2 = *(int *)(iVar9 + 0x58);
+    goto LAB_00175390;
+  }
+  iVar2 = *(int *)(iVar9 + 0x58);
+  bVar4 = true;
+  if (((iVar2 != param_1) && (bVar4 = false, iVar2 != 0)) && (param_1 != 0)) {
+    lVar5 = func_0044EE30__00175250(iVar2,0);
+    if (lVar5 != 0) {
+      lVar5 = func_0044EE30__00175250(param_1,0);
+      bVar4 = false;
+      if (lVar5 == 0) goto LAB_00175384;
+      if (*(int *)(iVar2 + 0x68) != *(int *)(param_1 + 0x68)) {
+        lVar5 = func_0044F0CC__00175250(iVar2,1);
+        lVar6 = func_0044F0E4__00175250(param_1);
+        lVar7 = func_0044F0E4__00175250(iVar2);
+        lVar8 = func_0044F0CC__00175250(param_1,1);
+        if (lVar5 != 0) {
+          if (lVar6 == 0) {
+            bVar4 = false;
+          }
+          else if (lVar7 == 0) {
+            bVar4 = false;
+          }
+          else if (lVar8 == 0) {
+            bVar4 = false;
+          }
+          else {
+            bVar3 = false;
+            if ((lVar6 == lVar5) ||
+               ((sVar1 = *(short *)((int)lVar5 + 0x50), sVar1 != 0 &&
+                (sVar1 == *(short *)((int)lVar6 + 0x50))))) {
+              bVar3 = true;
+            }
+            bVar4 = false;
+            if (bVar3) {
+              bVar3 = false;
+              if ((lVar8 == lVar7) ||
+                 ((sVar1 = *(short *)((int)lVar7 + 0x50), sVar1 != 0 &&
+                  (sVar1 == *(short *)((int)lVar8 + 0x50))))) {
+                bVar3 = true;
+              }
+              bVar4 = true;
+              if (bVar3) goto LAB_00175380;
+            }
+          }
+          goto LAB_00175384;
+        }
+      }
+    }
+LAB_00175380:
+    bVar4 = false;
+  }
+LAB_00175384:
+  if (bVar4) {
+    return 1;
+  }
+  iVar2 = *(int *)(iVar9 + 0x58);
+LAB_00175390:
+  if (iVar2 == param_1) {
+    return 1;
+  }
+  if (*(int *)(iVar9 + 0x5c) == param_1) {
+    return 1;
+  }
+  iVar9 = *(int *)(iVar9 + 0x100);
+  if (iVar9 == param_1) {
+    return 1;
+  }
+  if (iVar9 == 0) {
+    return 0;
+  }
+  if (param_1 == 0) {
+    return 0;
+  }
+  lVar5 = func_0044EE30__00175250(iVar9,0);
+  if (lVar5 != 0) {
+    lVar5 = func_0044EE30__00175250(param_1,0);
+    if (lVar5 == 0) {
+      return 0;
+    }
+    if (*(int *)(iVar9 + 0x68) != *(int *)(param_1 + 0x68)) {
+      lVar5 = func_0044F0CC__00175250(iVar9,1);
+      lVar6 = func_0044F0E4__00175250(param_1);
+      lVar7 = func_0044F0E4__00175250(iVar9);
+      lVar8 = func_0044F0CC__00175250(param_1,1);
+      if (lVar5 != 0) {
+        if (lVar6 == 0) {
+          return 0;
+        }
+        if (lVar7 == 0) {
+          return 0;
+        }
+        if (lVar8 == 0) {
+          return 0;
+        }
+        bVar4 = false;
+        if ((lVar6 == lVar5) ||
+           ((sVar1 = *(short *)((int)lVar5 + 0x50), sVar1 != 0 &&
+            (sVar1 == *(short *)((int)lVar6 + 0x50))))) {
+          bVar4 = true;
+        }
+        if (!bVar4) {
+          return 0;
+        }
+        bVar4 = false;
+        if ((lVar8 == lVar7) ||
+           ((sVar1 = *(short *)((int)lVar7 + 0x50), sVar1 != 0 &&
+            (sVar1 == *(short *)((int)lVar8 + 0x50))))) {
+          bVar4 = true;
+        }
+        if (!bVar4) {
+          return 1;
+        }
+      }
+    }
+  }
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00174E40", func_00175250);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00174E40", func_001754CC);
 

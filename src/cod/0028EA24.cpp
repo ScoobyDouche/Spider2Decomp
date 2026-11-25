@@ -67,7 +67,54 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_006423C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F0B4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+/* m2c --context */
+extern "C" void func_0028BACC__0028F684(void *, void *, f32) __asm__("func_0028BACC");
+extern "C" s32 * func_0028BC40__0028F684(void *, void *, f32) __asm__("func_0028BC40");
+extern "C" void func_0028F684(void *arg0, f32 fparg0) {
+    s64 sp[2];
+    struct { f32 x, y, z; } spv10;
+    struct { f32 x, y, z; } spv20;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f20;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f5;
+    f32 var_f4;
+    void *temp_17;
+
+    temp_17 = arg0 + 0x1DB4;
+    temp_f20 = M2C_FIELD(arg0, f32 *, 0x6F0);
+    func_0028BC40__0028F684(sp, temp_17, M2C_FIELD(arg0, f32 *, 0x1DD0));
+    temp_f4 = ((*(f32 *)((u8 *)sp + 0x0)) * (*(f32 *)((u8 *)sp + 0x0))) + ((*(f32 *)((u8 *)sp + 0x4)) * (*(f32 *)((u8 *)sp + 0x4))) + ((*(f32 *)((u8 *)sp + 0x8)) * (*(f32 *)((u8 *)sp + 0x8)));
+    temp_f5 = sqrtf(temp_f4);
+    if (temp_f20 < temp_f5) {
+        spv10.x = (*(f32 *)((u8 *)sp + 0x0));
+        spv10.y = (*(f32 *)((u8 *)sp + 0x4));
+        spv10.z = (*(f32 *)((u8 *)sp + 0x8));
+        if (temp_f4 > 9.9999994e-11f) {
+            temp_f0 = 1.0f / temp_f5;
+            spv10.x = (*(f32 *)((u8 *)sp + 0x0)) * temp_f0;
+            spv10.y = (*(f32 *)((u8 *)sp + 0x4)) * temp_f0;
+            spv10.z = (*(f32 *)((u8 *)sp + 0x8)) * temp_f0;
+        }
+        temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x1E40);
+        var_f4 = sqrtf(((*(f32 *)((u8 *)sp + 0x0)) * (*(f32 *)((u8 *)sp + 0x0))) + ((*(f32 *)((u8 *)sp + 0x4)) * (*(f32 *)((u8 *)sp + 0x4))) + ((*(f32 *)((u8 *)sp + 0x8)) * (*(f32 *)((u8 *)sp + 0x8))));
+        if (temp_f0_2 < var_f4) {
+            var_f4 = temp_f0_2;
+        }
+        temp_f4_2 = var_f4 - (M2C_FIELD(arg0, f32 *, 0x1E44) * fparg0);
+        spv20.x = temp_f4_2 * spv10.x;
+        spv20.y = temp_f4_2 * spv10.y;
+        spv20.z = temp_f4_2 * spv10.z;
+        func_0028BACC__0028F684(temp_17, &spv20.x, M2C_FIELD(arg0, f32 *, 0x1DD0));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F684);
+#endif
 
 extern "C" M2C_UNK func_0028EA24__0028F7D4(void *, M2C_UNK) __asm__("func_0028EA24");
 

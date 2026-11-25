@@ -96,7 +96,34 @@ extern "C" s32 *func_002E1690(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1690);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_002E173C(...);
+extern "C" float D_0064516C__002E173C __asm__("D_0064516C");
+
+extern "C" s32 func_002E173C(float param_1,s32 param_2,float *param_3,float *param_4) {
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  
+  pfVar1 = (float *)param_2;
+  fVar2 = *param_3;
+  fVar3 = D_0064516C__002E173C - param_1;
+  fVar4 = *param_4;
+  fVar6 = param_3[1];
+  fVar5 = param_4[1];
+  pfVar1[2] = fVar3 * param_3[2] + param_1 * param_4[2];
+  pfVar1[1] = fVar3 * fVar6 + param_1 * fVar5;
+  *pfVar1 = fVar3 * fVar2 + param_1 * fVar4;
+  return param_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E173C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E17D4);
 

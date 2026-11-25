@@ -1,6 +1,56 @@
 #include "common.h"
+#include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0031F1DC__0031EFC4(void *, void *) __asm__("func_0031F1DC");
+extern "C" s32 func_00457AB0__0031EFC4(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0031EFC4(s32, s32) __asm__("func_00457DD0");
+extern "C" M2C_UNK D_00649180__0031EFC4 __asm__("D_00649180");
+
+extern "C" void func_0031EFC4(void *arg0) {
+    s64 sp[2];
+    s8 sp10;
+    void *temp_2;
+
+    sp10 = 0xFF;
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&sp10; sm2_s; }), s8 *, 3) = 0xFF;
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&sp10; sm2_s; }), s8 *, 1) = 0xFF;
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&sp10; sm2_s; }), s8 *, 2) = 0xFF;
+    M2C_FIELD(arg0, s32 *, 0x104) = 2;
+    M2C_FIELD(arg0, f32 *, 0x100) = 0.025f;
+    M2C_FIELD(arg0, s8 *, 0xA4) = 1;
+    M2C_FIELD(arg0, f32 *, 0x10C) = -1.0f;
+    M2C_FIELD(arg0, s32 *, 0x138) = (s32) sp10;
+    M2C_FIELD(arg0, f32 *, 0x134) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x108) = 1.0f;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x100);
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xA5) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    M2C_FIELD(arg0, s8 *, 0xA6) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    func_00457AB0__0031EFC4((s32) sp, (s32) &D_00649180__0031EFC4, -1);
+    func_0031F1DC__0031EFC4(arg0, sp);
+    func_00457DD0__0031EFC4((s32) sp, 2);
+    M2C_FIELD(arg0, s32 *, 0x144) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    temp_2 = arg0 + 0x144;
+    M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8) & 0x80020410) | 0xF);
+    M2C_FIELD(arg0, s32 *, 0x140) = 0;
+    M2C_FIELD(temp_2, s32 *, 8) = 0;
+    M2C_FIELD(temp_2, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031EFC4", func_0031EFC4);
+#endif
 
 struct N_0031F0DC;
 struct L_0031F0DC { N_0031F0DC *head; N_0031F0DC *tail; s32 count; };

@@ -198,7 +198,143 @@ extern "C" void func_001468BC(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_001468C4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.78 */
+/* ghidra */
+typedef void code_00146918(...);
+
+extern "C" u32 func_00146918(int param_1,s32 param_2,int param_3,s32 param_4) {
+  int iVar1;
+  u32 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = (int)param_2;
+  if (param_3 == 0) {
+    if (*(int *)(param_1 + 0x15c) == 0) {
+      if (param_4 != 0) {
+        (**(code_00146918 **)(*(int *)(iVar4 + 0x10) + 0xbc))
+                  (iVar4 + *(short *)(*(int *)(iVar4 + 0x10) + 0xb8),0,
+                   *(u32 *)(param_1 + 0x164));
+      }
+LAB_001469cc:
+      uVar2 = *(u32 *)(param_1 + 0x154);
+    }
+    else {
+      iVar3 = *(int *)(param_1 + 0x154);
+      if (*(char *)(iVar3 + 0x44) == '\0') {
+        iVar3 = 0;
+        if (param_4 == 0) goto LAB_001469cc;
+        iVar1 = *(int *)(iVar4 + 0x10);
+      }
+      else {
+        (**(code_00146918 **)(*(int *)(iVar3 + 0x10) + 0xc4))
+                  (iVar3 + *(short *)(*(int *)(iVar3 + 0x10) + 0xc0),param_2,
+                   *(u32 *)(param_1 + 0x164));
+        iVar1 = *(int *)(iVar4 + 0x10);
+      }
+      (**(code_00146918 **)(iVar1 + 0xbc))
+                (iVar4 + *(short *)(iVar1 + 0xb8),iVar3,*(u32 *)(param_1 + 0x164));
+      uVar2 = *(u32 *)(param_1 + 0x154);
+    }
+    *(u32 *)(iVar4 + 0x3c) = 0;
+    *(u32 *)(iVar4 + 0x38) = uVar2;
+    if (*(int *)(param_1 + 0x154) != 0) {
+      *(int *)(*(int *)(param_1 + 0x154) + 0x3c) = iVar4;
+    }
+    *(int *)(param_1 + 0x154) = iVar4;
+    if (*(int *)(iVar4 + 0x38) != 0) {
+      *(int *)(iVar4 + 0x40) = param_1 + 0x154;
+      goto LAB_00146a64;
+    }
+    *(int *)(param_1 + 0x158) = iVar4;
+  }
+  else {
+    iVar3 = param_1 + 0x154;
+    if ((*(int *)(param_1 + 0x15c) != 0) && (-1 < param_3)) {
+      iVar1 = *(int *)(param_1 + 0x154);
+      while ((0 < param_3 && (iVar1 != 0))) {
+        param_3 = param_3 + -1;
+        if (iVar1 != 0) {
+          iVar1 = *(int *)(iVar1 + 0x38);
+        }
+      }
+      if (iVar1 == 0) {
+        if (*(int *)(param_1 + 0x158) == 0) {
+          uVar2 = *(u32 *)(param_1 + 0x154);
+          *(u32 *)(iVar4 + 0x3c) = 0;
+          *(u32 *)(iVar4 + 0x38) = uVar2;
+          if (*(int *)(param_1 + 0x154) != 0) {
+            *(int *)(*(int *)(param_1 + 0x154) + 0x3c) = iVar4;
+          }
+          *(int *)(param_1 + 0x154) = iVar4;
+          if (*(int *)(iVar4 + 0x38) == 0) {
+            *(int *)(param_1 + 0x158) = iVar4;
+          }
+          *(int *)(iVar4 + 0x40) = iVar3;
+        }
+        else {
+          *(int *)(*(int *)(param_1 + 0x158) + 0x38) = iVar4;
+          uVar2 = *(u32 *)(param_1 + 0x158);
+          *(u32 *)(iVar4 + 0x38) = 0;
+          *(u32 *)(iVar4 + 0x3c) = uVar2;
+          *(int *)(param_1 + 0x158) = iVar4;
+          *(int *)(iVar4 + 0x40) = iVar3;
+        }
+      }
+      else if (iVar1 == *(int *)(param_1 + 0x154)) {
+        *(int *)(iVar4 + 0x38) = *(int *)(param_1 + 0x154);
+        *(u32 *)(iVar4 + 0x3c) = 0;
+        if (*(int *)(param_1 + 0x154) != 0) {
+          *(int *)(*(int *)(param_1 + 0x154) + 0x3c) = iVar4;
+        }
+        *(int *)(param_1 + 0x154) = iVar4;
+        if (*(int *)(iVar4 + 0x38) == 0) {
+          *(int *)(param_1 + 0x158) = iVar4;
+        }
+        *(int *)(iVar4 + 0x40) = iVar3;
+      }
+      else {
+        *(int *)(iVar4 + 0x38) = iVar1;
+        iVar1 = *(int *)(iVar1 + 0x3c);
+        *(int *)(iVar4 + 0x40) = iVar3;
+        *(int *)(iVar4 + 0x3c) = iVar1;
+        *(int *)(iVar1 + 0x38) = iVar4;
+        *(int *)(*(int *)(iVar4 + 0x38) + 0x3c) = iVar4;
+      }
+      *(int *)(param_1 + 0x15c) = *(int *)(param_1 + 0x15c) + 1;
+      return 1;
+    }
+    if (*(int *)(param_1 + 0x158) == 0) {
+      uVar2 = *(u32 *)(param_1 + 0x154);
+      *(u32 *)(iVar4 + 0x3c) = 0;
+      *(u32 *)(iVar4 + 0x38) = uVar2;
+      if (*(int *)(param_1 + 0x154) != 0) {
+        *(int *)(*(int *)(param_1 + 0x154) + 0x3c) = iVar4;
+      }
+      *(int *)(param_1 + 0x154) = iVar4;
+      if (*(int *)(iVar4 + 0x38) != 0) {
+        *(int *)(iVar4 + 0x40) = iVar3;
+        goto LAB_00146a64;
+      }
+      *(int *)(param_1 + 0x158) = iVar4;
+    }
+    else {
+      *(int *)(*(int *)(param_1 + 0x158) + 0x38) = iVar4;
+      uVar2 = *(u32 *)(param_1 + 0x158);
+      *(u32 *)(iVar4 + 0x38) = 0;
+      *(u32 *)(iVar4 + 0x3c) = uVar2;
+      *(int *)(param_1 + 0x158) = iVar4;
+    }
+  }
+  *(int *)(iVar4 + 0x40) = param_1 + 0x154;
+LAB_00146a64:
+  *(int *)(param_1 + 0x15c) = *(int *)(param_1 + 0x15c) + 1;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146918);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

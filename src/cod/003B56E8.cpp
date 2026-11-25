@@ -1,6 +1,37 @@
 #include "common.h"
+#include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" M2C_UNK func_003C7EF0__003B56E8(void *, s32) __asm__("func_003C7EF0");
+extern "C" M2C_UNK D_0065F830__003B56E8 __asm__("D_0065F830");
+extern "C" M2C_UNK D_0065F8E0__003B56E8 __asm__("D_0065F8E0");
+extern "C" M2C_UNK D_0065F990__003B56E8 __asm__("D_0065F990");
+extern "C" M2C_UNK D_0065FA40__003B56E8 __asm__("D_0065FA40");
+extern "C" M2C_UNK D_0065FAF0__003B56E8 __asm__("D_0065FAF0");
+extern "C" M2C_UNK D_0065FBA0__003B56E8 __asm__("D_0065FBA0");
+extern "C" M2C_UNK D_0065FC50__003B56E8 __asm__("D_0065FC50");
+extern "C" M2C_UNK D_0065FCE8__003B56E8 __asm__("D_0065FCE8");
+
+extern "C" void func_003B56E8(void *arg0, s32 arg1) {
+    s32 temp_5;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &D_0065FCE8__003B56E8;
+    temp_5 = arg1 & 1;
+    M2C_FIELD(arg0, M2C_UNK **, 0x34) = &D_0065F830__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = &D_0065F8E0__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &D_0065F990__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &D_0065FA40__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_0065FAF0__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_0065FBA0__003B56E8;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0065FC50__003B56E8;
+    if (temp_5 != 0) {
+        func_003C7EF0__003B56E8(arg0, temp_5);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B56E8);
+#endif
 
 struct Unk003B576C_0;
 struct Unk003B576C_0 {

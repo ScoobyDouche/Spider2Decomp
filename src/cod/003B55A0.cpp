@@ -51,4 +51,39 @@ extern "C" s32 func_003B55F8(void *arg0, s32 arg1) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003B565C(...);
+extern "C" u8 D_0065F780__003B565C __asm__("D_0065F780");
+extern "C" u8 D_0065F7D8__003B565C __asm__("D_0065F7D8");
+extern "C" u8 D_0065F888__003B565C __asm__("D_0065F888");
+extern "C" u8 D_0065F938__003B565C __asm__("D_0065F938");
+extern "C" u8 D_0065F9E8__003B565C __asm__("D_0065F9E8");
+extern "C" u8 D_0065FA98__003B565C __asm__("D_0065FA98");
+extern "C" u8 D_0065FB48__003B565C __asm__("D_0065FB48");
+extern "C" u8 D_0065FBF8__003B565C __asm__("D_0065FBF8");
+
+extern "C" s32 * func_003B565C(void *param_1) {
+  *(u32 *)((int)param_1 + 8) = 0;
+  *(u32 *)((int)param_1 + 0x10) = 0;
+  *(u8 **)((int)param_1 + 4) = &D_0065FBF8__003B565C;
+  *(u32 *)((int)param_1 + 0x18) = 0;
+  *(u8 **)((int)param_1 + 0xc) = &D_0065FB48__003B565C;
+  *(u32 *)((int)param_1 + 0x20) = 0;
+  *(u8 **)((int)param_1 + 0x14) = &D_0065FA98__003B565C;
+  *(u32 *)((int)param_1 + 0x28) = 0;
+  *(u8 **)((int)param_1 + 0x1c) = &D_0065F9E8__003B565C;
+  *(u32 *)((int)param_1 + 0x30) = 0;
+  *(u8 **)((int)param_1 + 0x24) = &D_0065F938__003B565C;
+  *(u32 *)((int)param_1 + 0x38) = 0;
+  *(u8 **)((int)param_1 + 0x2c) = &D_0065F888__003B565C;
+  *(u32 *)((int)param_1 + 0x40) = 0;
+  *(u32 *)param_1 = 0;
+  *(u8 **)((int)param_1 + 0x34) = &D_0065F7D8__003B565C;
+  *(u8 **)((int)param_1 + 0x3c) = &D_0065F780__003B565C;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B55A0", func_003B565C);
+#endif

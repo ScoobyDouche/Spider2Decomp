@@ -27,7 +27,87 @@ extern "C" s32 func_002AE510(s32 param_1) {
   return param_1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.85 */
+/* ghidra */
+typedef s32 code_002AE550(...);
+extern "C" float * D_005E0DEC__002AE550 __asm__("D_005E0DEC");
+extern "C" float D_006441EC__002AE550 __asm__("D_006441EC");
+extern "C" void func_001596C4__002AE550(void *, f32) __asm__("func_001596C4");
+extern "C" s32 func_0020272C__002AE550(float, void *) __asm__("func_0020272C");
+extern "C" s32 func_0040FD8C__002AE550(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_00421BDC__002AE550(u32 *, s32, s32) __asm__("func_00421BDC");
+extern "C" s32 func_00457AB0__002AE550(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__002AE550(s32, s32) __asm__("func_00457DD0");
+
+extern "C" u8 D_00643F18__002AE550 __asm__("D_00643F18");
+extern "C" s32 func_002AE550(void *param_1,float param_2) {
+  char cVar1;
+  int *piVar2;
+  int iVar3;
+  s32 lVar4;
+  s32 lVar5;
+  int iVar6;
+  s32 lVar7;
+  u8 auStack_40 [16];
+  
+  lVar7 = (s32)(int)auStack_40;
+  func_001596C4__002AE550(param_1,param_2);
+  lVar4 = func_0020272C__002AE550(param_2,param_1);
+  if (*(char *)((int)param_1 + 0x67) != '\0') {
+    if (*(char *)((int)param_1 + 0x6c) != '\0') {
+      iVar3 = *(int *)((int)param_1 + 0x10);
+      goto LAB_002ae664;
+    }
+    if (((*(u32 *)(*(int *)((int)param_1 + 0x44) + 0x11c) & 0x10000) != 0) &&
+       (lVar5 = func_0040FD8C__002AE550((void *)((int)param_1 + 0x4c)), lVar5 == 0)) {
+      piVar2 = *(int **)(*(int *)((int)param_1 + 0x44) + 0x394);
+      iVar3 = *piVar2;
+      iVar3 = (**(code_002AE550 **)(iVar3 + 0x234))((int)piVar2 + (int)*(short *)(iVar3 + 0x230));
+      iVar3 = *(int *)(iVar3 + 0xd0);
+      if (iVar3 != 0) {
+        *(u32 *)(iVar3 + 0x14) = *(u32 *)(iVar3 + 0x14) & 0xfffffffe;
+      }
+    }
+    *(u8 *)((int)param_1 + 0x6c) = 1;
+    if (D_005E0DEC__002AE550 == (float *)0x0) {
+      func_00457AB0__002AE550(lVar7,((s32)&D_00643F18__002AE550),-1);
+      D_005E0DEC__002AE550 = (float *)func_00421BDC__002AE550(lVar7,0,0);
+      func_00457DD0__002AE550(lVar7,2);
+      if (D_005E0DEC__002AE550 == (float *)0x0) goto LAB_002ae660;
+    }
+    *D_005E0DEC__002AE550 = *D_005E0DEC__002AE550 + D_006441EC__002AE550;
+  }
+LAB_002ae660:
+  iVar3 = *(int *)((int)param_1 + 0x10);
+LAB_002ae664:
+  iVar6 = 1;
+  iVar3 = (**(code_002AE550 **)(iVar3 + 100))((int)param_1 + (int)*(short *)(iVar3 + 0x60));
+  if (*(int *)(*(int *)(iVar3 + 0x44) + 0xc) == 3) {
+    iVar3 = (**(code_002AE550 **)(*(int *)((int)param_1 + 0x10) + 100))
+                      ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
+    iVar6 = *(int *)(*(int *)(iVar3 + 0x44) + 0x18c4);
+    cVar1 = *(char *)((int)param_1 + 0x6d);
+  }
+  else {
+    cVar1 = *(char *)((int)param_1 + 0x6d);
+  }
+  if ((cVar1 == '\0') || (iVar6 - 1U < 2)) {
+    if (cVar1 != '\0') {
+      return lVar4;
+    }
+    if (iVar6 - 1U < 2) {
+      lVar4 = 1;
+    }
+  }
+  else {
+    lVar4 = 1;
+  }
+  return lVar4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002AD394", func_002AE550);
+#endif
 
 typedef void *code_002AE704(...);
 typedef void code2_002AE704(void *, f32);

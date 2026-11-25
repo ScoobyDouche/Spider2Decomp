@@ -7,7 +7,68 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022A4A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022AC6C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.99 */
+/* ghidra */
+typedef s32 code_0022ACDC(...);
+extern "C" u32 D_0063A584__0022ACDC __asm__("D_0063A584");
+extern "C" u32 D_0063A588__0022ACDC __asm__("D_0063A588");
+extern "C" float D_0063A58C__0022ACDC __asm__("D_0063A58C");
+extern "C" void func_001EC830__0022ACDC(void *, s32) __asm__("func_001EC830");
+extern "C" void func_0022D32C__0022ACDC(void *) __asm__("func_0022D32C");
+extern "C" f32 func_0032205C__0022ACDC(void *, s32) __asm__("func_0032205C");
+extern "C" void func_003B239C__0022ACDC(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0022ACDC(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_0040FD8C__0022ACDC(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0058BF5C__0022ACDC(s32, s32) __asm__("func_0058BF5C");
+
+extern "C" u8 D_0063A578__0022ACDC __asm__("D_0063A578");
+extern "C" void func_0022ACDC(void *param_1,s32 param_2) {
+  bool bVar1;
+  u32 uVar2;
+  int *piVar3;
+  int iVar4;
+  s32 lVar5;
+  u8 *puVar6;
+  float fVar7;
+  u8 auStack_40 [32];
+  
+  func_001EC830__0022ACDC(param_1,param_2);
+  bVar1 = false;
+  piVar3 = (int *)(**(code_0022ACDC **)(*(int *)((int)param_1 + 0x10) + 0x6c))
+                            ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x68));
+  iVar4 = (**(code_0022ACDC **)(*piVar3 + 0x224))((int)piVar3 + (int)*(short *)(*piVar3 + 0x220));
+  *(u32 *)(iVar4 + 0x1a4) = D_0063A584__0022ACDC;
+  uVar2 = D_0063A588__0022ACDC;
+  *(u32 *)((int)param_1 + 0x1ac) = *(u32 *)((int)param_1 + 0x18c);
+  *(u32 *)((int)param_1 + 400) = uVar2;
+  *(u8 *)((int)param_1 + 0x1a8) = 0;
+  *(u32 *)((int)param_1 + 0x174) = 0;
+  *(u8 *)((int)param_1 + 0x1ab) = 0;
+  *(u8 *)((int)param_1 + 0x1a9) = 0;
+  if (param_2 != 0) {
+    puVar6 = (u8 *)((int)param_2 + 0x20);
+    func_003B239C__0022ACDC(auStack_40);
+    if (puVar6 != auStack_40) {
+      func_003B23C4__0022ACDC(auStack_40,puVar6);
+    }
+    lVar5 = func_0058BF5C__0022ACDC(auStack_40,((s32)&D_0063A578__0022ACDC));
+    if ((((lVar5 == 0) && (*(int *)((int)param_1 + 0x100) != -0x54)) &&
+        (lVar5 = func_0040FD8C__0022ACDC((void *)(*(int *)((int)param_1 + 0x100) + 0x5c)), lVar5 != 0)) &&
+       (fVar7 = func_0032205C__0022ACDC((void *)(*(int *)((int)param_1 + 0x100) + 0x54),0),
+       fVar7 < D_0063A58C__0022ACDC)) {
+      bVar1 = true;
+    }
+  }
+  if (bVar1) {
+    func_0022D32C__0022ACDC(param_1);
+    *(u8 *)((int)param_1 + 0x1a9) = 0;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022ACDC);
+#endif
 
 /* ghidra */
 typedef s32 code(...);

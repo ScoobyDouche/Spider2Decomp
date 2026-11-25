@@ -162,7 +162,60 @@ extern "C" void func_00345E94(Unk00345E94_0* a4, float f12) {
     a4->f8C = f12;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00345E9C(...);
+extern "C" s32 func_0058B900__00345E9C(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00345E9C(s32) __asm__("func_0058B948");
+extern "C" s32 func_0058C688__00345E9C(s32, s32, s32) __asm__("func_0058C688");
+extern "C" s32 func_0058F980__00345E9C(s32) __asm__("func_0058F980");
+
+extern "C" s32 func_00345E9C(s32 param_1,int param_2) {
+  u32 uVar1;
+  u32 uVar2;
+  s32 lVar3;
+  u32 *puVar4;
+  int iVar5;
+  char *pcVar6;
+  u32 *puVar7;
+  char *pcVar8;
+  
+  puVar7 = (u32 *)param_1;
+  puVar4 = puVar7 + 6;
+  iVar5 = 3;
+  pcVar8 = (char *)(*(int *)(*(int *)(param_2 + 0x7c) + 0xc) + 0xc);
+  do {
+    puVar4[0] = 0;
+    puVar4[1] = 0;
+    iVar5 = iVar5 + -1;
+    puVar4 = puVar4 + -2;
+  } while (-1 < iVar5);
+  *puVar7 = 0;
+  if (*pcVar8 != '\0') {
+    uVar1 = *puVar7;
+    pcVar6 = pcVar8;
+    while( true ) {
+      lVar3 = func_0058B900__00345E9C(*pcVar6);
+      if (lVar3 == 0) {
+        uVar2 = (u32)*pcVar6;
+      }
+      else {
+        uVar2 = func_0058B948__00345E9C(*pcVar6);
+      }
+      *puVar7 = (uVar1 >> 0x1b | uVar1 << 5) ^ uVar2;
+      pcVar6 = pcVar6 + 1;
+      if (*pcVar6 == '\0') break;
+      uVar1 = *puVar7;
+    }
+  }
+  func_0058C688__00345E9C(puVar7 + 1,pcVar8,0x1b);
+  func_0058F980__00345E9C(puVar7 + 1);
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345E9C);
+#endif
 
 /* m2c --context */
 extern "C" void func_003B2608__00345F84(void *, s32, s32) __asm__("func_003B2608");

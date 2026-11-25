@@ -9,7 +9,127 @@ INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FAA10);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002FA2C4", D_00647CE8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_002FAD54(...);
+extern "C" int D_005E1CB8__002FAD54 __asm__("D_005E1CB8");
+extern "C" u32 D_006852C8__002FAD54 __asm__("D_006852C8");
+extern "C" u32 D_00647D14__002FAD54 __asm__("D_00647D14");
+extern "C" u32 D_006852CC__002FAD54 __asm__("D_006852CC");
+extern "C" u32 D_00647D18__002FAD54 __asm__("D_00647D18");
+extern "C" u32 D_00647D0C__002FAD54 __asm__("D_00647D0C");
+extern "C" u32 D_006852D0__002FAD54 __asm__("D_006852D0");
+extern "C" u32 D_00647D10__002FAD54 __asm__("D_00647D10");
+extern "C" u32 D_00647D1C__002FAD54 __asm__("D_00647D1C");
+extern "C" float D_006852A8__002FAD54 __asm__("D_006852A8");
+extern "C" float D_006852AC__002FAD54 __asm__("D_006852AC");
+extern "C" float D_006852B0__002FAD54 __asm__("D_006852B0");
+extern "C" u8 D_0064BF78__002FAD54 __asm__("D_0064BF78");
+extern "C" void * func_00301784__002FAD54(void *) __asm__("func_00301784");
+extern "C" void func_00302F3C__002FAD54(s32) __asm__("func_00302F3C");
+
+extern "C" s32 func_002FAD54(void *param_1,s32 param_2) {
+  u32 uVar1;
+  u32 uVar2;
+  u32 uVar3;
+  u32 uVar4;
+  u32 uVar5;
+  u32 *puVar6;
+  int iVar7;
+  float fVar8;
+  float fVar9;
+  
+  *(int *)((int)param_1 + 4) = (int)param_2;
+  *(u8 *)((int)param_1 + 8) = 1;
+  *(u8 **)param_1 = &D_0064BF78__002FAD54;
+  *(u32 *)((int)param_1 + 0xc) = 0;
+  *(u32 *)((int)param_1 + 0x78) = 0;
+  *(u32 *)((int)param_1 + 0x98) = 0;
+  *(u32 *)((int)param_1 + 0xb4) = 0;
+  *(u32 *)((int)param_1 + 0xb8) = 0;
+  *(u32 *)((int)param_1 + 0xcc) = 0;
+  func_00301784__002FAD54((void *)((int)param_1 + 0x100));
+  *(u8 *)((int)param_1 + 0x154) = 0;
+  *(u8 *)((int)param_1 + 0x155) = 0;
+  *(u8 *)((int)param_1 + 0x156) = 0;
+  *(u8 *)((int)param_1 + 0x157) = 0;
+  *(u8 *)((int)param_1 + 0x158) = 0;
+  if (D_005E1CB8__002FAD54 == 0) {
+    func_00302F3C__002FAD54((s32)(int)param_1);
+    *(u32 *)((int)param_1 + 0x14c) = 0;
+    *(u32 *)((int)param_1 + 0x150) = 0;
+    *(u32 *)((int)param_1 + 0x10) = 0;
+    *(u32 *)((int)param_1 + 0x14) = 0;
+    *(u32 *)((int)param_1 + 0x18) = 0;
+    *(u32 *)((int)param_1 + 0x1c) = 0;
+    uVar3 = D_00647D14__002FAD54;
+    *(u32 *)((int)param_1 + 0x20) = D_006852C8__002FAD54;
+    uVar4 = D_00647D18__002FAD54;
+    *(u32 *)((int)param_1 + 0x24) = D_006852CC__002FAD54;
+    uVar2 = D_00647D10__002FAD54;
+    uVar1 = D_00647D0C__002FAD54;
+    *(u32 *)((int)param_1 + 0x28) = D_006852D0__002FAD54;
+    uVar5 = D_00647D1C__002FAD54;
+    iVar7 = 4;
+    puVar6 = (u32 *)((int)param_1 + 0xfc);
+    *(u32 *)((int)param_1 + 0x2c) = D_006852C8__002FAD54;
+    *(u32 *)((int)param_1 + 0x30) = D_006852CC__002FAD54;
+    *(u32 *)((int)param_1 + 0x34) = D_006852D0__002FAD54;
+    *(u32 *)((int)param_1 + 0x38) = D_006852C8__002FAD54;
+    *(u32 *)((int)param_1 + 0x3c) = D_006852CC__002FAD54;
+    *(u32 *)((int)param_1 + 0x40) = D_006852D0__002FAD54;
+    fVar9 = -D_006852AC__002FAD54;
+    fVar8 = -D_006852B0__002FAD54;
+    *(float *)((int)param_1 + 0x68) = -D_006852A8__002FAD54;
+    *(float *)((int)param_1 + 0x6c) = fVar9;
+    *(float *)((int)param_1 + 0x70) = fVar8;
+    *(u32 *)((int)param_1 + 0x44) = D_006852C8__002FAD54;
+    *(u32 *)((int)param_1 + 0x48) = D_006852CC__002FAD54;
+    *(u32 *)((int)param_1 + 0x4c) = D_006852D0__002FAD54;
+    *(u32 *)((int)param_1 + 0x84) = uVar2;
+    *(u32 *)((int)param_1 + 0x80) = uVar3;
+    *(u32 *)((int)param_1 + 0x88) = uVar4;
+    *(u8 *)((int)param_1 + 0x154) = 1;
+    *(u32 *)((int)param_1 + 0x74) = 0;
+    *(u32 *)((int)param_1 + 0x134) = 0;
+    *(u32 *)((int)param_1 + 0x138) = 0;
+    *(u32 *)((int)param_1 + 0x13c) = uVar1;
+    *(u32 *)((int)param_1 + 0x140) = uVar1;
+    *(u32 *)((int)param_1 + 0x144) = uVar1;
+    *(u32 *)((int)param_1 + 0xc4) = uVar1;
+    *(u32 *)((int)param_1 + 0xd0) = 0;
+    *(u32 *)((int)param_1 + 0xd4) = 0;
+    *(u32 *)((int)param_1 + 0xd8) = 0;
+    *(u8 *)((int)param_1 + 0x156) = 0;
+    *(float *)((int)param_1 + 0xdc) = D_006852A8__002FAD54;
+    *(float *)((int)param_1 + 0xe0) = D_006852AC__002FAD54;
+    *(float *)((int)param_1 + 0xe4) = D_006852B0__002FAD54;
+    *(u32 *)((int)param_1 + 0xbc) = uVar1;
+    *(u32 *)((int)param_1 + 0xc0) = uVar5;
+    *(u32 *)((int)param_1 + 0xe8) = 0;
+    *(u8 *)((int)param_1 + 0x155) = 0;
+    do {
+      *puVar6 = 0;
+      iVar7 = iVar7 + -1;
+      puVar6 = puVar6 + -1;
+    } while (-1 < iVar7);
+    *(u32 *)((int)param_1 + 0x98) = 0;
+    *(u32 *)((int)param_1 + 0x148) = 0;
+    uVar2 = D_00647D10__002FAD54;
+    uVar1 = D_00647D0C__002FAD54;
+    *(u32 *)((int)param_1 + 200) = D_00647D0C__002FAD54;
+    *(u32 *)((int)param_1 + 0xc) = *(u32 *)((int)param_1 + 0xc) | 0x1000;
+    *(u32 *)((int)param_1 + 0x90) = uVar2;
+    *(u32 *)((int)param_1 + 0x94) = uVar1;
+    *(u32 *)((int)param_1 + 0xcc) = 0;
+    *(u32 *)((int)param_1 + 0x8c) = 0;
+  }
+  return (s32)(int)param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FAD54);
+#endif
 
 extern "C" M2C_UNK func_002FFD80();
 extern "C" M2C_UNK func_0030201C(void *, M2C_UNK);

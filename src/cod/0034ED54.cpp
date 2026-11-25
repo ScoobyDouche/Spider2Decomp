@@ -24,6 +24,55 @@ extern "C" void func_0034EF44(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034ED54", func_0034EFE0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0034F194(...);
+extern "C" void func_003B2514__0034F194(void *, s32) __asm__("func_003B2514");
+extern "C" s32 func_003B2A8C__0034F194(s32, s32, s32) __asm__("func_003B2A8C");
+extern "C" void func_00446A60__0034F194(s32, void *) __asm__("func_00446A60");
+extern "C" s32 func_00457A7C__0034F194(s32) __asm__("func_00457A7C");
+extern "C" s32 func_00457AB0__0034F194(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void * func_00457CF8__0034F194(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__0034F194(s32, s32) __asm__("func_00457DD0");
+
+extern "C" void func_0034F194(int param_1,s32 param_2) {
+  s32 lVar1;
+  u8 auStack_a0 [12];
+  u32 auStack_94 [3];
+  u8 auStack_88 [24];
+  u8 auStack_70 [16];
+  u8 auStack_60 [32];
+  int aiStack_40 [4];
+  
+  func_00457AB0__0034F194(auStack_70,param_2,0xffffffffffffffff);
+  func_00457A7C__0034F194(auStack_a0);
+  func_00457A7C__0034F194(auStack_94);
+  func_00457A7C__0034F194(auStack_88);
+  func_00446A60__0034F194(auStack_a0,auStack_70);
+  func_00457DD0__0034F194(auStack_70,2);
+  func_00457CF8__0034F194(auStack_70,auStack_94);
+  func_003B2514__0034F194(auStack_60,auStack_94[0]);
+  lVar1 = func_003B2A8C__0034F194(auStack_60,aiStack_40,0);
+  if (lVar1 == 0) {
+    func_00457DD0__0034F194(auStack_70,2);
+    func_00457DD0__0034F194(auStack_88,2);
+    func_00457DD0__0034F194(auStack_94,2);
+    func_00457DD0__0034F194(auStack_a0,2);
+  }
+  else {
+    *(u8 *)((int)lVar1 + aiStack_40[0]) = 0;
+    (**(code__0034F194 **)(*(int *)(param_1 + 0x4c) + 0x2a4))
+              (param_1 + *(short *)(*(int *)(param_1 + 0x4c) + 0x2a0),lVar1,aiStack_40[0]);
+    func_00457DD0__0034F194(auStack_70,2);
+    func_00457DD0__0034F194(auStack_88,2);
+    func_00457DD0__0034F194(auStack_94,2);
+    func_00457DD0__0034F194(auStack_a0,2);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034ED54", func_0034F194);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034ED54", func_0034F2D4);

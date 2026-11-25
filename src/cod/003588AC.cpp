@@ -1,7 +1,41 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003588AC(...);
+extern "C" short D_00658718__003588AC __asm__("D_00658718");
+extern "C" u8 * D_0065871C__003588AC __asm__("D_0065871C");
+extern "C" u8 D_006585F8__003588AC __asm__("D_006585F8");
+extern "C" s32 * func_00350984__003588AC(void *, void *, s32, s32, s32, s32) __asm__("func_00350984");
+
+extern "C" void * func_003588AC(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
+  func_00350984__003588AC(param_1,(void *)param_2,param_3,param_4,8,0);
+  *(void **)((int)param_1 + 0x60) = (void *)param_2;
+  *(u8 **)((int)param_1 + 0x5c) = &D_006585F8__003588AC;
+  *(u8 *)((int)param_1 + 0x1e0) = 0;
+  *(u8 *)((int)param_1 + 0x1e1) = 0;
+  *(u8 *)((int)param_1 + 0x1e2) = 0;
+  *(u8 *)((int)param_1 + 0x1e3) = 0;
+  *(u8 *)((int)param_1 + 0x1e4) = 0;
+  *(u8 *)((int)param_1 + 0x1e5) = 0;
+  *(u8 *)((int)param_1 + 0x1e6) = 0;
+  *(u8 *)((int)param_1 + 0x1e7) = 0;
+  (*(code_003588AC *)D_0065871C__003588AC)
+            ((int)param_1 + (int)D_00658718__003588AC,0x7fb4b4b4,0xffb4b4b4,0xffb4b4b4);
+  *(u32 *)((int)param_1 + 0x1c8) = 0;
+  *(u8 *)((int)param_1 + 0x1e6) = 1;
+  *(u32 *)((int)param_1 + 0x1cc) = 0;
+  *(u32 *)((int)param_1 + 0x48) = *(u32 *)((int)param_1 + 0x48) & 0xffffffef | 2;
+  *(u32 *)((int)param_1 + 0x1d0) = 0;
+  *(u8 *)((int)param_1 + 0x1e5) = 1;
+  *(u8 *)((int)param_1 + 0x1e7) = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003588AC", func_003588AC);
+#endif
 
 /* m2c --context */
 extern "C" void func_00350B24__00358994(void *, s32) __asm__("func_00350B24");

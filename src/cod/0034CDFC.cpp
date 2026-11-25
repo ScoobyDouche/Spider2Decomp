@@ -1,7 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0034CDFC(...);
+extern "C" s32 func_00457A7C__0034CDFC(s32) __asm__("func_00457A7C");
+extern "C" s32 func_00457E60__0034CDFC(s32, s32) __asm__("func_00457E60");
+
+extern "C" u8 D_00651D58__0034CDFC __asm__("D_00651D58");
+extern "C" s32 func_0034CDFC(s32 param_1) {
+  u32 *puVar1;
+  
+  puVar1 = (u32 *)param_1;
+  func_00457A7C__0034CDFC(puVar1 + 4);
+  func_00457E60__0034CDFC(puVar1 + 4,((s32)&D_00651D58__0034CDFC));
+  *puVar1 = 7;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  puVar1[7] = 0;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034CDFC", func_0034CDFC);
+#endif
 
 /* m2c --context */
 extern "C" void func_003C7EF0__0034CE64(s32) __asm__("func_003C7EF0");
@@ -34,4 +56,47 @@ extern "C" void func_0034D34C(void *arg0, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.98 */
+extern "C" s32 func_0058C1C0__0034D3A0(s8 *) __asm__("func_0058C1C0");
+
+extern "C" s32 func_0034D3A0(u8 *arg0, s8 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
+    s32 temp_2;
+    s32 var_7;
+    s8 *var_5;
+    u8 *var_4;
+    u8 temp_6;
+
+    temp_2 = func_0058C1C0__0034D3A0(arg1);
+    var_7 = 0;
+    if (temp_2 > 0) {
+        var_5 = arg1;
+        var_4 = arg0;
+loop_2:
+        temp_6 = *var_4;
+        if ((s8) temp_6 != *var_5) {
+            if (((u32) (temp_6 - 0x41) >= 0x1AU) || (*var_5 != ((s8) temp_6 + 0x20))) {
+                return 0;
+            }
+            goto block_7;
+        }
+        if ((s8) temp_6 != 0) {
+block_7:
+            var_7 += 1;
+            var_5 += 1;
+            var_4 += 1;
+            if (var_7 >= temp_2) {
+                goto block_8;
+            }
+            goto loop_2;
+        }
+        goto block_8;
+    }
+block_8:
+    *arg2 = arg3;
+    *arg4 = temp_2;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034CDFC", func_0034D3A0);
+#endif

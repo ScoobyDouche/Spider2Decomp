@@ -71,4 +71,34 @@ block_4:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0036F904(...);
+extern "C" float D_00654A18__0036F904 __asm__("D_00654A18");
+extern "C" float D_00654A1C__0036F904 __asm__("D_00654A1C");
+extern "C" float D_00654A20__0036F904 __asm__("D_00654A20");
+extern "C" u8 D_00656EE0__0036F904 __asm__("D_00656EE0");
+extern "C" s32 * func_0034C2A8__0036F904(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034C2A8");
+extern "C" void func_0036FB98__0036F904(void *) __asm__("func_0036FB98");
+extern "C" s32 func_003C7F50__0036F904(s32, s32) __asm__("func_003C7F50");
+
+extern "C" s32 func_0036F904(void *param_1) {
+  void *pvVar1;
+  s32 *plVar2;
+  
+  *(u8 *)param_1 = 1;
+  *(u8 *)((int)param_1 + 0x20) = 0;
+  *(u8 **)((int)param_1 + 4) = &D_00656EE0__0036F904;
+  pvVar1 = (void *)func_003C7F50__0036F904(0x10,0xb0);
+  plVar2 = func_0034C2A8__0036F904(pvVar1,0,0,100,0x20,0x200,-0x192fc1,D_00654A18__0036F904,D_00654A1C__0036F904,D_00654A20__0036F904)
+  ;
+  *(u8 *)((int)param_1 + 0x20) = 1;
+  *(s32 **)((int)param_1 + 0x14) = plVar2;
+  *(u8 *)param_1 = 0;
+  func_0036FB98__0036F904(param_1);
+  return (s32)(int)param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036F64C", func_0036F904);
+#endif

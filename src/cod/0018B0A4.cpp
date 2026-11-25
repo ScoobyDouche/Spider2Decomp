@@ -38,7 +38,96 @@ extern "C" void func_0018C984(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018C9EC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.79 */
+/* ghidra */
+typedef void code_0018CA60(...);
+extern "C" int * D_005DF9C8__0018CA60 __asm__("D_005DF9C8");
+extern "C" void func_001395AC__0018CA60(void *, s32) __asm__("func_001395AC");
+extern "C" s32 * func_00139810__0018CA60(s32) __asm__("func_00139810");
+extern "C" s32 func_003C7EA0__0018CA60(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0018CA60(s32) __asm__("func_003C7EF0");
+extern "C" s32 func_0058BAD8__0018CA60(s32, s32, s32) __asm__("func_0058BAD8");
+
+extern "C" void func_0018CA60(s32 param_1) {
+  u32 *puVar1;
+  void *pvVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  u32 *puVar6;
+  int iVar7;
+  u32 uVar8;
+  u32 *puVar9;
+  int iStack_3c;
+  int aiStack_38 [2];
+  
+  piVar3 = D_005DF9C8__0018CA60;
+  puVar9 = (u32 *)D_005DF9C8__0018CA60[1];
+  if (puVar9 == (u32 *)D_005DF9C8__0018CA60[3]) {
+    aiStack_38[0] = 1;
+    iStack_3c = (int)puVar9 - *D_005DF9C8__0018CA60 >> 2;
+    piVar4 = aiStack_38;
+    if (iStack_3c != 0) {
+      piVar4 = &iStack_3c;
+    }
+    iVar5 = (iStack_3c + *piVar4) * 4;
+    uVar8 = (u32)iVar5;
+    if (iStack_3c + *piVar4 == 0) {
+      puVar6 = (u32 *)0x0;
+      iVar5 = 0;
+    }
+    else if (uVar8 < 0x81) {
+      puVar6 = func_00139810__0018CA60(uVar8);
+    }
+    else {
+      puVar6 = (u32 *)func_003C7EA0__0018CA60(uVar8);
+    }
+    puVar1 = (u32 *)*piVar3;
+    if (puVar9 == puVar1) {
+      puVar9 = puVar6;
+    }
+    else {
+      iVar7 = func_0058BAD8__0018CA60(puVar6,puVar1,(int)puVar9 - (int)puVar1);
+      puVar9 = (u32 *)(iVar7 + ((int)puVar9 - (int)puVar1));
+    }
+    iVar7 = aiStack_38[0];
+    if (aiStack_38[0] == 0) {
+      iVar7 = piVar3[3];
+    }
+    else {
+      do {
+        iVar7 = iVar7 + -1;
+        *puVar9 = (int)param_1;
+        puVar9 = puVar9 + 1;
+      } while (iVar7 != 0);
+      iVar7 = piVar3[3];
+    }
+    pvVar2 = (void *)*piVar3;
+    if ((s32)(int)pvVar2 != 0) {
+      uVar8 = (u32)((iVar7 - (int)pvVar2 >> 2) << 2);
+      if (uVar8 < 0x81) {
+        func_001395AC__0018CA60(pvVar2,uVar8);
+      }
+      else {
+        func_003C7EF0__0018CA60((s32)(int)pvVar2);
+      }
+    }
+    *piVar3 = (int)puVar6;
+    piVar3[3] = iVar5 + (int)puVar6;
+    piVar3[1] = (int)puVar9;
+  }
+  else {
+    if (puVar9 != (u32 *)0x0) {
+      *puVar9 = (int)param_1;
+    }
+    piVar3[1] = piVar3[1] + 4;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CA60);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018CBDC);
 

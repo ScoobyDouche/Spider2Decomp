@@ -1,7 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void *func_003C7EA0__003CC688(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" M2C_UNK D_0065F0C8__003CC688 __asm__("D_0065F0C8");
+
+extern "C" void func_003CC688(void *arg0) {
+    void *temp_2;
+
+    temp_2 = func_003C7EA0__003CC688(0x24);
+    M2C_FIELD(temp_2, M2C_UNK **, 0) = &D_0065F0C8__003CC688;
+    M2C_FIELD(temp_2, s16 *, 4) = (s16) M2C_FIELD(arg0, s16 *, 4);
+    M2C_FIELD(temp_2, s8 *, 6) = (s8) M2C_FIELD(arg0, s8 *, 6);
+    M2C_FIELD(temp_2, s8 *, 7) = (s8) M2C_FIELD(arg0, s8 *, 7);
+    M2C_FIELD(temp_2, s8 *, 8) = (s8) M2C_FIELD(arg0, s8 *, 8);
+    M2C_FIELD(temp_2, s8 *, 9) = (s8) M2C_FIELD(arg0, s8 *, 9);
+    M2C_UFIELD(temp_2, 0xC) = M2C_UFIELD(arg0, 0xC);
+    M2C_FIELD(temp_2, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_UFIELD(temp_2, 0x18) = M2C_UFIELD(arg0, 0x18);
+    M2C_FIELD(temp_2, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CC688", func_003CC688);
+#endif
 
 extern "C" M2C_UNK func_00310028();
 

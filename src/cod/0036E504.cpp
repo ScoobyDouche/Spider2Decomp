@@ -111,7 +111,46 @@ extern "C" void func_0036E7FC(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00348F64__0036E8AC(void *, s32, f32, f32) __asm__("func_00348F64");
+extern "C" void func_00348FB8__0036E8AC(void *, f32) __asm__("func_00348FB8");
+extern "C" s32 func_0040FCB8__0036E8AC(void *) __asm__("func_0040FCB8");
+extern "C" void func_0036E8AC(void *arg0) {
+    f32 var_f20;
+    s32 temp_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+
+    if ((M2C_FIELD(arg0, s32 *, 8) != 0) && (M2C_FIELD(arg0, s8 *, 0x30) != 0) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s8 *, 0x21) == 0)) {
+        temp_2 = func_0040FCB8__0036E8AC(arg0 + 0x20);
+        if (temp_2 == 0) {
+            M2C_FIELD(arg0, s8 *, 0) = 0;
+        } else {
+            temp_3 = *(s32 *)temp_2;
+            if (M2C_FIELD(temp_3, s32 (**)(s32), 0x21C)(temp_2 + M2C_FIELD(temp_3, s16 *, 0x218)) != 0) {
+                temp_3_2 = *(s32 *)temp_2;
+                var_f20 = (f32) M2C_FIELD(M2C_FIELD(temp_3_2, void *(**)(s32), 0x224)(temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x220)), s32 *, 0x178) - (f32) M2C_FIELD(arg0, s32 *, 0x28);
+                if (var_f20 < 0.0f) {
+                    var_f20 = 0.0f;
+                }
+                if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+                    temp_3_3 = *(s32 *)temp_2;
+                    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(temp_3_3, void *(**)(s32), 0x224)(temp_2 + M2C_FIELD(temp_3_3, s16 *, 0x220)), s32 *, 0x180);
+                }
+                func_00348FB8__0036E8AC(M2C_FIELD(arg0, void **, 0x18), 2.0f * ((var_f20 / (f32) M2C_FIELD(arg0, s32 *, 0x24)) * 3.1415927f));
+            } else {
+                func_00348F64__0036E8AC(M2C_FIELD(arg0, void **, 0x18), 2, 6.2831855f, -1.0f);
+            }
+            M2C_FIELD(arg0, s8 *, 0) = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036E8AC);
+#endif
 
 /* ghidra */
 typedef void code(...);

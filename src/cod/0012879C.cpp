@@ -192,7 +192,40 @@ LAB_0012a590:
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A528);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003B23C4__0012A5DC(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_003B27F0__0012A5DC(s32, s32) __asm__("func_003B27F0");
+extern "C" M2C_UNK D_005DF168__0012A5DC __asm__("D_005DF168");
+
+extern "C" s32 func_0012A5DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_16;
+    s32 var_2;
+    void *temp_5;
+
+    var_16 = 0;
+    if ((u32) arg1 < 0x26U) {
+        var_16 = 1;
+        if (arg3 != 0) {
+            func_003B27F0__0012A5DC(arg2, (s32) ((M2C_UNK *)((u8 *)&D_005DF168__0012A5DC + (arg1 << 5))));
+            goto block_5;
+        }
+        temp_5 = (M2C_UNK *)((u8 *)&D_005DF168__0012A5DC + (arg1 << 5));
+        var_2 = 1;
+        if ((s32) (temp_5) != (s32) (arg2)) {
+            func_003B23C4__0012A5DC((void *) arg2, temp_5);
+            goto block_5;
+        }
+    } else {
+block_5:
+        var_2 = var_16;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_0012A5DC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

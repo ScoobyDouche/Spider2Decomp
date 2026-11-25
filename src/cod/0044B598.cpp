@@ -233,7 +233,32 @@ extern "C" void func_0044D844(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0044D8A4(...);
+
+extern "C" void func_0044D8A4(int param_1,int *param_2,int *param_3,s32 param_4,int *param_5) {
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  *param_2 = (int)(param_2 + 0x1c);
+  iVar2 = 0x13;
+  piVar1 = param_2 + 3;
+  do {
+    piVar3 = piVar1;
+    iVar2 = iVar2 + -1;
+    piVar1 = piVar3 + 1;
+  } while (-1 < iVar2);
+  *(u32 *)(param_1 + 0x5c) = *(u32 *)(piVar3[1] * 4 + *param_5);
+  *(u32 *)(param_1 + 0x60) = *(u32 *)(piVar3[2] * 4 + *param_5);
+  *param_3 = (int)piVar3 + ((*(int *)(param_1 + 4) * 0xc + 0x18) - (int)param_2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044D8A4);
+#endif
 
 extern "C" s32 func_0044D92C(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 4) * 0xC) + 0x70;

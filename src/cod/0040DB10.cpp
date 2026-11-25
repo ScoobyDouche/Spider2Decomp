@@ -172,7 +172,42 @@ extern "C" void func_0040E334(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_003DCAB0__0040E350(void *, void *, void *, f32 *, f32) __asm__("func_003DCAB0");
+extern "C" s32 D_005E4FF0__0040E350 __asm__("D_005E4FF0");
+
+extern "C" s32 func_0040E350(void *arg0, void *arg1) {
+    s64 sp[2];
+    struct { f32 x, y, z; } spv10;
+    f32 temp_f1;
+    void *temp_2;
+    void *temp_3;
+
+    if (M2C_UNALIGNED32(M2C_FIELD(arg1, M2C_UNK *, 0x10)) != D_005E4FF0__0040E350) {
+        M2C_FIELD(arg1, M2C_UNK *, 0x10) = M2C_UNALIGNED32(D_005E4FF0__0040E350);
+        if (func_003DCAB0__0040E350(arg1, arg0 + 8, sp, &spv10.x, M2C_FIELD(arg0, f32 *, 0x14)) != 0) {
+            temp_f1 = M2C_FIELD(arg0, f32 *, 0xC) - (*(f32 *)((u8 *)sp + 0x4));
+            if ((temp_f1 < M2C_FIELD(arg0, f32 *, 0x14)) && (temp_f1 >= 0.0f)) {
+                M2C_FIELD(arg0, f32 *, 0x14) = temp_f1;
+                temp_2 = M2C_FIELD(arg0, void **, 0x18);
+                M2C_FIELD(temp_2, f32 *, 0) = (*(f32 *)((u8 *)sp + 0x0));
+                M2C_FIELD(temp_2, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
+                M2C_FIELD(temp_2, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));
+                temp_3 = M2C_FIELD(arg0, void **, 0x1C);
+                M2C_FIELD(temp_3, f32 *, 0) = spv10.x;
+                M2C_FIELD(temp_3, f32 *, 4) = spv10.y;
+                M2C_FIELD(temp_3, f32 *, 8) = spv10.z;
+                M2C_FIELD(arg0, s32 *, 0x20) = 1;
+            }
+            return (M2C_FIELD(arg0, s32 *, 0x24) != 0) ? 3 : 2;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E350);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 
@@ -180,7 +215,56 @@ extern "C" void func_0040E430(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003DBA28__0040E44C(void *, void *, void *, void *, f32 *, M2C_UNK, M2C_UNK) __asm__("func_003DBA28");
+extern "C" s32 D_005E4FF0__0040E44C __asm__("D_005E4FF0");
+
+extern "C" s32 func_0040E44C(void *arg0, void *arg1) {
+    s64 sp[2];
+    struct { f32 x, y, z; } spv10;
+    s32 var_2;
+    void **temp_2_2;
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+
+    if (M2C_UNALIGNED32(M2C_FIELD(arg1, M2C_UNK *, 0x10)) != D_005E4FF0__0040E44C) {
+        M2C_FIELD(arg1, M2C_UNK *, 0x10) = M2C_UNALIGNED32(D_005E4FF0__0040E44C);
+        temp_16 = arg0 + 0x18;
+        if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+            var_2 = func_003DBA28__0040E44C(arg1, arg0 + 0xC, temp_16, sp, &spv10.x, 0, 0);
+        } else {
+            var_2 = func_003DBA28__0040E44C(arg1, arg0 + 0xC, temp_16, sp, &spv10.x, 0, 1);
+        }
+        if (var_2 != 0) {
+            temp_2 = M2C_FIELD(arg0, void **, 0x24);
+            M2C_FIELD(temp_2, f32 *, 0) = (*(f32 *)((u8 *)sp + 0x0));
+            M2C_FIELD(temp_2, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
+            M2C_FIELD(temp_2, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));
+            temp_3 = M2C_FIELD(arg0, void **, 0x28);
+            M2C_FIELD(temp_3, f32 *, 0) = spv10.x;
+            M2C_FIELD(temp_3, f32 *, 4) = spv10.y;
+            M2C_FIELD(temp_3, f32 *, 8) = spv10.z;
+            temp_2_2 = M2C_FIELD(arg0, void ***, 8);
+            if (temp_2_2 != NULL) {
+                *temp_2_2 = arg1;
+            }
+            M2C_FIELD(arg0, f32 *, 0x18) = (*(f32 *)((u8 *)sp + 0x0));
+            M2C_FIELD(temp_16, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
+            M2C_FIELD(temp_16, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));
+            M2C_FIELD(arg0, s32 *, 0x2C) = 1;
+            return (M2C_FIELD(arg0, s32 *, 0x30) != 0) ? 3 : 2;
+        }
+        goto block_8;
+    }
+block_8:
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E44C);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 
@@ -238,7 +322,57 @@ extern "C" s16 func_0040E608(f32 *arg0, f32 *arg1)
   return var_2;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" s32 func_0040E640(void *arg0, void *arg1) {
+    f32 temp_f0;
+    f32 temp_f1;
+    s32 var_2;
+    s32 var_4;
+    s32 var_5;
+
+    var_4 = M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0xC);
+    if (var_4 >= 0) {
+        goto block_2;
+    }
+    var_4 = -var_4;
+block_2:
+    var_5 = M2C_FIELD(arg1, s32 *, 8) - M2C_FIELD(arg1, s32 *, 0xC);
+    if (var_5 >= 0) {
+        goto block_4;
+    }
+    var_5 = -var_5;
+block_4:
+    if (var_4 >= var_5) {
+        goto block_6;
+    }
+block_5:
+    return -1;
+block_6:
+    if (var_5 < var_4) {
+        goto block_8;
+    }
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0);
+    goto block_10;
+block_8:
+    return 1;
+block_10:
+    temp_f0 = M2C_FIELD(arg1, f32 *, 0);
+    if (temp_f1 < temp_f0) {
+        goto block_5;
+    }
+    var_2 = 0;
+    if (!(temp_f0 < temp_f1)) {
+        goto block_13;
+    }
+    var_2 = 1;
+block_13:
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E640);
+#endif
 
 extern "C" s8 func_0040E6BC(f32 *arg0, f32 *arg1)
 {
@@ -266,7 +400,38 @@ extern "C" void func_0040E6F4(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0040E710(...);
+
+extern "C" u32 func_0040E710(int param_1,int param_2) {
+  u32 uVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar3 = 0;
+  if (0 < *(int *)(param_1 + 0x14)) {
+    piVar2 = (int *)(param_1 + 0x18);
+    do {
+      iVar3 = iVar3 + 1;
+      if (*piVar2 == param_2) {
+        return 0;
+      }
+      piVar2 = piVar2 + 1;
+    } while (iVar3 < *(int *)(param_1 + 0x14));
+  }
+  uVar1 = 3;
+  *(int *)(param_1 + *(int *)(param_1 + 0x14) * 4 + 0x18) = param_2;
+  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + 1;
+  if (*(int *)(param_1 + 0x28) != 0) {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E710);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

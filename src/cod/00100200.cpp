@@ -305,7 +305,54 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00100200", D_00625FA0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00100200", D_00625FA8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_001007C0(...);
+extern "C" u32 D_00626088__001007C0 __asm__("D_00626088");
+extern "C" u32 D_00680D28__001007C0 __asm__("D_00680D28");
+extern "C" u32 D_00680D2C__001007C0 __asm__("D_00680D2C");
+extern "C" u32 D_00680D30__001007C0 __asm__("D_00680D30");
+extern "C" void func_003B239C__001007C0(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__001007C0() __asm__("func_003B23C4");
+extern "C" void func_003B2608__001007C0(s32, s32, u8) __asm__("func_003B2608");
+
+extern "C" u8 D_00626030__001007C0 __asm__("D_00626030");
+extern "C" u8 D_00626040__001007C0 __asm__("D_00626040");
+extern "C" u8 D_00626058__001007C0 __asm__("D_00626058");
+extern "C" u8 D_00626068__001007C0 __asm__("D_00626068");
+extern "C" u8 D_00626078__001007C0 __asm__("D_00626078");
+extern "C" void func_001007C0(s32 param_1,s32 param_2) {
+  u32 uVar1;
+  int iVar2;
+  
+  if (param_2 != param_1) {
+    func_003B23C4__001007C0();
+  }
+  uVar1 = D_00626088__001007C0;
+  iVar2 = (int)param_1;
+  *(u32 *)(iVar2 + 0x160) = 0;
+  *(u32 *)(iVar2 + 0x164) = uVar1;
+  *(u32 *)(iVar2 + 0x168) = 0;
+  *(u32 *)(iVar2 + 0x16c) = D_00680D28__001007C0;
+  *(u32 *)(iVar2 + 0x170) = D_00680D2C__001007C0;
+  *(u32 *)(iVar2 + 0x174) = D_00680D30__001007C0;
+  func_003B239C__001007C0(iVar2 + 0x20);
+  *(u32 *)(iVar2 + 0x178) = uVar1;
+  func_003B2608__001007C0(iVar2 + 0x40,((s32)&D_00626030__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0x60,((s32)&D_00626040__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0x80,((s32)&D_00626058__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0xa0,((s32)&D_00626068__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0xc0,((s32)&D_00626078__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0xe0,((s32)&D_00626030__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0x100,((s32)&D_00626058__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0x120,((s32)&D_00626068__001007C0),1);
+  func_003B2608__001007C0(iVar2 + 0x140,((s32)&D_00626078__001007C0),1);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00100200", func_001007C0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00100200", func_00100928);
 

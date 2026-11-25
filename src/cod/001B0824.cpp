@@ -88,7 +88,46 @@ extern "C" void func_001B0954(void *arg0)
   *((s32 *) (0x1F4 + ((u8 *) arg0))) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* ghidra */
+typedef void code__001B0980(...);
+extern "C" u32 D_005DFB78__001B0980 __asm__("D_005DFB78");
+extern "C" u32 D_005DFBB8__001B0980 __asm__("D_005DFBB8");
+extern "C" void func_001B0A1C__001B0980() __asm__("func_001B0A1C");
+
+extern "C" void func_001B0980(int param_1,s32 param_2) {
+  int iVar1;
+  u32 *puVar2;
+  int *piVar3;
+  
+  func_001B0A1C__001B0980();
+  if (param_2 == 0) {
+    iVar1 = *(int *)(param_1 + 0x10);
+    puVar2 = &D_005DFB78__001B0980;
+  }
+  else {
+    iVar1 = *(int *)(param_1 + 0x10);
+    puVar2 = &D_005DFBB8__001B0980;
+  }
+  piVar3 = puVar2 + iVar1 * 3;
+  iVar1 = *piVar3;
+  *(u32 *)(param_1 + 8) = 0;
+  *(int *)(param_1 + 4) = iVar1;
+  if (*piVar3 != 0) {
+    *(int *)(*piVar3 + 8) = param_1;
+  }
+  *piVar3 = param_1;
+  if (*(int *)(param_1 + 4) == 0) {
+    piVar3[1] = param_1;
+  }
+  *(int **)(param_1 + 0xc) = piVar3;
+  piVar3[2] = piVar3[2] + 1;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B0824", func_001B0980);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001B0824", func_001B0A1C);
 

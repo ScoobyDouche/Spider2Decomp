@@ -113,7 +113,81 @@ extern "C" void func_00432118() {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432294);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" M2C_UNK func_00457A7C__004325D0(void *) __asm__("func_00457A7C");
+extern "C" M2C_UNK func_00457E60__004325D0(void *, s32) __asm__("func_00457E60");
+extern "C" s32 D_00608568__004325D0 __asm__("D_00608568");
+extern "C" s32 D_006087E0__004325D0 __asm__("D_006087E0");
+extern "C" s32 D_006088A8__004325D0 __asm__("D_006088A8");
+extern "C" M2C_UNK D_0066AB48__004325D0 __asm__("D_0066AB48");
+
+extern "C" M2C_UNK **func_004325D0(M2C_UNK **arg0) {
+    s32 *var_18;
+    s32 *var_3;
+    s32 *var_3_2;
+    s32 *var_4;
+    s32 *var_4_2;
+    s32 temp_2;
+    s32 var_16_2;
+    s32 var_16_3;
+    s32 var_16_4;
+    s32 var_17;
+    void *temp_4;
+    void *var_16;
+    void *var_17_2;
+
+    var_17 = 0xB;
+    *arg0 = &D_0066AB48__004325D0;
+    var_16 = arg0 + 146;
+loop_1:
+    var_17 -= 1;
+    func_00457A7C__004325D0(var_16);
+    var_16 += 0xC;
+    if (var_17 != -1) {
+        goto loop_1;
+    }
+    var_16_2 = 0x90;
+    func_00457A7C__004325D0(arg0 + 220);
+    var_3 = &D_00608568__004325D0;
+    var_4 = (s32 *) (arg0 + 1);
+loop_3:
+    var_16_2 -= 1;
+    temp_2 = *var_3 != 0;
+    var_3 += 1;
+    *var_4 = temp_2;
+    var_4 += 1;
+    if (var_16_2 >= 0) {
+        goto loop_3;
+    }
+    var_3_2 = (s32 *) (arg0 + 182);
+    var_4_2 = &D_006088A8__004325D0;
+    var_16_3 = 0x25;
+loop_5:
+    var_16_3 -= 1;
+    *var_3_2 = *var_4_2;
+    var_4_2 += 1;
+    var_3_2 += 1;
+    if (var_16_3 >= 0) {
+        goto loop_5;
+    }
+    var_17_2 = arg0 + 146;
+    var_18 = &D_006087E0__004325D0;
+    var_16_4 = 0xB;
+loop_7:
+    temp_4 = var_17_2;
+    var_16_4 -= 1;
+    var_17_2 += 0xC;
+    func_00457E60__004325D0(temp_4, *var_18);
+    var_18 += 1;
+    if (var_16_4 >= 0) {
+        goto loop_7;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_004325D0);
+#endif
 
 /* m2c --context */
 extern "C" void func_004326C8(s32 arg0, s32 arg1, s32 arg2) {
