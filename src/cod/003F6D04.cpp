@@ -27,23 +27,19 @@ extern "C" void func_003F7C5C(s32, s32 arg1) {
 extern "C" void func_003F7C7C(void) {
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" void func_003F7DC8__003F7C84(void *) __asm__("func_003F7DC8");
 extern "C" void func_003F8830__003F7C84(void *) __asm__("func_003F8830");
 extern "C" M2C_UNK D_00665AB0__003F7C84 __asm__("D_00665AB0");
-
-extern "C" void *func_003F7C84(void *arg0, s32 arg1) {
-    func_003F8830__003F7C84(arg0);
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_00665AB0__003F7C84;
-    func_003F7DC8__003F7C84(arg0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 0x80000 | 0x100000);
-    return arg0;
+extern "C" void *func_003F7C84(void *arg0, s32 arg1)
+{
+  func_003F8830__003F7C84(arg0);
+  *((s32 *) (((s8 *) arg0) + 0)) = arg1;
+  *((M2C_UNK **) (((s8 *) arg0) + 0xC)) = &D_00665AB0__003F7C84;
+  func_003F7DC8__003F7C84(arg0);
+  __typeof__((*((s32 *) (((u8 *) arg0) + 8))) | 0x80000) xtmp_0 = (*((s32 *) (((u8 *) arg0) + 8))) | 0x80000;
+  *((s32 *) (((s8 *) arg0) + 8)) = (s32) (xtmp_0 | 0x100000);
+  return arg0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003F6D04", func_003F7C84);
-#endif
 
 extern "C" M2C_UNK func_003F8858__003F7CE8(void *) __asm__("func_003F8858");
 extern "C" M2C_UNK D_00665AB0__003F7CE8 __asm__("D_00665AB0");
