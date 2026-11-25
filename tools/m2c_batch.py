@@ -1097,7 +1097,7 @@ def attempt(path, verbose=False):
                 if got and A.matches(got, addr, size):
                     return name, cpp
                 vc = real_vcalls(cpp)
-                hv = hoist_vcalls(cpp)
+                hv = hoist_vcalls(cpp) + hoist_ghidra_vcalls(cpp)
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
                             + dup_temps(cpp, name) + struct_fields(cpp) + loop_inits(cpp)
                             + [x for v in vc for x in struct_fields(v)]
@@ -1319,6 +1319,57 @@ def hoist_vcalls(cpp):
     alts = [hoist(sites)]
     if len(sites) > 1:
         alts += [hoist([m]) for m in sites[:6]]
+    return alts
+
+
+GH_VCALL = re.compile(r"^([ \t]+)((?:\w+ = )?(?:\([\w *]+\))?)\(\*\*\((\w+) \*\*\)\(", re.M)
+
+
+def _close(s, i):
+    """Index of the parenthesis closing the one opened just before s[i]."""
+    depth = 1
+    while i < len(s):
+        depth += s[i] == "(" and 1 or s[i] == ")" and -1 or 0
+        if depth == 0:
+            return i
+        i += 1
+    return -1
+
+
+def hoist_ghidra_vcalls(cpp):
+    """hoist_vcalls for Ghidra's spelling: a statement-level
+    `(**(code **)(VT + K))(THIS + (int)*(short *)(VT + K-4), ...)` becomes
+    `code *vfn = *(code **)(VT + K); vfn(...)`."""
+    sites = []
+    for m in GH_VCALL.finditer(cpp):
+        e = _close(cpp, m.end())                # closes `(VT + K`
+        if e < 0 or cpp[e + 1:e + 3] != ")(":
+            continue
+        inner = cpp[m.end():e]
+        mk = re.fullmatch(r"(.+) \+ (0x[0-9a-fA-F]+|\d+)", inner)
+        if not mk:
+            continue
+        k = int(mk.group(2), 0)
+        a = _close(cpp, e + 3)
+        args = cpp[e + 3:a]
+        vt = re.escape(mk.group(1))
+        if not re.search(rf"\*\((?:short|s16) \*\)\({vt} \+ (?:0x{k - 4:x}|0x{k - 4:X}|{k - 4})\)", args):
+            continue
+        sites.append((m, e, a))
+    if not sites:
+        return []
+
+    def hoist(ss):
+        out = cpp
+        for n, (m, e, a) in sorted(enumerate(ss), key=lambda x: -x[1][0].start()):
+            ind, lhs, ty = m.group(1), m.group(2), m.group(3)
+            fn = f"vfn_{n}"
+            out = (out[:m.start()] + f"{ind}{ty} *{fn} = *({ty} **)({cpp[m.end():e]});\n"
+                   + f"{ind}{lhs}{fn}" + cpp[e + 2:a + 1] + out[a + 1:])
+        return out
+    alts = [hoist(sites)]
+    if len(sites) > 1:
+        alts += [hoist([s]) for s in sites[:6]]
     return alts
 
 
