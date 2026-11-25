@@ -372,6 +372,18 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 .p{container-type:inline-size}
 @container (max-width:340px){.tokg{grid-template-columns:1fr 1fr!important}.tokg .o{display:none}}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+#rom,#clock{white-space:nowrap}
+/* half a 1080p monitor: header wraps to two lines, 6-column grid, bottom four panels as 2x2 */
+@media (max-width:1200px){
+ header{flex-wrap:wrap;gap:4px 14px;padding:6px 12px}
+ #rom{order:1}#clock{order:2}#now{order:3;flex:1 1 200px}
+ .tokg{grid-template-columns:1fr 1fr!important}.tokg .o{display:none}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto auto minmax(0,1fr) minmax(0,1fr);padding:8px 12px}
+ .grid>.p:nth-child(1){grid-column:span 6!important}
+ .grid>.p:nth-child(4){grid-column:span 2!important}
+ .grid>.p:nth-child(5){grid-column:span 4!important}
+ .grid>.p:nth-child(2),.grid>.p:nth-child(3),.grid>.p:nth-child(n+6){grid-column:span 3!important}
+}
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
 <div style="flex:1;min-width:120px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
