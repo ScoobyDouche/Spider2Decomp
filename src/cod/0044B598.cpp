@@ -46,10 +46,10 @@ extern "C" void func_0044B908(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B908);
 #endif
 
-extern "C" M2C_UNK func_0044B908();
+extern "C" void func_0044B908(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern "C" void func_0044B978(void) {
-    func_0044B908();
+extern "C" void func_0044B978(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0044B908(arg0, arg1, arg2, arg3);
 }
 
 extern "C" s32 func_0044B994(void *arg0, s32 arg1) {
