@@ -1,7 +1,37 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001AE2F4", func_001AE2F4);
+extern "C" void **func_0013E0E4__001AE2F4(void *) __asm__("func_0013E0E4");
+extern "C" M2C_UNK func_001AE28C__001AE2F4(void *) __asm__("func_001AE28C");
+extern "C" s32 func_002F6DF4__001AE2F4(s32, s32, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" s32 func_003BABC0__001AE2F4(void *) __asm__("func_003BABC0");
+
+struct func_001AE2F4_V1 { virtual void v0(); virtual void v1(); virtual s32 f(); };
+struct func_001AE2F4_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
+extern "C" s32 func_001AE2F4(void *arg0, s32 arg1) {
+    s32 (*temp_5)(void *, M2C_UNK);
+    s32 (*temp_5_2)(void *, M2C_UNK);
+    s32 var_2;
+    void **temp_2;
+    void **temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    func_001AE28C__001AE2F4(arg0);
+    temp_2 = func_0013E0E4__001AE2F4(arg0);
+    temp_3 = *temp_2;
+    temp_5 = M2C_FIELD(temp_3, s32 (**)(void *, M2C_UNK), 0x1C);
+    var_2 = 0;
+    if (!(((func_001AE2F4_V1 *)temp_2)->f() != 0)) {
+        return var_2;
+    }
+    temp_2_2 = func_0013E0E4__001AE2F4(arg0);
+    temp_3_2 = *temp_2_2;
+    temp_5_2 = M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x24);
+    M2C_FIELD(arg0, s32 *, 0x1F4) = func_002F6DF4__001AE2F4(((func_001AE2F4_V2 *)temp_2_2)->f(), arg1, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f);
+    var_2 = func_003BABC0__001AE2F4(arg0 + 0x1F4) != 0;
+    return var_2;
+}
 
 /* ghidra */
 typedef s32 code(...);
@@ -83,13 +113,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/001AE2F4", func_001AE598);
 #endif
 
 extern "C" M2C_UNK func_001AE28C();
-extern "C" s32 func_001AE2F4(void *, M2C_UNK *);
+extern "C" s32 func_001AE2F4__ext(void *, M2C_UNK *) __asm__("func_001AE2F4");
 extern "C" M2C_UNK D_00682398;
 
 extern "C" void func_001AE614(void *arg0) {
     if (M2C_FIELD(arg0, s8 *, 0x20E) == 0) {
         func_001AE28C();
-        if (func_001AE2F4(arg0, &D_00682398) != 0) {
+        if (func_001AE2F4__ext(arg0, &D_00682398) != 0) {
             M2C_FIELD(arg0, s8 *, 0x20E) = 0;
         } else {
             M2C_FIELD(arg0, s8 *, 0x20E) = 1;
