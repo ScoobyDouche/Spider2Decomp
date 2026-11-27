@@ -1096,7 +1096,7 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
-                vc = real_vcalls(cpp) + void_vcalls(cpp)
+                vc = real_vcalls(cpp) + void_vcalls(cpp) + vpp_strides(cpp)
                 hv = hoist_vcalls(cpp) + hoist_ghidra_vcalls(cpp)
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
                             + dup_temps(cpp, name) + struct_fields(cpp) + loop_inits(cpp)
@@ -1249,6 +1249,20 @@ def void_vcalls(cpp):
         if c2 != cpp and c2 not in out:
             out.append(c2)
     return out
+
+
+def vpp_strides(cpp):
+    """m2c steps a `void **` local by bytes (`p += 4`), which C++ scales by
+    4: rewrite to element counts, with the vcall passes on top (003871FC,
+    0037053C, 003755C4)."""
+    names = set(re.findall(r"^\s*void \*\*(\w+);", cpp, re.M))
+    if not names:
+        return []
+    def r(m):
+        k = int(m.group(3), 0)
+        return f"{m.group(1)} {m.group(2)}= {k // 4};" if m.group(1) in names and k % 4 == 0 else m.group(0)
+    c2 = re.sub(r"\b(\w+) ([+-])= (0x[0-9A-Fa-f]+|\d+);", r, cpp)
+    return [c2] + real_vcalls(c2) + void_vcalls(c2) if c2 != cpp else []
 
 
 def real_vcalls(cpp):
