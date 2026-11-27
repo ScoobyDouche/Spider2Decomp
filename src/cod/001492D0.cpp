@@ -142,9 +142,10 @@ extern "C" void func_00149DC4(void *arg0) {
 extern "C" M2C_UNK func_001281B4(s32, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK func_001B12B4(void **, s32, s32);
 
+extern "C" M2C_UNK func_00149FC4__c147(void *) __asm__("func_00149FC4");
 extern "C" void func_00149E08(void **arg0, s32 arg1, s32 arg2) {
     func_001281B4(M2C_FIELD(M2C_FIELD(*arg0, void **, 0x20), s32 *, 0x34), 0x80000000, 0);
-    func_00149FC4(arg0);
+    func_00149FC4__c147(arg0);
     func_001B12B4(arg0, arg1, arg2);
 }
 

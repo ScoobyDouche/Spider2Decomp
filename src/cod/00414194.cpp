@@ -315,15 +315,15 @@ extern "C" void func_00414DBC(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00414DBC);
 #endif
 
-extern "C" M2C_UNK func_004144D0();
-extern "C" f32 func_00414DBC(void *);
+extern "C" M2C_UNK func_004144D0__a318() __asm__("func_004144D0");
+extern "C" f32 func_00414DBC__a319(void *) __asm__("func_00414DBC");
 extern "C" M2C_UNK func_00415964(s32, void *, f32);
 
 extern "C" s32 func_00414F88(void *arg0) {
     f32 temp_f0;
 
-    func_004144D0();
-    temp_f0 = func_00414DBC(arg0);
+    func_004144D0__a318();
+    temp_f0 = func_00414DBC__a319(arg0);
     if (fabsf(temp_f0) > 0.0f) {
         func_00415964(M2C_FIELD(arg0, s32 *, 0x4C), arg0 + 0x18, -temp_f0);
     }

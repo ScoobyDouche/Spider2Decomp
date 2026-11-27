@@ -197,6 +197,16 @@ u64 ee_cfc2(int reg) {
     return SX32(ee.vc[reg & 31]);
 }
 
+/* VU0 access for decompiled C (include/m2c_macros.h, SM2_PORT): the game's
+ * inline lqc2 / vcallms / cfc2 sequences, on the same VU0 state the
+ * recompiled code uses. `addr` is vcallms's byte operand (0x800 = insn 0x100). */
+void sm2_port_vu0_lqc2(int vf, const void *src) { if (vf) memcpy(ee.vf[vf], src, 16); }
+void sm2_port_vu0_callms(u32 addr) {
+    if (!ee_vcallms_hook) ee_unimpl(0, 0x4A000038u | (addr >> 3) << 6);
+    ee_vcallms_hook(addr >> 3);
+}
+u32 sm2_port_vu0_cfc2(int reg) { return (u32)ee_cfc2(reg); }
+
 void ee_ctc2(int reg, u32 v) {
     if (reg > 0 && reg < 16) ee.vi[reg] = v & 0xFFFF;
     else if (reg == 22) memcpy(&ee.q, &v, 4);

@@ -310,10 +310,10 @@ extern "C" void func_003A3650(s32, void **arg1) {
 extern "C" void func_003A368C(void) {
 }
 
-extern "C" M2C_UNK func_003A36B0();
+extern "C" M2C_UNK func_003A36B0__a313() __asm__("func_003A36B0");
 
 extern "C" void func_003A3694(void) {
-    func_003A36B0();
+    func_003A36B0__a313();
 }
 
 #ifdef NON_MATCHING
@@ -380,6 +380,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3808);
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3B54);
 
 extern "C" s32 func_003A5398__ext(void *) __asm__("func_003A5398");
+
+extern "C" s32 func_003A50C8(s32);
 
 extern "C" void *func_003A3C6C(void *arg0, s32 arg1) {
     void *var_16;
@@ -852,8 +854,8 @@ extern "C" s32 func_003A5064(s32 arg0) {
 
 extern "C" M2C_UNK func_0040FCB8(s32);
 
-extern "C" void func_003A50C8(s32 arg0) {
-    func_0040FCB8(arg0 + 0x70);
+extern "C" s32 func_003A50C8(s32 arg0) {
+    return func_0040FCB8(arg0 + 0x70);
 }
 
 extern "C" s32 func_003A50E4(void *arg0, void *arg1, f32 *arg2) {

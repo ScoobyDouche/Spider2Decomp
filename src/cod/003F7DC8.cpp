@@ -6,8 +6,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F7DC8);
 extern "C" void func_003F7F8C(void) {
 }
 
+extern "C" void func_003F8894__003F7F94(void *) __asm__("func_003F8894");
+
 extern "C" void func_003F7F94(void *arg0) {
-    func_003F8894();
+    func_003F8894__003F7F94(arg0);
     M2C_FIELD(arg0, s8 *, 5) = 0;
 }
 

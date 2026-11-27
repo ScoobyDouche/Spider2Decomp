@@ -32,11 +32,13 @@ extern "C" void func_003EF554(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF554);
 #endif
 
+extern "C" s32 func_003EF6B4__003EF5AC(void *, s32) __asm__("func_003EF6B4");
+
 extern "C" void func_003EF5AC(s32 arg0, s32 arg1)
 {
   u16 temp_5;
   temp_5 = arg1 & 0xFFFF;
-  func_003EF6B4((arg0 + 0x184) + (0x1C * (7 & temp_5)), temp_5);
+  func_003EF6B4__003EF5AC((void *) ((arg0 + 0x184) + (0x1C * (7 & temp_5))), temp_5);
 }
 
 #ifdef NON_MATCHING

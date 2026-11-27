@@ -223,7 +223,7 @@ extern "C" void func_003C814C(s32 arg0, void *arg1) {
             temp_17 = M2C_FIELD(var_16, void **, 8);
             func_00457DD0(var_16 + 0x10, 2);
             if (var_16 != NULL) {
-                func_001395AC(var_16, 0x20);
+                func_001395AC__003C80E4(var_16, 0x20);
             }
             var_16 = temp_17;
         } while (var_16 != NULL);

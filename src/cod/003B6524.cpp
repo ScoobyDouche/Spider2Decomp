@@ -296,7 +296,7 @@ extern "C" void func_003C7EF0__003B6BD0(void *) __asm__("func_003C7EF0");
 struct L {
     s32 x0; LN *node;
     void clear() __asm__("func_003CA080");
-    ~L() { clear(); if (node) func_001395AC(node, sizeof(LN)); }
+    ~L() { clear(); if (node) func_001395AC__003B6BD0(node, sizeof(LN)); }
 };
 struct X {
     char pad[0x14];

@@ -299,7 +299,12 @@ extern "C" void func_003D3250(s128 *arg0) {
     s128 sp0;
 
     sp0 = *arg0;
+#ifdef SM2_PORT
+    sm2_port_vu0_lqc2(1, &sp0);
+    sm2_port_vu0_callms(0x800);
+#else
     __asm__ volatile("lqc2 $vf1, %0\n\tvcallms 0x800" :  : "m"(sp0) : "memory");
+#endif
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D326C);
@@ -545,10 +550,10 @@ extern "C" void func_003D4C38(s32, s32 arg1, s32 arg2, s32 arg3) {
     func_003D6BF8(arg1, arg2, arg3);
 }
 
-extern "C" M2C_UNK func_003D582C(s32, s32, s32);
+extern "C" M2C_UNK func_003D582C__a548(s32, s32, s32) __asm__("func_003D582C");
 
 extern "C" s32 func_003D4C5C(s32, s32 arg1, s32 arg2, s32 arg3) {
-    func_003D582C(arg1, arg2, arg3);
+    func_003D582C__a548(arg1, arg2, arg3);
     return 0;
 }
 

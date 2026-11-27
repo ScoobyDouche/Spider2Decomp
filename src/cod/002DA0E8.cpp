@@ -3,6 +3,8 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/002DA0E8", func_002DA0E8);
 
+extern "C" void func_002DA330(void);
+
 extern "C" void func_002DA314(void) {
     func_002DA330();
 }

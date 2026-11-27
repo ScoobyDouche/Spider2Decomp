@@ -15,15 +15,15 @@ extern "C" void func_00356A20(void *arg0, s32 arg1) {
     func_00351CE0__00356A20(arg0, arg1);
 }
 
-extern "C" M2C_UNK func_00356B40(s32, M2C_UNK);
-extern "C" s32 func_00356B90();
+extern "C" M2C_UNK func_00356B40__a18(s32, M2C_UNK) __asm__("func_00356B40");
+extern "C" s32 func_00356B90__a19() __asm__("func_00356B90");
 extern "C" s32 func_004326D8(s32, M2C_UNK);
 extern "C" s32 D_00608940;
 
 extern "C" s32 func_00356A80(s32 arg0) {
-    if (func_00356B90() != 0) {
+    if (func_00356B90__a19() != 0) {
         if (func_004326D8(D_00608940, 0x43) == 0) {
-            func_00356B40(arg0, 0);
+            func_00356B40__a18(arg0, 0);
             return 1;
         }
         

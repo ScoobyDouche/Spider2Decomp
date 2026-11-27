@@ -1026,9 +1026,10 @@ extern "C" s32 func_001A8C74(s32 arg0) {
 
 extern "C" M2C_UNK func_00457DD0(s32, M2C_UNK);
 
+extern "C" void func_001C0A44__c1031(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A8CA8(s32 arg0, s32 arg1) {
     func_00457DD0(arg0 + 0x16C, 2);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1031(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1059,9 +1060,10 @@ extern "C" s32 func_001A8D44(s32 arg0) {
 
 extern "C" M2C_UNK func_003FC198(s32);
 
+extern "C" void func_001C0A44__c1064(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A8D78(s32 arg0, s32 arg1) {
     func_003FC198(arg0 + 0x7B0);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1064(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1157,9 +1159,11 @@ extern "C" void func_001A8F90(void) {
     func_003F2A00();
 }
 
+extern "C" void func_001C0A44__c1162(void *, s32) __asm__("func_001C0A44");
+extern "C" void func_003F2A00__c1162(void *, s32) __asm__("func_003F2A00");
 extern "C" void func_001A8FAC(s32 arg0, s32 arg1) {
-    func_003F2A00(arg0 + 0x30, 2);
-    func_001C0A44(arg0, arg1);
+    func_003F2A00__c1162(arg0 + 0x30, 2);
+    func_001C0A44__c1162(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1244,10 +1248,11 @@ extern "C" int func_001A9194(void) {
     return 44;
 }
 
+extern "C" void func_001C0A44__c1250(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A919C(s32 arg0, s32 arg1) {
     func_00457DD0(arg0 + 0x3C, 2);
     func_00457DD0(arg0 + 0x30, 2);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1250(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1267,11 +1272,12 @@ extern "C" int func_001A923C(void) {
     return 45;
 }
 
+extern "C" void func_001C0A44__c1274(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A9244(s32 arg0, s32 arg1) {
     func_00457DD0(arg0 + 0x50, 2);
     func_00457DD0(arg0 + 0x44, 2);
     func_00457DD0(arg0 + 0x38, 2);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1274(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1291,9 +1297,10 @@ extern "C" int func_001A92F0(void) {
     return 46;
 }
 
+extern "C" void func_001C0A44__c1296(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A92F8(s32 arg0, s32 arg1) {
     func_00457DD0(arg0 + 0x4C, 2);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1296(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1313,9 +1320,10 @@ extern "C" int func_001A938C(void) {
     return 52;
 }
 
+extern "C" void func_001C0A44__c1318(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A9394(s32 arg0, s32 arg1) {
     func_003FC198(arg0 + 0x2C);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1318(arg0, arg1);
 }
 
 /* m2c --context */
@@ -1335,9 +1343,10 @@ extern "C" int func_001A9424(void) {
     return 22;
 }
 
+extern "C" void func_001C0A44__c1340(void *, s32) __asm__("func_001C0A44");
 extern "C" void func_001A942C(s32 arg0, s32 arg1) {
     func_003FC198(arg0 + 0x30);
-    func_001C0A44(arg0, arg1);
+    func_001C0A44__c1340(arg0, arg1);
 }
 
 /* m2c --context */

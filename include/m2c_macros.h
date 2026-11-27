@@ -47,6 +47,10 @@ struct u128 {
     void set_b(int i, u8 v) { w[i >> 2] = (w[i >> 2] & ~(0xFFu << ((i & 3) * 8))) | ((u32)v << ((i & 3) * 8)); }
 };
 typedef u128 s128;
+/* ee-gcc treats fabsf as a builtin without a declaration; g++ needs one. */
+#ifndef fabsf
+#define fabsf __builtin_fabsf
+#endif
 static inline u128 m2c_w4(u32 a, u32 b, u32 c, u32 d) { u128 r; r.w[0] = a; r.w[1] = b; r.w[2] = c; r.w[3] = d; return r; }
 static inline u128 M2C_PEXTLW(u128 s, u128 t) { return m2c_w4(t.w[0], s.w[0], t.w[1], s.w[1]); }
 static inline u128 M2C_PEXTUW(u128 s, u128 t) { return m2c_w4(t.w[2], s.w[2], t.w[3], s.w[3]); }
@@ -82,6 +86,10 @@ static inline u128 M2C_PCPYH(u128 t) {
 #define M2C_SYNC() __asm__ volatile("" ::: "memory")
 extern "C" u32 sm2_port_cycles(void);
 #define M2C_MFC0(n) sm2_port_cycles()
+/* VU0 inline asm (lqc2 / vcallms / cfc2) on the port's VU0 state (port/runtime.c) */
+extern "C" void sm2_port_vu0_lqc2(int vf, const void *src);
+extern "C" void sm2_port_vu0_callms(u32 addr);
+extern "C" u32 sm2_port_vu0_cfc2(int reg);
 #else
 /* sync (inline asm in the game) */
 #define M2C_SYNC() __asm__ volatile("sync")

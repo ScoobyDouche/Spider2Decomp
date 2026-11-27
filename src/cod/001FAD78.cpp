@@ -72,6 +72,8 @@ extern "C" void func_001FB618(void) {
 extern "C" void func_001FB620(void) {
 }
 
+extern "C" M2C_UNK func_00147028(s32, M2C_UNK);
+
 extern "C" void func_001FB628(s32 *arg0, s32, s32 arg2) {
     func_00147028(*arg0, arg2);
 }
@@ -84,8 +86,6 @@ extern "C" void func_001FB650(void) {
 
 extern "C" void func_001FB658(void) {
 }
-
-extern "C" M2C_UNK func_00147028(s32, M2C_UNK);
 
 extern "C" void func_001FB660(s32 *arg0) {
     func_00147028(*arg0, 1);

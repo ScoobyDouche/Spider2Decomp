@@ -3,14 +3,14 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00338BBC);
 
-extern "C" M2C_UNK func_00338EE4(s32);
+extern "C" M2C_UNK func_00338EE4__a6(s32) __asm__("func_00338EE4");
 
 extern "C" void func_00338EBC(void *arg0) {
     s32 temp_4;
 
     temp_4 = M2C_FIELD(arg0, s32 *, 0x58);
     if (temp_4 != 0) {
-        func_00338EE4(temp_4);
+        func_00338EE4__a6(temp_4);
     }
 }
 
@@ -223,6 +223,8 @@ extern "C" M2C_UNK func_00328B3C__003392EC(M2C_UNK *) __asm__("func_00328B3C");
 extern "C" void func_003392EC(void) {
     func_00328B3C__003392EC((void *)"void handheld_item::init_defaults()");
 }
+
+extern "C" int func_0033AD00(void);
 
 extern "C" void func_0033930C(void) {
     func_0033AD00();

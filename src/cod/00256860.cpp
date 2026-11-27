@@ -663,7 +663,6 @@ extern "C" void func_0025BFA0(s32 arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BFA0);
 #endif
 
-typedef void code(...);
 extern "C" s32 func_00286BD8__0025C01C() __asm__("func_00286BD8");
 extern "C" int func_0025C01C(int param_1) {
   if (func_00286BD8__0025C01C() != 0) {

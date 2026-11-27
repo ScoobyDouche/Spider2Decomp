@@ -203,7 +203,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F128);
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F2A4);
 
 extern "C" s16 func_0051F2E8(void) {
+#ifdef SM2_PORT
+    return (s16) sm2_port_vu0_cfc2(15);
+#else
     return (s16) M2C_ASM_OUT(u32, __asm__ volatile("vnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni %0, $vi15" : "=r"(_o) :  : "memory"));
+#endif
 }
 
 extern "C" M2C_UNK func_0051F2E8__ext() __asm__("func_0051F2E8");

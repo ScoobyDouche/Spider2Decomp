@@ -22,6 +22,8 @@ extern "C" void func_0030B168(void *arg0, s32 arg1) {
     }
 }
 
+extern "C" void func_0030B218(void *);
+
 extern "C" void func_0030B1E4(void *arg0) {
     s32 temp_3;
 
@@ -32,7 +34,7 @@ extern "C" void func_0030B1E4(void *arg0) {
         }
     } else {
 block_2:
-        func_0030B218();
+        func_0030B218(arg0);
     }
 }
 

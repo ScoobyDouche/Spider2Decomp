@@ -73,7 +73,7 @@ struct LI : LIB {
     Obj *&operator*() const { return ((LN *)node)->data; }
     LI &operator++() { incr(); return *this; }
 };
-static inline void put_node(LN *p) { if (p) func_001395AC(p, sizeof(LN)); }
+static inline void put_node(LN *p) { if (p) func_001395AC__00145C90(p, sizeof(LN)); }
 struct LL {
     s32 x0; LN *node;
     LI begin() { return (LN *)node->next; }

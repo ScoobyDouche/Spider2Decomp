@@ -59,11 +59,17 @@ extern "C" int func_001C8B78(void) {
 extern "C" void func_001C8B80(s32 arg0, f32 *arg1, f32 fparg0) {
     *arg1 = fparg0 * fparg0;
 }
+#ifndef SM2_PORT
 __asm__(".set noreorder\n\tnop\n\tnop\n\t.set reorder");
+#endif
 
 extern "C" f32 func_001C8B94(f32 x) {
     f32 r;
+#ifdef SM2_PORT
+    r = __builtin_sqrtf(x);
+#else
     __asm__("sqrt.s %0,%1" : "=f"(r) : "f"(x));
+#endif
     return r;
 }
 

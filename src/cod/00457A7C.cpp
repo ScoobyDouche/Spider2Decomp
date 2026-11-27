@@ -14,8 +14,10 @@ extern "C" s32 func_00457A7C(s32 arg0) {
     return arg0;
 }
 
+extern "C" void func_00457B38__00457AB0(void) __asm__("func_00457B38");
+
 extern "C" s32 func_00457AB0(s32 arg0) {
-    func_00457B38();
+    func_00457B38__00457AB0();
     return arg0;
 }
 
