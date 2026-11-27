@@ -49,12 +49,30 @@ s/^(\s*)break\s+(\d+)\s*$/${1}break\t0,$2\n/ for @lines;
     }
 }
 my $noreorder = 0;
-my (%before, %after, %slot);
+my (%before, %after, %slot, %drop);
 for (my $i = 0; $i < @lines; $i++) {
     my $l = $lines[$i];
     if ($l =~ /^\s*\.set\s+noreorder\b/) { $noreorder = 1; next; }
     if ($l =~ /^\s*\.set\s+reorder\b/)   { $noreorder = 0; next; }
-    next if $noreorder;
+    if ($noreorder) {
+        # a move in a delay slot (gcc's noreorder region): gas still pads the
+        # first instruction after the region. Give that one a region too.
+        next unless $l =~ /^\s*(mtc1|mfc1|cfc1|dmtc1|dmfc1)\s/;
+        # (a fresh region would not do: gas pads when it enters one) so the
+        # region the move is in is extended over that instruction.
+        my ($j, $left) = ($i + 1, -1);
+        while ($j < @lines && $lines[$j] =~ /^\s*(#.*|\.set\s+(macro|reorder)\b.*)?$/) {
+            $left = $j if $lines[$j] =~ /^\s*\.set\s+reorder\b/;
+            $j++;
+        }
+        next unless $left >= 0 && $j < @lines;
+        my $n = $lines[$j];
+        next if $n =~ /^\s*\./ || $n =~ /^\S/ || $n =~ /^\s*\$?\w+:/;
+        next if $n =~ /^\s*(b\w*|j\w*)\s/;
+        $drop{$left} = 1;
+        $after{$j} = 1;
+        next;
+    }
     if ($l =~ /^\s*c\.\w+\.[sd]\s/) {
         # the branch on it, past gcc's `#nop`; still in reorder mode = unfilled
         my $j = $i + 1;
@@ -82,7 +100,7 @@ for (my $i = 0; $i < @lines; $i++) {
 open(my $out, ">", $file) or die "$file: $!";
 for (my $i = 0; $i < @lines; $i++) {
     print $out "\t.set\tnoreorder\n" if $before{$i};
-    print $out $lines[$i];
+    print $out $lines[$i] unless $drop{$i};
     print $out "\t.set\treorder\n" if $after{$i};
     print $out "\tnop\n\t.set\treorder\n" if $slot{$i};
 }

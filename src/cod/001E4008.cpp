@@ -7,7 +7,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4138);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E42D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E43AC);
+struct Q4 {
+    s64 q[4];
+    int operator==(const Q4 &o) const {
+        u32 i = 0;
+        const s64 *a = q;
+        const s64 *b = o.q;
+        int res;
+        for (; i < 4; i++, b++, a++) {
+            if (*a != *b) {
+                res = 0;
+                goto out;
+            }
+        }
+        res = 1;
+    out:
+        return res;
+    }
+};
+extern "C" s32 func_001D7C90__001E43AC(void *, Q4 *, s32, f32) __asm__("func_001D7C90");
+extern "C" void func_003B2608__001E43AC(Q4 *, const char *, s32) __asm__("func_003B2608");
+extern "C" char D_006324A8__001E43AC[] __asm__("D_006324A8");
+
+extern "C" s32 func_001E43AC(void *arg0, Q4 *arg1, s32 arg2, f32 fparg0) {
+    Q4 k;
+    func_003B2608__001E43AC(&k, D_006324A8__001E43AC, 0x33);
+    if (*arg1 == k) {
+        int nz = fparg0 != 0.0f;
+        if (nz) {
+            M2C_FIELD(arg0, s8 *, 0xF2) = 1;
+        } else {
+            M2C_FIELD(arg0, s8 *, 0xF2) = 0;
+        }
+        return 1;
+    }
+    return func_001D7C90__001E43AC(arg0, arg1, arg2, fparg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001E4008", D_006324A8);
 

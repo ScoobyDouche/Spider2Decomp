@@ -123,7 +123,7 @@ def main():
     objs = objects()
     for o, src in objs:
         if src.endswith(".cpp"):
-            deps = asm_deps(o) + headers + ["tools/cc.sh", COMPILER]
+            deps = asm_deps(o) + headers + ["tools/cc.sh", "tools/ee_gas.pl", COMPILER]
             n.append(f"build {o}: cxx {src} | " + " ".join(deps))
         else:
             n.append(f"build {o}: as {src} | " + " ".join(headers))
