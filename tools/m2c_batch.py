@@ -1096,7 +1096,7 @@ def attempt(path, verbose=False):
                     print(f"--- m2c {' '.join(extra)}\n{cpp}{'compiled' if got else 'compile error'}")
                 if got and A.matches(got, addr, size):
                     return name, cpp
-                vc = real_vcalls(cpp)
+                vc = real_vcalls(cpp) + void_vcalls(cpp)
                 hv = hoist_vcalls(cpp) + hoist_ghidra_vcalls(cpp)
                 for alt in (rotate_stores(cpp) + frame_pads(cpp, name, got[0], addr, size) + vc
                             + dup_temps(cpp, name) + struct_fields(cpp) + loop_inits(cpp)
@@ -1223,6 +1223,32 @@ def _vtype(p):
     if re.search(r"\b(f32|float)\b", p) and "*" not in p:
         return "f32"
     return "void *" if "*" in p else ("void" if p == "void" else "s32")
+
+
+VCALL_STMT = re.compile(r"^(\s*)M2C_FIELD\((\w+), ([^,()]+?) \(\*\*\)\(([^()]*)\), (0x[0-9A-Fa-f]+|\d+)\)"
+                        r"\(\(?(?:\(char \*\))?(\w+)\)? \+ M2C_FIELD\(\2, s16 \*, (0x[0-9A-Fa-f]+|\d+)\)"
+                        r"((?:, [^,()]+(?:\([^()]*\))?)*)\);\s*$", re.M)
+
+
+def void_vcalls(cpp):
+    """Statement-level vtable calls as void calls, with and without m2c's
+    bogus trailing argument (the object pointer itself, which m2c reads from
+    the spare arg register the game's code happened to load it into). An
+    unused M2C_UNK return still changes register allocation: 00386A30,
+    0041402C and six more (2026-11-27) match only this way."""
+    out = []
+    for drop in (True, False):
+        def r(m):
+            ind, vt, ret, params, off, obj, off2, args = m.groups()
+            params = [x.strip() for x in params.split(",")]
+            if drop and len(params) >= 2 and args.endswith(", " + obj):
+                params, args = params[:-1], args[: -len(", " + obj)]
+            return (f"{ind}M2C_FIELD({vt}, void (**)({', '.join(params)}), {off})"
+                    f"((char *){obj} + M2C_FIELD({vt}, s16 *, {off2}){args});")
+        c2 = VCALL_STMT.sub(r, cpp)
+        if c2 != cpp and c2 not in out:
+            out.append(c2)
+    return out
 
 
 def real_vcalls(cpp):
