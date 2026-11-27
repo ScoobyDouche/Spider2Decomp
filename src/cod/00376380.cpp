@@ -394,7 +394,33 @@ extern "C" void func_003795F0(void *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037967C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00379730);
+/* m2c --context */
+extern "C" void func_00379014__00379730(void *) __asm__("func_00379014");
+extern "C" void func_0037967C__00379730(void *, s32) __asm__("func_0037967C");
+struct func_00379730_V1B { char pad[76]; };
+struct func_00379730_V1 : func_00379730_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual f32 f(); };
+extern "C" void func_00379730(void *arg0, void *arg1) {
+    f32 (*temp_5)(void *, M2C_UNK);
+    f32 temp_f1;
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_3 = arg0 + 0x10;
+    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    if ((M2C_FIELD(arg0, s32 *, 4) == 0) && ((temp_f1 = M2C_FIELD(arg0, f32 *, 0x14), (temp_f1 < -1.0f)) || (temp_f1 > 1.0f))) {
+        func_00379014__00379730(arg0);
+        temp_3_2 = M2C_FIELD(arg0, void **, 0);
+        temp_2 = M2C_FIELD(temp_3_2, void **, 0x4C);
+        temp_5 = M2C_FIELD(temp_2, f32 (**)(void *, M2C_UNK), 0x14C);
+        func_0037967C__00379730(arg0, (s32) ((func_00379730_V1 *)temp_3_2)->f());
+    }
+}
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
 
 extern "C" void func_003797E0(void) {
 }

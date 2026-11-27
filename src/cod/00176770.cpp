@@ -147,7 +147,69 @@ block_38:
 INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00176770);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/00176770", func_00176A98);
+/* m2c --context */
+extern "C" void func_00104D80__00176A98(void *, s32) __asm__("func_00104D80");
+extern "C" void func_00176770__00176A98(void *, s32) __asm__("func_00176770");
+extern "C" void func_00176E1C__00176A98(void *) __asm__("func_00176E1C");
+extern "C" s32 D_005DF950__00176A98 __asm__("D_005DF950");
+
+struct func_00176A98_V1B { char pad[16]; };
+struct func_00176A98_V1 : func_00176A98_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void * f(); };
+struct func_00176A98_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(s32, s32); };
+struct func_00176A98_V3B { char pad[16]; };
+struct func_00176A98_V3 : func_00176A98_V3B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void f(); };
+struct func_00176A98_V4B { char pad[16]; };
+struct func_00176A98_V4 : func_00176A98_V4B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void * f(); };
+struct func_00176A98_V5B { char pad[16]; };
+struct func_00176A98_V5 : func_00176A98_V5B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void * f(); };
+struct func_00176A98_V6 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void * f(); };
+struct func_00176A98_V7 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void f(); };
+extern "C" void func_00176A98(void *arg0) {
+    void (*temp_5)(void *);
+    void (*temp_5_3)(void *);
+    void (*temp_7)(void *, M2C_UNK, M2C_UNK);
+    u16 temp_4;
+    void **(*temp_5_2)(void *, M2C_UNK);
+    void **temp_2;
+    void **temp_2_3;
+    void **temp_2_4;
+    void *temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_3_5;
+    void *temp_3_6;
+
+    if (M2C_FIELD(arg0, s8 *, 0x94) != 0) {
+        temp_4 = M2C_FIELD(arg0, u16 *, 0x110);
+        if (temp_4 & 1) {
+            D_005DF950__00176A98 -= 1;
+            M2C_FIELD(arg0, u16 *, 0x110) = (u16) (temp_4 & 0xFFFE);
+        }
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(arg0, s8 *, 0x97) = 1;
+        temp_2 = ((func_00176A98_V1 *)arg0)->f();
+        temp_3_2 = *temp_2;
+        temp_7 = M2C_FIELD(temp_3_2, void (**)(void *, M2C_UNK, M2C_UNK), 0x7C);
+        ((func_00176A98_V2 *)temp_2)->f(0, 0);
+        func_00176770__00176A98(arg0, 0);
+        func_00176E1C__00176A98(arg0);
+        temp_2_2 = M2C_FIELD(arg0, void **, 0x10);
+        temp_5 = M2C_FIELD(temp_2_2, void (**)(void *), 0x204);
+        ((func_00176A98_V3 *)arg0)->f();
+        temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
+        func_00104D80__00176A98(((func_00176A98_V4 *)arg0)->f(), 1);
+        temp_3_4 = M2C_FIELD(arg0, void **, 0x10);
+        temp_2_3 = ((func_00176A98_V5 *)arg0)->f();
+        temp_3_5 = *temp_2_3;
+        temp_5_2 = M2C_FIELD(temp_3_5, void **(**)(void *, M2C_UNK), 0x214);
+        temp_2_4 = ((func_00176A98_V6 *)temp_2_3)->f();
+        temp_3_6 = *temp_2_4;
+        temp_5_3 = M2C_FIELD(temp_3_6, void (**)(void *), 0x5C);
+        ((func_00176A98_V7 *)temp_2_4)->f();
+    }
+}
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.81 */
