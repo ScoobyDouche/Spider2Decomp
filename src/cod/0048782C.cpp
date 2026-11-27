@@ -639,7 +639,26 @@ extern "C" void func_004886D8(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0048782C", func_004886F4);
+/* m2c --context */
+extern "C" s32 func_00457D84__004886F4(s32, s32) __asm__("func_00457D84");
+extern "C" void *D_005E20C0__004886F4 __asm__("D_005E20C0");
+
+extern "C" s32 func_004886F4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s64 sp[2];
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+    void *temp_6;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
+    temp_16 = M2C_FIELD(D_005E20C0__004886F4, void **, 0x28);
+    func_00457D84__004886F4((s32) sp, (s32) M2C_FIELD(temp_3, f32 *, -4));
+    temp_6 = M2C_FIELD(temp_16, void **, 0x14);
+    temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+    M2C_FIELD(temp_2, void (**)(void *, void *), 0xF4)((char *)temp_6 + M2C_FIELD(temp_2, s16 *, 0xF0), sp);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -647,7 +666,26 @@ extern "C" void func_0048875C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0048782C", func_00488778);
+/* m2c --context */
+extern "C" s32 func_00457D84__00488778(s32, s32) __asm__("func_00457D84");
+extern "C" void *D_005E20C0__00488778 __asm__("D_005E20C0");
+
+extern "C" s32 func_00488778(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s64 sp[2];
+    void *temp_16;
+    void *temp_2;
+    void *temp_3;
+    void *temp_6;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
+    temp_16 = M2C_FIELD(D_005E20C0__00488778, void **, 0x28);
+    func_00457D84__00488778((s32) sp, (s32) M2C_FIELD(temp_3, f32 *, -4));
+    temp_6 = M2C_FIELD(temp_16, void **, 0x18);
+    temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+    M2C_FIELD(temp_2, void (**)(void *, void *), 0xF4)((char *)temp_6 + M2C_FIELD(temp_2, s16 *, 0xF0), sp);
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 

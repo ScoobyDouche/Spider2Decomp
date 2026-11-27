@@ -26,7 +26,38 @@ extern "C" void func_004E12F8(s32, void *arg1, s32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/004E0CF8", func_004E1348);
+extern "C" void func_004E1348(s32, void *arg1, s32 *arg2) {
+    s32 temp_2;
+    s32 var_17;
+    void *temp_2_2;
+    void *temp_6;
+
+    *arg2 = (*arg2 + 3) & ~3;
+    var_17 = 0;
+    if (M2C_FIELD(arg1, s32 *, 0x28) <= 0) {
+        goto block_5;
+    }
+loop_1:
+    temp_6 = *(s32 *)*arg2;
+    if (temp_6 == NULL) {
+        goto block_4;
+    }
+    temp_2 = M2C_FIELD(temp_6, s32 *, 0) - 1;
+    M2C_FIELD(temp_6, s32 *, 0) = temp_2;
+    if (temp_2 != 0) {
+        goto block_4;
+    }
+    temp_2_2 = M2C_FIELD(temp_6, void **, 4);
+    M2C_FIELD(temp_2_2, void (**)(void *, M2C_UNK), 0xC)((char *)temp_6 + M2C_FIELD(temp_2_2, s16 *, 8), 3);
+block_4:
+    var_17 += 1;
+    *arg2 += 4;
+    if (var_17 < M2C_FIELD(arg1, s32 *, 0x28)) {
+        goto loop_1;
+    }
+block_5:
+    return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/004E0CF8", func_004E13F4);
 
