@@ -81,7 +81,28 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00329594", D_00649BE8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329B5C);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329EA8);
+extern "C" u32 D_00608940;
+extern "C" s32 func_0032C380__00329EA8(u32 *) __asm__("func_0032C380");
+extern "C" s32 func_0032E840__00329EA8(u32 *) __asm__("func_0032E840");
+extern "C" s32 func_004326D8__00329EA8(s32, s32) __asm__("func_004326D8");
+
+extern "C" void func_00329EA8() {
+    u32 *p, *next;
+
+    if (func_004326D8__00329EA8(D_00608940, 0xd) != 0) {
+        next = D_005E1DDC;
+        while (next != 0) {
+            p = next;
+            next = (u32 *)*p;
+            if (*((char *)p + 0x25) != 0) {
+                func_0032C380__00329EA8(p);
+            }
+            if (*((char *)p + 0x29) != 0) {
+                func_0032E840__00329EA8(p);
+            }
+        }
+    }
+}
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

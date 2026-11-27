@@ -33,40 +33,38 @@ extern "C" void func_0029E194(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029E19C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef s32 code(...);
-extern "C" s64 D_005E0BE8;
+struct Q4 {
+    s64 q[4];
+    Q4 &operator=(const Q4 &o) {
+        if (this != &o) {
+            u32 i;
+            for (i = 0; i < 4; i++) {
+                q[i] = o.q[i];
+            }
+        }
+        return *this;
+    }
+};
+typedef s32 code_0029E670(...);
+extern "C" s64 D_005E0BE8[];
 extern "C" s32 func_0013E0E4__0029E670() __asm__("func_0013E0E4");
 extern "C" s32 func_00419D04__0029E670(void *) __asm__("func_00419D04");
 
 extern "C" void func_0029E670() {
-  int *piVar1;
-  s64 *puVar2;
-  s64 lVar3;
-  s64 *puVar4;
-  u32 uVar5;
-  u32 auStack_20 [4];
-  
-  piVar1 = (int *)func_0013E0E4__0029E670();
-  auStack_20[0] = (**(code **)(*piVar1 + 0x48c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x488),9);
-  lVar3 = func_00419D04__0029E670(auStack_20);
-  puVar4 = (s64 *)((int)lVar3 + 0x20);
-  if ((lVar3 != 0) && (puVar2 = &D_005E0BE8, puVar4 != &D_005E0BE8)) {
-    uVar5 = 0;
-    do {
-      uVar5 = uVar5 + 1;
-      *puVar4 = *puVar2;
-      puVar2 = puVar2 + 1;
-      puVar4 = puVar4 + 1;
-    } while (uVar5 < 4);
-  }
-  return;
+    int *p;
+    s32 r;
+    s64 *a, *b;
+    u32 i;
+    u32 st[4];
+
+    p = (int *)func_0013E0E4__0029E670();
+    st[0] = (**(code_0029E670 **)(*p + 0x48c))((int)p + (int)*(short *)(*p + 0x488), 9);
+    r = func_00419D04__0029E670(st);
+    if (r != 0) {
+        Q4 *d = (Q4 *)(r + 0x20);
+        *d = *(Q4 *)D_005E0BE8;
+    }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029E670);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

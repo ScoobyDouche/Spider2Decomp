@@ -233,53 +233,37 @@ block_14:
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256ECC);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.87 */
-/* ghidra */
 typedef s32 code_00256FB4(...);
-extern "C" s32 D_00683448;
+extern "C" s64 D_00683448[];
 extern "C" s32 func_0013E0E4__00256FB4(void *) __asm__("func_0013E0E4");
 extern "C" s32 func_0028B310__00256FB4() __asm__("func_0028B310");
 extern "C" s32 func_00419D04__00256FB4(void *) __asm__("func_00419D04");
 
 extern "C" u32 func_00256FB4(s32 param_1) {
-  int *piVar1;
-  u32 uVar2;
-  s32 lVar3;
-  s32 *plVar4;
-  u32 uVar5;
-  s32 *plVar6;
-  u32 auStack_20 [4];
-  
-  lVar3 = func_0028B310__00256FB4();
-  uVar2 = 0;
-  if (lVar3 == 0) {
-    piVar1 = (int *)func_0013E0E4__00256FB4(param_1);
-    auStack_20[0] = (**(code_00256FB4 **)(*piVar1 + 0x48c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x488),2)
-    ;
-    lVar3 = func_00419D04__00256FB4(auStack_20);
-    if (lVar3 == 0) {
-LAB_00257004:
-      uVar2 = 0;
+    int *p;
+    s32 r;
+    s64 *a, *b;
+    u32 i;
+    u32 st[4];
+
+    if (func_0028B310__00256FB4() != 0) {
+        return 0;
     }
-    else {
-      plVar4 = (s32 *)((int)lVar3 + 0x20);
-      uVar5 = 0;
-      plVar6 = &D_00683448;
-      do {
-        uVar5 = uVar5 + 1;
-        if (*plVar4 != *plVar6) goto LAB_00257004;
-        plVar6 = plVar6 + 1;
-        plVar4 = plVar4 + 1;
-      } while (uVar5 < 4);
-      uVar2 = 1;
+    p = (int *)func_0013E0E4__00256FB4((void *)param_1);
+    st[0] = (**(code_00256FB4 **)(*p + 0x48c))((int)p + (int)*(short *)(*p + 0x488), 2);
+    r = func_00419D04__00256FB4(st);
+    if (r == 0) {
+        return 0;
     }
-  }
-  return uVar2;
+    a = (s64 *)(r + 0x20);
+    b = D_00683448;
+    for (i = 0; i < 4; i++, b++, a++) {
+        if (*a != *b) {
+            return 0;
+        }
+    }
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256FB4);
-#endif
 
 extern "C" s32 func_0025704C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18C4) == 7;
@@ -324,44 +308,43 @@ extern "C" s32 func_002570A4(s32 a0, s32 key, M_2570A4 *src) {
     return 1;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.84 */
-/* ghidra */
-typedef s32 code(...);
+typedef s32 code_0025713C(...);
+struct Q4 {
+    s64 q[4];
+    int operator==(const Q4 &o) const {
+        u32 i;
+        const s64 *b = o.q;
+        const s64 *a = q;
+        int res;
+        for (i = 0; i < 4; i++, b++, a++) {
+            if (*a != *b) {
+                res = 0;
+                goto out;
+            }
+        }
+        res = 1;
+    out:
+        return res;
+    }
+};
 extern "C" s32 func_0013E0E4__0025713C() __asm__("func_0013E0E4");
 extern "C" s32 func_00419D04__0025713C(void *) __asm__("func_00419D04");
 
-extern "C" u32 func_0025713C(s32 param_1,s32 param_2,s32 *param_3) {
-  int *piVar1;
-  u32 uVar2;
-  s32 lVar3;
-  s32 *plVar4;
-  u32 uVar5;
-  u32 auStack_30 [4];
-  
-  piVar1 = (int *)func_0013E0E4__0025713C();
-  auStack_30[0] =
-       (**(code **)(*piVar1 + 0x48c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x488),param_2);
-  lVar3 = func_00419D04__0025713C(auStack_30);
-  uVar2 = 0;
-  if (lVar3 != 0) {
-    plVar4 = (s32 *)((int)lVar3 + 0x20);
-    uVar5 = 0;
-    do {
-      uVar2 = 0;
-      if (*plVar4 != *param_3) goto LAB_002571bc;
-      uVar5 = uVar5 + 1;
-      param_3 = param_3 + 1;
-      plVar4 = plVar4 + 1;
-    } while (uVar5 < 4);
-    uVar2 = 1;
-  }
-LAB_002571bc:
-  return uVar2;
+extern "C" u32 func_0025713C(s32 param_1, s32 param_2, Q4 *param_3) {
+    int *p;
+    s32 r;
+    u32 st[4];
+    u32 ret;
+
+    p = (int *)func_0013E0E4__0025713C();
+    st[0] = (**(code_0025713C **)(*p + 0x48c))((int)p + (int)*(short *)(*p + 0x488), param_2);
+    r = func_00419D04__0025713C(st);
+    ret = 0;
+    if (r != 0) {
+        ret = *(Q4 *)(r + 0x20) == *param_3;
+    }
+    return ret;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025713C);
-#endif
 
 extern "C" s32 func_002571D4(void *arg0) {
     return (u32) (M2C_FIELD(arg0, s32 *, 0x1DE8) - 7) < 3U;
