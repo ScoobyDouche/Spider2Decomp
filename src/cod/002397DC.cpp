@@ -458,7 +458,711 @@ extern "C" void func_0023EF60(void) {
 extern "C" void func_0023EF68(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023EF70);
+extern "C" s32 func_001F24E0__0023EF70(void *, s64 *, s32, f32) __asm__("func_001F24E0");
+extern "C" M2C_UNK func_003B2608__0023EF70(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_0063ABB0__0023EF70 __asm__("D_0063ABB0");
+extern "C" M2C_UNK D_0063ABC0__0023EF70 __asm__("D_0063ABC0");
+extern "C" M2C_UNK D_0063ABD0__0023EF70 __asm__("D_0063ABD0");
+extern "C" M2C_UNK D_0063ABE8__0023EF70 __asm__("D_0063ABE8");
+extern "C" M2C_UNK D_0063AC00__0023EF70 __asm__("D_0063AC00");
+extern "C" M2C_UNK D_0063AC10__0023EF70 __asm__("D_0063AC10");
+extern "C" M2C_UNK D_0063AC20__0023EF70 __asm__("D_0063AC20");
+extern "C" M2C_UNK D_0063AC30__0023EF70 __asm__("D_0063AC30");
+extern "C" M2C_UNK D_0063AC48__0023EF70 __asm__("D_0063AC48");
+extern "C" M2C_UNK D_0063AC60__0023EF70 __asm__("D_0063AC60");
+extern "C" M2C_UNK D_0063AC78__0023EF70 __asm__("D_0063AC78");
+extern "C" M2C_UNK D_0063AC98__0023EF70 __asm__("D_0063AC98");
+extern "C" M2C_UNK D_0063ACB8__0023EF70 __asm__("D_0063ACB8");
+extern "C" M2C_UNK D_0063ACD0__0023EF70 __asm__("D_0063ACD0");
+extern "C" M2C_UNK D_0063ACE8__0023EF70 __asm__("D_0063ACE8");
+extern "C" M2C_UNK D_0063AD08__0023EF70 __asm__("D_0063AD08");
+extern "C" M2C_UNK D_0063AD28__0023EF70 __asm__("D_0063AD28");
+extern "C" M2C_UNK D_0063AD48__0023EF70 __asm__("D_0063AD48");
+extern "C" M2C_UNK D_0063AD68__0023EF70 __asm__("D_0063AD68");
+extern "C" M2C_UNK D_0063AD80__0023EF70 __asm__("D_0063AD80");
+extern "C" M2C_UNK D_0063AD98__0023EF70 __asm__("D_0063AD98");
+extern "C" M2C_UNK D_0063ADB0__0023EF70 __asm__("D_0063ADB0");
+extern "C" M2C_UNK D_0063ADD0__0023EF70 __asm__("D_0063ADD0");
+
+extern "C" s32 func_0023EF70(void *arg0, s64 *arg1, s32 arg2, f32 fparg0) {
+    s64 sp[4];
+    s32 var_2;
+    s32 var_2_10;
+    s32 var_2_11;
+    s32 var_2_12;
+    s32 var_2_13;
+    s32 var_2_14;
+    s32 var_2_15;
+    s32 var_2_16;
+    s32 var_2_17;
+    s32 var_2_18;
+    s32 var_2_19;
+    s32 var_2_20;
+    s32 var_2_21;
+    s32 var_2_22;
+    s32 var_2_23;
+    s32 var_2_2;
+    s32 var_2_3;
+    s32 var_2_4;
+    s32 var_2_5;
+    s32 var_2_6;
+    s32 var_2_7;
+    s32 var_2_8;
+    s32 var_2_9;
+    s64 *var_4;
+    s64 *var_4_10;
+    s64 *var_4_11;
+    s64 *var_4_12;
+    s64 *var_4_13;
+    s64 *var_4_14;
+    s64 *var_4_15;
+    s64 *var_4_16;
+    s64 *var_4_17;
+    s64 *var_4_18;
+    s64 *var_4_19;
+    s64 *var_4_20;
+    s64 *var_4_21;
+    s64 *var_4_22;
+    s64 *var_4_23;
+    s64 *var_4_2;
+    s64 *var_4_3;
+    s64 *var_4_4;
+    s64 *var_4_5;
+    s64 *var_4_6;
+    s64 *var_4_7;
+    s64 *var_4_8;
+    s64 *var_4_9;
+    s64 *var_5;
+    s64 *var_5_10;
+    s64 *var_5_11;
+    s64 *var_5_12;
+    s64 *var_5_13;
+    s64 *var_5_14;
+    s64 *var_5_15;
+    s64 *var_5_16;
+    s64 *var_5_17;
+    s64 *var_5_18;
+    s64 *var_5_19;
+    s64 *var_5_20;
+    s64 *var_5_21;
+    s64 *var_5_22;
+    s64 *var_5_23;
+    s64 *var_5_2;
+    s64 *var_5_3;
+    s64 *var_5_4;
+    s64 *var_5_5;
+    s64 *var_5_6;
+    s64 *var_5_7;
+    s64 *var_5_8;
+    s64 *var_5_9;
+    u32 var_6;
+    u32 var_6_10;
+    u32 var_6_11;
+    u32 var_6_12;
+    u32 var_6_13;
+    u32 var_6_14;
+    u32 var_6_15;
+    u32 var_6_16;
+    u32 var_6_17;
+    u32 var_6_18;
+    u32 var_6_19;
+    u32 var_6_20;
+    u32 var_6_21;
+    u32 var_6_22;
+    u32 var_6_23;
+    u32 var_6_2;
+    u32 var_6_3;
+    u32 var_6_4;
+    u32 var_6_5;
+    u32 var_6_6;
+    u32 var_6_7;
+    u32 var_6_8;
+    u32 var_6_9;
+
+    func_003B2608__0023EF70(sp, &D_0063ABB0__0023EF70, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_7;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_9;
+    }
+    M2C_FIELD(arg0, f32 *, 0x178) = fparg0;
+block_6:
+    return 1;
+block_7:
+    var_2 = 0;
+    goto block_4;
+block_8:
+    var_2_2 = 0;
+    goto block_13;
+block_9:
+    func_003B2608__0023EF70(sp, &D_0063ABC0__0023EF70, 0x33);
+    var_6_2 = 0;
+    var_5_2 = arg1;
+    var_4_2 = sp;
+loop_10:
+    var_6_2 += 1;
+    if (*var_5_2 != *var_4_2) {
+        goto block_8;
+    }
+    var_4_2 += 1;
+    var_5_2 += 1;
+    if (var_6_2 < 4U) {
+        goto loop_10;
+    }
+    var_2_2 = 1;
+block_13:
+    if (var_2_2 == 0) {
+        goto block_16;
+    }
+    M2C_FIELD(arg0, f32 *, 0x17C) = fparg0;
+    goto block_6;
+block_15:
+    var_2_3 = 0;
+    goto block_20;
+block_16:
+    func_003B2608__0023EF70(sp, &D_0063ABD0__0023EF70, 0x33);
+    var_6_3 = 0;
+    var_5_3 = arg1;
+    var_4_3 = sp;
+loop_17:
+    var_6_3 += 1;
+    if (*var_5_3 != *var_4_3) {
+        goto block_15;
+    }
+    var_4_3 += 1;
+    var_5_3 += 1;
+    if (var_6_3 < 4U) {
+        goto loop_17;
+    }
+    var_2_3 = 1;
+block_20:
+    if (var_2_3 == 0) {
+        goto block_23;
+    }
+    M2C_FIELD(arg0, f32 *, 0x1F0) = fparg0;
+    goto block_6;
+block_22:
+    var_2_4 = 0;
+    goto block_27;
+block_23:
+    func_003B2608__0023EF70(sp, &D_0063ABE8__0023EF70, 0x33);
+    var_6_4 = 0;
+    var_5_4 = arg1;
+    var_4_4 = sp;
+loop_24:
+    var_6_4 += 1;
+    if (*var_5_4 != *var_4_4) {
+        goto block_22;
+    }
+    var_4_4 += 1;
+    var_5_4 += 1;
+    if (var_6_4 < 4U) {
+        goto loop_24;
+    }
+    var_2_4 = 1;
+block_27:
+    if (var_2_4 == 0) {
+        goto block_30;
+    }
+    M2C_FIELD(arg0, f32 *, 0x1F4) = fparg0;
+    goto block_6;
+block_29:
+    var_2_5 = 0;
+    goto block_34;
+block_30:
+    func_003B2608__0023EF70(sp, &D_0063AC00__0023EF70, 0x33);
+    var_6_5 = 0;
+    var_5_5 = arg1;
+    var_4_5 = sp;
+loop_31:
+    var_6_5 += 1;
+    if (*var_5_5 != *var_4_5) {
+        goto block_29;
+    }
+    var_4_5 += 1;
+    var_5_5 += 1;
+    if (var_6_5 < 4U) {
+        goto loop_31;
+    }
+    var_2_5 = 1;
+block_34:
+    if (var_2_5 == 0) {
+        goto block_37;
+    }
+    M2C_FIELD(arg0, f32 *, 0x188) = fparg0;
+    goto block_6;
+block_36:
+    var_2_6 = 0;
+    goto block_41;
+block_37:
+    func_003B2608__0023EF70(sp, &D_0063AC10__0023EF70, 0x33);
+    var_6_6 = 0;
+    var_5_6 = arg1;
+    var_4_6 = sp;
+loop_38:
+    var_6_6 += 1;
+    if (*var_5_6 != *var_4_6) {
+        goto block_36;
+    }
+    var_4_6 += 1;
+    var_5_6 += 1;
+    if (var_6_6 < 4U) {
+        goto loop_38;
+    }
+    var_2_6 = 1;
+block_41:
+    if (var_2_6 == 0) {
+        goto block_44;
+    }
+    M2C_FIELD(arg0, f32 *, 0x18C) = fparg0;
+    goto block_6;
+block_43:
+    var_2_7 = 0;
+    goto block_48;
+block_44:
+    func_003B2608__0023EF70(sp, &D_0063AC20__0023EF70, 0x33);
+    var_6_7 = 0;
+    var_5_7 = arg1;
+    var_4_7 = sp;
+loop_45:
+    var_6_7 += 1;
+    if (*var_5_7 != *var_4_7) {
+        goto block_43;
+    }
+    var_4_7 += 1;
+    var_5_7 += 1;
+    if (var_6_7 < 4U) {
+        goto loop_45;
+    }
+    var_2_7 = 1;
+block_48:
+    if (var_2_7 == 0) {
+        goto block_51;
+    }
+    M2C_FIELD(arg0, f32 *, 0x190) = fparg0;
+    goto block_6;
+block_50:
+    var_2_8 = 0;
+    goto block_55;
+block_51:
+    func_003B2608__0023EF70(sp, &D_0063AC30__0023EF70, 0x33);
+    var_6_8 = 0;
+    var_5_8 = arg1;
+    var_4_8 = sp;
+loop_52:
+    var_6_8 += 1;
+    if (*var_5_8 != *var_4_8) {
+        goto block_50;
+    }
+    var_4_8 += 1;
+    var_5_8 += 1;
+    if (var_6_8 < 4U) {
+        goto loop_52;
+    }
+    var_2_8 = 1;
+block_55:
+    if (var_2_8 == 0) {
+        goto block_58;
+    }
+    M2C_FIELD(arg0, f32 *, 0x1E4) = fparg0;
+    goto block_6;
+block_57:
+    var_2_9 = 0;
+    goto block_62;
+block_58:
+    func_003B2608__0023EF70(sp, &D_0063AC48__0023EF70, 0x33);
+    var_6_9 = 0;
+    var_5_9 = arg1;
+    var_4_9 = sp;
+loop_59:
+    var_6_9 += 1;
+    if (*var_5_9 != *var_4_9) {
+        goto block_57;
+    }
+    var_4_9 += 1;
+    var_5_9 += 1;
+    if (var_6_9 < 4U) {
+        goto loop_59;
+    }
+    var_2_9 = 1;
+block_62:
+    if (var_2_9 == 0) {
+        goto block_65;
+    }
+    M2C_FIELD(arg0, f32 *, 0x1E8) = fparg0;
+    goto block_6;
+block_64:
+    var_2_10 = 0;
+    goto block_69;
+block_65:
+    func_003B2608__0023EF70(sp, &D_0063AC60__0023EF70, 0x33);
+    var_6_10 = 0;
+    var_5_10 = arg1;
+    var_4_10 = sp;
+loop_66:
+    var_6_10 += 1;
+    if (*var_5_10 != *var_4_10) {
+        goto block_64;
+    }
+    var_4_10 += 1;
+    var_5_10 += 1;
+    if (var_6_10 < 4U) {
+        goto loop_66;
+    }
+    var_2_10 = 1;
+block_69:
+    if (var_2_10 == 0) {
+        goto block_72;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0) = fparg0;
+    return 1;
+block_71:
+    var_2_11 = 0;
+    goto block_76;
+block_72:
+    func_003B2608__0023EF70(sp, &D_0063AC78__0023EF70, 0x33);
+    var_6_11 = 0;
+    var_5_11 = arg1;
+    var_4_11 = sp;
+loop_73:
+    var_6_11 += 1;
+    if (*var_5_11 != *var_4_11) {
+        goto block_71;
+    }
+    var_4_11 += 1;
+    var_5_11 += 1;
+    if (var_6_11 < 4U) {
+        goto loop_73;
+    }
+    var_2_11 = 1;
+block_76:
+    if (var_2_11 == 0) {
+        goto block_79;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x24) = fparg0;
+    return 1;
+block_78:
+    var_2_12 = 0;
+    goto block_83;
+block_79:
+    func_003B2608__0023EF70(sp, &D_0063AC98__0023EF70, 0x33);
+    var_6_12 = 0;
+    var_5_12 = arg1;
+    var_4_12 = sp;
+loop_80:
+    var_6_12 += 1;
+    if (*var_5_12 != *var_4_12) {
+        goto block_78;
+    }
+    var_4_12 += 1;
+    var_5_12 += 1;
+    if (var_6_12 < 4U) {
+        goto loop_80;
+    }
+    var_2_12 = 1;
+block_83:
+    if (var_2_12 == 0) {
+        goto block_86;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x20) = fparg0;
+    return 1;
+block_85:
+    var_2_13 = 0;
+    goto block_90;
+block_86:
+    func_003B2608__0023EF70(sp, &D_0063ACB8__0023EF70, 0x33);
+    var_6_13 = 0;
+    var_5_13 = arg1;
+    var_4_13 = sp;
+loop_87:
+    var_6_13 += 1;
+    if (*var_5_13 != *var_4_13) {
+        goto block_85;
+    }
+    var_4_13 += 1;
+    var_5_13 += 1;
+    if (var_6_13 < 4U) {
+        goto loop_87;
+    }
+    var_2_13 = 1;
+block_90:
+    if (var_2_13 == 0) {
+        goto block_93;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x2C) = fparg0;
+    return 1;
+block_92:
+    var_2_14 = 0;
+    goto block_97;
+block_93:
+    func_003B2608__0023EF70(sp, &D_0063ACD0__0023EF70, 0x33);
+    var_6_14 = 0;
+    var_5_14 = arg1;
+    var_4_14 = sp;
+loop_94:
+    var_6_14 += 1;
+    if (*var_5_14 != *var_4_14) {
+        goto block_92;
+    }
+    var_4_14 += 1;
+    var_5_14 += 1;
+    if (var_6_14 < 4U) {
+        goto loop_94;
+    }
+    var_2_14 = 1;
+block_97:
+    if (var_2_14 == 0) {
+        goto block_100;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 4) = fparg0;
+    return 1;
+block_99:
+    var_2_15 = 0;
+    goto block_104;
+block_100:
+    func_003B2608__0023EF70(sp, &D_0063ACE8__0023EF70, 0x33);
+    var_6_15 = 0;
+    var_5_15 = arg1;
+    var_4_15 = sp;
+loop_101:
+    var_6_15 += 1;
+    if (*var_5_15 != *var_4_15) {
+        goto block_99;
+    }
+    var_4_15 += 1;
+    var_5_15 += 1;
+    if (var_6_15 < 4U) {
+        goto loop_101;
+    }
+    var_2_15 = 1;
+block_104:
+    if (var_2_15 == 0) {
+        goto block_107;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x30) = fparg0;
+    return 1;
+block_106:
+    var_2_16 = 0;
+    goto block_111;
+block_107:
+    func_003B2608__0023EF70(sp, &D_0063AD08__0023EF70, 0x33);
+    var_6_16 = 0;
+    var_5_16 = arg1;
+    var_4_16 = sp;
+loop_108:
+    var_6_16 += 1;
+    if (*var_5_16 != *var_4_16) {
+        goto block_106;
+    }
+    var_4_16 += 1;
+    var_5_16 += 1;
+    if (var_6_16 < 4U) {
+        goto loop_108;
+    }
+    var_2_16 = 1;
+block_111:
+    if (var_2_16 == 0) {
+        goto block_114;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x18) = fparg0;
+    return 1;
+block_113:
+    var_2_17 = 0;
+    goto block_118;
+block_114:
+    func_003B2608__0023EF70(sp, &D_0063AD28__0023EF70, 0x33);
+    var_6_17 = 0;
+    var_5_17 = arg1;
+    var_4_17 = sp;
+loop_115:
+    var_6_17 += 1;
+    if (*var_5_17 != *var_4_17) {
+        goto block_113;
+    }
+    var_4_17 += 1;
+    var_5_17 += 1;
+    if (var_6_17 < 4U) {
+        goto loop_115;
+    }
+    var_2_17 = 1;
+block_118:
+    if (var_2_17 == 0) {
+        goto block_121;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x28) = fparg0;
+    return 1;
+block_120:
+    var_2_18 = 0;
+    goto block_125;
+block_121:
+    func_003B2608__0023EF70(sp, &D_0063AD48__0023EF70, 0x33);
+    var_6_18 = 0;
+    var_5_18 = arg1;
+    var_4_18 = sp;
+loop_122:
+    var_6_18 += 1;
+    if (*var_5_18 != *var_4_18) {
+        goto block_120;
+    }
+    var_4_18 += 1;
+    var_5_18 += 1;
+    if (var_6_18 < 4U) {
+        goto loop_122;
+    }
+    var_2_18 = 1;
+block_125:
+    if (var_2_18 == 0) {
+        goto block_128;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0xC) = fparg0;
+    return 1;
+block_127:
+    var_2_19 = 0;
+    goto block_132;
+block_128:
+    func_003B2608__0023EF70(sp, &D_0063AD68__0023EF70, 0x33);
+    var_6_19 = 0;
+    var_5_19 = arg1;
+    var_4_19 = sp;
+loop_129:
+    var_6_19 += 1;
+    if (*var_5_19 != *var_4_19) {
+        goto block_127;
+    }
+    var_4_19 += 1;
+    var_5_19 += 1;
+    if (var_6_19 < 4U) {
+        goto loop_129;
+    }
+    var_2_19 = 1;
+block_132:
+    if (var_2_19 == 0) {
+        goto block_135;
+    }
+    M2C_FIELD(arg0, f32 *, 0x194) = fparg0;
+    goto block_6;
+block_134:
+    var_2_20 = 0;
+    goto block_139;
+block_135:
+    func_003B2608__0023EF70(sp, &D_0063AD80__0023EF70, 0x33);
+    var_6_20 = 0;
+    var_5_20 = arg1;
+    var_4_20 = sp;
+loop_136:
+    var_6_20 += 1;
+    if (*var_5_20 != *var_4_20) {
+        goto block_134;
+    }
+    var_4_20 += 1;
+    var_5_20 += 1;
+    if (var_6_20 < 4U) {
+        goto loop_136;
+    }
+    var_2_20 = 1;
+block_139:
+    if (var_2_20 == 0) {
+        goto block_142;
+    }
+    M2C_FIELD(arg0, f32 *, 0x198) = fparg0;
+    goto block_6;
+block_141:
+    var_2_21 = 0;
+    goto block_146;
+block_142:
+    func_003B2608__0023EF70(sp, &D_0063AD98__0023EF70, 0x33);
+    var_6_21 = 0;
+    var_5_21 = arg1;
+    var_4_21 = sp;
+loop_143:
+    var_6_21 += 1;
+    if (*var_5_21 != *var_4_21) {
+        goto block_141;
+    }
+    var_4_21 += 1;
+    var_5_21 += 1;
+    if (var_6_21 < 4U) {
+        goto loop_143;
+    }
+    var_2_21 = 1;
+block_146:
+    if (var_2_21 == 0) {
+        goto block_149;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1F8) = (s32) fparg0;
+    goto block_6;
+block_148:
+    var_2_22 = 0;
+    goto block_153;
+block_149:
+    func_003B2608__0023EF70(sp, &D_0063ADB0__0023EF70, 0x33);
+    var_6_22 = 0;
+    var_5_22 = arg1;
+    var_4_22 = sp;
+loop_150:
+    var_6_22 += 1;
+    if (*var_5_22 != *var_4_22) {
+        goto block_148;
+    }
+    var_4_22 += 1;
+    var_5_22 += 1;
+    if (var_6_22 < 4U) {
+        goto loop_150;
+    }
+    var_2_22 = 1;
+block_153:
+    if (var_2_22 == 0) {
+        goto block_156;
+    }
+    M2C_FIELD(arg0, s32 *, 0x204) = (s32) fparg0;
+    goto block_6;
+block_155:
+    var_2_23 = 0;
+    goto block_160;
+block_156:
+    func_003B2608__0023EF70(sp, &D_0063ADD0__0023EF70, 0x33);
+    var_6_23 = 0;
+    var_5_23 = arg1;
+    var_4_23 = sp;
+loop_157:
+    var_6_23 += 1;
+    if (*var_5_23 != *var_4_23) {
+        goto block_155;
+    }
+    var_4_23 += 1;
+    var_5_23 += 1;
+    if (var_6_23 < 4U) {
+        goto loop_157;
+    }
+    var_2_23 = 1;
+block_160:
+    if (var_2_23 == 0) {
+        goto block_164;
+    }
+    if ((s32) fparg0 == 0) {
+        goto block_163;
+    }
+    M2C_FIELD(arg0, s8 *, 0x213) = 1;
+    goto block_6;
+block_163:
+    M2C_FIELD(arg0, s8 *, 0x213) = 0;
+    goto block_6;
+block_164:
+    return func_001F24E0__0023EF70(arg0, arg1, arg2, fparg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002397DC", D_0063ABB0);
 
