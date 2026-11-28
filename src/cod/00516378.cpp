@@ -577,27 +577,17 @@ extern "C" void func_0051A6DC(f32 *arg0, f32 *arg1, f32 *arg2)
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A720);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0051BC6C(...);
-extern "C" int D_00611FFC__0051BC6C __asm__("D_00611FFC");
+extern "C" s32 D_00611FFC__0051BC6C __asm__("D_00611FFC");
 extern "C" s32 func_0051A720__0051BC6C(s32) __asm__("func_0051A720");
 
-extern "C" void func_0051BC6C(float param_1,float param_2,float param_3,float param_4) {
-  int iVar1;
-  
-  iVar1 = D_00611FFC__0051BC6C;
-  *(int *)(D_00611FFC__0051BC6C + 0x310) = (int)param_4;
-  *(int *)(iVar1 + 0x304) = (int)param_1;
-  *(int *)(iVar1 + 0x308) = (int)param_2;
-  *(int *)(iVar1 + 0x30c) = (int)param_3;
-  func_0051A720__0051BC6C(1);
-  return;
+extern "C" void func_0051BC6C(f32 a, f32 b, f32 c, f32 d) {
+    s32 p = D_00611FFC__0051BC6C;
+    *(s32 *) (p + 0x310) = (s32) d;
+    *(s32 *) (p + 0x304) = (s32) a;
+    *(s32 *) (p + 0x308) = (s32) b;
+    *(s32 *) (p + 0x30C) = (s32) c;
+    func_0051A720__0051BC6C(1);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051BC6C);
-#endif
 
 extern "C" M2C_UNK func_0051A720__0051BCC0(M2C_UNK) __asm__("func_0051A720");
 extern "C" void *D_00611FFC__0051BCC0 __asm__("D_00611FFC");
