@@ -19,11 +19,26 @@ struct class_0033812C {
     ~class_0033812C();      /* func_0033812C (_$_14class_0033812C, names_manual.txt) */
 };
 
-/* 0x20 bytes, built out of line by func_003B239C */
+/* 0x20 bytes (383 callers of func_003B239C; one assigns a string and length right
+ * after). func_003B239C zeroes it; the ctor is that call inlined, and gun_beam_part
+ * calls it again on its own. */
 struct class_003B239C {
-    class_003B239C() __asm__("func_003B239C");
+    class_003B239C() { clear(); }
+    void clear() __asm__("func_003B239C");
+    void clear_tag(s8 t) { clear(); f1F = t; }
     char pad[0x1F];
     s8 f1F;
+};
+
+struct gun_beam_buf {          /* +0x50 of a gun_beam_part */
+    s32 f00;
+    s32 f04;
+    class_0033812C *f08;        /* shared, ref-counted */
+    s16 f0C, f0E;
+    s32 f10;
+    s8 f14;                     /* the part's buffer (+0x4C) is owned */
+    gun_beam_buf() : f00(0), f04(0), f14(0) {}
+    void clear() { f04 = 0; f14 = 0; }
 };
 
 /* one of gun's four 0x68-byte beam pieces (gun+0x198, stride 0x68) */
@@ -33,14 +48,11 @@ struct gun_beam_part {
     f32 f40;
     s32 f44;
     s32 f48;
-    void *f4C;                  /* buffer, freed with delete[] when f64 says it's owned */
-    s32 f50;
-    s32 f54;
-    class_0033812C *f58;        /* shared, ref-counted */
-    s16 f5C, f5E;
-    s32 f60;
-    s8 f64;
-    inline ~gun_beam_part();    /* body in game/gun_inlines.h */
+    void *f4C;                  /* buffer, freed with delete[] when f50.f14 says it's owned */
+    gun_beam_buf f50;
+    inline gun_beam_part();     /* bodies in game/gun_inlines.h */
+    inline void reset();
+    inline ~gun_beam_part();
 };
 
 /* 0x34 bytes; its inline ctor/dtor are the gun_beam strings in many files.
@@ -80,7 +92,12 @@ public:
     virtual void vfunc_196() __asm__("func_0033674C");                /* 196 new */
     /* END VIRTUALS */
 
-    char pad128[0x188 - 0x128];
+    char pad128[0x144 - 0x128];
+    s32 f144;
+    s32 f148;
+    char pad14C[0x160 - 0x14C];
+    s32 f160;
+    char pad164[0x188 - 0x164];
     class_00457A7C f188;
     char pad194[0x198 - 0x194];
     gun_beam_part f198, f200, f268, f2D0;   /* separate members: the game destroys them unrolled */
