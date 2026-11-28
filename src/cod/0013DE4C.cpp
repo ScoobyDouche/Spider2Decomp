@@ -199,7 +199,7 @@ extern "C" void func_0013E3C4(void *arg0, void *arg1) {
     M2C_FIELD(temp_3, M2C_UNK (**)(void *), 0x5C)(temp_16 + M2C_FIELD(temp_3, s16 *, 0x58));
 }
 
-extern "C" void func_0013E44C(void) {
+void ai_locomotion::vfunc_82() {
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E454);

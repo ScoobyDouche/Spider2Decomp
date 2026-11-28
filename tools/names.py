@@ -162,6 +162,43 @@ def main():
                     todo.append(b)
         return out
 
+    # A root class (no polymorphic base) owns every function in its vtable; a
+    # derived class with a known base vtable owns each slot that differs from
+    # the base's. Root = no base found AND its ctor/dtor call nothing that stores
+    # a vtable (an unnamed base's ctor would): conservative.
+    vt_storers = {f for e in vt.values() for f in e["stores"]}
+
+    def calls_storer(cls):
+        for f, n in names.items():
+            c, m = n.rsplit("::", 1)
+            if c == cls and m in (cls, "~" + cls):
+                path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{f}.s"))
+                text = open(path[0]).read() if path else ""
+                if set(re.findall(r"jal\s+(func_[0-9A-F]{8})", text)) & vt_storers:
+                    return True
+        return False
+
+    order = sorted(vt_name, key=lambda v: len(ancestors(v)))     # roots first
+    for v in order:
+        cls, slots = vt_name[v], vt[v]["slots"]
+        bs = [b for b in bases.get(v, ()) if b in vt]
+        if not bases.get(v) and not calls_storer(cls):
+            base_slots = None                       # root
+        elif len(bs) == 1:
+            base_slots = vt[bs[0]]["slots"]
+        else:
+            continue
+        for i, pfn in enumerate(slots):
+            f = f"func_{pfn:08X}"
+            if not pfn or f in names:
+                continue
+            if base_slots is None:
+                names[f] = f"{cls}::vfunc_{i:02d}"
+                evid[f] = f"slot {i} of root class {cls}'s vtable (D_{v[2:]})"
+            elif i >= len(base_slots) or base_slots[i] != pfn:
+                names[f] = f"{cls}::vfunc_{i:02d}"
+                evid[f] = f"slot {i} of {cls}'s vtable overrides its base's"
+
     for f, occ in slot_of.items():
         if f in names:
             continue

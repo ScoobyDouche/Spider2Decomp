@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_0013F2FC);
 
@@ -13,10 +14,10 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0013F2FC", D_006291D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_0013F8C4);
 
-extern "C" void func_00140220(void) {
+void ai_locomotion::vfunc_15() {
 }
 
-extern "C" void func_00140228(void) {
+void ai_locomotion::vfunc_02() {
 }
 
 /* m2c --context */

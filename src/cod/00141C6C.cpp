@@ -1,11 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00141C6C", func_00141C6C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00141C6C", func_00142120);
 
-extern "C" void func_0014221C(void) {
+void ai_locomotion::vfunc_08() {
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/00141C6C", func_00142224);

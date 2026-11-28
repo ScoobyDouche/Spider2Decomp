@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00142768", func_00142768);
 
@@ -64,30 +65,19 @@ extern "C" void func_00143904(void *arg0, s32 arg1) {
 }
 
 /* m2c --context */
-extern "C" void func_00143A18(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x149) = 1;
-    M2C_FIELD(arg0, s8 *, 0x147) = 0;
-    M2C_FIELD(arg0, s8 *, 0x13A) = 0;
-    M2C_FIELD(arg0, s8 *, 0x139) = 0;
+void ai_locomotion::vfunc_04() {
+    f149 = 1;
+    f147 = 0;
+    f13A = 0;
+    f139 = 0;
 }
 
-struct Unk00143A30_0;
-struct Unk00143A30_0 {
-    char pad0[0x6C];
-    int f6C;
-    char pad70[0xD0];
-    char f140;
-    char pad141[0x8];
-    char f149;
-    char pad14A[0x3];
-    char f14D;
-};
 
-extern "C" void func_00143A30(Unk00143A30_0* a4) {
-    a4->f6C = 0;
-    a4->f140 = 0;
-    a4->f14D = 0;
-    a4->f149 = 0;
+void ai_locomotion::vfunc_05() {
+    f06C = 0;
+    f140 = 0;
+    f14D = 0;
+    f149 = 0;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00142768", D_00629318);

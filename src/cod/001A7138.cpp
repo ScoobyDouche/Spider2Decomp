@@ -1,224 +1,196 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A7138);
 
-extern "C" void func_001A7CDC(void) {
+void ai_locomotion::vfunc_06() {
 }
 
-extern "C" void func_001A7CE4(void) {
+void ai_locomotion::vfunc_07() {
 }
 
-extern "C" void func_001A7CEC(void) {
+void ai_locomotion::vfunc_12() {
 }
 
-extern "C" void func_001A7CF4(void) {
+void ai_locomotion::vfunc_14() {
 }
 
-extern "C" int func_001A7CFC(void) {
+int ai_locomotion::vfunc_16() {
     return 1;
 }
 
-extern "C" s32 func_001A7D04(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x148) != 0;
+bool ai_locomotion::vfunc_26() {
+    return f148 != 0;
 }
 
-extern "C" s32 func_001A7D10(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x14D) != 0;
+bool ai_locomotion::vfunc_27() {
+    return f14D != 0;
 }
 
-extern "C" void *func_001A7D1C(void *arg0, void *arg1) {
-    void *temp_5;
-
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0x7C);
-    temp_5 = arg1 + 0x7C;
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
-    return arg0;
+vector3d ai_locomotion::vfunc_29() {
+    return f07C;
 }
 
-extern "C" void func_001A7D40(void) {
+void ai_locomotion::vfunc_30(int) {
 }
 
-extern "C" int func_001A7D48(void) {
+int ai_locomotion::vfunc_31() {
     return 0;
 }
 
-extern "C" int func_001A7D50(void) {
+int ai_locomotion::vfunc_32() {
     return 0;
 }
 
-extern "C" int func_001A7D58(void) {
+int ai_locomotion::vfunc_33() {
     return 0;
 }
 
-extern "C" int func_001A7D60(void) {
+int ai_locomotion::vfunc_34() {
     return 0;
 }
 
-extern "C" void func_001A7D68(void) {
+void ai_locomotion::vfunc_35() {
 }
 
-extern "C" void func_001A7D70(void) {
+void ai_locomotion::vfunc_36() {
 }
 
-extern "C" void func_001A7D78(void) {
+void ai_locomotion::vfunc_37() {
 }
 
-extern "C" void func_001A7D80(void) {
+void ai_locomotion::vfunc_38() {
 }
 
-extern "C" void func_001A7D88(void) {
+void ai_locomotion::vfunc_39() {
 }
 
-extern "C" int func_001A7D90(void) {
+int ai_locomotion::vfunc_40() {
     return 0;
 }
 
-extern "C" void func_001A7D98(void) {
+void ai_locomotion::vfunc_41() {
 }
 
-extern "C" void func_001A7DA0(void) {
+void ai_locomotion::vfunc_42() {
 }
 
-extern "C" void func_001A7DA8(void) {
+void ai_locomotion::vfunc_43() {
 }
 
-extern "C" f32 func_001A7DB0(void) {
+f32 ai_locomotion::vfunc_44() {
     return 0.0f;
 }
 
-extern "C" f32 func_001A7DB8(void) {
+f32 ai_locomotion::vfunc_45() {
     return 0.0f;
 }
 
-extern "C" void func_001A7DC0(void) {
+void ai_locomotion::vfunc_46() {
 }
 
-extern "C" void func_001A7DC8(void) {
+void ai_locomotion::vfunc_49() {
 }
 
-extern "C" void func_001A7DD0(void) {
+void ai_locomotion::vfunc_51() {
 }
 
-extern "C" void func_001A7DD8(void) {
+void ai_locomotion::vfunc_52() {
 }
 
-extern "C" void func_001A7DE0(void *arg0, void *arg1) {
-    void *temp_2;
-
-    temp_2 = arg0 + 0xAC;
-    M2C_FIELD(arg0, f32 *, 0xAC) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+void ai_locomotion::vfunc_56(const vector3d &v) {
+    f0AC = v;
 }
 
-extern "C" int func_001A7E00(void) {
+int ai_locomotion::vfunc_57() {
     return 0;
 }
 
-extern "C" s32 func_001A7E08(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x13D) != 0;
+bool ai_locomotion::vfunc_60() {
+    return f13D != 0;
 }
 
-extern "C" void *func_001A7E14(void *arg0, void *arg1) {
-    void *temp_5;
-
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0xF4);
-    temp_5 = arg1 + 0xF4;
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
-    return arg0;
+vector3d ai_locomotion::vfunc_61() {
+    return f0F4;
 }
 
-extern "C" s32 func_001A7E38(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x138) != 0;
+bool ai_locomotion::vfunc_62() {
+    return f138 != 0;
 }
 
-extern "C" int func_001A7E44(void) {
+int ai_locomotion::vfunc_63() {
     return 0;
 }
 
-extern "C" int func_001A7E4C(void) {
+int ai_locomotion::vfunc_64() {
     return 0;
 }
 
-extern "C" int func_001A7E54(void) {
+int ai_locomotion::vfunc_65() {
     return 0;
 }
 
-extern "C" int func_001A7E5C(void) {
+int ai_locomotion::vfunc_66() {
     return 0;
 }
 
-extern "C" int func_001A7E64(void) {
+int ai_locomotion::vfunc_67() {
     return 0;
 }
 
-extern "C" int func_001A7E6C(void) {
+int ai_locomotion::vfunc_68() {
     return 0;
 }
 
-extern "C" void func_001A7E74(void) {
+void ai_locomotion::vfunc_69() {
 }
 
-extern "C" int func_001A7E7C(void) {
+int ai_locomotion::vfunc_71() {
     return 0;
 }
 
-extern "C" s32 func_001A7E84(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x146) != 0;
+bool ai_locomotion::vfunc_72() {
+    return f146 != 0;
 }
 
-extern "C" void func_001A7E90(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x146) = 1;
-        return;
-    }
-    M2C_FIELD(arg0, s8 *, 0x146) = 0;
+void ai_locomotion::vfunc_73(int on) {
+    if (on)
+        f146 = 1;
+    else
+        f146 = 0;
 }
 
-extern "C" s32 func_001A7EA8(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x149) != 0;
+bool ai_locomotion::vfunc_74() {
+    return f149 != 0;
 }
 
-extern "C" void func_001A7EB4(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x143) = 1;
-        return;
-    }
-    M2C_FIELD(arg0, s8 *, 0x143) = 0;
+void ai_locomotion::vfunc_76(int on) {
+    if (on)
+        f143 = 1;
+    else
+        f143 = 0;
 }
 
-extern "C" void func_001A7ECC(void *arg0, void *arg1) {
-    void *temp_2;
-
-    temp_2 = arg0 + 0x10C;
-    M2C_FIELD(arg0, f32 *, 0x10C) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+void ai_locomotion::vfunc_77(const vector3d &v) {
+    f10C = v;
 }
 
-extern "C" void func_001A7EEC(void) {
+void ai_locomotion::vfunc_83() {
 }
 
 /* m2c --context */
 struct func_001A7EF4_V1B { char pad[336]; };
 struct func_001A7EF4_V1 : func_001A7EF4_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(); };
-extern "C" void func_001A7EF4(void *arg0) {
-    void (*temp_5)(void *);
-    void *temp_3;
-
-    temp_3 = M2C_FIELD(arg0, void **, 0x150);
-    temp_5 = M2C_FIELD(temp_3, void (**)(void *), 0x2C);
-    ((func_001A7EF4_V1 *)arg0)->f();
+void ai_locomotion::vfunc_86() {
+    vfunc_04();
 }
 
-extern "C" int func_001A7F1C(void) {
+int ai_locomotion::vfunc_88() {
     return 0;
 }
 
-extern "C" int func_001A7F24(void) {
+int ai_locomotion::vfunc_89() {
     return 5;
 }
 
