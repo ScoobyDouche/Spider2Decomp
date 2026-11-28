@@ -758,7 +758,7 @@ index 1324d53a..e5378f1f 100644
  
  /* If defined, a C initializer for an array of structures
 diff --git a/ee/gcc/config/mips/mips.md b/ee/gcc/config/mips/mips.md
-index e9eda13b..63c730bb 100644
+index e9eda13b..8a470c74 100644
 --- a/ee/gcc/config/mips/mips.md
 +++ b/ee/gcc/config/mips/mips.md
 @@ -90,11 +90,15 @@
@@ -1022,7 +1022,7 @@ index e9eda13b..63c730bb 100644
  ;; end-sanitize-r5900
  
  
-@@ -4710,11 +4887,40 @@ move\\t%0,%z4\\n\\
+@@ -4710,11 +4887,54 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"11,9,10,11")])
  
  
@@ -1032,12 +1032,26 @@ index e9eda13b..63c730bb 100644
 +(define_split
 +  [(set (match_operand:SI 0 "register_operand" "")
 +	(fix:SI (match_operand:SF 1 "register_operand" "")))
-+   (clobber (match_operand:SI 2 "register_operand" ""))
++   (clobber (match_operand:SI 2 "" ""))
 +   (clobber (match_operand:SF 3 "register_operand" ""))]
 +  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
 +   && GP_REG_P (REGNO (operands[0])) && FP_REG_P (REGNO (operands[3]))"
 +  [(set (match_dup 4) (fix:SI (match_dup 1)))
 +   (set (match_dup 0) (match_dup 4))]
++  "operands[4] = gen_rtx_REG (SImode, REGNO (operands[3]));")
++
++;; SM2: a converted word stored to memory goes through the GPR scratch
++;; (cvt.w.s; mfc1; sw), split after reload like the register case.
++(define_split
++  [(set (match_operand:SI 0 "memory_operand" "")
++	(fix:SI (match_operand:SF 1 "register_operand" "")))
++   (clobber (match_operand:SI 2 "register_operand" ""))
++   (clobber (match_operand:SF 3 "register_operand" ""))]
++  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && reload_completed
++   && GP_REG_P (REGNO (operands[2])) && FP_REG_P (REGNO (operands[3]))"
++  [(set (match_dup 4) (fix:SI (match_dup 1)))
++   (set (match_dup 2) (match_dup 4))
++   (set (match_dup 0) (match_dup 2))]
 +  "operands[4] = gen_rtx_REG (SImode, REGNO (operands[3]));")
 +
 +;; SM2: the conversion half of that split. cvt.w.s needs no GPR scratch on
@@ -1060,23 +1074,40 @@ index e9eda13b..63c730bb 100644
 -	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
 -   (clobber (match_scratch:SI 2 "=d,*d,&d,&d"))
 -   (clobber (match_scratch:SF 3 "=f,?*X,f,f"))]
-+  [(set (match_operand:SI 0 "register_operand" "=d")
-+	(fix:SI (match_operand:SF 1 "register_operand" "f")))
-+   (clobber (match_scratch:SI 2 "=d"))
-+   (clobber (match_scratch:SF 3 "=f"))]
++  [(set (match_operand:SI 0 "general_operand" "=d,R,To")
++	(fix:SI (match_operand:SF 1 "register_operand" "f,f,f")))
++   (clobber (match_scratch:SI 2 "=X,&d,&d"))
++   (clobber (match_scratch:SF 3 "=f,f,f"))]
    "TARGET_HARD_FLOAT"
    "*
  {
-@@ -4747,7 +4953,7 @@ move\\t%0,%z4\\n\\
+@@ -4729,6 +4949,16 @@ move\\t%0,%z4\\n\\
+ 
+       output_asm_insn (\"cvt.w.s %3,%1\", operands);
+ 
++      if (GET_CODE (operands[0]) == MEM)
++	{
++	  xoperands[0] = operands[2];
++	  xoperands[1] = operands[3];
++	  output_asm_insn (\"mfc1\\t%0,%1\", xoperands);
++	  xoperands[0] = operands[0];
++	  xoperands[1] = operands[2];
++	  output_asm_insn (mips_move_1word (xoperands, insn, FALSE), xoperands);
++	  return \"\";
++	}
+       xoperands[0] = operands[0];
+       xoperands[1] = operands[3];
+       output_asm_insn (mips_move_1word (xoperands, insn, FALSE), xoperands);
+@@ -4747,7 +4977,7 @@ move\\t%0,%z4\\n\\
  }"
    [(set_attr "type"	"fcvt")
     (set_attr "mode"	"SF")
 -   (set_attr "length"	"11,9,10,11")])
-+   (set_attr "length"	"11")])
++   (set_attr "length"	"11,10,11")])
  
  
  ;;; ??? trunc.l.d is mentioned in the appendix of the 1993 r4000/r4600 manuals
-@@ -4844,6 +5050,49 @@ move\\t%0,%z4\\n\\
+@@ -4844,6 +5074,49 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"3,4,3")])
  
  
@@ -1126,7 +1157,7 @@ index e9eda13b..63c730bb 100644
  (define_insn "floatsisf2"
    [(set (match_operand:SF 0 "register_operand" "=f,f,f")
  	(float:SF (match_operand:SI 1 "nonimmediate_operand" "d,R,m")))]
-@@ -6102,6 +6351,28 @@ move\\t%0,%z4\\n\\
+@@ -6102,6 +6375,28 @@ move\\t%0,%z4\\n\\
  ;; in FP registers (off by default, use -mdebugh to enable).
  
  ;; CYGNUS LOCAL law

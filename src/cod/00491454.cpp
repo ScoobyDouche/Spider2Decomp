@@ -103,7 +103,25 @@ extern "C" void func_00491944(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00491454", func_00491960);
+struct Q_00491960 { char pad[0x178C]; s32 v; };
+struct R_00491960 { char pad[0x44]; Q_00491960 *q; };
+struct E_00491960 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64(); virtual R_00491960 *get(); };
+struct W_00491960 { char pad[0x1C8]; E_00491960 *ents[8]; s32 n; };
+struct VM_00491960 { char pad[0x104]; f32 *sp; };
+extern "C" W_00491960 *D_005E2710__00491960 __asm__("D_005E2710");
+extern "C" s32 func_00491960(void *a0, VM_00491960 *vm) {
+    s32 i = 0;
+    W_00491960 *w = D_005E2710__00491960;
+    f32 *x = --vm->sp;
+    if (w->n > 0) {
+        do {
+            Q_00491960 *q = D_005E2710__00491960->ents[i]->get()->q;
+            if (q) { f32 f = *x; s32 n = (s32)f; q->v = n; }
+            i++;
+        } while (i < D_005E2710__00491960->n);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -215,7 +233,25 @@ extern "C" void func_00491D0C(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00491454", func_00491D28);
+struct Q_00491D28 { char pad[0x17F4]; s32 v; };
+struct R_00491D28 { char pad[0x44]; Q_00491D28 *q; };
+struct E_00491D28 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64(); virtual R_00491D28 *get(); };
+struct W_00491D28 { char pad[0x1C8]; E_00491D28 *ents[8]; s32 n; };
+struct VM_00491D28 { char pad[0x104]; f32 *sp; };
+extern "C" W_00491D28 *D_005E2710__00491D28 __asm__("D_005E2710");
+extern "C" s32 func_00491D28(void *a0, VM_00491D28 *vm) {
+    s32 i = 0;
+    W_00491D28 *w = D_005E2710__00491D28;
+    f32 *x = --vm->sp;
+    if (w->n > 0) {
+        do {
+            Q_00491D28 *q = D_005E2710__00491D28->ents[i]->get()->q;
+            if (q) q->v = (s32)*x;
+            i++;
+        } while (i < D_005E2710__00491D28->n);
+    }
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
