@@ -30,15 +30,21 @@ def bar(done, total):
 
 
 def counts():
-    left, done = set(), set()
+    """(done, total) game functions. Total is every function splat found
+    (asm/nonmatchings/**/func_*.s); done is total minus those still
+    INCLUDE_ASM. Scanning src/ for definitions instead would miss real C++
+    methods, whose func_ label is an asm label in a header (or, for a
+    destructor, a names.txt alias), and drop each one a conversion touches."""
+    left, seen = set(), set()
     for f in (ROOT / "src").rglob("*.cpp"):
         t = f.read_text(errors="replace")
         left |= {int(a, 16) for a in inc_re.findall(t)}
-        done |= {int(a, 16) for a in def_re.findall(t)}
-        done |= {int(a, 16) for a in asm_re.findall(t)}
-    done -= left
+        seen |= {int(a, 16) for a in def_re.findall(t)}
+        seen |= {int(a, 16) for a in asm_re.findall(t)}
+    allf = {int(p.name[5:13], 16) for p in (ROOT / "asm/nonmatchings").rglob("func_*.s")}
+    allf = (allf or seen) | left
     game = lambda s: sum(1 for a in s if a < GAME_END)
-    return game(done), game(done) + game(left)
+    return game(allf - left), game(allf)
 
 
 eq_re = re.compile(r"#ifdef NON_MATCHING\n(?:(?!#else\n).)*?\n#else\n"
