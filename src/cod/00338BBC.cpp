@@ -1,5 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/handheld_item.h"
+#include "game/item.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00338BBC);
 
@@ -205,17 +207,11 @@ extern "C" void *func_00339238(void *arg0) {
     return arg0;
 }
 
-extern "C" M2C_UNK func_00328B3C__00339290(M2C_UNK *) __asm__("func_00328B3C");
-extern "C" M2C_UNK func_0033AC98__00339290(M2C_UNK **, s32) __asm__("func_0033AC98");
 extern "C" s32 D_005E1CB8__00339290 __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_0064F528__00339290 __asm__("D_0064F528");
-
-extern "C" void func_00339290(M2C_UNK **arg0, s32 arg1) {
-    *arg0 = &D_0064F528__00339290;
-    if (D_005E1CB8__00339290 == 0) {
-        func_00328B3C__00339290((void *)"handheld_item::~handheld_item()");
-    }
-    func_0033AC98__00339290(arg0, arg1);
+extern "C" void func_00328B3C__00339290(const char *) __asm__("func_00328B3C");
+handheld_item::~handheld_item() {
+    if (D_005E1CB8__00339290 == 0)
+        func_00328B3C__00339290(__PRETTY_FUNCTION__);
 }
 
 extern "C" M2C_UNK func_00328B3C__003392EC(M2C_UNK *) __asm__("func_00328B3C");
@@ -226,8 +222,8 @@ extern "C" void func_003392EC(void) {
 
 extern "C" int func_0033AD00(void);
 
-extern "C" void func_0033930C(void) {
-    func_0033AD00();
+int handheld_item::vfunc_08() {
+    return item::vfunc_08();
 }
 
 extern "C" s32 func_0030A308__00339328() __asm__("func_0030A308");
@@ -287,34 +283,30 @@ extern "C" void func_00339458(s32 arg0) {
 }
 
 /* m2c --context */
-extern "C" s32 func_00339474(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x11C) & 2) {
+int handheld_item::vfunc_180() {
+    if (f11C & 2)
         return 1;
-    }
     return 0;
 }
 
 /* m2c --context */
-extern "C" s32 func_00339484(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x11C) & 4) {
+int handheld_item::vfunc_186() {
+    if (f11C & 4)
         return 1;
-    }
     return 0;
 }
 
 /* m2c --context */
-extern "C" s32 func_00339494(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x11C) & 8) {
+int handheld_item::vfunc_187() {
+    if (f11C & 8)
         return 1;
-    }
     return 0;
 }
 
 /* m2c --context */
-extern "C" s32 func_003394A4(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x11C) & 0x10) {
+int handheld_item::vfunc_188() {
+    if (f11C & 0x10)
         return 0;
-    }
     return 1;
 }
 
@@ -324,8 +316,8 @@ struct Unk003394B4_0 {
     int f118;
 };
 
-extern "C" int func_003394B4(Unk003394B4_0* a4) {
-    return a4->f118;
+int handheld_item::vfunc_189() {
+    return f118;
 }
 
 extern "C" void *func_00339458__003394BC() __asm__("func_00339458");
@@ -626,44 +618,24 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00338BBC", D_00649EF4);
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_0033A910);
 
 /* m2c --context */
-extern "C" s32 * func_00313808__0033AC28(void *, s32, s32) __asm__("func_00313808");
-extern "C" void func_00328B3C__0033AC28(s32) __asm__("func_00328B3C");
-extern "C" s32 func_00457A7C__0033AC28(s32) __asm__("func_00457A7C");
+
 extern "C" s32 D_005E1CB8__0033AC28 __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_006500A0__0033AC28 __asm__("D_006500A0");
-
-extern "C" s32 *func_0033AC28(void *arg0, s32 arg1, s32 arg2) {
-    func_00313808__0033AC28(arg0, arg1, arg2);
-    M2C_SFIELD(arg0, s8 *, 0xD8) = 0;
-    M2C_SFIELD(arg0, s8 *, 0xD9) = 0;
-    M2C_SFIELD(arg0, M2C_UNK **, 0) = &D_006500A0__0033AC28;
-    M2C_SFIELD(arg0, s8 *, 0xDA) = 0;
-    M2C_SFIELD(arg0, s8 *, 0xDB) = 0;
-    M2C_SFIELD(arg0, s8 *, 0xDC) = 0;
-    func_00457A7C__0033AC28((s32) (arg0 + 0xE4));
-    M2C_SFIELD(arg0, s32 *, 0x104) = 0;
-    if (D_005E1CB8__0033AC28 == 0) {
-        func_00328B3C__0033AC28((s32) ((void *)"item::item(const entity_id &, unsigned int = 0)"));
-    }
-    return (s32 *) arg0;
+extern "C" void func_00328B3C__0033AC28(const char *) __asm__("func_00328B3C");
+item::item(const entity_id &id, unsigned int flags)
+    : C_00650678(id, flags), f0D8(0), f0D9(0), f0DA(0), f0DB(0), f0DC(0), f104(0) {
+    if (D_005E1CB8__0033AC28 == 0)
+        func_00328B3C__0033AC28(__PRETTY_FUNCTION__);
 }
 
-extern "C" void func_00313884__0033AC98(M2C_UNK **, s32) __asm__("func_00313884");
-extern "C" void func_00328B3C__0033AC98(M2C_UNK *) __asm__("func_00328B3C");
-extern "C" void func_00457DD0__0033AC98(void *, M2C_UNK) __asm__("func_00457DD0");
 extern "C" s32 D_005E1CB8__0033AC98 __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_006500A0__0033AC98 __asm__("D_006500A0");
+extern "C" void func_00328B3C__0033AC98(const char *) __asm__("func_00328B3C");
 
-extern "C" void func_0033AC98(M2C_UNK **arg0, s32 arg1) {
-    *arg0 = &D_006500A0__0033AC98;
-    if (D_005E1CB8__0033AC98 == 0) {
-        func_00328B3C__0033AC98(((void *)"item::~item()"));
-    }
-    func_00457DD0__0033AC98(arg0 + 57, 2);
-    func_00313884__0033AC98(arg0, arg1);
+item::~item() {
+    if (D_005E1CB8__0033AC98 == 0)
+        func_00328B3C__0033AC98(__PRETTY_FUNCTION__);
 }
 
-extern "C" int func_0033AD00(void) {
+int item::vfunc_08() {
     return 0;
 }
 

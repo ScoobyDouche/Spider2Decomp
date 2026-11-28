@@ -77,7 +77,7 @@ extern "C" M2C_UNK func_0013E08C(s32);
 extern "C" M2C_UNK func_00457DD0(s32, M2C_UNK);
 
 void ai_locomotion::vfunc_53() {
-    f014.~ai_locomotion_m14();
+    f014.~class_00457A7C();
     func_0013E08C();
 }
 

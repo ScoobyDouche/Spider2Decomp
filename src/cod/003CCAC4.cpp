@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/melee_item.h"
 
 extern "C" M2C_UNK func_003C7EF0__003CCAC4(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_006516F8__003CCAC4 __asm__("D_006516F8");
@@ -90,7 +91,7 @@ extern "C" int func_003CCBBC(void) {
     return 44;
 }
 
-extern "C" int func_003CCBC4(void) {
+int melee_item::vfunc_53() {
     return 1;
 }
 

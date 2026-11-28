@@ -1,5 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/handheld_item.h"
+#include "game/item.h"
 
 extern "C" char D_00647668;
 
@@ -688,28 +690,28 @@ extern "C" s32 func_003447A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE0) == 8;
 }
 
-extern "C" int func_003447B4(void) {
+int item::vfunc_180() {
     return 0;
 }
 
-extern "C" void func_003447BC(void) {
+void item::vfunc_181() {
 }
 
-extern "C" void func_003447C4(void) {
+void item::vfunc_182() {
 }
 
-extern "C" void func_003447CC(void) {
+void item::vfunc_183() {
 }
 
-extern "C" void func_003447D4(void) {
+void item::vfunc_184() {
 }
 
 extern "C" int func_003447DC(void) {
     return 48;
 }
 
-extern "C" int func_003447E4(void) {
-    return 272;
+int item::vfunc_01() {
+    return sizeof(item);
 }
 
 extern "C" int func_003447EC(void) {
@@ -720,12 +722,12 @@ extern "C" int func_003447F4(void) {
     return 216;
 }
 
-extern "C" int func_003447FC(void) {
+int handheld_item::vfunc_50() {
     return 1;
 }
 
-extern "C" int func_00344804(void) {
-    return 296;
+int handheld_item::vfunc_01() {
+    return sizeof(handheld_item);
 }
 
 __asm__(".section .rodata\n"

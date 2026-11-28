@@ -1,2 +1,11 @@
 # Hand-assigned names (tools/names.py merges these into names.txt). kind addr name # evidence
-alias    00457DD0  _$_17ai_locomotion_m14  # dtor of ai_locomotion's member at +0x14 (called with in_chrg 2 by ai_locomotion::~ai_locomotion)
+alias    00457DD0  _$_14class_00457A7C  # dtor of the string-like member (ai_locomotion+0x14, item+0xE4), called with in_chrg 2
+# unnamed engine bases of item (destructor chain item -> 00313884 -> 00310028 -> 0030ED1C -> 0030A810)
+vtable   006513D8  C_006513D8::vtable  # stored by func_0030A810, the end of item's destructor chain
+vtable   00651000  C_00651000::vtable  # stored by func_0030ED1C
+vtable   00650BC0  C_00650BC0::vtable  # stored by func_00310028
+vtable   00650678  C_00650678::vtable  # stored by func_00313884, called by item::~item
+alias    0030A810  _$_10C_006513D8  # C_006513D8's destructor
+alias    0030ED1C  _$_10C_00651000  # C_00651000's destructor
+alias    00310028  _$_10C_00650BC0  # C_00650BC0's destructor
+alias    00313884  _$_10C_00650678  # C_00650678's destructor

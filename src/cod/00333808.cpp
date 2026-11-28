@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/gun.h"
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.96 */
@@ -137,6 +138,6 @@ extern "C" void func_00333808(void *param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00333808", func_00333808);
 #endif
 
-extern "C" int func_00333A38(void) {
+int gun::vfunc_08() {
     return 0;
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/gun.h"
 
 extern "C" M2C_UNK func_003C7EF0__00344C08(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_006516F8__00344C08 __asm__("D_006516F8");
@@ -85,7 +86,7 @@ extern "C" s8 func_00344CF8(void *arg0, void *arg1)
   return var_2;
 }
 
-extern "C" int func_00344D38(void) {
+int gun::vfunc_51() {
     return 1;
 }
 
