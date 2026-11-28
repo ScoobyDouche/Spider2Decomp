@@ -1,5 +1,24 @@
 # Recovered C++ names (tools/names.py; regenerate, don't edit by hand).
 # kind  addr  name  # evidence
+alias    003C7EF0  __builtin_delete  # operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)
+alias    0013DE4C  _$_13ai_locomotion  # ai_locomotion::~ai_locomotion
+alias    00145BA0  _$_31ai_locomotion_command_processor  # ai_locomotion_command_processor::~ai_locomotion_command_processor
+alias    00149214  _$_31ai_locomotion_vehicle_commander  # ai_locomotion_vehicle_commander::~ai_locomotion_vehicle_commander
+alias    001B0B9C  _$_23ai_locomotion_commander  # ai_locomotion_commander::~ai_locomotion_commander
+alias    001B1528  _$_28ai_locomotion_walk_commander  # ai_locomotion_walk_commander::~ai_locomotion_walk_commander
+alias    001B3484  _$_32ai_locomotion_adv_walk_commander  # ai_locomotion_adv_walk_commander::~ai_locomotion_adv_walk_commander
+alias    001B3850  _$_31ai_locomotion_doc_ock_commander  # ai_locomotion_doc_ock_commander::~ai_locomotion_doc_ock_commander
+alias    0025D02C  _$_23ai_locomotion_spiderman  # ai_locomotion_spiderman::~ai_locomotion_spiderman
+alias    0030429C  _$_18skeleton_interface  # skeleton_interface::~skeleton_interface
+alias    003047F8  _$_19animation_interface  # animation_interface::~animation_interface
+alias    00319D90  _$_18conglomerate_clone  # conglomerate_clone::~conglomerate_clone
+alias    0031ABB4  _$_26dynamic_conglomerate_clone  # dynamic_conglomerate_clone::~dynamic_conglomerate_clone
+alias    00323984  _$_12conglomerate  # conglomerate::~conglomerate
+alias    00333808  _$_3gun  # gun::~gun
+alias    00339290  _$_13handheld_item  # handheld_item::~handheld_item
+alias    0033AC98  _$_4item  # item::~item
+alias    003A2AFC  _$_10melee_item  # melee_item::~melee_item
+alias    00457DD0  _$_17ai_locomotion_m14  # dtor of ai_locomotion's member at +0x14 (called with in_chrg 2 by ai_locomotion::~ai_locomotion)
 function 0013DD94  ai_locomotion::ai_locomotion  # pretty-function string 0x629148
 function 0013DE4C  ai_locomotion::~ai_locomotion  # pretty-function string 0x629188
 method   0013EFC4  ai_locomotion::vfunc_17  # ai_locomotion's vtable slot 17, inherited unchanged by 1 derived

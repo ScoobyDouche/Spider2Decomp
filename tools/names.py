@@ -29,6 +29,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LO = re.compile(r"%lo\(D_([0-9A-F]{8})(?: \+ (0x[0-9A-Fa-f]+|\d+))?\)")
 
 
+# gcc 2.9 runtime symbols that real C++ code references, by game address
+RUNTIME = [
+    ("003C7EF0", "__builtin_delete",
+     "operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)"),
+]
+
+
 def pretty_strings():
     from elftools.elf.elffile import ELFFile
     path = ROOT / "baserom/SLUS_207.76"
@@ -175,6 +182,16 @@ def main():
 
     lines = ["# Recovered C++ names (tools/names.py; regenerate, don't edit by hand).",
              "# kind  addr  name  # evidence"]
+    for addr, sym, why in RUNTIME:
+        lines.append(f"{'alias':8s} {addr}  {sym}  # {why}")
+    # gcc 2.9 destructor symbols (_$_<len><class>): asm labels don't work on dtors
+    for f in sorted(names, key=lambda x: int(x[5:], 16)):
+        cls, meth = names[f].rsplit("::", 1)
+        if meth == "~" + cls and "::" not in cls:
+            lines.append(f"{'alias':8s} {f[5:]}  _$_{len(cls)}{cls}  # {names[f]}")
+    manual = ROOT / "names_manual.txt"
+    if manual.exists():
+        lines += [l for l in manual.read_text().splitlines() if l.strip() and not l.startswith("#")]
     for f in sorted(names, key=lambda x: int(x[5:], 16)):
         kind = "method" if "::vfunc_" in names[f] else "function"
         lines.append(f"{kind:8s} {f[5:]}  {names[f]}  # {evid[f]}")

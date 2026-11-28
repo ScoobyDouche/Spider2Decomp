@@ -417,6 +417,8 @@ def cxx_symbols():
                 if len(f) >= 3 and f[0] == "vtable" and f[2].endswith("::vtable"):
                     cls = f[2][:-len("::vtable")]
                     _CXX[f"_vt${len(cls)}{cls}"] = int(f[1], 16)
+                elif len(f) >= 3 and f[0] == "alias":
+                    _CXX[f[2]] = int(f[1], 16)
     return _CXX
 
 

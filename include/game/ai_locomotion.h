@@ -8,27 +8,36 @@
  * byte flags are s8.
  *
  * Methods carry their game address as an asm label, so the rest of the
- * (still mostly anonymous) code links against them unchanged; the vtable
- * symbol _vt$13ai_locomotion is aliased to D_00630290 by build/names.ld.
+ * (still mostly anonymous) code links against them unchanged. gcc 2.9
+ * ignores asm labels on destructors, so those, the vtable symbol
+ * (_vt$13ai_locomotion = D_00630290) and operator delete are aliased by
+ * build/names.ld (from names.txt / names_manual.txt) instead.
  */
 #ifndef GAME_AI_LOCOMOTION_H
 #define GAME_AI_LOCOMOTION_H
+
+/* The vtable is the game's (D_00630290): never emit a copy of it, even in
+ * the file that defines the first virtual function. */
+#ifndef SM2_PORT
+#pragma interface
+#endif
 
 #include "common.h"
 
 class ai_interface;
 enum eLocomotionType { LOCOMOTION_TYPE_0 };
 
-/* member at 0x14; its constructor is func_00457A7C (class not identified yet) */
+/* member at 0x14 (class not identified yet) */
 struct ai_locomotion_m14 {
     ai_locomotion_m14() __asm__("func_00457A7C");
+    ~ai_locomotion_m14();   /* func_00457DD0 via names_manual.txt */
     char pad[0x120];
 };
 
 class ai_locomotion {
 public:
     ai_locomotion(ai_interface *ai, eLocomotionType type) __asm__("func_0013DD94");
-    virtual ~ai_locomotion() __asm__("func_0013DE4C");
+    virtual ~ai_locomotion();   /* func_0013DE4C (_$_13ai_locomotion, names.txt) */
 
     char f000[0x14];
     ai_locomotion_m14 f014;

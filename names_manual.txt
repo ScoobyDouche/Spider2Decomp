@@ -1,0 +1,2 @@
+# Hand-assigned names (tools/names.py merges these into names.txt). kind addr name # evidence
+alias    00457DD0  _$_17ai_locomotion_m14  # dtor of ai_locomotion's member at +0x14 (called with in_chrg 2 by ai_locomotion::~ai_locomotion)

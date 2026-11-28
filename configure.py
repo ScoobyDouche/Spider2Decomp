@@ -34,6 +34,10 @@ def write_names_ld():
             if len(f) >= 3 and f[0] == "vtable" and f[2].endswith("::vtable"):
                 cls = f[2][:-len("::vtable")]
                 lines.append(f'"_vt${len(cls)}{cls}" = 0x{f[1]};')
+            elif len(f) >= 3 and f[0] == "alias":
+                # either side may be the one the code defines (asm or C++)
+                lines.append(f'PROVIDE("{f[2]}" = 0x{f[1]});')
+                lines.append(f'PROVIDE(func_{f[1]} = 0x{f[1]});')
     os.makedirs("build", exist_ok=True)
     text = "\n".join(lines) + "\n"
     if not os.path.exists(NAMES_LD) or open(NAMES_LD).read() != text:
@@ -151,7 +155,7 @@ def main():
              + " ".join(undef))
     n.append(f"build {ROM}: objcopy {ELF}")
     n.append(f"build build/{BASENAME}.ok: sha1 {BASENAME}.rom.sha1 | {ROM}")
-    n.append(f"build build.ninja: configure | configure.py {YAML} {BASENAME}.d names.txt")
+    n.append(f"build build.ninja: configure | configure.py {YAML} {BASENAME}.d names.txt names_manual.txt")
     n.append(f"default build/{BASENAME}.ok")
     Path("build.ninja").write_text("\n".join(n) + "\n")
     print(f"wrote build.ninja ({len(objs)} objects)")

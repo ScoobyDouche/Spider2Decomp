@@ -1,21 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion.h"
 
-extern "C" void func_00328B3C__0013DE4C(M2C_UNK *) __asm__("func_00328B3C");
-extern "C" void func_003C7EF0__0013DE4C(void *) __asm__("func_003C7EF0");
-extern "C" void func_00457DD0__0013DE4C(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" void func_00328B3C__0013DE4C(const char *) __asm__("func_00328B3C");
 extern "C" s32 D_005E1CB8__0013DE4C __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_00630290__0013DE4C __asm__("D_00630290");
 
-extern "C" void func_0013DE4C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_00630290__0013DE4C;
-    if (D_005E1CB8__0013DE4C == 0) {
-        func_00328B3C__0013DE4C((void *)"ai_locomotion::~ai_locomotion()");
-    }
-    func_00457DD0__0013DE4C(arg0 + 0x14, 2);
-    if (arg1 & 1) {
-        func_003C7EF0__0013DE4C(arg0);
-    }
+ai_locomotion::~ai_locomotion() {
+    if (D_005E1CB8__0013DE4C == 0)
+        func_00328B3C__0013DE4C(__PRETTY_FUNCTION__);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013DEBC);
