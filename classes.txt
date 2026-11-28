@@ -10,3 +10,8 @@ item            D_006500A0  C_00650678  game/item.h
 handheld_item   D_0064F528  item        game/handheld_item.h
 gun             D_0064ACA0  handheld_item  game/gun.h
 melee_item      D_0065C658  handheld_item  game/melee_item.h
+ai_locomotion_commander           D_00637C60  -                             game/ai_locomotion_commander.h
+ai_locomotion_walk_commander      D_00634A98  ai_locomotion_commander       game/ai_locomotion_walk_commander.h
+ai_locomotion_adv_walk_commander  D_00634978  ai_locomotion_walk_commander  game/ai_locomotion_adv_walk_commander.h
+ai_locomotion_doc_ock_commander   D_006339C0  ai_locomotion_walk_commander  game/ai_locomotion_doc_ock_commander.h
+ai_locomotion_vehicle_commander   D_0062F7B8  ai_locomotion_commander       game/ai_locomotion_vehicle_commander.h

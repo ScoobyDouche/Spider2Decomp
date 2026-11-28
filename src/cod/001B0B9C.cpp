@@ -1,22 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion_commander.h"
 
 extern "C" M2C_UNK func_001B0C00__ext() __asm__("func_001B0C00");
 
 /* m2c --context */
-extern "C" void func_00328B3C__001B0B9C(s32) __asm__("func_00328B3C");
-extern "C" void func_003C7EF0__001B0B9C(s32) __asm__("func_003C7EF0");
-extern "C" s32 D_005E1CB8__001B0B9C __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_00637C60__001B0B9C __asm__("D_00637C60");
 
-extern "C" void func_001B0B9C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_00637C60__001B0B9C;
-    if (D_005E1CB8__001B0B9C == 0) {
-        func_00328B3C__001B0B9C((s32) "ai_locomotion_commander::~ai_locomotion_commander()");
-    }
-    if (arg1 & 1) {
-        func_003C7EF0__001B0B9C((s32) arg0);
-    }
+ai_locomotion_commander::~ai_locomotion_commander() {
+    TRACE_FUNC();
 }
 
 extern "C" M2C_UNK func_001B0980__001B0C00(void *, M2C_UNK) __asm__("func_001B0980");

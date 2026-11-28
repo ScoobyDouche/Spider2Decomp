@@ -1,18 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/ai_locomotion_adv_walk_commander.h"
 
-extern "C" M2C_UNK func_001B1528__001B3484(void *, s32) __asm__("func_001B1528");
-extern "C" M2C_UNK func_00328B3C__001B3484(M2C_UNK *) __asm__("func_00328B3C");
-extern "C" s32 D_005E1CB8__001B3484 __asm__("D_005E1CB8");
-extern "C" M2C_UNK D_00634978__001B3484 __asm__("D_00634978");
-
-extern "C" void func_001B3484(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_00634978__001B3484;
-    if (D_005E1CB8__001B3484 == 0) {
-        func_00328B3C__001B3484((void *)"ai_locomotion_adv_walk_commander::~ai_locomotion_adv_walk_commander()\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x02\0\0\0\x02\0\0\0\x01");
-    }
-    func_001B1528__001B3484(arg0, arg1);
+ai_locomotion_adv_walk_commander::~ai_locomotion_adv_walk_commander() {
+    TRACE_FUNC();
 }
+
+/* unreferenced words after the dtor's string (0x631058); some table whose uses were folded */
+extern const s32 D_00631058[7] __asm__("D_00631058");
+const s32 D_00631058[7] = { 1, 0, 0, 0, 2, 2, 1 };
 
 extern "C" void func_001B34E0(void) {
 }
