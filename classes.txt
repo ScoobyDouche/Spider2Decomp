@@ -1,7 +1,8 @@
 # Game classes whose virtuals tools/classgen.py declares from their vtables.
 # Unnamed engine bases are C_<vtable>. NAME  VTABLE  BASE  HEADER
 ai_locomotion   D_00630290  -           game/ai_locomotion.h
-C_006513D8      D_006513D8  -           game/C_006513D8.h
+C_00651680      D_00651680  -           game/C_00651680.h
+C_006513D8      D_006513D8  C_00651680  game/C_006513D8.h
 C_00651000      D_00651000  C_006513D8  game/C_00651000.h
 C_00650BC0      D_00650BC0  C_00651000  game/C_00650BC0.h
 C_00650678      D_00650678  C_00650BC0  game/C_00650678.h

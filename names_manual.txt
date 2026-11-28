@@ -9,3 +9,5 @@ alias    0030A810  _$_10C_006513D8  # C_006513D8's destructor
 alias    0030ED1C  _$_10C_00651000  # C_00651000's destructor
 alias    00310028  _$_10C_00650BC0  # C_00650BC0's destructor
 alias    00313884  _$_10C_00650678  # C_00650678's destructor
+vtable   00651680  C_00651680::vtable  # 1-slot vtable stored by C_006513D8's destructor: an empty base whose only virtual is its destructor (vptr at 0)
+alias    00343A48  _$_10C_00651680  # C_00651680 (empty root base) destructor: slot 0 of D_00651680

@@ -1,5 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/C_00650678.h"
+#include "game/C_00650BC0.h"
 #include "game/handheld_item.h"
 #include "game/item.h"
 
@@ -200,8 +202,8 @@ extern "C" int func_003440EC(void) {
     return 43;
 }
 
-extern "C" int func_003440F4(void) {
-    return 144;
+int C_00650BC0::vfunc_01() {
+    return sizeof(C_00650BC0);
 }
 
 extern "C" s32 func_003440FC(void *arg0) {
@@ -282,8 +284,8 @@ extern "C" int func_00344168(void) {
     return 1;
 }
 
-extern "C" int func_00344170(void) {
-    return 208;
+int C_00650678::vfunc_01() {
+    return sizeof(C_00650678);
 }
 
 struct Unk00344178_0;

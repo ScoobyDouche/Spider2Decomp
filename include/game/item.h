@@ -49,8 +49,7 @@ public:
     virtual void vfunc_184() __asm__("func_003447D4");                /* 184 new */
     /* END VIRTUALS */
 
-    /* 0x000 vptr; 0x004..0x0D8 belongs to the bases (not split up yet) */
-    char pad004[0xD8 - 0x4];
+    char pad0D0[0xD8 - 0xD0];
     s8 f0D8, f0D9, f0DA, f0DB, f0DC;
     char pad0DD[0xE4 - 0xDD];
     class_00457A7C f0E4;

@@ -82,6 +82,9 @@ public:
     virtual void vfunc_132() __asm__("func_003440C4");                /* 132 new */
     virtual void vfunc_133() __asm__("func_00311B2C");                /* 133 new */
     /* END VIRTUALS */
+
+    char f070[0x90 - 0x70];   /* not split up yet */
+    /* sizeof(C_00650BC0) == 0x90: slot 1 returns it */
 };
 
 #endif

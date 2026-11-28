@@ -9,12 +9,12 @@
 #pragma interface
 #endif
 
-#include "common.h"
+#include "game/C_00651680.h"
 
-class C_006513D8 {
+class C_006513D8 : public C_00651680 {
 public:
     /* BEGIN VIRTUALS (tools/classgen.py) */
-    virtual ~C_006513D8();                                            /*   0 new: func_0030A810 */
+    virtual ~C_006513D8();                                            /*   0 override: func_0030A810 */
     virtual int vfunc_01() __asm__("func_00343D34");                  /*   1 new */
     virtual void vfunc_02() __asm__("func_00343A78");                 /*   2 new */
     virtual void vfunc_03() __asm__("func_00343A84");                 /*   3 new */
@@ -98,6 +98,9 @@ public:
     virtual void vfunc_81() __asm__("func_00343D2C");                 /*  81 new */
     virtual void vfunc_82() __asm__("func_0030C7CC");                 /*  82 new */
     /* END VIRTUALS */
+
+    char f004[0x60 - 0x04];   /* not split up yet */
+    /* sizeof(C_006513D8) == 0x60: slot 1 returns it */
 };
 
 #endif

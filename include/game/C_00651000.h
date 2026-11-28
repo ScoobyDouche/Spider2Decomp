@@ -27,6 +27,9 @@ public:
     virtual void vfunc_86() __asm__("func_00343EE0");                 /*  86 new */
     virtual void vfunc_87() __asm__("func_00343EEC");                 /*  87 new */
     /* END VIRTUALS */
+
+    char f060[0x70 - 0x60];   /* not split up yet */
+    /* sizeof(C_00651000) == 0x70: slot 1 returns it */
 };
 
 #endif

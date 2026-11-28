@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/C_00651000.h"
 
 extern "C" M2C_UNK func_003C7EF0__00343D3C(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_006513A8__00343D3C __asm__("D_006513A8");
@@ -105,8 +106,8 @@ extern "C" int func_00343EB8(void) {
     return 1;
 }
 
-extern "C" int func_00343EC0(void) {
-    return 112;
+int C_00651000::vfunc_01() {
+    return sizeof(C_00651000);
 }
 
 extern "C" int func_00343EC8(void) {

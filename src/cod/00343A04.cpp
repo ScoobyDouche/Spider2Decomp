@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/C_006513D8.h"
 
 extern "C" char D_00647638;
 
@@ -375,6 +376,6 @@ extern "C" int func_00343D2C(void) {
     return 0;
 }
 
-extern "C" int func_00343D34(void) {
-    return 96;
+int C_006513D8::vfunc_01() {
+    return sizeof(C_006513D8);
 }
