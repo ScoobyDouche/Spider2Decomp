@@ -33,6 +33,10 @@ LO = re.compile(r"%lo\(D_([0-9A-F]{8})(?: \+ (0x[0-9A-Fa-f]+|\d+))?\)")
 RUNTIME = [
     ("003C7EF0", "__builtin_delete",
      "operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)"),
+    ("003C7F0C", "__builtin_vec_delete",
+     "operator delete[]: next to __builtin_delete; gun's member dtors free owned buffers with it"),
+    ("003C7EA0", "__builtin_new",
+     "operator new: records the caller's $ra, then allocates; called with a class size (handheld_item: 0xD8)"),
 ]
 
 

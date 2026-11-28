@@ -1,6 +1,8 @@
 # Recovered C++ names (tools/names.py; regenerate, don't edit by hand).
 # kind  addr  name  # evidence
 alias    003C7EF0  __builtin_delete  # operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)
+alias    003C7F0C  __builtin_vec_delete  # operator delete[]: next to __builtin_delete; gun's member dtors free owned buffers with it
+alias    003C7EA0  __builtin_new  # operator new: records the caller's $ra, then allocates; called with a class size (handheld_item: 0xD8)
 alias    0013DE4C  _$_13ai_locomotion  # ai_locomotion::~ai_locomotion
 alias    00145BA0  _$_31ai_locomotion_command_processor  # ai_locomotion_command_processor::~ai_locomotion_command_processor
 alias    00149214  _$_31ai_locomotion_vehicle_commander  # ai_locomotion_vehicle_commander::~ai_locomotion_vehicle_commander
@@ -29,6 +31,7 @@ alias    00310028  _$_10C_00650BC0  # C_00650BC0's destructor
 alias    00313884  _$_10C_00650678  # C_00650678's destructor
 vtable   00651680  C_00651680::vtable  # 1-slot vtable stored by C_006513D8's destructor: an empty base whose only virtual is its destructor (vptr at 0)
 alias    00343A48  _$_10C_00651680  # C_00651680 (empty root base) destructor: slot 0 of D_00651680
+alias    0033812C  _$_14class_0033812C  # dtor of the ref-counted object gun_beam_part::f58 points to (delete calls it with in_chrg 3)
 method   0013DB84  ai_locomotion::vfunc_00  # slot 0 of root class ai_locomotion's vtable (D_00630290)
 method   0013DC90  ai_locomotion::vfunc_01  # slot 1 of root class ai_locomotion's vtable (D_00630290)
 function 0013DD94  ai_locomotion::ai_locomotion  # pretty-function string 0x629148
