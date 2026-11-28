@@ -202,12 +202,24 @@ def uncommitted():
     return rm - add
 
 
+GAIN_CACHE = {}   # commit hash -> functions it placed (INCLUDE_ASM lines removed - added under src/)
+
+
+def commit_gain(h):
+    if h not in GAIN_CACHE:
+        d = sh("git", "show", h, "-U0", "--format=", "--", "src")
+        rm = sum(1 for l in d.splitlines() if l.startswith("-INCLUDE_ASM("))
+        add = sum(1 for l in d.splitlines() if l.startswith("+INCLUDE_ASM("))
+        GAIN_CACHE[h] = rm - add
+    return GAIN_CACHE[h]
+
+
 def commits():
+    """Commits of the last 36 h; gain is counted from the diff, not the message."""
     out = []
     for l in sh("git", "log", "--since=36 hours ago", "--format=%ct|%h|%s").splitlines():
         t, h, s = l.split("|", 2)
-        g = re.search(r"\(\+(\d+)\)|^\+(\d+)\b|\+(\d+)\)", s)
-        out.append({"t": int(t), "h": h, "s": s[:110], "gain": int(next(x for x in g.groups() if x)) if g else 0})
+        out.append({"t": int(t), "h": h, "s": s[:110], "gain": commit_gain(h)})
     return out[::-1]
 
 
