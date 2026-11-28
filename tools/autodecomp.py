@@ -400,6 +400,26 @@ def privatize(code, name):
     return m2c_batch.privatize(code, name)
 
 
+_CXX = None
+
+
+def cxx_symbols():
+    """gcc 2.9 symbols of the recovered classes (names.txt) -> game address:
+    `_vt$<len><class>` for each named vtable. The link scripts alias the same
+    names (see configure.py), so real C++ classes resolve like D_/func_ ones."""
+    global _CXX
+    if _CXX is None:
+        _CXX = {}
+        p = ROOT / "names.txt"
+        if p.exists():
+            for line in p.read_text().splitlines():
+                f = line.split()
+                if len(f) >= 3 and f[0] == "vtable" and f[2].endswith("::vtable"):
+                    cls = f[2][:-len("::vtable")]
+                    _CXX[f"_vt${len(cls)}{cls}"] = int(f[1], 16)
+    return _CXX
+
+
 def _compile_link(code, workdir, addr=None):
     """compile_words' compile/assemble/link steps: (object or linked ELF
     path, offsets to mask, asm text), or None."""
@@ -435,10 +455,13 @@ def _compile_link(code, workdir, addr=None):
         # (never the object's own symbols: .pdr relocations name the function itself)
         own = set(subprocess.run([str(BIN / "mips-linux-gnu-nm"), "--defined-only", "-j", o],
                                  capture_output=True, text=True).stdout.split())
+        cxx = cxx_symbols()
         for sym in set(relocs.values()) | set(re.findall(r"^[0-9a-f]{8} R_MIPS_\w+\s+(\S+)", every, re.M)):
             m = re.fullmatch(r"\w*?_([0-9A-F]{8})(?:\+0x[0-9a-f]+|-0x[0-9a-f]+)?", sym)
             name = sym.split("+")[0].split("-")[0]
-            if m and not name.startswith(".") and name not in own:
+            if name in cxx and name not in own:
+                defs[name] = cxx[name]
+            elif m and not name.startswith(".") and name not in own:
                 defs[name] = int(m.group(1), 16)
         linked = os.path.join(workdir, "t.elf")
         # as cc.sh: gas gives .text 16-byte alignment, the game's code has 4

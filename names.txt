@@ -1,0 +1,375 @@
+# Recovered C++ names (tools/names.py; regenerate, don't edit by hand).
+# kind  addr  name  # evidence
+function 0013DD94  ai_locomotion::ai_locomotion  # pretty-function string 0x629148
+function 0013DE4C  ai_locomotion::~ai_locomotion  # pretty-function string 0x629188
+method   0013EFC4  ai_locomotion::vfunc_17  # ai_locomotion's vtable slot 17, inherited unchanged by 1 derived
+method   00140230  ai_locomotion::vfunc_47  # ai_locomotion's vtable slot 47, inherited unchanged by 1 derived
+method   0014221C  ai_locomotion::vfunc_08  # only in ai_locomotion's vtable (D_00630290), slot 8
+method   00143A18  ai_locomotion::vfunc_04  # ai_locomotion's vtable slot 4, inherited unchanged by 1 derived
+method   00143A30  ai_locomotion::vfunc_05  # ai_locomotion's vtable slot 5, inherited unchanged by 1 derived
+method   00143A44  ai_locomotion::vfunc_84  # only in ai_locomotion's vtable (D_00630290), slot 84
+method   00143FC8  ai_locomotion::vfunc_85  # only in ai_locomotion's vtable (D_00630290), slot 85
+method   00145A54  ai_locomotion::vfunc_53  # only in ai_locomotion's vtable (D_00630290), slot 53
+method   00145A88  ai_locomotion::vfunc_54  # only in ai_locomotion's vtable (D_00630290), slot 54
+function 00145B30  ai_locomotion_command_processor::ai_locomotion_command_processor  # pretty-function string 0x6294A0
+function 00145BA0  ai_locomotion_command_processor::~ai_locomotion_command_processor  # pretty-function string 0x629508
+method   00145D38  ai_locomotion_command_processor::vfunc_17  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 17
+method   0014605C  ai_locomotion_command_processor::vfunc_18  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 18
+method   0014609C  ai_locomotion_command_processor::vfunc_19  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 19
+method   00146168  ai_locomotion_command_processor::vfunc_21  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 21
+method   00146210  ai_locomotion_command_processor::vfunc_22  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 22
+method   001462C8  ai_locomotion_command_processor::vfunc_23  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 23
+method   001462FC  ai_locomotion_command_processor::vfunc_03  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 3
+method   00146304  ai_locomotion_command_processor::vfunc_12  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 12
+method   00146428  ai_locomotion_command_processor::vfunc_14  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 14
+method   001465AC  ai_locomotion_command_processor::vfunc_13  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 13
+method   00146800  ai_locomotion_command_processor::vfunc_05  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 5
+method   00146844  ai_locomotion_command_processor::vfunc_04  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 4
+method   00146888  ai_locomotion_command_processor::vfunc_06  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 6
+method   001468BC  ai_locomotion_command_processor::vfunc_08  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 8
+method   001468C4  ai_locomotion_command_processor::vfunc_59  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 59
+method   00147194  ai_locomotion_command_processor::vfunc_83  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 83
+method   0014737C  ai_locomotion_command_processor::vfunc_50  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 50
+method   00147564  ai_locomotion_command_processor::vfunc_60  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 60
+method   0014765C  ai_locomotion_command_processor::vfunc_61  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 61
+method   00147790  ai_locomotion_command_processor::vfunc_62  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 62
+method   00147888  ai_locomotion_command_processor::vfunc_65  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 65
+method   00147A4C  ai_locomotion_command_processor::vfunc_63  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 63
+method   00147B44  ai_locomotion_command_processor::vfunc_64  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 64
+method   00147D08  ai_locomotion_command_processor::vfunc_67  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 67
+method   00147E00  ai_locomotion_command_processor::vfunc_68  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 68
+method   0014815C  ai_locomotion_command_processor::vfunc_70  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 70
+method   001481EC  ai_locomotion_command_processor::vfunc_53  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 53
+method   00148220  ai_locomotion_command_processor::vfunc_54  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 54
+method   001482A0  ai_locomotion_command_processor::vfunc_84  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 84
+method   0014838C  ai_locomotion_command_processor::vfunc_85  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 85
+method   0014847C  ai_locomotion_command_processor::vfunc_89  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 89
+method   00148498  ai_locomotion_command_processor::vfunc_47  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 47
+method   001484E8  ai_locomotion_command_processor::vfunc_69  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 69
+method   0014851C  ai_locomotion_command_processor::vfunc_87  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 87
+function 00149214  ai_locomotion_vehicle_commander::~ai_locomotion_vehicle_commander  # pretty-function string 0x629958
+method   0014935C  ai_locomotion_vehicle_commander::vfunc_04  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 4
+method   001493E0  ai_locomotion_vehicle_commander::vfunc_05  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 5
+method   00149AE0  ai_locomotion_vehicle_commander::vfunc_08  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 8
+method   00149B78  ai_locomotion_vehicle_commander::vfunc_13  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 13
+method   00149D8C  ai_locomotion_vehicle_commander::vfunc_01  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 1
+method   00149DA8  ai_locomotion_vehicle_commander::vfunc_00  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 0
+method   00149DC4  ai_locomotion_vehicle_commander::vfunc_02  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 2
+method   00149E08  ai_locomotion_vehicle_commander::vfunc_03  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 3
+method   00149E70  ai_locomotion_vehicle_commander::vfunc_18  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 18
+method   0014AE6C  ai_locomotion_vehicle_commander::vfunc_17  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 17
+method   0014AE74  ai_locomotion_vehicle_commander::vfunc_20  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 20
+method   0014AEB4  ai_locomotion_vehicle_commander::vfunc_21  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 21
+method   0014AF2C  ai_locomotion_vehicle_commander::vfunc_23  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 23
+method   0014B3F0  ai_locomotion_vehicle_commander::vfunc_24  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 24
+method   0014B874  ai_locomotion_vehicle_commander::vfunc_10  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 10
+method   0014B970  ai_locomotion_vehicle_commander::vfunc_28  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 28
+method   001A7CFC  ai_locomotion::vfunc_16  # ai_locomotion's vtable slot 16, inherited unchanged by 1 derived
+method   001A7D40  ai_locomotion::vfunc_30  # ai_locomotion's vtable slot 30, inherited unchanged by 2 derived
+method   001A7D48  ai_locomotion::vfunc_31  # ai_locomotion's vtable slot 31, inherited unchanged by 2 derived
+method   001A7D50  ai_locomotion::vfunc_32  # ai_locomotion's vtable slot 32, inherited unchanged by 2 derived
+method   001A7D58  ai_locomotion::vfunc_33  # ai_locomotion's vtable slot 33, inherited unchanged by 2 derived
+method   001A7D60  ai_locomotion::vfunc_34  # ai_locomotion's vtable slot 34, inherited unchanged by 2 derived
+method   001A7D68  ai_locomotion::vfunc_35  # ai_locomotion's vtable slot 35, inherited unchanged by 2 derived
+method   001A7D70  ai_locomotion::vfunc_36  # ai_locomotion's vtable slot 36, inherited unchanged by 2 derived
+method   001A7D78  ai_locomotion::vfunc_37  # ai_locomotion's vtable slot 37, inherited unchanged by 2 derived
+method   001A7D80  ai_locomotion::vfunc_38  # ai_locomotion's vtable slot 38, inherited unchanged by 2 derived
+method   001A7D88  ai_locomotion::vfunc_39  # ai_locomotion's vtable slot 39, inherited unchanged by 2 derived
+method   001A7D90  ai_locomotion::vfunc_40  # ai_locomotion's vtable slot 40, inherited unchanged by 2 derived
+method   001A7D98  ai_locomotion::vfunc_41  # ai_locomotion's vtable slot 41, inherited unchanged by 2 derived
+method   001A7DA0  ai_locomotion::vfunc_42  # ai_locomotion's vtable slot 42, inherited unchanged by 2 derived
+method   001A7DA8  ai_locomotion::vfunc_43  # ai_locomotion's vtable slot 43, inherited unchanged by 2 derived
+method   001A7DB0  ai_locomotion::vfunc_44  # ai_locomotion's vtable slot 44, inherited unchanged by 2 derived
+method   001A7DB8  ai_locomotion::vfunc_45  # ai_locomotion's vtable slot 45, inherited unchanged by 2 derived
+method   001A7DC0  ai_locomotion::vfunc_46  # ai_locomotion's vtable slot 46, inherited unchanged by 2 derived
+method   001A7F2C  ai_locomotion_command_processor::vfunc_20  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 20
+method   001A7FC4  ai_locomotion_command_processor::vfunc_88  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 88
+method   001A7FCC  ai_locomotion_command_processor::vfunc_86  # only in ai_locomotion_command_processor's vtable (D_0062FFB0), slot 86
+method   001A81C4  ai_locomotion_vehicle_commander::vfunc_14  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 14
+method   001A81CC  ai_locomotion_vehicle_commander::vfunc_15  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 15
+method   001A81D4  ai_locomotion_vehicle_commander::vfunc_16  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 16
+method   001A81DC  ai_locomotion_vehicle_commander::vfunc_29  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 29
+method   001A81E4  ai_locomotion_vehicle_commander::vfunc_19  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 19
+function 001B0B50  ai_locomotion_commander::ai_locomotion_commander  # pretty-function string 0x630D80
+function 001B0B9C  ai_locomotion_commander::~ai_locomotion_commander  # pretty-function string 0x630DF0
+method   001B0C68  ai_locomotion_commander::vfunc_08  # only in ai_locomotion_commander's vtable (D_00637C60), slot 8
+method   001B0E38  ai_locomotion_commander::vfunc_11  # ai_locomotion_commander's vtable slot 11, inherited unchanged by 1 derived
+method   001B0EFC  ai_locomotion_commander::vfunc_12  # ai_locomotion_commander's vtable slot 12, inherited unchanged by 1 derived
+method   001B0FC0  ai_locomotion_commander::vfunc_09  # ai_locomotion_commander's vtable slot 9, inherited unchanged by 4 derived
+method   001B1284  ai_locomotion_commander::vfunc_01  # ai_locomotion_commander's vtable slot 1, inherited unchanged by 3 derived
+method   001B128C  ai_locomotion_commander::vfunc_00  # ai_locomotion_commander's vtable slot 0, inherited unchanged by 3 derived
+method   001B1294  ai_locomotion_commander::vfunc_02  # ai_locomotion_commander's vtable slot 2, inherited unchanged by 2 derived
+method   001B12B4  ai_locomotion_commander::vfunc_03  # ai_locomotion_commander's vtable slot 3, inherited unchanged by 2 derived
+method   001B1324  ai_locomotion_walk_commander::vfunc_19  # ai_locomotion_walk_commander's vtable slot 19, inherited unchanged by 2 derived
+method   001B14C0  ai_locomotion_walk_commander::vfunc_28  # ai_locomotion_walk_commander's vtable slot 28, inherited unchanged by 2 derived
+function 001B14C8  ai_locomotion_walk_commander::ai_locomotion_walk_commander  # pretty-function string 0x630E40
+function 001B1528  ai_locomotion_walk_commander::~ai_locomotion_walk_commander  # pretty-function string 0x630EB8
+method   001B1594  ai_locomotion_walk_commander::vfunc_29  # ai_locomotion_walk_commander's vtable slot 29, inherited unchanged by 1 derived
+method   001B16FC  ai_locomotion_walk_commander::vfunc_04  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 4
+method   001B1E90  ai_locomotion_walk_commander::vfunc_06  # ai_locomotion_walk_commander's vtable slot 6, inherited unchanged by 2 derived
+method   001B1E98  ai_locomotion_walk_commander::vfunc_11  # ai_locomotion_walk_commander's vtable slot 11, inherited unchanged by 2 derived
+method   001B1F60  ai_locomotion_walk_commander::vfunc_12  # ai_locomotion_walk_commander's vtable slot 12, inherited unchanged by 2 derived
+method   001B2028  ai_locomotion_walk_commander::vfunc_07  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 7
+method   001B249C  ai_locomotion_walk_commander::vfunc_25  # ai_locomotion_walk_commander's vtable slot 25, inherited unchanged by 2 derived
+method   001B25A0  ai_locomotion_walk_commander::vfunc_26  # ai_locomotion_walk_commander's vtable slot 26, inherited unchanged by 1 derived
+method   001B25E4  ai_locomotion_walk_commander::vfunc_08  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 8
+method   001B267C  ai_locomotion_walk_commander::vfunc_30  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 30
+method   001B27B0  ai_locomotion_walk_commander::vfunc_31  # ai_locomotion_walk_commander's vtable slot 31, inherited unchanged by 2 derived
+method   001B2840  ai_locomotion_walk_commander::vfunc_32  # ai_locomotion_walk_commander's vtable slot 32, inherited unchanged by 2 derived
+method   001B2934  ai_locomotion_walk_commander::vfunc_33  # ai_locomotion_walk_commander's vtable slot 33, inherited unchanged by 2 derived
+method   001B2A18  ai_locomotion_walk_commander::vfunc_13  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 13
+method   001B2AE4  ai_locomotion_walk_commander::vfunc_14  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 14
+method   001B2C38  ai_locomotion_walk_commander::vfunc_15  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 15
+method   001B2DA0  ai_locomotion_walk_commander::vfunc_16  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 16
+method   001B2F50  ai_locomotion_walk_commander::vfunc_17  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 17
+method   001B2F58  ai_locomotion_walk_commander::vfunc_23  # ai_locomotion_walk_commander's vtable slot 23, inherited unchanged by 2 derived
+method   001B31BC  ai_locomotion_walk_commander::vfunc_24  # ai_locomotion_walk_commander's vtable slot 24, inherited unchanged by 2 derived
+method   001B33E0  ai_locomotion_walk_commander::vfunc_20  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 20
+method   001B340C  ai_locomotion_walk_commander::vfunc_21  # only in ai_locomotion_walk_commander's vtable (D_00634A98), slot 21
+function 001B3438  ai_locomotion_adv_walk_commander::ai_locomotion_adv_walk_commander  # pretty-function string 0x630F90
+function 001B3484  ai_locomotion_adv_walk_commander::~ai_locomotion_adv_walk_commander  # pretty-function string 0x631010
+method   001B34F0  ai_locomotion_adv_walk_commander::vfunc_04  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 4
+method   001B350C  ai_locomotion_adv_walk_commander::vfunc_07  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 7
+method   001B3528  ai_locomotion_adv_walk_commander::vfunc_08  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 8
+method   001B3560  ai_locomotion_adv_walk_commander::vfunc_30  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 30
+method   001B357C  ai_locomotion_adv_walk_commander::vfunc_13  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 13
+method   001B3598  ai_locomotion_adv_walk_commander::vfunc_14  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 14
+method   001B35B4  ai_locomotion_adv_walk_commander::vfunc_15  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 15
+method   001B35D0  ai_locomotion_adv_walk_commander::vfunc_16  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 16
+method   001B35EC  ai_locomotion_adv_walk_commander::vfunc_17  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 17
+method   001B35F4  ai_locomotion_adv_walk_commander::vfunc_20  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 20
+method   001B3620  ai_locomotion_adv_walk_commander::vfunc_21  # only in ai_locomotion_adv_walk_commander's vtable (D_00634978), slot 21
+function 001B3850  ai_locomotion_doc_ock_commander::~ai_locomotion_doc_ock_commander  # pretty-function string 0x6310F8
+method   001B3B0C  ai_locomotion_doc_ock_commander::vfunc_04  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 4
+method   001B5254  ai_locomotion_doc_ock_commander::vfunc_05  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 5
+method   001B6620  ai_locomotion_doc_ock_commander::vfunc_14  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 14
+method   001B67D0  ai_locomotion_doc_ock_commander::vfunc_15  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 15
+method   001B93CC  ai_locomotion_doc_ock_commander::vfunc_29  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 29
+method   001B93D4  ai_locomotion_doc_ock_commander::vfunc_07  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 7
+method   001B93F0  ai_locomotion_doc_ock_commander::vfunc_08  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 8
+method   001B9428  ai_locomotion_doc_ock_commander::vfunc_30  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 30
+method   001B9DDC  ai_locomotion_doc_ock_commander::vfunc_13  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 13
+method   001B9EA8  ai_locomotion_doc_ock_commander::vfunc_16  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 16
+method   001B9EC4  ai_locomotion_doc_ock_commander::vfunc_27  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 27
+method   001B9F88  ai_locomotion_doc_ock_commander::vfunc_17  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 17
+method   001B9F90  ai_locomotion_doc_ock_commander::vfunc_20  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 20
+method   001B9FBC  ai_locomotion_doc_ock_commander::vfunc_21  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 21
+method   001BA04C  ai_locomotion_doc_ock_commander::vfunc_26  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 26
+method   001BA890  ai_locomotion_doc_ock_commander::vfunc_02  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 2
+method   001BA8AC  ai_locomotion_doc_ock_commander::vfunc_03  # only in ai_locomotion_doc_ock_commander's vtable (D_006339C0), slot 3
+method   001FB610  ai_locomotion_commander::vfunc_04  # only in ai_locomotion_commander's vtable (D_00637C60), slot 4
+method   001FB618  ai_locomotion_commander::vfunc_05  # ai_locomotion_commander's vtable slot 5, inherited unchanged by 2 derived
+method   001FB620  ai_locomotion_commander::vfunc_06  # ai_locomotion_commander's vtable slot 6, inherited unchanged by 1 derived
+method   001FB628  ai_locomotion_commander::vfunc_07  # ai_locomotion_commander's vtable slot 7, inherited unchanged by 1 derived
+method   001FB648  ai_locomotion_commander::vfunc_10  # ai_locomotion_commander's vtable slot 10, inherited unchanged by 3 derived
+method   001FB650  ai_locomotion_walk_commander::vfunc_18  # ai_locomotion_walk_commander's vtable slot 18, inherited unchanged by 2 derived
+method   001FB658  ai_locomotion_vehicle_commander::vfunc_25  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 25
+method   001FB660  ai_locomotion_vehicle_commander::vfunc_26  # only in ai_locomotion_vehicle_commander's vtable (D_0062F7B8), slot 26
+function 00209420  anim_info::operator=  # pretty-function string 0x638640
+method   00256FB4  ai_locomotion_spiderman::vfunc_66  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 66
+function 0025C078  ai_locomotion_spiderman::ai_locomotion_spiderman  # pretty-function string 0x641060
+function 0025D02C  ai_locomotion_spiderman::~ai_locomotion_spiderman  # pretty-function string 0x6410C0
+method   00261680  ai_locomotion_spiderman::vfunc_10  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 10
+method   002767C8  ai_locomotion_spiderman::vfunc_13  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 13
+method   00276BDC  ai_locomotion_spiderman::vfunc_83  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 83
+method   00276F74  ai_locomotion_spiderman::vfunc_16  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 16
+method   00284650  ai_locomotion_spiderman::vfunc_51  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 51
+method   002846E4  ai_locomotion_spiderman::vfunc_52  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 52
+method   00286AFC  ai_locomotion_spiderman::vfunc_08  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 8
+method   00286B04  ai_locomotion_spiderman::vfunc_90  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 90
+method   00286B0C  ai_locomotion_spiderman::vfunc_84  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 84
+method   00286B30  ai_locomotion_spiderman::vfunc_85  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 85
+method   00286EA8  ai_locomotion_spiderman::vfunc_71  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 71
+method   002870D8  ai_locomotion_spiderman::vfunc_03  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 3
+method   0028A950  ai_locomotion_spiderman::vfunc_69  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 69
+method   002A1558  ai_locomotion_spiderman::vfunc_54  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 54
+method   002A2D94  ai_locomotion_spiderman::vfunc_53  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 53
+method   002A3B64  ai_locomotion_spiderman::vfunc_07  # only in ai_locomotion_spiderman's vtable (D_006432B8), slot 7
+function 0030429C  skeleton_interface::~skeleton_interface  # pretty-function string 0x6480E8
+method   0030430C  skeleton_interface::vfunc_09  # only in skeleton_interface's vtable (D_0064BF18), slot 9
+method   0030433C  skeleton_interface::vfunc_07  # only in skeleton_interface's vtable (D_0064BF18), slot 7
+function 00304790  animation_interface::animation_interface  # pretty-function string 0x648160
+function 003047F8  animation_interface::~animation_interface  # pretty-function string 0x648198
+method   00304960  animation_interface::vfunc_09  # only in animation_interface's vtable (D_0064E938), slot 9
+method   00304B38  animation_interface::vfunc_07  # only in animation_interface's vtable (D_0064E938), slot 7
+function 00309F60  switch_obj::switch_obj  # pretty-function string 0x6483E0
+method   00309FBC  switch_obj::vfunc_08  # only in switch_obj's vtable (D_0064B480), slot 8
+method   00309FC4  switch_obj::vfunc_101  # only in switch_obj's vtable (D_0064B480), slot 101
+method   00309FCC  switch_obj::vfunc_167  # only in switch_obj's vtable (D_0064B480), slot 167
+method   0030A214  switch_obj::vfunc_86  # only in switch_obj's vtable (D_0064B480), slot 86
+method   0030A258  switch_obj::vfunc_04  # only in switch_obj's vtable (D_0064B480), slot 4
+method   0030A284  switch_obj::vfunc_82  # only in switch_obj's vtable (D_0064B480), slot 82
+function 00319D44  conglomerate_clone::conglomerate_clone  # pretty-function string 0x648FC0
+function 00319D90  conglomerate_clone::~conglomerate_clone  # pretty-function string 0x649008
+method   00319DEC  conglomerate_clone::vfunc_04  # only in conglomerate_clone's vtable (D_0064C5A0), slot 4
+method   00319ED0  conglomerate_clone::vfunc_155  # conglomerate_clone's vtable slot 155, inherited unchanged by 1 derived
+method   00319EDC  conglomerate_clone::vfunc_156  # conglomerate_clone's vtable slot 156, inherited unchanged by 1 derived
+method   00319EE4  conglomerate_clone::vfunc_157  # conglomerate_clone's vtable slot 157, inherited unchanged by 1 derived
+method   00319EEC  conglomerate_clone::vfunc_96  # conglomerate_clone's vtable slot 96, inherited unchanged by 1 derived
+method   00319F50  conglomerate_clone::vfunc_107  # conglomerate_clone's vtable slot 107, inherited unchanged by 1 derived
+method   00319FF4  conglomerate_clone::vfunc_108  # conglomerate_clone's vtable slot 108, inherited unchanged by 1 derived
+method   0031A154  conglomerate_clone::vfunc_104  # only in conglomerate_clone's vtable (D_0064C5A0), slot 104
+method   0031A66C  conglomerate_clone::vfunc_76  # conglomerate_clone's vtable slot 76, inherited unchanged by 1 derived
+method   0031A688  conglomerate_clone::vfunc_77  # conglomerate_clone's vtable slot 77, inherited unchanged by 1 derived
+method   0031A6A4  conglomerate_clone::vfunc_78  # conglomerate_clone's vtable slot 78, inherited unchanged by 1 derived
+method   0031A6C0  conglomerate_clone::vfunc_79  # conglomerate_clone's vtable slot 79, inherited unchanged by 1 derived
+method   0031A6DC  conglomerate_clone::vfunc_80  # conglomerate_clone's vtable slot 80, inherited unchanged by 1 derived
+method   0031A6F8  conglomerate_clone::vfunc_81  # conglomerate_clone's vtable slot 81, inherited unchanged by 1 derived
+method   0031A714  conglomerate_clone::vfunc_10  # conglomerate_clone's vtable slot 10, inherited unchanged by 1 derived
+method   0031A730  conglomerate_clone::vfunc_82  # only in conglomerate_clone's vtable (D_0064C5A0), slot 82
+method   0031A9B4  conglomerate_clone::vfunc_167  # only in conglomerate_clone's vtable (D_0064C5A0), slot 167
+function 0031AB4C  dynamic_conglomerate_clone::dynamic_conglomerate_clone  # pretty-function string 0x649048
+function 0031ABB4  dynamic_conglomerate_clone::~dynamic_conglomerate_clone  # pretty-function string 0x6490A0
+method   0031AC48  dynamic_conglomerate_clone::vfunc_04  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 4
+method   0031B654  dynamic_conglomerate_clone::vfunc_97  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 97
+method   0031B670  dynamic_conglomerate_clone::vfunc_98  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 98
+method   0031B6F4  dynamic_conglomerate_clone::vfunc_99  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 99
+method   0031B778  dynamic_conglomerate_clone::vfunc_152  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 152
+method   0031B7D4  dynamic_conglomerate_clone::vfunc_153  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 153
+method   0031BAB4  dynamic_conglomerate_clone::vfunc_104  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 104
+method   0031BB50  dynamic_conglomerate_clone::vfunc_06  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 6
+method   0031BB58  dynamic_conglomerate_clone::vfunc_08  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 8
+method   0031BB60  dynamic_conglomerate_clone::vfunc_82  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 82
+method   0031BC38  dynamic_conglomerate_clone::vfunc_167  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 167
+method   0032391C  conglomerate::vfunc_05  # only in conglomerate's vtable (D_0064EF48), slot 5
+function 00323984  conglomerate::~conglomerate  # pretty-function string 0x6492F8
+method   00323B54  conglomerate::vfunc_107  # only in conglomerate's vtable (D_0064EF48), slot 107
+method   00323E28  conglomerate::vfunc_152  # only in conglomerate's vtable (D_0064EF48), slot 152
+method   00323FCC  conglomerate::vfunc_154  # only in conglomerate's vtable (D_0064EF48), slot 154
+method   00323FF8  conglomerate::vfunc_14  # only in conglomerate's vtable (D_0064EF48), slot 14
+method   0032413C  conglomerate::vfunc_102  # only in conglomerate's vtable (D_0064EF48), slot 102
+method   003242CC  conglomerate::vfunc_88  # only in conglomerate's vtable (D_0064EF48), slot 88
+method   00324308  conglomerate::vfunc_91  # only in conglomerate's vtable (D_0064EF48), slot 91
+method   00324324  conglomerate::vfunc_94  # only in conglomerate's vtable (D_0064EF48), slot 94
+method   00324340  conglomerate::vfunc_92  # only in conglomerate's vtable (D_0064EF48), slot 92
+method   00324354  conglomerate::vfunc_93  # only in conglomerate's vtable (D_0064EF48), slot 93
+method   003246F8  conglomerate::vfunc_168  # only in conglomerate's vtable (D_0064EF48), slot 168
+method   00324790  conglomerate::vfunc_169  # only in conglomerate's vtable (D_0064EF48), slot 169
+method   003247F8  conglomerate::vfunc_170  # only in conglomerate's vtable (D_0064EF48), slot 170
+method   00324814  conglomerate::vfunc_156  # only in conglomerate's vtable (D_0064EF48), slot 156
+method   003248F0  conglomerate::vfunc_155  # only in conglomerate's vtable (D_0064EF48), slot 155
+method   003249BC  conglomerate::vfunc_157  # only in conglomerate's vtable (D_0064EF48), slot 157
+method   00324A88  conglomerate::vfunc_111  # only in conglomerate's vtable (D_0064EF48), slot 111
+method   00324BF8  conglomerate::vfunc_113  # only in conglomerate's vtable (D_0064EF48), slot 113
+method   00324D68  conglomerate::vfunc_08  # only in conglomerate's vtable (D_0064EF48), slot 8
+method   00324D70  conglomerate::vfunc_119  # only in conglomerate's vtable (D_0064EF48), slot 119
+method   00325938  conglomerate::vfunc_103  # only in conglomerate's vtable (D_0064EF48), slot 103
+method   00325940  conglomerate::vfunc_104  # only in conglomerate's vtable (D_0064EF48), slot 104
+method   0032624C  conglomerate::vfunc_172  # only in conglomerate's vtable (D_0064EF48), slot 172
+method   00326254  conglomerate::vfunc_11  # only in conglomerate's vtable (D_0064EF48), slot 11
+method   00326390  conglomerate::vfunc_12  # only in conglomerate's vtable (D_0064EF48), slot 12
+method   003264CC  conglomerate::vfunc_147  # only in conglomerate's vtable (D_0064EF48), slot 147
+method   0032658C  conglomerate::vfunc_96  # only in conglomerate's vtable (D_0064EF48), slot 96
+method   00326688  conglomerate::vfunc_97  # only in conglomerate's vtable (D_0064EF48), slot 97
+method   00326708  conglomerate::vfunc_98  # only in conglomerate's vtable (D_0064EF48), slot 98
+method   003267D8  conglomerate::vfunc_99  # only in conglomerate's vtable (D_0064EF48), slot 99
+method   00326A68  conglomerate::vfunc_100  # only in conglomerate's vtable (D_0064EF48), slot 100
+method   00326A84  conglomerate::vfunc_132  # only in conglomerate's vtable (D_0064EF48), slot 132
+method   00326B44  conglomerate::vfunc_04  # only in conglomerate's vtable (D_0064EF48), slot 4
+method   00326E48  conglomerate::vfunc_82  # only in conglomerate's vtable (D_0064EF48), slot 82
+method   003277D8  conglomerate::vfunc_76  # only in conglomerate's vtable (D_0064EF48), slot 76
+method   003277F4  conglomerate::vfunc_77  # only in conglomerate's vtable (D_0064EF48), slot 77
+method   00327810  conglomerate::vfunc_78  # only in conglomerate's vtable (D_0064EF48), slot 78
+method   0032782C  conglomerate::vfunc_79  # only in conglomerate's vtable (D_0064EF48), slot 79
+method   00327848  conglomerate::vfunc_80  # only in conglomerate's vtable (D_0064EF48), slot 80
+method   00327864  conglomerate::vfunc_81  # only in conglomerate's vtable (D_0064EF48), slot 81
+method   00327880  conglomerate::vfunc_121  # only in conglomerate's vtable (D_0064EF48), slot 121
+method   00327888  conglomerate::vfunc_167  # only in conglomerate's vtable (D_0064EF48), slot 167
+method   00327890  conglomerate::vfunc_10  # only in conglomerate's vtable (D_0064EF48), slot 10
+method   003278AC  conglomerate::vfunc_115  # only in conglomerate's vtable (D_0064EF48), slot 115
+function 0033351C  gun::init_defaults  # pretty-function string 0x649D30
+function 0033353C  gun::gun  # pretty-function string 0x649D50
+function 00333808  gun::~gun  # pretty-function string 0x649D88
+method   00333A38  gun::vfunc_08  # only in gun's vtable (D_0064ACA0), slot 8
+method   00333C54  gun::vfunc_101  # only in gun's vtable (D_0064ACA0), slot 101
+method   003348DC  gun::vfunc_194  # only in gun's vtable (D_0064ACA0), slot 194
+method   003366CC  gun::vfunc_176  # only in gun's vtable (D_0064ACA0), slot 176
+method   0033674C  gun::vfunc_196  # only in gun's vtable (D_0064ACA0), slot 196
+method   0033765C  gun::vfunc_195  # only in gun's vtable (D_0064ACA0), slot 195
+method   00337B48  gun::vfunc_181  # only in gun's vtable (D_0064ACA0), slot 181
+method   00337B88  gun::vfunc_182  # only in gun's vtable (D_0064ACA0), slot 182
+method   00337BE4  gun::vfunc_183  # only in gun's vtable (D_0064ACA0), slot 183
+method   00337C34  gun::vfunc_184  # only in gun's vtable (D_0064ACA0), slot 184
+method   00337CA0  gun::vfunc_192  # only in gun's vtable (D_0064ACA0), slot 192
+method   00337D20  gun::vfunc_04  # only in gun's vtable (D_0064ACA0), slot 4
+method   00337D6C  gun::vfunc_82  # only in gun's vtable (D_0064ACA0), slot 82
+function 00339290  handheld_item::~handheld_item  # pretty-function string 0x649E78
+function 003392EC  handheld_item::init_defaults  # pretty-function string 0x649E98
+method   0033930C  handheld_item::vfunc_08  # only in handheld_item's vtable (D_0064F528), slot 8
+method   003394BC  handheld_item::vfunc_190  # handheld_item's vtable slot 190, inherited unchanged by 2 derived
+method   0033A000  handheld_item::vfunc_101  # handheld_item's vtable slot 101, inherited unchanged by 1 derived
+method   0033A544  handheld_item::vfunc_04  # only in handheld_item's vtable (D_0064F528), slot 4
+method   0033A5C4  handheld_item::vfunc_82  # only in handheld_item's vtable (D_0064F528), slot 82
+function 0033AC98  item::~item  # pretty-function string 0x649F48
+method   0033AD00  item::vfunc_08  # only in item's vtable (D_006500A0), slot 8
+method   0033B604  item::vfunc_101  # only in item's vtable (D_006500A0), slot 101
+method   0033BA8C  item::vfunc_176  # item's vtable slot 176, inherited unchanged by 2 derived
+method   0033BB7C  item::vfunc_04  # only in item's vtable (D_006500A0), slot 4
+method   0033BBB4  item::vfunc_82  # only in item's vtable (D_006500A0), slot 82
+method   00343A3C  skeleton_interface::vfunc_08  # only in skeleton_interface's vtable (D_0064BF18), slot 8
+method   003447B4  item::vfunc_180  # only in item's vtable (D_006500A0), slot 180
+method   003447BC  item::vfunc_181  # only in item's vtable (D_006500A0), slot 181
+method   003447C4  item::vfunc_182  # only in item's vtable (D_006500A0), slot 182
+method   003447CC  item::vfunc_183  # only in item's vtable (D_006500A0), slot 183
+method   003447D4  item::vfunc_184  # only in item's vtable (D_006500A0), slot 184
+method   003447E4  item::vfunc_01  # only in item's vtable (D_006500A0), slot 1
+method   00344818  conglomerate::vfunc_70  # only in conglomerate's vtable (D_0064EF48), slot 70
+method   00344824  conglomerate::vfunc_71  # only in conglomerate's vtable (D_0064EF48), slot 71
+method   0034482C  conglomerate::vfunc_16  # only in conglomerate's vtable (D_0064EF48), slot 16
+method   00344834  conglomerate::vfunc_153  # only in conglomerate's vtable (D_0064EF48), slot 153
+method   003448CC  conglomerate::vfunc_171  # only in conglomerate's vtable (D_0064EF48), slot 171
+method   003448F4  conglomerate::vfunc_01  # only in conglomerate's vtable (D_0064EF48), slot 1
+method   00344A40  conglomerate_clone::vfunc_16  # only in conglomerate_clone's vtable (D_0064C5A0), slot 16
+method   00344A48  conglomerate_clone::vfunc_21  # conglomerate_clone's vtable slot 21, inherited unchanged by 1 derived
+method   00344A50  conglomerate_clone::vfunc_01  # only in conglomerate_clone's vtable (D_0064C5A0), slot 1
+method   00344A58  dynamic_conglomerate_clone::vfunc_16  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 16
+method   00344A60  dynamic_conglomerate_clone::vfunc_22  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 22
+method   00344A68  dynamic_conglomerate_clone::vfunc_01  # only in dynamic_conglomerate_clone's vtable (D_0064C050), slot 1
+method   00344B60  switch_obj::vfunc_00  # only in switch_obj's vtable (D_0064B480), slot 0
+method   00344BB8  switch_obj::vfunc_16  # only in switch_obj's vtable (D_0064B480), slot 16
+method   00344BC0  switch_obj::vfunc_46  # only in switch_obj's vtable (D_0064B480), slot 46
+method   00344BC8  switch_obj::vfunc_01  # only in switch_obj's vtable (D_0064B480), slot 1
+method   00344BD0  switch_obj::vfunc_85  # only in switch_obj's vtable (D_0064B480), slot 85
+method   00344D38  gun::vfunc_51  # only in gun's vtable (D_0064ACA0), slot 51
+function 0039A774  thrown_item::init_defaults  # pretty-function string 0x65A2D0
+function 003A2A0C  melee_item::init_defaults  # pretty-function string 0x65A470
+function 003A2A2C  melee_item::melee_item  # pretty-function string 0x65A498
+function 003A2AFC  melee_item::~melee_item  # pretty-function string 0x65A4D8
+method   003A2B58  melee_item::vfunc_08  # only in melee_item's vtable (D_0065C658), slot 8
+method   003A2B60  melee_item::vfunc_194  # only in melee_item's vtable (D_0065C658), slot 194
+method   003A30F0  melee_item::vfunc_195  # only in melee_item's vtable (D_0065C658), slot 195
+method   003A314C  melee_item::vfunc_04  # only in melee_item's vtable (D_0065C658), slot 4
+method   003A31DC  melee_item::vfunc_82  # only in melee_item's vtable (D_0065C658), slot 82
+method   003CCBC4  melee_item::vfunc_53  # only in melee_item's vtable (D_0065C658), slot 53
+method   003CCBCC  melee_item::vfunc_181  # only in melee_item's vtable (D_0065C658), slot 181
+function 00431D24  link_system::init  # pretty-function string 0x6686D8
+vtable   0062F7B8  ai_locomotion_vehicle_commander::vtable  # stored by ai_locomotion_vehicle_commander::~ai_locomotion_vehicle_commander
+vtable   0062FFB0  ai_locomotion_command_processor::vtable  # stored by ai_locomotion_command_processor::ai_locomotion_command_processor, ai_locomotion_command_processor::~ai_locomotion_command_processor
+vtable   00630290  ai_locomotion::vtable  # stored by ai_locomotion::ai_locomotion, ai_locomotion::~ai_locomotion
+vtable   006339C0  ai_locomotion_doc_ock_commander::vtable  # stored by ai_locomotion_doc_ock_commander::~ai_locomotion_doc_ock_commander
+vtable   00634978  ai_locomotion_adv_walk_commander::vtable  # stored by ai_locomotion_adv_walk_commander::ai_locomotion_adv_walk_commander, ai_locomotion_adv_walk_commander::~ai_locomotion_adv_walk_commander
+vtable   00634A98  ai_locomotion_walk_commander::vtable  # stored by ai_locomotion_walk_commander::ai_locomotion_walk_commander, ai_locomotion_walk_commander::~ai_locomotion_walk_commander
+vtable   00637C60  ai_locomotion_commander::vtable  # stored by ai_locomotion_commander::ai_locomotion_commander, ai_locomotion_commander::~ai_locomotion_commander
+vtable   006432B8  ai_locomotion_spiderman::vtable  # stored by ai_locomotion_spiderman::ai_locomotion_spiderman, ai_locomotion_spiderman::~ai_locomotion_spiderman
+vtable   0064ACA0  gun::vtable  # stored by gun::gun, gun::~gun
+vtable   0064B480  switch_obj::vtable  # stored by switch_obj::switch_obj
+vtable   0064BF18  skeleton_interface::vtable  # stored by skeleton_interface::~skeleton_interface
+vtable   0064C050  dynamic_conglomerate_clone::vtable  # stored by dynamic_conglomerate_clone::dynamic_conglomerate_clone, dynamic_conglomerate_clone::~dynamic_conglomerate_clone
+vtable   0064C5A0  conglomerate_clone::vtable  # stored by conglomerate_clone::conglomerate_clone, conglomerate_clone::~conglomerate_clone
+vtable   0064E938  animation_interface::vtable  # stored by animation_interface::animation_interface, animation_interface::~animation_interface
+vtable   0064EF48  conglomerate::vtable  # stored by conglomerate::~conglomerate
+vtable   0064F528  handheld_item::vtable  # stored by handheld_item::~handheld_item
+vtable   006500A0  item::vtable  # stored by item::~item
+vtable   0065C658  melee_item::vtable  # stored by melee_item::melee_item, melee_item::~melee_item
+base     0062F7B8  ai_locomotion_vehicle_commander : ai_locomotion_commander  # ai_locomotion_vehicle_commander's ctor/dtor stores or calls ai_locomotion_commander's
+base     0062FFB0  ai_locomotion_command_processor : ai_locomotion  # ai_locomotion_command_processor's ctor/dtor stores or calls ai_locomotion's
+base     006339C0  ai_locomotion_doc_ock_commander : ai_locomotion_walk_commander  # ai_locomotion_doc_ock_commander's ctor/dtor stores or calls ai_locomotion_walk_commander's
+base     00634978  ai_locomotion_adv_walk_commander : ai_locomotion_walk_commander  # ai_locomotion_adv_walk_commander's ctor/dtor stores or calls ai_locomotion_walk_commander's
+base     00634A98  ai_locomotion_walk_commander : ai_locomotion_commander  # ai_locomotion_walk_commander's ctor/dtor stores or calls ai_locomotion_commander's
+base     006432B8  ai_locomotion_spiderman : ai_locomotion  # ai_locomotion_spiderman's ctor/dtor stores or calls ai_locomotion's
+base     0064ACA0  gun : handheld_item  # gun's ctor/dtor stores or calls handheld_item's
+base     0064BF18  skeleton_interface : D_006289A8  # skeleton_interface's ctor/dtor stores or calls D_006289A8's
+base     0064C050  dynamic_conglomerate_clone : conglomerate_clone  # dynamic_conglomerate_clone's ctor/dtor stores or calls conglomerate_clone's
+base     0064E938  animation_interface : D_006289A8  # animation_interface's ctor/dtor stores or calls D_006289A8's
+base     0064F528  handheld_item : item  # handheld_item's ctor/dtor stores or calls item's
+base     0065C658  melee_item : handheld_item  # melee_item's ctor/dtor stores or calls handheld_item's
