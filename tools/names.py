@@ -35,6 +35,8 @@ RUNTIME = [
      "operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)"),
     ("003C7F0C", "__builtin_vec_delete",
      "operator delete[]: next to __builtin_delete; gun's member dtors free owned buffers with it"),
+    ("0059E380", "__pure_virtual",
+     "fills the slots of pure virtual functions (D_00637C60 slots 13-16); jumps to __terminate (0x59FE40)"),
     ("003C7EA0", "__builtin_new",
      "operator new: records the caller's $ra, then allocates; called with a class size (handheld_item: 0xD8)"),
 ]
@@ -79,6 +81,7 @@ def main():
         for f in e["stores"]:
             stored_by[f].append(v)
 
+    runtime = {f"func_{a}" for a, _, _ in RUNTIME}
     funcs = {}      # func -> (name, evidence)
     for a, fns in refs.items():
         q = qualified(strs[a])
@@ -194,7 +197,7 @@ def main():
             continue
         for i, pfn in enumerate(slots):
             f = f"func_{pfn:08X}"
-            if not pfn or f in names:
+            if not pfn or f in names or f in runtime:
                 continue
             if base_slots is None:
                 names[f] = f"{cls}::vfunc_{i:02d}"
@@ -204,7 +207,7 @@ def main():
                 evid[f] = f"slot {i} of {cls}'s vtable overrides its base's"
 
     for f, occ in slot_of.items():
-        if f in names:
+        if f in names or f in runtime:
             continue
         vts = {v for v, _ in occ}
         if len(vts) == 1:

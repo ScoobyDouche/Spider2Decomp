@@ -15,18 +15,18 @@ class C_006513D8 : public C_00651680 {
 public:
     /* BEGIN VIRTUALS (tools/classgen.py) */
     virtual ~C_006513D8();                                            /*   0 override: func_0030A810 */
-    virtual int vfunc_01() __asm__("func_00343D34");                  /*   1 new */
-    virtual void vfunc_02() __asm__("func_00343A78");                 /*   2 new */
-    virtual void vfunc_03() __asm__("func_00343A84");                 /*   3 new */
-    virtual void vfunc_04() __asm__("func_0030A890");                 /*   4 new */
-    virtual void vfunc_05() __asm__("func_0030AA40");                 /*   5 new */
-    virtual void vfunc_06() __asm__("func_0030AA48");                 /*   6 new */
-    virtual void vfunc_07() __asm__("func_0030AA50");                 /*   7 new */
-    virtual int vfunc_08() __asm__("func_0030AA58");                  /*   8 new */
-    virtual void vfunc_09() __asm__("func_0030B5B0");                 /*   9 new */
-    virtual void vfunc_10() __asm__("func_0030D9E4");                 /*  10 new */
-    virtual void vfunc_11() __asm__("func_00343A8C");                 /*  11 new */
-    virtual void vfunc_12() __asm__("func_00343AB0");                 /*  12 new */
+    virtual int vfunc_01() __asm__("func_00343D34");                  /*   1 override */
+    virtual void vfunc_02() __asm__("func_00343A78");                 /*   2 override */
+    virtual void vfunc_03() __asm__("func_00343A84");                 /*   3 override */
+    virtual void vfunc_04() __asm__("func_0030A890");                 /*   4 override */
+    virtual void vfunc_05() __asm__("func_0030AA40");                 /*   5 override */
+    virtual void vfunc_06() __asm__("func_0030AA48");                 /*   6 override */
+    virtual void vfunc_07() __asm__("func_0030AA50");                 /*   7 override */
+    virtual int vfunc_08() __asm__("func_0030AA58");                  /*   8 override */
+    virtual void vfunc_09() __asm__("func_0030B5B0");                 /*   9 override */
+    virtual void vfunc_10() __asm__("func_0030D9E4");                 /*  10 override */
+    virtual void vfunc_11() __asm__("func_00343A8C");                 /*  11 override */
+    virtual void vfunc_12() __asm__("func_00343AB0");                 /*  12 override */
     virtual void vfunc_13() __asm__("func_00343AD4");                 /*  13 new */
     virtual void vfunc_14() __asm__("func_00343AF8");                 /*  14 new */
     virtual void vfunc_15() __asm__("func_00343B1C");                 /*  15 new */

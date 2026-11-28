@@ -30,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BEGIN = "    /* BEGIN VIRTUALS (tools/classgen.py) */"
 END = "    /* END VIRTUALS */"
+PURE_VIRTUAL = 0x59E380     # __pure_virtual: a slot holding it is `= 0`
 DECL = re.compile(r"virtual\s+(.+?)\b(vfunc_(\d+))\s*\((.*?)\)\s*(const\s*)?__asm__")
 
 
@@ -96,11 +97,12 @@ def main():
             if i == ds:
                 lines.append(f"    virtual ~{c['name']}();".ljust(70) + f"/* {i:3d} {kind}: func_{pfn:08X} */")
                 continue
-            if not pfn:
-                lines.append(f"    virtual void vfunc_{i:02d}() = 0;".ljust(70) + f"/* {i:3d} {kind}: pure */")
-                continue
             ret, args, const = sigs.get((root_of(c), i), ("void", "", ""))
             sp = "" if ret.endswith(("*", "&")) else " "
+            if not pfn or pfn == PURE_VIRTUAL:
+                d = f"    virtual {ret}{sp}vfunc_{i:02d}({args}){' ' + const if const else ''} = 0;"
+                lines.append(d.ljust(70) + f"/* {i:3d} {kind}: pure */")
+                continue
             d = f"    virtual {ret}{sp}vfunc_{i:02d}({args}){' ' + const if const else ''} __asm__(\"func_{pfn:08X}\");"
             lines.append(d.ljust(70) + f"/* {i:3d} {kind} */")
         lines.append(END)

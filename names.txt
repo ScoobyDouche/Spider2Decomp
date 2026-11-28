@@ -2,6 +2,7 @@
 # kind  addr  name  # evidence
 alias    003C7EF0  __builtin_delete  # operator delete: every deleting dtor calls it with `this` when in_chrg & 1 (ai_locomotion::~ai_locomotion)
 alias    003C7F0C  __builtin_vec_delete  # operator delete[]: next to __builtin_delete; gun's member dtors free owned buffers with it
+alias    0059E380  __pure_virtual  # fills the slots of pure virtual functions (D_00637C60 slots 13-16); jumps to __terminate (0x59FE40)
 alias    003C7EA0  __builtin_new  # operator new: records the caller's $ra, then allocates; called with a class size (handheld_item: 0xD8)
 alias    0013DE4C  _$_13ai_locomotion  # ai_locomotion::~ai_locomotion
 alias    00145BA0  _$_31ai_locomotion_command_processor  # ai_locomotion_command_processor::~ai_locomotion_command_processor
@@ -194,9 +195,14 @@ method   001B1284  ai_locomotion_commander::vfunc_01  # slot 1 of root class ai_
 method   001B128C  ai_locomotion_commander::vfunc_00  # slot 0 of root class ai_locomotion_commander's vtable (D_00637C60)
 method   001B1294  ai_locomotion_commander::vfunc_02  # slot 2 of root class ai_locomotion_commander's vtable (D_00637C60)
 method   001B12B4  ai_locomotion_commander::vfunc_03  # slot 3 of root class ai_locomotion_commander's vtable (D_00637C60)
-method   001B1324  ai_locomotion_walk_commander::vfunc_19  # slot 19 of ai_locomotion_walk_commander's vtable overrides its base's
-method   001B13C4  ai_locomotion_walk_commander::vfunc_27  # slot 27 of ai_locomotion_walk_commander's vtable overrides its base's
-method   001B14C0  ai_locomotion_walk_commander::vfunc_28  # slot 28 of ai_locomotion_walk_commander's vtable overrides its base's
+method   001B12D4  ai_locomotion_commander::vfunc_17  # slot 17 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B12DC  ai_locomotion_commander::vfunc_20  # slot 20 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B12F8  ai_locomotion_commander::vfunc_21  # slot 21 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B1314  ai_locomotion_commander::vfunc_23  # slot 23 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B131C  ai_locomotion_commander::vfunc_24  # slot 24 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B1324  ai_locomotion_commander::vfunc_19  # slot 19 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B13C4  ai_locomotion_commander::vfunc_27  # slot 27 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001B14C0  ai_locomotion_commander::vfunc_28  # slot 28 of root class ai_locomotion_commander's vtable (D_00637C60)
 function 001B14C8  ai_locomotion_walk_commander::ai_locomotion_walk_commander  # pretty-function string 0x630E40
 function 001B1528  ai_locomotion_walk_commander::~ai_locomotion_walk_commander  # pretty-function string 0x630EB8
 method   001B1594  ai_locomotion_walk_commander::vfunc_29  # slot 29 of ai_locomotion_walk_commander's vtable overrides its base's
@@ -257,9 +263,9 @@ method   001FB618  ai_locomotion_commander::vfunc_05  # slot 5 of root class ai_
 method   001FB620  ai_locomotion_commander::vfunc_06  # slot 6 of root class ai_locomotion_commander's vtable (D_00637C60)
 method   001FB628  ai_locomotion_commander::vfunc_07  # slot 7 of root class ai_locomotion_commander's vtable (D_00637C60)
 method   001FB648  ai_locomotion_commander::vfunc_10  # slot 10 of root class ai_locomotion_commander's vtable (D_00637C60)
-method   001FB650  ai_locomotion_walk_commander::vfunc_18  # slot 18 of ai_locomotion_walk_commander's vtable overrides its base's
-method   001FB658  ai_locomotion_vehicle_commander::vfunc_25  # slot 25 of ai_locomotion_vehicle_commander's vtable overrides its base's
-method   001FB660  ai_locomotion_vehicle_commander::vfunc_26  # slot 26 of ai_locomotion_vehicle_commander's vtable overrides its base's
+method   001FB650  ai_locomotion_commander::vfunc_18  # slot 18 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001FB658  ai_locomotion_commander::vfunc_25  # slot 25 of root class ai_locomotion_commander's vtable (D_00637C60)
+method   001FB660  ai_locomotion_commander::vfunc_26  # slot 26 of root class ai_locomotion_commander's vtable (D_00637C60)
 function 00209420  anim_info::operator=  # pretty-function string 0x638640
 method   00256FB4  ai_locomotion_spiderman::vfunc_66  # slot 66 of ai_locomotion_spiderman's vtable overrides its base's
 function 0025C078  ai_locomotion_spiderman::ai_locomotion_spiderman  # pretty-function string 0x641060

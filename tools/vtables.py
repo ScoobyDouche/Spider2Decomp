@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autodecomp as A
 
 ROOT = A.ROOT
-TEXT_END = A.GAME_END
+TEXT_END = 0x5A1D50     # end of .text: library code (__pure_virtual, 0x59E380) fills slots too
 INSN = re.compile(r"\*/\s+(\S+)\s+(.*)$")
 LO = re.compile(r"^\$(\d+), \$(\d+), %lo\((D_[0-9A-F]{8})\)$")
 SW = re.compile(r"^\$(\d+), (-?0x[0-9A-Fa-f]+|-?\d+)\(\$(\d+)\)$")
