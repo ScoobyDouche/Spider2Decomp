@@ -167,7 +167,48 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    argument register that has waited (`li $6,-1; move $4,$sp; lui $5; jal; addiu $5')
  - `ori $N,$sp,K' (an aligned frame slot's address) counts as $sp plus a constant, so a
    constant argument right after a call goes ahead of it
+ - no jump threading before the first CSE (toplev.c): the game keeps the label between
+   two inlined traced bodies, so a repeated string address is rebuilt per call
 
+diff --git a/ee/gcc/alias.c b/ee/gcc/alias.c
+index 18fb4de5..35e1d5db 100644
+--- a/ee/gcc/alias.c
++++ b/ee/gcc/alias.c
+@@ -92,6 +92,8 @@ static rtx fixed_scalar_and_varying_struct_p PROTO((rtx, rtx, int (*)(rtx)));
+ static int aliases_everything_p         PROTO((rtx));
+ static int write_dependence_p           PROTO((rtx, rtx, int));
+ 
++int sm2_alias_ctx = 1;
++
+ /* Set up all info needed to perform alias analysis on memory references.  */
+ 
+ #define SIZE_FOR_MODE(X) (GET_MODE_SIZE (GET_MODE (X)))
+@@ -897,7 +899,14 @@ base_alias_check (x, y, x_mode, y_mode)
+      can not alias a global.  */
+   if ((GET_CODE (x_base) == ADDRESS && GET_MODE (x_base) == Pmode)
+       || (GET_CODE (y_base) == ADDRESS && GET_MODE (y_base) == Pmode))
+-    return 0;
++    {
++      /* SM2 experiment: a stack slot vs an argument pointer.  */
++      if (getenv ("SM2_STKARG") && (sm2_alias_ctx & atoi (getenv ("SM2_STKARG")))
++	  && ((GET_MODE (x_base) == VOIDmode && GET_CODE (x_base) == ADDRESS)
++	      || (GET_MODE (y_base) == VOIDmode && GET_CODE (y_base) == ADDRESS)))
++	return 1;
++      return 0;
++    }
+ 
+   if (! flag_argument_noalias)
+     return 1;
+@@ -1198,6 +1207,9 @@ fixed_scalar_and_varying_struct_p (mem1, mem2, varies_p)
+ {
+   rtx mem1_addr = XEXP (mem1, 0);
+   rtx mem2_addr = XEXP (mem2, 0);
++
++  if (getenv ("SM2_NOFSVS"))
++    return NULL_RTX;
+   
+   if (MEM_SCALAR_P (mem1) && MEM_IN_STRUCT_P (mem2) 
+       && !varies_p (mem1_addr) && varies_p (mem2_addr))
 diff --git a/ee/gcc/calls.c b/ee/gcc/calls.c
 index c4e29c77..5ad2d89b 100644
 --- a/ee/gcc/calls.c
@@ -4163,7 +4204,7 @@ index e36ea092..c7b5cc2f 100644
  	      rtx temp1;
  	      rtx neglabel = gen_label_rtx ();
 diff --git a/ee/gcc/toplev.c b/ee/gcc/toplev.c
-index f3a5d54b..4f7c6263 100644
+index f3a5d54b..d66146dc 100644
 --- a/ee/gcc/toplev.c
 +++ b/ee/gcc/toplev.c
 @@ -3821,7 +3821,8 @@ rest_of_compilation (decl)
@@ -4176,7 +4217,18 @@ index f3a5d54b..4f7c6263 100644
        TIMEVAR (jump_time, cygnus_merge_blocks (insns));
      }
    /* END CYGNUS LOCAL */
-@@ -3851,8 +3852,10 @@ rest_of_compilation (decl)
+@@ -3847,12 +3848,20 @@ rest_of_compilation (decl)
+ 
+       TIMEVAR (cse_time, reg_scan (insns, max_reg_num (), 1));
+ 
+-      if (flag_thread_jumps)
++      /* SM2: the game's compiler does not thread jumps before the first
++	 CSE. Threading here deletes the label between two inlined traced
++	 bodies (`if (!flag) trace (str)`), so CSE keeps the string's address
++	 in a callee-saved register; the game rebuilds it for each call
++	 (gun::~gun). The pass after loop still threads. No matched file
++	 changes without it.  */
++      if (0 && flag_thread_jumps)
  	/* Hacks by tiemann & kenner.  */
  	TIMEVAR (jump_time, thread_jumps (insns, max_reg_num (), 1));
  
@@ -4187,7 +4239,7 @@ index f3a5d54b..4f7c6263 100644
        TIMEVAR (cse_time, delete_trivially_dead_insns (insns, max_reg_num ()));
  
        /* CYGNUS LOCAL law */
-@@ -3863,7 +3866,7 @@ rest_of_compilation (decl)
+@@ -3863,7 +3872,7 @@ rest_of_compilation (decl)
  					     !JUMP_AFTER_REGSCAN));
  	  if (optimize > 1)
  	    {
@@ -4196,7 +4248,7 @@ index f3a5d54b..4f7c6263 100644
  	      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
  	    }
  	}
-@@ -3896,7 +3899,9 @@ rest_of_compilation (decl)
+@@ -3896,7 +3905,9 @@ rest_of_compilation (decl)
        if (gcse_dump)
  	open_dump_file (".gcse", IDENTIFIER_POINTER (DECL_NAME (decl)));
        
@@ -4206,7 +4258,7 @@ index f3a5d54b..4f7c6263 100644
  
        /* If gcse altered any jumps, rerun jump optimizations to clean
  	 things up.  */
-@@ -3977,8 +3982,10 @@ rest_of_compilation (decl)
+@@ -3977,8 +3988,10 @@ rest_of_compilation (decl)
  					     JUMP_AFTER_REGSCAN));
  	  
  	  TIMEVAR (cse2_time, reg_scan (insns, max_reg_num (), 0));
@@ -4217,7 +4269,7 @@ index f3a5d54b..4f7c6263 100644
  	  /* CYGNUS LOCAL law */
  	  if (tem)
  	    {
-@@ -4365,6 +4372,11 @@ rest_of_compilation (decl)
+@@ -4365,6 +4378,11 @@ rest_of_compilation (decl)
    if (optimize > 0 && flag_delayed_branch)
      {
        TIMEVAR (dbr_sched_time, dbr_schedule (insns, rtl_dump_file));
