@@ -265,7 +265,14 @@ extern "C" int func_00421D10(void) {
     return (&D_00607230)->f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421D1C);
+struct Node { char pad[8]; Node *next; char p2[4]; void (*fn)(s32, s32, s32); };
+extern "C" Node *func_0033D2E8__00421D1C(Node *) __asm__("func_0033D2E8");
+struct It { Node *n; It(Node *p) : n(p) {} bool operator!=(const It &o) const { return n != o.n; } It &operator++() { n = func_0033D2E8__00421D1C(n); return *this; } Node *operator*() const { return n; } };
+struct List { s32 x; Node *h; It begin() { return It(h->next); } It end() { return It(h); } };
+extern "C" List *D_00607250__00421D1C __asm__("D_00607250");
+extern "C" void func_00421D1C(s32 a, s32 b, s32 c) {
+    for (It i = D_00607250__00421D1C->begin(), e = D_00607250__00421D1C->end(); i != e; ++i) (*i)->fn(a, b, c);
+}
 
 extern "C" int func_00421DA4(void) {
     return 0;

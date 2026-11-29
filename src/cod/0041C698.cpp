@@ -813,7 +813,14 @@ extern "C" void func_0041DC04(void *p, s32 a1, s32 a2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DC44);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041DD04);
+struct Node { char pad[8]; Node *next; char p2[4]; s32 val; };
+extern "C" Node *func_0033D2E8__0041DD04(Node *) __asm__("func_0033D2E8");
+struct It { Node *n; It(Node *p) : n(p) {} bool operator!=(const It &o) const { return n != o.n; } It &operator++() { n = func_0033D2E8__0041DD04(n); return *this; } Node *operator*() const { return n; } };
+struct List { Node *h; It begin() { return It(h->next); } It end() { return It(h); } };
+struct T { char pad[0x28]; void (*fn)(s32, T *, s32, s32); char p2[4]; List l; };
+extern "C" void func_0041DD04(T *t, s32 a, s32 b) {
+    for (It i = t->l.begin(), e = t->l.end(); i != e; ++i) t->fn(a, t, b, (*i)->val);
+}
 
 struct N_0041DD88 { char pad[0x13C]; s32 v; N_0041DD88 *next; };
 struct IB_0041DD88 {
