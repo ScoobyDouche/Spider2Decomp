@@ -3,7 +3,30 @@
 
 extern "C" M2C_UNK func_0041C818__ext() __asm__("func_0041C818");
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041C698);
+struct Rd { char pad[0x1F]; char mode; };
+extern "C" void func_003B2514__0041C698(Rd *, void *) __asm__("func_003B2514");
+extern "C" s32 *func_003B2A8C__0041C698(Rd *, s32, s32) __asm__("func_003B2A8C");
+struct Item { char pad[0xC]; s32 *data; s32 count; s32 pad2; s32 flags; };
+struct Vec { Item **begin; Item **end; };
+extern "C" Vec *D_00605D20__0041C698 __asm__("D_00605D20");
+
+extern "C" void func_0041C698(void) {
+    Rd rd;
+    func_003B2514__0041C698(&rd, ((void *)"all_slc_functions_mac"));
+    rd.mode = 40;
+    s32 *p = func_003B2A8C__0041C698(&rd, 0, 0) + 1;
+    Item **end = D_00605D20__0041C698->end;
+    for (Item **it = D_00605D20__0041C698->begin; it != end; it++) {
+        s32 n = *p++;
+        Item *e = *it;
+        e->count = n;
+        if (n > 0) {
+            e->data = p;
+            e->flags |= 1;
+            p += n;
+        }
+    }
+}
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

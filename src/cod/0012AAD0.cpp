@@ -283,8 +283,6 @@ __asm__(".section .rodata\n"
         "    .word 0x00000001\n"
         ".section .text");
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code_0012B4E4(...);
 extern "C" void func_00129DD0__0012B4E4(int) __asm__("func_00129DD0");
@@ -310,21 +308,18 @@ extern "C" void func_0012B4E4(s32 param_1,s32 param_2) {
       uVar5 = (**(code_0012B4E4 **)(iVar2 + 0x24))((int)piVar1 + (int)*(short *)(iVar2 + 0x20));
       func_002F7784__0012B4E4(uVar5,*(u32 *)(iVar6 + 0x2c));
     }
-    if (param_2 == 0) {
-      *(u32 *)(iVar6 + 0x2c) = 0;
-    }
-    else {
+    if (param_2 != 0) {
       uVar3 = *(u32 *)(iVar6 + 0x20);
       func_00129DD0__0012B4E4(param_1);
       *(u32 *)(iVar6 + 0x20) = uVar3;
       *(u8 *)(iVar6 + 0x3d) = 1;
     }
+    else {
+      *(u32 *)(iVar6 + 0x2c) = 0;
+    }
   }
   return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B4E4);
-#endif
 
 struct Unk0012B594_0;
 struct Unk0012B594_0 {

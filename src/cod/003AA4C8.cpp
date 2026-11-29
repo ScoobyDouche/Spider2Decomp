@@ -33,7 +33,21 @@ extern "C" s32 func_003AAFF4(L3A *l, K3A *k) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB068);
+struct Key { s64 w[4]; };
+static inline bool eq(const Key *a, const Key *b) {
+    for (u32 i = 0; i < 4; i++)
+        if (a->w[i] != b->w[i]) return false;
+    return true;
+}
+struct V { Key **begin; Key **end; };
+extern "C" Key *func_003AB068(V *v, Key *k) {
+
+    for (Key **it = v->begin; it != v->end; ++it) {
+        Key *e = *it;
+        if (e != 0 && eq(e, k)) return e;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB0DC);
 
