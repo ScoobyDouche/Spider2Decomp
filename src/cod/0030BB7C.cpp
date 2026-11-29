@@ -153,16 +153,44 @@ extern "C" void func_0030BFA0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C020);
+struct N_0030C020 { s32 vt; u32 flags; char pad[0x34]; N_0030C020 *parent; N_0030C020 *child; N_0030C020 *sibling; };
+typedef N_0030C020 N;
+extern "C" void func_0030B168__0030C020(N *, s32) __asm__("func_0030B168");
+extern "C" N *func_0030B618__0030C020(N *) __asm__("func_0030B618");
+extern "C" void func_0030BF2C__0030C020(N *, N *) __asm__("func_0030BF2C");
+static inline N *resolve(N *p) { if (p->flags & 0x8000) return func_0030B618__0030C020(p); return p; }
+extern "C" void func_0030C020(N *n) {
+    if (n->parent == 0) return;
+    func_0030B168__0030C020(n, 0);
+    if (!(n->flags & 0x8000)) {
+        N *p = resolve(n->parent);
+        if (p != 0) func_0030BF2C__0030C020(p, n);
+    }
+    N *p = n->parent;
+    if (p->child == n) {
+        p->child = n->sibling;
+    } else {
+        N *c = p->child;
+        for (;;) {
+            N *next = c->sibling;
+            if (next == 0) return;
+            if (next == n) break;
+            c = next;
+        }
+        c->sibling = n->sibling;
+    }
+    n->parent = 0;
+    n->sibling = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030C0D0);
 
-extern "C" M2C_UNK func_0030C020(void *);
+extern "C" M2C_UNK func_0030C020__ext(void *) __asm__("func_0030C020");
 extern "C" M2C_UNK func_0030CE74(void *, M2C_UNK);
 
 extern "C" void func_0030C37C(s32, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 4) & 0x8000) {
-        func_0030C020(arg1);
+        func_0030C020__ext(arg1);
         return;
     }
     func_0030CE74(arg1, 0);
