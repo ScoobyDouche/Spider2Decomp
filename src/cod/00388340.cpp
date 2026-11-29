@@ -522,91 +522,69 @@ extern "C" void func_0038A720(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A720);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void *func_0033D2E8__0038A7A4(void *) __asm__("func_0033D2E8");
-extern "C" M2C_UNK func_00384410__0038A7A4(s32) __asm__("func_00384410");
+struct Node_0038A7A4 { char pad[8]; Node_0038A7A4 *next; char p2[8]; s32 key; };
+extern "C" Node_0038A7A4 *func_0033D2E8__0038A7A4(Node_0038A7A4 *) __asm__("func_0033D2E8");
+extern "C" void func_00384410__0038A7A4(s32) __asm__("func_00384410");
 extern "C" s32 func_0038A2E8__0038A7A4(void *) __asm__("func_0038A2E8");
 extern "C" s32 func_0038A5E8__0038A7A4(void *) __asm__("func_0038A5E8");
 extern "C" s32 func_0038E724__0038A7A4(void *, s32 *, void **) __asm__("func_0038E724");
-
-extern "C" void func_0038A7A4(void *arg0) {
-    void *sp0;
-    void *sp10;
-    s32 sp20;
-    void *sp24;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    void *temp_3_2;
-
-    temp_2 = M2C_FIELD(arg0, void **, 4);
-    temp_3 = M2C_FIELD(temp_2, void **, 8);
-    sp10 = temp_2;
-    sp0 = temp_3;
-    if (temp_3 != temp_2) {
-        do {
-            sp20 = M2C_FIELD(sp0, s32 *, 0x14);
-            if ((func_0038E724__0038A7A4(arg0 + 0x10, &sp20, &sp24) != 0) && (func_0038A2E8__0038A7A4(sp24) != 0) && (func_0038A5E8__0038A7A4(sp24) != 0)) {
-                func_00384410__0038A7A4(M2C_FIELD(sp24, s32 *, 0x18));
-            }
-            temp_2_2 = func_0033D2E8__0038A7A4(sp0);
-            temp_3_2 = M2C_FIELD(arg0, void **, 4);
-            sp0 = temp_2_2;
-            sp10 = temp_3_2;
-        } while (temp_2_2 != temp_3_2);
+struct It_0038A7A4 {
+    Node_0038A7A4 *n;
+    It_0038A7A4(Node_0038A7A4 *p) : n(p) {}
+    It_0038A7A4(const It_0038A7A4 &o) : n(o.n) {}
+    bool operator!=(const It_0038A7A4 &o) const { return n != o.n; }
+    It_0038A7A4 &operator++() { n = func_0033D2E8__0038A7A4(n); return *this; }
+    Node_0038A7A4 *operator*() const { return n; }
+};
+struct O_0038A7A4 {
+    s32 x; Node_0038A7A4 *h; char pad[8]; char m[1];
+    It_0038A7A4 begin() { return It_0038A7A4(h->next); } It_0038A7A4 end() { return It_0038A7A4(h); }
+};
+extern "C" void func_0038A7A4(O_0038A7A4 *o) {
+    for (It_0038A7A4 i = o->begin(); i != o->end(); ++i) {
+        s32 k = (*i)->key;
+        void *v;
+        if (func_0038E724__0038A7A4(o->m, &k, &v) != 0 && func_0038A2E8__0038A7A4(v) != 0 && func_0038A5E8__0038A7A4(v) != 0)
+            func_00384410__0038A7A4(M2C_FIELD(v, s32 *, 0x18));
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A7A4);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A83C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A938);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0038AA34(...);
-extern "C" s32 func_0033D2E8__0038AA34(void *) __asm__("func_0033D2E8");
-extern "C" void func_0038E480__0038AA34(s32, void *) __asm__("func_0038E480");
-extern "C" s32 func_0038E724__0038AA34(void *, void *, s32) __asm__("func_0038E724");
-extern "C" void func_0038ECFC__0038AA34(void *, void *) __asm__("func_0038ECFC");
-
-extern "C" void func_0038AA34(s32 param_1) {
-  s32 lVar1;
-  int iVar2;
-  int iStack_50;
-  int aiStack_30 [4];
-  
-  iVar2 = (int)param_1;
-  iStack_50 = *(int *)(*(int *)(iVar2 + 4) + 8);
-  if (iStack_50 != *(int *)(iVar2 + 4)) {
-    do {
-      lVar1 = func_0038E724__0038AA34(iVar2 + 0x10,iStack_50 + 0x14,aiStack_30);
-      if (lVar1 != 0) {
-        func_0038ECFC__0038AA34(iVar2 + 0x10,iStack_50 + 0x14);
-        if (aiStack_30[0] != 0) {
-          (**(code__0038AA34 **)(*(int *)(aiStack_30[0] + 0x20) + 0xc))
-                    (aiStack_30[0] + *(short *)(*(int *)(aiStack_30[0] + 0x20) + 8),3);
+struct Node_0038AA34 { s32 color; Node_0038AA34 *next0; union { Node_0038AA34 *next; Node_0038AA34 *left; }; Node_0038AA34 *right; s32 p2; s32 key; };
+extern "C" Node_0038AA34 *func_0033D2E8__0038AA34(Node_0038AA34 *) __asm__("func_0033D2E8");
+extern "C" s32 func_0038E724__0038AA34(void *, s32 *, void **) __asm__("func_0038E724");
+extern "C" void func_0038ECFC__0038AA34(void *, s32 *) __asm__("func_0038ECFC");
+struct O_0038AA34;
+extern "C" void func_0038E480__0038AA34(O_0038AA34 *, Node_0038AA34 *) __asm__("func_0038E480");
+struct It_0038AA34 {
+    Node_0038AA34 *n;
+    It_0038AA34(Node_0038AA34 *p) : n(p) {}
+    It_0038AA34(const It_0038AA34 &o) : n(o.n) {}
+    bool operator!=(const It_0038AA34 &o) const { return n != o.n; }
+    It_0038AA34 &operator++() { n = func_0033D2E8__0038AA34(n); return *this; }
+    Node_0038AA34 *operator*() const { return n; }
+};
+struct O_0038AA34 {
+    s32 x; Node_0038AA34 *h; u32 count; s32 y; char m[1];
+    void clear() { if (count != 0) { func_0038E480__0038AA34(this, h->next0); h->left = h; h->next0 = 0; h->right = h; count = 0; } }
+    It_0038AA34 begin() { return It_0038AA34(h->next); } It_0038AA34 end() { return It_0038AA34(h); }
+};
+extern "C" void func_0038AA34(O_0038AA34 *o) {
+    for (It_0038AA34 i = o->begin(); i != o->end(); ++i) {
+        void *v;
+        if (func_0038E724__0038AA34(o->m, &(*i)->key, &v) != 0) {
+            func_0038ECFC__0038AA34(o->m, &(*i)->key);
+            if (v != 0) {
+                void *vt = M2C_FIELD(v, void **, 0x20);
+                M2C_FIELD(vt, void (**)(void *, s32), 0xC)((char *)v + M2C_FIELD(vt, s16 *, 8), 3);
+            }
         }
-      }
-      iStack_50 = func_0033D2E8__0038AA34(iStack_50);
-    } while (iStack_50 != *(int *)(iVar2 + 4));
-  }
-  if (*(int *)(iVar2 + 8) != 0) {
-    func_0038E480__0038AA34(param_1,*(u32 *)(*(int *)(iVar2 + 4) + 4));
-    *(int *)(*(int *)(iVar2 + 4) + 8) = *(int *)(iVar2 + 4);
-    *(u32 *)(*(int *)(iVar2 + 4) + 4) = 0;
-    *(int *)(*(int *)(iVar2 + 4) + 0xc) = *(int *)(iVar2 + 4);
-    *(u32 *)(iVar2 + 8) = 0;
-  }
-  return;
+    }
+    o->clear();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038AA34);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -744,7 +744,27 @@ extern "C" void func_0040A024(void **arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A024);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A1A8);
+/* ghidra */
+typedef void code(...);
+
+extern "C" void func_0040A1A8(int *param_1,int *param_2) {
+  int iVar1;
+  int iVar2;
+  
+  while (*param_1 != 0) {
+    iVar1 = *param_1;
+    if (*(int *)(*(int *)(iVar1 + 0x138) + 0xbc) == 0) {
+      iVar2 = *param_2;
+      *param_2 = iVar1;
+      *param_1 = *(int *)(*param_1 + 0x15c);
+      *(int *)(*param_2 + 0x15c) = iVar2;
+    }
+    else {
+      param_1 = (int *)(iVar1 + 0x15c);
+    }
+  }
+  return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A1F4);
 

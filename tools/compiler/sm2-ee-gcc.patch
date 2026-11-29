@@ -171,6 +171,8 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
    two inlined traced bodies, so a repeated string address is rebuilt per call
  - PRE hoists a register-plus-constant loop invariant only when it can insert
    it without a critical edge: never out of a guarded `for' loop (gcse.c)
+ - PRE keeps a load that a loop's copy and another path's copy both reach
+   (the header reload after an iterator loop) (gcse.c)
 
 diff --git a/ee/gcc/alias.c b/ee/gcc/alias.c
 index 18fb4de5..35e1d5db 100644
@@ -1264,7 +1266,7 @@ index 378bbfe3..fd24b008 100644
  					     arg1, TREE_OPERAND (arg0, 1)))
  	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
-index b9dd73a3..9e1390fd 100644
+index b9dd73a3..19642c26 100644
 --- a/ee/gcc/gcse.c
 +++ b/ee/gcc/gcse.c
 @@ -166,6 +166,13 @@ Boston, MA 02111-1307, USA.  */
@@ -1307,7 +1309,7 @@ index b9dd73a3..9e1390fd 100644
  	{
  	  /* We know the set is available.
  	     Now check that SET_SRC is ANTLOC (i.e. none of the source operands
-@@ -4449,6 +4459,97 @@ free_pre_mem ()
+@@ -4449,6 +4459,114 @@ free_pre_mem ()
    u_bitmap = NULL;
  }
  
@@ -1393,6 +1395,23 @@ index b9dd73a3..9e1390fd 100644
 +	for (e = 0; e < num_edges; e++)
 +	  if (TEST_BIT (pre_insert_map[e], idx))
 +	    ins = 1;
++	/* A load reached by two computations, one of them in a loop (the
++	   header reload of a `for' over iterators, and the copy ahead of it),
++	   is left in place: the game reloads it after the loop.  Branches of
++	   an if/else that both load it still let the merge reuse it.  */
++	if (! ins && GET_CODE (expr->expr) == MEM)
++	  {
++	    int ncomp = 0, ndel = 0;
++	    for (b = 0; b < n_basic_blocks; b++)
++	      {
++		if (TEST_BIT (pre_delete_map[b], idx))
++		  ndel++;
++		else if (TEST_BIT (comp[b], idx))
++		  ncomp += sm2_on_cycle (b) ? 100 : 1;
++	      }
++	    if (ndel && ncomp >= 101)
++	      ins = 1;
++	  }
 +	if (! ins)
 +	  continue;
 +	for (e = 0; e < num_edges; e++)
@@ -1405,7 +1424,7 @@ index b9dd73a3..9e1390fd 100644
  /* Top level routine to do the dataflow analysis needed by PRE.  */
  
  static void
-@@ -4463,6 +4564,7 @@ compute_pre_data (using_edges)
+@@ -4463,6 +4581,7 @@ compute_pre_data (using_edges)
        compute_ae_kill (comp, ae_kill);
        edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc, 
  				ae_kill, &pre_insert_map, &pre_delete_map);
@@ -1413,7 +1432,7 @@ index b9dd73a3..9e1390fd 100644
      }
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
-@@ -4977,14 +5079,31 @@ pre_insert_copy_insn (expr, insn)
+@@ -4977,14 +5096,31 @@ pre_insert_copy_insn (expr, insn)
  
    if (!set)
      abort ();
