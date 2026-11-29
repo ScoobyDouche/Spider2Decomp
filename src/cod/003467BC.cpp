@@ -236,8 +236,6 @@ extern "C" void func_00346FA4(s32 param_1,void *param_2,void *param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00346FA4);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00513844__00347010(s32, s32, f32, f32) __asm__("func_00513844");
 extern "C" void func_00347010(s32 arg0, void *arg1, s32 arg2) {
@@ -254,9 +252,6 @@ extern "C" void func_00347010(s32 arg0, void *arg1, s32 arg2) {
         var_16 += 8;
     } while (var_17 < 4);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347010);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -284,8 +279,6 @@ extern "C" void func_0034706C(s32 param_1,void *param_2,void *param_3,s32 param_
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034706C);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00513828__003470D8(s32, s32, f32, f32) __asm__("func_00513828");
 extern "C" void func_003470D8(s32 arg0, void *arg1) {
@@ -302,12 +295,7 @@ extern "C" void func_003470D8(s32 arg0, void *arg1) {
         var_16 += 8;
     } while (var_17 < 4);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003470D8);
-#endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00513828__00347134(s32, s32, f32, f32) __asm__("func_00513828");
 extern "C" void func_00347134(void *arg0) {
@@ -324,9 +312,6 @@ extern "C" void func_00347134(void *arg0) {
         var_16 += 0xC;
     } while (var_17 < 4);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347134);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347190);
 
