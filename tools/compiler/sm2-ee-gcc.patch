@@ -174,6 +174,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - PRE keeps a load that a loop's copy and another path's copy both reach
    (the header reload after an iterator loop) (gcse.c)
  - in a function that makes calls, PRE removes no load inside a loop (gcse.c)
+ - gcse treats any store as killing every load (no alias disambiguation) (gcse.c)
 
 diff --git a/ee/gcc/alias.c b/ee/gcc/alias.c
 index 18fb4de5..35e1d5db 100644
@@ -1267,7 +1268,7 @@ index 378bbfe3..fd24b008 100644
  					     arg1, TREE_OPERAND (arg0, 1)))
  	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
-index b9dd73a3..0dbb53f3 100644
+index b9dd73a3..e1c3750d 100644
 --- a/ee/gcc/gcse.c
 +++ b/ee/gcc/gcse.c
 @@ -166,6 +166,13 @@ Boston, MA 02111-1307, USA.  */
@@ -1300,7 +1301,17 @@ index b9dd73a3..0dbb53f3 100644
    free_gcse_mem ();
  
    if (file)
-@@ -4234,7 +4243,8 @@ cprop_insn (insn, alter_jumps)
+@@ -1430,6 +1439,9 @@ load_killed_in_block_p (bb, uid_limit, x, avail_p)
+          worry about them.  */
+       if (GET_CODE (setter) == CALL_INSN)
+         return 1;
++      /* SM2: the game's gcse doesn't disambiguate: any store kills a
++	 load (a flag word reloaded after a store to another field).  */
++      return 1;
+ 
+       /* SETTER must be an INSN of some kind that sets memory.  Call
+          note_stores to examine each hunk of memory that is modified. 
+@@ -4234,7 +4246,8 @@ cprop_insn (insn, alter_jumps)
  	}
        else if (GET_CODE (src) == REG
  	       && REGNO (src) >= FIRST_PSEUDO_REGISTER
@@ -1310,7 +1321,7 @@ index b9dd73a3..0dbb53f3 100644
  	{
  	  /* We know the set is available.
  	     Now check that SET_SRC is ANTLOC (i.e. none of the source operands
-@@ -4449,6 +4459,130 @@ free_pre_mem ()
+@@ -4449,6 +4462,130 @@ free_pre_mem ()
    u_bitmap = NULL;
  }
  
@@ -1441,7 +1452,7 @@ index b9dd73a3..0dbb53f3 100644
  /* Top level routine to do the dataflow analysis needed by PRE.  */
  
  static void
-@@ -4463,6 +4597,7 @@ compute_pre_data (using_edges)
+@@ -4463,6 +4600,7 @@ compute_pre_data (using_edges)
        compute_ae_kill (comp, ae_kill);
        edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc, 
  				ae_kill, &pre_insert_map, &pre_delete_map);
@@ -1449,7 +1460,7 @@ index b9dd73a3..0dbb53f3 100644
      }
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
-@@ -4977,14 +5112,31 @@ pre_insert_copy_insn (expr, insn)
+@@ -4977,14 +5115,31 @@ pre_insert_copy_insn (expr, insn)
  
    if (!set)
      abort ();

@@ -422,18 +422,24 @@ extern "C" void func_0011E6A0(void **arg0, s32 arg1) {
     M2C_FIELD(temp_16_2, M2C_UNK (**)(void *, s32), 4)(temp_17, func_0011113C__0011E6A0(arg1));
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
 extern "C" void func_0011E6F0(void *arg0, s32 arg1) {
-    if (!(M2C_FIELD(arg0, s32 *, 0x18) & 0x10000000)) {
-        M2C_FIELD(arg0, f32 *, 0x298) = 0.2f;
+    if (M2C_FIELD(arg0, s32 *, 0x18) & 0x10000000) {
+        goto block_2;
     }
-    if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0xEFFFFFFF);
-        return;
+    M2C_FIELD(arg0, f32 *, 0x298) = 0.2f;
+block_2:
+    if (arg1 != 0) {
+        goto block_4;
     }
+    goto block_6;
+block_4:
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x10000000);
+    return;
+block_6:
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0xEFFFFFFF);
+    return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011E6F0);
-#endif
+__asm__(".section .rodata\n"
+        "    .word 0x00000000\n"
+        ".section .text");
