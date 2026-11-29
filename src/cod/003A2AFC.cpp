@@ -311,8 +311,6 @@ extern "C" void func_003A3694(void) {
     func_003A36B0__a313();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_003A3650__003A36B0(s32, void *) __asm__("func_003A3650");
 extern "C" void func_003A36B0(void *arg0) {
@@ -342,9 +340,6 @@ loop_8:
 block_9:
     return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A36B0);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */
