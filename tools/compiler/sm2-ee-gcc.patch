@@ -177,6 +177,7 @@ Makes the compiler reproduce Spider-Man 2's (SLUS-20776) code generation:
  - gcse treats any store as killing every load (no alias disambiguation) (gcse.c)
  - PRE hoists a loop-invariant `base + K' only when another `base + K2' is
    computed too (gcse.c)
+ - outside loops PRE leaves `base + K' alone, even when fully redundant (gcse.c)
 
 diff --git a/ee/gcc/alias.c b/ee/gcc/alias.c
 index 18fb4de5..35e1d5db 100644
@@ -1270,7 +1271,7 @@ index 378bbfe3..fd24b008 100644
  					     arg1, TREE_OPERAND (arg0, 1)))
  	{
 diff --git a/ee/gcc/gcse.c b/ee/gcc/gcse.c
-index b9dd73a3..b2ee8011 100644
+index b9dd73a3..415f7eae 100644
 --- a/ee/gcc/gcse.c
 +++ b/ee/gcc/gcse.c
 @@ -166,6 +166,13 @@ Boston, MA 02111-1307, USA.  */
@@ -1323,7 +1324,7 @@ index b9dd73a3..b2ee8011 100644
  	{
  	  /* We know the set is available.
  	     Now check that SET_SRC is ANTLOC (i.e. none of the source operands
-@@ -4449,6 +4462,152 @@ free_pre_mem ()
+@@ -4449,6 +4462,155 @@ free_pre_mem ()
    u_bitmap = NULL;
  }
  
@@ -1427,6 +1428,9 @@ index b9dd73a3..b2ee8011 100644
 +	      }
 +	    if (in_loop)
 +	      continue;
++	    /* Outside loops the game doesn't reuse `base + K' at all, not even
++	       a fully redundant one across a branch.  */
++	    ins = 1;
 +	  }
 +	for (e = 0; e < num_edges; e++)
 +	  if (TEST_BIT (pre_insert_map[e], idx))
@@ -1476,7 +1480,7 @@ index b9dd73a3..b2ee8011 100644
  /* Top level routine to do the dataflow analysis needed by PRE.  */
  
  static void
-@@ -4463,6 +4622,7 @@ compute_pre_data (using_edges)
+@@ -4463,6 +4625,7 @@ compute_pre_data (using_edges)
        compute_ae_kill (comp, ae_kill);
        edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc, 
  				ae_kill, &pre_insert_map, &pre_delete_map);
@@ -1484,7 +1488,7 @@ index b9dd73a3..b2ee8011 100644
      }
    else
      pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
-@@ -4977,14 +5137,31 @@ pre_insert_copy_insn (expr, insn)
+@@ -4977,14 +5140,31 @@ pre_insert_copy_insn (expr, insn)
  
    if (!set)
      abort ();

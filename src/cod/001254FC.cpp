@@ -238,8 +238,6 @@ extern "C" void func_00126988(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_001269C4);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.95 */
 extern "C" void func_001269C4__00126D50(void *) __asm__("func_001269C4");
 extern "C" void func_003C7EF0__00126D50(s32, s32) __asm__("func_003C7EF0");
 
@@ -280,9 +278,6 @@ extern "C" void func_00126D50(s32 arg0, s32 arg1) {
         func_003C7EF0__00126D50(arg0, temp_5);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_00126D50);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_00126DF8);
 
