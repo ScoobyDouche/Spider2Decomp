@@ -778,7 +778,24 @@ extern "C" void func_00470C10(void) {
     func_0041C22C();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00470C2C);
+struct Node_00470C2C { char pad[8]; Node_00470C2C *next; char p2[0x44]; s32 x50; };
+extern "C" Node_00470C2C *func_0033D2E8__00470C2C(Node_00470C2C *) __asm__("func_0033D2E8");
+struct It_00470C2C { Node_00470C2C *n; It_00470C2C(Node_00470C2C *p) : n(p) {} bool operator!=(const It_00470C2C &o) const { return n != o.n; } It_00470C2C &operator++() { n = func_0033D2E8__00470C2C(n); return *this; } Node_00470C2C *operator*() const { return n; } };
+struct List_00470C2C { s32 x; Node_00470C2C *h; It_00470C2C begin() { return It_00470C2C(h->next); } It_00470C2C end() { return It_00470C2C(h); } };
+extern "C" List_00470C2C *func_00421D10__00470C2C() __asm__("func_00421D10");
+extern "C" void func_0045F1A8__00470C2C(s32, s32, s32 *) __asm__("func_0045F1A8");
+extern "C" void func_0058BA2C__00470C2C(void *, void *, s32) __asm__("func_0058BA2C");
+extern "C" s32 func_00470C2C(void *arg0, void *arg1) {
+    s32 r = 0;
+    s32 *a = (s32 *)(M2C_FIELD(arg1, char **, 0x104) - 4);
+    M2C_FIELD(arg1, s32 **, 0x104) = a;
+    List_00470C2C *l = func_00421D10__00470C2C();
+    for (It_00470C2C i = l->begin(), e = l->end(); i != e; ++i)
+        func_0045F1A8__00470C2C((*i)->x50, *a, &r);
+    func_0058BA2C__00470C2C(M2C_FIELD(arg1, void **, 0x104), &r, 4);
+    M2C_FIELD(arg1, char **, 0x104) += 4;
+    return 1;
+}
 
 extern "C" M2C_UNK func_0041C22C();
 
