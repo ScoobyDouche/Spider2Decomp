@@ -61,7 +61,56 @@ extern "C" void func_00461EE0(void *arg0, s32 arg1) {
     func_00461EFC__00461EE0(arg0, arg1, 0.0f);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.95 */
+/* ghidra */
+typedef s32 code_00461EFC(...);
+extern "C" s32 func_002F6028__00461EFC(int) __asm__("func_002F6028");
+extern "C" int func_003BAB84__00461EFC(u32 *) __asm__("func_003BAB84");
+extern "C" int func_003BABC0__00461EFC() __asm__("func_003BABC0");
+extern "C" void func_003BB9F8__00461EFC(int *, int) __asm__("func_003BB9F8");
+extern "C" void func_003BC164__00461EFC(void *) __asm__("func_003BC164");
+extern "C" void func_003BC1F0__00461EFC(void *, s32) __asm__("func_003BC1F0");
+extern "C" s32 func_003BC774__00461EFC(void *) __asm__("func_003BC774");
+extern "C" s32 func_003BC7E0__00461EFC(void *) __asm__("func_003BC7E0");
+extern "C" s32 func_0040FCB8__00461EFC(void *) __asm__("func_0040FCB8");
+extern "C" void func_00461E94__00461EFC(s32, f32) __asm__("func_00461E94");
+
+extern "C" void func_00461EFC(void *param_1,s32 param_2,float param_3) {
+  int iVar1;
+  s32 lVar2;
+  s32 uVar3;
+  void *pvVar4;
+  u32 auStack_40 [4];
+  
+  if ((*(char *)((int)param_1 + 0x3c) == '\0') && (lVar2 = func_003BABC0__00461EFC(), lVar2 != 0)) {
+    pvVar4 = (void *)lVar2;
+    lVar2 = func_003BC774__00461EFC(pvVar4);
+    if (lVar2 == 0) {
+      func_00461E94__00461EFC((s32)(int)param_1,param_3);
+    }
+    if (param_2 == 0) {
+      lVar2 = func_0040FCB8__00461EFC((void *)((int)param_1 + 4));
+      if ((lVar2 != 0) && (*(int *)((int)param_1 + 0x2c) == 0)) {
+        iVar1 = *(int *)lVar2;
+        uVar3 = (**(code_00461EFC **)(iVar1 + 0x24))((int)(int *)lVar2 + (int)*(short *)(iVar1 + 0x20));
+        auStack_40[0] = func_002F6028__00461EFC(uVar3);
+        uVar3 = func_003BAB84__00461EFC(auStack_40);
+        lVar2 = func_003BC7E0__00461EFC(pvVar4);
+        func_003BB9F8__00461EFC(uVar3,lVar2);
+      }
+      func_003BC164__00461EFC(pvVar4);
+    }
+    else {
+      func_003BC1F0__00461EFC(pvVar4,param_2);
+    }
+    *(u8 *)((int)param_1 + 0x3c) = 1;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461EFC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461FF8);
 

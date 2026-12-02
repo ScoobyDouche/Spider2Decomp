@@ -4,7 +4,64 @@
 extern "C" void *func_00465A48__ext() __asm__("func_00465A48");
 extern "C" void *func_00465A48__ext1(M2C_UNK) __asm__("func_00465A48");
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.78 */
+/* m2c --context */
+extern "C" s32 func_0058C4C0__00465908(s32, M2C_UNK *, M2C_UNK) __asm__("func_0058C4C0");
+extern "C" s32 D_00609048__00465908 __asm__("D_00609048");
+extern "C" s32 D_00609058__00465908 __asm__("D_00609058");
+extern "C" s32 D_00609068__00465908 __asm__("D_00609068");
+extern "C" s32 D_00609080__00465908 __asm__("D_00609080");
+extern "C" M2C_UNK D_0066AE98__00465908 __asm__("D_0066AE98");
+
+extern "C" s32 func_00465908(s32 arg0) {
+    s32 var_4;
+    s32 var_4_2;
+
+    if (arg0 == 2) {
+        goto block_7;
+    }
+    if (arg0 >= 3) {
+        goto block_4;
+    }
+    if (arg0 == 1) {
+        goto block_10;
+    }
+    return 0;
+block_4:
+    if (arg0 == 3) {
+        goto block_11;
+    }
+    if (arg0 == 4) {
+        goto block_15;
+    }
+    return 0;
+block_7:
+    var_4 = 0;
+    if (D_00609080__00465908 != 0) {
+        goto block_9;
+    }
+    var_4 = func_0058C4C0__00465908(D_00609058__00465908, &D_0066AE98__00465908, 0x400) == 0;
+block_9:
+    return var_4;
+block_10:
+    var_4_2 = D_00609048__00465908;
+    goto block_16;
+block_11:
+    if (func_0058C4C0__00465908(D_00609048__00465908, &D_0066AE98__00465908, 0x400) == 0) {
+        goto block_13;
+    }
+    return 0;
+block_13:
+    return func_0058C4C0__00465908(D_00609058__00465908, &D_0066AE98__00465908, 0x400) == 0;
+block_15:
+    var_4_2 = D_00609068__00465908;
+block_16:
+    return func_0058C4C0__00465908(var_4_2, &D_0066AE98__00465908, 0x400) == 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00465908", func_00465908);
+#endif
 
 extern "C" s32 D_00609074;
 extern "C" s32 D_00609078;

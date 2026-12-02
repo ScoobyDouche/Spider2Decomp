@@ -1,7 +1,59 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0044B598(void *arg0, void *arg1, void *arg2, s32 arg3, f32 fparg0) {
+    struct { f32 x, y, z; } spv0;
+    struct { f32 x, y, z; } spv10;
+    struct { f32 x, y, z; } spv20;
+    f32 temp_f0;
+    f32 temp_f10;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    s32 var_2;
+
+    temp_f3 = M2C_FIELD(arg0, f32 *, 8);
+    temp_f5 = M2C_FIELD(arg1, f32 *, 8);
+    temp_f4 = M2C_FIELD(arg2, f32 *, 8);
+    temp_f2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f0 = M2C_FIELD(arg1, f32 *, 4);
+    temp_f6 = M2C_FIELD(arg0, f32 *, 0);
+    temp_f1 = M2C_FIELD(arg1, f32 *, 0);
+    temp_f10 = temp_f2 - temp_f0;
+    temp_f7 = M2C_FIELD(arg2, f32 *, 4);
+    temp_f4_2 = M2C_FIELD(arg2, f32 *, 0);
+    spv10.z = temp_f3 - temp_f4;
+    spv0.z = temp_f3 - temp_f5;
+    spv0.x = temp_f6 - temp_f1;
+    spv20.z = temp_f5 - temp_f4;
+    spv20.x = temp_f1 - temp_f4_2;
+    spv20.y = temp_f0 - temp_f7;
+    spv10.x = temp_f6 - temp_f4_2;
+    spv10.y = temp_f2 - temp_f7;
+    spv0.y = temp_f10;
+    if ((arg3 != 0) || (fabsf(temp_f10) < 1.0f)) {
+        spv20.y = 0.0f;
+        spv0.y = 0.0f;
+        spv10.y = 0.0f;
+    }
+    var_2 = 0;
+    if ((((spv0.x * spv0.x) + (spv0.y * spv0.y) + (spv0.z * spv0.z)) <= (fparg0 * fparg0)) || (temp_f3_2 = sqrtf((spv10.x * spv10.x) + (spv10.y * spv10.y) + (spv10.z * spv10.z)) - fparg0, (temp_f3_2 <= 0.0f)) || ((temp_f3_2 * temp_f3_2) <= ((spv20.x * spv20.x) + (spv20.y * spv20.y) + (spv20.z * spv20.z)))) {
+        var_2 = 1;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B598);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B6D8);
 

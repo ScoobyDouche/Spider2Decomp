@@ -272,9 +272,63 @@ INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238A78);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_002390D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00239200);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00239200(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
+    f32 *temp_6;
+    s32 temp_3;
+    void *temp_2;
 
+    temp_3 = arg1 * 4;
+    temp_6 = arg0 + 0x2E8 + temp_3;
+    *temp_6 = fparg0;
+    if (fparg0 > 1.0f) {
+        *temp_6 = 1.0f;
+    }
+    if (*temp_6 < 0.0f) {
+        *temp_6 = 0.0f;
+    }
+    temp_2 = arg0 + temp_3;
+    if (fparg1 < 0.01f) {
+        M2C_FIELD(temp_2, f32 *, 0x2F8) = 0.0f;
+        M2C_FIELD(temp_2, f32 *, 0x2D8) = (f32) *temp_6;
+        return;
+    }
+    M2C_FIELD(temp_2, f32 *, 0x2F8) = (f32) (fabsf(*temp_6 - M2C_FIELD(temp_2, f32 *, 0x2D8)) / fparg1);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00239200);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00239298(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
+    f32 *temp_6;
+    s32 temp_3;
+    void *temp_2;
+
+    temp_3 = arg1 * 4;
+    temp_6 = arg0 + 0x348 + temp_3;
+    *temp_6 = fparg0;
+    if (fparg0 > 1.0f) {
+        *temp_6 = 1.0f;
+    }
+    if (*temp_6 < 0.0f) {
+        *temp_6 = 0.0f;
+    }
+    temp_2 = arg0 + temp_3;
+    if (fparg1 < 0.01f) {
+        M2C_FIELD(temp_2, f32 *, 0x358) = 0.0f;
+        M2C_FIELD(temp_2, f32 *, 0x338) = (f32) *temp_6;
+        return;
+    }
+    M2C_FIELD(temp_2, f32 *, 0x358) = (f32) (fabsf(*temp_6 - M2C_FIELD(temp_2, f32 *, 0x338)) / fparg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00239298);
+#endif
 
 extern "C" M2C_UNK func_002F1F24(s32);
 

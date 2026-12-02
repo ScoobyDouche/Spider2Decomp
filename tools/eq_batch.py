@@ -76,14 +76,35 @@ def drafts(names, maxdist):
     return {n: l for n, l in out.items() if l}
 
 
+WORKER_MEM_GB = float(__import__("os").environ.get("SM2_EQ_MEM_GB", 3))   # per worker (2026-11-25 OOM)
+DRAFT_LIMIT_S = 240                                # per draft check
+
+
+def _worker_init():
+    """Cap each worker's address space: a runaway check fails with
+    MemoryError instead of the kernel OOM-killing the session."""
+    import resource
+    lim = int(WORKER_MEM_GB * (1 << 30))
+    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+
+
 def try_one(job):
+    import signal
     name, cands, seeds, min_cover = job
     last = None
+    signal.signal(signal.SIGALRM, _alarm)
     for rank, src, cpp in cands:
+        signal.alarm(DRAFT_LIMIT_S)
         try:
             r = Q.check(name, cpp, seeds=seeds)
+        except _Timeout:
+            r = Q.Result("unsupported", f"over {DRAFT_LIMIT_S}s")
+        except MemoryError:
+            r = Q.Result("unsupported", f"over {WORKER_MEM_GB} GB")
         except Exception as e:                       # a converter/compiler oddity: next draft
             r = Q.Result("unsupported", f"{type(e).__name__}: {e}"[:200])
+        finally:
+            signal.alarm(0)
         last = (r, src, None)
         if r.status == "pass" and r.cover >= min_cover and A.port_compiles(cpp):
             return name, r, src, cpp
@@ -115,7 +136,7 @@ def main():
         tmp.write_text(json.dumps({"done": sorted(done), "passed": passed}))
         tmp.replace(PROGRESS)               # atomic: a kill mid-write keeps the old file
 
-    with Pool(M.JOBS) as pool:
+    with Pool(M.JOBS, initializer=_worker_init, maxtasksperchild=8) as pool:
         jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
         total = len(cands)
         for i, (name, r, src, cpp) in enumerate(pool.imap_unordered(try_one, jobs), len(done) + 1):

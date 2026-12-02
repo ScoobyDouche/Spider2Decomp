@@ -272,7 +272,39 @@ extern "C" void func_0052653C(s32 arg0) {
     D_00612370 = arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_00526548(...);
+extern "C" int * D_00612370__00526548 __asm__("D_00612370");
+extern "C" int * D_0061237C__00526548 __asm__("D_0061237C");
+extern "C" void func_00526B30__00526548(void *) __asm__("func_00526B30");
+extern "C" void func_00526E1C__00526548(void *) __asm__("func_00526E1C");
+
+extern "C" s32 func_00526548(s32 param_1) {
+  u32 uVar1;
+  int *piVar2;
+  s32 lVar3;
+  
+  piVar2 = (int *)(**(code_00526548 **)(*D_00612370__00526548 + 0x1c))
+                            ((int)D_00612370__00526548 + (int)*(short *)(*D_00612370__00526548 + 0x18),0x41504650,
+                             param_1);
+  uVar1 = D_0061237C__00526548;
+  D_0061237C__00526548 = piVar2;
+  func_00526B30__00526548(piVar2);
+  D_0061237C__00526548 = (int *)uVar1;
+  lVar3 = (**(code_00526548 **)(*piVar2 + 0x1c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x18));
+  uVar1 = D_0061237C__00526548;
+  D_0061237C__00526548 = piVar2;
+  func_00526E1C__00526548(piVar2);
+  D_0061237C__00526548 = (int *)uVar1;
+  (**(code_00526548 **)(*D_00612370__00526548 + 0x24))
+            ((int)D_00612370__00526548 + (int)*(short *)(*D_00612370__00526548 + 0x20),0x41504650,piVar2);
+  return lVar3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526548);
+#endif
 
 struct func_00526654_V1 {  virtual void f(); };
 extern "C" void func_00526654(void **arg0) {

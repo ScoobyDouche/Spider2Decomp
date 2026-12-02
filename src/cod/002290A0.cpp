@@ -33,7 +33,42 @@ extern "C" void func_002297B4(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x110) = 3000.0f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.91 */
+/* m2c --context */
+extern "C" f32 func_00104244__002297C8(void *, void *, s32) __asm__("func_00104244");
+extern "C" s32 func_00105170__002297C8(void *, s32, f32) __asm__("func_00105170");
+extern "C" void func_0030AD58__002297C8(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0040FD8C__002297C8(void *) __asm__("func_0040FD8C");
+extern "C" void func_002297C8(void *arg0) {
+    void *temp_17;
+    void *temp_18;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        temp_18 = M2C_FIELD(temp_3, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
+        temp_2 = func_0040FD8C__002297C8(M2C_FIELD(arg0, s32 *, 0x100) + 0x5C);
+        if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+            func_0030AD58__002297C8(temp_2);
+        }
+        if (fabsf(func_00104244__002297C8(temp_18, M2C_FIELD(temp_2, s32 *, 0x30) + 0x30, 0)) > 0.15707964f) {
+            temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+            temp_17 = M2C_FIELD(temp_3_2, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x60));
+            temp_2_2 = func_0040FD8C__002297C8(M2C_FIELD(arg0, s32 *, 0x100) + 0x5C);
+            if (M2C_FIELD(temp_2_2, s32 *, 8) & 0x10000000) {
+                func_0030AD58__002297C8(temp_2_2);
+            }
+            func_00105170__002297C8(temp_17, M2C_FIELD(temp_2_2, s32 *, 0x30) + 0x30, 0.4f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002290A0", func_002297C8);
+#endif
 
 extern "C" M2C_UNK func_001F2528();
 

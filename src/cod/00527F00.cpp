@@ -79,4 +79,27 @@ extern "C" s32 func_005280F4(s32 arg0) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void **D_00612370__005281C8 __asm__("D_00612370");
+extern "C" s32 D_0061237C__005281C8 __asm__("D_0061237C");
+
+extern "C" s32 *func_005281C8(void *arg0) {
+    s32 temp_6;
+    s32 var_2;
+    void *temp_3;
+
+    temp_6 = D_0061237C__005281C8 + M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(arg0, s32 *, 0) = temp_6;
+    temp_3 = *D_00612370__005281C8;
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(temp_3, s32 (**)(void *, M2C_UNK, s32, void **), 0x1C)((void *)D_00612370__005281C8 + M2C_FIELD(temp_3, s16 *, 0x18), 0x58455450, temp_6, D_00612370__005281C8);
+    var_2 = 0;
+    do {
+        var_2 -= 1;
+    } while (var_2 != -1);
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00527F00", func_005281C8);
+#endif

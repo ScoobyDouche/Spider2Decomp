@@ -3442,7 +3442,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F53F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F5594);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.91 */
+/* m2c --context */
+extern "C" void func_002F577C(void *arg0, void *arg1) {
+    f32 temp_f1;
+    f32 temp_f1_2;
+
+    temp_f1 = M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 0x14) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0x10) = 1.0f;
+    if (fabsf(temp_f1 - 1.0f) > 0.0001f) {
+        if (M2C_FIELD(arg0, f32 *, 0xC) < 0.0001f) {
+            M2C_FIELD(arg0, f32 *, 0xC) = 0.0001f;
+        }
+        M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 4);
+        M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 8);
+        temp_f1_2 = M2C_FIELD(arg1, f32 *, 0xC);
+        M2C_FIELD(arg0, f32 *, 0x24) = temp_f1_2;
+        M2C_FIELD(arg0, s32 *, 0x30) = 2;
+        M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
+        M2C_FIELD(arg0, f32 *, 0x20) = temp_f1_2;
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x14) = 1.0f;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002EF214", func_002F577C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002EF214", D_00647A90);
 

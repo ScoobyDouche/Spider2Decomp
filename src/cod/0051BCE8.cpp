@@ -118,7 +118,48 @@ extern "C" void func_0051C328(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C33C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0051C42C(...);
+extern "C" int D_00611F70__0051C42C __asm__("D_00611F70");
+extern "C" u32 D_00612004__0051C42C __asm__("D_00612004");
+extern "C" int D_0061200C__0051C42C __asm__("D_0061200C");
+extern "C" u32 D_00612008__0051C42C __asm__("D_00612008");
+extern "C" u32 D_0061203C__0051C42C __asm__("D_0061203C");
+extern "C" u32 D_00611FFC__0051C42C __asm__("D_00611FFC");
+extern "C" s32 func_004D34D4__0051C42C(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" void func_0051A1EC__0051C42C() __asm__("func_0051A1EC");
+extern "C" s32 * func_0051E204__0051C42C(void *) __asm__("func_0051E204");
+extern "C" s32 func_0058BBD4__0051C42C(s32, s32, s32) __asm__("func_0058BBD4");
+
+extern "C" void func_0051C42C() {
+  u32 uVar1;
+  u32 uVar2;
+  s32 lVar3;
+  
+  uVar2 = D_0061200C__0051C42C;
+  uVar1 = D_00612004__0051C42C;
+  D_00612004__0051C42C = func_004D34D4__0051C42C((D_00611F70__0051C42C + 2) * 4,0x40,0);
+  D_0061200C__0051C42C = (D_00611F70__0051C42C + 2) * 4;
+  D_00612008__0051C42C = D_00612004__0051C42C;
+  lVar3 = func_004D34D4__0051C42C(0x3d0,0x40,0);
+  D_0061203C__0051C42C = (u32)lVar3;
+  if (lVar3 != 0) {
+    func_0051E204__0051C42C(lVar3);
+  }
+  D_00611FFC__0051C42C = D_0061203C__0051C42C;
+  func_0058BBD4__0051C42C(D_0061203C__0051C42C,0,0x3d0);
+  func_0051A1EC__0051C42C();
+  D_00612004__0051C42C = uVar1;
+  D_0061200C__0051C42C = uVar2;
+  D_00612008__0051C42C = uVar1;
+  D_00611FFC__0051C42C = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C42C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -312,7 +353,41 @@ extern "C" void func_0051CEF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0051CE10__0051CEF8(arg0, arg1, arg2, 0, 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0051CF18(...);
+
+extern "C" s64 * func_0051CF18(s64 *param_1,s64 *param_2,int param_3) {
+  u32 uVar1;
+  u32 uVar2;
+  s64 uVar3;
+  s64 *puVar4;
+  
+  while( true ) {
+    uVar1 = *(u32 *)(param_3 + 4);
+    puVar4 = param_2 + -1;
+    uVar2 = *(u32 *)((int)param_1 + 4);
+    while (uVar2 < uVar1) {
+      uVar2 = *(u32 *)((int)param_1 + 0xc);
+      param_1 = param_1 + 1;
+    }
+    if (uVar1 < *(u32 *)((int)param_2 + -4)) {
+      for (puVar4 = param_2 + -2; uVar1 < *(u32 *)((int)puVar4 + 4); puVar4 = puVar4 + -1) {
+      }
+    }
+    if (puVar4 <= param_1) break;
+    uVar3 = *param_1;
+    *param_1 = *puVar4;
+    param_1 = param_1 + 1;
+    *puVar4 = uVar3;
+    param_2 = puVar4;
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CF18);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CFD4);
 

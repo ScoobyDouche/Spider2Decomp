@@ -30,7 +30,18 @@ extern "C" void func_001ECDF4(void *param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001ECDF4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" f32 func_003222CC__001ECEE8(s32, s32) __asm__("func_003222CC");
+extern "C" s32 func_0040FD8C__001ECEE8(s32) __asm__("func_0040FD8C");
+extern "C" s32 func_001ECEE8(char *p) {
+    s32 r = 0; f32 f;
+    if (func_0040FD8C__001ECEE8(*(s32 *)(p + 0x100) + 0x5C) != 0 && (f = fabsf(func_003222CC__001ECEE8(*(s32 *)(p + 0x100) + 0x54, 0)), f < 4.0f)) r = 1;
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001ECEE8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001ECF58);
 

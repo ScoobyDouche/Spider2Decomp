@@ -50,7 +50,37 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004A6B50", D_006729C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A71B8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_004A7E44(...);
+extern "C" int D_0060A06C__004A7E44 __asm__("D_0060A06C");
+extern "C" float D_006729D8__004A7E44 __asm__("D_006729D8");
+extern "C" void func_0051A3F8__004A7E44(char *) __asm__("func_0051A3F8");
+extern "C" s32 func_0051A4D0__004A7E44(s32) __asm__("func_0051A4D0");
+extern "C" s32 func_0051A580__004A7E44(s32) __asm__("func_0051A580");
+extern "C" s32 func_0051A6CC__004A7E44(s32) __asm__("func_0051A6CC");
+extern "C" void func_0051BC6C__004A7E44(float, float, float, float) __asm__("func_0051BC6C");
+extern "C" void func_0051C2AC__004A7E44(s32, s32, s32) __asm__("func_0051C2AC");
+extern "C" s32 func_0051C73C__004A7E44(s32) __asm__("func_0051C73C");
+extern "C" void func_0051C7E0__004A7E44() __asm__("func_0051C7E0");
+
+extern "C" void func_004A71B8__p004A7E44() __asm__("func_004A71B8");
+extern "C" void func_004A7E44() {
+  func_0051C73C__004A7E44(0);
+  func_0051A6CC__004A7E44(0);
+  func_0051A4D0__004A7E44(0);
+  func_0051A580__004A7E44(0);
+  func_0051A3F8__004A7E44(D_0060A06C__004A7E44);
+  func_0051BC6C__004A7E44(0,0,(float)*(u16 *)(D_0060A06C__004A7E44 + 0x5e) - D_006729D8__004A7E44,
+                (float)*(u16 *)(D_0060A06C__004A7E44 + 0x60) - D_006729D8__004A7E44);
+  func_0051C2AC__004A7E44(0,((s32)func_004A71B8__p004A7E44),0);
+  func_0051C7E0__004A7E44();
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A7E44);
+#endif
 
 struct Name_004A7EF0 { u32 hash; s8 str[28]; };
 struct ObjB_004A7EF0 { s32 a; };

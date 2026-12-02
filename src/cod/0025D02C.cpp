@@ -22,7 +22,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025F83C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025F8FC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.95 */
+extern "C" f32 func_0025F8FC__0025FA18(void *) __asm__("func_0025F8FC");
+extern "C" s32 func_0025FA18(char *p, s32 arg1, f32 tol) {
+    const f32 hpi = 1.5707964f;
+    s32 r;
+    if (tol > hpi) tol = hpi;
+    r = 0;
+    if (fabsf(*(f32 *)(p + 0x188C)) > 0.0f || fabsf(*(f32 *)(p + 0x1894)) > 0.0f) {
+        f32 a = func_0025F8FC__0025FA18(p);
+        f32 b = fabsf(a);
+        if (b <= tol) r = 3;
+        else if (fabsf(b - 3.1415927f) <= tol) r = 4;
+        else if (fabsf(a - hpi) <= tol) r = 1;
+        else if (fabsf(a + hpi) <= tol) r = 2;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025FA18);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025FB1C);
 

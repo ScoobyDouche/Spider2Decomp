@@ -289,7 +289,34 @@ extern "C" int func_00513CE8(void) {
     return (&D_00611D70)->f0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00513CF4(...);
+extern "C" int D_0060AA3C__00513CF4 __asm__("D_0060AA3C");
+extern "C" s32 * func_0050869C__00513CF4(s32, s32, s32, s32) __asm__("func_0050869C");
+
+extern "C" void func_00513CF4() {
+  int iVar1;
+  u32 uVar2;
+  u32 uVar3;
+  
+  D_0060AA3C__00513CF4 = func_0050869C__00513CF4(7,0,0,0);
+  uVar3 = 0;
+  iVar1 = *(int *)(*(int *)(D_0060AA3C__00513CF4 + 0x48) + 0xc);
+  uVar2 = 0;
+  while( true ) {
+    *(u32 *)((uVar2 | (uVar3 & 8) << 1 | (int)(uVar3 & 0x10) >> 1) * 4 + iVar1) =
+         uVar3 << 0x18 | uVar3 << 0x10 | uVar3 << 8 | uVar3;
+    uVar3 = uVar3 + 1;
+    if (0xff < (int)uVar3) break;
+    uVar2 = uVar3 & 0xe7;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CF4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513D80);
 

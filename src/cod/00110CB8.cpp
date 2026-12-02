@@ -124,7 +124,64 @@ INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_001113F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_001114A0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.99 */
+extern "C" M2C_UNK func_00191550__00112684(s32) __asm__("func_00191550");
+extern "C" M2C_UNK func_00191584__00112684(M2C_UNK) __asm__("func_00191584");
+extern "C" M2C_UNK func_0030AD58__00112684(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003108AC__00112684(void *) __asm__("func_003108AC");
+extern "C" void *func_003E7534__00112684(s32, M2C_UNK) __asm__("func_003E7534");
+extern "C" f32 func_003FBF60__00112684(s32) __asm__("func_003FBF60");
+extern "C" s32 D_005DEE94__00112684 __asm__("D_005DEE94");
+extern "C" f32 D_005DF9F8__00112684 __asm__("D_005DF9F8");
+extern "C" f32 D_005DFAB0__00112684 __asm__("D_005DFAB0");
+extern "C" f32 D_005DFAB4__00112684 __asm__("D_005DFAB4");
+extern "C" f32 D_005DFAB8__00112684 __asm__("D_005DFAB8");
+extern "C" s32 D_00608314__00112684 __asm__("D_00608314");
+
+extern "C" void func_00112684(void) {
+    M2C_UNK var_4;
+    f32 temp_f20;
+    f32 temp_f2;
+    s32 temp_2_2;
+    s32 var_3;
+    s32 var_4_2;
+    void *temp_2;
+
+    temp_2 = func_003E7534__00112684(D_00608314__00112684, 0);
+    temp_2_2 = func_003108AC__00112684(temp_2);
+    if (temp_2_2 != 0) {
+        if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
+            func_0030AD58__00112684(temp_2);
+        }
+        temp_f20 = M2C_FIELD(M2C_FIELD(temp_2, void **, 0x30), f32 *, 0x34);
+        var_4 = 1;
+        if (!(fabsf(temp_f20 - D_005DF9F8__00112684) < D_005DFAB0__00112684)) {
+            var_4 = 0;
+        }
+        func_00191584__00112684(var_4);
+        temp_f2 = temp_f20 - func_003FBF60__00112684(temp_2_2);
+        var_4_2 = 1;
+        if (!(temp_f2 < D_005DFAB4__00112684)) {
+            var_4_2 = 0;
+        }
+        var_3 = 1;
+        if (!(D_005DFAB8__00112684 < temp_f2)) {
+            var_3 = 0;
+        }
+        if (var_4_2 != 0) {
+            D_005DEE94__00112684 = 1;
+        } else if (var_3 != 0) {
+            D_005DEE94__00112684 = 0;
+        }
+        if (temp_f2 < 500.0f) {
+            func_00191550__00112684(D_005DEE94__00112684);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00112684);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_001127B4);
 

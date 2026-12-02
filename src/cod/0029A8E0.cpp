@@ -237,4 +237,122 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0029A8E0", D_00642E20);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0029A8E0", D_00642E30);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.79 */
+/* m2c --context */
+extern "C" void func_0030AD58__0029B270(void *) __asm__("func_0030AD58");
+extern "C" M2C_UNK func_00584E48__0029B270(f32, f32) __asm__("func_00584E48");
+extern "C" s32 D_00605CB0__0029B270 __asm__("D_00605CB0");
+
+extern "C" void func_0029B270(s32 arg0, void *arg1, void *arg2, void *arg3) {
+    f32 sp4;
+    f32 sp8;
+    struct { f32 x, y, z; } spv10;
+    struct { f32 x, y, z; } spv20;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 var_f0;
+    f32 var_f12;
+    f32 var_f12_2;
+    f32 var_f1;
+    s32 temp_f1_4;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+
+    if (arg2 != NULL) {
+        temp_f1 = M2C_FIELD(arg2, f32 *, 8);
+        temp_f2 = M2C_FIELD(arg2, f32 *, 0);
+        temp_f3 = M2C_FIELD(arg2, f32 *, 4);
+        temp_f4 = (temp_f2 * temp_f2) + (temp_f3 * temp_f3) + (temp_f1 * temp_f1);
+        if (temp_f4 > 9.9999994e-11f) {
+            temp_f0 = 1.0f / sqrtf(temp_f4);
+            spv20.x = temp_f0 * temp_f2;
+            spv20.y = temp_f0 * temp_f3;
+            spv20.z = temp_f0 * temp_f1;
+        } else {
+            spv20.x = temp_f2;
+            spv20.y = temp_f3;
+            spv20.z = temp_f1;
+        }
+        sp4 = spv20.y;
+        sp8 = spv20.z;
+    } else {
+        if (M2C_FIELD(arg1, s32 *, 8) & 0x10000000) {
+            func_0030AD58__0029B270(arg1);
+        }
+        temp_2 = M2C_FIELD(arg1, void **, 0x30) + 0x20;
+        sp4 = M2C_FIELD(temp_2, f32 *, 4);
+        sp8 = M2C_FIELD(temp_2, f32 *, 8);
+    }
+    if (arg3 != NULL) {
+        temp_f1_2 = M2C_FIELD(arg3, f32 *, 8);
+        temp_f2_2 = M2C_FIELD(arg3, f32 *, 0);
+        temp_f3_2 = M2C_FIELD(arg3, f32 *, 4);
+        temp_f4_2 = (temp_f2_2 * temp_f2_2) + (temp_f3_2 * temp_f3_2) + (temp_f1_2 * temp_f1_2);
+        if (temp_f4_2 > 9.9999994e-11f) {
+            temp_f0_2 = 1.0f / sqrtf(temp_f4_2);
+            spv20.x = temp_f0_2 * temp_f2_2;
+            spv20.y = temp_f0_2 * temp_f3_2;
+            spv20.z = temp_f0_2 * temp_f1_2;
+        } else {
+            spv20.x = temp_f2_2;
+            spv20.y = temp_f3_2;
+            spv20.z = temp_f1_2;
+        }
+        spv10.x = spv20.x;
+        spv10.y = spv20.y;
+        spv10.z = spv20.z;
+    } else {
+        if (M2C_FIELD(arg1, s32 *, 8) & 0x10000000) {
+            func_0030AD58__0029B270(arg1);
+        }
+        temp_2_2 = M2C_FIELD(arg1, void **, 0x30);
+        spv10.x = M2C_FIELD(temp_2_2, f32 *, 0x10);
+        temp_2_3 = temp_2_2 + 0x10;
+        spv10.y = M2C_FIELD(temp_2_3, f32 *, 4);
+        spv10.z = M2C_FIELD(temp_2_3, f32 *, 8);
+    }
+    if ((spv10.y != 0.0f) || (var_f12 = 0.0f, (sp4 != 0.0f))) {
+        temp_f1_3 = sp4 / sqrtf((spv10.y * spv10.y) + (sp4 * sp4));
+        if (temp_f1_3 > 1.0f) {
+            var_f1 = 0.0f;
+        } else if (temp_f1_3 < -1.0f) {
+            var_f1 = 3.1415927f;
+        } else {
+            temp_f1_4 = (s32) (temp_f1_3 * 3071.0f);
+            if (temp_f1_3 < 0.0f) {
+                var_f0 = -*(s32 *)(D_00605CB0__0029B270 - (temp_f1_4 * 4));
+            } else {
+                var_f0 = *(s32 *)((temp_f1_4 * 4) + D_00605CB0__0029B270);
+            }
+            var_f1 = fabsf(var_f0 - 1.5707964f);
+        }
+        if (spv10.y < 0.0f) {
+            var_f1 = -var_f1;
+        }
+        var_f12 = var_f1;
+    }
+    if (var_f12 < 0.0f) {
+        var_f12_2 = fabsf(var_f12);
+    } else {
+        var_f12_2 = 6.2831855f - var_f12;
+    }
+    if (var_f12_2 >= 0.0f) {
+        func_00584E48__0029B270(var_f12_2, 6.2831855f);
+    } else {
+        func_00584E48__0029B270(-var_f12_2, 6.2831855f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0029A8E0", func_0029B270);
+#endif

@@ -3,9 +3,104 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A8FEC", func_004A8FEC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/004A8FEC", func_004A92C0);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__004A92C0(...);
+extern "C" u32 * D_0060AAD0__004A92C0 __asm__("D_0060AAD0");
 
+extern "C" s32 func_004A92C0(s32 param_1,int param_2) {
+  u32 *puVar1;
+  int *piVar2;
+  u32 uVar3;
+  int iVar4;
+  u32 uVar5;
+  
+  piVar2 = (int *)param_1;
+  piVar2[3] = 0;
+  uVar3 = param_2 * 6 + 4;
+  piVar2[4] = param_2;
+  if ((uVar3 & 3) == 0) {
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = param_2 * 6 + 7;
+    if (-1 < (int)uVar3) {
+      uVar5 = uVar3;
+    }
+    uVar5 = 4 - (uVar3 + ((int)uVar5 >> 2) * -4);
+  }
+  iVar4 = uVar3 * 4;
+  puVar1 = (u32 *)((int)D_0060AAD0__004A92C0 + 0xfU & 0xfffffff0);
+  D_0060AAD0__004A92C0 = puVar1 + uVar3 + uVar5;
+  piVar2[1] = (int)(puVar1 + 2 + piVar2[4] * 3 + 1);
+  piVar2[2] = (int)puVar1;
+  *piVar2 = (int)(puVar1 + 2);
+  *puVar1 = 0x1000103;
+  uVar3 = 0;
+  *(u32 *)(*piVar2 + -4) = piVar2[4] << 0x10 | 0x68000096;
+  *(u32 *)(piVar2[1] + -4) = piVar2[4] << 0x10 | 0x68000097;
+  *(u32 *)(iVar4 + piVar2[2] + -4) = 0x17000000;
+  if (uVar5 != 0) {
+    do {
+      uVar3 = uVar3 + 1;
+      *(u32 *)(iVar4 + piVar2[2]) = 0;
+      iVar4 = iVar4 + 4;
+    } while (uVar3 < uVar5);
+  }
+  return param_1;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/004A8FEC", func_004A92C0);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__004A93DC(...);
+extern "C" s32 func_004D34D4__004A93DC(s32, s32, s32) __asm__("func_004D34D4");
+
+extern "C" s32 func_004A93DC(s32 param_1,int param_2) {
+  u32 *puVar1;
+  int iVar2;
+  u32 uVar3;
+  int *piVar4;
+  u32 uVar5;
+  u32 uVar6;
+  
+  uVar5 = param_2 * 2 + 2;
+  piVar4 = (int *)param_1;
+  piVar4[2] = 0;
+  piVar4[3] = param_2;
+  if ((uVar5 & 3) == 0) {
+    uVar6 = 0;
+  }
+  else {
+    uVar6 = param_2 * 2 + 5;
+    if (-1 < (int)uVar5) {
+      uVar6 = uVar5;
+    }
+    uVar6 = 4 - (uVar5 + ((int)uVar6 >> 2) * -4);
+  }
+  puVar1 = (u32 *)func_004D34D4__004A93DC((uVar5 + uVar6) * 4,0x10,0);
+  piVar4[1] = (int)puVar1;
+  *piVar4 = (int)(puVar1 + 2);
+  uVar3 = 0;
+  *puVar1 = 0x1000101;
+  *(u32 *)(*piVar4 + -4) = piVar4[3] << 0x10 | 0x64000037;
+  if (uVar6 != 0) {
+    iVar2 = uVar5 * 4;
+    do {
+      uVar3 = uVar3 + 1;
+      *(u32 *)(iVar2 + piVar4[1]) = 0;
+      iVar2 = iVar2 + 4;
+    } while (uVar3 < uVar6);
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A8FEC", func_004A93DC);
+#endif
 
 struct Name_004A94C4 { u32 hash; s8 str[28]; };
 struct ObjB_004A94C4 { s32 a; };

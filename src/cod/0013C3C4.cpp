@@ -55,6 +55,24 @@ extern "C" int func_0013C450(void) {
     return 17;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_0013C458(f32 *a, f32 *b) {
+    f32 d = b[3] - a[3];
+    if (fabsf(d) <= 0.001f) {
+        d = a[2] - b[2];
+    }
+    s32 r = 1;
+    if (!(d > 0.0f)) {
+        r = -1;
+        if (!(d < 0.0f)) {
+            return 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013C3C4", func_0013C458);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0013C3C4", D_00628D64);
