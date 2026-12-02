@@ -485,42 +485,29 @@ extern "C" void func_0038A688(s32 param_1,u32 param_2) {
   return;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void *func_0033D2E8__0038A720(void *) __asm__("func_0033D2E8");
-extern "C" M2C_UNK func_0038A164__0038A720(s32, f32) __asm__("func_0038A164");
+struct Node_0038A720 { char pad[8]; Node_0038A720 *next; char p2[8]; s32 key; };
+extern "C" Node_0038A720 *func_0033D2E8__0038A720(Node_0038A720 *) __asm__("func_0033D2E8");
+extern "C" void func_0038A164__0038A720(s32, f32) __asm__("func_0038A164");
 extern "C" s32 func_0038E724__0038A720(void *, s32 *, s32 *) __asm__("func_0038E724");
-
-extern "C" void func_0038A720(void *arg0, f32 fparg0) {
-    void *sp0;
-    void *sp10;
-    s32 sp20;
-    s32 sp24;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    void *temp_3_2;
-
-    temp_2 = M2C_FIELD(arg0, void **, 4);
-    temp_3 = M2C_FIELD(temp_2, void **, 8);
-    sp10 = temp_2;
-    sp0 = temp_3;
-    if (temp_3 != temp_2) {
-        do {
-            sp20 = M2C_FIELD(sp0, s32 *, 0x14);
-            if (func_0038E724__0038A720(arg0 + 0x10, &sp20, &sp24) != 0) {
-                func_0038A164__0038A720(sp24, fparg0);
-            }
-            temp_2_2 = func_0033D2E8__0038A720(sp0);
-            temp_3_2 = M2C_FIELD(arg0, void **, 4);
-            sp0 = temp_2_2;
-            sp10 = temp_3_2;
-        } while (temp_2_2 != temp_3_2);
+struct It_0038A720 {
+    Node_0038A720 *n;
+    It_0038A720(Node_0038A720 *p) : n(p) {}
+    It_0038A720(const It_0038A720 &o) : n(o.n) {}
+    bool operator!=(const It_0038A720 &o) const { return n != o.n; }
+    It_0038A720 &operator++() { n = func_0033D2E8__0038A720(n); return *this; }
+    Node_0038A720 *operator*() const { return n; }
+};
+struct O_0038A720 {
+    s32 x; Node_0038A720 *h; char pad[8]; char m[1];
+    It_0038A720 begin() { return It_0038A720(h->next); } It_0038A720 end() { return It_0038A720(h); }
+};
+extern "C" void func_0038A720(O_0038A720 *o, f32 f) {
+    for (It_0038A720 i = o->begin(); i != o->end(); ++i) {
+        s32 k = (*i)->key;
+        s32 v;
+        if (func_0038E724__0038A720(o->m, &k, &v) != 0) func_0038A164__0038A720(v, f);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A720);
-#endif
 
 struct Node_0038A7A4 { char pad[8]; Node_0038A7A4 *next; char p2[8]; s32 key; };
 extern "C" Node_0038A7A4 *func_0033D2E8__0038A7A4(Node_0038A7A4 *) __asm__("func_0033D2E8");

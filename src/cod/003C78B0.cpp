@@ -495,7 +495,96 @@ LAB_003c8824:
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C873C);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8860);
+struct Str_003C8860 { char *p; s32 len; };
+extern "C" s32 func_00458454__003C8860(const Str_003C8860 *, const char *) __asm__("func_00458454");
+struct Nd_003C8860 { s32 color; Nd_003C8860 *parent, *left, *right; Str_003C8860 key; };
+extern "C" Nd_003C8860 *func_0033D2E8__003C8860(Nd_003C8860 *) __asm__("func_0033D2E8");
+extern "C" Nd_003C8860 *func_0013A640__003C8860(Nd_003C8860 *) __asm__("func_0013A640");
+struct It_003C8860 {
+    Nd_003C8860 *_M_node;
+    It_003C8860() {}
+    It_003C8860(Nd_003C8860 *x) { _M_node = x; }
+    It_003C8860(const It_003C8860 &it) : _M_node(it._M_node) {}
+    void _M_increment() { _M_node = func_0033D2E8__003C8860(_M_node); }
+    void _M_decrement() { _M_node = func_0013A640__003C8860(_M_node); }
+    It_003C8860 &operator++() { _M_increment(); return *this; }
+    bool operator==(const It_003C8860 &o) const { return _M_node == o._M_node; }
+    It_003C8860 &operator--() { _M_decrement(); return *this; }
+};
+struct Pr_003C8860 { It_003C8860 first; bool second; Pr_003C8860(const It_003C8860 &a, bool b) : first(a), second(b) {} };
+struct Less_003C8860 { bool operator()(const Str_003C8860 &a, const Str_003C8860 &b) const { return func_00458454__003C8860(&a, b.p) == 1; } };
+struct T_003C8860 {
+    Less_003C8860 _M_key_compare;
+    Nd_003C8860 *_M_header;
+    u32 _M_node_count;
+    Nd_003C8860 *&_M_root() { return _M_header->parent; }
+    Nd_003C8860 *&_M_leftmost() { return _M_header->left; }
+    It_003C8860 begin() { return It_003C8860(_M_leftmost()); }
+    u32 size() const { return _M_node_count; }
+    Nd_003C8860 *&_M_rightmost() { return _M_header->right; }
+    static Str_003C8860 &_S_key(Nd_003C8860 *x) { return x->key; }
+    It_003C8860 _M_insert(Nd_003C8860 *x, Nd_003C8860 *y, const Str_003C8860 &v, Nd_003C8860 *w = 0) __asm__("func_003C85EC");
+    Pr_003C8860 insert_unique(const Str_003C8860 &v) __asm__("func_003C873C");
+    It_003C8860 insert_unique(It_003C8860 __position, const Str_003C8860 &__v) __asm__("func_003C8860");
+};
+It_003C8860 T_003C8860::insert_unique(It_003C8860 __position, const Str_003C8860 &__v) {
+  if (__position._M_node == _M_header->left) { // begin()
+    if (size() <= 0)
+      return insert_unique(__v).first;
+    if (_M_key_compare(__v, _S_key(__position._M_node)))
+      return _M_insert(__position._M_node, __position._M_node, __v);
+    else {
+      bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), __v);
+      if (__comp_pos_v == false)
+        return __position;
+      It_003C8860 __after = __position;
+      ++__after;
+      if (__after._M_node == _M_header)
+        return _M_insert(0, __position._M_node, __v, __position._M_node);
+      if (_M_key_compare(__v, _S_key(__after._M_node))) {
+        if (__position._M_node->right == 0)
+          return _M_insert(0, __position._M_node, __v, __position._M_node);
+        else
+          return _M_insert(__after._M_node, __after._M_node, __v);
+      } else {
+        return insert_unique(__v).first;
+      }
+    }
+  } else if (__position._M_node == _M_header) { // end()
+    if (_M_key_compare(_S_key(_M_rightmost()), __v))
+      return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+    else
+      return insert_unique(__v).first;
+  } else {
+    It_003C8860 __before = __position;
+    --__before;
+    bool __comp_v_pos = _M_key_compare(__v, _S_key(__position._M_node));
+    if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), __v)) {
+      if (__before._M_node->right == 0)
+        return _M_insert(0, __before._M_node, __v, __before._M_node);
+      else
+        return _M_insert(__position._M_node, __position._M_node, __v);
+    } else {
+      It_003C8860 __after = __position;
+      ++__after;
+      bool __comp_pos_v = !__comp_v_pos;
+      if (!__comp_v_pos) {
+        __comp_pos_v = _M_key_compare(_S_key(__position._M_node), __v);
+        if (__comp_pos_v
+            && (__after._M_node == _M_header || _M_key_compare(__v, _S_key(__after._M_node)))) {
+          if (__position._M_node->right == 0)
+            return _M_insert(0, __position._M_node, __v, __position._M_node);
+          else
+            return _M_insert(__after._M_node, __after._M_node, __v);
+        }
+      }
+      if (__comp_v_pos == __comp_pos_v)
+        return __position;
+      else
+        return insert_unique(__v).first;
+    }
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8B10);
 

@@ -183,7 +183,40 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A86B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A87AC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A89F0);
+struct N_003A89F0;
+extern "C" N_003A89F0 *func_0033D2E8__003A89F0(N_003A89F0 *) __asm__("func_0033D2E8");
+struct S_003A89F0 { s32 x0; s32 flags; char p[0x34]; f32 f3c; };
+struct P_003A89F0 { S_003A89F0 *s; s32 x4, x8; f32 fC;
+    bool ok() { if ((s->flags >> 1) & 1) return 0; return s->f3c <= fC; } };
+struct O_003A89F0 { P_003A89F0 *p; s32 x4, x8, xC, x10; s32 id; s32 x18, x1c, x20; u16 h24; u16 h26; s32 x28; s32 x2c;
+    bool active() { return p && (x28 || p->ok()); } };
+extern "C" void func_0041B2E4__003A89F0(O_003A89F0 *, f32) __asm__("func_0041B2E4");
+struct N_003A89F0 { s32 c; N_003A89F0 *a; N_003A89F0 *next; s32 r; s32 x10, x14, x18; O_003A89F0 *val; };
+struct It_003A89F0 {
+    N_003A89F0 *n;
+    It_003A89F0(N_003A89F0 *p) : n(p) {}
+    It_003A89F0(const It_003A89F0 &o) : n(o.n) {}
+    bool operator!=(const It_003A89F0 &o) const { return n != o.n; }
+    It_003A89F0 &operator++() { n = func_0033D2E8__003A89F0(n); return *this; }
+    void operator++(int) { It_003A89F0 t(*this); ++*this; }
+    N_003A89F0 *operator*() const { return n; }
+};
+struct L_003A89F0 { s32 x; N_003A89F0 *h;
+    It_003A89F0 begin() { return It_003A89F0(h->next); } It_003A89F0 end() { return It_003A89F0(h); } };
+struct M_003A89F0;
+extern "C" void func_003AA3C0__003A89F0(M_003A89F0 *, s32) __asm__("func_003AA3C0");
+struct M_003A89F0 { s32 x0; L_003A89F0 l; };
+extern "C" void func_003A89F0(M_003A89F0 *m, f32 f) {
+    for (It_003A89F0 i = m->l.begin(), e = m->l.end(); i != e; ) {
+        O_003A89F0 *o = (*i)->val;
+        i++;
+        func_0041B2E4__003A89F0(o, f);
+        if (o->active() && ((o->h24 >> 3) & 1))
+            o->x2c = 1;
+        if (o->x2c)
+            func_003AA3C0__003A89F0(m, o->id);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8B08);
 

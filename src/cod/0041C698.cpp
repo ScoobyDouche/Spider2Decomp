@@ -1758,4 +1758,15 @@ extern "C" void func_004205AC(void *arg0) {
     RT_004205AC *t = D_0060724C__004205AC; RI_004205AC it = t->begin(); RI_004205AC e = t->end(); for (; it != e; ++it) func_0041DFC0__004205AC(arg0, M2C_FIELD(it.node, s32 *, 0x10), M2C_FIELD(it.node, s32 *, 0x14));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_00420614);
+struct Node_00420614 { char pad[8]; Node_00420614 *next; char p2[0x44]; s32 x50; };
+extern "C" Node_00420614 *func_0033D2E8__00420614(Node_00420614 *) __asm__("func_0033D2E8");
+extern "C" s32 func_0041F548__00420614(s32, s32, s32) __asm__("func_0041F548");
+struct It_00420614 { Node_00420614 *n; It_00420614(Node_00420614 *p) : n(p) {} It_00420614(const It_00420614 &o) : n(o.n) {} };
+struct CIt_00420614 { Node_00420614 *n; CIt_00420614(const It_00420614 &o) : n(o.n) {} bool operator!=(const CIt_00420614 &o) const { return n != o.n; } CIt_00420614 &operator++() { n = func_0033D2E8__00420614(n); return *this; } Node_00420614 *operator*() const { return n; } };
+struct List_00420614 { s32 x; Node_00420614 *h; It_00420614 begin() { return It_00420614(h->next); } It_00420614 end() { return It_00420614(h); } };
+extern "C" List_00420614 *D_00607230__00420614 __asm__("D_00607230");
+extern "C" s32 func_00420614(s32 a) {
+    List_00420614 *l = D_00607230__00420614;
+    for (CIt_00420614 i = l->begin(), e = l->end(); i != e; ++i) { s32 r = func_0041F548__00420614((*i)->x50, a, 0); if (r) return r; }
+    return 0;
+}
