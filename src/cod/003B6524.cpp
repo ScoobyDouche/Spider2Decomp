@@ -524,7 +524,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B71F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B729C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 121/121 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__003B73AC(...);
+extern "C" s32 * func_003B71F0__003B73AC(void *, void *) __asm__("func_003B71F0");
+
+extern "C" u32 func_003B73AC(s32 param_1,int param_2) {
+  int *piVar1;
+  u32 *puVar2;
+  s32 lVar3;
+  
+  piVar1 = (int *)**(int **)(param_2 + 0x30);
+  if (piVar1 != *(int **)(param_2 + 0x30)) {
+    puVar2 = *(u32 **)(param_2 + 0x30);
+    for (; piVar1 != puVar2; piVar1 = (int *)*piVar1) {
+      lVar3 = func_003B71F0__003B73AC(param_1,piVar1[2]);
+      if (lVar3 == 0) {
+        return 0;
+      }
+      if (*(int *)((int)lVar3 + 0x20) != 3) {
+        return 0;
+      }
+    }
+  }
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B73AC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B742C);
 

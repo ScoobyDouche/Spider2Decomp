@@ -1,6 +1,52 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 174/174 seeds, cover 0.98 */
+/* ghidra */
+typedef void code_0012A68C(...);
+extern "C" char D_006259C8__0012A68C __asm__("D_006259C8");
+extern "C" char D_00626FC0__0012A68C __asm__("D_00626FC0");
+extern "C" s32 func_0012A8E4__0012A68C(void *, void *) __asm__("func_0012A8E4");
+extern "C" void func_003B2514__0012A68C(void *, s32) __asm__("func_003B2514");
+extern "C" void func_003B2608__0012A68C(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_0058E6C8__0012A68C() __asm__("func_0058E6C8");
+
+extern "C" void func_0012A68C(void *param_1,s32 param_2,float param_3) {
+  int iVar1;
+  s32 lVar2;
+  u8 auStack_50 [32];
+  
+  if (param_2 == 0xd) {
+    func_003B2608__0012A68C(auStack_50,(s32)&D_00626FC0__0012A68C,0x18);
+    lVar2 = func_0012A8E4__0012A68C(param_1,auStack_50);
+    if (lVar2 != 0) {
+      if (*(int *)((int)param_1 + 0x24) == 0xe) {
+        *(u32 *)((int)param_1 + 0x20) = 0xd;
+      }
+      else {
+        iVar1 = func_0058E6C8__0012A68C();
+        if ((float)iVar1 * 4.656613e-10f < *(float *)((int)param_1 + 0x4c)) {
+          *(u32 *)((int)param_1 + 0x20) = 0xe;
+        }
+        else {
+          *(u32 *)((int)param_1 + 0x20) = 0xd;
+        }
+      }
+      goto LAB_0012a72c;
+    }
+  }
+  *(int *)((int)param_1 + 0x20) = (int)param_2;
+LAB_0012a72c:
+  *(float *)((int)param_1 + 0x30) = param_3;
+  *(u32 *)((int)param_1 + 0x34) = 0;
+  *(u8 *)((int)param_1 + 0x3c) = 1;
+  func_003B2514__0012A68C(param_1,(s32)&D_006259C8__0012A68C);
+  *(float *)&*(u32 *)((int)param_1 + 0x78) = 0.75f;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012A68C", func_0012A68C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012A68C", func_0012A778);
 

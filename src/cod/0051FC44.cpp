@@ -1,6 +1,85 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 130/130 seeds, cover 0.88 */
+/* ghidra */
+typedef void code_0051FC44(...);
+extern "C" u32 D_0067AC30__0051FC44 __asm__("D_0067AC30");
+extern "C" u8 D_006110C8__0051FC44 __asm__("D_006110C8");
+extern "C" u8 D_006A0050__0051FC44 __asm__("D_006A0050");
+extern "C" u32 D_006A0070__0051FC44 __asm__("D_006A0070");
+extern "C" u32 D_006A0060__0051FC44 __asm__("D_006A0060");
+extern "C" u32 D_006A006C__0051FC44 __asm__("D_006A006C");
+extern "C" u32 D_006A0074__0051FC44 __asm__("D_006A0074");
+extern "C" u32 D_006A0078__0051FC44 __asm__("D_006A0078");
+extern "C" u32 D_006A007C__0051FC44 __asm__("D_006A007C");
+extern "C" u32 D_006A0080__0051FC44 __asm__("D_006A0080");
+extern "C" u32 D_006A0064__0051FC44 __asm__("D_006A0064");
+extern "C" u32 D_006A0068__0051FC44 __asm__("D_006A0068");
+extern "C" u32 D_006A0084__0051FC44 __asm__("D_006A0084");
+extern "C" u32 D_006A008C__0051FC44 __asm__("D_006A008C");
+extern "C" u32 D_006A009C__0051FC44 __asm__("D_006A009C");
+extern "C" u32 D_006A00A0__0051FC44 __asm__("D_006A00A0");
+extern "C" u32 D_006A00AC__0051FC44 __asm__("D_006A00AC");
+extern "C" u32 D_006A0088__0051FC44 __asm__("D_006A0088");
+extern "C" u32 D_006A0090__0051FC44 __asm__("D_006A0090");
+extern "C" u32 D_006A0094__0051FC44 __asm__("D_006A0094");
+extern "C" u32 D_006A0098__0051FC44 __asm__("D_006A0098");
+extern "C" u32 D_006A00A4__0051FC44 __asm__("D_006A00A4");
+extern "C" u32 D_006A00A8__0051FC44 __asm__("D_006A00A8");
+extern "C" u32 * D_0060A4DC__0051FC44 __asm__("D_0060A4DC");
+extern "C" u32 D_00612080__0051FC44 __asm__("D_00612080");
+extern "C" u8 * D_00612084__0051FC44 __asm__("D_00612084");
+extern "C" u32 D_006A00B0__0051FC44 __asm__("D_006A00B0");
+extern "C" u8 D_00612050__0051FC44 __asm__("D_00612050");
+extern "C" u8 D_00612068__0051FC44 __asm__("D_00612068");
+extern "C" u8 D_006744C8__0051FC44 __asm__("D_006744C8");
+extern "C" u8 D_0067ACE0__0051FC44 __asm__("D_0067ACE0");
+extern "C" void * func_004D2C78__0051FC44(void *) __asm__("func_004D2C78");
+extern "C" void func_004D2C88__0051FC44(void *, s32) __asm__("func_004D2C88");
+
+extern "C" void func_0051FC44(s32 param_1,s32 param_2) {
+  if (param_2 == 0xffff) {
+    if (param_1 == 0) {
+      D_00612084__0051FC44 = &D_006744C8__0051FC44;
+      func_004D2C88__0051FC44(&D_00612068__0051FC44,2);
+      func_004D2C88__0051FC44(&D_00612050__0051FC44,2);
+    }
+    else {
+      D_006A0074__0051FC44 = 0;
+      D_006A0078__0051FC44 = 0;
+      D_006A007C__0051FC44 = 0;
+      D_006A0080__0051FC44 = 0;
+      D_006A0050__0051FC44 = D_006110C8__0051FC44;
+      D_006A0070__0051FC44 = D_0067AC30__0051FC44;
+      D_006A0060__0051FC44 = D_0067AC30__0051FC44;
+      D_006A006C__0051FC44 = D_0067AC30__0051FC44;
+      D_006A0084__0051FC44 = D_0067AC30__0051FC44;
+      D_006A0064__0051FC44 = D_0067AC30__0051FC44;
+      D_006A0068__0051FC44 = D_0067AC30__0051FC44;
+      D_006A0088__0051FC44 = 0;
+      D_006A008C__0051FC44 = 0;
+      D_006A0090__0051FC44 = 0;
+      D_006A0094__0051FC44 = 0;
+      D_006A0098__0051FC44 = D_0067AC30__0051FC44;
+      D_006A009C__0051FC44 = 0;
+      D_006A00A0__0051FC44 = 0;
+      D_006A00A4__0051FC44 = 0;
+      D_006A00A8__0051FC44 = 0;
+      D_006A00AC__0051FC44 = D_0067AC30__0051FC44;
+      func_004D2C78__0051FC44(&D_00612050__0051FC44);
+      func_004D2C78__0051FC44(&D_00612068__0051FC44);
+      D_00612080__0051FC44 = D_0060A4DC__0051FC44;
+      D_00612084__0051FC44 = &D_0067ACE0__0051FC44;
+      D_0060A4DC__0051FC44 = &D_00612080__0051FC44;
+      D_006A00B0__0051FC44 = 0;
+    }
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051FC44", func_0051FC44);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0051FC44", D_0067AC38);
 

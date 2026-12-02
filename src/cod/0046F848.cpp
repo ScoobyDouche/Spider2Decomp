@@ -43,7 +43,24 @@ extern "C" void func_0046F930(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 66/66 seeds, cover 1.00 */
+extern "C" void func_0043CB74__0046F94C(void *, s32, f32, f32, f32, f32, f32) __asm__("func_0043CB74");
+struct M { s32 a; void *b; };
+extern "C" M *D_00608D28__0046F94C __asm__("D_00608D28");
+struct VM { char pad[0x104]; f32 *sp; };
+extern "C" s32 func_0046F94C(s32 arg0, VM *vm) {
+    f32 *v = vm->sp - 2;
+    vm->sp = v;
+    void *t = D_00608D28__0046F94C->b;
+    if (t != 0) {
+        func_0043CB74__0046F94C(t, 1, v[0], v[1], 0.0f, 0.0f, 0.0f);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_0046F94C);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

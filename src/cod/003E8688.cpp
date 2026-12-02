@@ -179,7 +179,65 @@ extern "C" void func_003E98C8(void) {
     D_005E5204();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 151/151 seeds, cover 0.87 */
+/* ghidra */
+typedef s32 code_003E98EC(...);
+extern "C" int D_005E2710__003E98EC __asm__("D_005E2710");
+extern "C" void func_0010326C__003E98EC(void *) __asm__("func_0010326C");
+extern "C" void func_00103298__003E98EC(void *) __asm__("func_00103298");
+
+extern "C" void func_003E98EC(int param_1,int param_2) {
+  int iVar1;
+  int *piVar2;
+  u32 uVar3;
+  s32 lVar4;
+  s32 uVar5;
+  int iVar6;
+  int iVar7;
+  
+  if (*(int *)(param_1 + 0x208) != param_2) {
+    if ((*(int *)(param_1 + 0x60) != 0) && (iVar7 = 0, 0 < *(int *)(D_005E2710__003E98EC + 0x1e8))) {
+      iVar6 = 0;
+      do {
+        iVar1 = *(int *)(*(int *)(param_1 + 0x60) + iVar6 + 0x1c8);
+        if (iVar1 != 0) {
+          if (param_2 == 0) {
+            uVar3 = *(u32 *)(iVar1 + 8) & 0xffffbfff;
+          }
+          else {
+            uVar3 = *(u32 *)(iVar1 + 8) | 0x4000;
+          }
+          *(u32 *)(iVar1 + 8) = uVar3;
+          piVar2 = *(int **)(*(int *)(param_1 + 0x60) + iVar6 + 0x1c8);
+          iVar1 = *piVar2;
+          lVar4 = (**(code_003E98EC **)(iVar1 + 0x20c))((int)piVar2 + (int)*(short *)(iVar1 + 0x208));
+          if (lVar4 != 0) {
+            if (param_2 == 0) {
+              piVar2 = *(int **)(*(int *)(param_1 + 0x60) + iVar6 + 0x1c8);
+              iVar1 = *piVar2;
+              uVar5 = (**(code_003E98EC **)(iVar1 + 0x214))((int)piVar2 + (int)*(short *)(iVar1 + 0x210));
+              func_00103298__003E98EC(uVar5);
+            }
+            else {
+              piVar2 = *(int **)(*(int *)(param_1 + 0x60) + iVar6 + 0x1c8);
+              iVar1 = *piVar2;
+              uVar5 = (**(code_003E98EC **)(iVar1 + 0x214))((int)piVar2 + (int)*(short *)(iVar1 + 0x210));
+              func_0010326C__003E98EC(uVar5);
+            }
+          }
+        }
+        iVar7 = iVar7 + 1;
+        iVar6 = iVar6 + 4;
+      } while (iVar7 < *(int *)(D_005E2710__003E98EC + 0x1e8));
+    }
+    *(int *)(param_1 + 0x208) = param_2;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E98EC);
+#endif
 
 extern "C" void func_003E9A34(void *arg0, void *arg1, s32 arg2) {
     void *temp_3;

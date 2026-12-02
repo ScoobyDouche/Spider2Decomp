@@ -163,7 +163,7 @@ def main():
     PROGRESS.unlink(missing_ok=True)
 
 
-class _Timeout(Exception):
+class _Timeout(BaseException):          # not Exception: eqcheck skips seeds on Exception
     pass
 
 

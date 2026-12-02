@@ -111,8 +111,102 @@ extern "C" void func_00103298(void *arg0) {
 }
 __asm__(".section .rodata\n\t.align 2\n\t.section .text");
 
-INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103310);
+#ifdef NON_MATCHING
+/* equivalent: eq 204/204 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00103310(...);
+extern "C" int D_005DECE0__00103310 __asm__("D_005DECE0");
+extern "C" void * D_005DECD8__00103310 __asm__("D_005DECD8");
+extern "C" int D_005DECF0__00103310 __asm__("D_005DECF0");
+extern "C" void * D_005DECE8__00103310 __asm__("D_005DECE8");
+extern "C" void func_0010326C__00103310(void *) __asm__("func_0010326C");
 
+extern "C" void func_00103310(s32 param_1) {
+  void *pvVar1;
+  void *pvVar2;
+  void *pvStack_50;
+  
+  if (D_005DECE0__00103310 != 0) {
+    pvVar2 = D_005DECD8__00103310;
+    while (pvVar1 = pvVar2, pvVar1 != (void *)0x0) {
+      pvStack_50 = pvVar1;
+      if (pvVar1 != (void *)0x0) {
+        pvStack_50 = *(void **)((int)pvVar1 + 0xc);
+      }
+      if (((param_1 != 0) || (-1 < *(char *)((int)pvVar1 + 0x18))) ||
+         (pvVar2 = pvStack_50, (*(u32 *)(*(int *)((int)pvVar1 + 4) + 8) & 0x200) != 0)) {
+        func_0010326C__00103310(pvVar1);
+        pvVar2 = pvStack_50;
+      }
+    }
+  }
+  if (D_005DECF0__00103310 != 0) {
+    pvVar2 = D_005DECE8__00103310;
+    while (pvVar1 = pvVar2, pvVar1 != (void *)0x0) {
+      pvStack_50 = pvVar1;
+      if (pvVar1 != (void *)0x0) {
+        pvStack_50 = *(void **)((int)pvVar1 + 0xc);
+      }
+      if (((param_1 != 0) || (-1 < *(char *)((int)pvVar1 + 0x18))) ||
+         (pvVar2 = pvStack_50, (*(u32 *)(*(int *)((int)pvVar1 + 4) + 8) & 0x200) != 0)) {
+        func_0010326C__00103310(pvVar1);
+        pvVar2 = pvStack_50;
+      }
+    }
+  }
+  return;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103310);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 204/204 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00103428(...);
+extern "C" int D_005DECE0__00103428 __asm__("D_005DECE0");
+extern "C" void * D_005DECD8__00103428 __asm__("D_005DECD8");
+extern "C" int D_005DECF0__00103428 __asm__("D_005DECF0");
+extern "C" void * D_005DECE8__00103428 __asm__("D_005DECE8");
+extern "C" void func_00103298__00103428(void *) __asm__("func_00103298");
+
+extern "C" void func_00103428(s32 param_1) {
+  void *pvVar1;
+  void *pvVar2;
+  void *pvStack_50;
+  
+  if (D_005DECE0__00103428 != 0) {
+    pvVar2 = D_005DECD8__00103428;
+    while (pvVar1 = pvVar2, pvVar1 != (void *)0x0) {
+      pvStack_50 = pvVar1;
+      if (pvVar1 != (void *)0x0) {
+        pvStack_50 = *(void **)((int)pvVar1 + 0xc);
+      }
+      if (((param_1 != 0) || (-1 < *(char *)((int)pvVar1 + 0x18))) ||
+         (pvVar2 = pvStack_50, (*(u32 *)(*(int *)((int)pvVar1 + 4) + 8) & 0x200) != 0)) {
+        func_00103298__00103428(pvVar1);
+        pvVar2 = pvStack_50;
+      }
+    }
+  }
+  if (D_005DECF0__00103428 != 0) {
+    pvVar2 = D_005DECE8__00103428;
+    while (pvVar1 = pvVar2, pvVar1 != (void *)0x0) {
+      pvStack_50 = pvVar1;
+      if (pvVar1 != (void *)0x0) {
+        pvStack_50 = *(void **)((int)pvVar1 + 0xc);
+      }
+      if (((param_1 != 0) || (-1 < *(char *)((int)pvVar1 + 0x18))) ||
+         (pvVar2 = pvStack_50, (*(u32 *)(*(int *)((int)pvVar1 + 4) + 8) & 0x200) != 0)) {
+        func_00103298__00103428(pvVar1);
+        pvVar2 = pvStack_50;
+      }
+    }
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103428);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103540);

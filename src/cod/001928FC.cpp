@@ -11,7 +11,44 @@ extern "C" void func_00192AC4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001928FC", func_00192AE0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 70/70 seeds, cover 1.00 */
+extern "C" M2C_UNK func_001EF30C__001932A4(void *) __asm__("func_001EF30C");
+extern "C" void *func_0020083C__001932A4(s32, void *) __asm__("func_0020083C");
+extern "C" M2C_UNK func_0020096C__001932A4(void *, void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32) __asm__("func_0020096C");
+extern "C" s32 func_003C7EA0__001932A4(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" s32 func_0040FFA8__001932A4(s32) __asm__("func_0040FFA8");
+extern "C" M2C_UNK func_00457AB0__001932A4(void *, M2C_UNK *, M2C_UNK) __asm__("func_00457AB0");
+extern "C" M2C_UNK func_00457DD0__001932A4(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" M2C_UNK D_0062B9D0__001932A4 __asm__("D_0062B9D0");
+
+extern "C" void func_001932A4(void *arg0, s32 arg1) {
+    s64 sp[2];
+    s32 temp_16;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_3;
+
+    if (arg1 == 6) {
+        temp_2 = func_0020083C__001932A4(func_003C7EA0__001932A4(0x50), arg0);
+        temp_2_2 = M2C_FIELD(temp_2, void **, 0x10);
+        M2C_FIELD(temp_2_2, void (**)(void *, void *), 0x94)(temp_2 + M2C_FIELD(temp_2_2, s16 *, 0x90), arg0);
+        temp_2_3 = M2C_FIELD(temp_2, void **, 0x10);
+        M2C_FIELD(temp_2_3, void (**)(void *), 0xB4)(temp_2 + M2C_FIELD(temp_2_3, s16 *, 0xB0));
+        func_00457AB0__001932A4(sp, &D_0062B9D0__001932A4, -1);
+        temp_16 = func_0040FFA8__001932A4(M2C_FIELD(arg0, s32 *, 0x16C) + 0xC);
+        func_0020096C__001932A4(temp_2, sp, temp_16, func_0040FFA8__001932A4(M2C_FIELD(arg0, s32 *, 0x170) + 0xC), 7, 1, 1, 1, 0.7f);
+        func_00457DD0__001932A4(sp, 2);
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(temp_3, void (**)(void *, void *), 0x3C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x38), temp_2);
+        return;
+    }
+    func_001EF30C__001932A4(arg0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001928FC", func_001932A4);
+#endif
 
 extern "C" f32 func_001F071C__001933B4(void *, s32) __asm__("func_001F071C");
 extern "C" s32 func_0040FD8C__001933B4(s32) __asm__("func_0040FD8C");

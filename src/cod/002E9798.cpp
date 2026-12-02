@@ -11,7 +11,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EB214);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EB5EC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 179/179 seeds, cover 0.96 */
+/* ghidra */
+typedef void code_002EB66C(...);
+extern "C" int D_005E2710__002EB66C __asm__("D_005E2710");
+extern "C" void func_0030AD58__002EB66C(void *) __asm__("func_0030AD58");
+extern "C" s32 * func_003E635C__002EB66C(s32, s32) __asm__("func_003E635C");
+
+extern "C" s32 func_002EB66C(void *param_1,void *param_2) {
+  int iVar1;
+  void *pvVar2;
+  int iVar3;
+  
+  iVar1 = *(int *)(D_005E2710__002EB66C + 0x1c4);
+  if ((s32)iVar1 != 0) {
+    if ((*(u32 *)((int)param_2 + 8) & 0x10000000) == 0) {
+      iVar3 = *(int *)((int)param_2 + 0x30);
+    }
+    else {
+      func_0030AD58__002EB66C(param_2);
+      iVar3 = *(int *)((int)param_2 + 0x30);
+    }
+    pvVar2 = func_003E635C__002EB66C((s32)iVar1,(s32)(iVar3 + 0x30));
+    if ((pvVar2 != (void *)0x0) &&
+       ((((iVar1 = *(int *)((int)pvVar2 + 0xd0), iVar1 == 0x2d53 || (iVar1 == 0x364d)) ||
+         (iVar1 == 0x44c1)) || (iVar1 == 0x46b5)))) {
+      *(u8 *)param_1 = 0;
+      return (s32)(int)param_1;
+    }
+  }
+  *(u8 *)param_1 = 1;
+  return (s32)(int)param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EB66C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EB720);
 

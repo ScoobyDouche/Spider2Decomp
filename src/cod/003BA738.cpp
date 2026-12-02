@@ -42,9 +42,44 @@ extern "C" void func_003BAB5C(const char *fmt, ...) {
     va_end(ap);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB84);
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 1.00 */
+extern "C" s32 D_005E38F8__003BAB84 __asm__("D_005E38F8");
 
+extern "C" void func_003BAB84(u32 *arg0) {
+    u32 temp_3;
+
+    temp_3 = *arg0;
+    if ((D_005E38F8__003BAB84 != 0) && (M2C_FIELD((((temp_3 & 0xFFFF) << 6) + D_005E38F8__003BAB84), s32 *, 0x3C) == (temp_3 >> 0x10))) {
+
+    }
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB84);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 69/69 seeds, cover 1.00 */
+extern "C" char *D_005E38F0__003BABC0 __asm__("D_005E38F0");
+extern "C" s32 D_005E38F8__003BABC0 __asm__("D_005E38F8");
+
+extern "C" void *func_003BABC0(u32 *arg0) {
+    u32 h = *arg0;
+    u32 ser = h >> 16;
+    u32 idx = h & 0xFFFF;
+    void *r = 0;
+    if (D_005E38F8__003BABC0 != 0) {
+        char *e = idx * 0x50 + D_005E38F0__003BABC0;
+        u32 s = *(u32 *)(e + 0x4C);
+        if (s == ser) {
+            r = s ? e : 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BABC0);
+#endif
 
 extern "C" M2C_UNK func_003B239C();
 extern "C" M2C_UNK func_003BAC80(s32, M2C_UNK);

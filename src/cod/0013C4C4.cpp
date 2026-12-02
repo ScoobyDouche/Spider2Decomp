@@ -111,7 +111,19 @@ extern "C" void func_0013C5C8(void) {
 extern "C" void func_0013C5D0(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 65/65 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 D_005DED54__0013C5D8 __asm__("D_005DED54");
+
+extern "C" void func_0013C5D8(void *arg0) {
+    if (D_005DED54__0013C5D8 != 0) {
+
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C5D8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

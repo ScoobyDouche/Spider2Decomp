@@ -1031,7 +1031,45 @@ extern "C" int func_0055AC80(void) {
     return (&D_00619480)->f0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0055A6F4__0055AC8C(s32, ...) __asm__("func_0055A6F4");
+extern "C" M2C_UNK D_00619470__0055AC8C __asm__("D_00619470");
+extern "C" s32 D_00619480__0055AC8C __asm__("D_00619480");
+extern "C" M2C_UNK D_0067C770__0055AC8C __asm__("D_0067C770");
+
+extern "C" void func_0055AC8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    M2C_UNK *var_5;
+    s32 temp_3;
+    s32 var_6;
+
+    if (D_00619480__0055AC8C <= 0) {
+        goto block_5;
+    }
+    func_0055A6F4__0055AC8C((s32) &D_0067C770__0055AC8C);
+    var_6 = 0;
+    temp_3 = D_00619480__0055AC8C - 1;
+    if (temp_3 <= 0) {
+        goto block_4;
+    }
+    var_5 = &D_00619470__0055AC8C;
+loop_3:
+    var_6 += 1;
+    M2C_FIELD(var_5, s32 *, 0) = (s32) M2C_FIELD(var_5, s32 *, 4);
+    var_5 += 4;
+    if (var_6 < temp_3) {
+        goto loop_3;
+    }
+block_4:
+    D_00619480__0055AC8C -= 1;
+    *((M2C_UNK *)((u8 *)&D_00619470__0055AC8C + (var_6 * 4))) = 0;
+block_5:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_0055AC8C);
+#endif
 
 extern "C" s32 D_00619480__0055AD18 __asm__("D_00619480");
 extern "C" void func_0055AD18(void)

@@ -306,7 +306,46 @@ extern "C" s32 func_003D7908(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7930);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 86/86 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__003D7C80(...);
+extern "C" u32 D_005E4ED8__003D7C80 __asm__("D_005E4ED8");
+extern "C" u32 D_005E4EDC__003D7C80 __asm__("D_005E4EDC");
+extern "C" s32 func_0040FD8C__003D7C80(void *) __asm__("func_0040FD8C");
+
+extern "C" void func_003D7C80() {
+  s32 lVar1;
+  u32 uVar2;
+  u32 *puVar3;
+  
+  do {
+    uVar2 = 0;
+    if (D_005E4ED8__003D7C80 == 0) {
+      return;
+    }
+    puVar3 = &D_005E4EDC__003D7C80;
+    while (lVar1 = func_0040FD8C__003D7C80(puVar3), lVar1 != 0) {
+      uVar2 = uVar2 + 1;
+      puVar3 = puVar3 + 1;
+      if (D_005E4ED8__003D7C80 <= uVar2) {
+        return;
+      }
+    }
+    if ((int)uVar2 < (int)(D_005E4ED8__003D7C80 - 1)) {
+      puVar3 = &D_005E4ED8__003D7C80 + uVar2;
+      do {
+        uVar2 = uVar2 + 1;
+        puVar3[1] = puVar3[2];
+        puVar3 = puVar3 + 1;
+      } while ((int)uVar2 < (int)(D_005E4ED8__003D7C80 - 1));
+    }
+    D_005E4ED8__003D7C80 = D_005E4ED8__003D7C80 - 1;
+  } while( true );
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7C80);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.75 */
@@ -342,7 +381,44 @@ block_4:
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7D48);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 111/111 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003D7DD8(...);
+extern "C" u32 D_005E4ED8__003D7DD8 __asm__("D_005E4ED8");
+extern "C" u32 D_005E4EDC__003D7DD8 __asm__("D_005E4EDC");
+
+extern "C" void func_003D7DD8(int param_1) {
+  u32 uVar1;
+  int *piVar2;
+  u32 *puVar3;
+  
+  uVar1 = 0;
+  if (D_005E4ED8__003D7DD8 != 0) {
+    piVar2 = &D_005E4EDC__003D7DD8;
+    do {
+      if (*piVar2 == *(int *)(param_1 + 0x38)) break;
+      uVar1 = uVar1 + 1;
+      piVar2 = piVar2 + 1;
+    } while (uVar1 < D_005E4ED8__003D7DD8);
+  }
+  if (uVar1 != D_005E4ED8__003D7DD8) {
+    if ((int)uVar1 < (int)(D_005E4ED8__003D7DD8 - 1)) {
+      puVar3 = &D_005E4ED8__003D7DD8 + uVar1;
+      do {
+        uVar1 = uVar1 + 1;
+        puVar3[1] = puVar3[2];
+        puVar3 = puVar3 + 1;
+      } while ((int)uVar1 < (int)(D_005E4ED8__003D7DD8 - 1));
+    }
+    D_005E4ED8__003D7DD8 = D_005E4ED8__003D7DD8 - 1;
+  }
+  *(u32 *)(param_1 + 4) = *(u32 *)(param_1 + 4) & 0xfdffffff;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7DD8);
+#endif
 
 struct G_3D7E { u32 n; u32 a[1]; };
 extern "C" G_3D7E D_005E4ED8__003D7E80 __asm__("D_005E4ED8");
@@ -396,7 +472,47 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7FB0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D89B8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 65/65 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_003D8AD0(...);
+extern "C" int D_005E4F80__003D8AD0 __asm__("D_005E4F80");
+extern "C" u32 D_005E4578__003D8AD0 __asm__("D_005E4578");
+extern "C" s32 func_0040FD8C__003D8AD0(void *) __asm__("func_0040FD8C");
+
+struct func_003D8AD0_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual s32 f(); };
+struct func_003D8AD0_GV2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void f(); };
+struct func_003D8AD0_GV3 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void f(s32); };
+extern "C" void func_003D8AD0() {
+  s32 lVar1;
+  int *piVar2;
+  int iVar3;
+  u32 *puVar4;
+  
+  iVar3 = 0;
+  if (0 < D_005E4F80__003D8AD0) {
+    puVar4 = &D_005E4578__003D8AD0;
+    do {
+      lVar1 = func_0040FD8C__003D8AD0(puVar4);
+      if (lVar1 != 0) {
+        piVar2 = (int *)lVar1;
+        piVar2[2] = piVar2[2] & 0xff7fffff;
+        lVar1 = ((func_003D8AD0_GV1 *)(piVar2))->f();
+        if (lVar1 != 0) {
+          ((func_003D8AD0_GV2 *)(piVar2))->f();
+          ((func_003D8AD0_GV3 *)(piVar2))->f(0);
+        }
+      }
+      iVar3 = iVar3 + 1;
+      puVar4 = puVar4 + 1;
+    } while (iVar3 < D_005E4F80__003D8AD0);
+  }
+  D_005E4F80__003D8AD0 = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8AD0);
+#endif
 
 struct Unk003D8BB0_0;
 struct Unk003D8BB0_0 {

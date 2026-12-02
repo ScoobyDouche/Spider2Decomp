@@ -148,7 +148,46 @@ block_8:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 70/70 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00421620(...);
+extern "C" void * D_00607240__00421620 __asm__("D_00607240");
+extern "C" int D_00607244__00421620 __asm__("D_00607244");
+extern "C" s32 * func_00139810__00421620(s32) __asm__("func_00139810");
+extern "C" void func_0041FCD8__00421620(void *) __asm__("func_0041FCD8");
+extern "C" void func_0042CA34__00421620(void *) __asm__("func_0042CA34");
+
+extern "C" void func_00421620() {
+  u32 *puVar1;
+  u32 *puVar2;
+  int iVar3;
+  u32 *puVar4;
+  int *piVar5;
+  
+  puVar2 = *(u32 **)((int)D_00607240__00421620 + 4);
+  for (puVar1 = (u32 *)**(u32 **)((int)D_00607240__00421620 + 4); puVar1 != puVar2;
+      puVar1 = (u32 *)*puVar1) {
+    if ((*(u32 *)((int)puVar1[2] + 0x4c) & 1) == 0) {
+      func_0041FCD8__00421620((void *)puVar1[2]);
+    }
+    iVar3 = *(int *)(D_00607244__00421620 + 4);
+    piVar5 = func_00139810__00421620(0xc);
+    if (piVar5 != (int *)0xfffffff8) {
+      piVar5[2] = puVar1[2];
+    }
+    puVar4 = *(u32 **)(iVar3 + 4);
+    *piVar5 = iVar3;
+    piVar5[1] = (int)puVar4;
+    *puVar4 = piVar5;
+    *(int **)(iVar3 + 4) = piVar5;
+  }
+  func_0042CA34__00421620(D_00607240__00421620);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421620);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004216FC);
 
@@ -823,7 +862,58 @@ extern "C" s32 func_004241D0(s32 arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 129/129 seeds, cover 0.88 */
+/* m2c --context */
+extern "C" s32 func_0042420C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_2;
+    s32 var_4;
+    s32 var_4_2;
+    s32 var_8;
+    s8 *temp_3;
+    s8 *temp_3_2;
+    s8 temp_2_2;
+    u32 var_5;
+
+    var_8 = 0;
+    var_4 = (arg0 > -1) ? arg0 : -arg0;
+loop_1:
+    temp_3 = arg1 + var_8;
+    var_8 += 1;
+    temp_2 = var_4 % 10;
+    var_4 = var_4 / 10;
+    *temp_3 = temp_2 + 0x30;
+    if (var_4 != 0) {
+        goto loop_1;
+    }
+    var_4_2 = arg1;
+    if (arg0 >= 0) {
+        goto block_4;
+    }
+    *(s32 *)(arg1 + var_8) = 0x2D;
+    var_8 += 1;
+block_4:
+    temp_3_2 = arg1 + var_8;
+    var_5 = temp_3_2 - 1;
+    if ((u32) var_4_2 >= var_5) {
+        goto block_6;
+    }
+loop_5:
+    temp_2_2 = *(s32 *)var_4_2;
+    *(s8 *)var_4_2 = (s8) *(s8 *)var_5;
+    *(u8 *)var_5 = (u8) temp_2_2;
+    var_4_2 += 1;
+    var_5 -= 1;
+    if ((u32) var_4_2 < var_5) {
+        goto loop_5;
+    }
+block_6:
+    *temp_3_2 = 0;
+    return var_8;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_0042420C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00420698", D_00667758);
 

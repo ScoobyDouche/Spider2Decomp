@@ -194,9 +194,76 @@ extern "C" void func_0022C90C(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022C90C);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CA28);
+#ifdef NON_MATCHING
+/* equivalent: eq 148/148 seeds, cover 0.98 */
+/* m2c --context */
+extern "C" s32 func_001EB6A4__0022CA28(s32) __asm__("func_001EB6A4");
+extern "C" void func_0022C90C__0022CA28(void *, s32, void *, void *) __asm__("func_0022C90C");
+extern "C" s32 func_0040FD8C__0022CA28(void *) __asm__("func_0040FD8C");
+extern "C" s32 D_005E0580__0022CA28 __asm__("D_005E0580");
 
+extern "C" s32 func_0022CA28(void *arg0, s32 arg1) {
+    s32 sp[1];
+    s32 sp4;
+    s32 temp_4;
+    s32 var_17;
+    s32 var_4;
+
+    var_17 = 0;
+    if ((D_005E0580__0022CA28 < 0) || (func_001EB6A4__0022CA28(M2C_FIELD(arg0, s32 *, 0x100)) < D_005E0580__0022CA28)) {
+        var_17 = 1;
+    }
+    if (var_17 != 0) {
+        temp_4 = M2C_FIELD(arg0, s32 *, 0x100);
+        if ((temp_4 + 0x54) != 0) {
+            if ((func_0040FD8C__0022CA28(temp_4 + 0x5C) != 0) && (arg1 != 0xD)) {
+                if (arg1 == 0xE) {
+                    func_0022C90C__0022CA28(arg0, 0xE, sp, &sp4);
+                    var_4 = 0;
+                    if ((*(s32 *)((u8 *)sp + 0x0)) != 0) {
+                        if (sp4 == 0) {
+                            return 0;
+                        }
+                        var_4 = M2C_FIELD(arg0, s8 *, 0x1A9) == 0;
+                        goto block_13;
+                    }
+block_13:
+                    return var_4;
+                }
+                
+                return 0;
+            }
+            
+            return 0;
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CA28);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 82/82 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0022CB0C(...);
+extern "C" s32 func_001EF30C__0022CB0C(void *, s32) __asm__("func_001EF30C");
+extern "C" void func_0022D32C__0022CB0C(void *) __asm__("func_0022D32C");
+
+extern "C" void func_0022CB0C(void *param_1,s32 param_2) {
+  if (param_2 != 0xd) {
+    if (param_2 == 0xe) {
+      func_0022D32C__0022CB0C(param_1);
+    }
+    else {
+      func_001EF30C__0022CB0C(param_1,param_2);
+    }
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB0C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB5C);
 

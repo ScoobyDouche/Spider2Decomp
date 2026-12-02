@@ -3,7 +3,32 @@
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00492B94", D_006722E0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 105/105 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003B372C__00492B94(f32, f32) __asm__("func_003B372C");
+extern "C" f32 func_0051C33C__00492B94(void) __asm__("func_0051C33C");
+extern "C" s32 D_005E37E8__00492B94 __asm__("D_005E37E8");
+extern "C" s32 D_005E37EC__00492B94 __asm__("D_005E37EC");
+extern "C" s32 D_00609160__00492B94 __asm__("D_00609160");
+extern "C" f32 D_0065BD30__00492B94 __asm__("D_0065BD30");
+extern "C" f32 D_0067235C__00492B94 __asm__("D_0067235C");
+
+extern "C" void func_00492B94() {
+    f32 temp_f1;
+
+    D_00609160__00492B94 = 1;
+    if ((D_005E37E8__00492B94 != 0) && (D_005E37EC__00492B94 == 0)) {
+        temp_f1 = func_0051C33C__00492B94() - 1.0f;
+        if ((D_0065BD30__00492B94 <= temp_f1) && (temp_f1 <= 20.0f)) {
+            func_003B372C__00492B94(0.0f, temp_f1 * D_0067235C__00492B94);
+        }
+    }
+    D_00609160__00492B94 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492B94", func_00492B94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00492B94", func_00492C3C);
 

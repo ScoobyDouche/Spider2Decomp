@@ -53,7 +53,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA0FC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA1C4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 133/133 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" f32 func_003AA2A4(s32 arg0, s32 arg1) {
+    void *sp0;
+    s32 sp10;
+    void *temp_2;
+    void *temp_3;
+    void *temp_4;
+    void *var_3;
+    void *var_6;
+
+    temp_4 = arg0 + 0x14;
+    sp10 = arg1;
+    var_6 = M2C_FIELD(temp_4, void **, 4);
+    var_3 = M2C_FIELD(var_6, void **, 4);
+    if (var_3 != NULL) {
+        do {
+            if ((u32) M2C_FIELD(var_3, u32 *, 0x10) < (u32) arg1) {
+                var_3 = M2C_FIELD(var_3, void **, 0xC);
+            } else {
+                var_6 = var_3;
+                var_3 = M2C_FIELD(var_6, void **, 8);
+            }
+        } while (var_3 != NULL);
+    }
+    temp_2 = M2C_FIELD(temp_4, void **, 4);
+    if ((var_6 == temp_2) || ((u32) sp10 < (u32) M2C_FIELD(var_6, u32 *, 0x10))) {
+        var_6 = temp_2;
+    }
+    sp0 = var_6;
+    temp_3 = *M2C_FIELD(var_6, void ***, 0x14);
+    return M2C_FIELD(M2C_FIELD(temp_3, void **, 0), f32 *, 0x3C) - M2C_FIELD(temp_3, f32 *, 0xC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003AA2A4);
+#endif
 
 extern "C" void *D_00608D28;
 

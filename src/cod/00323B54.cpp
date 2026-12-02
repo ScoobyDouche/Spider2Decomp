@@ -14,7 +14,59 @@ extern "C" void func_00323FCC(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 84/84 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00323FF8(...);
+extern "C" void func_00310D24__00323FF8(void *, s32, s32) __asm__("func_00310D24");
+
+extern "C" void func_00323FF8(s32 param_1,s32 param_2) {
+  u32 uVar1;
+  int *piVar2;
+  u16 uVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  
+  iVar6 = (int)param_1;
+  uVar1 = *(u32 *)(iVar6 + 4);
+  piVar4 = *(int **)(iVar6 + 0xd0);
+  if (piVar4 == (int *)0x0) {
+    piVar5 = (int *)0x0;
+  }
+  else {
+    piVar5 = piVar4 + *(u16 *)(iVar6 + 0xd4);
+  }
+  do {
+    if (piVar4 == piVar5) {
+      func_00310D24__00323FF8(param_1,param_2,0);
+      return;
+    }
+    piVar2 = (int *)*piVar4;
+    if ((char)piVar2[0x17] == -1) {
+      uVar3 = 0xffff;
+    }
+    else {
+      uVar3 = (u16)*(u8 *)(piVar2 + 0x17);
+    }
+    if ((short)uVar3 < 0) {
+      if ((piVar2[1] & 0x80000000U) == 0) {
+        (**(code__00323FF8 **)(*piVar2 + 0x7c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x78),param_2,1);
+      }
+      else if ((uVar1 & 0x200) == 0) {
+        if (param_2 != 0) goto LAB_003240bc;
+      }
+      else if (param_2 == 0) {
+LAB_003240bc:
+        (**(code__00323FF8 **)(*piVar2 + 0x7c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x78),0,1);
+      }
+    }
+    piVar4 = piVar4 + 1;
+  } while( true );
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00323FF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */

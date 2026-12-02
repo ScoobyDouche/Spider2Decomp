@@ -248,7 +248,58 @@ extern "C" s32 func_00214F8C(void *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214FB0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 75/75 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_0021622C(...);
+extern "C" u32 D_00682CD8__0021622C __asm__("D_00682CD8");
+extern "C" u32 D_00682CE0__0021622C __asm__("D_00682CE0");
+
+extern "C" void func_0021622C(int *param_1) {
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int *piVar4;
+  u32 uVar5;
+  int iVar6;
+  
+  iVar1 = *param_1;
+  iVar6 = 0;
+  piVar3 = param_1;
+  do {
+    if (iVar1 == 0) {
+      return;
+    }
+    iVar6 = iVar6 + 1;
+    piVar4 = &D_00682CE0__0021622C;
+    uVar5 = 0;
+    if (D_00682CD8__0021622C != 0) {
+      piVar2 = (int *)*piVar3;
+      iVar1 = D_00682CE0__0021622C;
+      while ((iVar1 != piVar2[1] || (piVar3 == param_1))) {
+        uVar5 = uVar5 + 1;
+        piVar4 = piVar4 + 6;
+        if (D_00682CD8__0021622C <= uVar5) goto LAB_002162a8;
+        piVar2 = (int *)*piVar3;
+        iVar1 = *piVar4;
+      }
+      *piVar3 = *piVar2;
+      *piVar2 = *param_1;
+      *param_1 = (int)piVar2;
+    }
+LAB_002162a8:
+    if (uVar5 == D_00682CD8__0021622C) {
+      piVar3 = (int *)*piVar3;
+    }
+    if (1000 < iVar6) {
+      return;
+    }
+    iVar1 = *piVar3;
+  } while( true );
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_0021622C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_006391B4);
 
@@ -650,7 +701,41 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_00639200);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218200);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 129/129 seeds, cover 0.93 */
+/* ghidra */
+typedef void code__00218508(...);
+
+extern "C" int func_00218508(int param_1,int param_2) {
+  int *piVar1;
+  char *pcVar2;
+  int iVar3;
+  int iVar4;
+  u32 *puVar5;
+  
+  puVar5 = (u32 *)(param_1 + 0x30);
+  iVar4 = 0;
+  pcVar2 = (char *)(param_1 + 0x40);
+  do {
+    if ((*pcVar2 != '\0') && (iVar3 = 0, *pcVar2 != '\0')) {
+      piVar1 = (int *)*puVar5;
+      do {
+        iVar3 = iVar3 + 1;
+        if (*piVar1 == param_2) {
+          return iVar4;
+        }
+        piVar1 = piVar1 + 1;
+      } while (iVar3 < (int)(u32)(u8)((char *)(param_1 + 0x40))[iVar4]);
+    }
+    iVar4 = iVar4 + 1;
+    pcVar2 = pcVar2 + 1;
+    puVar5 = puVar5 + 1;
+  } while (iVar4 < 4);
+  return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218508);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218574);
 

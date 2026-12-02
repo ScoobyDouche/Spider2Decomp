@@ -103,12 +103,32 @@ def cstr(ram, v):
 class Run:
     """One execution of one version (original or draft) for one seed."""
 
-    def __init__(self, ram, entry, size, seed, name, funcs=None):
+    def __init__(self, ram, entry, size, seed, name, funcs=None, consts=None):
         self.cpu = cpu = E.EE(ram)
         self.funcs = funcs or {}                   # the draft's own copies -> game addresses
         self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
-        self.entry = entry
+        self.entry, self.consts = entry, consts
         args, fargs = R.make_state(seed, name)
+        if consts and seed % 2 == 0:
+            # equality searches (a key compared field by field): plant copies
+            # of what the pointer arguments point at around the heap, the same
+            # in both runs (the RAM image is shared before the copy)
+            rng = random.Random(seed * 1299709 + 5)
+            for a in args[:4]:
+                if R.HEAP <= a < R.HEAP + R.HEAP_LEN:
+                    blob = bytes(ram[a:a + 64])
+                    for _ in range(8):
+                        q = R.HEAP + 16 * rng.randrange(R.HEAP_LEN // 16 - 4)
+                        if abs(q - a) >= 64:
+                            ram[q:q + 64] = blob
+        if consts:
+            rng = random.Random(seed * 104729 + 3)
+            kinds = [k for k in (R.protos().get(name) or []) if k != "f"]
+            # (an `int' in the prototype may really be a pointer: odd seeds
+            # pass heap pointers there)
+            args = [(rng.choice(consts) if seed % 2 == 0 else R.HEAP + 0x1000 * rng.randrange(1, 48))
+                    if i < len(kinds) and kinds[i] == "i" else a
+                    for i, a in enumerate(args)]
         for i, b in enumerate(fargs):
             cpu.fpr[12 + i] = b
         for r, v in zip(range(4, 12), args):
@@ -178,6 +198,8 @@ class Run:
                     cpu.w32(v + k, R.heap_word(rng.getrandbits(32)))
         self.calls += 1
         cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
+        if self.consts and rng.random() < 0.5:
+            cpu.gpr[2] = rng.choice(self.consts)
         cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
         cpu.pc = cpu.gpr[31] & M32
 
@@ -192,6 +214,55 @@ def base_ram(seed, image):
     ram[SCRATCH:SCRATCH + len(image)] = image
     ram[STACK_LO:R.SP] = bytes([STACK_FILL]) * (R.SP - STACK_LO)
     return ram
+
+
+# Extra seeds past the base ones, run only while coverage falls short: the
+# function's own constants (compare immediates, masks, 0/1/-1) mixed into the
+# heap, call returns and integer arguments, and the writable globals it
+# names (.data/.bss, never .rodata: a draft keeps its own literals) filled
+# per seed.  More tests only: a draft can't pass on them that failed before.
+WRITABLE = ((0x5DEB80, 0x625980), (0x680600, 0x680600 + 0x39688))
+GLOBAL_SPAN = 0x100
+
+
+def harvest(insns):
+    """(constants, global addresses) the original's code names."""
+    consts, globs = {0, 1, 2, 0xFFFFFFFF}, set()
+    for _, op, args in insns:
+        for a in args:
+            m = re.search(r"\b[DB]_([0-9A-F]{8})\b", a)
+            if m:
+                g = int(m.group(1), 16)
+                if any(lo <= g < hi for lo, hi in WRITABLE):
+                    globs.add(g & ~3)
+        if not args:
+            continue
+        try:
+            k = int(args[-1], 0)
+        except ValueError:
+            continue
+        if op in ("andi", "ori", "xori"):
+            consts |= {k, k & 0xFFFF}
+        elif op in ("slti", "sltiu"):
+            consts |= {(k - 1) & M32, k & M32, (k + 1) & M32}
+        elif op in ("addiu", "daddiu") and args[1] in ("$0", "$zero"):
+            consts |= {k & M32, (k + 1) & M32, (k - 1) & M32}
+        elif op == "lui":
+            consts.add((k << 16) & M32)
+    return sorted(consts), sorted(globs)
+
+
+def mutate(ram, seed, consts, globs):
+    rng = random.Random(seed * 7919 + 17)
+    for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
+        if rng.random() < 0.25:
+            ram[p:p + 4] = rng.choice(consts).to_bytes(4, "little")
+    for g in globs:
+        for p in range(g, min(g + GLOBAL_SPAN, R.RAM), 4):
+            if not any(lo <= p < hi for lo, hi in WRITABLE):
+                break
+            v = rng.choice(consts) if rng.random() < 0.5 else R.heap_word(rng.getrandbits(32))
+            ram[p:p + 4] = v.to_bytes(4, "little")
 
 
 def compare(a, b, ret):
@@ -222,7 +293,7 @@ def compare(a, b, ret):
     return None
 
 
-def check(name, cpp, seeds=64, limit=2_000_000):
+def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
     p = A.parse(path)
     if not p:
@@ -252,8 +323,35 @@ def check(name, cpp, seeds=64, limit=2_000_000):
         why = compare(orig, draft, ret)
         if why:
             return Result("fail", f"seed {seed}: {why}", seeds=seed - 1)
-    cover = len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
-    return Result("pass", cover=cover, seeds=seeds)
+    def cov():
+        return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
+    cover, ran, stale = cov(), seeds, 0
+    consts, globs = harvest(insns) if cover < want and extra else ([], [])
+    for seed in range(seeds + 1, seeds + 1 + (extra if cover < want else 0)):
+        ram = base_ram(seed, image)
+        mutate(ram, seed, consts, globs)
+        orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
+        draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
+        before = len(trace)
+        orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
+        try:
+            orig.cpu.run(limit)
+        except Exception:                          # a state the original can't run: skip it
+            continue
+        try:
+            draft.cpu.run(limit)
+        except Exception as e:
+            return Result("fail", f"seed {seed} (mutated): draft {type(e).__name__}: {e}"[:200], seeds=ran)
+        why = compare(orig, draft, ret)
+        if why:
+            return Result("fail", f"seed {seed} (mutated): {why}", seeds=ran)
+        ran += 1
+        trace |= seed_trace
+        stale = 0 if len(trace) > before else stale + 1
+        cover = cov()
+        if cover >= 1.0 or stale >= 64:
+            break
+    return Result("pass", cover=cover, seeds=ran)
 
 
 def _self_one(row):

@@ -5,7 +5,56 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EBDDC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EBEF8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 72/72 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code_003EC050(...);
+extern "C" int D_005E2710__003EC050 __asm__("D_005E2710");
+extern "C" s32 func_00108BBC__003EC050(void *, void *) __asm__("func_00108BBC");
+extern "C" void func_003B239C__003EC050(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__003EC050(void *, s32, s32) __asm__("func_003B2608");
+
+extern "C" u8 D_00661078__003EC050 __asm__("D_00661078");
+extern "C" void func_003EC050(void *param_1) {
+  int *piVar1;
+  int iVar2;
+  void *pvVar3;
+  s32 lVar4;
+  u8 auStack_40 [32];
+  
+  if ((D_005E2710__003EC050 != 0) && (piVar1 = *(int **)(D_005E2710__003EC050 + 0x1c8), piVar1 != (int *)0x0)) {
+    lVar4 = (**(code_003EC050 **)(*piVar1 + 0x21c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x218));
+    if (lVar4 == 0) {
+      *(u32 *)((int)param_1 + 0x7c4) = 0;
+    }
+    else {
+      iVar2 = (**(code_003EC050 **)(*piVar1 + 0x224))((int)piVar1 + (int)*(short *)(*piVar1 + 0x220));
+      *(float *)((int)param_1 + 0x7c4) = (float)*(int *)(iVar2 + 0x178);
+    }
+    lVar4 = (**(code_003EC050 **)(*piVar1 + 0x20c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x208));
+    if (lVar4 == 0) {
+      lVar4 = 0;
+    }
+    else {
+      iVar2 = **(int **)(D_005E2710__003EC050 + 0x1c8);
+      pvVar3 = (void *)(**(code_003EC050 **)(iVar2 + 0x214))
+                                 ((int)*(int **)(D_005E2710__003EC050 + 0x1c8) +
+                                  (int)*(short *)(iVar2 + 0x210));
+      func_003B239C__003EC050(auStack_40);
+      func_003B2608__003EC050(auStack_40,((s32)&D_00661078__003EC050),0x2f);
+      lVar4 = func_00108BBC__003EC050(pvVar3,auStack_40);
+    }
+    if (lVar4 != 0) {
+      *(u32 *)((int)param_1 + 0x748) = *(u32 *)((int)lVar4 + 0x550);
+      *(int *)((int)param_1 + 0x74c) = (int)*(float *)((int)lVar4 + 0x55c);
+    }
+  }
+  *(u8 *)((int)param_1 + 0x813) = 1;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC050);
+#endif
 
 /* ghidra */
 typedef void code_003EC170(...);

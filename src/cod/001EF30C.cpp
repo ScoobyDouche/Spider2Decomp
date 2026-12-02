@@ -47,7 +47,59 @@ block_5:
     return func_001E9FC8();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 146/146 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_001E9FEC__001F1770(s32, s32) __asm__("func_001E9FEC");
+extern "C" s32 func_001F1770(void *arg0, s32 arg1) {
+    s32 var_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_3_5;
+
+    switch (arg1) {
+    case 7:
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        if (M2C_FIELD(temp_3, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x288), 7) != 0) {
+            return 7;
+        }
+    default:
+block_11:
+        var_2 = func_001E9FEC__001F1770((s32) arg0, arg1);
+        return var_2;
+    case 9:
+        temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+        if (M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x288), 9) != 0) {
+            return 8;
+        }
+        goto block_11;
+    case 11:
+        temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
+        if (M2C_FIELD(temp_3_3, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_3, s16 *, 0x288), 0xB) != 0) {
+            return 0xA;
+        }
+        goto block_11;
+    case 12:
+        temp_3_4 = M2C_FIELD(arg0, void **, 0x10);
+        if (M2C_FIELD(temp_3_4, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_4, s16 *, 0x288), 0xC) != 0) {
+            return 5;
+        }
+        goto block_11;
+    case 13:
+        temp_3_5 = M2C_FIELD(arg0, void **, 0x10);
+        var_2 = 6;
+        if (M2C_FIELD(temp_3_5, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_5, s16 *, 0x288), 0xD) == 0) {
+            goto block_11;
+        }
+        
+        return var_2;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1770);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1890);
 
@@ -333,7 +385,39 @@ extern "C" s32 func_001F50AC(void *arg0, s32 arg1) {
     return var_2;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 134/134 seeds, cover 1.00 */
+/* ghidra */
+typedef s32 code__001F50DC(...);
+extern "C" s32 func_001E9FEC__001F50DC(s32, s32) __asm__("func_001E9FEC");
+
+extern "C" s32 func_001F50DC(s32 param_1,s32 param_2) {
+  s32 lVar1;
+  s32 uVar2;
+  int iVar3;
+  
+  iVar3 = (int)param_1;
+  if (param_2 == 0xc) {
+    lVar1 = (**(code__001F50DC **)(*(int *)(iVar3 + 0x10) + 0x28c))
+                      (iVar3 + *(short *)(*(int *)(iVar3 + 0x10) + 0x288),0xc);
+    uVar2 = 3;
+  }
+  else {
+    if (param_2 != 0xd) goto LAB_001f5158;
+    lVar1 = (**(code__001F50DC **)(*(int *)(iVar3 + 0x10) + 0x28c))
+                      (iVar3 + *(short *)(*(int *)(iVar3 + 0x10) + 0x288),0xd);
+    uVar2 = 1;
+  }
+  if (lVar1 != 0) {
+    return uVar2;
+  }
+LAB_001f5158:
+  uVar2 = func_001E9FEC__001F50DC(param_1,param_2);
+  return uVar2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F50DC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F5174);
 

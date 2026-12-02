@@ -23,7 +23,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036ACA4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036AD7C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 106/106 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0036AE30(void *arg0, s32 arg1) {
+    void *temp_2;
+
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x1C) == 0x27) {
+        temp_2 = M2C_FIELD(arg0, void **, 0x5C);
+        M2C_FIELD(temp_2, void (**)(void *, s32), 0xA4)(arg0 + M2C_FIELD(temp_2, s16 *, 0xA0), arg1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036AE30);
+#endif
 
 extern "C" M2C_UNK func_00351680();
 

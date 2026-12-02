@@ -258,7 +258,36 @@ extern "C" void func_0043EBC0(N43 *n) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 66/66 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0043EC4C(...);
+extern "C" int D_00608BA8__0043EC4C __asm__("D_00608BA8");
+extern "C" s32 func_0058F890__0043EC4C(s32, s32) __asm__("func_0058F890");
+
+extern "C" int func_0043EC4C(s32 param_1) {
+  int iVar1;
+  s32 lVar2;
+  int iVar3;
+  
+  iVar3 = 0;
+  iVar1 = D_00608BA8__0043EC4C;
+  while( true ) {
+    if (iVar1 == 0) {
+      return -1;
+    }
+    lVar2 = func_0058F890__0043EC4C(iVar1,param_1);
+    if (lVar2 == 0) break;
+    iVar3 = iVar3 + 1;
+    if (iVar1 != 0) {
+      iVar1 = *(int *)(iVar1 + 0x2c);
+    }
+  }
+  return iVar3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EC4C);
+#endif
 
 struct N_0043ECCC { char pad[0x2C]; N_0043ECCC *next; };
 struct IB_0043ECCC {

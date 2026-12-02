@@ -262,7 +262,47 @@ INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_0012146C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_0012178C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00121CD0(...);
+extern "C" s32 func_0058F890__00121CD0(s32, s32) __asm__("func_0058F890");
+
+extern "C" u32 * func_00121CD0(int param_1,s32 param_2) {
+  u32 *puVar1;
+  s32 lVar2;
+  u32 *puVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar5 = 0;
+  iVar6 = 0;
+  do {
+    iVar4 = 0;
+    puVar3 = (u32 *)(iVar5 + param_1 + 0x14);
+    do {
+      puVar1 = (u32 *)*puVar3;
+      while (puVar1 != (u32 *)0x0) {
+        lVar2 = func_0058F890__00121CD0(puVar1[10] + 0x60,param_2);
+        if (lVar2 == 0) {
+          return puVar1;
+        }
+        if (puVar1 != (u32 *)0x0) {
+          puVar1 = (u32 *)*puVar1;
+        }
+      }
+      iVar4 = iVar4 + 1;
+      puVar3 = puVar3 + 3;
+    } while (iVar4 < 4);
+    iVar6 = iVar6 + 1;
+    iVar5 = iVar5 + 0x30;
+  } while (iVar6 < 2);
+  return (u32 *)0x0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00121CD0);
+#endif
 
 extern "C" s32 func_00121DA4(s32 arg0, s32 arg1) {
     return arg1 == 0 ? 5 : 6;

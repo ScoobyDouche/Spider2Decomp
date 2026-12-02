@@ -219,7 +219,58 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C048);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CAB0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 129/129 seeds, cover 0.90 */
+/* ghidra */
+typedef void code__0055C0F0(...);
+extern "C" int D_00619520__0055C0F0 __asm__("D_00619520");
+extern "C" int D_006197B8__0055C0F0 __asm__("D_006197B8");
+extern "C" float D_0067CAB4__0055C0F0 __asm__("D_0067CAB4");
+extern "C" int D_006197BC__0055C0F0 __asm__("D_006197BC");
+extern "C" float D_0067CAB8__0055C0F0 __asm__("D_0067CAB8");
+extern "C" float D_0067CABC__0055C0F0 __asm__("D_0067CABC");
+extern "C" float D_0067CAC0__0055C0F0 __asm__("D_0067CAC0");
+extern "C" int D_0061950C__0055C0F0 __asm__("D_0061950C");
+extern "C" s32 func_0055AB14__0055C0F0() __asm__("func_0055AB14");
+extern "C" s32 func_0055AC80__0055C0F0() __asm__("func_0055AC80");
+extern "C" s32 func_0055C4BC__0055C0F0() __asm__("func_0055C4BC");
+
+extern "C" float func_0055C0F0() {
+  s64 lVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  
+  lVar1 = func_0055C4BC__0055C0F0();
+  if ((lVar1 == 0) || (D_00619520__0055C0F0 == -1)) {
+    lVar1 = func_0055AB14__0055C0F0();
+    fVar4 = 0.0;
+    if (lVar1 == 4) {
+      D_0061950C__0055C0F0 = D_0061950C__0055C0F0 + 1;
+      fVar4 = (float)D_0061950C__0055C0F0 / D_0067CAC0__0055C0F0;
+    }
+  }
+  else {
+    fVar4 = (float)(D_006197B8__0055C0F0 + -1);
+    if (D_006197B8__0055C0F0 + -1 < 0) {
+      fVar4 = fVar4 + D_0067CAB4__0055C0F0;
+    }
+    fVar2 = (float)D_006197BC__0055C0F0;
+    if (D_006197BC__0055C0F0 < 0) {
+      fVar2 = fVar2 + D_0067CAB4__0055C0F0;
+    }
+    lVar1 = func_0055AC80__0055C0F0();
+    fVar3 = (float)D_006197BC__0055C0F0;
+    if (D_006197BC__0055C0F0 < 0) {
+      fVar3 = fVar3 + D_0067CAB4__0055C0F0;
+    }
+    fVar4 = (D_0067CAB8__0055C0F0 / fVar3) * (float)(4 - (int)lVar1) * D_0067CABC__0055C0F0 + fVar4 / fVar2;
+  }
+  return fVar4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C0F0);
+#endif
 
 extern "C" s32 func_0055C238(s32 arg0) {
     return (s32) ((((s64) arg0 + 1023) << 22) >> 32);
