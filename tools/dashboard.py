@@ -455,7 +455,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
 <div style="flex:1;min-width:380px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
-<div id="now" style="color:var(--b);flex:1;min-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="planhdr" style="white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
+<div id="now" style="color:var(--b);flex:1;min-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
   <canvas id="map" data-h="84" style="height:84px;"></canvas>
@@ -508,7 +508,7 @@ function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
 function left(t){const s=Math.max(0,Math.round(t-Date.now()/1000));return s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
 function plan(){const P=S.plan,el=$('plan');const pc=p=>p>=90?'var(--r)':p>=70?'var(--o)':p>=50?'var(--y)':'var(--acc)';
- $('planhdr').innerHTML=P&&P.limits.length?P.limits.filter(l=>l.k=='five_hour'||l.k=='seven_day').map(l=>'<span class="dim">'+(l.k=='five_hour'?'5h':'week')+'</span> <b style="color:'+pc(l.pct)+'">'+l.pct.toFixed(0)+'%</b>'+(l.reset?' <span class="dim">resets</span> '+new Date(l.reset*1000).toLocaleString([], l.k=='five_hour'?{hour:'numeric',minute:'2-digit',hour12:true}:{weekday:'short',hour:'numeric',minute:'2-digit',hour12:true})+' <span class="dim">('+left(l.reset)+')</span>':'')).join(' &nbsp;·&nbsp; '):'';
+
  if(!P||!P.limits.length){el.innerHTML='<span class="dim">plan usage: waiting for Claude Code\'s status line (~/.claude/statusline-usage.sh)</span>';return}
  const NM={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
  const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true});
