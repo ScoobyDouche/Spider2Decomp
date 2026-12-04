@@ -192,6 +192,27 @@ def main():
             widened += w != protos[name]
             protos[name] = w
     print(f"{widened} prototypes widened to their callers' argument count")
+    # and to what the function's own code reads (tools/arity.py: a register
+    # handed on to a callee unchanged counts); a function with no prototype
+    # yet gets one from that alone
+    import arity as AR
+    reads = AR.load()
+    widened = added = 0
+    for name, (ni, nf) in reads.items():
+        if int(name[5:], 16) >= AR.GAME_END:
+            continue
+        if protos.get(name):
+            w = widen(protos[name], ni, nf)
+            widened += w != protos[name]
+            protos[name] = w
+        elif name not in protos:
+            path = next((ROOT / "asm/nonmatchings/cod").glob(f"*/{name}.s"), None)
+            parsed = path and A.parse(str(path))
+            r = parsed and M.returns_value(parsed[2])
+            ret = "s32" if r == "$2" else "f32" if r else "void"
+            protos[name] = widen(f"{ret} {name}(void);", ni, nf)
+            added += 1
+    print(f"{widened} prototypes widened to what their code reads, {added} added")
     va = varargs()
     for name, n in va.items():
         if protos.get(name):
