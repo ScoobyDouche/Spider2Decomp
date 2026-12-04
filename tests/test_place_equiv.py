@@ -45,7 +45,7 @@ class PlaceEquivalent(unittest.TestCase):
         self.assertTrue(A.place_equivalent(NAME, self.exact, "eq test"))
         self.assertTrue(A.place(NAME, self.exact))
         t = self.path.read_text()
-        self.assertNotIn("NON_MATCHING", t)
+        self.assertNotRegex(t, A.NM_BLOCK_RE(NAME))      # (other functions in the file may keep theirs)
         self.assertEqual(len(re.findall(rf'^extern "C" [^\n;]*\b{NAME}\([^)]*\)\s*\{{', t, re.M)), 1)
         self.assertTrue(self.matches())
 
