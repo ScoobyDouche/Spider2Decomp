@@ -188,18 +188,24 @@ def newest_code():
         src = "commit " + h
     added = [l[1:] for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
     body = "\n".join(added)
-    fns = re.findall(r'^extern "C"[^\n;]*\b(func_[0-9A-F]{8})\([^;]*?\{', body, re.M)
+    fns = re.findall(r'^extern "C"[^\n;]*\b(func_[0-9A-F]{8})(?:__def)?\([^;]*?\{', body, re.M)
     # show the last function defined in the added text
-    m = list(re.finditer(r'^extern "C"[^\n;]*\bfunc_[0-9A-F]{8}\([^;]*?\{.*?^\}', body, re.M | re.S))
+    m = list(re.finditer(r'^extern "C"[^\n;]*\bfunc_[0-9A-F]{8}(?:__def)?\([^;]*?\{.*?^\}', body, re.M | re.S))
     return {"src": src, "names": fns[-12:], "code": (m[-1].group(0) if m else body[-2500:])[:3000]}
 
 
+def placed(diff):
+    """(exact, equivalent) functions a diff of src/ places: INCLUDE_ASM lines
+    removed, and NON_MATCHING blocks added (they keep INCLUDE_ASM in #else)."""
+    ls = diff.splitlines()
+    exact = sum(l.startswith("-INCLUDE_ASM(") for l in ls) - sum(l.startswith("+INCLUDE_ASM(") for l in ls)
+    eq = sum(l.startswith("+#ifdef NON_MATCHING") for l in ls) - sum(l.startswith("-#ifdef NON_MATCHING") for l in ls)
+    return exact, eq
+
+
 def uncommitted():
-    """Functions placed in the working tree but not committed yet."""
-    d = sh("git", "diff", "HEAD", "-U0", "--", "src")
-    rm = sum(1 for l in d.splitlines() if l.startswith("-INCLUDE_ASM("))
-    add = sum(1 for l in d.splitlines() if l.startswith("+INCLUDE_ASM("))
-    return rm - add
+    """Functions placed in the working tree but not committed yet (exact + equivalent)."""
+    return sum(placed(sh("git", "diff", "HEAD", "-U0", "--", "src")))
 
 
 GAIN_CACHE = {}   # commit hash -> functions it placed (INCLUDE_ASM lines removed - added under src/)
@@ -207,10 +213,7 @@ GAIN_CACHE = {}   # commit hash -> functions it placed (INCLUDE_ASM lines remove
 
 def commit_gain(h):
     if h not in GAIN_CACHE:
-        d = sh("git", "show", h, "-U0", "--format=", "--", "src")
-        rm = sum(1 for l in d.splitlines() if l.startswith("-INCLUDE_ASM("))
-        add = sum(1 for l in d.splitlines() if l.startswith("+INCLUDE_ASM("))
-        GAIN_CACHE[h] = rm - add
+        GAIN_CACHE[h] = placed(sh("git", "show", h, "-U0", "--format=", "--", "src"))
     return GAIN_CACHE[h]
 
 
@@ -219,7 +222,8 @@ def commits():
     out = []
     for l in sh("git", "log", "--since=36 hours ago", "--format=%ct|%h|%s").splitlines():
         t, h, s = l.split("|", 2)
-        out.append({"t": int(t), "h": h, "s": s[:110], "gain": commit_gain(h)})
+        g, eq = commit_gain(h)
+        out.append({"t": int(t), "h": h, "s": s[:110], "gain": g, "eq": eq})
     return out[::-1]
 
 
@@ -441,7 +445,7 @@ function hbars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,
  x.textBaseline='alphabetic'}
 function line(id,pts,keys,cols,max){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);if(pts.length<2)return;const t0=pts[0][0],t1=pts[pts.length-1][0];
  keys.forEach((k,j)=>{x.strokeStyle=cols[j];x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0||1)*w,Y=h-2-(h-4)*p[k]/max;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
-function gains(){const cs=S.commits.filter(c=>c.gain>0).slice();const U=S.uncommitted||0;if(U>0)cs.push({t:S.time,gain:U});const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
+function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)>0).map(c=>({t:c.t,gain:c.gain+(c.eq||0)}));const U=S.uncommitted||0;if(U>0)cs.push({t:S.time,gain:U});const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
  let cum=0;const pts=cs.map(c=>[c.t,cum+=c.gain]);const t0=pts[0][0]-600,t1=Math.max(S.time,pts[pts.length-1][0]),m=cum;
  x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,h-18);pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.lineTo(X,Y)});x.lineTo(w,h-18-(h-34));x.stroke();
  x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
@@ -476,7 +480,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
  if(S.conv){$('conv').innerHTML='<tr><td colspan=2 class="dim">converter, '+S.conv.n+' unplaced</td></tr>'+S.conv.top.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="o"><b>'+r[1]+'</b></td></tr>').join('')}
- $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+c.h+'</div></td></tr>').join('')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+(c.eq?'<b style="color:#a371f7">+'+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
 
