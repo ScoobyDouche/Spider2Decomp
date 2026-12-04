@@ -52,6 +52,10 @@ def main():
             bad += 1
     (ROOT / f"ghidra/projects/protos_{tag}.txt").write_text("\n".join(out) + "\n")
     left = sorted(n for n in A.include_asm_names() if int(n[5:], 16) < A.GAME_END)
+    if "--port" in sys.argv:          # only those with no C++ at all (no NON_MATCHING body)
+        sys.path.insert(0, str(ROOT / "tools"))
+        import eq_batch
+        left = sorted(set(left) & eq_batch.unmatched())
     (ROOT / f"ghidra/projects/left_{tag}.txt").write_text("\n".join(left) + "\n")
     print(f"{len(out)} prototypes ({bad} skipped), {len(left)} functions left")
 

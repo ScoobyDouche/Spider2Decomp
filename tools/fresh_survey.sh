@@ -16,10 +16,10 @@ step "keep previous surveys"
 [ -f build/ghidra_survey.json ] && mv build/ghidra_survey.json "build/ghidra_survey-pre-$TAG.json"
 
 step "m2c survey"
-$PY tools/survey.py
+$PY tools/survey.py --port
 
 step "ghidra prototypes"
-$PY tools/ghidra/mkprotos.py "$TAG"
+$PY tools/ghidra/mkprotos.py "$TAG" --port
 ghidra/support/analyzeHeadless ghidra/projects sm2 -process SLUS_207.76 -noanalysis \
     -scriptPath tools/ghidra -postScript SM2Protos.java "$PWD/ghidra/projects/protos_$TAG.txt" > "build/ghidra_protos_$TAG.log" 2>&1
 

@@ -3,6 +3,7 @@
 Where does m2c output stand for every function still in asm?
 
     .venv/bin/python3 tools/survey.py            # all INCLUDE_ASM functions -> build/survey.json
+    .venv/bin/python3 tools/survey.py --port     # only game functions with no C++ yet
     .venv/bin/python3 tools/survey.py FUNC...    # just these, printed
 
 Each entry: status (no_m2c / no_compile / dist), the best word distance
@@ -54,10 +55,15 @@ def survey(path):
     return entry
 
 
-def paths_todo():
+def paths_todo(port=False):
+    """Every INCLUDE_ASM function; with `port`, only game functions with no
+    C++ at all (not those with an equivalent NON_MATCHING body)."""
     out = []
     for src in sorted((ROOT / "src/cod").glob("*.cpp")):
-        for n in re.findall(r'^INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);', src.read_text(), re.M):
+        t = src.read_text()
+        for n in re.findall(r'^INCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);', t, re.M):
+            if port and (int(n[5:], 16) >= A.GAME_END or A.NM_BLOCK_RE(n).search(t)):
+                continue
             out.append(str(ROOT / f"asm/nonmatchings/cod/{src.stem}/{n}.s"))
     return out
 
@@ -71,7 +77,7 @@ def main():
             if e and "cpp" in e:
                 print(e["cpp"])
         return
-    todo, res, t0 = paths_todo(), [], time.time()
+    todo, res, t0 = paths_todo("--port" in sys.argv), [], time.time()
     with Pool(os.cpu_count()) as pool:
         for i, r in enumerate(pool.imap_unordered(survey, todo, chunksize=8), 1):
             if r:
