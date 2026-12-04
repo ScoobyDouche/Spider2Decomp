@@ -162,10 +162,13 @@ def logs():
         lines = [l.split("\r")[-1] for l in t.split("\n")]
         prog = None
         last = t.replace("\n", "\r").split("\r")
-        for seg in reversed(last):
-            m = re.search(r"(\d+)/(\d+)", seg)
-            if m and int(m.group(2)) > 1:
-                prog = [int(m.group(1)), int(m.group(2))]
+        for pat in (r"\]\s*(\d+)/(\d+)", r"(\d+)/(\d+)"):   # a progress bar's count before any N/M in text
+            for seg in reversed(last):
+                m = re.search(pat, seg)
+                if m and int(m.group(2)) > 1:
+                    prog = [int(m.group(1)), int(m.group(2))]
+                    break
+            if prog:
                 break
         out.append({"name": os.path.basename(p), "age": round(time.time() - os.path.getmtime(p)),
                     "tail": [l[:160] for l in lines if l.strip()][-14:], "prog": prog})
@@ -236,13 +239,14 @@ USAGE_AT = [0, None]
 
 
 def token_usage():
-    """Claude Code token use per local day for the last 7 days, from the
+    """Claude Code token use per local day (7 days), week (8, from Monday)
+    and month (6, from the 1st), plus this week/month totals, from the
     transcripts in ~/.claude/projects (every assistant message carries usage).
     Streamed messages repeat their id, so keep one record per id."""
     if time.time() - USAGE_AT[0] < 60 and USAGE_AT[1]:
         return USAGE_AT[1]
     base = Path.home() / ".claude/projects"
-    cutoff = time.time() - 8 * 86400
+    cutoff = time.time() - 190 * 86400
     seen = set()
     for f in base.rglob("*.jsonl"):
         try:
@@ -300,10 +304,36 @@ def token_usage():
         return t
     cut5 = time.time() - 5 * 3600
     win5 = total(r for r in uniq.values() if r[0] >= cut5)
+    lt = time.localtime()
+    week0 = today - lt.tm_wday * 86400                       # local Monday 00:00
+    month0 = time.mktime((lt.tm_year, lt.tm_mon, 1, 0, 0, 0, 0, 0, -1))
+    week = total(r for r in uniq.values() if r[0] >= week0)
+    month = total(r for r in uniq.values() if r[0] >= month0)
+
+    def bucket(starts, labels):
+        out = [dict(total([]), day=l) for l in labels]
+        for r in uniq.values():
+            for k in range(len(starts) - 1, -1, -1):
+                if r[0] >= starts[k]:
+                    o = out[k]; o["in"] += r[2]; o["out"] += r[3]; o["cw"] += r[4]; o["cr"] += r[5]
+                    break
+        return out
+    wst = [week0 - i * 7 * 86400 for i in range(7, -1, -1)]
+    weeks = bucket(wst, [time.strftime("%b %d", time.localtime(t)) for t in wst])
+    mst = []
+    for i in range(5, -1, -1):
+        y, m = lt.tm_year, lt.tm_mon - i
+        while m < 1:
+            y, m = y - 1, m + 12
+        mst.append(time.mktime((y, m, 1, 0, 0, 0, 0, 0, -1)))
+    months = bucket(mst, [time.strftime("%b", time.localtime(t)) for t in mst])
+    since = min((r[0] for r in uniq.values()), default=time.time())
     live = max(USAGE_FILES, key=lambda f: USAGE_FILES[f][0], default=None)
     sess = total(USAGE_FILES[live][2].values()) if live else total([])
-    USAGE_AT[:] = [time.time(), {"days": days, "models": sorted(models.items(), key=lambda x: -x[1][0]),
-                                 "win5": win5, "sess": sess}]
+    USAGE_AT[:] = [time.time(), {"days": days, "weeks": weeks, "months": months,
+                                 "models": sorted(models.items(), key=lambda x: -x[1][0]),
+                                 "win5": win5, "sess": sess, "week": week, "month": month,
+                                 "since": time.strftime("%b %d", time.localtime(since))}]
     return USAGE_AT[1]
 
 
@@ -343,7 +373,7 @@ def gather():
             def hist(best):
                 b = [0] * 7
                 for a, d in best.items():
-                    if a in left and a < GAME_END:
+                    if a in left and a not in eq and a < GAME_END:
                         b[0 if d <= 2 else 1 if d <= 4 else 2 if d <= 8 else 3 if d <= 12 else 4 if d <= 30 else 5 if d <= 100 else 6] += 1
                 return b
             dumps = sorted(glob.glob(str(ROOT / "build/ghidra_decomp*.txt")), key=os.path.getmtime)
@@ -405,6 +435,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  .grid>.p:nth-child(5){grid-column:span 4!important}
  .grid>.p:nth-child(2),.grid>.p:nth-child(3),.grid>.p:nth-child(n+6){grid-column:span 3!important}
 }
+.tb{cursor:pointer;margin-left:4px;user-select:none}
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
 <div style="flex:1;min-width:120px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
@@ -413,11 +444,11 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
   <canvas id="map" data-h="84" style="height:84px;"></canvas>
   <div class="leg" style="margin-top:5px"><span><i style="background:var(--acc)"></i>in C++ (exact)</span><span><i style="background:#58a6ff"></i>equivalent (port)</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
- <div class="p" style="grid-column:span 3"><h2>Candidate distance, unplaced</h2><canvas id="hist" data-h="120" style="height:120px;"></canvas>
+ <div class="p" style="grid-column:span 3"><h2>Draft distance, functions with no C++ yet</h2><canvas id="hist" data-h="120" style="height:120px;"></canvas>
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
- <div class="p" style="grid-column:span 4"><h2>Claude tokens, 7 days <span class="tag">/usage for plan %</span></h2>
+ <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span> <span class="dim" style="text-transform:none;font-weight:400">/usage for plan %</span></h2>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
   <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">cache reads not in totals</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
@@ -457,13 +488,13 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)>0).map(c=>({t:c.t
  x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions'+(U>0?'  ('+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
-function tokens(){const U=S.usage;if(!U)return;const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U.days,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
+let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
+function tokens(){const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
-  const lb=i==6?'today':d.day,sl=x.measureText(lb).width>g-2?(i==6?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==6?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
- const sum=a=>K.concat(['cr']).reduce((o,k)=>(o[k]=a.reduce((s,d)=>s+d[k],0),o),{}),T=sum([D[6]]),W=sum(D);
- const row=(n,o)=>'<tr><td>'+n+'</td><td><b>'+fmt(tot(o))+'</b></td><td class="dim o">out '+fmt(o.out)+' · cache read '+fmt(o.cr)+'</td></tr>';
- $('toksum').innerHTML=(U.sess?row('This session',U.sess):'')+(U.win5?row('Last 5 h',U.win5):'')+row('Today',T)+row('7 days',W);
+  const cur={days:'today',weeks:'this wk',months:'this mo'}[TOKV]||'now',lb=i==L?cur:d.day,sl=x.measureText(lb).width>g-2?(i==L?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==L?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
+ const row=(n,o)=>o?'<tr><td style="white-space:nowrap">'+n+'</td><td style="text-align:right"><b>'+fmt(tot(o))+'</b></td><td class="dim o" style="white-space:nowrap">out '+fmt(o.out)+'</td></tr>':'';
+ $('toksum').innerHTML=row('This session',U.sess)+row('Last 5 h',U.win5)+row('Today',U.days[U.days.length-1])+row('This week',U.week)+row('This month',U.month)+'<tr><td colspan=3 class="dim" style="font-size:11px">since Mon · since the 1st · data from '+esc(U.since||'?')+'</td></tr>';
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
@@ -472,7 +503,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  if(!S||S.done==null)return;
  if(S.error)console.warn(S.error);const pct=100*S.done/S.total;$('pct').textContent=pct.toFixed(2)+'%';
  $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';const vp=100*(S.done+(S.equiv||0))/S.total;$('vbar').style.width=(vp-pct)+'%';$('vpct').textContent=S.equiv?vp.toFixed(2)+'%':'';$('vlbl').textContent=S.equiv?'for Vita':'';
- const goal=Math.ceil(S.total/2);$('goal').textContent=S.done>=goal?'50% reached':(goal-S.done)+' to 50%  ·  '+S.near+' unplaced within distance 4';
+ const nx=p=>Math.ceil((Math.floor(p/5)+1)*5),pd=S.done+(S.equiv||0),ex=nx(pct),vt=nx(vp);$('goal').textContent=(Math.ceil(S.total*ex/100)-S.done)+' to '+ex+'% exact  ·  '+(Math.ceil(S.total*vt/100)-pd)+' to '+vt+'% for Vita  ·  '+(S.total-pd).toLocaleString()+' with no C++  ·  '+S.near+' near misses (≤4)';
  $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
  $('clock').textContent=new Date().toLocaleTimeString();drawMap();
  hbars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
@@ -480,7 +511,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
  $('now').textContent=S.now?'Now: '+S.now.text+' ('+dur(S.now.age)+' ago)':'';
- $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'%</td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
+ $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% <span class="dim">CPU</span></td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
