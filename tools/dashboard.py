@@ -445,7 +445,9 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  header{flex-wrap:wrap;gap:4px 14px;padding:6px 12px}
  #rom{order:1}#clock{order:2}#now{order:3;flex:1 1 200px}
  .tokg{grid-template-columns:1fr 1fr!important}.tokg .o{display:none}
- .grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto auto minmax(0,1fr) minmax(0,1fr);padding:8px 12px}
+ body{overflow:auto}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto;padding:8px 12px;flex:none}
+ .grid>.p:nth-child(n+6){height:320px}
  .grid>.p:nth-child(1){grid-column:span 6!important}
  .grid>.p:nth-child(4){grid-column:span 2!important}
  .grid>.p:nth-child(5){grid-column:span 4!important}
@@ -466,8 +468,8 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
  <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
-  <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
-  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">cache reads not in totals</span></div></div>
+  <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
+  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
@@ -514,15 +516,15 @@ function plan(){const P=S.plan,el=$('plan');const pc=p=>p>=90?'var(--r)':p>=70?'
  const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true});
   return 'resets '+(s<86400&&d.getDate()==now.getDate()?hm:d.toLocaleDateString([], {weekday:'short'})+' '+hm)+(s>0?' (in '+(s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':dur(Math.round(s)))+')':'')};
  el.innerHTML=P.limits.map(l=>{const c=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
-  return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span style="width:200px;white-space:nowrap">'+when(l.reset)+'</span></div>'}).join('')+
-  '<div class="dim" style="font-size:11px">plan quota, as /usage · seen '+dur(Math.max(0,Math.round(S.time-(P.at||S.time))))+' ago</div>'}
+  return '<div style="display:flex;align-items:center;gap:8px;margin:1px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span style="width:200px;white-space:nowrap">'+when(l.reset)+'</span></div>'}).join('')+
+  ''; el.title='plan quota, as /usage; seen '+dur(Math.max(0,Math.round(S.time-(P.at||S.time))))+' ago'}
 function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   const cur={days:'today',weeks:'this wk',months:'this mo'}[TOKV]||'now',lb=i==L?cur:d.day,sl=x.measureText(lb).width>g-2?(i==L?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==L?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
  const row=(n,o)=>o?'<tr><td style="white-space:nowrap">'+n+'</td><td style="text-align:right"><b>'+fmt(tot(o))+'</b></td><td class="dim o" style="white-space:nowrap">out '+fmt(o.out)+'</td></tr>':'';
- $('toksum').innerHTML=row('This session',U.sess)+row('Last 5 h',U.win5)+row('Today',U.days[U.days.length-1])+row('This week',U.week)+row('This month',U.month)+'<tr><td colspan=3 class="dim" style="font-size:11px">since Mon · since the 1st · data from '+esc(U.since||'?')+'</td></tr>';
- $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
+ $('toksum').innerHTML=row('Session',U.sess)+row('Today',U.days[U.days.length-1])+row('Week',U.week)+row('Month',U.month);$('toksum').title='week since Monday, month since the 1st; transcripts kept from '+(U.since||'?');
+ $('tokmod').innerHTML=U.models.slice(0,2).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
 setInterval(()=>{if(S)plan()},20000);
