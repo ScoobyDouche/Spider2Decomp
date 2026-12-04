@@ -173,10 +173,13 @@ def logs():
 
 
 def counts():
-    left = set()
+    """(addresses still INCLUDE_ASM, addresses with an equivalent NON_MATCHING body)"""
+    left, eq = set(), set()
     for f in (ROOT / "src").rglob("*.cpp"):
-        left |= {int(a, 16) for a in inc_re.findall(f.read_text(errors="replace"))}
-    return left
+        t = f.read_text(errors="replace")
+        left |= {int(a, 16) for a in inc_re.findall(t)}
+        eq |= {int(a, 16) for a in P.eq_re.findall(t)}
+    return left, eq
 
 
 def newest_code():
@@ -322,13 +325,15 @@ def converter_why(path):
 def gather():
     while True:
         try:
-            left = counts()
+            left, eq = counts()
             m2c = cached(str(ROOT / "build/survey.json"), survey_best) or {}
             gh = cached(str(ROOT / "build/ghidra_survey.json"), survey_best) or {}
             status = []
             for a, size in FUNCS:
                 if a not in left:
                     s = 0
+                elif a in eq:
+                    s = 6
                 else:
                     d = min(m2c.get(a, 1e9), gh.get(a, 1e9))
                     s = 1 if d <= 4 else 2 if d <= 12 else 3 if d <= 30 else 4 if d < 1e9 else 5
@@ -407,7 +412,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
   <canvas id="map" data-h="84" style="height:84px;"></canvas>
-  <div class="leg" style="margin-top:5px"><span><i style="background:var(--acc)"></i>in C++</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
+  <div class="leg" style="margin-top:5px"><span><i style="background:var(--acc)"></i>in C++ (exact)</span><span><i style="background:#58a6ff"></i>equivalent (port)</span><span><i style="background:var(--y)"></i>near miss ≤4</span><span><i style="background:var(--o)"></i>5–12</span><span><i style="background:var(--r)"></i>13–30</span><span><i style="background:#3b4350"></i>surveyed, far</span><span><i style="background:#20252d"></i>no candidate</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Candidate distance, unplaced</h2><canvas id="hist" data-h="120" style="height:120px;"></canvas>
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
@@ -421,8 +426,8 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 3"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:4px;flex:none"></div><table id="conv" style="flex:none;margin-bottom:4px"></table><pre id="gcode" class="sc"></pre></div>
 </div><div id="tip"></div>
 <script>
-const $=id=>document.getElementById(id), C={0:'#3fb950',1:'#d29922',2:'#db6d28',3:'#a1403a',4:'#3b4350',5:'#20252d'};
-const NAMES=['in C++','near miss ≤4','dist 5–12','dist 13–30','surveyed, far','no candidate'];
+const $=id=>document.getElementById(id), C={0:'#3fb950',1:'#d29922',2:'#db6d28',3:'#a1403a',4:'#3b4350',5:'#20252d',6:'#58a6ff'};
+const NAMES=['in C++','near miss ≤4','dist 5–12','dist 13–30','surveyed, far','no candidate','equivalent C++ (port; not byte-matched)'];
 function ctx(c){const r=window.devicePixelRatio||1,w=c.clientWidth,h=+c.dataset.h;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,h]}
 let S=null,cells=[];
 function drawMap(){const c=$('map');const[x,w,h]=ctx(c);const n=S.sizes.length,tot=S.sizes.reduce((a,b)=>a+b,0);
