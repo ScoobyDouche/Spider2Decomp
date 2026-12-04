@@ -337,6 +337,22 @@ def token_usage():
     return USAGE_AT[1]
 
 
+def plan_usage():
+    """The plan's own limits (what /usage shows), as Claude Code's status line
+    last saw them: ~/.claude/statusline-usage.sh saves rate_limits here."""
+    try:
+        d = json.loads((Path.home() / ".claude/state/plan-usage.json").read_text())
+    except (OSError, ValueError):
+        return None
+    lim = []
+    for k, v in (d.get("rate_limits") or {}).items():
+        if isinstance(v, dict) and v.get("used_percentage") is not None:
+            lim.append({"k": k, "pct": float(v["used_percentage"]), "reset": v.get("resets_at")})
+    order = {"five_hour": 0, "seven_day": 1}
+    lim.sort(key=lambda x: (order.get(x["k"], 2), x["k"]))
+    return {"at": d.get("saved_at"), "limits": lim}
+
+
 def converter_why(path):
     """Why Ghidra's output doesn't become a candidate (build/g2c_why.py)."""
     res = json.loads(Path(path).read_text())
@@ -389,7 +405,7 @@ def gather():
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "now": now_doing(), "usage": token_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
+                "jobs": jobs(), "now": now_doing(), "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
@@ -448,7 +464,8 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
- <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span> <span class="dim" style="text-transform:none;font-weight:400">/usage for plan %</span></h2>
+ <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
+  <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="120" style="height:120px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
   <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">cache reads not in totals</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Running jobs</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
@@ -489,7 +506,14 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)>0).map(c=>({t:c.t
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
-function tokens(){const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
+function plan(){const P=S.plan,el=$('plan');if(!P||!P.limits.length){el.innerHTML='<span class="dim">plan usage: waiting for Claude Code\'s status line (~/.claude/statusline-usage.sh)</span>';return}
+ const NM={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
+ const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  return 'resets '+(s<86400&&d.getDate()==now.getDate()?hm:d.toLocaleDateString([], {weekday:'short'})+' '+hm)+(s>0?' (in '+(s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':dur(Math.round(s)))+')':'')};
+ el.innerHTML=P.limits.map(l=>{const c=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
+  return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span class="dim" style="width:170px;white-space:nowrap;font-size:11px">'+when(l.reset)+'</span></div>'}).join('')+
+  '<div class="dim" style="font-size:11px">plan quota, as /usage · seen '+dur(Math.max(0,Math.round(S.time-(P.at||S.time))))+' ago</div>'}
+function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   const cur={days:'today',weeks:'this wk',months:'this mo'}[TOKV]||'now',lb=i==L?cur:d.day,sl=x.measureText(lb).width>g-2?(i==L?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==L?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
