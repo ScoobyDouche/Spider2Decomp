@@ -109,7 +109,48 @@ extern "C" int func_001C7FCC(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_001C7FD4(...);
+extern "C" void func_001395AC__001C7FD4(void *, s32) __asm__("func_001395AC");
+
+extern "C" void func_001C7FD4__def(int param_1) __asm__("func_001C7FD4");
+extern "C" void func_001C7FD4__def(int param_1) {
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  iVar1 = *(int *)(param_1 + 0x34);
+  if (iVar1 == 0) {
+    piVar3 = (int *)**(int **)(param_1 + 0x30);
+    if (piVar3 == *(int **)(param_1 + 0x30)) {
+      return;
+    }
+  }
+  else {
+    (**(code_001C7FD4 **)(*(int *)(iVar1 + 0x28) + 0xc))(iVar1 + *(short *)(*(int *)(iVar1 + 0x28) + 8),3);
+    *(u32 *)(param_1 + 0x34) = 0;
+    piVar3 = (int *)**(int **)(param_1 + 0x30);
+    iVar1 = *piVar3;
+    piVar2 = (int *)piVar3[1];
+    *piVar2 = iVar1;
+    *(int **)(iVar1 + 4) = piVar2;
+    if (piVar3 != (int *)0x0) {
+      func_001395AC__001C7FD4(piVar3,0xc);
+    }
+    piVar3 = (int *)**(int **)(param_1 + 0x30);
+    if (piVar3 == *(int **)(param_1 + 0x30)) {
+      *(u32 *)(param_1 + 0x34) = 0;
+      return;
+    }
+  }
+  *(u32 *)(param_1 + 0x34) = *(u32 *)((int)piVar3 + 8);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7FD4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C808C);
 

@@ -423,6 +423,37 @@ def invert_ifs(cpp):
         alts.append(flip(sites))
     return alts
 
+FLOAT_LIT = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*'
+                       r'|(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)(?![\w.])', re.S)
+
+def code_struct(name):
+    """Ghidra's `code` (a call target of unknown type) as a struct whose
+    call operator passes each argument as its own type: through a `(...)`
+    function type a float argument is promoted to double, where the game
+    passes it in an FPU register."""
+    lines = [f"struct {name} {{", f"    s32 operator()() {{ return ((s32 (*)())(void *)this)(); }}"]
+    for n in range(1, 11):
+        ts = ", ".join(f"class A{i}" for i in range(n))
+        ps = ", ".join(f"A{i}" for i in range(n))
+        args = ", ".join(f"A{i} a{i}" for i in range(n))
+        vals = ", ".join(f"a{i}" for i in range(n))
+        lines.append(f"    template <{ts}> s32 operator()({args}) {{ return ((s32 (*)({ps}))(void *)this)({vals}); }}")
+    return "\n".join(lines + ["};"])
+
+
+def single_float(cpp):
+    """The EE's FPU is single precision: Ghidra writes float constants as
+    doubles (0.0, 0.5) and its SQRT/ABS pseudo-ops undefined, so a draft
+    pulls in soft-float double helpers (fptodp, dpcmp) nothing links.
+    Constants become float literals, double becomes float, SQRT sqrtf and
+    ABS M2C_ABS (m2c_macros.h)."""
+    out = re.sub(r"^typedef s32 (code\w*)\(\.\.\.\);", lambda m: code_struct(m.group(1)), cpp, flags=re.M)
+    out = FLOAT_LIT.sub(lambda m: m.group(1) + "f" if m.group(1) else m.group(0), out)
+    out = re.sub(r"\bdouble\b", "float", out)
+    out = re.sub(r"\bSQRT\(", "sqrtf(", out)
+    out = re.sub(r"\bABS\(", "M2C_ABS(", out)
+    return out
+
 
 def variants(name, text):
     out = []
@@ -434,7 +465,7 @@ def variants(name, text):
                     if v2 and v2 not in out:
                         out.append(v2)
     # a typedef per function: two functions in one file may disagree on it
-    return [re.sub(r"\bcode\b", f"code_{name[5:]}", v) for v in out]
+    return [single_float(re.sub(r"\bcode\b", f"code_{name[5:]}", v)) for v in out]
 
 
 def survey(item):

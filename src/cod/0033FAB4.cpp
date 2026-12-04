@@ -50,7 +50,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/0033FAB4", func_0033FBD4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033FAB4", func_003400C8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00340498(...);
+extern "C" int D_0060A588__00340498 __asm__("D_0060A588");
+
+extern "C" s64 func_00340498__def(void *param_1) __asm__("func_00340498");
+extern "C" s64 func_00340498__def(void *param_1) {
+  s64 lVar1;
+  
+  lVar1 = 0;
+  if (((s64)(int)param_1 != 0) && (lVar1 = (s64)(int)param_1, *(int *)param_1 != D_0060A588__00340498)) {
+    lVar1 = 0;
+  }
+  return lVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033FAB4", func_00340498);
+#endif
 
 extern "C" M2C_UNK func_00340498();
 

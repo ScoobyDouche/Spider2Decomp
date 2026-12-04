@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autodecomp as A
 import eqcheck as Q
+import ghidra2cpp as G
 import m2c_batch as M
 
 ROOT = A.ROOT
@@ -65,7 +66,10 @@ def drafts(names, maxdist):
         for e in data if isinstance(data, list) else []:
             if (isinstance(e, dict) and e.get("name") in out and isinstance(e.get("dist"), int)
                     and e.get("cpp") and e.get("status", "dist") == "dist" and e["dist"] <= maxdist):
-                out[e["name"]].append((e["dist"], Path(f).stem, e["cpp"]))
+                cpp = e["cpp"]
+                if cpp.lstrip().startswith("/* ghidra"):      # surveys made before single_float
+                    cpp = G.single_float(cpp)
+                out[e["name"]].append((e["dist"], Path(f).stem, cpp))
     for n, lst in out.items():
         seen, keep = set(), []
         for rank, src, cpp in sorted(lst, key=lambda x: x[0]):

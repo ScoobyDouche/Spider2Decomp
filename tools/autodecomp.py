@@ -726,18 +726,44 @@ def place_equivalent(name, cpp, summary):
     code = re.sub(r"\bcode\b(?!__)", f"code__{tag}", code)
     if not port_compiles(code):
         return False
-    block = f"#ifdef NON_MATCHING\n/* equivalent: {summary} */\n{code.strip()}\n#else\n{line}\n#endif"
-    new = t.replace(line, block, 1)
-    if "M2C_" in code and '#include "m2c_macros.h"' not in new:
-        new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+
+    def with_block(code):
+        block = f"#ifdef NON_MATCHING\n/* equivalent: {summary} */\n{code.strip()}\n#else\n{line}\n#endif"
+        new = t.replace(line, block, 1)
+        if "M2C_" in code and '#include "m2c_macros.h"' not in new:
+            new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
+        return new
+
+    new = with_block(code)
     with tempfile.TemporaryDirectory() as wd:
         if not file_matches(new, unit, wd):
             return False
     # the file as the port builds it must still compile if it did before
     if port_compiles(t, whole=True) and not port_compiles(new, whole=True):
-        return False
+        # the file's callers may declare `name` with another C signature
+        # (extern "C" allows one): define it under a private name that
+        # carries the symbol as its asm label
+        alt = own_label(code, name)
+        if not alt:
+            return False
+        new = with_block(alt)
+        if not port_compiles(new, whole=True):
+            return False
     p.write_text(new)
     return True
+
+
+def own_label(code, name):
+    """`code` with its definition of `name` renamed name__def (and every
+    use of it: recursion), declared first with asm label `name`; None if
+    the definition isn't found."""
+    m = re.search(rf'^(extern "C" [^\n;{{]*?)\b{name}(\([^)]*\))\s*\{{', code, re.M)
+    if not m:
+        return None
+    body = re.sub(rf'(?<!")\b{name}\b(?!")', f"{name}__def", code)
+    decl = f'{m.group(1)}{name}__def{m.group(2)} __asm__("{name}");\n'
+    i = body.index(f"{m.group(1)}{name}__def{m.group(2)}")
+    return body[:i] + decl + body[i:]
 
 
 def place(name, code):

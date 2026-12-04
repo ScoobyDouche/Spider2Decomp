@@ -360,7 +360,28 @@ extern "C" int func_0043EDB8(void) {
     return (&D_00608314)->f0->f138->f720;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00373ADC__0043EDCC(void *, s32, s32) __asm__("func_00373ADC");
+extern "C" void *D_005E20C0__0043EDCC __asm__("D_005E20C0");
+extern "C" void *D_00608314__0043EDCC __asm__("D_00608314");
+
+extern "C" void func_0043EDCC__def(s32 arg0, s32 arg1) __asm__("func_0043EDCC");
+extern "C" void func_0043EDCC__def(s32 arg0, s32 arg1) {
+    s32 temp_f1;
+    void *temp_2;
+
+    temp_2 = M2C_FIELD(D_00608314__0043EDCC, void **, 0x138);
+    temp_f1 = (s32) ((f32) M2C_FIELD(temp_2, s32 *, 0x720) + (f32) arg0);
+    M2C_FIELD(temp_2, s32 *, 0x720) = temp_f1;
+    if (arg1 == 0) {
+        func_00373ADC__0043EDCC(D_005E20C0__0043EDCC, arg0, temp_f1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EDCC);
+#endif
 
 extern "C" M2C_UNK func_0043EDCC(s32);
 

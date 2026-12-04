@@ -258,7 +258,56 @@ extern "C" void func_0041CAC0(void) {
     func_0041CADC();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.95 */
+/* ghidra */
+typedef void code_0041CADC(...);
+extern "C" void func_0041C728__0041CADC(void *, s32, void *, s32, void *) __asm__("func_0041C728");
+extern "C" void func_00421E50__0041CADC(void *, s32, s32, void *) __asm__("func_00421E50");
+
+extern "C" void func_0041CADC__def(void *param_1,s32 param_2,s32 param_3,void *param_4) __asm__("func_0041CADC");
+extern "C" void func_0041CADC__def(void *param_1,s32 param_2,s32 param_3,void *param_4) {
+  u32 uVar1;
+  u32 uVar2;
+  int iVar3;
+  void *pvVar4;
+  int iVar5;
+  
+  func_00421E50__0041CADC(param_1,param_2,(s32)(int)param_1,param_4);
+  uVar2 = *(u32 *)param_4;
+  uVar1 = 4 - (uVar2 & 3);
+  if (uVar1 < 4) {
+    *(u32 *)param_4 = uVar2 + uVar1;
+    uVar2 = *(u32 *)param_4;
+  }
+  uVar1 = 4 - (uVar2 & 3);
+  if (uVar1 < 4) {
+    *(u32 *)param_4 = uVar2 + uVar1;
+  }
+  *(u32 *)((int)param_1 + 0xc) = *(u32 *)param_4;
+  uVar1 = *(int *)param_4 + *(int *)((int)param_1 + 0x10) * 8;
+  uVar2 = 4 - (uVar1 & 3);
+  *(u32 *)param_4 = uVar1;
+  if (uVar2 < 4) {
+    *(u32 *)param_4 = uVar1 + uVar2;
+  }
+  iVar5 = 0;
+  if (0 < *(int *)((int)param_1 + 0x10)) {
+    iVar3 = *(int *)((int)param_1 + 0xc);
+    while( true ) {
+      pvVar4 = (void *)(iVar3 + iVar5 * 8);
+      iVar5 = iVar5 + 1;
+      func_0041C728__0041CADC(pvVar4,param_2,param_1,(s32)(int)pvVar4,param_4);
+      if (*(int *)((int)param_1 + 0x10) <= iVar5) break;
+      iVar3 = *(int *)((int)param_1 + 0xc);
+    }
+  }
+  *(u32 *)((int)param_1 + 0x18) = *(u32 *)((int)param_1 + 0x18) | 4;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041CADC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.99 */

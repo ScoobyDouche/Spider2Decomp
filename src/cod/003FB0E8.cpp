@@ -333,7 +333,29 @@ extern "C" void func_003FC294(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FC2C8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.89 */
+/* m2c --context */
+extern "C" void func_003FCCB0__003FCC04(s32) __asm__("func_003FCCB0");
+extern "C" void func_0040B3B0__003FCC04(void *, void *) __asm__("func_0040B3B0");
+extern "C" M2C_UNK D_005E5828__003FCC04 __asm__("D_005E5828");
+
+static inline void chk_003FCC04(s32 id) {
+    if (M2C_SFIELD(&D_005E5828__003FCC04, s16 *, 0x84) == id) func_003FCCB0__003FCC04(id);
+}
+extern "C" void func_003FCC04__def(void *arg0) __asm__("func_003FCC04");
+extern "C" void func_003FCC04__def(void *arg0) {
+    if (M2C_SFIELD(arg0, s8 *, 0x62) == 0) {
+        chk_003FCC04(0x20);
+        __typeof__(arg0) sp_local = arg0;
+        func_0040B3B0__003FCC04(&D_005E5828__003FCC04, &sp_local);
+        M2C_SFIELD(arg0, s8 *, 0x61) = 0;
+        M2C_SFIELD(arg0, s8 *, 0x62) = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FCC04);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_0040B474__003FCC74(void *, void *, s32) __asm__("func_0040B474");

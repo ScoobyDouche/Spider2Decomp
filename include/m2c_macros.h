@@ -16,6 +16,10 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 extern "C" float sqrtf(float);
 
+/* Ghidra's ABS: abs.s on a float, a compare and negate on an int */
+static inline float M2C_ABS(float x) { return x < 0.0f ? -x : x; }
+static inline s32 M2C_ABS(s32 x) { return x < 0 ? -x : x; }
+
 /* EE FPU max.s / min.s */
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))

@@ -250,7 +250,31 @@ extern "C" void func_00385CD4(int param_1) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+typedef void code_00385D48(...);
+extern "C" void func_0038600C__00385D48(void *, void *, f32) __asm__("func_0038600C");
+extern "C" s32 func_00457AB0__00385D48(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00385D48(void *, s32) __asm__("func_00457DD0");
+
+extern "C" void func_00385D48__def(void *param_1) __asm__("func_00385D48");
+extern "C" void func_00385D48__def(void *param_1) {
+  int iVar1;
+  u8 auStack_40 [16];
+  int aiStack_30 [4];
+
+  if (*(int *)((int)param_1 + 0x1c) != 0) {
+    func_0038600C__00385D48(aiStack_30, param_1, *(float *)((int)param_1 + 0xc0));
+    func_00457AB0__00385D48(auStack_40,(s32)aiStack_30[0],-1);
+    iVar1 = *(int *)(*(int *)((int)param_1 + 0x1c) + 0x4c);
+    (**(code_00385D48 **)(iVar1 + 0xf4))
+              (*(int *)((int)param_1 + 0x1c) + (int)*(short *)(iVar1 + 0xf0),auStack_40);
+    func_00457DD0__00385D48(aiStack_30,2);
+  }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_00385D48);
+#endif
 
 /* ghidra */
 typedef void code(...);

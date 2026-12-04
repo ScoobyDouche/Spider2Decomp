@@ -28,7 +28,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004172B8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00416708", D_00666FE8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00417410(...);
+extern "C" u32 D_00666FFC__00417410 __asm__("D_00666FFC");
+extern "C" u32 D_00667000__00417410 __asm__("D_00667000");
+extern "C" u32 D_00667004__00417410 __asm__("D_00667004");
+extern "C" u32 D_00667008__00417410 __asm__("D_00667008");
+
+extern "C" s32 func_00417410__def(s32 param_1) __asm__("func_00417410");
+extern "C" s32 func_00417410__def(s32 param_1) {
+  u32 uVar1;
+  u32 uVar2;
+  u32 uVar3;
+  u32 *puVar4;
+  
+  uVar2 = D_00667000__00417410;
+  uVar1 = D_00666FFC__00417410;
+  puVar4 = (u32 *)param_1;
+  puVar4[1] = D_00666FFC__00417410;
+  puVar4[2] = uVar2;
+  *puVar4 = uVar2;
+  uVar3 = D_00667004__00417410;
+  puVar4[3] = uVar1;
+  puVar4[4] = uVar2;
+  uVar2 = D_00667008__00417410;
+  puVar4[5] = uVar1;
+  puVar4[2] = 0;
+  *puVar4 = uVar3;
+  puVar4[1] = uVar2;
+  puVar4[3] = uVar1;
+  puVar4[4] = puVar4[2];
+  puVar4[5] = uVar1;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_00417410);
+#endif
 
 extern "C" M2C_UNK func_00417410();
 
@@ -44,7 +81,48 @@ extern "C" void *func_00417484(void *arg0) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__004174C8(...);
+extern "C" u32 D_0066700C__004174C8 __asm__("D_0066700C");
+extern "C" u32 D_00667010__004174C8 __asm__("D_00667010");
+extern "C" u32 D_00667014__004174C8 __asm__("D_00667014");
+extern "C" u32 D_00667018__004174C8 __asm__("D_00667018");
+extern "C" u32 D_0066701C__004174C8 __asm__("D_0066701C");
+extern "C" u32 D_00667020__004174C8 __asm__("D_00667020");
+extern "C" u32 D_00667024__004174C8 __asm__("D_00667024");
+
+extern "C" s32 func_004174C8__def(s32 param_1) __asm__("func_004174C8");
+extern "C" s32 func_004174C8__def(s32 param_1) {
+  u32 uVar1;
+  u32 uVar2;
+  u32 uVar3;
+  u32 *puVar4;
+  
+  uVar2 = D_00667010__004174C8;
+  uVar1 = D_0066700C__004174C8;
+  puVar4 = (u32 *)param_1;
+  puVar4[1] = D_0066700C__004174C8;
+  *puVar4 = uVar2;
+  puVar4[2] = uVar2;
+  uVar3 = D_00667014__004174C8;
+  puVar4[3] = uVar1;
+  puVar4[4] = uVar2;
+  uVar2 = D_00667018__004174C8;
+  puVar4[5] = uVar1;
+  *puVar4 = uVar3;
+  uVar3 = D_0066701C__004174C8;
+  puVar4[1] = uVar2;
+  puVar4[2] = uVar3;
+  puVar4[3] = uVar1;
+  puVar4[4] = D_00667020__004174C8;
+  puVar4[5] = D_00667024__004174C8;
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004174C8);
+#endif
 
 extern "C" M2C_UNK func_004174C8();
 

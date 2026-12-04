@@ -118,7 +118,29 @@ extern "C" void func_0036E230(void *arg0, s32 arg1, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0036E264(...);
+
+extern "C" void func_0036E264__def(int param_1) __asm__("func_0036E264");
+extern "C" void func_0036E264__def(int param_1) {
+  int iVar1;
+  
+  *(u32 *)(param_1 + 8) = 0;
+  *(u32 *)(param_1 + 0xc) = 0;
+  *(u32 *)(param_1 + 0x14) = 0;
+  *(u32 *)(param_1 + 0x10) = 0;
+  iVar1 = *(int *)(param_1 + 0x18);
+  if (iVar1 != 0) {
+    (**(code__0036E264 **)(*(int *)(iVar1 + 0x4c) + 0xc))(iVar1 + *(short *)(*(int *)(iVar1 + 0x4c) + 8),3);
+  }
+  *(u32 *)(param_1 + 0x18) = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E264);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036DE20", func_0036E2B8);
 
