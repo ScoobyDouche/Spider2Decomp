@@ -92,3 +92,18 @@ class Checker(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TargetWildcard(unittest.TestCase):
+    def test_target_register_is_a_wildcard(self):
+        import eqcheck as Q
+        x = (0x1000, (("heap", 1, "a"), Q.TGT, 7, 0), ())
+        y = (0x1000, (("heap", 1, "a"), ("heap", 2, "b"), 7, 0), ())
+        self.assertTrue(Q.same_call(x, y))
+
+    def test_other_args_still_compared(self):
+        import eqcheck as Q
+        x = (0x1000, (("heap", 1, "a"), Q.TGT, 7, 0), ())
+        y = (0x1000, (("heap", 1, "a"), ("heap", 2, "b"), 8, 0), ())
+        self.assertFalse(Q.same_call(x, y))
+        self.assertFalse(Q.same_call(x, (0x2000,) + x[1:]))

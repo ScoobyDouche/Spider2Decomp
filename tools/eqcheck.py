@@ -108,6 +108,7 @@ class Run:
         self.funcs = funcs or {}                   # the draft's own copies -> game addresses
         self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
         self.entry, self.consts = entry, consts
+        self.peer = None                           # the draft's run: the original's, run first
         args, fargs = R.make_state(seed, name)
         if consts and seed % 2 == 0:
             # equality searches (a key compared field by field): plant copies
@@ -180,7 +181,11 @@ class Run:
         kinds = R.protos().get(name)
         ints = [k for k in kinds if k != "f"] if kinds is not None else ["p"] * 4
         nf = sum(1 for k in kinds if k == "f") if kinds is not None else 0
-        args = tuple(self.arg(cpu.gpr[4 + i]) for i in range(min(len(ints), 8)))
+        # a call of unknown arity (a virtual call) logs $a0-$a3, but the
+        # register holding the call's own target (jalr $5) is no argument:
+        # a wildcard, so the two runs' unrelated leftovers there don't differ
+        args = tuple(TGT if kinds is None and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
+                     for i in range(min(len(ints), 8)))
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
         self.log.append((target, args, fargs))
         rng = random.Random(self.seed * 100003 + self.calls)
@@ -191,8 +196,12 @@ class Run:
         # literals, which a draft keeps in its own pool)
         for i in range(min(len(ints), 8)):
             v = cpu.gpr[4 + i] & M32
-            if isinstance(args[i], tuple) and args[i][0] == "str":
+            if args[i] == TGT or (isinstance(args[i], tuple) and args[i][0] == "str"):
                 continue
+            if self.peer is not None and len(self.peer.log) > self.calls:
+                px = self.peer.log[self.calls]     # the original's wildcard: not scribbled there either
+                if px[0] == target and i < len(px[1]) and px[1][i] == TGT:
+                    continue
             if in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0:
                 for k in range(0, SCRIBBLE, 4):
                     cpu.w32(v + k, R.heap_word(rng.getrandbits(32)))
@@ -265,10 +274,20 @@ def mutate(ram, seed, consts, globs):
             ram[p:p + 4] = v.to_bytes(4, "little")
 
 
+TGT = ("target",)       # see on_call
+
+
+def same_call(x, y):
+    if x == y:
+        return True
+    return (x[0] == y[0] and x[2] == y[2] and len(x[1]) == len(y[1])
+            and all(p == q or p == TGT or q == TGT for p, q in zip(x[1], y[1])))
+
+
 def compare(a, b, ret):
-    if a.log != b.log:
+    if len(a.log) != len(b.log) or not all(same_call(x, y) for x, y in zip(a.log, b.log)):
         for i, (x, y) in enumerate(zip(a.log, b.log)):
-            if x != y:
+            if not same_call(x, y):
                 return f"call {i}: {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:300]
         return f"{len(a.log)} calls != {len(b.log)} calls"
     ca, cb = a.cpu, b.cpu
@@ -314,6 +333,7 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         ram = base_ram(seed, image)
         orig = Run(bytearray(ram), addr, size, seed, name)
         draft = Run(ram, entry, text, seed, name, funcs)
+        draft.peer = orig
         orig.cpu.trace = trace
         try:
             orig.cpu.run(limit)
@@ -332,6 +352,7 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         mutate(ram, seed, consts, globs)
         orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
         draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
+        draft.peer = orig
         before = len(trace)
         orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
         try:
