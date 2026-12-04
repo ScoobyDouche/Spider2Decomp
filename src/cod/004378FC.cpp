@@ -660,7 +660,51 @@ extern "C" f32 func_00439630(void *arg0, void *arg1, void *arg2, void *arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_00439630);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__004397A8(...);
+extern "C" float D_00669804__004397A8 __asm__("D_00669804");
+
+extern "C" u32 func_004397A8(float *param_1,float *param_2,float *param_3,float *param_4) {
+  u32 uVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fStack_40;
+  float fStack_3c;
+  float fStack_38;
+  
+  uVar1 = 1;
+  fStack_3c = param_3[1] - param_2[1];
+  fStack_40 = *param_3 - *param_2;
+  fStack_38 = param_3[2] - param_2[2];
+  fVar4 = sqrtf(fStack_38 * fStack_38 + fStack_3c * fStack_3c + fStack_40 * fStack_40);
+  if (0.0f < fVar4) {
+    fVar2 = D_00669804__004397A8 / fVar4;
+    fStack_38 = fStack_38 * fVar2;
+    fStack_40 = fStack_40 * fVar2;
+    fStack_3c = fStack_3c * fVar2;
+  }
+  fVar2 = (param_1[2] - param_2[2]) * fStack_38 +
+          (param_1[1] - param_2[1]) * fStack_3c + (*param_1 - *param_2) * fStack_40;
+  if (fVar2 < 0.0f) {
+    fVar4 = 0.0f;
+  }
+  else if (fVar2 <= fVar4) goto LAB_004398b0;
+  uVar1 = 0;
+  fVar2 = fVar4;
+LAB_004398b0:
+  fVar3 = param_2[2];
+  fVar4 = param_2[1];
+  *param_4 = *param_2 + fVar2 * fStack_40;
+  param_4[1] = fVar4 + fVar2 * fStack_3c;
+  param_4[2] = fVar3 + fVar2 * fStack_38;
+  return uVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_004397A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.97 */

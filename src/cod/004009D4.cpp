@@ -3,7 +3,75 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_004009D4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 71/71 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00401250(...);
+extern "C" float D_006091FC__00401250 __asm__("D_006091FC");
+extern "C" float D_006091C0__00401250 __asm__("D_006091C0");
+extern "C" float D_006621C0__00401250 __asm__("D_006621C0");
+extern "C" float D_006091D0__00401250 __asm__("D_006091D0");
+extern "C" float D_006091DC__00401250 __asm__("D_006091DC");
+extern "C" float D_006091D4__00401250 __asm__("D_006091D4");
+extern "C" float D_006091C4__00401250 __asm__("D_006091C4");
+extern "C" float D_006091CC__00401250 __asm__("D_006091CC");
+extern "C" float D_006091C8__00401250 __asm__("D_006091C8");
+extern "C" float D_006091D8__00401250 __asm__("D_006091D8");
+extern "C" float D_0060920C__00401250 __asm__("D_0060920C");
+extern "C" float D_006091E0__00401250 __asm__("D_006091E0");
+extern "C" float D_006091EC__00401250 __asm__("D_006091EC");
+extern "C" float D_006091E4__00401250 __asm__("D_006091E4");
+extern "C" float D_006091E8__00401250 __asm__("D_006091E8");
+
+extern "C" void func_00401250(float param_1,s32 param_2,float *param_3) {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  
+  if (param_1 < 0.0f) {
+    param_1 = 0.0f;
+  }
+  if (param_1 < D_006091FC__00401250) {
+    param_1 = param_1 / D_006091FC__00401250;
+    fVar1 = D_006621C0__00401250 - param_1;
+    fVar3 = D_006091DC__00401250 * param_1;
+    fVar8 = D_006091C8__00401250 * fVar1;
+    fVar2 = D_006091D0__00401250 * param_1;
+    fVar5 = D_006091CC__00401250 * fVar1;
+    fVar4 = D_006091D8__00401250 * param_1;
+    fVar6 = D_006091C0__00401250 * fVar1;
+    param_3[1] = D_006091D4__00401250 * param_1 + D_006091C4__00401250 * fVar1;
+    param_3[3] = fVar3 + fVar5;
+    param_3[2] = fVar4 + fVar8;
+    *param_3 = fVar2 + fVar6;
+  }
+  else {
+    fVar8 = (param_1 - D_006091FC__00401250) / D_0060920C__00401250;
+    if (D_006621C0__00401250 < fVar8) {
+      fVar8 = D_006621C0__00401250;
+    }
+    fVar7 = D_006621C0__00401250 - fVar8;
+    fVar1 = D_006091D4__00401250 * fVar7;
+    fVar2 = D_006091D8__00401250 * fVar7;
+    fVar3 = D_006091E0__00401250 * fVar8;
+    fVar5 = D_006091E4__00401250 * fVar8;
+    fVar4 = D_006091E8__00401250 * fVar8;
+    fVar6 = D_006091D0__00401250 * fVar7;
+    param_3[3] = D_006091EC__00401250 * fVar8 + D_006091DC__00401250 * fVar7;
+    param_3[1] = fVar5 + fVar1;
+    param_3[2] = fVar4 + fVar2;
+    *param_3 = fVar3 + fVar6;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00401250);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00401408);
 

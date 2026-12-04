@@ -737,7 +737,47 @@ extern "C" int func_00218508(int param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218508);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00218574(...);
+extern "C" s32 func_002180D4__00218574(s32, s32) __asm__("func_002180D4");
+
+extern "C" bool func_00218574(int param_1,int param_2,int param_3,s32 param_4,float *param_5) {
+  int iVar1;
+  int iVar2;
+  float *pfVar3;
+  float *pfVar4;
+  float *pfVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float afStack_60 [4];
+  float afStack_50 [4];
+  float afStack_40 [4];
+  
+  iVar2 = func_002180D4__00218574(param_4,4);
+  fVar7 = param_5[2];
+  iVar1 = (int)param_4 * 0xc;
+  pfVar3 = (float *)(iVar2 * 0xc + param_1);
+  pfVar4 = (float *)(iVar1 + param_1);
+  pfVar5 = (float *)(iVar1 + param_1);
+  afStack_60[2] = pfVar3[2] - pfVar4[2];
+  fVar8 = *param_5;
+  afStack_60[0] = *pfVar3 - *pfVar4;
+  fVar6 = param_5[1];
+  afStack_60[1] = pfVar3[1] - pfVar4[1];
+  afStack_50[param_2] = -afStack_60[param_3];
+  afStack_50[param_3] = afStack_60[param_2];
+  afStack_40[0] = fVar8 - *pfVar5;
+  afStack_40[2] = fVar7 - pfVar5[2];
+  afStack_40[1] = fVar6 - pfVar5[1];
+  return 0.0f <= afStack_50[param_3] * afStack_40[param_3] +
+                afStack_50[param_2] * afStack_40[param_2];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218574);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_00639214);
 

@@ -59,8 +59,38 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_001406C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140AB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140D4C);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00140D4C(...);
+extern "C" float D_006292BC__00140D4C __asm__("D_006292BC");
+extern "C" float func_001402D0__00140D4C() __asm__("func_001402D0");
 
+extern "C" bool func_00140D4C(float param_1) {
+  float fVar1;
+  
+  fVar1 = (float)func_001402D0__00140D4C();
+  return M2C_ABS(fVar1) <= param_1 * D_006292BC__00140D4C;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140D4C);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00140D98(...);
+extern "C" float D_006292C0__00140D98 __asm__("D_006292C0");
+extern "C" float func_001406C0__00140D98() __asm__("func_001406C0");
+
+extern "C" bool func_00140D98(float param_1) {
+  float fVar1;
+  
+  fVar1 = (float)func_001406C0__00140D98();
+  return M2C_ABS(fVar1) <= param_1 * D_006292C0__00140D98;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140D98);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140DE4);

@@ -18,7 +18,74 @@ extern "C" s32 func_00124E14(s32 arg0, void *arg1, f32 fparg0) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00124E9C(...);
+extern "C" int D_005E2710__00124E9C __asm__("D_005E2710");
+extern "C" s32 func_00107078__00124E9C(void *) __asm__("func_00107078");
+extern "C" s32 func_00124FD8__00124E9C(void *) __asm__("func_00124FD8");
+extern "C" s32 func_0030AD58__00124E9C(s32) __asm__("func_0030AD58");
+extern "C" s32 * func_003E6000__00124E9C(void *, void *, void *) __asm__("func_003E6000");
+
+extern "C" u32 func_00124E9C(float param_1,s32 param_2,s32 param_3) {
+  int iVar1;
+  u8 bVar2;
+  int iVar3;
+  u32 uVar4;
+  s32 lVar5;
+  int iVar6;
+  float fVar7;
+  
+  iVar6 = (int)param_2;
+  *(u8 *)(iVar6 + 0x74) = 0;
+  if (-1 < *(char *)(iVar6 + 0x24)) {
+    fVar7 = *(float *)(iVar6 + 0x3c) - *(float *)(iVar6 + 0x40) * param_1;
+    *(float *)(iVar6 + 0x44) = *(float *)(iVar6 + 0x44) + param_1;
+    *(float *)(iVar6 + 0x3c) = fVar7;
+    if (fVar7 < 0.0f) {
+      *(u32 *)(iVar6 + 0x3c) = 0;
+    }
+    if (0.0f < *(float *)(iVar6 + 0x3c)) {
+      if ((*(float *)(iVar6 + 0x48) < 0.0f) || (*(float *)(iVar6 + 0x44) <= *(float *)(iVar6 + 0x48))
+         ) goto LAB_00124f3c;
+      bVar2 = *(u8 *)(iVar6 + 0x24);
+    }
+    else {
+      bVar2 = *(u8 *)(iVar6 + 0x24);
+    }
+    *(u32 *)(iVar6 + 0x3c) = 0;
+    *(u8 *)(iVar6 + 0x24) = bVar2 | 0x80;
+  }
+LAB_00124f3c:
+  if (param_3 == 0) {
+    return 0;
+  }
+  *(int *)(iVar6 + 0x68) = *(int *)(iVar6 + 100);
+  if (*(int *)(iVar6 + 100) != 0) {
+    iVar3 = func_00124FD8__00124E9C(param_2);
+    iVar1 = *(int *)(iVar6 + 0x68);
+    if (iVar1 != iVar3) {
+      uVar4 = *(u32 *)(D_005E2710__00124E9C + 0x1c4);
+      if ((*(u32 *)(iVar1 + 8) & 0x10000000) != 0) {
+        func_0030AD58__00124E9C(iVar1);
+      }
+      lVar5 = func_003E6000__00124E9C(uVar4,*(int *)(iVar1 + 0x30) + 0x30,0);
+      if (lVar5 == 0) goto LAB_00124fb0;
+    }
+    lVar5 = func_00107078__00124E9C(*(u32 *)(iVar6 + 0x50));
+    if (lVar5 != 0) {
+      return 1;
+    }
+  }
+LAB_00124fb0:
+  uVar4 = func_00124FD8__00124E9C(param_2);
+  *(u32 *)(iVar6 + 0x68) = uVar4;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001249E8", func_00124E9C);
+#endif
 
 struct Unk00124FD8_0;
 struct Unk00124FD8_1;

@@ -644,7 +644,50 @@ extern "C" void func_004837EC(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+/* ghidra */
+typedef void code__00483808(...);
+extern "C" float D_006721CC__00483808 __asm__("D_006721CC");
+extern "C" void func_003FC294__00483808(void *, s32, s32) __asm__("func_003FC294");
+extern "C" s32 func_003FC2C8__00483808(void *, s32, s32, void *) __asm__("func_003FC2C8");
+extern "C" s32 func_0058BA2C__00483808(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_00483808(s32 param_1,int param_2,s32 param_3) {
+  int iVar1;
+  s32 lVar2;
+  int iVar3;
+  float afStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  afStack_20[0] = 0.0f;
+  iVar3 = iVar1 + -0xc;
+  *(int *)(param_2 + 0x104) = iVar3;
+  if (param_3 == 0) {
+    if (0.0f < *(float *)(iVar1 + -4)) {
+      func_003FC294__00483808(*(u32 *)(iVar1 + -0xc),(int)*(float *)(iVar1 + -8),0);
+      return 0;
+    }
+    lVar2 = func_003FC2C8__00483808(*(u32 *)(iVar1 + -0xc),(int)*(float *)(iVar1 + -8),0,0);
+    afStack_20[0] = (float)(int)lVar2;
+    if (lVar2 < 0) {
+      afStack_20[0] = afStack_20[0] + D_006721CC__00483808;
+    }
+    iVar3 = *(int *)(param_2 + 0x104);
+  }
+  else {
+    if (*(char *)(*(int *)(iVar1 + -0xc) + 0x61) == '\0') {
+      return 0;
+    }
+    afStack_20[0] = (float)(*(char *)(*(int *)(iVar1 + -0xc) + 0x60) != '\0');
+  }
+  func_0058BA2C__00483808(iVar3,afStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_00483808);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

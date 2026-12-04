@@ -265,9 +265,39 @@ extern "C" void func_0022CB0C(void *param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB0C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 82/82 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" f32 func_0022CB5C(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 13:
+        return 0.0f;
+    case 14:
+        return M2C_FIELD(arg0, f32 *, 0x194);
+    default:
+        return 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB5C);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 82/82 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" f32 func_0022CB90(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 13:
+        return 0.0f;
+    case 14:
+        return M2C_FIELD(arg0, f32 *, 0x198);
+    default:
+        return 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB90);
+#endif
 
 /* m2c --context */
 extern "C" void func_0022C90C__0022CBC4(void *, s32, void *, void *) __asm__("func_0022C90C");

@@ -225,6 +225,76 @@ def call_args(text, i):
     return M.split_args(inner) if inner else []
 
 
+def _is_float(t):
+    return bool(re.search(r"\b(?:float|f32)\b", t)) and "*" not in t
+
+
+def _split_params(ps):
+    ps = ps.strip()
+    return [] if ps in ("", "void") else [p.strip() for p in M.split_args(ps)]
+
+
+def pad_passthrough(cpp, name):
+    """A draft whose callee is declared with fewer parameters than
+    build/m2c_context.h gives it: the game passes the caller's own incoming
+    argument registers through untouched (a method handing on `this`), so
+    the decompiler saw no argument. Declare the callee in full and pass the
+    caller's parameter in the same register (EABI: ints $a0-$a7, floats
+    $f12-$f19, counted separately) in each missing slot. None if nothing to
+    pad or a slot has no such parameter; eqcheck decides if the guess holds."""
+    m = re.search(rf'^extern "C" [^\n]*?\b{name}\(([^)]*)\)\s*\{{', cpp, re.M)
+    if not m:
+        return None
+    caller = []
+    for p in _split_params(m.group(1)):
+        pm = re.match(r"^(.*?)(\w+)$", p)
+        if not pm or "..." in p:
+            return None
+        caller.append((pm.group(1).strip(), pm.group(2)))
+    cf = [n for t, n in caller if _is_float(t)]
+    ci = [n for t, n in caller if not _is_float(t)]
+    out, changed = cpp, False
+    decl_re = re.compile(r'^(extern "C" [^\n(]*?\b)(func_[0-9A-F]{8})(__[0-9A-F]{8})\(([^)]*)\)(\s*__asm__\("\2"\);)', re.M)
+    for d in list(decl_re.finditer(cpp)):
+        callee, alias = d.group(2), d.group(2) + d.group(3)
+        have = _split_params(d.group(4))
+        if callee not in PROTOS or any("..." in p for p in have):
+            continue
+        full = _split_params(PROTOS[callee][1])
+        if len(full) <= len(have) or any("..." in p for p in full):
+            continue
+        extra = []
+        for j in range(len(have), len(full)):
+            t = full[j]
+            k = sum(1 for x in full[:j] if _is_float(x) == _is_float(t))
+            pool = cf if _is_float(t) else ci
+            if k >= len(pool):
+                return None
+            extra.append(f"({t}){pool[k]}")
+        newdecl = d.group(1) + alias + "(" + ", ".join(have + full[len(have):]) + ")" + d.group(5)
+        out = out.replace(d.group(0), newdecl, 1)
+        # every call site, last first so earlier offsets hold
+        for c in reversed(list(re.finditer(rf"\b{re.escape(alias)}\(", out))):
+            if out[c.start():].startswith(newdecl[len(d.group(1)):]) or out[:c.start()].endswith(d.group(1)):
+                continue                                 # the declaration itself
+            i = c.end()
+            args = call_args(out, i)
+            if len(args) != len(have):
+                return None
+            j, depth = i, 0
+            while j < len(out):
+                if out[j] in "([":
+                    depth += 1
+                elif out[j] in ")]":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                j += 1
+            out = out[:j] + (", " if args else "") + ", ".join(extra) + out[j:]
+        changed = True
+    return out if changed else None
+
+
 JUNK = re.compile(r"(?:\([\w ]+\*?\))?\s*(?:extraout|in)_(?:[avt]\d|f\d+)\w*")
 NOTCALL = {"if", "while", "for", "switch", "return", "sizeof"}
 
@@ -426,18 +496,18 @@ def invert_ifs(cpp):
 FLOAT_LIT = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*'
                        r'|(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)(?![\w.])', re.S)
 
-def code_struct(name):
+def code_struct(name, ret="s32"):
     """Ghidra's `code` (a call target of unknown type) as a struct whose
     call operator passes each argument as its own type: through a `(...)`
     function type a float argument is promoted to double, where the game
     passes it in an FPU register."""
-    lines = [f"struct {name} {{", f"    s32 operator()() {{ return ((s32 (*)())(void *)this)(); }}"]
+    lines = [f"struct {name} {{", f"    {ret} operator()() {{ return (({ret} (*)())(void *)this)(); }}"]
     for n in range(1, 11):
         ts = ", ".join(f"class A{i}" for i in range(n))
         ps = ", ".join(f"A{i}" for i in range(n))
         args = ", ".join(f"A{i} a{i}" for i in range(n))
         vals = ", ".join(f"a{i}" for i in range(n))
-        lines.append(f"    template <{ts}> s32 operator()({args}) {{ return ((s32 (*)({ps}))(void *)this)({vals}); }}")
+        lines.append(f"    template <{ts}> {ret} operator()({args}) {{ return (({ret} (*)({ps}))(void *)this)({vals}); }}")
     return "\n".join(lines + ["};"])
 
 
@@ -447,7 +517,7 @@ def single_float(cpp):
     pulls in soft-float double helpers (fptodp, dpcmp) nothing links.
     Constants become float literals, double becomes float, SQRT sqrtf and
     ABS M2C_ABS (m2c_macros.h)."""
-    out = re.sub(r"^typedef s32 (code\w*)\(\.\.\.\);", lambda m: code_struct(m.group(1)), cpp, flags=re.M)
+    out = re.sub(r"^typedef (\w+) (code\w*)\(\.\.\.\);", lambda m: code_struct(m.group(2), m.group(1)), cpp, flags=re.M)
     out = FLOAT_LIT.sub(lambda m: m.group(1) + "f" if m.group(1) else m.group(0), out)
     out = re.sub(r"\bdouble\b", "float", out)
     out = re.sub(r"\bSQRT\(", "sqrtf(", out)

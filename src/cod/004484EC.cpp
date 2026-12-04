@@ -648,7 +648,101 @@ INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_00449FA8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004484EC", D_0066A1EC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0044A024(...);
+extern "C" float D_0066A1FC__0044A024 __asm__("D_0066A1FC");
+extern "C" float D_0066A200__0044A024 __asm__("D_0066A200");
+extern "C" float D_0066A204__0044A024 __asm__("D_0066A204");
+extern "C" float D_0066A208__0044A024 __asm__("D_0066A208");
+extern "C" float D_0066A20C__0044A024 __asm__("D_0066A20C");
+extern "C" float D_0066A210__0044A024 __asm__("D_0066A210");
+extern "C" float D_0066A214__0044A024 __asm__("D_0066A214");
+
+extern "C" void func_0044A024(float *param_1,float *param_2) {
+  float fVar1;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
+  
+  fStack_48 = param_2[2] - param_1[0xe];
+  fStack_50 = *param_2 - param_1[0xc];
+  fStack_4c = param_2[1] - param_1[0xd];
+  fVar1 = fStack_48 * fStack_48 + fStack_4c * fStack_4c + fStack_50 * fStack_50;
+  if (D_0066A1FC__0044A024 < fVar1) {
+    fVar1 = D_0066A200__0044A024 / sqrtf(fVar1);
+    fStack_48 = fStack_48 * fVar1;
+    fStack_50 = fStack_50 * fVar1;
+    fStack_4c = fStack_4c * fVar1;
+  }
+  if ((fStack_4c <= D_0066A204__0044A024) || (D_0066A208__0044A024 <= fStack_4c)) {
+    if ((D_0066A210__0044A024 <= fStack_4c) || (fStack_4c <= D_0066A214__0044A024)) {
+      fStack_2c = -(fStack_48 * 0.0f);
+      fStack_28 = fStack_4c * 0.0f - D_0066A200__0044A024 * fStack_50;
+      fStack_30 = D_0066A200__0044A024 * fStack_48;
+      fVar1 = fStack_28 * fStack_28 + fStack_2c * fStack_2c + fStack_30 * fStack_30;
+      if (D_0066A1FC__0044A024 < fVar1) {
+        fVar1 = D_0066A200__0044A024 / sqrtf(fVar1);
+        fStack_28 = fStack_28 * fVar1;
+        fStack_30 = fStack_30 * fVar1;
+        fStack_2c = fStack_2c * fVar1;
+      }
+      fStack_40 = fStack_4c * fStack_28 - fStack_48 * fStack_2c;
+      fStack_3c = fStack_48 * fStack_30 - fStack_50 * fStack_28;
+      fStack_38 = fStack_50 * fStack_2c - fStack_4c * fStack_30;
+      fVar1 = fStack_38 * fStack_38 + fStack_3c * fStack_3c + fStack_40 * fStack_40;
+      if (D_0066A1FC__0044A024 < fVar1) {
+        fVar1 = D_0066A200__0044A024 / sqrtf(fVar1);
+        fStack_38 = fStack_38 * fVar1;
+        fStack_40 = fStack_40 * fVar1;
+        fStack_3c = fStack_3c * fVar1;
+      }
+      *param_1 = fStack_30;
+      param_1[10] = fStack_48;
+      param_1[1] = fStack_2c;
+      param_1[2] = fStack_28;
+      param_1[4] = fStack_40;
+      param_1[5] = fStack_3c;
+      param_1[6] = fStack_38;
+      param_1[8] = fStack_50;
+      param_1[9] = fStack_4c;
+      return;
+    }
+    param_1[10] = 0.0f;
+    param_1[1] = 0.0f;
+    fVar1 = D_0066A200__0044A024;
+    param_1[2] = 0.0f;
+    param_1[6] = fVar1;
+    *param_1 = fVar1;
+    fVar1 = D_0066A20C__0044A024;
+    param_1[4] = 0.0f;
+    param_1[9] = fVar1;
+  }
+  else {
+    param_1[10] = 0.0f;
+    param_1[1] = 0.0f;
+    fVar1 = D_0066A200__0044A024;
+    param_1[2] = 0.0f;
+    param_1[9] = fVar1;
+    *param_1 = fVar1;
+    fVar1 = D_0066A20C__0044A024;
+    param_1[4] = 0.0f;
+    param_1[6] = fVar1;
+  }
+  param_1[5] = 0.0f;
+  param_1[8] = 0.0f;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_0044A024);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.97 */

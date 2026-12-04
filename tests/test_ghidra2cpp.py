@@ -37,5 +37,21 @@ class SingleFloat(unittest.TestCase):
         self.assertFalse(re.search(r"\b(fptodp|dpcmp|dpmul)\b", asm))
 
 
+class PadPassthrough(unittest.TestCase):
+    def test_missing_this_is_the_callers_first_param(self):
+        # func_00310F94 takes one pointer (build/m2c_context.h); Ghidra saw none
+        cpp = ('extern "C" s32 func_00310F94__00326688() __asm__("func_00310F94");\n'
+               'extern "C" u32 func_00326688(int param_1) {\n'
+               '  return func_00310F94__00326688() != 0;\n}\n')
+        out = G.pad_passthrough(cpp, "func_00326688")
+        self.assertIn('func_00310F94__00326688(void *) __asm__("func_00310F94");', out)
+        self.assertIn("func_00310F94__00326688((void *)param_1) != 0", out)
+
+    def test_nothing_to_pad(self):
+        cpp = ('extern "C" s32 func_00310F94__00326688(void *) __asm__("func_00310F94");\n'
+               'extern "C" u32 func_00326688(int param_1) { return func_00310F94__00326688((void *)param_1); }\n')
+        self.assertIsNone(G.pad_passthrough(cpp, "func_00326688"))
+
+
 if __name__ == "__main__":
     unittest.main()

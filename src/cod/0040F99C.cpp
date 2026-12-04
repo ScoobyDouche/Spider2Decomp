@@ -939,7 +939,73 @@ extern "C" void func_00411A18(float param_1,float *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411A18);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* ghidra */
+typedef void code_00411AAC(...);
+extern "C" float D_00666C9C__00411AAC __asm__("D_00666C9C");
+extern "C" float D_00666CA0__00411AAC __asm__("D_00666CA0");
+
+extern "C" s32 func_00411AAC(s32 param_1,float *param_2) {
+  int iVar1;
+  u32 uVar2;
+  float *pfVar3;
+  int iVar4;
+  int iVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float afStack_10 [4];
+  
+  fVar7 = *param_2;
+  fVar8 = param_2[5];
+  fVar6 = fVar7 + fVar8 + param_2[10];
+  pfVar3 = (float *)param_1;
+  if (0.0f < fVar6) {
+    fVar6 = sqrtf(fVar6 + D_00666C9C__00411AAC);
+    fVar7 = D_00666CA0__00411AAC / fVar6;
+    *pfVar3 = fVar6 * D_00666CA0__00411AAC;
+    pfVar3[1] = (param_2[9] - param_2[6]) * fVar7;
+    pfVar3[2] = (param_2[2] - param_2[8]) * fVar7;
+    pfVar3[3] = (param_2[4] - param_2[1]) * fVar7;
+  }
+  else {
+    iVar5 = 1;
+    iVar4 = 2;
+    if (fVar7 < fVar8) {
+      iVar5 = 2;
+      iVar4 = 0;
+    }
+    uVar2 = (u32)(fVar7 < fVar8);
+    iVar1 = uVar2 << 4;
+    if (param_2[uVar2 * 5] < param_2[10]) {
+      uVar2 = 2;
+      iVar5 = 0;
+      iVar4 = 1;
+      iVar1 = 0x20;
+    }
+    fVar6 = sqrtf(((*(float *)((int)param_2 + uVar2 * 4 + iVar1) - param_2[iVar5 * 5]) -
+                 param_2[iVar4 * 5]) + D_00666C9C__00411AAC);
+    afStack_10[uVar2 + 1] = fVar6 * D_00666CA0__00411AAC;
+    if (fVar6 != 0.0f) {
+      fVar6 = D_00666CA0__00411AAC / fVar6;
+    }
+    fVar8 = *(float *)((int)param_2 + iVar4 * 4 + iVar1);
+    fVar7 = param_2[iVar4 * 4 + uVar2];
+    afStack_10[0] = (param_2[iVar4 * 4 + iVar5] - param_2[iVar5 * 4 + iVar4]) * fVar6;
+    afStack_10[iVar5 + 1] =
+         (param_2[iVar5 * 4 + uVar2] + *(float *)((int)param_2 + iVar5 * 4 + iVar1)) * fVar6;
+    afStack_10[iVar4 + 1] = (fVar7 + fVar8) * fVar6;
+    *pfVar3 = afStack_10[0];
+    pfVar3[1] = afStack_10[1];
+    pfVar3[2] = afStack_10[2];
+    pfVar3[3] = afStack_10[3];
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411AAC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

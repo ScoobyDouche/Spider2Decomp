@@ -61,4 +61,52 @@ extern "C" void func_0024D660(void *arg0, s32 arg1, f32 fparg0, f32 fparg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0024D660", func_0024D660);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 76/76 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0024D794(void *arg0, void *arg1) {
+    void *sp0;
+    s32 sp10;
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+        goto block_9;
+    }
+    temp_2 = M2C_FIELD(arg0, void **, 4);
+    sp10 = 0;
+    sp0 = temp_2;
+    if (temp_2 == NULL) {
+        goto block_9;
+    }
+loop_3:
+    temp_3 = M2C_FIELD(sp0, void **, 0x10);
+    if (M2C_FIELD(temp_3, s32 (**)(void *, void *), 0xA4)(sp0 + M2C_FIELD(temp_3, s16 *, 0xA0), sp0) == 0x1A) {
+        goto block_5;
+    }
+    temp_3_2 = M2C_FIELD(sp0, void **, 0x10);
+    if (M2C_FIELD(temp_3_2, s32 (**)(void *, void *), 0xA4)(sp0 + M2C_FIELD(temp_3_2, s16 *, 0xA0), sp0) != 0x20) {
+        goto block_6;
+    }
+block_5:
+    temp_3_3 = sp0 + 0x34;
+    M2C_FIELD(sp0, f32 *, 0x34) = (f32) (M2C_FIELD(sp0, f32 *, 0x34) + M2C_FIELD(arg1, f32 *, 0));
+    M2C_FIELD(temp_3_3, f32 *, 4) = (f32) (M2C_FIELD(temp_3_3, f32 *, 4) + M2C_FIELD(arg1, f32 *, 4));
+    M2C_FIELD(temp_3_3, f32 *, 8) = (f32) (M2C_FIELD(temp_3_3, f32 *, 8) + M2C_FIELD(arg1, f32 *, 8));
+block_6:
+    if (sp0 == NULL) {
+        goto block_8;
+    }
+    sp0 = M2C_FIELD(sp0, void **, 0x18);
+block_8:
+    if ((s32) (sp0) != (s32) (sp10)) {
+        goto loop_3;
+    }
+block_9:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024D660", func_0024D794);
+#endif

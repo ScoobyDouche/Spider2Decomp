@@ -598,7 +598,53 @@ extern "C" void func_003FD138(void *arg0) {
     *(s32 *)(arg0 + (M2C_FIELD(arg0, s32 *, 0xF8) << 3)) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__003FD174(...);
+extern "C" float D_00662038__003FD174 __asm__("D_00662038");
+extern "C" float D_0066203C__003FD174 __asm__("D_0066203C");
+extern "C" void func_003FD0FC__003FD174(void *, f32) __asm__("func_003FD0FC");
+extern "C" void func_003FD138__003FD174(void *) __asm__("func_003FD138");
+
+extern "C" void func_003FD174(float param_1,float param_2,void *param_3) {
+  float fVar1;
+  float *pfVar2;
+  float fVar3;
+  float fVar4;
+  float fStack_40;
+  float afStack_3c [3];
+  
+  if (*(char *)((int)param_3 + 0x100) != '\0') {
+    func_003FD0FC__003FD174(param_3,param_2);
+  }
+  fVar1 = D_0066203C__003FD174;
+  afStack_3c[0] = param_1;
+  if (D_00662038__003FD174 <= param_1) {
+    fVar4 = D_00662038__003FD174;
+    do {
+      fStack_40 = fVar1 - *(float *)((int)param_3 + *(int *)((int)param_3 + 0xf8) * 8 + 4);
+      if (fStack_40 <= 0.0f) {
+        func_003FD138__003FD174(param_3);
+        fStack_40 = fVar1;
+      }
+      pfVar2 = &fStack_40;
+      if (afStack_3c[0] < fStack_40) {
+        pfVar2 = afStack_3c;
+      }
+      fVar3 = *pfVar2;
+      afStack_3c[0] = afStack_3c[0] - fVar3;
+      pfVar2 = (float *)((int)param_3 + *(int *)((int)param_3 + 0xf8) * 8);
+      *pfVar2 = *pfVar2 + fVar3 * param_2;
+      pfVar2 = (float *)((int)param_3 + *(int *)((int)param_3 + 0xf8) * 8 + 4);
+      *pfVar2 = *pfVar2 + fVar3;
+    } while (fVar4 <= afStack_3c[0]);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FD174);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003FB0E8", D_0066203C);
 

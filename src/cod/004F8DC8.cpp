@@ -4679,7 +4679,38 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00506D48);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00506DBC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.94 */
+/* ghidra */
+typedef void code_005079A0(...);
+extern "C" int D_00611FFC__005079A0 __asm__("D_00611FFC");
+extern "C" float D_00679A88__005079A0 __asm__("D_00679A88");
+extern "C" float D_00679A8C__005079A0 __asm__("D_00679A8C");
+
+extern "C" int func_005079A0(float param_1) {
+  float fVar1;
+  
+  fVar1 = *(float *)(D_00611FFC__005079A0 + 0x330);
+  if (*(float *)(D_00611FFC__005079A0 + 0x334) < fVar1) {
+    fVar1 = D_00679A88__005079A0;
+  }
+  else {
+    fVar1 = (param_1 - fVar1) / (*(float *)(D_00611FFC__005079A0 + 0x334) - fVar1);
+    if (fVar1 < 0.0f) {
+      fVar1 = 0.0f;
+    }
+    else if (D_00679A88__005079A0 < fVar1) {
+      fVar1 = D_00679A88__005079A0;
+    }
+  }
+  return ((int)((D_00679A8C__005079A0 -
+                (*(float *)(D_00611FFC__005079A0 + 0x338) +
+                fVar1 * (*(float *)(D_00611FFC__005079A0 + 0x33c) - *(float *)(D_00611FFC__005079A0 + 0x338))) *
+                D_00679A8C__005079A0) + D_00679A88__005079A0) >> 1) << 0x18;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005079A0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00507A64);
 

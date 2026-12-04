@@ -1547,7 +1547,64 @@ extern "C" int func_0013D63C(void) {
     return 20;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 80/80 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 D_005DF090__0013D644 __asm__("D_005DF090");
+
+extern "C" s32 func_0013D644(void *arg0, void *arg1) {
+    f32 temp_f1;
+    f32 temp_f1_2;
+    s32 var_2;
+    s32 var_4;
+
+    if (D_005DF090__0013D644 < 0) {
+        goto block_15;
+    }
+    if (D_005DF090__0013D644 >= 2) {
+        goto block_3;
+    }
+    goto block_6;
+block_3:
+    if (D_005DF090__0013D644 >= 4) {
+        goto block_15;
+    }
+    goto block_10;
+block_6:
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC);
+    if (!(temp_f1 > 0.0f)) {
+        goto block_8;
+    }
+    return ((D_005DF090__0013D644 ^ 1) == 0) ? 1 : -1;
+block_8:
+    if (!(temp_f1 < 0.0f)) {
+        goto block_16;
+    }
+    return ((D_005DF090__0013D644 ^ 1) != 0) ? 1 : -1;
+block_10:
+    temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10);
+    if (!(temp_f1_2 > 0.0f)) {
+        goto block_13;
+    }
+    var_4 = -1;
+    var_2 = 1;
+block_12:
+    return ((D_005DF090__0013D644 ^ 3) != 0) ? var_4 : var_2;
+block_13:
+    var_4 = 1;
+    if (!(temp_f1_2 < 0.0f)) {
+        goto block_16;
+    }
+    var_2 = -1;
+    goto block_12;
+block_15:
+    return 0;
+block_16:
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D644);
+#endif
 
 extern "C" M2C_UNK func_0013B660(M2C_UNK, M2C_UNK);
 

@@ -71,6 +71,17 @@ def drafts(names, maxdist):
                     cpp = G.single_float(cpp)
                 out[e["name"]].append((e["dist"], Path(f).stem, cpp))
     for n, lst in out.items():
+        # a callee declared short of its m2c_context arity: try the caller's
+        # pass-through registers first (ghidra2cpp.pad_passthrough)
+        padded = []
+        for rank, src, cpp in lst:
+            try:
+                v = G.pad_passthrough(cpp, n)
+            except Exception:
+                v = None
+            if v:
+                padded.append((rank, src + "+pad", v))
+        lst[:0] = padded
         seen, keep = set(), []
         for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
             if cpp not in seen:
@@ -82,6 +93,7 @@ def drafts(names, maxdist):
 
 WORKER_MEM_GB = float(__import__("os").environ.get("SM2_EQ_MEM_GB", 3))   # per worker (2026-11-25 OOM)
 DRAFT_LIMIT_S = 240                                # per draft check
+STALL_S = DRAFT_LIMIT_S * MAX_DRAFTS + 16 * 60     # no result at all this long: a lost worker
 
 
 def _worker_init():
@@ -143,7 +155,29 @@ def main():
     with Pool(M.JOBS, initializer=_worker_init, maxtasksperchild=8) as pool:
         jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
         total = len(cands)
-        for i, (name, r, src, cpp) in enumerate(pool.imap_unordered(try_one, jobs), len(done) + 1):
+        it = pool.imap_unordered(try_one, jobs)
+
+        def results_or_stall():
+            # a worker killed outright (not a Python exception) loses its job and
+            # Pool waits forever (2026-12-04: 13 functions, an hour idle): past
+            # STALL_S with nothing new, give up on what's left and still place
+            from multiprocessing import TimeoutError as PoolTimeout
+            left = {j[0] for j in jobs}
+            while left:
+                try:
+                    res = it.next(timeout=STALL_S)
+                except StopIteration:
+                    return
+                except PoolTimeout:
+                    print(f"no result for {STALL_S}s: giving up on {len(left)} ({' '.join(sorted(left))})", flush=True)
+                    pool.terminate()
+                    for n in sorted(left):
+                        yield n, Q.Result("unsupported", "worker lost"), None, None
+                    return
+                left.discard(res[0])
+                yield res
+
+        for i, (name, r, src, cpp) in enumerate(results_or_stall(), len(done) + 1):
             results[name] = {"status": r.status, "detail": r.detail, "cover": round(r.cover, 3), "source": src}
             print(f"{name} {src} {r.summary()}", flush=True)
             done.add(name)

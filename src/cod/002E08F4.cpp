@@ -110,7 +110,63 @@ INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1494);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002E08F4", D_00645110);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_002E14F8(...);
+extern "C" float D_00645140__002E14F8 __asm__("D_00645140");
+extern "C" float D_00645144__002E14F8 __asm__("D_00645144");
+extern "C" float D_00645148__002E14F8 __asm__("D_00645148");
+extern "C" float D_0064514C__002E14F8 __asm__("D_0064514C");
+extern "C" float D_00645150__002E14F8 __asm__("D_00645150");
+extern "C" float D_00645154__002E14F8 __asm__("D_00645154");
+extern "C" float D_00645158__002E14F8 __asm__("D_00645158");
+extern "C" float D_0064515C__002E14F8 __asm__("D_0064515C");
+extern "C" float D_00645160__002E14F8 __asm__("D_00645160");
+extern "C" float D_00645164__002E14F8 __asm__("D_00645164");
+extern "C" float D_00645168__002E14F8 __asm__("D_00645168");
+extern "C" f32 func_002E1494__002E14F8(void *) __asm__("func_002E1494");
+
+extern "C" s32 func_002E14F8(void *param_1,void *param_2) {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  
+  fVar1 = sqrtf(*(float *)((int)param_2 + 8) * *(float *)((int)param_2 + 8) +
+               *(float *)((int)param_2 + 4) * *(float *)((int)param_2 + 4) +
+               *(float *)param_2 * *(float *)param_2);
+  fVar2 = func_002E1494__002E14F8(param_2);
+  fVar6 = *(float *)((int)param_2 + 4) / fVar1;
+  fVar4 = M2C_ABS(fVar6);
+  if (fVar4 < D_00645140__002E14F8) {
+    fVar5 = fVar4 * fVar4;
+    fVar3 = fVar5 * fVar5 * fVar4;
+    fVar4 = fVar5 * fVar4 * D_0064514C__002E14F8 + fVar3 * D_00645148__002E14F8 + fVar5 * fVar3 * D_00645144__002E14F8 +
+            fVar4;
+  }
+  else {
+    fVar5 = sqrtf((D_00645150__002E14F8 - fVar4) * D_00645140__002E14F8);
+    fVar3 = fVar5 * fVar5;
+    fVar4 = fVar3 * fVar3 * fVar5;
+    fVar4 = fVar5 * D_00645160__002E14F8 +
+            fVar3 * fVar5 * D_0064515C__002E14F8 + fVar4 * D_00645158__002E14F8 + fVar3 * fVar4 * D_00645154__002E14F8 +
+            D_00645164__002E14F8;
+  }
+  if (fVar6 < 0.0f) {
+    fVar4 = -fVar4;
+  }
+  fVar4 = D_00645168__002E14F8 - fVar4;
+  *(float *)param_1 = fVar1;
+  *(float *)((int)param_1 + 4) = fVar2;
+  *(float *)((int)param_1 + 8) = fVar4;
+  return (s32)(int)param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E14F8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

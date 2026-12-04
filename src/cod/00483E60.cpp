@@ -1464,7 +1464,62 @@ extern "C" void func_004870A4(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+/* ghidra */
+typedef void code__004870C0(...);
+extern "C" float D_00672210__004870C0 __asm__("D_00672210");
+extern "C" float D_00672214__004870C0 __asm__("D_00672214");
+extern "C" float D_00672218__004870C0 __asm__("D_00672218");
+extern "C" float D_0067221C__004870C0 __asm__("D_0067221C");
+extern "C" u8 * D_00605CB0__004870C0 __asm__("D_00605CB0");
+extern "C" float D_00672220__004870C0 __asm__("D_00672220");
+extern "C" s32 func_0058BA2C__004870C0(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" u32 func_004870C0(s32 param_1,int param_2) {
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float afStack_20 [4];
+  
+  iVar1 = *(int *)(param_2 + 0x104);
+  *(int *)(param_2 + 0x104) = iVar1 + -0x18;
+  fVar5 = *(float *)(iVar1 + -0x18);
+  fVar6 = *(float *)(iVar1 + -0xc);
+  fVar7 = *(float *)(iVar1 + -0x10);
+  fVar8 = *(float *)(iVar1 + -4);
+  fVar4 = *(float *)(iVar1 + -0x14);
+  fVar2 = *(float *)(iVar1 + -8);
+  fVar3 = sqrtf(fVar7 * fVar7 + fVar4 * fVar4 + fVar5 * fVar5) *
+          sqrtf(fVar8 * fVar8 + fVar2 * fVar2 + fVar6 * fVar6);
+  if ((fVar3 == 0.0f) ||
+     (fVar3 = (fVar7 * fVar8 + fVar4 * fVar2 + fVar5 * fVar6) / fVar3, D_00672210__004870C0 < fVar3)) {
+    afStack_20[0] = 0.0f;
+  }
+  else if (fVar3 < D_00672214__004870C0) {
+    afStack_20[0] = D_00672218__004870C0;
+  }
+  else {
+    if (fVar3 < 0.0f) {
+      fVar2 = -*(float *)(D_00605CB0__004870C0 + (int)(fVar3 * D_0067221C__004870C0) * -4);
+    }
+    else {
+      fVar2 = *(float *)(D_00605CB0__004870C0 + (int)(fVar3 * D_0067221C__004870C0) * 4);
+    }
+    afStack_20[0] = M2C_ABS(fVar2 - D_00672220__004870C0);
+  }
+  func_0058BA2C__004870C0(*(u32 *)(param_2 + 0x104),afStack_20,4);
+  *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 4;
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_004870C0);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
