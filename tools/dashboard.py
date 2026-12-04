@@ -423,7 +423,7 @@ PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>SM2 decomp</t
 <style>
 :root{--bg:#0e1117;--panel:#161b22;--line:#262c36;--fg:#d6dde6;--dim:#7d8590;--acc:#3fb950;--y:#d29922;--o:#db6d28;--r:#a1403a;--g:#2a313c;--b:#58a6ff}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font:12px/1.35 ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:18px;padding:6px 14px;border-bottom:1px solid var(--line);flex:none}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:6px 14px;border-bottom:1px solid var(--line);flex:none}
 h1{font-size:14px;margin:0;font-weight:600;white-space:nowrap}.big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .dim{color:var(--dim)}.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:8px 14px}
 .p{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -454,8 +454,8 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
 .tb{cursor:pointer;margin-left:4px;user-select:none}
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
-<div style="flex:1;min-width:120px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
-<div id="now" style="color:var(--b);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
+<div style="flex:1;min-width:380px"><div class="bar" style="height:10px;display:flex"><i id="pbar" style="width:0"></i><i id="vbar" style="width:0;background:var(--b)"></i></div><div class="dim" id="goal" style="margin-top:3px"></div></div>
+<div id="now" style="color:var(--b);flex:1;min-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="planhdr" style="white-space:nowrap"></div><div id="rom" class="dim"></div><div id="clock" class="dim"></div></header>
 <div class="grid">
  <div class="p" style="grid-column:span 12"><h2>Every game function, by address (cell area ∝ size)</h2>
   <canvas id="map" data-h="84" style="height:84px;"></canvas>
@@ -503,15 +503,18 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)>0).map(c=>({t:c.t
  x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,h-18);pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.lineTo(X,Y)});x.lineTo(w,h-18-(h-34));x.stroke();
  x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
  x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions'+(U>0?'  ('+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
- x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
+ x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
-function plan(){const P=S.plan,el=$('plan');if(!P||!P.limits.length){el.innerHTML='<span class="dim">plan usage: waiting for Claude Code\'s status line (~/.claude/statusline-usage.sh)</span>';return}
+function left(t){const s=Math.max(0,Math.round(t-Date.now()/1000));return s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
+function plan(){const P=S.plan,el=$('plan');const pc=p=>p>=90?'var(--r)':p>=70?'var(--o)':p>=50?'var(--y)':'var(--acc)';
+ $('planhdr').innerHTML=P&&P.limits.length?P.limits.filter(l=>l.k=='five_hour'||l.k=='seven_day').map(l=>'<span class="dim">'+(l.k=='five_hour'?'5h':'week')+'</span> <b style="color:'+pc(l.pct)+'">'+l.pct.toFixed(0)+'%</b>'+(l.reset?' <span class="dim">resets</span> '+new Date(l.reset*1000).toLocaleString([], l.k=='five_hour'?{hour:'numeric',minute:'2-digit',hour12:true}:{weekday:'short',hour:'numeric',minute:'2-digit',hour12:true})+' <span class="dim">('+left(l.reset)+')</span>':'')).join(' &nbsp;·&nbsp; '):'';
+ if(!P||!P.limits.length){el.innerHTML='<span class="dim">plan usage: waiting for Claude Code\'s status line (~/.claude/statusline-usage.sh)</span>';return}
  const NM={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
- const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+ const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true});
   return 'resets '+(s<86400&&d.getDate()==now.getDate()?hm:d.toLocaleDateString([], {weekday:'short'})+' '+hm)+(s>0?' (in '+(s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':dur(Math.round(s)))+')':'')};
  el.innerHTML=P.limits.map(l=>{const c=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
-  return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span class="dim" style="width:170px;white-space:nowrap;font-size:11px">'+when(l.reset)+'</span></div>'}).join('')+
+  return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span style="width:200px;white-space:nowrap">'+when(l.reset)+'</span></div>'}).join('')+
   '<div class="dim" style="font-size:11px">plan quota, as /usage · seen '+dur(Math.max(0,Math.round(S.time-(P.at||S.time))))+' ago</div>'}
 function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
@@ -522,6 +525,7 @@ function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll(
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
+setInterval(()=>{if(S)plan()},20000);
 let FIRST=/*STATE*/null;
 async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch('/api/state')).json()}catch(e){return}
  if(!S||S.done==null)return;
@@ -529,7 +533,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';const vp=100*(S.done+(S.equiv||0))/S.total;$('vbar').style.width=(vp-pct)+'%';$('vpct').textContent=S.equiv?vp.toFixed(2)+'%':'';$('vlbl').textContent=S.equiv?'for Vita':'';
  const nx=p=>Math.ceil((Math.floor(p/5)+1)*5),pd=S.done+(S.equiv||0),ex=nx(pct),vt=nx(vp);$('goal').textContent=(Math.ceil(S.total*ex/100)-S.done)+' to '+ex+'% exact  ·  '+(Math.ceil(S.total*vt/100)-pd)+' to '+vt+'% for Vita  ·  '+(S.total-pd).toLocaleString()+' with no C++  ·  '+S.near+' near misses (≤4)';
  $('rom').innerHTML=S.rom==null?'':(S.rom?'<span class="ok">ROM ✓ byte-identical</span>':'<span class="bad">ROM ✗ differs</span>')+' <span class="dim">built '+dur(S.rom_age)+' ago</span>';
- $('clock').textContent=new Date().toLocaleTimeString();drawMap();
+ $('clock').textContent=new Date().toLocaleTimeString([], {hour12:true});drawMap();
  hbars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
@@ -540,7 +544,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
  if(S.conv){$('conv').innerHTML='<tr><td colspan=2 class="dim">converter, '+S.conv.n+' unplaced</td></tr>'+S.conv.top.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="o"><b>'+r[1]+'</b></td></tr>').join('')}
- $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+(c.eq?'<b style="color:#a371f7">+'+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+c.h+'</div></td></tr>').join('')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+(c.eq?'<b style="color:#a371f7">+'+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
 
