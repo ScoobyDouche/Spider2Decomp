@@ -53,5 +53,25 @@ class PadPassthrough(unittest.TestCase):
         self.assertIsNone(G.pad_passthrough(cpp, "func_00326688"))
 
 
+class Arity(unittest.TestCase):
+    def test_scan_reads_before_writes(self):
+        import arity as AR
+        ins = [("addiu", "$29, $29, -0x10"), ("daddu", "$7, $0, $0"), ("sd", "$31, 0x0($29)"),
+               ("jal", "func_0030ECE0"), ("daddu", "$16, $4, $0")]
+        # $a0 read in the delay slot, $a3 written: the callee's 4 ints make $a1/$a2 pass-throughs
+        self.assertEqual(AR.scan(ins, {"0030ECE0": (4, 0)}), (3, 0))
+
+    def test_game_arity_of_a_known_function(self):
+        self.assertEqual(G.ARITY.get("func_0030ECE0"), (4, 0))
+
+    def test_pad_extends_caller_and_fills_zero(self):
+        cpp = ('extern "C" s32 func_0030ECE0__0030FFD8() __asm__("func_0030ECE0");\n'
+               'extern "C" s32 func_0030FFD8(s32 param_1) {\n'
+               '  func_0030ECE0__0030FFD8();\n  return param_1;\n}\n')
+        out = G.pad_passthrough(cpp, "func_0030FFD8")
+        self.assertIn("func_0030FFD8(s32 param_1, s32 parg1, s32 parg2)", out)
+        self.assertIn("func_0030ECE0__0030FFD8((s32)param_1, (s32)parg1, (s32)parg2, (s32)0);", out)
+
+
 if __name__ == "__main__":
     unittest.main()

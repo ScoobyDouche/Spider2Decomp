@@ -49,6 +49,8 @@ def protos():
 
 
 PROTOS = protos()
+import arity as _arity
+ARITY = _arity.load()          # argument registers the game's code reads (tools/arity.py)
 GPROTOS = {}   # unplaced function -> (ret, [param types]) from Ghidra's own signature
 
 
@@ -241,7 +243,7 @@ def pad_passthrough(cpp, name):
     the decompiler saw no argument. Declare the callee in full and pass the
     caller's parameter in the same register (EABI: ints $a0-$a7, floats
     $f12-$f19, counted separately) in each missing slot. None if nothing to
-    pad or a slot has no such parameter; eqcheck decides if the guess holds."""
+    pad; a slot with no such parameter gets 0. eqcheck decides if the guess holds."""
     m = re.search(rf'^extern "C" [^\n]*?\b{name}\(([^)]*)\)\s*\{{', cpp, re.M)
     if not m:
         return None
@@ -251,26 +253,46 @@ def pad_passthrough(cpp, name):
         if not pm or "..." in p:
             return None
         caller.append((pm.group(1).strip(), pm.group(2)))
+    out, changed = cpp, False
+    # the caller itself may read more argument registers than its signature
+    # names (it hands them on): give it the missing int parameters too
+    ni_c, nf_c = ARITY.get(name, (0, 0))
+    n_int = sum(not _is_float(t) for t, _ in caller)
+    if ni_c > n_int and nf_c == sum(_is_float(t) for t, _ in caller):
+        extra_p = [("s32", f"parg{i}") for i in range(n_int, ni_c)]
+        caller += extra_p
+        sig = m.group(0)
+        inner = m.group(1).strip()
+        new_inner = ", ".join(([inner] if inner and inner != "void" else []) + [f"{t} {n}" for t, n in extra_p])
+        out = out.replace(sig, sig.replace(f"({m.group(1)})", f"({new_inner})", 1), 1)
     cf = [n for t, n in caller if _is_float(t)]
     ci = [n for t, n in caller if not _is_float(t)]
-    out, changed = cpp, False
     decl_re = re.compile(r'^(extern "C" [^\n(]*?\b)(func_[0-9A-F]{8})(__[0-9A-F]{8})\(([^)]*)\)(\s*__asm__\("\2"\);)', re.M)
     for d in list(decl_re.finditer(cpp)):
         callee, alias = d.group(2), d.group(2) + d.group(3)
         have = _split_params(d.group(4))
-        if callee not in PROTOS or any("..." in p for p in have):
+        if any("..." in p for p in have) or (callee not in PROTOS and callee not in ARITY):
             continue
-        full = _split_params(PROTOS[callee][1])
-        if len(full) <= len(have) or any("..." in p for p in full):
+        full = _split_params(PROTOS[callee][1]) if callee in PROTOS else []
+        if any("..." in p for p in full):
+            continue
+        if len(full) < len(have) or full[:len(have)] != have and callee not in PROTOS:
+            full = list(have) + full[len(have):]
+        # what the game's callee reads (tools/arity.py); int and float
+        # registers are assigned apart, so missing ones can go last
+        ni, nf = ARITY.get(callee, (0, 0))
+        full += ["s32"] * (ni - sum(not _is_float(p) for p in full))
+        full += ["f32"] * (nf - sum(_is_float(p) for p in full))
+        if len(full) <= len(have):
             continue
         extra = []
         for j in range(len(have), len(full)):
             t = full[j]
             k = sum(1 for x in full[:j] if _is_float(x) == _is_float(t))
             pool = cf if _is_float(t) else ci
-            if k >= len(pool):
-                return None
-            extra.append(f"({t}){pool[k]}")
+            # no caller parameter in that register: the game set it itself,
+            # most often to 0 (NULL, false); eqcheck rejects a wrong guess
+            extra.append(f"({t}){pool[k]}" if k < len(pool) else f"({t})0")
         newdecl = d.group(1) + alias + "(" + ", ".join(have + full[len(have):]) + ")" + d.group(5)
         out = out.replace(d.group(0), newdecl, 1)
         # every call site, last first so earlier offsets hold

@@ -181,6 +181,12 @@ class Run:
         kinds = R.protos().get(name)
         ints = [k for k in kinds if k != "f"] if kinds is not None else ["p"] * 4
         nf = sum(1 for k in kinds if k == "f") if kinds is not None else 0
+        if kinds is not None and name in arity():
+            # m2c_context can be short of what the callee reads (tools/arity.py):
+            # compare every argument register the game's callee reads
+            ni_read, nf_read = arity()[name]
+            ints += ["p"] * (ni_read - len(ints))
+            nf = max(nf, nf_read)
         # a call of unknown arity (a virtual call) logs $a0-$a3, but the
         # register holding the call's own target (jalr $5) is no argument:
         # a wildcard, so the two runs' unrelated leftovers there don't differ
@@ -275,6 +281,15 @@ def mutate(ram, seed, consts, globs):
 
 
 TGT = ("target",)       # see on_call
+_ARITY = {}
+
+
+def arity():
+    """func name -> (int, float) argument registers the game's code reads (build/arity.json)."""
+    if not _ARITY:
+        import arity as _a
+        _ARITY.update(_a.load())
+    return _ARITY
 
 
 def same_call(x, y):
