@@ -72,7 +72,56 @@ extern "C" s32 func_00139414(void *arg0, void *arg1, s32 arg2) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.96 */
+/* m2c --context */
+extern "C" M2C_UNK D_006B2050__00139474 __asm__("D_006B2050");
+
+extern "C" void func_00139474(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 sp0;
+    M2C_UNK (*temp_9)(s32, s32, s32, s32, void *);
+    s32 temp_4;
+    s32 temp_4_2;
+    s32 temp_5;
+    s32 temp_5_2;
+    u32 temp_2_2;
+    u32 temp_2_3;
+    void *temp_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    temp_2 = M2C_FIELD(arg4, void **, 4);
+    sp0 = 0xB;
+    sp0 = M2C_UNALIGNED32(M2C_FIELD(temp_2, M2C_UNK *, 0));
+    M2C_FIELD(arg4, void **, 4) = (void *) (temp_2 + 4);
+    if (sp0 != 0xB) {
+        temp_5 = M2C_FIELD(arg4, s32 *, 0);
+        temp_2_2 = 8 - (temp_5 & 7);
+        if (temp_2_2 < 8U) {
+            M2C_FIELD(arg4, s32 *, 0) = (s32) (temp_5 + temp_2_2);
+        }
+        temp_2_3 = 4 - (M2C_FIELD(arg4, s32 *, 0) & 3);
+        if (temp_2_3 < 4U) {
+            M2C_FIELD(arg4, s32 *, 0) = (s32) (M2C_FIELD(arg4, s32 *, 0) + temp_2_3);
+        }
+        temp_4 = M2C_FIELD(arg4, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 8) = temp_4;
+        M2C_FIELD(temp_4, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(((M2C_UNK *)((u8 *)&D_006B2050__00139474 + (sp0 * 4))), M2C_UNK *, 0));
+        temp_5_2 = M2C_FIELD(arg0, s32 *, 8);
+        temp_3 = M2C_FIELD(temp_5_2, void **, 4);
+        M2C_FIELD(arg4, s32 *, 0) = (s32) (M2C_FIELD(arg4, s32 *, 0) + M2C_FIELD(temp_3, s32 (**)(s32, s32, s32), 0x34)(temp_5_2 + M2C_FIELD(temp_3, s16 *, 0x30), temp_5_2, arg2));
+        temp_4_2 = M2C_FIELD(arg0, s32 *, 8);
+        temp_3_2 = M2C_FIELD(temp_4_2, void **, 4);
+        temp_9 = M2C_FIELD(temp_3_2, M2C_UNK (**)(s32, s32, s32, s32, void *), 0x44);
+        temp_9(temp_4_2 + M2C_FIELD(temp_3_2, s16 *, 0x40), arg1, arg2, temp_4_2, arg4);
+    } else {
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_00139474);
+#endif
 
 extern "C" M2C_UNK D_005DF738__001395AC __asm__("D_005DF738");
 

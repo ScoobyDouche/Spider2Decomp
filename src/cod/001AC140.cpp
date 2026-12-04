@@ -495,7 +495,23 @@ extern "C" void func_001AD47C(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD47C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_001AD524(void *arg0, f32 fparg0) {
+    void (*temp_5)(void *, f32);
+    f32 temp_f12;
+    void *temp_3;
+
+    temp_f12 = fabsf(fparg0);
+    temp_3 = M2C_FIELD(arg0, void **, 0x150);
+    M2C_FIELD(arg0, f32 *, 0x1C0) = temp_f12;
+    temp_5 = M2C_FIELD(temp_3, void (**)(void *, f32), 0x17C);
+    temp_5(arg0 + M2C_FIELD(temp_3, s16 *, 0x178), temp_f12);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD524);
+#endif
 
 extern "C" void func_001AD554(void *arg0) {
     f32 temp_f0;

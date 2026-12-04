@@ -69,7 +69,60 @@ extern "C" void func_0028B180(s32 param_1) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.98 */
+/* ghidra */
+struct code_0028B1DC {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int D_005E0B24__0028B1DC __asm__("D_005E0B24");
+extern "C" float D_00642224__0028B1DC __asm__("D_00642224");
+extern "C" float D_00642228__0028B1DC __asm__("D_00642228");
+extern "C" u8 D_00682F58__0028B1DC __asm__("D_00682F58");
+extern "C" s32 func_0013E0E4__0028B1DC(void *) __asm__("func_0013E0E4");
+extern "C" s32 func_002F6DF4__0028B1DC(void *, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" void func_003B2608__0028B1DC(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_003BABC0__0028B1DC(void *) __asm__("func_003BABC0");
+
+extern "C" u8 D_00642218__0028B1DC __asm__("D_00642218");
+extern "C" void func_0028B1DC(void *param_1) {
+  int iVar1;
+  void *pvVar2;
+  s32 lVar3;
+  
+  lVar3 = func_003BABC0__0028B1DC((void *)((int)param_1 + 0x1f44));
+  if (lVar3 == 0) {
+    if (D_005E0B24__0028B1DC == 0) {
+      func_003B2608__0028B1DC(&D_00682F58__0028B1DC,((s32)&D_00642218__0028B1DC),0x18);
+      D_005E0B24__0028B1DC = 1;
+    }
+    lVar3 = func_0013E0E4__0028B1DC(param_1);
+    iVar1 = *(int *)lVar3;
+    lVar3 = (**(code_0028B1DC **)(iVar1 + 0x1c))((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x18));
+    if (lVar3 != 0) {
+      lVar3 = func_0013E0E4__0028B1DC(param_1);
+      iVar1 = *(int *)lVar3;
+      pvVar2 = (void *)(**(code_0028B1DC **)(iVar1 + 0x24))
+                                 ((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x20));
+      lVar3 = func_002F6DF4__0028B1DC(pvVar2, &D_00682F58__0028B1DC, D_00642228__0028B1DC, D_00642224__0028B1DC, D_00642224__0028B1DC, D_00642224__0028B1DC, D_00642224__0028B1DC);
+      *(int *)((int)param_1 + 0x1f44) = (int)lVar3;
+    }
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028B1DC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.91 */

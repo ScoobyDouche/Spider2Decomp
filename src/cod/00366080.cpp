@@ -841,7 +841,57 @@ extern "C" void func_00368AE4(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368B48);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+/* ghidra */
+struct code__00368D5C {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+
+extern "C" void func_00368D5C(int *param_1) {
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar3 = *(int *)(*(int *)(param_1[0x19] + 0xc) + 0xc);
+  iVar1 = *(int *)(iVar3 + 0x5c);
+  (**(code__00368D5C **)(iVar1 + 0x174))(iVar3 + *(short *)(iVar1 + 0x170));
+  piVar2 = (int *)*param_1;
+  if (1 < param_1[0x2f] - 2U) {
+    (**(code__00368D5C **)(piVar2[0x10] + 0x24))((int)piVar2 + (int)*(short *)(piVar2[0x10] + 0x20));
+  }
+  if (param_1[0x2f] - 1U < 3) {
+    iVar3 = param_1[0x2f];
+  }
+  else {
+    iVar3 = *(int *)(*piVar2 + 0x40);
+    (**(code__00368D5C **)(iVar3 + 0x24))(*piVar2 + (int)*(short *)(iVar3 + 0x20));
+    iVar3 = param_1[0x2f];
+  }
+  if (iVar3 - 5U < 2) {
+    iVar3 = *(int *)(*(int *)*piVar2 + 0x40);
+    (**(code__00368D5C **)(iVar3 + 0x24))(*(int *)*piVar2 + (int)*(short *)(iVar3 + 0x20));
+    iVar3 = param_1[0x2e];
+  }
+  else {
+    iVar3 = param_1[0x2e];
+  }
+  (**(code__00368D5C **)(*(int *)(iVar3 + 0x4c) + 0x84))(iVar3 + *(short *)(*(int *)(iVar3 + 0x4c) + 0x80));
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368D5C);
+#endif
 
 struct VB_368E40 { char pad[0x5C]; };
 struct V_368E40 : VB_368E40 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44(); virtual void a(); virtual void b(); };
