@@ -655,7 +655,52 @@ extern "C" void func_003BEB10(void) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003DE03C__003BEB30(s32, s32, s32) __asm__("func_003DE03C");
+extern "C" s32 func_003BEB30(s32 arg0, s32 arg1) {
+    s64 sp[2];
+    struct { f32 x, y, z; } spv10;
+    struct { f32 x, y, z; } spv20;
+    struct { f32 x, y, z; } spv30;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f20;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    s32 var_2;
+
+    func_003DE03C__003BEB30(arg0, (s32) sp, (s32) &spv10.x);
+    temp_f20 = spv10.x - (*(f32 *)((u8 *)sp + 0x0));
+    temp_f2 = spv10.y - (*(f32 *)((u8 *)sp + 0x4));
+    spv30.x = temp_f20;
+    spv20.x = temp_f20;
+    temp_f1 = spv10.z - (*(f32 *)((u8 *)sp + 0x8));
+    spv30.y = temp_f2;
+    spv20.y = temp_f2;
+    spv30.z = temp_f1;
+    spv20.z = temp_f1;
+    func_003DE03C__003BEB30(arg1, (s32) sp, (s32) &spv10.x);
+    var_2 = 1;
+    temp_f1_2 = spv10.x - (*(f32 *)((u8 *)sp + 0x0));
+    temp_f2_2 = spv10.y - (*(f32 *)((u8 *)sp + 0x4));
+    spv30.x = temp_f1_2;
+    spv20.x = temp_f1_2;
+    temp_f3 = spv10.z - (*(f32 *)((u8 *)sp + 0x8));
+    spv30.y = temp_f2_2;
+    spv20.y = temp_f2_2;
+    spv30.z = temp_f3;
+    spv20.z = temp_f3;
+    if (!((temp_f20 * temp_f2 * temp_f1) < (temp_f1_2 * temp_f2_2 * temp_f3))) {
+        var_2 = 0;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BEB30);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BEC1C);
 

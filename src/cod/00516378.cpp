@@ -614,7 +614,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517A60);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517EFC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.86 */
+/* m2c --context */
+extern "C" M2C_UNK func_00517A60__00518470(s32, s32) __asm__("func_00517A60");
+extern "C" M2C_UNK func_00517EFC__00518470(s32, s32) __asm__("func_00517EFC");
+extern "C" M2C_UNK D_00609FD8__00518470 __asm__("D_00609FD8");
+extern "C" void *D_00611FFC__00518470 __asm__("D_00611FFC");
+
+extern "C" void func_00518470(s32 arg0) {
+    if (M2C_FIELD(&D_00609FD8__00518470, s32 *, 0x8C) == M2C_FIELD(&D_00609FD8__00518470, s32 *, 0)) {
+        if ((M2C_FIELD(D_00611FFC__00518470, s32 *, 0x314) == 3) || (*M2C_FIELD(M2C_FIELD(D_00611FFC__00518470, void **, 0x1E8), u8 **, 0x3C) != 0)) {
+            func_00517A60__00518470(arg0, arg0);
+        } else {
+            func_00517EFC__00518470(arg0, arg0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00518470);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005184E4);
 

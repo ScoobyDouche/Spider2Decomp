@@ -59,7 +59,85 @@ __asm__(".section .rodata\n"
         "    .word 0x00000000\n"
         ".section .text");
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.91 */
+/* ghidra */
+struct code_0028EFA4 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" s32 func_00256BA0__0028EFA4(void *, s32) __asm__("func_00256BA0");
+extern "C" void func_0028EA24__0028EFA4(void *, s32, f32) __asm__("func_0028EA24");
+
+extern "C" s32 func_0028EFA4(void *param_1,s32 param_2,float param_3) {
+  char cVar1;
+  u16 uVar2;
+  s32 lVar3;
+  float fVar4;
+  
+  if ((*(u16 *)((int)param_1 + 0x16ce) & 0x10) == 0) {
+    uVar2 = *(u16 *)((int)param_1 + 0x16ce) >> 2 & 1;
+  }
+  else {
+    uVar2 = 0;
+  }
+  if (uVar2 == 0) {
+    uVar2 = 0;
+    if ((*(u16 *)((int)param_1 + 0x16ce) & 0x10) == 0) {
+      uVar2 = *(u16 *)((int)param_1 + 0x16ce) & 1;
+    }
+    if (uVar2 == 0) {
+      fVar4 = *(float *)((int)param_1 + 0x1b8c);
+      goto LAB_0028f028;
+    }
+    *(u8 *)((int)param_1 + 0x1f0e) = 0;
+    *(u32 *)((int)param_1 + 0x1b8c) = 0;
+  }
+  else {
+    *(u8 *)((int)param_1 + 0x1f0e) = 1;
+    *(u32 *)((int)param_1 + 0x1b8c) = *(u32 *)((int)param_1 + 0x1e70);
+  }
+  fVar4 = *(float *)((int)param_1 + 0x1b8c);
+LAB_0028f028:
+  if (0.0f < fVar4) {
+    *(float *)((int)param_1 + 0x1b8c) = fVar4 - param_3;
+    if (fVar4 - param_3 <= 0.0f) {
+      *(u8 *)((int)param_1 + 0x1ec7) = 1;
+    }
+    cVar1 = *(char *)((int)param_1 + 0x1ec7);
+  }
+  else {
+    cVar1 = *(char *)((int)param_1 + 0x1ec7);
+  }
+  if (cVar1 == '\0') {
+    lVar3 = func_00256BA0__0028EFA4(param_1,param_2);
+    if (lVar3 == 0) {
+      return 0;
+    }
+    cVar1 = *(char *)((int)param_1 + 0x1ed1);
+  }
+  else {
+    cVar1 = *(char *)((int)param_1 + 0x1ed1);
+  }
+  lVar3 = 0;
+  if ((cVar1 == '\0') && (lVar3 = 0, *(char *)((int)param_1 + 0x1ed2) == '\0')) {
+    func_0028EA24__0028EFA4(param_1,1,param_3);
+    lVar3 = 1;
+  }
+  return lVar3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EFA4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_006423B0);
 

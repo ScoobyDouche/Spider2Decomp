@@ -84,7 +84,113 @@ extern "C" s32 func_0022DB60(A *a) {
     if (a->p24 != 0 && (a->flags & 0x100)) return a->p24; return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.94 */
+/* m2c --context */
+extern "C" s32 func_0022DB60__0022DB90(void *) __asm__("func_0022DB60");
+extern "C" void * func_0030B618__0022DB90(void *) __asm__("func_0030B618");
+extern "C" void func_003C7F0C__0022DB90(s32) __asm__("func_003C7F0C");
+extern "C" s32 func_003C7EC8__0022DB90(s32) __asm__("func_003C7EC8");
+extern "C" M2C_UNK D_006829A0__0022DB90 __asm__("D_006829A0");
+
+extern "C" void func_0022DB90(void *arg0, s32 arg1, void *arg2, void *arg3) {
+    s32 temp_16_3;
+    s32 temp_16_4;
+    s32 temp_2;
+    s32 temp_2_2;
+    s32 temp_4;
+    s32 temp_4_2;
+    s32 var_3;
+    s32 var_3_2;
+    s32 var_4;
+    s32 var_4_2;
+    s32 var_5;
+    s32 var_5_2;
+    void *temp_16;
+    void *temp_16_2;
+    void *temp_17;
+    void *temp_19;
+    void *temp_3;
+    void *temp_3_2;
+
+    M2C_FIELD(arg0, void **, 0x68) = arg2;
+    if ((arg2 != NULL) && (M2C_FIELD(arg2, s32 *, 4) & 0x8000)) {
+        temp_16 = func_0030B618__0022DB90(arg2);
+        if ((s32) (temp_16) == (s32) (func_0022DB60__0022DB90(arg0))) {
+            M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (M2C_FIELD(arg0, s32 *, 0xC0) | 8);
+        }
+    }
+    M2C_FIELD(arg0, void **, 0x6C) = arg3;
+    if ((arg3 != NULL) && (M2C_FIELD(arg3, s32 *, 4) & 0x8000)) {
+        temp_16_2 = func_0030B618__0022DB90(arg3);
+        if ((s32) (temp_16_2) == (s32) (func_0022DB60__0022DB90(arg0))) {
+            M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (M2C_FIELD(arg0, s32 *, 0xC0) | 0x10);
+        }
+    }
+    temp_17 = arg0 + 0xA0;
+    if (M2C_FIELD(arg0, s8 *, 0xA7) == 0) {
+        temp_4 = M2C_FIELD(arg0, s32 *, 0xA0);
+        if (temp_4 != 0) {
+            func_003C7F0C__0022DB90(temp_4);
+        }
+    }
+    M2C_FIELD(temp_17, u16 *, 4) = (u16) arg1;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    temp_19 = arg0 + 0x60;
+    temp_16_3 = arg1 & 0xFFFF;
+    temp_2 = func_003C7EC8__0022DB90(temp_16_3 * 0xC);
+    var_3 = temp_16_3 - 1;
+    if (temp_16_3 != 0) {
+        do {
+            var_3 -= 1;
+        } while (var_3 != -1);
+    }
+    M2C_FIELD(arg0, s32 *, 0xA0) = temp_2;
+    var_4 = 0;
+    if (M2C_FIELD(temp_17, u16 *, 4) != 0) {
+        var_5 = 0;
+        do {
+            var_4 += 1;
+            temp_3 = var_5 + M2C_FIELD(arg0, s32 *, 0xA0);
+            M2C_FIELD(temp_3, f32 *, 0) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 0);
+            M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 4);
+            M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 8);
+            var_5 += 0xC;
+        } while (var_4 < (s32) M2C_FIELD(temp_17, u16 *, 4));
+    }
+    if (M2C_FIELD(arg0, s8 *, 0x67) == 0) {
+        temp_4_2 = M2C_FIELD(arg0, s32 *, 0x60);
+        if (temp_4_2 != 0) {
+            func_003C7F0C__0022DB90(temp_4_2);
+        }
+    }
+    M2C_FIELD(temp_19, u16 *, 4) = (u16) arg1;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    temp_16_4 = arg1 & 0xFFFF;
+    temp_2_2 = func_003C7EC8__0022DB90(temp_16_4 * 0xC);
+    var_3_2 = temp_16_4 - 1;
+    if (temp_16_4 != 0) {
+        do {
+            var_3_2 -= 1;
+        } while (var_3_2 != -1);
+    }
+    M2C_FIELD(arg0, s32 *, 0x60) = temp_2_2;
+    var_4_2 = 0;
+    if (M2C_FIELD(temp_19, u16 *, 4) != 0) {
+        var_5_2 = 0;
+        do {
+            var_4_2 += 1;
+            temp_3_2 = var_5_2 + M2C_FIELD(arg0, s32 *, 0x60);
+            M2C_FIELD(temp_3_2, f32 *, 0) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 0);
+            M2C_FIELD(temp_3_2, f32 *, 4) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 4);
+            M2C_FIELD(temp_3_2, f32 *, 8) = (f32) M2C_FIELD(&D_006829A0__0022DB90, f32 *, 8);
+            var_5_2 += 0xC;
+        } while (var_4_2 < (s32) M2C_FIELD(temp_19, u16 *, 4));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022DB90);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0022D688", D_0063A6BC);
 

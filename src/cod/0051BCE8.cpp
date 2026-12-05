@@ -53,7 +53,25 @@ extern "C" void func_0051BD40(float param_1,float param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BD40);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" M2C_UNK func_0051A720__0051BD94(M2C_UNK, void *) __asm__("func_0051A720");
+extern "C" void *D_00611FFC__0051BD94 __asm__("D_00611FFC");
+
+extern "C" void func_0051BD94(void *arg0) {
+    void *temp_5;
+
+    temp_5 = D_00611FFC__0051BD94 + 0x80;
+    M2C_FIELD(D_00611FFC__0051BD94, s128 *, 0x80) = (s128) M2C_FIELD(arg0, s128 *, 0);
+    M2C_FIELD(temp_5, s128 *, 0x10) = (s128) M2C_FIELD(arg0, s128 *, 0x10);
+    M2C_FIELD(temp_5, s128 *, 0x20) = (s128) M2C_FIELD(arg0, s128 *, 0x20);
+    M2C_FIELD(temp_5, s128 *, 0x30) = (s128) M2C_FIELD(arg0, s128 *, 0x30);
+    func_0051A720__0051BD94(1, temp_5);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BD94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BDDC);
 
