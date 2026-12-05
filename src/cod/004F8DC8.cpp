@@ -618,7 +618,54 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE0DC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE100);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 142/142 seeds, cover 0.82 */
+/* m2c --context */
+extern "C" void func_004D3514__004FE5B4(s32) __asm__("func_004D3514");
+extern "C" void func_004F98AC__004FE5B4(void *, s32) __asm__("func_004F98AC");
+extern "C" s32 func_004FE0DC__004FE5B4(s32, s32) __asm__("func_004FE0DC");
+extern "C" s32 D_0060A834__004FE5B4 __asm__("D_0060A834");
+extern "C" M2C_UNK D_006796F0__004FE5B4 __asm__("D_006796F0");
+extern "C" M2C_UNK D_006797C8__004FE5B4 __asm__("D_006797C8");
+
+extern "C" void func_004FE5B4(void *arg0, s32 arg1) {
+    s32 temp_2;
+    void *temp_3;
+    void *var_4;
+    void *var_5;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006796F0__004FE5B4;
+    temp_2 = func_004FE0DC__004FE5B4(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x30), M2C_FIELD(arg0, s32 *, 8));
+    var_5 = NULL;
+    var_4 = *(s32 *)((temp_2 * 4) + D_0060A834__004FE5B4);
+loop_2:
+    if (var_4 != NULL) {
+        if (M2C_FIELD(arg0, s32 **, 0x28) != var_4) {
+            var_5 = var_4;
+            var_4 = M2C_FIELD(var_4, void **, 4);
+            goto loop_2;
+        }
+        M2C_FIELD(var_4, s32 *, 0) = (s32) (M2C_FIELD(var_4, s32 *, 0) - 1);
+        if (*M2C_FIELD(arg0, s32 **, 0x28) == 0) {
+            if (var_5 != NULL) {
+                M2C_FIELD(var_5, void **, 4) = (void *) M2C_FIELD(var_4, void **, 4);
+            } else {
+                *(s32 *)((temp_2 * 4) + D_0060A834__004FE5B4) = M2C_FIELD(var_4, void **, 4);
+            }
+            func_004D3514__004FE5B4((s32) M2C_FIELD(arg0, s32 **, 0x28));
+        }
+    }
+    func_004F98AC__004FE5B4(arg0 + 0x14, 2);
+    temp_3 = M2C_FIELD(arg0, void **, 0xC);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006797C8__004FE5B4;
+    M2C_FIELD(temp_3, s32 *, 0x3C) = (s32) (M2C_FIELD(temp_3, s32 *, 0x3C) - 1);
+    if (arg1 & 1) {
+        func_004D3514__004FE5B4((s32) arg0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE5B4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE6C0);
 
