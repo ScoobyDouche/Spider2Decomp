@@ -40,20 +40,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFB98);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFC24);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.92 */
-/* ghidra */
-typedef void code(...);
-
-extern "C" int func_003BFF40(int param_1) {
-  s32 lVar1;
-  
-  lVar1 = (s32)(param_1 / 100) * 0xe10;
-  return ((u32)lVar1 | (u32)((u32)lVar1 >> 0x20)) + (param_1 % 100) * 0x3c;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFF40);
-#endif
 
 extern "C" M2C_UNK func_00457A7C(void *);
 

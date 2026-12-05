@@ -1,34 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.96 */
-/* ghidra */
-typedef void code__001390CC(...);
-extern "C" u8 D_006259C8__001390CC __asm__("D_006259C8");
-extern "C" s32 func_00138EA0__001390CC(s32, s32, s32, s32) __asm__("func_00138EA0");
-extern "C" s32 func_0044AB7C__001390CC(s32, s32) __asm__("func_0044AB7C");
-extern "C" s32 func_00457AD8__001390CC(s32, ...) __asm__("func_00457AD8");
-extern "C" void func_00457DD0__001390CC(s32, s32) __asm__("func_00457DD0");
-
-extern "C" s32 func_001390CC(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
-  u8 auStack_50 [16];
-  u8 *puStack_40;
-  int iStack_3c;
-  
-  func_0044AB7C__001390CC(auStack_50,param_4);
-  func_00138EA0__001390CC(&puStack_40,param_2,param_3,param_4);
-  if (iStack_3c < 3) {
-    puStack_40 = &D_006259C8__001390CC;
-  }
-  func_00457AD8__001390CC(param_1,0,0x627598,puStack_40);
-  func_00457DD0__001390CC(&puStack_40,2);
-  func_00457DD0__001390CC(auStack_50,2);
-  return param_1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/001390CC", func_001390CC);
-#endif
 
 /* m2c --context */
 extern "C" void * func_0044B078__00139184(void *) __asm__("func_0044B078");

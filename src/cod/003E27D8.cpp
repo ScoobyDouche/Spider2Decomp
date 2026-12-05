@@ -71,63 +71,7 @@ extern "C" bool func_003E2DEC(int *param_1,int param_2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E2E54);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 138/138 seeds, cover 0.76 */
-/* ghidra */
-typedef void code_003E2EF8(...);
-extern "C" u32 D_005E5020__003E2EF8 __asm__("D_005E5020");
-extern "C" int D_005DECE8__003E2EF8 __asm__("D_005DECE8");
-extern "C" u32 D_005E5024__003E2EF8 __asm__("D_005E5024");
-extern "C" s32 func_003E2DEC__003E2EF8(void *, s32) __asm__("func_003E2DEC");
-
-extern "C" void func_003E2EF8() {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  s32 lVar4;
-  s32 *puVar5;
-  u32 uVar6;
-  int *piVar7;
-  int iVar8;
-  
-  if (D_005E5020__003E2EF8 != 0) {
-    iVar3 = D_005DECE8__003E2EF8;
-    while (iVar3 != 0) {
-      iVar1 = *(int *)(iVar3 + 4);
-      if (iVar1 != 0) {
-        iVar2 = *(int *)(iVar1 + 0x38);
-        while (uVar6 = 0, D_005E5020__003E2EF8 != 0) {
-          piVar7 = &D_005E5024__003E2EF8;
-          iVar8 = 4;
-          while ((*piVar7 != iVar2 || (lVar4 = func_003E2DEC__003E2EF8(iVar1,piVar7[1]), lVar4 != 0))) {
-            uVar6 = uVar6 + 1;
-            piVar7 = piVar7 + 2;
-            iVar8 = iVar8 + 8;
-            if (D_005E5020__003E2EF8 <= uVar6) goto LAB_003e3010;
-          }
-          puVar5 = (s32 *)((int)&D_005E5020__003E2EF8 + iVar8);
-          if ((int)uVar6 < (int)(D_005E5020__003E2EF8 - 1)) {
-            do {
-              *puVar5 = puVar5[1];
-              uVar6 = uVar6 + 1;
-              puVar5 = puVar5 + 1;
-            } while ((int)uVar6 < (int)(D_005E5020__003E2EF8 - 1));
-          }
-          D_005E5020__003E2EF8 = D_005E5020__003E2EF8 - 1;
-          *(u32 *)(iVar1 + 100) = *(u32 *)(iVar1 + 100) & 0x7fffffff;
-        }
-      }
-LAB_003e3010:
-      if (iVar3 != 0) {
-        iVar3 = *(int *)(iVar3 + 0xc);
-      }
-    }
-  }
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E2EF8);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E3068);
 

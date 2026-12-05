@@ -914,37 +914,7 @@ extern "C" void func_0019839C(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019839C);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.94 */
-extern "C" M2C_UNK func_001EAB38__001985D4(void *, void *) __asm__("func_001EAB38");
-
-extern "C" void func_001985D4(void *arg0, u32 arg1) {
-    void *temp_4;
-
-    if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), void **, 0x32C), s32 *, 0xC) == 0) {
-        switch (arg1) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-            temp_4 = M2C_FIELD(arg0, void **, 0x100);
-            if ((M2C_FIELD(temp_4, s32 *, 0x30C) != 0) || (M2C_FIELD(temp_4, s32 *, 0x2D4) != 0)) {
-                return;
-            }
-            break;
-        default:
-            func_001EAB38__001985D4(arg0, arg0);
-            break;
-        }
-    }
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001985D4);
-#endif
 
 extern "C" M2C_UNK func_001EA8B8();
 

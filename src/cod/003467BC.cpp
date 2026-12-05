@@ -695,22 +695,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347B08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347C50);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.98 */
-/* m2c --context */
-extern "C" void func_00348190(s32 arg0, s32 arg1) {
-    s32 sp0;
-    s8 sp4;
-
-    sp0 = arg0;
-    sp4 = ((u32) ((u8) sp0 * (((u32) arg1 >> 0x10) & 0xFF)) / 255U) & 0xFF;
-    M2C_FIELD(&sp4, s8 *, 3) = (s8) (((u32) ((*(u8 *) ((s8 *) &sp0 + 0x3)) * ((u32) arg1 >> 0x18)) / 255U) & 0xFF);
-    M2C_FIELD(&sp4, s8 *, 2) = (s8) (((u32) ((*(u8 *) ((s8 *) &sp0 + 0x2)) * (arg1 & 0xFF)) / 255U) & 0xFF);
-    M2C_FIELD(&sp4, s8 *, 1) = (s8) (((u32) ((*(u8 *) ((s8 *) &sp0 + 0x1)) * ((u32) (arg1 & 0xFF00) >> 8)) / 255U) & 0xFF);
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348190);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348238);
 
@@ -1004,15 +989,7 @@ extern "C" u32 func_0034AAAC(int param_1,int *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAAC);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_0034AAE8__def(s32 arg0, s32 *arg1) __asm__("func_0034AAE8");
-extern "C" void func_0034AAE8__def(s32 arg0, s32 *arg1) {
-    *arg1 += 4;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAE8);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

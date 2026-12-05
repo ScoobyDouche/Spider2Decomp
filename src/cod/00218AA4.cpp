@@ -115,68 +115,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218E9C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218FBC);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" f32 func_00219148__def(void *arg0, void *arg1) __asm__("func_00219148");
-extern "C" f32 func_00219148__def(void *arg0, void *arg1) {
-    struct { f32 x, y, z; } spv0;
-    struct { f32 x, y, z; } spv10;
-    struct { f32 x, y, z; } spv20;
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    f32 var_f0;
-    void *temp_2;
-    void *temp_3;
-
-    if (arg0 == arg1) {
-        return 0.0f;
-    }
-    temp_2 = arg0 + 0xC;
-    temp_3 = arg1 + 0xC;
-    temp_f2 = M2C_FIELD(temp_2, f32 *, 8) + M2C_FIELD(arg0, f32 *, 8);
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0xC) + M2C_FIELD(arg0, f32 *, 0);
-    temp_f4 = M2C_FIELD(temp_2, f32 *, 4) + M2C_FIELD(arg0, f32 *, 4);
-    spv10.z = temp_f2;
-    temp_f6 = temp_f1 * 0.5f;
-    temp_f7 = temp_f4 * 0.5f;
-    temp_f2_2 = temp_f2 * 0.5f;
-    spv10.x = temp_f1;
-    spv10.y = temp_f4;
-    spv0.z = temp_f2_2;
-    spv0.x = temp_f6;
-    spv0.y = temp_f7;
-    temp_f3 = (M2C_FIELD(arg1, f32 *, 0xC) + M2C_FIELD(arg1, f32 *, 0)) * 0.5f;
-    temp_f6_2 = temp_f3 - temp_f6;
-    spv10.x = temp_f3;
-    temp_f0 = (M2C_FIELD(temp_3, f32 *, 8) + M2C_FIELD(arg1, f32 *, 8)) * 0.5f;
-    temp_f1_2 = (M2C_FIELD(temp_3, f32 *, 4) + M2C_FIELD(arg1, f32 *, 4)) * 0.5f;
-    temp_f2_3 = temp_f0 - temp_f2_2;
-    temp_f7_2 = temp_f1_2 - temp_f7;
-    spv10.z = temp_f0;
-    spv10.y = temp_f1_2;
-    spv20.z = temp_f2_3;
-    spv20.x = temp_f6_2;
-    var_f0 = sqrtf((temp_f6_2 * temp_f6_2) + (temp_f7_2 * temp_f7_2) + (temp_f2_3 * temp_f2_3));
-    spv20.y = temp_f7_2;
-    if (var_f0 < 1.0f) {
-        var_f0 = 1.0f;
-    }
-    return var_f0;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219148);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219244);
 

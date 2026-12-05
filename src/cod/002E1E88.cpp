@@ -214,42 +214,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E364C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E376C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.90 */
-/* ghidra */
-typedef void code__002E3A84(...);
-extern "C" s32 func_0030AD58__002E3A84(s32) __asm__("func_0030AD58");
-
-extern "C" u8 func_002E3A84(int *param_1) {
-  int iVar1;
-  
-  if (*(char *)((int)param_1 + 0xad) == '\0') {
-    return 0;
-  }
-  if ((float)param_1[0x2c] <= (float)param_1[0x2d]) {
-    return 0;
-  }
-  iVar1 = *param_1;
-  if ((*(u32 *)(iVar1 + 8) & 0x10000000) == 0) {
-    iVar1 = *(int *)(iVar1 + 0x30);
-  }
-  else {
-    func_0030AD58__002E3A84(iVar1);
-    iVar1 = *(int *)(iVar1 + 0x30);
-  }
-  if (*(float *)(iVar1 + 0x30) == (float)param_1[0x2e]) {
-    if (*(float *)(iVar1 + 0x34) != (float)param_1[0x2f]) {
-      return 1;
-    }
-    if (*(float *)(iVar1 + 0x38) == (float)param_1[0x30]) {
-      return 0;
-    }
-  }
-  return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E3A84);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E3B54);
 

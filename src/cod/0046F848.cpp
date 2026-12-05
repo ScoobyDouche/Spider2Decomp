@@ -648,28 +648,7 @@ extern "C" void func_00470794(void) {
     func_0041C22C();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.86 */
-/* m2c --context */
-extern "C" s32 func_0058E6C8__004707B0() __asm__("func_0058E6C8");
-extern "C" s32 D_005DED14__004707B0 __asm__("D_005DED14");
-
-extern "C" s32 func_004707B0(void *arg0) {
-    s32 temp_hi;
-
-    temp_hi = func_0058E6C8__004707B0() % 8;
-    D_005DED14__004707B0 = temp_hi;
-    if (temp_hi < 0) {
-        D_005DED14__004707B0 = 0;
-    }
-    if (D_005DED14__004707B0 >= 9) {
-        D_005DED14__004707B0 = 8;
-    }
-    return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_004707B0);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

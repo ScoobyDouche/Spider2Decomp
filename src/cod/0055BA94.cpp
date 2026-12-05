@@ -101,72 +101,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BBE4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BC5C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0055BDE8(...);
-extern "C" u32 D_00619800__0055BDE8 __asm__("D_00619800");
-extern "C" s32 D_00619578__0055BDE8 __asm__("D_00619578");
-extern "C" s32 func_0055A6F4__0055BDE8(s32, s32, s32) __asm__("func_0055A6F4");
-extern "C" void func_0055AD48__0055BDE8(s32) __asm__("func_0055AD48");
-extern "C" s32 func_0055BF34__0055BDE8() __asm__("func_0055BF34");
-extern "C" void * func_0055C2DC__0055BDE8() __asm__("func_0055C2DC");
-extern "C" s32 func_0055C4B4__0055BDE8(s32) __asm__("func_0055C4B4");
-extern "C" s32 func_0058BC8C__0055BDE8(u32, s32) __asm__("func_0058BC8C");
-extern "C" s32 func_0058C0A8__0055BDE8(s32, s32) __asm__("func_0058C0A8");
-
-extern "C" u8 D_0067CA10__0055BDE8 __asm__("D_0067CA10");
-extern "C" s32 func_0055BDE8(s32 *param_1) {
-  s32 *puVar1;
-  s32 *puVar2;
-  s32 uVar3;
-  s32 uVar4;
-  s32 uVar5;
-  u8 auStack_60 [64];
-  
-  puVar1 = &D_00619578__0055BDE8;
-  puVar2 = param_1;
-  if (((u32)param_1 & 7) == 0) {
-    do {
-      uVar3 = puVar2[1];
-      uVar4 = puVar2[2];
-      uVar5 = puVar2[3];
-      *puVar1 = *puVar2;
-      puVar1[1] = uVar3;
-      puVar1[2] = uVar4;
-      puVar1[3] = uVar5;
-      puVar2 = puVar2 + 4;
-      puVar1 = puVar1 + 4;
-    } while (puVar2 != param_1 + 0x50);
-  }
-  else {
-    do {
-      uVar3 = puVar2[1];
-      uVar4 = puVar2[2];
-      uVar5 = puVar2[3];
-      *puVar1 = *puVar2;
-      puVar1[1] = uVar3;
-      puVar1[2] = uVar4;
-      puVar1[3] = uVar5;
-      puVar2 = puVar2 + 4;
-      puVar1 = puVar1 + 4;
-    } while (puVar2 != param_1 + 0x50);
-  }
-  *puVar1 = *puVar2;
-  D_00619800__0055BDE8 = 1;
-  uVar3 = func_0055C2DC__0055BDE8();
-  func_0058C0A8__0055BDE8(auStack_60,uVar3);
-  uVar3 = func_0055C4B4__0055BDE8(((s32)&D_00619578__0055BDE8));
-  func_0058BC8C__0055BDE8(auStack_60,uVar3);
-  func_0055AD48__0055BDE8(auStack_60);
-  uVar3 = func_0055C4B4__0055BDE8(param_1);
-  func_0055A6F4__0055BDE8(((s32)&D_0067CA10__0055BDE8),uVar3,auStack_60);
-  func_0055BF34__0055BDE8();
-  return 0;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BDE8);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BF34);
 

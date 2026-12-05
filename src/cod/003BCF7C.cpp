@@ -437,34 +437,7 @@ extern "C" void func_003BDC50() {
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDC50);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" M2C_UNK func_0043F7AC__003BDCB0(M2C_UNK *, M2C_UNK, f32, f32) __asm__("func_0043F7AC");
-extern "C" s32 D_005E3908__003BDCB0 __asm__("D_005E3908");
-extern "C" s32 D_005E390C__003BDCB0 __asm__("D_005E390C");
-extern "C" M2C_UNK D_00686278__003BDCB0 __asm__("D_00686278");
-
-extern "C" void func_003BDCB0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
-    s32 temp_2;
-    s32 temp_3;
-    s32 var_2;
-
-    D_005E390C__003BDCB0 = arg0;
-    func_0043F7AC__003BDCB0(&D_00686278__003BDCB0, 0, M2C_FIELD(&D_00686278__003BDCB0, f32 *, 8), fparg0);
-    temp_2 = D_005E3908__003BDCB0;
-    temp_3 = temp_2 | 1;
-    D_005E3908__003BDCB0 = temp_3;
-    if (arg1 != 0) {
-        var_2 = temp_2 | 3;
-    } else {
-        var_2 = temp_3 & 0xFFFFFFFD;
-    }
-    D_005E3908__003BDCB0 = var_2;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDCB0);
-#endif
 
 extern "C" M2C_UNK func_005731C4();
 extern "C" s32 D_00608318;

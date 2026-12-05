@@ -800,50 +800,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028BEAC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028C05C);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_0028D010__0028C6D0(void *, f32) __asm__("func_0028D010");
-extern "C" void func_0028D104__0028C6D0(void *, f32, f32) __asm__("func_0028D104");
-extern "C" void func_0028D390__0028C6D0(s32) __asm__("func_0028D390");
-extern "C" void func_0028D3AC__0028C6D0(void *) __asm__("func_0028D3AC");
-extern "C" void func_0028D764__0028C6D0(void *, f32, f32) __asm__("func_0028D764");
-extern "C" void func_0028F0B4__0028C6D0(void *, f32) __asm__("func_0028F0B4");
-extern "C" void func_0028F684__0028C6D0(void *, f32) __asm__("func_0028F684");
-extern "C" void func_0028C6D0(void *arg0, f32 fparg0) {
-    f32 temp_f12;
-
-    if (M2C_FIELD(arg0, s32 *, 0x18C0) != 6) {
-        func_0028D010__0028C6D0(arg0, M2C_FIELD(arg0, f32 *, 0x6F0));
-    }
-    func_0028F684__0028C6D0(arg0, fparg0);
-    func_0028F0B4__0028C6D0(arg0, fparg0);
-    temp_f12 = M2C_FIELD(arg0, f32 *, 0x1DD0) + fparg0;
-    M2C_FIELD(arg0, f32 *, 0x1DD0) = temp_f12;
-    if (M2C_FIELD(arg0, s8 *, 0x1ED1) != 0) {
-        if (temp_f12 < M2C_FIELD(arg0, f32 *, 0x704)) {
-            func_0028D104__0028C6D0(arg0, temp_f12, fparg0);
-            return;
-        }
-        M2C_FIELD(arg0, s8 *, 0x1ED1) = 0;
-        M2C_FIELD(arg0, f32 *, 0x1DD0) = (f32) M2C_FIELD(arg0, f32 *, 0x1DD4);
-        M2C_FIELD(arg0, f32 *, 0x704) = 0.2f;
-        goto block_6;
-    }
-block_6:
-    if (M2C_FIELD(arg0, s8 *, 0x1ED2) != 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x1DD0) < M2C_FIELD(arg0, f32 *, 0x704)) {
-            func_0028D390__0028C6D0((s32) arg0);
-            return;
-        }
-        func_0028D3AC__0028C6D0(arg0);
-        return;
-    }
-    func_0028D764__0028C6D0(arg0, M2C_FIELD(arg0, f32 *, 0x1DD0), fparg0);
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028C6D0);
-#endif
 
 extern "C" void func_0028C7C8(void) {
 }
