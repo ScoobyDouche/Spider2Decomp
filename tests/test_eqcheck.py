@@ -107,3 +107,21 @@ class TargetWildcard(unittest.TestCase):
         y = (0x1000, (("heap", 1, "a"), ("heap", 2, "b"), 8, 0), ())
         self.assertFalse(Q.same_call(x, y))
         self.assertFalse(Q.same_call(x, (0x2000,) + x[1:]))
+
+
+class StackPrefix(unittest.TestCase):
+    """A stack object's bytes stop at the frame's first saved-register slot,
+    which differs between the two frames: only the common part counts."""
+
+    def test_shorter_capture_same_prefix(self):
+        import eqcheck as Q
+        x = (0x1000, (("stack", 0, b"\xa5" * 32), 2), ())
+        y = (0x1000, (("stack", 0, b"\xa5" * 16), 2), ())
+        self.assertTrue(Q.same_call(x, y))
+
+    def test_prefix_bytes_still_compared(self):
+        import eqcheck as Q
+        x = (0x1000, (("stack", 0, b"\x01" + b"\xa5" * 31),), ())
+        y = (0x1000, (("stack", 0, b"\x02" + b"\xa5" * 15),), ())
+        self.assertFalse(Q.same_call(x, y))
+        self.assertFalse(Q.same_call(x, (0x1000, (("stack", 1, b"\x01"),), ())))

@@ -1,7 +1,83 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.89 */
+extern "C" M2C_UNK func_00154750__001B249C(s32, u32, s64 *) __asm__("func_00154750");
+extern "C" M2C_UNK func_003B239C__001B249C(s64 *) __asm__("func_003B239C");
+extern "C" M2C_UNK func_003B23C4__001B249C(s64 *, s32) __asm__("func_003B23C4");
+extern "C" M2C_UNK func_003B2608__001B249C(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" s32 D_005DFBF8__001B249C __asm__("D_005DFBF8");
+extern "C" M2C_UNK D_00630F30__001B249C __asm__("D_00630F30");
+extern "C" s64 D_00681C40__001B249C __asm__("D_00681C40");
+
+extern "C" void func_001B249C(void **arg0) {
+    s64 sp10;
+    s32 temp_17;
+    s32 var_18;
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_6;
+    u32 var_5;
+    void *temp_4;
+
+    if (D_005DFBF8__001B249C != 0) {
+        goto block_2;
+    }
+    func_003B239C__001B249C(&D_00681C40__001B249C);
+    func_003B2608__001B249C(&D_00681C40__001B249C, &D_00630F30__001B249C, 0x2F);
+    D_005DFBF8__001B249C = 1;
+block_2:
+    temp_4 = *arg0;
+    if (M2C_FIELD(temp_4, s32 *, 0x15C) == 0) {
+        goto block_4;
+    }
+    goto block_7;
+block_4:
+    var_18 = 0;
+    goto block_8;
+block_6:
+    var_2 = 0;
+    goto block_15;
+block_7:
+    var_18 = M2C_FIELD(temp_4, s32 *, 0x154);
+block_8:
+    if (var_18 == 0) {
+        goto block_17;
+    }
+    temp_17 = var_18 + 0x18;
+    func_003B239C__001B249C(&sp10);
+    if ((s32) (temp_17) == (s32) (&sp10)) {
+        goto block_11;
+    }
+    func_003B23C4__001B249C(&sp10, temp_17);
+block_11:
+    var_4 = &sp10;
+    var_6 = &D_00681C40__001B249C;
+    var_5 = 0;
+loop_12:
+    var_5 += 1;
+    if (*var_4 != *var_6) {
+        goto block_6;
+    }
+    var_6 += 1;
+    var_4 += 1;
+    if (var_5 < 4U) {
+        goto loop_12;
+    }
+    var_2 = 1;
+block_15:
+    if (var_2 == 0) {
+        goto block_18;
+    }
+    func_00154750__001B249C(var_18, var_5, var_6);
+block_17:
+block_18:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B249C);
+#endif
 
 extern "C" M2C_UNK func_00147028__001B25A0(void *, s32) __asm__("func_00147028");
 

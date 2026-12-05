@@ -292,18 +292,39 @@ def arity():
     return _ARITY
 
 
+def same_arg(p, q):
+    if p == q or p == TGT or q == TGT:
+        return True
+    # a stack object's bytes end at the first saved-register slot, which sits
+    # at a different distance in each frame: compare the part both runs have
+    if isinstance(p, tuple) and isinstance(q, tuple) and p[0] == q[0] == "stack" and p[1] == q[1]:
+        n = min(len(p[2]), len(q[2]))
+        return p[2][:n] == q[2][:n]
+    return False
+
+
 def same_call(x, y):
     if x == y:
         return True
     return (x[0] == y[0] and x[2] == y[2] and len(x[1]) == len(y[1])
-            and all(p == q or p == TGT or q == TGT for p, q in zip(x[1], y[1])))
+            and all(same_arg(p, q) for p, q in zip(x[1], y[1])))
 
 
 def compare(a, b, ret):
     if len(a.log) != len(b.log) or not all(same_call(x, y) for x, y in zip(a.log, b.log)):
         for i, (x, y) in enumerate(zip(a.log, b.log)):
             if not same_call(x, y):
-                return f"call {i}: {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:300]
+                # name what differs first: the target, the arity, an argument
+                if x[0] != y[0]:
+                    what = "target"
+                elif len(x[1]) != len(y[1]):
+                    what = f"{len(x[1])} args != {len(y[1])}"
+                elif x[2] != y[2]:
+                    what = "float args"
+                else:
+                    k = next(k for k, (p, q) in enumerate(zip(x[1], y[1])) if not same_arg(p, q))
+                    what = f"arg {k} {str(x[1][k])[:60]} != {str(y[1][k])[:60]}"
+                return f"call {i}: {what}; {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:400]
         return f"{len(a.log)} calls != {len(b.log)} calls"
     ca, cb = a.cpu, b.cpu
     va, vb = ca.gpr[2] & M32, cb.gpr[2] & M32
@@ -343,24 +364,38 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         return Result("no_compile", "draft doesn't compile" if not image else f"no symbol {name}")
     entry, text = sym
     ret = own_returns(name, cpp, insns)
-    trace = set()
+    trace, ran, first_skip = set(), 0, None
     for seed in range(1, seeds + 1):
         ram = base_ram(seed, image)
         orig = Run(bytearray(ram), addr, size, seed, name)
         draft = Run(ram, entry, text, seed, name, funcs)
         draft.peer = orig
-        orig.cpu.trace = trace
+        orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
         try:
             orig.cpu.run(limit)
+        except RuntimeError as e:
+            # the original itself never returns from this random state (a
+            # cyclic list in the random heap, a huge count): skip the state
+            if "instruction limit" not in str(e):
+                return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
+            first_skip = first_skip or f"seed {seed}: original: {e}"
+            continue
+        except Exception as e:                     # interpreter gap, bad access
+            return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
+        try:
             draft.cpu.run(limit)
-        except Exception as e:                     # interpreter gap, limit, bad access
-            return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=seed - 1)
+        except Exception as e:
+            return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
         why = compare(orig, draft, ret)
         if why:
-            return Result("fail", f"seed {seed}: {why}", seeds=seed - 1)
+            return Result("fail", f"seed {seed}: {why}", seeds=ran)
+        ran += 1
+        trace |= seed_trace
+    if ran < max(1, seeds // 4):                   # too few states the original finishes
+        return Result("unsupported", f"{seeds - ran} of {seeds} seeds skipped; {first_skip}"[:200], seeds=ran)
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
-    cover, ran, stale = cov(), seeds, 0
+    cover, stale = cov(), 0
     consts, globs = harvest(insns) if cover < want and extra else ([], [])
     for seed in range(seeds + 1, seeds + 1 + (extra if cover < want else 0)):
         ram = base_ram(seed, image)

@@ -1,7 +1,81 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.90 */
+extern "C" void func_003B239C__0014B874(s64 *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0014B874(s64 *, s32) __asm__("func_003B23C4");
+extern "C" void func_003B2608__0014B874(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" s32 D_005DF888__0014B874 __asm__("D_005DF888");
+extern "C" M2C_UNK D_00629580__0014B874 __asm__("D_00629580");
+extern "C" s64 D_00681268__0014B874 __asm__("D_00681268");
+
+extern "C" void func_0014B874(void **arg0) {
+    s64 sp10;
+    s32 temp_17;
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_6;
+    u32 var_5;
+    void *temp_4;
+    void *var_18;
+
+    if (D_005DF888__0014B874 != 0) {
+        goto block_2;
+    }
+    func_003B239C__0014B874(&D_00681268__0014B874);
+    func_003B2608__0014B874(&D_00681268__0014B874, &D_00629580__0014B874, 0x2F);
+    D_005DF888__0014B874 = 1;
+block_2:
+    temp_4 = *arg0;
+    if (M2C_FIELD(temp_4, s32 *, 0x15C) == 0) {
+        goto block_4;
+    }
+    goto block_7;
+block_4:
+    var_18 = NULL;
+    goto block_8;
+block_6:
+    var_2 = 0;
+    goto block_15;
+block_7:
+    var_18 = M2C_FIELD(temp_4, void **, 0x154);
+block_8:
+    if (var_18 == NULL) {
+        goto block_17;
+    }
+    temp_17 = var_18 + 0x18;
+    func_003B239C__0014B874(&sp10);
+    if ((s32) (temp_17) == (s32) (&sp10)) {
+        goto block_11;
+    }
+    func_003B23C4__0014B874(&sp10, temp_17);
+block_11:
+    var_4 = &sp10;
+    var_6 = &D_00681268__0014B874;
+    var_5 = 0;
+loop_12:
+    var_5 += 1;
+    if (*var_4 != *var_6) {
+        goto block_6;
+    }
+    var_6 += 8;
+    var_4 += 8;
+    if (var_5 < 4U) {
+        goto loop_12;
+    }
+    var_2 = 1;
+block_15:
+    if (var_2 == 0) {
+        goto block_17;
+    }
+    M2C_FIELD(var_18, s32 *, 0x9C) = 0;
+block_17:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014B874);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0014B874", func_0014B970);
 

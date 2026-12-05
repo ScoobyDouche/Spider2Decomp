@@ -425,7 +425,60 @@ extern "C" f32 func_0028B784(s32 arg0, void *arg1, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028B784);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0041525C__0028B890(void *, void *, void *) __asm__("func_0041525C");
+extern "C" void func_0028B890(void *arg0, void *arg1, void *arg2) {
+    struct { f32 x, y, z; } spv0;
+    s32 sp[1];
+    struct { f32 x, y, z; } spv10;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f5;
+    f32 temp_f5_2;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    f32 temp_f7;
+    void *temp_16;
+
+    temp_16 = arg0 + 0xC;
+    func_0041525C__0028B890(sp, temp_16, arg2);
+    M2C_FIELD(arg0, f32 *, 0xC) = spv0.x;
+    M2C_FIELD(temp_16, f32 *, 4) = spv0.y;
+    M2C_FIELD(temp_16, f32 *, 8) = spv0.z;
+    temp_f2 = M2C_FIELD(arg2, f32 *, 8);
+    temp_f1 = M2C_FIELD(arg2, f32 *, 0);
+    temp_f7 = M2C_FIELD(arg2, f32 *, 4);
+    temp_f6 = M2C_FIELD(arg0, f32 *, 0);
+    temp_f5 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f3 = M2C_FIELD(arg0, f32 *, 8);
+    temp_f0 = ((temp_f6 * temp_f1) + (temp_f5 * temp_f7) + (temp_f3 * temp_f2)) - ((M2C_FIELD(arg1, f32 *, 0) * temp_f1) + (M2C_FIELD(arg1, f32 *, 4) * temp_f7) + (M2C_FIELD(arg1, f32 *, 8) * temp_f2));
+    temp_f2_2 = temp_f0 * temp_f2;
+    temp_f1_2 = temp_f0 * temp_f1;
+    temp_f3_2 = temp_f3 - temp_f2_2;
+    temp_f0_2 = temp_f0 * temp_f7;
+    temp_f6_2 = temp_f6 - temp_f1_2;
+    spv10.z = temp_f2_2;
+    spv10.x = temp_f1_2;
+    temp_f5_2 = temp_f5 - temp_f0_2;
+    spv10.y = temp_f0_2;
+    M2C_FIELD(arg0, f32 *, 8) = temp_f3_2;
+    M2C_FIELD(arg0, f32 *, 0) = temp_f6_2;
+    M2C_FIELD(arg0, f32 *, 4) = temp_f5_2;
+    spv0.x = temp_f6_2;
+    spv0.y = temp_f5_2;
+    spv0.z = temp_f3_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028B890);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */
@@ -64,6 +65,45 @@ extern "C" void func_001889D0(int param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001889D0", func_001889D0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 0.92 */
+/* m2c --context */
+extern "C" s32 func_001037B4__00188B70(void *, void *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" void func_0018C938__00188B70(void *, s32, s32) __asm__("func_0018C938");
+extern "C" void func_0018C9EC__00188B70(void *, s32) __asm__("func_0018C9EC");
+extern "C" s32 func_0044F454__00188B70(void *, void *, void *, void *, void *) __asm__("func_0044F454");
+extern "C" void func_00188B70(void *arg0, void *arg1) {
+    s64 sp[2];
+    M2C_UNK sp10;
+    M2C_UNK sp20;
+    s32 temp_3;
+    s8 temp_2;
+    void *temp_2_2;
+    void *temp_3_2;
+    void *temp_4;
+
+    if ((M2C_FIELD(arg1, s32 *, 0x24) == 0) && (M2C_FIELD(arg0, s8 *, 0xE9) == 0) && (M2C_FIELD(arg0, s8 *, 0xEE) != 0)) {
+        temp_3 = M2C_FIELD(arg0, s32 *, 0xD0);
+        if ((temp_3 != 0x800) && (temp_3 != 0x2000) && (temp_3 != 0x401) && (temp_3 != 0x8000) && (temp_3 != 0x1001) && ((M2C_FIELD(arg0, s8 *, 0xE3) != 0) || (temp_3 & 1))) {
+            temp_4 = M2C_FIELD(arg0, void **, 0x58);
+            if ((temp_4 != NULL) && ((temp_2 = M2C_FIELD(arg0, s8 *, 0xE3), (func_0044F454__00188B70(temp_4, arg1 + 8, sp, &sp10, &sp20) == 0)) || (temp_2 != 0))) {
+                if (temp_2 != 0) {
+                    M2C_FIELD(arg0, s8 *, 0xE3) = 0;
+                }
+                temp_2_2 = arg0 + 0x68;
+                M2C_FIELD(arg0, f32 *, 0x68) = (*(f32 *)((u8 *)sp + 0x0));
+                M2C_FIELD(temp_2_2, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
+                M2C_FIELD(temp_2_2, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));
+                func_0018C9EC__00188B70(arg0, 0);
+                temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+                func_001037B4__00188B70(M2C_FIELD(temp_3_2, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x60)), sp, M2C_FIELD(arg0, s8 *, 0xEF) == 0, 0, 0, 2.0f);
+                func_0018C938__00188B70(arg0, 0x401, 1);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001889D0", func_00188B70);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001889D0", D_0062B490);

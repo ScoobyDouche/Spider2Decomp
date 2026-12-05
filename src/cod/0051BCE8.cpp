@@ -73,7 +73,22 @@ extern "C" void func_0051BD94(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BD94);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0051BD94__0051BDDC(void *) __asm__("func_0051BD94");
+extern "C" M2C_UNK func_00579600__0051BDDC(s128 *, s32) __asm__("func_00579600");
+
+extern "C" void func_0051BDDC(s32 arg0) {
+    s64 sp[8];
+    s128 sp40;
+
+    func_00579600__0051BDDC(&sp40, arg0);
+    func_0051BD94__0051BDDC(sp);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BDDC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

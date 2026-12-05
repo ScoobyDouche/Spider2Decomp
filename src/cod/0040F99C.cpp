@@ -1567,7 +1567,57 @@ block_28:
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00412E0C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 132/132 seeds, cover 0.80 */
+/* m2c --context */
+extern "C" s32 func_00457AB0__00412F98(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00412F98(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457E14__00412F98(s32, void *) __asm__("func_00457E14");
+extern "C" s32 func_0045801C__00412F98(s32, s32) __asm__("func_0045801C");
+extern "C" void * func_00458168__00412F98(void *) __asm__("func_00458168");
+extern "C" s32 func_00458338__00412F98(void *, s32, s32) __asm__("func_00458338");
+extern "C" s32 func_0059B0F0__00412F98(s32, M2C_UNK, M2C_UNK) __asm__("func_0059B0F0");
+extern "C" s32 D_005F2BF0__00412F98 __asm__("D_005F2BF0");
+extern "C" s32 D_0060A508__00412F98 __asm__("D_0060A508");
+extern "C" M2C_UNK D_00666CD8__00412F98 __asm__("D_00666CD8");
+extern "C" M2C_UNK D_00666CE8__00412F98 __asm__("D_00666CE8");
+
+extern "C" s32 func_00412F98(s32 arg0, s32 arg1) {
+    s64 sp[2];
+    M2C_UNK sp10;
+    M2C_UNK sp20;
+    M2C_UNK *var_5;
+    s32 var_16;
+
+    if (D_005F2BF0__00412F98 != 0) {
+        func_00457AB0__00412F98((s32) sp, arg0, -1);
+        func_00458168__00412F98(sp);
+        func_00457AB0__00412F98((s32) &sp20, (s32) &D_00666CE8__00412F98, -1);
+        func_00458338__00412F98(&sp10, (s32) &sp20, (s32) sp);
+        func_00457E14__00412F98((s32) sp, &sp10);
+        func_00457DD0__00412F98((s32) &sp10, 2);
+        func_00457DD0__00412F98((s32) &sp20, 2);
+        var_5 = &D_00666CD8__00412F98;
+        goto block_4;
+    }
+    if (arg1 != 0) {
+        func_00457AB0__00412F98((s32) sp, arg1, -1);
+        var_5 = (M2C_UNK *) arg0;
+block_4:
+        func_0045801C__00412F98((s32) sp, (s32) var_5);
+        var_16 = func_0059B0F0__00412F98((*(s32 *)((u8 *)sp + 0x0)), 0, 0);
+        func_00457DD0__00412F98((s32) sp, 2);
+    } else {
+        func_00457AB0__00412F98((s32) sp, D_0060A508__00412F98, -1);
+        func_0045801C__00412F98((s32) sp, arg0);
+        var_16 = func_0059B0F0__00412F98((*(s32 *)((u8 *)sp + 0x0)), 0, 0);
+        func_00457DD0__00412F98((s32) sp, 2);
+    }
+    return (s32) ((u32) ~var_16 >> 0x1F);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00412F98);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.85 */
