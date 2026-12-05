@@ -387,7 +387,14 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     entry, text = sym
     ret = own_returns(name, cpp, insns)
     trace, ran, first_skip = set(), 0, None
-    for seed in range(1, seeds + 1):
+    need = min(16, seeds)                          # states the original must finish
+    last = seeds
+    for seed in range(1, 4 * seeds + 1):
+        # past the usual seeds only while too few states finished (the original
+        # skips many of them: garbage pointers, endless loops)
+        if seed > seeds and ran >= need:
+            break
+        last = seed
         ram = base_ram(seed, image)
         orig = Run(bytearray(ram), addr, size, seed, name)
         draft = Run(ram, entry, text, seed, name, funcs)
@@ -416,13 +423,13 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             return Result("fail", f"seed {seed}: {why}", seeds=ran)
         ran += 1
         trace |= seed_trace
-    if ran < max(1, seeds // 4):                   # too few states the original finishes
-        return Result("unsupported", f"{seeds - ran} of {seeds} seeds skipped; {first_skip}"[:200], seeds=ran)
+    if ran < need:                                 # too few states the original finishes
+        return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
     cover, stale = cov(), 0
     consts, globs = harvest(insns) if cover < 1.0 and extra else ([], [])
-    for seed in range(seeds + 1, seeds + 1 + (extra if cover < 1.0 else 0)):
+    for seed in range(last + 1, last + 1 + (extra if cover < 1.0 else 0)):
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs)
         orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)

@@ -262,9 +262,13 @@ def _recheck_file(names):
 
 def recheck():
     """--recheck: every placed NON_MATCHING body against the current checker."""
+    at = [a for a in sys.argv[1:] if a.startswith("@")]
+    only = set(Path(at[0][1:]).read_text().split()) if at else None
     by_file = {}
     for f in glob.glob(str(ROOT / "src/cod/*.cpp")):
         names = re.findall(r'#else\nINCLUDE_ASM\("[^"]+", (func_[0-9A-F]{8})\);\n#endif', Path(f).read_text())
+        if only is not None:
+            names = [n for n in names if n in only]
         if names:
             by_file[f] = names
     from collections import Counter
