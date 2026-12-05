@@ -1,7 +1,52 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 26/26 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0034506C(...);
+extern "C" u8 D_0064A1D0__0034506C __asm__("D_0064A1D0");
+extern "C" s32 func_004D34D4__0034506C(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" s32 func_0058BA2C__0034506C(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_0034506C(int param_1,int *param_2) {
+  s32 lVar1;
+  s32 uVar2;
+  int iVar3;
+  int iVar4;
+  u32 uVar5;
+  int iVar6;
+  u32 *puVar7;
+  
+  lVar1 = func_004D34D4__0034506C(0x10,4,0);
+  puVar7 = (u32 *)lVar1;
+  puVar7[2] = *(u32 *)(param_1 + 8);
+  uVar2 = func_004D34D4__0034506C(*(int *)(param_1 + 8) << 4,4,0);
+  puVar7[3] = (int)uVar2;
+  func_0058BA2C__0034506C(uVar2,*(u32 *)(param_1 + 0xc),*(int *)(param_1 + 8) << 4);
+  if (lVar1 != 0) {
+    *puVar7 = &D_0064A1D0__0034506C;
+  }
+  uVar5 = 0;
+  iVar6 = *param_2 - **(int **)(param_1 + 4);
+  if (puVar7[2] != 0) {
+    iVar3 = puVar7[3];
+    while( true ) {
+      iVar4 = uVar5 * 0x10;
+      uVar5 = uVar5 + 1;
+      *(int *)(iVar4 + iVar3 + 4) = *(int *)(iVar4 + iVar3 + 4) + iVar6;
+      *(int *)(iVar4 + puVar7[3] + 8) = *(int *)(iVar4 + puVar7[3] + 8) + iVar6;
+      *(int *)(iVar4 + puVar7[3] + 0xc) = *(int *)(iVar4 + puVar7[3] + 0xc) + iVar6;
+      if ((u32)puVar7[2] <= uVar5) break;
+      iVar3 = puVar7[3];
+    }
+  }
+  puVar7[1] = param_2;
+  return lVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_0034506C);
+#endif
 
 extern "C" M2C_UNK func_004D3514(void *);
 

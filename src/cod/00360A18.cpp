@@ -154,7 +154,34 @@ INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361224);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361348);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 27/27 seeds, cover 0.98 */
+/* m2c --context */
+extern "C" void func_00361410(void *arg0, s32 arg1, s32 arg2) {
+    s32 *temp_3;
+    s32 var_7;
+    void *var_5;
+
+    M2C_FIELD(arg0, s32 *, 0x6AB4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6ABC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x6AB0) = arg2;
+    temp_3 = arg0 + 0x6780 + (arg1 * 4);
+    var_7 = 0;
+    if (*temp_3 > 0) {
+        var_5 = (arg1 * 0x19C8) + (arg0 + 0x84);
+        do {
+            if ((M2C_FIELD(var_5, s32 *, -0x10) & arg2) && (*M2C_FIELD(var_5, f32 **, 0) != 3.0f)) {
+                *(s32 *)(arg0 + 0x6790 + (M2C_FIELD(arg0, s32 *, 0x6AB4) * 4)) = var_7;
+                M2C_FIELD(arg0, s32 *, 0x6AB4) = (s32) (M2C_FIELD(arg0, s32 *, 0x6AB4) + 1);
+            }
+            var_7 += 1;
+            var_5 += 0x2C;
+        } while (var_7 < *temp_3);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361410);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003614B8);
 

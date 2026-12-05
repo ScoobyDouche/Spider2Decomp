@@ -3,7 +3,59 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010709C", func_0010709C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 47/47 seeds, cover 1.00 */
+extern "C" s32 func_00108BBC(void *arg0, s64 *arg1) {
+    s32 *var_7;
+    s32 temp_10;
+    s32 temp_2;
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_6;
+    u32 var_8;
+    void *temp_2_2;
+
+    temp_2_2 = M2C_FIELD(arg0, void **, 0x48);
+    temp_10 = M2C_FIELD(temp_2_2, s32 *, 4);
+    var_7 = M2C_FIELD(temp_2_2, s32 **, 0);
+    if ((s32) (var_7) == (s32) (temp_10)) {
+        goto block_9;
+    }
+loop_1:
+    temp_2 = *var_7;
+    var_8 = 0;
+    var_6 = arg1;
+    var_4 = temp_2 + 0x20;
+loop_2:
+    var_8 += 1;
+    if (*var_4 != *var_6) {
+        goto block_7;
+    }
+    var_6 += 1;
+    var_4 += 1;
+    if (var_8 < 4U) {
+        goto loop_2;
+    }
+    var_2 = 1;
+block_5:
+    var_7 += 1;
+    if (var_2 == 0) {
+        goto block_8;
+    }
+    return temp_2;
+block_7:
+    var_2 = 0;
+    goto block_5;
+block_8:
+    if ((s32) (var_7) != (s32) (temp_10)) {
+        goto loop_1;
+    }
+block_9:
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0010709C", func_00108BBC);
+#endif
 
 /* m2c --context */
 extern "C" void *func_00108C30(void *arg0, s32 arg1) {

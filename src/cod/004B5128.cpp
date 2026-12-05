@@ -3,7 +3,34 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/004B5128", func_004B5128);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 26/26 seeds, cover 1.00 */
+extern "C" void *func_004D34D4__004B51BC(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" void func_0058BA2C__004B51BC(void *, void *, s32) __asm__("func_0058BA2C");
+extern "C" s32 D_00672B10__004B51BC __asm__("D_00672B10");
+
+struct E_4B51BC { s32 a, b, c, d; };
+struct T_4B51BC { void *vt; s32 *base; u32 n; E_4B51BC *e; };
+
+extern "C" T_4B51BC *func_004B51BC(T_4B51BC *src, s32 *nb) {
+    T_4B51BC *t = (T_4B51BC *)func_004D34D4__004B51BC(0x10, 4, 0);
+    t->n = src->n;
+    t->e = (E_4B51BC *)func_004D34D4__004B51BC(src->n * 0x10, 4, 0);
+    func_0058BA2C__004B51BC(t->e, src->e, src->n * 0x10);
+    if (t != 0) t->vt = &D_00672B10__004B51BC;
+    u32 i;
+    s32 d = *nb - *src->base;
+    for (i = 0; i < t->n; i++) {
+        t->e[i].b += d;
+        t->e[i].c += d;
+        t->e[i].d += d;
+    }
+    t->base = nb;
+    return t;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5128", func_004B51BC);
+#endif
 
 extern "C" M2C_UNK func_004D3514(void *);
 

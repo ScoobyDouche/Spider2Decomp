@@ -262,7 +262,29 @@ extern "C" s32 func_003C8228(s32 *arg0, s32 arg1) {
     return (*arg0 & arg1) != 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003C8228__003C8238(void *, s32) __asm__("func_003C8228");
+extern "C" void func_003C8238(void *arg0) {
+    s32 var_17;
+
+    var_17 = 0;
+    if ((M2C_FIELD(arg0, s32 *, 0x14) > 0) && (M2C_FIELD(arg0, s32 *, 0x38) < 8)) {
+loop_2:
+        if (func_003C8228__003C8238(M2C_FIELD(arg0, s32 *, 0xC) + (var_17 * 8), M2C_FIELD(arg0, s32 *, 8)) == 0) {
+            *(s32 *)(arg0 + 0x18 + (M2C_FIELD(arg0, s32 *, 0x38) * 4)) = var_17;
+            M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) + 1);
+        }
+        var_17 += 1;
+        if ((var_17 < M2C_FIELD(arg0, s32 *, 0x14)) && (M2C_FIELD(arg0, s32 *, 0x38) < 8)) {
+            goto loop_2;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8238);
+#endif
 
 extern "C" void func_003C8220__003C82E0(void *, s32) __asm__("func_003C8220");
 extern "C" void func_003C8238__003C82E0(void *) __asm__("func_003C8238");

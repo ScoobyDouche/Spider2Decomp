@@ -994,7 +994,85 @@ LAB_003d5168:
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D50F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 0.87 */
+/* ghidra */
+struct code_003D5194 {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+
+extern "C" void func_003D5194(void *param_1,void *param_2,void *param_3) {
+  u32 *puVar1;
+  u32 uVar2;
+  int iVar3;
+  u32 *puVar4;
+  int iVar5;
+  u32 *puVar6;
+  u32 *puVar7;
+  u32 *puVar8;
+  
+  puVar1 = *(u32 **)((int)param_1 + 0x60);
+  puVar8 = (u32 *)
+           ((int)param_1 +
+           *(short *)((int)param_1 +
+                     (((int)*(short *)((int)param_3 + 2) << (*(u32 *)((int)param_1 + 0x58) & 0x1f))
+                     + (int)*(short *)param_3) * 2 + *(short *)((int)param_1 + 8) * 4) * 4 + 4);
+  if (puVar1[1] == 0) {
+    if (puVar1[6] == 0) {
+      if (0 < (int)puVar1[5]) {
+        puVar4 = (u32 *)0x0;
+        goto LAB_003d52b8;
+      }
+      iVar3 = puVar1[4];
+    }
+    else {
+      iVar3 = puVar1[4];
+    }
+    iVar5 = *(int *)(puVar1[7] + 4);
+    puVar4 = (u32 *)
+             (**(code_003D5194 **)(iVar5 + 0xc))
+                       (puVar1[7] + (int)*(short *)(iVar5 + 8),puVar1[2] * iVar3 + puVar1[3] + 4);
+    *puVar4 = *puVar1;
+    *puVar1 = puVar4;
+    iVar3 = puVar1[2];
+    uVar2 = puVar1[1];
+    iVar5 = puVar1[4] + -1;
+    puVar6 = (u32 *)(((u32)(puVar4 + 1) & -puVar1[3]) + puVar1[3]);
+    puVar4 = puVar6;
+    if (0 < iVar5) {
+      puVar7 = puVar6;
+      do {
+        puVar4 = (u32 *)((int)puVar7 + iVar3);
+        iVar5 = iVar5 + -1;
+        *puVar7 = puVar4;
+        puVar7 = puVar4;
+      } while (iVar5 != 0);
+    }
+    *puVar4 = uVar2;
+    puVar1[1] = puVar6;
+    puVar1[5] = puVar1[5] + 1;
+  }
+  puVar4 = (u32 *)puVar1[1];
+  puVar1[1] = *puVar4;
+LAB_003d52b8:
+  *puVar4 = param_2;
+  puVar4[1] = *puVar8;
+  *puVar8 = puVar4;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D5194);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D52E0);
 

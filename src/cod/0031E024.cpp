@@ -264,7 +264,34 @@ extern "C" void func_0031EB90(s32 arg0) {
     func_0031E848(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0031EBBC(...);
+
+extern "C" u32 func_0031EBBC(int param_1) {
+  u32 *puVar1;
+  u32 uVar2;
+  u32 *puVar3;
+  
+  puVar1 = *(u32 **)(param_1 + 0x120);
+  puVar3 = *(u32 **)(param_1 + 0x11c);
+  if ((puVar3 != puVar1) && (puVar3 != puVar1)) {
+    uVar2 = *puVar3;
+    while( true ) {
+      puVar3 = puVar3 + 0xb;
+      if ((uVar2 & 1) != 0) {
+        return 1;
+      }
+      if (puVar3 == puVar1) break;
+      uVar2 = *puVar3;
+    }
+  }
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031EBBC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

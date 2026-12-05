@@ -588,7 +588,37 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217E14);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217E60);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 34/34 seeds, cover 1.00 */
+extern "C" M2C_UNK func_00251860__00217FE8(s32 **, void *, M2C_UNK, s32 *) __asm__("func_00251860");
+
+extern "C" void func_00217FE8(void *arg0, s32 *arg1) {
+    s32 **var_5;
+
+    var_5 = M2C_FIELD(arg0, s32 ***, 0);
+    if ((s32) (var_5) == (s32) (M2C_FIELD(arg0, s32 *, 4))) {
+        goto block_7;
+    }
+loop_1:
+    if (**var_5 == *arg1) {
+        goto block_3;
+    }
+    goto block_5;
+block_3:
+    func_00251860__00217FE8(M2C_FIELD(arg0, s32 ***, 0), var_5 + 1, 0, arg1);
+    goto block_6;
+block_5:
+    var_5 += 1;
+    if ((s32) (var_5) != (s32) (M2C_FIELD(arg0, s32 *, 4))) {
+        goto loop_1;
+    }
+block_6:
+block_7:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217FE8);
+#endif
 
 extern "C" s32 func_0021804C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0) == M2C_FIELD(arg0, s32 *, 4);

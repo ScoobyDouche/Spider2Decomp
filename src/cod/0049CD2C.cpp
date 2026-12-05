@@ -166,7 +166,188 @@ INCLUDE_ASM("asm/nonmatchings/cod/0049CD2C", func_0049CD2C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049CD2C", func_0049D0E4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 57/57 seeds, cover 0.86 */
+/* ghidra */
+struct code_0049D208 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" u32 D_00672630__0049D208 __asm__("D_00672630");
+extern "C" u32 D_0060A078__0049D208 __asm__("D_0060A078");
+extern "C" u32 D_0060A094__0049D208 __asm__("D_0060A094");
+extern "C" u32 D_0060A084__0049D208 __asm__("D_0060A084");
+extern "C" u32 D_0060A07C__0049D208 __asm__("D_0060A07C");
+extern "C" int D_00611FFC__0049D208 __asm__("D_00611FFC");
+extern "C" u32 D_0060A080__0049D208 __asm__("D_0060A080");
+extern "C" int D_0060A088__0049D208 __asm__("D_0060A088");
+extern "C" u32 D_0060A090__0049D208 __asm__("D_0060A090");
+extern "C" int D_0060A980__0049D208 __asm__("D_0060A980");
+extern "C" float D_00672634__0049D208 __asm__("D_00672634");
+extern "C" float D_00672638__0049D208 __asm__("D_00672638");
+extern "C" int D_0060A984__0049D208 __asm__("D_0060A984");
+extern "C" float D_0067263C__0049D208 __asm__("D_0067263C");
+extern "C" float D_00672640__0049D208 __asm__("D_00672640");
+extern "C" float D_00672644__0049D208 __asm__("D_00672644");
+extern "C" void func_005184E4__0049D208(s32) __asm__("func_005184E4");
+
+extern "C" void func_0049D208(void *param_1) {
+  u64 *puVar1;
+  int iVar2;
+  u32 uVar3;
+  u32 uVar4;
+  u32 uVar5;
+  u32 uVar6;
+  u32 uVar7;
+  int iVar8;
+  u32 uVar9;
+  int iVar10;
+  u32 uVar11;
+  u32 *puVar12;
+  float fVar13;
+  float fVar14;
+  int iVar15;
+  int iVar16;
+  float fVar17;
+  int iVar18;
+  int iVar19;
+  
+  puVar1 = *(u64 **)param_1;
+  *(u64 **)param_1 = puVar1 + 2;
+  *(u32 *)(puVar1 + 2) = 0x1000101;
+  *(int *)param_1 = (int)puVar1 + 0x14;
+  *(u32 *)((int)puVar1 + 0x14) = 0x4000000;
+  uVar9 = D_00672630__0049D208;
+  *(u64 **)param_1 = puVar1 + 3;
+  *(u32 *)(puVar1 + 3) = 0;
+  *(int *)param_1 = (int)puVar1 + 0x1c;
+  *(u32 *)((int)puVar1 + 0x1c) = 0;
+  *(u64 **)param_1 = puVar1 + 4;
+  iVar2 = D_00611FFC__0049D208;
+  uVar7 = D_0060A094__0049D208;
+  uVar6 = D_0060A090__0049D208;
+  iVar15 = D_0060A088__0049D208;
+  uVar5 = D_0060A084__0049D208;
+  uVar4 = D_0060A080__0049D208;
+  uVar3 = D_0060A07C__0049D208;
+  *(u32 *)(D_00611FFC__0049D208 + 0x304) = D_0060A078__0049D208;
+  *(u32 *)(iVar2 + 0x308) = uVar3;
+  *(u32 *)(iVar2 + 0x30c) = uVar4;
+  *(u32 *)(iVar2 + 0x310) = uVar5;
+  *(u32 *)(iVar2 + 0x324) = uVar6;
+  *(u32 *)(iVar2 + 0x328) = uVar7;
+  *(int *)(iVar2 + 0x1e8) = iVar15;
+  *(u32 *)(iVar2 + 0x380) = uVar9;
+  *(u32 *)(iVar2 + 900) = uVar9;
+  *(u32 *)(iVar2 + 0x388) = 0;
+  *(u32 *)(iVar2 + 0x38c) = 0;
+  iVar8 = D_0060A984__0049D208;
+  if ((*(u64 *)(*(int *)(iVar2 + 0x1e8) + 0x70) & 4) != 0) {
+    fVar13 = (float)D_0060A980__0049D208;
+    if (D_0060A980__0049D208 < 0) {
+      fVar13 = fVar13 + D_00672634__0049D208;
+    }
+    *(float *)(iVar2 + 0x380) = fVar13 * D_00672638__0049D208;
+    fVar13 = (float)iVar8;
+    if (iVar8 < 0) {
+      fVar13 = fVar13 + D_00672634__0049D208;
+    }
+    fVar14 = fVar13 * D_0067263C__0049D208 * D_00672640__0049D208;
+    *(float *)(iVar2 + 900) = *(float *)(iVar2 + 900) * fVar13 * D_0067263C__0049D208;
+    *(float *)(iVar2 + 0x38c) = fVar14;
+  }
+  fVar13 = D_00672644__0049D208;
+  iVar8 = D_00611FFC__0049D208;
+  fVar14 = (float)(int)(0x800 - (u32)(*(u16 *)(iVar15 + 0x60) >> 1)) * D_00672644__0049D208;
+  fVar17 = (float)(int)(0x800 - (u32)(*(u16 *)(iVar15 + 0x5e) >> 1)) * D_00672644__0049D208;
+  *(float *)(D_00611FFC__0049D208 + 0x390) = D_00672644__0049D208;
+  *(float *)(iVar8 + 0x394) = fVar13;
+  *(float *)(iVar8 + 0x398) = fVar17;
+  *(float *)(iVar8 + 0x39c) = fVar14;
+  *(float *)(iVar8 + 0x3a0) = *(float *)(iVar8 + 0x380) * *(float *)(iVar8 + 0x390);
+  *(float *)(iVar8 + 0x3a4) = *(float *)(iVar8 + 900) * fVar13;
+  *(float *)(iVar8 + 0x3a8) = *(float *)(iVar8 + 0x388) * *(float *)(iVar8 + 0x390) + fVar17;
+  *(float *)(iVar8 + 0x3ac) = *(float *)(iVar8 + 0x38c) * fVar13 + fVar14;
+  iVar15 = (int)((float)*(int *)(iVar8 + 0x304) * *(float *)(iVar8 + 0x380) +
+                *(float *)(iVar8 + 0x388));
+  *(int *)(iVar8 + 0x3b0) = iVar15;
+  if (iVar15 < 1) {
+    iVar15 = 0;
+  }
+  iVar2 = *(int *)(iVar8 + 0x1e8);
+  iVar19 = (int)((float)*(int *)(iVar8 + 0x30c) * *(float *)(iVar8 + 0x380) +
+                *(float *)(iVar8 + 0x388));
+  *(int *)(iVar8 + 0x3b8) = iVar19;
+  if (iVar19 < 1) {
+    iVar19 = 0;
+  }
+  iVar18 = (int)((float)*(int *)(iVar8 + 0x308) * *(float *)(iVar8 + 900) +
+                *(float *)(iVar8 + 0x38c));
+  *(int *)(iVar8 + 0x3b4) = iVar18;
+  if (iVar18 < 1) {
+    iVar18 = 0;
+  }
+  iVar16 = (int)((float)*(int *)(iVar8 + 0x310) * *(float *)(iVar8 + 900) +
+                *(float *)(iVar8 + 0x38c));
+  *(int *)(iVar8 + 0x3bc) = iVar16;
+  if (iVar16 < 1) {
+    iVar16 = 0;
+  }
+  iVar10 = *(u16 *)(iVar2 + 0x5e) - 1;
+  if (iVar10 <= iVar15) {
+    iVar15 = iVar10;
+  }
+  *(int *)(iVar8 + 0x3b0) = iVar15;
+  iVar15 = *(u16 *)(iVar2 + 0x5e) - 1;
+  if (iVar15 <= iVar19) {
+    iVar19 = iVar15;
+  }
+  *(int *)(iVar8 + 0x3b8) = iVar19;
+  iVar15 = *(u16 *)(iVar2 + 0x60) - 1;
+  if (iVar15 <= iVar18) {
+    iVar18 = iVar15;
+  }
+  *(int *)(iVar8 + 0x3b4) = iVar18;
+  iVar15 = *(u16 *)(iVar2 + 0x60) - 1;
+  if (iVar15 <= iVar16) {
+    iVar16 = iVar15;
+  }
+  *(int *)(iVar8 + 0x3bc) = iVar16;
+  func_005184E4__0049D208((s64)(int)param_1);
+  puVar12 = *(u32 **)param_1;
+  if (((u32)puVar12 & 0xf) == 0) {
+    iVar15 = *(int *)param_1;
+  }
+  else {
+    do {
+      *puVar12 = 0;
+      puVar12 = puVar12 + 1;
+      *(u32 **)param_1 = puVar12;
+    } while (((u32)puVar12 & 0xf) != 0);
+    iVar15 = *(int *)param_1;
+  }
+  uVar11 = ((u32)(iVar15 - (int)puVar1) >> 4) - 1;
+  if (uVar11 == 0) {
+    *(u64 **)param_1 = puVar1;
+  }
+  else {
+    puVar1[1] = 0;
+    *puVar1 = (u64)uVar11 | 0x10000000;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0049CD2C", func_0049D208);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0049CD2C", func_0049D5F0);
 
