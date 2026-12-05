@@ -697,6 +697,26 @@ def port_compiles(cpp, whole=False):
         return r.returncode == 0
 
 
+_PINS = []
+
+
+def hidden_entries(name):
+    """Addresses inside `name`'s asm that something else names as a function
+    of its own (names.ld aliases, undefined_funcs_auto.txt): splat left them
+    in this .s (a destructor a vtable points at, an entry jumped into). The
+    draft only covers `name`'s own entry, so it can't replace the .s."""
+    if not _PINS:
+        for f in ("build/names.ld", "undefined_funcs_auto.txt"):
+            if (ROOT / f).exists():
+                _PINS.extend(int(a, 16) for a in re.findall(r"=\s*0x([0-9A-Fa-f]+)", (ROOT / f).read_text()))
+        _PINS.append(-1)
+    p = parse(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0])
+    if not p:
+        return []
+    lo = int(name[5:], 16)
+    return [a for a in _PINS if lo < a < lo + p[1]]
+
+
 def place_equivalent(name, cpp, summary):
     """Put `cpp` (checked by tools/eqcheck.py) in `name`'s file as a
     NON_MATCHING block around its INCLUDE_ASM line. The matching build must
@@ -707,7 +727,7 @@ def place_equivalent(name, cpp, summary):
     p = ROOT / f"src/cod/{unit}.cpp"
     t = p.read_text()
     line = f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});'
-    if line not in t or NM_BLOCK_RE(name).search(t):
+    if line not in t or NM_BLOCK_RE(name).search(t) or hidden_entries(name):
         return False
     # every declaration private to the block (privatize leaves lines that
     # already carry an asm label alone), and Ghidra's `code` typedef too:
