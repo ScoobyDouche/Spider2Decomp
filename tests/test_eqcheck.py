@@ -125,3 +125,15 @@ class StackPrefix(unittest.TestCase):
         y = (0x1000, (("stack", 0, b"\x02" + b"\xa5" * 15),), ())
         self.assertFalse(Q.same_call(x, y))
         self.assertFalse(Q.same_call(x, (0x1000, (("stack", 1, b"\x01"),), ())))
+
+
+class LowFault(unittest.TestCase):
+    def test_kernel_ram_faults_when_asked(self):
+        import ee as E
+        cpu = E.EE(bytearray(0x2000000))
+        self.assertEqual(cpu.r32(0x8), 0)                  # off by default (other tools)
+        cpu.low_fault = True
+        with self.assertRaises(E.MemoryFault):
+            cpu.r32(0x8)
+        cpu.w32(0x100000, 5)                               # user RAM still fine
+        self.assertEqual(cpu.r32(0x100000), 5)

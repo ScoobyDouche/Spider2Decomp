@@ -56,6 +56,10 @@ def rnd(f):
     return b2f(f2b(f))
 
 
+class MemoryFault(RuntimeError):
+    """User-mode access below 0x80000 (the kernel's RAM): a TLB miss on the EE."""
+
+
 class EE:
     def __init__(self, ram):
         self.ram = ram if isinstance(ram, bytearray) else bytearray(ram)
@@ -81,10 +85,13 @@ class EE:
         # (recursion), on_exit(cpu) runs instead; it must set cpu.pc
         self.bounds = None
         self.on_exit = None
+        self.low_fault = False               # raise MemoryFault on kuseg addresses below 0x80000
 
     # -- memory ----------------------------------------------------------
     def _loc(self, a, n):
         a &= M32
+        if a < 0x80000 and self.low_fault:
+            raise MemoryFault(f"access to {a:08x}")
         if a >= SPR_BASE and a < SPR_BASE + 0x4000:
             return self.spr, a - SPR_BASE
         p = a & 0x1FFFFFFF

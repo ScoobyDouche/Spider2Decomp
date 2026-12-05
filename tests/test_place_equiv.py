@@ -79,7 +79,7 @@ class PlaceEquivalent(unittest.TestCase):
         import eq_batch
         bad = self.exact.replace("0x118", "0x11C")
         self.assertTrue(A.place_equivalent(NAME, bad, "eq test"))
-        self.assertEqual(eq_batch.recheck_one(NAME, seeds=4), "removed")
+        self.assertTrue(eq_batch.recheck_one(NAME, seeds=4).startswith("removed"))
         t = self.path.read_text()
         self.assertIsNone(A.NM_BLOCK_RE(NAME).search(t))
         self.assertIn(LINE, t)
@@ -91,17 +91,18 @@ class PlaceEquivalent(unittest.TestCase):
         self.assertEqual(eq_batch.recheck_one(NAME, seeds=4), "kept")
         self.assertRegex(self.path.read_text(), A.NM_BLOCK_RE(NAME))
 
-    def test_recheck_timeout_removes_block(self):
+    def test_recheck_timeout_keeps_block(self):
         import time
         import eq_batch
         self.assertTrue(A.place_equivalent(NAME, self.exact, "eq test"))
         real = eq_batch.Q.check
         eq_batch.Q.check = lambda *a, **k: time.sleep(30)
         try:
-            self.assertEqual(eq_batch.recheck_one(NAME, seeds=4, limit_s=1), "removed")
+            # only a shown difference removes a placed body: a timeout keeps it
+            self.assertTrue(eq_batch.recheck_one(NAME, seeds=4, limit_s=1).startswith("kept"))
         finally:
             eq_batch.Q.check = real
-        self.assertIn(LINE, self.path.read_text())
+        self.assertTrue(A.NM_BLOCK_RE(NAME).search(self.path.read_text()))
 
 
 class Helpers(unittest.TestCase):

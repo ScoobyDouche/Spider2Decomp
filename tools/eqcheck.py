@@ -108,6 +108,7 @@ class Run:
         self.funcs = funcs or {}                   # the draft's own copies -> game addresses
         self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
         self.entry, self.consts = entry, consts
+        cpu.low_fault = True                       # a null/garbage dereference faults, as on the EE
         self.peer = None                           # the draft's run: the original's, run first
         args, fargs = R.make_state(seed, name)
         if consts and seed % 2 == 0:
@@ -396,8 +397,9 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             orig.cpu.run(limit)
         except RuntimeError as e:
             # the original itself never returns from this random state (a
-            # cyclic list in the random heap, a huge count): skip the state
-            if "instruction limit" not in str(e):
+            # cyclic list in the random heap, a huge count) or dereferences
+            # garbage there: skip the state
+            if "instruction limit" not in str(e) and not isinstance(e, E.MemoryFault):
                 return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
             first_skip = first_skip or f"seed {seed}: original: {e}"
             continue
@@ -405,6 +407,8 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
         try:
             draft.cpu.run(limit)
+        except E.MemoryFault as e:                 # the original didn't
+            return Result("fail", f"seed {seed}: draft {e}", seeds=ran)
         except Exception as e:
             return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
         why = compare(orig, draft, ret)
@@ -417,8 +421,8 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
     cover, stale = cov(), 0
-    consts, globs = harvest(insns) if cover < want and extra else ([], [])
-    for seed in range(seeds + 1, seeds + 1 + (extra if cover < want else 0)):
+    consts, globs = harvest(insns) if cover < 1.0 and extra else ([], [])
+    for seed in range(seeds + 1, seeds + 1 + (extra if cover < 1.0 else 0)):
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs)
         orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)

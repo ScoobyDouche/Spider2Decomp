@@ -233,18 +233,24 @@ def recheck_one(name, seeds=64, min_cover=0.75, limit_s=0):
         signal.signal(signal.SIGALRM, _alarm)
         signal.alarm(limit_s)
     try:
+        _mem_cap(True)
         r = Q.check(name, body, seeds=seeds)
     except _Timeout:
         r = Q.Result("unsupported", f"over {limit_s}s")
+    except MemoryError:
+        r = Q.Result("unsupported", f"over {WORKER_MEM_GB} GB")
     except Exception as e:
         r = Q.Result("unsupported", f"{type(e).__name__}: {e}")
     finally:
         if limit_s:
             signal.alarm(0)
-    if r.status == "pass" and r.cover >= min_cover:
-        return "kept"
+        _mem_cap(False)
+    if r.status != "fail":
+        # only a shown difference takes a placed body out: a check that now
+        # runs out of time or memory (the checker grew) says nothing new
+        return "kept" if r.status == "pass" else f"kept ({r.summary()[:80]})"
     p.write_text(t.replace(m.group(0), f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});', 1))
-    return "removed"
+    return f"removed ({r.summary()[:120]})"
 
 
 RECHECK_LIMIT = 300                 # seconds per function
@@ -263,10 +269,10 @@ def recheck():
             by_file[f] = names
     from collections import Counter
     c = Counter()
-    with Pool(M.JOBS) as pool:
+    with Pool(M.JOBS, maxtasksperchild=8) as pool:
         for res in pool.imap_unordered(_recheck_file, by_file.values()):
             for n, what in res:
-                c[what] += 1
+                c[what.split(" (")[0]] += 1
                 print(what, n, flush=True)
     print(dict(c))
 

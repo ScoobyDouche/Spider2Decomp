@@ -57,10 +57,100 @@ def own_rodata():
             for part in re.findall(r"^\.section \.rodata\n(.*?)(?=^\.section |\Z)", text, re.S | re.M):
                 # jump tables into the replaced asm: only that asm used them
                 part = re.sub(r"(\.word\s+)\.L[0-9A-F]{8}\b", r"\g<1>0", part)
-                out += [".section .rodata", part]
+                out += [f'.section .rodata.own{n},"a"', part]
                 n += 1
     (NM / "own_rodata.s").write_text("\n".join(out) + "\n")
     return n
+
+
+def original_places():
+    """{'build/src/cod/X.o(.text*)': address} from the matching build's map."""
+    places, key = {}, None
+    for l in (ROOT / f"build/{BASE}.map").read_text().splitlines():
+        m = re.match(r"^ (build/\S+\.o\([^)]*\))\s*$", l)
+        if m:
+            key = m.group(1)
+            continue
+        m = re.match(r"^ \.\w+\s+0x([0-9a-f]+)\s+0x[0-9a-f]+ build/", l)
+        if m and key:
+            places.setdefault(key, int(m.group(1), 16))
+            key = None
+    return places
+
+
+def pin_places(ld):
+    """Each object no earlier than in the matching build: equivalent C++ is
+    mostly smaller, so nearly everything (the asm tail's embedded blobs, which
+    data tables point into with plain numbers, included) keeps its address."""
+    places = original_places()
+    # `.' inside an output section is an offset from that section's start
+    bases = {m.group(1): int(m.group(2), 16) for m in
+             re.finditer(r"^(\.\w+)\s+0x([0-9a-f]+)\s+0x[0-9a-f]+", (ROOT / f"build/{BASE}.map").read_text(), re.M)}
+    out, base = [], None
+    for l in ld.splitlines():
+        m = re.match(r"^\s+(\.\w+)\s.*:\s*$|^\s+(\.\w+)\s+0x[0-9A-Fa-f]+\s*:", l)
+        if m:
+            base = bases.get(m.group(1) or m.group(2))
+        m = re.match(r"^(\s+)(build/\S+\.o\([^)]*\));$", l)
+        if m and base is not None:
+            a = places.get(m.group(2).replace("build/nm/src/", "build/src/"))
+            if a is not None and a >= base:
+                out.append(f"{m.group(1)}. = MAX(., 0x{a - base:X});")
+        out.append(l)
+    return "\n".join(out) + "\n"
+
+
+def text_holes(mapfile):
+    """[(start, end, 'X.o(.text*)')]: the room a shrunken object leaves before
+    the next one (which keeps its original address)."""
+    rows, key = [], None
+    for l in mapfile.read_text().splitlines():
+        m = re.match(r"^ (build/\S+\.o\(\.text\*\))\s*$", l)
+        if m:
+            key = m.group(1)
+            continue
+        m = re.match(r"^ \.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+) build/", l)
+        if m and key:
+            rows.append((int(m.group(1), 16), int(m.group(2), 16), key))
+            key = None
+    rows.sort()
+    return [(a + n, b, k) for (a, n, k), (b, _, _) in zip(rows, rows[1:]) if b > a + n]
+
+
+def section_sizes(obj):
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", str(obj)], capture_output=True, text=True,
+                         check=True).stdout
+    return {m.group(1): (int(m.group(2), 16), 2 ** int(m.group(3)))
+            for m in re.finditer(r"^\s*\d+\s+(\.rodata\.own\d+)\s+([0-9a-f]+)\s+\S+\s+\S+\s+\S+\s+2\*\*(\d+)", out, re.M)}
+
+
+def place_own_rodata(ld, mapfile):
+    """The replaced functions' rodata pieces first-fit into the text holes, so
+    .cod keeps its size and .cod_bss its address (data holds plain numbers
+    that point into it, and numbers splat took for pointers)."""
+    holes = [[a, b, k] for a, b, k in text_holes(mapfile)]
+    after = {}
+    left = []
+    for sec, (size, align) in sorted(section_sizes(NM / "own_rodata.o").items(), key=lambda x: -x[1][0]):
+        for h in holes:
+            start = (h[0] + align - 1) & -align
+            if start + size <= h[1]:
+                after.setdefault(h[2], []).append(sec)
+                h[0] = start + size
+                break
+        else:
+            left.append(sec)
+    out = []
+    for l in ld.splitlines():
+        if l.strip() == "build/nm/own_rodata.o(.rodata*);":
+            if left:                                   # what didn't fit: at the end, as before
+                out.append(l.replace(".rodata*", " ".join(left)))
+            continue
+        out.append(l)
+        m = re.match(r"^(\s+)(build/\S+\.o\(\.text\*\));$", l)
+        if m and m.group(2) in after:
+            out.append(f"{m.group(1)}build/nm/own_rodata.o({' '.join(after[m.group(2)])});")
+    return "\n".join(out) + "\n", len(left)
 
 
 def undefined(objs):
@@ -130,6 +220,7 @@ def main():
     ld = ld.replace("        build/asm/data/cod/4A1D50.o(.rodata*);",
                     "        build/asm/data/cod/4A1D50.o(.rodata*);\n        build/nm/own_rodata.o(.rodata*);", 1)
     assert "own_rodata" in ld
+    ld = pin_places(ld)
     (NM / f"{BASE}.ld").write_text(ld)
 
     n = ["bin = .venv/bin", "",
@@ -163,7 +254,17 @@ def main():
         (NM / "pins.ld").write_text(text)
     if warn:
         print(f"note: {warn} pinned symbols point inside a function body")
-    sys.exit(subprocess.call(["ninja", "-f", "build/nm.ninja"], cwd=ROOT))
+    if subprocess.call(["ninja", "-f", "build/nm.ninja"], cwd=ROOT):
+        sys.exit(1)
+    # second link: the rodata pieces moved into the holes the first one left
+    ld2, left = place_own_rodata(ld, NM / f"{BASE}.map")
+    if ld2 != ld:
+        (NM / f"{BASE}.ld").write_text(ld2)
+        if subprocess.call(["ninja", "-f", "build/nm.ninja"], cwd=ROOT):
+            sys.exit(1)
+    size = lambda f: re.search(r"^\.cod\s+0x[0-9a-f]+\s+0x([0-9a-f]+)", f.read_text(), re.M).group(1)
+    a, b = size(ROOT / f"build/{BASE}.map"), size(NM / f"{BASE}.map")
+    print(f".cod size {b} (matching {a}){'' if a == b else ': .cod_bss moved'}; {left} rodata pieces didn't fit")
 
 
 if __name__ == "__main__":
