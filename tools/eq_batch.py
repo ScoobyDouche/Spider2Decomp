@@ -27,6 +27,7 @@ import autodecomp as A
 import eqcheck as Q
 import ghidra2cpp as G
 import m2c_batch as M
+import vu0port as V
 
 ROOT = A.ROOT
 OUT = ROOT / "build/equivalent.json"
@@ -96,12 +97,14 @@ DRAFT_LIMIT_S = 240                                # per draft check
 STALL_S = DRAFT_LIMIT_S * MAX_DRAFTS + 16 * 60     # no result at all this long: a lost worker
 
 
-def _worker_init():
-    """Cap each worker's address space: a runaway check fails with
-    MemoryError instead of the kernel OOM-killing the session."""
+def _mem_cap(on):
+    """Cap the worker's address space while a check runs, so a runaway check
+    fails with MemoryError instead of the kernel OOM-killing the session; lift
+    it in between: a worker that hits the cap inside the pool's own pickling
+    dies holding the queue lock and hangs every other worker (2026-12-05)."""
     import resource
-    lim = int(WORKER_MEM_GB * (1 << 30))
-    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    resource.setrlimit(resource.RLIMIT_AS, (int(WORKER_MEM_GB * (1 << 30)) if on else hard, hard))
 
 
 def try_one(job):
@@ -112,6 +115,7 @@ def try_one(job):
     for rank, src, cpp in cands:
         signal.alarm(DRAFT_LIMIT_S)
         try:
+            _mem_cap(True)
             r = Q.check(name, cpp, seeds=seeds)
         except _Timeout:
             r = Q.Result("unsupported", f"over {DRAFT_LIMIT_S}s")
@@ -121,9 +125,12 @@ def try_one(job):
             r = Q.Result("unsupported", f"{type(e).__name__}: {e}"[:200])
         finally:
             signal.alarm(0)
+            _mem_cap(False)
         last = (r, src, None)
-        if r.status == "pass" and r.cover >= min_cover and A.port_compiles(cpp):
-            return name, r, src, cpp
+        if r.status == "pass" and r.cover >= min_cover:
+            cpp = V.portable(cpp)          # VU0 asm: also given its port form (PS2 text unchanged)
+            if A.port_compiles(cpp):
+                return name, r, src, cpp
         if r.status == "pass":
             last = (Q.Result("low_cover" if r.cover < min_cover else "no_port", r.summary(), r.cover), src, None)
     return name, last[0], last[1], None
@@ -152,7 +159,7 @@ def main():
         tmp.write_text(json.dumps({"done": sorted(done), "passed": passed}))
         tmp.replace(PROGRESS)               # atomic: a kill mid-write keeps the old file
 
-    with Pool(M.JOBS, initializer=_worker_init, maxtasksperchild=8) as pool:
+    with Pool(M.JOBS, maxtasksperchild=8) as pool:
         jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
         total = len(cands)
         it = pool.imap_unordered(try_one, jobs)

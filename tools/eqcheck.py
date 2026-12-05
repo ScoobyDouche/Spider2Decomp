@@ -146,6 +146,18 @@ class Run:
         cpu.bounds = (entry, entry + size)
         cpu.on_exit = self.on_call
 
+    def word(self, rng):
+        """A random heap word; on the extra seeds, like mutate(): the
+        function's constants and zero mixed in (a null field a callee leaves)."""
+        w = R.heap_word(rng.getrandbits(32))
+        if self.consts:
+            x = rng.random()
+            if x < 0.25:
+                return rng.choice(self.consts)
+            if x < 0.35:
+                return 0
+        return w
+
     def arg(self, v):
         v &= M32
         if STACK_LO <= v < R.SP:
@@ -210,11 +222,17 @@ class Run:
                     continue
             if in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0:
                 for k in range(0, SCRIBBLE, 4):
-                    cpu.w32(v + k, R.heap_word(rng.getrandbits(32)))
+                    cpu.w32(v + k, self.word(rng))
         self.calls += 1
         cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
-        if self.consts and rng.random() < 0.5:
-            cpu.gpr[2] = rng.choice(self.consts)
+        if self.consts:
+            # extra seeds: the function's constants half the time, and a null
+            # result often (the `if (p = get())' path random pointers never take)
+            x = rng.random()
+            if x < 0.25:
+                cpu.gpr[2] = 0
+            elif x < 0.625:
+                cpu.gpr[2] = rng.choice(self.consts)
         cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
         cpu.pc = cpu.gpr[31] & M32
 
@@ -270,8 +288,11 @@ def harvest(insns):
 def mutate(ram, seed, consts, globs):
     rng = random.Random(seed * 7919 + 17)
     for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
-        if rng.random() < 0.25:
+        x = rng.random()
+        if x < 0.25:
             ram[p:p + 4] = rng.choice(consts).to_bytes(4, "little")
+        elif x < 0.35:                                 # null pointers / zero fields
+            ram[p:p + 4] = bytes(4)
     for g in globs:
         for p in range(g, min(g + GLOBAL_SPAN, R.RAM), 4):
             if not any(lo <= p < hi for lo, hi in WRITABLE):

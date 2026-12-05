@@ -327,7 +327,58 @@ INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001142F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114624);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 57/57 seeds, cover 0.94 */
+/* m2c --context */
+extern "C" M2C_UNK func_0058BAD8__001147D0(s32 *, void *, s32) __asm__("func_0058BAD8");
+
+extern "C" void func_001147D0(void *arg0, s32 arg1) {
+    s32 *var_4;
+    s32 temp_6;
+    void *temp_16;
+    void *temp_4;
+    void *temp_5;
+
+    temp_4 = M2C_FIELD(arg0, void **, 0x1C0);
+    if (temp_4 == NULL) {
+        goto block_11;
+    }
+    var_4 = M2C_FIELD(temp_4, s32 **, 0);
+    if ((s32) (var_4) == (s32) (M2C_FIELD(temp_4, s32 *, 4))) {
+        goto block_12;
+    }
+loop_2:
+    if (*var_4 == arg1) {
+        goto block_4;
+    }
+    goto block_9;
+block_4:
+    temp_16 = M2C_FIELD(arg0, void **, 0x1C0);
+    temp_5 = var_4 + 1;
+    temp_6 = M2C_FIELD(temp_16, s32 *, 4);
+    if ((s32) (temp_5) == (s32) (temp_6)) {
+        goto block_8;
+    }
+    if ((s32) (temp_6) == (s32) (temp_5)) {
+        goto block_8;
+    }
+    func_0058BAD8__001147D0(var_4, temp_5,(s32) (temp_6) - (s32) (temp_5));
+block_8:
+    M2C_FIELD(temp_16, s32 *, 4) = (s32) (M2C_FIELD(temp_16, s32 *, 4) - 4);
+    goto block_10;
+block_9:
+    var_4 += 1;
+    if ((s32) (var_4) != (s32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C0), s32 *, 4))) {
+        goto loop_2;
+    }
+block_10:
+block_11:
+block_12:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001147D0);
+#endif
 
 inline void *operator new(unsigned int, void *p) { return p; }
 struct N_11485C;

@@ -94,6 +94,8 @@ extern "C" u32 sm2_port_cycles(void);
 extern "C" void sm2_port_vu0_lqc2(int vf, const void *src);
 extern "C" void sm2_port_vu0_callms(u32 addr);
 extern "C" u32 sm2_port_vu0_cfc2(int reg);
+extern "C" void sm2_port_vu0_sqc2(int vf, void *dst);
+extern "C" void sm2_port_vu0_op(u32 w);
 #else
 /* sync (inline asm in the game) */
 #define M2C_SYNC() __asm__ volatile("sync")

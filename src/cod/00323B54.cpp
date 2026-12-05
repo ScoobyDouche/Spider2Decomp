@@ -776,7 +776,40 @@ LAB_00326674:
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_0032658C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 33/33 seeds, cover 0.75 */
+/* m2c --context */
+extern "C" s32 func_00310F94__00326688(void *) __asm__("func_00310F94");
+extern "C" s32 func_00326688(void *arg0, s32 arg1) {
+    M2C_UNK **temp_3;
+    M2C_UNK *var_2_2;
+    s32 var_2;
+    s32 var_3;
+    s32 var_5;
+    void *temp_2;
+
+    var_3 = 0;
+    temp_2 = M2C_FIELD(arg0, void **, 0x10C);
+    if (temp_2 != NULL) {
+        temp_3 = M2C_FIELD(temp_2, M2C_UNK ***, 4);
+        var_5 = 0;
+        var_2_2 = *temp_3;
+        if (var_2_2 != temp_3) {
+            do {
+                var_2_2 = *var_2_2;
+                var_5 += 1;
+            } while (var_2_2 != temp_3);
+        }
+        var_3 = var_5 != 0;
+    }
+    if ((var_3 != 0) || (var_2 = 0, (func_00310F94__00326688(arg0) != 0))) {
+        var_2 = 1;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00326688);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00326708);
 
@@ -1100,7 +1133,95 @@ extern "C" void func_003286D0(B4_003286D0 *arg0, s32 arg1) {
     *arg0 = D_005E1F60__003286D0[arg1];
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+struct code_003286F4 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int * D_005E1C2C__003286F4 __asm__("D_005E1C2C");
+extern "C" int D_005E1C20__003286F4 __asm__("D_005E1C20");
+extern "C" int * D_005E1C34__003286F4 __asm__("D_005E1C34");
+extern "C" int D_005E1C24__003286F4 __asm__("D_005E1C24");
+extern "C" void func_001395AC__003286F4(void *, s32) __asm__("func_001395AC");
+extern "C" void * func_00139810__003286F4(s32) __asm__("func_00139810");
+extern "C" void func_00327A20__003286F4() __asm__("func_00327A20");
+extern "C" s32 func_0033EE5C__003286F4(void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0033EE5C");
+
+extern "C" u8 D_005E1F60__003286F4 __asm__("D_005E1F60");
+extern "C" u8 D_005E1FF8__003286F4 __asm__("D_005E1FF8");
+extern "C" s32 func_003286F4(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5) {
+  int iVar1;
+  u32 *puVar2;
+  int *piVar3;
+  int *piVar4;
+  s32 lVar5;
+  int aiStack_60 [4];
+  
+  func_00327A20__003286F4();
+  iVar1 = *D_005E1C2C__003286F4;
+  piVar4 = func_00139810__003286F4(0xc);
+  if (piVar4 != (int *)0xfffffff8) {
+    piVar4[2] = D_005E1C20__003286F4;
+  }
+  puVar2 = *(u32 **)(iVar1 + 4);
+  *piVar4 = iVar1;
+  piVar4[1] = (int)puVar2;
+  *puVar2 = piVar4;
+  *(int **)(iVar1 + 4) = piVar4;
+  iVar1 = *D_005E1C34__003286F4;
+  piVar4 = func_00139810__003286F4(0xc);
+  if (piVar4 != (int *)0xfffffff8) {
+    piVar4[2] = D_005E1C24__003286F4;
+  }
+  puVar2 = *(u32 **)(iVar1 + 4);
+  piVar4[1] = (int)puVar2;
+  *piVar4 = iVar1;
+  *puVar2 = piVar4;
+  *(int **)(iVar1 + 4) = piVar4;
+  D_005E1C24__003286F4 = (int)param_2;
+  D_005E1C20__003286F4 = (int)param_1;
+  aiStack_60[0] = 0;
+  lVar5 = func_0033EE5C__003286F4(aiStack_60,param_3,param_4,((s32)&D_005E1F60__003286F4),((s32)&D_005E1FF8__003286F4),0x1e,4,param_5);
+  D_005E1C20__003286F4 = *(u32 *)(*D_005E1C2C__003286F4 + 8);
+  piVar4 = (int *)*D_005E1C2C__003286F4;
+  D_005E1C24__003286F4 = *(u32 *)(*D_005E1C34__003286F4 + 8);
+  iVar1 = *piVar4;
+  piVar3 = (int *)piVar4[1];
+  *piVar3 = iVar1;
+  *(int **)(iVar1 + 4) = piVar3;
+  if (piVar4 != (int *)0x0) {
+    func_001395AC__003286F4(piVar4,0xc);
+  }
+  piVar4 = (int *)*D_005E1C34__003286F4;
+  iVar1 = *piVar4;
+  piVar3 = (int *)piVar4[1];
+  *piVar3 = iVar1;
+  *(int **)(iVar1 + 4) = piVar3;
+  if (piVar4 != (int *)0x0) {
+    func_001395AC__003286F4(piVar4,0xc);
+  }
+  if (lVar5 == 0) {
+    *(u32 *)(aiStack_60[0] + 8) = *(u32 *)(aiStack_60[0] + 8) & 0xfffffbff;
+  }
+  else {
+    *(u32 *)(aiStack_60[0] + 8) = *(u32 *)(aiStack_60[0] + 8) | 0x400;
+  }
+  return (s32)aiStack_60[0];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_003286F4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -154,7 +154,131 @@ extern "C" void func_00301BC4(void *arg0, void *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 172/172 seeds, cover 0.79 */
+/* m2c --context */
+extern "C" void func_003019FC__00301C50(void *, void *) __asm__("func_003019FC");
+extern "C" void func_00301BC4__00301C50(void *, void *) __asm__("func_00301BC4");
+extern "C" void func_0030AD58__00301C50(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0040FCB8__00301C50(void *) __asm__("func_0040FCB8");
+extern "C" s32 func_00449180__00301C50(void *, void *, void *) __asm__("func_00449180");
+extern "C" void func_00301C50(void *arg0, void *arg1) {
+    f32 sp4;
+    f32 sp8;
+    struct { f32 x, y, z; } spv10;
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 var_f1;
+    s32 temp_2;
+    s32 temp_2_3;
+    void *temp_18;
+    void *temp_2_2;
+    void *temp_2_4;
+    void *temp_3;
+    void *temp_4;
+    void *var_3;
+
+    if (arg1 == NULL) {
+        goto block_31;
+    }
+    if (!(M2C_FIELD(arg1, s32 *, 0xC) & 0x80000)) {
+        goto block_31;
+    }
+    if (M2C_FIELD(arg0, s8 *, 0x30) != 0) {
+        goto block_4;
+    }
+    goto block_30;
+block_4:
+    if (M2C_FIELD(arg0, void **, 0x20) == NULL) {
+        goto block_20;
+    }
+    temp_2 = func_0040FCB8__00301C50(arg0);
+    if (temp_2 != 0) {
+        goto block_8;
+    }
+    goto block_12;
+block_8:
+    temp_3 = M2C_FIELD(arg0, void **, 0x24);
+    if (temp_3 == NULL) {
+        goto block_11;
+    }
+    if (M2C_FIELD(temp_3, s32 *, 0xEC) == M2C_FIELD(temp_2, s32 *, 0x30)) {
+        goto block_14;
+    }
+block_11:
+    func_00301BC4__00301C50(arg0, arg1);
+    goto block_14;
+block_12:
+    if (M2C_FIELD(arg0, void **, 0x24) == NULL) {
+        goto block_14;
+    }
+    func_00301BC4__00301C50(arg0, arg1);
+block_14:
+    if (M2C_FIELD(arg0, void **, 0x20) == NULL) {
+        goto block_21;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x28) == M2C_FIELD(arg0, s32 *, 0x2C)) {
+        goto block_17;
+    }
+    func_00301BC4__00301C50(arg0, arg1);
+block_17:
+    temp_4 = M2C_FIELD(arg0, void **, 0x20);
+    if (temp_4 == NULL) {
+        goto block_19;
+    }
+    goto block_22;
+block_19:
+block_20:
+block_21:
+    func_003019FC__00301C50(arg0, arg1);
+    return;
+block_22:
+    temp_2_2 = arg0 + 4;
+    if (M2C_FIELD(arg0, void **, 0x24) == NULL) {
+        goto block_24;
+    }
+    var_3 = temp_4 + 0x18;
+    M2C_FIELD(temp_4, f32 *, 0x18) = (f32) M2C_FIELD(arg0, f32 *, 4);
+    M2C_FIELD(var_3, f32 *, 4) = (f32) M2C_FIELD(temp_2_2, f32 *, 4);
+    var_f1 = M2C_FIELD(temp_2_2, f32 *, 8);
+    goto block_29;
+block_24:
+    temp_18 = arg0 + 0x10;
+    temp_2_3 = func_0040FCB8__00301C50(arg0);
+    if (temp_2_3 == 0) {
+        goto block_28;
+    }
+    if (!(M2C_FIELD(temp_2_3, s32 *, 8) & 0x10000000)) {
+        goto block_27;
+    }
+    func_0030AD58__00301C50((void *) temp_2_3);
+block_27:
+    func_00449180__00301C50(&spv10.x, M2C_FIELD(temp_2_3, void **, 0x30), arg0 + 4);
+    M2C_FIELD(arg0, f32 *, 0x10) = spv10.x;
+    M2C_FIELD(temp_18, f32 *, 4) = spv10.y;
+    M2C_FIELD(temp_18, f32 *, 8) = spv10.z;
+block_28:
+    temp_f1 = M2C_FIELD(temp_18, f32 *, 8);
+    temp_f0 = M2C_FIELD(temp_18, f32 *, 4);
+    sp8 = temp_f1;
+    sp4 = temp_f0;
+    temp_2_4 = M2C_FIELD(arg0, void **, 0x20);
+    var_3 = temp_2_4 + 0x18;
+    M2C_FIELD(temp_2_4, f32 *, 0x18) = (f32) M2C_FIELD(arg0, f32 *, 0x10);
+    M2C_FIELD(var_3, f32 *, 4) = temp_f0;
+    var_f1 = temp_f1;
+block_29:
+    M2C_FIELD(var_3, f32 *, 8) = var_f1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), f32 *, 0x30) = (f32) M2C_FIELD(arg0, f32 *, 0x1C);
+    return;
+block_30:
+    func_00301BC4__00301C50(arg0, arg1);
+block_31:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00301C50);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.88 */
