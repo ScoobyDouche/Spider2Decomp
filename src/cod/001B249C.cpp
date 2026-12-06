@@ -12,7 +12,7 @@ extern "C" M2C_UNK D_00630F30__001B249C __asm__("D_00630F30");
 extern "C" s64 D_00681C40__001B249C __asm__("D_00681C40");
 
 extern "C" void func_001B249C(void **arg0) {
-    s64 sp10;
+    s64 sp10[4];
     s32 temp_17;
     s32 var_18;
     s32 var_2;
@@ -46,13 +46,13 @@ block_8:
         goto block_17;
     }
     temp_17 = var_18 + 0x18;
-    func_003B239C__001B249C(&sp10);
-    if ((s32) (temp_17) == (s32) (&sp10)) {
+    func_003B239C__001B249C(sp10);
+    if ((s32) (temp_17) == (s32) (sp10)) {
         goto block_11;
     }
-    func_003B23C4__001B249C(&sp10, temp_17);
+    func_003B23C4__001B249C(sp10, temp_17);
 block_11:
-    var_4 = &sp10;
+    var_4 = sp10;
     var_6 = &D_00681C40__001B249C;
     var_5 = 0;
 loop_12:

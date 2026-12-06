@@ -135,7 +135,7 @@ extern "C" void func_0017B6E0(void *arg0, s32 arg1) {
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;
-    s32 sp50;
+    s32 sp50[4];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -168,12 +168,12 @@ extern "C" void func_0017B6E0(void *arg0, s32 arg1) {
     void *temp_3_2;
     void *temp_3_3;
 
-    sp50 = arg1;
+    sp50[0] = arg1;
     if (arg1 != 0) {
-        temp_2 = func_0040FDC8__0017B6E0(&sp50);
+        temp_2 = func_0040FDC8__0017B6E0(sp50);
         if (temp_2 != NULL) {
             M2C_FIELD(arg0, s8 *, 0x96) = 1;
-            M2C_FIELD(arg0, s32 *, 0xF0) = sp50;
+            M2C_FIELD(arg0, s32 *, 0xF0) = sp50[0];
             M2C_FIELD(arg0, s8 *, 0x94) = 0;
             temp_3 = M2C_FIELD(temp_2, void **, 0);
             temp_2_2 = func_00108C30__0017B6E0(M2C_FIELD(temp_3, s32 (**)(void *), 0x214)(temp_2 + M2C_FIELD(temp_3, s16 *, 0x210)), 0x32);

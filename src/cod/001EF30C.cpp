@@ -182,7 +182,7 @@ extern "C" M2C_UNK D_006333E8__001F2578 __asm__("D_006333E8");
 
 extern "C" s32 *func_001F2578(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp[1];
-    f32 sp4;
+    f32 sp4[3];
     s32 var_3;
     s8 *var_2;
 
@@ -203,8 +203,8 @@ extern "C" s32 *func_001F2578(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (!(D_005E1CB8__001F2578 == 0)) {
         return (s32 *) arg0;
     }
-    func_004141F0__001F2578(sp, &sp4, D_005E05AC__001F2578);
-    D_005E0604__001F2578 = sp4;
+    func_004141F0__001F2578(sp, sp4, D_005E05AC__001F2578);
+    D_005E0604__001F2578 = sp4[0];
     M2C_FIELD(arg0, s32 *, 0x118) = 0;
     M2C_FIELD(arg0, f32 *, 0x110) = 1.0f;
     M2C_FIELD(arg0, s8 *, 0x124) = 1;

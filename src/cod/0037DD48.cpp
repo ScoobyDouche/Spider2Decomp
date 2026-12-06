@@ -307,7 +307,7 @@ extern "C" s32 func_004101C4__0037F7AC(void *) __asm__("func_004101C4");
 extern "C" void func_0037F7AC(void *arg0, void *arg1) {
     void *sp0;
     void *sp10;
-    s32 sp20;
+    s32 sp20[4];
     s32 var_17;
     s32 var_2;
     void *temp_2;
@@ -360,8 +360,8 @@ block_9:
     if (func_004101C4__0037F7AC(sp0 + 0x40) == 0) {
         goto block_13;
     }
-    sp20 = M2C_FIELD(func_004101C4__0037F7AC(sp0 + 0x40), s32 *, 0xE0);
-    var_17 = ((func_00410020__0037F7AC(&sp20) ^ (s32) arg1) == 0) ? 1 : 0;
+    sp20[0] = M2C_FIELD(func_004101C4__0037F7AC(sp0 + 0x40), s32 *, 0xE0);
+    var_17 = ((func_00410020__0037F7AC(sp20) ^ (s32) arg1) == 0) ? 1 : 0;
 block_13:
     var_5 = sp0;
     var_2 = (var_17 == 0) ? 0 : 1;

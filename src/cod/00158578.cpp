@@ -17,7 +17,7 @@ extern "C" s64 D_00681360__00158578 __asm__("D_00681360");
 
 extern "C" void func_00158578(void *arg0, void *arg1) {
     s64 sp[4];
-    s64 sp20;
+    s64 sp20[4];
     M2C_UNK (*temp_5)(void *);
     s32 var_20;
     s32 var_20_2;
@@ -95,13 +95,13 @@ block_16:
     goto block_23;
 block_17:
     var_20_2 = 0;
-    func_003B239C__00158578(&sp20);
-    if (temp_16 == &sp20) {
+    func_003B239C__00158578(sp20);
+    if (temp_16 == sp20) {
         goto block_19;
     }
-    func_003B23C4__00158578(&sp20, temp_16);
+    func_003B23C4__00158578(sp20, temp_16);
 block_19:
-    var_4_2 = &sp20;
+    var_4_2 = sp20;
     var_6 = &D_00681360__00158578;
     var_5_2 = 0;
 loop_20:

@@ -833,7 +833,7 @@ extern "C" M2C_UNK func_004141F0__004117DC(void *, f32 *) __asm__("func_004141F0
 
 extern "C" void func_004117DC(void *arg0, void *arg1) {
     s32 sp[1];
-    f32 sp4;
+    f32 sp4[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -842,25 +842,25 @@ extern "C" void func_004117DC(void *arg0, void *arg1) {
     f32 temp_f1_2;
     f32 temp_f3;
 
-    func_004141F0__004117DC(sp, &sp4);
+    func_004141F0__004117DC(sp, sp4);
     temp_f1 = M2C_FIELD(arg1, f32 *, 0);
     temp_f1_2 = temp_f1 * temp_f1;
-    temp_f3 = 1.0f - sp4;
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_f1_2 + (sp4 * (1.0f - temp_f1_2)));
+    temp_f3 = 1.0f - sp4[0];
+    M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_f1_2 + (sp4[0] * (1.0f - temp_f1_2)));
     M2C_FIELD(arg0, f32 *, 0x10) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg1, f32 *, 4) * temp_f3) - (M2C_FIELD(arg1, f32 *, 8) * (*(f32 *)((u8 *)sp + 0x0))));
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, f32 *, 0x20) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg1, f32 *, 8) * temp_f3) + (M2C_FIELD(arg1, f32 *, 4) * (*(f32 *)((u8 *)sp + 0x0))));
     M2C_FIELD(arg0, f32 *, 4) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg1, f32 *, 4) * temp_f3) + (M2C_FIELD(arg1, f32 *, 8) * (*(f32 *)((u8 *)sp + 0x0))));
     temp_f0 = M2C_FIELD(arg1, f32 *, 4);
     temp_f0_2 = temp_f0 * temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f0_2 + (sp4 * (1.0f - temp_f0_2)));
+    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f0_2 + (sp4[0] * (1.0f - temp_f0_2)));
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x24) = (f32) ((M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg1, f32 *, 8) * temp_f3) - (M2C_FIELD(arg1, f32 *, 0) * (*(f32 *)((u8 *)sp + 0x0))));
     M2C_FIELD(arg0, f32 *, 8) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg1, f32 *, 8) * temp_f3) - (M2C_FIELD(arg1, f32 *, 4) * (*(f32 *)((u8 *)sp + 0x0))));
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) ((M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg1, f32 *, 8) * temp_f3) + (M2C_FIELD(arg1, f32 *, 0) * (*(f32 *)((u8 *)sp + 0x0))));
     temp_f0_3 = M2C_FIELD(arg1, f32 *, 8);
     temp_f0_4 = temp_f0_3 * temp_f0_3;
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (temp_f0_4 + (sp4 * (1.0f - temp_f0_4)));
+    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (temp_f0_4 + (sp4[0] * (1.0f - temp_f0_4)));
     M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;

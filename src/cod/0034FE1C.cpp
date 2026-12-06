@@ -199,8 +199,8 @@ extern "C" void *func_003502C0(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 a
     s8 sp1;
     s8 sp2;
     s8 sp3;
-    s8 sp4;
-    s8 sp8;
+    s8 sp4[4];
+    s8 sp8[8];
     s32 var_16;
     void *temp_2;
     void *temp_2_2;
@@ -233,18 +233,18 @@ extern "C" void *func_003502C0(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 a
         var_16_2 = func_0034FD54__003502C0(temp_2, var_16, arg1, 0x20, 0x200, (s32) sp0);
     } else if (arg5 == 1) {
         temp_2_2 = func_003C7F50__003502C0(0x10, 0xB0);
-        sp4 = 0;
-        M2C_FIELD(&sp4, s8 *, 3) = 0;
-        M2C_FIELD(&sp4, s8 *, 1) = 0;
-        M2C_FIELD(&sp4, s8 *, 2) = 0;
-        var_16_2 = func_0034C2A8__003502C0(temp_2_2, var_16, arg1, 0, 0x20, 0x200, (s32) sp4, 0.0f, 0.0f, 1.0f);
+        sp4[0] = 0;
+        M2C_FIELD(sp4, s8 *, 3) = 0;
+        M2C_FIELD(sp4, s8 *, 1) = 0;
+        M2C_FIELD(sp4, s8 *, 2) = 0;
+        var_16_2 = func_0034C2A8__003502C0(temp_2_2, var_16, arg1, 0, 0x20, 0x200, (s32) sp4[0], 0.0f, 0.0f, 1.0f);
     } else {
         temp_2_3 = func_003C7F50__003502C0(0x10, 0xF0);
-        sp8 = 0;
-        M2C_FIELD(&sp8, s8 *, 3) = 0;
-        M2C_FIELD(&sp8, s8 *, 1) = 0;
-        M2C_FIELD(&sp8, s8 *, 2) = 0;
-        var_16_2 = func_0034DF14__003502C0(temp_2_3, var_16, 0, 0x20, 0x200, (s32) sp8, 0.0f, 0.0f, 1.0f);
+        sp8[0] = 0;
+        M2C_FIELD(sp8, s8 *, 3) = 0;
+        M2C_FIELD(sp8, s8 *, 1) = 0;
+        M2C_FIELD(sp8, s8 *, 2) = 0;
+        var_16_2 = func_0034DF14__003502C0(temp_2_3, var_16, 0, 0x20, 0x200, (s32) sp8[0], 0.0f, 0.0f, 1.0f);
         temp_2_4 = M2C_FIELD(var_16_2, void **, 0x4C);
         M2C_FIELD(temp_2_4, M2C_UNK (**)(void *, s32), 0x284)(var_16_2 + M2C_FIELD(temp_2_4, s16 *, 0x280), arg5);
         if (arg1 != 0) {

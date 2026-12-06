@@ -20,7 +20,7 @@ extern "C" M2C_UNK func_00233CA0__00242CCC(void *, void *, M2C_UNK, f32) __asm__
 extern "C" void *func_003C7EA0__00242CCC(M2C_UNK) __asm__("func_003C7EA0");
 
 extern "C" void func_00242CCC(void *arg0) {
-    s8 sp10;
+    s8 sp10[16];
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -33,11 +33,11 @@ extern "C" void func_00242CCC(void *arg0) {
     temp_16 = arg0 + 0x50;
     func_001C0AB0__00242CCC(arg0);
     func_00238434__00242CCC(M2C_FIELD(arg0, void **, 0x2C), M2C_FIELD(arg0, s32 *, 0x30));
-    sp10 = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 2) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 1) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 3) = 0;
-    func_0022E5C8__00242CCC(M2C_FIELD(arg0, void **, 0x34), &sp10);
+    sp10[0] = 0xFF;
+    M2C_FIELD(sp10, s8 *, 2) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 1) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 3) = 0;
+    func_0022E5C8__00242CCC(M2C_FIELD(arg0, void **, 0x34), sp10);
     temp_3 = M2C_FIELD(arg0, void **, 0x34);
     M2C_FIELD(temp_3, s32 *, 0xC0) = (s32) (M2C_FIELD(temp_3, s32 *, 0xC0) | 1);
     temp_2 = func_00231530__00242CCC(M2C_FIELD(arg0, void **, 0x34));

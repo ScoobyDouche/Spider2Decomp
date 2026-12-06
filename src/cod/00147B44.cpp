@@ -15,8 +15,8 @@ extern "C" s64 D_00681168__00147B44 __asm__("D_00681168");
 extern "C" s64 D_00681188__00147B44 __asm__("D_00681188");
 
 extern "C" s32 func_00147B44(void *arg0) {
-    s64 sp10;
-    s64 sp30;
+    s64 sp10[4];
+    s64 sp30[4];
     s32 var_19;
     s32 var_2;
     s32 var_2_2;
@@ -64,13 +64,13 @@ block_11:
     }
     temp_2 = var_18 + 0x18;
     var_19 = 0;
-    func_003B239C__00147B44(&sp10);
-    if (temp_2 == &sp10) {
+    func_003B239C__00147B44(sp10);
+    if (temp_2 == sp10) {
         goto block_14;
     }
-    func_003B23C4__00147B44(&sp10, temp_2);
+    func_003B23C4__00147B44(sp10, temp_2);
 block_14:
-    var_4 = &sp10;
+    var_4 = sp10;
     var_6 = &D_00681168__00147B44;
     var_5 = 0;
 loop_15:
@@ -88,13 +88,13 @@ block_18:
     if (var_2_2 != 0) {
         goto block_26;
     }
-    func_003B239C__00147B44(&sp30);
-    if (temp_2 == &sp30) {
+    func_003B239C__00147B44(sp30);
+    if (temp_2 == sp30) {
         goto block_21;
     }
-    func_003B23C4__00147B44(&sp30, temp_2);
+    func_003B23C4__00147B44(sp30, temp_2);
 block_21:
-    var_4_2 = &sp30;
+    var_4_2 = sp30;
     var_6 = &D_00681188__00147B44;
     var_5 = 0;
 loop_22:

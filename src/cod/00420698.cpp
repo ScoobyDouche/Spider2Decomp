@@ -494,7 +494,36 @@ extern "C" void func_004220C0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004220DC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 32/32 seeds, cover 1.00 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__004223A4(...);
+extern "C" s32 func_0041F688__004223A4(void *, s32) __asm__("func_0041F688");
+
+extern "C" void func_004223A4(int *param_1,s32 param_2,int param_3,s32 param_4,u32 *param_5) {
+  u32 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  *param_1 = param_3;
+  uVar1 = 4 - (*param_5 & 3);
+  if (uVar1 < 4) {
+    *param_5 = *param_5 + uVar1;
+  }
+  iVar2 = *(int *)*param_5;
+  piVar3 = (int *)*param_5 + 1;
+  *param_5 = (u32)piVar3;
+  param_1[1] = (int)piVar3;
+  *param_5 = *param_5 + iVar2;
+  iVar2 = func_0041F688__004223A4(*(u32 *)(*param_1 + 0x30),param_1[3]);
+  param_1[3] = iVar2;
+  param_1[7] = param_1[7] | 8;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004223A4);
+#endif
 
 extern "C" M2C_UNK func_00422488__ext() __asm__("func_00422488");
 

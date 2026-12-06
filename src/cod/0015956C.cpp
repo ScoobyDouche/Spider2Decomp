@@ -11,21 +11,21 @@ extern "C" M2C_UNK D_00629E68__0015956C __asm__("D_00629E68");
 
 extern "C" void *func_0015956C(void *arg0, s32 arg1, void *arg2, M2C_UNK *arg3) {
     struct { f32 x, y, z; } spv0;
-    s8 sp10;
+    s8 sp10[16];
     M2C_UNK *var_7;
 
     var_7 = arg3;
-    sp10 = 0xFF;
+    sp10[0] = 0xFF;
     spv0.x = M2C_FIELD(arg2, f32 *, 0);
     spv0.y = M2C_FIELD(arg2, f32 *, 4);
     spv0.z = M2C_FIELD(arg2, f32 *, 8);
-    M2C_FIELD(&sp10, s8 *, 3) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 1) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 2) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 3) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 1) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 2) = 0xFF;
     if (var_7 == NULL) {
         var_7 = &D_00628E68__0015956C;
     }
-    func_003F4990__0015956C(arg2, (s32) sp10, &D_00629E68__0015956C, var_7, arg1 + 0x18, arg2, &D_00629E68__0015956C);
+    func_003F4990__0015956C(arg2, (s32) sp10[0], &D_00629E68__0015956C, var_7, arg1 + 0x18, arg2, &D_00629E68__0015956C);
     M2C_FIELD(arg0, f32 *, 0) = spv0.x;
     M2C_FIELD(arg0, f32 *, 4) = spv0.y;
     M2C_FIELD(arg0, f32 *, 8) = spv0.z;

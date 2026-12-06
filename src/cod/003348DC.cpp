@@ -367,7 +367,54 @@ extern "C" void func_00337D20(s32 arg0) {
     func_0033A544(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 89/89 seeds, cover 0.99 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_00337D6C(...);
+extern "C" void func_003331F0__00337D6C(u32 *, s32, s32, s32, s32) __asm__("func_003331F0");
+extern "C" void func_003333F0__00337D6C(void *) __asm__("func_003333F0");
+extern "C" void func_00339178__00337D6C(s32, s32, s32, s32) __asm__("func_00339178");
+extern "C" void func_0033A5C4__00337D6C(void *, s32, s32, void *) __asm__("func_0033A5C4");
+extern "C" s32 func_00457A7C__00337D6C(s32) __asm__("func_00457A7C");
+extern "C" s32 func_00457E60__00337D6C(s32, s32) __asm__("func_00457E60");
+
+extern "C" void func_00337D6C(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
+  int iVar1;
+  u32 uVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar5 = (int)param_1;
+  iVar6 = iVar5 + 0x188;
+  func_003333F0__00337D6C((void *)param_1);
+  if (iVar6 != 0) {
+    func_00457A7C__00337D6C(iVar6);
+  }
+  func_0033A5C4__00337D6C(param_1,param_2,param_3,param_4);
+  iVar4 = (int)param_4;
+  uVar2 = 4 - (*(u32 *)(iVar4 + 4) & 3);
+  if (uVar2 < 4) {
+    *(u32 *)(iVar4 + 4) = *(u32 *)(iVar4 + 4) + uVar2;
+  }
+  iVar1 = **(int **)(iVar4 + 4);
+  piVar3 = *(int **)(iVar4 + 4) + 1;
+  *(int **)(iVar4 + 4) = piVar3;
+  func_00457E60__00337D6C(iVar6,piVar3);
+  *(int *)(iVar4 + 4) = *(int *)(iVar4 + 4) + iVar1;
+  func_00339178__00337D6C(iVar5 + 0x198,param_2,iVar5 + 0x198,param_4);
+  func_00339178__00337D6C(iVar5 + 0x200,param_2,iVar5 + 0x200,param_4);
+  func_00339178__00337D6C(iVar5 + 0x268,param_2,iVar5 + 0x268,param_4);
+  func_00339178__00337D6C(iVar5 + 0x2d0,param_2,iVar5 + 0x2d0,param_4);
+  func_003331F0__00337D6C(iVar5 + 0x344,param_2,param_1,iVar5 + 0x344,param_4);
+  func_003331F0__00337D6C(iVar5 + 0x378,param_2,param_1,iVar5 + 0x378,param_4);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_00337D6C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -382,15 +429,15 @@ extern "C" M2C_UNK D_00649DF8__00337EBC __asm__("D_00649DF8");
 
 extern "C" void func_00337EBC(void *arg0) {
     s64 sp[2];
-    s32 sp10;
+    s32 sp10[4];
     s32 temp_2;
 
     temp_2 = func_0040FD8C__00337EBC(arg0 + 8);
     if (temp_2 != 0) {
         func_00457AB0__00337EBC((s32) sp, temp_2 + 0x10, -1);
-        func_00457AB0__00337EBC((s32) &sp10, (s32) &D_00649DF8__00337EBC, -1);
-        func_0058C4C0__00337EBC((*(s32 *)((u8 *)sp + 0x0)), sp10, 0x400);
-        func_00457DD0__00337EBC((s32) &sp10, 2);
+        func_00457AB0__00337EBC((s32) sp10, (s32) &D_00649DF8__00337EBC, -1);
+        func_0058C4C0__00337EBC((*(s32 *)((u8 *)sp + 0x0)), sp10[0], 0x400);
+        func_00457DD0__00337EBC((s32) sp10, 2);
         func_00457DD0__00337EBC((s32) sp, 2);
         func_00430ACC__00337EBC(D_005E2710__00337EBC + 0xA8, (void *) temp_2);
     }

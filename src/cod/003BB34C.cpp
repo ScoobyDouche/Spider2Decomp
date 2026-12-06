@@ -287,7 +287,7 @@ extern "C" s32 D_005E38F0__003BB8FC __asm__("D_005E38F0");
 extern "C" void func_003BB8FC(s32 arg0) {
     s64 sp[16];
     s32 sp80;
-    s32 sp84;
+    s32 sp84[3];
     s32 temp_2;
     s32 temp_3;
     s32 var_17;
@@ -310,8 +310,8 @@ extern "C" void func_003BB8FC(s32 arg0) {
                 var_17 = ((func_003BC774__003BB8FC(temp_16) ^ 3) != 0) ? 0 : 1;
             }
             if (var_17 != 0) {
-                sp84 = func_003BC05C__003BB8FC(temp_16);
-                func_0058C908__003BB8FC(sp, (void *)"\n%s", func_003BB4C4__003BB8FC(&sp84));
+                sp84[0] = func_003BC05C__003BB8FC(temp_16);
+                func_0058C908__003BB8FC(sp, (void *)"\n%s", func_003BB4C4__003BB8FC(sp84));
                 func_0058BC8C__003BB8FC(arg0, sp);
             }
         }

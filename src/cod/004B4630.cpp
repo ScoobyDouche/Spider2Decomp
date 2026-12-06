@@ -35,7 +35,7 @@ extern "C" s32 D_00612008__004B4714 __asm__("D_00612008");
 extern "C" M2C_UNK D_00672D98__004B4714 __asm__("D_00672D98");
 
 extern "C" void func_004B4714(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 sp10;
+    s32 sp10[4];
     void (*temp_6)(s32, s32 *, M2C_UNK);
     M2C_UNK *temp_2_2;
     f32 temp_f0;
@@ -66,11 +66,11 @@ extern "C" void func_004B4714(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     if (!((D_00609EC8__004B4714 * D_00609EC8__004B4714) < temp_f0_2)) {
         temp_2_2 = M2C_FIELD(temp_16, M2C_UNK **, 4);
         temp_6 = M2C_FIELD(temp_2_2, void (**)(s32, s32 *, M2C_UNK), 0x14);
-        temp_6(temp_16 + M2C_FIELD(temp_2_2, s16 *, 0x10), &sp10, -0x10);
+        temp_6(temp_16 + M2C_FIELD(temp_2_2, s16 *, 0x10), sp10, -0x10);
         if (M2C_FIELD(D_00611FFC__004B4714, s32 *, 0x358) != 0) {
             func_0051A720__004B4714(0);
         }
-        switch (sp10) {
+        switch (sp10[0]) {
         case 1:
             M2C_FIELD(temp_16, s32 *, 0) = (s32) M2C_FIELD(D_00611FFC__004B4714, s32 *, 0x2F4);
             M2C_FIELD(D_00611FFC__004B4714, s32 *, 0x2F4) = temp_16;

@@ -205,7 +205,7 @@ extern "C" s32 D_005E0580__0022CA28 __asm__("D_005E0580");
 
 extern "C" s32 func_0022CA28(void *arg0, s32 arg1) {
     s32 sp[1];
-    s32 sp4;
+    s32 sp4[3];
     s32 temp_4;
     s32 var_17;
     s32 var_4;
@@ -219,10 +219,10 @@ extern "C" s32 func_0022CA28(void *arg0, s32 arg1) {
         if ((temp_4 + 0x54) != 0) {
             if ((func_0040FD8C__0022CA28(temp_4 + 0x5C) != 0) && (arg1 != 0xD)) {
                 if (arg1 == 0xE) {
-                    func_0022C90C__0022CA28(arg0, 0xE, sp, &sp4);
+                    func_0022C90C__0022CA28(arg0, 0xE, sp, sp4);
                     var_4 = 0;
                     if ((*(s32 *)((u8 *)sp + 0x0)) != 0) {
-                        if (sp4 == 0) {
+                        if (sp4[0] == 0) {
                             return 0;
                         }
                         var_4 = M2C_FIELD(arg0, s8 *, 0x1A9) == 0;

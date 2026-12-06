@@ -301,7 +301,7 @@ extern "C" s32 D_00668338__00426A80 __asm__("D_00668338");
 
 extern "C" void func_00426A80(void *arg0, s32 arg1, s32 arg2) {
     s64 sp[2];
-    s32 sp10;
+    s32 sp10[4];
     s32 *var_16_2;
     s32 temp_2;
     s32 temp_5;
@@ -323,19 +323,19 @@ extern "C" void func_00426A80(void *arg0, s32 arg1, s32 arg2) {
                 func_00457DD0__00426A80((s32) sp, 2);
             } else {
                 var_17 = 0;
-                func_00457AB0__00426A80((s32) &sp10, temp_2, -1);
+                func_00457AB0__00426A80((s32) sp10, temp_2, -1);
                 var_20 = var_16 + 1;
                 if (arg2 > 0) {
                     var_16_2 = &D_00668338__00426A80;
                     do {
-                        if (func_0058C4C0__00426A80(sp10, *((M2C_UNK *)((u8 *)&D_006073F8__00426A80 + (*var_16_2 * 4))), 0x400) == 0) {
+                        if (func_0058C4C0__00426A80(sp10[0], *((M2C_UNK *)((u8 *)&D_006073F8__00426A80 + (*var_16_2 * 4))), 0x400) == 0) {
                             M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xB2C) + (var_16 * 0x2C)), s32 *, 0x24) = var_17;
                         }
                         var_17 += 1;
                         var_16_2 += 1;
                     } while (var_17 < arg2);
                 }
-                func_00457DD0__00426A80((s32) &sp10, 2);
+                func_00457DD0__00426A80((s32) sp10, 2);
                 func_00457DD0__00426A80((s32) sp, 2);
             }
             var_16 = var_20;

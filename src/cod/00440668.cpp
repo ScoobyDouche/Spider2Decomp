@@ -985,7 +985,40 @@ extern "C" s32 func_00446248(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 84/84 seeds, cover 0.98 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00446294(...);
+extern "C" void func_002F3F70__00446294(void *, s32, s32, void *, s32) __asm__("func_002F3F70");
+extern "C" void func_002F408C__00446294(void *, s32, s32, void *, s32) __asm__("func_002F408C");
+
+extern "C" void func_00446294(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
+                  s32 param_5) {
+  int iVar1;
+  u32 uVar2;
+  int *piVar3;
+  u32 *puVar4;
+  int iVar5;
+  
+  iVar5 = (int)param_1;
+  func_002F3F70__00446294(iVar5 + 8,param_2,iVar5 + 8,param_5,param_1);
+  func_002F408C__00446294(iVar5 + 0x10,param_2,iVar5 + 0x10,param_5,param_1);
+  puVar4 = (u32 *)param_5;
+  uVar2 = 4 - (*puVar4 & 3);
+  if (uVar2 < 4) {
+    *puVar4 = *puVar4 + uVar2;
+  }
+  iVar1 = *(int *)*puVar4;
+  piVar3 = (int *)*puVar4 + 1;
+  *puVar4 = (u32)piVar3;
+  *(int **)(iVar5 + 0x18) = piVar3;
+  *puVar4 = *puVar4 + iVar1;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446294);
+#endif
 
 struct E446 { char pad[0x24]; s32 flags; };
 struct IB446 { E446 *p; IB446(E446 *x) : p(x) {} IB446() {} bool operator!=(const IB446 &o) const { return p != o.p; } };

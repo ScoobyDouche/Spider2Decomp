@@ -295,7 +295,7 @@ extern "C" void *func_0022DFC0(void *arg0, void *arg1, void *arg2, s32 *arg3, vo
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;
     struct { f32 x, y, z; } spv50;
-    f32 sp60;
+    f32 sp60[4];
     f32 *var_3;
     f32 temp_f0;
     f32 temp_f0_10;
@@ -398,10 +398,10 @@ extern "C" void *func_0022DFC0(void *arg0, void *arg1, void *arg2, s32 *arg3, vo
             }
             if (var_2_2 != 0) {
                 temp_2 = M2C_FIELD(arg1, void **, 0x28);
-                sp60 = 0.1f;
+                sp60[0] = 0.1f;
                 var_3 = temp_2 + 0x24;
                 if (M2C_FIELD(temp_2, f32 *, 0x24) < 0.1f) {
-                    var_3 = &sp60;
+                    var_3 = sp60;
                 }
                 temp_f0_7 = *var_3;
                 temp_2_2 = arg2 + 0xC;

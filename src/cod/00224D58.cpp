@@ -17,9 +17,9 @@ extern "C" M2C_UNK D_00639E80__00224D58 __asm__("D_00639E80");
 
 extern "C" s32 func_00224D58(void *arg0, s64 *arg1, s64 *arg2, s32 arg3) {
     s64 sp[2];
-    s64 sp10;
-    s64 sp20;
-    s64 sp30;
+    s64 sp10[2];
+    s64 sp20[2];
+    s64 sp30[4];
     s32 temp_16;
     s32 var_2;
     s32 var_2_2;
@@ -34,7 +34,7 @@ extern "C" s32 func_00224D58(void *arg0, s64 *arg1, s64 *arg2, s32 arg3) {
     void *temp_3;
 
     func_00457A7C__00224D58(sp);
-    func_00457A7C__00224D58(&sp10);
+    func_00457A7C__00224D58(sp10);
     if (arg3 != 0) {
         goto block_4;
     }
@@ -43,17 +43,17 @@ extern "C" s32 func_00224D58(void *arg0, s64 *arg1, s64 *arg2, s32 arg3) {
         goto block_3;
     }
     temp_2 = M2C_FIELD(temp_17, void **, 4);
-    M2C_FIELD(temp_2, M2C_UNK (**)(s64 *, void *, M2C_UNK *, M2C_UNK), 0x2C)(&sp20, temp_17 + M2C_FIELD(temp_2, s16 *, 0x28), &D_00638568__00224D58, 0);
-    func_00457E14__00224D58(sp, &sp20);
-    func_00457DD0__00224D58(&sp20, 2);
+    M2C_FIELD(temp_2, M2C_UNK (**)(s64 *, void *, M2C_UNK *, M2C_UNK), 0x2C)(sp20, temp_17 + M2C_FIELD(temp_2, s16 *, 0x28), &D_00638568__00224D58, 0);
+    func_00457E14__00224D58(sp, sp20);
+    func_00457DD0__00224D58(sp20, 2);
     temp_3 = M2C_FIELD(temp_17, void **, 4);
-    func_00457E60__00224D58(&sp10, *((M2C_UNK *)((u8 *)&D_00608D78__00224D58 + (M2C_FIELD(temp_3, s32 (**)(void *), 0x1C)(temp_17 + M2C_FIELD(temp_3, s16 *, 0x18)) * 4))));
+    func_00457E60__00224D58(sp10, *((M2C_UNK *)((u8 *)&D_00608D78__00224D58 + (M2C_FIELD(temp_3, s32 (**)(void *), 0x1C)(temp_17 + M2C_FIELD(temp_3, s16 *, 0x18)) * 4))));
 block_3:
 block_4:
-    func_003B2608__00224D58(&sp30, &D_00639E70__00224D58, 0x33);
+    func_003B2608__00224D58(sp30, &D_00639E70__00224D58, 0x33);
     var_6 = 0;
     var_5 = arg1;
-    var_4 = &sp30;
+    var_4 = sp30;
 loop_5:
     var_6 += 1;
     if (*var_5 != *var_4) {
@@ -78,10 +78,10 @@ block_11:
     var_2_2 = 0;
     goto block_16;
 block_12:
-    func_003B2608__00224D58(&sp20, &D_00639E80__00224D58, 0x33);
+    func_003B2608__00224D58(sp20, &D_00639E80__00224D58, 0x33);
     var_6 = 0;
     var_5_3 = arg1;
-    var_4_2 = &sp20;
+    var_4_2 = sp20;
 loop_13:
     var_6 += 1;
     if (*var_5_3 != *var_4_2) {
@@ -100,14 +100,14 @@ block_16:
     goto block_20;
 block_18:
     temp_16 = func_001C8B68__00224D58(arg0, arg1, arg2, arg3);
-    func_00457DD0__00224D58(&sp10, 2);
+    func_00457DD0__00224D58(sp10, 2);
     func_00457DD0__00224D58(sp, 2);
     return temp_16;
 block_20:
-    var_5_2 = &sp10;
+    var_5_2 = sp10;
 block_21:
     func_00457E14__00224D58(arg2, var_5_2, var_6);
-    func_00457DD0__00224D58(&sp10, 2);
+    func_00457DD0__00224D58(sp10, 2);
     func_00457DD0__00224D58(sp, 2);
     return 1;
 }

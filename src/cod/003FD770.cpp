@@ -143,7 +143,43 @@ extern "C" void func_003FE088(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE0AC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_003C7EF0__003FE244(s32) __asm__("func_003C7EF0");
+extern "C" void func_003FE244(s32 arg0) {
+    s32 temp_4;
+    s32 temp_4_2;
+    s32 var_17;
+    void *var_16;
+
+    var_16 = arg0 + 0x40;
+    var_17 = 0;
+loop_1:
+    temp_4 = M2C_FIELD(var_16, s32 *, -0x18);
+    if (temp_4 == 0) {
+        goto block_3;
+    }
+    func_003C7EF0__003FE244(temp_4);
+block_3:
+    M2C_FIELD(var_16, s32 *, -0x18) = 0;
+    temp_4_2 = M2C_FIELD(var_16, s32 *, 0);
+    if (temp_4_2 == 0) {
+        goto block_5;
+    }
+    func_003C7EF0__003FE244(temp_4_2);
+block_5:
+    M2C_FIELD(var_16, s32 *, 0) = 0;
+    var_17 += 1;
+    var_16 += 4;
+    if (var_17 < 6) {
+        goto loop_1;
+    }
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE244);
+#endif
 
 extern "C" s16 func_003FE244__003FE2B0(void *) __asm__("func_003FE244");
 extern "C" void func_003FE2B0(void *arg0, u32 arg1)

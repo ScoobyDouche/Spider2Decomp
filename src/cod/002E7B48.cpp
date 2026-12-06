@@ -10,7 +10,7 @@ extern "C" void func_0030AD58__002E7B48(void *) __asm__("func_0030AD58");
 extern "C" void func_002E7B48(void *arg0) {
     s64 sp[2];
     struct { f32 x, y, z; } spv10;
-    f32 sp20;
+    f32 sp20[4];
     void *temp_16;
     void *temp_16_2;
     void *temp_16_3;
@@ -25,7 +25,7 @@ extern "C" void func_002E7B48(void *arg0) {
     temp_16_3 = temp_16_2 + 0x10;
     spv10.y = M2C_FIELD(temp_16_3, f32 *, 4);
     spv10.z = M2C_FIELD(temp_16_3, f32 *, 8);
-    func_002E1AB4__002E7B48(&sp20, &spv10.x, sp);
+    func_002E1AB4__002E7B48(sp20, &spv10.x, sp);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/002E7B48", func_002E7B48);

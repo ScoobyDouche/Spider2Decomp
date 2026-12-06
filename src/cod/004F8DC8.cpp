@@ -7141,7 +7141,7 @@ extern "C" M2C_UNK D_0067A198__0051031C __asm__("D_0067A198");
 
 extern "C" s32 *func_0051031C(s32 arg0) {
     s64 sp[32];
-    s32 sp100;
+    s32 sp100[4];
     s32 *temp_2;
     s32 temp_2_3;
     void *temp_2_2;
@@ -7157,9 +7157,9 @@ extern "C" s32 *func_0051031C(s32 arg0) {
     *temp_2 = temp_2_3;
     if (temp_2_3 != 0) {
         func_003FCFB8__0051031C(sp, 0x100, &D_0067A198__0051031C, &D_00611D78__0051031C, arg0 + 4);
-        if (func_004D3358__0051031C(sp, &sp100, 1, 0) != 0) {
-            func_00510044__0051031C(sp100, temp_2);
-            func_004D3480__0051031C(&sp100);
+        if (func_004D3358__0051031C(sp, sp100, 1, 0) != 0) {
+            func_00510044__0051031C(sp100[0], temp_2);
+            func_004D3480__0051031C(sp100);
             func_004D2E74__0051031C(&D_00611088__0051031C, *temp_2 + 0x80, temp_2);
             return temp_2;
         }

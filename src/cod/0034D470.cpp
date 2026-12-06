@@ -15,9 +15,9 @@ extern "C" s32 func_004580C8__0034D988(void *, s32, s32) __asm__("func_004580C8"
 extern "C" f32 func_0034D988(s8 *arg0, s32 arg1, f32 fparg0, f32 fparg1) {
     s64 sp[2];
     M2C_UNK sp10[4];
-    s32 sp20;
-    s32 sp30;
-    s32 sp40;
+    s32 sp20[4];
+    s32 sp30[4];
+    s32 sp40[4];
     f32 temp_f20;
     f32 var_f20;
     f32 var_f20_2;
@@ -42,12 +42,12 @@ block_3:
     }
     var_7 = temp_2 + (*(s32 *)((u8 *)sp + 0x4));
 block_5:
-    func_00457F78__0034D988((s32) &sp20, sp, var_17, var_7 - var_17);
-    func_00457AB0__0034D988((s32) sp10, sp20, -1);
+    func_00457F78__0034D988((s32) sp20, sp, var_17, var_7 - var_17);
+    func_00457AB0__0034D988((s32) sp10, sp20[0], -1);
     temp_f20 = var_f20_2 + func_0034DE78__0034D988(sp10, arg1, fparg0);
-    func_00457DD0__0034D988((s32) &sp20, 2);
-    var_17 = temp_2 + func_0034D470__0034D988((*(s32 *)((u8 *)sp + 0x0)) + temp_2, &sp40, (s32) sp);
-    func_00457AB0__0034D988((s32) sp10, sp40, -1);
+    func_00457DD0__0034D988((s32) sp20, 2);
+    var_17 = temp_2 + func_0034D470__0034D988((*(s32 *)((u8 *)sp + 0x0)) + temp_2, sp40, (s32) sp);
+    func_00457AB0__0034D988((s32) sp10, sp40[0], -1);
     var_f20_2 = temp_f20 + func_0034DE78__0034D988(sp10, 4, fparg1);
 loop_6:
     if (var_17 < 0) {
@@ -62,10 +62,10 @@ loop_6:
     }
 block_9:
     temp_6 = (var_17 > -1) ? var_17 : (var_17 + (*(s32 *)((u8 *)sp + 0x4)));
-    func_00457F78__0034D988((s32) &sp30, sp, temp_6, (((*(s32 *)((u8 *)sp + 0x4)) > -1) ? (*(s32 *)((u8 *)sp + 0x4)) : ((*(s32 *)((u8 *)sp + 0x4)) * 2)) - temp_6);
-    func_00457AB0__0034D988((s32) sp10, sp30, -1);
+    func_00457F78__0034D988((s32) sp30, sp, temp_6, (((*(s32 *)((u8 *)sp + 0x4)) > -1) ? (*(s32 *)((u8 *)sp + 0x4)) : ((*(s32 *)((u8 *)sp + 0x4)) * 2)) - temp_6);
+    func_00457AB0__0034D988((s32) sp10, sp30[0], -1);
     var_f20 = var_f20_2 + func_0034DE78__0034D988(sp10, arg1, fparg0);
-    func_00457DD0__0034D988((s32) &sp30, 2);
+    func_00457DD0__0034D988((s32) sp30, 2);
     goto block_11;
 block_10:
     func_00457AB0__0034D988((s32) sp10, (*(s32 *)((u8 *)sp + 0x0)), -1);

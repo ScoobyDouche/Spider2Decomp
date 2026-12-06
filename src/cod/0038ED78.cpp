@@ -2165,7 +2165,37 @@ extern "C" void func_0039131C(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 1.00 */
+/* equivalent: eq 64/64 seeds, cover 0.93 */
+/* ghidra */
+typedef void code__00391338(...);
+extern "C" int D_005E4FF0__00391338 __asm__("D_005E4FF0");
+extern "C" s32 func_003DC470__00391338(s32, s32, s32) __asm__("func_003DC470");
+
+extern "C" u32 func_00391338(int param_1,s32 param_2) {
+  u32 uVar1;
+  s32 lVar2;
+  
+  if (*(int *)(param_1 + 8) == 0) {
+    if (*(int *)((int)param_2 + 0x10) != D_005E4FF0__00391338) {
+      *(int *)((int)param_2 + 0x10) = D_005E4FF0__00391338;
+      lVar2 = func_003DC470__00391338(param_2,param_1 + 0xc,param_1 + 0x18);
+      if (lVar2 != 0) {
+        *(u32 *)(param_1 + 8) = 1;
+        return 3;
+      }
+    }
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 3;
+  }
+  return uVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00391338);
+#endif
 
 extern "C" M2C_UNK func_0038ED78(M2C_UNK, M2C_UNK);
 

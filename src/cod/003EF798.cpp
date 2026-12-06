@@ -53,7 +53,7 @@ extern "C" void func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f3
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
     f32 sp40;
-    f32 sp44;
+    f32 sp44[3];
     f32 *var_2;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -115,11 +115,11 @@ extern "C" void func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f3
     spv10.z = temp_f5;
     if ((temp_f1 != 0.0f) && ((temp_f1 * temp_f20) < 0.7f)) {
         temp_f0 = 0.7f / temp_f1;
-        sp44 = 1.0f;
+        sp44[0] = 1.0f;
         var_2 = &sp40;
         sp40 = temp_f0;
         if (temp_f0 > 1.0f) {
-            var_2 = &sp44;
+            var_2 = sp44;
         }
         temp_f0_2 = *var_2;
         temp_f1_2 = temp_f0_2 * temp_f5;

@@ -153,7 +153,7 @@ extern "C" s32 func_0044F148(void *arg0, s32 arg1, f32 fparg0) {
     struct { f32 x, y, z; } spv10;
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
-    s32 sp40;
+    s32 sp40[4];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -198,8 +198,8 @@ extern "C" s32 func_0044F148(void *arg0, s32 arg1, f32 fparg0) {
             } else {
                 var_2_2 = 0;
             }
-            sp40 = var_2_2;
-            temp_2_3 = func_0040FDC8__0044F148(&sp40);
+            sp40[0] = var_2_2;
+            temp_2_3 = func_0040FDC8__0044F148(sp40);
             if (temp_2_3 != 0) {
                 if (M2C_FIELD(temp_2_3, s32 *, 8) & 0x10000000) {
                     func_0030AD58__0044F148((void *) temp_2_3);

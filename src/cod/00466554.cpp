@@ -586,7 +586,7 @@ extern "C" M2C_UNK D_0066AE98__00467090 __asm__("D_0066AE98");
 
 extern "C" s32 func_00467090(s32 arg0) {
     s64 sp[4];
-    M2C_UNK *sp20;
+    M2C_UNK *sp20[4];
     void **temp_18;
     void *temp_17;
 
@@ -594,11 +594,11 @@ extern "C" s32 func_00467090(s32 arg0) {
     if (temp_18 != NULL) {
         temp_17 = *temp_18;
         D_006090E4__00467090 = NULL;
-        sp20 = &D_0066AE98__00467090;
+        sp20[0] = &D_0066AE98__00467090;
         func_003B2514__00467090(sp, (s32) &D_0066AE98__00467090);
-        func_0041D874__00467090(temp_17, temp_18, (s32) &sp20, 4, (s32) sp);
+        func_0041D874__00467090(temp_17, temp_18, (s32) sp20, 4, (s32) sp);
         if (arg0 != 0) {
-            func_00457E60__00467090(arg0, (s32) sp20);
+            func_00457E60__00467090(arg0, (s32) sp20[0]);
         }
         return 1;
     }

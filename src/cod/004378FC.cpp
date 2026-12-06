@@ -392,7 +392,7 @@ extern "C" s32 func_00438964(void *arg0, void *arg1, void *arg2, void *arg3, voi
     struct { f32 x, y, z; } spv60;
     struct { f32 x, y, z; } spv70;
     f32 sp7C;
-    f32 sp80;
+    f32 sp80[4];
     f32 *var_2;
     f32 *var_2_2;
     f32 *var_2_3;
@@ -459,7 +459,7 @@ extern "C" s32 func_00438964(void *arg0, void *arg1, void *arg2, void *arg3, voi
     temp_f19 = M2C_FIELD(arg1, f32 *, 4);
     temp_f15 = M2C_FIELD(arg1, f32 *, 8);
     temp_f17 = M2C_FIELD(arg1, f32 *, 0);
-    sp80 = -1.0f;
+    sp80[0] = -1.0f;
     sp7C = -1.0f;
     spv70.z = 0.0f;
     spv0.x = temp_f16;
@@ -538,7 +538,7 @@ extern "C" s32 func_00438964(void *arg0, void *arg1, void *arg2, void *arg3, voi
             spv30.z = temp_f2_2;
             spv40.y = temp_f0_5;
             if (((temp_f3_3 * temp_f3_3) + (temp_f2_2 * temp_f2_2)) <= temp_f20) {
-                sp80 = temp_f5_4;
+                sp80[0] = temp_f5_4;
             }
         }
     }
@@ -581,26 +581,26 @@ extern "C" s32 func_00438964(void *arg0, void *arg1, void *arg2, void *arg3, voi
             }
             spv70.z = *var_2_2;
         }
-        if (sp80 >= 0.0f) {
+        if (sp80[0] >= 0.0f) {
             var_2_3 = &spv70.z;
-            if (sp80 < spv70.z) {
-                var_2_3 = &sp80;
+            if (sp80[0] < spv70.z) {
+                var_2_3 = sp80;
             }
             var_f0 = *var_2_3;
             goto block_44;
         }
     } else if (sp7C >= 0.0f) {
         spv70.z = sp7C;
-        if (sp80 >= 0.0f) {
+        if (sp80[0] >= 0.0f) {
             var_2_4 = &spv70.z;
-            if (sp80 < sp7C) {
-                var_2_4 = &sp80;
+            if (sp80[0] < sp7C) {
+                var_2_4 = sp80;
             }
             var_f0 = *var_2_4;
             goto block_44;
         }
     } else {
-        var_f0 = sp80;
+        var_f0 = sp80[0];
         if (var_f0 >= 0.0f) {
 block_44:
             spv70.z = var_f0;
@@ -643,7 +643,7 @@ extern "C" s32 func_00438F04(void *arg0, void *arg1, void *arg2, void *arg3, voi
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;
     f32 sp50;
-    f32 sp54;
+    f32 sp54[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -686,7 +686,7 @@ extern "C" s32 func_00438F04(void *arg0, void *arg1, void *arg2, void *arg3, voi
     f32 temp_f9_2;
     s32 var_2;
 
-    func_004334B0__00438F04((s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3, &sp50, (s32) &sp54);
+    func_004334B0__00438F04((s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3, &sp50, (s32) sp54);
     temp_f15 = M2C_FIELD(arg0, f32 *, 8);
     temp_f13 = M2C_FIELD(arg0, f32 *, 0);
     temp_f18 = M2C_FIELD(arg1, f32 *, 8);
@@ -698,14 +698,14 @@ extern "C" s32 func_00438F04(void *arg0, void *arg1, void *arg2, void *arg3, voi
     temp_f1 = M2C_FIELD(arg3, f32 *, 0) - temp_f9;
     temp_f3 = M2C_FIELD(arg3, f32 *, 8) - temp_f11;
     temp_f10 = M2C_FIELD(arg2, f32 *, 4);
-    temp_f5 = sp54 * temp_f1;
+    temp_f5 = sp54[0] * temp_f1;
     spv40.z = temp_f3;
     temp_f2 = M2C_FIELD(arg3, f32 *, 4) - temp_f10;
-    temp_f3_2 = sp54 * temp_f3;
+    temp_f3_2 = sp54[0] * temp_f3;
     temp_f8 = temp_f9 + temp_f5;
     spv30.x = temp_f5;
     spv40.x = temp_f1;
-    temp_f0 = sp54 * temp_f2;
+    temp_f0 = sp54[0] * temp_f2;
     temp_f5_2 = temp_f11 + temp_f3_2;
     temp_f9_2 = temp_f13 + (sp50 * (temp_f16 - temp_f13));
     spv30.z = temp_f3_2;

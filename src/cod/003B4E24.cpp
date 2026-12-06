@@ -61,7 +61,7 @@ extern "C" void func_00457DD0__003B5254(void *, M2C_UNK) __asm__("func_00457DD0"
 
 extern "C" void func_003B5254(s32 arg0, void *arg1) {
     s64 sp[2];
-    s32 *sp10;
+    s32 *sp10[4];
     s32 temp_16_2;
     s32 temp_2;
     s32 temp_4;
@@ -75,8 +75,8 @@ extern "C" void func_003B5254(s32 arg0, void *arg1) {
     func_00457AB0__003B5254(sp, arg0 + 0x10, -1);
     func_003B6774__003B5254(temp_16, sp);
     func_00457DD0__003B5254(sp, 2);
-    sp10 = NULL;
-    func_003C9E4C__003B5254(&sp10, temp_16 + M2C_FIELD(temp_16, s32 *, 0x14), temp_16, 0, 0, 0, 0, 0);
+    sp10[0] = NULL;
+    func_003C9E4C__003B5254(sp10, temp_16 + M2C_FIELD(temp_16, s32 *, 0x14), temp_16, 0, 0, 0, 0, 0);
     var_17 = 0x33;
 loop_1:
     var_17 -= 1;
@@ -85,20 +85,20 @@ loop_1:
     }
     temp_2 = M2C_FIELD(temp_16, s32 *, 0x18);
     var_17_2 = 0;
-    func_003B57E4__003B5254(sp10, temp_19, M2C_FIELD(temp_19, s32 *, 0x2C) + temp_2, M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD(temp_16, s32 *, 0x1C) - temp_2, M2C_FIELD(temp_16, s32 *, 0x20));
+    func_003B57E4__003B5254(sp10[0], temp_19, M2C_FIELD(temp_19, s32 *, 0x2C) + temp_2, M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD(temp_16, s32 *, 0x1C) - temp_2, M2C_FIELD(temp_16, s32 *, 0x20));
     if (M2C_FIELD(arg1, u32 *, 0x34) == 0) {
         goto block_5;
     }
 loop_3:
-    temp_16_2 = func_003B3658__003B5254(M2C_FIELD(arg1, s32 *, 0x30) + var_17_2, sp10);
+    temp_16_2 = func_003B3658__003B5254(M2C_FIELD(arg1, s32 *, 0x30) + var_17_2, sp10[0]);
     temp_4 = (var_17_2 & 0xFFFF) * 4;
     var_17_2 += 1;
-    *(s32 *)(*sp10 + temp_4) = M2C_FIELD(func_003B53DC__003B5254(arg0, temp_16_2, func_003B3688__003B5254(temp_19)), s32 *, 0x30);
+    *(s32 *)(*sp10[0] + temp_4) = M2C_FIELD(func_003B53DC__003B5254(arg0, temp_16_2, func_003B3688__003B5254(temp_19)), s32 *, 0x30);
     if (var_17_2 < (u32) M2C_FIELD(arg1, u32 *, 0x34)) {
         goto loop_3;
     }
 block_5:
-    func_003B5794__003B5254(temp_19 + 0x30, sp10);
+    func_003B5794__003B5254(temp_19 + 0x30, sp10[0]);
     if (arg1 == NULL) {
         goto block_7;
     }

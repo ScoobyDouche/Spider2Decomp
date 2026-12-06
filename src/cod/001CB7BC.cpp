@@ -248,7 +248,65 @@ extern "C" void func_001CBAC0(void *arg0) {
     func_001C8BA0(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 102/102 seeds, cover 0.97 */
+/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* ghidra */
+typedef void code_001CBB30(...);
+extern "C" void func_001C8BCC__001CBB30(void *, s32, s32) __asm__("func_001C8BCC");
+
+extern "C" void func_001CBB30(void *param_1,s32 param_2,s32 param_3,s32 param_4,void *param_5) {
+  int iVar1;
+  u32 uVar2;
+  int *piVar3;
+  char *pcVar4;
+  u32 uVar5;
+  
+  func_001C8BCC__001CBB30(param_1,param_2,param_3);
+  uVar2 = 4 - (*(u32 *)((int)param_5 + 4) & 3);
+  if (uVar2 < 4) {
+    *(u32 *)((int)param_5 + 4) = *(u32 *)((int)param_5 + 4) + uVar2;
+  }
+  iVar1 = **(int **)((int)param_5 + 4);
+  piVar3 = *(int **)((int)param_5 + 4) + 1;
+  *(int **)((int)param_5 + 4) = piVar3;
+  *(int **)((int)param_1 + 0x70) = piVar3;
+  uVar5 = *(int *)((int)param_5 + 4) + iVar1;
+  uVar2 = 4 - (uVar5 & 3);
+  *(u32 *)((int)param_5 + 4) = uVar5;
+  if (uVar2 < 4) {
+    *(u32 *)((int)param_5 + 4) = uVar5 + uVar2;
+  }
+  iVar1 = **(int **)((int)param_5 + 4);
+  piVar3 = *(int **)((int)param_5 + 4) + 1;
+  *(int **)((int)param_5 + 4) = piVar3;
+  *(int **)((int)param_1 + 0x74) = piVar3;
+  *(int *)((int)param_5 + 4) = *(int *)((int)param_5 + 4) + iVar1;
+  if (*(char **)((int)param_1 + 0x70) == (char *)0x0) {
+    pcVar4 = *(char **)((int)param_1 + 0x74);
+  }
+  else {
+    if (**(char **)((int)param_1 + 0x70) == '\0') {
+      *(u32 *)((int)param_1 + 0x70) = 0;
+    }
+    pcVar4 = *(char **)((int)param_1 + 0x74);
+  }
+  if (pcVar4 == (char *)0x0) {
+    *(u8 *)((int)param_1 + 0x8d) = 0;
+  }
+  else {
+    if (*pcVar4 == '\0') {
+      *(u32 *)((int)param_1 + 0x74) = 0;
+    }
+    *(u8 *)((int)param_1 + 0x8d) = 0;
+  }
+  *(u8 *)((int)param_1 + 0x86) = 0;
+  *(u8 *)((int)param_1 + 0x87) = 0;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CBB30);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CBC34);
 

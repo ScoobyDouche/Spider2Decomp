@@ -31,7 +31,7 @@ extern "C" M2C_UNK D_00680D08__0013647C __asm__("D_00680D08");
 
 extern "C" void func_0013647C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s64 sp[4];
-    f32 sp20;
+    f32 sp20[8];
     void *temp_2;
     void *temp_4;
 
@@ -41,9 +41,9 @@ extern "C" void func_0013647C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     temp_4 = arg0 + 0x38;
     M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
     M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x38) = sp20;
-    M2C_FIELD(temp_4, f32 *, 4) = (f32) M2C_FIELD(&sp20, f32 *, 4);
-    M2C_FIELD(temp_4, f32 *, 8) = (f32) M2C_FIELD(&sp20, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x38) = sp20[0];
+    M2C_FIELD(temp_4, f32 *, 4) = (f32) M2C_FIELD(sp20, f32 *, 4);
+    M2C_FIELD(temp_4, f32 *, 8) = (f32) M2C_FIELD(sp20, f32 *, 8);
     M2C_FIELD(arg0, s8 *, 0x46) = 1;
 }
 #else

@@ -360,7 +360,7 @@ extern "C" void func_004B2494(s32, void *arg1) {
     f32 sp28;
     f32 sp2C;
     s32 sp30;
-    s32 sp34;
+    s32 sp34[3];
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_2;
@@ -450,14 +450,14 @@ extern "C" void func_004B2494(s32, void *arg1) {
         sp28 = temp_f5;
         temp_9 = ((s32) ((s32) (temp_f5 * 255.0f) + 1) >> 1) << 0x10;
         M2C_FIELD(temp_2_2, s32 *, 0x24) = (s32) (((s32) ((s32) (temp_f0 * 255.0f) + 1) >> 1) | (((s32) ((s32) (temp_f1_2 * 255.0f) + 1) >> 1) << 8) | temp_9 | temp_10);
-        func_00511BC0__004B2494(M2C_FIELD(temp_2_2, s32 *, 0xC), M2C_FIELD(temp_2_2, M2C_UNK **, 8), &sp30, &sp34, 0, temp_9, temp_10, M2C_FIELD(temp_2_2, f32 *, 0x1C), M2C_FIELD(temp_2_2, f32 *, 0x20));
+        func_00511BC0__004B2494(M2C_FIELD(temp_2_2, s32 *, 0xC), M2C_FIELD(temp_2_2, M2C_UNK **, 8), &sp30, sp34, 0, temp_9, temp_10, M2C_FIELD(temp_2_2, f32 *, 0x1C), M2C_FIELD(temp_2_2, f32 *, 0x20));
         temp_16 = 0x100 - sp30;
         var_f1 = (f32) temp_16;
         if (temp_16 < 0) {
             var_f1 += 4294967296.0f;
         }
         M2C_FIELD(temp_2_2, f32 *, 0x10) = (f32) (var_f1 * 0.5f);
-        temp_2_4 = 0x40 - sp34;
+        temp_2_4 = 0x40 - sp34[0];
         var_f1_2 = (f32) temp_2_4;
         if (temp_2_4 < 0) {
             var_f1_2 += 4294967296.0f;

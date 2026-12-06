@@ -87,7 +87,7 @@ extern "C" f32 func_0031F57C(void *arg0) {
     s64 sp[2];
     f32 sp10;
     f32 sp14;
-    f32 sp18;
+    f32 sp18[2];
     f32 *var_2;
     f32 *var_3;
     f32 temp_f0;
@@ -112,11 +112,11 @@ extern "C" f32 func_0031F57C(void *arg0) {
     temp_cond = temp_f1 < temp_f0;
     sp10 = temp_f1;
     sp14 = temp_f0;
-    sp18 = temp_f2;
+    sp18[0] = temp_f2;
     if (temp_cond) {
         var_3 = &sp14;
     }
-    var_2 = &sp18;
+    var_2 = sp18;
     if (temp_f2 < *var_3) {
         var_2 = var_3;
     }

@@ -150,19 +150,19 @@ extern "C" M2C_UNK func_0058BA2C__0046F04C(void *, M2C_UNK32 *, M2C_UNK) __asm__
 
 extern "C" s32 func_0046F04C(s32 arg0, void *arg1) {
     s64 sp[2];
-    M2C_UNK32 sp10;
+    M2C_UNK32 sp10[4];
     void *temp_16;
     void *temp_2;
 
-    sp10 = 0;
+    sp10[0] = 0;
     temp_2 = M2C_FIELD(arg1, void **, 0x104);
     temp_16 = temp_2 - 8;
     M2C_FIELD(arg1, void **, 0x104) = temp_16;
     func_00457AB0__0046F04C((s32) sp, M2C_FIELD(temp_2, s32 *, -8), -1);
     if (func_00458088__0046F04C(sp, M2C_FIELD(temp_16, s32 *, 4), 0) != -1) {
-        sp10 = 0x3F800000;
+        sp10[0] = 0x3F800000;
     }
-    func_0058BA2C__0046F04C(M2C_FIELD(arg1, void **, 0x104), &sp10, 4);
+    func_0058BA2C__0046F04C(M2C_FIELD(arg1, void **, 0x104), sp10, 4);
     M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
     func_00457DD0__0046F04C((s32) sp, 2);
     return 1;
@@ -440,7 +440,7 @@ extern "C" void *D_00608308__0046F708 __asm__("D_00608308");
 
 extern "C" s32 func_0046F708(s32 arg0, void *arg1) {
     s64 sp[2];
-    s8 sp10;
+    s8 sp10[16];
     void *temp_16;
     void *temp_2;
 
@@ -448,11 +448,11 @@ extern "C" s32 func_0046F708(s32 arg0, void *arg1) {
     temp_16 = temp_2 - 8;
     M2C_FIELD(arg1, void **, 0x104) = temp_16;
     func_00457AB0__0046F708((s32) sp, M2C_FIELD(temp_2, s32 *, -8), -1);
-    sp10 = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 3) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 1) = 0xFF;
-    M2C_FIELD(&sp10, s8 *, 2) = 0xFF;
-    func_003F7C5C__0046F708(M2C_FIELD(M2C_FIELD(D_00608308__0046F708, void **, 0x78), s32 *, 0x78), (s32) sp, (s32) sp10, M2C_FIELD(temp_16, f32 *, 4));
+    sp10[0] = 0xFF;
+    M2C_FIELD(sp10, s8 *, 3) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 1) = 0xFF;
+    M2C_FIELD(sp10, s8 *, 2) = 0xFF;
+    func_003F7C5C__0046F708(M2C_FIELD(M2C_FIELD(D_00608308__0046F708, void **, 0x78), s32 *, 0x78), (s32) sp, (s32) sp10[0], M2C_FIELD(temp_16, f32 *, 4));
     return 1;
 }
 #else

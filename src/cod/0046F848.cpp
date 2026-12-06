@@ -403,15 +403,15 @@ extern "C" void *D_00608314__00470290 __asm__("D_00608314");
 
 extern "C" s32 func_00470290(s32 arg0, void *arg1) {
     s64 sp[4];
-    s32 sp20;
+    s32 sp20[4];
     void *temp_3;
 
-    sp20 = 0;
+    sp20[0] = 0;
     temp_3 = M2C_FIELD(arg1, void **, 0x104);
     M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
     func_003B2608__00470290(sp, M2C_FIELD(temp_3, s32 *, -4), 0x33);
-    func_003EC23C__00470290(M2C_FIELD(D_00608314__00470290, s32 *, 0x138), (s32) sp, (s32) &sp20, 1);
-    func_0058BA2C__00470290(M2C_FIELD(arg1, void **, 0x104), &sp20, 4);
+    func_003EC23C__00470290(M2C_FIELD(D_00608314__00470290, s32 *, 0x138), (s32) sp, (s32) sp20, 1);
+    func_0058BA2C__00470290(M2C_FIELD(arg1, void **, 0x104), sp20, 4);
     M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
     return 1;
 }
@@ -3778,7 +3778,7 @@ extern "C" s32 func_00475C00(s32 arg0, void *arg1) {
     M2C_UNK32 sp8C;
     struct { f32 x, y, z; } spv90;
     f32 sp9C;
-    s32 spA0;
+    s32 spA0[4];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -3814,8 +3814,8 @@ extern "C" s32 func_00475C00(s32 arg0, void *arg1) {
     if (!(temp_2 != 0)) {
         return 1;
     }
-    spA0 = M2C_FIELD(temp_16, s32 *, -0x1C);
-    func_0040FD8C__00475C00(&spA0);
+    spA0[0] = M2C_FIELD(temp_16, s32 *, -0x1C);
+    func_0040FD8C__00475C00(spA0);
     temp_2_2 = temp_16 - 0x18;
     temp_3 = temp_16 - 0xC;
     temp_f2 = M2C_FIELD(temp_16, f32 *, -0x18);

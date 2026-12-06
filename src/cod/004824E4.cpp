@@ -1,45 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" s32 func_0040FCB8__004824E4(s32) __asm__("func_0040FCB8");
-extern "C" s32 func_00422700__004824E4(s32, M2C_UNK *) __asm__("func_00422700");
-extern "C" M2C_UNK func_00457AB0__004824E4(void *, s32, M2C_UNK) __asm__("func_00457AB0");
-extern "C" M2C_UNK func_00457DD0__004824E4(void *, M2C_UNK) __asm__("func_00457DD0");
-extern "C" M2C_UNK func_0058BA2C__004824E4(s32, s32 *, M2C_UNK) __asm__("func_0058BA2C");
-extern "C" M2C_UNK D_0066AE98__004824E4 __asm__("D_0066AE98");
-
-extern "C" s32 func_004824E4(s32, void *arg1) {
-    s64 sp[2];
-    s32 sp10;
-    s32 sp14;
-    s32 *var_5;
-    s32 temp_16;
-    s32 temp_2;
-    s32 temp_4;
-
-    temp_4 = M2C_FIELD(arg1, s32 *, 0x104) - 4;
-    M2C_FIELD(arg1, s32 *, 0x104) = temp_4;
-    temp_2 = func_0040FCB8__004824E4(temp_4);
-    if (temp_2 != 0) {
-        temp_16 = M2C_FIELD(arg1, s32 *, 0x108);
-        func_00457AB0__004824E4(sp, temp_2 + 0x10, -1);
-        sp10 = func_00422700__004824E4(temp_16, (*(s32 *)((u8 *)sp + 0x0)));
-        func_00457DD0__004824E4(sp, 2);
-        var_5 = &sp10;
-    } else {
-        __typeof__(M2C_FIELD(arg1, s32 *, 0x108)) sm2_h26_0 = M2C_FIELD(arg1, s32 *, 0x108);
-        sp14 = func_00422700__004824E4(sm2_h26_0, &D_0066AE98__004824E4);
-        var_5 = &sp14;
-    }
-    func_0058BA2C__004824E4(M2C_FIELD(arg1, s32 *, 0x104), var_5, 4);
-    M2C_FIELD(arg1, s32 *, 0x104) = (s32) (M2C_FIELD(arg1, s32 *, 0x104) + 4);
-    return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_004824E4);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

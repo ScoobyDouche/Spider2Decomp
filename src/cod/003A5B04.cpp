@@ -179,62 +179,7 @@ extern "C" void func_003A817C(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A8184);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 141/141 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_003D73B8__003A86B8(void *, s32) __asm__("func_003D73B8");
-extern "C" void * func_003D8BB0__003A86B8(void *) __asm__("func_003D8BB0");
-extern "C" s32 func_003D8BBC__003A86B8(void *) __asm__("func_003D8BBC");
-extern "C" s32 func_003D8C14__003A86B8(void *) __asm__("func_003D8C14");
-extern "C" s32 func_0040FD8C__003A86B8(void *) __asm__("func_0040FD8C");
-extern "C" void func_003A86B8(s32 arg0) {
-    s32 sp[1];
-    s32 sp4;
-    s32 temp_2;
-    s32 var_18;
-    s32 var_19;
-    u32 *temp_2_2;
-    void ***var_17;
-    void **var_4;
-    void *temp_3;
-
-    func_003D8BB0__003A86B8(sp);
-loop_11:
-    if (func_003D8C14__003A86B8(sp) == 0) {
-        sp4 = func_003D8BBC__003A86B8(sp);
-        temp_2 = func_0040FD8C__003A86B8(&sp4);
-        if (temp_2 != 0) {
-            temp_3 = M2C_FIELD(temp_2, void **, 0);
-            if (M2C_FIELD(temp_3, s32 (**)(s32), 0x314)(temp_2 + M2C_FIELD(temp_3, s16 *, 0x310)) != 0) {
-                var_4 = M2C_FIELD(temp_2, void ***, 0x70);
-                var_18 = 0;
-                if (var_4 != NULL) {
-                    var_19 = -8;
-                    var_17 = temp_2 + 0x70;
-                    do {
-                        var_18 += 1;
-                        var_19 += 4;
-                        func_003D73B8__003A86B8(*var_4, temp_2);
-                        var_17 += 1;
-                        if (var_18 < 2) {
-                            var_4 = *var_17;
-                        } else {
-                            temp_2_2 = M2C_FIELD(temp_2, u32 **, 0x78);
-                            var_4 = NULL;
-                            if ((temp_2_2 != NULL) && ((u32) (var_18 - 2) < (u32) *temp_2_2)) {
-                                var_4 = M2C_FIELD((temp_2_2 + var_19), void ***, 4);
-                            }
-                        }
-                    } while (var_4 != NULL);
-                }
-            }
-        }
-        goto loop_11;
-    }
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A86B8);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A87AC);
 

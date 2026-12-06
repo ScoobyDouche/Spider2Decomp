@@ -19,7 +19,7 @@ extern "C" M2C_UNK D_0067C998__0055BA94 __asm__("D_0067C998");
 
 extern "C" s32 func_0055BA94(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 sp[1];
-    s32 sp4;
+    s32 sp4[3];
     s32 temp_2;
     s32 var_16;
     s32 var_4;
@@ -43,11 +43,11 @@ block_5:
         goto block_14;
     }
 loop_7:
-    if (func_0055A720__0055BA94(var_16, sp, &sp4) == 0) {
+    if (func_0055A720__0055BA94(var_16, sp, sp4) == 0) {
         goto block_4;
     }
     func_0055A6F4__0055BA94(&D_0067C960__0055BA94, var_16);
-    temp_2 = func_00577ED8__0055BA94((*(s32 *)((u8 *)sp + 0x0)), sp4, 0, 0, 0);
+    temp_2 = func_00577ED8__0055BA94((*(s32 *)((u8 *)sp + 0x0)), sp4[0], 0, 0, 0);
     if (temp_2 < 0) {
         goto block_2;
     }
@@ -110,48 +110,7 @@ extern "C" int func_0055C040(int a4) {
     return a4;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_0055C048(s8 *arg0, u32 arg1, M2C_UNK *arg2, s32 *arg3) {
-    u32 sp0;
-    s8 *var_2;
-    s8 var_9;
-    u32 var_10;
-    u32 var_3;
-    u32 var_8;
-
-    if ((arg0 != NULL) && (arg2 != NULL)) {
-        var_3 = 0;
-        sp0 = 0xFFFFFFFF;
-        if (arg1 != 0) {
-            var_8 = 0xFFFFFFFF;
-            var_2 = arg0;
-            do {
-                var_9 = *var_2;
-                var_10 = 0;
-loop_5:
-                if ((var_9 >> 7) != (var_8 >> 0x1F)) {
-                    var_8 = (var_8 * 2) ^ 0x04C11DB7;
-                } else {
-                    var_8 *= 2;
-                }
-                var_10 += 1;
-                var_9 *= 2;
-                if (var_10 < 8U) {
-                    goto loop_5;
-                }
-                var_3 += 1;
-                var_2 = arg0 + var_3;
-            } while (var_3 < arg1);
-            sp0 = var_8;
-        }
-        *arg2 = M2C_UNALIGNED32(sp0);
-    }
-    *arg3 = 4;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C048);
-#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CAB0);
 

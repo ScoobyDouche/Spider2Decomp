@@ -862,7 +862,7 @@ extern "C" s32 func_00255574(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
     M2C_UNK sp18;
     f32 sp1C;
     M2C_UNK sp20;
-    f32 sp24;
+    f32 sp24[3];
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f20;
@@ -917,9 +917,9 @@ extern "C" s32 func_00255574(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
         func_004141F0__00255574(&sp18, &sp1C, fparg0);
         var_2 = 0;
         if (!(sp1C <= temp_f20)) {
-            func_004141F0__00255574(&sp20, &sp24, fparg1);
+            func_004141F0__00255574(&sp20, sp24, fparg1);
             var_2 = 1;
-            if (!(sp24 <= -temp_f20)) {
+            if (!(sp24[0] <= -temp_f20)) {
                 if (M2C_FIELD(temp_17, s32 *, 8) & 0x10000000) {
                     func_0030AD58__00255574((void *) temp_17);
                 }

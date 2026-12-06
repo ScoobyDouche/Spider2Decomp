@@ -4297,7 +4297,7 @@ extern "C" s32 func_00490458(s32 arg0, void *arg1) {
     void *sp4;
     s32 *sp10;
     void *sp20;
-    void *sp30;
+    void *sp30[4];
     f32 temp_f0;
     s32 *temp_2_3;
     s32 *temp_2_4;
@@ -4335,13 +4335,13 @@ extern "C" s32 func_00490458(s32 arg0, void *arg1) {
     M2C_FIELD(temp_17, s32 **, 4) = temp_2_3;
     M2C_FIELD(temp_2_2, s32 *, 0x20) = 0;
     M2C_FIELD(temp_2_2, s32 *, 0x24) = 0;
-    sp30 = temp_2_2;
+    sp30[0] = temp_2_2;
     func_0041D9C0__00490458(*M2C_FIELD(arg1, void ***, 0x108), D_006090D8__00490458, (s32) temp_2_2);
-    M2C_FIELD(sp30, s32 *, 0) = (s32) M2C_FIELD(temp_5, s32 *, 0);
-    M2C_FIELD(sp30, s32 *, 4) = (s32) M2C_FIELD(temp_5, s32 *, 4);
-    M2C_FIELD(sp30, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
-    M2C_FIELD(sp30, s32 *, 0x14) = (s32) M2C_FIELD(sp4, f32 *, 0xC);
-    M2C_FIELD(sp30, f32 *, 0x20) = (f32) M2C_FIELD(sp4, f32 *, 0x10);
+    M2C_FIELD(sp30[0], s32 *, 0) = (s32) M2C_FIELD(temp_5, s32 *, 0);
+    M2C_FIELD(sp30[0], s32 *, 4) = (s32) M2C_FIELD(temp_5, s32 *, 4);
+    M2C_FIELD(sp30[0], f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
+    M2C_FIELD(sp30[0], s32 *, 0x14) = (s32) M2C_FIELD(sp4, f32 *, 0xC);
+    M2C_FIELD(sp30[0], f32 *, 0x20) = (f32) M2C_FIELD(sp4, f32 *, 0x10);
     temp_f1 = (s32) M2C_FIELD(sp4, f32 *, 0x14);
     if (temp_f1 <= 0) {
         goto block_5;
@@ -4349,7 +4349,7 @@ extern "C" s32 func_00490458(s32 arg0, void *arg1) {
     var_17 = temp_f1;
 loop_2:
     temp_16 = *(s32 *)(sp4 + var_19);
-    sp20 = M2C_FIELD(sp30, void **, 0x1C);
+    sp20 = M2C_FIELD(sp30[0], void **, 0x1C);
     temp_2_4 = func_00139810__00490458(0xC);
     if ((temp_2_4 + 8) == 0) {
         goto block_4;
@@ -4368,7 +4368,7 @@ block_4:
         goto loop_2;
     }
 block_5:
-    func_0058BA2C__00490458(M2C_FIELD(arg1, void **, 0x104), &sp30, 4);
+    func_0058BA2C__00490458(M2C_FIELD(arg1, void **, 0x104), sp30, 4);
     M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
     return 1;
 }

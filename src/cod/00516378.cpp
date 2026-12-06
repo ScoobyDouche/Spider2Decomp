@@ -632,7 +632,7 @@ extern "C" M2C_UNK D_0067A858__0051903C __asm__("D_0067A858");
 extern "C" void func_0051903C(void *arg0) {
     s64 sp[14];
     s32 sp70;
-    s32 sp74;
+    s32 sp74[3];
     f32 var_f14;
     f32 var_f15;
     s32 temp_16;
@@ -650,7 +650,7 @@ extern "C" void func_0051903C(void *arg0) {
         if ((u32) D_00611FC4__0051903C < 0x1FU) {
             var_16 = (u32) (D_00611FC4__0051903C * 0xFF) / 30U;
         }
-        func_00511BC0__0051903C(D_00611080__0051903C, &D_0067A858__0051903C, &sp70, &sp74, 0, 1.0f, 1.0f);
+        func_00511BC0__0051903C(D_00611080__0051903C, &D_0067A858__0051903C, &sp70, sp74, 0, 1.0f, 1.0f);
         temp_2 = func_0050CA58__0051903C();
         temp_17 = ((s32) ((temp_2 >> 0x1F) + temp_2) >> 1) - ((u32) (sp70 + 0xA) >> 1);
         func_005136D4__0051903C(sp);
@@ -659,7 +659,7 @@ extern "C" void func_0051903C(void *arg0) {
         if (temp_2_2 < 0) {
             var_f14 += 4294967296.0f;
         }
-        temp_2_3 = sp74 + 0x19;
+        temp_2_3 = sp74[0] + 0x19;
         var_f15 = (f32) temp_2_3;
         if (temp_2_3 < 0) {
             var_f15 += 4294967296.0f;
