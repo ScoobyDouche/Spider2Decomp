@@ -62,7 +62,7 @@ extern "C" s32 * func_002E1690__002E7E98(void *, f32, f32, f32) __asm__("func_00
 extern "C" s32 func_002E1AB4__002E7E98(void *, void *, void *) __asm__("func_002E1AB4");
 extern "C" s32 *func_002E7E98(void *arg0, void *arg1) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[1];
+    s32 sp[4];
     M2C_UNK sp10[4];
     struct { f32 x, y, z; } spv20;
     f32 temp_f0;

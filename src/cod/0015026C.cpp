@@ -121,7 +121,7 @@ extern "C" f32 func_00459D84__00150E6C(s32, f32) __asm__("func_00459D84");
 
 extern "C" void *func_00150E6C(void *arg0, void *arg1, void *arg2, f32 fparg0) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[1];
+    s32 sp[32];
     struct { f32 x, y, z; } spv10;
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;

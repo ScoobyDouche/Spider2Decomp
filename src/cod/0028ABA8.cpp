@@ -432,7 +432,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028B784);
 extern "C" s32 func_0041525C__0028B890(void *, void *, void *) __asm__("func_0041525C");
 extern "C" void func_0028B890(void *arg0, void *arg1, void *arg2) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[1];
+    s32 sp[8];
     struct { f32 x, y, z; } spv10;
     f32 temp_f0;
     f32 temp_f0_2;

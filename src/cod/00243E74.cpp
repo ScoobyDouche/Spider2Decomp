@@ -37,7 +37,7 @@ extern "C" s32 func_0040FCB8__00244FE8(s32) __asm__("func_0040FCB8");
 
 extern "C" void func_00244FE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[1];
+    s32 sp[8];
     struct { f32 x, y, z; } spv10;
     f32 temp_f0;
     f32 temp_f2;

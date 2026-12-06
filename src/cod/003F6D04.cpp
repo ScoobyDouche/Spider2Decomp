@@ -132,7 +132,7 @@ extern "C" void *D_005E2710__003F6F68 __asm__("D_005E2710");
 
 extern "C" void func_003F6F68(void *arg0, void *arg1, s32 arg2, s32 arg3, f32 fparg0) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[1];
+    s32 sp[3];
     f32 spC;
     f32 temp_f0;
     f32 temp_f0_2;

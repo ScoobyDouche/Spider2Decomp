@@ -274,7 +274,7 @@ extern "C" void func_003A8E90(void *arg0, s32 arg1) {
 extern "C" s32 *func_003C8D4C__003A8EB4(s32, void *) __asm__("func_003C8D4C");
 
 extern "C" s32 func_003A8EB4(void *arg0, s32 arg1) {
-    s32 sp[2];
+    s32 sp[4];
     s32 *temp_2;
 
     sp[0] = arg1;
