@@ -9,6 +9,14 @@ boot in PCSX2 instead (with the game disc for data).
     .venv/bin/python3 tools/nm_build.py      # writes build/nm.ninja, runs ninja on it
     -> build/nm/SLUS_207.76.elf
 
+    SM2_NM_EXCLUDE=FILE   names in FILE keep the game's asm (bisecting a bad
+                          equivalent)
+
+Sources with NON_MATCHING blocks are rewritten to build/nm/mod/ (nm_source):
+the replaced functions' original .rodata stays where it was, so no rodata label
+moves (asm reaches some of it through addresses splat didn't symbolize); the
+C++'s own constants go to .nmrodata, packed into the holes the smaller C++ leaves.
+
 Needs the matching build first (build/SLUS_207.76.elf: the pinned symbols
 below are re-anchored from it).
 
@@ -17,6 +25,7 @@ build/names.ld) would point at the wrong bytes once things move: each one
 inside the image becomes `nearest real label + offset` (build/nm/pins.ld).
 """
 import bisect
+import os
 import re
 import subprocess
 import sys
@@ -42,25 +51,70 @@ def symbols(elf):
     return syms
 
 
-NM_NAMES_RE = re.compile(r"#ifdef NON_MATCHING\n(?:(?!#ifdef NON_MATCHING|#else\n).)*?\n#else\n"
+EXCLUDE = set(Path(os.environ["SM2_NM_EXCLUDE"]).read_text().split()) if os.environ.get("SM2_NM_EXCLUDE") else set()
+
+
+NM_NAMES_RE = re.compile(r"#ifdef NON_MATCHING\n(?:(?!#ifdef NON_MATCHING).)*?\n#else\n"
                          r'INCLUDE_ASM\("([^"]+)", (func_[0-9A-F]{8})\);\n#endif', re.S)
+BLOCK_RE = re.compile(r"#ifdef NON_MATCHING\n((?:(?!#ifdef NON_MATCHING).)*?)\n#else\n"
+                      r'(INCLUDE_ASM\("([^"]+)", (func_[0-9A-F]{8})\);)\n#endif', re.S)
 
 
-def own_rodata():
-    """The .rodata parts of every function a NON_MATCHING block replaces: its
-    .s carried them with the code, and the C++ still names them."""
-    out = ['.include "include/macro.inc"', ".set noat", ".set noreorder"]
-    n = 0
-    for f in sorted((ROOT / "src/cod").glob("*.cpp")):
-        for folder, name in NM_NAMES_RE.findall(f.read_text()):
-            text = (ROOT / folder / f"{name}.s").read_text()
-            for part in re.findall(r"^\.section \.rodata\n(.*?)(?=^\.section |\Z)", text, re.S | re.M):
-                # jump tables into the replaced asm: only that asm used them
-                part = re.sub(r"(\.word\s+)\.L[0-9A-F]{8}\b", r"\g<1>0", part)
-                out += [f'.section .rodata.own{n},"a"', part]
-                n += 1
-    (NM / "own_rodata.s").write_text("\n".join(out) + "\n")
-    return n
+def rodata_part(folder, name):
+    """The .rodata of a replaced function's .s (build/nm/rodata/NAME.s), or None.
+    Jump tables into the replaced asm get 0: only that asm used them."""
+    text = (ROOT / folder / f"{name}.s").read_text()
+    parts = re.findall(r"^\.section \.rodata\n(.*?)(?=^\.section |\Z)", text, re.S | re.M)
+    if not parts:
+        return None
+    body = re.sub(r"(\.word\s+)\.L[0-9A-F]{8}\b", r"\g<1>0", "".join(parts))
+    out = NM / "rodata" / f"{name}.s"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text() != body:
+        out.write_text(body)
+    return str(out.relative_to(ROOT))
+
+
+INCLUDE_ASM_RE = re.compile(r'^INCLUDE_ASM\("([^"]+)", (\w+)\);', re.M)
+
+
+def asm_in_own_section(folder, name):
+    """INCLUDE_ASM with the function's text in its own section (.text.NAME), like
+    the C++'s -ffunction-sections: the linker script pins each function."""
+    text = (ROOT / folder / f"{name}.s").read_text()
+    out = NM / "asm" / f"{name}.s"
+    body = re.sub(r"^\.section \.text\s*$", f'.section .text.{name},"ax",@progbits', text, flags=re.M)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text() != body:
+        out.write_text(body)
+    rel = out.relative_to(ROOT)
+    return (f'__asm__(".section .text.{name},\\"ax\\",@progbits\\n.set noat\\n.set noreorder\\n'
+            f'.include \\"{rel}\\"\\n.set reorder\\n.set at\\n.section .text");')
+
+
+def nm_source(src):
+    """src rewritten for this build (build/nm/mod/...): each NON_MATCHING block's
+    C++ between markers (tools/cc.sh moves its .rdata to .nmrodata), then the
+    replaced function's own .rodata where its asm was, so every original
+    rodata label keeps its place. SM2_NM_EXCLUDE names keep their asm."""
+    text = (ROOT / src).read_text()
+    def block(m):
+        body, inc, folder, name = m.groups()
+        if name in EXCLUDE:
+            return inc
+        out = f'__asm__("#SM2NM_BEGIN");\n{body}\n__asm__("#SM2NM_END");'
+        ro = rodata_part(folder, name)
+        if ro:
+            out += f'\n__asm__(".section .rodata\\n.include \\"{ro}\\"\\n.section .text");'
+        return out
+    new = INCLUDE_ASM_RE.sub(lambda m: asm_in_own_section(m.group(1), m.group(2)), BLOCK_RE.sub(block, text))
+    if new == text:
+        return src
+    out = NM / "mod" / src
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text() != new:
+        out.write_text(new)
+    return str(out.relative_to(ROOT))
 
 
 def original_places():
@@ -76,6 +130,11 @@ def original_places():
             places.setdefault(key, int(m.group(1), 16))
             key = None
     return places
+
+
+OUT_BASES = {m.group(1): int(m.group(2), 16) for m in
+             re.finditer(r"^(\.\w+)\s+0x([0-9a-f]+)\s+0x[0-9a-f]+", (ROOT / f"build/{BASE}.map").read_text(), re.M)} \
+    if (ROOT / f"build/{BASE}.map").exists() else {}
 
 
 def pin_places(ld):
@@ -100,57 +159,156 @@ def pin_places(ld):
     return "\n".join(out) + "\n"
 
 
+MAP_TEXT_RE = re.compile(r"^ (\.text\S*)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+) (build/\S+\.o)$", re.M)
+
+
 def text_holes(mapfile):
-    """[(start, end, 'X.o(.text*)')]: the room a shrunken object leaves before
-    the next one (which keeps its original address)."""
-    rows, key = [], None
-    for l in mapfile.read_text().splitlines():
-        m = re.match(r"^ (build/\S+\.o\(\.text\*\))\s*$", l)
-        if m:
-            key = m.group(1)
-            continue
-        m = re.match(r"^ \.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+) build/", l)
-        if m and key:
-            rows.append((int(m.group(1), 16), int(m.group(2), 16), key))
-            key = None
+    """[(start, end, 'X.o(SECTION)')]: the room a shrunken function (or object)
+    leaves before the next one, which keeps its original address."""
+    rows = []
+    for m in MAP_TEXT_RE.finditer(mapfile.read_text()):
+        sec, a, n, obj = m.groups()
+        key = f"{obj}({sec})" if obj.startswith("build/nm/") else f"{obj}(.text*)"
+        if int(n, 16) and int(a, 16) >= OUT_BASES.get(".cod", 0):     # empty ones sit anywhere (0)
+            rows.append((int(a, 16), int(n, 16), key))
     rows.sort()
     return [(a + n, b, k) for (a, n, k), (b, _, _) in zip(rows, rows[1:]) if b > a + n]
 
 
-def section_sizes(obj):
-    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", str(obj)], capture_output=True, text=True,
-                         check=True).stdout
-    return {m.group(1): (int(m.group(2), 16), 2 ** int(m.group(3)))
-            for m in re.finditer(r"^\s*\d+\s+(\.rodata\.own\d+)\s+([0-9a-f]+)\s+\S+\s+\S+\s+\S+\s+2\*\*(\d+)", out, re.M)}
+def text_sections(objs):
+    """{object: [(section, symbol at its offset 0 or None)]} for the .text.*
+    sections of each object, in their order in it."""
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", "-t", *objs], capture_output=True, text=True,
+                         check=True, cwd=ROOT).stdout
+    res, cur = {}, None
+    for chunk in re.split(r"^(?=\S+\.o:\s+file format)", out, flags=re.M):
+        m = re.match(r"(\S+\.o):", chunk)
+        if not m:
+            continue
+        secs = re.findall(r"^\s*\d+\s+(\.text\.\S+)\s", chunk, re.M)
+        first = {}
+        for sm in re.finditer(r"^00000000 g\s+\S*\s+(\.text\.\S+)\s+[0-9a-f]+\s+(\S+)$", chunk, re.M):
+            if not sm.group(2).endswith(".NON_MATCHING"):
+                first.setdefault(sm.group(1), sm.group(2))
+        res[m.group(1)] = [(sec, first.get(sec)) for sec in secs]
+    return res
 
 
-def place_own_rodata(ld, mapfile):
-    """The replaced functions' rodata pieces first-fit into the text holes, so
-    .cod keeps its size and .cod_bss its address (data holds plain numbers
-    that point into it, and numbers splat took for pointers)."""
-    holes = [[a, b, k] for a, b, k in text_holes(mapfile)]
-    after = {}
-    left = []
-    for sec, (size, align) in sorted(section_sizes(NM / "own_rodata.o").items(), key=lambda x: -x[1][0]):
+def text_section_sizes(objs):
+    """{'X.o(.text.NAME)': (size, align)}."""
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", *objs], capture_output=True, text=True,
+                         check=True, cwd=ROOT).stdout
+    sizes, cur = {}, None
+    for l in out.splitlines():
+        m = re.match(r"^(\S+\.o):\s+file format", l)
+        if m:
+            cur = m.group(1)
+            continue
+        m = re.match(r"^\s*\d+\s+(\.text\.\S+)\s+([0-9a-f]+)\s+\S+\s+\S+\s+\S+\s+2\*\*(\d+)", l)
+        if m:
+            sizes[f"{cur}({m.group(1)})"] = (int(m.group(2), 16), 2 ** int(m.group(3)))
+    return sizes
+
+
+def pin_functions(ld, objs, old_syms, keep=frozenset()):
+    """Each X.o(.text*) of a C++ object becomes its functions' sections, each at
+    its original address. One that outgrew its original slot (equivalent C++ is
+    sometimes bigger) leaves it, to be placed in a hole like .nmrodata: no
+    other function moves (those in keep stay, pushing what follows). Returns (ld, {'X.o(SECTION)': (size, align)} of those)."""
+    nm_objs = [o for o in objs if o.startswith("build/nm/")]
+    secs = text_sections(nm_objs)
+    sizes = text_section_sizes(nm_objs)
+    old_at = {n: a for a, n in old_syms}
+    starts = sorted({a for a, _ in old_syms})
+    over = {}
+    out, base = [], None
+    for l in ld.splitlines():
+        m = re.match(r"^\s+(\.\w+)\s.*:\s*$|^\s+(\.\w+)\s+0x[0-9A-Fa-f]+\s*:", l)
+        if m:
+            base = OUT_BASES.get(m.group(1) or m.group(2))
+        m = re.match(r"^(\s+)(build/nm/\S+\.o)\(\.text\*\);$", l)
+        if not m or m.group(2) not in secs or base is None:
+            out.append(l)
+            continue
+        ind, obj = m.groups()
+        for sec, sym in secs[obj]:
+            spec = f"{obj}({sec})"
+            a = old_at.get(sym)
+            if a is not None and a >= base:
+                nxt = starts[bisect.bisect_right(starts, a)] if bisect.bisect_right(starts, a) < len(starts) else None
+                if nxt is not None and sizes[spec][0] > nxt - a and spec not in keep:
+                    over[spec] = sizes[spec]
+                    continue
+                out.append(f"{ind}. = MAX(., 0x{a - base:X});")
+            out.append(f"{ind}{spec};")
+        out.append(f"{ind}{obj}(.text);")
+    return "\n".join(out) + "\n", over
+
+
+def nmrodata_sizes(objs):
+    """{object: (size, align)} of each object's .nmrodata (the C++ blocks' constants)."""
+    out = subprocess.run([str(BIN / "mips-linux-gnu-objdump"), "-h", *objs], capture_output=True, text=True,
+                         check=True, cwd=ROOT).stdout
+    sizes, cur = {}, None
+    for l in out.splitlines():
+        m = re.match(r"^(\S+\.o):\s+file format", l)
+        if m:
+            cur = m.group(1)
+            continue
+        m = re.match(r"^\s*\d+\s+\.nmrodata\s+([0-9a-f]+)\s+\S+\s+\S+\s+\S+\s+2\*\*(\d+)", l)
+        if m and int(m.group(1), 16):
+            sizes[f"{cur}(.nmrodata)"] = (int(m.group(1), 16), 2 ** int(m.group(2)))
+    return sizes
+
+
+NMRODATA_SLOT = "        /* .nmrodata */"
+NMOVER = 0x6B9D00     # after .cod_bss (and D_6B9CB0, where crt0's clear stops); the heap starts after it
+HEAP_SYM = "D_6B9CB0"  # crt0 clears .cod_bss up to it, then gives it to SetupHeap; data holds it too
+
+
+def nm_crt0():
+    """handwritten.s for this build: the .cod_bss clear keeps its end
+    (nm_BSS_CLEAR_END), the heap start (D_6B9CB0) moves past .nmover."""
+    text = (ROOT / "asm/cod/handwritten.s").read_text()
+    clear = re.compile(r"(lui\s+\$v1, %hi\()D_6B9CB0(\)[^\n]*\n(?:.*\n){0,3}?.*addiu\s+\$v1, \$v1, %lo\()D_6B9CB0\)")
+    new, n = clear.subn(r"\1nm_BSS_CLEAR_END\2nm_BSS_CLEAR_END)", text, count=1)
+    assert n == 1, "crt0's .cod_bss clear not found"
+    out = NM / "handwritten.s"
+    if not out.exists() or out.read_text() != new:
+        out.write_text(new)
+    return "build/nm/handwritten.s"
+
+
+def place_nmrodata(ld, mapfile, sizes):
+    """Each input in sizes ({'X.o(SECTION)': (size, align)}: the objects'
+    .nmrodata, and C++ functions too big for their original slot) first-fit
+    into the text holes, so .cod keeps its size and .cod_bss its address; what
+    doesn't fit goes after the last .rodata."""
+    # the first link put all of them after the last .rodata: what follows that
+    # point moved, so only the holes before it are real
+    limit = min((int(x, 16) for x in re.findall(r"^ \.nmrodata\s+0x([0-9a-f]+)\s+0x[0-9a-f]*[1-9a-f]",
+                                                  mapfile.read_text(), re.M)), default=None)
+    holes = [[a, b, k] for a, b, k in text_holes(mapfile) if limit is None or b <= limit]
+    after, left = {}, []
+    for obj, (size, align) in sorted(sizes.items(), key=lambda x: (-x[1][0], x[0])):
         for h in holes:
             start = (h[0] + align - 1) & -align
             if start + size <= h[1]:
-                after.setdefault(h[2], []).append(sec)
+                after.setdefault(h[2], []).append(obj)
                 h[0] = start + size
                 break
         else:
-            left.append(sec)
+            left.append(obj)
     out = []
     for l in ld.splitlines():
-        if l.strip() == "build/nm/own_rodata.o(.rodata*);":
-            if left:                                   # what didn't fit: at the end, as before
-                out.append(l.replace(".rodata*", " ".join(left)))
+        if l == NMRODATA_SLOT:
+            out += [f"        {o};" for o in sorted(left)] or [l]
             continue
         out.append(l)
-        m = re.match(r"^(\s+)(build/\S+\.o\(\.text\*\));$", l)
+        m = re.match(r"^(\s+)(build/\S+\.o\(\.text[^)]*\));$", l)
         if m and m.group(2) in after:
-            out.append(f"{m.group(1)}build/nm/own_rodata.o({' '.join(after[m.group(2)])});")
-    return "\n".join(out) + "\n", len(left)
+            out += [f"{m.group(1)}{o};" for o in after[m.group(2)]]
+    return "\n".join(out) + "\n", left
 
 
 def undefined(objs):
@@ -210,34 +368,72 @@ def pins(elf, extra=(), present=None):
     return "\n".join(lines) + "\n", warn
 
 
+CODE_PTRS = ROOT / "tools/nm_code_ptrs.txt"
+
+
+def patch_code_ptrs(new_elf, orig_elf):
+    """Rewrite each plain-number code address in data (tools/nm_code_ptrs.txt)
+    to where its instruction landed in this build. Returns how many changed."""
+    old = symbols(orig_elf)
+    old_addrs = [a for a, _ in old]
+    old_at = {n: a for a, n in old}
+    new_at = {n: a for a, n in symbols(new_elf)}
+    out = subprocess.run([str(BIN / "mips-linux-gnu-readelf"), "-SW", str(new_elf)], capture_output=True,
+                         text=True, check=True).stdout
+    m = re.search(r"\]\s+\.cod\s+PROGBITS\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)", out)
+    base, off, size = (int(x, 16) for x in m.groups())
+    orig = Path(orig_elf).read_bytes()
+    obase, ooff = (int(x, 16) for x in re.search(
+        r"\]\s+\.cod\s+PROGBITS\s+([0-9a-f]+)\s+([0-9a-f]+)",
+        subprocess.run([str(BIN / "mips-linux-gnu-readelf"), "-SW", str(orig_elf)], capture_output=True,
+                       text=True, check=True).stdout).groups())
+    data = bytearray(Path(new_elf).read_bytes())
+    changed = 0
+    for l in CODE_PTRS.read_text().splitlines():
+        l = l.split("#")[0].split()
+        if not l:
+            continue
+        where = int(l[0], 16)
+        am = re.fullmatch(r"(\w+)([+-]0x[0-9A-Fa-f]+)?", l[1])
+        anchor, delta = am.group(1), int(am.group(2) or "0", 16)
+        was = int.from_bytes(orig[ooff + where - obase:ooff + where - obase + 4], "little")
+        if old_at[anchor] + delta != was:
+            sys.exit(f"nm_code_ptrs: {l[0]} holds {was:08X}, not {anchor}{delta:+X} ({old_at[anchor] + delta:08X})")
+        i = bisect.bisect_right(old_addrs, where) - 1        # the data label holding it
+        label = old[i][1]
+        at = new_at[label] + where - old[i][0]
+        to = new_at[anchor] + delta
+        o = off + at - base
+        if int.from_bytes(data[o:o + 4], "little") != to:
+            data[o:o + 4] = to.to_bytes(4, "little")
+            changed += 1
+    Path(new_elf).write_bytes(data)
+    return changed
+
+
 def main():
     elf = ROOT / f"build/{BASE}.elf"
     if not elf.exists():
         sys.exit("build the matching ELF first (ninja)")
     NM.mkdir(parents=True, exist_ok=True)
-    print(f"{own_rodata()} rodata parts of replaced functions -> build/nm/own_rodata.o")
-    ld = (ROOT / f"{BASE}.ld").read_text().replace("build/src/", "build/nm/src/")
-    ld = ld.replace("        build/asm/data/cod/4A1D50.o(.rodata*);",
-                    "        build/asm/data/cod/4A1D50.o(.rodata*);\n        build/nm/own_rodata.o(.rodata*);", 1)
-    assert "own_rodata" in ld
-    ld = pin_places(ld)
-    (NM / f"{BASE}.ld").write_text(ld)
 
     n = ["bin = .venv/bin", "",
-         "rule cxx", "  command = tools/cc.sh $in $out -DNON_MATCHING", "  description = CXX(NM) $in", "",
+         "rule cxx", "  command = SM2_NM_RDATA=1 tools/cc.sh $in $out -DNON_MATCHING -ffunction-sections", "  description = CXX(NM) $in", "",
          "rule as", "  command = $bin/mips-linux-gnu-as -EL -march=r5900 -mabi=eabi -mno-fix-r5900 -G0 "
                     "-no-pad-sections -I include -o $out $in", "  description = AS(NM) $in", "",
          "rule ld", f"  command = $bin/mips-linux-gnu-ld -EL -T build/nm/pins.ld -T build/nm/{BASE}.ld "
                     f"-T linker_script_extra.ld -Map build/nm/{BASE}.map --no-check-sections -o $out",
          "  description = LD(NM) $out", ""]
-    objs = ["build/nm/own_rodata.o"]
-    n.append("build build/nm/own_rodata.o: as build/nm/own_rodata.s")
+    objs = []
     for l in (ROOT / "build.ninja").read_text().splitlines():
         m = re.match(r"build (build/src/\S+\.o): cxx (\S+) \| (.*)", l)
         if m:
             o = m.group(1).replace("build/src/", "build/nm/src/")
-            n.append(f"build {o}: cxx {m.group(2)} | {m.group(3)}")
+            n.append(f"build {o}: cxx {nm_source(m.group(2))} | {m.group(3)}")
             objs.append(o)
+        elif l.startswith("build build/asm/cod/handwritten.o: as "):
+            n.append(f"build build/nm/handwritten.o: as {nm_crt0()}")
+            objs.append("build/nm/handwritten.o")
         elif re.match(r"build (build/asm/\S+\.o): as ", l):
             objs.append(l.split()[1].rstrip(":"))
     n.append(f"build build/nm/{BASE}.elf: ld | {' '.join(objs)} build/nm/pins.ld build/nm/{BASE}.ld linker_script_extra.ld")
@@ -245,10 +441,31 @@ def main():
     (ROOT / "build/nm.ninja").write_text("\n".join(n) + "\n")
     if subprocess.call(["ninja", "-f", "build/nm.ninja", *objs], cwd=ROOT):
         sys.exit(1)
+    ld = (ROOT / f"{BASE}.ld").read_text().replace("build/src/", "build/nm/src/").replace(
+        "build/asm/cod/handwritten.o", "build/nm/handwritten.o")
+    ld = ld.replace("        build/asm/data/cod/4A1D50.o(.rodata*);",
+                    "        build/asm/data/cod/4A1D50.o(.rodata*);\n" + NMRODATA_SLOT, 1)
+    assert NMRODATA_SLOT in ld
+    ld, over = pin_functions(pin_places(ld), objs, symbols(elf))
+    # what has no room at its original place goes below the game, so no asm moves
+    ld = ld.replace(NMRODATA_SLOT, "")
+    over_lines = "\n".join(f"        {o};" for o in sorted(over))
+    ld = ld.replace("    /DISCARD/ :", f"""    .nmover {NMOVER:#x} : AT({NMOVER:#x})
+    {{
+        *(.nmrodata);
+{over_lines}
+        nmover_END = .;
+    }}
+    nm_HEAP_START = ALIGN(nmover_END, 64);
+
+    /DISCARD/ :""", 1)
+    (NM / f"{BASE}.ld").write_text(ld)
     defined = {l.split()[-1] for l in subprocess.run([str(BIN / "mips-linux-gnu-nm"), "--defined-only", *objs],
                                                     capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
                if len(l.split()) == 3}
     text, warn = pins(elf, undefined(objs), defined)
+    assert f"{HEAP_SYM} = 0x6B9CB0;" in text
+    text = text.replace(f"{HEAP_SYM} = 0x6B9CB0;", f"{HEAP_SYM} = nm_HEAP_START;\nnm_BSS_CLEAR_END = 0x6B9CB0;")
     old = (NM / "pins.ld").read_text() if (NM / "pins.ld").exists() else None
     if text != old:
         (NM / "pins.ld").write_text(text)
@@ -256,15 +473,14 @@ def main():
         print(f"note: {warn} pinned symbols point inside a function body")
     if subprocess.call(["ninja", "-f", "build/nm.ninja"], cwd=ROOT):
         sys.exit(1)
-    # second link: the rodata pieces moved into the holes the first one left
-    ld2, left = place_own_rodata(ld, NM / f"{BASE}.map")
-    if ld2 != ld:
-        (NM / f"{BASE}.ld").write_text(ld2)
-        if subprocess.call(["ninja", "-f", "build/nm.ninja"], cwd=ROOT):
-            sys.exit(1)
+    end = int(re.search(r"^\s+0x([0-9a-f]+)\s+nmover_END = \.", (NM / f"{BASE}.map").read_text(), re.M).group(1), 16)
+    print(f"{len(over)} C++ functions outgrew their original slot: in .nmover with the C++ constants "
+          f"({NMOVER:#x}-{end:#x}; the heap starts after it)")
+    left = 0
+    print(f"{patch_code_ptrs(NM / f'{BASE}.elf', elf)} plain-number code addresses in data moved (tools/nm_code_ptrs.txt)")
     size = lambda f: re.search(r"^\.cod\s+0x[0-9a-f]+\s+0x([0-9a-f]+)", f.read_text(), re.M).group(1)
     a, b = size(ROOT / f"build/{BASE}.map"), size(NM / f"{BASE}.map")
-    print(f".cod size {b} (matching {a}){'' if a == b else ': .cod_bss moved'}; {left} rodata pieces didn't fit")
+    print(f".cod size {b} (matching {a}){'' if a == b else ': .cod_bss moved'}; {left} pieces didn't fit in text holes")
 
 
 if __name__ == "__main__":

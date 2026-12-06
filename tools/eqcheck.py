@@ -82,7 +82,55 @@ def own_returns(name, cpp, insns):
     t = m.group(1).strip() if m else "int"
     if t != "void":
         out.add("f0" if t in ("f32", "f64") else "v0")
+    # a caller that uses the result: the value may come from a delay slot or a
+    # tail call, which returns_value doesn't see (func_0034A930 returned its
+    # match that way, and its void draft passed)
+    for t in caller_return_types().get(name, ()):
+        out.add("f0" if t in ("f32", "f64", "float", "double") else "v0")
     return out
+
+
+_CALLER_RET = None
+
+
+def caller_return_types():
+    """func name -> the non-void return types the C++ sources declare it with
+    (their extern "C" ... func_X__CALLER(...) prototypes)."""
+    global _CALLER_RET
+    if _CALLER_RET is None:
+        _CALLER_RET = {}
+        for f in (ROOT / "src/cod").glob("*.cpp"):
+            # prototypes only (ending in ';'), aliased (func_X__CALLER) or plain
+            for m in re.finditer(r'^extern "C" ([^\n(]*?)\b(func_[0-9A-F]{8})(?:__[0-9A-F]{8})?\([^;{]*?\)'
+                                 r'\s*(?:__asm__\("[^"]*"\))?\s*;', f.read_text(), re.M):
+                t = m.group(1).strip()
+                if t != "void":
+                    _CALLER_RET.setdefault(m.group(2), set()).add(t)
+        # asm callers that read $2 after the call before writing it
+        for f in (ROOT / "asm/nonmatchings").glob("*/*/*.s"):
+            text = f.read_text()
+            if "jal " not in text:
+                continue
+            ins = re.findall(r"^\s*/\*[^*]*\*/\s+(\w[\w.]*)\s*([^\n]*)$", text, re.M)
+            for i, (op, ops) in enumerate(ins):
+                if op != "jal":
+                    continue
+                callee = ops.strip()
+                for op2, ops2 in ins[i + 2:i + 8]:
+                    regs = [r.strip() for r in re.split(r",", re.sub(r"\s*#.*", "", ops2))]
+                    if not regs or not regs[0]:
+                        continue
+                    if op2 in ("jal", "jalr") or re.match(r"^(b|j)", op2):
+                        if any(re.search(r"\$2\b", r) for r in regs):
+                            _CALLER_RET.setdefault(callee, set()).add("int")
+                        break
+                    srcs = regs if re.match(r"^(s[bhwdq]|swc1|sdc1|sqc2)$|^(mt|ctc)", op2) else regs[1:]
+                    if any(re.search(r"\$2\b", r) for r in srcs):
+                        _CALLER_RET.setdefault(callee, set()).add("int")
+                        break
+                    if re.fullmatch(r"\$2", regs[0]):
+                        break
+    return _CALLER_RET
 
 
 def in_ram(v):
@@ -371,6 +419,22 @@ def compare(a, b, ret):
 
 
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
+    r = _check(name, cpp, seeds, limit, extra, want)
+    if r.status == "unsupported" and "seeds skipped" in r.detail:
+        # the original can't run from these states: often an argument the
+        # prototype calls an integer is a pointer (func_003D6D94's `int
+        # param_1`), so the small integers fault. Try again with pointers.
+        R.POINTER_ARGS[0] = True
+        try:
+            r2 = _check(name, cpp, seeds, limit, extra, want)
+        finally:
+            R.POINTER_ARGS[0] = False
+        if r2.status != "unsupported":
+            return r2
+    return r
+
+
+def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
     p = A.parse(path)
     if not p:

@@ -50,6 +50,7 @@ def xorshift_fill(ram, seed):
 
 
 PROTOS = {}
+POINTER_ARGS = [False]   # eqcheck: retry with every integer argument a pointer
 
 
 def protos():
@@ -73,6 +74,8 @@ def make_state(seed, name=None):
     rng = random.Random(seed)
     kinds = protos().get(name, [])
     ints = [k for k in kinds if k != "f"]
+    if POINTER_ARGS[0]:              # the prototype's integers are pointers after all
+        ints = ["p" if k == "i" else k for k in ints]
     args = []
     for i in range(8):
         k = ints[i] if i < len(ints) else "p"

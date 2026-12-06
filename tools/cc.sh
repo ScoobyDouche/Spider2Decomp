@@ -31,6 +31,13 @@ mkdir -p "$(dirname "$out")"
 
 sed -i -E 's/\tmove\t(\$[a-z0-9]+),(\$[a-z0-9]+)/\tdaddu\t\1,\2,$0/' "$s"
 perl "$root/tools/ee_gas.pl" "$s"   # cvt.w.s, coprocessor-move interlocks
+if [ -n "${SM2_NM_RDATA:-}" ]; then
+    # NON_MATCHING build (tools/nm_build.py): the constants of the C++ between its
+    # markers leave .rodata, which keeps the original layout
+    perl -i -pe '$in = 1 if /#SM2NM_BEGIN/; $in = 0 if /#SM2NM_END/;
+                 s/^\s*\.rdata\s*$/\t.section\t.nmrodata,"a"\n/ if $in;
+                 s/^(\s*\.section\s+)\.rodata\b/$1.nmrodata/ if $in && !/\.include/;' "$s"
+fi
 
 "$bin/mips-linux-gnu-as" -EL -march=r5900 -mabi=eabi -mno-fix-r5900 -G0 -no-pad-sections \
     -I "$root/include" -o "$out" "$s"
@@ -51,3 +58,12 @@ rodata_align=$(cd "$root" && awk '
     BEGIN { best = 4; scan(ARGV[1]); print best }' "$s")
 "$bin/mips-linux-gnu-objcopy" --set-section-alignment .text=4 \
     --set-section-alignment .rodata="$rodata_align" "$out"
+if [ -n "${SM2_NM_RDATA:-}" ]; then
+    # per-function text sections (-ffunction-sections, nm_build's INCLUDE_ASM): 4-aligned
+    # like .text, so the linker script can pin each one at its original address
+    args=()
+    for sec in $("$bin/mips-linux-gnu-readelf" -SW "$out" | grep -oE '\.text\.[^ ]+'); do
+        args+=(--set-section-alignment "$sec=4")
+    done
+    [ ${#args[@]} -eq 0 ] || "$bin/mips-linux-gnu-objcopy" "${args[@]}" "$out"
+fi
