@@ -18,7 +18,8 @@ extern "C" u32 func_0028AFAC() {
   s64 *plVar4;
   u32 uVar5;
   s64 *plVar6;
-  u32 auStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   piVar1 = (int *)func_0013E0E4__0028AFAC();
   auStack_20[0] = (**(code **)(*piVar1 + 0x48c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x488),2);
@@ -831,8 +832,9 @@ extern "C" f32 func_0028BD7C__0028C8E8(void *) __asm__("func_0028BD7C");
 extern "C" void func_0028C8E8(int param_1) {
   float fVar1;
   float fVar2;
-  float fStack_20;
-  float fStack_18;
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_20 = *(float *)(_frame + 0x0);
+  float &fStack_18 = *(float *)(_frame + 0x8);
   
   fVar1 = (float)func_0028BD7C__0028C8E8(param_1 + 0x1db4);
   fVar2 = D_006422A4__0028C8E8;

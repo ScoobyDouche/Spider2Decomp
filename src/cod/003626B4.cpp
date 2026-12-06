@@ -549,11 +549,12 @@ extern "C" void func_00364ED4__def(s32 param_1) {
   int iVar4;
   u32 *puVar5;
   int iVar6;
-  u8 auStack_b0 [32];
-  u32 auStack_90 [4];
-  u8 auStack_80 [16];
-  u8 auStack_70 [16];
-  u8 auStack_60 [16];
+  u8 _frame[0xB0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_b0)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u32 (&auStack_90)[4] = *(u32 (*)[4])(_frame + 0x20);
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x40);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x50);
   
   puVar5 = (u32 *)param_1;
   func_003B2608__00364ED4(auStack_b0,((s32)&D_00653E50__00364ED4),0xe);

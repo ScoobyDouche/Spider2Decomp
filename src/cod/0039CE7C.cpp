@@ -23,9 +23,10 @@ extern "C" s32 func_0039CE7C(s32 param_1,int param_2,float *param_3,float *param
   float fVar3;
   float fVar4;
   float fVar5;
-  float fStack_30;
-  float fStack_2c;
-  float fStack_28;
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_30 = *(float *)(_frame + 0x0);
+  float &fStack_2c = *(float *)(_frame + 0x4);
+  float &fStack_28 = *(float *)(_frame + 0x8);
   
   pfVar1 = (float *)param_1;
   if ((*(u32 *)(param_2 + 0x11c) & 0x4000) == 0) {

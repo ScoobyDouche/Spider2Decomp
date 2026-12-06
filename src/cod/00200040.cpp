@@ -20,9 +20,10 @@ extern "C" u32 func_00200040(int param_1) {
   u32 uVar2;
   s32 uVar3;
   s32 lVar4;
-  u32 auStack_70 [4];
-  u8 auStack_60 [16];
-  u8 auStack_50 [32];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_70)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x20);
   
   if (*(int *)(param_1 + 0x40) == 0) {
     iVar1 = *(int *)(param_1 + 0x10);

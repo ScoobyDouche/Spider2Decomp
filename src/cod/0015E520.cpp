@@ -152,7 +152,7 @@ extern "C" f32 func_00584E48__0015FB84(f32, f32) __asm__("func_00584E48");
 
 extern "C" void func_0015FB84(void *arg0, f32 fparg0) {
     s32 sp[1];
-    M2C_UNK sp4;
+    M2C_UNK sp4[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -186,7 +186,7 @@ block_4:
             var_f0 = 6.2831855f - func_00584E48__0015FB84(-temp_f0_3, 6.2831855f);
         }
         M2C_FIELD(var_17, f32 *, 0x10) = var_f0;
-        func_004141F0__0015FB84(sp, &sp4, var_f0);
+        func_004141F0__0015FB84(sp, sp4, var_f0);
         M2C_FIELD(var_17, f32 *, 0xC) = (f32) (M2C_FIELD(var_17, f32 *, 0) + (M2C_FIELD(var_17, f32 *, 4) * (*(f32 *)((u8 *)sp + 0x0))));
         return;
     }
@@ -337,7 +337,8 @@ extern "C" void func_003B2608__00160F88(s32, s32, u8) __asm__("func_003B2608");
 extern "C" u8 D_0062A668;
 extern "C" void func_00160F88(void *param_1) {
   s32 uVar1;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_001C0AB0__00160F88(param_1);
   uVar1 = (**(code **)(*(int *)((int)param_1 + 0x10) + 100))
@@ -375,7 +376,8 @@ extern "C" void func_003B2608__00161414(s32, s32, u8) __asm__("func_003B2608");
 
 extern "C" void func_00161414(int param_1) {
   s32 uVar1;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_001C0AB0__00161414();
   *(u32 *)(param_1 + 0x4c) = 0;

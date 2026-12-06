@@ -22,8 +22,9 @@ extern "C" void func_001889D0(int param_1,int param_2) {
   s32 lVar4;
   s32 lVar5;
   bool bVar6;
-  u8 auStack_50 [32];
-  u32 auStack_30 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x20);
   
   uVar2 = (**(code__001889D0 **)(*(int *)(param_1 + 0x10) + 100))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
@@ -74,8 +75,8 @@ extern "C" void func_0018C9EC__00188B70(void *, s32) __asm__("func_0018C9EC");
 extern "C" s32 func_0044F454__00188B70(void *, void *, void *, void *, void *) __asm__("func_0044F454");
 extern "C" void func_00188B70(void *arg0, void *arg1) {
     s64 sp[2];
-    M2C_UNK sp10;
-    M2C_UNK sp20;
+    M2C_UNK sp10[4];
+    M2C_UNK sp20[4];
     s32 temp_3;
     s8 temp_2;
     void *temp_2_2;
@@ -86,7 +87,7 @@ extern "C" void func_00188B70(void *arg0, void *arg1) {
         temp_3 = M2C_FIELD(arg0, s32 *, 0xD0);
         if ((temp_3 != 0x800) && (temp_3 != 0x2000) && (temp_3 != 0x401) && (temp_3 != 0x8000) && (temp_3 != 0x1001) && ((M2C_FIELD(arg0, s8 *, 0xE3) != 0) || (temp_3 & 1))) {
             temp_4 = M2C_FIELD(arg0, void **, 0x58);
-            if ((temp_4 != NULL) && ((temp_2 = M2C_FIELD(arg0, s8 *, 0xE3), (func_0044F454__00188B70(temp_4, arg1 + 8, sp, &sp10, &sp20) == 0)) || (temp_2 != 0))) {
+            if ((temp_4 != NULL) && ((temp_2 = M2C_FIELD(arg0, s8 *, 0xE3), (func_0044F454__00188B70(temp_4, arg1 + 8, sp, sp10, sp20) == 0)) || (temp_2 != 0))) {
                 if (temp_2 != 0) {
                     M2C_FIELD(arg0, s8 *, 0xE3) = 0;
                 }

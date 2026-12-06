@@ -25,11 +25,12 @@ extern "C" s32 func_004898B0(s32 param_1,void *param_2,s32 param_3) {
   float *pfVar5;
   u8 *puVar6;
   float fVar7;
-  u8 auStack_80 [16];
-  int aiStack_70 [4];
-  u8 auStack_60 [16];
-  u8 auStack_50 [16];
-  float afStack_40 [4];
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x0);
+  int (&aiStack_70)[4] = *(int (*)[4])(_frame + 0x10);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x30);
+  float (&afStack_40)[4] = *(float (*)[4])(_frame + 0x40);
   
   fVar7 = D_00672240__004898B0;
   iVar1 = *(int *)((int)param_2 + 0x104);
@@ -161,7 +162,8 @@ extern "C" s32 func_00489CA0(s32 param_1,void *param_2,s32 param_3) {
   int iVar1;
   bool bVar2;
   s32 lVar3;
-  float afStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_20)[4] = *(float (*)[4])(_frame + 0x0);
   
   iVar1 = *(int *)((int)param_2 + 0x104);
   *(int *)((int)param_2 + 0x104) = iVar1 + -8;

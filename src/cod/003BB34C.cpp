@@ -916,7 +916,8 @@ extern "C" void func_003BC87C(void *param_1,float param_2) {
   s32 lVar6;
   float fVar7;
   float fVar8;
-  u8 auStack_1030 [4096];
+  u8 _frame[0x1030] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_1030)[4096] = *(u8 (*)[4096])(_frame + 0x0);
   
   if (*(int *)((int)param_1 + 0x10) == 5) {
     return;

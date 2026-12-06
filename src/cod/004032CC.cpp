@@ -16,9 +16,10 @@ extern "C" s32 func_0040B6BC__004032CC(void *, s32, s32, s32, s32, s32, s32, s32
 extern "C" void func_004032CC() {
   int iVar1;
   s32 lVar2;
-  u8 auStack_70 [32];
-  u8 auStack_50 [32];
-  u8 auStack_30 [16];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_70)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x20);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x40);
   
   D_005E5B08 = 1;
   lVar2 = func_003B366C__004032CC(6);

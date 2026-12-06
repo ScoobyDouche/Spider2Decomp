@@ -348,7 +348,8 @@ extern "C" u32 func_0021DCEC__def() {
   u32 uVar3;
   s32 lVar4;
   s32 uVar5;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   lVar4 = func_0021DC2C__0021DCEC();
   if (lVar4 == 0) {

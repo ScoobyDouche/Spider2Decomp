@@ -36,7 +36,8 @@ extern "C" void func_0036AB28(void *param_1,void *param_2) {
   s32 lVar5;
   int iVar6;
   s32 lVar7;
-  u8 auStack_40 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   lVar5 = func_0058BF5C__0036AB28(param_2,((s32)&D_00651D58__0036AB28));
   if (lVar5 == 0) {

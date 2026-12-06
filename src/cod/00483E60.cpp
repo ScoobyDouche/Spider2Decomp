@@ -212,7 +212,8 @@ extern "C" u32 func_0048493C(s32 param_1,int param_2) {
   s32 uVar2;
   int iVar3;
   bool bVar4;
-  float afStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_30)[4] = *(float (*)[4])(_frame + 0x0);
   
   iVar3 = *(int *)(param_2 + 0x104) + -4;
   *(int *)(param_2 + 0x104) = iVar3;
@@ -923,7 +924,8 @@ extern "C" s32 func_004862C4(s32 param_1,void *param_2) {
   s32 lVar3;
   int *piVar4;
   void *pvVar5;
-  int aiStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_30)[4] = *(int (*)[4])(_frame + 0x0);
   
   piVar4 = aiStack_30;
   iVar1 = *(int *)((int)param_2 + 0x104);
@@ -1213,7 +1215,8 @@ extern "C" s32 func_0058BA2C__004869C4(s32, s32, s32) __asm__("func_0058BA2C");
 extern "C" u32 func_004869C4(s32 param_1,int param_2) {
   int iVar1;
   int iVar2;
-  float afStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_20)[4] = *(float (*)[4])(_frame + 0x0);
   
   iVar1 = *(int *)(param_2 + 0x104);
   iVar2 = 0;
@@ -1243,37 +1246,7 @@ extern "C" void func_00486A80(void) {
     func_0041C22C();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.90 */
-/* ghidra */
-typedef void code_00486A9C(...);
-extern "C" u32 D_00672204__00486A9C __asm__("D_00672204");
-extern "C" s32 func_0058BA2C__00486A9C(s32, s32, s32) __asm__("func_0058BA2C");
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-extern "C" s32 func_00486A9C(s32 param_1,void *param_2) {
-  int iVar1;
-  float afStack_20 [4];
-  
-  iVar1 = *(int *)((int)param_2 + 0x104);
-  *(int *)((int)param_2 + 0x104) = iVar1 + -0x18;
-  if (((*(float *)(iVar1 + -0x18) == *(float *)(iVar1 + -0xc)) &&
-      (*(float *)(iVar1 + -0x14) == *(float *)(iVar1 + -8))) &&
-     (*(float *)(iVar1 + -0x10) == *(float *)(iVar1 + -4))) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = 1;
-  }
-  afStack_20[0] = (float)iVar1;
-  func_0058BA2C__00486A9C(*(u32 *)((int)param_2 + 0x104),afStack_20,4);
-  *(int *)((int)param_2 + 0x104) = *(int *)((int)param_2 + 0x104) + 4;
-  return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_00486A9C);
-#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1485,7 +1458,8 @@ extern "C" u32 func_004870C0(s32 param_1,int param_2) {
   float fVar6;
   float fVar7;
   float fVar8;
-  float afStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_20)[4] = *(float (*)[4])(_frame + 0x0);
   
   iVar1 = *(int *)(param_2 + 0x104);
   *(int *)(param_2 + 0x104) = iVar1 + -0x18;

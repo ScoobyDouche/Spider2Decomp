@@ -21,7 +21,8 @@ extern "C" void func_00226734(s32 param_1) {
   s32 lVar4;
   int iVar5;
   int iVar6;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar6 = (int)param_1;
   piVar1 = (int *)(**(code_00226734 **)(*(int *)(iVar6 + 0x10) + 0x6c))

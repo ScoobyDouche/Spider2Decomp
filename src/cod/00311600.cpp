@@ -35,14 +35,15 @@ extern "C" void func_00311600(void *param_1,s64 param_2,void *param_3) {
   u8 *puVar4;
   u8 *puVar5;
   s64 lVar6;
-  u8 auStack_d0 [16];
-  u8 auStack_c0 [16];
-  u8 auStack_b0 [16];
-  u8 auStack_a0 [16];
-  u8 auStack_90 [16];
-  u8 auStack_80 [16];
-  u8 auStack_70 [16];
-  int iStack_60;
+  u8 _frame[0xD0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_d0)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_c0)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_b0)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_a0)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_90)[16] = *(u8 (*)[16])(_frame + 0x40);
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x50);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x60);
+  int &iStack_60 = *(int *)(_frame + 0x70);
   
   iStack_60 = (int)param_2;
   puVar3 = auStack_c0;

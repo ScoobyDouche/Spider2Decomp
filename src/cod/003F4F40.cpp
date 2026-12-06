@@ -36,10 +36,11 @@ extern "C" void func_003F5E04__003F5C70(s32, s32, s32) __asm__("func_003F5E04");
 extern "C" void func_003F5C70(void *param_1,void *param_2,void *param_3,void *param_4) {
   float fVar1;
   float fVar2;
-  float fStack_70;
-  float fStack_6c;
-  float fStack_68;
-  u8 auStack_60 [64];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_70 = *(float *)(_frame + 0x0);
+  float &fStack_6c = *(float *)(_frame + 0x4);
+  float &fStack_68 = *(float *)(_frame + 0x8);
+  u8 (&auStack_60)[64] = *(u8 (*)[64])(_frame + 0x10);
   
   *(u32 *)((int)param_1 + 8) = *(u32 *)param_2;
   fVar1 = D_00661E1C__003F5C70;

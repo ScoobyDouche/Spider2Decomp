@@ -173,7 +173,8 @@ extern "C" void * func_002E364C(void *param_1,void *param_2) {
   char cVar2;
   int iVar3;
   s32 lVar4;
-  u8 auStack_30 [16];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   lVar4 = func_002E3A84__002E364C(param_2);
   if (lVar4 == 0) {
@@ -322,7 +323,7 @@ extern "C" void func_002E3FF4(void *arg0) {
     s64 sp[2];
     struct { f32 x, y, z; } spv10;
     struct { f32 x, y, z; } spv20;
-    M2C_UNK sp30;
+    M2C_UNK sp30[4];   /* a vector slot: 0x30..0x40 in the frame */
     struct { f32 x, y, z; } spv40;
     f32 temp_f0;
     f32 temp_f1;
@@ -353,10 +354,10 @@ extern "C" void func_002E3FF4(void *arg0) {
     spv10.z = temp_f3;
     spv20.y = temp_f0 - (*(f32 *)((u8 *)sp + 0x4));
     spv20.z = temp_f3 - (*(f32 *)((u8 *)sp + 0x8));
-    M2C_FIELD(temp_3, M2C_UNK (**)(M2C_UNK *, void *), 0x9C)(&sp30, arg0 + M2C_FIELD(temp_3, s16 *, 0x98));
+    M2C_FIELD(temp_3, M2C_UNK (**)(M2C_UNK *, void *), 0x9C)(sp30, arg0 + M2C_FIELD(temp_3, s16 *, 0x98));
     temp_3_2 = M2C_FIELD(arg0, void **, 8);
     if (M2C_FIELD(temp_3_2, s32 (**)(void *), 0xAC)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0xA8)) == 0) {
-        func_002E17D4__002E3FF4(&spv40.x, &sp30, &spv20.x);
+        func_002E17D4__002E3FF4(&spv40.x, sp30, &spv20.x);
         spv20.x = spv40.x;
         spv20.y = spv40.y;
         spv20.z = spv40.z;

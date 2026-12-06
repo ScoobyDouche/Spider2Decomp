@@ -158,7 +158,8 @@ extern "C" u32 func_00147D08(int param_1) {
   s32 *plVar3;
   u32 uVar4;
   s32 *plVar5;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF874__00147D08 == 0) {
     func_003B239C__00147D08(((s32)&D_006811A8__00147D08));
@@ -227,7 +228,8 @@ extern "C" u32 func_00147E00(int param_1) {
   s32 *plVar3;
   u32 uVar4;
   s32 *plVar5;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF878__00147E00 == 0) {
     func_003B239C__00147E00(((s32)&D_006811C8__00147E00));

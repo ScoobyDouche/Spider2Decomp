@@ -79,7 +79,8 @@ extern "C" void func_0038D48C() {
   s32 lVar2;
   s32 lVar3;
   s32 lVar4;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   lVar4 = (s32)(int)auStack_40;
   if (D_005E2290__0038D48C == 0) {

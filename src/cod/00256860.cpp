@@ -414,7 +414,8 @@ extern "C" s32 func_002579E4(s32 param_1,s32 param_2,s32 param_3,int param_4) {
   u32 *puVar4;
   u32 uVar5;
   u32 uVar6;
-  u8 auStack_70 [80];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_70)[80] = *(u8 (*)[80])(_frame + 0x0);
   
   uVar2 = func_0013E0E4__002579E4(param_2);
   iVar3 = (int)uVar2;

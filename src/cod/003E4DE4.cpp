@@ -149,8 +149,9 @@ extern "C" s64 func_003E65A0(void *param_1,void *param_2) {
   s64 *puVar3;
   s64 *puVar4;
   int iVar5;
-  s64 auStack_40 [4];
-  u32 uStack_20;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&auStack_40)[4] = *(s64 (*)[4])(_frame + 0x0);
+  u32 &uStack_20 = *(u32 *)(_frame + 0x20);
   
   puVar4 = auStack_40;
   iVar5 = 3;
@@ -207,8 +208,9 @@ extern "C" s64 func_003E6630(void *param_1,void *param_2) {
   s64 *puVar3;
   s64 *puVar4;
   int iVar5;
-  s64 auStack_40 [4];
-  u32 uStack_20;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&auStack_40)[4] = *(s64 (*)[4])(_frame + 0x0);
+  u32 &uStack_20 = *(u32 *)(_frame + 0x20);
   
   puVar4 = auStack_40;
   puVar3 = auStack_40 + 3;

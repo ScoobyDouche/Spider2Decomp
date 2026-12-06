@@ -80,9 +80,10 @@ extern "C" u32 func_003EAFF4(s32 param_1) {
   s32 lVar5;
   int iVar6;
   int iVar7;
-  u8 auStack_70 [16];
-  u8 auStack_60 [32];
-  u32 auStack_40 [4];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_60)[32] = *(u8 (*)[32])(_frame + 0x10);
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x30);
   
   auStack_40[0] = 0;
   iVar7 = (int)param_1;
@@ -133,7 +134,8 @@ extern "C" void func_003EB110(s32 param_1) {
   s32 lVar2;
   s32 lVar3;
   int iVar4;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_40[0] = 0;
   lVar1 = func_003EBB18__003EB110((void *)param_1);

@@ -12,7 +12,8 @@ extern "C" u8 D_00629BA8;
 extern "C" void func_001568CC(s32 param_1) {
   s32 uVar1;
   int iVar2;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar2 = (int)param_1;
   uVar1 = (**(code_001568CC **)(*(int *)(iVar2 + 0x10) + 100))

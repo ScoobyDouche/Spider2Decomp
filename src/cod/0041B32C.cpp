@@ -321,8 +321,9 @@ extern "C" void func_0041C3B8__def(s32 param_1) {
   int iVar7;
   u32 uVar8;
   u32 *puVar9;
-  int iStack_3c;
-  int aiStack_38 [2];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_3c = *(int *)(_frame + 0x4);
+  int (&aiStack_38)[2] = *(int (*)[2])(_frame + 0x8);
   
   piVar3 = D_00605D20__0041C3B8;
   puVar9 = (u32 *)D_00605D20__0041C3B8[1];

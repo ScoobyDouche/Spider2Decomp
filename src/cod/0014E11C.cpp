@@ -19,8 +19,9 @@ extern "C" u32 func_0014E11C(int param_1,s64 param_2) {
   u32 uVar4;
   s64 *plVar5;
   u32 uVar6;
-  s64 alStack_70 [4];
-  s64 alStack_50 [4];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&alStack_70)[4] = *(s64 (*)[4])(_frame + 0x0);
+  s64 (&alStack_50)[4] = *(s64 (*)[4])(_frame + 0x20);
   
   plVar3 = alStack_70;
   if (D_005DF88C__0014E11C == 0) {
@@ -107,7 +108,8 @@ extern "C" void * func_0014E298(void *param_1,s32 param_2) {
   bool bVar1;
   void *pvVar2;
   int iVar3;
-  u8 auStack_50 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_0014BF38__0014E298(param_1,param_2);
   *(u32 *)((int)param_1 + 0x1e4) = 0;

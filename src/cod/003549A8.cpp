@@ -17,8 +17,9 @@ extern "C" void func_003549A8(s32 param_1) {
   u32 uVar2;
   s32 uVar3;
   int iVar4;
-  u8 auStack_40 [32];
-  u8 auStack_20 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x20);
   
   func_003B2608__003549A8(auStack_40,((s32)&D_006523E0),0xe);
   uVar3 = func_003B2A8C__003549A8(auStack_40,auStack_20,0);
@@ -86,8 +87,9 @@ extern "C" void func_00354D1C__00354AD4(s32, s32, char *, char *, s32) __asm__("
 extern "C" void func_00354AD4(s32 param_1) {
   int iVar1;
   int iVar2;
-  u8 auStack_30 [16];
-  u8 auStack_20 [16];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x10);
   
   iVar2 = (int)param_1;
   func_0034BE34__00354AD4(*(u32 *)(iVar2 + 0x7c),0,0);

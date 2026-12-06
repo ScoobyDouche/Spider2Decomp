@@ -17,9 +17,10 @@ extern "C" void func_00201718(void *param_1) {
   s64 lVar2;
   s64 uVar3;
   s64 lVar4;
-  u32 auStack_70 [4];
-  u8 auStack_60 [16];
-  u8 auStack_50 [32];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_70)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x20);
   
   func_001C0AB0__00201718(param_1);
   iVar1 = (**(code__00201718 **)(*(int *)((int)param_1 + 0x10) + 0x6c))

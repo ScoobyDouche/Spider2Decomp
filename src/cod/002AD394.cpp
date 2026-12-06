@@ -49,7 +49,8 @@ extern "C" s32 func_002AE550(void *param_1,float param_2) {
   s32 lVar5;
   int iVar6;
   s32 lVar7;
-  u8 auStack_40 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   lVar7 = (s32)(int)auStack_40;
   func_001596C4__002AE550(param_1,param_2);

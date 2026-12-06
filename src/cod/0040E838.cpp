@@ -77,12 +77,12 @@ extern "C" void func_0040EA34(void *arg0) {
             *temp_2 = M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 0);
             M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 0) = temp_2;
             temp_2_2 = M2C_FIELD(&D_005E4528__0040EA34, s32 *, 0x10) - 1;
-            temp_3_2 = ((s32) ((temp_2 + 4)) & (s32) (-M2C_FIELD(&D_005E4528__0040EA34, s32 *, 0xC))) + M2C_FIELD(&D_005E4528__0040EA34, s32 *, 0xC);
+            temp_3_2 = ((s32) temp_2 + 4 & (s32) (-M2C_FIELD(&D_005E4528__0040EA34, s32 *, 0xC))) + M2C_FIELD(&D_005E4528__0040EA34, s32 *, 0xC);
             var_4 = temp_3_2;
             if (temp_2_2 > 0) {
                 var_5 = temp_2_2;
                 do {
-                    temp_2_3 = var_4 + M2C_FIELD(&D_005E4528__0040EA34, s32 *, 8);
+                    temp_2_3 = (M2C_UNK *) ((s32) var_4 + M2C_FIELD(&D_005E4528__0040EA34, s32 *, 8));   /* byte stride */
                     var_5 -= 1;
                     *var_4 = temp_2_3;
                     var_4 = temp_2_3;
@@ -132,12 +132,12 @@ extern "C" void func_0040EB54(void *arg0) {
             *temp_2 = M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 0);
             M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 0) = temp_2;
             temp_2_2 = M2C_FIELD(&D_005E4550__0040EB54, s32 *, 0x10) - 1;
-            temp_3_2 = ((s32) ((temp_2 + 4)) & (s32) (-M2C_FIELD(&D_005E4550__0040EB54, s32 *, 0xC))) + M2C_FIELD(&D_005E4550__0040EB54, s32 *, 0xC);
+            temp_3_2 = ((s32) temp_2 + 4 & (s32) (-M2C_FIELD(&D_005E4550__0040EB54, s32 *, 0xC))) + M2C_FIELD(&D_005E4550__0040EB54, s32 *, 0xC);
             var_4 = temp_3_2;
             if (temp_2_2 > 0) {
                 var_5 = temp_2_2;
                 do {
-                    temp_2_3 = var_4 + M2C_FIELD(&D_005E4550__0040EB54, s32 *, 8);
+                    temp_2_3 = (M2C_UNK *) ((s32) var_4 + M2C_FIELD(&D_005E4550__0040EB54, s32 *, 8));   /* byte stride */
                     var_5 -= 1;
                     *var_4 = temp_2_3;
                     var_4 = temp_2_3;
@@ -187,14 +187,14 @@ extern "C" void func_0040EDE0(s32, s32 arg1, s32 arg2) {
 typedef void code(...);
 extern "C" u32 * D_0068065C__0040EE0C __asm__("D_0068065C");
 
-extern "C" void func_0040EE0C() {
+extern "C" u32 func_0040EE0C() {
   int iVar1;
   u32 *puVar2;
   u32 uVar3;
   u32 uVar4;
   
   puVar2 = D_0068065C__0040EE0C;
-  iVar1 = *(int *)*D_0068065C__0040EE0C;
+  iVar1 = M2C_UNALIGNED32(*(int *)*D_0068065C__0040EE0C);   /* lwl/lwr: the stream isn't aligned */
   uVar4 = *D_0068065C__0040EE0C + 4;
   uVar3 = 0x10 - (uVar4 & 0xf);
   *D_0068065C__0040EE0C = uVar4;
@@ -205,8 +205,9 @@ extern "C" void func_0040EE0C() {
   if (uVar3 < 4) {
     *D_0068065C__0040EE0C = *D_0068065C__0040EE0C + uVar3;
   }
-  *D_0068065C__0040EE0C = *D_0068065C__0040EE0C + iVar1;
-  return;
+  uVar3 = *D_0068065C__0040EE0C;      /* the block's data starts here */
+  *D_0068065C__0040EE0C = uVar3 + iVar1;
+  return uVar3;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EE0C);
@@ -261,14 +262,15 @@ extern "C" u8 D_00666978__0040EEF4 __asm__("D_00666978");
 extern "C" u32 func_0040EEF4(s32 param_1,int *param_2) {
   int iVar1;
   s32 lVar2;
-  u8 auStack_c0 [12];
-  u8 auStack_b4 [12];
-  u32 auStack_a8 [6];
-  u8 auStack_90 [16];
-  u32 auStack_80 [4];
-  u8 auStack_70 [31];
-  char cStack_51;
-  int aiStack_50 [4];
+  u8 _frame[0xC0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_c0)[12] = *(u8 (*)[12])(_frame + 0x0);
+  u8 (&auStack_b4)[12] = *(u8 (*)[12])(_frame + 0xC);
+  u32 (&auStack_a8)[6] = *(u32 (*)[6])(_frame + 0x18);
+  u8 (&auStack_90)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u32 (&auStack_80)[4] = *(u32 (*)[4])(_frame + 0x40);
+  u8 (&auStack_70)[31] = *(u8 (*)[31])(_frame + 0x50);
+  char &cStack_51 = *(char *)(_frame + 0x6F);
+  int (&aiStack_50)[4] = *(int (*)[4])(_frame + 0x70);
   
   func_00457AB0__0040EEF4(auStack_90,param_1,0xffffffffffffffff);
   func_00457A7C__0040EEF4(auStack_c0);

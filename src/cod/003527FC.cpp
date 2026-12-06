@@ -259,16 +259,17 @@ extern "C" void * func_00352F0C(void *param_1,s32 param_2) {
   u32 uVar11;
   s32 lVar12;
   u32 *puVar13;
-  int iStack_80;
-  int iStack_7c;
-  u32 uStack_78;
-  int iStack_74;
-  int iStack_70;
-  u32 uStack_6c;
-  int iStack_68;
-  int aiStack_64 [3];
-  int iStack_58;
-  int *piStack_54;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_80 = *(int *)(_frame + 0x0);
+  int &iStack_7c = *(int *)(_frame + 0x4);
+  u32 &uStack_78 = *(u32 *)(_frame + 0x8);
+  int &iStack_74 = *(int *)(_frame + 0xC);
+  int &iStack_70 = *(int *)(_frame + 0x10);
+  u32 &uStack_6c = *(u32 *)(_frame + 0x14);
+  int &iStack_68 = *(int *)(_frame + 0x18);
+  int (&aiStack_64)[3] = *(int (*)[3])(_frame + 0x1C);
+  int &iStack_58 = *(int *)(_frame + 0x28);
+  int* &piStack_54 = *(int* *)(_frame + 0x2C);
   
   lVar12 = (s32)(int)param_1;
   puVar13 = (u32 *)((int)param_1 + 0x40);

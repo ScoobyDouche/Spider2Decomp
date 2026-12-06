@@ -122,7 +122,7 @@ extern "C" s32 func_00438104__003D2144(s32, s32, void *, s32, void *, M2C_UNK *)
 
 extern "C" s32 func_003D2144(M2C_UNK *arg0, s32 arg1, M2C_UNK **arg2) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     M2C_UNK *temp_4;
     M2C_UNK *var_17;
     s32 temp_2;
@@ -159,7 +159,7 @@ block_9:
 block_11:
     var_7 = M2C_FIELD(temp_16, s32 *, 0x30);
 block_12:
-    var_2 = func_00438104__003D2144(arg1, arg1 + 0xC, M2C_FIELD(*var_17, void **, 4), var_7, sp, &sp10);
+    var_2 = func_00438104__003D2144(arg1, arg1 + 0xC, M2C_FIELD(*var_17, void **, 4), var_7, sp, sp10);
     goto block_14;
 block_13:
     var_2 = func_003DC470__003D2144(M2C_FIELD(temp_4, void **, 4), arg1, arg1 + 0xC);
@@ -197,7 +197,7 @@ extern "C" s32 func_003DC470__003D2240(void *, s32, s32) __asm__("func_003DC470"
 
 extern "C" s32 func_003D2240(void *arg0, s32 arg1, s32 arg2) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 *var_2_2;
     s32 var_2;
     s32 var_2_3;
@@ -232,7 +232,7 @@ block_9:
 block_11:
     var_2_2 = M2C_FIELD(temp_16, s32 **, 0x30);
 block_12:
-    var_2_3 = func_00438104__003D2240(arg1, arg1 + 0xC, M2C_FIELD(var_17, void **, 4), var_2_2, (s32) sp, (s32) &sp10);
+    var_2_3 = func_00438104__003D2240(arg1, arg1 + 0xC, M2C_FIELD(var_17, void **, 4), var_2_2, (s32) sp, (s32) sp10);
     goto block_14;
 block_13:
     var_2_3 = func_003DC470__003D2240(M2C_FIELD(var_17, void **, 4), arg1, arg1 + 0xC);
@@ -293,7 +293,8 @@ extern "C" void func_003D275C(int param_1) {
   int iVar4;
   u32 uVar5;
   u32 uVar6;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar4 = **(int **)(D_005E2710__003D275C + 0x1c8);
   lVar2 = (**(code__003D275C **)(iVar4 + 0x20c))
@@ -671,32 +672,7 @@ extern "C" void func_003D3528() {
     func_0058DCD8__003D3528(&D_005E3D18__003D3528, D_005E44FC__003D3528, 0x90, func_0040E2D0__003D3528);
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 66/66 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__003D355C(...);
-extern "C" int D_005E44FC__003D355C __asm__("D_005E44FC");
-extern "C" int D_005E3D08__003D355C __asm__("D_005E3D08");
-extern "C" u8 D_005E3D98__003D355C __asm__("D_005E3D98");
-
-extern "C" void func_003D355C() {
-  int iVar1;
-  
-  iVar1 = 0;
-  while( true ) {
-    if (D_005E44FC__003D355C + -1 <= iVar1) {
-      return;
-    }
-    if (*(int *)(&D_005E3D98__003D355C + iVar1 * 0x90) < D_005E3D08__003D355C) break;
-    *(int *)(&D_005E3D98__003D355C + iVar1 * 0x90) = 0;
-    iVar1 = iVar1 + 1;
-  }
-  D_005E44FC__003D355C = iVar1;
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D355C);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D35B8);
 

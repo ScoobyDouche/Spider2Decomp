@@ -20,8 +20,8 @@ extern "C" f32 D_00647CE8__002FAA10 __asm__("D_00647CE8");
 extern "C" void func_002FAA10(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 sp[3];
     s32 spC;
-    M2C_UNK sp18;
-    M2C_UNK sp30;
+    M2C_UNK sp18[6];
+    M2C_UNK sp30[4];
     s32 sp40;
     s32 sp44;
     s32 sp48;
@@ -58,14 +58,14 @@ extern "C" void func_002FAA10(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *ar
     M2C_FIELD(arg0, s8 *, 0x1AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x198) = 0;
     if (M2C_FIELD(arg0, s16 *, 0x1AE) & 8) {
-        func_00457AB0__002FAA10((s32) &sp30, (s32) (arg0 + 0x10), -1);
+        func_00457AB0__002FAA10((s32) sp30, (s32) (arg0 + 0x10), -1);
         func_00457A7C__002FAA10((s32) sp);
         func_00457A7C__002FAA10((s32) &spC);
-        func_00457A7C__002FAA10((s32) &sp18);
-        func_00446A60__002FAA10((s32) sp, &sp30);
-        func_00457DD0__002FAA10((s32) &sp30, 2);
+        func_00457A7C__002FAA10((s32) sp18);
+        func_00446A60__002FAA10((s32) sp, sp30);
+        func_00457DD0__002FAA10((s32) sp30, 2);
         M2C_FIELD(arg0, s32 *, 0x194) = func_003BDA7C__002FAA10(spC);
-        func_00457DD0__002FAA10((s32) &sp18, 2);
+        func_00457DD0__002FAA10((s32) sp18, 2);
         func_00457DD0__002FAA10((s32) &spC, 2);
         func_00457DD0__002FAA10((s32) sp, 2);
     }

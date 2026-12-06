@@ -28,7 +28,8 @@ extern "C" void * func_003BA9FC(void *param_1,void *param_2,s32 param_3) {
   void *pvVar1;
   int iVar2;
   u32 uVar3;
-  int aiStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x0);
   
   pvVar1 = func_005081BC__003BA9FC(param_2,param_3,(s32)*(int *)((int)param_2 + 0x24),
                          (s32)(int)(*(u32 *)((int)param_2 + 0x20) >> 8));
@@ -97,13 +98,19 @@ extern "C" void func_003BAB5C(const char *fmt, ...) {
 /* equivalent: eq 67/67 seeds, cover 1.00 */
 extern "C" s32 D_005E38F8__003BAB84 __asm__("D_005E38F8");
 
-extern "C" void func_003BAB84(u32 *arg0) {
+extern "C" s32 func_003BAB84(u32 *arg0) {
     u32 temp_3;
+    s32 entry;
 
     temp_3 = *arg0;
-    if ((D_005E38F8__003BAB84 != 0) && (M2C_FIELD((((temp_3 & 0xFFFF) << 6) + D_005E38F8__003BAB84), s32 *, 0x3C) == (temp_3 >> 0x10))) {
-
+    if (D_005E38F8__003BAB84 != 0) {
+        /* handle -> entry: index in the low half, serial in the high */
+        entry = ((temp_3 & 0xFFFF) << 6) + D_005E38F8__003BAB84;
+        if (M2C_FIELD(entry, s32 *, 0x3C) == (temp_3 >> 0x10) && M2C_FIELD(entry, s32 *, 0x3C) != 0) {
+            return entry;
+        }
     }
+    return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BAB84);

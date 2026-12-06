@@ -42,9 +42,10 @@ extern "C" s32 func_001BD160(s32 param_1,int param_2,int param_3) {
   int *piVar5;
   int iVar6;
   int *piVar7;
-  u8 auStack_90 [32];
-  u8 auStack_70 [16];
-  u8 auStack_60 [16];
+  u8 _frame[0x90] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_90)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x30);
   
   piVar7 = (int *)param_1;
   piVar7[3] = D_00681F60__001BD160;

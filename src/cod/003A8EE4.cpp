@@ -34,8 +34,9 @@ extern "C" int func_003A91BC(int param_1,u32 param_2) {
   u32 *puVar7;
   u32 uVar8;
   int *piVar9;
-  int iStack_4c;
-  int aiStack_48 [2];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_4c = *(int *)(_frame + 0x4);
+  int (&aiStack_48)[2] = *(int (*)[2])(_frame + 0x8);
   
   piVar9 = (int *)(param_1 + 500);
   puVar7 = *(u32 **)(param_1 + 0x1f8);

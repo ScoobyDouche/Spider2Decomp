@@ -52,7 +52,8 @@ extern "C" void func_004B0B6C(s32 param_1,int param_2,u32 param_3,u32 param_4) {
   bool bVar1;
   int iVar2;
   u32 *puVar3;
-  int aiStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_30)[4] = *(int (*)[4])(_frame + 0x0);
   
   bVar1 = false;
   if (*(char *)(*(int *)(D_005E20C0__004B0B6C + 0x50) + 0x4ff9) != '\0') {

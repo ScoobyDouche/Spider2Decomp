@@ -1,20 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_0044B3C8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = 1.0f;
-    M2C_FIELD(arg0, s16 *, 0x10) = -1;
-    M2C_FIELD(arg0, s16 *, 0xE) = -1;
-    M2C_FIELD(arg0, s16 *, 0xC) = -1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044B3C8", func_0044B3C8);
-#endif
 
 extern "C" void func_0044B3F4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x12) = 1;

@@ -146,49 +146,7 @@ extern "C" void func_003390E4(void *arg0) {
     }
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__00339178(...);
-extern "C" void func_003380D8__00339178(void *, s32, s32, s32, s32) __asm__("func_003380D8");
-
-extern "C" void func_00339178(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
-  int iVar1;
-  u32 uVar2;
-  int *piVar3;
-  u32 uVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar6 = (int)param_1;
-  *(u32 *)(iVar6 + 0x50) = 0;
-  *(u32 *)(iVar6 + 0x58) = 0;
-  *(u32 *)(iVar6 + 0x54) = 0;
-  iVar5 = (int)param_4;
-  uVar2 = 4 - (*(u32 *)(iVar5 + 4) & 3);
-  if (uVar2 < 4) {
-    *(u32 *)(iVar5 + 4) = *(u32 *)(iVar5 + 4) + uVar2;
-  }
-  iVar1 = **(int **)(iVar5 + 4);
-  piVar3 = *(int **)(iVar5 + 4) + 1;
-  *(int **)(iVar5 + 4) = piVar3;
-  *(int **)(iVar6 + 0x4c) = piVar3;
-  uVar4 = *(int *)(iVar5 + 4) + iVar1;
-  uVar2 = 4 - (uVar4 & 3);
-  *(u32 *)(iVar5 + 4) = uVar4;
-  if (uVar2 < 4) {
-    *(u32 *)(iVar5 + 4) = uVar4 + uVar2;
-  }
-  *(u32 *)(iVar6 + 0x58) = *(u32 *)(iVar5 + 4);
-  *(int *)(iVar5 + 4) = *(int *)(iVar5 + 4) + 0x14;
-  func_003380D8__00339178(*(u32 *)(iVar6 + 0x58),param_2,param_1,*(u32 *)(iVar6 + 0x58),param_4)
-  ;
-  *(u8 *)(iVar6 + 100) = 0;
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_00339178);
-#endif
 
 extern "C" void func_00328B3C__00339238(M2C_UNK *) __asm__("func_00328B3C");
 extern "C" void func_0033AC28__00339238(void *) __asm__("func_0033AC28");

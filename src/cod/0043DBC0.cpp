@@ -76,8 +76,9 @@ extern "C" void * func_0043E900(s32 param_1) {
   int iVar8;
   u32 uVar9;
   u32 *puVar10;
-  int iStack_3c;
-  int aiStack_38 [2];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_3c = *(int *)(_frame + 0x4);
+  int (&aiStack_38)[2] = *(int (*)[2])(_frame + 0x8);
   
   pvVar4 = (void *)func_003C7EA0__0043E900(0x10);
   pvVar4 = func_0043CE98__0043E900(pvVar4,param_1);

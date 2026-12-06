@@ -81,7 +81,8 @@ extern "C" void func_00461EFC(void *param_1,s32 param_2,float param_3) {
   s32 lVar2;
   s32 uVar3;
   void *pvVar4;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   if ((*(char *)((int)param_1 + 0x3c) == '\0') && (lVar2 = func_003BABC0__00461EFC(), lVar2 != 0)) {
     pvVar4 = (void *)lVar2;

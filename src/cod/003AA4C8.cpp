@@ -82,8 +82,9 @@ extern "C" void func_003AB0DC(void *param_1,void *param_2) {
   u32 uVar7;
   int *piVar8;
   u32 *puVar9;
-  int iStack_3c;
-  int aiStack_38 [2];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_3c = *(int *)(_frame + 0x4);
+  int (&aiStack_38)[2] = *(int (*)[2])(_frame + 0x8);
   
   if ((param_2 != (void *)0x0) && (lVar6 = func_003AAFF4__003AB0DC(param_1,param_2), lVar6 == 0)) {
     puVar9 = *(u32 **)((int)param_1 + 4);

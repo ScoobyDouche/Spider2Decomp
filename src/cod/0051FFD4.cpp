@@ -34,7 +34,8 @@ extern "C" void func_0051FFD4(void *param_1,s32 param_2) {
   int iVar12;
   u32 *puVar13;
   int iVar14;
-  int aiStack_80 [16];
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_80)[16] = *(int (*)[16])(_frame + 0x0);
   
   if (*(int *)((int)param_1 + 0xc) != 0) {
     puVar13 = *(u32 **)(*(int *)((int)param_1 + 0xc) + 4);

@@ -501,7 +501,8 @@ extern "C" s64 func_002B1D5C(int param_1) {
   s64 *plVar7;
   u32 uVar8;
   s64 *plVar9;
-  u8 auStack_50 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   if ((*(char *)(param_1 + 0xed) != '\0') &&
      (iVar2 = (**(code__002B1D5C **)(*(int *)(param_1 + 0x10) + 0x6c))

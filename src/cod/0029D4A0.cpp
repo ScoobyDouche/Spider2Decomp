@@ -47,7 +47,7 @@ extern "C" s32 func_0029DC50(void *arg0, void *arg1, void *arg2) {
     struct { f32 x, y, z; } spv50;
     struct { f32 x, y, z; } spv60;
     f32 sp70;
-    M2C_UNK sp74;
+    M2C_UNK sp74[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -148,7 +148,7 @@ extern "C" s32 func_0029DC50(void *arg0, void *arg1, void *arg2) {
         var_f6 = M2C_FIELD(arg0, f32 *, 0x1C8);
         temp_f12 = M2C_FIELD(arg0, f32 *, 0x18B4);
         if ((M2C_FIELD(arg0, s32 *, 0x18C4) == 3) && (temp_f12 >= 1.5707964f) && (temp_f12 < 4.712389f)) {
-            func_004141F0__0029DC50(&sp70, &sp74, temp_f12);
+            func_004141F0__0029DC50(&sp70, sp74, temp_f12);
             var_f6 = fabsf(sp70);
             var_f7 = (var_f6 * 0.5f) + 0.5f;
         }
@@ -282,12 +282,12 @@ extern "C" void func_0029E670__0029E6F0(void *) __asm__("func_0029E670");
 extern "C" s32 func_00457AB0__0029E6F0(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__0029E6F0(s32, s32) __asm__("func_00457DD0");
 extern "C" void func_0029E6F0(void *arg0) {
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 temp_16;
 
-    func_00457AB0__0029E6F0((s32) &sp10, func_00291748__0029E6F0(arg0), -1);
-    temp_16 = func_00260378__0029E6F0(arg0, &sp10, 9, 0xA01, 0, 0, 0, 0, 1);
-    func_00457DD0__0029E6F0((s32) &sp10, 2);
+    func_00457AB0__0029E6F0((s32) sp10, func_00291748__0029E6F0(arg0), -1);
+    temp_16 = func_00260378__0029E6F0(arg0, sp10, 9, 0xA01, 0, 0, 0, 0, 1);
+    func_00457DD0__0029E6F0((s32) sp10, 2);
     if (temp_16 != 0) {
         M2C_FIELD(arg0, s8 *, 0x1EE4) = 1;
         func_0029E670__0029E6F0(arg0);
@@ -313,7 +313,8 @@ extern "C" void func_0029E784(s32 param_1) {
   int *piVar2;
   s32 lVar3;
   int iVar4;
-  u8 auStack_20 [16];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   iVar4 = (int)param_1;
   if ((*(char *)(iVar4 + 0x1ed1) == '\0') && (*(char *)(iVar4 + 0x1ee4) != '\0')) {
@@ -522,7 +523,7 @@ extern "C" void func_0029EF38(void *arg0, void *arg1, f32 fparg0) {
     struct { f32 x, y, z; } spvB0;
     struct { f32 x, y, z; } spvC0;
     f32 spD0;
-    M2C_UNK spD4;
+    M2C_UNK spD4[3];
     M2C_UNK (*temp_9)(void *, f32 *, M2C_UNK, M2C_UNK *, M2C_UNK);
     f32 temp_f0;
     f32 temp_f0_2;
@@ -605,7 +606,7 @@ extern "C" void func_0029EF38(void *arg0, void *arg1, f32 fparg0) {
             }
             if (var_3 != 0) {
                 if (D_005E0CF4__0029EF38 == 0) {
-                    func_004141F0__0029EF38(&spD0, &spD4, 1.134464f);
+                    func_004141F0__0029EF38(&spD0, spD4, 1.134464f);
                     D_0068306C__0029EF38 = spD0;
                     D_005E0CF4__0029EF38 = 1;
                 }

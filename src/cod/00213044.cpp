@@ -618,8 +618,9 @@ extern "C" void func_00217E60(void *param_1,s32 param_2) {
   int iVar6;
   u32 uVar7;
   u32 *puVar8;
-  int iStack_3c;
-  int aiStack_38 [2];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_3c = *(int *)(_frame + 0x4);
+  int (&aiStack_38)[2] = *(int (*)[2])(_frame + 0x8);
   
   puVar8 = *(u32 **)((int)param_1 + 4);
   if (puVar8 == *(u32 **)((int)param_1 + 0xc)) {
@@ -882,9 +883,10 @@ extern "C" bool func_00218574(int param_1,int param_2,int param_3,s32 param_4,fl
   float fVar6;
   float fVar7;
   float fVar8;
-  float afStack_60 [4];
-  float afStack_50 [4];
-  float afStack_40 [4];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_60)[4] = *(float (*)[4])(_frame + 0x0);
+  float (&afStack_50)[4] = *(float (*)[4])(_frame + 0x10);
+  float (&afStack_40)[4] = *(float (*)[4])(_frame + 0x20);
   
   iVar2 = func_002180D4__00218574(param_4,4);
   fVar7 = param_5[2];

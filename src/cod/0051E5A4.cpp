@@ -26,7 +26,8 @@ extern "C" s64 * func_0051ECD0(int *param_1,s64 *param_2) {
   s64 *puVar3;
   s64 *puVar4;
   int iVar5;
-  u8 auStack_130 [256];
+  u8 _frame[0x130] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_130)[256] = *(u8 (*)[256])(_frame + 0x0);
   
   func_003FCFB8__0051ECD0(auStack_130,0x100,((s32)&D_0067AAF8),((s32)&D_00612090),(int)param_2 + 4);
   puVar1 = (s64 *)func_004D34D4__0051ECD0(0x48,4,0);

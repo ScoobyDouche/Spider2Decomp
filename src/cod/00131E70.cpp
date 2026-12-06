@@ -13,7 +13,7 @@ extern "C" void func_00131E70(s32 arg0, f32 fparg0) {
     f32 sp8;
     M2C_UNK spC;
     f32 sp10;
-    M2C_UNK sp14;
+    M2C_UNK sp14[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -61,7 +61,7 @@ extern "C" void func_00131E70(s32 arg0, f32 fparg0) {
             var_f0_3 = 6.2831855f - func_00584E48__00131E70(-temp_f0_3, 6.2831855f);
         }
         M2C_FIELD(temp_16_3, f32 *, 0x10) = var_f0_3;
-        func_004141F0__00131E70((s32) &sp10, (s32) &sp14, var_f0_3);
+        func_004141F0__00131E70((s32) &sp10, (s32) sp14, var_f0_3);
         M2C_FIELD(temp_16_3, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0x30) + (M2C_FIELD(temp_16_3, f32 *, 4) * sp10));
         return;
     }

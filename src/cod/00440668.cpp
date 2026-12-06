@@ -228,9 +228,10 @@ extern "C" void func_00441B64() {
   s32 lVar2;
   s32 lVar3;
   s32 lVar4;
-  u8 auStack_60 [16];
-  u8 auStack_50 [16];
-  u8 auStack_40 [16];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x20);
   
   lVar1 = ((s32)&D_00698868);
   lVar3 = (s32)(int)auStack_40;
@@ -284,7 +285,7 @@ extern "C" s64 D_00698868__004427D8 __asm__("D_00698868");
 
 extern "C" void func_004427D8(s64 *arg0) {
     s64 sp[4];
-    M2C_UNK sp20;
+    M2C_UNK sp20[8];
     M2C_UNK var_4_2;
     s32 temp_16;
     s32 temp_3;
@@ -313,8 +314,8 @@ block_7:
     temp_16 = *M2C_FIELD(var_4, s32 **, 4);
     func_003B2AD8__004427D8(temp_16);
     func_003B2608__004427D8(sp, arg0, 0xC);
-    func_003B2514__004427D8(&sp20, &D_006684D8__004427D8);
-    func_00420D00__004427D8(sp, 0, temp_16, &sp20);
+    func_003B2514__004427D8(sp20, &D_006684D8__004427D8);
+    func_00420D00__004427D8(sp, 0, temp_16, sp20);
     func_00421620__004427D8();
     func_003B2C6C__004427D8();
     var_7 = &D_00698868__004427D8;
@@ -757,10 +758,11 @@ extern "C" bool func_00444A64(int param_1,int param_2,int *param_3) {
   int iVar9;
   u32 *puVar10;
   u32 uVar11;
-  int iStack_60;
-  int iStack_5c;
-  int iStack_58;
-  int *piStack_54;
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_60 = *(int *)(_frame + 0x0);
+  int &iStack_5c = *(int *)(_frame + 0x4);
+  int &iStack_58 = *(int *)(_frame + 0x8);
+  int* &piStack_54 = *(int* *)(_frame + 0xC);
   
   iVar9 = 0;
   uVar11 = (u32)*(u8 *)(param_2 + 0x21);
@@ -983,39 +985,7 @@ extern "C" s32 func_00446248(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code(...);
-extern "C" void func_002F3F70__00446294(void *, s32, s32, void *, s32) __asm__("func_002F3F70");
-extern "C" void func_002F408C__00446294(void *, s32, s32, void *, s32) __asm__("func_002F408C");
-
-extern "C" void func_00446294(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
-  int iVar1;
-  u32 uVar2;
-  int *piVar3;
-  u32 *puVar4;
-  int iVar5;
-  
-  iVar5 = (int)param_1;
-  func_002F3F70__00446294(iVar5 + 8,param_2,iVar5 + 8,param_5,param_1);
-  func_002F408C__00446294(iVar5 + 0x10,param_2,iVar5 + 0x10,param_5,param_1);
-  puVar4 = (u32 *)param_5;
-  uVar2 = 4 - (*puVar4 & 3);
-  if (uVar2 < 4) {
-    *puVar4 = *puVar4 + uVar2;
-  }
-  iVar1 = *(int *)*puVar4;
-  piVar3 = (int *)*puVar4 + 1;
-  *puVar4 = (u32)piVar3;
-  *(int **)(iVar5 + 0x18) = piVar3;
-  *puVar4 = *puVar4 + iVar1;
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00446294);
-#endif
 
 struct E446 { char pad[0x24]; s32 flags; };
 struct IB446 { E446 *p; IB446(E446 *x) : p(x) {} IB446() {} bool operator!=(const IB446 &o) const { return p != o.p; } };
@@ -1040,7 +1010,8 @@ extern "C" int func_004463C0(int param_1,s32 param_2) {
   s32 lVar2;
   int iVar3;
   int iVar4;
-  int iStack_40;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_40 = *(int *)(_frame + 0x0);
   
   iStack_40 = *(int *)(param_1 + 0x38);
   if (iStack_40 == 0) {

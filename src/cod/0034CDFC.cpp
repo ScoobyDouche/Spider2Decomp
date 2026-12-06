@@ -51,7 +51,7 @@ extern "C" s32 func_003C7EC8__0034CEB8(s32) __asm__("func_003C7EC8");
 extern "C" void func_0034CEB8(void *arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     f32 sp0;
     s32 sp4;
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 temp_16;
     s32 temp_2;
     s32 temp_4;
@@ -121,8 +121,8 @@ block_14:
     func_0034DB68__0034CEB8(arg0, fparg0, fparg1);
     goto block_16;
 block_15:
-    func_00457AB0__0034CEB8((s32) &sp10, (s32) M2C_FIELD(arg0, s8 **, 0x10), -1);
-    M2C_FIELD(arg0, f32 *, 0xC) = func_0034DE78__0034CEB8(&sp10, M2C_FIELD(arg0, s32 *, 0), fparg0);
+    func_00457AB0__0034CEB8((s32) sp10, (s32) M2C_FIELD(arg0, s8 **, 0x10), -1);
+    M2C_FIELD(arg0, f32 *, 0xC) = func_0034DE78__0034CEB8(sp10, M2C_FIELD(arg0, s32 *, 0), fparg0);
 block_16:
     func_00457DD0__0034CEB8(arg1, 2);
     return;

@@ -19,9 +19,10 @@ extern "C" s32 func_00431AF0(s32 param_1,void *param_2,s32 param_3) {
   s32 *plVar2;
   s32 lVar3;
   u8 *puVar4;
-  u8 auStack_70 [32];
-  u8 auStack_50 [16];
-  u8 auStack_40 [16];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_70)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x30);
   
   plVar2 = func_0030A308__00431AF0(param_1, (s32)(int)param_2, param_3);
   func_003B239C__00431AF0(auStack_70);
@@ -59,9 +60,10 @@ extern "C" void func_00457DD0__00431BD0(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00431BD0(s32 param_1,u32 *param_2,u8 *param_3,s32 param_4) {
   u32 uVar1;
   s32 uVar2;
-  u8 auStack_70 [32];
-  u8 auStack_50 [16];
-  u8 auStack_40 [16];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_70)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x30);
   
   func_003B239C__00431BD0(auStack_70);
   if (param_3 == auStack_70) {

@@ -106,8 +106,9 @@ extern "C" void func_0046566C(s32 param_1,s32 param_2) {
   void *pvVar2;
   s32 lVar3;
   s32 lVar4;
-  u32 auStack_50 [4];
-  u8 auStack_40 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_50)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x10);
   
   func_00457CF8__0046566C(auStack_50,(void *)param_1);
   func_00458194__0046566C(auStack_50);

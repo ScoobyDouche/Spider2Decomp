@@ -51,7 +51,8 @@ extern "C" s32 func_00316624__0033C1EC(s32, s32) __asm__("func_00316624");
 
 extern "C" void func_0033C1EC(int param_1) {
   int iVar1;
-  u64 *apuStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u64* (&apuStack_20)[4] = *(u64* (*)[4])(_frame + 0x0);
   
   apuStack_20[0] = (u64 *)(D_00612008__0033C1EC + 7U & 0xfffffff8);
   D_00612008__0033C1EC = (int)apuStack_20[0] + (D_00611F74__0033C1EC + 2) * 4;

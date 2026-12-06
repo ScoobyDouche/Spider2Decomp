@@ -91,8 +91,9 @@ typedef void code_00353B1C(...);
 extern "C" void func_00354D1C__00353B1C(void *, s32, void *, void *, s32) __asm__("func_00354D1C");
 
 extern "C" void func_00353B1C(void *param_1,s32 param_2,s32 param_3) {
-  u8 auStack_40 [16];
-  u8 auStack_30 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x10);
   
   if (param_2 == 0) {
     *(u8 *)((int)param_1 + 0x5e) = 0;

@@ -792,10 +792,11 @@ extern "C" void func_004095D4(int *param_1,u32 *param_2,int *param_3) {
   u32 *puVar4;
   s32 lVar5;
   u32 *puVar6;
-  u32 uStack_40;
-  u32 uStack_3c;
-  u32 uStack_38;
-  u32 uStack_34;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 &uStack_40 = *(u32 *)(_frame + 0x0);
+  u32 &uStack_3c = *(u32 *)(_frame + 0x4);
+  u32 &uStack_38 = *(u32 *)(_frame + 0x8);
+  u32 &uStack_34 = *(u32 *)(_frame + 0xC);
   
   do {
     while( true ) {

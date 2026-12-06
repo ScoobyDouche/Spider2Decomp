@@ -109,8 +109,9 @@ extern "C" void func_00108C6C(s64 param_1,s64 param_2) {
   s64 lVar8;
   int *piVar9;
   u32 *puVar10;
-  int iStack_4c;
-  int aiStack_48 [2];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_4c = *(int *)(_frame + 0x4);
+  int (&aiStack_48)[2] = *(int (*)[2])(_frame + 0x8);
   
   uVar3 = D_005E0528__00108C6C;
   D_005E0528__00108C6C = 1;

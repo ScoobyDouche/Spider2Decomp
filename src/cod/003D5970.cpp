@@ -128,12 +128,13 @@ extern "C" s32 func_003D6840(void *param_1,void *param_2,s32 param_3,float param
   s32 lVar7;
   float fVar8;
   float fVar9;
-  short sStack_90;
-  short sStack_8e;
-  short sStack_80;
-  short sStack_7e;
-  float fStack_70;
-  float fStack_68;
+  u8 _frame[0x90] __attribute__((aligned(16)));   /* the original frame */
+  short &sStack_90 = *(short *)(_frame + 0x0);
+  short &sStack_8e = *(short *)(_frame + 0x2);
+  short &sStack_80 = *(short *)(_frame + 0x10);
+  short &sStack_7e = *(short *)(_frame + 0x12);
+  float &fStack_70 = *(float *)(_frame + 0x20);
+  float &fStack_68 = *(float *)(_frame + 0x28);
   
   fVar9 = param_4 + D_00661134__003D6840;
   fStack_70 = (*(float *)param_2 - fVar9) - *(float *)((int)param_1 + 0xc);
@@ -289,17 +290,20 @@ extern "C" void func_003D6D78(void) {
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_003D4F44__003D6D94() __asm__("func_003D4F44");
+extern "C" s32 func_003D4F44__003D6D94(int, s32, s32, u32, s32, s32, s32) __asm__("func_003D4F44");
 
-extern "C" void func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4,
-                  u32 param_5) {
+/* a0-a3 pass straight through; t0-t2 get param_6, param_7, 3 (Ghidra had the
+   call with no arguments). The callee's v0 comes back unchanged. */
+extern "C" s32 func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4,
+                  u32 param_5,s32 param_6,s32 param_7) {
+  s32 r;
   *(u32 *)(param_1 + 0x54) = param_4;
-  func_003D4F44__003D6D94();
+  r = func_003D4F44__003D6D94(param_1,param_2,param_3,param_4,param_6,param_7,3);
   *(u32 *)(param_1 + 100) = param_5;
   *(u32 *)(param_1 + 0x70) = 0;
   *(u32 *)(param_1 + 0x68) = 0;
   *(u32 *)(param_1 + 0x6c) = 0;
-  return;
+  return r;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6D94);
@@ -697,25 +701,7 @@ extern "C" s32 func_003D8D30(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8D30);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code(...);
-
-extern "C" void func_003D8D44(int param_1,int param_2,u32 *param_3) {
-  u32 uVar1;
-  
-  uVar1 = param_2 + 3U & 0xfffffffc;
-  *(u32 *)(param_1 + 0x2c) = uVar1 + *(int *)(param_1 + 0x2c);
-  *(u32 *)(param_1 + 0x3c) = uVar1 + *(int *)(param_1 + 0x3c);
-  *param_3 = *(u32 *)(param_1 + 0x30);
-  *(u32 *)(param_1 + 0x30) = 0;
-  *(u32 *)(param_1 + 0x34) = 0;
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8D44);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

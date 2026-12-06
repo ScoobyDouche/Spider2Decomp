@@ -33,7 +33,8 @@ extern "C" s32 func_00139414__00139374(void *, void *, s32) __asm__("func_001394
 extern "C" u32 func_00139374(int param_1,s32 param_2) {
   s32 lVar1;
   int iVar2;
-  int iStack_40;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_40 = *(int *)(_frame + 0x0);
   
   if (param_2 != 0) {
     iStack_40 = *(int *)(param_1 + 0xc);
@@ -149,7 +150,8 @@ extern "C" s32 func_0013976C(s32 param_1) {
   u32 *puVar3;
   u32 *puVar4;
   u32 uVar5;
-  int aiStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_20)[4] = *(int (*)[4])(_frame + 0x0);
   
   aiStack_20[0] = 0x14;
   uVar5 = (int)param_1 + 7U & 0xfffffff8;
@@ -467,10 +469,11 @@ loop_9:
     return (s32 *) var_4;
 loop_11:
     temp_3 = M2C_FIELD(var_4_2, void **, 4);
-    var_4_2 = temp_3;
     if ((s32) (var_4_2) == (s32) (M2C_FIELD(temp_3, s32 *, 8))) {
+        var_4_2 = temp_3;
         goto loop_11;
     }
+    var_4_2 = temp_3;
 block_12:
     var_2 = var_4_2;
 block_13:

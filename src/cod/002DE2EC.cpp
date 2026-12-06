@@ -266,12 +266,12 @@ extern "C" void func_002DE2EC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
             *temp_2_2 = M2C_FIELD(&D_005E2100__002DE2EC, M2C_UNK **, 0);
             M2C_FIELD(&D_005E2100__002DE2EC, M2C_UNK **, 0) = temp_2_2;
             temp_2_3 = M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 0x10) - 1;
-            temp_3_2 = ((s32) ((temp_2_2 + 4)) & (s32) (-M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 0xC))) + M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 0xC);
+            temp_3_2 = ((s32) temp_2_2 + 4 & (s32) (-M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 0xC))) + M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 0xC);
             var_4 = temp_3_2;
             if (temp_2_3 > 0) {
                 var_5 = temp_2_3;
                 do {
-                    temp_2_4 = var_4 + M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 8);
+                    temp_2_4 = (M2C_UNK *) ((s32) var_4 + M2C_FIELD(&D_005E2100__002DE2EC, s32 *, 8));   /* byte stride */
                     var_5 -= 1;
                     *var_4 = temp_2_4;
                     var_4 = temp_2_4;
@@ -317,11 +317,12 @@ extern "C" u32 func_002DE8D0(int param_1) {
   s64 lVar3;
   s64 lVar4;
   int *piVar5;
-  u32 auStack_a0 [4];
-  u32 auStack_90 [4];
-  u32 auStack_80 [4];
-  u8 auStack_70 [32];
-  u32 auStack_50 [4];
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_a0)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u32 (&auStack_90)[4] = *(u32 (*)[4])(_frame + 0x10);
+  u32 (&auStack_80)[4] = *(u32 (*)[4])(_frame + 0x20);
+  u8 (&auStack_70)[32] = *(u8 (*)[32])(_frame + 0x30);
+  u32 (&auStack_50)[4] = *(u32 (*)[4])(_frame + 0x50);
   
   lVar2 = func_0040FD8C__002DE8D0(param_1 + 0x6f4);
   uVar1 = 0xffffffff;

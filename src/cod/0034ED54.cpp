@@ -38,12 +38,13 @@ extern "C" void func_00457DD0__0034F194(s32, s32) __asm__("func_00457DD0");
 
 extern "C" void func_0034F194(int param_1,s32 param_2) {
   s32 lVar1;
-  u8 auStack_a0 [12];
-  u32 auStack_94 [3];
-  u8 auStack_88 [24];
-  u8 auStack_70 [16];
-  u8 auStack_60 [32];
-  int aiStack_40 [4];
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_a0)[12] = *(u8 (*)[12])(_frame + 0x0);
+  u32 (&auStack_94)[3] = *(u32 (*)[3])(_frame + 0xC);
+  u8 (&auStack_88)[24] = *(u8 (*)[24])(_frame + 0x18);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_60)[32] = *(u8 (*)[32])(_frame + 0x40);
+  int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x60);
   
   func_00457AB0__0034F194(auStack_70,param_2,0xffffffffffffffff);
   func_00457A7C__0034F194(auStack_a0);

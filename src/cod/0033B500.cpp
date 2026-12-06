@@ -21,9 +21,10 @@ extern "C" void func_0033B500(int param_1) {
   u32 uVar2;
   s32 lVar3;
   s32 uVar4;
-  u8 auStack_60 [16];
-  int aiStack_50 [4];
-  u8 auStack_40 [32];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x0);
+  int (&aiStack_50)[4] = *(int (*)[4])(_frame + 0x10);
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x20);
   
   if (*(char *)(param_1 + 0xd9) == '\0') {
     *(u8 *)(param_1 + 0xd9) = 1;

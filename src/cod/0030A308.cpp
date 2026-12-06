@@ -17,8 +17,9 @@ extern "C" u8 D_00647630;
 extern "C" u8 D_00648490;
 extern "C" s32 func_0030A308() {
   int iVar1;
-  u32 auStack_40 [4];
-  u8 auStack_30 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x10);
   
   if (D_005E19A8 == 0) {
     func_003B2608__0030A308(((s32)&D_006844D0),((s32)&D_00647630),0x2c);

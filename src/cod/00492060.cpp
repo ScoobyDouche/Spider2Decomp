@@ -76,7 +76,8 @@ extern "C" u32 func_00492304(s64 param_1,int param_2) {
   int iVar1;
   int iVar2;
   s64 uVar3;
-  u8 auStack_20 [16];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   iVar2 = D_00608314;
   iVar1 = *(int *)(param_2 + 0x104);

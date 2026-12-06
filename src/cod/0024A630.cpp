@@ -74,7 +74,8 @@ extern "C" s32 func_0024B394(int param_1) {
   s32 uVar3;
   s32 lVar4;
   int *piVar5;
-  int *piStack_60;
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_60 = *(int* *)(_frame + 0x0);
   
   uVar3 = func_001C8218__0024B394();
   piStack_60 = (int *)**(int **)(param_1 + 0x48);

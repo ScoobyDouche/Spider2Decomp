@@ -12,7 +12,8 @@ extern "C" void func_003B2608__00151BDC(void *, s32, s32) __asm__("func_003B2608
 
 extern "C" s64 func_00151BDC(s64 param_1) {
   u8 *puVar1;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_001501E8__00151BDC();
   *(u8 **)((int)param_1 + 0x10) = &D_0062EFC8;

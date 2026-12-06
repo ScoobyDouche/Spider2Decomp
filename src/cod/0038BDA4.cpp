@@ -159,7 +159,8 @@ extern "C" u8 D_00653E18__0038C254 __asm__("D_00653E18");
 extern "C" void func_0038C254(void *param_1,s32 param_2,float param_3) {
   int iVar1;
   s32 lVar2;
-  u8 auStack_40 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   if (((D_005E20C8__0038C254 == (void *)0x0) || (lVar2 = func_00356B90__0038C254(D_005E20C8__0038C254), lVar2 == 0)) ||
      (*(char *)((int)param_1 + 0x20) != '\0')) {

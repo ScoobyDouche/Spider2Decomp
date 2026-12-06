@@ -126,12 +126,13 @@ extern "C" void func_00446D10(s32 param_1,s32 param_2,s32 param_3) {
   int iVar2;
   s32 lVar3;
   int iVar4;
-  u8 auStack_b0 [12];
-  u8 auStack_a4 [12];
-  u8 auStack_98 [24];
-  u8 auStack_80 [16];
-  u8 auStack_70 [16];
-  u8 auStack_60 [16];
+  u8 _frame[0xB0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_b0)[12] = *(u8 (*)[12])(_frame + 0x0);
+  u8 (&auStack_a4)[12] = *(u8 (*)[12])(_frame + 0xC);
+  u8 (&auStack_98)[24] = *(u8 (*)[24])(_frame + 0x18);
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x40);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x50);
   
   func_00457A7C__00446D10(auStack_b0);
   func_00457A7C__00446D10(auStack_a4);

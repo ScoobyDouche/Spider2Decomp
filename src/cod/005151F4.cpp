@@ -32,7 +32,8 @@ extern "C" void func_005151F4(void *param_1,s32 param_2) {
   int *piVar10;
   int iVar11;
   int iVar12;
-  int aiStack_80 [16];
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_80)[16] = *(int (*)[16])(_frame + 0x0);
   
   if (*(int *)((int)param_1 + 0xc) != 0) {
     piVar2 = *(int **)(*(int *)((int)param_1 + 0xc) + 4);
@@ -164,7 +165,8 @@ extern "C" void func_005153EC(void *param_1,s32 param_2) {
   u32 *puVar11;
   int iVar12;
   int iVar13;
-  int aiStack_80 [16];
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_80)[16] = *(int (*)[16])(_frame + 0x0);
   
   if (*(int *)((int)param_1 + 0xc) != 0) {
     puVar1 = *(u32 **)(*(int *)((int)param_1 + 0xc) + 4);

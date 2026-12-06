@@ -390,7 +390,8 @@ extern "C" float func_004333DC(s32 param_1,s32 param_2,s32 param_3) {
   float fVar4;
   float fVar5;
   float fVar6;
-  float afStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_30)[4] = *(float (*)[4])(_frame + 0x0);
   
   func_00433304__004333DC(param_2,param_3,param_1,afStack_30);
   pfVar1 = (float *)param_2;
@@ -438,18 +439,19 @@ extern "C" void func_004334B0(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
   float fVar20;
   float fVar21;
   float fVar22;
-  float afStack_70 [9];
-  float fStack_4c;
-  float fStack_48;
-  float fStack_40;
-  float fStack_3c;
-  float fStack_38;
-  float fStack_30;
-  float fStack_2c;
-  float fStack_28;
-  float fStack_20;
-  float fStack_1c;
-  float fStack_18;
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_70)[9] = *(float (*)[9])(_frame + 0x0);
+  float &fStack_4c = *(float *)(_frame + 0x24);
+  float &fStack_48 = *(float *)(_frame + 0x28);
+  float &fStack_40 = *(float *)(_frame + 0x30);
+  float &fStack_3c = *(float *)(_frame + 0x34);
+  float &fStack_38 = *(float *)(_frame + 0x38);
+  float &fStack_30 = *(float *)(_frame + 0x40);
+  float &fStack_2c = *(float *)(_frame + 0x44);
+  float &fStack_28 = *(float *)(_frame + 0x48);
+  float &fStack_20 = *(float *)(_frame + 0x50);
+  float &fStack_1c = *(float *)(_frame + 0x54);
+  float &fStack_18 = *(float *)(_frame + 0x58);
   
   pfVar6 = (float *)param_6;
   pfVar1 = (float *)param_1;
@@ -711,16 +713,17 @@ extern "C" u32 func_00433DA0(int *param_1,float *param_2,int param_3) {
   float *pfVar3;
   float fVar4;
   float fVar5;
-  float afStack_80 [4];
-  float afStack_70 [4];
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
-  float fStack_50;
-  float fStack_4c;
-  float fStack_48;
-  int iStack_10;
-  int iStack_c;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  float (&afStack_80)[4] = *(float (*)[4])(_frame + 0x0);
+  float (&afStack_70)[4] = *(float (*)[4])(_frame + 0x10);
+  float &fStack_60 = *(float *)(_frame + 0x20);
+  float &fStack_5c = *(float *)(_frame + 0x24);
+  float &fStack_58 = *(float *)(_frame + 0x28);
+  float &fStack_50 = *(float *)(_frame + 0x30);
+  float &fStack_4c = *(float *)(_frame + 0x34);
+  float &fStack_48 = *(float *)(_frame + 0x38);
+  int &iStack_10 = *(int *)(_frame + 0x70);
+  int &iStack_c = *(int *)(_frame + 0x74);
   
   if ((M2C_ABS(*param_2) <= M2C_ABS(param_2[1])) || (M2C_ABS(*param_2) <= M2C_ABS(param_2[2]))) {
     iStack_10 = 0;
@@ -819,7 +822,8 @@ extern "C" s32 func_004346D0__004348F4(void *, void *, void *, void *, void *) _
 extern "C" s32 func_004348F4(s32 param_1,s32 param_2,void *param_3,s32 param_4,s32 param_5) {
   u32 *puVar1;
   s32 lVar2;
-  u32 *apuStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32* (&apuStack_40)[4] = *(u32* (*)[4])(_frame + 0x0);
   
   apuStack_40[0] = (u32 *)0x0;
   func_004344AC__004348F4(param_1,param_2,(s32)(int)param_3,(s32)(*(int *)((int)param_3 + 0x10) + 0x10),

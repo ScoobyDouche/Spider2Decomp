@@ -24,7 +24,8 @@ extern "C" s32 func_00478C80(s32 param_1,void *param_2) {
   void *pvVar2;
   s32 lVar3;
   int *piVar4;
-  u8 auStack_50 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar1 = *(int *)((int)param_2 + 0x104);
   *(void **)((int)param_2 + 0x104) = (void *)(iVar1 + -0x14);

@@ -213,7 +213,7 @@ extern "C" void func_0056B3E4__002FEFC0(void *, void *, void *, s32) __asm__("fu
 extern "C" void func_0056B458__002FEFC0(void *, s32, s32) __asm__("func_0056B458");
 extern "C" void func_002FEFC0(void *arg0, s32 arg1, s32 arg2) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
     f32 sp40;
@@ -229,7 +229,7 @@ extern "C" void func_002FEFC0(void *arg0, s32 arg1, s32 arg2) {
 
     temp_18 = func_00302900__002FEFC0(arg0);
     if (arg2 == 1) {
-        func_0056B3E4__002FEFC0((void *) temp_18, sp, &sp10, (s32) &sp40);
+        func_0056B3E4__002FEFC0((void *) temp_18, sp, sp10, (s32) &sp40);
         temp_f4 = M2C_FIELD(arg1, f32 *, 8);
         temp_f3 = M2C_FIELD(arg1, f32 *, 0);
         temp_f5 = M2C_FIELD(arg1, f32 *, 4);

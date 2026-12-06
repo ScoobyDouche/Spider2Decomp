@@ -32,7 +32,8 @@ extern "C" u32 func_00147564(int param_1) {
   s32 *plVar3;
   u32 uVar4;
   s32 *plVar5;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF854__00147564 == 0) {
     func_003B239C__00147564(((s32)&D_006810A8__00147564));
@@ -104,7 +105,8 @@ extern "C" s32 func_0014765C(s32 param_1,int param_2) {
   s32 *plVar5;
   u32 *puVar6;
   int iVar7;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF858__0014765C == 0) {
     func_003B239C__0014765C(((s32)&D_006810C8__0014765C));
@@ -183,7 +185,8 @@ extern "C" u32 func_00147790(int param_1) {
   s32 *plVar3;
   u32 uVar4;
   s32 *plVar5;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF85C__00147790 == 0) {
     func_003B239C__00147790(((s32)&D_006810E8__00147790));
@@ -380,7 +383,8 @@ extern "C" u32 func_00147A4C(int param_1) {
   s32 *plVar3;
   u32 uVar4;
   s32 *plVar5;
-  s32 alStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s32 (&alStack_50)[4] = *(s32 (*)[4])(_frame + 0x0);
   
   if (D_005DF868__00147A4C == 0) {
     func_003B239C__00147A4C(((s32)&D_00681148__00147A4C));

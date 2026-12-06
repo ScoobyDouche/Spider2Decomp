@@ -27,7 +27,7 @@ extern "C" s32 func_002E1AB4__002E74B0(void *, void *, void *) __asm__("func_002
 extern "C" s32 func_002E74B0(void *arg0, void *arg1) {
     s64 sp[2];
     struct { f32 x, y, z; } spv10;
-    M2C_UNK sp20;
+    M2C_UNK sp20[4];
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;
     f32 temp_f0;
@@ -39,8 +39,8 @@ extern "C" s32 func_002E74B0(void *arg0, void *arg1) {
     func_002E173C__002E74B0(sp, arg1 + 0x104, arg1 + 0x110, 0, M2C_FIELD(arg1, f32 *, 0xFC) / M2C_FIELD(arg1, f32 *, 0x100));
     func_002E1690__002E74B0(&spv10.x, (*(f32 *)((u8 *)sp + 0x0)), (*(f32 *)((u8 *)sp + 0x4)), (*(f32 *)((u8 *)sp + 0x8)));
     temp_2 = M2C_FIELD(arg1, void **, 8);
-    M2C_FIELD(temp_2, M2C_UNK (**)(M2C_UNK *, void *), 0x74)(&sp20, arg1 + M2C_FIELD(temp_2, s16 *, 0x70));
-    func_002E1AB4__002E74B0(&spv30.x, &sp20, &spv10.x);
+    M2C_FIELD(temp_2, M2C_UNK (**)(M2C_UNK *, void *), 0x74)(sp20, arg1 + M2C_FIELD(temp_2, s16 *, 0x70));
+    func_002E1AB4__002E74B0(&spv30.x, sp20, &spv10.x);
     spv10.x = spv30.x;
     spv10.y = spv30.y;
     spv10.z = spv30.z;

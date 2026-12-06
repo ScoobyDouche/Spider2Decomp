@@ -21,10 +21,11 @@ extern "C" void func_002013F4(void *param_1) {
   s32 lVar2;
   s32 uVar3;
   s32 lVar4;
-  u8 auStack_90 [32];
-  u32 auStack_70 [4];
-  u8 auStack_60 [16];
-  u8 auStack_50 [32];
+  u8 _frame[0x90] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_90)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u32 (&auStack_70)[4] = *(u32 (*)[4])(_frame + 0x20);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x40);
   
   func_001C0AB0__002013F4(param_1);
   iVar1 = (**(code_002013F4 **)(*(int *)((int)param_1 + 0x10) + 0x6c))

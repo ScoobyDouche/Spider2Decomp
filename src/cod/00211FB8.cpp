@@ -13,7 +13,8 @@ extern "C" void func_003B2608__00211FB8(s32, s32, u8) __asm__("func_003B2608");
 extern "C" u8 D_00639068;
 extern "C" void func_00211FB8(int param_1) {
   s32 uVar1;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_001C0AB0__00211FB8();
   uVar1 = (**(code_00211FB8 **)(*(int *)(param_1 + 0x10) + 100))

@@ -236,8 +236,9 @@ extern "C" void func_0011DA24(int *param_1,u32 param_2) {
   s32 lVar11;
   u32 *puVar12;
   u32 uVar13;
-  int iStack_4c;
-  int aiStack_48 [2];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_4c = *(int *)(_frame + 0x4);
+  int (&aiStack_48)[2] = *(int (*)[2])(_frame + 0x8);
   
   if (param_1[0xac] == 0) {
     puVar3 = (u32 *)func_003C7EA0__0011DA24(0x10);

@@ -36,8 +36,9 @@ extern "C" s32 func_003B2A8C__0036E590(s32, s32, s32) __asm__("func_003B2A8C");
 
 extern "C" void func_0036E590(int param_1) {
   s32 uVar1;
-  u8 auStack_40 [32];
-  u8 auStack_20 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x20);
   
   func_003B2608__0036E590(auStack_40,0x6547a8,0xe);
   uVar1 = func_003B2A8C__0036E590(auStack_40,auStack_20,0);

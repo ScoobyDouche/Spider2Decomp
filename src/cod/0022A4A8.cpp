@@ -5,45 +5,7 @@ extern "C" M2C_UNK func_0022D2D4__ext() __asm__("func_0022D2D4");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022A4A8);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-struct code__0022AC6C {
-    s32 operator()() { return ((s32 (*)())(void *)this)(); }
-    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
-    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
-    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
-    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
-    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
-    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
-    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
-    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
-    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
-    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
-};
-extern "C" u32 D_0063A570__0022AC6C __asm__("D_0063A570");
-extern "C" u32 D_0063A574__0022AC6C __asm__("D_0063A574");
-
-extern "C" void func_0022AC6C(int param_1) {
-  int iVar1;
-  u32 *puVar2;
-  
-  (**(code__0022AC6C **)(*(int *)(param_1 + 0x10) + 0xbc))
-            (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0xb8));
-  iVar1 = (**(code__0022AC6C **)(*(int *)(param_1 + 0x10) + 100))
-                    (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
-  if ((*(u32 *)(iVar1 + 0x18) & 0x800) == 0) {
-    puVar2 = &D_0063A574__0022AC6C;
-  }
-  else {
-    puVar2 = &D_0063A570__0022AC6C;
-  }
-  *(u32 *)(param_1 + 0x4c) = *puVar2;
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022AC6C);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.99 */
@@ -69,7 +31,8 @@ extern "C" void func_0022ACDC(void *param_1,s32 param_2) {
   s32 lVar5;
   u8 *puVar6;
   float fVar7;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_001EC830__0022ACDC(param_1,param_2);
   bVar1 = false;

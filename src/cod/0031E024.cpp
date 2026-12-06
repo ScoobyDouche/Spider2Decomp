@@ -19,7 +19,8 @@ extern "C" void func_0031E30C(s32 param_1) {
   int *piVar4;
   int iVar5;
   s32 uVar6;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   piVar4 = (int *)param_1;
   if ((piVar4[1] & 1U) == 0) {

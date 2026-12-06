@@ -72,28 +72,7 @@ extern "C" void func_001288E4(Unk001288E4_0* a4) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_001288EC);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_003B239C__00129DD0(void *) __asm__("func_003B239C");
-extern "C" void func_00129DD0(void *arg0) {
-    func_003B239C__00129DD0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, f32 *, 0x34) = -1.0f;
-    M2C_FIELD(arg0, s32 *, 0x38) = -1;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x30) = -1.0f;
-    M2C_FIELD(arg0, s8 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3D) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3F) = 0;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_00129DD0);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.97 */
@@ -108,7 +87,8 @@ extern "C" u32 func_00129E34(int param_1) {
   bool bVar3;
   s32 lVar4;
   u32 uVar5;
-  u32 auStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   if (*(char *)(param_1 + 0x3f) == '\0') {
     piVar1 = *(int **)(*(int *)(param_1 + 0x6c) + 4);
@@ -181,8 +161,9 @@ extern "C" s64 func_0012A528(s64 param_1,void *param_2) {
   u32 uVar6;
   s64 *plVar7;
   s64 lVar8;
-  s64 alStack_40 [3];
-  u8 uStack_21;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&alStack_40)[3] = *(s64 (*)[3])(_frame + 0x0);
+  u8 &uStack_21 = *(u8 *)(_frame + 0x1F);
   
   lVar8 = 0;
   bVar2 = false;

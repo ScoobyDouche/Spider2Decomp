@@ -14,7 +14,7 @@ extern "C" M2C_UNK D_006311E0__001BED9C __asm__("D_006311E0");
 extern "C" M2C_UNK D_006337E0__001BED9C __asm__("D_006337E0");
 
 extern "C" s32 *func_001BED9C(void *arg0, s32 arg1) {
-    M2C_UNK sp30;
+    M2C_UNK sp30[8];
     void *temp_18;
     void *temp_3;
 
@@ -47,10 +47,10 @@ extern "C" s32 *func_001BED9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x86) = 1;
     M2C_FIELD(arg0, s8 *, 0x84) = 1;
     M2C_FIELD(arg0, s8 *, 0x85) = 1;
-    func_003B239C__001BED9C(&sp30);
-    func_003B2608__001BED9C(&sp30, (s32) &D_006311E0__001BED9C, 0x2F);
-    if (&sp30 != temp_18) {
-        func_003B23C4__001BED9C(temp_18, &sp30);
+    func_003B239C__001BED9C(sp30);
+    func_003B2608__001BED9C(sp30, (s32) &D_006311E0__001BED9C, 0x2F);
+    if (sp30 != temp_18) {
+        func_003B23C4__001BED9C(temp_18, sp30);
     }
     return (s32 *) arg0;
 }

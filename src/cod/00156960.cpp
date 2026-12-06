@@ -20,7 +20,8 @@ extern "C" u8 D_00629578__00156960 __asm__("D_00629578");
 extern "C" s32 func_00156960(void *param_1,s32 param_2) {
   u32 uVar1;
   u8 *puVar2;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   func_00159608__00156960((s32)(int)param_1,0);
   puVar2 = (u8 *)((int)param_1 + 0x18);

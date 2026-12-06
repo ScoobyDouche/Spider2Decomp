@@ -24,10 +24,11 @@ extern "C" void func_0036A454(s32 param_1,s32 param_2) {
   int iVar3;
   u32 *puVar4;
   int iVar5;
-  char *apcStack_90 [4];
-  u32 auStack_80 [4];
-  u8 auStack_70 [16];
-  u8 auStack_60 [16];
+  u8 _frame[0x90] __attribute__((aligned(16)));   /* the original frame */
+  char* (&apcStack_90)[4] = *(char* (*)[4])(_frame + 0x0);
+  u32 (&auStack_80)[4] = *(u32 (*)[4])(_frame + 0x10);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x30);
   
   iVar3 = 0;
   iVar5 = (int)param_1;

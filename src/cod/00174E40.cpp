@@ -33,8 +33,9 @@ extern "C" void func_00174E40(void *param_1) {
   int iVar2;
   s32 uVar3;
   s32 lVar4;
-  u32 auStack_60 [4];
-  u8 auStack_50 [32];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_60)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x10);
   
   piVar1 = (int *)(**(code__00174E40 **)(*(int *)((int)param_1 + 0x10) + 0x6c))
                             ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x68));

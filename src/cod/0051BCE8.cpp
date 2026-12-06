@@ -80,10 +80,14 @@ extern "C" void func_0051BD94__0051BDDC(void *) __asm__("func_0051BD94");
 extern "C" M2C_UNK func_00579600__0051BDDC(s128 *, s32) __asm__("func_00579600");
 
 extern "C" void func_0051BDDC(s32 arg0) {
-    s64 sp[8];
-    s128 sp40;
+    s128 sp[4];       /* a 4x4 matrix: built at sp+0x40, copied to sp, passed on */
+    s128 sp40[4];
+    s32 i;
 
-    func_00579600__0051BDDC(&sp40, arg0);
+    func_00579600__0051BDDC(sp40, arg0);
+    for (i = 0; i < 4; i++) {
+        sp[i] = sp40[i];
+    }
     func_0051BD94__0051BDDC(sp);
 }
 #else
@@ -519,41 +523,7 @@ extern "C" void func_0051CEF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0051CE10__0051CEF8(arg0, arg1, arg2, 0, 0);
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code__0051CF18(...);
-
-extern "C" s64 * func_0051CF18(s64 *param_1,s64 *param_2,int param_3) {
-  u32 uVar1;
-  u32 uVar2;
-  s64 uVar3;
-  s64 *puVar4;
-  
-  while( true ) {
-    uVar1 = *(u32 *)(param_3 + 4);
-    puVar4 = param_2 + -1;
-    uVar2 = *(u32 *)((int)param_1 + 4);
-    while (uVar2 < uVar1) {
-      uVar2 = *(u32 *)((int)param_1 + 0xc);
-      param_1 = param_1 + 1;
-    }
-    if (uVar1 < *(u32 *)((int)param_2 + -4)) {
-      for (puVar4 = param_2 + -2; uVar1 < *(u32 *)((int)puVar4 + 4); puVar4 = puVar4 + -1) {
-      }
-    }
-    if (puVar4 <= param_1) break;
-    uVar3 = *param_1;
-    *param_1 = *puVar4;
-    param_1 = param_1 + 1;
-    *puVar4 = uVar3;
-    param_2 = puVar4;
-  }
-  return param_1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CF18);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CFD4);
 

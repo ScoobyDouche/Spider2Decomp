@@ -21,8 +21,8 @@ extern "C" M2C_UNK D_00683FF0__002B3A00 __asm__("D_00683FF0");
 
 extern "C" void func_002B3A00(void *arg0, s32, s32, s32, void *arg4) {
     s64 sp[4];
-    M2C_UNK sp20;
-    M2C_UNK sp30;
+    M2C_UNK sp20[4];
+    M2C_UNK sp30[4];
     s32 sp40;
     s32 sp44;
     s32 temp_16;
@@ -88,11 +88,11 @@ extern "C" void func_002B3A00(void *arg0, s32, s32, s32, void *arg4) {
         func_003B23C4__002B3A00(sp, temp_16);
     }
     temp_18 = D_005E2710__002B3A00 + 0xA8;
-    func_00457AB0__002B3A00(&sp20, &D_00644460__002B3A00, -1);
-    func_00457AB0__002B3A00(&sp30, &D_00643888__002B3A00, -1);
-    temp_16_2 = func_0042FB9C__002B3A00(temp_18, &sp20, sp, &D_00683FF0__002B3A00, &sp30, 1, 0);
-    func_00457DD0__002B3A00(&sp30, 2);
-    func_00457DD0__002B3A00(&sp20, 2);
+    func_00457AB0__002B3A00(sp20, &D_00644460__002B3A00, -1);
+    func_00457AB0__002B3A00(sp30, &D_00643888__002B3A00, -1);
+    temp_16_2 = func_0042FB9C__002B3A00(temp_18, sp20, sp, &D_00683FF0__002B3A00, sp30, 1, 0);
+    func_00457DD0__002B3A00(sp30, 2);
+    func_00457DD0__002B3A00(sp20, 2);
     if (temp_16_2 != NULL) {
         M2C_FIELD(arg0, s32 *, 0xAC) = (s32) M2C_FIELD(temp_16_2, s32 *, 0x38);
         temp_2_7 = M2C_FIELD(temp_16_2, void **, 0);

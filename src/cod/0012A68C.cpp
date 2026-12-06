@@ -14,7 +14,8 @@ extern "C" s32 func_0058E6C8__0012A68C() __asm__("func_0058E6C8");
 extern "C" void func_0012A68C(void *param_1,s32 param_2,float param_3) {
   int iVar1;
   s32 lVar2;
-  u8 auStack_50 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   if (param_2 == 0xd) {
     func_003B2608__0012A68C(auStack_50,(s32)&D_00626FC0__0012A68C,0x18);

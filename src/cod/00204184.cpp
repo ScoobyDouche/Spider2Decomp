@@ -157,7 +157,8 @@ extern "C" s32 * func_00250348__002091D0(void *, void *, void *) __asm__("func_0
 
 extern "C" bool func_002091D0(int param_1,u32 param_2) {
   int iVar1;
-  u32 auStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_20[0] = param_2;
   iVar1 = func_00250348__002091D0(*(u32 *)(param_1 + 0x17c),*(u32 *)(param_1 + 0x180),auStack_20

@@ -27,7 +27,8 @@ extern "C" u32 func_00491454() {
   int iVar1;
   s32 lVar2;
   s32 uVar3;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar1 = **(int **)(D_005E2710__00491454 + 0x1c8);
   lVar2 = (**(code__00491454 **)(iVar1 + 0x20c))
@@ -85,7 +86,8 @@ extern "C" u32 func_0049152C() {
   int iVar1;
   s32 lVar2;
   s32 uVar3;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar1 = **(int **)(D_005E2710__0049152C + 0x1c8);
   lVar2 = (**(code__0049152C **)(iVar1 + 0x20c))
@@ -145,8 +147,9 @@ extern "C" u32 func_00491600(s32 param_1,int param_2) {
   u32 uVar2;
   s32 lVar3;
   s32 uVar4;
-  u8 auStack_50 [32];
-  float afStack_30 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
+  float (&afStack_30)[4] = *(float (*)[4])(_frame + 0x20);
   
   afStack_30[0] = 0.0f;
   iVar1 = **(int **)(D_005E2710__00491600 + 0x1c8);

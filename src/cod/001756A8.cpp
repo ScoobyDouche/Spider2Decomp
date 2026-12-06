@@ -312,7 +312,8 @@ extern "C" u32 func_00176124(int param_1) {
   u32 uVar7;
   int *piVar8;
   u32 uVar9;
-  u8 auStack_60 [32];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_60)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   uVar9 = 0;
   iVar1 = (**(code_00176124 **)(*(int *)(param_1 + 0x10) + 0x6c))

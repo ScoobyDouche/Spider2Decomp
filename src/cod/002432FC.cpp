@@ -15,7 +15,8 @@ extern "C" u8 D_0063AF88__002432FC __asm__("D_0063AF88");
 extern "C" s64 func_002432FC(s64 param_1) {
   int iVar1;
   u8 *puVar2;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   iVar1 = (int)param_1;
   puVar2 = (u8 *)(iVar1 + 0x30);

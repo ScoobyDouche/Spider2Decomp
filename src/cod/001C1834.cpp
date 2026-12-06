@@ -39,7 +39,8 @@ extern "C" u32 func_001C1FC0(int param_1) {
   s32 lVar4;
   int iVar5;
   int iVar6;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   iVar2 = (**(code__001C1FC0 **)(*(int *)(param_1 + 0x10) + 0x6c))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));

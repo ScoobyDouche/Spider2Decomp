@@ -23,10 +23,11 @@ extern "C" void * func_00110CB8(void *param_1,void *param_2,s32 param_3,s32 para
   void *pvVar2;
   s32 lVar3;
   s32 lVar4;
-  u32 auStack_90 [4];
-  u8 auStack_80 [16];
-  u8 auStack_70 [16];
-  u8 auStack_60 [16];
+  u8 _frame[0x90] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_90)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x30);
   
   lVar4 = (s32)(int)auStack_90;
   func_00457AB0__00110CB8(lVar4,((s32)&D_006259C8__00110CB8),-1);
@@ -99,7 +100,8 @@ extern "C" void func_00110F60(int param_1) {
   int iVar2;
   int iVar3;
   int *piVar4;
-  int *piStack_70;
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_70 = *(int* *)(_frame + 0x0);
   
   if (param_1 != 0) {
     if (D_005DED04__00110F60 == 0) {
@@ -191,7 +193,8 @@ extern "C" int func_001112B4(int param_1) {
   int iVar1;
   int *piVar2;
   s32 lVar3;
-  int *piStack_40;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_40 = *(int* *)(_frame + 0x0);
   
   lVar3 = func_00111248__001112B4((s32)param_1);
   if ((lVar3 == 0) &&
@@ -239,7 +242,8 @@ extern "C" s32 func_0040FD8C__001113F0(void *) __asm__("func_0040FD8C");
 extern "C" void func_001113F0(s32 param_1) {
   int iVar1;
   s32 lVar2;
-  int *piStack_30;
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_30 = *(int* *)(_frame + 0x0);
   
   if ((D_005DED08__001113F0 != 0) &&
      (piStack_30 = (int *)**(int **)(D_005DED08__001113F0 + 4), piStack_30 != *(int **)(D_005DED08__001113F0 + 4)))

@@ -51,7 +51,8 @@ extern "C" void func_004B3C14(s32 param_1,u32 param_2,u32 param_3,u32 param_4) {
   int iVar1;
   u32 uVar2;
   u32 *puVar3;
-  int aiStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x0);
   
   uVar2 = (u32)(1 << (D_00609198__004B3C14 & 0x1f));
   if ((**(u32 **)(D_00611FFC__004B3C14 + 0x3cc) & uVar2) != uVar2) {

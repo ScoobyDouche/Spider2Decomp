@@ -88,7 +88,8 @@ extern "C" void func_00331A44(int *param_1,s32 param_2) {
   bool bVar5;
   int *piVar6;
   s32 lVar7;
-  int *piStack_80;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_80 = *(int* *)(_frame + 0x0);
   
   if (param_2 != 0) {
     bVar5 = false;
@@ -139,7 +140,8 @@ extern "C" void func_00331B60(int *param_1) {
   int iVar1;
   int *piVar2;
   s32 lVar3;
-  int *piStack_40;
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_40 = *(int* *)(_frame + 0x0);
   
   piStack_40 = (int *)**(int **)(*param_1 + 4);
   if (piStack_40 != *(int **)(*param_1 + 4)) {
@@ -174,7 +176,8 @@ extern "C" s32 func_0040FD8C__00331C24(void *) __asm__("func_0040FD8C");
 extern "C" void func_00331C24(int *param_1) {
   int *piVar1;
   s32 lVar2;
-  int *piStack_30;
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_30 = *(int* *)(_frame + 0x0);
   
   piStack_30 = (int *)**(int **)(*param_1 + 4);
   if (piStack_30 != *(int **)(*param_1 + 4)) {

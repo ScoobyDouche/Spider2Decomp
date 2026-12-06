@@ -26,7 +26,7 @@ extern "C" M2C_UNK D_00663680__003E9EB0 __asm__("D_00663680");
 
 extern "C" s32 *func_003E9EB0(void *arg0) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 *var_3_3;
     s32 var_18;
     s32 var_3;
@@ -88,13 +88,13 @@ extern "C" s32 *func_003E9EB0(void *arg0) {
     func_00457A7C__003E9EB0((s32) sp);
     func_00457E14__003E9EB0((s32) sp, func_00432734__003E9EB0(D_00608940__003E9EB0, 0xA));
     if (M2C_FIELD((*(s32 *)((u8 *)sp + 0x0)), s8 *, 2) == 0x55) {
-        func_00458394__003E9EB0((s32) &sp10, (s32) &D_00661918__003E9EB0, (s32) sp);
-        func_00457E14__003E9EB0((s32) sp, &sp10);
-        func_00457DD0__003E9EB0((s32) &sp10, 2);
+        func_00458394__003E9EB0((s32) sp10, (s32) &D_00661918__003E9EB0, (s32) sp);
+        func_00457E14__003E9EB0((s32) sp, sp10);
+        func_00457DD0__003E9EB0((s32) sp10, 2);
     } else {
-        func_00458394__003E9EB0((s32) &sp10, (s32) &D_00661920__003E9EB0, (s32) sp);
-        func_00457E14__003E9EB0((s32) sp, &sp10);
-        func_00457DD0__003E9EB0((s32) &sp10, 2);
+        func_00458394__003E9EB0((s32) sp10, (s32) &D_00661920__003E9EB0, (s32) sp);
+        func_00457E14__003E9EB0((s32) sp, sp10);
+        func_00457DD0__003E9EB0((s32) sp10, 2);
     }
     func_0055C2B8__003E9EB0((s32) (*(s32 *)((u8 *)sp + 0x0)));
     func_0055C300__003E9EB0(arg0);

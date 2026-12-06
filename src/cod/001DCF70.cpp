@@ -14,7 +14,7 @@ extern "C" M2C_UNK D_00631698__001DCF70 __asm__("D_00631698");
 extern "C" M2C_UNK D_00632260__001DCF70 __asm__("D_00632260");
 
 extern "C" void func_001DCF70(void *arg0, s32 arg1) {
-    M2C_UNK sp10;
+    M2C_UNK sp10[8];
     void *temp_16;
     void *temp_16_2;
     void *temp_2;
@@ -28,12 +28,12 @@ extern "C" void func_001DCF70(void *arg0, s32 arg1) {
     func_001C8910__001DCF70(arg0, arg1);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_16 = M2C_FIELD(temp_3, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
-    func_003B2608__001DCF70(&sp10, (s32) &D_00632260__001DCF70, 1);
-    if (func_00106CC4__001DCF70(temp_16, (s32) &sp10, 0, 0x805, 0, 0, 0, 0, 1) == 0) {
+    func_003B2608__001DCF70(sp10, (s32) &D_00632260__001DCF70, 1);
+    if (func_00106CC4__001DCF70(temp_16, (s32) sp10, 0, 0x805, 0, 0, 0, 0, 1) == 0) {
         temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
         temp_16_2 = M2C_FIELD(temp_3_2, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x60));
-        func_003B2608__001DCF70(&sp10, (s32) &D_00631698__001DCF70, 1);
-        func_00106CC4__001DCF70(temp_16_2, (s32) &sp10, 0, 0x805, 0, 0, 0, 0, 1);
+        func_003B2608__001DCF70(sp10, (s32) &D_00631698__001DCF70, 1);
+        func_00106CC4__001DCF70(temp_16_2, (s32) sp10, 0, 0x805, 0, 0, 0, 0, 1);
     }
     if (M2C_FIELD(arg0, s8 *, 0x70) == 0) {
         temp_3_3 = M2C_FIELD(arg0, void **, 0x10);

@@ -94,15 +94,16 @@ extern "C" void func_002A707C(void *param_1) {
   float fVar10;
   float fVar11;
   float fVar12;
-  float fStack_a0;
-  float fStack_9c;
-  float fStack_98;
-  float fStack_90;
-  float fStack_8c;
-  float fStack_88;
-  float fStack_80;
-  float fStack_7c;
-  float fStack_78;
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_a0 = *(float *)(_frame + 0x0);
+  float &fStack_9c = *(float *)(_frame + 0x4);
+  float &fStack_98 = *(float *)(_frame + 0x8);
+  float &fStack_90 = *(float *)(_frame + 0x10);
+  float &fStack_8c = *(float *)(_frame + 0x14);
+  float &fStack_88 = *(float *)(_frame + 0x18);
+  float &fStack_80 = *(float *)(_frame + 0x20);
+  float &fStack_7c = *(float *)(_frame + 0x24);
+  float &fStack_78 = *(float *)(_frame + 0x28);
   
   uVar3 = (**(code__002A707C **)(*(int *)((int)param_1 + 0x10) + 100))
                     ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));

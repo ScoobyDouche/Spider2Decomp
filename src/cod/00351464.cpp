@@ -1,38 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.90 */
-extern "C" void func_00351464(M2C_UNK *arg0, f32 fparg0) {
-    M2C_UNK *var_16;
-    f32 temp_f0;
-    void *temp_2;
-    void *temp_2_2;
-
-    var_16 = arg0;
-    if ((M2C_FIELD(var_16, s32 *, 0x48) & 0x100) && (M2C_FIELD(var_16, s8 *, 0x58) != -1)) {
-        temp_f0 = M2C_FIELD(var_16, f32 *, 0x54) - fparg0;
-        M2C_FIELD(var_16, f32 *, 0x54) = temp_f0;
-        if (temp_f0 <= 0.0f) {
-            temp_2 = M2C_FIELD(var_16, void **, 0x5C);
-            M2C_FIELD(temp_2, M2C_UNK (**)(void *), 0x16C)((void *)var_16 + M2C_FIELD(temp_2, s16 *, 0x168));
-            M2C_FIELD(var_16, f32 *, 0x54) = 0.1f;
-            if (M2C_FIELD(var_16, s32 *, 0x48) & 0x200) {
-                M2C_FIELD(var_16, f32 *, 0x54) = 0.010000001f;
-            }
-        }
-    }
-loop_6:
-    var_16 = *var_16;
-    if (var_16 != NULL) {
-        temp_2_2 = M2C_FIELD(var_16, void **, 0x40);
-        M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, f32), 0x2C)((void *)var_16 + M2C_FIELD(temp_2_2, s16 *, 0x28), fparg0);
-        goto loop_6;
-    }
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351464", func_00351464);
-#endif
 
 extern "C" void func_00351528(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0);

@@ -16,17 +16,17 @@ extern "C" M2C_UNK D_00651CE0__003545FC __asm__("D_00651CE0");
 
 extern "C" void func_003545FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     void *temp_17;
 
     temp_17 = arg0 + 4;
     func_0045801C__003545FC((s32) temp_17, func_003547CC__003545FC(arg1));
     func_0045801C__003545FC((s32) temp_17, func_003547CC__003545FC(arg2));
-    func_00457AB0__003545FC((s32) &sp10, func_0038D450__003545FC(M2C_FIELD(D_00608314__003545FC, void **, 0x100), arg3), -1);
-    func_004583F4__003545FC(sp, (s32) &sp10, (s32) &D_00651CE0__003545FC);
+    func_00457AB0__003545FC((s32) sp10, func_0038D450__003545FC(M2C_FIELD(D_00608314__003545FC, void **, 0x100), arg3), -1);
+    func_004583F4__003545FC(sp, (s32) sp10, (s32) &D_00651CE0__003545FC);
     func_00457FF4__003545FC((s32) temp_17, (s32) sp);
     func_00457DD0__003545FC((s32) sp, 2);
-    func_00457DD0__003545FC((s32) &sp10, 2);
+    func_00457DD0__003545FC((s32) sp10, 2);
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
 }
 #else
@@ -48,18 +48,18 @@ extern "C" M2C_UNK D_00651CE0__003546D4 __asm__("D_00651CE0");
 
 extern "C" void func_003546D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     void *temp_17;
 
     temp_17 = arg0 + 4;
     func_0045801C__003546D4((s32) temp_17, func_003547CC__003546D4(arg1));
     func_0045801C__003546D4((s32) temp_17, func_003547CC__003546D4(arg2));
     func_0045801C__003546D4((s32) temp_17, func_003547CC__003546D4(arg3));
-    func_00457AB0__003546D4((s32) &sp10, func_0038D450__003546D4(M2C_FIELD(D_00608314__003546D4, void **, 0x100), arg4), -1);
-    func_004583F4__003546D4(sp, (s32) &sp10, (s32) &D_00651CE0__003546D4);
+    func_00457AB0__003546D4((s32) sp10, func_0038D450__003546D4(M2C_FIELD(D_00608314__003546D4, void **, 0x100), arg4), -1);
+    func_004583F4__003546D4(sp, (s32) sp10, (s32) &D_00651CE0__003546D4);
     func_00457FF4__003546D4((s32) temp_17, (s32) sp);
     func_00457DD0__003546D4((s32) sp, 2);
-    func_00457DD0__003546D4((s32) &sp10, 2);
+    func_00457DD0__003546D4((s32) sp10, 2);
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
 }
 #else

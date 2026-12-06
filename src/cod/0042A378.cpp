@@ -894,9 +894,10 @@ extern "C" s32 func_0042C4EC(void *param_1,void *param_2,void *param_3) {
   void *pvVar1;
   bool bVar2;
   void *pvVar3;
-  void *pvStack_60;
-  void *apvStack_50 [4];
-  void *apvStack_40 [4];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  void* &pvStack_60 = *(void* *)(_frame + 0x0);
+  void* (&apvStack_50)[4] = *(void* (*)[4])(_frame + 0x10);
+  void* (&apvStack_40)[4] = *(void* (*)[4])(_frame + 0x20);
   
   bVar2 = true;
   pvVar3 = *(void **)((int)param_2 + 4);
@@ -1045,9 +1046,10 @@ extern "C" s32 func_0042C7A4(void *param_1,void *param_2,void *param_3) {
   void *pvVar1;
   bool bVar2;
   void *pvVar3;
-  void *pvStack_60;
-  void *apvStack_50 [4];
-  void *apvStack_40 [4];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  void* &pvStack_60 = *(void* *)(_frame + 0x0);
+  void* (&apvStack_50)[4] = *(void* (*)[4])(_frame + 0x10);
+  void* (&apvStack_40)[4] = *(void* (*)[4])(_frame + 0x20);
   
   bVar2 = true;
   pvVar3 = *(void **)((int)param_2 + 4);
@@ -1298,9 +1300,10 @@ extern "C" s32 func_0042CC90(void *param_1,void *param_2,void *param_3) {
   void *pvVar1;
   bool bVar2;
   void *pvVar3;
-  void *pvStack_60;
-  void *apvStack_50 [4];
-  void *apvStack_40 [4];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  void* &pvStack_60 = *(void* *)(_frame + 0x0);
+  void* (&apvStack_50)[4] = *(void* (*)[4])(_frame + 0x10);
+  void* (&apvStack_40)[4] = *(void* (*)[4])(_frame + 0x20);
   
   bVar2 = true;
   pvVar3 = *(void **)((int)param_2 + 4);

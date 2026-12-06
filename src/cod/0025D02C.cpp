@@ -153,7 +153,8 @@ extern "C" u32 func_00260638(int *param_1,void *param_2,s32 param_3) {
   void *pvVar2;
   u32 *puVar3;
   int iVar4;
-  u32 auStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   puVar3 = &D_00643750__00260638;
   iVar4 = 0;

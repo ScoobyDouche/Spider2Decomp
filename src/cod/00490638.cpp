@@ -45,8 +45,9 @@ extern "C" s32 func_004906DC(s32 param_1,void *param_2) {
   int iVar1;
   void *pvVar2;
   s32 lVar3;
-  u8 auStack_50 [32];
-  float afStack_30 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
+  float (&afStack_30)[4] = *(float (*)[4])(_frame + 0x20);
   
   iVar1 = **(int **)(D_005E2710 + 0x1c8);
   pvVar2 = (void *)(**(code_004906DC **)(iVar1 + 0x214))

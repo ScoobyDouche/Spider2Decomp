@@ -49,7 +49,8 @@ extern "C" s32 func_0051A720__004B11C8(s32) __asm__("func_0051A720");
 extern "C" void func_004B11C8(s32 param_1,int param_2,u32 param_3,u32 param_4) {
   int iVar1;
   u32 *puVar2;
-  int aiStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_30)[4] = *(int (*)[4])(_frame + 0x0);
   
   puVar2 = (u32 *)((int)D_00612008__004B11C8 + 0xfU & 0xfffffff0);
   D_00612008__004B11C8 = puVar2 + 5;

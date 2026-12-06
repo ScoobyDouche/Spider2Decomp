@@ -38,8 +38,9 @@ extern "C" void func_0033472C(void *param_1,s32 param_2,void *param_3,void *para
   int iVar9;
   int iVar10;
   int iVar11;
-  int *piStack_80;
-  int iStack_3c;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  int* &piStack_80 = *(int* *)(_frame + 0x0);
+  int &iStack_3c = *(int *)(_frame + 0x44);
   
   bVar4 = false;
   piStack_80 = (int *)**(int **)(*(int *)((int)param_1 + 0x128) + 4);

@@ -363,7 +363,8 @@ extern "C" s32 func_0058BA2C__00466C90(s32, s32, s32) __asm__("func_0058BA2C");
 
 extern "C" s32 func_00466C90(s32 param_1,void *param_2,s32 param_3,s32 param_4) {
   s32 *plVar1;
-  void *apvStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  void* (&apvStack_30)[4] = *(void* (*)[4])(_frame + 0x0);
   
   if ((D_006090E4__00466C90 != (s32 *)0x0) && (D_006090E8__00466C90 == 0)) {
     D_006090E8__00466C90 = 1;
@@ -393,7 +394,8 @@ extern "C" s32 * func_0058BA2C__00466D4C(s32 *, s32 *, u32) __asm__("func_0058BA
 
 extern "C" bool func_00466D4C(s32 param_1) {
   int iVar1;
-  u32 auStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   iVar1 = D_006090E4__00466D4C;
   if (D_006090E4__00466D4C != 0) {
@@ -478,7 +480,8 @@ extern "C" s32 func_00466ED0(s32 param_1) {
   void *pvVar1;
   u32 *puVar2;
   s32 lVar3;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   puVar2 = D_006090E4__00466ED0;
   if (D_006090E4__00466ED0 == (u32 *)0x0) {
@@ -684,7 +687,8 @@ extern "C" s32 func_0040FD14__004672F4(void *) __asm__("func_0040FD14");
 extern "C" void func_004672F4(s32 param_1,u16 param_2,u32 param_3,u32 *param_4) {
   u32 uVar1;
   s32 lVar2;
-  u32 auStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_30[0] = param_3;
   lVar2 = func_0040FD14__004672F4(auStack_30);
@@ -752,8 +756,9 @@ extern "C" s32 func_004673C0(s32 param_1,s32 param_2,void *param_3,s32 param_4,s
   s32 lVar5;
   s32 lVar6;
   s32 lVar7;
-  u8 auStack_50 [16];
-  u8 auStack_40 [32];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x10);
   
   lVar7 = (s32)(int)auStack_50;
   if (param_2 == 0) {

@@ -14,7 +14,7 @@ extern "C" s32 func_00457F78__0034D988(s32, void *, s32, s32) __asm__("func_0045
 extern "C" s32 func_004580C8__0034D988(void *, s32, s32) __asm__("func_004580C8");
 extern "C" f32 func_0034D988(s8 *arg0, s32 arg1, f32 fparg0, f32 fparg1) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 sp20;
     s32 sp30;
     s32 sp40;
@@ -43,12 +43,12 @@ block_3:
     var_7 = temp_2 + (*(s32 *)((u8 *)sp + 0x4));
 block_5:
     func_00457F78__0034D988((s32) &sp20, sp, var_17, var_7 - var_17);
-    func_00457AB0__0034D988((s32) &sp10, sp20, -1);
-    temp_f20 = var_f20_2 + func_0034DE78__0034D988(&sp10, arg1, fparg0);
+    func_00457AB0__0034D988((s32) sp10, sp20, -1);
+    temp_f20 = var_f20_2 + func_0034DE78__0034D988(sp10, arg1, fparg0);
     func_00457DD0__0034D988((s32) &sp20, 2);
     var_17 = temp_2 + func_0034D470__0034D988((*(s32 *)((u8 *)sp + 0x0)) + temp_2, &sp40, (s32) sp);
-    func_00457AB0__0034D988((s32) &sp10, sp40, -1);
-    var_f20_2 = temp_f20 + func_0034DE78__0034D988(&sp10, 4, fparg1);
+    func_00457AB0__0034D988((s32) sp10, sp40, -1);
+    var_f20_2 = temp_f20 + func_0034DE78__0034D988(sp10, 4, fparg1);
 loop_6:
     if (var_17 < 0) {
         goto block_9;
@@ -63,13 +63,13 @@ loop_6:
 block_9:
     temp_6 = (var_17 > -1) ? var_17 : (var_17 + (*(s32 *)((u8 *)sp + 0x4)));
     func_00457F78__0034D988((s32) &sp30, sp, temp_6, (((*(s32 *)((u8 *)sp + 0x4)) > -1) ? (*(s32 *)((u8 *)sp + 0x4)) : ((*(s32 *)((u8 *)sp + 0x4)) * 2)) - temp_6);
-    func_00457AB0__0034D988((s32) &sp10, sp30, -1);
-    var_f20 = var_f20_2 + func_0034DE78__0034D988(&sp10, arg1, fparg0);
+    func_00457AB0__0034D988((s32) sp10, sp30, -1);
+    var_f20 = var_f20_2 + func_0034DE78__0034D988(sp10, arg1, fparg0);
     func_00457DD0__0034D988((s32) &sp30, 2);
     goto block_11;
 block_10:
-    func_00457AB0__0034D988((s32) &sp10, (*(s32 *)((u8 *)sp + 0x0)), -1);
-    var_f20 = var_f20_2 + func_0034DE78__0034D988(&sp10, arg1, fparg0);
+    func_00457AB0__0034D988((s32) sp10, (*(s32 *)((u8 *)sp + 0x0)), -1);
+    var_f20 = var_f20_2 + func_0034DE78__0034D988(sp10, arg1, fparg0);
 block_11:
     func_00457DD0__0034D988((s32) sp, 2);
     return var_f20;
@@ -118,12 +118,13 @@ extern "C" void func_0034DB68(void *param_1,float param_2,float param_3) {
   int iVar10;
   float fVar11;
   float fVar12;
-  u8 auStack_c0 [16];
-  int aiStack_b0 [4];
-  u8 auStack_a0 [16];
-  u8 auStack_90 [16];
-  u8 auStack_80 [16];
-  int aiStack_70 [4];
+  u8 _frame[0xC0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_c0)[16] = *(u8 (*)[16])(_frame + 0x0);
+  int (&aiStack_b0)[4] = *(int (*)[4])(_frame + 0x10);
+  u8 (&auStack_a0)[16] = *(u8 (*)[16])(_frame + 0x20);
+  u8 (&auStack_90)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_80)[16] = *(u8 (*)[16])(_frame + 0x40);
+  int (&aiStack_70)[4] = *(int (*)[4])(_frame + 0x50);
   
   lVar9 = (s64)(int)auStack_c0;
   iVar2 = 0;
@@ -308,12 +309,12 @@ extern "C" M2C_UNK D_005E20A8__0034DE78 __asm__("D_005E20A8");
 
 extern "C" f32 func_0034DE78(s32 *arg0, s32 arg1, f32 fparg0) {
     s32 sp[1];
-    M2C_UNK sp4;
+    M2C_UNK sp4[3];
     f32 var_f1;
     f32 var_f20;
 
     if (arg1 != 7) {
-        func_00511BC0__0034DE78(func_00352E54__0034DE78(&D_005E20A8__0034DE78), *arg0, sp, &sp4, 1, fparg0, fparg0);
+        func_00511BC0__0034DE78(func_00352E54__0034DE78(&D_005E20A8__0034DE78), *arg0, sp, sp4, 1, fparg0, fparg0);
         var_f1 = (f32) (*(s32 *)((u8 *)sp + 0x0));
         if ((*(s32 *)((u8 *)sp + 0x0)) < 0) {
             var_f1 += 4294967296.0f;

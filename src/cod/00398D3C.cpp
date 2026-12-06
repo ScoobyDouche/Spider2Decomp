@@ -31,7 +31,8 @@ extern "C" void func_00399020(s64 param_1) {
   int iVar2;
   u32 *puVar3;
   u32 *puVar4;
-  u64 *apuStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u64* (&apuStack_20)[4] = *(u64* (*)[4])(_frame + 0x0);
   
   apuStack_20[0] = (u64 *)((int)D_00612008__00399020 + 7U & 0xfffffff8);
   D_00612008__00399020 = (u32 *)((int)apuStack_20[0] + (D_00611F74__00399020 + 2) * 4);

@@ -16,9 +16,10 @@ extern "C" u8 D_00667478;
 extern "C" u8 D_00667490;
 extern "C" s32 func_0041C550(int param_1,s32 param_2) {
   s32 lVar1;
-  u8 auStack_50 [16];
-  u8 auStack_40 [16];
-  u8 auStack_30 [16];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x20);
   
   lVar1 = func_0041E720__0041C550(*(u32 *)(param_1 + 0x20));
   if (lVar1 == 0) {

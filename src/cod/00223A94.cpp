@@ -110,7 +110,8 @@ extern "C" void func_00223F90(void *param_1,void *param_2) {
   float fVar3;
   float fVar4;
   float fVar5;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   fVar3 = *(float *)((int)param_2 + 0x150);
   fVar5 = *(float *)((int)param_2 + 0x154);

@@ -43,12 +43,13 @@ extern "C" void func_00191E94__def(int param_1) {
   u32 uVar3;
   int iVar4;
   s32 uVar5;
-  u8 auStack_a0 [16];
-  u8 auStack_90 [16];
-  int aiStack_80 [4];
-  u8 auStack_70 [16];
-  int iStack_60;
-  u8 auStack_50 [16];
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_a0)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_90)[16] = *(u8 (*)[16])(_frame + 0x10);
+  int (&aiStack_80)[4] = *(int (*)[4])(_frame + 0x20);
+  u8 (&auStack_70)[16] = *(u8 (*)[16])(_frame + 0x30);
+  int &iStack_60 = *(int *)(_frame + 0x40);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x50);
   
   if (((*(char *)(param_1 + 0x110) == '\0') && (*(int *)(param_1 + 0xd8) == 0)) &&
      (*(char *)(param_1 + 0x58) != '\0')) {
@@ -311,8 +312,9 @@ extern "C" bool func_00466F38__00192604() __asm__("func_00466F38");
 extern "C" u32 func_00192604(int param_1,s32 param_2,s32 param_3) {
   u32 uVar1;
   s32 lVar2;
-  u8 auStack_40 [16];
-  u8 auStack_30 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x10);
   
   lVar2 = func_001C8B60__00192604();
   uVar1 = 1;

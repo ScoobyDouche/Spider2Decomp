@@ -20,7 +20,8 @@ extern "C" void func_00360434(int param_1,int param_2,int param_3) {
   int iVar3;
   s32 lVar4;
   s32 lVar5;
-  u8 auStack_50 [16];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   lVar5 = (s32)(int)auStack_50;
   iVar1 = param_2 / 0xe10;

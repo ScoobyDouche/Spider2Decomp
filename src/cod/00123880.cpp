@@ -19,7 +19,7 @@ extern "C" M2C_UNK D_00626DA8__00123880 __asm__("D_00626DA8");
 
 extern "C" s32 func_00123880(void *arg0, void *arg1, s32 arg2) {
     s32 sp10;
-    M2C_UNK sp20;
+    M2C_UNK sp20[8];
     s32 temp_16;
     s32 temp_3;
     s32 temp_4;
@@ -41,17 +41,17 @@ extern "C" s32 func_00123880(void *arg0, void *arg1, s32 arg2) {
     }
     temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
     temp_16_2 = M2C_FIELD(temp_3_2, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x60));
-    func_003B2608__00123880(&sp20, sp10, 1);
-    if (func_00106CC4__00123880(temp_16_2, (s32) &sp20, arg2, 0x2224, 0, 0, 0, 0, 1) != 0) {
+    func_003B2608__00123880(sp20, sp10, 1);
+    if (func_00106CC4__00123880(temp_16_2, (s32) sp20, arg2, 0x2224, 0, 0, 0, 0, 1) != 0) {
         goto block_14;
     }
-    func_00458394__00123880((s32) &sp20, (s32) &D_00626DA0__00123880, func_0040FFA8__00123880(arg1 + 0xC) + 0xE4);
-    func_00457E14__00123880((s32) &sp10, &sp20);
-    func_00457DD0__00123880((s32) &sp20, 2);
+    func_00458394__00123880((s32) sp20, (s32) &D_00626DA0__00123880, func_0040FFA8__00123880(arg1 + 0xC) + 0xE4);
+    func_00457E14__00123880((s32) &sp10, sp20);
+    func_00457DD0__00123880((s32) sp20, 2);
     temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_16_3 = M2C_FIELD(temp_3_3, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_3, s16 *, 0x60));
-    func_003B2608__00123880(&sp20, sp10, 1);
-    if (func_00106CC4__00123880(temp_16_3, (s32) &sp20, arg2, 0x2224, 0, 0, 0, 0, 1) == 0) {
+    func_003B2608__00123880(sp20, sp10, 1);
+    if (func_00106CC4__00123880(temp_16_3, (s32) sp20, arg2, 0x2224, 0, 0, 0, 0, 1) == 0) {
         func_00457E60__00123880((s32) &sp10, (s32) &D_00626DA8__00123880);
         temp_4 = M2C_FIELD(arg1, s32 *, 0x14);
         if (temp_4 == 0) {
@@ -61,13 +61,13 @@ extern "C" s32 func_00123880(void *arg0, void *arg1, s32 arg2) {
         }
         temp_3_4 = M2C_FIELD(arg0, void **, 0x10);
         temp_16_4 = M2C_FIELD(temp_3_4, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_4, s16 *, 0x60));
-        func_003B2608__00123880(&sp20, sp10, 1);
-        if (func_00106CC4__00123880(temp_16_4, (s32) &sp20, arg2, 0x2224, 0, 0, 0, 0, 1) == 0) {
+        func_003B2608__00123880(sp20, sp10, 1);
+        if (func_00106CC4__00123880(temp_16_4, (s32) sp20, arg2, 0x2224, 0, 0, 0, 0, 1) == 0) {
             func_00457E60__00123880((s32) &sp10, (s32) &D_00626DA8__00123880);
             temp_3_5 = M2C_FIELD(arg0, void **, 0x10);
             temp_16_5 = M2C_FIELD(temp_3_5, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3_5, s16 *, 0x60));
-            func_003B2608__00123880(&sp20, sp10, 1);
-            temp_16 = func_00106CC4__00123880(temp_16_5, (s32) &sp20, arg2, 0x2224, 0, 0, 0, 0, 1);
+            func_003B2608__00123880(sp20, sp10, 1);
+            temp_16 = func_00106CC4__00123880(temp_16_5, (s32) sp20, arg2, 0x2224, 0, 0, 0, 0, 1);
             func_00457DD0__00123880((s32) &sp10, 2);
             return temp_16;
         }
@@ -179,7 +179,8 @@ extern "C" void func_00124158(int param_1,int param_2) {
   int iVar3;
   int iVar4;
   s32 lVar5;
-  int aiStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_30)[4] = *(int (*)[4])(_frame + 0x0);
   
   bVar1 = false;
   if (*(int *)(param_2 + 0xc) != 0) {

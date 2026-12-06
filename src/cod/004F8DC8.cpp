@@ -327,7 +327,8 @@ extern "C" int * func_004F95B0(int *param_1,int param_2) {
   u32 uVar6;
   u32 uVar7;
   int iVar8;
-  int aiStack_40 [4];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x0);
   
   piVar1 = D_0060A518__004F95B0;
   *param_1 = param_2;
@@ -414,7 +415,8 @@ extern "C" int * func_004F9718(int *param_1,s32 param_2,s32 param_3) {
   u32 uVar7;
   u32 uVar8;
   int iVar9;
-  int aiStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_50)[4] = *(int (*)[4])(_frame + 0x0);
   
   bVar2 = D_0060A518__004F9718 <= param_1;
   *param_1 = *(int *)param_2;
@@ -5764,7 +5766,8 @@ typedef void code__0050A2D0(...);
 extern "C" void func_0050A358__0050A2D0(s32, void *, s32) __asm__("func_0050A358");
 
 extern "C" void func_0050A2D0(s32 param_1,u32 param_2) {
-  u32 auStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_20[0] = param_2;
   func_0050A358__0050A2D0(param_1,auStack_20,1);
@@ -6022,12 +6025,13 @@ extern "C" void func_0050C810(s32 param_1,s32 param_2) {
   s32 *puVar1;
   int iVar2;
   u32 *puVar3;
-  u8 auStack_2e0 [512];
-  u32 auStack_e0 [23];
-  u16 uStack_82;
-  u16 uStack_80;
-  s32 uStack_48;
-  u32 uStack_40;
+  u8 _frame[0x2E0] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_2e0)[512] = *(u8 (*)[512])(_frame + 0x0);
+  u32 (&auStack_e0)[23] = *(u32 (*)[23])(_frame + 0x200);
+  u16 &uStack_82 = *(u16 *)(_frame + 0x25E);
+  u16 &uStack_80 = *(u16 *)(_frame + 0x260);
+  s32 &uStack_48 = *(s32 *)(_frame + 0x298);
+  u32 &uStack_40 = *(u32 *)(_frame + 0x2A0);
   
   func_005176C8__0050C810();
   iVar2 = 3;
@@ -6529,7 +6533,8 @@ extern "C" void func_0050D788(int *param_1,int *param_2,int param_3,int param_4)
   s32 uVar4;
   int iVar5;
   int iVar6;
-  u32 auStack_50 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_50)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   iVar6 = D_00679F9C__0050D788;
   piVar1 = *(int **)(D_0060AB08__0050D788 * 8 + *(int *)(D_0060AB04__0050D788 + 0xc) + 4);

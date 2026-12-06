@@ -317,7 +317,8 @@ extern "C" s64 * func_00399C4C(int param_1,s64 param_2) {
   s64 *plVar4;
   u32 uVar5;
   s64 *plVar6;
-  s64 alStack_50 [8];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&alStack_50)[8] = *(s64 (*)[8])(_frame + 0x0);
   
   func_003B2608__00399C4C(alStack_50,param_2,0x18);
   plVar2 = *(s64 **)(param_1 + 0x28);

@@ -22,8 +22,9 @@ extern "C" void func_00177C88(void *param_1) {
   int *piVar3;
   int iVar4;
   s32 lVar5;
-  u8 auStack_50 [32];
-  u32 auStack_30 [4];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x20);
   
   bVar1 = false;
   piVar3 = (int *)(**(code_00177C88 **)(*(int *)((int)param_1 + 0x10) + 0x6c))

@@ -145,7 +145,7 @@ extern "C" void func_003C307C__00235A10(s32, s32, void *) __asm__("func_003C307C
 
 extern "C" s32 func_00235A10(void *arg0, s32 arg1, f32 fparg0) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 temp_16;
     s32 temp_5_2;
     s32 temp_6;
@@ -182,11 +182,11 @@ loop_5:
 block_7:
     func_003C2238__00235A10(M2C_FIELD(arg0, s32 *, 0x1C), fparg0);
     temp_16 = func_00231528__00235A10(M2C_FIELD(arg0, void **, 0x10));
-    func_003C2F5C__00235A10(M2C_FIELD(arg0, s32 *, 0x1C), sp, &sp10, temp_16, func_00231520__00235A10(M2C_FIELD(arg0, void **, 0x10)));
+    func_003C2F5C__00235A10(M2C_FIELD(arg0, s32 *, 0x1C), sp, sp10, temp_16, func_00231520__00235A10(M2C_FIELD(arg0, void **, 0x10)));
     if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
         goto block_9;
     }
-    func_002315E8__00235A10(M2C_FIELD(arg0, void **, 0x10), &sp10);
+    func_002315E8__00235A10(M2C_FIELD(arg0, void **, 0x10), sp10);
     func_002321D4__00235A10(M2C_FIELD(arg0, void **, 0x10), NULL);
 block_9:
     func_00233320__00235A10(arg0, fparg0);

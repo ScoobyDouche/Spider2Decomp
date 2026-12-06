@@ -82,7 +82,8 @@ extern "C" void func_0038D0CC(s32 param_1) {
   int *piVar1;
   int iVar2;
   int iVar3;
-  u8 auStack_20 [16];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   func_00351594__0038D0CC();
   func_0038D320__0038D0CC(param_1,1);

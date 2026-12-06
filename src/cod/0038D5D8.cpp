@@ -42,9 +42,10 @@ extern "C" void func_0038D708(s32 param_1) {
   s32 lVar1;
   s32 lVar2;
   s32 lVar3;
-  u8 auStack_50 [16];
-  u8 auStack_40 [16];
-  u8 auStack_30 [16];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x0);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x10);
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x20);
   
   lVar3 = (s32)(int)auStack_50;
   func_005252A0__0038D708((void *)param_1);
@@ -279,7 +280,7 @@ extern "C" s32 D_005E23F8__0038E298 __asm__("D_005E23F8");
 
 extern "C" s32 func_0038E298(s32 arg0, s32 arg1) {
     s64 sp[4];
-    M2C_UNK sp20;
+    M2C_UNK sp20[4];
     s32 temp_17;
     s32 temp_2;
     s32 temp_2_2;
@@ -291,14 +292,14 @@ extern "C" s32 func_0038E298(s32 arg0, s32 arg1) {
         if (((func_003B643C__0038E298(&D_005E2370__0038E298, (s32) sp, &D_005E23D0__0038E298) ^ 1) == 0) && (temp_17 != -1)) {
             if (func_005252F4__0038E298(arg0, temp_17, 1, M2C_FIELD(&D_005E23D0__0038E298, s32 *, 0x20), M2C_FIELD(&D_005E23D0__0038E298, s32 *, 0x24)) != -1) {
                 temp_16 = func_00525510__0038E298(arg0);
-                temp_2 = func_005173C8__0038E298(0, 0x8000, &sp20);
+                temp_2 = func_005173C8__0038E298(0, 0x8000, sp20);
                 M2C_FIELD(temp_16, s32 *, 0x14) = temp_2;
                 M2C_FIELD(temp_16, s32 *, 0x18) = (s32) (temp_2 + M2C_FIELD(temp_16, s32 *, 8));
-                func_005173C8__0038E298(3, 0x10000, &sp20);
-                temp_2_2 = func_005173C8__0038E298(1, 0x8000, &sp20);
+                func_005173C8__0038E298(3, 0x10000, sp20);
+                temp_2_2 = func_005173C8__0038E298(1, 0x8000, sp20);
                 M2C_FIELD(temp_16, s32 *, 0x1C) = temp_2_2;
                 M2C_FIELD(temp_16, s32 *, 0x20) = (s32) (temp_2_2 + M2C_FIELD(temp_16, s32 *, 8));
-                M2C_FIELD(temp_16, s32 *, 0x10) = func_005173C8__0038E298(2, 0x800, &sp20);
+                M2C_FIELD(temp_16, s32 *, 0x10) = func_005173C8__0038E298(2, 0x800, sp20);
                 func_00525528__0038E298(arg0);
                 return 1;
             }
@@ -622,9 +623,10 @@ extern "C" s32 func_0038E95C(void *param_1,void *param_2,void *param_3) {
   void *pvVar1;
   bool bVar2;
   void *pvVar3;
-  void *pvStack_60;
-  void *apvStack_50 [4];
-  void *apvStack_40 [4];
+  u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
+  void* &pvStack_60 = *(void* *)(_frame + 0x0);
+  void* (&apvStack_50)[4] = *(void* (*)[4])(_frame + 0x10);
+  void* (&apvStack_40)[4] = *(void* (*)[4])(_frame + 0x20);
   
   bVar2 = true;
   pvVar3 = *(void **)((int)param_2 + 4);
@@ -696,10 +698,11 @@ extern "C" s32 * func_0038EA70(void *param_1,void *param_2,void *param_3,void *p
   s32 lVar6;
   s32 lVar7;
   s32 lVar8;
-  void *apvStack_70 [4];
-  void *apvStack_60 [4];
-  void *pvStack_50;
-  void *apvStack_40 [4];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  void* (&apvStack_70)[4] = *(void* (*)[4])(_frame + 0x0);
+  void* (&apvStack_60)[4] = *(void* (*)[4])(_frame + 0x10);
+  void* &pvStack_50 = *(void* *)(_frame + 0x20);
+  void* (&apvStack_40)[4] = *(void* (*)[4])(_frame + 0x30);
   
   lVar8 = (s32)(int)param_4;
   lVar7 = (s32)(int)param_2;

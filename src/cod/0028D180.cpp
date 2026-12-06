@@ -62,7 +62,8 @@ extern "C" void func_00457DD0__0028D3AC(s32, s32) __asm__("func_00457DD0");
 extern "C" void func_0028D3AC(s32 param_1) {
   s32 lVar1;
   int iVar2;
-  u8 auStack_20 [16];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   func_0028EE40__0028D3AC(param_1,1);
   iVar2 = (int)param_1;

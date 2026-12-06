@@ -20,7 +20,8 @@ extern "C" void func_003EC050(void *param_1) {
   int iVar2;
   void *pvVar3;
   s32 lVar4;
-  u8 auStack_40 [32];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
   if ((D_005E2710__003EC050 != 0) && (piVar1 = *(int **)(D_005E2710__003EC050 + 0x1c8), piVar1 != (int *)0x0)) {
     lVar4 = (**(code_003EC050 **)(*piVar1 + 0x21c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x218));
@@ -110,18 +111,7 @@ extern "C" void func_003EC23C(void) {
     D_005E52CC();
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" void func_003EC260(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, f32 *, 0x94) = 10000.0f;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x100);
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC260);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

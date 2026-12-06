@@ -118,8 +118,9 @@ extern "C" void func_002F874C(s32 param_1) {
   int iVar8;
   u32 uVar9;
   s32 *plVar10;
-  int iStack_3c;
-  int aiStack_38 [2];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  int &iStack_3c = *(int *)(_frame + 0x4);
+  int (&aiStack_38)[2] = *(int (*)[2])(_frame + 0x8);
   
   if (D_00680608__002F874C == (int *)0x0) {
     piVar4 = (int *)func_003C7EA0__002F874C(0x10);

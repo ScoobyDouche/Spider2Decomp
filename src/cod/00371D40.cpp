@@ -324,7 +324,8 @@ extern "C" void func_00457DD0__003739D8(s32, s32) __asm__("func_00457DD0");
 
 extern "C" void func_003739D8(int param_1,s32 param_2) {
   int iVar1;
-  u8 auStack_30 [16];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   func_00457CF8__003739D8(auStack_30,(void *)param_2);
   iVar1 = *(int *)(*(int *)(param_1 + 0x80) + 0x4c);

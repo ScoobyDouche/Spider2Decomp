@@ -23,25 +23,26 @@ extern "C" void func_003B23C4__002B8F1C(void *, void *) __asm__("func_003B23C4")
 
 extern "C" void func_002B8F1C(int *param_1) {
   int iVar1;
-  u8 auStack_80 [32];
-  u32 uStack_60;
-  u32 uStack_5c;
-  u32 uStack_58;
-  u32 uStack_54;
-  u32 uStack_50;
-  u32 uStack_4c;
-  u32 uStack_48;
-  u32 uStack_44;
-  u32 uStack_40;
-  u32 uStack_3c;
-  u32 uStack_38;
-  u32 uStack_34;
-  u32 uStack_30;
-  u32 uStack_2c;
-  char cStack_28;
-  char cStack_27;
-  char cStack_26;
-  char cStack_25;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_80)[32] = *(u8 (*)[32])(_frame + 0x0);
+  u32 &uStack_60 = *(u32 *)(_frame + 0x20);
+  u32 &uStack_5c = *(u32 *)(_frame + 0x24);
+  u32 &uStack_58 = *(u32 *)(_frame + 0x28);
+  u32 &uStack_54 = *(u32 *)(_frame + 0x2C);
+  u32 &uStack_50 = *(u32 *)(_frame + 0x30);
+  u32 &uStack_4c = *(u32 *)(_frame + 0x34);
+  u32 &uStack_48 = *(u32 *)(_frame + 0x38);
+  u32 &uStack_44 = *(u32 *)(_frame + 0x3C);
+  u32 &uStack_40 = *(u32 *)(_frame + 0x40);
+  u32 &uStack_3c = *(u32 *)(_frame + 0x44);
+  u32 &uStack_38 = *(u32 *)(_frame + 0x48);
+  u32 &uStack_34 = *(u32 *)(_frame + 0x4C);
+  u32 &uStack_30 = *(u32 *)(_frame + 0x50);
+  u32 &uStack_2c = *(u32 *)(_frame + 0x54);
+  char &cStack_28 = *(char *)(_frame + 0x58);
+  char &cStack_27 = *(char *)(_frame + 0x59);
+  char &cStack_26 = *(char *)(_frame + 0x5A);
+  char &cStack_25 = *(char *)(_frame + 0x5B);
   
   iVar1 = (**(code__002B8F1C **)(*param_1 + 0x224))((int)param_1 + (int)*(short *)(*param_1 + 0x220));
   func_003B239C__002B8F1C(auStack_80);

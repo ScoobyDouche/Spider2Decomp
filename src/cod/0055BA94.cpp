@@ -82,7 +82,8 @@ extern "C" s32 func_0055C2AC__0055BBE4(s32) __asm__("func_0055C2AC");
 
 extern "C" u32 func_0055BBE4(s32 param_1) {
   s32 lVar1;
-  u32 auStack_20 [4];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_20[0] = 0;
   func_0055A6F4__0055BBE4(0x67c9a8);

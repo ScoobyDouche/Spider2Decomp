@@ -19,8 +19,9 @@ extern "C" u32 func_00151C4C(int param_1,s64 param_2) {
   u32 uVar4;
   s64 *plVar5;
   u32 uVar6;
-  s64 alStack_70 [4];
-  s64 alStack_50 [4];
+  u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
+  s64 (&alStack_70)[4] = *(s64 (*)[4])(_frame + 0x0);
+  s64 (&alStack_50)[4] = *(s64 (*)[4])(_frame + 0x20);
   
   plVar3 = alStack_70;
   if (D_005DF89C__00151C4C == 0) {

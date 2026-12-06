@@ -37,7 +37,8 @@ extern "C" void func_00221220(s32 param_1) {
   int iVar6;
   int iVar7;
   int iVar8;
-  u8 auStack_40 [16];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   func_001C8910__00221220();
   iVar8 = (int)param_1;

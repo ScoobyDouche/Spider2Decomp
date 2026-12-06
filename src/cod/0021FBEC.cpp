@@ -14,8 +14,9 @@ extern "C" void func_00457DD0__0021FD00(s32, s32) __asm__("func_00457DD0");
 extern "C" u8 D_00639960__0021FD00 __asm__("D_00639960");
 extern "C" s32 func_0021FD00(s32 param_1,void *param_2,s32 param_3,s32 param_4) {
   u8 *puVar1;
-  u32 auStack_50 [4];
-  u8 auStack_40 [16];
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_50)[4] = *(u32 (*)[4])(_frame + 0x0);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x10);
   
   func_0044AB7C__0021FD00((s32)(int)auStack_50,param_4);
   puVar1 = auStack_40;

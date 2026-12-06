@@ -103,7 +103,7 @@ extern "C" M2C_UNK D_0062C0D0__001A0910 __asm__("D_0062C0D0");
 
 extern "C" void func_001A0910(void *arg0, s32 arg1, f32 fparg0) {
     s32 sp10;
-    M2C_UNK sp20;
+    M2C_UNK sp20[8];
     void *temp_16;
     void *temp_3;
 
@@ -111,8 +111,8 @@ extern "C" void func_001A0910(void *arg0, s32 arg1, f32 fparg0) {
         func_00457AB0__001A0910((s32) &sp10, (s32) &D_0062C0D0__001A0910, -1);
         temp_3 = M2C_FIELD(arg0, void **, 0x10);
         temp_16 = M2C_FIELD(temp_3, void *(**)(void *), 0x64)(arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
-        func_003B2608__001A0910(&sp20, sp10, 1);
-        func_00106CC4__001A0910(temp_16, (s32) &sp20, 0xE, 0x809, 0, 0, 0, 0, 1);
+        func_003B2608__001A0910(sp20, sp10, 1);
+        func_00106CC4__001A0910(temp_16, (s32) sp20, 0xE, 0x809, 0, 0, 0, 0, 1);
         M2C_FIELD(arg0, f32 *, 0x18C) = (f32) ((((f32) func_0058E6C8__001A0910() * 9.313226e-10f) - 1.0f) + 3.0f);
         func_00457DD0__001A0910((s32) &sp10, 2);
     }

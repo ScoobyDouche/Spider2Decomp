@@ -682,8 +682,9 @@ extern "C" void func_003FD174(float param_1,float param_2,void *param_3) {
   float *pfVar2;
   float fVar3;
   float fVar4;
-  float fStack_40;
-  float afStack_3c [3];
+  u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_40 = *(float *)(_frame + 0x0);
+  float (&afStack_3c)[3] = *(float (*)[3])(_frame + 0x4);
   
   if (*(char *)((int)param_3 + 0x100) != '\0') {
     func_003FD0FC__003FD174(param_3,param_2);

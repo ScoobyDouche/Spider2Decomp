@@ -13,7 +13,8 @@ extern "C" void func_00457DD0__00397B4C(s32, s32) __asm__("func_00457DD0");
 extern "C" u8 D_00659C18;
 extern "C" void func_00397B4C() {
   s32 lVar1;
-  u8 auStack_20 [16];
+  u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
+  u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
   func_00457AB0__00397B4C((s32)(int)auStack_20,((s32)&D_00659C18),-1);
   lVar1 = func_00421BDC__00397B4C(auStack_20,(void *)0x0,0);

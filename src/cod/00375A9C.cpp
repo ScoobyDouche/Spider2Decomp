@@ -40,20 +40,7 @@ block_5:
 INCLUDE_ASM("asm/nonmatchings/cod/00375A9C", func_00376220);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.85 */
-/* ghidra */
-typedef void code_003762C0(...);
-
-extern "C" void func_003762C0(s32 param_1) {
-  if (param_1 == 5) {
-    return;
-  }
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00375A9C", func_003762C0);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

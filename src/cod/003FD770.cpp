@@ -143,41 +143,7 @@ extern "C" void func_003FE088(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE0AC);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.78 */
-/* ghidra */
-typedef void code(...);
-extern "C" void func_003C7EF0__003FE244(s32) __asm__("func_003C7EF0");
-
-extern "C" void func_003FE244(int param_1) {
-  int *piVar1;
-  int iVar2;
-  
-  piVar1 = (int *)(param_1 + 0x40);
-  iVar2 = 0;
-  do {
-    if ((s32)piVar1[-6] == 0) {
-      piVar1[-6] = 0;
-    }
-    else {
-      func_003C7EF0__003FE244((s32)piVar1[-6]);
-      piVar1[-6] = 0;
-    }
-    if ((s32)*piVar1 == 0) {
-      *piVar1 = 0;
-    }
-    else {
-      func_003C7EF0__003FE244((s32)*piVar1);
-      *piVar1 = 0;
-    }
-    iVar2 = iVar2 + 1;
-    piVar1 = piVar1 + 1;
-  } while (iVar2 < 6);
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE244);
-#endif
 
 extern "C" s16 func_003FE244__003FE2B0(void *) __asm__("func_003FE244");
 extern "C" void func_003FE2B0(void *arg0, u32 arg1)

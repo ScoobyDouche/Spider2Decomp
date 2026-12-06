@@ -301,7 +301,8 @@ extern "C" void func_001269C4__def(int param_1) {
   int *piVar6;
   int iVar7;
   int iVar8;
-  u32 *puStack_a0;
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  u32* &puStack_a0 = *(u32* *)(_frame + 0x0);
   
   iVar3 = 0;
   iVar7 = 0;
@@ -513,12 +514,12 @@ extern "C" s32 func_00126E8C(void *arg0, void *arg1, s32 arg2, M2C_UNK *arg3) {
                 var_6 = M2C_FIELD(&D_005DF140__00126E8C, s32 *, 8);
                 var_7 = M2C_FIELD(&D_005DF140__00126E8C, M2C_UNK **, 4);
                 temp_2_2 = M2C_FIELD(&D_005DF140__00126E8C, s32 *, 0x10) - 1;
-                temp_3_2 = ((s32) ((temp_2 + 4)) & (s32) (-M2C_FIELD(&D_005DF140__00126E8C, s32 *, 0xC))) + M2C_FIELD(&D_005DF140__00126E8C, s32 *, 0xC);
+                temp_3_2 = ((s32) temp_2 + 4 & (s32) (-M2C_FIELD(&D_005DF140__00126E8C, s32 *, 0xC))) + M2C_FIELD(&D_005DF140__00126E8C, s32 *, 0xC);
                 var_4 = temp_3_2;
                 if (temp_2_2 > 0) {
                     var_5 = temp_2_2;
                     do {
-                        temp_2_3 = var_4 + var_6;
+                        temp_2_3 = (M2C_UNK *) ((s32) var_4 + var_6);   /* byte stride */
                         var_5 -= 1;
                         *var_4 = temp_2_3;
                         var_4 = temp_2_3;

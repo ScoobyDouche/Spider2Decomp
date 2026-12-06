@@ -30,7 +30,8 @@ extern "C" void func_00373F84(void *param_1) {
   s32 lVar5;
   s32 lVar6;
   s32 lVar7;
-  u32 auStack_30 [4];
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 (&auStack_30)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   lVar7 = (s32)(int)auStack_30;
   func_00457AB0__00373F84(lVar7,((s32)&D_00655128__00373F84),-1);
