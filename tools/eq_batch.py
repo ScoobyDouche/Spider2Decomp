@@ -28,11 +28,13 @@ import eqcheck as Q
 import ghidra2cpp as G
 import m2c_batch as M
 import vu0port as V
+import stackfix as S
 
 ROOT = A.ROOT
 OUT = ROOT / "build/equivalent.json"
 PROGRESS = ROOT / "build/eq_progress.json"
 MAX_DRAFTS = 6                      # per function: the closest few
+VARIANTS_ONLY = "--variants-only" in sys.argv     # only the stackfix variants of each draft
 CHECKPOINT_EVERY = 25
 
 
@@ -83,6 +85,19 @@ def drafts(names, maxdist):
             if v:
                 padded.append((rank, src + "+pad", v))
         lst[:0] = padded
+        # stack objects laid out like the original frame (tools/stackfix.py)
+        framed = []
+        for rank, src, cpp in lst:
+            try:
+                v = S.fix(cpp, n)
+            except Exception:
+                v = None
+            if v:
+                framed.append((rank, src + "+frame", v))
+        if VARIANTS_ONLY:                  # the plain drafts failed before: only the fixed ones
+            lst[:] = framed
+        else:
+            lst[:0] = framed
         seen, keep = set(), []
         for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
             if cpp not in seen:

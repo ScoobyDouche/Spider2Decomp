@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""
+Stack objects in a draft laid out like the original frame.
+
+Decompilers get stack objects wrong in two ways that eqcheck sees as a call
+argument that differs (the callee fills an object the draft made too small, so
+it overwrites the neighbours, or a field the draft keeps in a separate local):
+
+  * m2c: `s32 sp50;` whose address is passed, but the original frame gives it
+    the 16 bytes up to the next slot (a 12-byte string, a vector). Each such
+    local is widened to its slot: `s32 sp50[4];`, `&sp50` -> `sp50`,
+    `sp50` -> `sp50[0]`.
+  * Ghidra: one object split into `auStack_90[16]; iStack_80;` ->
+    tools/ghidra_frame.py (every *Stack_ local a view into one frame buffer).
+
+    fix(cpp, name) -> the fixed draft, or None when nothing changes.
+"""
+import glob
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ghidra_frame
+
+ROOT = Path(__file__).resolve().parent.parent
+SIZES = {"s8": 1, "u8": 1, "char": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "int": 4, "f32": 4,
+         "M2C_UNK": 4, "M2C_UNK32": 4, "s64": 8, "u64": 8, "f64": 8, "void": 4}
+DECL = re.compile(r"^(\s+)([A-Za-z_]\w*)\s*(\**)\s*(sp([0-9A-F]*))(?:\[(0x[0-9A-Fa-f]+|\d+)\])?;[ \t]*$", re.M)
+SAVE = re.compile(r"\b(?:sd|sq|swc1|sdc1)\s+\$(?:1[6-9]|2[0-3]|30|31|f2[0-9]|f3[01]), (0x[0-9A-F]+|\d+)\(\$29\)")
+
+
+def frame_saves(name):
+    path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
+    if not path:
+        return None
+    return [int(x, 0) for x in SAVE.findall(Path(path[0]).read_text())]
+
+
+def widen(cpp, name):
+    saves = frame_saves(name)
+    if saves is None:
+        return None
+    decls = []
+    for d in DECL.finditer(cpp):
+        ind, ty, stars, var, hexo, cnt = d.groups()
+        el = 4 if stars else SIZES.get(ty)
+        if el is None:
+            continue
+        decls.append((int(hexo, 16) if hexo else 0, var, el, int(cnt, 0) if cnt else None))
+    offs = sorted(set([o for o, *_ in decls] + saves))
+    out = cpp
+    changed = False
+    for off, var, el, cnt in decls:
+        hi = [o for o in offs if o > off]
+        if not hi:
+            continue
+        slot = min(hi) - off
+        size = el * (cnt or 1)
+        if size >= slot or size >= 16 and cnt:
+            continue
+        if cnt is None and not re.search(r"&\s*" + var + r"\b", out):
+            continue                                 # a plain scalar: no callee writes it
+        k = -(-slot // el)
+        d = re.search(r"^(\s+)([A-Za-z_]\w*)\s*(\**)\s*" + var + r"(?:\[[^\]]*\])?;", out, re.M)
+        head, rest = out[:d.start()], out[d.end():]
+        decl = f"{d.group(1)}{d.group(2)} {d.group(3)}{var}[{k}];"
+        if cnt is None:
+            rest = re.sub(r"&\s*" + var + r"\b(?!\[)", "\x00", rest)
+            rest = re.sub(r"(?<![\w.>])" + var + r"\b(?!\[)", var + "[0]", rest)
+            rest = rest.replace("\x00", var)
+        out = head + decl + rest
+        changed = True
+    return out if changed else None
+
+
+def fix(cpp, name):
+    if "/* ghidra" in cpp:
+        return ghidra_frame.convert(cpp)
+    return widen(cpp, name)
+
+
+if __name__ == "__main__":
+    name, path = sys.argv[1], sys.argv[2]
+    print(fix(Path(path).read_text(), name) or "(unchanged)")
