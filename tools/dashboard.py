@@ -500,11 +500,11 @@ function hbars(id,series,labels,cols){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,
  x.textBaseline='alphabetic'}
 function line(id,pts,keys,cols,max){const[x,w,h]=ctx($(id));x.clearRect(0,0,w,h);if(pts.length<2)return;const t0=pts[0][0],t1=pts[pts.length-1][0];
  keys.forEach((k,j)=>{x.strokeStyle=cols[j];x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0||1)*w,Y=h-2-(h-4)*p[k]/max;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
-function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)>0).map(c=>({t:c.t,gain:c.gain+(c.eq||0)}));const U=S.uncommitted||0;if(U>0)cs.push({t:S.time,gain:U});const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no gains in the last 36 h',10,20);return}
- let cum=0;const pts=cs.map(c=>[c.t,cum+=c.gain]);const t0=pts[0][0]-600,t1=Math.max(S.time,pts[pts.length-1][0]),m=cum;
- x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,h-18);pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.lineTo(X,Y)});x.lineTo(w,h-18-(h-34));x.stroke();
- x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=h-18-(h-34)*p[1]/m;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
- x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText('+'+cum+' functions'+(U>0?'  ('+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
+function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)!=0).map(c=>({t:c.t,gain:c.gain+(c.eq||0)}));const U=S.uncommitted||0;if(U!=0)cs.push({t:S.time,gain:U});const[x,w,h]=ctx($('gains'));x.clearRect(0,0,w,h);if(!cs.length){x.fillStyle='#7d8590';x.fillText('no changes in the last 36 h',10,20);return}
+ let cum=0;const pts=cs.map(c=>[c.t,cum+=c.gain]);const t0=pts[0][0]-600,t1=Math.max(S.time,pts[pts.length-1][0]),lo=Math.min(0,...pts.map(p=>p[1])),m=Math.max(1,Math.max(0,...pts.map(p=>p[1]))-lo),yv=v=>h-18-(h-34)*(v-lo)/m;
+ x.strokeStyle='#3fb950';x.lineWidth=2;x.beginPath();x.moveTo(0,yv(0));pts.forEach(p=>{const X=(p[0]-t0)/(t1-t0)*w,Y=yv(p[1]);x.lineTo(X,Y)});x.lineTo(w,yv(cum));x.stroke();
+ x.fillStyle='#3fb950';pts.forEach((p,i)=>{const X=(p[0]-t0)/(t1-t0)*w,Y=yv(p[1]);x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
+ x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText((cum>=0?'+':'')+cum+' functions (net)'+(U!=0?'  ('+(U>0?'+':'')+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
@@ -546,7 +546,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
  if(S.conv){$('conv').innerHTML='<tr><td colspan=2 class="dim">converter, '+S.conv.n+' unplaced</td></tr>'+S.conv.top.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="o"><b>'+r[1]+'</b></td></tr>').join('')}
- $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="ok">+'+c.gain+'</b> ':'')+(c.eq?'<b style="color:#a371f7">+'+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true})+' · '+c.h+'</div></td></tr>').join('')}
+ $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="'+(c.gain>0?'ok':'bad')+'">'+(c.gain>0?'+':'')+c.gain+'</b> ':'')+(c.eq?'<b style="color:'+(c.eq>0?'#a371f7':'#f85149')+'">'+(c.eq>0?'+':'')+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
 

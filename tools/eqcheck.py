@@ -151,7 +151,7 @@ def cstr(ram, v):
 class Run:
     """One execution of one version (original or draft) for one seed."""
 
-    def __init__(self, ram, entry, size, seed, name, funcs=None, consts=None):
+    def __init__(self, ram, entry, size, seed, name, funcs=None, consts=None, misalign=False):
         self.cpu = cpu = E.EE(ram)
         self.funcs = funcs or {}                   # the draft's own copies -> game addresses
         self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
@@ -179,6 +179,11 @@ class Run:
             args = [(rng.choice(consts) if seed % 2 == 0 else R.HEAP + 0x1000 * rng.randrange(1, 48))
                     if i < len(kinds) and kinds[i] == "i" else a
                     for i, a in enumerate(args)]
+        if misalign:
+            # lwl/lwr code: data at any byte address (a draft's plain lw
+            # takes an address error there, as on the EE)
+            rng = random.Random(seed * 7919 + 11)
+            args = [a + rng.randrange(1, 8) if R.HEAP <= a < R.HEAP + R.HEAP_LEN else a for a in args]
         for i, b in enumerate(fargs):
             cpu.fpr[12 + i] = b
         for r, v in zip(range(4, 12), args):
@@ -287,12 +292,19 @@ class Run:
 
 
 ORIG_ADDR = [0]
+UNALIGNED_RE = re.compile(r"\b(lwl|lwr|ldl|ldr|swl|swr|sdl|sdr)\b")
 
 
-def base_ram(seed, image):
+def base_ram(seed, image, misalign=False):
     ram = bytearray(R.RAM)
     ram[0x100000:0x100000 + len(A.ROM)] = A.ROM
     R.xorshift_fill(ram, seed)
+    if misalign:                                   # heap pointers to any byte
+        rng = random.Random(seed * 6007 + 1)
+        for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
+            w = int.from_bytes(ram[p:p + 4], "little")
+            if R.HEAP <= w < R.HEAP + R.HEAP_LEN:
+                ram[p:p + 4] = (w + rng.randrange(1, 8)).to_bytes(4, "little")
     ram[SCRATCH:SCRATCH + len(image)] = image
     ram[STACK_LO:R.SP] = bytes([STACK_FILL]) * (R.SP - STACK_LO)
     return ram
@@ -440,6 +452,7 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     if not p:
         return Result("unsupported", "asm not parsed")
     _, size, insns, _ = p
+    unaligned = bool(UNALIGNED_RE.search(Path(path).read_text()))
     addr = int(name[5:], 16)
     ORIG_ADDR[0] = addr
     with tempfile.TemporaryDirectory() as wd:
@@ -459,9 +472,11 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         if seed > seeds and ran >= need:
             break
         last = seed
-        ram = base_ram(seed, image)
-        orig = Run(bytearray(ram), addr, size, seed, name)
-        draft = Run(ram, entry, text, seed, name, funcs)
+        # lwl/lwr code: every 4th state with misaligned argument pointers,
+        # every 4th with misaligned pointers in the heap
+        ram = base_ram(seed, image, misalign=unaligned and seed % 4 == 3)
+        orig = Run(bytearray(ram), addr, size, seed, name, misalign=unaligned and seed % 4 == 1)
+        draft = Run(ram, entry, text, seed, name, funcs, misalign=unaligned and seed % 4 == 1)
         draft.peer = orig
         orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
         try:

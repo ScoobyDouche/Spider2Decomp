@@ -90,8 +90,11 @@ class EE:
     # -- memory ----------------------------------------------------------
     def _loc(self, a, n):
         a &= M32
-        if a < 0x80000 and self.low_fault:
-            raise MemoryFault(f"access to {a:08x}")
+        if self.low_fault:
+            if a < 0x80000:
+                raise MemoryFault(f"access to {a:08x}")
+            if a & (n - 1) and n in (2, 4, 8, 16):   # address error, as on the EE
+                raise MemoryFault(f"unaligned {n}-byte access to {a:08x}")
         if a >= SPR_BASE and a < SPR_BASE + 0x4000:
             return self.spr, a - SPR_BASE
         p = a & 0x1FFFFFFF
