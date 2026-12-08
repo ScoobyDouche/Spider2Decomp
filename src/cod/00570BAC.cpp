@@ -1002,7 +1002,53 @@ extern "C" void func_005733C8(s32 arg0)
   }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 65/65 seeds, cover 1.00 */
+/* ghidra */
+struct code_00573408 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int D_0061AFF8__00573408 __asm__("D_0061AFF8");
+extern "C" int D_0061AFF4__00573408 __asm__("D_0061AFF4");
+extern "C" void func_005753C0__00573408(void *, s32, s32) __asm__("func_005753C0");
+
+extern "C" s32 func_00573408(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5) {
+  s32 lVar1;
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  u32 &uStack_50 = *(u32 *)(_frame + 0x0);
+  u32 &uStack_4c = *(u32 *)(_frame + 0x4);
+  u32 &uStack_48 = *(u32 *)(_frame + 0x8);
+  u32 &uStack_44 = *(u32 *)(_frame + 0xC);
+  u32 &uStack_40 = *(u32 *)(_frame + 0x10);
+  
+  if (D_0061AFF8__00573408 == 0) {
+    uStack_4c = (u32)param_1;
+    D_0061AFF8__00573408 = 1;
+    uStack_44 = (u32)param_3;
+    uStack_48 = (u32)param_2;
+    uStack_50 = 0;
+    uStack_40 = (u32)param_4 & 0x7fffffff;
+    func_005753C0__00573408((void *)0x1042,(s32)(int)&uStack_50,0);
+    lVar1 = (s32)D_0061AFF4__00573408;
+  }
+  else {
+    lVar1 = -1;
+  }
+  return lVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00573408);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057346C);
 
