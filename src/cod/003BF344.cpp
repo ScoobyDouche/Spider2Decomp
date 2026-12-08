@@ -528,7 +528,7 @@ extern "C" void func_003C13F0(M2C_UNK *arg0, s32 arg1) {
         temp_6 = M2C_FIELD(temp_16, M2C_UNK **, 0);
         temp_3 = M2C_FIELD(temp_16, s32 *, 4);
         if ((s32) (temp_6) != (s32) (temp_3)) {
-            var_2 = temp_6 + 0x38;
+            var_2 = (s32) temp_6 + 0x38;
             do {
                 var_2 += 0x38;
             } while (var_2 != temp_3);

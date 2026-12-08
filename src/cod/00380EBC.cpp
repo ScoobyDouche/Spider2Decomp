@@ -527,7 +527,66 @@ extern "C" void func_00383704(void *arg0) {
     func_003E95E8(D_00608314, 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 34/34 seeds, cover 1.00 */
+/* ghidra */
+struct code_0038372C {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" void func_0034BE34__0038372C(void *, s32, s32) __asm__("func_0034BE34");
+extern "C" s32 func_0038381C__0038372C(void *, void *) __asm__("func_0038381C");
+extern "C" s32 func_00457AB0__0038372C(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0038372C(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058C4C0__0038372C(s32, s32, s32) __asm__("func_0058C4C0");
+
+extern "C" u8 D_00651D58__0038372C __asm__("D_00651D58");
+extern "C" void func_0038372C(void *param_1) {
+  int iVar1;
+  int iVar2;
+  u32 uVar3;
+  s32 lVar4;
+  int iVar5;
+  u32 uVar6;
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  int (&aiStack_50)[4] = *(int (*)[4])(_frame + 0x0);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x10);
+  
+  uVar6 = (u32)(*(int *)((int)param_1 + 0x20) == 1);
+  func_0038381C__0038372C(aiStack_50,param_1);
+  lVar4 = func_0058C4C0__0038372C(aiStack_50[0],((s32)&D_00651D58__0038372C),0x400);
+  if (lVar4 == 0) {
+    *(u8 *)((int)param_1 + 0x29) = 1;
+  }
+  else {
+    iVar5 = uVar6 * 4;
+    func_00457AB0__0038372C((s32)(int)auStack_40,(s32)aiStack_50[0],-1);
+    iVar1 = *(int *)((int)param_1 + iVar5 + 0xc);
+    iVar2 = *(int *)(iVar1 + 0x4c);
+    (**(code_0038372C **)(iVar2 + 0xf4))(iVar1 + *(short *)(iVar2 + 0xf0),(s32)(int)auStack_40);
+    func_0034BE34__0038372C(*(void **)((int)param_1 + iVar5 + 0x18),0,0);
+    uVar3 = 2;
+    *(u8 *)((int)param_1 + 0x29) = 0;
+    if (uVar6 == 0) {
+      uVar3 = 1;
+    }
+    *(u32 *)((int)param_1 + 0x20) = uVar3;
+  }
+  func_00457DD0__0038372C((s32)(int)aiStack_50,2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_0038372C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 60/60 seeds, cover 0.80 */

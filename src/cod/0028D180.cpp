@@ -87,7 +87,79 @@ INCLUDE_ASM("asm/nonmatchings/cod/0028D180", func_0028D3AC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028D180", func_0028D460);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+struct code_0028D764 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" u32 D_006422E4__0028D764 __asm__("D_006422E4");
+extern "C" s32 func_0013E0E4__0028D764(void *) __asm__("func_0013E0E4");
+extern "C" s32 * func_0028BC40__0028D764(void *, void *, f32) __asm__("func_0028BC40");
+extern "C" s32 func_0028BCC4__0028D764(void *, void *, f32) __asm__("func_0028BCC4");
+extern "C" s32 func_0028D460__0028D764(void *, f32) __asm__("func_0028D460");
+extern "C" void func_0030C9E8__0028D764(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00448F88__0028D764(void *, void *, void *, void *) __asm__("func_00448F88");
+
+extern "C" void func_0028D764(void *param_1,float param_2,float param_3) {
+  s32 lVar1;
+  u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
+  u32 &uStack_a0 = *(u32 *)(_frame + 0x0);
+  u32 &uStack_9c = *(u32 *)(_frame + 0x4);
+  u32 &uStack_98 = *(u32 *)(_frame + 0x8);
+  u32 &uStack_94 = *(u32 *)(_frame + 0xC);
+  u32 &uStack_90 = *(u32 *)(_frame + 0x10);
+  u32 &uStack_8c = *(u32 *)(_frame + 0x14);
+  u32 &uStack_88 = *(u32 *)(_frame + 0x18);
+  u32 &uStack_84 = *(u32 *)(_frame + 0x1C);
+  u32 &uStack_80 = *(u32 *)(_frame + 0x20);
+  u32 &uStack_7c = *(u32 *)(_frame + 0x24);
+  u32 &uStack_78 = *(u32 *)(_frame + 0x28);
+  u32 &uStack_74 = *(u32 *)(_frame + 0x2C);
+  u32 &uStack_70 = *(u32 *)(_frame + 0x30);
+  u32 &uStack_6c = *(u32 *)(_frame + 0x34);
+  u32 &uStack_68 = *(u32 *)(_frame + 0x38);
+  u32 &uStack_64 = *(u32 *)(_frame + 0x3C);
+  u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x40);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x50);
+  
+  lVar1 = func_0013E0E4__0028D764(param_1);
+  uStack_9c = 0;
+  uStack_98 = 0;
+  uStack_94 = 0;
+  uStack_64 = D_006422E4__0028D764;
+  uStack_a0 = D_006422E4__0028D764;
+  uStack_90 = 0;
+  uStack_8c = D_006422E4__0028D764;
+  uStack_88 = 0;
+  uStack_84 = 0;
+  uStack_80 = 0;
+  uStack_7c = 0;
+  uStack_78 = D_006422E4__0028D764;
+  uStack_74 = 0;
+  uStack_70 = 0;
+  uStack_6c = 0;
+  uStack_68 = 0;
+  func_0028BC40__0028D764(auStack_60,(void *)((int)param_1 + 0x1db4),*(float *)((int)param_1 + 0x1dd0));
+  func_0028BCC4__0028D764(auStack_50,(void *)((int)param_1 + 0x1db4),param_2);
+  func_00448F88__0028D764(&uStack_a0,auStack_60,(void *)((int)param_1 + 0x1d58),auStack_50);
+  func_0030C9E8__0028D764((void *)lVar1,&uStack_a0);
+  func_0028D460__0028D764(param_1,param_3);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028D180", func_0028D764);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028D180", func_0028D874);
 

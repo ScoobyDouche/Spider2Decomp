@@ -401,7 +401,7 @@ extern "C" void func_00399D50(M2C_UNK **arg0) {
     if (temp_4 != NULL) {
         temp_16 = M2C_FIELD(temp_4, M2C_UNK **, 0);
         if ((s32) (temp_16) != (s32) (M2C_FIELD(temp_4, s32 *, 4))) {
-            temp_18 = (M2C_UNK **) (temp_16 + 4);
+            temp_18 = (M2C_UNK **) (temp_16 + 1);
             do {
                 temp_7 = *arg0;
                 temp_5 = func_004101C4__00399D50(temp_16);
@@ -415,7 +415,7 @@ extern "C" void func_00399D50(M2C_UNK **arg0) {
                             var_3 -= 1;
                             *var_6 = *var_4;
                             var_4 += 1;
-                            var_6 += 4;
+                            var_6 += 1;
                         } while (var_3 > 0);
                     }
                 }
@@ -430,9 +430,9 @@ extern "C" void func_00399D50(M2C_UNK **arg0) {
             temp_4_2 = M2C_FIELD(temp_16_2, M2C_UNK **, 0);
             temp_3 = M2C_FIELD(temp_16_2, s32 *, 4);
             if ((s32) (temp_4_2) != (s32) (temp_3)) {
-                var_2 = temp_4_2 + 4;
+                var_2 = temp_4_2 + 1;
                 do {
-                    var_2 += 4;
+                    var_2 += 1;
                 } while ((s32) (var_2) != (s32) (temp_3));
             }
             if (temp_4_2 != NULL) {

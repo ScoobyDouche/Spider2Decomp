@@ -2042,7 +2042,66 @@ extern "C" void func_005762FC(void) {
     func_005762D4__ext(1, 0xFFFF);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+struct code_0057631C {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" u32 D_00621040__0057631C __asm__("D_00621040");
+extern "C" void func_005759F4__0057631C(int) __asm__("func_005759F4");
+extern "C" s32 func_00575C90__0057631C(s32) __asm__("func_00575C90");
+extern "C" void func_00575DE0__0057631C() __asm__("func_00575DE0");
+extern "C" void func_00576254__0057631C(void *, s32, s32) __asm__("func_00576254");
+extern "C" void func_0057627C__0057631C(void *, s32, s32) __asm__("func_0057627C");
+
+extern "C" u8 D_006A6140__0057631C __asm__("D_006A6140");
+extern "C" u8 D_006A6180__0057631C __asm__("D_006A6180");
+extern "C" void func_0057631C(u32 *param_1,u32 param_2) {
+  u32 uVar1;
+  int iVar2;
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 &uStack_30 = *(u32 *)(_frame + 0x0);
+  u32 &uStack_2c = *(u32 *)(_frame + 0x4);
+  u32 &uStack_28 = *(u32 *)(_frame + 0x8);
+  
+  param_1[0x90c] = 0;
+  param_1[0x90b] = 0;
+  func_00576254__0057631C(param_1 + 0x902,((s32)&D_006A6140__0057631C),0x40);
+  func_0057627C__0057631C(param_1 + 0x902,((s32)&D_006A6180__0057631C),0x1100);
+  param_1[0x900] = param_1 + 0x80;
+  param_1[0x901] = param_1 + 0x4c0;
+  func_005759F4__0057631C(param_1 + 0x80);
+  func_005759F4__0057631C(param_1[0x901]);
+  func_00575DE0__0057631C();
+  D_00621040__0057631C = 1;
+  uStack_2c = 0x800;
+  uStack_28 = 2;
+  uStack_30 = param_2;
+  uVar1 = func_00575C90__0057631C(&uStack_30);
+  param_1[0x90a] = uVar1;
+  iVar2 = 0x1f;
+  do {
+    *param_1 = 0xffffffff;
+    iVar2 = iVar2 + -1;
+    param_1[1] = 0xffffffff;
+    param_1 = param_1 + 2;
+  } while (-1 < iVar2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057631C);
+#endif
 
 /* m2c --context */
 extern "C" void func_00575F04__005763FC(s32) __asm__("func_00575F04");

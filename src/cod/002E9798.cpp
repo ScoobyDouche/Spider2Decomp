@@ -175,7 +175,53 @@ block_4:
 
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002ED848);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* ghidra */
+struct code__002EDB24 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" void func_002ED848__002EDB24(void *, void *, s32) __asm__("func_002ED848");
+
+extern "C" void func_002EDB24(s32 param_1,s32 param_2) {
+  int iVar1;
+  int iVar2;
+  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_50 = *(float *)(_frame + 0x0);
+  float &fStack_4c = *(float *)(_frame + 0x4);
+  float &fStack_48 = *(float *)(_frame + 0x8);
+  float &fStack_40 = *(float *)(_frame + 0x10);
+  float &fStack_3c = *(float *)(_frame + 0x14);
+  float &fStack_38 = *(float *)(_frame + 0x18);
+  float &fStack_30 = *(float *)(_frame + 0x20);
+  float &fStack_2c = *(float *)(_frame + 0x24);
+  float &fStack_28 = *(float *)(_frame + 0x28);
+  
+  iVar1 = *(int *)((int)param_1 + 0x23c);
+  iVar2 = *(int *)(iVar1 + 8);
+  (**(code__002EDB24 **)(iVar2 + 0x8c))(&fStack_50,iVar1 + *(short *)(iVar2 + 0x88));
+  iVar1 = *(int *)((int)param_1 + 0x23c);
+  iVar2 = *(int *)(iVar1 + 8);
+  (**(code__002EDB24 **)(iVar2 + 0x94))(&fStack_40,iVar1 + *(short *)(iVar2 + 0x90));
+  fStack_30 = fStack_50 + fStack_40;
+  fStack_2c = fStack_4c + fStack_3c;
+  fStack_28 = fStack_48 + fStack_38;
+  func_002ED848__002EDB24(param_1,&fStack_30,param_2);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E9798", func_002EDB24);
+#endif
 
 extern "C" M2C_UNK func_002ED848();
 
