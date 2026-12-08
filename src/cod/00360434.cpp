@@ -166,7 +166,21 @@ extern "C" s32 func_00360770(void *arg0) {
     return func_0043EDB8__00360770() >= temp_16;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: returns 1.0 when both calls say yes, else 0.2 (the draft was void) */
+extern "C" s32 func_00360754__003607A8(s32) __asm__("func_00360754");
+extern "C" s32 func_00360770__003607A8(s32) __asm__("func_00360770");
+
+extern "C" f32 func_003607A8(s32 arg0) {
+    if (func_00360770__003607A8(arg0) != 0 && func_00360754__003607A8(arg0) != 0) {
+        return 1.0f;
+    }
+    return 0.2f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360434", func_003607A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

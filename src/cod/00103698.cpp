@@ -1008,7 +1008,22 @@ extern "C" void func_00105D30(void **arg0, s32 arg1, s32 arg2, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 45/45 seeds, cover 1.00 */
+/* hand repair: this-adjusting virtual call with a byte offset; it also gets the caller's untouched $a1/$a3 and the vtable in $a2 */
+extern "C" void func_0013040C__00105D9C(s32, s32, void *, s32, s32, f32) __asm__("func_0013040C");
+extern "C" u8 D_00680D28__00105D9C[] __asm__("D_00680D28");
+
+extern "C" void func_00105D9C(u8 *self, s32 arg1, s32 arg2, s32 arg3, f32 f) {
+    u8 *vt = *(u8 **)self;
+    s32 r = ((s32 (*)(void *, s32, void *, s32))*(void **)(vt + 0x434))(self + *(s16 *)(vt + 0x430), arg1, vt, arg3);
+    if (r != 0) {
+        func_0013040C__00105D9C(r, arg1, D_00680D28__00105D9C, 0, 1, f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00105D9C);
+#endif
 
 extern "C" M2C_UNK func_0013040C__00105E00(s32, M2C_UNK, s32, M2C_UNK, M2C_UNK, f32) __asm__("func_0013040C");
 

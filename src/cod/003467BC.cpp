@@ -472,9 +472,37 @@ extern "C" void func_00347134(void *arg0) {
     } while (var_17 < 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347190);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: component-wise max of four 2D points (max.s/min.s; Ghidra garbled them into integer bit tricks) */
+static inline f32 pick_max(f32 a, f32 b) { return a > b ? a : b; }
 
+extern "C" f32 *func_00347190(f32 *out, u8 *p) {
+    f32 x = pick_max(pick_max(*(f32 *)(p + 0x7C), *(f32 *)(p + 0x68)), pick_max(*(f32 *)(p + 0x54), *(f32 *)(p + 0x40)));
+    f32 y = pick_max(pick_max(*(f32 *)(p + 0x80), *(f32 *)(p + 0x6C)), pick_max(*(f32 *)(p + 0x58), *(f32 *)(p + 0x44)));
+    out[0] = x;
+    out[1] = y;
+    return out;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347190);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: component-wise min of four 2D points (max.s/min.s; Ghidra garbled them into integer bit tricks) */
+static inline f32 pick_min(f32 a, f32 b) { return a < b ? a : b; }
+
+extern "C" f32 *func_003471E8(f32 *out, u8 *p) {
+    f32 x = pick_min(pick_min(*(f32 *)(p + 0x7C), *(f32 *)(p + 0x68)), pick_min(*(f32 *)(p + 0x54), *(f32 *)(p + 0x40)));
+    f32 y = pick_min(pick_min(*(f32 *)(p + 0x80), *(f32 *)(p + 0x6C)), pick_min(*(f32 *)(p + 0x58), *(f32 *)(p + 0x44)));
+    out[0] = x;
+    out[1] = y;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003471E8);
+#endif
 
 extern "C" M2C_UNK func_0034ADD8__ext(s32, s32) __asm__("func_0034ADD8");
 
@@ -527,7 +555,64 @@ extern "C" void func_0034749C(void) {
     func_003474C0__0034749C(1.25f);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_003474C0(f32 *arg0, f32 fparg0) {
+    s64 sp[4];
+    f32 sp20;
+    f32 sp24;
+    f32 *var_2_2;
+    f32 *var_3;
+    f32 *var_4;
+    f32 *var_5;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 var_f3;
+    s32 var_2;
+    s32 var_6;
+    void *var_3_2;
+
+    var_3 = arg0;
+    var_f3 = 1000.0f;
+    do {
+        temp_f0 = *var_3;
+        if (temp_f0 < var_f3) {
+            var_f3 = temp_f0;
+        }
+        var_3 += 3;
+    } while ((s32) var_3 < (arg0 + 12));
+    var_5 = arg0 + 1;
+    var_2 = 2;
+    do {
+        var_2 -= 1;
+    } while (var_2 != -1);
+    var_3_2 = sp;
+    var_6 = 3;
+    var_2_2 = arg0;
+    var_4 = arg0 + 16;
+    do {
+        if (*var_2_2 != var_f3) {
+            *var_2_2 = var_f3 + fparg0;
+            *var_4 += fparg0 - 1.0f;
+        }
+        temp_f0_2 = *var_5;
+        var_4 += 5;
+        temp_f1 = *var_2_2;
+        var_6 -= 1;
+        var_5 += 3;
+        sp24 = temp_f0_2;
+        var_2_2 += 3;
+        sp20 = temp_f1;
+        M2C_FIELD(var_3_2, f32 *, 0) = temp_f1;
+        M2C_FIELD(var_3_2, f32 *, 4) = temp_f0_2;
+        var_3_2 += 8;
+    } while (var_6 >= 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003474C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

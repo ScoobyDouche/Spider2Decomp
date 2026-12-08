@@ -22,7 +22,22 @@ extern "C" void func_0022D550(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0022D32C", func_0022D550);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: field 0x188 is read after the call (the draft read it before) */
+extern "C" s32 func_0058E6C8__0022D5AC(void *) __asm__("func_0058E6C8");
+
+extern "C" void func_0022D5AC(u8 *p) {
+    s32 r;
+    f32 base;
+    p[0x1A8] = 0;
+    r = func_0058E6C8__0022D5AC(p);
+    base = *(f32 *)(p + 0x188);
+    *(f32 *)(p + 0x1B4) = base + ((f32)r * 9.313225746e-10f - 1.0f) * base * 0.2f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022D32C", func_0022D5AC);
+#endif
 
 /* m2c --context */
 extern "C" void func_002B2E6C__0022D61C(void *) __asm__("func_002B2E6C");

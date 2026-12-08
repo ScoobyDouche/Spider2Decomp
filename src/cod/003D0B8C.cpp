@@ -672,7 +672,27 @@ extern "C" void func_003D3528() {
     func_0058DCD8__003D3528(&D_005E3D18__003D3528, D_005E44FC__003D3528, 0x90, func_0040E2D0__003D3528);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 66/66 seeds, cover 1.00 */
+/* hand repair: byte offsets into the 0x90-byte records (the draft scaled them by sizeof(s32)) */
+extern "C" s32 D_005E3D08__003D355C __asm__("D_005E3D08");
+extern "C" u8 D_005E3D18__003D355C[] __asm__("D_005E3D18");
+extern "C" s32 D_005E44FC__003D355C __asm__("D_005E44FC");
+
+extern "C" void func_003D355C(void) {
+    s32 i;
+    for (i = 0; i < D_005E44FC__003D355C - 1; i++) {
+        s32 *p = (s32 *)(D_005E3D18__003D355C + 0x80 + i * 0x90);
+        if (*p < D_005E3D08__003D355C) {
+            D_005E44FC__003D355C = i;
+            return;
+        }
+        *p = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D355C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D35B8);
 

@@ -414,7 +414,17 @@ extern "C" void func_001068E0(void **arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: forwards its 10 int args with a 0 inserted, plus 1.0 and 0.0 (EABI: floats in $f12/$f13 apart) */
+extern "C" void func_00106990__00106934(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32) __asm__("func_00106990");
+
+extern "C" void func_00106934(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 s0, s32 s1) {
+    func_00106990__00106934(a0, a1, a2, 0, a3, a4, a5, a6, a7, s0, s1, 1.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00105ED8", func_00106934);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00105ED8", func_00106990);
 

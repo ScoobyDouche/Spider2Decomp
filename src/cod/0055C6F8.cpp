@@ -3453,7 +3453,80 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056DE7C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056EE94);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 105/105 seeds, cover 0.99 */
+/* equivalent: eq 64/64 seeds, cover 0.99 */
+/* m2c --context */
+extern "C" f32 func_0056C878__0056FDC0(void *) __asm__("func_0056C878");
+extern "C" f32 func_0056CC0C__0056FDC0(void *) __asm__("func_0056CC0C");
+extern "C" void func_0056FDC0(void *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 var_f1;
+
+    temp_f2 = (0.02f - func_0056CC0C__0056FDC0(arg0)) / M2C_MAXF(0.016666668f, fparg2);
+    M2C_FIELD(arg0, f32 *, 0x5C) = temp_f2;
+    if (!(temp_f2 < 0.0f)) {
+        goto block_2;
+    }
+    M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (temp_f2 * 0.3f);
+block_2:
+    if (!(M2C_FIELD(arg0, f32 *, 0x5C) < -5.0f)) {
+        goto block_4;
+    }
+    M2C_FIELD(arg0, f32 *, 0x5C) = -5.0f;
+block_4:
+    temp_f0 = M2C_FIELD(arg0, f32 *, 0x5C);
+    if (temp_f0 >= 0.0f) {
+        goto block_6;
+    }
+    M2C_FIELD(arg0, f32 *, 0x58) = 0.0f;
+    goto block_8;
+block_6:
+    M2C_FIELD(arg0, f32 *, 0x58) = temp_f0;
+    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+block_8:
+    if (!(fparg0 > 0.00001f)) {
+        goto block_19;
+    }
+    if (!(fparg1 > 0.00001f)) {
+        goto block_19;
+    }
+    temp_f0_2 = func_0056C878__0056FDC0(arg0);
+    if (!(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x74), void **, 0x20), f32 *, 0xF4) < temp_f0_2)) {
+        goto block_19;
+    }
+    var_f1 = temp_f0_2 * fparg0;
+    if (!(fparg1 < var_f1)) {
+        goto block_13;
+    }
+    var_f1 = fparg1;
+block_13:
+    temp_f2_2 = M2C_FIELD(arg0, f32 *, 0x5C);
+    if (temp_f2_2 <= -0.00001f) {
+        goto block_15;
+    }
+    goto block_18;
+block_15:
+    temp_f0_3 = -var_f1;
+    if (!(temp_f0_3 < temp_f2_2)) {
+        goto block_19;
+    }
+    M2C_FIELD(arg0, f32 *, 0x58) = temp_f0_3;
+    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+    goto block_19;
+block_18:
+    M2C_FIELD(arg0, f32 *, 0x58) = (f32) (M2C_FIELD(arg0, f32 *, 0x58) - var_f1);
+block_19:
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056FDC0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056FF44);
 

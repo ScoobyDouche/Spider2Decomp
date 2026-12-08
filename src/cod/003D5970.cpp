@@ -701,7 +701,23 @@ extern "C" s32 func_003D8D30(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8D30);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 52/52 seeds, cover 1.00 */
+/* hand repair: packed struct, every field unaligned (lwl/lwr, swl/swr) */
+static inline u32 ld_u32(u8 *p) { u32 v; __builtin_memcpy(&v, p, 4); return v; }
+static inline void st_u32(u8 *p, u32 v) { __builtin_memcpy(p, &v, 4); }
+
+extern "C" void func_003D8D44(u8 *s, s32 n, u32 *out) {
+    u32 a = (n + 3) & ~3u;
+    st_u32(s + 0x2C, a + ld_u32(s + 0x2C));
+    st_u32(s + 0x3C, a + ld_u32(s + 0x3C));
+    *out = ld_u32(s + 0x30);
+    st_u32(s + 0x30, 0);
+    st_u32(s + 0x34, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D8D44);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

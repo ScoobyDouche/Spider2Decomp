@@ -254,7 +254,24 @@ extern "C" void func_0046FF8C(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: script VM, push a vec3 (12 bytes); the callee also reads $a3, which the game leaves as its own 4th argument */
+extern "C" f32 D_00698F98__0046FFA8[3] __asm__("D_00698F98");
+extern "C" void func_0058BA2C__0046FFA8(u32, void *, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_0046FFA8(s32 arg0, u8 *vm, s32 arg2, s32 arg3) {
+    f32 v[3];
+    v[0] = D_00698F98__0046FFA8[0];
+    v[1] = D_00698F98__0046FFA8[1];
+    v[2] = D_00698F98__0046FFA8[2];
+    func_0058BA2C__0046FFA8(*(u32 *)(vm + 0x104), v, 12, arg3);
+    *(u32 *)(vm + 0x104) += 12;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_0046FFA8);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

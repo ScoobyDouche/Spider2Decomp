@@ -2027,7 +2027,21 @@ extern "C" int func_004134A4(int, int a5) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004134AC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 74/74 seeds, cover 1.00 */
+/* hand repair: the callee returns a float ($f0) */
+extern "C" f32 func_0041360C__004134F4(u8 *, s32, s32) __asm__("func_0041360C");
+
+extern "C" f32 func_004134F4(u8 *p, s32 kind) {
+    if (kind == 0x16) {
+        return (f32)(*(s32 *)(p + 0x6C) - *(s32 *)(p + 0x70));
+    }
+    f32 a = func_0041360C__004134F4(p, kind, *(s32 *)(p + 0x5C));
+    return a - func_0041360C__004134F4(p, kind, *(s32 *)(p + 0x60));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004134F4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00413568);
 

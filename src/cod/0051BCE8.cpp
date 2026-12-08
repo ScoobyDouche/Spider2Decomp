@@ -556,7 +556,22 @@ extern "C" void func_0051CD18(s32 param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CD18);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 49/49 seeds, cover 1.00 */
+/* hand repair: an unaligned 8-byte copy (ldl/ldr, sdl/sdr); the old 8 bytes go to the callee by address */
+extern "C" void func_0051CBC4__0051CDB0(u8 *, s32, s32, void *, s32) __asm__("func_0051CBC4");
+
+extern "C" void func_0051CDB0(u8 *src, u8 *end) {
+    u32 saved[2];
+    u8 *dst = end - 8;
+    saved[0] = ((u32 *)dst)[0];
+    saved[1] = ((u32 *)dst)[1];
+    __builtin_memcpy(dst, src, 8);
+    func_0051CBC4__0051CDB0(src, 0, (s32)(dst - src) >> 3, saved, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CDB0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 53/53 seeds, cover 1.00 */
@@ -838,7 +853,22 @@ extern "C" void func_0051D6FC(s32 param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D6FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 49/49 seeds, cover 1.00 */
+/* hand repair: an unaligned 8-byte copy (ldl/ldr, sdl/sdr); the old 8 bytes go to the callee by address */
+extern "C" void func_0051D574__0051D794(u8 *, s32, s32, void *, s32) __asm__("func_0051D574");
+
+extern "C" void func_0051D794(u8 *src, u8 *end) {
+    u32 saved[2];
+    u8 *dst = end - 8;
+    saved[0] = ((u32 *)dst)[0];
+    saved[1] = ((u32 *)dst)[1];
+    __builtin_memcpy(dst, src, 8);
+    func_0051D574__0051D794(src, 0, (s32)(dst - src) >> 3, saved, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D794);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D7F4);
 

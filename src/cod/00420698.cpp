@@ -1205,7 +1205,78 @@ extern "C" void func_004244F0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) D_00667C64__004244F0;
 }
 #else
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" f32 D_00667C64__004244F0 __asm__("D_00667C64");
+
+extern "C" void func_004244F0(void *arg0, s32 arg1, s32 arg2) {
+#ifdef SM2_PORT
+    sm2_port_vu0_lqc2(1, (char *)(long)(arg1));
+    sm2_port_vu0_lqc2(2, (char *)(long)(arg1) + 0x10);
+    sm2_port_vu0_lqc2(3, (char *)(long)(arg1) + 0x20);
+    sm2_port_vu0_lqc2(4, (char *)(long)(arg1) + 0x30);
+    sm2_port_vu0_lqc2(5, (char *)(long)(arg2));
+    sm2_port_vu0_lqc2(6, (char *)(long)(arg2) + 0x10);
+    sm2_port_vu0_lqc2(7, (char *)(long)(arg2) + 0x20);
+    sm2_port_vu0_lqc2(8, (char *)(long)(arg2) + 0x30);
+    sm2_port_vu0_op(0x4BC509BC); /* vmulax.xyz $ACC, $vf1, $vf5x */
+    sm2_port_vu0_op(0x4BC510BD); /* vmadday.xyz $ACC, $vf2, $vf5y */
+    sm2_port_vu0_op(0x4BC51A4A); /* vmaddz.xyz $vf9, $vf3, $vf5z */
+    sm2_port_vu0_op(0x4BC609BC); /* vmulax.xyz $ACC, $vf1, $vf6x */
+    sm2_port_vu0_op(0x4BC610BD); /* vmadday.xyz $ACC, $vf2, $vf6y */
+    sm2_port_vu0_op(0x4BC61A8A); /* vmaddz.xyz $vf10, $vf3, $vf6z */
+    sm2_port_vu0_op(0x4BC709BC); /* vmulax.xyz $ACC, $vf1, $vf7x */
+    sm2_port_vu0_op(0x4BC710BD); /* vmadday.xyz $ACC, $vf2, $vf7y */
+    sm2_port_vu0_op(0x4BC71ACA); /* vmaddz.xyz $vf11, $vf3, $vf7z */
+    sm2_port_vu0_op(0x4BC809BC); /* vmulax.xyz $ACC, $vf1, $vf8x */
+    sm2_port_vu0_op(0x4BC810BD); /* vmadday.xyz $ACC, $vf2, $vf8y */
+    sm2_port_vu0_op(0x4BC81B0A); /* vmaddz.xyz $vf12, $vf3, $vf8z */
+    sm2_port_vu0_op(0x4BC46328); /* vadd.xyz $vf12, $vf12, $vf4 */
+    sm2_port_vu0_sqc2(9, (char *)(long)(arg0));
+    sm2_port_vu0_sqc2(10, (char *)(long)(arg0) + 0x10);
+    sm2_port_vu0_sqc2(11, (char *)(long)(arg0) + 0x20);
+    sm2_port_vu0_sqc2(12, (char *)(long)(arg0) + 0x30);
+#else
+#ifdef SM2_PORT
+    sm2_port_vu0_lqc2(1, (char *)(long)(arg1));
+    sm2_port_vu0_lqc2(2, (char *)(long)(arg1) + 0x10);
+    sm2_port_vu0_lqc2(3, (char *)(long)(arg1) + 0x20);
+    sm2_port_vu0_lqc2(4, (char *)(long)(arg1) + 0x30);
+    sm2_port_vu0_lqc2(5, (char *)(long)(arg2));
+    sm2_port_vu0_lqc2(6, (char *)(long)(arg2) + 0x10);
+    sm2_port_vu0_lqc2(7, (char *)(long)(arg2) + 0x20);
+    sm2_port_vu0_lqc2(8, (char *)(long)(arg2) + 0x30);
+    sm2_port_vu0_op(0x4BC509BC); /* vmulax.xyz $ACC, $vf1, $vf5x */
+    sm2_port_vu0_op(0x4BC510BD); /* vmadday.xyz $ACC, $vf2, $vf5y */
+    sm2_port_vu0_op(0x4BC51A4A); /* vmaddz.xyz $vf9, $vf3, $vf5z */
+    sm2_port_vu0_op(0x4BC609BC); /* vmulax.xyz $ACC, $vf1, $vf6x */
+    sm2_port_vu0_op(0x4BC610BD); /* vmadday.xyz $ACC, $vf2, $vf6y */
+    sm2_port_vu0_op(0x4BC61A8A); /* vmaddz.xyz $vf10, $vf3, $vf6z */
+    sm2_port_vu0_op(0x4BC709BC); /* vmulax.xyz $ACC, $vf1, $vf7x */
+    sm2_port_vu0_op(0x4BC710BD); /* vmadday.xyz $ACC, $vf2, $vf7y */
+    sm2_port_vu0_op(0x4BC71ACA); /* vmaddz.xyz $vf11, $vf3, $vf7z */
+    sm2_port_vu0_op(0x4BC809BC); /* vmulax.xyz $ACC, $vf1, $vf8x */
+    sm2_port_vu0_op(0x4BC810BD); /* vmadday.xyz $ACC, $vf2, $vf8y */
+    sm2_port_vu0_op(0x4BC81B0A); /* vmaddz.xyz $vf12, $vf3, $vf8z */
+    sm2_port_vu0_op(0x4BC46328); /* vadd.xyz $vf12, $vf12, $vf4 */
+    sm2_port_vu0_sqc2(9, (char *)(long)(arg0));
+    sm2_port_vu0_sqc2(10, (char *)(long)(arg0) + 0x10);
+    sm2_port_vu0_sqc2(11, (char *)(long)(arg0) + 0x20);
+    sm2_port_vu0_sqc2(12, (char *)(long)(arg0) + 0x30);
+#else
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)\n\tlqc2 $vf5, 0x0(%1)\n\tlqc2 $vf6, 0x10(%1)\n\tlqc2 $vf7, 0x20(%1)\n\tlqc2 $vf8, 0x30(%1)\n\tvmulax.xyz $ACC, $vf1, $vf5x\n\tvmadday.xyz $ACC, $vf2, $vf5y\n\tvmaddz.xyz $vf9, $vf3, $vf5z\n\tvmulax.xyz $ACC, $vf1, $vf6x\n\tvmadday.xyz $ACC, $vf2, $vf6y\n\tvmaddz.xyz $vf10, $vf3, $vf6z\n\tvmulax.xyz $ACC, $vf1, $vf7x\n\tvmadday.xyz $ACC, $vf2, $vf7y\n\tvmaddz.xyz $vf11, $vf3, $vf7z\n\tvmulax.xyz $ACC, $vf1, $vf8x\n\tvmadday.xyz $ACC, $vf2, $vf8y\n\tvmaddz.xyz $vf12, $vf3, $vf8z\n\tvadd.xyz $vf12, $vf12, $vf4\n\tsqc2 $vf9, 0x0(%2)\n\tsqc2 $vf10, 0x10(%2)\n\tsqc2 $vf11, 0x20(%2)\n\tsqc2 $vf12, 0x30(%2)" :  : "r"(arg1), "r"(arg2), "r"(arg0) : "memory");
+#endif
+#endif
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) D_00667C64__004244F0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004244F0);
+#endif
 #endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00424574);

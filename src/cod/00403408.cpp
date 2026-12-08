@@ -60,7 +60,20 @@ extern "C" void func_004034F8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00403524);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 111/111 seeds, cover 0.96 */
+/* hand repair: Ghidra turned the float -> int conversion into a constant */
+extern "C" void func_00403D28(s32 n, s32 *idx, s32 *next, f32 *frac, f32 t) {
+    f32 f = t * 1.157407405e-05f * (f32)n;
+    s32 i = (s32)f;
+    s32 r = i % n;
+    *idx = r;
+    *next = (r + 1) % n;
+    *frac = f - (f32)i;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00403D28);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00403408", D_006622A0);
 

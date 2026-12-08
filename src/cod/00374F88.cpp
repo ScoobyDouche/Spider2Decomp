@@ -106,7 +106,37 @@ extern "C" void func_00375714(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00375730);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0037589C(...);
+extern "C" u32 D_006551A4__0037589C __asm__("D_006551A4");
+extern "C" u32 D_006551A8__0037589C __asm__("D_006551A8");
+extern "C" u32 D_006551AC__0037589C __asm__("D_006551AC");
+extern "C" u32 D_006551B0__0037589C __asm__("D_006551B0");
+extern "C" u32 D_006551B4__0037589C __asm__("D_006551B4");
+extern "C" u32 D_006551B8__0037589C __asm__("D_006551B8");
+
+extern "C" void func_0037589C(int param_1) {
+  u32 uVar1;
+  u32 uVar2;
+  
+  uVar2 = D_006551AC__0037589C;
+  uVar1 = D_006551A8__0037589C;
+  *(u32 *)(param_1 + 0x58) = D_006551A4__0037589C;
+  *(u32 *)(param_1 + 0x70) = uVar2;
+  *(u32 *)(param_1 + 0x5c) = uVar1;
+  uVar1 = D_006551B0__0037589C;
+  *(u32 *)(param_1 + 0x68) = uVar2;
+  *(u32 *)(param_1 + 0x60) = uVar1;
+  *(u32 *)(param_1 + 100) = D_006551B4__0037589C;
+  *(u32 *)(param_1 + 0x6c) = D_006551B8__0037589C;
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_0037589C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
