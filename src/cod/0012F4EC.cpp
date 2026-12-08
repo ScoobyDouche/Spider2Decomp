@@ -1,7 +1,50 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 46/46 seeds, cover 1.00 */
+extern "C" s32 func_0012F61C__0012F4EC(void *) __asm__("func_0012F61C");
+extern "C" void func_00232740__0012F4EC(s32, M2C_UNK, s32, s32, s32, s32, s32, s32) __asm__("func_00232740");
+extern "C" s32 func_0030A308__0012F4EC() __asm__("func_0030A308");
+extern "C" void *func_00331470__0012F4EC(s32, s32, M2C_UNK) __asm__("func_00331470");
+extern "C" s32 func_003C7EA0__0012F4EC(M2C_UNK, void *, M2C_UNK) __asm__("func_003C7EA0");
+extern "C" void func_00430BC0__0012F4EC(s32, void *, s32) __asm__("func_00430BC0");
+extern "C" s32 D_005E2710__0012F4EC __asm__("D_005E2710");
+extern "C" M2C_UNK D_00680D28__0012F4EC __asm__("D_00680D28");
+
+extern "C" void func_0012F4EC(void *arg0) {
+    s32 temp_17;
+    s32 temp_6;
+    void *temp_2;
+    void *temp_5;
+
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = func_0012F61C__0012F4EC(arg0);
+    temp_5 = arg0 + 0x68;
+    M2C_FIELD(arg0, f32 *, 0x68) = (f32) M2C_FIELD(&D_00680D28__0012F4EC, f32 *, 0);
+    M2C_FIELD(temp_5, f32 *, 4) = (f32) M2C_FIELD(&D_00680D28__0012F4EC, f32 *, 4);
+    M2C_FIELD(temp_5, f32 *, 8) = (f32) M2C_FIELD(&D_00680D28__0012F4EC, f32 *, 8);
+    M2C_FIELD(arg0, s8 *, 0x7C) = 1;
+    M2C_FIELD(arg0, s8 *, 0x7B) = 1;
+    M2C_FIELD(arg0, s8 *, 0x78) = 0;
+    M2C_FIELD(arg0, s8 *, 0x79) = 0;
+    M2C_FIELD(arg0, s8 *, 0x7A) = 0;
+    temp_17 = func_003C7EA0__0012F4EC(0x90, temp_5, 1);
+    temp_2 = func_00331470__0012F4EC(temp_17, func_0030A308__0012F4EC(), 0);
+    temp_6 = M2C_FIELD(temp_2, s32 *, 0x38);
+    M2C_FIELD(arg0, s32 *, 0x74) = temp_6;
+    func_00430BC0__0012F4EC(D_005E2710__0012F4EC + 0xA8, temp_2, temp_6);
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x60) = 1.0f;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    func_00232740__0012F4EC(M2C_FIELD(arg0, s32 *, 0x10), 0, (s32)0, (s32)0, (s32)0, (s32)0, (s32)0, (s32)0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_0012F4EC);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_00410110__0012F5C8(void *) __asm__("func_00410110");
