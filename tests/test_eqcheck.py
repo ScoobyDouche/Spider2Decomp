@@ -51,6 +51,20 @@ class Checker(unittest.TestCase):
             r = Q.check(F65[0], bad, seeds=8)
             self.assertEqual(r.status, "fail", bad)
 
+    def test_callee_stack_args_compared(self):
+        # func_00328940 takes 10 arguments: the 9th and 10th go in the caller's
+        # stack slots; 0 there instead of the caller's $t2/$t3 crashed the boot
+        F = ("func_0033EE5C", "0033E188")
+        cpp = function_cpp(*F)
+        self.assertEqual(Q.check(F[0], cpp, seeds=8).status, "pass")
+        bad = cpp.replace("parg6, parg7);", "(s32)0, (s32)0);")
+        self.assertNotEqual(bad, cpp)
+        self.assertEqual(Q.check(F[0], bad, seeds=8).status, "fail")
+
+    def test_stack_slots_the_callee_never_reads(self):
+        self.assertEqual(Q.stack_arity("func_00106CC4"), 0)   # prototype says 9 ints, reads 8
+        self.assertEqual(Q.stack_arity("func_00328940"), 2)
+
     def test_stack_arg_by_content(self):
         cpp = function_cpp(*F67).replace("    s64 sp[2];", "    s64 pad[2];\n    s64 sp[2];\n    pad[0] = 0;")
         r = Q.check(F67[0], cpp, seeds=8)

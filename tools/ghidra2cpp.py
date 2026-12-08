@@ -14,6 +14,7 @@ build/ghidra_matches.json for `m2c_batch.py --replace ghidra_matches`.
 """
 import json, re, sys, tempfile
 from multiprocessing import Pool
+import glob
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -236,6 +237,37 @@ def _split_params(ps):
     return [] if ps in ("", "void") else [p.strip() for p in M.split_args(ps)]
 
 
+def _stack_arg_regs(name):
+    """{callee: {slot: reg}}: before each `jal callee` in `name`'s asm, the
+    stack argument slots (8 bytes each from $sp, EABI past $t3) it stores
+    one of its own argument registers $a0-$t3 in, never written before
+    (func_0033EE5C hands its $t2/$t3 on as func_00328940's 9th and 10th)."""
+    s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
+    if not s:
+        return {}
+    out, written, pending = {}, set(), {}
+    for line in Path(s[0]).read_text().splitlines():
+        m = re.search(r"\*/\s+([\w.]+)\s*(.*)", line)
+        if not m:
+            continue
+        op, ops = m.group(1), m.group(2)
+        regs = [int(r) for r in re.findall(r"\$(\d+)", ops)]
+        st = re.match(r"s[wd]$", op) and re.match(r"\$(\d+), (0x[0-9A-F]+)\(\$29\)", ops)
+        if st:
+            r, off = int(st.group(1)), int(st.group(2), 16)
+            if 4 <= r <= 11 and r not in written and off % 8 == 0:
+                pending[off // 8] = r
+            else:
+                pending.pop(off // 8, None)
+        elif op == "jal":
+            callee = ops.strip()
+            out.setdefault(callee, {}).update(pending) if pending else None
+            written.update(range(4, 12))           # a call clobbers the argument registers
+        elif regs and not re.match(r"(s[bhwdq]|sw[lr]|sd[lr]|b\w*|j\w*)$", op):
+            written.add(regs[0])                   # the destination register
+    return out
+
+
 def pad_passthrough(cpp, name):
     """A draft whose callee is declared with fewer parameters than
     build/m2c_context.h gives it: the game passes the caller's own incoming
@@ -265,6 +297,7 @@ def pad_passthrough(cpp, name):
         inner = m.group(1).strip()
         new_inner = ", ".join(([inner] if inner and inner != "void" else []) + [f"{t} {n}" for t, n in extra_p])
         out = out.replace(sig, sig.replace(f"({m.group(1)})", f"({new_inner})", 1), 1)
+    slots = _stack_arg_regs(name)
     cf = [n for t, n in caller if _is_float(t)]
     ci = [n for t, n in caller if not _is_float(t)]
     decl_re = re.compile(r'^(extern "C" [^\n(]*?\b)(func_[0-9A-F]{8})(__[0-9A-F]{8})\(([^)]*)\)(\s*__asm__\("\2"\);)', re.M)
@@ -292,6 +325,10 @@ def pad_passthrough(cpp, name):
             pool = cf if _is_float(t) else ci
             # no caller parameter in that register: the game set it itself,
             # most often to 0 (NULL, false); eqcheck rejects a wrong guess
+            if not _is_float(t) and k >= 8 and k - 8 in slots.get(callee, {}):
+                r = slots[callee][k - 8]           # a stack slot the caller fills from its own argument register
+                extra.append(f"({t}){pool[r - 4]}" if r - 4 < len(pool) else f"({t})0")
+                continue
             extra.append(f"({t}){pool[k]}" if k < len(pool) else f"({t})0")
         newdecl = d.group(1) + alias + "(" + ", ".join(have + full[len(have):]) + ")" + d.group(5)
         out = out.replace(d.group(0), newdecl, 1)

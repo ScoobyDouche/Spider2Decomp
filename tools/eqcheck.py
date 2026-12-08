@@ -258,6 +258,11 @@ class Run:
         # a wildcard, so the two runs' unrelated leftovers there don't differ
         args = tuple(TGT if kinds is None and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
                      for i in range(min(len(ints), 8)))
+        # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
+        # each from the caller's $sp (func_0033EE5C passed 0 where the game
+        # hands on its own $t2/$t3, and the boot crashed)
+        sp = cpu.gpr[29] & M32
+        args += tuple(self.arg(cpu.r32(sp + 8 * i)) for i in range(min(len(ints) - 8, stack_arity(name))))
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
         self.log.append((target, args, fargs))
         rng = random.Random(self.seed * 100003 + self.calls)
@@ -372,6 +377,29 @@ def arity():
         import arity as _a
         _ARITY.update(_a.load())
     return _ARITY
+
+
+_STACK_ARITY = {}
+_FRAME_RE = re.compile(r"addiu\s+\$29, \$29, -(0x[0-9A-F]+)")
+_SPLOAD_RE = re.compile(r"\b(?:lw|lwu|ld|lh|lhu|lb|lbu|lwc1|lq)\s+\$\w+, (0x[0-9A-F]+)\(\$29\)")
+
+
+def stack_arity(name):
+    """How many 8-byte stack argument slots `name` reads: loads from its own
+    $sp at or past its frame size. A prototype can claim more arguments than
+    the game passes (func_00106CC4: 9 in m2c_context, the callers write 8).
+    No asm to read: trust the prototype."""
+    if name not in _STACK_ARITY:
+        s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
+        if not s:
+            _STACK_ARITY[name] = 99
+        else:
+            text = Path(s[0]).read_text()
+            fm = _FRAME_RE.search(text)
+            frame = int(fm.group(1), 16) if fm else 0
+            offs = [int(o, 16) - frame for o in _SPLOAD_RE.findall(text)]
+            _STACK_ARITY[name] = max((o // 8 + 1 for o in offs if o >= 0), default=0)
+    return _STACK_ARITY[name]
 
 
 def same_arg(p, q):
