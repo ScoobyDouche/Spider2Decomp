@@ -68,6 +68,9 @@ def callee_returns():
     return _RET
 
 
+FLOAT_TYPES = ("f32", "f64", "float", "double")
+
+
 def own_returns(name, cpp, insns):
     """What to compare on return: a set of 'v0'/'f0'. The original's visible
     return register counts even if the draft says void (a void draft of a
@@ -81,12 +84,12 @@ def own_returns(name, cpp, insns):
     m = re.search(rf'^extern "C" ([^\n(]*?)\b{name}\(', cpp, re.M)
     t = m.group(1).strip() if m else "int"
     if t != "void":
-        out.add("f0" if t in ("f32", "f64") else "v0")
+        out.add("f0" if t in FLOAT_TYPES else "v0")
     # a caller that uses the result: the value may come from a delay slot or a
     # tail call, which returns_value doesn't see (func_0034A930 returned its
     # match that way, and its void draft passed)
     for t in caller_return_types().get(name, ()):
-        out.add("f0" if t in ("f32", "f64", "float", "double") else "v0")
+        out.add("f0" if t in FLOAT_TYPES else "v0")
     return out
 
 
@@ -104,14 +107,16 @@ def caller_return_types():
             for m in re.finditer(r'^extern "C" ([^\n(]*?)\b(func_[0-9A-F]{8})(?:__[0-9A-F]{8})?\([^;{]*?\)'
                                  r'\s*(?:__asm__\("[^"]*"\))?\s*;', f.read_text(), re.M):
                 t = m.group(1).strip()
-                if t != "void":
+                # M2C_UNK: m2c's guess for a callee it has no prototype for,
+                # no evidence of a result (func_0044B3C8 is void)
+                if t not in ("void", "M2C_UNK"):
                     _CALLER_RET.setdefault(m.group(2), set()).add(t)
         # asm callers that read $2 after the call before writing it
         for f in (ROOT / "asm/nonmatchings").glob("*/*/*.s"):
             text = f.read_text()
             if "jal " not in text:
                 continue
-            ins = re.findall(r"^\s*/\*[^*]*\*/\s+(\w[\w.]*)\s*([^\n]*)$", text, re.M)
+            ins = re.findall(r"^[ \t]*/\*[^*]*\*/[ \t]+(\w[\w.]*)[ \t]*([^\n]*)$", text, re.M)   # [ \t]: a bare nop must not take the next line as operands
             for i, (op, ops) in enumerate(ins):
                 if op != "jal":
                     continue
@@ -148,6 +153,48 @@ def cstr(ram, v):
     return data[:end]
 
 
+_STALE = {}
+
+
+def stale_arg_regs(name):
+    """{call site: argument indices} for `name`'s calls: argument registers
+    ($a0-$t3) the original doesn't write between the previous call and this
+    one, so they hold what that callee left (func_0022AC6C's second virtual
+    call still has the first one's target in $a1). No compiler passes a value
+    there: the two runs' garbage is no argument. A register traced back to a
+    branch target or the entry instead stays compared (it may be the
+    function's own argument handed on)."""
+    if name not in _STALE:
+        out = {}
+        s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
+        p = A.parse(s[0]) if s else None
+        if p:
+            insns = p[2]
+            targets = set()
+            for _, op, args in insns:
+                if re.match(r"^(b\w*|j)$", op) and args and args[-1].startswith(".L"):
+                    targets.add(int(args[-1][2:], 16))
+            for k, (pc, op, args) in enumerate(insns):
+                if op not in ("jal", "jalr") or k + 1 >= len(insns):
+                    continue
+                written, clobbered = set(), False
+                for j in range(k + 1, -1, -1):
+                    if j - 1 < k and j >= 1 and insns[j - 1][1] in ("jal", "jalr"):
+                        clobbered = True               # j: that call's delay slot, run before it
+                        break
+                    jpc, jop, jargs = insns[j]
+                    if j != k and jargs and not M.NOT_DEF.match(jop):
+                        m = re.fullmatch(r"\$(\d+)", jargs[0])
+                        if m:
+                            written.add(int(m.group(1)))
+                    if jpc in targets or j == 0:
+                        break
+                if clobbered:
+                    out[pc] = {r - 4 for r in range(4, 12) if r not in written}
+        _STALE[name] = out
+    return _STALE[name]
+
+
 class Run:
     """One execution of one version (original or draft) for one seed."""
 
@@ -156,6 +203,9 @@ class Run:
         self.funcs = funcs or {}                   # the draft's own copies -> game addresses
         self.seed, self.log, self.calls, self.stack_ids = seed, [], 0, {}
         self.entry, self.consts = entry, consts
+        # the original's own call sites: argument registers holding a previous
+        # callee's leftovers (stale_arg_regs), compared as wildcards
+        self.stale = stale_arg_regs(name) if entry == int(name[5:], 16) else {}
         cpu.low_fault = True                       # a null/garbage dereference faults, as on the EE
         self.peer = None                           # the draft's run: the original's, run first
         args, fargs = R.make_state(seed, name)
@@ -261,6 +311,9 @@ class Run:
         # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
         # each from the caller's $sp (func_0033EE5C passed 0 where the game
         # hands on its own $t2/$t3, and the boot crashed)
+        site = self.stale.get(((cpu.gpr[31] & M32) - 8) & M32)
+        if site:
+            args = tuple(TGT if i in site else x for i, x in enumerate(args))
         sp = cpu.gpr[29] & M32
         args += tuple(self.arg(cpu.r32(sp + 8 * i)) for i in range(min(len(ints) - 8, stack_arity(name))))
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
@@ -513,7 +566,9 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             # the original itself never returns from this random state (a
             # cyclic list in the random heap, a huge count) or dereferences
             # garbage there: skip the state
-            if "instruction limit" not in str(e) and not isinstance(e, E.MemoryFault):
+            # (a BREAK too: a divide by zero trap, func_00403D28 with n = 0)
+            if ("instruction limit" not in str(e) and not str(e).startswith("BREAK")
+                    and not isinstance(e, E.MemoryFault)):
                 return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
             first_skip = first_skip or f"seed {seed}: original: {e}"
             continue
@@ -523,6 +578,10 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             draft.cpu.run(limit)
         except E.MemoryFault as e:                 # the original didn't
             return Result("fail", f"seed {seed}: draft {e}", seeds=ran)
+        except RuntimeError as e:
+            if str(e).startswith("BREAK"):         # a trap the original didn't take
+                return Result("fail", f"seed {seed}: draft {e}", seeds=ran)
+            return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
         except Exception as e:
             return Result("unsupported", f"seed {seed}: {type(e).__name__}: {e}"[:200], seeds=ran)
         why = compare(orig, draft, ret)
@@ -530,13 +589,15 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             return Result("fail", f"seed {seed}: {why}", seeds=ran)
         ran += 1
         trace |= seed_trace
-    if ran < need:                                 # too few states the original finishes
-        return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
     cover, stale = cov(), 0
-    consts, globs = harvest(insns) if cover < 1.0 and extra else ([], [])
-    for seed in range(last + 1, last + 1 + (extra if cover < 1.0 else 0)):
+    # too few states the original finishes: the extra ones fill the globals it
+    # names, which the base states leave as the game's image has them (a null
+    # object pointer: func_00487930, func_004896DC skipped every base state)
+    more = cover < 1.0 or ran < need
+    consts, globs = harvest(insns) if more and extra else ([], [])
+    for seed in range(last + 1, last + 1 + (extra if more else 0)):
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs)
         orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
@@ -559,8 +620,10 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         trace |= seed_trace
         stale = 0 if len(trace) > before else stale + 1
         cover = cov()
-        if cover >= 1.0 or stale >= 64:
+        if ran >= need and (cover >= 1.0 or stale >= 64):
             break
+    if ran < need:                                 # still too few states the original finishes
+        return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
     return Result("pass", cover=cover, seeds=ran)
 
 
