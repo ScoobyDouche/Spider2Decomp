@@ -29,9 +29,20 @@ LIMIT = 2_000_000
 FLOATS = [0x3F800000, 0x40000000, 0x3F000000, 0xBF800000, 0x42C80000, 0x00000000, 0x3E800000, 0x41200000]
 
 
+POINTER_HEAP = [False]   # eqcheck: retry with a heap of (almost) only pointers
+
+
 def heap_word(x):
     """A heap word from the PRNG: half pointers back into the heap (16-aligned),
-    a quarter small integers, a quarter ordinary floats (as port/test/harness.c)."""
+    a quarter small integers, a quarter ordinary floats (as port/test/harness.c).
+    With POINTER_HEAP set, 7 in 8 are pointers: code that follows long pointer
+    chains (obj->vtbl->slot, three or four deep) otherwise lands on a small int
+    in nearly every state, so the original faults and no seed counts."""
+    if POINTER_HEAP[0]:
+        k = 0 if (x >> 29) else 2
+        if k == 0:
+            return HEAP + ((x >> 4) % (HEAP_LEN // 16)) * 16
+        return (x >> 8) & 15
     k = x & 3
     if k < 2:
         return HEAP + ((x >> 4) % (HEAP_LEN // 16)) * 16

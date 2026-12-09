@@ -1,7 +1,53 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 0.99 */
+struct v3_0015820C { f32 x, y, z; };
+union c4_0015820C { u8 b[4]; s32 w; };
+extern "C" void func_003FC1B4__0015820C(void *) __asm__("func_003FC1B4");
+extern "C" void func_003FC198__0015820C(void *) __asm__("func_003FC198");
+extern "C" void func_003F4698__0015820C(s32, v3_0015820C *, s32, s32, f32) __asm__("func_003F4698");
+extern "C" void func_003F4990__0015820C(s32, s32, void *, void *, void *, s32, s32, s32) __asm__("func_003F4990");
+extern "C" s32 func_0059FDF0__0015820C(void *, f32) __asm__("func_0059FDF0");
+extern "C" u8 D_00628E68__0015820C[] __asm__("D_00628E68");
+extern "C" u8 D_00629AC8__0015820C[] __asm__("D_00629AC8");
+extern "C" f32 D_00629E88__0015820C __asm__("D_00629E88");
+
+extern "C" v3_0015820C *func_0015820C(v3_0015820C *ret, u8 *a, s32 arg2, void *arg3) {
+    u8 f[0x90] __attribute__((aligned(16)));
+    u8 *o = f;
+    v3_0015820C &pos = *(v3_0015820C *)(f + 0x70);
+    c4_0015820C &c = *(c4_0015820C *)(f + 0x80);
+    c4_0015820C &c3 = *(c4_0015820C *)(f + 0x84);
+    s32 i, x, y, z;
+    *(s32 *)(o + 0x4C) = 0;
+    o[0x60] = 0; o[0x61] = 0; o[0x62] = 0; o[0x63] = 0;
+    for (i = 0; i < 6; i++) ((v3_0015820C *)o)[i] = ((v3_0015820C *)(a + 0x4C))[i];
+    *(s32 *)(o + 0x48) = *(s32 *)(a + 0x94);
+    *(s32 *)(o + 0x50) = *(s32 *)(a + 0x9C);
+    *(s32 *)(o + 0x4C) = *(s32 *)(a + 0x98);
+    if (a[0xAC] != o[0x60]) o[0x60] = a[0xAC];
+    *(s32 *)(o + 0x58) = *(s32 *)(a + 0xA4);
+    if (a[0xAD] != o[0x61]) o[0x61] = a[0xAD];
+    func_003FC1B4__0015820C(o);
+    pos = ((v3_0015820C *)o)[2];
+    if (*(s8 *)(a + 0xC4) != 0) pos = ((v3_0015820C *)o)[1];
+    c.b[0] = 0; c.b[3] = 0xC4; c.b[1] = 0xC4; c.b[2] = 0xC4;
+    func_003F4698__0015820C(arg2, &pos, c.w, 0, D_00629E88__0015820C);
+    c3.b[0] = 0xFF; c3.b[3] = 0xFF; c3.b[1] = 0xFF; c3.b[2] = 0xFF;
+    if (arg3 == 0) arg3 = D_00628E68__0015820C;
+    x = func_0059FDF0__0015820C(&c3, pos.x);
+    y = func_0059FDF0__0015820C(&c3, pos.y);
+    z = func_0059FDF0__0015820C(&c3, pos.z);
+    func_003F4990__0015820C(arg2, c3.w, D_00629AC8__0015820C, arg3, a + 0x18, x, y, z);
+    *ret = pos;
+    func_003FC198__0015820C(o);
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0015820C", func_0015820C);
+#endif
 
 /* m2c --context */
 extern "C" void func_0014BA70__00158498(void *) __asm__("func_0014BA70");

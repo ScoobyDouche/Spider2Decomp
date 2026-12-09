@@ -244,7 +244,38 @@ extern "C" void func_00230EA0(void *arg0, f32 fparg0, f32 fparg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00230EA0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 49/49 seeds, cover 1.00 */
+extern "C" f32 D_0063A7CC__00230F74 __asm__("D_0063A7CC");
+extern "C" f32 D_0063A7D0__00230F74 __asm__("D_0063A7D0");
+extern "C" f32 D_0063A7D4__00230F74 __asm__("D_0063A7D4");
+extern "C" f32 D_0063A7D8__00230F74 __asm__("D_0063A7D8");
+extern "C" void func_00231074__00230F74(void *, s32) __asm__("func_00231074");
+extern "C" void func_0058BA2C__00230F74(s32, s32, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_00230F74(u8 *self, f32 v) {
+    s32 r = 1;
+    if (!(D_0063A7CC__00230F74 <= *(f32 *)(self + 0x2C))) return 0;
+    if (v < D_0063A7D0__00230F74) {
+        *(f32 *)(self + 0x3C) = D_0063A7D4__00230F74;
+        *(f32 *)(self + 0x40) = D_0063A7D8__00230F74;
+    } else {
+        func_00231074__00230F74(self, 1);
+        func_0058BA2C__00230F74(*(s32 *)(self + 0x60), *(s32 *)(self + 0xA0), *(u16 *)(self + 0x64) * 0xC);
+        *(f32 *)(self + 0x44) = *(f32 *)(self + 0x84);
+        *(f32 *)(self + 0x48) = *(f32 *)(self + 0x88);
+        *(f32 *)(self + 0x4C) = *(f32 *)(self + 0x8C);
+        __builtin_memcpy(self + 0x50, self + 0x90, 16);
+        r = *(s32 *)(self + 0x90);
+        *(s32 *)(self + 0x40) = 0;
+    }
+    *(f32 *)(self + 0x3C) = v;
+    *(s32 *)(self + 0x38) = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00230F74);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231074);
 
@@ -596,7 +627,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231870);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231AD0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" void func_00231D78(u8 *self, f32 *d, s32 parg2, s32 parg3) {
+    f32 *a = (f32 *)(self + 0x78);
+    f32 *b = (f32 *)(self + 0x84);
+    u8 *it;
+    a[0] += d[0]; a[1] += d[1]; a[2] += d[2];
+    b[0] += d[0]; b[1] += d[1]; b[2] += d[2];
+    it = *(u8 **)(self + 0xC4);
+    while (it != 0) {
+        u8 *vt = *(u8 **)(it + 0x18);
+        ((void (*)(u8 *, f32 *, u8 *, s32))*(void **)(vt + 0x2C))(it + *(s16 *)(vt + 0x28), d, it, parg3);
+        if (it != 0) it = *(u8 **)it;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231D78);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

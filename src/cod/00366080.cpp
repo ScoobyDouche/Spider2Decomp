@@ -444,7 +444,39 @@ extern "C" void func_00367250(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003672B8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 80/80 seeds, cover 0.98 */
+/* m2c --context */
+extern "C" void func_0036946C__00367360(s32, s32, s32, s32, s32, s32) __asm__("func_0036946C");
+extern "C" void func_00367360(void *arg0) {
+    M2C_UNK (*temp_5)(void *);
+    s32 temp_3;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_3_2;
+    void *temp_6;
+
+    temp_3 = M2C_FIELD(arg0, s32 *, 0xE4);
+    if (temp_3 != 1) {
+        if (M2C_FIELD(arg0, s8 *, 0xEE) != 0) {
+            temp_3_2 = M2C_FIELD(arg0, void **, 0x60);
+            temp_2 = M2C_FIELD(temp_3_2, void **, 0x3C);
+            temp_5 = M2C_FIELD(temp_2, M2C_UNK (**)(void *), 0xA4);
+            temp_5((void *)temp_3_2 + M2C_FIELD(temp_2, s16 *, 0xA0));
+            return;
+        }
+        goto block_4;
+    }
+block_4:
+    func_0036946C__00367360(M2C_FIELD(arg0, s32 *, 0x68), 0, ((temp_3 ^ 1) != 0) ? 0x95 : 0x94, 1, 1, 0);
+    temp_6 = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0xC;
+    temp_2_2 = M2C_FIELD(temp_6, void **, 0x3C);
+    M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24)((void *)temp_6 + M2C_FIELD(temp_2_2, s16 *, 0x20), 7, temp_6);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00367360);
+#endif
 
 /* m2c --context */
 extern "C" void func_003686B0__00367404(void *) __asm__("func_003686B0");
@@ -494,7 +526,39 @@ __asm__(".section .rodata\n"
         "    .word 0x00000000\n"
         ".section .text");
 
+#ifdef NON_MATCHING
+/* equivalent: eq 61/61 seeds, cover 1.00 */
+extern "C" void func_003674C0__def(void *arg0, s32 parg1, s32 parg2, s32 parg3) __asm__("func_003674C0");
+extern "C" void func_003674C0__def(void *arg0, s32 parg1, s32 parg2, s32 parg3) {
+    u32 temp_4;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_6;
+    void *temp_6_2;
+
+    temp_4 = M2C_FIELD(arg0, u32 *, 0xE8);
+    M2C_FIELD(arg0, u32 *, 0xE8) = 0xDU;
+    switch (temp_4) {
+    case 0:
+    case 1:
+        temp_6 = M2C_FIELD(arg0, void **, 0x60);
+        temp_2 = M2C_FIELD(temp_6, void **, 0x3C);
+        M2C_FIELD(temp_2, M2C_UNK (**)(void *, M2C_UNK, void *, s32), 0x24)((u8 *)temp_6 + M2C_FIELD(temp_2, s16 *, 0x20), 6, temp_6, parg3);
+        return;
+    case 10:
+    case 11:
+    case 12:
+        temp_6_2 = M2C_FIELD(arg0, void **, 0x60);
+        temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x3C);
+        M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, M2C_UNK, void *, s32), 0x24)((u8 *)temp_6_2 + M2C_FIELD(temp_2_2, s16 *, 0x20), 6, temp_6_2, parg3);
+        
+    default:
+        return;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003674C0);
+#endif
 
 /* m2c --context */
 extern "C" void func_003678A0__00367548(void *) __asm__("func_003678A0");
@@ -1129,7 +1193,32 @@ extern "C" void func_003698E8(Unk003698E8_O* o, Unk003698E8_X* x) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 20/20 seeds, cover 1.00 */
+extern "C" void func_003666B4__0036994C(void *, s32, s32, s32) __asm__("func_003666B4");
+extern "C" void func_003698E8__0036994C(void *, s32, s32, s32) __asm__("func_003698E8");
+typedef void (*fn_0036994C)(void *, s32, void *, s32);
+
+extern "C" void func_0036994C(u8 *arg0, s32 arg1, s32 parg2, s32 parg3) {
+    u8 **pp = (u8 **)(arg0 + 0xAC);
+    u8 *o = *(u8 **)(arg0 + 0x70);
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((fn_0036994C)*(void **)(vt + 0x9C))(o + *(s16 *)(vt + 0x98), arg1, o, parg3);
+    func_003666B4__0036994C(*(void **)(arg0 + 0x68), arg1, (s32)o, parg3);
+    func_003698E8__0036994C(arg0, arg1, (s32)o, parg3);
+    s32 i = 2;
+    do {
+        o = *pp++;
+        i--;
+        vt = *(u8 **)(o + 0x4C);
+        s32 f = 0;
+        if (arg1 != 0) f = (*(s32 *)(arg0 + 0xBC) == 3);
+        ((fn_0036994C)*(void **)(vt + 0x9C))(o + *(s16 *)(vt + 0x98), f, vt + 0x98, parg3);
+    } while (i >= 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_0036994C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00366080", D_00654330);
 

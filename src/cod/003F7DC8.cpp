@@ -1,7 +1,71 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 28/28 seeds, cover 1.00 */
+extern "C" f32 D_006864E0__003F7DC8[3] __asm__("D_006864E0");
+extern "C" f32 D_00661EC0__003F7DC8 __asm__("D_00661EC0");
+extern "C" f32 D_00661EC4__003F7DC8 __asm__("D_00661EC4");
+extern "C" f32 D_00661EC8__003F7DC8 __asm__("D_00661EC8");
+typedef f32 (*fnf_003F7DC8)(void *, s32, void *, s32);
+typedef void (*fnv_003F7DC8)(void *, void *, void *, s32);
+
+extern "C" void func_003F7DC8(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+    u8 f[0x40] __attribute__((aligned(16)));
+    f32 *a = (f32 *)f;
+    f32 *b = (f32 *)(f + 0x10);
+    f32 *c = (f32 *)(f + 0x20);
+    f32 *d = (f32 *)(f + 0x30);
+    f32 s;
+    u8 *o = *(u8 **)p;
+    u8 *vt = *(u8 **)o;
+    if (*(s32 *)(o + 0xBC) != 0) {
+        s = fabsf(((fnf_003F7DC8)*(void **)(vt + 0x4CC))(o + *(s16 *)(vt + 0x4C8), parg1, o, parg3));
+        o = *(u8 **)p;
+        vt = *(u8 **)o;
+        ((fnv_003F7DC8)*(void **)(vt + 0x4D4))(b, o + *(s16 *)(vt + 0x4D0), o, parg3);
+        a[0] = b[0]; a[1] = b[1]; a[2] = b[2];
+    } else {
+        ((fnv_003F7DC8)*(void **)(vt + 0x36C))(b, o + *(s16 *)(vt + 0x368), o, parg3);
+        a[0] = b[0]; a[1] = b[1]; a[2] = b[2];
+        o = *(u8 **)p;
+        vt = *(u8 **)o;
+        void *fp = *(void **)(vt + 0x364);
+        s = fabsf(((fnf_003F7DC8)fp)(o + *(s16 *)(vt + 0x360), (s32)fp, o, parg3));
+    }
+    f32 *D = D_006864E0__003F7DC8;
+    f32 *q = (f32 *)(p + 0x10);
+    f32 *r = (f32 *)(p + 0x1C);
+    f32 k = s * D_00661EC0__003F7DC8;
+    f32 z = k * D[2];
+    f32 x = k * D[0];
+    f32 bz = a[2] + z;
+    f32 y = k * D[1];
+    f32 bx = a[0] + x;
+    c[2] = z; b[2] = bz; c[1] = y; c[0] = x;
+    f32 by = a[1] + y;
+    q[0] = bx;
+    f32 h = s * D_00661EC4__003F7DC8;
+    b[0] = bx; b[1] = by;
+    f32 t = fabsf(s * D_00661EC8__003F7DC8);
+    q[1] = by;
+    q[2] = b[2];
+    f32 hz = h * D[2];
+    f32 hx = h * D[0];
+    f32 hy = h * D[1];
+    d[0] = hx; d[2] = hz;
+    f32 rx = hx + q[0];
+    d[1] = hy;
+    f32 ry = hy + q[1];
+    f32 rz = hz + q[2];
+    r[0] = rx; b[0] = rx; b[2] = rz; b[1] = ry;
+    r[1] = ry;
+    r[2] = b[2];
+    *(f32 *)(p + 0x28) = t;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F7DC8);
+#endif
 
 extern "C" void func_003F7F8C(void) {
 }

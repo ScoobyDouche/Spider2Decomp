@@ -1,7 +1,52 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 22/22 seeds, cover 1.00 */
+extern "C" M2C_UNK func_003B239C__0047E760(M2C_UNK *) __asm__("func_003B239C");
+extern "C" M2C_UNK func_003B2514__0047E760(M2C_UNK *, s32) __asm__("func_003B2514");
+extern "C" void **func_0040FCB8__0047E760(void *) __asm__("func_0040FCB8");
+extern "C" s32 func_00422700__0047E760(...) __asm__("func_00422700");
+extern "C" M2C_UNK func_00457AB0__0047E760(void *, M2C_UNK *, M2C_UNK) __asm__("func_00457AB0");
+extern "C" M2C_UNK func_00457DD0__0047E760(void *, M2C_UNK) __asm__("func_00457DD0");
+extern "C" M2C_UNK func_0058BA2C__0047E760(void *, s32 *, M2C_UNK) __asm__("func_0058BA2C");
+extern "C" M2C_UNK D_0066AE98__0047E760 __asm__("D_0066AE98");
+
+extern "C" s32 func_0047E760(s32, void *arg1) {
+    u8 _sm2f[0x50] __attribute__((aligned(16)));
+    s64 (&sp)[2] = *(s64 (*)[2])(_sm2f + 0x0);
+    M2C_UNK &sp10 = *(M2C_UNK *)(_sm2f + 0x10);
+    s8 &sp2F = *(s8 *)(_sm2f + 0x2F);
+    s32 &sp30 = *(s32 *)(_sm2f + 0x30);
+    s32 &sp34 = *(s32 *)(_sm2f + 0x34);
+    void **temp_2;
+    void *temp_17;
+    void *temp_3;
+
+    temp_17 = M2C_FIELD(arg1, void **, 0x104) - 8;
+    M2C_FIELD(arg1, void **, 0x104) = temp_17;
+    temp_2 = func_0040FCB8__0047E760(temp_17);
+    if (temp_2 != NULL) {
+        func_00457AB0__0047E760(sp, &D_0066AE98__0047E760, -1);
+        func_003B239C__0047E760(&sp10);
+        func_003B2514__0047E760(&sp10, M2C_FIELD(temp_17, s32 *, 4));
+        sp2F = 0x33;
+        temp_3 = *temp_2;
+        M2C_FIELD(temp_3, M2C_UNK (**)(void *, M2C_UNK *, void *, M2C_UNK), 0x28C)((void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x288), &sp10, sp, 0);
+        sp30 = func_00422700__0047E760(M2C_FIELD(arg1, s32 *, 0x108), (*(s32 *)((u8 *)sp + 0x0)));
+        func_0058BA2C__0047E760(M2C_FIELD(arg1, void **, 0x104), &sp30, 4);
+        M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
+        func_00457DD0__0047E760(sp, 2);
+        return 1;
+    }
+    sp34 = func_00422700__0047E760(M2C_FIELD(arg1, s32 *, 0x108), &D_0066AE98__0047E760, -1);
+    func_0058BA2C__0047E760(M2C_FIELD(arg1, void **, 0x104), &sp34, 4);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (M2C_FIELD(arg1, void **, 0x104) + 4);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047E760", func_0047E760);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

@@ -31,7 +31,36 @@ extern "C" void func_002E7B48(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E7B48", func_002E7B48);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+struct v3_002E7C00 { f32 x, y, z; };
+extern "C" f32 func_002E1494__002E7C00(v3_002E7C00 *) __asm__("func_002E1494");
+extern "C" void func_002E17D4__002E7C00(v3_002E7C00 *, void *, v3_002E7C00 *) __asm__("func_002E17D4");
+extern "C" void func_0030AD58__002E7C00(void *) __asm__("func_0030AD58");
+
+extern "C" void func_002E7C00(u8 *self, s32 parg1, s32 parg2, s32 parg3) {
+    u8 f[0x30] __attribute__((aligned(16)));
+    v3_002E7C00 &a = *(v3_002E7C00 *)(f + 0);
+    u8 *b = f + 0x10;
+    v3_002E7C00 &c = *(v3_002E7C00 *)(f + 0x20);
+    u8 *o = *(u8 **)(*(u8 **)self + 0x16C);
+    u8 *vt;
+    if (*(u32 *)(o + 8) & 0x10000000) {
+        func_0030AD58__002E7C00(o);
+    }
+    a = *(v3_002E7C00 *)(*(u8 **)(o + 0x30) + 0x20);
+    vt = *(u8 **)(self + 8);
+    ((void (*)(void *, u8 *, s32, s32))*(void **)(vt + 0x9C))(b, self + *(s16 *)(vt + 0x98), parg2, parg3);
+    func_002E17D4__002E7C00(&c, b, &a);
+    a = c;
+    *(s32 *)(self + 0xC) = 0;
+    *(f32 *)(self + 0x10) = func_002E1494__002E7C00(&a);
+    vt = *(u8 **)o;
+    ((void (*)(u8 *, s32, s32))*(void **)(vt + 0x7C))(o + *(s16 *)(vt + 0x78), 0, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E7B48", func_002E7C00);
+#endif
 
 extern "C" M2C_UNK func_002EDB24__002E7CE4(void *, M2C_UNK) __asm__("func_002EDB24");
 

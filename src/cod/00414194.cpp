@@ -591,7 +591,31 @@ extern "C" s32 func_0041561C(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_0041561C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" void func_004141F0__004158AC(f32 *, f32 *, f32) __asm__("func_004141F0");
+extern "C" f32 D_00666FB8__004158AC __asm__("D_00666FB8");
+extern "C" f32 D_00666FBC__004158AC __asm__("D_00666FBC");
+
+extern "C" f32 *func_004158AC(f32 *out, f32 *v, f32 a) {
+    u8 f[0x20] __attribute__((aligned(16)));
+    f32 *q = (f32 *)f;
+    q[3] = 0.0f;
+    q[0] = D_00666FBC__004158AC;
+    q[2] = 0.0f;
+    q[1] = 0.0f;
+    func_004141F0__004158AC((f32 *)(f + 0x10), (f32 *)(f + 0x14), a * D_00666FB8__004158AC);
+    f32 s = *(f32 *)(f + 0x10);
+    q[0] = *(f32 *)(f + 0x14);
+    q[3] = v[2] * s;
+    q[1] = v[0] * s;
+    q[2] = v[1] * s;
+    out[0] = q[0]; out[1] = q[1]; out[2] = q[2]; out[3] = q[3];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_004158AC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00414194", D_00666FBC);
 

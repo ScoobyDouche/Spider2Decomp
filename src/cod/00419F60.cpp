@@ -148,7 +148,66 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00419F60", D_006673F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041A8C0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 0.84 */
+extern "C" s32 D_005E2944__0041B0B8 __asm__("D_005E2944");
+extern "C" u8 D_00667440__0041B0B8 __asm__("D_00667440");
+extern "C" void func_0041A8C0__0041B0B8(void) __asm__("func_0041A8C0");
+extern "C" void func_0041B2E4__0041B0B8(void *, f32) __asm__("func_0041B2E4");
+extern "C" void func_00446A60__0041B0B8(void *, void *) __asm__("func_00446A60");
+extern "C" void func_00457A7C__0041B0B8(void *, s32, s32, s32) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__0041B0B8(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_004D3980__0041B0B8(void *) __asm__("func_004D3980");
+extern "C" s32 func_004F8B58__0041B0B8(s32, void *, void *, s32) __asm__("func_004F8B58");
+extern "C" s32 func_0058B900__0041B0B8(s32, void *, s32, s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__0041B0B8(s32, void *, s32, s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__0041B0B8(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058C908__0041B0B8(void *, void *, void *) __asm__("func_0058C908");
+extern "C" void func_0058F980__0041B0B8(void *) __asm__("func_0058F980");
+
+extern "C" void func_0041B0B8(u8 *p, s32 a1, s32 a2, s32 parg3, f32 fa) {
+  u8 f[0x150] __attribute__((aligned(16)));
+  func_00457A7C__0041B0B8(f, a1, a2, parg3);
+  func_00457A7C__0041B0B8(f + 0xc, a1, a2, parg3);
+  func_00457A7C__0041B0B8(f + 0x18, a1, a2, parg3);
+  func_00446A60__0041B0B8(f, p + 0x18);
+  s8 *s = *(s8 **)(f + 0xc);
+  s32 k;
+  for (k = 3; k >= 0; k--) *(s64 *)(f + 0x30 + k * 8) = 0;
+  *(u32 *)(f + 0x30) = 0;
+  s8 *c = s;
+  if (*c != 0) {
+    u32 h = *(u32 *)(f + 0x30);
+    do {
+      u32 r = (h >> 27) | (h << 5);
+      s32 ch;
+      if (func_0058B900__0041B0B8(*c, p + 0x18, a2, parg3) != 0)
+        ch = func_0058B948__0041B0B8(*c, p + 0x18, a2, parg3);
+      else
+        ch = *c;
+      h = r ^ ch;
+      *(u32 *)(f + 0x30) = h;
+      c++;
+    } while (*c != 0);
+  }
+  func_0058C688__0041B0B8(f + 0x34, s, 0x1B);
+  func_0058F980__0041B0B8(f + 0x34);
+  s32 r = func_004D3980__0041B0B8(f + 0x30);
+  if (r == 0)
+    func_0058C908__0041B0B8(f + 0x50, &D_00667440__0041B0B8, *(void **)(f + 0xc));
+  *(s32 *)(p + 0x14) = a1;
+  s32 v = func_004F8B58__0041B0B8(r, (void *)func_0041A8C0__0041B0B8, p, parg3);
+  *(u16 *)(p + 0x24) = (u16)a2;
+  *(s32 *)p = v;
+  func_0041B2E4__0041B0B8(p, fa);
+  D_005E2944__0041B0B8 = 1;
+  func_00457DD0__0041B0B8(f + 0x18, 2);
+  func_00457DD0__0041B0B8(f + 0xc, 2);
+  func_00457DD0__0041B0B8(f, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041B0B8);
+#endif
 
 /* ghidra */
 

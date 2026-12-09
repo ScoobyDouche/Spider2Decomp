@@ -220,7 +220,46 @@ extern "C" void func_001A6690(void *arg0, u32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001A5E50", func_001A6690);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 141/141 seeds, cover 0.87 */
+extern "C" void func_001395AC__001A67F8(void *, s32, s32, s32) __asm__("func_001395AC");
+extern "C" u32 *func_00139810__001A67F8(s32, u32, s32, s32) __asm__("func_00139810");
+extern "C" u32 *func_003C7EA0__001A67F8(s32, u32, s32, s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__001A67F8(void *, s32, s32, s32) __asm__("func_003C7EF0");
+
+extern "C" void func_001A67F8(u32 **v, u32 n, s32 parg2, s32 parg3) {
+  u32 *b = v[0];
+  if (!((u32)((v[3] - b)) < n)) return;
+  u32 *e = v[1];
+  s32 cnt = e - b;
+  u32 *nb;
+  s32 sz;
+  if (n == 0) { nb = 0; sz = 0; }
+  else {
+    sz = n << 2;
+    if ((u32)sz < 0x81) nb = func_00139810__001A67F8(sz, n, parg2, parg3);
+    else nb = func_003C7EA0__001A67F8(sz, n, parg2, parg3);
+  }
+  if (b != 0) {
+    u32 *s = b, *d = nb;
+    while (s != e) {
+      if (d != 0) *d = *s;
+      s++; d++;
+    }
+    u32 *ob = v[0];
+    if (ob != 0) {
+      s32 osz = (v[3] - ob) << 2;
+      if ((u32)osz < 0x81) func_001395AC__001A67F8(ob, osz, parg2, parg3);
+      else func_003C7EF0__001A67F8(ob, osz, parg2, parg3);
+    }
+  }
+  v[0] = nb;
+  v[1] = nb + cnt;
+  v[3] = (u32 *)((u8 *)nb + sz);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001A5E50", func_001A67F8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 141/141 seeds, cover 0.90 */

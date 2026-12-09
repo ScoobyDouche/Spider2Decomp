@@ -3,7 +3,48 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EBDDC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 23/23 seeds, cover 0.95 */
+extern "C" u8 *D_00608D28__003EBEF8 __asm__("D_00608D28");
+extern "C" u8 *D_005E20C4__003EBEF8 __asm__("D_005E20C4");
+extern "C" u8 *D_005E2710__003EBEF8 __asm__("D_005E2710");
+extern "C" void func_002EBD64__003EBEF8(s32) __asm__("func_002EBD64");
+extern "C" void func_0035AE90__003EBEF8(void *, s32, s32, s32) __asm__("func_0035AE90");
+extern "C" s32 func_003A7590__003EBEF8(void *, s32, s32, s32) __asm__("func_003A7590");
+extern "C" void func_003BDDA4__003EBEF8(s32, s32, s32, s32) __asm__("func_003BDDA4");
+extern "C" void func_003BDEB4__003EBEF8(s32, s32, s32, s32, f32, f32) __asm__("func_003BDEB4");
+extern "C" void func_0043C304__003EBEF8(s32, s32, s32, s32) __asm__("func_0043C304");
+extern "C" void func_0043C324__003EBEF8(s32, s32, s32, s32) __asm__("func_0043C324");
+
+extern "C" void func_003EBEF8(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+  s32 m = *(s32 *)(p + 0x758);
+  func_003BDDA4__003EBEF8(m == 0 ? 0 : m == 1 ? 1 : 2, parg1, parg2, parg3);
+  f32 z = 0.0f;
+  func_003BDEB4__003EBEF8(0, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(1, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(3, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(4, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(5, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(6, parg1, parg2, parg3, *(f32 *)(p + 0x75c), z);
+  func_003BDEB4__003EBEF8(2, parg1, parg2, parg3, *(f32 *)(p + 0x760), z);
+  s32 h = *(s32 *)(D_00608D28__003EBEF8 + 4);
+  if (*(s32 *)(p + 0x754) != 0) func_0043C304__003EBEF8(h, parg1, parg2, parg3);
+  else func_0043C324__003EBEF8(h, parg1, parg2, parg3);
+  s32 a1 = parg1;
+  u8 *g = D_005E20C4__003EBEF8;
+  if (g != 0) {
+    u8 *o = *(u8 **)(*(u8 **)(g + 0xc) + 0x10);
+    if (o != 0) {
+      a1 = *(s32 *)(p + 0x764);
+      func_0035AE90__003EBEF8(o, a1, parg2, parg3);
+    }
+  }
+  if (D_005E2710__003EBEF8 != 0)
+    func_002EBD64__003EBEF8(func_003A7590__003EBEF8(D_005E2710__003EBEF8, 0, parg2, parg3));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EBEF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 72/72 seeds, cover 1.00 */

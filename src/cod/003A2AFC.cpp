@@ -871,7 +871,32 @@ extern "C" int func_003A4800(int a4) {
     return (a4 + 112);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_003A3FC8__003A4808(void *, s32, f32 *, s32) __asm__("func_003A3FC8");
+extern "C" void func_003A4C04__003A4808(void *, void *, void *, s32) __asm__("func_003A4C04");
+extern "C" u8 D_0065E358__003A4808 __asm__("D_0065E358");
+extern "C" f32 D_0065A50C__003A4808 __asm__("D_0065A50C");
+extern "C" f32 D_0065A510__003A4808 __asm__("D_0065A510");
+
+extern "C" u8 *func_003A4808(u8 *arg0, s32 arg1, f32 *arg2, s32 parg3) {
+    func_003A3FC8__003A4808(arg0, arg1, arg2, parg3);
+    *(s32 *)(arg0 + 0x70) = 0;
+    *(void **)arg0 = &D_0065E358__003A4808;
+    f32 *a = (f32 *)(arg0 + 0x74);
+    a[0] = arg2[0]; a[1] = arg2[1]; a[2] = arg2[2];
+    a[3] = arg2[0]; a[4] = arg2[1]; a[5] = arg2[2];
+    u8 *b = arg0 + 0x8C;
+    f32 mx = D_0065A50C__003A4808;
+    *(f32 *)(b + 0x60) = mx; *(f32 *)(b + 0x68) = mx; *(f32 *)(b + 0x64) = mx;
+    f32 mn = D_0065A510__003A4808;
+    *(f32 *)(b + 0x6C) = mn; *(f32 *)(b + 0x74) = mn; *(f32 *)(b + 0x70) = mn;
+    func_003A4C04__003A4808(arg0, b + 0x6C, b, parg3);
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4808);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A48E8);
 

@@ -20,7 +20,24 @@ extern "C" s32 func_0039C494(void *arg0, void *arg1) {
     return temp_16;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 164/164 seeds, cover 1.00 */
+/* hand repair: virtual call gets this in a1 and incoming a2/a3 */
+extern "C" s32 func_00318010__0039C4EC(void *, void *) __asm__("func_00318010");
+extern "C" s32 func_0041005C__0039C4EC(void *) __asm__("func_0041005C");
+
+extern "C" s32 func_0039C4EC(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+    u32 sp[4];
+    if ((*(u32 *)(p + 0x11c) & 0x100000) == 0) return 0;
+    if (*(s32 *)(p + 0x364) <= 0) return 0;
+    u8 *vt = *(u8 **)p;
+    void *o = ((void *(*)(void *, void *, s32, s32))*(void **)(vt + 0x5f4))(p + *(s16 *)(vt + 0x5f0), p, parg2, parg3);
+    sp[0] = func_00318010__0039C4EC(o, p + 0x360);
+    return func_0041005C__0039C4EC(sp);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039B030", func_0039C4EC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0039B030", func_0039C564);
 

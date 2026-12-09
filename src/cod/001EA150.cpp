@@ -302,7 +302,28 @@ extern "C" f32 func_001EAB30(void) {
     return 0.0f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 41/41 seeds, cover 1.00 */
+extern "C" f32 func_0032205C__001EAB38(s32, s32) __asm__("func_0032205C");
+extern "C" f32 func_003225EC__001EAB38(s32, s32) __asm__("func_003225EC");
+extern "C" s32 func_003226F0__001EAB38(s32, s32, s32, s32) __asm__("func_003226F0");
+
+extern "C" s32 func_001EAB38(void *arg0, s32 arg1) {
+    f32 a;
+    void *vt;
+    s32 r = 0;
+
+    a = func_0032205C__001EAB38(M2C_FIELD(arg0, s32 *, 0x100) + 0x54, 0);
+    vt = M2C_FIELD(arg0, void **, 0x10);
+    if (a <= M2C_FIELD(vt, f32 (**)(void *, s32), 0x21C)((u8 *)arg0 + M2C_FIELD(vt, s16 *, 0x218), arg1) * 1.25f
+        && fabsf(func_003225EC__001EAB38(M2C_FIELD(arg0, s32 *, 0x100) + 0x54, 0)) < 1.5707964f) {
+        r = func_003226F0__001EAB38(M2C_FIELD(arg0, s32 *, 0x100) + 0x54, 0x21, 0, 0) != 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EAB38);
+#endif
 
 extern "C" int func_001EAC0C(void) {
     return 0;

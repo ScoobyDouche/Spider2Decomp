@@ -322,4 +322,70 @@ extern "C" void func_0018AB9C(s32 arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 89/89 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" s32 func_0018ABB8(void *arg0) {
+    s32 (*temp_5)(void *, M2C_UNK);
+    s32 (*temp_5_2)(void *, M2C_UNK);
+    s32 var_2;
+    s32 var_2_2;
+    void *(*temp_5_3)(void *, M2C_UNK);
+    void **temp_2;
+    void **temp_2_2;
+    void **temp_2_3;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_3_5;
+    void *temp_3_6;
+
+    var_2 = 0;
+    if (M2C_FIELD(arg0, s8 *, 0x94) != 0) {
+        var_2 = 1;
+        if (M2C_FIELD(arg0, s32 *, 0x8C) != 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+                temp_3 = M2C_FIELD(arg0, void **, 0x10);
+                temp_2 = M2C_FIELD(temp_3, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x68));
+                temp_3_2 = *temp_2;
+                temp_5 = M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x25C);
+                if (temp_5((void *)temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x258), temp_5) != 0) {
+                    temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
+                    temp_2_2 = M2C_FIELD(temp_3_3, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_3, s16 *, 0x68));
+                    temp_3_4 = *temp_2_2;
+                    temp_5_2 = M2C_FIELD(temp_3_4, s32 (**)(void *, M2C_UNK), 0x25C);
+                    if (temp_5_2((void *)temp_2_2 + M2C_FIELD(temp_3_4, s16 *, 0x258), temp_5_2) != 0) {
+                        temp_3_5 = M2C_FIELD(arg0, void **, 0x10);
+                        temp_2_3 = M2C_FIELD(temp_3_5, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_5, s16 *, 0x68));
+                        temp_3_6 = *temp_2_3;
+                        temp_5_3 = M2C_FIELD(temp_3_6, void *(**)(void *, M2C_UNK), 0x264);
+                        var_2_2 = 1;
+                        if (M2C_FIELD(temp_5_3((void *)temp_2_3 + M2C_FIELD(temp_3_6, s16 *, 0x260), temp_5_3), f32 *, 0x30) != 1.0f) {
+                            goto block_9;
+                        }
+                    } else {
+block_9:
+                        var_2_2 = 0;
+                    }
+                    var_2 = 0;
+                    if (var_2_2 == 0) {
+                        goto block_11;
+                    }
+                } else {
+block_11:
+                    var_2 = 1;
+                }
+                
+                return var_2;
+            }
+            return 1;
+        }
+        
+        return var_2;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018ABB8);
+#endif

@@ -136,7 +136,52 @@ extern "C" void func_00389100(s32, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00389184);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 31/31 seeds, cover 1.00 */
+extern "C" void func_00457D84__003894EC(void *, s32) __asm__("func_00457D84");
+extern "C" void func_00457DD0__003894EC(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_004583F4__003894EC(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_00656100__003894EC[] __asm__("D_00656100");
+extern "C" f32 D_00656104__003894EC __asm__("D_00656104");
+extern "C" f32 D_00656108__003894EC __asm__("D_00656108");
+extern "C" f32 D_0065610C__003894EC __asm__("D_0065610C");
+extern "C" f32 D_00656110__003894EC __asm__("D_00656110");
+extern "C" f32 D_00656114__003894EC __asm__("D_00656114");
+struct pr_003894EC { f32 a, b; };
+
+static inline void set_003894EC(u8 *o, pr_003894EC *pr, f32 k) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    void *fn;
+    pr->a = ((f32 (*)(u8 *, void *))*(void **)(vt + 0x15C))(o + *(s16 *)(vt + 0x158), *(void **)(vt + 0x15C));
+    pr->b = k;
+    vt = *(u8 **)(o + 0x4C);
+    fn = *(void **)(vt + 0x134);
+    ((void (*)(u8 *, pr_003894EC *, void *))fn)(o + *(s16 *)(vt + 0x130), pr, fn);
+}
+
+extern "C" void func_003894EC(u8 *self, s32 n) {
+    u8 f[0x20] __attribute__((aligned(16)));
+    u8 *s0 = f;
+    u8 *s10 = f + 0x10;
+    u8 *o, *vt;
+    f32 k;
+    if (!(n > 0x1F3)) n = 0x1F4;
+    func_00457D84__003894EC(s10, n);
+    func_004583F4__003894EC(s0, s10, D_00656100__003894EC);
+    o = *(u8 **)(self + 0xF0);
+    vt = *(u8 **)(o + 0x4C);
+    ((void (*)(u8 *, void *, u8 *))*(void **)(vt + 0xF4))(o + *(s16 *)(vt + 0xF0), s0, o);
+    func_00457DD0__003894EC(s10, 2);
+    k = (D_00656108__003894EC - (f32)(n - 0x1F4) * D_00656104__003894EC) * D_0065610C__003894EC + D_00656110__003894EC;
+    set_003894EC(*(u8 **)(self + 8), (pr_003894EC *)s0, k);
+    set_003894EC(*(u8 **)(self + 0xC), (pr_003894EC *)s0, k);
+    o = *(u8 **)(self + 0xF0);
+    vt = *(u8 **)(o + 0x4C);
+    ((void (*)(u8 *, u8 *, f32))*(void **)(vt + 0x10C))(o + *(s16 *)(vt + 0x108), o, k - D_00656114__003894EC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_003894EC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038966C);
 

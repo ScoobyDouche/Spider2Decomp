@@ -66,7 +66,36 @@ extern "C" void func_00204348(Unk00204348_0* a4, float f12) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00204184", func_00204350);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 27/27 seeds, cover 1.00 */
+struct val_002045D8 { s32 a, b, c, d, e; };
+struct node_002045D8 { node_002045D8 *next, *prev; val_002045D8 v; };
+extern "C" node_002045D8 *func_00139810__002045D8(s32) __asm__("func_00139810");
+
+extern "C" s32 func_002045D8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    val_002045D8 v;
+    node_002045D8 *end, *n;
+
+    if (arg1 == 0) return 0;
+    end = M2C_FIELD(arg0, node_002045D8 **, 0x168);
+    v.a = arg1;
+    v.d = -1;
+    v.b = arg3;
+    v.c = arg2;
+    v.e = 0;
+    n = func_00139810__002045D8(sizeof(node_002045D8));
+    if (&n->v != 0) {
+        n->v = v;
+    }
+    n->next = end;
+    n->prev = end->prev;
+    end->prev->next = n;
+    end->prev = n;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00204184", func_002045D8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

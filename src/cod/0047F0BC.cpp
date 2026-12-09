@@ -208,7 +208,46 @@ extern "C" void func_0047F4A0(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 20/20 seeds, cover 1.00 */
+extern "C" void func_0010A8D8__0047F4BC(u8 *, void *, s32 *, s32) __asm__("func_0010A8D8");
+extern "C" void func_003B239C__0047F4BC(void *) __asm__("func_003B239C");
+extern "C" void func_003B2514__0047F4BC(void *, s32) __asm__("func_003B2514");
+extern "C" u8 *func_0040FCB8__0047F4BC(void *) __asm__("func_0040FCB8");
+extern "C" void func_0058BA2C__0047F4BC(void *, s32 *, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_0047F4BC(s32, u8 *vm) {
+    u8 f[0x30] __attribute__((aligned(16)));
+    u8 *key = f;
+    s32 &z = *(s32 *)(f + 0x20);
+    s32 &r = *(s32 *)(f + 0x24);
+    s32 *out;
+    u8 *sp, *o, *vt;
+    sp = *(u8 **)(vm + 0x104) - 8;
+    *(u8 **)(vm + 0x104) = sp;
+    o = func_0040FCB8__0047F4BC(sp);
+    if (o == 0) {
+        z = 0;
+        out = &z;
+    } else {
+        r = 0;
+        vt = *(u8 **)o;
+        if (((s32 (*)(u8 *))*(void **)(vt + 0x20C))(o + *(s16 *)(vt + 0x208)) != 0) {
+            func_003B239C__0047F4BC(key);
+            func_003B2514__0047F4BC(key, *(s32 *)(sp + 4));
+            key[0x1F] = 0x33;
+            vt = *(u8 **)o;
+            func_0010A8D8__0047F4BC(((u8 *(*)(u8 *))*(void **)(vt + 0x214))(o + *(s16 *)(vt + 0x210)), key, &r, 0);
+        }
+        out = &r;
+    }
+    func_0058BA2C__0047F4BC(*(void **)(vm + 0x104), out, 4);
+    *(u8 **)(vm + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047F0BC", func_0047F4BC);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

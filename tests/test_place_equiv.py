@@ -114,6 +114,16 @@ class Helpers(unittest.TestCase):
         self.assertIn(LINE, s)
         self.assertNotIn("D_00600000", A.decls(s))
 
+    def test_block_with_nested_conditional(self):
+        # vu0port puts `#ifdef SM2_PORT ... #else asm #endif` inside a block
+        # (2026-12-09: such blocks were missed and placed a second time)
+        t = (f'#ifdef NON_MATCHING\n/* equivalent: x */\nvoid {NAME}() {{\n#ifdef SM2_PORT\n'
+             f'    port();\n#else\n    __asm__("vadd");\n#endif\n}}\n#else\n{LINE}\n#endif\nb\n')
+        self.assertRegex(t, A.NM_BLOCK_RE(NAME))
+        s = A.strip_nonmatching(t)
+        self.assertNotIn("vadd", s)
+        self.assertEqual(s, f"{LINE}\nb\n")
+
     def test_port_compile_rejects(self):
         self.assertFalse(A.port_compiles('extern "C" void f(){ __asm__("mula.s $f0,$f1"); }\n'))
 

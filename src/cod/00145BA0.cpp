@@ -372,7 +372,25 @@ extern "C" void func_00146888(void *arg0) {
 extern "C" void func_001468BC(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 24/24 seeds, cover 1.00 */
+struct v3_001468C4 { f32 x, y, z; };
+extern "C" s32 func_001468C4(void *arg0, v3_001468C4 *arg1, s32 arg2, s32 arg3) {
+    void *temp_3;
+    void *temp_9;
+    v3_001468C4 v;
+
+    temp_9 = M2C_FIELD(arg0, void **, 0x164);
+    if (temp_9 == NULL) {
+        return 0;
+    }
+    v = *arg1;
+    temp_3 = M2C_FIELD(temp_9, void **, 0x14);
+    return M2C_FIELD(temp_3, s32 (**)(void *, v3_001468C4 *, s32, s32), 0x4C)((u8 *)temp_9 + M2C_FIELD(temp_3, s16 *, 0x48), &v, arg2, arg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_001468C4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.78 */

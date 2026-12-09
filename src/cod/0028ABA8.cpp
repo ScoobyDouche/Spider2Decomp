@@ -905,7 +905,47 @@ extern "C" void func_0028C7D0(void *arg0, f32 fparg0, f32 fparg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028C7D0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0013E0E4__0028C81C(void *) __asm__("func_0013E0E4");
+extern "C" void func_00302A60__0028C81C(void *, void *, s32) __asm__("func_00302A60");
+extern "C" void func_00302DFC__0028C81C(void *, void *) __asm__("func_00302DFC");
+extern "C" M2C_UNK D_006830A0__0028C81C __asm__("D_006830A0");
+
+extern "C" void func_0028C81C(s32 arg0) {
+    M2C_UNK (*temp_5_2)(void *);
+    void *(*temp_5)(void *, M2C_UNK);
+    void **temp_2;
+    void **temp_2_4;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+
+    temp_2 = func_0013E0E4__0028C81C((void *) arg0);
+    temp_3 = *temp_2;
+    temp_5 = M2C_FIELD(temp_3, void *(**)(void *, M2C_UNK), 0x234);
+    temp_2_2 = temp_5((void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x230), temp_5);
+    func_00302A60__0028C81C(temp_2_2, &D_006830A0__0028C81C, 0);
+    func_00302DFC__0028C81C(temp_2_2, &D_006830A0__0028C81C);
+    temp_2_3 = temp_2_2 + 0x44;
+    temp_3_2 = temp_2_2 + 0x50;
+    M2C_FIELD(temp_2_2, f32 *, 0x44) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 0);
+    M2C_FIELD(temp_2_3, f32 *, 4) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 4);
+    M2C_FIELD(temp_2_3, f32 *, 8) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 8);
+    M2C_FIELD(temp_2_2, f32 *, 0x50) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 0);
+    M2C_FIELD(temp_3_2, f32 *, 4) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 4);
+    M2C_FIELD(temp_3_2, f32 *, 8) = (f32) M2C_FIELD(&D_006830A0__0028C81C, f32 *, 8);
+    temp_2_4 = func_0013E0E4__0028C81C((void *) arg0);
+    temp_3_3 = *temp_2_4;
+    temp_5_2 = M2C_FIELD(temp_3_3, M2C_UNK (**)(void *), 0x524);
+    temp_5_2((void *)temp_2_4 + M2C_FIELD(temp_3_3, s16 *, 0x520));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028C81C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

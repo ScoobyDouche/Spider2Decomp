@@ -3,7 +3,29 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB0E8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 66/66 seeds, cover 1.00 */
+extern "C" s32 func_003DE03C__003FB1B8(s32, void *, void *, void *) __asm__("func_003DE03C");
+extern "C" void func_003FB4FC__003FB1B8(s32) __asm__("func_003FB4FC");
+extern "C" u8 D_005E5520__003FB1B8[] __asm__("D_005E5520");
+
+extern "C" void func_003FB1B8(void *arg0) {
+    u8 *p = D_005E5520__003FB1B8;
+    u8 *end = D_005E5520__003FB1B8 + 0xFC;
+    do {
+        void *t = *(void **)p;
+        if (t == 0) {
+            *(void **)p = arg0;
+            func_003FB4FC__003FB1B8(func_003DE03C__003FB1B8(M2C_FIELD(arg0, s32 *, 0x70), p + 4, p + 0x10, end));
+            return;
+        }
+        if (t == arg0) return;
+        p += 0x1C;
+    } while (p < end);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB1B8);
+#endif
 
 struct E3FB { s32 id; s32 pad[6]; };
 extern "C" E3FB D_005E5520__003FB228[9] __asm__("D_005E5520");

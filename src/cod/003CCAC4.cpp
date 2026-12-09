@@ -153,7 +153,29 @@ extern "C" void func_003CDB04(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 D_005E1AC8__003CDB20 __asm__("D_005E1AC8");
+extern "C" s32 *D_005E2930__003CDB20 __asm__("D_005E2930");
+
+extern "C" s32 func_003CDB20(void *arg0, void *arg1) {
+    u8 _sm2f[0x20] __attribute__((aligned(16)));
+    void * &sp0 = *(void * *)(_sm2f + 0x0);
+    s32 &sp4 = *(s32 *)(_sm2f + 0x4);
+
+    if (M2C_FIELD(arg1, s32 *, 0x84) != D_005E1AC8__003CDB20) {
+        M2C_FIELD(arg1, s32 *, 0x84) = (s32) D_005E1AC8__003CDB20;
+        sp0 = arg1;
+        sp4 = M2C_FIELD(arg0, s32 *, 8);
+        M2C_UFIELD(((*D_005E2930__003CDB20 * 8) + D_005E2930__003CDB20), 4) = M2C_ULD(sp0);
+        *D_005E2930__003CDB20 += 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CDB20);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 

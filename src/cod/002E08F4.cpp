@@ -524,6 +524,31 @@ extern "C" s32 func_002E1AB4(void *arg0, void *arg1, void *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1AB4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 28/28 seeds, cover 0.89 */
+extern "C" s32 func_00302E54__002E1D94(s32) __asm__("func_00302E54");
+
+extern "C" s32 func_002E1D94(u8 **self, void *parg1, void *parg2, void *parg3) {
+    u8 *o, *vt, *p;
+    s32 t17;
+    o = *(u8 **)(*self + 0x16C);
+    vt = *(u8 **)o;
+    p = *(u8 **)(((u8 *(*)(u8 *, u8 *, void *, void *))*(void **)(vt + 0x214))(o + *(s16 *)(vt + 0x210), o, parg2, parg3) + 0x44);
+    o = *(u8 **)(*self + 0x16C);
+    vt = *(u8 **)o;
+    t17 = ((s32 (*)(u8 *, u8 *))*(void **)(vt + 0x234))(o + *(s16 *)(vt + 0x230), o);
+    if (*(s32 *)(p + 0x18C4) == 8) return 3;
+    vt = *(u8 **)(p + 0x150);
+    if (((s32 (*)(u8 *))*(void **)(vt + 0x244))(p + *(s16 *)(vt + 0x240)) != 0) {
+        if (*(s8 *)(p + 0x1ED3) != 0) return 1;
+        if (*(s8 *)(p + 0x1ED5) != 0) return 1;
+        if (*(s8 *)(p + 0x1ED6) != 0) return 1;
+        return *(s32 *)(p + 0x18C4) == 3;
+    }
+    return func_00302E54__002E1D94(t17) == 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E1D94);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002E08F4", D_006451CC);

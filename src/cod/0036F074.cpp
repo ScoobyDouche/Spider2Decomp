@@ -1,7 +1,54 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 18/18 seeds, cover 0.83 */
+extern "C" s32 func_0034A930__0036F074(s32, M2C_UNK *) __asm__("func_0034A930");
+extern "C" void *func_0034A9DC__0036F074(s32, M2C_UNK *) __asm__("func_0034A9DC");
+extern "C" M2C_UNK func_00457AB0__0036F074(void *, M2C_UNK *, M2C_UNK) __asm__("func_00457AB0");
+extern "C" s32 D_005E244C__0036F074 __asm__("D_005E244C");
+extern "C" M2C_UNK D_006548A0__0036F074 __asm__("D_006548A0");
+extern "C" M2C_UNK D_006548B8__0036F074 __asm__("D_006548B8");
+extern "C" M2C_UNK D_006548D0__0036F074 __asm__("D_006548D0");
+extern "C" M2C_UNK D_006548E8__0036F074 __asm__("D_006548E8");
+extern "C" M2C_UNK D_00654900__0036F074 __asm__("D_00654900");
+extern "C" M2C_UNK D_00654918__0036F074 __asm__("D_00654918");
+extern "C" M2C_UNK D_00654928__0036F074 __asm__("D_00654928");
+extern "C" M2C_UNK D_00654938__0036F074 __asm__("D_00654938");
+
+extern "C" void func_0036F074(void *arg0, s32 arg1) {
+    s64 sp[2];
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_6;
+    void *temp_6_2;
+    void *temp_6_3;
+
+    M2C_FIELD(arg0, s32 *, 8) = func_0034A930__0036F074(arg1, &D_006548A0__0036F074);
+    M2C_FIELD(arg0, void **, 0xC) = func_0034A9DC__0036F074(arg1, &D_006548B8__0036F074);
+    M2C_FIELD(arg0, void **, 0x10) = func_0034A9DC__0036F074(arg1, &D_006548D0__0036F074);
+    M2C_FIELD(arg0, void **, 0x14) = func_0034A9DC__0036F074(arg1, &D_006548E8__0036F074);
+    M2C_FIELD(arg0, void **, 0x18) = func_0034A9DC__0036F074(arg1, &D_00654900__0036F074);
+    if (D_005E244C__0036F074 == 4) {
+        func_00457AB0__0036F074(sp, &D_00654918__0036F074, -1);
+        temp_6 = M2C_FIELD(arg0, void **, 0xC);
+        temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+        M2C_FIELD(temp_2, M2C_UNK (**)(void *, void *, void *), 0xF4)((void *)temp_6 + M2C_FIELD(temp_2, s16 *, 0xF0), sp, temp_6);
+    } else {
+        func_00457AB0__0036F074(sp, &D_00654928__0036F074, -1);
+        temp_6_2 = M2C_FIELD(arg0, void **, 0xC);
+        temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x4C);
+        M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, void *, void *), 0xF4)((void *)temp_6_2 + M2C_FIELD(temp_2_2, s16 *, 0xF0), sp, temp_6_2);
+    }
+    func_00457AB0__0036F074(sp, &D_00654938__0036F074, -1);
+    temp_6_3 = M2C_FIELD(arg0, void **, 0x10);
+    temp_2_3 = M2C_FIELD(temp_6_3, void **, 0x4C);
+    M2C_FIELD(temp_2_3, M2C_UNK (**)(void *, void *, void *), 0xF4)((void *)temp_6_3 + M2C_FIELD(temp_2_3, s16 *, 0xF0), sp, temp_6_3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036F074", func_0036F074);
+#endif
 
 /* m2c --context */
 struct func_0036F1A8_V1B { char pad[76]; };

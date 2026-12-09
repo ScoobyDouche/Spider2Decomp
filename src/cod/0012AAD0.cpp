@@ -560,7 +560,37 @@ extern "C" void func_0012B67C(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" void func_00446A60__0012B6A0(void *, void *) __asm__("func_00446A60");
+extern "C" void func_00457A7C__0012B6A0(void *, void *, void *, s32) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__0012B6A0(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_0058BA2C__0012B6A0(void *, s32, s32) __asm__("func_0058BA2C");
+extern "C" s32 func_0058C1C0__0012B6A0(s32) __asm__("func_0058C1C0");
+
+extern "C" void func_0012B6A0(u8 *p, void *a, void *b, s32 parg3) {
+  u8 f[0x50] __attribute__((aligned(16)));
+  func_00457A7C__0012B6A0(f, a, b, parg3);
+  func_00457A7C__0012B6A0(f + 0xc, a, b, parg3);
+  func_00457A7C__0012B6A0(f + 0x18, a, b, parg3);
+  func_00446A60__0012B6A0(f, a);
+  s32 s = *(s32 *)(f + 0xc);
+  s32 n = func_0058C1C0__0012B6A0(s);
+  s64 *buf = (s64 *)(f + 0x30);
+  s32 i;
+  for (i = 3; i >= 0; i--) buf[i] = 0;
+  func_0058BA2C__0012B6A0(buf, s, n);
+  s64 *d = (s64 *)(p + 0x10);
+  for (i = 0; i < 4; i++) d[i] = buf[i];
+  func_00457DD0__0012B6A0(f + 0x18, 2);
+  func_00457DD0__0012B6A0(f + 0xc, 2);
+  func_00457DD0__0012B6A0(f, 2);
+  func_00457DD0__0012B6A0(a, 2);
+  func_00457DD0__0012B6A0(b, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B6A0);
+#endif
 
 extern "C" void func_0012B7D8(void) {
 }

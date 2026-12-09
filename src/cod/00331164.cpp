@@ -1,7 +1,73 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 116/116 seeds, cover 0.94 */
+extern "C" u8 *func_00139810__00331164(s32) __asm__("func_00139810");
+extern "C" void func_00329A74__00331164(void *, void *, s32, s32) __asm__("func_00329A74");
+extern "C" void *func_003C7EA0__00331164(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_003FE02C__00331164(void *) __asm__("func_003FE02C");
+extern "C" void func_003FE2F8__00331164(s32, void *, s32, s32, f32, f32) __asm__("func_003FE2F8");
+extern "C" u8 *func_0040FCB8__00331164(void *, s32, s32, s32) __asm__("func_0040FCB8");
+extern "C" s32 D_005E1DD4__00331164 __asm__("D_005E1DD4");
+extern "C" f32 D_00649C5C__00331164 __asm__("D_00649C5C");
+extern "C" f32 D_00649C60__00331164 __asm__("D_00649C60");
+extern "C" f32 D_00649C64__00331164 __asm__("D_00649C64");
+typedef s32 (*fn_00331164)(void *);
+
+extern "C" s32 func_00331164(u8 *p, s32 a1, s32 a2, s32 parg3, f32 fa, f32 fb) {
+    u8 f[0x40] __attribute__((aligned(16)));
+    u8 *t = func_0040FCB8__00331164(p + 0x10, a1, a2, parg3);
+    if (t == 0) return 0;
+    if (!(*(s32 *)(t + 4) & 4)) return 0;
+    u8 *vt = *(u8 **)t;
+    if (((fn_00331164)*(void **)(vt + 0x23C))(t + *(s16 *)(vt + 0x238)) == 0) return 0;
+    *(s8 *)(p + 0x2B) = 1;
+    if (*(s32 *)(p + 0x20) == 0)
+        *(s32 *)(p + 0x20) = func_003FE02C__00331164(func_003C7EA0__00331164(0x58));
+    *(s32 *)(f + 8) = 0;
+    s32 id = D_005E1DD4__00331164 + 1;
+    *(f32 *)(f + 0) = D_00649C5C__00331164;
+    *(f32 *)(f + 4) = D_00649C60__00331164;
+    *(f32 *)(f + 0xC) = D_00649C64__00331164;
+    *(s32 *)(f + 0x10) = 0xF;
+    *(s32 *)(f + 0x14) = 1;
+    D_005E1DD4__00331164 = id;
+    *(s32 *)(f + 0x18) = id;
+    if (id == 0) {
+        D_005E1DD4__00331164 = 1;
+        *(s32 *)(f + 0x18) = 1;
+    }
+    *(f32 *)(f + 4) = fa;
+    *(s32 *)(f + 0x10) = a1;
+    *(s32 *)(f + 0x14) = a2;
+    *(f32 *)(f + 0) = fb;
+    s32 r = *(s32 *)(f + 0x18);
+    func_003FE2F8__00331164(*(s32 *)(p + 0x20), t, a2, a1, fa, fb);
+    u8 *head = **(u8 ***)(p + 0xC);
+    *(u8 **)(f + 0x30) = head;
+    u8 *n = func_00139810__00331164(0x24);
+    s32 la2 = a2;
+    if (n + 8 != 0) {
+        M2C_UFIELD(n, 8) = M2C_UFIELD(f, 0);
+        M2C_UFIELD(n, 0x10) = M2C_UFIELD(f, 8);
+        M2C_UFIELD(n, 0x18) = M2C_UFIELD(f, 0x10);
+        la2 = *(s32 *)(f + 0x18);
+        *(s32 *)(n + 0x20) = la2;
+    }
+    head = *(u8 **)(f + 0x30);
+    u8 *prev = *(u8 **)(head + 4);
+    *(u8 **)n = head;
+    *(u8 **)(n + 4) = prev;
+    *(u8 **)prev = n;
+    *(u8 **)(head + 4) = n;
+    *(u8 **)(f + 0x20) = n;
+    func_00329A74__00331164(p, n, la2, a1);
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_00331164);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 80/80 seeds, cover 0.79 */

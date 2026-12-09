@@ -83,3 +83,29 @@ def fix(cpp, name):
 if __name__ == "__main__":
     name, path = sys.argv[1], sys.argv[2]
     print(fix(Path(path).read_text(), name) or "(unchanged)")
+
+
+def overlay(cpp):
+    """Every m2c `T spXX;` / `T spXX[N];` local as a view into one frame
+    buffer at offset XX: a callee that fills an object through &spXX then
+    writes the fields m2c split off into spXX+4... (func_00138B6C's string
+    pair: `M2C_UNK *sp20; s32 sp24;`). None when there are no such locals.
+    (2026-12-09: 3 of the first 43 failing drafts passed this way.)"""
+    ds = list(DECL.finditer(cpp))
+    if not ds:
+        return None
+    end = 0
+    for d in ds:
+        t, stars, off, n = d.group(2), d.group(3), int(d.group(5) or "0", 16), d.group(6)
+        sz = 4 if stars else SIZES.get(t, 16)
+        end = max(end, off + sz * (int(n, 0) if n else 1))
+    out = cpp
+    for d in reversed(ds):
+        ind, t, stars, v, off, n = d.group(1), d.group(2), d.group(3), d.group(4), int(d.group(5) or "0", 16), d.group(6)
+        T = f"{t} {stars}".strip()
+        rep = (f"{ind}{T} (&{v})[{n}] = *({T} (*)[{n}])(_sm2f + 0x{off:X});" if n
+               else f"{ind}{T} &{v} = *({T} *)(_sm2f + 0x{off:X});")
+        out = out[:d.start()] + rep + out[d.end():]
+    first = ds[0]
+    size = (end + 15) // 16 * 16 + 16
+    return out[:first.start()] + f"{first.group(1)}u8 _sm2f[0x{size:X}] __attribute__((aligned(16)));\n" + out[first.start():]

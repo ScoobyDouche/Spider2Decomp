@@ -2025,7 +2025,23 @@ extern "C" int func_004134A4(int, int a5) {
     return a5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 74/74 seeds, cover 1.00 */
+extern "C" f32 D_00666D44__004134AC __asm__("D_00666D44");
+extern "C" f32 func_0041360C__004134AC(s32, s32, s32) __asm__("func_0041360C");
+
+extern "C" f32 func_004134AC(s32 param_1, s32 param_2) {
+  f32 r;
+  if (param_2 == 0x16) {
+    r = D_00666D44__004134AC;
+    if (*(s32 *)(param_1 + 0x70) != 1) r = 0.0f;
+    return r;
+  }
+  return func_0041360C__004134AC(param_1, param_2, *(s32 *)(param_1 + 0x60));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004134AC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 74/74 seeds, cover 1.00 */
@@ -2043,7 +2059,23 @@ extern "C" f32 func_004134F4(u8 *p, s32 kind) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004134F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 74/74 seeds, cover 1.00 */
+extern "C" f32 D_00666D48__00413568 __asm__("D_00666D48");
+extern "C" f32 func_0041360C__00413568(s32, s32, s32) __asm__("func_0041360C");
+
+extern "C" f32 func_00413568(s32 param_1, s32 param_2) {
+  f32 r;
+  if (param_2 == 0x16) {
+    r = D_00666D48__00413568;
+    if (*(s32 *)(param_1 + 0x6c) != 1) r = 0.0f;
+    return r;
+  }
+  return func_0041360C__00413568(param_1, param_2, *(s32 *)(param_1 + 0x5c));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00413568);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

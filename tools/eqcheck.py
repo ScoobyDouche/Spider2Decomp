@@ -275,7 +275,16 @@ class Run:
                 if int.from_bytes(data[k:k + 4], "little") in SAVED_MARKS:
                     data = data[:k]
                     break
-            return ("stack", self.stack_ids[v], data)
+            # a stack object holding the address of another (a functor's
+            # result pointer, func_003D0B8C): frames place it differently, so
+            # any stack address in there compares as one token (identities
+            # would depend on what else a draft's frame shows in the window)
+            out = bytearray(data)
+            for k in range(0, len(data) - 3, 4):
+                w = int.from_bytes(data[k:k + 4], "little")
+                if STACK_LO <= w < R.SP and w % 4 == 0:
+                    out[k:k + 4] = (0x57AC0000).to_bytes(4, "little")
+            return ("stack", self.stack_ids[v], bytes(out))
         # (the same window a call may overwrite: a store ahead of the call
         # must be seen by it, else the overwrite would hide a dropped store)
         if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
@@ -524,6 +533,28 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             R.POINTER_ARGS[0] = False
         if r2.status != "unsupported":
             return r2
+        # still faulting: long pointer chains through the random heap (half
+        # its words are no pointers). Again with a heap of 7/8 pointers
+        # (rc_test.POINTER_HEAP): more states to test, none fewer.
+        R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = True
+        try:
+            r3 = _check(name, cpp, seeds, limit, extra, want)
+        finally:
+            R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = False
+        if r3.status != "unsupported":
+            return r3
+    elif r.status == "pass" and r.cover < want:
+        # short of coverage: the same pointer-heavy states reach past the null
+        # checks random words stop at. A difference they show is a real one.
+        R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = True
+        try:
+            r3 = _check(name, cpp, seeds, limit, extra, want)
+        finally:
+            R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = False
+        if r3.status == "fail":
+            return r3
+        if r3.status == "pass" and r3.cover > r.cover:
+            return r3
     return r
 
 

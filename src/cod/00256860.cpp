@@ -681,7 +681,44 @@ INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_002584F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00258BAC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 31/31 seeds, cover 0.98 */
+extern "C" u8 *D_005E2710__00259C74 __asm__("D_005E2710");
+extern "C" void func_001395AC__00259C74(void *, s32, s32, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__00259C74(void *, s32, s32, s32) __asm__("func_003C7EF0");
+extern "C" void func_00430ACC__00259C74(void *, s32, s32, s32) __asm__("func_00430ACC");
+
+extern "C" void func_00259C74(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+  s32 la1 = *(s32 *)(p + 0x30), la2 = parg2;
+  func_00430ACC__00259C74(D_005E2710__00259C74 + 0xa8, la1, parg2, parg3);
+  *(s32 *)(p + 0x30) = 0;
+  s32 k;
+  for (k = 0; k < 2; k++) {
+    u8 **v = *(u8 ***)(p + 0x20 + k * 4);
+    if (v == 0) continue;
+    u8 *b = v[0];
+    la2 = (s32)b;
+    if (b != 0) {
+      s32 t = (s32)((u32)(v[3] - b) * 0xAAAAAAABu) >> 2;
+      la1 = t * 0xc;
+      if ((u32)la1 < 0x81) func_001395AC__00259C74(b, la1, la2, parg3);
+      else func_003C7EF0__00259C74(b, la1, la2, parg3);
+    }
+    func_003C7EF0__00259C74(v, la1, la2, parg3);
+  }
+  u8 **v = *(u8 ***)(p + 0x28);
+  if (v == 0) return;
+  u8 *b = v[0];
+  if (b != 0) {
+    la1 = ((v[3] - b) >> 2) << 2;
+    if ((u32)la1 < 0x81) func_001395AC__00259C74(b, la1, la2, parg3);
+    else func_003C7EF0__00259C74(b, la1, la2, parg3);
+  }
+  func_003C7EF0__00259C74(v, la1, la2, parg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00259C74);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00259E20);
 

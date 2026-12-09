@@ -95,7 +95,53 @@ INCLUDE_ASM("asm/nonmatchings/cod/003FEF70", func_003FFBB0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003FEF70", D_00662178);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 65/65 seeds, cover 1.00 */
+extern "C" u8 *func_0051E474__003FFBFC(void *) __asm__("func_0051E474");
+extern "C" u8 *func_0051E4B0__003FFBFC(u8 *) __asm__("func_0051E4B0");
+extern "C" void func_0051F324__003FFBFC(u8 *, f32 *, s32, s32) __asm__("func_0051F324");
+extern "C" s32 func_0058B900__003FFBFC(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003FFBFC(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003FFBFC(char *, const char *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003FFBFC(char *) __asm__("func_0058F980");
+extern "C" f32 D_005DF99C__003FFBFC __asm__("D_005DF99C");
+extern "C" char D_00662178__003FFBFC[] __asm__("D_00662178");
+extern "C" f32 D_00662188__003FFBFC __asm__("D_00662188");
+extern "C" f32 D_0066218C__003FFBFC __asm__("D_0066218C");
+extern "C" f32 D_00662190__003FFBFC __asm__("D_00662190");
+
+extern "C" void func_003FFBFC(void) {
+    u8 f[0x80] __attribute__((aligned(16)));
+    f32 *m = (f32 *)f;
+    f32 *t = (f32 *)(f + 0x40);
+    u32 &h = *(u32 *)(f + 0x40);
+    char *name = (char *)(f + 0x44);
+    s32 i;
+    const char *s;
+    u8 *n;
+    f32 one = D_00662188__003FFBFC;
+    for (i = 0; i < 16; i++) *(s32 *)&t[i] = 0;
+    t[0] = one; t[5] = one; t[10] = one; t[15] = one;
+    for (i = 0; i < 16; i++) m[i] = t[i];
+    if (D_005DF99C__003FFBFC < D_0066218C__003FFBFC) m[13] = D_00662190__003FFBFC;
+    else *(s32 *)&m[13] = 0;
+    for (i = 3; i >= 0; i--) *(s64 *)(f + 0x40 + 8 * i) = 0;
+    h = 0;
+    for (s = D_00662178__003FFBFC; *s != 0; s++) {
+        u32 r = (h >> 27) | (h << 5);
+        s32 c = *s;
+        if (func_0058B900__003FFBFC(c) != 0) c = func_0058B948__003FFBFC(*s);
+        h = r ^ c;
+    }
+    func_0058C688__003FFBFC(name, D_00662178__003FFBFC, 0x1B);
+    func_0058F980__003FFBFC(name);
+    for (n = func_0051E474__003FFBFC(&h); n != 0; n = func_0051E4B0__003FFBFC(n)) {
+        func_0051F324__003FFBFC(n, m, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FEF70", func_003FFBFC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003FEF70", func_003FFE0C);
 

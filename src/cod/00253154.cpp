@@ -474,7 +474,23 @@ extern "C" void func_00253A4C(void) {
     func_00251B40(0, 0xFFFF);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 48/48 seeds, cover 1.00 */
+extern "C" u8 *D_00608314__00253A6C __asm__("D_00608314");
+extern "C" s32 func_003E7534__00253A6C(void *, s32) __asm__("func_003E7534");
+typedef void (*fn_00253A6C)(void *, void *, f32, f32, f32, f32, f32);
+
+extern "C" void func_00253A6C(f32 *p) {
+  s32 a = *(s32 *)(D_00608314__00253A6C + 0x70);
+  if (a == func_003E7534__00253A6C(D_00608314__00253A6C, 0)) {
+    u8 *obj = *(u8 **)(D_00608314__00253A6C + 0x70);
+    u8 *vt = *(u8 **)obj;
+    ((fn_00253A6C)*(void **)(vt + 0x564))(obj + *(s16 *)(vt + 0x560), obj, p[0], p[1], p[3], p[2], p[4]);
+  }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00253154", func_00253A6C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00253154", D_0063FE28);
 

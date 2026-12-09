@@ -1,7 +1,84 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/00127518", func_00127518);
+extern "C" M2C_UNK func_003B2608__00127518(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+
+extern "C" s32 func_00127518(void *arg0, s64 *arg1, f32 *arg2) {
+    s64 sp[4];
+    f32 var_f1;
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_2_3;
+    s32 var_2_4;
+    s64 *var_4;
+    s64 *var_4_2;
+    s64 *var_5;
+    s64 *var_5_2;
+    u32 var_6;
+    u32 var_6_2;
+
+    func_003B2608__00127518(sp, ((void *)"RADIO_ENABLED"), 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_8;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2_2 = 1;
+block_4:
+    if (var_2_2 != 0) {
+        goto block_6;
+    }
+    goto block_10;
+block_6:
+    var_2_3 = M2C_FIELD(arg0, s32 *, 0x2BC) & 1;
+    goto block_16;
+block_8:
+    var_2_2 = 0;
+    goto block_4;
+block_9:
+    var_2_4 = 0;
+    goto block_14;
+block_10:
+    func_003B2608__00127518(sp, ((void *)"ANSWERING_MACHINE_ENABLED"), 0x33);
+    var_5_2 = arg1;
+    var_6_2 = 0;
+    var_4_2 = sp;
+loop_11:
+    var_6_2 += 1;
+    if (*var_5_2 != *var_4_2) {
+        goto block_9;
+    }
+    var_4_2 += 1;
+    var_5_2 += 1;
+    if (var_6_2 < 4U) {
+        goto loop_11;
+    }
+    var_2_4 = 1;
+block_14:
+    if (var_2_4 == 0) {
+        goto block_19;
+    }
+    var_2_3 = ({ s32 sm2_b = M2C_FIELD(arg0, s32 *, 0x2BC) & 2; sm2_b; }) != 0;
+block_16:
+    var_f1 = (f32) var_2_3;
+    if (var_2_3 >= 0) {
+        goto block_18;
+    }
+    var_f1 += 4294967296.0f;
+block_18:
+    *arg2 = var_f1;
+    return 1;
+block_19:
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00127518", func_00127630);
 

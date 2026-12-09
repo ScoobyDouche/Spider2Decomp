@@ -52,6 +52,38 @@ def unmatched():
     return names
 
 
+def fix_global_stride(cpp):
+    """`n + &D_X` with D_X declared M2C_UNK: m2c meant n bytes, C++ scales
+    it by the 4-byte M2C_UNK (2026-12-09: 87 failing repair drafts)."""
+    for d in set(re.findall(r'extern "C" M2C_UNK (D_\w+) __asm__', cpp)):
+        cpp = re.sub(rf"(\+ )&{d}\b", rf"\1(u8 *)&{d}", cpp)
+        cpp = re.sub(rf"(?<!\(u8 \*\))&{d}( \+)", rf"(u8 *)&{d}\1", cpp)
+    return cpp
+
+
+def cast_u8_assignments(cpp, tries=6):
+    """fix_global_stride can leave `T *p = n + (u8 *)&D_X;`, which C++ refuses:
+    compile, and cast each such right-hand side to the type gcc names."""
+    import subprocess, tempfile
+    off = M.PRELUDE.count("\n")
+    for _ in range(tries):
+        with tempfile.TemporaryDirectory() as wd:
+            Path(f"{wd}/x.cpp").write_text(M.PRELUDE + cpp)
+            o = subprocess.run(["bash", str(ROOT / "tools/cc.sh"), f"{wd}/x.cpp", f"{wd}/x.o"],
+                               capture_output=True, text=True)
+        lines, changed = cpp.split("\n"), False
+        for e in re.finditer(r":(\d+): assignment to `(.+?)' from `u8 \*'", o.stdout + o.stderr):
+            ln = int(e.group(1)) - off - 1
+            m = re.match(r"^(\s*[^=]*?[^=!<>]=)(?!=)\s*(.*);\s*$", lines[ln]) if 0 <= ln < len(lines) else None
+            if m:
+                lines[ln] = f"{m.group(1)} ({e.group(2)})({m.group(2)});"
+                changed = True
+        if not changed:
+            return cpp
+        cpp = "\n".join(lines)
+    return cpp
+
+
 def drafts(names, maxdist):
     """{name: [(rank, source, cpp)]}, best first, distinct texts only."""
     out = {n: [] for n in names}
@@ -72,7 +104,13 @@ def drafts(names, maxdist):
                 cpp = e["cpp"]
                 if cpp.lstrip().startswith("/* ghidra"):      # surveys made before single_float
                     cpp = G.single_float(cpp)
-                out[e["name"]].append((e["dist"], Path(f).stem, cpp))
+                # surveys older than m2c_batch.fix_this_adjust scale a virtual
+                # call's `this` delta by the pointer's type (2026-12-09)
+                fixed = M.fix_this_adjust(cpp)
+                g = fix_global_stride(fixed)
+                if g != fixed:
+                    g = cast_u8_assignments(g)
+                out[e["name"]].append((e["dist"], Path(f).stem, g))
     for n, lst in out.items():
         # a callee declared short of its m2c_context arity: try the caller's
         # pass-through registers first (ghidra2cpp.pad_passthrough)
@@ -94,10 +132,21 @@ def drafts(names, maxdist):
                 v = None
             if v:
                 framed.append((rank, src + "+frame", v))
+        # m2c's split stack objects as views into one frame (stackfix.overlay):
+        # after the others, at the same rank
+        over = []
+        for rank, src, cpp in lst:
+            try:
+                v = S.overlay(cpp)
+            except Exception:
+                v = None
+            if v:
+                over.append((rank, src + "+overlay", v))
         if VARIANTS_ONLY:                  # the plain drafts failed before: only the fixed ones
-            lst[:] = framed
+            lst[:] = framed + over
         else:
             lst[:0] = framed
+            lst += over
         seen, keep = set(), []
         for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
             if cpp not in seen:
@@ -158,15 +207,17 @@ def main():
     at = [a for a in sys.argv[1:] if a.startswith("@")]
     if at:
         names &= set(Path(at[0][1:]).read_text().split())
-    cands = drafts(names, maxdist)
-    print(f"{len(cands)} functions with drafts (of {len(names)} unmatched)", flush=True)
     results = json.loads(OUT.read_text()) if OUT.exists() else {}
     done, passed = set(), []
     if "--resume" in sys.argv and PROGRESS.exists():
+        # before drafts(): building every draft's variants takes ~25 min for
+        # 2,300 functions, and the finished ones don't need them (2026-12-09)
         prog = json.loads(PROGRESS.read_text())
-        done = set(prog["done"]) & set(cands)
+        done = set(prog["done"]) & names
         passed = [tuple(p) for p in prog["passed"] if p[0] in done]
         print(f"resuming: {len(done)} already done, {len(passed)} equivalent so far", flush=True)
+    cands = drafts(names - done, maxdist)
+    print(f"{len(cands)} functions with drafts still to run (of {len(names)} unmatched)", flush=True)
 
     def checkpoint():
         OUT.write_text(json.dumps(results, indent=0))
@@ -176,7 +227,7 @@ def main():
 
     with Pool(M.JOBS, maxtasksperchild=8) as pool:
         jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
-        total = len(cands)
+        total = len(cands) + len(done)
         it = pool.imap_unordered(try_one, jobs)
 
         def results_or_stall():
@@ -210,7 +261,7 @@ def main():
                 print(f"\r[{'#' * (30 * i // total):<30}] {i}/{total} {100 * i // total}%  "
                       f"{len(passed)} equivalent", file=sys.stderr, flush=True)
     checkpoint()
-    print(f"{len(passed)} equivalent of {len(cands)}")
+    print(f"{len(passed)} equivalent of {len(cands) + len(done - set(cands))}")
     if "--dry" in sys.argv:
         return
     by_file = {}

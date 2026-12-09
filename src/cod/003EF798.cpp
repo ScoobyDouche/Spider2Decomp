@@ -203,7 +203,46 @@ extern "C" void func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f3
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0494);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 19/19 seeds, cover 1.00 */
+struct v3_003F0830 { f32 x, y, z; };
+extern "C" void func_0030AD58__003F0830(void *) __asm__("func_0030AD58");
+extern "C" void func_004141F0__003F0830(f32 *, f32 *, f32) __asm__("func_004141F0");
+
+extern "C" void func_003F0830(u8 *self, v3_003F0830 *p, f32 k, f32 a1, f32 a2, f32 a3) {
+    u8 f[0x40] __attribute__((aligned(16)));
+    v3_003F0830 &c = *(v3_003F0830 *)f;
+    v3_003F0830 &d = *(v3_003F0830 *)(f + 0x10);
+    v3_003F0830 &e = *(v3_003F0830 *)(f + 0x20);
+    f32 *s = (f32 *)(f + 0x30);
+    u8 *o, *vt;
+    c = *p;
+    o = *(u8 **)(self + 0x3C);
+    if (o != 0) {
+        f32 *m;
+        if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__003F0830(o);
+        m = *(f32 **)(o + 0x30);
+        d.z = p->z - m[14];
+        d.x = p->x - m[12];
+        d.y = p->y - m[13];
+        e = d;
+    } else {
+        d = c;
+    }
+    func_004141F0__003F0830(&s[0], &s[1], a1);
+    func_004141F0__003F0830(&s[2], &s[3], a2);
+    e.y = k * s[2];
+    e.x = k * s[1];
+    e.z = k * s[0];
+    d.y += e.y;
+    d.x += e.x;
+    d.z += e.z;
+    vt = *(u8 **)self;
+    ((void (*)(u8 *, v3_003F0830 *, v3_003F0830 *, f32, f32))*(void **)(vt + 0x5A4))(self + *(s16 *)(vt + 0x5A0), &d, &c, *(f32 *)(self + 0x218), a3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0830);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -169,7 +169,34 @@ extern "C" void func_0037591C(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_0037591C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: D_006551DC is a float */
+extern "C" f32 D_006551D4__0037599C __asm__("D_006551D4");
+extern "C" f32 D_006551D8__0037599C __asm__("D_006551D8");
+extern "C" f32 D_006551DC__0037599C __asm__("D_006551DC");
+extern "C" void func_00375D88__0037599C(void *, f32) __asm__("func_00375D88");
+extern "C" void func_00375F1C__0037599C(void *, void *) __asm__("func_00375F1C");
+
+extern "C" void func_0037599C(u8 *p) {
+    f32 fr[8] __attribute__((aligned(16)));
+    f32 x = D_006551D4__0037599C;
+    fr[4] = x;
+    f32 y = D_006551D8__0037599C;
+    fr[5] = y;
+    *(u32 *)(p + 0x70) = 0;
+    fr[0] = fr[4] - *(f32 *)(p + 0x50);
+    fr[1] = fr[5] - *(f32 *)(p + 0x54);
+    func_00375F1C__0037599C(p, fr);
+    *(f32 *)(p + 0x50) = x;
+    fr[0] = x;
+    fr[1] = y;
+    *(f32 *)(p + 0x54) = y;
+    func_00375D88__0037599C(p, D_006551DC__0037599C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_0037599C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

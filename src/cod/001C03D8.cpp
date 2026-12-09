@@ -1,7 +1,36 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97 */
+struct v3_001C03D8 { f32 x, y, z; };
+extern "C" void func_003F4990__001C03D8(s32, s32, void *, void *, void *, s32, s32, s32) __asm__("func_003F4990");
+extern "C" s32 func_0059FDF0__001C03D8(void *, void *, f32) __asm__("func_0059FDF0");
+extern "C" u8 D_006307B8__001C03D8[] __asm__("D_006307B8");
+extern "C" u8 D_006314F8__001C03D8[] __asm__("D_006314F8");
+
+extern "C" v3_001C03D8 *func_001C03D8(v3_001C03D8 *ret, u8 *arg1, s32 arg2, void *arg3) {
+    v3_001C03D8 v = *(v3_001C03D8 *)(arg1 + 0x98);
+    union { u8 b[4]; s32 w; } col;
+    s32 x, y, z;
+
+    col.b[0] = 0xFF;
+    col.b[3] = 0xFF;
+    col.b[1] = 0xFF;
+    col.b[2] = 0xFF;
+    if (arg3 == NULL) {
+        arg3 = D_006307B8__001C03D8;
+    }
+    x = func_0059FDF0__001C03D8(ret, &col, v.x);
+    y = func_0059FDF0__001C03D8(ret, &col, v.y);
+    z = func_0059FDF0__001C03D8(ret, &col, v.z);
+    func_003F4990__001C03D8(arg2, col.w, D_006314F8__001C03D8, arg3, arg1 + 0x18, x, y, z);
+    *ret = v;
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C03D8", func_001C03D8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1,7 +1,48 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 109/109 seeds, cover 1.00 */
+extern "C" void *func_003475AC__003527FC(s32, void *) __asm__("func_003475AC");
+extern "C" s32 func_003C7F50__003527FC(s32, s32) __asm__("func_003C7F50");
+extern "C" u8 D_00651D58__003527FC[] __asm__("D_00651D58");
+extern "C" u8 D_006521C8__003527FC[] __asm__("D_006521C8");
+extern "C" f32 D_006521D4__003527FC __asm__("D_006521D4");
+
+extern "C" void *func_003527FC(u8 *self) {
+    u8 f[0x60] __attribute__((aligned(16)));
+    f32 *v = (f32 *)f;
+    u32 *col = (u32 *)(f + 0x30);
+    f32 *t = (f32 *)(f + 0x40);
+    u8 *b = f + 0x50;
+    f32 h;
+    s32 i;
+    u8 *o, *vt;
+    if (*(void **)(self + 0x28) != 0) return *(void **)(self + 0x28);
+    *(void **)(self + 0x28) = func_003475AC__003527FC(func_003C7F50__003527FC(0x10, 0x80), D_006521C8__003527FC);
+    for (i = 0; i < 4; i++) col[i] = 0;
+    h = D_006521D4__003527FC;
+    t[0] = 0.0f; t[1] = 0.0f; t[0] = h; t[2] = 0.0f;
+    v[3] = h; v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f; v[4] = 0.0f; v[5] = 0.0f;
+    t[1] = h;
+    v[6] = t[0]; v[7] = t[1];
+    t[2] = 0.0f; t[0] = 0.0f;
+    v[8] = 0.0f;
+    t[1] = h;
+    v[9] = t[0]; v[10] = t[1]; v[11] = 0.0f;
+    t[2] = 0.0f;
+    for (i = 0; i < 4; i++) {
+        b[0] = 0x80; b[1] = 0xFF; b[2] = 0x80; b[3] = 0xFF;
+        col[i] = *(u32 *)b;
+    }
+    o = *(u8 **)(self + 0x28);
+    vt = *(u8 **)(o + 0x4C);
+    ((void (*)(u8 *, f32 *, u32 *, void *, u8 *, f32 *))*(void **)(vt + 0x7C))(o + *(s16 *)(vt + 0x78), v, col, D_00651D58__003527FC, o, t);
+    return *(void **)(self + 0x28);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_003527FC);
+#endif
 
 extern "C" M2C_UNK func_003529E0(void *, s32);
 

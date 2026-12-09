@@ -1,7 +1,41 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" f32 D_0063B25C__0024D8B8 __asm__("D_0063B25C");
+extern "C" void func_001C0A84__0024D8B8(void *) __asm__("func_001C0A84");
+extern "C" void func_0022E5C8__0024D8B8(s32, u8 *) __asm__("func_0022E5C8");
+extern "C" void func_00230EA0__0024D8B8(s32, f32, f32) __asm__("func_00230EA0");
+extern "C" s32 func_00232520__0024D8B8(s32, s32) __asm__("func_00232520");
+extern "C" s32 func_00238174__0024D8B8(s32, s32) __asm__("func_00238174");
+extern "C" void func_002384AC__0024D8B8(s32, s32) __asm__("func_002384AC");
+extern "C" void func_002388E8__0024D8B8(s32, f32) __asm__("func_002388E8");
+
+extern "C" void func_0024D8B8(u8 *self) {
+    u8 col[4];
+    u8 v = 0xFF;
+    f32 zero = 0.0f;
+
+    func_002388E8__0024D8B8(*(s32 *)(self + 0x2C), zero);
+    if (func_00238174__0024D8B8(*(s32 *)(self + 0x2C), *(s32 *)(self + 0x30)) == 0) {
+        func_002384AC__0024D8B8(*(s32 *)(self + 0x2C), *(s32 *)(self + 0x30));
+        *(u32 *)(*(s32 *)(self + 0x34) + 0xC0) &= 0xFFFFFFFE;
+        func_00230EA0__0024D8B8(*(s32 *)(self + 0x34), zero, D_0063B25C__0024D8B8);
+    }
+    col[3] = 0;
+    col[2] = v;
+    col[0] = v;
+    col[1] = v;
+    func_0022E5C8__0024D8B8(*(s32 *)(self + 0x34), col);
+    if (*(s32 *)(self + 0x58) != 0) {
+        func_00232520__0024D8B8(*(s32 *)(self + 0x34), *(s32 *)(self + 0x58));
+    }
+    func_001C0A84__0024D8B8(self);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024D8B8", func_0024D8B8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024D8B8", func_0024D97C);
 

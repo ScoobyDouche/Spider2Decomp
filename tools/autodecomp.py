@@ -669,15 +669,22 @@ def own_data(code, asm):
 
 # ---- the functionally equivalent tier (docs/superpowers/specs/2026-11-24-equivalent-tier-design.md)
 
+# a NON_MATCHING block's body: any text, and whole `#if ... #endif` groups
+# one level deep (vu0port's `#ifdef SM2_PORT ... #else asm #endif`), but no
+# bare `#else`. Without the groups a block holding VU0 code was not seen as
+# placed, and batches placed it again inside its own #else (2026-12-09).
+_NM_BODY = r"(?:#if(?!def NON_MATCHING)[^\n]*\n.*?\n#endif|(?!#ifdef NON_MATCHING|#else\n|#if).)*?"
+
+
 def NM_BLOCK_RE(name):
     """A function's `#ifdef NON_MATCHING ... #else INCLUDE_ASM ... #endif` block."""
-    return re.compile(r"#ifdef NON_MATCHING\n(?:(?!#ifdef NON_MATCHING|#else\n).)*?\n#else\n"
+    return re.compile(r"#ifdef NON_MATCHING\n" + _NM_BODY + r"\n#else\n"
                       rf'INCLUDE_ASM\("[^"]+", {name}\);\n#endif', re.S)
 
 
 def strip_nonmatching(text):
     """`text` as the matching build sees it: each NON_MATCHING block's #else part only."""
-    return re.sub(r"#ifdef NON_MATCHING\n(?:(?!#else\n).)*?\n#else\n(.*?)\n#endif", r"\1", text, flags=re.S)
+    return re.sub(r"#ifdef NON_MATCHING\n" + _NM_BODY + r"\n#else\n(.*?)\n#endif", r"\1", text, flags=re.S)
 
 
 VITA_GXX = Path.home() / "vitasdk/bin/arm-vita-eabi-g++"

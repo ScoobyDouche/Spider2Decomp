@@ -1,7 +1,83 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/001CB49C", func_001CB49C);
+extern "C" M2C_UNK func_003B2608__001CB49C(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK func_00457E60__001CB49C(s32, M2C_UNK *, u32) __asm__("func_00457E60");
+extern "C" M2C_UNK D_006307B8__001CB49C __asm__("D_006307B8");
+extern "C" M2C_UNK D_006319B8__001CB49C __asm__("D_006319B8");
+extern "C" M2C_UNK D_006319C8__001CB49C __asm__("D_006319C8");
+
+extern "C" s32 func_001CB49C(void *arg0, s64 *arg1, s32 arg2) {
+    s64 sp[4];
+    M2C_UNK *var_5_2;
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_2_3;
+    s64 *var_4;
+    s64 *var_4_2;
+    s64 *var_5;
+    s64 *var_5_3;
+    u32 var_6;
+
+    func_003B2608__001CB49C(sp, &D_006319B8__001CB49C, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_6;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2_2 = 1;
+block_4:
+    if (var_2_2 == 0) {
+        goto block_8;
+    }
+    var_5_2 = M2C_FIELD(arg0, M2C_UNK **, 0x70);
+    goto block_14;
+block_6:
+    var_2_2 = 0;
+    goto block_4;
+block_7:
+    var_2_3 = 0;
+    goto block_12;
+block_8:
+    func_003B2608__001CB49C(sp, &D_006319C8__001CB49C, 0x33);
+    var_5_3 = arg1;
+    var_6 = 0;
+    var_4_2 = sp;
+loop_9:
+    var_6 += 1;
+    if (*var_5_3 != *var_4_2) {
+        goto block_7;
+    }
+    var_4_2 += 1;
+    var_5_3 += 1;
+    if (var_6 < 4U) {
+        goto loop_9;
+    }
+    var_2_3 = 1;
+block_12:
+    if (var_2_3 == 0) {
+        goto block_17;
+    }
+    var_5_2 = M2C_FIELD(arg0, M2C_UNK **, 0x74);
+block_14:
+    if (var_5_2 != NULL) {
+        goto block_16;
+    }
+    var_5_2 = &D_006307B8__001CB49C;
+block_16:
+    func_00457E60__001CB49C(arg2, var_5_2, var_6);
+    return 1;
+block_17:
+    return 0;
+}
 
 extern "C" s32 func_001C89B8__001CB59C(void *, s64 *, s32, f32) __asm__("func_001C89B8");
 extern "C" M2C_UNK func_003B2608__001CB59C(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");

@@ -1,7 +1,52 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99 */
+extern "C" f32 D_00656014__0038600C __asm__("D_00656014");
+extern "C" u8 D_00651D58__0038600C __asm__("D_00651D58");
+extern "C" u8 D_00652060__0038600C __asm__("D_00652060");
+extern "C" u8 D_00653A10__0038600C __asm__("D_00653A10");
+extern "C" u8 D_00652048__0038600C __asm__("D_00652048");
+extern "C" void func_00457AB0__0038600C(void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457CF8__0038600C(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457D84__0038600C(void *, s32, void *, s32, s32, s32, s32, s32) __asm__("func_00457D84");
+extern "C" void func_00457DD0__0038600C(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457FF4__0038600C(void *, void *) __asm__("func_00457FF4");
+extern "C" void func_0045801C__0038600C(void *, void *) __asm__("func_0045801C");
+extern "C" void func_004583F4__0038600C(void *, void *, void *) __asm__("func_004583F4");
+
+extern "C" void *func_0038600C(void *ret, f32 t, s32 parg1, s32 parg2, s32 parg3, s32 parg4, s32 parg5, s32 parg6, s32 parg7) {
+  u8 f[0x40] __attribute__((aligned(16)));
+  s32 sec = (s32)t;
+  s32 frac = (s32)((t - (f32)sec) * D_00656014__0038600C);
+  s32 m = sec / 60;
+  s32 s = sec % 60;
+  if (m >= 100) m = 99;
+  func_00457AB0__0038600C(f, &D_00651D58__0038600C, -1, 0x63, parg4, parg5, parg6, parg7);
+  if (m < 10) func_0045801C__0038600C(f, &D_00652060__0038600C);
+  func_00457D84__0038600C(f + 0x20, m, (void *)-1, 0x63, parg4, parg5, parg6, parg7);
+  func_004583F4__0038600C(f + 0x10, f + 0x20, &D_00653A10__0038600C);
+  func_00457FF4__0038600C(f, f + 0x10);
+  func_00457DD0__0038600C(f + 0x10, 2);
+  func_00457DD0__0038600C(f + 0x20, 2);
+  if (s < 10) func_0045801C__0038600C(f, &D_00652060__0038600C);
+  func_00457D84__0038600C(f + 0x30, s, &D_00653A10__0038600C, 0x63, parg4, parg5, parg6, parg7);
+  func_004583F4__0038600C(f + 0x10, f + 0x30, &D_00652048__0038600C);
+  func_00457FF4__0038600C(f, f + 0x10);
+  func_00457DD0__0038600C(f + 0x10, 2);
+  func_00457DD0__0038600C(f + 0x30, 2);
+  if (frac < 10) func_0045801C__0038600C(f, &D_00652060__0038600C);
+  func_00457D84__0038600C(f + 0x10, frac, &D_00652048__0038600C, 0x63, parg4, parg5, parg6, parg7);
+  func_00457FF4__0038600C(f, f + 0x10);
+  func_00457DD0__0038600C(f + 0x10, 2);
+  func_00457CF8__0038600C(ret, f);
+  func_00457DD0__0038600C(f, 2);
+  return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_0038600C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
