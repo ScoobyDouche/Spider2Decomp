@@ -621,7 +621,83 @@ extern "C" void func_0012B85C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 80/80 seeds, cover 0.82 */
+extern "C" void func_0012B7E0__0012B898(void *, f32) __asm__("func_0012B7E0");
+extern "C" s32 func_0012BB50__0012B898(s32) __asm__("func_0012BB50");
+extern "C" f32 func_0012C0A0__0012B898(s32) __asm__("func_0012C0A0");
+extern "C" void func_0012C144__0012B898(s32) __asm__("func_0012C144");
+extern "C" void func_003134A4__0012B898(s32, s32) __asm__("func_003134A4");
+extern "C" void func_003B2514__0012B898(void *, s32) __asm__("func_003B2514");
+extern "C" s32 func_003B2A8C__0012B898(void *, s32 *, s32, u8 *) __asm__("func_003B2A8C");
+extern "C" u8 *func_00516738__0012B898(void *, s32) __asm__("func_00516738");
+extern "C" s32 func_0058B900__0012B898(s32, s32, s32, s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__0012B898(s32, s32, s32, s32) __asm__("func_0058B948");
+extern "C" void func_0012B7E0__0012B898(void *, f32) __asm__("func_0012B7E0");
+extern "C" void func_0058C688__0012B898(char *, const char *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__0012B898(char *) __asm__("func_0058F980");
+
+extern "C" s32 func_0012B898(u8 *self, s32 *arg1, s32 arg2, s32 r7, f32 k) {
+    u8 f[0x50] __attribute__((aligned(16)));
+    u8 *key = f;
+    u32 &h = *(u32 *)(f + 0x20);
+    char *name = (char *)(f + 0x24);
+    s32 &z = *(s32 *)(f + 0x40);
+    const char *s, *src = (const char *)(self + 0x10);
+    s32 i;
+    u8 *t, *o, *vt, *r;
+    z = 0;
+    s32 a1v = *arg1;
+    func_003B2514__0012B898(key, a1v);
+    key[0x1F] = 0x29;
+    for (i = 3; i >= 0; i--) *(s64 *)(f + 0x20 + 8 * i) = 0;
+    h = 0;
+    for (s = src; *s != 0; s++) {
+        u32 rr = (h >> 27) | (h << 5);
+        s32 c = *s;
+        c = func_0058B900__0012B898(c, a1v, arg2, r7) != 0 ? func_0058B948__0012B898(*s, a1v, arg2, r7) : *s;
+        h = rr ^ c;
+    }
+    func_0058C688__0012B898(name, src, 0x1B);
+    func_0058F980__0012B898(name);
+    t = func_00516738__0012B898(&h, 1);
+    *(u8 **)(self + 8) = t;
+    if (t == 0) return 0;
+    o = *(u8 **)(*(u8 **)(*(u8 **)self + 0x6C) + 4);
+    vt = *(u8 **)o;
+    r = ((u8 *(*)(u8 *, u8 *, u8 *))*(void **)(vt + 0x354))(o + *(s16 *)(vt + 0x350), vt, o);
+    t = *(u8 **)(self + 8);
+    if (*(s32 *)(t + 4) == 0) return 0;
+    {
+        u32 n = *(u32 *)(*(u8 **)(t + 8) + 4);
+        u32 j;
+        if (n != *(u32 *)(r + 8)) return 0;
+        for (j = 0; j < n; j++) {
+            if (*(s32 *)(*(u8 **)(*(u8 **)(r + 0xC) + j * 8 + 4) + 0x3C) == 0) {
+                *(s32 *)(*(u8 **)(*(u8 **)(*(u8 **)(self + 8) + 8) + 8) + j * 0x88 + 4) = 0;
+            }
+            n = *(u32 *)(r + 8);
+        }
+    }
+    {
+        s32 q = func_003B2A8C__0012B898(key, &z, 0, r);
+        if (q == 0) return 0;
+        q = func_0012BB50__0012B898(q);
+        *(s32 *)(self + 4) = q;
+        func_0012C144__0012B898(q);
+    }
+    func_003134A4__0012B898(*(s32 *)(*(u8 **)(*(u8 **)self + 0x6C) + 4) + 0xA8, 2);
+    *(f32 *)(self + 0x38) = k;
+    *(s32 *)(self + 0x30) = 0;
+    *(s32 *)(self + 0x34) = arg2;
+    if (arg2 != 0) {
+        func_0012B7E0__0012B898(self, func_0012C0A0__0012B898(*(s32 *)(self + 4)) + *(f32 *)(self + 0x38));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012B898);
+#endif
 
 extern "C" f32 func_0012C0A0__0012BAC8(s32) __asm__("func_0012C0A0");
 extern "C" s32 func_0012BAC8(void *arg0)
