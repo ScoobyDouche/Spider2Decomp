@@ -489,7 +489,42 @@ extern "C" void func_0011FAEC(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0011EF34", func_0011FAEC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 19/19 seeds, cover 1.00 */
+/* hand repair: s32* += 4 stride bug; vcall a1..a3 = loop leftovers */
+typedef u8 *(*vf_0011FCC4)(void *, void *, s32, void *);
+
+extern "C" void func_0011FCC4(u8 *p) {
+    s32 i, k;
+    *(s8 *)(p + 0x142) = 0;
+    *(s32 *)(p + 0x128) = 0;
+    *(s32 *)(p + 0x12c) = 0;
+    *(s8 *)(p + 0x143) = 0;
+    for (i = 0; i < 2; i++) {
+        *(s32 *)(p + 0x88 + i * 0x30 + 0xc) = 0;
+        *(s32 *)(p + 0x80 + i * 4) = 0;
+        *(s8 *)(p + 0x13c + i + 2) = 0;
+        *(s8 *)(p + 0x13c + i + 4) = 0;
+        *(s8 *)(p + 0x13c + i) = 0;
+        s32 *q = (s32 *)(p + 0x14 + i * 0x30);
+        for (k = 0; k < 4; k++) {
+            q[0] = 0; q[1] = 0; q[2] = 0;
+            q += 3;
+        }
+    }
+    for (k = 0; k < 4; k++) p[0x138 + k] = 0;
+    *(s32 *)(p + 0x74) = 0;
+    *(s32 *)(p + 0x7c) = 0;
+    *(s32 *)(p + 0x78) = 0;
+    u8 *vt = *(u8 **)(p + 0x10);
+    u8 *o = ((vf_0011FCC4)*(void **)(vt + 0x6c))(p + *(s16 *)(vt + 0x68), p + 0xe8, -1, p + 0x88);
+    u8 *vo = *(u8 **)o;
+    s32 r = ((s32 (*)(void *, s32, s32, void *))*(void **)(vo + 0x84))(o + *(s16 *)(vo + 0x80), 0, -1, p + 0x88);
+    *(s8 *)(p + 0x144) = (r ^ 1) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0011EF34", func_0011FCC4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0011EF34", func_0011FDD4);
 

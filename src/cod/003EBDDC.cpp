@@ -1,7 +1,51 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 133/133 seeds, cover 0.79 */
+extern "C" u8 *D_005E2710__003EBDDC __asm__("D_005E2710");
+extern "C" u8 D_00661078__003EBDDC[] __asm__("D_00661078");
+extern "C" u8 *func_00108BBC__003EBDDC(s32, void *) __asm__("func_00108BBC");
+extern "C" void func_002FA2C4__003EBDDC(s32, s32, s32) __asm__("func_002FA2C4");
+extern "C" void func_003B239C__003EBDDC(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__003EBDDC(void *, void *, s32) __asm__("func_003B2608");
+typedef s32 (*vfn_003EBDDC)(u8 *, s32, s32, s32);
+
+extern "C" void func_003EBDDC(s32 parg0, s32 parg1, s32 parg2, s32 parg3) {
+  u8 buf[0x20] __attribute__((aligned(16)));
+  u8 *g = D_005E2710__003EBDDC;
+  if (g == 0) return;
+  u8 *o = *(u8 **)(g + 0x1c8);
+  if (o == 0) return;
+  s32 a1 = parg1, a2 = parg2;
+  u8 *vt = *(u8 **)o;
+  if (((vfn_003EBDDC)*(void **)(vt + 0x21c))(o + *(s16 *)(vt + 0x218), a1, a2, parg3) != 0) {
+    vt = *(u8 **)o;
+    s32 r = ((vfn_003EBDDC)*(void **)(vt + 0x224))(o + *(s16 *)(vt + 0x220), a1, a2, parg3);
+    vt = *(u8 **)o;
+    u8 *q = (u8 *)((vfn_003EBDDC)*(void **)(vt + 0x224))(o + *(s16 *)(vt + 0x220), a1, a2, parg3);
+    a1 = *(s32 *)(q + 0x180);
+    a2 = 0;
+    func_002FA2C4__003EBDDC(r, a1, 0);
+  }
+  vt = *(u8 **)o;
+  u8 *res;
+  if (((vfn_003EBDDC)*(void **)(vt + 0x20c))(o + *(s16 *)(vt + 0x208), a1, a2, parg3) != 0) {
+    u8 *o2 = *(u8 **)(D_005E2710__003EBDDC + 0x1c8);
+    vt = *(u8 **)o2;
+    s32 r = ((vfn_003EBDDC)*(void **)(vt + 0x214))(o2 + *(s16 *)(vt + 0x210), (s32)o2, a2, parg3);
+    func_003B239C__003EBDDC(buf);
+    func_003B2608__003EBDDC(buf, D_00661078__003EBDDC, 0x2f);
+    res = func_00108BBC__003EBDDC(r, buf);
+  } else res = 0;
+  if (res != 0) {
+    *(s32 *)(res + 0x55c) = 0;
+    *(s32 *)(res + 0x550) = 0;
+  }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EBDDC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 23/23 seeds, cover 0.95 */

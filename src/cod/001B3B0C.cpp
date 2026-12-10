@@ -680,7 +680,45 @@ extern "C" void func_001BAB7C(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BAB7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 45/45 seeds, cover 1.00 */
+/* hand repair: float/int arg split (EABI), float globals */
+extern "C" f32 D_00631304__001BAC44 __asm__("D_00631304");
+extern "C" f32 D_005E54A4__001BAC44 __asm__("D_005E54A4");
+extern "C" f32 D_00631308__001BAC44 __asm__("D_00631308");
+extern "C" f32 D_0063130C__001BAC44 __asm__("D_0063130C");
+extern "C" f32 D_00631310__001BAC44 __asm__("D_00631310");
+extern "C" f32 D_00631314__001BAC44 __asm__("D_00631314");
+extern "C" void func_00230EA0__001BAC44(void *, f32, f32) __asm__("func_00230EA0");
+extern "C" s32 func_00232450__001BAC44(void *, void *) __asm__("func_00232450");
+extern "C" void *func_00235CF4__001BAC44(void *, void *) __asm__("func_00235CF4");
+extern "C" void func_00235D50__001BAC44(void *, void *, s32, s32, f32, f32) __asm__("func_00235D50");
+extern "C" s32 func_002380B4__001BAC44(void *, void *) __asm__("func_002380B4");
+extern "C" void func_00239200__001BAC44(void *, s32, f32, f32) __asm__("func_00239200");
+extern "C" void func_00239298__001BAC44(void *, s32, f32, f32) __asm__("func_00239298");
+extern "C" void *func_003C7EA0__001BAC44(s32) __asm__("func_003C7EA0");
+
+extern "C" void func_001BAC44(u8 *p) {
+    u32 fr[4];
+    *(u32 *)(p + 0xdc) = 1;
+    f32 k = D_00631304__001BAC44;
+    *(u32 *)(*(u8 **)(p + 8) + 0xc0) |= 1;
+    void *m = func_003C7EA0__001BAC44(0x30);
+    void *o = func_00235CF4__001BAC44(m, *(void **)(p + 8));
+    fr[0] = 0;
+    fr[2] = 0;
+    *(f32 *)&fr[1] = D_005E54A4__001BAC44 * D_00631308__001BAC44;
+    func_00235D50__001BAC44(o, fr, 1, 0, D_0063130C__001BAC44, D_00631310__001BAC44);
+    *(s32 *)(p + 0xd8) = func_00232450__001BAC44(*(void **)(p + 8), o);
+    func_00230EA0__001BAC44(*(void **)(p + 8), k, *(f32 *)(p + 0xc) * D_00631314__001BAC44);
+    void *a = *(void **)(p + 4);
+    s32 r = func_002380B4__001BAC44(a, *(void **)(p + 8));
+    func_00239200__001BAC44(a, r, 0.0f, k);
+    func_00239298__001BAC44(a, r, 0.0f, k);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BAC44);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

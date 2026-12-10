@@ -1,7 +1,53 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" s8 D_005DECD0__00100200 __asm__("D_005DECD0");
+extern "C" s32 D_005DECC4__00100200 __asm__("D_005DECC4");
+extern "C" s32 D_005DECC8__00100200 __asm__("D_005DECC8");
+extern "C" s32 D_005DF0DC__00100200 __asm__("D_005DF0DC");
+extern "C" s32 D_005DF0EC__00100200 __asm__("D_005DF0EC");
+extern "C" s32 D_005DF0D0__00100200 __asm__("D_005DF0D0");
+extern "C" void func_0010C1EC__00100200(void *) __asm__("func_0010C1EC");
+extern "C" void func_0010D8AC__00100200(void *) __asm__("func_0010D8AC");
+extern "C" void func_0010DAA0__00100200(void *) __asm__("func_0010DAA0");
+extern "C" void func_0010DC28__00100200(void *) __asm__("func_0010DC28");
+extern "C" s32 func_003128D0__00100200(void *, s32) __asm__("func_003128D0");
+extern "C" void func_00312930__00100200(void *) __asm__("func_00312930");
+typedef u8 *(*vf_00100200)(u8 *, void *);
+
+static inline u8 *get_00100200(u8 *p) {
+  u8 *vt = *(u8 **)p;
+  return ((vf_00100200)*(void **)(vt + 0x214))(p + *(s16 *)(vt + 0x210), vt);
+}
+static inline u8 *vc_00100200(u8 *o, s32 slot) {
+  u8 *vt = *(u8 **)o;
+  void *fn = *(void **)(vt + slot + 4);
+  return ((vf_00100200)fn)(o + *(s16 *)(vt + slot), fn);
+}
+
+extern "C" void func_00100200(u8 *p) {
+  if (D_005DECD0__00100200 != 0) return;
+  if (p == 0) return;
+  func_003128D0__00100200(p, 0);
+  D_005DECC4__00100200 = *(s32 *)get_00100200(p);
+  func_00312930__00100200(p);
+  func_003128D0__00100200(p, 1);
+  D_005DECC8__00100200 = *(s32 *)get_00100200(p);
+  D_005DF0DC__00100200 = *(s32 *)(vc_00100200(get_00100200(p), 0x370) + 0x7c);
+  D_005DF0EC__00100200 = *(s32 *)(vc_00100200(get_00100200(p), 0x378) + 0x7c);
+  vc_00100200(get_00100200(p), 0x80);
+  D_005DF0D0__00100200 = *(s32 *)(vc_00100200(get_00100200(p), 0x98) + 0x10);
+  func_0010DC28__00100200(p);
+  func_0010D8AC__00100200(p);
+  func_0010DAA0__00100200(p);
+  func_0010C1EC__00100200(p);
+  D_005DECD0__00100200 = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00100200", func_00100200);
+#endif
 
 extern "C" void func_001003AC(void) {
 }

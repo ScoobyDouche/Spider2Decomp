@@ -400,7 +400,39 @@ extern "C" s32 func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4,
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6D94);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 62/62 seeds, cover 1.00 */
+typedef void (*sfn_003D6DE4)(f32 *, u8 *, u8 *, u8 *);
+typedef f32 (*ffn_003D6DE4)(u8 *, u8 *, u8 *, u8 *);
+
+extern "C" void func_003D6DE4(u8 *p, u8 *o, f32 *out, f32 *out2) {
+  f32 v[4] __attribute__((aligned(16)));
+  u8 *vt;
+  s32 m = *(s32 *)(p + 100);
+  u8 *self1, *self;
+  void *fn;
+  if (m == 0) {
+    vt = *(u8 **)o;
+    self1 = o + *(s16 *)(vt + 0x368);
+    ((sfn_003D6DE4)*(void **)(vt + 0x36c))(v, self1, (u8 *)out, (u8 *)out2);
+    out[0] = v[0]; out[2] = v[2]; out[1] = v[1];
+    vt = *(u8 **)o;
+    self = o + *(s16 *)(vt + 0x360);
+    fn = *(void **)(vt + 0x364);
+  } else if (m == 1) {
+    vt = *(u8 **)o;
+    self1 = o + *(s16 *)(vt + 0x4d0);
+    ((sfn_003D6DE4)*(void **)(vt + 0x4d4))(v, self1, (u8 *)out, (u8 *)out2);
+    out[0] = v[0]; out[2] = v[2]; out[1] = v[1];
+    vt = *(u8 **)o;
+    self = o + *(s16 *)(vt + 0x4c8);
+    fn = *(void **)(vt + 0x4cc);
+  } else return;
+  *out2 = ((ffn_003D6DE4)fn)(self, self1, (u8 *)out, (u8 *)out2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6DE4);
+#endif
 
 struct L_3D6 { char pad[0x400]; s32 arr[5]; s32 n; };
 extern "C" s32 func_003D5B8C__003D6EB8(s32, s32, s32, s32) __asm__("func_003D5B8C");

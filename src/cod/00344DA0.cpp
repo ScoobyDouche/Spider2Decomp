@@ -35,7 +35,39 @@ extern "C" s32 func_00344E20(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 47/47 seeds, cover 0.98 */
+extern "C" u32 func_00344E4C(u8 *p, s32 add) {
+  u8 *s = *(u8 **)(p + 4);
+  u32 v = *(u32 *)(p + 0x1c) + add;
+  u32 idx = *(u32 *)(p + 8);
+  *(u32 *)(p + 0x1c) = v;
+  if (!(idx < *(u32 *)(s + 8))) return 0;
+  if (v < *(u32 *)(p + 0xc)) return 1;
+  idx++;
+  *(u32 *)(p + 8) = idx;
+  v = v + 2 - *(u32 *)(p + 0xc);
+  *(u32 *)(p + 0x1c) = v;
+  if (idx < *(u32 *)(s + 8)) {
+    if (!(v < *(u32 *)(*(u8 **)(s + 0xc) + idx * 16))) {
+      do {
+        idx = *(u32 *)(p + 8);
+        v = *(u32 *)(p + 0x1c) + 2 - *(u32 *)(*(u8 **)(s + 0xc) + idx * 16);
+        idx++;
+        *(u32 *)(p + 8) = idx;
+        *(u32 *)(p + 0x1c) = v;
+      } while (idx < *(u32 *)(s + 8) && !(v < *(u32 *)(*(u8 **)(s + 0xc) + idx * 16)));
+    }
+  }
+  u8 *src = *(u8 **)(*(u8 **)(p + 4) + 0xc) + *(u32 *)(p + 8) * 16;
+  s64 tmp[2];
+  __builtin_memcpy(tmp, src, 16);
+  __builtin_memcpy(p + 0xc, tmp, 16);
+  return (u32)tmp[0];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00344DA0", func_00344E4C);
+#endif
 
 struct E_00344F50 { s32 a, b, c, d; };
 struct O_00344F50 { s32 a; s32 b; u32 n; E_00344F50 *p; };

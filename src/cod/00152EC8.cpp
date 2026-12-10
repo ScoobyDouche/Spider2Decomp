@@ -76,4 +76,42 @@ extern "C" void func_00153114(void) {
     func_0015282C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" s32 func_0013D758__00153130(s32, void *, void *) __asm__("func_0013D758");
+extern "C" f32 *func_0014BB68__00153130(void *) __asm__("func_0014BB68");
+extern "C" void func_001524A0__00153130(void *, void *, void *, f32) __asm__("func_001524A0");
+
+extern "C" void func_00153130(u8 *p, f32 fa, s32 parg1, s32 parg2, s32 parg3) {
+  u8 f[0x20] __attribute__((aligned(16)));
+  u8 *vt = *(u8 **)(p + 0x10);
+  u8 *o = ((u8 *(*)(u8 *, s32, s32, s32, f32))*(void **)(vt + 0x6c))(p + *(s16 *)(vt + 0x68), parg1, parg2, parg3, fa);
+  vt = *(u8 **)o;
+  void *fn = *(void **)(vt + 0x214);
+  u8 *o2 = ((u8 *(*)(u8 *, void *, f32))fn)(o + *(s16 *)(vt + 0x210), fn, fa);
+  f32 *v = (f32 *)(p + 0x74);
+  if (func_0013D758__00153130(*(s32 *)(o2 + 0x44), v, f) != 0) {
+    f32 *a = (f32 *)f;
+    f32 x = -a[0], y = -a[1], z = -a[2];
+    v[0] = x; *(f32 *)(f + 0x10) = x;
+    v[1] = y; v[2] = z;
+    *(f32 *)(f + 0x14) = y;
+    *(f32 *)(f + 0x18) = z;
+    f32 *q = func_0014BB68__00153130(p);
+    f32 *w = (f32 *)(p + 0x68);
+    f32 ny = q[1] + v[1];
+    f32 nz = q[2] + v[2];
+    f32 nx = q[0] + v[0];
+    *(f32 *)(f + 0x14) = ny;
+    *(f32 *)(f + 0x18) = nz;
+    w[0] = nx; *(f32 *)(f + 0x10) = nx;
+    w[1] = ny;
+    w[2] = nz;
+    vt = *(u8 **)(p + 0x10);
+    ((void (*)(u8 *, void *, s32, f32))*(void **)(vt + 0xfc))(p + *(s16 *)(vt + 0xf8), v, 1, fa);
+  }
+  func_001524A0__00153130(p, v, f, fa);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00152EC8", func_00153130);
+#endif

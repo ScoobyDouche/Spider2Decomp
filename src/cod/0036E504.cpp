@@ -201,4 +201,30 @@ extern "C" void func_0036EAD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" f32 D_006547D4__0036EAEC __asm__("D_006547D4");
+extern "C" f32 D_006547D8__0036EAEC __asm__("D_006547D8");
+extern "C" f32 D_006547DC__0036EAEC __asm__("D_006547DC");
+extern "C" u8 D_00656FE8__0036EAEC[] __asm__("D_00656FE8");
+extern "C" s32 func_0034C2A8__0036EAEC(s32, s32, s32, s32, s32, s32, u32, f32, f32, f32) __asm__("func_0034C2A8");
+extern "C" void func_0036EDC0__0036EAEC(void *) __asm__("func_0036EDC0");
+extern "C" s32 func_003C7F50__0036EAEC(s32, s32) __asm__("func_003C7F50");
+
+extern "C" u8 *func_0036EAEC(u8 *p) {
+  p[0] = 1;
+  p[0x44] = 0;
+  *(u8 **)(p + 4) = D_00656FE8__0036EAEC;
+  s32 r = func_003C7F50__0036EAEC(0x10, 0xb0);
+  s32 h = func_0034C2A8__0036EAEC(r, 0, 0, 100, 0x20, 0x200, 0xffe6d03f,
+      D_006547D4__0036EAEC, D_006547D8__0036EAEC, D_006547DC__0036EAEC);
+  p[0] = 0;
+  *(s32 *)(p + 0x3c) = h;
+  *(s32 *)(p + 0x40) = 0;
+  p[0x44] = 0;
+  func_0036EDC0__0036EAEC(p);
+  return p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036E504", func_0036EAEC);
+#endif

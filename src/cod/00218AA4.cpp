@@ -725,7 +725,40 @@ switchD_00219bb0_caseD_3:
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94 */
+extern "C" s32 func_00218060__00219BF8(void *, void *) __asm__("func_00218060");
+extern "C" void func_00218178__00219BF8(void *, void *) __asm__("func_00218178");
+extern "C" void func_00219B78__00219BF8(void *, void *, void *, void *) __asm__("func_00219B78");
+extern "C" f32 D_006393E0__00219BF8 __asm__("D_006393E0");
+extern "C" f32 D_006393E4__00219BF8 __asm__("D_006393E4");
+
+extern "C" f32 func_00219BF8__def(void *arg0, void *arg1) __asm__("func_00219BF8");
+extern "C" f32 func_00219BF8__def(void *arg0, void *arg1) {
+    u8 f[0x50] __attribute__((aligned(16)));
+#define a ((f32 *)(f + 0))
+#define b ((f32 *)(f + 0x10))
+#define d ((f32 *)(f + 0x20))
+    if (arg1 == arg0) return 0.0f;
+    func_00218178__00219BF8(arg0, a);
+    func_00218178__00219BF8(arg1, b);
+    d[0] = b[0] - a[0];
+    d[1] = b[1] - a[1];
+    d[2] = b[2] - a[2];
+    func_00219B78__00219BF8(arg0, f + 0x40, f + 0x44, f + 0x48);
+    f32 *p1 = d + *(s32 *)(f + 0x44);
+    f32 *p2 = d + *(s32 *)(f + 0x48);
+    *(s32 *)(f + 0x30) = (s32)*p1;
+    *(s32 *)(f + 0x34) = (s32)*p2;
+    s32 r = func_00218060__00219BF8(f + 0x30, p2);
+    f32 v = (f32)r;
+    if (r < 0) v += D_006393E0__00219BF8;
+    if (v <= D_006393E4__00219BF8) v = D_006393E4__00219BF8;
+    return v;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219BF8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219D0C);
 

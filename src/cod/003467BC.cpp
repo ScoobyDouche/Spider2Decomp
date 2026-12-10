@@ -1791,7 +1791,24 @@ extern "C" void func_0034C148(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C148);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: returns the whole 32-bit color (lw), not one byte; float global */
+extern "C" f32 D_00651EB8__0034C1AC __asm__("D_00651EB8");
+
+extern "C" u32 func_0034C1AC(u8 *p, u32 c) {
+    u8 a[4];
+    u8 r[4];
+    *(u32 *)a = c;
+    f32 t = *(f32 *)(p + 8) + D_00651EB8__0034C1AC;
+    s32 k;
+    for (k = 0; k < 4; k++)
+        r[k] = (s32)((f32)(s32)a[k] + t * (f32)(s32)(p[k] - a[k]));
+    return *(u32 *)r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034C1AC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.88 */

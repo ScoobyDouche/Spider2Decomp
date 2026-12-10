@@ -204,11 +204,60 @@ extern "C" void func_003453E0(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003453E0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" f32 *func_00341BF0__00345418(void *, void *) __asm__("func_00341BF0");
+extern "C" f32 D_0065194C__00345418 __asm__("D_0065194C");
+
+extern "C" void func_00345418(u8 *arg0, f32 *arg1, u8 *arg2) {
+    f32 q[4];
+    if (*(s32 *)(arg0 + 0xCC) != 0) {
+        f32 *t = func_00341BF0__00345418(arg0 + 0x174, arg0 + 0xCC);
+        arg1[0] = t[4];
+        arg1[1] = t[5];
+        arg1[2] = t[6];
+        q[0] = t[3];
+        q[1] = t[0];
+        q[2] = t[1];
+        q[3] = t[2];
+    } else {
+        arg1[0] = arg1[1] = arg1[2] = 0.0f;
+        q[0] = D_0065194C__00345418;
+        q[1] = q[2] = q[3] = 0.0f;
+    }
+    __builtin_memcpy(arg2, q, 16);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345418);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345508);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* hand repair: quaternion copied to an unaligned destination (ldl/sdl), vec3 to arg1 */
+extern "C" f32 D_00651950__00345594 __asm__("D_00651950");
+extern "C" f32 *func_00341BF0__00345594(void *, void *) __asm__("func_00341BF0");
+struct q_00345594 { f32 v[4]; } __attribute__((packed));
+
+extern "C" void func_00345594(u8 *p, f32 *out, q_00345594 *q) {
+    f32 t[4];
+    if (*(s32 *)(p + 0xcc) != 0) {
+        f32 *r = func_00341BF0__00345594(p + 0x180, p + 0xcc);
+        out[0] = r[4];
+        out[1] = r[5];
+        out[2] = r[6];
+        t[0] = r[3]; t[1] = r[0]; t[2] = r[1]; t[3] = r[2];
+    } else {
+        t[0] = D_00651950__00345594;
+        out[0] = out[1] = out[2] = 0.0f;
+        t[1] = t[2] = t[3] = 0.0f;
+    }
+    q->v[0] = t[0]; q->v[1] = t[1]; q->v[2] = t[2]; q->v[3] = t[3];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345594);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345684);
 

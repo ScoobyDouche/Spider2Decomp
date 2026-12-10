@@ -338,7 +338,34 @@ extern "C" void func_003E1F48(s32, s32 arg1, s32 arg2) {
     func_003E2050__003E1F48(arg1, arg2);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 66/66 seeds, cover 1.00 */
+extern "C" u8 *D_005E4FFC__003E1F68 __asm__("D_005E4FFC");
+extern "C" u8 *D_005E5004__003E1F68 __asm__("D_005E5004");
+extern "C" void func_003E11F8__003E1F68(s32, u8 *, s32) __asm__("func_003E11F8");
+
+extern "C" s32 func_003E1F68(s32 param_1, u8 *p, s32 param_3) {
+  if (D_005E4FFC__003E1F68 == 0) return 0;
+  if (p[1] == 0) return 0;
+  s32 i = 0;
+  s16 *q = (s16 *)(p + 2);
+  do {
+    s32 s = *q;
+    u64 bit = (u64)1 << (s & 0x3f);
+    u64 *w = (u64 *)(D_005E5004__003E1F68 + (s >> 6) * 8);
+    u64 v = *w;
+    if ((v & bit) == 0) {
+      *w = v | bit;
+      func_003E11F8__003E1F68(param_3, D_005E4FFC__003E1F68 + s * 0x34, s);
+    }
+    i++;
+    q++;
+  } while (i < p[1]);
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1F68);
+#endif
 
 extern "C" void func_003E2050(void) {
 }

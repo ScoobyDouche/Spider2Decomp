@@ -18,7 +18,30 @@ extern "C" void func_0038D214(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038D214", func_0038D270);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 17/17 seeds, cover 1.00 */
+/* hand repair: virtual calls get a1 / a2 = object or vt+0x98 / a3 = incoming */
+typedef void (*vf_0038D320)(void *, s32, void *, s32);
+
+extern "C" void func_0038D320(u8 *p, s32 arg1, s32 parg2, s32 parg3) {
+    u8 *o, *vt;
+    s32 v;
+    o = *(u8 **)(p + 0x6c); vt = *(u8 **)(o + 0x4c);
+    ((vf_0038D320)*(void **)(vt + 0x9c))(o + *(s16 *)(vt + 0x98), arg1, o, parg3);
+    o = *(u8 **)(p + 0x70); vt = *(u8 **)(o + 0x4c);
+    ((vf_0038D320)*(void **)(vt + 0x9c))(o + *(s16 *)(vt + 0x98), arg1, o, parg3);
+    o = *(u8 **)(p + 0x74); vt = *(u8 **)(o + 0x4c);
+    v = 0;
+    if (arg1 != 0) v = *(s32 *)(p + 0xc) == *(s32 *)p;
+    ((vf_0038D320)*(void **)(vt + 0x9c))(o + *(s16 *)(vt + 0x98), v, vt + 0x98, parg3);
+    o = *(u8 **)(p + 0x78); vt = *(u8 **)(o + 0x4c);
+    v = 0;
+    if (arg1 != 0) v = *(s32 *)(p + 0xc) != *(s32 *)p;
+    ((vf_0038D320)*(void **)(vt + 0x9c))(o + *(s16 *)(vt + 0x98), v, vt + 0x98, parg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038D214", func_0038D320);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 69/69 seeds, cover 1.00 */

@@ -421,7 +421,27 @@ extern "C" s32 func_00314684(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 100/100 seeds, cover 0.94 */
+typedef u8 *(*vfn_003146B4)(u8 *, u32, s32, s32);
+typedef s32 (*vfni_003146B4)(u8 *, void *, s32, s32);
+
+extern "C" void func_003146B4(u8 *p, u32 param_2, s32 param_3, s32 parg3) {
+  u8 *vt = *(u8 **)p;
+  if (((vfn_003146B4)*(void **)(vt + 0x3dc))(p + *(s16 *)(vt + 0x3d8), param_2, param_3, parg3) == 0) return;
+  vt = *(u8 **)p;
+  u8 *o = ((vfn_003146B4)*(void **)(vt + 0x3dc))(p + *(s16 *)(vt + 0x3d8), param_2, param_3, parg3);
+  u8 *vt2 = *(u8 **)(o + 0xc);
+  void *fn = *(void **)(vt2 + 0x64);
+  if (((vfni_003146B4)fn)(o + *(s16 *)(vt2 + 0x60), fn, param_3, parg3) != 2) return;
+  vt = *(u8 **)p;
+  o = ((vfn_003146B4)*(void **)(vt + 0x3dc))(p + *(s16 *)(vt + 0x3d8), (u32)fn, param_3, parg3);
+  if (param_3 == 0) *(u32 *)(o + 8) &= ~param_2;
+  else *(u32 *)(o + 8) |= param_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003146B4);
+#endif
 
 /* m2c --context */
 extern "C" void func_0030AD58__00314774(void *) __asm__("func_0030AD58");

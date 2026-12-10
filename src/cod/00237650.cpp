@@ -124,7 +124,41 @@ extern "C" int func_00238230(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238230);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 82/82 seeds, cover 0.99 */
+extern "C" f32 D_00682710__0023828C[4] __asm__("D_00682710");
+extern "C" f32 D_0063A904__0023828C __asm__("D_0063A904");
+extern "C" s32 func_002381BC__0023828C(void *, s32) __asm__("func_002381BC");
+extern "C" s32 func_0058E6C8__0023828C() __asm__("func_0058E6C8");
+
+extern "C" s32 func_0023828C(u8 *p, f32 a, f32 b, f32 c, f32 d) {
+  f32 *w = D_00682710__0023828C;
+  w[0] = func_002381BC__0023828C(p, 0) != 0 ? a : 0.0f;
+  w[1] = func_002381BC__0023828C(p, 1) != 0 ? b : 0.0f;
+  w[2] = func_002381BC__0023828C(p, 2) != 0 ? c : 0.0f;
+  w[3] = func_002381BC__0023828C(p, 3) != 0 ? d : 0.0f;
+  f32 sum = 0.0f;
+  s32 i;
+  for (i = 0; i < 4; i++)
+    if (0.0f < w[i]) sum += w[i];
+  u32 idx = (u32)-1;
+  if (0.0f < sum) {
+    s32 r = func_0058E6C8__0023828C();
+    f32 t = sum * ((f32)r * D_0063A904__0023828C);
+    f32 acc = 0.0f;
+    for (i = 0; i < 4; i++) {
+      if (0.0f < w[i]) {
+        acc += w[i];
+        if (t <= acc) { idx = i; break; }
+      }
+    }
+  }
+  if (idx < 4) return *(s32 *)(p + idx * 4 + 0x18);
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_0023828C);
+#endif
 
 /* ghidra */
 typedef s32 code(...);

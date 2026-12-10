@@ -894,7 +894,35 @@ block_4:
     return func_001599C8(temp_2, M2C_FIELD(arg0, s32 *, 0x334));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 68/68 seeds, cover 1.00 */
+extern "C" u8 *func_001599C8__001E6994(void *, s32) __asm__("func_001599C8");
+extern "C" void func_00200350__001E6994(void *) __asm__("func_00200350");
+
+extern "C" void func_001E6994(u8 *arg0, s32 arg1, s32 parg2, s32 parg3) {
+    s64 sp[2];
+    s32 *t = (s32 *)(arg0 + 0x2BC + arg1 * 0x38);
+    s32 v = *t;
+    u8 *o, *vt;
+    if (v == 0) return;
+    o = *(u8 **)(arg0 + 0x20);
+    vt = *(u8 **)(o + 0x10);
+    if (((s32 (*)(u8 *, s32, u8 *, s32))*(void **)(vt + 0xc))(o + *(s16 *)(vt + 8), v, o, parg3) != 0) {
+        u8 *o2 = func_001599C8__001E6994(*(void **)(arg0 + 0x20), *t);
+        vt = *(u8 **)(o2 + 0x10);
+        if (((s32 (*)(u8 *))*(void **)(vt + 0xac))(o2 + *(s16 *)(vt + 0xa8)) != 0) {
+            func_00200350__001E6994(o2);
+            return;
+        }
+        o = *(u8 **)(arg0 + 0x20);
+        vt = *(u8 **)(o + 0x10);
+        ((void (*)(void *, u8 *, s32, u8 *))*(void **)(vt + 0x24))(sp, o + *(s16 *)(vt + 0x20), *t, o);
+    }
+    *t = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6994);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6A5C);
 

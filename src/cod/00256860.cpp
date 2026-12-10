@@ -100,7 +100,38 @@ extern "C" void func_00256860(void *param_1,float param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256860);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* hand repair: object = func_00419D04 result; virtual call after branch target gets path-dependent a1..a3 */
+extern "C" s64 D_00683448__00256AD8[4] __asm__("D_00683448");
+extern "C" u8 *func_0013E0E4__00256AD8(void *) __asm__("func_0013E0E4");
+extern "C" u8 *func_00419D04__00256AD8(void *) __asm__("func_00419D04");
+
+extern "C" void func_00256AD8(u8 *p) {
+    u8 *sp[4];
+    u8 *a = func_0013E0E4__00256AD8(p);
+    u8 *vt = *(u8 **)a;
+    sp[0] = ((u8 *(*)(void *, s32))*(void **)(vt + 0x48c))(a + *(s16 *)(vt + 0x488), 2);
+    u8 *r = func_00419D04__00256AD8(sp);
+    s64 *dst = (s64 *)(r + 0x20);
+    s64 *src = D_00683448__00256AD8;
+    s32 a1 = 2;
+    if (dst != src) {
+        u32 i = 0;
+        do {
+            i++;
+            *dst++ = *src++;
+        } while (i < 4);
+        a1 = i;
+    }
+    u8 *vt2 = *(u8 **)(r + 0x70);
+    u8 *o2 = r + *(s16 *)(vt2 + 0x40);
+    f32 v = ((f32 (*)(void *, s32, void *, void *))*(void **)(vt2 + 0x3c))(r + *(s16 *)(vt2 + 0x38), a1, src, r);
+    ((void (*)(void *, f32))*(void **)(vt2 + 0x44))(o2, v * *(f32 *)(p + 0x744));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256AD8);
+#endif
 
 extern "C" s32 func_00256BA0(void *arg0) {
     s32 var_2;

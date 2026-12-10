@@ -68,7 +68,42 @@ extern "C" void func_0034E5A0(void *arg0, f32 fparg0, f32 fparg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034E3C8", func_0034E5A0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 52/52 seeds, cover 1.00 */
+extern "C" f32 D_0065207C__0034E600 __asm__("D_0065207C");
+
+extern "C" void func_0034E600(u8 *p, f32 dt, s32 parg1, s32 parg2, s32 parg3) {
+  f32 lim, top;
+  s32 n;
+  if (*(s8 *)(p + 0xe4) == 0) return;
+  f32 old = *(f32 *)(p + 0xe0);
+  *(f32 *)(p + 0xe0) = old + dt;
+  if (*(s8 *)(p + 0xe5) != 0) {
+    n = *(s32 *)(p + 0xd4);
+    lim = (f32)(n << 1) + (f32)*(s32 *)(p + 0xc8) * *(f32 *)(p + 0xbc);
+  } else {
+    n = *(s32 *)(p + 0xd4);
+    f32 fn = (f32)n;
+    lim = (f32)*(s32 *)(p + 0xc8) * *(f32 *)(p + 0xbc) - fn;
+    if (lim < fn) lim = fn;
+  }
+  if (*(s8 *)(p + 0xe5) == 0) top = 0.0f;
+  else top = (f32)n;
+  if (top < *(f32 *)(p + 0xe0)) *(f32 *)(p + 0xe0) = top;
+  lim = -lim;
+  if (*(f32 *)(p + 0xe0) < lim) *(f32 *)(p + 0xe0) = lim;
+  u8 *vt = *(u8 **)(p + 0x4c);
+  ((void (*)(u8 *, s32, s32, s32, f32, f32))*(void **)(vt + 0x25c))(p + *(s16 *)(vt + 0x258), parg1, parg2, parg3, 0.0f, *(f32 *)(p + 0xe0) - old);
+  f32 k = D_0065207C__0034E600;
+  f32 bc = *(f32 *)(p + 0xbc);
+  s32 i = (s32)(-*(f32 *)(p + 0xe0) / bc);
+  f32 q = (f32)*(s32 *)(p + 0xd4) / bc;
+  *(s32 *)(p + 0xd8) = i;
+  *(s32 *)(p + 0xdc) = (s32)((f32)i + q + k);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034E3C8", func_0034E600);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -232,4 +232,23 @@ extern "C" u8 *func_003EDB7C(u8 *p, s32 arg1, s32 arg2, s32 parg3, s32 parg4, s3
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDB7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" void func_003ED0A8__003EDD10(void *, s32) __asm__("func_003ED0A8");
+extern "C" f32 D_006865E0__003EDD10[16] __asm__("D_006865E0");
+
+extern "C" u32 func_003EDD10(u8 *arg0, s32 arg1) {
+    u32 m = *(u32 *)(arg0 + 4) & 0x400000;
+    if (m != 0) return m;
+    func_003ED0A8__003EDD10(arg0, arg1);
+    *(s8 *)(arg0 + 0x180) = 0;
+    *(s8 *)(arg0 + 0x169) = 0;
+    f32 *d = (f32 *)(arg0 + 0xE0);
+    f32 *s = D_006865E0__003EDD10;
+    s32 i;
+    for (i = 0; i < 16; i++) d[i] = s[i];
+    return (u32)s;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDD10);
+#endif

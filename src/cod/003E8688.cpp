@@ -313,7 +313,20 @@ extern "C" void func_003E9B8C(s32 arg0) {
     func_003E98C8__003E9B8C(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 53/53 seeds, cover 1.00 */
+extern "C" s32 func_003E9BD0(s16 *a, u8 *pb) {
+  s32 i;
+  for (i = 0; i < 6; i++) {
+    s16 b = (s16)(pb[2 * i] | (pb[2 * i + 1] << 8));
+    if (a[i] < b) return 0;
+    if (b < a[i]) return 1;
+  }
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9BD0);
+#endif
 
 /* ghidra */
 typedef void code_003E9CBC(...);

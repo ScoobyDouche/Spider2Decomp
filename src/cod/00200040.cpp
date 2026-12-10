@@ -95,7 +95,37 @@ extern "C" void func_002001C8(void *arg0) {
     func_001C0A84__002001C8(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 52/52 seeds, cover 1.00 */
+/* hand repair: vcall a1 = p->0x44 object, NaN-correct compare, a2/a3 passed through */
+extern "C" void func_001C0AB0__00200250(void *) __asm__("func_001C0AB0");
+extern "C" s32 func_00200040__00200250(void *) __asm__("func_00200040");
+
+extern "C" void func_00200250(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+    func_001C0AB0__00200250(p);
+    if (*(s32 *)(p + 0x48) >= 0) *(u32 *)(*(u8 **)(p + 0x44) + 0x138) = 0;
+    *(u8 *)(p + 0x4c) = 0;
+    u8 *o = *(u8 **)(p + 0x44);
+    if (*(s8 *)(o + 0x3b0) != 0) {
+        if (func_00200040__00200250(p) == 0) { *(u8 *)(p + 0x4c) = 0; return; }
+        *(u8 *)(p + 0x4c) = 1;
+        return;
+    }
+    if (!(*(f32 *)(p + 0x38) <= 0.0f)) return;
+    u8 *vo = *(u8 **)o;
+    u8 *vt = *(u8 **)(p + 0x10);
+    s32 r = ((s32 (*)(void *, void *, s32, s32))*(void **)(vt + 0x6c))(p + *(s16 *)(vt + 0x68), o, parg2, parg3);
+    ((void (*)(void *, s32))*(void **)(vo + 0x58c))(o + *(s16 *)(vo + 0x588), r);
+    o = *(u8 **)(p + 0x44);
+    if (*(s8 *)(o + 0x3b1) != 0) return;
+    if (((*(s32 *)(*(u8 **)(o + 0x110) + 0x88) >> 10) & 1) == 0) return;
+    if (func_00200040__00200250(p) == 0) return;
+    *(u8 *)(*(u8 **)(p + 0x44) + 0x3b0) = 1;
+    *(u8 *)(p + 0x4c) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00200040", func_00200250);
+#endif
 
 struct Unk00200350_0;
 struct Unk00200350_0 {

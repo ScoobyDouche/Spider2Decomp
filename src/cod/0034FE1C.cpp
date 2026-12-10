@@ -1,7 +1,38 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 102/102 seeds, cover 0.99 */
+/* hand repair: vcall takes two floats (f12/f13) from the stack result; frame at original offsets */
+extern "C" f32 D_006520B8__0034FE1C __asm__("D_006520B8");
+extern "C" u8 *D_005E5440__0034FE1C __asm__("D_005E5440");
+extern "C" void func_0051C0A4__0034FE1C(void *, void *) __asm__("func_0051C0A4");
+extern "C" void func_00579568__0034FE1C(void *, void *, void *) __asm__("func_00579568");
+
+extern "C" void func_0034FE1C(u8 *p, s32 flag) {
+    u8 fr[0x50] __attribute__((aligned(16)));
+    f32 *a = (f32 *)fr;
+    f32 *b = (f32 *)(fr + 0x10);
+    f32 *c = (f32 *)(fr + 0x40);
+    f32 k = D_006520B8__0034FE1C;
+    b[0] = *(f32 *)(p + 0xf0);
+    b[1] = *(f32 *)(p + 0xf4);
+    b[2] = *(f32 *)(p + 0xf8);
+    b[3] = k;
+    func_0051C0A4__0034FE1C(a, b);
+    u8 *vt = *(u8 **)(p + 0x4c);
+    ((void (*)(void *, f32, f32))*(void **)(vt + 0xfc))(p + *(s16 *)(vt + 0xf8), a[0], a[1]);
+    if (flag != 0) return;
+    func_00579568__0034FE1C(c, *(u8 **)(D_005E5440__0034FE1C + 4) + 0x40, b);
+    f32 d = c[2];
+    if (d == 0.0f) d = k;
+    f32 r = *(f32 *)(p + 0xfc) / d;
+    *(f32 *)(p + 0x7c) = r;
+    *(f32 *)(p + 0x78) = r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_0034FE1C);
+#endif
 
 /* m2c --context */
 extern "C" void func_0034E098__0034FF38(void *) __asm__("func_0034E098");
@@ -309,7 +340,37 @@ extern "C" void func_003504C4(void *arg0, void *arg1, void *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_003504C4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 26/26 seeds, cover 0.98 */
+/* hand repair: virtual calls at branch targets get the path's a1..a3; float arg in f12 */
+typedef void (*vf_003505D0)(void *, s32, s32, s32);
+typedef void (*vff_003505D0)(void *, s32, s32, s32, f32);
+
+extern "C" void func_003505D0(u8 *p, s32 flag, s32 a2, s32 parg3) {
+    s32 a1;
+    *(u8 *)(p + 0x24) = flag != 0;
+    u8 *o = *(u8 **)(p + 8);
+    u8 *vt = *(u8 **)(o + 0x5c);
+    u32 r = ((u32 (*)(void *, void *, s32, s32))*(void **)(vt + 0x154))(o + *(s16 *)(vt + 0x150), o, a2, parg3);
+    a1 = (s32)o;
+    if (r & 0x10) {
+        u8 *q = *(u8 **)(p + 0x20);
+        u8 *vq = *(u8 **)(q + 0x4c);
+        s8 b = *(s8 *)(p + 0x24);
+        f32 f = b ? *(f32 *)(p + 0x38) : *(f32 *)(p + 0x34);
+        ((vff_003505D0)*(void **)(vq + 0xbc))(q + *(s16 *)(vq + 0xb8), b, a2, parg3, f);
+        a1 = b;
+    }
+    u8 *vp = *(u8 **)(p + 0x40);
+    ((vf_003505D0)*(void **)(vp + 0x144))(p + *(s16 *)(vp + 0x140), a1, a2, parg3);
+    if (*(s8 *)(p + 0x24) != 0) {
+        vp = *(u8 **)(p + 0x40);
+        ((vf_003505D0)*(void **)(vp + 0x13c))(p + *(s16 *)(vp + 0x138), a2, a2, parg3);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034FE1C", func_003505D0);
+#endif
 
 /* m2c --context */
 extern "C" void func_0035069C(void *arg0, s32 arg1) {
