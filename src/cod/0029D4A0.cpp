@@ -2005,8 +2005,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A10B4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A10F4);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 113/113 seeds, cover 1.00 */
 /* ghidra */
 struct code_002A1444 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -2065,9 +2063,6 @@ extern "C" void func_002A1444(void *param_1,float param_2) {
   }
   return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A1444);
-#endif
 
 extern "C" void func_002A1550(void) {
 }

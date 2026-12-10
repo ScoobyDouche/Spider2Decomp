@@ -44,8 +44,6 @@ extern "C" void func_00242044(void *arg0) {
     func_001D42B4__00242044(arg0);
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.98 */
 /* ghidra */
 struct code__0024206C {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -93,9 +91,6 @@ extern "C" void func_0024206C(int param_1) {
   }
   return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00241A94", func_0024206C);
-#endif
 
 /* m2c --context */
 extern "C" void func_001D48B0__00242148(void *, f32) __asm__("func_001D48B0");
