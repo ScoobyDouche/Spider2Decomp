@@ -4,7 +4,53 @@ INCLUDE_ASM("asm/nonmatchings/cod/00236558", func_00236558);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00236558", func_00236748);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 44/44 seeds, cover 1.00 */
+/* hand repair: globals given asm labels; vcall gets the loop's leftover a1..a3; returns this */
+extern "C" f32 D_006829A0__002373E4[3] __asm__("D_006829A0");
+extern "C" f32 D_00682990__002373E4[3] __asm__("D_00682990");
+extern "C" s32 D_005E1CB8__002373E4 __asm__("D_005E1CB8");
+extern "C" u8 D_0063C8F0__002373E4 __asm__("D_0063C8F0");
+extern "C" void func_0013650C__002373E4(void *) __asm__("func_0013650C");
+extern "C" void func_00301784__002373E4(void *) __asm__("func_00301784");
+
+extern "C" u8 *func_002373E4(u8 *p, u8 *o) {
+    s32 i;
+    func_0013650C__002373E4(p);
+    *(u32 *)(p + 0xc) = 0;
+    *(u16 *)(p + 0x10) = 0;
+    *(void **)(p + 8) = &D_0063C8F0__002373E4;
+    p[0x13] = 0;
+    p[0x12] = 0;
+    for (i = 0; i < 4; i++) func_00301784__002373E4(p + 0x28 + i * 0x34);
+    f32 *A = D_006829A0__002373E4, *B = D_00682990__002373E4;
+    for (i = 0; i < 4; i++) {
+        u8 *q = p + 0x134 + i * 0x64;
+        f32 *f = (f32 *)q;
+        f[-15] = A[0]; f[-14] = A[1]; f[-13] = A[2];
+        f[-12] = A[0]; f[-11] = A[1]; f[-10] = A[2];
+        q[0x26] = 0; q[0x27] = 0; q[0x24] = 0; q[0x25] = 0;
+        *(u32 *)(q + 0x1c) = 0;
+        *(u32 *)(q + 0x20) = 0;
+        *(u32 *)(q + 0x10) = 0;
+        f[-6] = B[0]; f[-5] = B[1]; f[-4] = B[2];
+        f[-9] = A[0]; f[-8] = A[1]; f[-7] = A[2];
+        f[-3] = A[0]; f[-2] = A[1]; f[-1] = A[2];
+        f[0] = B[0]; f[1] = B[1];
+        *(u32 *)(q + 0xc) = 0;
+        f[2] = B[2];
+        *(u32 *)(q + 0x14) = 0;
+    }
+    if (D_005E1CB8__002373E4 == 0) {
+        u8 *vt = *(u8 **)o;
+        *(u32 *)(p + 0x14) = ((u32 (*)(void *, void *, s32, s32))*(void **)(vt + 0x214))(
+            o + *(s16 *)(vt + 0x210), B, -1, (s32)B & 0xFFFF0000);
+    }
+    return p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00236558", func_002373E4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 57/57 seeds, cover 1.00 */

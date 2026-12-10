@@ -3,7 +3,42 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00248214", func_00248214);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" f32 D_0063B0D8__00248C94 __asm__("D_0063B0D8");
+extern "C" void func_001C0A84__00248C94(void *, s32, s32, s32) __asm__("func_001C0A84");
+extern "C" void func_0022E5C8__00248C94(s32, void *, s32, s32) __asm__("func_0022E5C8");
+extern "C" void func_00230EA0__00248C94(s32, f32, f32) __asm__("func_00230EA0");
+extern "C" s32 func_002380B4__00248C94(s32, s32) __asm__("func_002380B4");
+extern "C" s32 func_00238174__00248C94(s32, s32) __asm__("func_00238174");
+extern "C" void func_002384AC__00248C94(s32, s32) __asm__("func_002384AC");
+extern "C" void func_0024424C__00248C94(void *, s32, s32, s32) __asm__("func_0024424C");
+
+extern "C" void func_00248C94(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
+  u8 fr[0x10] __attribute__((aligned(16)));
+  if (*(s32 *)(p + 0xb0) == 1) func_0024424C__00248C94(p, parg1, parg2, parg3);
+  else func_001C0A84__00248C94(p, parg1, parg2, parg3);
+  fr[3] = 0;
+  fr[0] = 0xff; fr[1] = 0xff; fr[2] = 0xff;
+  func_0022E5C8__00248C94(*(s32 *)(p + 0x50), fr, parg2, parg3);
+  fr[4] = 0xff; fr[6] = 0xff; fr[5] = 0xff; fr[7] = 0;
+  func_0022E5C8__00248C94(*(s32 *)(p + 0xa0), fr + 4, parg2, parg3);
+  s32 h = *(s32 *)(p + 0x9c);
+  if (func_00238174__00248C94(h, func_002380B4__00248C94(h, *(s32 *)(p + 0x50))) == 0) {
+    func_00230EA0__00248C94(*(s32 *)(p + 0x50), 0.0f, D_0063B0D8__00248C94);
+    h = *(s32 *)(p + 0x9c);
+    func_002384AC__00248C94(h, func_002380B4__00248C94(h, *(s32 *)(p + 0x50)));
+  }
+  h = *(s32 *)(p + 0x9c);
+  if (func_00238174__00248C94(h, func_002380B4__00248C94(h, *(s32 *)(p + 0xa0))) == 0) {
+    func_00230EA0__00248C94(*(s32 *)(p + 0xa0), 0.0f, D_0063B0D8__00248C94);
+    h = *(s32 *)(p + 0x9c);
+    func_002384AC__00248C94(h, func_002380B4__00248C94(h, *(s32 *)(p + 0xa0)));
+  }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00248214", func_00248C94);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

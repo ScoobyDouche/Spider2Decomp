@@ -27,7 +27,60 @@ extern "C" void func_0021C8BC(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 26/26 seeds, cover 0.88 */
+/* hand repair: live a1-a3 tracked into the virtual calls (pos, p->178, then 0x21/0/0 from func_003226F0) */
+extern "C" s32 func_00159BD0__0021C904(void *) __asm__("func_00159BD0");
+extern "C" void func_0030AD58__0021C904(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003226F0__0021C904(void *, s32, s32, s32) __asm__("func_003226F0");
+extern "C" u8 *func_0040FD8C__0021C904(void *) __asm__("func_0040FD8C");
+typedef s32 (*fn_0021C904)(void *, s32, s32, s32);
+typedef void (*fnf_0021C904)(void *, s32, s32, s32, f32);
+
+static inline s32 vc_0021C904(u8 *p, s32 slot, s32 a1, s32 a2, s32 a3) {
+    u8 *vt = *(u8 **)(p + 0x10);
+    return ((fn_0021C904)*(void **)(vt + slot + 4))(p + *(s16 *)(vt + slot), a1, a2, a3);
+}
+static inline void vf_0021C904(u8 *p, s32 slot, f32 dt) {
+    u8 *vt = *(u8 **)(p + 0x10);
+    ((fnf_0021C904)*(void **)(vt + slot + 4))(p + *(s16 *)(vt + slot), 0x21, 0, 0, dt);
+}
+
+extern "C" void func_0021C904(u8 *p, s32 r5, s32 r6, s32 r7, f32 dt) {
+    f32 v = *(f32 *)(p + 0x1D4) - dt;
+    *(f32 *)(p + 0x1D4) = v;
+    if (v < 0.0f) *(f32 *)(p + 0x1D4) = 0.0f;
+    u8 *vt = *(u8 **)(p + 0x10);
+    s32 old = *(s32 *)(p + 0x240);
+    u8 *self = p + *(s16 *)(vt + 0x348);
+    s32 pos = func_00159BD0__0021C904(p);
+    *(s32 *)(p + 0x240) = ((fn_0021C904)*(void **)(vt + 0x34C))(self, pos, r6, r7);
+    vt = *(u8 **)(p + 0x10);
+    self = p + *(s16 *)(vt + 0x348);
+    u8 *t = func_0040FD8C__0021C904(*(u8 **)(p + 0x100) + 0x5C);
+    if (*(u32 *)(t + 8) & 0x10000000) func_0030AD58__0021C904(t);
+    *(s32 *)(p + 0x244) = ((fn_0021C904)*(void **)(vt + 0x34C))(self, *(s32 *)(t + 0x30) + 0x30, r6, r7);
+    r5 = *(s32 *)(p + 0x178);
+    if (r5 != 0 && vc_0021C904(p, 0x8, r5, r6, r7) == 0) *(s32 *)(p + 0x178) = 0;
+    vc_0021C904(p, 0x2E0, r5, r6, r7);
+    if (func_003226F0__0021C904(*(u8 **)(p + 0x100) + 0x54, 0x21, 0, 0) != 0) {
+        if (*(f32 *)(p + 0x1D8) < 0.0f) *(f32 *)(p + 0x1D8) = 0.0f;
+        *(f32 *)(p + 0x1D8) = *(f32 *)(p + 0x1D8) + dt;
+    } else {
+        if (0.0f < *(f32 *)(p + 0x1D8)) *(f32 *)(p + 0x1D8) = 0.0f;
+        *(f32 *)(p + 0x1D8) = *(f32 *)(p + 0x1D8) - dt;
+    }
+    f32 a = *(f32 *)(p + 0x1CC), b = *(f32 *)(p + 0x1D0);
+    *(f32 *)(p + 0x1CC) = a + dt;
+    *(f32 *)(p + 0x1D0) = b + dt;
+    if (*(s32 *)(p + 0x240) != old) *(s32 *)(p + 0x1D0) = 0;
+    vf_0021C904(p, 0x2E8, dt);
+    u32 st = *(u32 *)(p + 0x1B8);
+    if (st < 8) vf_0021C904(p, 0x2F0 + st * 8, dt);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021C904);
+#endif
 
 extern "C" void func_0021CBA0(void) {
 }

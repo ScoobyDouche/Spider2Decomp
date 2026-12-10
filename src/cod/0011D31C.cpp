@@ -123,7 +123,97 @@ extern "C" void func_0011D4A0(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 60/60 seeds, cover 0.81 */
+/* hand repair: returns out; frame (pos sp+0, query 0x10..0x73, tmp 0x80/0x90/0xA0); rodata constants; live a1-a3 */
+extern "C" void func_0030AD58__0011D518(void *) __asm__("func_0030AD58");
+extern "C" void func_003FC198__0011D518(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__0011D518(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_0040FD8C__0011D518(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FF30__0011D518(void *) __asm__("func_0040FF30");
+extern "C" f32 D_00680D18__0011D518[3] __asm__("D_00680D18");
+extern "C" f32 D_00680D28__0011D518[3] __asm__("D_00680D28");
+extern "C" f32 D_00626D08__0011D518 __asm__("D_00626D08");
+extern "C" f32 D_00626D0C__0011D518 __asm__("D_00626D0C");
+extern "C" f32 D_00626D10__0011D518 __asm__("D_00626D10");
+typedef s32 (*fn_0011D518)(void *, s32, s32, s32);
+typedef s32 (*fnf_0011D518)(void *, s32, s32, s32, f32);
+#define F_0011D518(o) (*(f32 *)(f + (o)))
+#define W_0011D518(o) (*(s32 *)(f + (o)))
+
+static inline s32 sees_0011D518(u8 *a1, u8 *t, s32 r7) {
+    u8 *q = *(u8 **)(a1 + 0x244);
+    if (q == 0) return 1;
+    u8 *vt = *(u8 **)(q + 0x7C);
+    return ((fnf_0011D518)*(void **)(vt + 0x64))(q + *(s16 *)(vt + 0x60), (s32)t, (s32)q, r7, D_00626D08__0011D518) != 0;
+}
+
+extern "C" f32 *func_0011D518(f32 *out, u8 *a1, u8 *b, s32 r7) {
+    u8 f[0xB0] __attribute__((aligned(16)));
+    F_0011D518(0) = *(f32 *)(b + 0x20); F_0011D518(4) = *(f32 *)(b + 0x24); F_0011D518(8) = *(f32 *)(b + 0x28);
+    u8 *t = func_0040FD8C__0011D518(b + 0x50);
+    u8 *u = 0;
+    if (*(s32 *)(b + 0x54) != 0) u = func_0040FF30__0011D518(b + 0x54);
+    s32 use_t = 0;
+    if (u != 0 && ((fn_0011D518)*(void **)(*(u8 **)u + 0x1B4))(u + *(s16 *)(*(u8 **)u + 0x1B0), (s32)u, (s32)b, r7) == 0) {
+        if (t != 0 && t != *(u8 **)(a1 + 4) && sees_0011D518(a1, t, r7)) {
+            use_t = 1;
+        } else {
+            f32 *z = D_00680D28__0011D518, *o = D_00680D18__0011D518;
+            F_0011D518(0x40) = z[0]; F_0011D518(0x44) = z[1]; F_0011D518(0x48) = z[2];
+            F_0011D518(0x4C) = o[0]; F_0011D518(0x50) = o[1]; F_0011D518(0x54) = o[2];
+            u8 *me = *(u8 **)(a1 + 4);
+            F_0011D518(0x10) = z[0]; F_0011D518(0x14) = z[1]; F_0011D518(0x18) = z[2];
+            F_0011D518(0x1C) = z[0]; F_0011D518(0x20) = z[1]; F_0011D518(0x24) = z[2];
+            f[0x72] = 0; f[0x73] = 0; f[0x70] = 0; f[0x71] = 0;
+            W_0011D518(0x68) = 0; W_0011D518(0x6C) = 0; W_0011D518(0x5C) = 0;
+            F_0011D518(0x34) = o[0]; F_0011D518(0x38) = o[1]; F_0011D518(0x3C) = o[2];
+            F_0011D518(0x28) = z[0]; F_0011D518(0x2C) = z[1]; F_0011D518(0x30) = z[2];
+            W_0011D518(0x58) = 0; W_0011D518(0x60) = 0;
+            if (*(u32 *)(me + 8) & 0x10000000) func_0030AD58__0011D518(me);
+            f32 *m = (f32 *)(*(u8 **)(me + 0x30) + 0x30);
+            f32 ten = D_00626D0C__0011D518;
+            F_0011D518(0x10) = m[0];
+            f32 dx = *(f32 *)(b + 0x2C) * ten;
+            F_0011D518(0x14) = m[1];
+            f32 sx = *(f32 *)(b + 0x20) - dx;
+            F_0011D518(0x18) = m[2];
+            f32 dy = *(f32 *)(b + 0x30) * ten, dz = *(f32 *)(b + 0x34) * ten;
+            F_0011D518(0x90) = dx; F_0011D518(0x94) = dy; F_0011D518(0x98) = dz;
+            f32 sy = *(f32 *)(b + 0x24) - dy, sz = *(f32 *)(b + 0x28) - dz;
+            F_0011D518(0x1C) = sx; F_0011D518(0x80) = sx;
+            F_0011D518(0x20) = sy; F_0011D518(0x24) = sz; F_0011D518(0x84) = sy; F_0011D518(0x88) = sz;
+            if (func_003FC2C8__0011D518(f + 0x10, 0x4003, 0, 0) != 0) {
+                f32 nx = F_0011D518(0x34) + F_0011D518(0x34), ny = F_0011D518(0x38) + F_0011D518(0x38), nz = F_0011D518(0x3C) + F_0011D518(0x3C);
+                f32 px = F_0011D518(0x28) + nx, py = F_0011D518(0x2C) + ny, pz = F_0011D518(0x30) + nz;
+                F_0011D518(0xA0) = nx; F_0011D518(0xA4) = ny; F_0011D518(0xA8) = nz;
+                F_0011D518(0) = px; F_0011D518(4) = py; F_0011D518(8) = pz;
+                F_0011D518(0x80) = px; F_0011D518(0x84) = py; F_0011D518(0x88) = pz;
+            } else {
+                f32 eight = D_00626D10__0011D518;
+                f32 ex = *(f32 *)(b + 0x2C) * eight, ez = *(f32 *)(b + 0x34) * eight, ey = *(f32 *)(b + 0x30) * eight;
+                f32 px = *(f32 *)(b + 0x20) - ex;
+                F_0011D518(0x90) = ex; F_0011D518(0x98) = ez; F_0011D518(0x94) = ey;
+                f32 pz = *(f32 *)(b + 0x28) - ez, py = *(f32 *)(b + 0x24) - ey;
+                F_0011D518(0) = px; F_0011D518(0x80) = px; F_0011D518(8) = pz; F_0011D518(4) = py;
+                F_0011D518(0x84) = py; F_0011D518(0x88) = pz;
+            }
+            func_003FC198__0011D518(f + 0x10);
+        }
+    } else if (t != 0 && t != *(u8 **)(a1 + 4) && sees_0011D518(a1, t, r7)) {
+        use_t = 1;
+    }
+    if (use_t) {
+        if (*(u32 *)(t + 8) & 0x10000000) func_0030AD58__0011D518(t);
+        f32 *m = (f32 *)(*(u8 **)(t + 0x30) + 0x30);
+        F_0011D518(0) = m[0]; F_0011D518(4) = m[1]; F_0011D518(8) = m[2];
+    }
+    out[0] = F_0011D518(0); out[1] = F_0011D518(4); out[2] = F_0011D518(8);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011D518);
+#endif
 
 /* m2c --context */
 extern "C" s32 * func_0011F7FC__0011D8C8(void *, s32) __asm__("func_0011F7FC");

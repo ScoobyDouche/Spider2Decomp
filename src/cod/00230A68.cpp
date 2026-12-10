@@ -625,7 +625,45 @@ block_18:
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231870);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 41/41 seeds, cover 1.00 */
+/* hand repair: frame (matrix sp+0, quat sp+0x40, out sp+0x50, tmp sp+0x60); returns out */
+extern "C" void func_00231684__00231AD0(void *, void *) __asm__("func_00231684");
+extern "C" void func_00231870__00231AD0(void *, void *) __asm__("func_00231870");
+extern "C" void func_0030AD58__00231AD0(void *) __asm__("func_0030AD58");
+extern "C" void func_00411AAC__00231AD0(void *, void *) __asm__("func_00411AAC");
+extern "C" void func_00411CD4__00231AD0(void *, void *) __asm__("func_00411CD4");
+extern "C" void func_00411D94__00231AD0(void *, void *, void *, f32) __asm__("func_00411D94");
+extern "C" f32 D_00682AA0__00231AD0[16] __asm__("D_00682AA0");
+
+extern "C" f32 *func_00231AD0(f32 *out, u8 *a) {
+    u8 f[0x70] __attribute__((aligned(16)));
+    f32 *m = (f32 *)f;
+    if (*(u8 **)(a + 0x6C) == 0) {
+        func_00231684__00231AD0(out, a);
+        return out;
+    }
+    s32 i;
+    for (i = 0; i < 16; i++) m[i] = D_00682AA0__00231AD0[i];
+    __builtin_memcpy(f + 0x40, a + 0x90, 0x10);
+    if (*(f32 *)(a + 0x38) < *(f32 *)(a + 0x3C)) {
+        func_00411D94__00231AD0(f + 0x50, a + 0x50, f + 0x40, *(f32 *)(a + 0x40));
+        __builtin_memcpy(f + 0x40, f + 0x50, 0x10);
+    }
+    u8 *o = *(u8 **)(a + 0x6C);
+    if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__00231AD0(o);
+    func_00411AAC__00231AD0(f + 0x60, *(void **)(o + 0x30));
+    func_00411D94__00231AD0(f + 0x50, f + 0x60, f + 0x40, *(f32 *)(a + 0x2C));
+    __builtin_memcpy(f + 0x40, f + 0x50, 0x10);
+    func_00411CD4__00231AD0(f + 0x40, f);
+    func_00231870__00231AD0(f + 0x50, a);
+    m[12] = *(f32 *)(f + 0x50); m[13] = *(f32 *)(f + 0x54); m[14] = *(f32 *)(f + 0x58);
+    for (i = 0; i < 16; i++) out[i] = m[i];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00231AD0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

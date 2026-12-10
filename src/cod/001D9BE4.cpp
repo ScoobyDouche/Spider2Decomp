@@ -1,7 +1,75 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 0.99 */
+/* hand repair: original frame (pos sp+0, target sp+0x10, ray sp+0x20, query sp+0x30..0x93, hit sp+0xA0); rodata constants */
+extern "C" void func_001037B4__001D9BE4(void *, void *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" f32 *func_00159BD0__001D9BE4(void *) __asm__("func_00159BD0");
+extern "C" void func_003FC198__001D9BE4(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__001D9BE4(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" s32 func_0058E6C8__001D9BE4() __asm__("func_0058E6C8");
+extern "C" f32 D_00681F50__001D9BE4[3] __asm__("D_00681F50");
+extern "C" f32 D_00681F60__001D9BE4[3] __asm__("D_00681F60");
+extern "C" f32 D_006320FC__001D9BE4 __asm__("D_006320FC");
+extern "C" f32 D_00632100__001D9BE4 __asm__("D_00632100");
+extern "C" f32 D_00632104__001D9BE4 __asm__("D_00632104");
+extern "C" f32 D_00632108__001D9BE4 __asm__("D_00632108");
+extern "C" f32 D_0063210C__001D9BE4 __asm__("D_0063210C");
+typedef u8 *(*fn_001D9BE4)(void *, s32, s32, s32);
+#define F_001D9BE4(o) (*(f32 *)(f + (o)))
+#define W_001D9BE4(o) (*(s32 *)(f + (o)))
+#define B_001D9BE4(o) (*(u8 *)(f + (o)))
+
+extern "C" void func_001D9BE4(u8 *p) {
+    u8 f[0xB0] __attribute__((aligned(16)));
+    f32 sc = D_006320FC__001D9BE4, one = D_00632100__001D9BE4;
+    f32 *s = func_00159BD0__001D9BE4(p);
+    F_001D9BE4(0) = s[0]; F_001D9BE4(4) = s[1]; F_001D9BE4(8) = s[2];
+    f32 thirty = D_00632104__001D9BE4;
+    f32 dx = ((f32)func_0058E6C8__001D9BE4() * sc - one) * thirty;
+    f32 r = (f32)func_0058E6C8__001D9BE4();
+    f32 x0 = F_001D9BE4(0), y0 = F_001D9BE4(4), z0 = F_001D9BE4(8);
+    f32 x1 = x0 + dx;
+    W_001D9BE4(0x24) = 0;
+    F_001D9BE4(0x30) = x0;
+    f32 z1 = z0 + (r * sc - one) * thirty;
+    F_001D9BE4(0x38) = z0;
+    F_001D9BE4(0x20) = x1 - x0;
+    F_001D9BE4(0x3C) = x1; F_001D9BE4(0x40) = y0;
+    F_001D9BE4(0x10) = x1; F_001D9BE4(0x44) = z1;
+    F_001D9BE4(0x14) = y0; F_001D9BE4(0x18) = z1;
+    F_001D9BE4(0x34) = y0; F_001D9BE4(0x28) = z1 - z0;
+    B_001D9BE4(0x92) = 0; B_001D9BE4(0x93) = 0; B_001D9BE4(0x90) = 0; B_001D9BE4(0x91) = 0;
+    W_001D9BE4(0x88) = 0; W_001D9BE4(0x8C) = 0; W_001D9BE4(0x7C) = 0;
+    F_001D9BE4(0x54) = D_00681F50__001D9BE4[0]; F_001D9BE4(0x58) = D_00681F50__001D9BE4[1]; F_001D9BE4(0x5C) = D_00681F50__001D9BE4[2];
+    F_001D9BE4(0x48) = D_00681F60__001D9BE4[0]; F_001D9BE4(0x4C) = D_00681F60__001D9BE4[1];
+    F_001D9BE4(0x60) = D_00681F60__001D9BE4[0]; F_001D9BE4(0x64) = D_00681F60__001D9BE4[1]; F_001D9BE4(0x68) = D_00681F60__001D9BE4[2];
+    F_001D9BE4(0x6C) = D_00681F50__001D9BE4[0]; F_001D9BE4(0x70) = D_00681F50__001D9BE4[1]; F_001D9BE4(0x74) = D_00681F50__001D9BE4[2];
+    F_001D9BE4(0x50) = D_00681F60__001D9BE4[2];
+    W_001D9BE4(0x80) = 0; W_001D9BE4(0x78) = 0;
+    if (func_003FC2C8__001D9BE4(f + 0x30, 0x4003, 0, 0) != 0) {
+        f32 a = F_001D9BE4(0x20), b = F_001D9BE4(0x24), c = F_001D9BE4(0x28);
+        f32 l = a * a + b * b + c * c;
+        if (D_00632108__001D9BE4 < l) {
+            f32 k = one / __builtin_sqrtf(l);
+            F_001D9BE4(0x28) = c * k; F_001D9BE4(0x20) = a * k; F_001D9BE4(0x24) = b * k;
+        }
+        f32 hx = F_001D9BE4(0x48) - F_001D9BE4(0x20);
+        f32 hy = F_001D9BE4(0x4C) - F_001D9BE4(0x24);
+        f32 hz = F_001D9BE4(0x50) - F_001D9BE4(0x28);
+        F_001D9BE4(0x10) = hx; F_001D9BE4(0xA0) = hx;
+        F_001D9BE4(0x14) = hy; F_001D9BE4(0xA4) = hy;
+        F_001D9BE4(0x18) = hz; F_001D9BE4(0xA8) = hz;
+    }
+    u8 *vt = *(u8 **)(p + 0x10);
+    u8 *o = ((fn_001D9BE4)*(void **)(vt + 0x64))(p + *(s16 *)(vt + 0x60), 0x4003, 0, 0);
+    func_001037B4__001D9BE4(o, f + 0x10, 1, 1, 0, D_0063210C__001D9BE4);
+    func_003FC198__001D9BE4(f + 0x30);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001D9BE4", func_001D9BE4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

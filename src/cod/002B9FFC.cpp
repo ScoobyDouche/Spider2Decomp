@@ -121,7 +121,33 @@ extern "C" void func_002BA650(O_002BA650 *o) {
     p2->b = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 86/86 seeds, cover 0.94 */
+extern "C" s32 func_001E3EB4__002BA6A4(void *) __asm__("func_001E3EB4");
+typedef u8 *(*vfn_002BA6A4)(u8 *, u8 *, s32, s32);
+#define VC_002BA6A4(obj, vtp, off, x1) ((vfn_002BA6A4)*(void **)((vtp) + (off) + 4))((obj) + *(s16 *)((vtp) + (off)), (x1), parg2, parg3)
+
+extern "C" s32 func_002BA6A4(u8 *p, u8 *q, s32 parg2, s32 parg3) {
+    if (q == 0) return 0;
+    if (q == VC_002BA6A4(p, *(u8 **)(p + 0x10), 0x60, q)) return 0;
+    u8 *x = *(u8 **)(q + 4);
+    if (VC_002BA6A4(x, *(u8 **)x, 0x80, x) == 0) return 0;
+    if (func_001E3EB4__002BA6A4(q) != 0) return 0;
+    u8 *a = VC_002BA6A4(q, *(u8 **)q, 0x288, x);
+    if (a == VC_002BA6A4(p, *(u8 **)(p + 0x10), 0x60, x)) return 0;
+    a = VC_002BA6A4(q, *(u8 **)q, 0x2d0, x);
+    if (a == VC_002BA6A4(p, *(u8 **)(p + 0x10), 0x60, x)) return 0;
+    if (*(s32 *)(*(u8 **)(q + 4) + 4) & 0x1000) return 1;
+    u8 *t = VC_002BA6A4(p, *(u8 **)(p + 0x10), 0x60, x);
+    u32 v = *(u32 *)(q + 0x24);
+    u8 b = t[0x24];
+    s32 r = 0;
+    if (b != (v & 0xff) || b == 0) r = (*(u32 *)(t + 0x28) & 0xFFFFFF00 & v) != 0;
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA6A4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.80 */

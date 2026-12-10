@@ -461,7 +461,53 @@ extern "C" void func_003F6828(void *arg0, f32 fparg0) {
     M2C_FIELD(arg0, f32 *, 0x2C) = (f32) 1e+10f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 29/29 seeds, cover 1.00 */
+/* hand repair: 32-byte unaligned name copy into the frame, string hash at sp+0x20; returns v0 */
+extern "C" void func_003B239C__003F6878(void *) __asm__("func_003B239C");
+extern "C" void *func_0051473C__003F6878(void *) __asm__("func_0051473C");
+extern "C" s32 func_0058B900__003F6878(s32, s32, s32, void *) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003F6878(s32) __asm__("func_0058B948");
+extern "C" s32 func_0058C688__003F6878(void *, void *, s32) __asm__("func_0058C688");
+extern "C" s32 func_0058F980__003F6878(void *) __asm__("func_0058F980");
+struct q_003F6878 { u64 v[4]; } __attribute__((packed));
+
+extern "C" void *func_003F6878(u8 *p, s32 a1, s32 a2, u8 *vm) {
+    u8 fr[0x40] __attribute__((aligned(16)));
+    s32 k;
+    func_003B239C__003F6878(fr);
+    q_003F6878 *src = *(q_003F6878 **)(vm + 4);
+    u64 *d = (u64 *)fr;
+    d[0] = src->v[0]; d[1] = src->v[1]; d[2] = src->v[2]; d[3] = src->v[3];
+    *(q_003F6878 **)(vm + 4) = src + 1;
+    if (*(s8 *)fr == 0) {
+        *(u32 *)(p + 0x38) = 0;
+        return src + 1;
+    }
+    for (k = 3; k >= 0; k--) *(u64 *)(fr + 0x20 + k * 8) = 0;
+    *(u32 *)(fr + 0x20) = 0;
+    s32 w2 = (s32)d[2], w3 = (s32)d[3];
+    s8 *c = (s8 *)fr;
+    if (*c != 0) {
+        do {
+            u32 h = *(u32 *)(fr + 0x20);
+            u32 r = (h >> 27) | (h << 5);
+            s32 x;
+            if (func_0058B900__003F6878(*c, w2, w3, vm) == 0) x = *c;
+            else x = func_0058B948__003F6878(*c);
+            *(u32 *)(fr + 0x20) = r ^ x;
+            c++;
+        } while (*c != 0);
+    }
+    func_0058C688__003F6878(fr + 0x24, fr, 0x1b);
+    func_0058F980__003F6878(fr + 0x24);
+    void *r = func_0051473C__003F6878(fr + 0x20);
+    *(void **)(p + 0x38) = r;
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F6878);
+#endif
 
 /* m2c --context */
 extern "C" s32 * func_0030FFD8__003F69C8(void *, s32, s32) __asm__("func_0030FFD8");

@@ -167,7 +167,85 @@ INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190A3C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190AA4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 0.93 */
+/* hand repair: returns 0/1; frame (dir sp+0, up sp+0x10, pos sp+0x20, flag sp+0x30, delta sp+0x40); acos gets stale a0-a3 */
+extern "C" void func_0030AD58__00190BB8(void *) __asm__("func_0030AD58");
+extern "C" void func_00448F88__00190BB8(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" f32 func_00584030__00190BB8(s32, void *, s32, s32, f32) __asm__("func_00584030");
+extern "C" s32 D_005DFAD8__00190BB8 __asm__("D_005DFAD8");
+extern "C" f32 D_006815F4__00190BB8 __asm__("D_006815F4");
+extern "C" f32 D_006817A8__00190BB8[3] __asm__("D_006817A8");
+extern "C" f32 D_0062B81C__00190BB8 __asm__("D_0062B81C");
+extern "C" f32 D_0062B820__00190BB8 __asm__("D_0062B820");
+extern "C" f32 D_0062B824__00190BB8 __asm__("D_0062B824");
+extern "C" f32 D_0062B828__00190BB8 __asm__("D_0062B828");
+extern "C" f32 D_0062B82C__00190BB8 __asm__("D_0062B82C");
+
+extern "C" s32 func_00190BB8(f32 *m, u8 *a, s32 r6, s32 r7) {
+    u8 f[0x50] __attribute__((aligned(16)));
+    f32 *v = (f32 *)f, *up = (f32 *)(f + 0x10), *pos = (f32 *)(f + 0x20), *d = (f32 *)(f + 0x40);
+    v[0] = *(f32 *)(a + 0x20); v[1] = *(f32 *)(a + 0x24); v[2] = *(f32 *)(a + 0x28);
+    u8 *o = *(u8 **)(a + 0x10);
+    if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__00190BB8(o);
+    f32 *mm = *(f32 **)(o + 0x30);
+    f32 vy = v[1];
+    f32 x = mm[4], y = mm[5], z = mm[6];
+    up[0] = x; up[1] = y; up[2] = z;
+    if (D_0062B81C__00190BB8 <= __builtin_fabsf(vy)) {
+        if (0.0f < vy) {
+            x = -x; y = -y; z = -z;
+            v[0] = x; v[1] = y; v[2] = z;
+            pos[0] = x; pos[1] = y; pos[2] = z;
+        } else {
+            v[0] = x; v[1] = y; v[2] = z;
+        }
+    }
+    x = v[0]; z = v[2];
+    f32 l = x * x + z * z;
+    *(s32 *)&v[1] = 0;
+    if (D_0062B820__00190BB8 < l) {
+        f32 k = D_0062B824__00190BB8 / __builtin_sqrtf(l);
+        v[2] = z * k; v[0] = x * k;
+    }
+    f32 px = *(f32 *)(a + 0x14);
+    pos[0] = px;
+    f32 dx = m[12] - px;
+    f32 py = *(f32 *)(a + 0x18);
+    pos[1] = py;
+    f32 dy = m[13] - py;
+    f32 pz = *(f32 *)(a + 0x1C);
+    f32 dz = m[14] - pz;
+    pos[2] = pz;
+    d[0] = dx; d[1] = dy;
+    s32 far = 1;
+    d[2] = dz;
+    if (!(D_0062B828__00190BB8 < dx * dx + dz * dz)) far = 0;
+    f[0x30] = far ? 1 : 0;
+    if (D_005DFAD8__00190BB8 == 0) {
+        D_006815F4__00190BB8 = func_00584030__00190BB8(far, a, r6, r7, D_0062B82C__00190BB8);
+        D_005DFAD8__00190BB8 = 1;
+    }
+    f32 c = v[0] * m[8] + v[1] * m[9] + v[2] * m[10];
+    if (c <= D_006815F4__00190BB8) {
+        f32 e = v[0] * D_006817A8__00190BB8[0] + v[1] * D_006817A8__00190BB8[1] + v[2] * D_006817A8__00190BB8[2];
+        if (__builtin_fabsf(e) < D_0062B81C__00190BB8) {
+            func_00448F88__00190BB8(m, f, D_006817A8__00190BB8, pos);
+        } else if (0.0f < e) {
+            d[0] = -up[0]; d[1] = -up[1]; d[2] = -up[2];
+            func_00448F88__00190BB8(m, d, D_006817A8__00190BB8, pos);
+        } else {
+            func_00448F88__00190BB8(m, up, D_006817A8__00190BB8, pos);
+        }
+        return 1;
+    }
+    if (*(s8 *)(f + 0x30) == 0) return 0;
+    m[12] = pos[0]; m[14] = pos[2]; m[13] = pos[1];
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190BB8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190EC8);
 

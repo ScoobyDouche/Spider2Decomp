@@ -3,7 +3,57 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C22D8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 17/17 seeds, cover 0.87 */
+/* hand repair: virtual calls get the live a1 (caller's, p's vtable, or the last call's function pointer) + caller a2/a3 */
+extern "C" f32 D_00631690__001C2498 __asm__("D_00631690");
+extern "C" void func_001C0DE8__001C2498(void *) __asm__("func_001C0DE8");
+extern "C" void func_002FCA18__001C2498(void *, s32) __asm__("func_002FCA18");
+extern "C" s32 func_00302E54__001C2498(void *) __asm__("func_00302E54");
+extern "C" void func_00314594__001C2498(void *, f32) __asm__("func_00314594");
+typedef u8 *(*fn_001C2498)(void *, s32, s32, s32);
+
+static inline u8 *vc_001C2498(u8 *o, s32 vto, s32 slot, s32 a1, s32 a2, s32 a3) {
+    u8 *vt = *(u8 **)(o + vto);
+    return ((fn_001C2498)*(void **)(vt + slot + 4))(o + *(s16 *)(vt + slot), a1, a2, a3);
+}
+/* a call through $5: the function pointer stays in a1 afterwards */
+static inline u8 *vc5_001C2498(u8 *o, s32 slot, s32 a2, s32 a3, s32 *r5) {
+    u8 *vt = *(u8 **)o;
+    s32 fp = *(s32 *)(vt + slot + 4);
+    *r5 = fp;
+    return ((fn_001C2498)fp)(o + *(s16 *)(vt + slot), fp, a2, a3);
+}
+
+extern "C" void func_001C2498(u8 *p, s32 r5, s32 r6, s32 r7) {
+    if (*(u32 *)(vc_001C2498(p, 0x10, 0x68, r5, r6, r7) + 8) & 0x200) {
+        u8 *o = vc_001C2498(p, 0x10, 0x60, r5, r6, r7);
+        if (*(s8 *)(p + 0x79) != 0) *(u32 *)(o + 0x18) |= 0x2000000;
+        else *(u32 *)(o + 0x18) &= 0xFDFFFFFF;
+        o = vc_001C2498(p, 0x10, 0x60, r5, r6, r7);
+        if (*(s8 *)(p + 0x7A) != 0) *(u32 *)(o + 0x18) |= 0x200;
+        else *(u32 *)(o + 0x18) &= ~0x200u;
+    }
+    func_001C0DE8__001C2498(p);
+    if (*(s32 *)(vc_001C2498(p, 0x10, 0x60, r5, r6, r7) + 0x44) != 0) {
+        if (*(s32 *)(*(u8 **)(vc_001C2498(p, 0x10, 0x60, r5, r6, r7) + 0x44) + 0xC) == 3) {
+            *(u8 *)(*(u8 **)(vc_001C2498(p, 0x10, 0x60, r5, r6, r7) + 0x44) + 0x1EE5) = 0;
+            r5 = *(s32 *)(p + 0x10);
+            *(u8 *)(*(u8 **)(vc_001C2498(p, 0x10, 0x60, r5, r6, r7) + 0x44) + 0x1EE7) = 0;
+        }
+    }
+    u8 *q = vc_001C2498(p, 0x10, 0x68, r5, r6, r7);
+    if (vc5_001C2498(q, 0x228, r6, r7, &r5) == 0) return;
+    func_00314594__001C2498(vc_001C2498(p, 0x10, 0x68, r5, r6, r7), D_00631690__001C2498);
+    q = vc_001C2498(p, 0x10, 0x68, r5, r6, r7);
+    u8 *a = vc5_001C2498(q, 0x230, r6, r7, &r5);
+    q = vc_001C2498(p, 0x10, 0x68, r5, r6, r7);
+    u8 *b = vc5_001C2498(q, 0x230, r6, r7, &r5);
+    func_002FCA18__001C2498(a, func_00302E54__001C2498(b));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C2498);
+#endif
 
 /* m2c --context */
 extern "C" void func_001C0E4C__001C26A8(void *) __asm__("func_001C0E4C");

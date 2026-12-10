@@ -3,7 +3,45 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C721C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 44/44 seeds, cover 1.00 */
+/* hand repair: original frame layout (out at +0x10, hit normal +0x20, ray +0x30, origin +0x40); returns the hit */
+extern "C" void func_0030AD58__001C7BC8(void *) __asm__("func_0030AD58");
+extern "C" s32 func_00439C14__001C7BC8(void *, void *, s32, s32, void *, void *, s32, s32, s32) __asm__("func_00439C14");
+extern "C" s32 func_003108AC__001C7BC8(void *) __asm__("func_003108AC");
+extern "C" f32 D_00681F40__001C7BC8[3] __asm__("D_00681F40");
+
+extern "C" s32 func_001C7BC8(u8 *o, f32 *pos, f32 *nrm, s32 a3) {
+    u8 f[0x40] __attribute__((aligned(16)));
+    f32 *out = (f32 *)f, *hit = (f32 *)(f + 0x10), *ray = (f32 *)(f + 0x20), *org = (f32 *)(f + 0x30);
+    if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__001C7BC8(o);
+    f32 x = D_00681F40__001C7BC8[0] * 1000.0f;
+    f32 z = D_00681F40__001C7BC8[2] * 1000.0f;
+    f32 y = D_00681F40__001C7BC8[1] * 1000.0f;
+    f32 *m = (f32 *)(*(u8 **)(o + 0x30) + 0x30);
+    org[0] = x; org[2] = z; org[1] = y;
+    ray[0] = m[0] - x; ray[2] = m[2] - z; ray[1] = m[1] - y;
+    s32 r = 0;
+    if (func_003108AC__001C7BC8(o) != 0) {
+        if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__001C7BC8(o);
+        u8 *b = *(u8 **)(o + 0x30) + 0x30;
+        r = func_00439C14__001C7BC8(b, ray, func_003108AC__001C7BC8(o), 0x4001, out, hit, 0, a3, 0);
+    }
+    if (r != 0) {
+        if (pos != 0) {
+            f32 hx = hit[0] * 0.25f, hy = hit[1] * 0.25f, hz = hit[2] * 0.25f;
+            org[0] = hx; org[1] = hy; org[2] = hz;
+            pos[0] = out[0] + hx; pos[1] = out[1] + hy; pos[2] = out[2] + hz;
+        }
+        if (nrm != 0) {
+            nrm[0] = hit[0]; nrm[2] = hit[2]; nrm[1] = hit[1];
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7BC8);
+#endif
 
 /* m2c --context */
 extern "C" s32 * func_00139810__001C7D78(s32) __asm__("func_00139810");

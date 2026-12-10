@@ -594,7 +594,74 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001AC140", D_00630B1C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD5AC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 27/27 seeds, cover 0.88 */
+/* hand repair: frame (dir sp+0, query sp+0x40..0x77 with hit normal sp+0x64, scratch sp+0x80/0x90/0xA0); rodata constants */
+extern "C" u8 *func_0013E0E4__001ADC44(void *) __asm__("func_0013E0E4");
+extern "C" s32 func_003D1DC0__001ADC44(s32, void *, s32, s32, s32) __asm__("func_003D1DC0");
+extern "C" void func_0030AD58__001ADC44(void *) __asm__("func_0030AD58");
+extern "C" f32 D_00630B44__001ADC44 __asm__("D_00630B44");
+extern "C" f32 D_00630B48__001ADC44 __asm__("D_00630B48");
+extern "C" f32 D_00630B4C__001ADC44 __asm__("D_00630B4C");
+extern "C" f32 D_00681F60__001ADC44[3] __asm__("D_00681F60");
+typedef u8 *(*fn_001ADC44)(void *, s32, s32, s32);
+#define F_001ADC44(o) (*(f32 *)(f + (o)))
+
+static inline u8 *vc5_001ADC44(u8 *o, s32 vto, s32 slot, s32 a2, s32 a3) {
+    u8 *vt = *(u8 **)(o + vto);
+    s32 fp = *(s32 *)(vt + slot + 4);
+    return ((fn_001ADC44)fp)(o + *(s16 *)(vt + slot), fp, a2, a3);
+}
+static inline void unit_001ADC44(u8 *f, f32 x, f32 y, f32 z) {
+    F_001ADC44(0) = x; F_001ADC44(4) = y; F_001ADC44(8) = z;
+    f32 l = x * x + y * y + z * z;
+    if (D_00630B44__001ADC44 < l) {
+        f32 k = D_00630B48__001ADC44 / __builtin_sqrtf(l);
+        F_001ADC44(8) = z * k; F_001ADC44(0) = x * k; F_001ADC44(4) = y * k;
+    }
+}
+
+extern "C" void func_001ADC44(u8 *p, f32 *push, s32 world, s32 r7, f32 rad) {
+    u8 f[0xB0] __attribute__((aligned(16)));
+    if (*(s8 *)(p + 0x1DF) == 0 && vc5_001ADC44(func_0013E0E4__001ADC44(p), 0, 0x3D8, world, r7) != 0) {
+        u8 *a = vc5_001ADC44(func_0013E0E4__001ADC44(p), 0, 0x3D8, world, r7);
+        if ((s32)vc5_001ADC44(a, 0xC, 0x60, world, r7) == 1) return;
+    }
+    u8 *o = func_0013E0E4__001ADC44(p);
+    if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__001ADC44(o);
+    unit_001ADC44(f, push[0], push[1], push[2]);
+    f32 *m = (f32 *)(*(u8 **)(o + 0x30) + 0x30);
+    s32 n = 0;
+    for (;;) {
+        f32 ax = m[0] + push[0], ay = m[1] + push[1], az = m[2] + push[2];
+        f32 dx = rad * F_001ADC44(0), dy = rad * F_001ADC44(4), dz = rad * F_001ADC44(8);
+        F_001ADC44(0x90) = ax; F_001ADC44(0x94) = ay; F_001ADC44(0x98) = az;
+        ax += dx; ay += dy; az += dz;
+        F_001ADC44(0xA0) = dx; F_001ADC44(0xA4) = dy; F_001ADC44(0xA8) = dz;
+        F_001ADC44(0x80) = ax; F_001ADC44(0x84) = ay; F_001ADC44(0x88) = az;
+        F_001ADC44(0x40) = m[0]; F_001ADC44(0x44) = m[1];
+        F_001ADC44(0x4C) = ax; F_001ADC44(0x48) = m[2];
+        F_001ADC44(0x50) = ay; F_001ADC44(0x54) = az;
+        *(s32 *)(f + 0x74) = 0; *(s32 *)(f + 0x70) = 0;
+        if (func_003D1DC0__001ADC44(world, f + 0x40, 0, 0, 0) == 0) return;
+        f32 nx = F_001ADC44(0x64), ny = F_001ADC44(0x68), nz = F_001ADC44(0x6C);
+        f32 px = push[0], py = push[1], pz = push[2];
+        f32 d = nx * px + ny * py + nz * pz - D_00630B4C__001ADC44;
+        f32 cz = d * nz, cx = d * nx, cy = d * ny;
+        pz -= cz;
+        F_001ADC44(0x88) = cz; F_001ADC44(0x80) = cx;
+        px -= cx; py -= cy;
+        F_001ADC44(0x84) = cy;
+        push[2] = pz; push[0] = px; push[1] = py;
+        unit_001ADC44(f, px, py, pz);
+        n++;
+        if (n >= 5) break;
+    }
+    push[0] = D_00681F60__001ADC44[0]; push[1] = D_00681F60__001ADC44[1]; push[2] = D_00681F60__001ADC44[2];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001ADC44);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_0013E0E4__001ADF54(void *) __asm__("func_0013E0E4");

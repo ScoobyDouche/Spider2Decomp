@@ -105,7 +105,55 @@ INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023A744);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023B6BC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 29/29 seeds, cover 0.99 */
+extern "C" s32 func_0023BDB8__0023B820(void *, void *, s32, s32) __asm__("func_0023BDB8");
+extern "C" void func_003B239C__0023B820(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0023B820(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_0040FD50__0023B820(void *) __asm__("func_0040FD50");
+typedef u8 *(*vfn_0023B820)(u8 *, s32, s32, s32);
+
+extern "C" void func_0023B820(u8 *p, u8 *q, s32 parg2, s32 parg3) {
+  u8 fr[0x60] __attribute__((aligned(16)));
+  u8 *vt = *(u8 **)p;
+  u8 *o = ((vfn_0023B820)*(void **)(vt + 0x224))(p + *(s16 *)(vt + 0x220), (s32)q, parg2, parg3);
+  func_003B239C__0023B820(fr);
+  u8 *s = o + 0x50;
+  *(s32 *)(fr + 0x50) = 0;
+  *(s32 *)(fr + 0x54) = 0;
+  fr[0x58] = 0; fr[0x59] = 0; fr[0x5a] = 0; fr[0x5b] = 0;
+  *(s32 *)(fr + 0x4c) = *(s32 *)(s + 0x4c);
+  s32 i;
+  for (i = 0; i < 9; i++) *(f32 *)(fr + 0x20 + i * 4) = *(f32 *)(o + 0x70 + i * 4);
+  *(s32 *)(fr + 0x44) = *(s32 *)(s + 0x44);
+  *(s32 *)(fr + 0x48) = *(s32 *)(s + 0x48);
+  *(s32 *)(fr + 0x50) = *(s32 *)(s + 0x50);
+  *(s32 *)(fr + 0x54) = *(s32 *)(s + 0x54);
+  if (o[0xa8] != 0) fr[0x58] = o[0xa8];
+  if (o[0xa9] != fr[0x59]) fr[0x59] = o[0xa9];
+  if (o[0xaa] != fr[0x5a]) fr[0x5a] = o[0xaa];
+  if (o[0xab] != fr[0x5b]) fr[0x5b] = o[0xab];
+  if (s != fr) func_003B23C4__0023B820(fr, s);
+  if (func_0023BDB8__0023B820(q, s, parg2, parg3) != 0) {
+    vt = *(u8 **)p;
+    u8 *r = ((vfn_0023B820)*(void **)(vt + 0x224))(p + *(s16 *)(vt + 0x220), (s32)s, parg2, parg3);
+    *(s32 *)(r + 0x9c) = 0;
+    vt = *(u8 **)p;
+    r = ((vfn_0023B820)*(void **)(vt + 0x224))(p + *(s16 *)(vt + 0x220), (s32)s, parg2, parg3);
+    r[0xab] = 1;
+    r[0xaa] = 1;
+    vt = *(u8 **)p;
+    r = ((vfn_0023B820)*(void **)(vt + 0x224))(p + *(s16 *)(vt + 0x220), (s32)vt, parg2, parg3);
+    r[0xa8] = 0;
+    return;
+  }
+  if (func_0040FD50__0023B820(fr + 0x50) == 0) return;
+  if (*(s32 *)(q + 0xc8) == 0xe || *(s32 *)(q + 0xc0) == 0xe) return;
+  *(s32 *)(q + 0x1fc) += *(s32 *)(fr + 0x4c);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023B820);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

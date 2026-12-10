@@ -65,7 +65,46 @@ extern "C" int func_001037A8(Unk001037A8_1* a4) {
     return a4->f44->fC;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 57/57 seeds, cover 0.85 */
+/* hand repair: virtual calls get the live a1 (pos, or p->4 after the 0x230 call) and the caller's a2/a3 */
+extern "C" void func_0030AD58__001037B4(void *) __asm__("func_0030AD58");
+extern "C" s32 self_001037B4(void *, f32 *, s32, s32, s32, f32) __asm__("func_001037B4");
+typedef u8 *(*fn_001037B4)(void *, s32, s32, s32);
+typedef s32 (*fn6_001037B4)(void *, f32 *, s32, s32, s32, s32, f32);
+
+static inline u8 *vc_001037B4(u8 *o, s32 slot, s32 a1, s32 a2, s32 a3) {
+    u8 *vt = *(u8 **)o;
+    return ((fn_001037B4)*(void **)(vt + slot + 4))(o + *(s16 *)(vt + slot), a1, a2, a3);
+}
+
+extern "C" s32 func_001037B4(u8 *p, f32 *pos, s32 a2, s32 a3, s32 a4, f32 rad) {
+    s32 r5 = (s32)pos;
+    if (vc_001037B4(*(u8 **)(p + 4), 0x228, r5, a2, a3) != 0) {
+        u8 *o = *(u8 **)(p + 4);
+        r5 = (s32)o;
+        if (*(u32 *)(vc_001037B4(o, 0x230, r5, a2, a3) + 0xC) & 0x80000) return 0;
+    }
+    if (vc_001037B4(p, 0x288, r5, a2, a3) != 0) return 0;
+    u8 *o = *(u8 **)(p + 4);
+    if (*(u32 *)(o + 8) & 0x10000000) func_0030AD58__001037B4(o);
+    f32 *m = (f32 *)(*(u8 **)(o + 0x30) + 0x30);
+    f32 r2 = rad * rad;
+    f32 dx = m[0] - pos[0], dy = m[1] - pos[1], dz = m[2] - pos[2];
+    s32 in = 1;
+    if (!(dx * dx + dy * dy + dz * dz <= r2)) in = 0;
+    if (in) *(u32 *)(p + 0x18) |= 0x40;
+    else *(u32 *)(p + 0x18) &= ~0x40u;
+    if (vc_001037B4(p, 0x2D8, r5, a2, a3) != 0)
+        return self_001037B4(vc_001037B4(p, 0x2D8, r5, a2, a3), pos, a2, a3, a4, rad);
+    u8 *q = *(u8 **)(p + 0x44);
+    if (q == 0) return 1;
+    u8 *vt = *(u8 **)(q + 0x150);
+    return ((fn6_001037B4)*(void **)(vt + 0x94))(q + *(s16 *)(vt + 0x90), pos, a2, a3, a4, 0, rad);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_001037B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */

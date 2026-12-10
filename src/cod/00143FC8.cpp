@@ -4,7 +4,81 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_00143FC8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 36/36 seeds, cover 0.90 */
+/* hand repair: live a1-a3 tracked into the virtual calls; direction vector at sp+0 */
+extern "C" f32 D_00629400__001444A4 __asm__("D_00629400");
+extern "C" f32 D_00629404__001444A4 __asm__("D_00629404");
+extern "C" u8 *func_0013E0E4__001444A4(void *) __asm__("func_0013E0E4");
+extern "C" f32 *func_0013E174__001444A4(void *) __asm__("func_0013E174");
+extern "C" f32 *func_0013E290__001444A4(void *) __asm__("func_0013E290");
+typedef u8 *(*fn_001444A4)(void *, s32, s32, s32);
+
+static inline u8 *vc_001444A4(u8 *o, s32 vto, s32 slot, s32 a1, s32 a2, s32 a3) {
+    u8 *vt = *(u8 **)(o + vto);
+    return ((fn_001444A4)*(void **)(vt + slot + 4))(o + *(s16 *)(vt + slot), a1, a2, a3);
+}
+/* $6 holds the function pointer: it stays in a2 afterwards */
+static inline u8 *vc6_001444A4(u8 *o, s32 slot, s32 a1, s32 a3, s32 *r6) {
+    u8 *vt = *(u8 **)o;
+    s32 fp = *(s32 *)(vt + slot + 4);
+    *r6 = fp;
+    return ((fn_001444A4)fp)(o + *(s16 *)(vt + slot), a1, fp, a3);
+}
+
+extern "C" void func_001444A4(u8 *p, s32 id, s32 r6, s32 r7) {
+    f32 f[4] __attribute__((aligned(16)));
+    s32 was = *(s8 *)(p + 0x148) != 0;
+    if (was && *(s32 *)(p + 0x28) == id) return;
+    *(u8 *)(p + 0x148) = 1;
+    f32 *d = func_0013E290__001444A4(p);
+    f32 x = d[0], z;
+    f[0] = x; f[1] = d[1]; z = d[2]; f[2] = z;
+    if (*(s32 *)(p + 0xC) == 2) {
+        f32 l = x * x + z * z;
+        *(s32 *)&f[1] = 0;
+        if (D_00629400__001444A4 < l) {
+            f32 k = D_00629404__001444A4 / __builtin_sqrtf(l);
+            f[2] = z * k;
+            f[0] = x * k;
+        }
+    }
+    vc_001444A4(p, 0x150, 0xE8, (s32)f, r6, r7);
+    *(u8 *)(p + 0x146) = 0;
+    f32 *s = func_0013E174__001444A4(p);
+    *(f32 *)(p + 0xAC) = s[0]; *(f32 *)(p + 0xB0) = s[1]; *(f32 *)(p + 0xB4) = s[2];
+    *(f32 *)(p + 0xB8) = *(f32 *)(p + 0xAC); *(f32 *)(p + 0xBC) = *(f32 *)(p + 0xB0); *(f32 *)(p + 0xC0) = *(f32 *)(p + 0xB4);
+    *(f32 *)(p + 0xC4) = *(f32 *)(p + 0xB8); *(f32 *)(p + 0xC8) = *(f32 *)(p + 0xBC); *(f32 *)(p + 0xCC) = *(f32 *)(p + 0xC0);
+    *(s32 *)(p + 0x48) = 0;
+    s32 r5 = (s32)(p + 0xC4);
+    if (*(s8 *)(p + 0x13D) != 0) vc_001444A4(p, 0x150, 0xC0, r5, r6, r7);
+    if (*(s8 *)(p + 0x149) != 0) {
+        if (*(s32 *)(p + 0x28) != id || !was) vc_001444A4(p, 0x150, 0x30, r5, r6, r7);
+    }
+    *(s32 *)(p + 0x28) = id;
+    *(u8 *)(p + 0x138) = 0;
+    *(u8 *)(p + 0x139) = 0;
+    if (*(s8 *)(p + 0x149) != 0) return;
+    if (*(s8 *)(p + 0x13A) != 0) {
+        u8 *o = func_0013E0E4__001444A4(p);
+        r5 = 2;
+        vc6_001444A4(o, 0x470, r5, r7, &r6);
+        u8 *a = *(u8 **)(p + 0x20);
+        r5 = (s32)a;
+        if (vc_001444A4(a, 0, 0x2D0, r5, r6, r7) != 0) {
+            a = *(u8 **)(p + 0x20);
+            r5 = (s32)a;
+            u8 *b = *(u8 **)(vc_001444A4(a, 0, 0x2D0, r5, r6, r7) + 4);
+            r5 = 2; r6 = (s32)b;
+            vc_001444A4(b, 0, 0x470, r5, r6, r7);
+        }
+        *(u8 *)(p + 0x13A) = 0;
+    }
+    vc_001444A4(p, 0x150, 0x28, r5, r6, r7);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_001444A4);
+#endif
 
 /* m2c --context */
 void ai_locomotion::vfunc_25() {

@@ -119,7 +119,57 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC8E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC9E4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 185/185 seeds, cover 0.99 */
+/* hand repair: first vcall gets the path-dependent a1-a3 (table walk regs or the caller's own) */
+extern "C" s32 D_005E5AA8__003ACCCC __asm__("D_005E5AA8");
+extern "C" f32 D_005E28FC__003ACCCC __asm__("D_005E28FC");
+extern "C" f32 D_005E2900__003ACCCC __asm__("D_005E2900");
+extern "C" f32 D_005E28F8__003ACCCC __asm__("D_005E28F8");
+extern "C" u8 D_005E58B0__003ACCCC[] __asm__("D_005E58B0");
+extern "C" u8 D_005E5928__003ACCCC[] __asm__("D_005E5928");
+typedef s32 (*vf4_003ACCCC)(void *, s32, s32, s32);
+typedef s32 (*vf1_003ACCCC)(void *);
+#define VT_003ACCCC(o, off) (*(u8 **)(o))
+#define VCALL_003ACCCC(o, off) ((vf1_003ACCCC)*(void **)(VT_003ACCCC(o, 0) + (off) + 4))((u8 *)(o) + *(s16 *)(VT_003ACCCC(o, 0) + (off)))
+
+extern "C" f32 func_003ACCCC(f32 x, u8 *o, s32 r5, s32 r6, s32 r7) {
+    f32 v;
+    u32 k = *(u32 *)(o + 8) & 0xF;
+    if (k == 0) {
+        s32 n = D_005E5AA8__003ACCCC - 1;
+        s32 i = 0;
+        u8 *base = D_005E58B0__003ACCCC;
+        r5 = 0; r6 = 0; r7 = (s32)base;
+        if (0 < n) {
+            u8 *e = base;
+            for (;;) {
+                if (x < *(f32 *)e) { v = *(f32 *)(e + 0x10); break; }
+                e += 0x18; i++;
+                if (i >= n) { v = *(f32 *)(base + i * 0x18 + 0x10); break; }
+            }
+            r5 = (s32)e; r6 = i;
+        } else {
+            v = *(f32 *)(base + 0x10);
+        }
+    } else {
+        r5 = k;
+        v = *(f32 *)(D_005E5928__003ACCCC + k * 0x18 + 0x10);
+    }
+    if (D_005E28FC__003ACCCC == 0.0f) return v;
+    u8 *vt = *(u8 **)o;
+    if (((vf4_003ACCCC)*(void **)(vt + 0x20C))(o + *(s16 *)(vt + 0x208), r5, r6, r7) != 0) {
+        u8 *q = (u8 *)VCALL_003ACCCC(o, 0x210);
+        if (VCALL_003ACCCC(q, 0xA0) != 0) return v;
+    }
+    if (VCALL_003ACCCC(o, 0x228) != 0) return v;
+    if (!(x < 25.0f)) return v;
+    if (*(u32 *)(o + 4) & 0x800) return D_005E2900__003ACCCC;
+    return v * D_005E28F8__003ACCCC;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003ACCCC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003ACE5C);
 
