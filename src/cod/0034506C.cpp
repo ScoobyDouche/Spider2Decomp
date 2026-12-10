@@ -300,8 +300,6 @@ extern "C" void func_003457C0(void *arg0, void **arg1) {
     ((func_003457C0_V1 *)arg1)->f(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4));
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" M2C_UNK func_003406FC__003457F4(void **, s32, M2C_UNK, M2C_UNK, f32) __asm__("func_003406FC");
 
@@ -316,9 +314,6 @@ extern "C" void func_003457F4(void *arg0) {
         M2C_FIELD(temp_3, s32 *, 0x11C) = (s32) (M2C_FIELD(temp_3, s32 *, 0x11C) | 1);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_003457F4);
-#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0034506C", D_00651958);
 
