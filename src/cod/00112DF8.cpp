@@ -582,8 +582,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001142F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114624);
 
-#ifdef NON_MATCHING
-/* equivalent: eq 57/57 seeds, cover 0.94 */
 /* m2c --context */
 extern "C" M2C_UNK func_0058BAD8__001147D0(s32 *, void *, s32) __asm__("func_0058BAD8");
 
@@ -631,9 +629,6 @@ block_11:
 block_12:
     return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001147D0);
-#endif
 
 inline void *operator new(unsigned int, void *p) { return p; }
 struct N_11485C;

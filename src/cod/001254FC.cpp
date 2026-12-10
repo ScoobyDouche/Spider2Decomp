@@ -112,7 +112,45 @@ INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_001264A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_001264EC);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_001265E4);
+extern "C" void func_001265E4(void *arg0, f32 fparg0)
+{
+  f32 temp_f1;
+  f32 temp_f2;
+  u32 temp_3;
+  __typeof__((s8 *) arg0) xtmp_0 = (s8 *) arg0;
+  void *var_4;
+  temp_3 = *((s32 *) (xtmp_0 + 4));
+  __typeof__((s8 *) arg0) xtmp_2 = (s8 *) arg0;
+  var_4 = *((void **) (xtmp_2 + 0));
+  if (((u32) var_4) != ((s32) temp_3))
+  {
+    do
+    {
+      if ((((u64) (*((s8 *) (((u8 *) var_4) + 0x24)))) >> 7) == 0)
+      {
+        __typeof__(*((f32 *) (((s8 *) var_4) + 0x44))) xtmp_2 = *((f32 *) (0x44 + ((u8 *) var_4)));
+        *((f32 *) (((u8 *) var_4) + 0x44)) = (f32) (xtmp_2 + fparg0);
+        __typeof__((*((f32 *) (0x40 + ((u8 *) var_4)))) * fparg0) xtmp_3 = (*((f32 *) (((u8 *) var_4) + 0x40))) * fparg0;
+        __typeof__(*((f32 *) (((s8 *) var_4) + 0x3C))) xtmp_1 = *((f32 *) (((u8 *) var_4) + 0x3C));
+        temp_f2 = xtmp_1 - xtmp_3;
+        *((f32 *) (((u8 *) var_4) + 0x3C)) = temp_f2;
+        if (0.0f > temp_f2)
+        {
+          *((f32 *) (0x3C + ((s8 *) var_4))) = 0.0f;
+        }
+        if ((0.0f >= (*((f32 *) (0x3C + ((s8 *) var_4))))) || (((temp_f1 = *((f32 *) (((u8 *) var_4) + 0x48)), temp_f1 >= 0.0f)) && ((*((f32 *) (0x44 + ((u8 *) var_4)))) > temp_f1)))
+        {
+          *((f32 *) (0x3C + ((s8 *) var_4))) = 0.0f;
+          __typeof__(*((u8 *) (((u8 *) var_4) + 0x24))) xtmp_1 = *((s16 *) (0x24 + ((s8 *) var_4)));
+          __typeof__(~0x7F) xtmp_2 = ~0x7F;
+          *((u8 *) (((u8 *) var_4) + 0x24)) = (u32) (xtmp_1 | xtmp_2);
+        }
+      }
+      var_4 += 0x50;
+    }
+    while (((s32) var_4) != ((u32) temp_3));
+  }
+}
 
 /* m2c --context */
 extern "C" M2C_UNK D_00680D28__00126698 __asm__("D_00680D28");

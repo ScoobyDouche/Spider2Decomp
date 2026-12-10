@@ -754,51 +754,58 @@ LAB_001e5298:
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E524C);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 53/53 seeds, cover 0.94 */
-/* m2c --context */
 extern "C" M2C_UNK func_0058BAD8__001E53F0(s32 *, void *, s32, s32) __asm__("func_0058BAD8");
+extern "C" void func_001E53F0(void *arg0, s32 arg1)
+{
+  s32 *var_4;
+  s32 temp_3;
+  s32 temp_6;
+  void *temp_16;
+  s32 temp_7;
+  void *temp_2;
+  __typeof__((s8 *) arg0) xtmp_0 = (s8 *) arg0;
+  void *temp_5;
+  temp_2 = *((void **) (xtmp_0 + 0x24));
+  temp_7 = *((s32 *) (((s8 *) temp_2) + 4));
+  __typeof__((s8 *) temp_2) xtmp_2 = (s8 *) temp_2;
+  var_4 = *((s32 **) (xtmp_2 + 0));
+  if (((u32) var_4) != ((s32) temp_7))
+  {
+    loop_1:
+    temp_3 = *var_4;
 
-extern "C" void func_001E53F0__def(void *arg0, s32 arg1) __asm__("func_001E53F0");
-extern "C" void func_001E53F0__def(void *arg0, s32 arg1) {
-    s32 *var_4;
-    s32 temp_3;
-    s32 temp_6;
-    s32 temp_7;
-    void *temp_16;
-    void *temp_2;
-    void *temp_5;
-
-    temp_2 = M2C_FIELD(arg0, void **, 0x24);
-    temp_7 = M2C_FIELD(temp_2, s32 *, 4);
-    var_4 = M2C_FIELD(temp_2, s32 **, 0);
-    if ((s32) (var_4) != (s32) (temp_7)) {
-loop_1:
-        temp_3 = *var_4;
-        if (temp_3 != arg1) {
-            var_4 += 1;
-            if ((s32) (var_4) != (s32) (temp_7)) {
-                goto loop_1;
-            }
-        } else {
-            if (M2C_FIELD(arg0, s32 *, 0x20) == temp_3) {
-                M2C_FIELD(arg0, s32 *, 0x20) = 0;
-            }
-            temp_16 = M2C_FIELD(arg0, void **, 0x24);
-            temp_5 = var_4 + 1;
-            temp_6 = M2C_FIELD(temp_16, s32 *, 4);
-            if ((s32) (temp_5) != (s32) (temp_6)) {
-                if ((s32) (temp_6) != (s32) (temp_5)) {
-                    func_0058BAD8__001E53F0(var_4, temp_5,(s32) (temp_6) - (s32) (temp_5), temp_7);
-                }
-            }
-            M2C_FIELD(temp_16, s32 *, 4) = (s32) (M2C_FIELD(temp_16, s32 *, 4) - 4);
+    if (!(temp_3 != arg1))
+    {
+      if ((*((s32 *) (0x20 + ((s8 *) arg0)))) == temp_3)
+      {
+        *((u32 *) (((s8 *) arg0) + 0x20)) = 0;
+      }
+      __typeof__((s8 *) arg0) xtmp_5 = (s8 *) arg0;
+      temp_16 = *((void **) (0x24 + xtmp_5));
+      temp_5 = 1 + var_4;
+      __typeof__((s8 *) temp_16) xtmp_0 = (s8 *) temp_16;
+      temp_6 = *((s32 *) (xtmp_0 + 4));
+      if (((s32) temp_5) != ((u32) temp_6))
+      {
+        if (((s32) temp_6) != ((u32) temp_5))
+        {
+          func_0058BAD8__001E53F0(var_4, temp_5, ((s32) temp_6) - ((s32) temp_5), temp_7);
         }
+      }
+      __typeof__((s8 *) temp_16) xtmp_1 = (s8 *) temp_16;
+      __typeof__(*((s32 *) (xtmp_1 + 4))) xtmp_3 = *((s32 *) (4 + xtmp_1));
+      *((s32 *) (((u8 *) temp_16) + 4)) = (s32) (xtmp_3 - 4);
     }
+    else
+    {
+      var_4 += 1;
+      if (((s32) var_4) != ((s32) temp_7))
+      {
+        goto loop_1;
+      }
+    }
+  }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E53F0);
-#endif
 
 /* m2c --context */
 extern "C" void func_001E5478(s32 arg0) {
@@ -1669,7 +1676,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E8720);
 #endif
 
 extern "C" M2C_UNK func_001D564C(void *, s32);
-extern "C" M2C_UNK func_001E53F0(s32, void *);
+extern "C" M2C_UNK func_001E53F0__ext(s32, void *) __asm__("func_001E53F0");
 extern "C" M2C_UNK func_003C7F0C(s32);
 extern "C" s32 D_005E1CB8;
 extern "C" M2C_UNK D_00633DB8;
@@ -1686,7 +1693,7 @@ extern "C" void func_001E8910(void *arg0, s32 arg1) {
     if (D_005E1CB8 == 0) {
         temp_4 = M2C_FIELD(arg0, s32 *, 0x100);
         if (temp_4 != 0) {
-            func_001E53F0(temp_4, arg0);
+            func_001E53F0__ext(temp_4, arg0);
         }
         temp_4_2 = M2C_FIELD(arg0, s32 *, 0xE8);
         if (temp_4_2 != 0) {
@@ -2017,7 +2024,7 @@ extern "C" void func_001E9D6C(void *arg0) {
     }
     temp_4 = M2C_FIELD(arg0, s32 *, 0x100);
     if (temp_4 != 0) {
-        func_001E53F0(temp_4, arg0);
+        func_001E53F0__ext(temp_4, arg0);
     }
     M2C_FIELD(arg0, s32 *, 0x100) = 0;
     func_001D8494__c1262(arg0);

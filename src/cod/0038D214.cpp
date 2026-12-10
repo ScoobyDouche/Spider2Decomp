@@ -43,8 +43,6 @@ extern "C" void func_0038D320(u8 *p, s32 arg1, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0038D214", func_0038D320);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 69/69 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_0038D3F0(s32 arg0) {
     s32 *temp_4_2;
@@ -63,9 +61,6 @@ extern "C" void func_0038D3F0(s32 arg0) {
         } while (var_7 < M2C_FIELD(arg0, s32 *, 4));
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0038D214", func_0038D3F0);
-#endif
 
 extern "C" s32 func_0038D450(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 **, 0)[arg1];
