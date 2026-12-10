@@ -846,12 +846,11 @@ extern "C" void func_0013CDF4(s32 arg0) {
     func_0040FDC8(arg0 + 0x260);
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.80 */
-extern "C" void func_0013CE10(char *param_1, char *param_2) { int v; if (param_2 == 0) v = 0; else v = *(int *)(param_2 + 0x38); *(int *)(param_1 + 0x260) = v; }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CE10);
-#endif
+struct O_0013CE10 { char pad[0x38]; s32 h; s32 handle() const { return h; } };
+static inline s32 handle_of_0013CE10(O_0013CE10 *o) { return o ? o->handle() : 0; }
+extern "C" void func_0013CE10(char *param_1, O_0013CE10 *o) {
+    *(s32 *)(param_1 + 0x260) = handle_of_0013CE10(o);
+}
 
 struct Unk0013CE24_0;
 struct Unk0013CE24_0 {

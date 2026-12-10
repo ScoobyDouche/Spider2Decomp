@@ -407,22 +407,11 @@ extern "C" s32 func_002FB37C(void *arg0)
   return var_17;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.80 */
-/* m2c --context */
-extern "C" void func_002FB3C0(void *arg0, void *arg1) {
-    s32 var_5;
-
-    if (arg1 == NULL) {
-        var_5 = 0;
-    } else {
-        var_5 = M2C_FIELD(arg1, s32 *, 0x38);
-    }
-    M2C_FIELD(arg0, s32 *, 0xB8) = var_5;
+struct O_002FB3C0 { char pad[0x38]; s32 h; s32 handle() const { return h; } };
+static inline s32 handle_of_002FB3C0(O_002FB3C0 *o) { return o ? o->handle() : 0; }
+extern "C" void func_002FB3C0(char *param_1, O_002FB3C0 *o) {
+    *(s32 *)(param_1 + 0xB8) = handle_of_002FB3C0(o);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB3C0);
-#endif
 
 /* m2c --context */
 extern "C" s32 func_00302E54__002FB3D4(void *) __asm__("func_00302E54");
