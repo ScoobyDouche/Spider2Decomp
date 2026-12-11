@@ -280,7 +280,7 @@ extern "C" M2C_UNK D_00655080__003737D8 __asm__("D_00655080");
 
 extern "C" void func_003737D8(void *arg0, void *arg1) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     void *temp_2;
     void *temp_2_2;
     void *temp_2_3;
@@ -288,8 +288,8 @@ extern "C" void func_003737D8(void *arg0, void *arg1) {
     void *temp_6_2;
     void *temp_7;
 
-    func_00457CF8__003737D8(&sp10, arg1);
-    func_0034F8F4__003737D8((s32) sp, &sp10);
+    func_00457CF8__003737D8(sp10, arg1);
+    func_0034F8F4__003737D8((s32) sp, sp10);
     func_00457E14__003737D8((s32) arg1, sp);
     func_00457DD0__003737D8((s32) sp, 2);
     func_00457CF8__003737D8(sp, arg1);

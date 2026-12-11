@@ -530,7 +530,7 @@ extern "C" M2C_UNK D_005DF910__001665E8 __asm__("D_005DF910");
 
 extern "C" s32 func_001665E8(void *arg0, void *arg1, s32 arg2) {
     s64 sp[2];
-    M2C_UNK sp10;
+    M2C_UNK sp10[4];
     s32 var_20;
     s32 var_3;
     s32 var_3_2;
@@ -551,9 +551,9 @@ extern "C" s32 func_001665E8(void *arg0, void *arg1, s32 arg2) {
 
     func_00457AB0__001665E8((s32) sp, (s32) ((arg2 << 5) + arg1 + 0x30), -1);
     temp_3 = M2C_FIELD(arg1, void **, 0x10);
-    M2C_FIELD(temp_3, M2C_UNK (**)(M2C_UNK *, void *), 0xCC)(&sp10, (void *)arg1 + M2C_FIELD(temp_3, s16 *, 0xC8));
-    func_00457FF4__001665E8((s32) sp, (s32) &sp10);
-    func_00457DD0__001665E8((s32) &sp10, 2);
+    M2C_FIELD(temp_3, M2C_UNK (**)(M2C_UNK *, void *), 0xCC)(sp10, (void *)arg1 + M2C_FIELD(temp_3, s16 *, 0xC8));
+    func_00457FF4__001665E8((s32) sp, (s32) sp10);
+    func_00457DD0__001665E8((s32) sp10, 2);
     func_0045801C__001665E8((s32) sp, *((M2C_UNK *)((u8 *)&D_005DF910__001665E8 + (arg2 * 4))));
     temp_3_2 = M2C_FIELD(arg1, void **, 0x10);
     M2C_FIELD(temp_3_2, void *(**)(...), 0x64)((void *)arg1 + M2C_FIELD(temp_3_2, s16 *, 0x60));

@@ -1063,7 +1063,7 @@ extern "C" void func_003D3188(s32 arg0) {
     s128 sp10;
     s128 sp20;
     s128 sp30;
-    s128 sp40;
+    s128 sp40[4];
     s32 var_3;
     void *var_2;
     void *var_4;
@@ -1080,11 +1080,11 @@ extern "C" void func_003D3188(s32 arg0) {
         var_4 += 0x10;
         var_2 += 0x10;
     } while (var_3 >= 0);
-    func_005795B8__003D3188(&sp40, 0x11004800);
-    sp0 = sp40;
-    sp10 = M2C_FIELD(&sp40, s128 *, 0x10);
-    sp20 = M2C_FIELD(&sp40, s128 *, 0x20);
-    sp30 = M2C_FIELD(&sp40, s128 *, 0x30);
+    func_005795B8__003D3188(sp40, 0x11004800);
+    sp0 = sp40[0];
+    sp10 = sp40[1];
+    sp20 = sp40[2];
+    sp30 = sp40[3];
     M2C_FIELD((void *)0x11004800, s128 *, 0) = sp0;
     M2C_FIELD((void *)0x11004800, s128 *, 0x10) = (s128) M2C_FIELD(sp, s128 *, 0x10);
     M2C_FIELD((void *)0x11004800, s128 *, 0x20) = (s128) M2C_FIELD(sp, s128 *, 0x20);
