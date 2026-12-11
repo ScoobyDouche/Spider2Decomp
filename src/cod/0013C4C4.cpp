@@ -1003,50 +1003,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CEC0);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.88 */
-/* ghidra */
-typedef void code__0013CFB0(...);
-
-extern "C" u32 func_0013CFB0(int *param_1,s32 *param_2) {
-  int iVar1;
-  bool bVar2;
-  s32 *plVar3;
-  s32 *plVar4;
-  s32 *plVar5;
-  s32 *plVar6;
-  u32 uVar7;
-  
-  (**(code__0013CFB0 **)(*param_1 + 0x2c4))((int)param_1 + (int)*(short *)(*param_1 + 0x2c0));
-  iVar1 = *(int *)(param_1[0xa7] + 0x28);
-  if (iVar1 != 0) {
-    plVar3 = *(s32 **)(iVar1 + 4);
-    if (*(int *)(iVar1 + 4) == 0) {
-      plVar4 = (s32 *)0x0;
+/* equivalent: eq 163/163 seeds, cover 0.95; audit 0.88 (audit fix: 64-bit key compare) */
+/* is a 32-byte key (4 x u64) among the 0x180-byte entries of self->0x29C->0x28? */
+extern "C" u32 func_0013CFB0(void *self, u64 *key) {
+    void *vt = *(void **)self;
+    void *list;
+    u8 *it, *end;
+    (*(void (**)(void *))((u8 *)vt + 0x2C4))((u8 *)self + *(s16 *)((u8 *)vt + 0x2C0));
+    list = *(void **)(*(u8 **)((u8 *)self + 0x29C) + 0x28);
+    if (list == NULL) {
+        return 0;
     }
-    else {
-      plVar4 = (s32 *)(*(int *)(iVar1 + 4) + (u32)*(u16 *)(iVar1 + 8) * 0x180);
-    }
-    for (; plVar3 != plVar4; plVar3 = plVar3 + 0x30) {
-      uVar7 = 0;
-      plVar5 = plVar3;
-      plVar6 = param_2;
-      do {
-        uVar7 = uVar7 + 1;
-        if (*plVar5 != *plVar6) {
-          bVar2 = false;
-          goto LAB_0013d060;
+    it = *(u8 **)((u8 *)list + 4);
+    end = it == NULL ? NULL : it + *(u16 *)((u8 *)list + 8) * 0x180;
+    for (; it != end; it += 0x180) {
+        u32 i;
+        for (i = 0; i < 4; i++) {
+            if (((u64 *)it)[i] != key[i]) {
+                break;
+            }
         }
-        plVar6 = plVar6 + 1;
-        plVar5 = plVar5 + 1;
-      } while (uVar7 < 4);
-      bVar2 = true;
-LAB_0013d060:
-      if (bVar2) {
-        return 1;
-      }
+        if (i == 4) {
+            return 1;
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013CFB0);

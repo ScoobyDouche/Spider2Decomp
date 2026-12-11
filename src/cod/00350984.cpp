@@ -1,7 +1,56 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 212/212 seeds, cover 1.00 (colour word fixed) */
+/* m2c --context */
+extern "C" s32 func_00457A7C__00350984(s32) __asm__("func_00457A7C");
+extern "C" M2C_UNK D_00658B18__00350984 __asm__("D_00658B18");
+
+extern "C" s32 *func_00350984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_7;
+
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_00658B18__00350984;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    func_00457A7C__00350984((s32) (arg0 + 0x20));
+    M2C_FIELD(arg0, s32 *, 0x48) = arg5;
+    M2C_FIELD(arg0, s32 *, 0x30) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x34) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0x1C;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 1;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s8 *, 0x59) = 0;
+    if (arg1 != NULL) {
+        temp_3 = M2C_FIELD(arg1, void **, 0x3C);
+        M2C_FIELD(temp_3, void (**)(void *, void *, void *, void *), 0x6C)(arg1 + M2C_FIELD(temp_3, s16 *, 0x68), arg0 + 0x14, arg0 + 0x18, arg0 + 0x1C);
+        temp_7 = M2C_FIELD(arg0, void **, 0x10);
+        temp_2 = M2C_FIELD(temp_7, void **, 0x3C);
+        M2C_FIELD(temp_2, void (**)(void *, void *, void *, void *), 0x84)(temp_7 + M2C_FIELD(temp_2, s16 *, 0x80), arg0 + 0x4C, arg0 + 0x50, temp_7);
+    } else {
+        /* the game builds this colour bytewise on the stack: RGBA b4 b4 b4 ff */
+        M2C_FIELD(arg0, u32 *, 0x14) = 0xFFB4B4B4;
+        M2C_FIELD(arg0, u32 *, 0x18) = 0xFFB4B4B4;
+        M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
+        M2C_FIELD(arg0, f32 *, 0x50) = 1.0f;
+        M2C_FIELD(arg0, u32 *, 0x1C) = 0xFFB4B4B4;
+    }
+    M2C_FIELD(arg0, s32 *, 0x44) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x48) = (s32) (M2C_FIELD(arg0, s32 *, 0x48) | 0x10);
+    return (s32 *) arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00350984", func_00350984);
+#endif
 
 /* ghidra */
 typedef void code(...);

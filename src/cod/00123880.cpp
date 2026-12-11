@@ -97,42 +97,42 @@ extern "C" s32 func_00123D8C(P_00123D8C *p, s32 i) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.75 */
-/* m2c --context */
+/* equivalent: eq 65/65 seeds, cover 0.75; audit 1.00 (audit fix: returns its value) */
 extern "C" s32 func_0040FFA8__00123E08(void *) __asm__("func_0040FFA8");
-extern "C" void func_00123E08(s32 arg0, s32 arg1) {
-    s32 var_5;
-    void *temp_2;
 
-    var_5 = 0;
-    temp_2 = (arg1 * 0x30) + arg0 + 0x88;
-    if (M2C_FIELD(temp_2, s32 *, 0xC) != 0) {
-        var_5 = func_0040FFA8__00123E08(temp_2 + 0xC) != 0;
+extern "C" s32 func_00123E08(u8 *self, s32 i) {
+    s32 res = 0;
+    s32 ok = 0;
+    u8 *e = self + i * 0x30 + 0x88;
+    if (*(s32 *)(e + 0xC) != 0) {
+        ok = func_0040FFA8__00123E08(e + 0xC) != 0;
     }
-    if ((var_5 != 0) && (M2C_FIELD((arg0 + (arg1 * 0x30)), void **, 0x98) != NULL)) {
-
+    if (ok) {
+        u8 *p = *(u8 **)(self + i * 0x30 + 0x98);
+        if (p != NULL) {
+            res = *(s8 *)(p + 0x81) != 0;
+        }
     }
+    return res;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00123E08);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.80 */
-/* m2c --context */
+/* equivalent: eq 65/65 seeds, cover 0.80; audit 1.00 (audit fix: returns its value) */
 extern "C" s32 func_0040FFA8__00123E98(void *) __asm__("func_0040FFA8");
-extern "C" void func_00123E98(s32 arg0, s32 arg1) {
-    s32 var_5;
-    void *temp_2;
 
-    var_5 = 0;
-    temp_2 = (arg1 * 0x30) + arg0 + 0x88;
-    if (M2C_FIELD(temp_2, s32 *, 0xC) != 0) {
-        var_5 = func_0040FFA8__00123E98(temp_2 + 0xC) != 0;
+extern "C" void *func_00123E98(u8 *self, s32 i) {
+    s32 ok = 0;
+    u8 *e = self + i * 0x30 + 0x88;
+    if (*(s32 *)(e + 0xC) != 0) {
+        ok = func_0040FFA8__00123E98(e + 0xC) != 0;
     }
-    if (var_5 != 0) {
-
+    if (ok) {
+        return *(void **)(self + i * 0x30 + 0x98);
     }
+    return NULL;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00123E98);

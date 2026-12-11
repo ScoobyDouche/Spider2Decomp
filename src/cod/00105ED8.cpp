@@ -681,8 +681,8 @@ block_2:
     return 0;
 block_4:
     temp_3_3 = *temp_5_2;
-    temp_5 = M2C_FIELD(arg0, void ***, 4);
-    temp_16 = func_00304E0C__00106DC0(M2C_FIELD(temp_3_3, s32 (**)(void *, void **), 0x254)((void *)temp_5_2 + M2C_FIELD(temp_3_3, s16 *, 0x250), temp_5_2), arg1, -1, 0, 0);
+    temp_16 = func_00304E0C__00106DC0(M2C_FIELD(temp_3_3, s32 (**)(void *, void **, s32, s32), 0x254)((void *)temp_5_2 + M2C_FIELD(temp_3_3, s16 *, 0x250), temp_5_2, arg2, arg3), arg1, -1, 0, 0);
+    temp_5 = M2C_FIELD(arg0, void ***, 4);   /* reloaded after the call, as the game does */
     temp_3 = *temp_5;
     return func_00106990__00106DC0(arg0, arg1, temp_16, func_00304E0C__00106DC0(M2C_FIELD(temp_3, s32 (**)(void *, void **), 0x254)((void *)temp_5 + M2C_FIELD(temp_3, s16 *, 0x250), temp_5), arg2, -1, 0, 0), arg3, arg4, arg5, arg6, fparg0, fparg1, arg7, arg_sp0, arg_sp8);
 }

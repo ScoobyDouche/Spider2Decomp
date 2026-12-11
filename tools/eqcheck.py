@@ -81,7 +81,7 @@ def own_returns(name, cpp, insns):
         out.add("v0")
     elif r == "$f0":
         out.add("f0")
-    m = re.search(rf'^extern "C" ([^\n(]*?)\b{name}\(', cpp, re.M)
+    m = re.search(rf'^extern "C" ([^\n(]*?)\b{name}(?:__def)?\(', cpp, re.M)
     t = m.group(1).strip() if m else "int"
     if t != "void":
         out.add("f0" if t in FLOAT_TYPES else "v0")
@@ -158,41 +158,92 @@ _STALE = {}
 
 def stale_arg_regs(name):
     """{call site: argument indices} for `name`'s calls: argument registers
-    ($a0-$t3) the original doesn't write between the previous call and this
-    one, so they hold what that callee left (func_0022AC6C's second virtual
-    call still has the first one's target in $a1). No compiler passes a value
-    there: the two runs' garbage is no argument. A register traced back to a
-    branch target or the entry instead stays compared (it may be the
-    function's own argument handed on)."""
+    ($a0-$t3) that on every path to the call last changed at an earlier call,
+    so they hold what that callee left (func_0022AC6C's second virtual call
+    still has the first one's target in $a1). No compiler passes a value
+    there: the two runs' garbage is no argument. A register that may still
+    hold the function's own argument, or a value it wrote, stays compared.
+    Forward dataflow over the original's control flow, delay slots and
+    branch-likely included (a label between two calls no longer hides the
+    first call's leftovers: func_00106990)."""
     if name not in _STALE:
         out = {}
         s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
         p = A.parse(s[0]) if s else None
         if p:
-            insns = p[2]
-            targets = set()
-            for _, op, args in insns:
-                if re.match(r"^(b\w*|j)$", op) and args and args[-1].startswith(".L"):
-                    targets.add(int(args[-1][2:], 16))
-            for k, (pc, op, args) in enumerate(insns):
-                if op not in ("jal", "jalr") or k + 1 >= len(insns):
-                    continue
-                written, clobbered = set(), False
-                for j in range(k + 1, -1, -1):
-                    if j - 1 < k and j >= 1 and insns[j - 1][1] in ("jal", "jalr"):
-                        clobbered = True               # j: that call's delay slot, run before it
-                        break
-                    jpc, jop, jargs = insns[j]
-                    if j != k and jargs and not M.NOT_DEF.match(jop):
-                        m = re.fullmatch(r"\$(\d+)", jargs[0])
-                        if m:
-                            written.add(int(m.group(1)))
-                    if jpc in targets or j == 0:
-                        break
-                if clobbered:
-                    out[pc] = {r - 4 for r in range(4, 12) if r not in written}
+            out = _stale_flow(p[2])
         _STALE[name] = out
     return _STALE[name]
+
+
+_BRANCH_RE = re.compile(r"^(b\w*|j)$")
+
+
+def _stale_flow(insns):
+    at = {pc: k for k, (pc, _, _) in enumerate(insns)}
+    n = len(insns)
+
+    def wrote(k):
+        _, op, args = insns[k]
+        if args and not M.NOT_DEF.match(op):
+            m = re.fullmatch(r"\$(\d+)", args[0])
+            if m and 4 <= int(m.group(1)) <= 11:
+                return int(m.group(1))
+        return None
+
+    def apply(st, k, clobber=False):
+        st = dict(st)
+        r = wrote(k) if 0 <= k < n else None
+        if r is not None:
+            st[r] = frozenset("W")
+        if clobber:
+            for r in range(4, 12):
+                st[r] = frozenset("C")
+        return st
+
+    def edges(k):
+        """(successor, state transform) pairs out of instruction k (not a delay slot)."""
+        _, op, args = insns[k]
+        if op in ("jal", "jalr"):
+            return [(k + 2, lambda st: apply(apply(st, k + 1), -1, clobber=True))]
+        if op == "jr":
+            return []
+        if _BRANCH_RE.match(op) and args and args[-1].startswith(".L"):
+            t = at.get(int(args[-1][2:], 16))
+            delay = lambda st: apply(st, k + 1)
+            succ = []
+            if op in ("b", "j"):
+                return [(t, delay)] if t is not None else []
+            likely = op.endswith("l") and op not in ("bal",)
+            if t is not None:
+                succ.append((t, delay))
+            succ.append((k + 2, (lambda st: st) if likely else delay))
+            return succ
+        return [(k + 1, lambda st: apply(st, k))]
+
+    entry = {r: frozenset("E") for r in range(4, 12)}
+    state, work = {0: entry}, [0]
+    while work:
+        k = work.pop()
+        if k >= n:
+            continue
+        for t, f in edges(k):
+            if t is None or t >= n:
+                continue
+            new = f(state[k])
+            old = state.get(t)
+            merged = new if old is None else {r: old[r] | new[r] for r in new}
+            if merged != old:
+                state[t] = merged
+                work.append(t)
+    out = {}
+    for k, (pc, op, _) in enumerate(insns):
+        if op in ("jal", "jalr") and k in state and k + 1 < n:
+            st = apply(state[k], k + 1)
+            idx = {r - 4 for r in range(4, 12) if st[r] == frozenset("C")}
+            if idx:
+                out[pc] = idx
+    return out
 
 
 class Run:

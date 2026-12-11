@@ -51,7 +51,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012A68C", func_0012A68C);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 85/85 seeds, cover 0.98 */
+/* equivalent: eq 73/73 seeds, cover 1.00; audit 1.00 (audit fix: (f32)(s32)(n*0.75f)*0.05f) */
 extern "C" void func_0012A778(void *arg0, s32 parg1, s32 parg2, s32 parg3) {
     f32 temp_f2;
     s32 (*temp_8)(void *, s32, M2C_UNK, s32, f32);
@@ -68,8 +68,9 @@ extern "C" void func_0012A778(void *arg0, s32 parg1, s32 parg2, s32 parg3) {
         temp_7 = M2C_FIELD(temp_2, s32 *, 0x24);
         temp_3_2 = M2C_FIELD(temp_2, void **, 0);
         temp_8 = M2C_FIELD(temp_3_2, s32 (**)(void *, s32, M2C_UNK, s32, f32), 0x5FC);
-        if ((temp_8((void *)temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x5F8), temp_7 & 0xFFFFFF00, 0, temp_7, 10.0f) - 1) >= 4) {
-            temp_f2 = M2C_FIELD(arg0, f32 *, 0x48) + ((f32) 0x3F400000 * 0.05f);
+        s32 n = temp_8((void *)temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x5F8), temp_7 & 0xFFFFFF00, 0, temp_7, 10.0f) - 1;
+        if (n >= 4) {
+            temp_f2 = M2C_FIELD(arg0, f32 *, 0x48) + (f32)(s32)((f32)n * 0.75f) * 0.05f;
             M2C_FIELD(arg0, f32 *, 0x44) = temp_f2;
             if (temp_f2 > 0.9f) {
                 M2C_FIELD(arg0, f32 *, 0x44) = 0.9f;
