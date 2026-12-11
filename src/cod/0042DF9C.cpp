@@ -866,7 +866,76 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0042DF9C", D_00668508);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0042DF9C", D_00668518);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 251/251 seeds, cover 0.75 */
+extern "C" M2C_UNK func_0042FF9C__0042FA1C(s32, s32, void **) __asm__("func_0042FF9C");
+extern "C" M2C_UNK func_0043000C__0042FA1C(s32, s32, void **) __asm__("func_0043000C");
+extern "C" M2C_UNK func_00430094__0042FA1C(s32, s32, void **) __asm__("func_00430094");
+extern "C" M2C_UNK func_004300B0__0042FA1C(s32, s32, void **) __asm__("func_004300B0");
+extern "C" M2C_UNK func_004300CC__0042FA1C(s32, s32, void **) __asm__("func_004300CC");
+extern "C" M2C_UNK func_004300E8__0042FA1C(s32, s32, void **) __asm__("func_004300E8");
+extern "C" M2C_UNK func_00430158__0042FA1C(s32, s32, void **) __asm__("func_00430158");
+extern "C" M2C_UNK func_00430174__0042FA1C(s32, s32, void **) __asm__("func_00430174");
+extern "C" M2C_UNK func_00430190__0042FA1C(s32, s32, void **) __asm__("func_00430190");
+extern "C" M2C_UNK func_004301AC__0042FA1C(s32, s32, void **) __asm__("func_004301AC");
+extern "C" M2C_UNK func_00430684__0042FA1C(s32, s32, void **) __asm__("func_00430684");
+
+extern "C" void func_0042FA1C(s32 arg0, s32 arg1, s32 arg2, void **arg3) {
+    u32 temp_2;
+    void *temp_3;
+
+    temp_3 = *arg3;
+    temp_2 = M2C_FIELD(temp_3, u32 (**)(void *), 0x8C)((void *)arg3 + M2C_FIELD(temp_3, s16 *, 0x88));
+    switch (temp_2) {
+    case 5:
+        func_00430094__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 26:
+        func_004300B0__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 27:
+        func_004300CC__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 14:
+        func_004300E8__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 7:
+        func_0043000C__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 8:
+        func_00430158__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 19:
+        func_00430174__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 20:
+        func_00430190__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 9:
+        func_004301AC__0042FA1C(arg0, arg2, arg3);
+        return;
+    case 0:
+    case 4:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 16:
+    case 17:
+    case 28:
+    case 29:
+        func_0042FF9C__0042FA1C(arg0, arg1, arg3);
+        return;
+    case 15:
+        func_00430684__0042FA1C(arg0, arg1, arg3);
+        
+    default:
+        return;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042FA1C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042FB9C);
 

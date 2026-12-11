@@ -455,7 +455,54 @@ extern "C" void func_0045F10C(int param_1,s32 param_2,float *param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045F10C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 74/74 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0041F660__0045F1A8(void *, s32) __asm__("func_0041F660");
+extern "C" void func_0045F10C__0045F1A8(s32, s32, void *) __asm__("func_0045F10C");
+extern "C" void func_0045F1A8(void *arg0, s32 arg1, s32 arg2) {
+    void *sp0;
+    s32 sp10;
+    s32 temp_18;
+    s32 var_16;
+    s32 var_5;
+    void *temp_2;
+
+    var_16 = 0;
+    temp_18 = M2C_FIELD(arg0, s32 *, 0x30);
+    if (temp_18 <= 0) {
+        goto block_8;
+    }
+    var_5 = 0;
+loop_2:
+    var_16 += 1;
+    temp_2 = *M2C_FIELD(func_0041F660__0045F1A8(arg0, var_5), void ***, 0x58);
+    sp10 = 0;
+    sp0 = temp_2;
+    if (temp_2 == NULL) {
+        goto block_7;
+    }
+loop_4:
+    func_0045F10C__0045F1A8((s32) sp0, arg1, (void *) arg2);
+    if (sp0 == NULL) {
+        goto block_6;
+    }
+    sp0 = M2C_FIELD(sp0, void **, 0x40);
+block_6:
+    if ((s32) (sp0) != (s32) (sp10)) {
+        goto loop_4;
+    }
+block_7:
+    var_5 = var_16;
+    if (var_16 < temp_18) {
+        goto loop_2;
+    }
+block_8:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045F1A8);
+#endif
 
 extern "C" s32 func_0042047C(M2C_UNK *);
 extern "C" s32 D_00608ECC;

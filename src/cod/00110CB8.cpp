@@ -143,7 +143,84 @@ INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00110F60);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00111054);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 305/305 seeds, cover 0.90 (256 seeds; stack objects sized by escape_lint autofix) */
+/* m2c --context */
+extern "C" void func_003B239C__0011113C(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0011113C(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__0011113C(void *, s32, s32) __asm__("func_003B2608");
+extern "C" void *D_005DED04__0011113C __asm__("D_005DED04");
+extern "C" s32 D_005DEE90__0011113C __asm__("D_005DEE90");
+extern "C" s64 D_00680858__0011113C __asm__("D_00680858");
+
+extern "C" s32 func_0011113C(s32 arg0) {
+    void *sp0;
+    void **sp10;
+    s64 sp20[4];
+    s32 var_2;
+    s64 *var_4;
+    s64 *var_5;
+    u32 var_6;
+    void **temp_2;
+    void **temp_2_2;
+    void *temp_3;
+    void *temp_3_2;
+
+    if (D_005DEE90__0011113C != 0) {
+        goto block_2;
+    }
+    func_003B239C__0011113C(&D_00680858__0011113C);
+    D_005DEE90__0011113C = 1;
+block_2:
+    func_003B2608__0011113C(&D_00680858__0011113C, arg0, 0x32);
+    if (D_005DED04__0011113C == NULL) {
+        goto block_13;
+    }
+    temp_3 = *M2C_FIELD(D_005DED04__0011113C, void ***, 4);
+    sp0 = temp_3;
+    temp_2 = M2C_FIELD(D_005DED04__0011113C, void ***, 4);
+    sp10 = temp_2;
+    if (temp_3 == temp_2) {
+        goto block_13;
+    }
+loop_5:
+    func_003B23C4__0011113C(sp20, M2C_FIELD(sp0, void **, 8));
+    var_6 = 0;
+    var_5 = &D_00680858__0011113C;
+    var_4 = sp20;
+loop_6:
+    var_6 += 1;
+    if (*var_4 != *var_5) {
+        goto block_11;
+    }
+    var_5 += 1;
+    var_4 += 1;
+    if (var_6 < 4U) {
+        goto loop_6;
+    }
+    var_2 = 1;
+block_9:
+    if (var_2 == 0) {
+        goto block_12;
+    }
+    return (s32) M2C_FIELD(sp0, void **, 8);
+block_11:
+    var_2 = 0;
+    goto block_9;
+block_12:
+    temp_3_2 = M2C_FIELD(sp0, void **, 0);
+    sp0 = temp_3_2;
+    temp_2_2 = M2C_FIELD(D_005DED04__0011113C, void ***, 4);
+    sp10 = temp_2_2;
+    if (temp_3_2 != temp_2_2) {
+        goto loop_5;
+    }
+block_13:
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_0011113C);
+#endif
 
 struct E_00111248 { s32 a; s32 key; s32 flag; };
 struct LNB_00111248 { LNB_00111248 *next; LNB_00111248 *prev; };
