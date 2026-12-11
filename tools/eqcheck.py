@@ -413,7 +413,7 @@ def harvest(insns):
     return sorted(consts), sorted(globs)
 
 
-def mutate(ram, seed, consts, globs):
+def mutate(ram, seed, consts, globs, strides=(4,)):
     rng = random.Random(seed * 7919 + 17)
     for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
         x = rng.random()
@@ -421,6 +421,16 @@ def mutate(ram, seed, consts, globs):
             ram[p:p + 4] = rng.choice(consts).to_bytes(4, "little")
         elif x < 0.35:                                 # null pointers / zero fields
             ram[p:p + 4] = bytes(4)
+    # STL-style ranges: some aligned word pairs become (begin, begin + k * stride)
+    # with a stride the original steps a pointer by, so `for (it = b; it != e;
+    # it += stride)` loops end instead of running off through the heap (random
+    # pairs almost never do: a vector loop's body stayed uncovered)
+    for p in range(R.HEAP, R.HEAP + R.HEAP_LEN - 8, 8):
+        if rng.random() < 0.15:
+            b = R.HEAP + 16 * rng.randrange(R.HEAP_LEN // 16 - 64)
+            e = b + rng.choice(strides) * rng.randrange(0, 5)
+            ram[p:p + 4] = b.to_bytes(4, "little")
+            ram[p + 4:p + 8] = e.to_bytes(4, "little")
     for g in globs:
         for p in range(g, min(g + GLOBAL_SPAN, R.RAM), 4):
             if not any(lo <= p < hi for lo, hi in WRITABLE):
@@ -628,9 +638,14 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     # object pointer: func_00487930, func_004896DC skipped every base state)
     more = cover < 1.0 or ran < need
     consts, globs = harvest(insns) if more and extra else ([], [])
+    # pointer strides: `addiu $r, $r, K` steps the original takes
+    strides = sorted({int(a[2], 0) for _, op, a in insns
+                      if op == "addiu" and len(a) == 3 and a[0] == a[1] and a[0] not in ("$29", "$sp")
+                      and re.fullmatch(r"0x[0-9A-F]+|\d+", a[2]) and 4 <= int(a[2], 0) <= 0x100
+                      and int(a[2], 0) % 4 == 0}) or [4]
     for seed in range(last + 1, last + 1 + (extra if more else 0)):
         ram = base_ram(seed, image)
-        mutate(ram, seed, consts, globs)
+        mutate(ram, seed, consts, globs, strides)
         orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
         draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
         draft.peer = orig

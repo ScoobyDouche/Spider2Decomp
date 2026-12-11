@@ -47,7 +47,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_003883A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388410);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0038815C__00388500(void *) __asm__("func_0038815C");
+extern "C" void func_0039695C__00388500(void *, f32) __asm__("func_0039695C");
+extern "C" void func_00388500(s32 arg0, f32 fparg0) {
+    s32 var_2;
+    void *temp_16;
+
+    temp_16 = arg0 + 0x4EF0;
+    func_0039695C__00388500(temp_16, fparg0);
+    if (!(M2C_FIELD(temp_16, s16 *, 0x2A) & 0x10)) {
+        var_2 = ((u16) M2C_FIELD(temp_16, s16 *, 0x2A) >> 1) & 1;
+    } else {
+        var_2 = 0;
+    }
+    if (var_2 != 0) {
+        func_0038815C__00388500((void *) arg0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388500);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388560);
 

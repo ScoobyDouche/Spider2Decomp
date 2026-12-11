@@ -611,7 +611,21 @@ extern "C" s32 func_003FCF7C(s32 arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+#include <stdarg.h>
+extern "C" s32 func_0058C988__003FCFB8(char *, const char *, va_list) __asm__("func_0058C988");
+
+extern "C" void func_003FCFB8(char *buf, s32 size, const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    func_0058C988__003FCFB8(buf, fmt, ap);
+    buf[size - 1] = 0;
+    va_end(ap);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FCFB8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003FB0E8", D_00662018);
 

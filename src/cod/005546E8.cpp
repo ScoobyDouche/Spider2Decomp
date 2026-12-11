@@ -832,7 +832,30 @@ extern "C" void func_00555BF8(int *param_1,s32 param_2,u32 param_3,u32 param_4) 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555BF8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 70/70 seeds, cover 0.97 */
+/* m2c --context */
+struct func_00555CF8_V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
+extern "C" void func_00555CF8(void *arg0) {
+    s32 temp_4;
+    u32 var_16;
+    void **temp_5;
+    void *temp_3;
+
+    var_16 = 0;
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), u32 *, 0x24) != 0) {
+        do {
+            temp_4 = var_16 * 4;
+            var_16 += 1;
+            temp_5 = *(s32 *)(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x28) + temp_4);
+            temp_3 = *temp_5;
+            ((func_00555CF8_V1 *)temp_5)->f();
+        } while (var_16 < (u32) M2C_FIELD(M2C_FIELD(arg0, void **, 4), u32 *, 0x24));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555CF8);
+#endif
 
 struct Unk00555D70_0;
 struct Unk00555D70_0 {

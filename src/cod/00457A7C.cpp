@@ -21,7 +21,24 @@ extern "C" s32 func_00457AB0(s32 arg0) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+#include <stdarg.h>
+extern "C" s32 func_0058C988__00457AD8(char *, const char *, va_list) __asm__("func_0058C988");
+extern "C" void func_00457B38__00457AD8(void *, const char *, s32) __asm__("func_00457B38");
+
+extern "C" void *func_00457AD8(void *self, s32 unused, const char *fmt, ...) {
+    char buf[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    s32 n = func_0058C988__00457AD8(buf, fmt, ap);
+    func_00457B38__00457AD8(self, buf, n);
+    va_end(ap);
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457AD8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457B38);
 

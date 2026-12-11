@@ -663,7 +663,27 @@ extern "C" char *func_005269C8(u32 id) {
     return buf;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+#include <stdarg.h>
+extern "C" s32 func_0058C988__00526A4C(char *, const char *, va_list) __asm__("func_0058C988");
+extern "C" s32 func_0058C1C0__00526A4C(const char *) __asm__("func_0058C1C0");
+extern "C" char D_006A0260__00526A4C[] __asm__("D_006A0260");
+extern "C" s32 D_006123B4__00526A4C __asm__("D_006123B4");
+
+extern "C" char *func_00526A4C(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    char *p = D_006A0260__00526A4C + D_006123B4__00526A4C;
+    func_0058C988__00526A4C(p, fmt, ap);
+    D_006123B4__00526A4C += func_0058C1C0__00526A4C(p) + 1;
+    if (D_006123B4__00526A4C > 0x780) D_006123B4__00526A4C = 0;
+    va_end(ap);
+    return p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526A4C);
+#endif
 
 /* m2c --context */
 extern "C" M2C_UNK func_0058C0A8__00526AE0(M2C_UNK *, s32) __asm__("func_0058C0A8");

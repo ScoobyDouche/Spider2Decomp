@@ -516,6 +516,46 @@ INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361C34);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361ED8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 17/17 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00362064(...);
+extern "C" int D_006090E0__00362064 __asm__("D_006090E0");
+extern "C" s32 func_00352E78__00362064(const char *, f32) __asm__("func_00352E78");
+extern "C" void func_0043EE20__00362064(s32, s32) __asm__("func_0043EE20");
+extern "C" s32 func_00457AB0__00362064(void *, const char *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00362064(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00466C58__00362064(void *, s32, s32) __asm__("func_00466C58");
+extern "C" s32 func_00466C90__00362064(s32, void *) __asm__("func_00466C90");
+extern "C" s32 func_00466E1C__00362064(f32) __asm__("func_00466E1C");
+extern "C" s32 func_00466F38__00362064() __asm__("func_00466F38");
+
+extern "C" void func_00362064(int param_1) {
+  int iVar1;
+  s32 lVar2;
+  int iVar3;
+  u8 auStack_30 [16];
+  
+  iVar3 = param_1 + *(int *)(param_1 + 0x6abc) * 0x19c8 + 0x60 +
+          *(int *)(param_1 + *(int *)(param_1 + 0x6aac) * 4 + 0x6790) * 0x2c;
+  func_0043EE20__00362064((int)**(float **)(iVar3 + 0x20),1);
+  func_00352E78__00362064("FX_Purchase", 1.0f);
+  func_00457AB0__00362064(auStack_30, "upgrade_purchased(num)", -1);
+  iVar1 = D_006090E0__00362064;
+  lVar2 = -1;
+  if (D_006090E0__00362064 != 0) {
+    lVar2 = func_00466C58__00362064(auStack_30,*(u32 *)(D_006090E0__00362064 + 0x20),0);
+  }
+  if (-1 < lVar2) {
+    func_00466C90__00362064(lVar2,iVar1);
+  }
+  func_00457DD0__00362064(auStack_30,2);
+  func_00466E1C__00362064((float)*(int *)(iVar3 + 0x10));
+  func_00466F38__00362064();
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00362064);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_0036214C);

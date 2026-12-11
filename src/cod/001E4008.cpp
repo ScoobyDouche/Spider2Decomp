@@ -1812,7 +1812,57 @@ extern "C" void func_001E8B60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 0.96 */
+/* ghidra */
+typedef s32 code_001E8B88(...);
+extern "C" float D_006325E0__001E8B88 __asm__("D_006325E0");
+extern "C" s32 func_0018A14C__001E8B88(void *, s32, void *, s32, f32) __asm__("func_0018A14C");
+extern "C" void func_001D78F0__001E8B88(void *, void *) __asm__("func_001D78F0");
+extern "C" void func_001E7884__001E8B88(void *, s32) __asm__("func_001E7884");
+extern "C" void func_0030AD58__001E8B88(void *) __asm__("func_0030AD58");
+
+extern "C" void func_001E8B88(s32 param_1,void *param_2) {
+  int *piVar1;
+  int iVar2;
+  void *pvVar3;
+  void *pvVar4;
+  u32 v[3];
+  
+  pvVar4 = (void *)param_1;
+  piVar1 = (int *)(**(code_001E8B88 **)(*(int *)((int)pvVar4 + 0x10) + 100))
+                            ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0x10) + 0x60));
+  (**(code_001E8B88 **)(*piVar1 + 0x1a4))((int)piVar1 + (int)*(short *)(*piVar1 + 0x1a0),1);
+  func_001D78F0__001E8B88(pvVar4,param_2);
+  func_001E7884__001E8B88(*(void **)((int)pvVar4 + 0x100),param_1);
+  if ((*(u32 *)(*(int *)((int)pvVar4 + 0x100) + 0x50) & 0x4000) == 0) {
+    *(u32 *)((int)pvVar4 + 0xd4) = 0;
+  }
+  *(float *)&*(u32 *)((int)pvVar4 + 0x108) = 5.0f;
+  iVar2 = (**(code_001E8B88 **)(*(int *)((int)pvVar4 + 0x10) + 100))
+                    ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0x10) + 0x60));
+  if (*(u8 *)(iVar2 + 0x27) != '\0') {
+    pvVar3 = (void *)(**(code_001E8B88 **)(*(int *)((int)pvVar4 + 0x10) + 0x6c))
+                               ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0x10) + 0x68));
+    if ((*(u32 *)((int)pvVar3 + 8) & 0x10000000) == 0) {
+      iVar2 = *(int *)((int)pvVar3 + 0x30);
+    }
+    else {
+      func_0030AD58__001E8B88(pvVar3);
+      iVar2 = *(int *)((int)pvVar3 + 0x30);
+    }
+    v[0] = *(u32 *)(iVar2 + 0x30);
+    v[1] = *(u32 *)(iVar2 + 0x34);
+    v[2] = *(u32 *)(iVar2 + 0x38);
+    iVar2 = (**(code_001E8B88 **)(*(int *)((int)pvVar4 + 0x10) + 0x6c))
+                      ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0x10) + 0x68));
+    func_0018A14C__001E8B88(v,1,(void *)0x2,(s32)*(int *)(iVar2 + 0x38),D_006325E0__001E8B88);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E8B88);
+#endif
 
 /* m2c --context */
 extern "C" void func_001D7B8C__001E8CC4(void *, s32) __asm__("func_001D7B8C");
