@@ -260,11 +260,47 @@ INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F82B4);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003F7DC8", D_00661F30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F83DC);
+extern "C" void func_003F83DC(s32 arg0, u32 idx, s32 *x, s32 *y) {
+    if (x == NULL || y == NULL) {
+        return;
+    }
+    *x = -1;
+    *y = -1;
+    switch (idx) {
+    case 0: *x = 0; *y = 1; break;
+    case 1: *x = 1; *y = 2; break;
+    case 2: *x = 2; *y = 3; break;
+    case 3: *x = 3; *y = 0; break;
+    case 4: *x = 0; *y = 4; break;
+    case 5: *x = 1; *y = 5; break;
+    case 6: *x = 2; *y = 6; break;
+    case 7: *x = 3; *y = 7; break;
+    case 8: *x = 4; *y = 5; break;
+    case 9: *x = 5; *y = 6; break;
+    case 10: *x = 6; *y = 7; break;
+    case 11: *x = 7; *y = 4; break;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003F7DC8", D_00661F70);
 
-INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F84C0);
+extern "C" void func_003F84C0(s32 arg0, u32 idx, s32 *a, s32 *b, s32 *c, s32 *d) {
+    if (a == NULL || b == NULL || c == NULL || d == NULL) {
+        return;
+    }
+    *a = -1;
+    *b = -1;
+    *c = -1;
+    *d = -1;
+    switch (idx) {
+    case 0: *a = 4; *b = 5; *c = 6; *d = 7; break;
+    case 1: *a = 0; *b = 1; *c = 2; *d = 3; break;
+    case 2: *a = 0; *b = 3; *c = 7; *d = 4; break;
+    case 3: *a = 1; *b = 2; *c = 6; *d = 5; break;
+    case 4: *a = 0; *b = 1; *c = 5; *d = 4; break;
+    case 5: *a = 2; *b = 3; *c = 7; *d = 6; break;
+    }
+}
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

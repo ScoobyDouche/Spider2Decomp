@@ -250,7 +250,78 @@ extern "C" float func_00218E9C(float *param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218E9C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 282/282 seeds, cover 0.77 */
+/* ghidra */
+typedef void code_00218FBC(...);
+extern "C" s32 func_002186B8__00218FBC(s32, s32) __asm__("func_002186B8");
+extern "C" f32 func_00218E9C__00218FBC(void *, void *) __asm__("func_00218E9C");
+
+extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+s32 func_00218FBC(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5,
+                  void *param_6) {
+  u16 uVar1;
+  bool bVar2;
+  u32 uVar3;
+  s32 lVar4;
+  int iVar5;
+  int iVar6;
+  float fVar7;
+  
+  if (param_4 == (void *)0x0) {
+    bVar2 = false;
+    if ((((*(float *)param_1 < *(float *)param_2) &&
+         (*(float *)param_2 < *(float *)((int)param_1 + 0xc))) &&
+        (*(float *)((int)param_1 + 8) < *(float *)((int)param_2 + 8))) &&
+       (*(float *)((int)param_2 + 8) < *(float *)((int)param_1 + 0x14))) {
+      bVar2 = true;
+    }
+    if (!bVar2) {
+      return 0;
+    }
+  }
+  iVar5 = 0;
+  if (*(u16 *)((int)param_1 + 0x2a) != 0) {
+    iVar6 = 0;
+    do {
+      lVar4 = func_002186B8__00218FBC(*(int *)((int)param_1 + 0x24) + iVar6,param_2);
+      if (lVar4 != 0) {
+        if (param_3 == (void *)0x0) {
+          return 1;
+        }
+        *(int *)param_3 = *(int *)((int)param_1 + 0x24) + iVar6;
+        return 1;
+      }
+      uVar3 = (u32)*(u16 *)((int)param_1 + 0x2a);
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 0x50;
+    } while (iVar5 < (int)uVar3);
+  } else {
+    uVar3 = 0;
+  }
+  if ((param_4 != (void *)0x0) && (iVar5 = 0, uVar3 != 0)) {
+    iVar6 = 0;
+    do {
+      fVar7 = func_00218E9C__00218FBC((void *)(*(int *)((int)param_1 + 0x24) + iVar6),param_2);
+      if (fVar7 < *(float *)param_6) {
+        *(float *)param_6 = fVar7;
+        *(int *)param_5 = *(int *)((int)param_1 + 0x24) + iVar6;
+        *(void **)param_4 = param_1;
+        uVar1 = *(u16 *)((int)param_1 + 0x2a);
+      }
+      else {
+        uVar1 = *(u16 *)((int)param_1 + 0x2a);
+      }
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 0x50;
+    } while (iVar5 < (int)(u32)uVar1);
+  }
+  return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218FBC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219148);
 

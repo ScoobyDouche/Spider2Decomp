@@ -29,6 +29,7 @@ LIMIT = 2_000_000
 FLOATS = [0x3F800000, 0x40000000, 0x3F000000, 0xBF800000, 0x42C80000, 0x00000000, 0x3E800000, 0x41200000]
 
 
+NULL_ARGS = [False]      # eqcheck: some pointer arguments null (its last low-cover retry)
 POINTER_HEAP = [False]   # eqcheck: retry with a heap of (almost) only pointers
 
 
@@ -94,6 +95,10 @@ def make_state(seed, name=None):
             args.append(rng.randrange(0, 4))
         else:
             args.append(HEAP + 0x1000 * rng.randrange(1, 48))
+    if NULL_ARGS[0]:                 # `if (p != NULL)' on an argument: some pointers null
+        nrng = random.Random(seed * 31 + 7)
+        args = [0 if (i >= len(ints) or ints[i] == "p") and nrng.random() < 0.15 else v
+                for i, v in enumerate(args)]
     fargs = [E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0])) for _ in range(8)]
     return args, fargs
 

@@ -35,7 +35,35 @@ extern "C" f32 func_002FE174(u8 *self, s32 parg1, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE174);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 311/311 seeds, cover 0.91 */
+extern "C" void func_0030CE74__002FE224(void *, void *) __asm__("func_0030CE74");
+extern "C" s32 func_0040FD8C__002FE224(s32 *) __asm__("func_0040FD8C");
+
+extern "C" void func_002FE224(void *arg0, void *arg1) {
+    s32 h, cur;
+    void *o;
+
+    if (arg1 != NULL) {
+        func_0030CE74__002FE224(M2C_FIELD(arg0, void **, 4), arg1);
+        M2C_FIELD(arg0, s32 *, 0x78) = M2C_FIELD(arg1, s32 *, 0x38);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
+        h = func_0040FD8C__002FE224(&M2C_FIELD(arg0, s32 *, 0x78));
+        if (h != 0) {
+            o = M2C_FIELD(arg0, void **, 4);
+            cur = M2C_FIELD(o, s32 *, 0x3C);
+            if (cur != 0 && cur == h) {
+                func_0030CE74__002FE224(o, NULL);
+            }
+        }
+        M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002FE174", func_002FE224);
+#endif
 
 extern "C" s32 func_0040FD8C(s32);
 extern "C" s32 func_002FE2A8(void *arg0)

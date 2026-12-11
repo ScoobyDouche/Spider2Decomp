@@ -127,7 +127,55 @@ extern "C" s32 func_0018A128(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A14C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 328/328 seeds, cover 0.90 */
+/* m2c --context */
+extern "C" void func_0018C984__0018A3A0(void *) __asm__("func_0018C984");
+extern "C" void func_003C7EF0__0018A3A0(s32) __asm__("func_003C7EF0");
+extern "C" void *D_005DF9BC__0018A3A0 __asm__("D_005DF9BC");
+extern "C" s32 D_005DF9CC__0018A3A0 __asm__("D_005DF9CC");
+extern "C" s32 D_005DF9E0__0018A3A0 __asm__("D_005DF9E0");
+
+extern "C" s32 func_0018A3A0(s32 arg0) {
+    s32 temp_2;
+    void **var_16;
+    void *temp_17;
+    void *temp_3;
+    void *temp_4;
+
+    if ((arg0 >= 0) && (D_005DF9CC__0018A3A0 != 0)) {
+        temp_2 = arg0 * 4;
+        temp_17 = *(s32 *)(temp_2 + D_005DF9CC__0018A3A0);
+        if (temp_17 != NULL) {
+            if ((u32) (M2C_FIELD(temp_17, s32 *, 0x18) - 6) < 2U) {
+                D_005DF9E0__0018A3A0 -= 1;
+            }
+            if (D_005DF9BC__0018A3A0 != NULL) {
+                var_16 = M2C_FIELD(D_005DF9BC__0018A3A0, void ***, 0);
+                if ((s32) (var_16) != (s32) (M2C_FIELD(D_005DF9BC__0018A3A0, s32 *, 4))) {
+                    do {
+                        temp_4 = *var_16;
+                        if ((s32) (M2C_FIELD(temp_4, s32 *, 0xCC)) == (s32) (temp_17)) {
+                            func_0018C984__0018A3A0(temp_4);
+                        }
+                        temp_3 = *var_16;
+                        if ((s32) (M2C_FIELD(temp_3, s32 *, 0xC8)) == (s32) (temp_17)) {
+                            M2C_FIELD(temp_3, s32 *, 0xC8) = 0;
+                        }
+                        var_16 += 1;
+                    } while ((s32) (var_16) != (s32) (M2C_FIELD(D_005DF9BC__0018A3A0, s32 *, 4)));
+                }
+            }
+            func_003C7EF0__0018A3A0(*(s32 *)(temp_2 + D_005DF9CC__0018A3A0));
+            *(s32 *)(temp_2 + D_005DF9CC__0018A3A0) = 0;
+            return arg0;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A3A0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 214/214 seeds, cover 0.78 */

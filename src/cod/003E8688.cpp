@@ -252,7 +252,23 @@ extern "C" void func_003E9A34(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x74) = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), s32 *, 0xD0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 315/315 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" M2C_UNK D_005E20A8__003E9A90 __asm__("D_005E20A8");
+
+extern "C" void func_003E9A90(s32 arg0, f32 fparg0) {
+    void *temp_2;
+
+    if (M2C_FIELD(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E20A8__003E9A90; sm2_s; }), void **, 0x1C), s32 *, 0x14) < 0) {
+        temp_2 = M2C_FIELD(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E20A8__003E9A90; sm2_s; }), void **, 0x18), void **, 0x184);
+        M2C_FIELD(temp_2, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E20A8__003E9A90; sm2_s; }), void **, 0x18) + M2C_FIELD(temp_2, s16 *, 0x18));
+        M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E20A8__003E9A90; sm2_s; }), f32 *, 0x2C) = (f32) (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_005E20A8__003E9A90; sm2_s; }), f32 *, 0x2C) - fparg0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E9A90);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E8688", D_00661848);
 

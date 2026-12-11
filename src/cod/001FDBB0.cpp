@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FDBB0);
 
@@ -103,8 +104,48 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001FDBB0", D_00638B80);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001FDBB0", D_00638B84);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FFC40);
+#ifdef NON_MATCHING
+/* equivalent: eq 162/162 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_001FFC40(void *arg0, void *arg1) {
+    void *temp_2;
 
+    if (arg1 != NULL) {
+        M2C_UCOPY(arg0, 0x78, arg1, 0, 16);
+        M2C_FIELD(arg0, s32 *, 0x88) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x78) = 1.0f;
+    arg0 = (u8 *)arg0 + 0x78;
+    M2C_FIELD(arg0, f32 *, 4) = -1.0f;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FFC40);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 162/162 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_001FFCA8(void *arg0, void *arg1) {
+    void *temp_2;
+
+    if (arg1 != NULL) {
+        M2C_UCOPY(arg0, 0x8C, arg1, 0, 16);
+        M2C_FIELD(arg0, s32 *, 0x9C) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x8C) = 1.0f;
+    arg0 = (u8 *)arg0 + 0x8C;
+    M2C_FIELD(arg0, f32 *, 4) = -1.0f;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FFCA8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001FDBB0", D_00638B98);

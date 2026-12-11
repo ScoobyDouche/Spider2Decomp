@@ -524,7 +524,59 @@ extern "C" void func_003D70F8(L_3D70 *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 149/149 seeds, cover 0.98 (hand-written) */
+struct Node_003D7158 {
+    Node_003D7158 *free_next;   /* 0x0: free-list link */
+    s32 key;                    /* 0x4 */
+    Node_003D7158 *next;        /* 0x8: bucket chain */
+};
+extern "C" void func_003D7254__003D7158(void *, s32, Node_003D7158 *) __asm__("func_003D7254");
+extern "C" Node_003D7158 *D_00686820[2];   /* [1]: free-list head */
+
+extern "C" s32 func_003D7158(Node_003D7158 **tbl, s32 key) {
+    struct {
+        s32 key;                 /* sp+0: address taken (byte 1 indexes the bucket) */
+        Node_003D7158 *found;    /* sp+4: left unset when the second search misses, as in the game */
+    } f;
+    Node_003D7158 *n, **pp;
+
+    f.key = key;
+    n = *(Node_003D7158 **)((u8 *)tbl + (((u32)key >> 6) & 0x3FC));
+    while (n != NULL && n->key != f.key) {
+        n = n->next;
+    }
+    if (n == NULL) {
+        return 0;
+    }
+    func_003D7254__003D7158(tbl, f.key, n);
+    pp = &tbl[((u8 *)&f.key)[1]];
+    if (*pp != NULL) {
+        if ((*pp)->key != f.key) {
+            for (;;) {
+                Node_003D7158 *q = (*pp)->next;
+                pp = &(*pp)->next;
+                if (q == NULL) {
+                    goto out;
+                }
+                if (q->key == f.key) {
+                    break;
+                }
+            }
+        }
+        if (*pp != NULL) {
+            f.found = *pp;
+            *pp = (*pp)->next;
+        }
+    }
+out:
+    f.found->free_next = D_00686820[1];
+    D_00686820[1] = f.found;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7158);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

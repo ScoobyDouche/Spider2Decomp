@@ -309,7 +309,75 @@ INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_002228B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_00222ABC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 358/358 seeds, cover 0.81 */
+/* m2c --context */
+extern "C" f32 func_001F071C__00222FF8(void *, s32) __asm__("func_001F071C");
+extern "C" s32 func_0040FD8C__00222FF8(void *) __asm__("func_0040FD8C");
+extern "C" f32 func_00222FF8(void *arg0, s32 arg1) {
+    s32 temp_3;
+    s32 temp_4;
+    s32 var_2;
+    u32 var_3;
+
+    if (func_0040FD8C__00222FF8(M2C_FIELD(arg0, s32 *, 0x100) + 0x5C) != 0) {
+        if (arg1 < 0x12) {
+            var_3 = arg1 - 0xD;
+            if (arg1 >= 0xD) {
+                temp_3 = M2C_FIELD(arg0, s32 *, 0x1B8);
+                if ((temp_3 == 3) || (temp_3 == 5) || (temp_3 == 7)) {
+                    goto block_6;
+                }
+                
+                return 0.0f;
+            }
+            goto block_7;
+        }
+block_6:
+        var_3 = arg1 - 0xD;
+block_7:
+        switch (var_3) {
+        case 1:
+            temp_4 = M2C_FIELD(arg0, s32 *, 0x1B8);
+            if (temp_4 != 3) {
+                if (temp_4 == 7) {
+                    goto block_16;
+                }
+                
+                return 0.0f;
+            }
+block_16:
+            return 1.0f;
+        case 0:
+        case 2:
+        case 3:
+            var_2 = 3;
+            if (arg1 != M2C_FIELD(arg0, s32 *, 0xC4)) {
+block_15:
+                if (M2C_FIELD(arg0, s32 *, 0x1B8) == var_2) {
+                    goto block_16;
+                }
+                
+                return 0.0f;
+            }
+            goto block_19;
+        case 4:
+            var_2 = 5;
+            goto block_15;
+        default:
+            if ((u32) (M2C_FIELD(arg0, s32 *, 0x1B8) - 4) < 2U) {
+                return func_001F071C__00222FF8(arg0, arg1);
+            }
+            goto block_19;
+        }
+    } else {
+block_19:
+        return 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_00222FF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 182/182 seeds, cover 0.99 */

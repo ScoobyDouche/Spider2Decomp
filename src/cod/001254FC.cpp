@@ -558,7 +558,46 @@ extern "C" void func_00126D50(s32 arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 290/290 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" s32 *func_00126DF8(s32 arg0, s32 arg1) {
+    s32 *sp0;
+    s32 sp10;
+    s32 *temp_3;
+    s32 *var_2;
+    s32 *var_6;
+
+    var_6 = NULL;
+    if (M2C_FIELD(((arg1 * 0xC) + arg0), s32 *, 0xC) != 0) {
+        temp_3 = M2C_FIELD(((arg1 * 0xC) + arg0), s32 **, 4);
+        sp10 = 0;
+        var_6 = temp_3;
+        sp0 = *var_6;
+        if (!(var_6 != NULL)) {
+            sp0 = temp_3;
+        }
+        var_2 = var_6;
+        if ((s32) (sp0) != (s32) (sp10)) {
+            do {
+                if (M2C_FIELD(var_6, f32 *, 0x30) < M2C_FIELD(sp0, f32 *, 0x30)) {
+                    var_6 = (s32 *) sp0;
+                }
+                if (sp0 != 0) {
+                    sp0 = M2C_FIELD(sp0, s32 **, 0);
+                }
+            } while ((s32) (sp0) != (s32) (sp10));
+            goto block_10;
+        }
+    } else {
+block_10:
+        var_2 = var_6;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_00126DF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.91 */

@@ -256,9 +256,10 @@ class Run:
         w = R.heap_word(rng.getrandbits(32))
         if self.consts:
             x = rng.random()
-            if x < 0.25:
+            c, z = (0.04, 0.06) if SPARSE[0] else (0.25, 0.35)
+            if x < c:
                 return rng.choice(self.consts)
-            if x < 0.35:
+            if x < z:
                 return 0
         return w
 
@@ -350,10 +351,17 @@ class Run:
             # extra seeds: the function's constants half the time, and a null
             # result often (the `if (p = get())' path random pointers never take)
             x = rng.random()
-            if x < 0.25:
+            z, c = (0.03, 0.15) if SPARSE[0] else (0.25, 0.625)
+            if x < z:
                 cpu.gpr[2] = 0
-            elif x < 0.625:
+            elif x < c:
                 cpu.gpr[2] = rng.choice(self.consts)
+        force = getattr(self, "force", None)
+        if force and self.calls - 1 in force:
+            cpu.gpr[2] = force[self.calls - 1]
+        prov = getattr(self, "prov", None)
+        if prov is not None and (cpu.gpr[2] & M32) < 0x80000:
+            prov[cpu.gpr[2] & M32] = ("call", self.calls - 1)
         cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
         cpu.pc = cpu.gpr[31] & M32
 
@@ -415,11 +423,12 @@ def harvest(insns):
 
 def mutate(ram, seed, consts, globs, strides=(4,)):
     rng = random.Random(seed * 7919 + 17)
+    c, z = (0.04, 0.06) if SPARSE[0] else (0.25, 0.35)
     for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
         x = rng.random()
-        if x < 0.25:
+        if x < c:
             ram[p:p + 4] = rng.choice(consts).to_bytes(4, "little")
-        elif x < 0.35:                                 # null pointers / zero fields
+        elif x < z:                                 # null pointers / zero fields
             ram[p:p + 4] = bytes(4)
     # STL-style ranges: some aligned word pairs become (begin, begin + k * stride)
     # with a stride the original steps a pointer by, so `for (it = b; it != e;
@@ -530,6 +539,56 @@ def compare(a, b, ret):
     return None
 
 
+SPARSE = [False]
+REPAIR = [False]
+LAST_TRACE = [None]       # run_orig: repair the original's near-null faults (check()'s last low-cover retry)
+
+
+def run_orig(build, ram, limit):
+    """build(ram) -> (orig, draft), ready to run; run the original.
+
+    With REPAIR set, a fault on a near-null address is traced to the small value it
+    came from (a heap/global word or a stub's return), that source becomes a heap
+    pointer, and the seed runs again from the patched state, in both runs alike.
+    Long chains of unchecked dereferences (func_0010AC40) then get past the random
+    words that end nearly every state. Returns (orig, draft); raises as run() does."""
+    if not REPAIR[0]:
+        orig, draft = build(ram)
+        orig.cpu.run(limit)
+        return orig, draft
+    ram0, force = bytearray(ram), {}
+    rng = random.Random(hashlib.sha1(bytes(ram0[R.HEAP:R.HEAP + 64])).digest()[0])
+    for attempt in range(12):
+        orig, draft = build(bytearray(ram0))
+        orig.force = draft.force = force
+        orig.prov = prov = {}
+        rd0 = orig.cpu.rd
+
+        def rd(a, n, rd0=rd0, prov=prov):
+            v = rd0(a, n)
+            if n == 4 and v < 0x80000 and (a & 0x1FFFFFFF) >= 0x580000:
+                prov[v] = ("mem", a & 0x1FFFFFFF)
+            return v
+        orig.cpu.rd = rd
+        try:
+            orig.cpu.run(limit)
+            del orig.cpu.rd
+            return orig, draft
+        except E.MemoryFault as e:
+            m = re.fullmatch(r"access to ([0-9a-f]{8})", str(e))
+            near = [v for v in prov if m and v <= int(m.group(1), 16) < v + 0x10000]
+            if not near or attempt == 11:
+                raise
+            kind, where = prov[max(near)]
+            ptr = R.HEAP + rng.randrange(R.HEAP_LEN // 16) * 16
+            if kind == "call":
+                force[where] = ptr
+            elif where + 4 <= len(ram0):
+                ram0[where:where + 4] = ptr.to_bytes(4, "little")
+            else:
+                raise       # mutated states with few constants / nulls (check()'s last low-cover retry)
+
+
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     r = _check(name, cpp, seeds, limit, extra, want)
     if r.status == "unsupported" and "seeds skipped" in r.detail:
@@ -564,7 +623,20 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         if r3.status == "fail":
             return r3
         if r3.status == "pass" and r3.cover > r.cover:
-            return r3
+            r = r3
+        if r.cover < want:
+            # still short: long chains of unchecked calls (func_0010AC40: a dozen
+            # vcalls, each result dereferenced) die at the 1-in-4 nulls and constants
+            # the mutated states put everywhere. Once more with those rare.
+            R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = SPARSE[0] = REPAIR[0] = R.NULL_ARGS[0] = True
+            try:
+                r4 = _check(name, cpp, seeds, limit, extra, want)
+            finally:
+                R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = SPARSE[0] = REPAIR[0] = R.NULL_ARGS[0] = False
+            if r4.status == "fail":
+                return r4
+            if r4.status == "pass" and r4.cover > r.cover:
+                r = r4
     return r
 
 
@@ -597,12 +669,15 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         # lwl/lwr code: every 4th state with misaligned argument pointers,
         # every 4th with misaligned pointers in the heap
         ram = base_ram(seed, image, misalign=unaligned and seed % 4 == 3)
-        orig = Run(bytearray(ram), addr, size, seed, name, misalign=unaligned and seed % 4 == 1)
-        draft = Run(ram, entry, text, seed, name, funcs, misalign=unaligned and seed % 4 == 1)
-        draft.peer = orig
-        orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
+        def build(ram, seed=seed):
+            orig = Run(bytearray(ram), addr, size, seed, name, misalign=unaligned and seed % 4 == 1)
+            draft = Run(ram, entry, text, seed, name, funcs, misalign=unaligned and seed % 4 == 1)
+            draft.peer = orig
+            orig.cpu.trace = set()                 # merged only once the seed passes
+            return orig, draft
         try:
-            orig.cpu.run(limit)
+            orig, draft = run_orig(build, ram, limit)
+            seed_trace = orig.cpu.trace
         except RuntimeError as e:
             # the original itself never returns from this random state (a
             # cyclic list in the random heap, a huge count) or dereferences
@@ -646,13 +721,16 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     for seed in range(last + 1, last + 1 + (extra if more else 0)):
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs, strides)
-        orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
-        draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
-        draft.peer = orig
+        def build(ram, seed=seed):
+            orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
+            draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
+            draft.peer = orig
+            orig.cpu.trace = set()                 # merged only once the seed passes
+            return orig, draft
         before = len(trace)
-        orig.cpu.trace = seed_trace = set()        # merged only once the seed passes
         try:
-            orig.cpu.run(limit)
+            orig, draft = run_orig(build, ram, limit)
+            seed_trace = orig.cpu.trace
         except Exception:                          # a state the original can't run: skip it
             continue
         try:
@@ -670,6 +748,7 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             break
     if ran < need:                                 # still too few states the original finishes
         return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
+    LAST_TRACE[0] = trace                          # for diagnosis: what the passing states ran
     return Result("pass", cover=cover, seeds=ran)
 
 

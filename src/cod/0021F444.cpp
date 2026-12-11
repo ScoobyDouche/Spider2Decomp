@@ -103,7 +103,47 @@ extern "C" s32 func_0021F980(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 313/313 seeds, cover 0.99 (hand-written) */
+extern "C" void *func_0021F910__0021F9A8(void *, void *) __asm__("func_0021F910");
+extern "C" void *func_0044B994__0021F9A8(void *, s32) __asm__("func_0044B994");
+
+extern "C" void *func_0021F9A8(void *self, void *list) {
+    void *res = NULL;
+    void *st = func_0021F910__0021F9A8(self, list);
+    u16 *count = (u16 *)((u8 *)list + 0x20 + 4);
+    for (; M2C_FIELD(st, s32 *, 0xB8) < (s32)*count; M2C_FIELD(st, s32 *, 0xB8)++) {
+        void *item = func_0044B994__0021F9A8(list, M2C_FIELD(st, s32 *, 0xB8));
+        void *o = M2C_FIELD(item, void **, 0x14);
+        void *vt, *mgr, *tbl, *m2, *x;
+        s32 idx;
+        if (o == NULL) {
+            continue;
+        }
+        vt = M2C_FIELD(o, void **, 4);
+        if (M2C_FIELD(vt, s32 (**)(void *), 0x1C)((u8 *)o + M2C_FIELD(vt, s16 *, 0x18)) != 6) {
+            continue;
+        }
+        mgr = M2C_FIELD(self, void **, 0x28);
+        idx = M2C_FIELD(o, s32 *, 0x10);
+        if (idx == M2C_FIELD(mgr, s32 *, 0x1C8)) {
+            continue;
+        }
+        tbl = M2C_FIELD((u8 *)mgr + idx * 4, void **, 0x1DC);
+        x = func_0044B994__0021F9A8(tbl, M2C_FIELD(o, s32 *, 0x14));
+        m2 = M2C_FIELD(self, void **, 0x28);
+        vt = M2C_FIELD(m2, void **, 0x10);
+        if (M2C_FIELD(vt, s32 (**)(void *, void *, void *, void *), 0x374)((u8 *)m2 + M2C_FIELD(vt, s16 *, 0x370), item, x, m2) != 0) {
+            res = tbl;
+            M2C_FIELD(st, s32 *, 0xB8)++;
+            break;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0021F444", func_0021F9A8);
+#endif
 
 extern "C" f32 func_0021FAE4(void) {
     return 1.0f;
