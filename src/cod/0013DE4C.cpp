@@ -286,7 +286,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013EDDC);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 38/38 seeds, cover 0.91 */
+/* equivalent: eq 139/139 seeds, cover 0.93; audit 0.92 (m2c empty-loop off-by-one fixed) */
 /* m2c --context */
 extern "C" void sm2v_free__0013EE44(void *) __asm__("func_003C7EF0");
 extern "C" void sm2v_pool__0013EE44(void *, s32) __asm__("func_001395AC");
@@ -339,7 +339,7 @@ extern "C" void func_0013EE44(void *arg0) {
         temp_6_2 = M2C_FIELD(temp_16, s32 *, 0);
         temp_3_2 = M2C_FIELD(temp_16, s32 *, 4);
         if (temp_6_2 != temp_3_2) {
-            var_2_2 = temp_6_2 + 0xC;
+            var_2_2 = temp_6_2;
             do {
                 var_2_2 += 0xC;
             } while (var_2_2 != temp_3_2);

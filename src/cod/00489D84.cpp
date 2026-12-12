@@ -1469,7 +1469,7 @@ extern "C" void func_0048BD9C(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* equivalent: eq 16/16 seeds, cover 1.00; audit 1.00 (m2c empty-loop off-by-one fixed) */
 /* m2c --context */
 extern "C" void func_00139E28__0048BDB8(s32, s32) __asm__("func_00139E28");
 extern "C" s32 func_0041014C__0048BDB8(void *) __asm__("func_0041014C");
@@ -1496,7 +1496,7 @@ extern "C" s32 func_0048BDB8(s32 arg0, void *arg1) {
     temp_4 = M2C_FIELD(temp_6, s32 *, 4);
     temp_7 = temp_6 + 0x20;
     if (temp_2_2 != temp_4) {
-        var_3 = temp_2_2 + 0xC;
+        var_3 = temp_2_2;
         do {
             var_3 += 0xC;
         } while (var_3 != temp_4);
@@ -1505,7 +1505,7 @@ extern "C" s32 func_0048BDB8(s32 arg0, void *arg1) {
     temp_4_2 = M2C_FIELD(temp_6, s32 *, 0x20);
     temp_3 = M2C_FIELD(temp_7, s32 *, 4);
     if (temp_4_2 != temp_3) {
-        var_2 = temp_4_2 + 0xC;
+        var_2 = temp_4_2;
         do {
             var_2 += 0xC;
         } while (var_2 != temp_3);
