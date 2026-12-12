@@ -685,7 +685,36 @@ extern "C" void func_00483494(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 46/46 seeds, cover 1.00 */
+/* hand repair: the found object's field 0x38 is what gets pushed (m2c lost the store) */
+extern "C" u8 *func_00339458__004834B0(s32) __asm__("func_00339458");
+extern "C" s32 func_0040FF30__004834B0(s32) __asm__("func_0040FF30");
+extern "C" void func_0058BA2C__004834B0(s32, s32 *, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_004834B0(s32, u8 *vm) {
+    s32 frame[4] __attribute__((aligned(16)));
+    s32 *src;
+    s32 h;
+    s32 top;
+
+    top = *(s32 *)(vm + 0x104) - 4;
+    *(s32 *)(vm + 0x104) = top;
+    h = func_0040FF30__004834B0(top);
+    if (h == 0) {
+        frame[1] = 0;
+        src = &frame[1];
+    } else {
+        frame[0] = *(s32 *)(func_00339458__004834B0(h) + 0x38);
+        src = &frame[0];
+    }
+    func_0058BA2C__004834B0(*(s32 *)(vm + 0x104), src, 4);
+    *(s32 *)(vm + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004824E4", func_004834B0);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

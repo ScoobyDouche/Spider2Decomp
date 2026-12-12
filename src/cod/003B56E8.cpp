@@ -93,7 +93,22 @@ extern "C" void func_003B5AB4(A3B2 *a, s32 v) {
 u32 i = 0; if (a->n != 0) { do { s32 *d = a->data; s32 *p = &d[(u16)i]; if (*p == v) { *p = 0; return; } i++; } while ((s32)i < a->n); }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 0.94 */
+extern "C" s32 func_003B5B7C__003B5B00(s32, s32, s32) __asm__("func_003B5B7C");
+extern "C" s32 func_003B5E14__003B5B00(s32, s32, void *, void *) __asm__("func_003B5E14");
+
+extern "C" s32 func_003B5B00(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    s32 sp[2];
+    sp[1] = 0;
+    sp[0] = 0;
+    if (func_003B5E14__003B5B00(arg0, arg1, &sp[0], &sp[1]) == 0) return 0;
+    if (arg2 != 0) *arg2 = *(s32 *)(sp[1] + 0x24);
+    return func_003B5B7C__003B5B00(sp[0], sp[1], arg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5B00);
+#endif
 
 extern "C" s32 func_003B5B7C(u8 *arg0, u8 *arg1, s32 *arg2) {
     s32 r = *(s32 *)(arg0 + 0x54) + *(s32 *)(arg1 + 0x20);

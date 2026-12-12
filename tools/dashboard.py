@@ -119,13 +119,13 @@ def now_doing():
 
 
 def jobs():
-    out = []
+    out, args = [], {}
     for l in sh("ps", "-eo", "pid,etimes,pcpu,args", "--sort=-pcpu").splitlines()[1:]:
         p = l.split(None, 3)
         if len(p) < 4:
             continue
         a = p[3]
-        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(\w+\.(?:sh|py))|\b(cc1plus)\b", a)
+        m = re.search(r"tools/([\w/]+\.(?:py|sh))|(analyzeHeadless)|\b(ninja)\b|build/(?:place_scripts/)?(\w+\.(?:sh|py))|\b(cc1plus)\b", a)
         if not m or "dashboard.py" in a or a.startswith("/bin/bash -c source"):
             continue
         name = next(g for g in m.groups() if g)
@@ -142,12 +142,32 @@ def jobs():
         except OSError:
             pass
         out.append((name, int(p[1]), float(p[2]), stopped))
+        if name in ("repair_run.sh", "repair.py"):
+            args[name] = a
     agg = {}
     for n, et, c, st in out:
         a = agg.setdefault(n, {"name": n, "procs": 0, "cpu": 0.0, "secs": 0, "stopped": True})
         a["procs"] += 1; a["cpu"] += c; a["secs"] = max(a["secs"], et); a["stopped"] &= st
     for a in agg.values():
         a["cpu"] /= os.cpu_count() or 1   # share of the whole machine, not ps's per-core sum
+        if a["name"] == "repair_run.sh":   # build/place_scripts/repair_run.sh FUNC...: logs in build/rlog
+            fs = re.findall(r"func_[0-9A-F]{8}", args.get("repair_run.sh", ""))
+            cur = re.findall(r"func_[0-9A-F]{8}", args.get("repair.py", ""))
+            a["done"], a["total"] = sum(1 for f in fs if f not in cur and (ROOT / f"build/rlog/{f}.log").exists()), len(fs)
+            a["name"] = "repair (hand-fixed drafts)"
+            rate = a["done"] / max(a["secs"], 1)
+            a["eta"] = int((a["total"] - a["done"]) / rate) if rate > 0 else None
+        if a["name"] == "audit_nm.py":    # re-check of placed bodies: log lines vs build/audit/total.txt
+            try:
+                total, start = map(int, (ROOT / "build/audit/total.txt").read_text().split())
+                done = sum(1 for _ in open(ROOT / "build/audit/log.txt"))
+                a["done"], a["total"] = done, total
+                rate = (done - start) / max(a["secs"], 1)
+                a["eta"] = int((total - done) / rate) if rate > 0 else None
+            except (OSError, ValueError):
+                pass
+    if "repair_run.sh" in args:              # its repair.py child is the same job
+        agg.pop("repair.py", None)
     return sorted(agg.values(), key=lambda x: -x["cpu"])
 
 
@@ -541,7 +561,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
  $('now').textContent=S.now?'Now: '+S.now.text+' ('+dur(S.now.age)+' ago)':'';
- $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% <span class="dim">CPU</span></td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
+ $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+(j.total?'<div class="bar" style="margin-top:3px"><i style="width:'+(100*j.done/j.total).toFixed(1)+'%"></i></div><span class="dim">'+j.done+'/'+j.total+' ('+(100*j.done/j.total).toFixed(0)+'%)'+(j.eta!=null?' · eta '+dur(j.eta):'')+'</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% <span class="dim">CPU</span></td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}

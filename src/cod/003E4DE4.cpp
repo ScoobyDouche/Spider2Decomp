@@ -185,7 +185,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E6000);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E60EC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.38 */
+/* hand repair */
+extern "C" void func_003FB348__003E635C(s32, void *, f32) __asm__("func_003FB348");
+extern "C" u8 *func_003E635C(s32 arg0, s32 arg1) {
+    u32 f[17];
+    u32 i;
+    f[0] = 0;
+    func_003FB348__003E635C(arg1, f, 0.0f);
+    if (f[0] == 0) return 0;
+    if (f[0] == 1) return (u8 *)f[1];
+    for (i = 0; i < f[0]; i++) {
+        u8 *q = (u8 *)f[1 + i];
+        if ((*(u16 *)(q + 0x60) >> 7) & 1) return q;
+    }
+    return (u8 *)f[1];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E635C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E63E4);
 

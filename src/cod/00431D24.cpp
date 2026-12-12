@@ -228,9 +228,39 @@ extern "C" s32 func_00432734(u32 arg0, s32 arg1)
   return (arg0 + 0x248) + (arg1 * 0xC);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432748);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: returns the index of the first entry func_0058F890 says 0 for (or the count) */
+extern "C" s32 func_0058F890__00432748(s32, s32) __asm__("func_0058F890");
+extern "C" s32 D_00608320__00432748[] __asm__("D_00608320");
 
+extern "C" s32 func_00432748(s32, s32 *arg1) {
+    s32 *p = D_00608320__00432748;
+    while (p != &D_00608320__00432748[0x91] && func_0058F890__00432748(*p, *arg1) != 0) {
+        p++;
+    }
+    return p - D_00608320__00432748;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_00432748);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* hand repair: returns the index of the first entry func_0058F890 says 0 for (or the count) */
+extern "C" s32 func_0058F890__004327C8(s32, s32) __asm__("func_0058F890");
+extern "C" s32 D_00608810__004327C8[] __asm__("D_00608810");
+
+extern "C" s32 func_004327C8(s32, s32 *arg1) {
+    s32 *p = D_00608810__004327C8;
+    while (p != &D_00608810__004327C8[0x26] && func_0058F890__004327C8(*p, *arg1) != 0) {
+        p++;
+    }
+    return p - D_00608810__004327C8;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00431D24", func_004327C8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00431D24", D_00668718);
 

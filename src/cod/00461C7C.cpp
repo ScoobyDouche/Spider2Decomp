@@ -38,7 +38,31 @@ extern "C" float func_00461E10(Unk00461E10_0* a4) {
     return a4->f10;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* hand repair: a 32-byte {x, y, z, ?, 0, ?, ?, 0} built on the stack, copied unaligned to arg0+8 (the original leaves the first 8 bytes in v0) */
+extern "C" u64 func_00461E18(u8 *arg0, s32, s32, f32 f) {
+    u8 buf[0x20] __attribute__((aligned(8)));
+    u64 a, b, c, d;
+
+    *(s32 *)(buf + 0x10) = 0;
+    *(s32 *)(buf + 0x1C) = 0;
+    *(f32 *)(buf + 0x8) = f;
+    *(f32 *)(buf + 0x0) = f;
+    *(f32 *)(buf + 0x4) = f;
+    __builtin_memcpy(&a, buf + 0x0, 8);
+    __builtin_memcpy(&b, buf + 0x8, 8);
+    __builtin_memcpy(&c, buf + 0x10, 8);
+    __builtin_memcpy(&d, buf + 0x18, 8);
+    __builtin_memcpy(arg0 + 0x8, &a, 8);
+    __builtin_memcpy(arg0 + 0x10, &b, 8);
+    __builtin_memcpy(arg0 + 0x18, &c, 8);
+    __builtin_memcpy(arg0 + 0x20, &d, 8);
+    return a;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461E18);
+#endif
 
 /* m2c --context */
 extern "C" void func_00461E94__00461E78(s32, f32) __asm__("func_00461E94");

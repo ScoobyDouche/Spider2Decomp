@@ -488,7 +488,34 @@ extern "C" void func_0047E4E4(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 22/22 seeds, cover 1.00 */
+/* hand repair: vcall slot 0x270 is (this + delta, buf, 0, f12 = float at top+8); ghidra had the args wrong */
+extern "C" void func_003B239C__0047E500(void *) __asm__("func_003B239C");
+extern "C" void func_003B2514__0047E500(void *, s32) __asm__("func_003B2514");
+extern "C" u8 *func_0040FCB8__0047E500(void *) __asm__("func_0040FCB8");
+
+extern "C" s32 func_0047E500(s32, u8 *vm) {
+    u8 buf[0x20] __attribute__((aligned(16)));
+    u8 *top;
+    u8 *obj;
+    u8 *vt;
+
+    top = *(u8 **)(vm + 0x104) - 0xC;
+    *(u8 **)(vm + 0x104) = top;
+    obj = func_0040FCB8__0047E500(top);
+    if (obj != 0) {
+        func_003B239C__0047E500(buf);
+        func_003B2514__0047E500(buf, *(s32 *)(top + 4));
+        buf[0x1F] = 0x33;
+        vt = *(u8 **)obj;
+        (*(void (**)(void *, void *, s32, f32))(vt + 0x274))(obj + *(s16 *)(vt + 0x270), buf, 0, *(f32 *)(top + 8));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047C8A8", func_0047E500);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

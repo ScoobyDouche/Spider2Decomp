@@ -1308,7 +1308,30 @@ extern "C" void func_00486738(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 1.00 */
+/* hand repair: script-VM vec3 op; the copy routine also gets the second operand's address in a3 (left over) */
+extern "C" void func_0058BA2C__00486754(void *, void *, s32, void *) __asm__("func_0058BA2C");
+
+extern "C" s32 func_00486754(s32, u8 *vm) {
+    u8 frame[0x10] __attribute__((aligned(16)));
+    f32 *out = (f32 *)frame;
+    f32 *a;
+    f32 *b;
+
+    a = (f32 *)(*(u8 **)(vm + 0x104) - 0x18);
+    b = a + 3;
+    *(f32 **)(vm + 0x104) = a;
+    out[1] = a[1] + b[1];
+    out[0] = a[0] + b[0];
+    out[2] = a[2] + b[2];
+    func_0058BA2C__00486754(a, frame, 0xC, b);
+    *(u8 **)(vm + 0x104) += 0xC;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_00486754);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1316,7 +1339,30 @@ extern "C" void func_004867D4(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 1.00 */
+/* hand repair: script-VM vec3 op; the copy routine also gets the second operand's address in a3 (left over) */
+extern "C" void func_0058BA2C__004867F0(void *, void *, s32, void *) __asm__("func_0058BA2C");
+
+extern "C" s32 func_004867F0(s32, u8 *vm) {
+    u8 frame[0x10] __attribute__((aligned(16)));
+    f32 *out = (f32 *)frame;
+    f32 *a;
+    f32 *b;
+
+    a = (f32 *)(*(u8 **)(vm + 0x104) - 0x18);
+    b = a + 3;
+    *(f32 **)(vm + 0x104) = a;
+    out[1] = a[1] - b[1];
+    out[0] = a[0] - b[0];
+    out[2] = a[2] - b[2];
+    func_0058BA2C__004867F0(a, frame, 0xC, b);
+    *(u8 **)(vm + 0x104) += 0xC;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_004867F0);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -1619,7 +1665,28 @@ extern "C" void func_00486DBC(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 1.00 */
+/* hand repair: script-VM vec3 op; the copy routine also gets the second operand's address in a3 (left over) */
+extern "C" void func_0058BA2C__00486DD8(void *, void *, s32, void *) __asm__("func_0058BA2C");
+
+extern "C" s32 func_00486DD8(s32, u8 *vm) {
+    u8 frame[0x10] __attribute__((aligned(16)));
+    f32 *out = (f32 *)frame;
+    f32 *a;
+    f32 *b;
+
+    a = (f32 *)(*(u8 **)(vm + 0x104) - 0x18);
+    b = a + 3;
+    *(f32 **)(vm + 0x104) = a;
+    out[0] = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    func_0058BA2C__00486DD8(a, frame, 4, b);
+    *(u8 **)(vm + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_00486DD8);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
