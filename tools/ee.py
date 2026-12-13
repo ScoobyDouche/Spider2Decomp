@@ -25,6 +25,11 @@ def s32(v):
     return v - 0x100000000 if v & 0x80000000 else v
 
 
+def s16(v):
+    v &= 0xFFFF
+    return v - 0x10000 if v & 0x8000 else v
+
+
 def s64(v):
     v &= M64
     return v - (1 << 64) if v >> 63 else v
@@ -85,6 +90,7 @@ class EE:
         # (recursion), on_exit(cpu) runs instead; it must set cpu.pc
         self.bounds = None
         self.on_exit = None
+        self.on_vcallms = None               # vcallms: no VU0 micro mode; a hook may log it
         self.low_fault = False               # raise MemoryFault on kuseg addresses below 0x80000
 
     # -- memory ----------------------------------------------------------
@@ -589,6 +595,12 @@ class EE:
             return lambda _pc: None
         if not (w >> 25) & 1:
             return lambda _pc: (_ for _ in ()).throw(Unhandled(f"{_pc:08x}: {w:08x}"))
+        if (w >> 21) & 31 == 0x10 and fn == 0x38:     # VCALLMS imm15
+            def f(_pc, addr=((w >> 6) & 0x7FFF) << 3):
+                if cpu.on_vcallms is None:
+                    raise Unhandled(f"{_pc:08x}: {w:08x} vcallms")
+                cpu.on_vcallms(cpu, addr)
+            return f
 
         dest = (w >> 21) & 15
         mask = [bool(dest & 8), bool(dest & 4), bool(dest & 2), bool(dest & 1)]
@@ -797,6 +809,17 @@ class EE:
                 return lambda _pc: setq(rd, q(rs) & q(rt))
             if sa == 0x13:                   # PXOR
                 return lambda _pc: setq(rd, q(rs) ^ q(rt))
+            if sa == 0x1C:                   # PMULTH: 8 signed halfword products
+                def f(_pc):
+                    a, b = q(rs), q(rt)
+                    p = [(s16((a >> (16 * i)) & 0xFFFF) * s16((b >> (16 * i)) & 0xFFFF)) & M32
+                         for i in range(8)]
+                    cpu.lo = p[0] | (p[1] << 32)
+                    cpu.hi = p[2] | (p[3] << 32)
+                    cpu.lo1 = p[4] | (p[5] << 32)
+                    cpu.hi1 = p[6] | (p[7] << 32)
+                    setq(rd, p[0] | (p[2] << 32) | (p[4] << 64) | (p[6] << 96))
+                return f
         if fn == 0x08:                       # MMI0
             if sa == 0x12:                   # PEXTLW
                 def f(_pc):
@@ -808,6 +831,16 @@ class EE:
                     a, b = q(rs), q(rt)
                     w_ = lambda v, i: (v >> (32 * i)) & M32
                     setq(rd, w_(b, 0) | (w_(b, 2) << 32) | (w_(a, 0) << 64) | (w_(a, 2) << 96))
+                return f
+            if sa in (0x14, 0x15):           # PADDSH/PSUBSH (signed saturating)
+                def f(_pc):
+                    a, b = q(rs), q(rt)
+                    out = 0
+                    for i in range(8):
+                        x, y = s16((a >> (16 * i)) & 0xFFFF), s16((b >> (16 * i)) & 0xFFFF)
+                        v = max(-0x8000, min(0x7FFF, x + y if sa == 0x14 else x - y))
+                        out |= (v & 0xFFFF) << (16 * i)
+                    setq(rd, out)
                 return f
             if sa in (0x00, 0x01):           # PADDW/PSUBW
                 def f(_pc):

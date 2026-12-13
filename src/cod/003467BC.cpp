@@ -1186,7 +1186,20 @@ extern "C" u32 func_0034AAAC(int param_1,int *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAAC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 1.00 */
+/* little-endian float at buf + *pos, any alignment; advances *pos */
+extern "C" f32 func_0034AAE8__def(u8 *buf, s32 *pos) __asm__("func_0034AAE8");
+extern "C" f32 func_0034AAE8__def(u8 *buf, s32 *pos) {
+    union { u32 u; f32 f; } v;
+    u8 *p = buf + *pos;
+    *pos += 4;
+    v.u = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
+    return v.f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAE8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

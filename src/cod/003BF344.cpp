@@ -40,7 +40,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFB98);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFC24);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.92 */
+/* hhmm -> seconds-style: (t / 100) * 3600 + (t % 100) * 60 */
+extern "C" u32 func_003BFF40(u32 t) {
+    return (t / 100) * 3600 + (t % 100) * 60;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BFF40);
+#endif
 
 extern "C" M2C_UNK func_00457A7C(void *);
 
@@ -401,7 +409,20 @@ extern "C" s32 func_003C0604(void) {
     return n;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 34/34 seeds, cover 1.00 */
+struct Node_003C0660 { Node_003C0660 *next; Node_003C0660 *prev; };
+struct List_003C0660 { s32 pad; Node_003C0660 *head; };
+extern "C" List_003C0660 *D_005E3A18__003C0660 __asm__("D_005E3A18");
+extern "C" void func_003C0030__003C0660(void *, f32) __asm__("func_003C0030");
+
+extern "C" void func_003C0660(void) {
+    for (Node_003C0660 *it = D_005E3A18__003C0660->head->next; it != D_005E3A18__003C0660->head; it = it->next)
+        func_003C0030__003C0660((char *)it + 8, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0660);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 78/78 seeds, cover 1.00 */

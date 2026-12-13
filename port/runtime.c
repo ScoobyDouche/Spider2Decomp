@@ -206,6 +206,7 @@ void sm2_port_vu0_callms(u32 addr) {
     ee_vcallms_hook(addr >> 3);
 }
 u32 sm2_port_vu0_cfc2(int reg) { return (u32)ee_cfc2(reg); }
+void sm2_port_vu0_ctc2(int reg, u32 v) { ee_ctc2(reg, v); }
 void sm2_port_vu0_sqc2(int vf, void *dst) { memcpy(dst, ee.vf[vf], 16); }
 void sm2_port_vu0_op(u32 w) { ee_vu0(w); }               /* one macro-mode insn word (tools/vu0port.py) */
 

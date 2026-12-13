@@ -649,7 +649,23 @@ extern "C" void func_00353724(u8 *p, s32 flags, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00353724);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+struct VtE_00353860 { s16 delta; s16 index; void (*fn)(void *, void *); };
+
+/* own virtual (vptr at +0x3C, entry 0x38), then a virtual (vptr at +0x5C, entry 0x18) on each child */
+extern "C" void func_00353860(u8 *o, void *a1) {
+    VtE_00353860 *s = (VtE_00353860 *)(*(u8 **)(o + 0x3C) + 0x38);
+    s->fn(o + s->delta, a1);
+    for (s32 i = 0; i < *(s32 *)(o + 0x1C); i++) {
+        u8 *e = (*(u8 ***)(o + 0xC))[i];
+        s = (VtE_00353860 *)(*(u8 **)(e + 0x5C) + 0x18);
+        s->fn(e + s->delta, e);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_00353860);
+#endif
 
 typedef void f1_003538E4(char *);
 typedef void f2_003538E4(char *, char *);

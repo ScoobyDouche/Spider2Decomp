@@ -193,7 +193,21 @@ extern "C" s32 func_0044113C(void *arg0, void *arg1) {
     return var_4;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 D_00698BD8__00441168 __asm__("D_00698BD8");
+extern "C" void *D_00698BB8__00441168[] __asm__("D_00698BB8");
+extern "C" void func_0044113C__00441168(void) __asm__("func_0044113C");
+extern "C" s32 func_0045AD28__00441168(void **, void **, void (*)(void)) __asm__("func_0045AD28");
+
+/* for_each over the D_00698BB8 table */
+extern "C" s32 func_00441168(void) {
+    return func_0045AD28__00441168(D_00698BB8__00441168, D_00698BB8__00441168 + D_00698BD8__00441168,
+                                   func_0044113C__00441168);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00441168);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 76/76 seeds, cover 1.00 */
@@ -629,7 +643,25 @@ extern "C" void func_00442BE0(s32 arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 67/67 seeds, cover 1.00 */
+struct Vec_00442C84 { u8 *begin; u8 *end; };
+extern "C" Vec_00442C84 *D_00608C44__00442C84 __asm__("D_00608C44");
+extern "C" s32 D_00608E9C__00442C84 __asm__("D_00608E9C");
+extern "C" void func_00442904__00442C84(void *) __asm__("func_00442904");
+
+/* func_00442904 on each 0xB8-byte entry whose flags (+0xAC) have none of mask's bits */
+extern "C" void func_00442C84(u32 mask) {
+    D_00608E9C__00442C84 = 0;
+    if (D_00608C44__00442C84 == 0)
+        return;
+    for (u8 *p = D_00608C44__00442C84->begin; p != D_00608C44__00442C84->end; p += 0xB8)
+        if (!(*(u32 *)(p + 0xAC) & mask))
+            func_00442904__00442C84(p);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00442C84);
+#endif
 
 /* ghidra */
 typedef void code_00442D08(...);

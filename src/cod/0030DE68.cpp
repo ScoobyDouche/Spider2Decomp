@@ -314,7 +314,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030E51C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030E600);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 40/40 seeds, cover 1.00 */
+struct Node_0030E6CC { Node_0030E6CC *next; Node_0030E6CC *prev; u8 *data; };
+struct List_0030E6CC { s32 pad; Node_0030E6CC *head; };
+struct VtE_0030E6CC { s16 delta; s16 index; void (*fn)(void *, s32); };
+extern "C" void func_0033CEEC__0030E6CC(void *) __asm__("func_0033CEEC");
+
+/* delete every object in the list at +0xC (virtual dtor, vptr at +0xC), then func_0033CEEC on the list */
+extern "C" void func_0030E6CC(u8 *o) {
+    List_0030E6CC *l = (List_0030E6CC *)(o + 0xC);
+    Node_0030E6CC *end = l->head;
+    for (Node_0030E6CC *it = l->head->next; it != end; it = it->next) {
+        u8 *e = it->data;
+        if (e) {
+            VtE_0030E6CC *s = (VtE_0030E6CC *)(*(u8 **)(e + 0xC) + 0x8);
+            s->fn(e + s->delta, 3);
+        }
+    }
+    func_0033CEEC__0030E6CC(o + 0xC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030E6CC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030E750);
 

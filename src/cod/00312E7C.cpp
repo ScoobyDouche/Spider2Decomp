@@ -129,7 +129,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_00313610);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_0031368C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 39/39 seeds, cover 1.00 */
+struct Node_003137A8 { Node_003137A8 *next; Node_003137A8 *prev; void *data; };
+struct List_003137A8 { s32 pad; Node_003137A8 *head; };
+extern "C" List_003137A8 D_005E1BD0__003137A8 __asm__("D_005E1BD0");
+extern "C" void func_00313610__003137A8(void *) __asm__("func_00313610");
+
+extern "C" void func_003137A8(void) {
+    for (Node_003137A8 *it = D_005E1BD0__003137A8.head->next; it != D_005E1BD0__003137A8.head; it = it->next)
+        func_00313610__003137A8(it->data);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_003137A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -312,7 +312,26 @@ extern "C" M2C_UNK *func_0051F128(void *arg0, void *arg1, f32 *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F128);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* VU0 data memory: scalar at 0x110040D0, vec4 at 0x110040C0, then microprogram 0 */
+extern "C" void func_0051F2A4(f32 *v, f32 s) {
+    volatile f32 *d = (volatile f32 *)0x110040C0;
+    *(volatile f32 *)0x110040D0 = s;
+    d[0] = v[0];
+    d[1] = v[1];
+    d[2] = v[2];
+    d[3] = v[3];
+    M2C_SYNC();
+#ifdef SM2_PORT
+    sm2_port_vu0_callms(0);
+#else
+    __asm__ volatile("vcallms 0x0" : : : "memory");
+#endif
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F2A4);
+#endif
 
 extern "C" s16 func_0051F2E8(void) {
 #ifdef SM2_PORT

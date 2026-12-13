@@ -609,7 +609,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFCEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFD84);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 30/30 seeds, cover 0.83 */
+struct T_3AFE2C { s8 on; virtual void v0(); virtual void upd(f32); };
+struct V_3AFE2C { T_3AFE2C **b, **e; };
+struct C_3AFE2C { char pad[0x10]; V_3AFE2C v; };
+
+extern "C" void func_003AFE2C(C_3AFE2C *self, f32 f) {
+    T_3AFE2C **it = self->v.b;
+    V_3AFE2C *v = &self->v;
+    if (it == v->e) return;
+    do {
+        if ((*it)->on) (*it)->upd(f);
+        it++;
+    } while (it != v->e);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AFE2C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.95 */

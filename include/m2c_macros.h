@@ -77,6 +77,9 @@ static inline u128 M2C_PADDSH(u128 s, u128 t) {
     u128 r; for (int i = 0; i < 8; i++) r.set_h(i, m2c_sat16((s16)s.h(i) + (s16)t.h(i))); return r; }
 static inline u128 M2C_PSUBSH(u128 s, u128 t) {
     u128 r; for (int i = 0; i < 8; i++) r.set_h(i, m2c_sat16((s16)s.h(i) - (s16)t.h(i))); return r; }
+/* pmulth's rd: the even halfword products as words (lo/hi, which get all eight, aren't modeled) */
+static inline u128 M2C_PMULTH(u128 s, u128 t) {
+    u128 r; for (int i = 0; i < 4; i++) r.w[i] = (u32)((s32)(s16)s.h(2 * i) * (s16)t.h(2 * i)); return r; }
 static inline u128 M2C_PCPYH(u128 t) {
     u128 r; for (int i = 0; i < 4; i++) { r.set_h(i, t.h(0)); r.set_h(4 + i, t.h(4)); } return r; }
 #define M2C_PSRLW(t, sa) ({ u128 _t = (t); m2c_w4(_t.w[0] >> (sa), _t.w[1] >> (sa), _t.w[2] >> (sa), _t.w[3] >> (sa)); })
@@ -94,6 +97,7 @@ extern "C" u32 sm2_port_cycles(void);
 extern "C" void sm2_port_vu0_lqc2(int vf, const void *src);
 extern "C" void sm2_port_vu0_callms(u32 addr);
 extern "C" u32 sm2_port_vu0_cfc2(int reg);
+extern "C" void sm2_port_vu0_ctc2(int reg, u32 v);
 extern "C" void sm2_port_vu0_sqc2(int vf, void *dst);
 extern "C" void sm2_port_vu0_op(u32 w);
 #else
@@ -124,6 +128,8 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 #define M2C_PCGTW(s, t) M2C_MMI("pcgtw", s, t)
 #define M2C_PADDW(s, t) M2C_MMI("paddw", s, t)
 #define M2C_PSUBW(s, t) M2C_MMI("psubw", s, t)
+#define M2C_PMULTH(s, t) \
+    ({ u128 _r; __asm__("pmulth\t%0,%1,%2" : "=r"(_r) : "r"(s), "r"(t) : "hi", "lo"); _r; })
 #define M2C_PCPYH(t) ({ u128 _r; __asm__("pcpyh\t%0,%1" : "=r"(_r) : "r"(t)); _r; })
 #define M2C_MMI_SH(op, t, sa) ({ u128 _r; __asm__(op "\t%0,%1,%2" : "=r"(_r) : "r"(t), "i"(sa)); _r; })
 #define M2C_PSRLW(t, sa) M2C_MMI_SH("psrlw", t, sa)

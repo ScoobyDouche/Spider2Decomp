@@ -173,7 +173,22 @@ extern "C" void func_00466834(void) {
 extern "C" void func_0046683C(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 43/43 seeds, cover 1.00 */
+struct Node_00466844 { Node_00466844 *next; Node_00466844 *prev; void *data; };
+struct List_00466844 { s32 pad; Node_00466844 *head; };
+extern "C" u8 D_005E20A8__00466844[] __asm__("D_005E20A8");
+extern "C" void func_0038A938__00466844(void *, void *) __asm__("func_0038A938");
+
+extern "C" void func_00466844__def(void *self, List_00466844 *l) __asm__("func_00466844");
+extern "C" void func_00466844__def(void *self, List_00466844 *l) {
+    Node_00466844 *end = l->head;
+    for (Node_00466844 *it = end->next; it != end; it = it->next)
+        func_0038A938__00466844(*(void **)(*(u8 **)(D_005E20A8__00466844 + 0x18) + 0x68), it->data);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466844);
+#endif
 
 extern "C" s32 func_0042047C(M2C_UNK *);
 extern "C" s32 D_006090CC;
@@ -859,4 +874,30 @@ extern "C" void func_004674B8(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__00467560(...);
+extern "C" void func_0041F24C__00467560(s32) __asm__("func_0041F24C");
+extern "C" void func_00420440__00467560(u32) __asm__("func_00420440");
+extern "C" void func_00421F8C__00467560(s32) __asm__("func_00421F8C");
+extern "C" void func_004226D4__00467560(u32, u32, u32, u32, u32) __asm__("func_004226D4");
+
+extern "C" void func_004674B8__p00467560() __asm__("func_004674B8");
+extern "C" void func_0046727C__p00467560() __asm__("func_0046727C");
+extern "C" void func_00467284__p00467560() __asm__("func_00467284");
+extern "C" void func_004672BC__p00467560() __asm__("func_004672BC");
+extern "C" void func_004672F4__p00467560() __asm__("func_004672F4");
+extern "C" void func_00467348__p00467560() __asm__("func_00467348");
+extern "C" void func_00467384__p00467560() __asm__("func_00467384");
+extern "C" void func_004673C0__p00467560() __asm__("func_004673C0");
+extern "C" void func_00467560() {
+  func_00420440__00467560(((s32)func_004674B8__p00467560));
+  func_0041F24C__00467560(((s32)func_0046727C__p00467560));
+  func_00421F8C__00467560(((s32)func_00467284__p00467560));
+  func_004226D4__00467560(((s32)func_004672BC__p00467560),((s32)func_004672F4__p00467560),((s32)func_00467348__p00467560),((s32)func_00467384__p00467560),((s32)func_004673C0__p00467560));
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00467560);
+#endif

@@ -1,0 +1,488 @@
+#!/usr/bin/env python3
+"""
+The port-side check of a decompiled function: the same C++ that
+tools/eqcheck.py checks with the EE compiler, built for the port instead
+(-DSM2_PORT -DNON_MATCHING, 32-bit ARM, Cortex-A9 hard-float like the Vita)
+and run under qemu-arm from the states the game's own code ran from.
+
+eqcheck runs the original in tools/ee.py; each finished state is recorded:
+the RAM it started from, its arguments, every call it made (arguments as
+eqcheck logs them, the result it was given, the bytes the call changed behind
+its pointer arguments) and the RAM and result it ended with. tools/armcheck/
+harness.c replays each state on ARM (calls out trap and get the same results
+and memory changes) and this compares the call logs, the result and RAM.
+
+Floats compare within rc_test.feq's tolerance: the EE's FPU rounds toward
+zero and has no denormals/NaN/inf, ARM's VFP doesn't, so last-bit
+differences are the port's, not the decomp's.
+
+    .venv/bin/python3 tools/armcheck.py FUNC [FILE.cpp]   # default: build/repair/FUNC.cpp, else src's NON_MATCHING block
+    .venv/bin/python3 tools/armcheck.py FUNC FUNC ...    # a batch, one line each
+"""
+import glob
+import hashlib
+import os
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import autodecomp as A
+import ee as E
+import eqcheck as Q
+import m2c_batch as M
+import rc_test as R
+
+ROOT = A.ROOT
+M32 = 0xFFFFFFFF
+PAGE = 4096
+RAM_LO = 0x80000
+CXX = "arm-linux-gnueabihf-g++"
+CC = "arm-linux-gnueabihf-gcc"
+FLAGS = ["-O2", "-fno-pic", "-fno-pie", "-w", "-fwrapv", "-fno-strict-aliasing", "-fsigned-char", "-fpermissive", "-marm",
+         "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-DSM2_PORT", "-DNON_MATCHING"]
+CACHE = ROOT / "build/armcheck"
+MODES = [(), ("POINTER_ARGS",), ("POINTER_ARGS", "POINTER_HEAP"),
+         ("POINTER_ARGS", "POINTER_HEAP", "REPAIR"), ("POINTER_ARGS", "POINTER_HEAP", "REPAIR", "TIGHT_HEAP")]
+LIMITS = [2_000_000, 200_000, 200_000, 200_000, 50_000]
+
+
+def _flag(k):
+    return Q.REPAIR if k == "REPAIR" else getattr(R, k)
+
+
+def base_image():
+    """The RAM every state starts from before its seed's heap and stack: the game's image."""
+    p = CACHE / "base.bin"
+    ram = bytearray(R.RAM)
+    ram[0x100000:0x100000 + len(A.ROM)] = A.ROM
+    if not p.exists() or p.stat().st_size != R.RAM - RAM_LO:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(bytes(ram[RAM_LO:]))
+    return ram, p
+
+
+def draft_for(name, path=None):
+    if path:
+        t = Path(path).read_text()
+        return t.split("*/\n", 1)[1] if t.startswith("/* source") else t
+    d = ROOT / f"build/repair/{name}.cpp"
+    if d.exists():
+        import repair
+        return repair.body(name)
+    # a placed body: the NON_MATCHING block in its src file
+    s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    t = (ROOT / f"src/cod/{Path(s).parent.name}.cpp").read_text()
+    m = A.NM_BLOCK_RE(name).search(t)
+    if not m:
+        raise SystemExit(f"{name}: no draft and no NON_MATCHING block")
+    blk = m.group(0)
+    return blk.split("*/\n", 1)[1].rsplit("#else", 1)[0]
+
+
+def port_text(name, cpp):
+    """The draft as place_equivalent puts it in a file: declarations private to it."""
+    lines, keep = [], []
+    for l in cpp.splitlines():
+        if "__asm__(" in l:
+            lines.append(f"/*keep{len(keep)}*/")
+            keep.append(l)
+        else:
+            lines.append(l)
+    code = A.privatize("\n".join(lines), name)
+    for k, l in enumerate(keep):
+        code = code.replace(f"/*keep{k}*/", l, 1)
+    return code if code.lstrip().startswith("#include") else M.PRELUDE + code
+
+
+_ELF_SYMS = {}
+
+
+def elf_syms():
+    if not _ELF_SYMS:
+        out = subprocess.run([str(A.BIN / "mips-linux-gnu-nm"), str(ROOT / "build/SLUS_207.76.elf")],
+                             capture_output=True, text=True).stdout
+        for l in out.splitlines():
+            f = l.split()
+            if len(f) == 3 and re.fullmatch(r"[0-9a-fA-F]+", f[0]):
+                _ELF_SYMS[f[2]] = int(f[0], 16)
+        _ELF_SYMS.update(A.cxx_symbols())
+    return _ELF_SYMS
+
+
+def build(name, cpp, wd):
+    """The ARM harness binary for `name`, or (None, why)."""
+    src = os.path.join(wd, "d.cpp")
+    Path(src).write_text(port_text(name, cpp))
+    r = subprocess.run([CXX, *FLAGS, "-I", str(ROOT / "include"), "-c", src, "-o", os.path.join(wd, "d.o")],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return None, "port compile: " + r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "port compile"
+    # (no _FORTIFY_SOURCE: its siglongjmp check aborts on a jump from the function's
+    # own stack back to main's, which sits below it)
+    r = subprocess.run([CC, *FLAGS, "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=0", f"-DTARGET={name}", "-c", str(ROOT / "tools/armcheck/harness.c"),
+                        "-o", os.path.join(wd, "h.o")], capture_output=True, text=True)
+    if r.returncode:
+        return None, "harness compile: " + r.stderr[-300:]
+    und = subprocess.run(["arm-linux-gnueabihf-nm", "-u", os.path.join(wd, "d.o")],
+                         capture_output=True, text=True).stdout.split()
+    defs, missing = [], []
+    for s in und:
+        if s == "U" or s.startswith("sm2_port_") or s.startswith("_Z") or s.startswith("__"):
+            continue
+        a = elf_syms().get(s)
+        if a is None and (m := re.search(r"_([0-9A-F]{8})$", s)):
+            a = int(m.group(1), 16)
+        if a is None:
+            if s in ("memcpy", "memset", "memmove", "strlen", "strcmp", "sqrtf", "abort", "fabsf"):
+                continue
+            missing.append(s)
+            continue
+        defs.append(f"{s} = 0x{a:08X};")
+    if missing:
+        return None, "unresolved: " + " ".join(missing[:5])
+    Path(wd, "syms.ld").write_text("\n".join(defs) + "\n")
+    exe = os.path.join(wd, "h")
+    r = subprocess.run([CXX, "-static", "-no-pie", "-Wl,-Ttext-segment=0x60000000", "-o", exe,
+                        os.path.join(wd, "h.o"), os.path.join(wd, "d.o"), os.path.join(wd, "syms.ld"), "-lm"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return None, "link: " + r.stderr.strip()[-300:]
+    return exe, None
+
+
+# -- the original's states ----------------------------------------------------
+
+def record(run):
+    """Wrap a Run's call hook: per call, the result it gets and what it writes behind its pointer args."""
+    rec = []
+    inner = run.cpu.on_exit
+    cpu0 = run.cpu
+    loc = cpu0._loc
+    run.wild = []
+
+    def _loc(a, n):
+        # an access the ARM side can't mirror: past RAM (the EE reads zeros
+        # there), or RAM through another segment's address (KSEG0/1 mirrors)
+        a &= M32
+        if not (RAM_LO <= a < R.RAM or 0x10000000 <= a < 0x12000000 or 0x70000000 <= a < 0x70004000):
+            run.wild.append(a)
+        return loc(a, n)
+    cpu0._loc = _loc
+
+    def on_exit(cpu):
+        regs = [cpu.gpr[r] & M32 for r in range(4, 12)]
+        regs += [cpu.r32((cpu.gpr[29] & M32) + 8 * i) for i in range(4)]
+        watch = sorted({v for v in regs if 0x100000 <= v < R.RAM - Q.SCRIBBLE and v % 4 == 0})
+        before = {v: bytes(cpu.ram[v:v + Q.SCRIBBLE]) for v in watch}
+        inner(cpu)
+        scr = [(v, bytes(cpu.ram[v:v + Q.SCRIBBLE])) for v in watch if cpu.ram[v:v + Q.SCRIBBLE] != before[v]]
+        rec.append((cpu.gpr[2] & M32, cpu.fpr[0] & M32, scr))
+    run.cpu.on_exit = on_exit
+    return rec
+
+
+def states(name, need=24, seeds=64):
+    path = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+    _, size, insns, _ = A.parse(path)
+    addr = int(name[5:], 16)
+    Q.ORIG_ADDR[0] = addr
+    out, trace = [], set()
+    for mode, limit in zip(MODES, LIMITS):
+        for k in mode:
+            _flag(k)[0] = True
+        try:
+            for seed in range(1, 4 * seeds + 1):
+                ram = Q.base_ram(seed, b"")
+                got = {}
+
+                def bld(ram, seed=seed):
+                    init = bytes(ram)
+                    orig = Q.Run(bytearray(ram), addr, size, seed, name)
+                    orig.cpu.trace = set()
+                    got["x"] = (init, orig, record(orig))
+                    return orig, types.SimpleNamespace()     # (run_orig sets .force on the draft's run too)
+                try:
+                    Q.run_orig(bld, ram, limit)
+                except Exception:
+                    continue
+                init, orig, rec = got["x"]
+                if orig.wild:                      # (see record)
+                    continue
+                cpu = orig.cpu
+                out.append(dict(init=init, ints=orig._armcheck_args, floats=orig._armcheck_fargs,
+                                log=orig.log, calls=rec, final=bytes(cpu.ram),
+                                v0=cpu.gpr[2] & M32, f0=cpu.fpr[0] & M32, mode=mode))
+                trace |= cpu.trace
+                if len(out) >= need:
+                    break
+        finally:
+            for k in mode:
+                _flag(k)[0] = False
+        if len(out) >= need:
+            break
+    cover = len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
+    return out, insns, cover
+
+
+# Run.__init__ sets the argument registers from make_state (with mode tweaks);
+# keep them as the run starts so the ARM side gets the very same
+_RUN_INIT = Q.Run.__init__
+
+
+def _run_init(self, *a, **k):
+    _RUN_INIT(self, *a, **k)
+    self._armcheck_args = [self.cpu.gpr[r] & M32 for r in range(4, 12)]
+    self._armcheck_fargs = [self.cpu.fpr[12 + i] & M32 for i in range(8)]
+
+
+Q.Run.__init__ = _run_init
+
+
+def pages(init, base):
+    for o in range(RAM_LO, R.RAM, PAGE):
+        if init[o:o + PAGE] != base[o:o + PAGE]:
+            yield o
+
+
+def write_seeds(path, sts, base):
+    with open(path, "wb") as f:
+        f.write(struct.pack("<I", len(sts)))
+        for s in sts:
+            f.write(struct.pack("<8I", *s["ints"]))
+            fl = (s["floats"] + [0] * 16)[:16]
+            f.write(struct.pack("<16I", *fl))
+            ps = list(pages(s["init"], base))
+            f.write(struct.pack("<I", len(ps)))
+            for o in ps:
+                f.write(struct.pack("<I", o) + s["init"][o:o + PAGE])
+            f.write(struct.pack("<I", len(s["calls"])))
+            for v0, f0, scr in s["calls"]:
+                f.write(struct.pack("<3I", v0, f0, len(scr)))
+                for a, b in scr:
+                    f.write(struct.pack("<2I", a, len(b)) + b)
+
+
+def read_out(path, n):
+    data = open(path, "rb").read()
+    o = 0
+
+    def u(k=1):
+        nonlocal o
+        v = struct.unpack_from(f"<{k}I", data, o)
+        o += 4 * k
+        return v if k > 1 else v[0]
+    res = []
+    for _ in range(n):
+        status, faddr, fpc, r0, s0 = u(5)
+        log = []
+        for _ in range(u()):
+            kind = u()
+            if kind == 0:
+                pc = u()
+                r = list(u(4))
+                st = list(u(8))
+                s = list(u(16))
+                dumps = []
+                for _ in range(12):
+                    cls, ln = u(2)
+                    dumps.append((cls, data[o:o + ln]))
+                    o += ln
+                log.append(("call", pc, r + st, s, dumps))
+            else:
+                a = u()
+                vi = u(16)
+                vf = u(128)
+                log.append(("vcallms", a, vi, vf))
+        chg = {}
+        for _ in range(u()):
+            a = u()
+            chg[a] = data[o:o + PAGE]
+            o += PAGE
+        res.append(dict(status=status, faddr=faddr, fpc=fpc, r0=r0, s0=s0, log=log, pages=chg))
+    return res
+
+
+# -- comparing ------------------------------------------------------------------
+
+def norm_arg(v, cls, blob, stack_ids):
+    """An ARM argument as eqcheck.Run.arg represents the original's."""
+    if cls == 1:                               # the PS2 map: same address
+        if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
+            return ("heap", v, hashlib.sha1(blob).hexdigest())
+        if (s := Q.cstr(blob, 0)) is not None:
+            return ("str", s)
+        return ("ptr", hashlib.sha1(blob).hexdigest())
+    if cls == 2:                               # the native stack: by identity and bytes
+        if v not in stack_ids:
+            stack_ids[v] = len(stack_ids)
+        return ("stack", stack_ids[v], bytes(blob))
+    if cls == 3:                               # the binary's own literal
+        if (s := Q.cstr(blob, 0)) is not None:
+            return ("str", s)
+        return ("ptr", bytes(blob))
+    return v
+
+
+def same_arg(o, a):
+    if o == Q.TGT or o == a:
+        return True
+    if isinstance(o, tuple) and isinstance(a, tuple) and o[0] == a[0] == "stack" and o[1] == a[1]:
+        ob = o[2]
+        ab = bytearray(a[2][:len(ob)])
+        # stack addresses inside a stack object compare as one token (eqcheck's 0x57AC0000)
+        for k in range(0, len(ab) - 3, 4):
+            if ob[k:k + 4] == (0x57AC0000).to_bytes(4, "little"):
+                ab[k:k + 4] = ob[k:k + 4]
+        return bytes(ab) == ob
+    return False
+
+
+def floatish(w):
+    e = (w >> 23) & 0xFF
+    return 0 < e < 0xFF
+
+
+def ignored(cpp):
+    """Words a draft declares host-dependent: `/* armcheck-ignore: D_005E3C58 [D_...] (why) */`
+    (a caller's return address, a stack address): compared on the PS2 side only."""
+    out = set()
+    for m in re.finditer(r"armcheck-ignore:([^*(]*)", cpp):
+        out |= {int(x, 16) for x in re.findall(r"D_([0-9A-F]{8})", m.group(1))}
+    return out
+
+
+STORES = {"sb", "sh", "sw", "sd", "sq", "swc1", "sdc1", "swl", "swr", "sdl", "sdr", "sqc2", "ctc1", "ctc2", "mtc1"}
+
+
+def written_regs(insns):
+    """Integer registers the original writes somewhere (first operand of anything but a store or branch)."""
+    out = set()
+    for _, op, a in insns:
+        if not a or op in STORES or op.startswith("b") or op in ("j", "jr", "jal", "jalr", "break", "sync", "syscall"):
+            continue
+        if m := re.fullmatch(r"\$(\d+)", a[0]):
+            out.add(int(m.group(1)))
+    out.add(31)
+    return out
+
+
+def pointer_arity(cpp):
+    """The most arguments any function-pointer type in the draft takes: what its
+    calls through vtables and pointers pass (None if it declares none)."""
+    n = None
+    for m in re.finditer(r"\(\s*\*\s*\w*\s*\)\s*\(([^()]*)\)", cpp):
+        p = m.group(1).strip()
+        k = 0 if p in ("", "void") else p.count(",") + 1
+        n = k if n is None else max(n, k)
+    return n
+
+
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None):
+    if r["status"]:
+        what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
+                4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
+        return f"arm: {what}"
+    olog, alog = s["log"], r["log"]
+    if len(olog) != len(alog):
+        return f"{len(alog)} calls != {len(olog)}"
+    stack_ids = {}
+    for i, (o, a) in enumerate(zip(olog, alog)):
+        if a[0] == "vcallms":
+            if o[0] != (0xFC000000 | a[1]) or tuple(a[2]) != tuple(o[1]) or \
+                    not all(R.feq(x, y) for x, y in zip(o[2], a[3])):
+                return f"call {i}: vcallms differs"
+            continue
+        _, pc, ints, fl, dumps = a
+        if o[0] != pc and o[0] != Q.ORIG_ADDR[0]:
+            return f"call {i}: target {pc:08x} != {o[0]:08x}"
+        oargs, ofl = o[1], o[2]
+        unknown = R.protos().get(f"func_{o[0]:08X}") is None
+        # what the game's callee reads (tools/arity.py): an m2c prototype longer
+        # than that logs the original's leftovers in the rest (func_0033CEEC: (p, i, i), reads $a0)
+        reads = Q.arity().get(f"func_{o[0]:08X}")
+        for k, x in enumerate(oargs):
+            if k >= 12:
+                break
+            # a call of unknown arity (through a vtable or pointer) logs $a0-$a3; a
+            # register the original never writes is its caller's leftover there, which
+            # the callee doesn't read and the port's draft has no reason to reproduce
+            if unknown and k < 8 and written is not None and 4 + k not in written:
+                continue
+            # ... and past what the draft's own function-pointer types pass (the
+            # original's $a2/$a3 there can be temporaries; level 1 compared them)
+            if unknown and parity is not None and k >= max(parity, 1):
+                continue
+            if reads is not None and k < 8 and k >= reads[0]:
+                continue
+            y = norm_arg(ints[k], dumps[k][0], dumps[k][1], stack_ids)
+            if not same_arg(x, y):
+                return f"call {i} ({pc:08x}): arg {k} {str(y)[:80]} != {str(x)[:80]}"
+        for k, x in enumerate(ofl):
+            if reads is not None and k >= reads[1]:
+                continue
+            if not R.feq(x, fl[k]):
+                return f"call {i} ({pc:08x}): float arg {k} {E.b2f(fl[k])} != {E.b2f(x)}"
+    if "v0" in ret and r["r0"] != s["v0"]:
+        return f"result {r['r0']:x} != {s['v0']:x}"
+    if "f0" in ret and not R.feq(r["s0"], s["f0"]):
+        return f"float result {E.b2f(r['s0'])} != {E.b2f(s['f0'])}"
+    init, fin = s["init"], s["final"]
+    touched = set(r["pages"]) | {o for o in range(0x100000, R.RAM, PAGE) if init[o:o + PAGE] != fin[o:o + PAGE]}
+    for o in sorted(touched):
+        if Q.STACK_LO <= o < R.SP:
+            continue
+        want = fin[o:o + PAGE]
+        got = r["pages"].get(o, init[o:o + PAGE])
+        if want == got:
+            continue
+        for k in range(0, PAGE, 4):
+            w, g = want[k:k + 4], got[k:k + 4]
+            if w != g and o + k not in skip:
+                wi, gi = int.from_bytes(w, "little"), int.from_bytes(g, "little")
+                if floatish(wi) and floatish(gi) and R.feq(wi, gi):
+                    continue
+                return f"memory {o + k:08x}: {g.hex()} != {w.hex()}"
+    return None
+
+
+def check(name, cpp, need=24):
+    """('pass'|'fail'|'unsupported'|'no_build', detail)"""
+    sts, insns, cover = states(name, need)
+    if not sts:
+        return "unsupported", "the original finished no state"
+    ret = Q.own_returns(name, cpp, insns)
+    base, base_path = base_image()
+    with tempfile.TemporaryDirectory() as wd:
+        exe, why = build(name, cpp, wd)
+        if not exe:
+            return "no_build", why
+        sp, op = os.path.join(wd, "seeds.bin"), os.path.join(wd, "out.bin")
+        write_seeds(sp, sts, base)
+        r = subprocess.run(["qemu-arm", exe, str(base_path), sp, op], capture_output=True, text=True, timeout=1800)
+        if r.returncode:
+            return "no_build", f"harness exit {r.returncode}: {r.stderr[-200:]}"
+        res = read_out(op, len(sts))
+    for i, (s, x) in enumerate(zip(sts, res)):
+        why = compare(s, x, ret, ignored(cpp), written_regs(insns), pointer_arity(cpp))
+        if why:
+            return "fail", f"state {i} {s['mode']}: {why}"
+    return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) == 2 and not a[1].startswith("func_"):
+        names, path = [a[0]], a[1]
+    else:
+        names, path = a, None
+    for name in names:
+        try:
+            st, detail = check(name, draft_for(name, path))
+        except Exception as e:                 # one function's trouble doesn't stop a batch
+            st, detail = "error", f"{type(e).__name__}: {e}"[:200]
+        print(name, st, detail, flush=True)

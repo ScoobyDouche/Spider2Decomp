@@ -19,6 +19,7 @@ import glob
 import hashlib
 import random
 import re
+import struct
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -37,6 +38,7 @@ SAVED_GPR = (16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31)
 SAVED_FPR = tuple(range(20, 32))
 M32 = 0xFFFFFFFF
 STACK_FILL = 0xA5
+MAX_CALLS = 2048                               # calls one run may make
 SCRIBBLE = 0x400                              # bytes a call may change behind each pointer argument
 SAVED_MARKS = {0x5EED0000 + r for r in SAVED_GPR} | {E.RETURN_MAGIC}
 
@@ -300,6 +302,10 @@ class Run:
         cpu.pc = entry
         cpu.bounds = (entry, entry + size)
         cpu.on_exit = self.on_call
+        # a VU0 microprogram call: logged with the VU0 state it starts from
+        # (target 0xFC000000|addr, the VI regs as its args, the VF bits as its float args)
+        cpu.on_vcallms = lambda c, addr: self.log.append(
+            (0xFC000000 | addr, tuple(c.vi), tuple(E.f2b(x) for v in c.vf for x in v)))
 
     def word(self, rng):
         """A random heap word; on the extra seeds, like mutate(): the
@@ -350,6 +356,10 @@ class Run:
         return v
 
     def on_call(self, cpu):
+        if self.calls >= MAX_CALLS:
+            # a loop over a random count (func_00349920: a u16 from the heap): the
+            # logs grew past 8 GB; skipped like a state over the instruction limit
+            raise RuntimeError(f"instruction limit hit (call limit {MAX_CALLS})")
         target = cpu.pc & M32
         if target == self.entry:
             target = ORIG_ADDR[0]                  # recursion: same callee in both runs
@@ -393,9 +403,17 @@ class Run:
                 px = self.peer.log[self.calls]     # the original's wildcard: not scribbled there either
                 if px[0] == target and i < len(px[1]) and px[1][i] == TGT:
                     continue
-            if in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0:
-                for k in range(0, SCRIBBLE, 4):
-                    cpu.w32(v + k, self.word(rng))
+            # (nor code and .rodata: a callback passed by address, func_00467560,
+            # had its own caller's code scribbled over)
+            if (in_ram(v) and not (STACK_LO <= v < R.SP) and not (SCRATCH <= v < SCRATCH + 0x100000) and v % 4 == 0
+                    and (v >= WRITABLE[-1][1] or any(lo <= v < hi for lo, hi in WRITABLE))):
+                words = [self.word(rng) & M32 for _ in range(SCRIBBLE // 4)]
+                buf, o = cpu._loc(v, 4)
+                if buf is not None and o + SCRIBBLE <= len(buf):
+                    buf[o:o + SCRIBBLE] = struct.pack(f"<{len(words)}I", *words)
+                else:                                  # the end of RAM: word by word, as before
+                    for k, w in enumerate(words):
+                        cpu.w32(v + 4 * k, w)
         self.calls += 1
         cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
         if self.consts:
@@ -410,6 +428,7 @@ class Run:
         force = getattr(self, "force", None)
         if force and self.calls - 1 in force:
             cpu.gpr[2] = force[self.calls - 1]
+        cpu.gpr[2] = E.sx32(cpu.gpr[2])            # an int result is sign-extended (EE ABI)
         prov = getattr(self, "prov", None)
         if prov is not None and (cpu.gpr[2] & M32) < 0x80000:
             prov[cpu.gpr[2] & M32] = ("call", self.calls - 1)
@@ -631,7 +650,8 @@ def run_orig(build, ram, limit):
             if not near or attempt == 11:
                 raise
             kind, where = prov[max(near)]
-            ptr = R.HEAP + rng.randrange(R.HEAP_LEN // 16) * 16
+            ptr = (R.HEAP + 0x1000 * (1 + rng.randrange(R.TIGHT_NODES)) if R.TIGHT_HEAP[0]
+                   else R.HEAP + rng.randrange(R.HEAP_LEN // 16) * 16)
             if kind == "call":
                 force[where] = ptr
             elif where + 4 <= len(ram0):
@@ -642,6 +662,9 @@ def run_orig(build, ram, limit):
 
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     r = _check(name, cpp, seeds, limit, extra, want)
+    # the retries: a state that runs this long there is a list walk that
+    # never gets back to its head (each such seed took seconds at the full limit)
+    limit = min(limit, 200_000)
     if r.status == "unsupported" and "seeds skipped" in r.detail:
         # the original can't run from these states: often an argument the
         # prototype calls an integer is a pointer (func_003D6D94's `int
@@ -663,6 +686,24 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = False
         if r3.status != "unsupported":
             return r3
+        # a null global the original walks (an unconstructed list head in the
+        # image: func_003137A8): trace each near-null fault to the word it came
+        # from and make that a heap pointer, in both runs alike
+        R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = REPAIR[0] = True
+        try:
+            r4 = _check(name, cpp, seeds, limit, extra, want)
+        finally:
+            R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = REPAIR[0] = False
+        if r4.status != "unsupported":
+            return r4
+        # a walk of a circular list: the heap's pointers to a few nodes only
+        R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = REPAIR[0] = R.TIGHT_HEAP[0] = True
+        try:
+            r5 = _check(name, cpp, seeds, min(limit, 50_000), extra, want)
+        finally:
+            R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = REPAIR[0] = R.TIGHT_HEAP[0] = False
+        if r5.status != "unsupported":
+            return r5
     elif r.status == "pass" and r.cover < want:
         # short of coverage: the same pointer-heavy states reach past the null
         # checks random words stop at. A difference they show is a real one.

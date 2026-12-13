@@ -247,7 +247,22 @@ extern "C" void func_004D3514(void) {
     func_0058CC50__004D3514();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* armcheck-ignore: D_0060A51C D_0060A518 (derived from the stack address) */
+/* top of the 32 MB block holding the stack, and the bytes from 0x10000 (load address) up to it */
+extern "C" u32 D_0060A51C__004D3550 __asm__("D_0060A51C");
+extern "C" u32 D_0060A518__004D3550 __asm__("D_0060A518");
+
+extern "C" void func_004D3550(void) {
+    volatile u8 here;                       /* the stack pointer, near enough for the rounding */
+    u32 top = ((u32)&here + 0x1FFFFFF) & 0xFE000000;
+    D_0060A51C__004D3550 = top;
+    D_0060A518__004D3550 = top - 0x10000;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3550);
+#endif
 
 extern "C" int func_004D3590(void) {
     return 0;

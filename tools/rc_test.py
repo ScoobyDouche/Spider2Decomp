@@ -31,6 +31,8 @@ FLOATS = [0x3F800000, 0x40000000, 0x3F000000, 0xBF800000, 0x42C80000, 0x00000000
 
 NULL_ARGS = [False]      # eqcheck: some pointer arguments null (its last low-cover retry)
 POINTER_HEAP = [False]   # eqcheck: retry with a heap of (almost) only pointers
+TIGHT_HEAP = [False]     # eqcheck: retry with those pointers all to a few nodes (lists close)
+TIGHT_NODES = 3
 
 
 def heap_word(x):
@@ -39,6 +41,14 @@ def heap_word(x):
     With POINTER_HEAP set, 7 in 8 are pointers: code that follows long pointer
     chains (obj->vtbl->slot, three or four deep) otherwise lands on a small int
     in nearly every state, so the original faults and no seed counts."""
+    if TIGHT_HEAP[0]:
+        # circular lists (`for (it = head->next; it != head; it = it->next)`)
+        # never come back to their head through a heap of random pointers:
+        # here every pointer is one of TIGHT_NODES node addresses, so a walk
+        # revisits the head within a few steps
+        if x >> 29:
+            return HEAP + 0x1000 * (1 + (x >> 4) % TIGHT_NODES)
+        return (x >> 8) & 15
     if POINTER_HEAP[0]:
         k = 0 if (x >> 29) else 2
         if k == 0:

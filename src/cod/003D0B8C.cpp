@@ -1107,7 +1107,28 @@ extern "C" void func_003D3250(s128 *arg0) {
 #endif
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+struct Pl { f32 x, y, z, d; };
+struct Sp { f32 x, y, z, r; };
+struct Ob { char pad[0x44]; Pl pl; };
+extern "C" s32 func_003D326C(Ob *o, Sp *s) {
+    Pl *p = &o->pl;
+    if (p->x * s->x + p->y * s->y + p->z * s->z + p->d < -s->r) {
+        return 0;
+    }
+    s32 _o;
+#ifdef SM2_PORT
+    _o = sm2_port_vu0_cfc2(1);
+#else
+    __asm__ volatile("vnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni %0, $vi1" : "=r"(_o) :  : "memory");
+#endif
+    s32 w = (s16)_o;
+    return w != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D326C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -1297,7 +1318,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D35B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3824);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* VU0 microprogram 0x8B0 on (v.x, v.y, v.z, w) with vi5 = D_005E44FC */
+extern "C" s32 D_005E44FC__003D3D04 __asm__("D_005E44FC");
+
+extern "C" void func_003D3D04(f32 *v, f32 w) {
+    f32 t[4] __attribute__((aligned(16)));
+    s128 q;
+    t[0] = v[0];
+    t[1] = v[1];
+    t[2] = v[2];
+    t[3] = w;
+    q = *(s128 *)t;
+#ifdef SM2_PORT
+    sm2_port_vu0_lqc2(1, &q);
+    sm2_port_vu0_ctc2(5, D_005E44FC__003D3D04);
+    sm2_port_vu0_callms(0x8B0);
+#else
+    __asm__ volatile("lqc2 $vf1, %0\n\tctc2.ni %1, $vi5\n\tvcallms 0x8B0" : : "m"(q), "r"(D_005E44FC__003D3D04) : "memory");
+#endif
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3D04);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3D4C);
 

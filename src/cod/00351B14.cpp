@@ -57,7 +57,23 @@ extern "C" void func_00351C38(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+struct VtE_00351C5C { s16 delta; s16 index; void (*fn)(void *, void *); };
+
+/* own virtual (vptr at +0x3C, entry 0x38), then a virtual (vptr at +0x5C, entry 0x18) on each child */
+extern "C" void func_00351C5C(u8 *o, void *a1) {
+    VtE_00351C5C *s = (VtE_00351C5C *)(*(u8 **)(o + 0x3C) + 0x38);
+    s->fn(o + s->delta, a1);
+    for (s32 i = 0; i < *(s32 *)(o + 0x1C); i++) {
+        u8 *e = (*(u8 ***)(o + 0xC))[i];
+        s = (VtE_00351C5C *)(*(u8 **)(e + 0x5C) + 0x18);
+        s->fn(e + s->delta, e);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351C5C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351CE0);
 

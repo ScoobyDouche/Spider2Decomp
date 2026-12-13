@@ -481,7 +481,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005178C0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517918);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 45/45 seeds, cover 1.00 */
+extern "C" void func_00517918__00517998(void) __asm__("func_00517918");
+extern "C" s32 func_005178C0__00517998(u32 **, void (*)(void), s32) __asm__("func_005178C0");
+
+/* emit tag word 0x11000000 into the packet, then the rest via func_005178C0 */
+extern "C" s32 func_00517998(u32 **pkt) {
+    u32 *p = *pkt;
+    *p = 0x11000000;
+    *pkt = p + 1;
+    return func_005178C0__00517998(pkt, func_00517918__00517998, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517998);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005179D4);
 

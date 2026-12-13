@@ -85,9 +85,35 @@ extern "C" int func_003C7E90(void) {
 extern "C" void func_003C7E98(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7EA0);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* armcheck-ignore: D_005E3C58 (a return address: the host's on the port) */
+/* operator new family: records the caller's $ra, then allocates */
+extern "C" void *D_005E3C58__003C7EA0 __asm__("D_005E3C58");
+extern "C" void *func_003C7FB0__003C7EA0(u32) __asm__("func_003C7FB0");
 
+extern "C" void *func_003C7EA0(u32 size) {
+    D_005E3C58__003C7EA0 = __builtin_return_address(0);
+    return func_003C7FB0__003C7EA0(size);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7EA0);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* armcheck-ignore: D_005E3C58 (a return address: the host's on the port) */
+/* operator new family: records the caller's $ra, then allocates */
+extern "C" void *D_005E3C58__003C7EC8 __asm__("D_005E3C58");
+extern "C" void *func_003C7FB0__003C7EC8(u32) __asm__("func_003C7FB0");
+
+extern "C" void *func_003C7EC8(u32 size) {
+    D_005E3C58__003C7EC8 = __builtin_return_address(0);
+    return func_003C7FB0__003C7EC8(size);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7EC8);
+#endif
 
 extern "C" void func_003C8030(void);
 
@@ -101,9 +127,35 @@ extern "C" void func_003C7F0C(void) {
     func_003C8030();
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7F28);
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* armcheck-ignore: D_005E3C58 (a return address: the host's on the port) */
+/* operator new family: records the caller's $ra, then allocates */
+extern "C" void *D_005E3C58__003C7F28 __asm__("D_005E3C58");
+extern "C" void *func_003C7FB0__003C7F28(u32) __asm__("func_003C7FB0");
 
+extern "C" void *func_003C7F28(u32 size) {
+    D_005E3C58__003C7F28 = __builtin_return_address(0);
+    return func_003C7FB0__003C7F28(size);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7F28);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* armcheck-ignore: D_005E3C58 (a return address: the host's on the port) */
+/* operator new family: records the caller's $ra, then allocates */
+extern "C" void *D_005E3C58__003C7F50 __asm__("D_005E3C58");
+extern "C" void *func_003C7FF0__003C7F50(u32, u32) __asm__("func_003C7FF0");
+
+extern "C" void *func_003C7F50(u32 align, u32 size) {
+    D_005E3C58__003C7F50 = __builtin_return_address(0);
+    return func_003C7FF0__003C7F50(align, size);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7F50);
+#endif
 
 extern "C" void func_003C804C(void);
 
@@ -1261,7 +1313,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9804);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C986C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 18/18 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003C9804__003C9954(s32, s64, s32) __asm__("func_003C9804");
+extern "C" void func_003C9954(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s64 sp0;
+    s32 temp_4;
+    s32 var_16;
+
+    var_16 = arg0;
+    if (!(var_16 != arg1)) {
+        return;
+    }
+    do {
+        M2C_ULD(sp0) = M2C_UFIELD(var_16, 0);
+        temp_4 = var_16;
+        var_16 += 8;
+        func_003C9804__003C9954(temp_4, sp0, arg3);
+    } while (var_16 != arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9954);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 79/79 seeds, cover 1.00 */

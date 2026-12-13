@@ -875,7 +875,32 @@ extern "C" void func_003E3EE4(void *arg0, s32 arg1) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E27D8", D_00661448);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 84/84 seeds, cover 1.00 */
+/* ghidra */
+typedef void code_003E3F34(...);
+extern "C" u32 D_00661468__003E3F34 __asm__("D_00661468");
+extern "C" s32 func_003E3FC4__003E3F34(void *, void *) __asm__("func_003E3FC4");
+extern "C" s32 func_003FCF7C__003E3F34(s32, s32, s32) __asm__("func_003FCF7C");
+
+extern "C" s64 func_003E3F34(void *param_1,void *param_2) {
+  s64 lVar1;
+  
+  lVar1 = func_003E3FC4__003E3F34(param_1,param_2);
+  if (!(lVar1 == -1)) {
+    return lVar1;
+  }
+  func_003FCF7C__003E3F34((s64)(*(int *)((int)param_1 + 0x10) + *(int *)((int)param_1 + 0x14) * 0x28),
+                (s64)*(int *)param_2,0x21);
+  *(u32 *)(*(int *)((int)param_1 + 0x14) * 0x28 + *(int *)((int)param_1 + 0x10) + 0x24) =
+       D_00661468__003E3F34;
+  lVar1 = (s64)*(int *)((int)param_1 + 0x14);
+  *(int *)((int)param_1 + 0x14) = *(int *)((int)param_1 + 0x14) + 1;
+  return lVar1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E3F34);
+#endif
 
 /* ghidra */
 typedef void code(...);
