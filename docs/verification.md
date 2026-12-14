@@ -60,6 +60,17 @@ Allowed differences, and only these:
 
 ## Known gaps
 
+- PS2 float semantics. The EE has no infinity or NaN: overflow clamps to
+  ±3.4028235e38, and division by zero and square roots of negatives give
+  finite numbers. ARM's VFP follows IEEE. armcheck labels such differences
+  "EE float semantics" (about 7% of ARM failures in the 2026-12-14 audit). The
+  decompiled code is right; the port needs EE-behaving helpers for divide,
+  sqrt and overflow at those sites (listed by the audit), not a float rewrite.
+- C++ virtual calls (gcc 2.9 object and vtable layout) report unsupported: the
+  port keeps their recompiled copy until the SM2_VCALL rewrite (port design §4).
+- Functions reading the COP0 Count timer report unsupported on both levels
+  (ee.py reads Count as 0): checked by hand and by the headless boot.
+
 - 64-bit and struct arguments are passed differently on ARM (register pairs).
   Drafts with such prototypes may fail level 2 until the harness models them.
 - `sm2_port_vu0_op` (VU0 macro instructions) has no interpreter in the harness.
