@@ -43,10 +43,20 @@ Allowed differences, and only these:
 
 - Floats within `rc_test.feq` (1e-4 relative). The EE's FPU rounds toward zero
   and has no denormals, NaN or infinity; ARM's VFP follows IEEE.
+  The harness runs with FPSCR.FZ set (denormals flush to zero, as on the EE),
+  so a denormal is never excused as a float difference. **The port must set
+  FPSCR.FZ at startup on every thread that runs game code** to behave as checked.
 - Words a draft declares host-dependent, with the reason, in a comment:
   `/* armcheck-ignore: D_005E3C58 (a return address: the host's on the port) */`.
 - States where the original read outside RAM, which the EE reads as zero, are
   left out on both sides.
+- Unset stack memory. Both checkers fill their stacks with `0xa5`. A stack
+  object passed to a call is compared only up to the first never-written word on
+  either side: past that, each 64-byte window shows its own frame, which the two
+  compilers lay out differently. A RAM word that comes out `a5a5a5a5` on either side is a copy of
+  a local the source never set; the game stores garbage there too
+  (`func_00345508`). Level 1 compares both against the original on the same
+  frame.
 
 ## Known gaps
 

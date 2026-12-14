@@ -586,7 +586,27 @@ extern "C" s32 func_0045F35C(s32, s32 *arg1) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 48/48 seeds, cover 1.00 */
+struct Node_0045F3C8 { Node_0045F3C8 *next; Node_0045F3C8 *prev; s32 data; };
+struct List_0045F3C8 { s32 pad; Node_0045F3C8 *head; };
+extern "C" u8 *D_005E2710__0045F3C8 __asm__("D_005E2710");
+extern "C" void *func_0040FCB8__0045F3C8(s32 *) __asm__("func_0040FCB8");
+extern "C" void func_00431CF0__0045F3C8(void *, void *) __asm__("func_00431CF0");
+
+extern "C" void func_0045F3C8__def(void *self, List_0045F3C8 *l) __asm__("func_0045F3C8");
+extern "C" void func_0045F3C8__def(void *self, List_0045F3C8 *l) {
+    Node_0045F3C8 *end = l->head;
+    for (Node_0045F3C8 *it = end->next; it != end; it = it->next) {
+        s32 key = it->data;
+        void *r = func_0040FCB8__0045F3C8(&key);
+        if (r)
+            func_00431CF0__0045F3C8(D_005E2710__0045F3C8 + 0xA8, r);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045F3C8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0045C85C", D_0066ADD0);
 

@@ -107,7 +107,31 @@ extern "C" void func_001C7E70(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 *, 4) = M2C_FIELD(temp_3, s32 (**)(void *, void *), 0xCC)(arg0 + M2C_FIELD(temp_3, s16 *, 0xC8), M2C_FIELD(arg0, void **, 0x34));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 34/34 seeds, cover 1.00 */
+struct Node_001C7EC0 { Node_001C7EC0 *next; Node_001C7EC0 *prev; u8 *data; };
+struct List_001C7EC0 { s32 pad; Node_001C7EC0 *head; };
+struct VtE_001C7EC0 { s16 delta; s16 index; void (*fn)(void *, s32); };
+extern "C" void func_001FAD10__001C7EC0(void *) __asm__("func_001FAD10");
+
+/* delete every object in the list at +0x2C (virtual dtor, vptr at +0x28), then clear it */
+extern "C" void func_001C7EC0__def(u8 *o) __asm__("func_001C7EC0");
+extern "C" void func_001C7EC0__def(u8 *o) {
+    List_001C7EC0 *l = (List_001C7EC0 *)(o + 0x2C);
+    Node_001C7EC0 *end = l->head;
+    for (Node_001C7EC0 *it = l->head->next; it != end; it = it->next) {
+        u8 *e = it->data;
+        if (e) {
+            VtE_001C7EC0 *s = (VtE_001C7EC0 *)(*(u8 **)(e + 0x28) + 0x8);
+            s->fn(e + s->delta, 3);
+        }
+    }
+    func_001FAD10__001C7EC0(o + 0x2C);
+    *(s32 *)(o + 0x34) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C7EC0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -301,7 +325,31 @@ block_7:
     return M2C_FIELD(arg0, void **, 0x34) == NULL;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 34/34 seeds, cover 1.00 */
+struct Node_001C82C0 { Node_001C82C0 *next; Node_001C82C0 *prev; f32 *data; };
+struct List_001C82C0 { s32 pad; Node_001C82C0 *head; };
+
+/* translate every object in the list at +0x2C by d; the end node is read once
+   and the loads/stores keep the original's order (the check aliases them) */
+extern "C" void func_001C82C0(u8 *o, f32 *d) {
+    List_001C82C0 *l = (List_001C82C0 *)(o + 0x2C);
+    Node_001C82C0 *it = l->head->next;
+    Node_001C82C0 *end = l->head;
+    while (it != end) {
+        f32 *p = it->data + 3;
+        p[0] = p[0] + d[0];
+        f32 d1 = d[1];
+        f32 p1 = p[1];
+        f32 p2 = p[2];
+        p[1] = p1 + d1;
+        p[2] = p2 + d[2];
+        it = it->next;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C82C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.97 */

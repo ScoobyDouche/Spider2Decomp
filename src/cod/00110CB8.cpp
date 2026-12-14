@@ -362,7 +362,23 @@ extern "C" int func_001112B4(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_001112B4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 35/35 seeds, cover 1.00 */
+struct Node_00111380 { Node_00111380 *next; Node_00111380 *prev; s32 value; s32 key; s32 used; };
+struct List_00111380 { s32 pad; Node_00111380 *head; };
+extern "C" List_00111380 *D_005DED08__00111380 __asm__("D_005DED08");
+
+/* value of the first used entry with this key, else 0 */
+extern "C" s32 func_00111380(s32 key) {
+    List_00111380 *l = D_005DED08__00111380;
+    for (Node_00111380 *it = l->head->next; it != l->head; it = it->next)
+        if (it->used != 0 && it->key == key)
+            return it->value;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00110CB8", func_00111380);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 108/108 seeds, cover 1.00 */

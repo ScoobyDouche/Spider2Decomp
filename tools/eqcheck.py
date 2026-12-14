@@ -660,7 +660,20 @@ def run_orig(build, ram, limit):
                 raise       # mutated states with few constants / nulls (check()'s last low-cover retry)
 
 
+def reads_count(name):
+    """The original reads COP0 Count (mfc0 $x, $9), the cycle timer: ee.py reads
+    it as 0, so time never passes and a draft that drops a timeout or a wait
+    looks equivalent (2026-12-14: func_005176C8 passed and hung the game)."""
+    import glob as _g
+    for f in _g.glob(str(Path(__file__).resolve().parents[1] / f"asm/nonmatchings/cod/*/{name}.s")):
+        if re.search(r"\bmfc0\s+\$\w+,\s*\$9\b", Path(f).read_text()):
+            return True
+    return False
+
+
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
+    if reads_count(name):
+        return Result("unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand")
     r = _check(name, cpp, seeds, limit, extra, want)
     # the retries: a state that runs this long there is a list walk that
     # never gets back to its head (each such seed took seconds at the full limit)

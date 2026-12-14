@@ -24,7 +24,27 @@ extern "C" void func_004624B8(void) {
 extern "C" void func_004624C0(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 48/48 seeds, cover 1.00 */
+struct Node_004624C8 { Node_004624C8 *next; Node_004624C8 *prev; s32 data; };
+struct List_004624C8 { s32 pad; Node_004624C8 *head; };
+extern "C" void *D_005E2700__004624C8 __asm__("D_005E2700");
+extern "C" void *func_0041023C__004624C8(s32 *) __asm__("func_0041023C");
+extern "C" void func_003A3488__004624C8(void *, void *) __asm__("func_003A3488");
+
+extern "C" void func_004624C8__def(void *self, List_004624C8 *l) __asm__("func_004624C8");
+extern "C" void func_004624C8__def(void *self, List_004624C8 *l) {
+    Node_004624C8 *end = l->head;
+    for (Node_004624C8 *it = end->next; it != end; it = it->next) {
+        s32 key = it->data;
+        void *r = func_0041023C__004624C8(&key);
+        if (r)
+            func_003A3488__004624C8(D_005E2700__004624C8, r);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046244C", func_004624C8);
+#endif
 
 extern "C" void func_00462534(void) {
 }

@@ -79,6 +79,13 @@ def step(op, args, use, written):
         for r in rs[-1:]:
             use(r)
         return
+    # the second operand is a COP0 register ($9 is Count, not $t1)
+    if op == "mfc0":
+        written.add(rs[0])
+        return
+    if op == "mtc0":
+        use(rs[0])
+        return
     if ALL_READ.match(op):
         for r in rs:
             use(r)

@@ -173,7 +173,43 @@ extern "C" s32 func_0044EE30(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044EE78);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* ghidra */
+typedef void code__0044F01C(...);
+extern "C" s32 func_00451B00__0044F01C(void *, s32, s32) __asm__("func_00451B00");
+
+extern "C" int func_0044F01C(s32 param_1,int *param_2) {
+  int iVar1;
+  s32 lVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar5 = 0;
+  do {
+    iVar1 = *param_2;
+    if (iVar1 != 0) {
+      iVar4 = *(int *)(iVar1 + 4) + *(int *)(iVar1 + 0xc);
+      iVar3 = 0;
+      if (0 < iVar4) {
+        do {
+          lVar2 = func_00451B00__0044F01C(iVar1,iVar3,3);
+          iVar3 = iVar3 + 1;
+          if (lVar2 == param_1) {
+            return iVar1;
+          }
+        } while (iVar3 < iVar4);
+      }
+    }
+    iVar5 = iVar5 + 1;
+    param_2 = param_2 + 1;
+  } while (iVar5 < 4);
+  return *(int *)((int)param_1 + 0x68);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044F01C);
+#endif
 
 extern "C" s32 func_0044F0CC(void *arg0, s32 arg1) {
     if (arg1 > 0) {

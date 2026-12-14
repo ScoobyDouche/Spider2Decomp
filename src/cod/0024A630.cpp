@@ -154,7 +154,30 @@ extern "C" s32 *func_0024AF84(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0024A630", func_0024B004);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 33/33 seeds, cover 1.00 */
+struct Node_0024B0A4 { Node_0024B0A4 *next; Node_0024B0A4 *prev; s32 data; };
+struct List_0024B0A4 { s32 pad; Node_0024B0A4 *head; };
+extern "C" void func_001395AC__0024B0A4(void *, s32) __asm__("func_001395AC");
+
+/* list.remove(key), first match only */
+extern "C" void func_0024B0A4(u8 *o, s32 key) {
+    List_0024B0A4 *l = (List_0024B0A4 *)(o + 0x44);
+    Node_0024B0A4 *end = l->head;
+    for (Node_0024B0A4 *it = l->head->next; it != end; it = it->next) {
+        if (it->data == key) {
+            Node_0024B0A4 *next = it->next, *prev = it->prev;
+            prev->next = next;
+            next->prev = prev;
+            if (it)
+                func_001395AC__0024B0A4(it, 0xC);
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024A630", func_0024B0A4);
+#endif
 
 extern "C" M2C_UNK func_001C81FC();
 

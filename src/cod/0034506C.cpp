@@ -231,7 +231,31 @@ extern "C" void func_00345418(u8 *arg0, f32 *arg1, u8 *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345418);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* if +0xCC is set: the block func_00341BF0 returns gets q as (x, y, z, w) from (w, x, y, z) and position p */
+struct V4_00345508 { f32 x, y, z, w; };
+extern "C" u8 *func_00341BF0__00345508(void *, void *) __asm__("func_00341BF0");
+
+extern "C" void func_00345508(u8 *o, f32 *p, s32 *q) {
+    if (*(void **)(o + 0xCC) == 0)
+        return;
+    u8 *t = func_00341BF0__00345508(o + 0x174, o + 0xCC);
+    s32 r[4] __attribute__((aligned(16)));
+    V4_00345508 v __attribute__((aligned(16)));
+    r[0] = q[1];
+    r[1] = q[2];
+    r[2] = q[3];
+    r[3] = q[0];
+    v.x = p[0];
+    v.y = p[1];
+    v.z = p[2];             /* (w: whatever the stack held, as in the game) */
+    *(s128 *)t = *(s128 *)r;
+    *(s128 *)(t + 0x10) = *(s128 *)&v;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345508);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */
@@ -259,7 +283,31 @@ extern "C" void func_00345594(u8 *p, f32 *out, q_00345594 *q) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345594);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+/* if +0xCC is set: the block func_00341BF0 returns gets q as (x, y, z, w) from (w, x, y, z) and position p */
+struct V4_00345684 { f32 x, y, z, w; };
+extern "C" u8 *func_00341BF0__00345684(void *, void *) __asm__("func_00341BF0");
+
+extern "C" void func_00345684(u8 *o, f32 *p, s32 *q) {
+    if (*(void **)(o + 0xCC) == 0)
+        return;
+    u8 *t = func_00341BF0__00345684(o + 0x180, o + 0xCC);
+    s32 r[4] __attribute__((aligned(16)));
+    V4_00345684 v __attribute__((aligned(16)));
+    r[0] = q[1];
+    r[1] = q[2];
+    r[2] = q[3];
+    r[3] = q[0];
+    v.x = p[0];
+    v.y = p[1];
+    v.z = p[2];             /* (w: whatever the stack held, as in the game) */
+    *(s128 *)t = *(s128 *)r;
+    *(s128 *)(t + 0x10) = *(s128 *)&v;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034506C", func_00345684);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

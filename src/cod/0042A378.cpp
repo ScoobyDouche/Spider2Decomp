@@ -703,7 +703,34 @@ LAB_0042b510:
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042B328);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 17/17 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_0042B328__0042B5A0(void *, void *, void *, f32) __asm__("func_0042B328");
+extern "C" void func_0042B5A0(s32 arg0, s32 arg1, void *arg2) {
+    s64 sp[2];
+    s32 temp_18;
+    void *temp_17;
+    void *var_16;
+
+    var_16 = M2C_FIELD(arg2, void **, 0x58);
+    temp_18 = (M2C_FIELD(arg2, s32 *, 0x5C) * 0x2C) + var_16;
+    if ((s32) (temp_18) != (s32) (var_16)) {
+        do {
+            temp_17 = var_16 + 0xC;
+            if (func_0042B328__0042B5A0((void *) arg1, temp_17, sp, M2C_FIELD(var_16, f32 *, 0x24)) != 0) {
+                M2C_FIELD(var_16, f32 *, 0xC) = (*(f32 *)((u8 *)sp + 0x0));
+                M2C_FIELD(temp_17, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
+                M2C_FIELD(temp_17, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));
+                M2C_FIELD(var_16, s32 *, 0x28) = 1;
+            }
+            var_16 += 0x2C;
+        } while ((s32) (temp_18) != (s32) (var_16));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042B5A0);
+#endif
 
 struct Unk0042B640_0;
 struct Unk0042B640_0 {

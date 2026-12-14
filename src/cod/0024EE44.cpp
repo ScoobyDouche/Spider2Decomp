@@ -398,7 +398,23 @@ extern "C" void func_00251468(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251468);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 23/23 seeds, cover 1.00 */
+extern "C" void func_00251460__00251518(void *, s32) __asm__("func_00251460");
+extern "C" void func_00251468__00251518(void *) __asm__("func_00251468");
+
+struct O_00251518 { u8 pad[0xC]; u8 *items; s32 f10; s32 count; u8 pad2[0x20]; s32 f38; };
+
+extern "C" void func_00251518(O_00251518 *o) {
+    o->f10 = 0;
+    o->f38 = 0;
+    for (s32 i = 0; i < o->count; i++)
+        func_00251460__00251518(o->items + i * 0x1C, i);
+    func_00251468__00251518(o);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00251518);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

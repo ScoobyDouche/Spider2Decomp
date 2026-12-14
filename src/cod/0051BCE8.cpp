@@ -760,7 +760,20 @@ extern "C" void func_0051D0FC(void *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D154);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+struct E_0051D228 { s32 a, b; };
+extern "C" void func_0051D0FC__0051D228(E_0051D228 *, E_0051D228 *, s32) __asm__("func_0051D0FC");
+
+extern "C" void func_0051D228(E_0051D228 *first, E_0051D228 *last) {
+    for (; first != last; first++) {
+        E_0051D228 t = *first;
+        func_0051D0FC__0051D228(first, &t, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D228);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 79/79 seeds, cover 1.00 */
@@ -960,7 +973,20 @@ extern "C" void func_0051DBF8(E_0051DBF8 *last, E_0051DBF8 *val) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DC68);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+struct E_0051DD68 { s32 a, b; };
+extern "C" void func_0051DBF8__0051DD68(E_0051DD68 *, E_0051DD68 *, s32) __asm__("func_0051DBF8");
+
+extern "C" void func_0051DD68(E_0051DD68 *first, E_0051DD68 *last) {
+    for (; first != last; first++) {
+        E_0051DD68 t = *first;
+        func_0051DBF8__0051DD68(first, &t, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051DD68);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 79/79 seeds, cover 1.00 */

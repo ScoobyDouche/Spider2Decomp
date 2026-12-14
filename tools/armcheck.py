@@ -332,7 +332,17 @@ def same_arg(o, a):
     if o == Q.TGT or o == a:
         return True
     if isinstance(o, tuple) and isinstance(a, tuple) and o[0] == a[0] == "stack" and o[1] == a[1]:
-        ob = o[2]
+        # the object ends at the first never-written (0xa5-filled) word: past it each
+        # window shows its own frame (saved registers, other locals), laid out
+        # by another compiler. eqcheck's saved-register cut, on the ARM side; a dropped
+        # store into the object itself is the PS2 check's to catch (same draft, same frame).
+        # (both stacks start out 0xa5-filled: the first such word on either side ends it)
+        n = min(len(o[2]), len(a[2]))
+        for k in range(0, n - 3, 4):
+            if b"\xa5\xa5\xa5\xa5" in (a[2][k:k + 4], o[2][k:k + 4]):
+                n = k
+                break
+        ob = o[2][:n]
         ab = bytearray(a[2][:len(ob)])
         # stack addresses inside a stack object compare as one token (eqcheck's 0x57AC0000)
         for k in range(0, len(ab) - 3, 4):
@@ -446,12 +456,19 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None):
                 wi, gi = int.from_bytes(w, "little"), int.from_bytes(g, "little")
                 if floatish(wi) and floatish(gi) and R.feq(wi, gi):
                     continue
+                # a stack fill (both checkers' 0xa5) copied out: the code stored a local it
+                # never set (func_00345508's w, garbage in the game too); the PS2 check
+                # compared that word against the original with the same frame
+                if b"\xa5\xa5\xa5\xa5" in (g, w) and init[o + k:o + k + 4] != b"\xa5\xa5\xa5\xa5":
+                    continue
                 return f"memory {o + k:08x}: {g.hex()} != {w.hex()}"
     return None
 
 
 def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
+    if Q.reads_count(name):
+        return "unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand"
     sts, insns, cover = states(name, need)
     if not sts:
         return "unsupported", "the original finished no state"

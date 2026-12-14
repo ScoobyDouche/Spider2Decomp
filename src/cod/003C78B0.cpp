@@ -1568,7 +1568,23 @@ extern "C" void func_003C9DE4(void *arg0) {
     M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_00328940__003C9E4C(s32 *, s32, s32 *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
+extern "C" void func_003B5FBC__003C9E4C(s32, s32, s32, void *, s32) __asm__("func_003B5FBC");
+
+extern "C" s32 func_003C9E4C(s32 *out, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
+    s32 x = a1;
+    s32 y = 0;
+    s32 buf[4];
+    s32 r = func_00328940__003C9E4C(&x, a1, &y, buf, 0x20C, a3, t0, t1, t2, t3);
+    *out = r;
+    func_003B5FBC__003C9E4C(r, x, r, buf, a2);
+    return y;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9E4C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.89 */
@@ -1757,7 +1773,23 @@ extern "C" u32 func_003CA144(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA144);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+extern "C" s32 func_00328940__003CA1C0(s32 *, s32, s32 *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
+extern "C" void func_0044B978__003CA1C0(s32, s32, s32, void *, s32) __asm__("func_0044B978");
+
+extern "C" s32 func_003CA1C0(s32 *out, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
+    s32 x = a1;
+    s32 y = 0;
+    s32 buf[4];
+    s32 r = func_00328940__003CA1C0(&x, a1, &y, buf, 0x38, a3, t0, t1, t2, t3);
+    *out = r;
+    func_0044B978__003CA1C0(r, x, r, buf, a2);
+    return y;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA1C0);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__003CA23C(void *, s32) __asm__("func_001395AC");
@@ -1831,7 +1863,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA6C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA78C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 63/63 seeds, cover 1.00 */
+struct Node_003CAA38 { Node_003CAA38 *next; Node_003CAA38 *prev; };
+struct List_003CAA38 { s32 pad; Node_003CAA38 *head; };
+extern "C" void func_00457DD0__003CAA38(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_001395AC__003CAA38(void *, s32) __asm__("func_001395AC");
+
+/* list::clear: destroy each 0x30-byte node's value (+0x24), free it, relink the head to itself */
+extern "C" void func_003CAA38(List_003CAA38 *l) {
+    Node_003CAA38 *it = l->head->next;
+    while (it != l->head) {
+        Node_003CAA38 *next = it->next;
+        func_00457DD0__003CAA38((u8 *)it + 0x24, 2);
+        if (it)
+            func_001395AC__003CAA38(it, 0x30);
+        it = next;
+    }
+    l->head->next = l->head;
+    l->head->prev = l->head;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CAA38);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 122/122 seeds, cover 0.82 */

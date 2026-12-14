@@ -81,9 +81,9 @@ static void dump(u32 v) {
     if (v >= RAM_LO && v < RAM_HI) {
         u32 n = RAM_HI - v < SCRIBBLE ? RAM_HI - v : SCRIBBLE;
         lput32(1); lput32(n); lput((void *)(uintptr_t)v, n);
-    } else if (v >= STK_LO && v + 64 <= STK_LO + STK_LEN) {
+    } else if (v >= STK_LO && v <= STK_LO + STK_LEN - 64) {     /* (no v + 64: wraps for -1) */
         lput32(2); lput32(64); lput((void *)(uintptr_t)v, 64);
-    } else if (v >= bin_lo && v + 64 <= (uintptr_t)sbrk(0)) {
+    } else if (v >= bin_lo && v <= (u32)(uintptr_t)sbrk(0) - 64) {
         lput32(3); lput32(64); lput((void *)(uintptr_t)v, 64);
     } else {
         lput32(0); lput32(0);
@@ -162,6 +162,10 @@ static void __attribute__((noinline)) run(const u32 *ints, const u32 *flts, u32 
 
 int main(int argc, char **argv) {
     if (argc != 4) { fprintf(stderr, "usage: harness BASE SEEDS OUT\n"); return 2; }
+    /* FPSCR.FZ (bit 24): flush denormals to zero like the EE's FPU. The port must run
+       the same way (docs/verification.md); without it a sum the EE flushes to 0 stays a
+       denormal on ARM (func_001C82C0: 0x00000011 vs 0). */
+    { unsigned s; __asm__ volatile("vmrs %0, fpscr" : "=r"(s)); s |= 1u << 24; __asm__ volatile("vmsr fpscr, %0" : : "r"(s)); }
     u8 *ram = mmap((void *)RAM_LO, RAM_HI - RAM_LO, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
     void *hw = mmap((void *)0x10000000, 0x2000000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
     void *spr = mmap((void *)0x70000000, 0x4000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);

@@ -3452,7 +3452,24 @@ extern "C" void func_00395D98(void *arg0, f32 f) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395DF8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 16/16 seeds, cover 1.00 */
+extern "C" void func_003956E8__00395F7C(void *, s32) __asm__("func_003956E8");
+extern "C" void func_00395724__00395F7C(void *, void *) __asm__("func_00395724");
+extern "C" u8 D_005E2478__00395F7C[] __asm__("D_005E2478");
+
+/* destroy the 0x18-byte elements of the vector at +0xF0, clear it, then func_00395724(o, &D_005E2478) */
+extern "C" void func_00395F7C(u8 *o) {
+    u8 **v = (u8 **)(o + 0xF0);
+    u8 *begin = v[0], *end = v[1];
+    for (u8 *p = begin; p != end; p += 0x18)
+        func_003956E8__00395F7C(p, 2);
+    v[1] = begin;
+    func_00395724__00395F7C(o, D_005E2478__00395F7C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395F7C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.92 */

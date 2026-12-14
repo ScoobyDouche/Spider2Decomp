@@ -107,7 +107,30 @@ extern "C" void func_00432EF0(void) {
     func_00457DD0(&D_00697D70, 2);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* a function-local static (constructed once, destructor registered with atexit), assigned and returned */
+extern "C" s32 D_00608B54__00432F14 __asm__("D_00608B54");
+extern "C" u8 D_00697D70__00432F14[] __asm__("D_00697D70");
+extern "C" u8 D_00669710__00432F14[] __asm__("D_00669710");
+extern "C" void func_00432EF0__00432F14(void) __asm__("func_00432EF0");
+extern "C" void func_00457AB0__00432F14(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_0058C9F8__00432F14(void (*)(void)) __asm__("func_0058C9F8");
+extern "C" s32 func_00432734__00432F14(void *, s32) __asm__("func_00432734");
+extern "C" void func_00457E14__00432F14(void *, s32) __asm__("func_00457E14");
+
+extern "C" void *func_00432F14(void *a) {
+    if (D_00608B54__00432F14 == 0) {
+        func_00457AB0__00432F14(D_00697D70__00432F14, D_00669710__00432F14, -1);
+        D_00608B54__00432F14 = 1;
+        func_0058C9F8__00432F14(func_00432EF0__00432F14);
+    }
+    func_00457E14__00432F14(D_00697D70__00432F14, func_00432734__00432F14(a, 2));
+    return D_00697D70__00432F14;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_00432F14);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

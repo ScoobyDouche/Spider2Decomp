@@ -400,7 +400,39 @@ extern "C" void func_00517684() {
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517684);
 #endif
 
+#ifdef NON_MATCHING
+/* hand: waits up to D_00611FD0 Count ticks for D_00611FC0; on timeout sets
+   D_00611FCC = D_00611FC8 ^ 1, polls it (func_00578510 while D_0060AAF8 is 0), then
+   func_00517684. The original's 64-bit wrap bookkeeping with D_0060A510 cancels:
+   only the low word of Count is kept. Reads the Count timer, so eqcheck/armcheck
+   can't check it (ee.py reads Count as 0): checked by hand + headless boot.
+   2026-12-14: the earlier ghidra draft dropped the timer and hung the boot. */
+extern "C" volatile s32 D_00611FC0__005176C8 __asm__("D_00611FC0");
+extern "C" volatile u32 D_00611FD0__005176C8 __asm__("D_00611FD0");
+extern "C" volatile u32 D_00611FC8__005176C8 __asm__("D_00611FC8");
+extern "C" volatile u32 D_00611FCC__005176C8 __asm__("D_00611FCC");
+extern "C" volatile s32 D_0060AAF8__005176C8 __asm__("D_0060AAF8");
+extern "C" void func_00517684__005176C8() __asm__("func_00517684");
+extern "C" s32 func_00578510__005176C8(s32, s32, s32) __asm__("func_00578510");
+
+extern "C" void func_005176C8() {
+    s32 start = (s32)M2C_MFC0(9);
+    if (D_00611FC0__005176C8 != 0)
+        return;
+    while ((u32)((s32)M2C_MFC0(9) - start) < D_00611FD0__005176C8) {
+        if (D_00611FC0__005176C8 != 0)
+            return;
+    }
+    D_00611FCC__005176C8 = D_00611FC8__005176C8 ^ 1;
+    while (D_00611FCC__005176C8 == 0) {
+        if (D_0060AAF8__005176C8 == 0)
+            func_00578510__005176C8(0, 0, 0);
+    }
+    func_00517684__005176C8();
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005176C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

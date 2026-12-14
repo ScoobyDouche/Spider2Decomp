@@ -264,6 +264,12 @@ def main():
     print(f"{len(passed)} equivalent of {len(cands) + len(done - set(cands))}")
     if "--dry" in sys.argv:
         return
+    # the port side too (docs/verification.md): only drafts armcheck passes get placed
+    with Pool(M.JOBS, maxtasksperchild=4) as pool:
+        arm = pool.map(_arm_one, passed)
+    for (n, _, _), (st, detail) in zip(passed, arm):
+        print(n, "ARM", st, detail, flush=True)
+    passed = [p for p, (st, _) in zip(passed, arm) if st == "pass"]
     by_file = {}
     for n, cpp, summ in passed:
         unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name
@@ -345,6 +351,15 @@ def recheck():
                 c[what.split(" (")[0]] += 1
                 print(what, n, flush=True)
     print(dict(c))
+
+
+def _arm_one(item):
+    import armcheck
+    n, cpp, _ = item
+    try:                    # no RLIMIT_AS here: qemu-arm reserves a large guest space (the unit's MemoryMax caps it)
+        return armcheck.check(n, cpp)
+    except Exception as e:
+        return "error", f"{type(e).__name__}: {e}"[:200]
 
 
 def _place_file(items):
