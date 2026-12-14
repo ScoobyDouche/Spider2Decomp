@@ -673,7 +673,10 @@ def own_data(code, asm):
 # one level deep (vu0port's `#ifdef SM2_PORT ... #else asm #endif`), but no
 # bare `#else`. Without the groups a block holding VU0 code was not seen as
 # placed, and batches placed it again inside its own #else (2026-12-09).
-_NM_BODY = r"(?:#if(?!def NON_MATCHING)[^\n]*\n.*?\n#endif|(?!#ifdef NON_MATCHING|#else\n|#if).)*?"
+# a nested `#if ... #endif` (an SM2_PORT branch) stays inside its own #endif: an
+# unbounded .*? there let one function's block run on through later blocks
+# (2026-12-14: 5 blocks, e.g. func_0030AD58 matched from func_0030AA60's #ifdef)
+_NM_BODY = r"(?:#if(?!def NON_MATCHING)[^\n]*\n(?:(?!#endif|#ifdef NON_MATCHING|#if).)*?\n#endif|(?!#ifdef NON_MATCHING|#else\n|#if).)*?"
 
 
 def NM_BLOCK_RE(name):
