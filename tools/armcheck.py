@@ -428,6 +428,24 @@ def ignored(cpp):
 STORES = {"sb", "sh", "sw", "sd", "sq", "swc1", "sdc1", "swl", "swr", "sdl", "sdr", "sqc2", "ctc1", "ctc2", "mtc1"}
 
 
+FSRC2 = {"mtc1", "ctc1"}                                  # write their second operand
+FNOWRITE = {"swc1", "sdc1", "mfc1", "cfc1", "bc1t", "bc1f", "bc1tl", "bc1fl"}
+
+
+def float_junk(name, insns):
+    """Float arg indices k ($f12+k) the original never writes anywhere and doesn't
+    take as its own argument (tools/arity.py): its caller's leftover."""
+    wrote = set()
+    for _, op, a in insns:
+        if not a or op in FNOWRITE or op.startswith("c.") or op in STORES:
+            continue
+        reg = a[1] if op in FSRC2 and len(a) > 1 else a[0]
+        if m := re.fullmatch(r"\$f(\d+)", reg):
+            wrote.add(int(m.group(1)))
+    own = (Q.arity().get(name) or (0, 8))[1]
+    return {k for k in range(8) if 12 + k not in wrote and k >= own}
+
+
 def written_regs(insns):
     """Integer registers the original writes somewhere (first operand of anything but a store or branch)."""
     out = set()
@@ -525,7 +543,7 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
-def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None):
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
                 4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
@@ -576,6 +594,11 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
         for k, x in enumerate(ofl):
             if reads is not None and k >= reads[1]:
                 continue
+            # $f12+k the original never writes and doesn't take as its own argument: its
+            # caller's leftover in both runs, not an argument (func_004B0B6C hands 0 to
+            # func_0051A720, which reads $f12-$f15 only in other modes)
+            if fjunk is not None and k in fjunk:
+                continue
             if not R.feq(x, fl[k]):
                 return f"call {i} ({pc:08x}): float arg {k} {E.b2f(fl[k])} != {E.b2f(x)}"
     if "v0" in ret and r["r0"] != s["v0"]:
@@ -615,6 +638,7 @@ def check(name, cpp, need=24):
         return "unsupported", "the original finished no state"
     ret = Q.own_returns(name, target_text(name, cpp), insns)
     per_site = site_arities(name, cpp, insns)
+    fjunk = float_junk(name, insns)
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
         exe, why = build(name, cpp, wd)
@@ -628,7 +652,7 @@ def check(name, cpp, need=24):
         res = read_out(op, len(sts))
     for i, (s, x) in enumerate(zip(sts, res)):
         own = target_text(name, cpp)
-        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site)
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk)
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"
