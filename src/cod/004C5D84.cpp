@@ -74,6 +74,7 @@ extern "C" void func_004C927C(void) {
 INCLUDE_ASM("asm/nonmatchings/cod/004C5D84", func_004C9680);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 0.84 */
 extern "C" void func_003B2608__004C97AC(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 extern "C" void func_00457E60__004C97AC(s32, s32, u32) __asm__("func_00457E60");
@@ -101,8 +102,8 @@ loop_3:
     if (*var_5 != *var_4) {
         goto block_8;
     }
-    var_4 += 8;
-    var_5 += 8;
+    var_4 += 1;
+    var_5 += 1;
     if (var_6 < 4U) {
         goto loop_3;
     }

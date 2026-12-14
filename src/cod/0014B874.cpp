@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 0.90 */
 extern "C" void func_003B239C__0014B874(s64 *) __asm__("func_003B239C");
 extern "C" void func_003B23C4__0014B874(s64 *, s32) __asm__("func_003B23C4");
@@ -59,8 +60,8 @@ loop_12:
     if (*var_4 != *var_6) {
         goto block_6;
     }
-    var_6 += 8;
-    var_4 += 8;
+    var_6 += 1;
+    var_4 += 1;
     if (var_5 < 4U) {
         goto loop_12;
     }

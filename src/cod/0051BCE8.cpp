@@ -266,6 +266,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C73C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void *D_00611FFC__0051C7E0 __asm__("D_00611FFC");
@@ -290,8 +291,8 @@ extern "C" void func_0051C7E0(s32 arg0) {
     do {
         var_6 -= 1;
         *var_5 = *var_3;
-        var_3 += 0x10;
-        var_5 += 0x10;
+        var_3 += 1;
+        var_5 += 1;
     } while (var_6 != -1);
     var_5_2 = 3;
     var_4 = D_00611FFC__0051C7E0 + 0x2B0;
@@ -299,8 +300,8 @@ extern "C" void func_0051C7E0(s32 arg0) {
     do {
         var_5_2 -= 1;
         *var_3_2 = *var_4;
-        var_4 += 0x10;
-        var_3_2 += 0x10;
+        var_4 += 1;
+        var_3_2 += 1;
     } while (var_5_2 != -1);
     var_5_3 = 3;
     var_4_2 = D_00611FFC__0051C7E0 + 0x270;
@@ -308,8 +309,8 @@ extern "C" void func_0051C7E0(s32 arg0) {
     do {
         var_5_3 -= 1;
         *var_3_3 = *var_4_2;
-        var_4_2 += 0x10;
-        var_3_3 += 0x10;
+        var_4_2 += 1;
+        var_3_3 += 1;
     } while (var_5_3 != -1);
 }
 #else
@@ -317,6 +318,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C7E0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 D_00611FFC__0051C894 __asm__("D_00611FFC");
@@ -341,8 +343,8 @@ extern "C" s32 func_0051C894(s32 arg0) {
     do {
         var_4 -= 1;
         *var_3 = *var_5;
-        var_5 += 0x10;
-        var_3 += 0x10;
+        var_5 += 1;
+        var_3 += 1;
     } while (var_4 != -1);
     var_5_2 = 3;
     var_4_2 = D_00611FFC__0051C894 + 0x2B0;
@@ -350,8 +352,8 @@ extern "C" s32 func_0051C894(s32 arg0) {
     do {
         var_5_2 -= 1;
         *var_3_2 = *var_4_2;
-        var_4_2 += 0x10;
-        var_3_2 += 0x10;
+        var_4_2 += 1;
+        var_3_2 += 1;
     } while (var_5_2 != -1);
     var_5_3 = 3;
     var_4_3 = D_00611FFC__0051C894 + 0x270;
@@ -359,8 +361,8 @@ extern "C" s32 func_0051C894(s32 arg0) {
     do {
         var_5_3 -= 1;
         *var_3_3 = *var_4_3;
-        var_4_3 += 0x10;
-        var_3_3 += 0x10;
+        var_4_3 += 1;
+        var_3_3 += 1;
     } while (var_5_3 != -1);
     return temp_8;
 }

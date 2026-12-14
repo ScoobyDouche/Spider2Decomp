@@ -641,6 +641,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005187C0);
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005188F4);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 0.90 */
 /* m2c --context */
 extern "C" s32 func_0050E214__00518BF0(void) __asm__("func_0050E214");
@@ -725,7 +726,7 @@ block_13:
 loop_16:
     var_3_2 -= 1;
     *var_4 = *var_5;
-    var_5 += 0x10;
+    var_5 += 1;
     if (var_3_2 != -1) {
         goto loop_16;
     }

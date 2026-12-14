@@ -162,6 +162,7 @@ block_9:
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 0.77 */
 extern "C" void func_003B2608__001DED18(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 extern "C" s32 D_005E0564__001DED18 __asm__("D_005E0564");
@@ -188,8 +189,8 @@ loop_3:
     if (*var_5 != *var_4) {
         goto block_10;
     }
-    var_4 += 8;
-    var_5 += 8;
+    var_4 += 1;
+    var_5 += 1;
     if (var_6 < 4U) {
         goto loop_3;
     }

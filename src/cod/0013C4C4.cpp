@@ -930,6 +930,7 @@ extern "C" s32 func_0013CEA8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: s64 * stepped by byte counts (x8); found by the ARM audit, fixed to byte strides */
 /* equivalent: eq 64/64 seeds, cover 0.88 */
 extern "C" s64 D_005DEE98__0013CEC0 __asm__("D_005DEE98");
 
@@ -957,7 +958,7 @@ extern "C" s64 *func_0013CEC0(void *arg0, s64 *arg1) {
     if (temp_4 == NULL) {
         goto block_3;
     }
-    var_3 = temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x180);
+    var_3 = (s64 *)((u8 *)temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x180));
     goto block_4;
 block_3:
     var_3 = NULL;
@@ -975,8 +976,8 @@ loop_7:
     if (*var_4 != *var_5) {
         goto block_12;
     }
-    var_5 += 8;
-    var_4 += 8;
+    var_5 += 1;
+    var_4 += 1;
     if (var_6 < 4U) {
         goto loop_7;
     }
@@ -990,7 +991,7 @@ block_12:
     var_2 = 0;
     goto block_10;
 block_13:
-    temp_2_2 = sp0 + 0x180;
+    temp_2_2 = (s64 *)((u8 *)sp0 + 0x180);
     sp0 = temp_2_2;
     if (temp_2_2 != var_3) {
         goto loop_6;
@@ -1068,6 +1069,7 @@ extern "C" s32 func_0013D0BC(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: s64 * stepped by byte counts (x8); found by the ARM audit, fixed to byte strides */
 /* equivalent: eq 64/64 seeds, cover 0.88 */
 extern "C" s64 D_005DF018__0013D0D4 __asm__("D_005DF018");
 
@@ -1095,7 +1097,7 @@ extern "C" s64 *func_0013D0D4(void *arg0, s64 *arg1) {
     if (temp_4 == NULL) {
         goto block_3;
     }
-    var_3 = temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x60);
+    var_3 = (s64 *)((u8 *)temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x60));
     goto block_4;
 block_3:
     var_3 = NULL;
@@ -1113,8 +1115,8 @@ loop_7:
     if (*var_4 != *var_5) {
         goto block_12;
     }
-    var_5 += 8;
-    var_4 += 8;
+    var_5 += 1;
+    var_4 += 1;
     if (var_6 < 4U) {
         goto loop_7;
     }
@@ -1128,7 +1130,7 @@ block_12:
     var_2 = 0;
     goto block_10;
 block_13:
-    temp_2_2 = sp0 + 0x60;
+    temp_2_2 = (s64 *)((u8 *)sp0 + 0x60);
     sp0 = temp_2_2;
     if (temp_2_2 != var_3) {
         goto loop_6;
@@ -1141,6 +1143,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013D0D4);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: s64 * stepped by byte counts (x8); found by the ARM audit, fixed to byte strides */
 /* equivalent: eq 64/64 seeds, cover 0.89 */
 extern "C" s64 D_005DF018__0013D1C4 __asm__("D_005DF018");
 
@@ -1173,7 +1176,7 @@ block_2:
     if (temp_4 == NULL) {
         goto block_5;
     }
-    var_3 = temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x60);
+    var_3 = (s64 *)((u8 *)temp_4 + (M2C_FIELD((temp_3 + 4), u16 *, 4) * 0x60));
     goto block_6;
 block_5:
     var_3 = NULL;
@@ -1191,8 +1194,8 @@ loop_8:
     if (*var_4 != *var_5) {
         goto block_13;
     }
-    var_5 += 8;
-    var_4 += 8;
+    var_5 += 1;
+    var_4 += 1;
     if (var_6 < 4U) {
         goto loop_8;
     }
@@ -1207,7 +1210,7 @@ block_13:
     var_2 = 0;
     goto block_11;
 block_14:
-    temp_2_2 = sp10 + 0x60;
+    temp_2_2 = (s64 *)((u8 *)sp10 + 0x60);
     sp10 = temp_2_2;
     if (temp_2_2 != var_3) {
         goto loop_7;
