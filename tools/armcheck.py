@@ -629,10 +629,18 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
     return None
 
 
+VCALL_RE = re.compile(r"\(\(\s*\w+_V\d+\s*\*\s*\)[^;]*?\)\s*->")
+
+
 def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
     if Q.reads_count(name):
         return "unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand"
+    if VCALL_RE.search(target_text(name, cpp)):
+        # gcc 2.9 object/vtable layout (vptr after the data, {delta, pfn} entries) that the ARM
+        # compiler doesn't reproduce: the port keeps the recompiled copy of such a function until
+        # its call sites are rewritten to SM2_VCALL (docs/superpowers/specs/2026-12-12-native-port-design.md §4)
+        return "unsupported", "C++ virtual call (gcc 2.9 layout): recompiled copy until the SM2_VCALL rewrite"
     sts, insns, cover = states(name, need)
     if not sts:
         return "unsupported", "the original finished no state"
