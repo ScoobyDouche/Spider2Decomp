@@ -407,6 +407,10 @@ def same_arg(o, a):
         for k in range(0, len(ab) - 3, 4):
             if ob[k:k + 4] == (0x57AC0000).to_bytes(4, "little"):
                 ab[k:k + 4] = ob[k:k + 4]
+            # floats in the object within feq, as everywhere else (func_0022CCCC: last bit)
+            wi, gi = int.from_bytes(ob[k:k + 4], "little"), int.from_bytes(ab[k:k + 4], "little")
+            if wi != gi and floatish(wi) and floatish(gi) and R.feq(wi, gi):
+                ab[k:k + 4] = ob[k:k + 4]
         return bytes(ab) == ob
     return False
 
@@ -632,6 +636,8 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                     sv = Q.cstr(fin, wi) if wi < len(fin) else None
                     if sv and (sv.decode("latin-1") if isinstance(sv, bytes) else sv) in lits:
                         continue
+                if (gi & 0x7F800000) == 0x7F800000 and not (wi & 0x7F800000) == 0x7F800000:
+                    return f"EE float semantics (ARM inf/NaN; the EE clamps): memory {o + k:08x}: {g.hex()} != {w.hex()}"
                 return f"memory {o + k:08x}: {g.hex()} != {w.hex()}"
     return None
 
