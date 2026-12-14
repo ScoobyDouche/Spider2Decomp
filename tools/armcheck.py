@@ -566,6 +566,11 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             if reads is not None and k < 8 and k >= reads[0]:
                 continue
             y = norm_arg(ints[k], dumps[k][0], dumps[k][1], stack_ids)
+            # the original logged a plain int (its callee takes one) that happens to fall in
+            # RAM, where the ARM side saw a pointer: compare the values (func_003EBC78: n / 1024
+            # = 0xFC000)
+            if isinstance(x, int) and isinstance(y, tuple) and ints[k] == x & M32:
+                continue
             if not same_arg(x, y):
                 return f"call {i} ({pc:08x}): arg {k} {str(y)[:80]} != {str(x)[:80]}"
         for k, x in enumerate(ofl):
@@ -640,6 +645,6 @@ if __name__ == "__main__":
     for name in names:
         try:
             st, detail = check(name, draft_for(name, path, src))
-        except Exception as e:                 # one function's trouble doesn't stop a batch
+        except (Exception, SystemExit) as e:   # one function's trouble doesn't stop a batch
             st, detail = "error", f"{type(e).__name__}: {e}"[:200]
         print(name, st, detail, flush=True)

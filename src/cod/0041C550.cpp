@@ -2,10 +2,11 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_2 on to func_0041E720 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0041C550(...);
-extern "C" u32 * func_0041E720__0041C550(int) __asm__("func_0041E720");
+extern "C" u32 * func_0041E720__0041C550(int, s32) __asm__("func_0041E720");
 extern "C" s32 func_00457A7C__0041C550(s32) __asm__("func_00457A7C");
 extern "C" void func_00457DD0__0041C550(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00457E14__0041C550(s32, void *) __asm__("func_00457E14");
@@ -21,7 +22,7 @@ extern "C" s32 func_0041C550(int param_1,s32 param_2) {
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x10);
   u8 (&auStack_30)[16] = *(u8 (*)[16])(_frame + 0x20);
   
-  lVar1 = func_0041E720__0041C550(*(u32 *)(param_1 + 0x20));
+  lVar1 = func_0041E720__0041C550(*(u32 *)(param_1 + 0x20), param_2);
   if (lVar1 == 0) {
     func_00457A7C__0041C550(auStack_50);
     func_00458394__0041C550(auStack_30,((s32)&D_00667478),param_2);

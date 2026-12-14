@@ -352,19 +352,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C721C", func_001C82C0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_001C83D4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* ghidra */
 typedef void code__001C8338(...);
 extern "C" u32 D_005DFF58__001C8338 __asm__("D_005DFF58");
 extern "C" u32 D_005E0240__001C8338 __asm__("D_005E0240");
-extern "C" void func_001C83D4__001C8338() __asm__("func_001C83D4");
+extern "C" void func_001C83D4__001C8338(int) __asm__("func_001C83D4");
 
 extern "C" void func_001C8338(int param_1) {
   int iVar1;
   u32 *puVar2;
   int *piVar3;
   
-  func_001C83D4__001C8338();
+  func_001C83D4__001C8338(param_1);
   if ((*(int *)(param_1 + 0x18) >> 3 & 1U) == 0) {
     iVar1 = *(int *)(param_1 + 0x14);
     puVar2 = &D_005DFF58__001C8338;

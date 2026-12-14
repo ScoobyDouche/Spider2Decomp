@@ -86,12 +86,13 @@ extern "C" void func_00461EE0(void *arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003BABC0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.95 */
 /* ghidra */
 typedef s32 code_00461EFC(...);
 extern "C" s32 func_002F6028__00461EFC(int) __asm__("func_002F6028");
 extern "C" int func_003BAB84__00461EFC(u32 *) __asm__("func_003BAB84");
-extern "C" int func_003BABC0__00461EFC() __asm__("func_003BABC0");
+extern "C" int func_003BABC0__00461EFC(void *) __asm__("func_003BABC0");
 extern "C" void func_003BB9F8__00461EFC(int *, int) __asm__("func_003BB9F8");
 extern "C" void func_003BC164__00461EFC(void *) __asm__("func_003BC164");
 extern "C" void func_003BC1F0__00461EFC(void *, s32) __asm__("func_003BC1F0");
@@ -108,7 +109,7 @@ extern "C" void func_00461EFC(void *param_1,s32 param_2,float param_3) {
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
-  if ((*(char *)((int)param_1 + 0x3c) == '\0') && (lVar2 = func_003BABC0__00461EFC(), lVar2 != 0)) {
+  if ((*(char *)((int)param_1 + 0x3c) == '\0') && (lVar2 = func_003BABC0__00461EFC(param_1), lVar2 != 0)) {
     pvVar4 = (void *)lVar2;
     lVar2 = func_003BC774__00461EFC(pvVar4);
     if (lVar2 == 0) {

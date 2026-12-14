@@ -165,7 +165,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002B6198", func_002B64C0);
 
 #ifdef NON_MATCHING
 /* equivalent: eq 23/23 seeds, cover 1.00 */
-extern "C" M2C_UNK func_001C87AC__002B65B8(void *, s64, s32) __asm__("func_001C87AC");
+extern "C" M2C_UNK func_001C87AC__002B65B8(void *, s32, s32) __asm__("func_001C87AC");
 extern "C" M2C_UNK func_00301784__002B65B8(s32) __asm__("func_00301784");
 extern "C" M2C_UNK func_003017C8__002B65B8(s32, M2C_UNK) __asm__("func_003017C8");
 extern "C" s32 func_0058E6C8__002B65B8() __asm__("func_0058E6C8");

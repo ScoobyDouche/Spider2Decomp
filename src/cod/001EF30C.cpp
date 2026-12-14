@@ -259,6 +259,7 @@ extern "C" void func_001F27C0(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_001EAC80 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code__001F27E8 {
@@ -274,7 +275,7 @@ struct code__001F27E8 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
-extern "C" s32 func_001EAC80__001F27E8() __asm__("func_001EAC80");
+extern "C" s32 func_001EAC80__001F27E8(int) __asm__("func_001EAC80");
 extern "C" s32 func_00302E54__001F27E8(void *) __asm__("func_00302E54");
 
 extern "C" u32 func_001F27E8(int param_1) {
@@ -285,7 +286,7 @@ extern "C" u32 func_001F27E8(int param_1) {
   s32 lVar5;
   s32 uVar6;
   
-  lVar5 = func_001EAC80__001F27E8();
+  lVar5 = func_001EAC80__001F27E8(param_1);
   uVar4 = 0;
   if (lVar5 != 0) {
     iVar2 = (**(code__001F27E8 **)(*(int *)(param_1 + 0x10) + 100))

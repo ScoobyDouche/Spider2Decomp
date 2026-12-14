@@ -1380,10 +1380,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2468);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003B239C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_003B2514(...);
-extern "C" void func_003B239C__003B2514() __asm__("func_003B239C");
+extern "C" void func_003B239C__003B2514(s32) __asm__("func_003B239C");
 extern "C" int func_003B23EC__003B2514(s32, char, s32) __asm__("func_003B23EC");
 extern "C" int func_003B2468__003B2514(s32, s32) __asm__("func_003B2468");
 extern "C" s32 func_0058C1C0__003B2514(s32) __asm__("func_0058C1C0");
@@ -1400,7 +1401,7 @@ extern "C" void func_003B2514(s32 param_1,s32 param_2) {
   u32 (&auStack_40)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   uVar1 = 0;
-  func_003B239C__003B2514();
+  func_003B239C__003B2514(param_1);
   auStack_40[0] = func_0058C1C0__003B2514(param_2);
   lVar3 = func_003B23EC__003B2514(param_2,0x5c,auStack_40);
   lVar4 = func_003B23EC__003B2514(param_2,0x2f,auStack_40);

@@ -226,6 +226,7 @@ extern "C" void func_0011F750(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, param_2 on to func_00159608 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0011F7FC(...);
@@ -235,7 +236,7 @@ extern "C" u32 D_00626D78__0011F7FC __asm__("D_00626D78");
 extern "C" u32 D_00626D7C__0011F7FC __asm__("D_00626D7C");
 extern "C" u8 D_00628630__0011F7FC __asm__("D_00628630");
 extern "C" void func_0011FCC4__0011F7FC(void *) __asm__("func_0011FCC4");
-extern "C" s32 func_00159608__0011F7FC() __asm__("func_00159608");
+extern "C" s32 func_00159608__0011F7FC(void *, s32) __asm__("func_00159608");
 
 extern "C" void * func_0011F7FC(void *param_1,s32 param_2) {
   bool bVar1;
@@ -251,7 +252,7 @@ extern "C" void * func_0011F7FC(void *param_1,s32 param_2) {
   u8 *puVar11;
   u8 *puVar12;
   
-  func_00159608__0011F7FC();
+  func_00159608__0011F7FC(param_1, param_2);
   *(u8 **)((int)param_1 + 0x10) = &D_00628630__0011F7FC;
   puVar8 = (u32 *)((int)param_1 + 0x88);
   puVar9 = (u8 *)((int)param_1 + 0x138);

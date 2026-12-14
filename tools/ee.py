@@ -551,8 +551,10 @@ class EE:
             0x1E: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) + S(fs) * S(ft)))),
             0x1F: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) - S(fs) * S(ft)))),
             0x24: lambda: F.__setitem__(fd, int(max(-2**31, min(2**31 - 1, int(S(fs))))) & M32),
-            0x28: lambda: put(fd, max(S(fs), S(ft))),
-            0x29: lambda: put(fd, min(S(fs), S(ft))),
+            # max.s/min.s select an operand and copy its register bits (PCSX2: Fs > Ft ? Fs : Ft),
+            # so a denormal stays one: func_003471E8 (writing a flushed copy was this emulator's)
+            0x28: lambda: F.__setitem__(fd, F[fs] if S(fs) > S(ft) else F[ft]),
+            0x29: lambda: F.__setitem__(fd, F[fs] if S(fs) < S(ft) else F[ft]),
             0x30: lambda: setattr(cpu, "fcc", False),
             0x32: lambda: setattr(cpu, "fcc", S(fs) == S(ft)),
             0x34: lambda: setattr(cpu, "fcc", S(fs) < S(ft)),

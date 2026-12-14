@@ -88,16 +88,17 @@ extern "C" f32 func_0034E328(S34 *s) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0034CA48 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code(...);
-extern "C" f32 func_0034CA48__0034E36C() __asm__("func_0034CA48");
+extern "C" f32 func_0034CA48__0034E36C(int) __asm__("func_0034CA48");
 
 extern "C" float func_0034E36C(int param_1) {
   int iVar1;
   float fVar2;
   
-  fVar2 = (float)func_0034CA48__0034E36C();
+  fVar2 = (float)func_0034CA48__0034E36C(param_1);
   iVar1 = (**(code **)(*(int *)(param_1 + 0x4c) + 0x184))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x4c) + 0x180));
   return fVar2 + *(float *)(param_1 + 0xbc) * (float)(iVar1 + -1);

@@ -90,19 +90,20 @@ extern "C" void func_001B0954(void *arg0)
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_001B0A1C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* ghidra */
 typedef void code__001B0980(...);
 extern "C" u32 D_005DFB78__001B0980 __asm__("D_005DFB78");
 extern "C" u32 D_005DFBB8__001B0980 __asm__("D_005DFBB8");
-extern "C" void func_001B0A1C__001B0980() __asm__("func_001B0A1C");
+extern "C" void func_001B0A1C__001B0980(int) __asm__("func_001B0A1C");
 
 extern "C" void func_001B0980(int param_1,s32 param_2) {
   int iVar1;
   u32 *puVar2;
   int *piVar3;
   
-  func_001B0A1C__001B0980();
+  func_001B0A1C__001B0980(param_1);
   if (param_2 == 0) {
     iVar1 = *(int *)(param_1 + 0x10);
     puVar2 = &D_005DFB78__001B0980;

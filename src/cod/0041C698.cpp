@@ -482,8 +482,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041CF48);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_0041CF48 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void *func_0041CF48__0041D0E0(void *) __asm__("func_0041CF48");
+extern "C" void *func_0041CF48__0041D0E0(void *, void *) __asm__("func_0041CF48");
 extern "C" M2C_UNK func_0058BA2C__0041D0E0(s32, s32, s32) __asm__("func_0058BA2C");
 
 extern "C" void *func_0041D0E0(void *arg0, void *arg1, s32 arg2) {
@@ -491,7 +492,7 @@ extern "C" void *func_0041D0E0(void *arg0, void *arg1, s32 arg2) {
     void *temp_16;
     void *temp_18;
 
-    temp_18 = func_0041CF48__0041D0E0(arg0);
+    temp_18 = func_0041CF48__0041D0E0(arg0, arg1);
     if (arg2 != 0) {
         temp_16 = temp_18 + 0x10;
         temp_17 = M2C_FIELD(arg1, s32 *, 8);
@@ -606,6 +607,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041D160);
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041D344);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 0.95 */
 /* ghidra */
 typedef void code_0041D44C(...);
@@ -615,7 +617,7 @@ extern "C" s32 func_00421F98__0041D44C(s32, void *) __asm__("func_00421F98");
 extern "C" void func_00457DD0__0041D44C(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_0058C4C0__0041D44C(s32, s32, s32) __asm__("func_0058C4C0");
 
-extern "C" s64 func_0041D44C(void *param_1,s64 param_2,void *param_3) {
+extern "C" s64 func_0041D44C(void *param_1,s32 param_2,void *param_3) {
   u32 uVar1;
   s64 lVar2;
   s64 lVar3;
@@ -692,6 +694,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041D44C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 91/91 seeds, cover 0.92 */
 /* ghidra */
 struct code_0041D5F0 {
@@ -720,7 +723,7 @@ extern "C" void func_00457DD0__0041D5F0(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_0058BA2C__0041D5F0(s32, s32, s32) __asm__("func_0058BA2C");
 
 extern "C" u8 D_006674B8__0041D5F0 __asm__("D_006674B8");
-extern "C" void func_0041D5F0(s64 param_1,s64 param_2) {
+extern "C" void func_0041D5F0(s32 param_1,s32 param_2) {
   int iVar1;
   void *pvVar2;
   s64 lVar3;

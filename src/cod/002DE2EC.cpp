@@ -2,9 +2,10 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2 on to func_001D84B0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* m2c --context */
-extern "C" void func_001D84B0__002DE2EC(void *) __asm__("func_001D84B0");
+extern "C" void func_001D84B0__002DE2EC(void *, s32, s32) __asm__("func_001D84B0");
 extern "C" void func_002B0170__002DE2EC(void *, s32, s32, s32, s32) __asm__("func_002B0170");
 extern "C" void func_002B0A30__002DE2EC(void *, s32, s32, s32, s32) __asm__("func_002B0A30");
 extern "C" void func_002B9A54__002DE2EC(void *, s32) __asm__("func_002B9A54");
@@ -47,7 +48,7 @@ extern "C" void func_002DE2EC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     void *temp_6_2;
     void *temp_6_3;
 
-    func_001D84B0__002DE2EC(arg0);
+    func_001D84B0__002DE2EC(arg0, arg1, arg2);
     temp_18 = arg0 + 0x308;
     M2C_FIELD(arg0, s32 *, 0x600) = 0;
     M2C_FIELD(arg0, s32 *, 0x5FC) = 0;

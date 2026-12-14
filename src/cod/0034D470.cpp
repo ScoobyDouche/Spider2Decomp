@@ -301,8 +301,9 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0034D470", D_00652050);
 INCLUDE_RODATA("asm/nonmatchings/cod/0034D470", D_00652060);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_00352E54 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
-extern "C" s32 func_00352E54__0034DE78(M2C_UNK *) __asm__("func_00352E54");
+extern "C" s32 func_00352E54__0034DE78(M2C_UNK *, s32) __asm__("func_00352E54");
 extern "C" void func_00457DD0__0034DE78(s32 *, M2C_UNK) __asm__("func_00457DD0");
 extern "C" void func_00511BC0__0034DE78(s32, s32, void *, M2C_UNK *, M2C_UNK, f32, f32) __asm__("func_00511BC0");
 extern "C" M2C_UNK D_005E20A8__0034DE78 __asm__("D_005E20A8");
@@ -314,7 +315,7 @@ extern "C" f32 func_0034DE78(s32 *arg0, s32 arg1, f32 fparg0) {
     f32 var_f20;
 
     if (arg1 != 7) {
-        func_00511BC0__0034DE78(func_00352E54__0034DE78(&D_005E20A8__0034DE78), *arg0, sp, sp4, 1, fparg0, fparg0);
+        func_00511BC0__0034DE78(func_00352E54__0034DE78(&D_005E20A8__0034DE78, arg1), *arg0, sp, sp4, 1, fparg0, fparg0);
         var_f1 = (f32) (*(s32 *)((u8 *)sp + 0x0));
         if ((*(s32 *)((u8 *)sp + 0x0)) < 0) {
             var_f1 += 4294967296.0f;

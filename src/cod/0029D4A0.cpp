@@ -517,10 +517,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029E6F0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0013E0E4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code__0029E784(...);
-extern "C" s32 func_0013E0E4__0029E784() __asm__("func_0013E0E4");
+extern "C" s32 func_0013E0E4__0029E784(s32) __asm__("func_0013E0E4");
 extern "C" s32 func_00256BF0__0029E784(s32) __asm__("func_00256BF0");
 extern "C" s32 func_00260378__0029E784(void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
 extern "C" void func_0029E670__0029E784(void *) __asm__("func_0029E670");
@@ -537,7 +538,7 @@ extern "C" void func_0029E784(s32 param_1) {
   
   iVar4 = (int)param_1;
   if ((*(char *)(iVar4 + 0x1ed1) == '\0') && (*(char *)(iVar4 + 0x1ee4) != '\0')) {
-    piVar2 = (int *)func_0013E0E4__0029E784();
+    piVar2 = (int *)func_0013E0E4__0029E784(param_1);
     lVar3 = (**(code__0029E784 **)(*piVar2 + 0x46c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x468),9);
     if (lVar3 != 0) {
       bVar1 = false;

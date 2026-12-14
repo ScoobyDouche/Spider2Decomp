@@ -1592,15 +1592,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E859C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2 on to func_001D54E8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 87/87 seeds, cover 1.00 */
-extern "C" M2C_UNK func_001D54E8__001E8720(void *) __asm__("func_001D54E8");
+extern "C" M2C_UNK func_001D54E8__001E8720(void *, s32, s32) __asm__("func_001D54E8");
 extern "C" M2C_UNK func_001E524C__001E8720(s32, void *) __asm__("func_001E524C");
 extern "C" s32 func_003C7EC8__001E8720(s32) __asm__("func_003C7EC8");
 extern "C" M2C_UNK func_0058BBD4__001E8720(s32, M2C_UNK, s32) __asm__("func_0058BBD4");
 extern "C" s32 D_005E1CB8__001E8720 __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_00633DB8__001E8720 __asm__("D_00633DB8");
 
-extern "C" void *func_001E8720(void *arg0, s32, s32, s32 arg3) {
+extern "C" void *func_001E8720(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_2;
     s32 temp_2_2;
     s32 temp_2_3;
@@ -1616,7 +1617,7 @@ extern "C" void *func_001E8720(void *arg0, s32, s32, s32 arg3) {
 
     temp_18 = arg0 + 0xD8;
     temp_19 = arg0 + 0xE0;
-    func_001D54E8__001E8720(arg0);
+    func_001D54E8__001E8720(arg0, arg1, arg2);
     M2C_FIELD(arg0, s32 *, 0xB8) = arg3;
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00633DB8__001E8720;
@@ -2016,17 +2017,18 @@ extern "C" void func_001E9C68(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_2, param_3 on to func_001E800C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" s32 func_001C8B70__001E9C8C(s32, s32, s32, s32) __asm__("func_001C8B70");
-extern "C" s32 func_001E800C__001E9C8C(void *) __asm__("func_001E800C");
+extern "C" s32 func_001E800C__001E9C8C(void *, s32, s32) __asm__("func_001E800C");
 
 extern "C" s32 func_001E9C8C(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
   s32 lVar1;
   s32 uVar2;
   
-  lVar1 = func_001E800C__001E9C8C(*(u32 *)((int)param_1 + 0x100));
+  lVar1 = func_001E800C__001E9C8C(*(u32 *)((int)param_1 + 0x100), param_2, param_3);
   uVar2 = 1;
   if (lVar1 == 0) {
     uVar2 = func_001C8B70__001E9C8C(param_1,param_2,param_3,param_4);
@@ -2038,17 +2040,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E9C8C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_2, param_3 on to func_001E80B8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" s32 func_001C8B78__001E9CFC(s32, s32, s32, s32) __asm__("func_001C8B78");
-extern "C" s32 func_001E80B8__001E9CFC(void *) __asm__("func_001E80B8");
+extern "C" s32 func_001E80B8__001E9CFC(void *, s32, s32) __asm__("func_001E80B8");
 
 extern "C" s32 func_001E9CFC(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
   s32 lVar1;
   s32 uVar2;
   
-  lVar1 = func_001E80B8__001E9CFC(*(u32 *)((int)param_1 + 0x100));
+  lVar1 = func_001E80B8__001E9CFC(*(u32 *)((int)param_1 + 0x100), param_2, param_3);
   uVar2 = 1;
   if (lVar1 == 0) {
     uVar2 = func_001C8B78__001E9CFC(param_1,param_2,param_3,param_4);
@@ -2081,11 +2084,12 @@ extern "C" void func_001E9D6C(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2 on to func_001D84B0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.93 */
-extern "C" M2C_UNK func_001D84B0__001E9DEC(void *) __asm__("func_001D84B0");
+extern "C" M2C_UNK func_001D84B0__001E9DEC(void *, s32, s32) __asm__("func_001D84B0");
 extern "C" M2C_UNK func_001E524C__001E9DEC(s32, void *) __asm__("func_001E524C");
 
-extern "C" void func_001E9DEC(void *arg0, s32, s32, s32, void *arg4) {
+extern "C" void func_001E9DEC(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 (*temp_6)(void *, M2C_UNK);
     s32 temp_2_2;
     s32 temp_4;
@@ -2106,7 +2110,7 @@ extern "C" void func_001E9DEC(void *arg0, s32, s32, s32, void *arg4) {
     void *temp_3;
     void *temp_3_2;
 
-    func_001D84B0__001E9DEC(arg0);
+    func_001D84B0__001E9DEC(arg0, arg1, arg2);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_2 = M2C_FIELD(temp_3, void **(**)(void *), 0x64)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
     temp_3_2 = *temp_2;

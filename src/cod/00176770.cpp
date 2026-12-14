@@ -212,6 +212,7 @@ extern "C" void func_00176A98(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 0.81 */
 /* ghidra */
 typedef s32 code_00176BA4(...);
@@ -228,7 +229,7 @@ struct func_00176BA4_GV1 : func_00176BA4_GV1B { virtual void v0(); virtual void 
 struct func_00176BA4_GV2B { char pad[16]; };
 struct func_00176BA4_GV2 : func_00176BA4_GV2B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual s32 f(); };
 struct func_00176BA4_GV3 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(s32, s32); };
-extern "C" void func_00176BA4(void *param_1,s64 param_2) {
+extern "C" void func_00176BA4(void *param_1,s32 param_2) {
   u16 uVar1;
   int iVar2;
   int iVar3;

@@ -106,6 +106,7 @@ extern "C" void func_00417238(void *arg0, s32 arg1, s32 arg2, void *arg3, void *
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code_004172B8 {
@@ -124,7 +125,7 @@ struct code_004172B8 {
 extern "C" s32 func_00411D94__004172B8(s32, s32, s32, f32) __asm__("func_00411D94");
 extern "C" s32 * func_00448E34__004172B8(void *, void *, s32, f32) __asm__("func_00448E34");
 
-extern "C" s64 func_004172B8(float param_1,s64 param_2,s64 param_3) {
+extern "C" s64 func_004172B8(float param_1,s32 param_2,s32 param_3) {
   int iVar1;
   u32 *puVar2;
   u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */

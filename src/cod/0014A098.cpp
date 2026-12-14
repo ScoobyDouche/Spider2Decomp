@@ -266,13 +266,14 @@ extern "C" void func_0014AE74(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own p on to func_001B12F8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" void func_001492D0__0014AEB4(void *) __asm__("func_001492D0");
-extern "C" void func_001B12F8__0014AEB4(void) __asm__("func_001B12F8");
+extern "C" void func_001B12F8__0014AEB4(char *) __asm__("func_001B12F8");
 extern "C" void func_002F1234__0014AEB4(char *, s32, char *, s32, char *) __asm__("func_002F1234");
 extern "C" void func_002F14A0__0014AEB4(char *, s32, char *, s32, char *) __asm__("func_002F14A0");
 extern "C" void func_0014AEB4(char *p, s32 a1, s32 a2, s32 a3) {
-    func_001B12F8__0014AEB4();
+    func_001B12F8__0014AEB4(p);
     func_001492D0__0014AEB4(p);
     func_002F1234__0014AEB4(p + 0x18, a1, p + 0x18, a3, p);
     char *o = p;

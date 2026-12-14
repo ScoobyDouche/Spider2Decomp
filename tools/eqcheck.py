@@ -190,7 +190,14 @@ def stale_arg_regs(name):
 _BRANCH_RE = re.compile(r"^(b\w*|j)$")
 
 
-def _stale_flow(insns, own_ints=8):
+def site_states(insns):
+    """{jal/jalr pc: {reg 4..11: frozenset of 'E' (still the function's own incoming
+    register), 'W' (it wrote it), 'C' (a callee left it)}} at each call, delay slot
+    included (tools/passthrough_fix.py)."""
+    return _stale_flow(insns, 8, full=True)
+
+
+def _stale_flow(insns, own_ints=8, full=False):
     at = {pc: k for k, (pc, _, _) in enumerate(insns)}
     n = len(insns)
 
@@ -251,6 +258,9 @@ def _stale_flow(insns, own_ints=8):
     for k, (pc, op, _) in enumerate(insns):
         if op in ("jal", "jalr") and k in state and k + 1 < n:
             st = apply(state[k], k + 1)
+            if full:
+                out[pc] = st
+                continue
             idx = {r - 4 for r in range(4, 12) if st[r] == frozenset("C")}
             if idx:
                 out[pc] = idx

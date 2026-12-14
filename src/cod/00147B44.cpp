@@ -308,14 +308,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00147B44", func_001480B8);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2, arg3, arg4 on to func_0013E454 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 struct VE_0014815C { s16 d; s16 i; void (*f)(void *, s32, s32, s32, s32, void *, f32); };
-extern "C" M2C_UNK func_0013E454__0014815C(void *) __asm__("func_0013E454");
+extern "C" M2C_UNK func_0013E454__0014815C(void *, s32, s32, s32, s32) __asm__("func_0013E454");
 
 extern "C" void func_0014815C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0) {
     void *o;
 
-    func_0013E454__0014815C(arg0);
+    func_0013E454__0014815C(arg0, arg1, arg2, arg3, arg4);
     o = M2C_FIELD(arg0, void **, 0x164);
     if (o != NULL) {
         VE_0014815C *e = &M2C_FIELD(o, VE_0014815C **, 0x14)[11];

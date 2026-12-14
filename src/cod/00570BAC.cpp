@@ -58,13 +58,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570DA8);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 65/65 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_00570E1C(...);
 extern "C" u8 D_00619958__00570E1C __asm__("D_00619958");
 extern "C" s32 func_00570DA8__00570E1C(void *, void *) __asm__("func_00570DA8");
 
-extern "C" s64 func_00570E1C(s64 param_1) {
+extern "C" s64 func_00570E1C(s32 param_1) {
   u64 uVar1;
   u32 *puVar2;
   int iVar3;
@@ -478,10 +479,11 @@ extern "C" void* func_00571BE8(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 55/55 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 * func_00571AD0__00571BF4(s32) __asm__("func_00571AD0");
-extern "C" void func_00571BF4(s32 arg0, s64 arg1, f32 fparg0) {
+extern "C" void func_00571BF4(s32 arg0, s32 arg1, f32 fparg0) {
     s32 *temp_2;
 
     temp_2 = func_00571AD0__00571BF4(arg0);
@@ -838,13 +840,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00572634);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* m2c --context */
 extern "C" s32 func_00576E28__005726A4(M2C_UNK *, s32) __asm__("func_00576E28");
 extern "C" M2C_UNK D_0061AF90__005726A4 __asm__("D_0061AF90");
 extern "C" s32 D_0061AFBC__005726A4 __asm__("D_0061AFBC");
 
-extern "C" void func_005726A4(s32 arg0, s64 arg1, f32 fparg0) {
+extern "C" void func_005726A4(s32 arg0, s32 arg1, f32 fparg0) {
     s32 temp_2;
     void *var_6;
 

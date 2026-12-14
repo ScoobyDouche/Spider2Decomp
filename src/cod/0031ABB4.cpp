@@ -2,13 +2,14 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0031AC88 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__0031ABB4(...);
 extern "C" int D_005E1CB8__0031ABB4 __asm__("D_005E1CB8");
 extern "C" u8 D_0064C050__0031ABB4 __asm__("D_0064C050");
 extern "C" void func_00319D90__0031ABB4(void *, s32) __asm__("func_00319D90");
-extern "C" void func_0031AC88__0031ABB4() __asm__("func_0031AC88");
+extern "C" void func_0031AC88__0031ABB4(u32 *) __asm__("func_0031AC88");
 extern "C" void func_00328B3C__0031ABB4(s32) __asm__("func_00328B3C");
 extern "C" void func_003C7F0C__0031ABB4(s32) __asm__("func_003C7F0C");
 
@@ -16,7 +17,7 @@ extern "C" u8 D_006490A0__0031ABB4 __asm__("D_006490A0");
 extern "C" void func_0031ABB4(u32 *param_1,s32 param_2) {
   *param_1 = &D_0064C050__0031ABB4;
   if (D_005E1CB8__0031ABB4 == 0) {
-    func_0031AC88__0031ABB4();
+    func_0031AC88__0031ABB4(param_1);
     func_00328B3C__0031ABB4(((s32)&D_006490A0__0031ABB4));
   }
   if (*(char *)((int)param_1 + 0xdf) == '\0') {
@@ -442,10 +443,11 @@ extern "C" void func_0031B654(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0031B8D8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code__0031B670(...);
-extern "C" s32 func_0031B8D8__0031B670() __asm__("func_0031B8D8");
+extern "C" s32 func_0031B8D8__0031B670(int) __asm__("func_0031B8D8");
 
 extern "C" u32 func_0031B670(int param_1) {
   int *piVar1;
@@ -454,7 +456,7 @@ extern "C" u32 func_0031B670(int param_1) {
   s32 lVar4;
   int *piVar5;
   
-  lVar4 = func_0031B8D8__0031B670();
+  lVar4 = func_0031B8D8__0031B670(param_1);
   uVar3 = 0;
   if (lVar4 != 0) {
     piVar5 = (int *)**(int **)(*(int *)(param_1 + 0xe0) + 4);
@@ -482,10 +484,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031B670);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0031B8D8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code__0031B6F4(...);
-extern "C" s32 func_0031B8D8__0031B6F4() __asm__("func_0031B8D8");
+extern "C" s32 func_0031B8D8__0031B6F4(int) __asm__("func_0031B8D8");
 
 extern "C" u32 func_0031B6F4(int param_1) {
   int *piVar1;
@@ -494,7 +497,7 @@ extern "C" u32 func_0031B6F4(int param_1) {
   s32 lVar4;
   int *piVar5;
   
-  lVar4 = func_0031B8D8__0031B6F4();
+  lVar4 = func_0031B8D8__0031B6F4(param_1);
   uVar3 = 0;
   if (lVar4 != 0) {
     piVar5 = (int *)**(int **)(*(int *)(param_1 + 0xe0) + 4);

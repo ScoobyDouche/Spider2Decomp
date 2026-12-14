@@ -82,12 +82,13 @@ extern "C" void func_00202D4C(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_001C0AB0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code__00202DA0(...);
 extern "C" s32 func_00106CC4__00202DA0(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_00110F30__00202DA0(s32, s32, s32, s32) __asm__("func_00110F30");
-extern "C" void func_001C0AB0__00202DA0() __asm__("func_001C0AB0");
+extern "C" void func_001C0AB0__00202DA0(int) __asm__("func_001C0AB0");
 extern "C" void func_003B2608__00202DA0(s32, s32, u8) __asm__("func_003B2608");
 extern "C" void func_00457DD0__00202DA0(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_004583F4__00202DA0(s32, s32, s32) __asm__("func_004583F4");
@@ -101,7 +102,7 @@ extern "C" void func_00202DA0(int param_1) {
   u8 (&auStack_60)[16] = *(u8 (*)[16])(_frame + 0x10);
   u8 (&auStack_50)[32] = *(u8 (*)[32])(_frame + 0x20);
   
-  func_001C0AB0__00202DA0();
+  func_001C0AB0__00202DA0(param_1);
   uVar2 = (**(code__00202DA0 **)(*(int *)(param_1 + 0x10) + 0x6c))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
   func_004583F4__00202DA0(auStack_60,param_1 + 0x50,((s32)&D_00638C40__00202DA0));

@@ -748,16 +748,17 @@ It_003C8860 T_003C8860::insert_unique(It_003C8860 __position, const Str_003C8860
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8B10);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003C8238 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
-extern "C" void func_003C8238__003C8BDC() __asm__("func_003C8238");
+extern "C" void func_003C8238__003C8BDC(int) __asm__("func_003C8238");
 
 extern "C" u32 func_003C8BDC(int param_1) {
   int iVar1;
   
   if (*(int *)(param_1 + 0x38) == 0) {
-    func_003C8238__003C8BDC();
+    func_003C8238__003C8BDC(param_1);
     iVar1 = *(int *)(param_1 + 0x38);
   }
   else {

@@ -719,6 +719,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003474C0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_003475AC(...);
@@ -727,7 +728,7 @@ extern "C" u32 D_00651E20__003475AC __asm__("D_00651E20");
 extern "C" u8 D_00658FA8__003475AC __asm__("D_00658FA8");
 extern "C" s32 * func_0034601C__003475AC(void *) __asm__("func_0034601C");
 
-extern "C" void * func_003475AC(void *param_1,s64 param_2) {
+extern "C" void * func_003475AC(void *param_1,s32 param_2) {
   int iVar1;
   u32 uVar2;
   

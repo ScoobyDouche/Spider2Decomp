@@ -435,17 +435,18 @@ extern "C" void func_0021DB8C(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0021DF08 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.91 */
 /* ghidra */
 typedef void code_0021DBA0(...);
 extern "C" u32 D_006397A0__0021DBA0 __asm__("D_006397A0");
-extern "C" void func_0021DF08__0021DBA0() __asm__("func_0021DF08");
+extern "C" void func_0021DF08__0021DBA0(int) __asm__("func_0021DF08");
 
 extern "C" bool func_0021DBA0(int param_1,int param_2) {
   u32 uVar1;
   bool bVar2;
   
-  func_0021DF08__0021DBA0();
+  func_0021DF08__0021DBA0(param_1);
   uVar1 = D_006397A0__0021DBA0;
   if (((*(int *)(param_1 + 0x1b8) != 6) || (*(int *)(param_1 + 0x174) != 0)) ||
      (bVar2 = false, param_2 == 6)) {

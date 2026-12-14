@@ -439,10 +439,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6C3C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003B6C3C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_003B6D5C(...);
-extern "C" void func_003B6C3C__003B6D5C() __asm__("func_003B6C3C");
+extern "C" void func_003B6C3C__003B6D5C(int) __asm__("func_003B6C3C");
 extern "C" void * func_003B79D0__003B6D5C(void *) __asm__("func_003B79D0");
 extern "C" void * func_003B7C9C__003B6D5C(void *) __asm__("func_003B7C9C");
 extern "C" void func_003B7D34__003B6D5C(void *, void *) __asm__("func_003B7D34");
@@ -456,7 +457,7 @@ extern "C" void func_003B6D5C(int param_1,s32 param_2,s32 param_3,u32 *param_4,u
   
   iVar3 = (int)param_2;
   iVar4 = iVar3 + -1;
-  func_003B6C3C__003B6D5C();
+  func_003B6C3C__003B6D5C(param_1);
   *(int *)(param_1 + 0xc) = iVar3;
   piVar2 = (int *)func_003C7EC8__003B6D5C(iVar3 << 6 | 0x10);
   *piVar2 = iVar3;

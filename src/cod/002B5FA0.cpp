@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* ghidra */
 struct code_002B5FA0 {
@@ -33,7 +34,7 @@ extern "C" s32 func_003C7EA0__002B5FA0(s32) __asm__("func_003C7EA0");
 
 extern "C" u8 D_00644418__002B5FA0 __asm__("D_00644418");
 extern "C" u8 D_00644520__002B5FA0 __asm__("D_00644520");
-extern "C" s64 func_002B5FA0(s64 param_1,s64 param_2) {
+extern "C" s64 func_002B5FA0(s32 param_1,s32 param_2) {
   bool bVar1;
   int iVar2;
   u32 uVar3;

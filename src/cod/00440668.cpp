@@ -95,12 +95,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_00440E84);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003FBD80 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 70/70 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__00440F10(...);
 extern "C" int D_00698BD8__00440F10 __asm__("D_00698BD8");
 extern "C" u32 D_00698BB8__00440F10 __asm__("D_00698BB8");
-extern "C" s32 func_003FBD80__00440F10() __asm__("func_003FBD80");
+extern "C" s32 func_003FBD80__00440F10(int) __asm__("func_003FBD80");
 
 extern "C" void func_00440F10(int param_1) {
   int iVar1;
@@ -113,7 +114,7 @@ extern "C" void func_00440F10(int param_1) {
       if (param_1 == *(int *)(*piVar2 + 0x44)) {
         D_00698BD8__00440F10 = D_00698BD8__00440F10 + -1;
         *piVar2 = (&D_00698BB8__00440F10)[D_00698BD8__00440F10];
-        func_003FBD80__00440F10();
+        func_003FBD80__00440F10(param_1);
         return;
       }
       iVar1 = iVar1 + 1;
@@ -1419,6 +1420,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004463C0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 33/33 seeds, cover 1.00 */
 /* ghidra */
 struct code__00446464 {
@@ -1438,7 +1440,7 @@ extern "C" s32 * func_00139810__00446464(s32) __asm__("func_00139810");
 extern "C" s32 func_004461FC__00446464(void *, s32, s32) __asm__("func_004461FC");
 extern "C" s32 func_0058F890__00446464(s32, s32) __asm__("func_0058F890");
 
-extern "C" u32 func_00446464(int param_1,s64 param_2,s64 param_3,int param_4) {
+extern "C" u32 func_00446464(int param_1,s32 param_2,s32 param_3,int param_4) {
   int *piVar1;
   u32 uVar2;
   s64 lVar3;

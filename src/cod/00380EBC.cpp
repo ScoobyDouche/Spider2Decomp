@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_00351104 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code_00380EBC {
@@ -19,7 +20,7 @@ struct code_00380EBC {
 };
 extern "C" s32 func_0034A930__00380EBC(int, s32) __asm__("func_0034A930");
 extern "C" s32 func_0034AA94__00380EBC(void *, s32) __asm__("func_0034AA94");
-extern "C" void func_00351104__00380EBC() __asm__("func_00351104");
+extern "C" void func_00351104__00380EBC(int) __asm__("func_00351104");
 extern "C" s32 func_00457AB0__00380EBC(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" s32 func_00457D84__00380EBC(s32, s32) __asm__("func_00457D84");
 extern "C" void func_00457DD0__00380EBC(s32, s32) __asm__("func_00457DD0");
@@ -45,7 +46,7 @@ extern "C" void func_00380EBC(int param_1,s32 param_2) {
   
   iVar3 = 1;
   puVar2 = (u32 *)(param_1 + 100);
-  func_00351104__00380EBC();
+  func_00351104__00380EBC(param_1);
   uVar1 = func_0034A930__00380EBC(param_2,((s32)&D_00655AF0__00380EBC));
   *(u32 *)(param_1 + 0x60) = uVar1;
   uVar1 = func_0034AA94__00380EBC(param_2,0);

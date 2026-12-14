@@ -95,13 +95,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BDDC);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_0051BE7C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" M2C_UNK func_0051BE7C__0051BE30(void *) __asm__("func_0051BE7C");
+extern "C" M2C_UNK func_0051BE7C__0051BE30(void *, s32) __asm__("func_0051BE7C");
 
 extern "C" void func_0051BE30(void *arg0, s32 arg1) {
     s64 sp[8];
-    func_0051BE7C__0051BE30(sp);
+    func_0051BE7C__0051BE30(sp, arg1);
     M2C_FIELD(arg0, s128 *, 0) = (*(s128 *)((u8 *)sp + 0x0));
     M2C_FIELD(arg0, s128 *, 0x10) = (s128) M2C_FIELD(sp, s128 *, 0x10);
     M2C_FIELD(arg0, s128 *, 0x20) = (s128) M2C_FIELD(sp, s128 *, 0x20);
@@ -415,12 +416,13 @@ extern "C" void func_0051C9A4(int param_1, u32 *param_2, int param_3)
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0050B300 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 78/78 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0051C9DC(...);
 extern "C" int D_00611FFC__0051C9DC __asm__("D_00611FFC");
 extern "C" int D_0060AAF8__0051C9DC __asm__("D_0060AAF8");
-extern "C" s32 func_0050B300__0051C9DC() __asm__("func_0050B300");
+extern "C" s32 func_0050B300__0051C9DC(s32) __asm__("func_0050B300");
 extern "C" void func_0050B5F8__0051C9DC(s32) __asm__("func_0050B5F8");
 extern "C" void func_0050C760__0051C9DC(s32, void *) __asm__("func_0050C760");
 extern "C" s32 func_00514908__0051C9DC(s32) __asm__("func_00514908");
@@ -442,7 +444,7 @@ extern "C" void func_0051C9DC(s32 param_1) {
   code_0051C9DC *pcVar4;
   u32 *puVar5;
   
-  func_0050B300__0051C9DC();
+  func_0050B300__0051C9DC(param_1);
   iVar1 = D_00611FFC__0051C9DC;
   D_00611FFC__0051C9DC = *(int *)(D_00611FFC__0051C9DC + 0x1c8);
   if (D_00611FFC__0051C9DC != 0) {
@@ -576,6 +578,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051CDB0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 53/53 seeds, cover 1.00 */
 /* ghidra */
 struct code__0051CE10 {
@@ -595,7 +598,7 @@ extern "C" void func_0051CBC4__0051CE10(s32, s32, s32, void *, s32) __asm__("fun
 extern "C" void func_0051CD18__0051CE10(s32, s32, s32) __asm__("func_0051CD18");
 extern "C" void func_0051CDB0__0051CE10(s32, void *, s32) __asm__("func_0051CDB0");
 
-extern "C" void func_0051CE10(s64 param_1,s64 *param_2,s64 *param_3) {
+extern "C" void func_0051CE10(s32 param_1,s64 *param_2,s64 *param_3) {
   u32 uVar1;
   s64 *puVar2;
   s64 *puVar3;

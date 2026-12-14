@@ -1,6 +1,7 @@
 #include "common.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* ghidra */
 typedef void code(...);
@@ -10,7 +11,7 @@ extern "C" void func_003B239C__0014F5D8(void *) __asm__("func_003B239C");
 extern "C" void func_003B23C4__0014F5D8(void *, void *) __asm__("func_003B23C4");
 extern "C" void func_003B2608__0014F5D8(void *, s32, s32) __asm__("func_003B2608");
 
-extern "C" s64 func_0014F5D8(s64 param_1) {
+extern "C" s64 func_0014F5D8(s32 param_1) {
   int iVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);

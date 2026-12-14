@@ -26,9 +26,10 @@ extern "C" s32 func_0044B400(s32 *arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg0 on to func_0044B4FC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" M2C_UNK func_0044B4FC__0044B418() __asm__("func_0044B4FC");
+extern "C" M2C_UNK func_0044B4FC__0044B418(void *) __asm__("func_0044B4FC");
 extern "C" M2C_UNK D_0066AA80__0044B418 __asm__("D_0066AA80");
 
 extern "C" s32 *func_0044B418(void *arg0) {
@@ -43,7 +44,7 @@ extern "C" s32 *func_0044B418(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    func_0044B4FC__0044B418();
+    func_0044B4FC__0044B418(arg0);
     return (s32 *) arg0;
 }
 #else

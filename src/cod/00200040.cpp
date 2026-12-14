@@ -159,15 +159,16 @@ extern "C" void func_00200398(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_00200250 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_002003B4(...);
-extern "C" void func_00200250__002003B4() __asm__("func_00200250");
+extern "C" void func_00200250__002003B4(int) __asm__("func_00200250");
 
 extern "C" void func_002003B4(int param_1) {
   float fVar1;
   
-  func_00200250__002003B4();
+  func_00200250__002003B4(param_1);
   if (*(int *)(param_1 + 0x48) < 1) {
     fVar1 = *(float *)(param_1 + 0x3c);
   }

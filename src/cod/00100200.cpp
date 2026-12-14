@@ -352,6 +352,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00100200", D_00625FA0);
 INCLUDE_RODATA("asm/nonmatchings/cod/00100200", D_00625FA8);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, param_2 on to func_003B23C4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_001007C0(...);
@@ -360,7 +361,7 @@ extern "C" u32 D_00680D28__001007C0 __asm__("D_00680D28");
 extern "C" u32 D_00680D2C__001007C0 __asm__("D_00680D2C");
 extern "C" u32 D_00680D30__001007C0 __asm__("D_00680D30");
 extern "C" void func_003B239C__001007C0(void *) __asm__("func_003B239C");
-extern "C" void func_003B23C4__001007C0() __asm__("func_003B23C4");
+extern "C" void func_003B23C4__001007C0(s32, s32) __asm__("func_003B23C4");
 extern "C" void func_003B2608__001007C0(s32, s32, u8) __asm__("func_003B2608");
 
 extern "C" u8 D_00626030__001007C0 __asm__("D_00626030");
@@ -373,7 +374,7 @@ extern "C" void func_001007C0(s32 param_1,s32 param_2) {
   int iVar2;
   
   if (param_2 != param_1) {
-    func_003B23C4__001007C0();
+    func_003B23C4__001007C0(param_1, param_2);
   }
   uVar1 = D_00626088__001007C0;
   iVar2 = (int)param_1;

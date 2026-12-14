@@ -110,6 +110,59 @@ def mem():
     return round(100 * (1 - m["MemAvailable"] / m["MemTotal"])), round(m["MemTotal"] / 1048576, 1)
 
 
+# hwmon sensors shown on the page: (chip name, input file, label, warm, hot) for temps;
+# fans are every non-zero fanN_input of the board chip and the GPU
+SENSORS = [
+    ("k10temp", "temp1_input", "CPU", 75, 90),
+    ("k10temp", "temp3_input", "CPU die", 75, 90),
+    ("amdgpu", "temp1_input", "GPU", 70, 85),
+    ("amdgpu", "temp2_input", "GPU hotspot", 80, 95),
+    ("amdgpu", "temp3_input", "GPU mem", 80, 95),
+    ("nvme", "temp1_input", "SSD", 55, 65),
+    ("nct6798", "temp2_input", "Board CPU", 70, 85),
+    ("nct6798", "temp1_input", "Case", 40, 50),
+    ("jc42", "temp1_input", "RAM", 60, 75),
+]
+FAN_NAMES = {("nct6798", "fan1_input"): "CPU fan", ("nct6798", "fan2_input"): "Fan 2",
+             ("nct6798", "fan5_input"): "Fan 5", ("amdgpu", "fan1_input"): "GPU fan"}
+
+
+def sensors():
+    """[{label, value, unit, level 0-2}] from /sys/class/hwmon (temps in C, fans in RPM)."""
+    chips = {}
+    for h in sorted(glob.glob("/sys/class/hwmon/hwmon*")):
+        try:
+            chips.setdefault(open(h + "/name").read().strip(), []).append(h)
+        except OSError:
+            pass
+    out, seen = [], set()
+    for chip, f, label, warm, hot in SENSORS:
+        for k, h in enumerate(chips.get(chip, [])):
+            try:
+                v = int(open(f"{h}/{f}").read()) / 1000
+            except (OSError, ValueError):
+                continue
+            if v <= 0:
+                continue
+            lab = label if len(chips[chip]) == 1 else f"{label} {k + 1}"
+            if lab in seen:
+                continue
+            seen.add(lab)
+            out.append({"label": lab, "value": round(v), "unit": "°C", "level": 2 if v >= hot else 1 if v >= warm else 0})
+    for chip in ("nct6798", "amdgpu"):
+        for h in chips.get(chip, []):
+            for fp in sorted(glob.glob(h + "/fan*_input"), key=lambda s: int(re.search(r"fan(\d+)", s).group(1))):
+                try:
+                    rpm = int(open(fp).read())
+                except (OSError, ValueError):
+                    continue
+                key = (chip, os.path.basename(fp))
+                if rpm <= 0 and key != ("amdgpu", "fan1_input"):
+                    continue
+                out.append({"label": FAN_NAMES.get(key, f"{chip} {key[1][:-6]}"), "value": rpm, "unit": "rpm", "level": 0})
+    return out
+
+
 def now_doing():
     try:
         p = ROOT / "build/now.txt"
@@ -469,7 +522,7 @@ def gather():
                 "map": "".join(map(str, status)), "sizes": [s for _, s in FUNCS], "addrs": [a for a, _ in FUNCS],
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
-                "cpu": c, "mem": mp, "memtotal": mt, "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
+                "cpu": c, "mem": mp, "memtotal": mt, "sensors": sensors(), "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
                 "jobs": jobs(), "tracked": tracked(), "now": now_doing(), "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
@@ -530,7 +583,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  <div class="p" style="grid-column:span 3"><h2>Draft distance, functions with no C++ yet</h2><canvas id="hist" data-h="120" style="height:120px;"></canvas>
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
- <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div></div>
+ <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div><div id="sens" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div></div>
  <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
@@ -603,6 +656,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('clock').textContent=new Date().toLocaleTimeString([], {hour12:true});drawMap();
  hbars('hist',[S.hist_m2c,S.hist_ghidra],['≤2','3–4','5–8','9–12','13–30','31–100','>100'],['#58a6ff','#bc8cff']);
  bars('cpu',[S.cpu],S.cpu.map((_,i)=>i),['#58a6ff']);line('cpuh',S.cpuhist,[1,2],['#58a6ff','#d29922'],100);
+ $('sens').innerHTML=(S.sensors||[]).map(s=>'<span class="tag" title="'+esc(s.label)+'" style="'+(s.level==2?'background:#f8514933;color:#f85149':s.level==1?'background:#d2992233;color:#d29922':s.unit=='rpm'?'':'color:var(--acc)')+'">'+esc(s.label)+' <b>'+s.value+'</b>'+(s.unit=='rpm'?' rpm':'°')+'</span>').join('');
  $('memt').innerHTML='<span style="color:#58a6ff">CPU avg '+(S.cpu.reduce((a,b)=>a+b,0)/S.cpu.length).toFixed(0)+'%</span> · <span style="color:#d29922">memory '+S.mem+'% of '+S.memtotal+' GB</span>';
  gains();tokens();
  $('now').textContent=S.now?'Now: '+S.now.text+' ('+dur(S.now.age)+' ago)':'';

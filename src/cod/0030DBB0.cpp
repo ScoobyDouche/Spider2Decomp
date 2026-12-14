@@ -2,19 +2,20 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_0030DB1C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 45/45 seeds, cover 1.00 */
-extern "C" void func_0030DB1C__0030DBB0(void *) __asm__("func_0030DB1C");
+extern "C" void func_0030DB1C__0030DBB0(void *, s32) __asm__("func_0030DB1C");
 extern "C" s32 func_003C7EC8__0030DBB0(s32) __asm__("func_003C7EC8");
 extern "C" void func_0041DC04__0030DBB0(s32, M2C_UNK *, void *) __asm__("func_0041DC04");
 extern "C" void func_0058BA2C__0030DBB0(s32, s32, s32) __asm__("func_0058BA2C");
 extern "C" M2C_UNK D_00651378__0030DBB0 __asm__("D_00651378");
 extern "C" M2C_UNK func_0030DB70__0030DBB0 __asm__("func_0030DB70");
 
-extern "C" void *func_0030DBB0(void *arg0, s32, s32 arg2, void *arg3, s32 arg4) {
+extern "C" void *func_0030DBB0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     s32 temp_16;
     s32 temp_2;
 
-    func_0030DB1C__0030DBB0(arg0);
+    func_0030DB1C__0030DBB0(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x14) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = arg2;
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_00651378__0030DBB0;

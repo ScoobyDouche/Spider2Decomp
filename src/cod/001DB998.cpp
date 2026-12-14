@@ -88,6 +88,7 @@ extern "C" void func_001DBAC8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__001DBAF0(...);
@@ -99,7 +100,7 @@ extern "C" u32 D_006321B4__001DBAF0 __asm__("D_006321B4");
 extern "C" u8 D_00636358__001DBAF0 __asm__("D_00636358");
 extern "C" s32 func_001C87AC__001DBAF0() __asm__("func_001C87AC");
 
-extern "C" s64 func_001DBAF0(s64 param_1) {
+extern "C" s64 func_001DBAF0(s32 param_1) {
   int iVar1;
   u32 uVar2;
   int iVar3;

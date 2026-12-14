@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""
+Calls that pass fewer arguments than the callee reads (tools/abi_lint.py --few),
+where the missing ones are the caller's own incoming arguments, still in their
+registers. On the EE that works (the register still holds it); on ARM the
+compiler may reuse r0-r3 before the call, so the callee reads garbage
+(func_001C87AC -> func_00159608). This makes the hand-on explicit: the caller's
+own parameter is added to the call and its declaration.
+
+    .venv/bin/python3 tools/passthrough_fix.py           # report only
+    .venv/bin/python3 tools/passthrough_fix.py --apply   # edit src (NON_MATCHING bodies only)
+
+A missing register is fixed only when, at every call of that callee in the
+caller's original asm, it still holds the caller's incoming value on every path
+('E' in eqcheck.site_states) and the caller's C++ definition has that parameter.
+Everything else is reported, not changed.
+"""
+import glob
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import abi_lint as L
+import arity as _ar
+import autodecomp as A
+import eqcheck as Q
+
+APPLY = "--apply" in sys.argv
+EXACT = "--exact" in sys.argv          # exact-match callers instead (check each file with ninja: tools/passthrough_exact.sh)
+
+
+def int_params(params):
+    """The caller's C++ params that ride in $a0-$t3, in order: [(name, type)]."""
+    out = []
+    for p in L.split_raw(params):
+        c = L.classify(p)
+        if c in (None, "...", "f", "d"):
+            continue
+        name = re.findall(r"(\w+)\s*(?:\[[^\]]*\])?\s*$", p.strip())
+        ty = p.strip()[: -len(name[0])].strip() if name else p.strip()
+        if not ty or ty in ("unsigned", "signed", "const"):   # an unnamed param (`s32`): no name to hand on
+            name, ty = [], p.strip()
+        out.append((name[0] if name else None, ty, c))
+        if c == "l":
+            out.append((None, None, "l2"))       # a 64-bit param: one EE register still, keep index
+    return out
+
+
+def call_spans(body, alias):
+    """Each `alias(ARGS)` call in body: (start of ARGS, end of ARGS) indices."""
+    out = []
+    for m in re.finditer(rf"\b{re.escape(alias)}\s*\(", body):
+        # a declaration (`alias(types) __asm__("func_X")`), not a call; a call can share a
+        # line with `extern "C"` (one-line definitions: func_003EBC78)
+        if re.match(r"[^;{}]*\)\s*__asm__\(", body[m.end():]):
+            continue
+        i, d = m.end(), 1
+        for j in range(i, len(body)):
+            d += {"(": 1, ")": -1}.get(body[j], 0)
+            if d == 0:
+                out.append((i, j))
+                break
+    return out
+
+
+def main():
+    ar = _ar.load()
+    report = Counter()
+    edits = defaultdict(list)                 # file -> [(caller, alias, callee, add [(name, type)])]
+    detail = []
+    for f in sorted(glob.glob(str(ROOT / "src/cod/*.cpp"))):
+        t = Path(f).read_text()
+        for m in L.DECL.finditer(t):
+            alias, callee, params = m.group(2), m.group(4), m.group(3).strip()
+            if callee not in ar or params == "...":
+                continue
+            cls = L.split_params(params) if params else []
+            if "..." in cls:
+                continue
+            ni = sum(1 if c == "i" else 2 if c == "l" else 4 if c == "q" else 0 for c in cls)
+            ri, rf = ar[callee]
+            if ni >= ri:
+                continue
+            suffix = alias.rsplit("__", 1)[-1]
+            if not re.fullmatch(r"[0-9A-F]{8}", suffix):
+                report["caller not a plain func_X alias"] += 1
+                continue
+            caller = f"func_{suffix}"
+            nm = A.NM_BLOCK_RE(caller).search(t)
+            if not nm and not EXACT:
+                report["caller is an exact match (left alone)"] += 1
+                detail.append(("exact", caller, callee))
+                continue
+            if nm and EXACT:
+                continue                            # --exact does only the exact matches
+            scope = nm.group(0) if nm else t
+            d = re.search(rf'^extern "C"[^\n(]*\b{caller}\s*\(([^()]*)\)\s*\{{', scope, re.M)
+            if not d:
+                report["caller definition not found"] += 1
+                continue
+            mine = int_params(d.group(1))
+            s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{caller}.s"))
+            if not s:
+                report["no caller asm"] += 1
+                continue
+            insns = A.parse(s[0])[2]
+            st = Q.site_states(insns)
+            sites = [pc for pc, op, a in insns if op == "jal" and callee in " ".join(a)]
+            if not sites or any(pc not in st for pc in sites):
+                report["call site not found in asm"] += 1
+                continue
+            add, ok = [], True
+            for j in range(ni, ri):
+                reg = 4 + j
+                if j >= 8:
+                    ok = False; why = "past $t3"; break
+                if any(st[pc][reg] != frozenset("E") for pc in sites):
+                    ok = False; why = "not the caller's own incoming register on every path"; break
+                if j >= len(mine) or mine[j][0] is None or mine[j][2] != "i":
+                    ok = False; why = "caller's C++ has no such int param"; break
+                add.append(mine[j][:2])
+            if not ok:
+                report[why] += 1
+                detail.append((why, caller, callee))
+                continue
+            report["fixable: passes on its own argument"] += 1
+            edits[f].append((caller, alias, callee, add))
+    for k, v in report.most_common():
+        print(f"{v:5d}  {k}")
+    if "-v" in sys.argv:
+        for x in detail:
+            print("   ", *x)
+    if not APPLY:
+        return
+    changed = []
+    for f, lst in edits.items():
+        t = Path(f).read_text()
+        for caller, alias, callee, add in lst:
+            if EXACT:
+                own = __import__("armcheck").own_text(t, caller)
+                dm0 = re.search(rf'extern "C"[^\n;]*\b{re.escape(alias)}\s*\([^()]*\)\s*__asm__\("{callee}"\);', t)
+                if not own or not dm0:
+                    continue
+                o = t[dm0.start():t.index(own) + len(own)] if dm0.start() < t.index(own) else None
+                if o is None:
+                    continue
+                b = o
+            else:
+                m = A.NM_BLOCK_RE(caller).search(t)
+                b = o = m.group(0)
+            # the declaration (in the block, or the file's) gains the types
+            dm = re.search(rf'(extern "C"[^\n;]*\b{re.escape(alias)}\s*\()([^()]*)(\)\s*__asm__\("{callee}"\);)', b)
+            if not dm:
+                continue
+            old = dm.group(2).strip()
+            types = ", ".join(ty for _, ty in add)
+            newp = types if old in ("", "void") else old + ", " + types
+            b = b[:dm.start(2)] + newp + b[dm.end(2):]
+            # every call gains the caller's own params
+            for i, j in reversed(call_spans(b, alias)):
+                args = b[i:j].strip()
+                extra = ", ".join(n for n, _ in add)
+                b = b[:i] + (extra if not args else b[i:j] + ", " + extra) + b[j:]
+            if b == o:
+                continue
+            if not EXACT:
+                b = b.replace("#ifdef NON_MATCHING\n", f"#ifdef NON_MATCHING\n/* 2026-12-14: passes its own {', '.join(n for n, _ in add)} on to {callee} explicitly (tools/passthrough_fix.py) */\n", 1)
+            t = t.replace(o, b, 1)
+            changed.append(caller)
+        Path(f).write_text(t)
+    Path(ROOT / "build/passthrough_changed.txt").write_text("\n".join(sorted(set(changed))) + "\n")
+    print(f"changed {len(set(changed))} callers (build/passthrough_changed.txt)")
+
+
+if __name__ == "__main__":
+    main()

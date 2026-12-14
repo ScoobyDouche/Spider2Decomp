@@ -48,10 +48,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBB18);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003EBB18 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__003EBB68(...);
-extern "C" s32 func_003EBB18__003EBB68() __asm__("func_003EBB18");
+extern "C" s32 func_003EBB18__003EBB68(int) __asm__("func_003EBB18");
 extern "C" s32 func_0055A554__003EBB68(s32) __asm__("func_0055A554");
 
 extern "C" int func_003EBB68(int param_1) {
@@ -60,7 +61,7 @@ extern "C" int func_003EBB68(int param_1) {
   int iVar3;
   int iVar4;
   
-  iVar1 = func_003EBB18__003EBB68();
+  iVar1 = func_003EBB18__003EBB68(param_1);
   iVar3 = iVar1 + 0x7fe;
   if (-1 < iVar1 + 0x3ff) {
     iVar3 = iVar1 + 0x3ff;
@@ -106,10 +107,11 @@ extern "C" int func_003EBC70(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_003EBB68 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" void func_00357928__003EBC78(s32, s32, s32) __asm__("func_00357928");
-extern "C" s32 func_003EBB68__003EBC78() __asm__("func_003EBB68");
-extern "C" void func_003EBC78(s32 param_1, s32 param_2, s32 param_3) { s32 n = func_003EBB68__003EBC78(); s32 id; if (param_3) id = 0x9c; else id = 0x8a; func_00357928__003EBC78(id, param_2, n / 1024); }
+extern "C" s32 func_003EBB68__003EBC78(s32) __asm__("func_003EBB68");
+extern "C" void func_003EBC78(s32 param_1, s32 param_2, s32 param_3) { s32 n = func_003EBB68__003EBC78(param_1); s32 id; if (param_3) id = 0x9c; else id = 0x8a; func_00357928__003EBC78(id, param_2, n / 1024); }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003EB4E4", func_003EBC78);
 #endif

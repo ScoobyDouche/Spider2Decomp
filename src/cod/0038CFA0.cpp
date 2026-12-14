@@ -68,11 +68,12 @@ extern "C" void func_0038D088(s32 arg0, f32 fparg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_00351594 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" int D_005E20C8;
-extern "C" void func_00351594__0038D0CC() __asm__("func_00351594");
+extern "C" void func_00351594__0038D0CC(s32) __asm__("func_00351594");
 extern "C" void func_0035450C__0038D0CC(void *, s32, s32, s32) __asm__("func_0035450C");
 extern "C" void func_003545FC__0038D0CC(void *, s32, s32, s32) __asm__("func_003545FC");
 extern "C" void func_0038D320__0038D0CC(void *, s32) __asm__("func_0038D320");
@@ -85,7 +86,7 @@ extern "C" void func_0038D0CC(s32 param_1) {
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x0);
   
-  func_00351594__0038D0CC();
+  func_00351594__0038D0CC(param_1);
   func_0038D320__0038D0CC(param_1,1);
   func_0035450C__0038D0CC(*(u32 *)(D_005E20C8 + 0x44),0,0,0);
   func_003545FC__0038D0CC(*(u32 *)(D_005E20C8 + 0x44),0,0x11,7);

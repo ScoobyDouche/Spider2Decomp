@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_001366AC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 17/17 seeds, cover 1.00 */
 /* ghidra */
 struct code__0023934C {
@@ -18,7 +19,7 @@ struct code__0023934C {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 extern "C" u8 D_00682BA0__0023934C __asm__("D_00682BA0");
-extern "C" void func_001366AC__0023934C() __asm__("func_001366AC");
+extern "C" void func_001366AC__0023934C(int) __asm__("func_001366AC");
 extern "C" s32 * func_0023317C__0023934C(void *, void *, s32) __asm__("func_0023317C");
 extern "C" void func_002F1F84__0023934C(void *, s32, s32, void *, s32) __asm__("func_002F1F84");
 extern "C" s32 func_003244C0__0023934C(void *, s32, s32) __asm__("func_003244C0");
@@ -63,7 +64,7 @@ extern "C" void func_0023934C(int param_1,s64 param_2,int param_3,s64 param_4,s6
   u32* &puStack_5c = *(u32* *)(_frame + 0x64);
   u32* &puStack_58 = *(u32* *)(_frame + 0x68);
   
-  func_001366AC__0023934C();
+  func_001366AC__0023934C(param_1);
   *(int *)(param_1 + 0x14) = param_3;
   iVar2 = *(int *)(param_3 + 4);
   func_002F1F84__0023934C(param_1 + 0xc,param_2,param_1 + 0xc,param_5,iVar2);

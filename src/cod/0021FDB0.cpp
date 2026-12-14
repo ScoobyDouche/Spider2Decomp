@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0044B078 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0021FDB0(...);
@@ -12,7 +13,7 @@ extern "C" u32 D_006829A4__0021FDB0 __asm__("D_006829A4");
 extern "C" u32 D_006829A8__0021FDB0 __asm__("D_006829A8");
 extern "C" u8 D_0063E508__0021FDB0 __asm__("D_0063E508");
 extern "C" void func_003B2608__0021FDB0(s32, s32, u8) __asm__("func_003B2608");
-extern "C" void * func_0044B078__0021FDB0() __asm__("func_0044B078");
+extern "C" void * func_0044B078__0021FDB0(s32) __asm__("func_0044B078");
 
 extern "C" u8 D_006385A0__0021FDB0 __asm__("D_006385A0");
 extern "C" s32 func_0021FDB0(s32 param_1) {
@@ -21,7 +22,7 @@ extern "C" s32 func_0021FDB0(s32 param_1) {
   int iVar3;
   int iVar4;
   
-  func_0044B078__0021FDB0();
+  func_0044B078__0021FDB0(param_1);
   iVar4 = (int)param_1;
   *(u8 **)(iVar4 + 4) = &D_0063E508__0021FDB0;
   func_003B2608__0021FDB0(iVar4 + 8,((s32)&D_006385A0__0021FDB0),0x2f);

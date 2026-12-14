@@ -536,10 +536,11 @@ extern "C" s32 *func_00310B18(void *arg0, void *arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1 on to func_0030B618 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.99 */
 /* ghidra */
 typedef s32 code__00310BC0(...);
-extern "C" s32 func_0030B618__00310BC0() __asm__("func_0030B618");
+extern "C" s32 func_0030B618__00310BC0(s32) __asm__("func_0030B618");
 extern "C" s32 func_003D7158__00310BC0(s32, s32) __asm__("func_003D7158");
 extern "C" void func_003D73B8__00310BC0(void *, s32) __asm__("func_003D73B8");
 
@@ -559,7 +560,7 @@ extern "C" void func_00310BC0(s32 param_1,s32 param_2) {
     lVar5 = param_2;
   }
   if ((*(u32 *)((int)param_1 + 4) & 0x8000) != 0) {
-    lVar5 = func_0030B618__00310BC0();
+    lVar5 = func_0030B618__00310BC0(param_1);
   }
   if (lVar5 != 0) {
     piVar7 = (int *)lVar5;

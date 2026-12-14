@@ -254,6 +254,7 @@ extern "C" void func_00306C20(int param_1)
 INCLUDE_ASM("asm/nonmatchings/cod/00306690", func_00306C84);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own p, p2, p3 on to func_00310D24 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 27/27 seeds, cover 1.00 */
 extern "C" f32 D_00648320__00306FF4 __asm__("D_00648320");
 extern "C" f32 D_006852C8__00306FF4[3] __asm__("D_006852C8");
@@ -262,12 +263,12 @@ extern "C" void func_0030201C__00306FF4(void *, s32) __asm__("func_0030201C");
 extern "C" s32 func_00302130__00306FF4(void *) __asm__("func_00302130");
 extern "C" void func_00303644__00306FF4(void *, s32) __asm__("func_00303644");
 extern "C" void func_00306BC0__00306FF4(void *, s32, s32, void *) __asm__("func_00306BC0");
-extern "C" void func_00310D24__00306FF4() __asm__("func_00310D24");
+extern "C" void func_00310D24__00306FF4(u8 *, s32, s32) __asm__("func_00310D24");
 extern "C" u8 *func_0040FD8C__00306FF4(void *) __asm__("func_0040FD8C");
 typedef u8 *(*vf_00306FF4)(u8 *, s32, s32, void *);
 
 extern "C" void func_00306FF4(u8 *p, s32 p2, s32 p3) {
-  func_00310D24__00306FF4();
+  func_00310D24__00306FF4(p, p2, p3);
   u8 *r = func_0040FD8C__00306FF4(p + 0x198);
   u8 *vt;
   if (r != 0) {
