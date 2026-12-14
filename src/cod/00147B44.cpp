@@ -443,7 +443,7 @@ extern "C" s32 func_0014847C(void *arg0) {
 
 /* ghidra */
 typedef void code(...);
-extern "C" s32 * func_00140230__00148498(void *) __asm__("func_00140230");
+extern "C" s32 * func_00140230__00148498(void *, int) __asm__("func_00140230");
 
 extern "C" u32 func_00148498(s32 param_1, int param_2)
 {
@@ -455,7 +455,7 @@ extern "C" u32 func_00148498(s32 param_1, int param_2)
   }
   else
   {
-    func_00140230__00148498(param_1);
+    func_00140230__00148498(param_1, param_2);
   }
   return param_1;
 }

@@ -156,11 +156,11 @@ extern "C" void func_003B6984(void *arg0)
 extern "C" void func_003B69B0(void) {
 }
 
-extern "C" M2C_UNK func_003B6930__003B69B8() __asm__("func_003B6930");
+extern "C" M2C_UNK func_003B6930__003B69B8(s32) __asm__("func_003B6930");
 extern "C" M2C_UNK func_003B6A04__003B69B8(s32) __asm__("func_003B6A04");
 extern "C" s32 func_003B69B8(s32 arg0)
 {
-  func_003B6930__003B69B8();
+  func_003B6930__003B69B8(arg0);
   func_003B6A04__003B69B8(arg0);
   return arg0;
 }
@@ -172,10 +172,10 @@ extern "C" void func_003B69E8(void) {
 }
 
 /* m2c --context */
-extern "C" M2C_UNK func_003B6984__003B6A04() __asm__("func_003B6984");
+extern "C" M2C_UNK func_003B6984__003B6A04(void *) __asm__("func_003B6984");
 
 extern "C" void func_003B6A04(void *arg0) {
-    func_003B6984__003B6A04();
+    func_003B6984__003B6A04(arg0);
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;

@@ -933,13 +933,13 @@ extern "C" s32 func_003A46E0(void *arg0) {
 }
 
 /* m2c --context */
-extern "C" s32 * func_003A3FC8__003A4720(void *) __asm__("func_003A3FC8");
+extern "C" s32 * func_003A3FC8__003A4720(void *, s32) __asm__("func_003A3FC8");
 extern "C" M2C_UNK D_0065E668__003A4720 __asm__("D_0065E668");
 
 extern "C" s32 *func_003A4720(void *arg0, s32 arg1, void *arg2, f32 fparg0) {
     void *temp_4;
 
-    func_003A3FC8__003A4720(arg0);
+    func_003A3FC8__003A4720(arg0, arg1);
     temp_4 = arg0 + 0x70;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0065E668__003A4720;
     M2C_FIELD(arg0, f32 *, 0x70) = (f32) M2C_FIELD(arg2, f32 *, 0);
@@ -1393,12 +1393,12 @@ extern "C" s32 func_003A5158(void *arg0, void *arg1, f32 *arg2) {
 /* ghidra */
 typedef void code_003A51F8(...);
 extern "C" u8 D_0065E048;
-extern "C" s32 func_003A3FC8__003A51F8() __asm__("func_003A3FC8");
+extern "C" s32 func_003A3FC8__003A51F8(void *, s32) __asm__("func_003A3FC8");
 
 extern "C" s32 * func_003A51F8(void *param_1,s32 param_2,void *param_3,float param_4) {
   u32 uVar1;
   
-  func_003A3FC8__003A51F8();
+  func_003A3FC8__003A51F8(param_1, param_2);
   *(u8 **)param_1 = &D_0065E048;
   uVar1 = *(u32 *)((int)param_3 + 0x38);
   *(float *)((int)param_1 + 0xc) = param_4;

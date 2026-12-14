@@ -455,7 +455,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023E854);
 /* ghidra */
 typedef s32 code(...);
 extern "C" u32 D_005E2710;
-extern "C" void func_0023E854__0023ED58() __asm__("func_0023E854");
+extern "C" void func_0023E854__0023ED58(int) __asm__("func_0023E854");
 extern "C" s32 func_003AA328__0023ED58(s32) __asm__("func_003AA328");
 extern "C" s32 func_0040FDC8__0023ED58(void *) __asm__("func_0040FDC8");
 
@@ -463,7 +463,7 @@ extern "C" void func_0023ED58(int param_1) {
   int *piVar1;
   s32 lVar2;
   
-  func_0023E854__0023ED58();
+  func_0023E854__0023ED58(param_1);
   lVar2 = func_0040FDC8__0023ED58(param_1 + 0x168);
   if (lVar2 == 0) {
     *(u32 *)(param_1 + 0x4c) = 0;

@@ -750,7 +750,7 @@ extern "C" s32 *func_0038A624(void *arg0) {
 /* ghidra */
 typedef void code(...);
 extern "C" void func_001395AC__0038A688(void *, s32) __asm__("func_001395AC");
-extern "C" void func_0038AA34__0038A688() __asm__("func_0038AA34");
+extern "C" void func_0038AA34__0038A688(s32) __asm__("func_0038AA34");
 extern "C" void func_0038E480__0038A688(s32, void *) __asm__("func_0038E480");
 extern "C" void func_0038E6B0__0038A688(void *, s32) __asm__("func_0038E6B0");
 extern "C" void func_003C7EF0__0038A688(s32) __asm__("func_003C7EF0");
@@ -758,7 +758,7 @@ extern "C" void func_003C7EF0__0038A688(s32) __asm__("func_003C7EF0");
 extern "C" void func_0038A688(s32 param_1,u32 param_2) {
   int iVar1;
   
-  func_0038AA34__0038A688();
+  func_0038AA34__0038A688(param_1);
   iVar1 = (int)param_1;
   func_0038E6B0__0038A688(iVar1 + 0x10,2);
   if (*(int *)(iVar1 + 8) != 0) {

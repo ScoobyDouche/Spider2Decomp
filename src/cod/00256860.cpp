@@ -425,7 +425,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00256ECC);
 typedef s32 code_00256FB4(...);
 extern "C" s64 D_00683448[];
 extern "C" s32 func_0013E0E4__00256FB4(void *) __asm__("func_0013E0E4");
-extern "C" s32 func_0028B310__00256FB4() __asm__("func_0028B310");
+extern "C" s32 func_0028B310__00256FB4(s32) __asm__("func_0028B310");
 extern "C" s32 func_00419D04__00256FB4(void *) __asm__("func_00419D04");
 
 extern "C" u32 func_00256FB4(s32 param_1) {
@@ -435,7 +435,7 @@ extern "C" u32 func_00256FB4(s32 param_1) {
     u32 i;
     u32 st[4];
 
-    if (func_0028B310__00256FB4() != 0) {
+    if (func_0028B310__00256FB4(param_1) != 0) {
         return 0;
     }
     p = (int *)func_0013E0E4__00256FB4((void *)param_1);
@@ -486,10 +486,10 @@ struct M_2570A4 { s64 v[4];
 struct E_2570A4 { u8 pad[0x20]; M_2570A4 m; };
 struct VT_2570A4 { u8 pad[0x488]; s16 d; s16 p; u32 (*fn)(void *, s32); };
 struct O_2570A4 { VT_2570A4 *vt; };
-extern "C" O_2570A4 *func_0013E0E4__002570A4() __asm__("func_0013E0E4");
+extern "C" O_2570A4 *func_0013E0E4__002570A4(s32) __asm__("func_0013E0E4");
 extern "C" E_2570A4 *func_00419D04__002570A4(u32 *) __asm__("func_00419D04");
 extern "C" s32 func_002570A4(s32 a0, s32 key, M_2570A4 *src) {
-    O_2570A4 *o = func_0013E0E4__002570A4();
+    O_2570A4 *o = func_0013E0E4__002570A4(a0);
     u32 id = o->vt->fn((u8 *)o + o->vt->d, key);
     E_2570A4 *e = func_00419D04__002570A4(&id);
     if (e == 0) return 0;
@@ -516,7 +516,7 @@ struct Q4 {
         return res;
     }
 };
-extern "C" s32 func_0013E0E4__0025713C() __asm__("func_0013E0E4");
+extern "C" s32 func_0013E0E4__0025713C(s32) __asm__("func_0013E0E4");
 extern "C" s32 func_00419D04__0025713C(void *) __asm__("func_00419D04");
 
 extern "C" u32 func_0025713C(s32 param_1, s32 param_2, Q4 *param_3) {
@@ -525,7 +525,7 @@ extern "C" u32 func_0025713C(s32 param_1, s32 param_2, Q4 *param_3) {
     u32 st[4];
     u32 ret;
 
-    p = (int *)func_0013E0E4__0025713C();
+    p = (int *)func_0013E0E4__0025713C(param_1);
     st[0] = (**(code_0025713C **)(*p + 0x48c))((int)p + (int)*(short *)(*p + 0x488), param_2);
     r = func_00419D04__0025713C(st);
     ret = 0;
@@ -938,9 +938,9 @@ extern "C" void func_0025BFA0(s32 arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BFA0);
 #endif
 
-extern "C" s32 func_00286BD8__0025C01C() __asm__("func_00286BD8");
+extern "C" s32 func_00286BD8__0025C01C(int) __asm__("func_00286BD8");
 extern "C" int func_0025C01C(int param_1) {
-  if (func_00286BD8__0025C01C() != 0) {
+  if (func_00286BD8__0025C01C(param_1) != 0) {
     int i = 0;
     int e = param_1 + 0x40c;
     char *f = (char *)(param_1 + 0x444);

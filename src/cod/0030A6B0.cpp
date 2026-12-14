@@ -71,12 +71,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030A6B0", func_0030A6B0);
 typedef void code(...);
 extern "C" u8 D_006513D8;
 extern "C" u8 D_00651680;
-extern "C" void func_0030A948__0030A810() __asm__("func_0030A948");
+extern "C" void func_0030A948__0030A810(u32 *) __asm__("func_0030A948");
 extern "C" void func_003C7EF0__0030A810(s32) __asm__("func_003C7EF0");
 
 extern "C" void func_0030A810(u32 *param_1,u32 param_2) {
   *param_1 = &D_006513D8;
-  func_0030A948__0030A810();
+  func_0030A948__0030A810(param_1);
   if (((param_1[1] & 0x8000) == 0) && (param_1[3] != 0)) {
     func_003C7EF0__0030A810(param_1[3]);
     param_1[3] = 0;

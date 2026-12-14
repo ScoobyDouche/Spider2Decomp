@@ -105,12 +105,12 @@ extern "C" void func_0030449C(void) {
 
 /* ghidra */
 typedef void code_003044A4(...);
-extern "C" void func_003B239C__003044A4() __asm__("func_003B239C");
+extern "C" void func_003B239C__003044A4(s32) __asm__("func_003B239C");
 
 extern "C" s32 func_003044A4(s32 param_1) {
   int iVar1;
   
-  func_003B239C__003044A4();
+  func_003B239C__003044A4(param_1);
   iVar1 = (int)param_1;
   M2C_FIELD(iVar1, u32 *, 0x20) = 0;
   M2C_FIELD(iVar1, u32 *, 0x24) = 0;

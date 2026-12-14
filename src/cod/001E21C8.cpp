@@ -147,7 +147,7 @@ extern "C" void func_001E23A8(void) {
 }
 
 /* m2c --context */
-extern "C" s32 * func_001D54E8__001E23C4(void *) __asm__("func_001D54E8");
+extern "C" s32 * func_001D54E8__001E23C4(void *, s32, s32) __asm__("func_001D54E8");
 extern "C" s32 D_005E1CB8__001E23C4 __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_006350D8__001E23C4 __asm__("D_006350D8");
 
@@ -157,7 +157,7 @@ extern "C" s32 *func_001E23C4(void *arg0, s32 arg1, s32 arg2) {
     s8 *var_2_2;
     void *var_2;
 
-    func_001D54E8__001E23C4(arg0);
+    func_001D54E8__001E23C4(arg0, arg1, arg2);
     var_2 = arg0 + 0xB8;
     var_4 = 1;
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006350D8__001E23C4;

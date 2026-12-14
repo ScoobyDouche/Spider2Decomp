@@ -56,9 +56,9 @@ extern "C" void func_00228B18(void *arg0) {
     }
 }
 
-extern "C" M2C_UNK func_00228280__00228B40() __asm__("func_00228280");
-extern "C" M2C_UNK func_002285CC__00228B40() __asm__("func_002285CC");
-extern "C" M2C_UNK func_00228B18__00228B40() __asm__("func_00228B18");
+extern "C" M2C_UNK func_00228280__00228B40(void *) __asm__("func_00228280");
+extern "C" M2C_UNK func_002285CC__00228B40(void *) __asm__("func_002285CC");
+extern "C" M2C_UNK func_00228B18__00228B40(void *) __asm__("func_00228B18");
 extern "C" void func_00228B40(void *arg0)
 {
   s32 temp_3;
@@ -66,15 +66,15 @@ extern "C" void func_00228B40(void *arg0)
   switch (temp_3)
   {
     case 1:
-      func_00228280__00228B40();
+      func_00228280__00228B40(arg0);
       return;
 
     case 2:
-      func_002285CC__00228B40();
+      func_002285CC__00228B40(arg0);
       break;
 
     case 3:
-      func_00228B18__00228B40();
+      func_00228B18__00228B40(arg0);
       break;
 
   }

@@ -164,7 +164,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_0023828C);
 /* ghidra */
 typedef s32 code(...);
 extern "C" void func_001B91F0__00238434(s32, s32) __asm__("func_001B91F0");
-extern "C" s32 func_00238174__00238434() __asm__("func_00238174");
+extern "C" s32 func_00238174__00238434(s32, s32) __asm__("func_00238174");
 extern "C" void func_002390D0__00238434(s32, s32, f32) __asm__("func_002390D0");
 
 extern "C" void func_00238434(s32 param_1,s32 param_2) {
@@ -173,7 +173,7 @@ extern "C" void func_00238434(s32 param_1,s32 param_2) {
   s32 lVar3;
   s32 uVar4;
   
-  lVar3 = func_00238174__00238434();
+  lVar3 = func_00238174__00238434(param_1, param_2);
   if (lVar3 == 0) {
     func_002390D0__00238434(param_1,param_2,0.5f);
     iVar1 = *(int *)(*(int *)((int)param_1 + 0x14) + 0x44);
@@ -187,7 +187,7 @@ extern "C" void func_00238434(s32 param_1,s32 param_2) {
 /* ghidra */
 typedef s32 code(...);
 extern "C" void func_001B92C4__002384AC(void *, s32) __asm__("func_001B92C4");
-extern "C" s32 func_00238174__002384AC() __asm__("func_00238174");
+extern "C" s32 func_00238174__002384AC(int, s32) __asm__("func_00238174");
 
 extern "C" void func_002384AC(int param_1,s32 param_2) {
   int iVar1;
@@ -195,7 +195,7 @@ extern "C" void func_002384AC(int param_1,s32 param_2) {
   s32 lVar3;
   s32 uVar4;
   
-  lVar3 = func_00238174__002384AC();
+  lVar3 = func_00238174__002384AC(param_1, param_2);
   if (lVar3 == 0) {
     iVar1 = *(int *)(*(int *)(param_1 + 0x14) + 0x44);
     iVar2 = *(int *)(iVar1 + 0x150);
@@ -219,13 +219,13 @@ extern "C" void func_0023850C(void *arg0) {
 
 extern "C" M2C_UNK func_001B9088__0023856C(s32, s32, s32) __asm__("func_001B9088");
 extern "C" s32 func_00238174__0023856C(void *, s32) __asm__("func_00238174");
-extern "C" s32 func_002381BC__0023856C(void *) __asm__("func_002381BC");
+extern "C" s32 func_002381BC__0023856C(void *, s32) __asm__("func_002381BC");
 
 extern "C" void func_0023856C(void *arg0, s32 arg1, s32 arg2) {
     void *temp_3;
     void *temp_5;
 
-    if (func_002381BC__0023856C(arg0) == 0) {
+    if (func_002381BC__0023856C(arg0, arg1) == 0) {
         if (arg2 == 6) {
             if (func_00238174__0023856C(arg0, arg1) == 0) {
                 goto block_4;

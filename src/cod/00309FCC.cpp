@@ -109,13 +109,13 @@ extern "C" void func_0030A258(s32 arg0) {
 
 struct U30A284 { s32 v; } __attribute__((packed));
 /* m2c --context */
-extern "C" M2C_UNK func_00319248__0030A284() __asm__("func_00319248");
+extern "C" M2C_UNK func_00319248__0030A284(void *, s32, s32, void *) __asm__("func_00319248");
 extern "C" void *D_005E1988__0030A284 __asm__("D_005E1988");
 
 extern "C" void func_0030A284(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     void *temp_6;
 
-    func_00319248__0030A284();
+    func_00319248__0030A284(arg0, arg1, arg2, arg3);
     ((U30A284 *)((u8 *)arg0 + 0x104))->v = ((U30A284 *)M2C_FIELD(arg3, void **, 4))->v;
     temp_6 = D_005E1988__0030A284;
     M2C_FIELD(arg3, void **, 4) = (void *) (M2C_FIELD(arg3, void **, 4) + 4);

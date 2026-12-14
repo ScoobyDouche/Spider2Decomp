@@ -160,7 +160,7 @@ extern "C" s32 func_001E3EB4(void *arg0) {
 }
 
 /* m2c --context */
-extern "C" s32 * func_001D54E8__001E3EF0(void *) __asm__("func_001D54E8");
+extern "C" s32 * func_001D54E8__001E3EF0(void *, s32, s32) __asm__("func_001D54E8");
 extern "C" s32 D_005E1CB8__001E3EF0 __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_00634D78__001E3EF0 __asm__("D_00634D78");
 extern "C" M2C_UNK D_00681F60__001E3EF0 __asm__("D_00681F60");
@@ -171,7 +171,7 @@ extern "C" s32 *func_001E3EF0(void *arg0, s32 arg1, s32 arg2) {
     void *temp_6;
     void *temp_7;
 
-    func_001D54E8__001E3EF0(arg0);
+    func_001D54E8__001E3EF0(arg0, arg1, arg2);
     M2C_SFIELD(arg0, s8 *, 0xF0) = 0;
     M2C_SFIELD(arg0, s8 *, 0xF1) = 0;
     M2C_SFIELD(arg0, s8 *, 0xF2) = 0;

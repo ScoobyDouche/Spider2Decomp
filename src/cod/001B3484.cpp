@@ -75,11 +75,11 @@ extern "C" void func_001B35F4(s32 arg0) {
     func_001B33E0(arg0);
 }
 
-extern "C" M2C_UNK func_001B340C__001B3620() __asm__("func_001B340C");
+extern "C" M2C_UNK func_001B340C__001B3620(s32) __asm__("func_001B340C");
 extern "C" M2C_UNK func_001B34E0__001B3620(s32) __asm__("func_001B34E0");
 extern "C" void func_001B3620(s32 arg0)
 {
-  func_001B340C__001B3620();
+  func_001B340C__001B3620(arg0);
   func_001B34E0__001B3620(arg0);
 }
 

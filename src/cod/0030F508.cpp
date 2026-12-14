@@ -434,7 +434,7 @@ extern "C" void func_0031087C(void *arg0) {
 
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_0030B618__003108AC() __asm__("func_0030B618");
+extern "C" s32 func_0030B618__003108AC(int) __asm__("func_0030B618");
 
 extern "C" u32 func_003108AC(int param_1)
 {
@@ -442,7 +442,7 @@ extern "C" u32 func_003108AC(int param_1)
   s32 uVar1;
   if (!(0 == (0x8000 & (*((u32 *) (4 + param_1))))))
   {
-    lVar2 = func_0030B618__003108AC();
+    lVar2 = func_0030B618__003108AC(param_1);
     if (!(lVar2 == 0))
     {
       uVar1 = func_003108AC(lVar2);
@@ -489,12 +489,12 @@ extern "C" void func_00310938(void *arg0, s32 arg1) {
     }
 }
 
-extern "C" M2C_UNK func_003108F0__003109B4() __asm__("func_003108F0");
+extern "C" M2C_UNK func_003108F0__003109B4(void *) __asm__("func_003108F0");
 extern "C" void func_003109B4(void *arg0)
 {
   if ((*((s32 *) (((s8 *) arg0) + 4))) & 0x10000000)
   {
-    func_003108F0__003109B4();
+    func_003108F0__003109B4(arg0);
     *((s32 *) (((s8 *) arg0) + 4)) = (s32) ((*((s32 *) (((s8 *) arg0) + 4))) & 0xEFFFFFFF);
   }
 }

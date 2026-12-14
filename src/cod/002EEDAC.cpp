@@ -50,7 +50,7 @@ extern "C" void *func_002EEE24(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern "C" M2C_UNK func_002E364C__002EEE48(void *) __asm__("func_002E364C");
+extern "C" M2C_UNK func_002E364C__002EEE48(void *, void *) __asm__("func_002E364C");
 extern "C" M2C_UNK D_00683EF0__002EEE48 __asm__("D_00683EF0");
 extern "C" void *func_002EEE48(void *arg0, void *arg1)
 {
@@ -62,7 +62,7 @@ extern "C" void *func_002EEE48(void *arg0, void *arg1)
   }
   else
   {
-    func_002E364C__002EEE48(arg0);
+    func_002E364C__002EEE48(arg0, arg1);
   }
   return arg0;
 }

@@ -605,7 +605,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E4DB4);
 extern "C" void func_00136540__001E51A4(void *, s32) __asm__("func_00136540");
 extern "C" void func_00322AF8__001E51A4(s32) __asm__("func_00322AF8");
 extern "C" void func_003FC198__001E51A4(s32) __asm__("func_003FC198");
-extern "C" M2C_UNK func_001E859C__001E51A4() __asm__("func_001E859C");
+extern "C" M2C_UNK func_001E859C__001E51A4(void *) __asm__("func_001E859C");
 extern "C" s32 D_005E1CB8__001E51A4 __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_00634088__001E51A4 __asm__("D_00634088");
 
@@ -616,7 +616,7 @@ extern "C" void func_001E51A4(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_00634088__001E51A4;
     if (D_005E1CB8__001E51A4 == 0) {
-        func_001E859C__001E51A4();
+        func_001E859C__001E51A4(arg0);
     }
     temp_17 = arg0 + 0x54;
 
