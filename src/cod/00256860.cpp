@@ -784,6 +784,7 @@ extern "C" void func_0025ADC0(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025AE5C);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: pointer stepped by a byte count scaled again (x4); fixed to bytes (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_0013E0E4__0025BD04(void *) __asm__("func_0013E0E4");
@@ -810,7 +811,7 @@ extern "C" void func_0025BD04(s32 arg0, s32 arg1, f32 fparg0) {
         temp_6(sp, (void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x3A8));
         temp_2_2 = *var_17;
         temp_f1 = (*(f32 *)((u8 *)sp + 0x4)) * 0.06f;
-        var_17 += 0x40;
+        var_17 = (void **)((u8 *)var_17 + 0x40);
         if (M2C_FIELD(temp_2_2, f32 *, 0x100) != temp_f1) {
             M2C_FIELD(temp_2_2, f32 *, 0x100) = temp_f1;
             M2C_FIELD(temp_2_2, s32 *, 0x9C) = 0;
@@ -840,6 +841,7 @@ extern "C" void *func_0025BDC8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: pointer stepped by a byte count scaled again (x4); fixed to bytes (stride lint) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_0013E0E4__0025BE24(void *) __asm__("func_0013E0E4");
@@ -866,7 +868,7 @@ extern "C" void func_0025BE24(s32 arg0, f32 fparg0) {
         temp_6(sp, (void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x3A8));
         temp_2_2 = *var_17;
         temp_f1 = (*(f32 *)((u8 *)sp + 0x4)) * 0.06f;
-        var_17 += 0x3C;
+        var_17 = (void **)((u8 *)var_17 + 0x3C);
         if (M2C_FIELD(temp_2_2, f32 *, 0x100) != temp_f1) {
             M2C_FIELD(temp_2_2, f32 *, 0x100) = temp_f1;
             M2C_FIELD(temp_2_2, s32 *, 0x9C) = 0;

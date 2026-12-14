@@ -162,7 +162,7 @@ def build(name, cpp, wd):
     whole = cpp.startswith(WHOLE)
     Path(src).write_text(selfcalls(name, cpp if whole else port_text(name, cpp)))
     # a whole file: no inlining, so its other functions' calls stay calls (traps, as logged on the PS2)
-    r = subprocess.run([CXX, *FLAGS, *(["-fno-inline"] if whole else []), "-I", str(ROOT / "include"), "-c", src,
+    r = subprocess.run([CXX, *FLAGS, *(["-fno-inline", "-fno-ipa-icf"] if whole else []), "-I", str(ROOT / "include"), "-c", src,
                         "-o", os.path.join(wd, "d.o")], capture_output=True, text=True)
     if r.returncode:
         return None, "port compile: " + r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "port compile"

@@ -132,6 +132,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055C858);
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055D22C);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: pointer stepped by a byte count scaled again (x4); fixed to bytes (stride lint) */
 /* equivalent: eq 130/130 seeds, cover 0.88 */
 /* m2c --context */
 extern "C" s32 *func_0055D3D8(s32 arg0, s32 arg1) {
@@ -142,7 +143,7 @@ extern "C" s32 *func_0055D3D8(s32 arg0, s32 arg1) {
 
     temp_4_2 = arg0 + 0x68;
     var_3 = M2C_FIELD(temp_4_2, s32 ***, 4);
-    temp_2 = (M2C_FIELD(temp_4_2, s32 *, 0x10) * 4) + var_3;
+    temp_2 = (s32) ((u8 *)var_3 + (M2C_FIELD(temp_4_2, s32 *, 0x10) * 4));
     if ((s32) (temp_2) == (s32) (var_3)) {
         goto block_4;
     }

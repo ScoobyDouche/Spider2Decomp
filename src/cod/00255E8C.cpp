@@ -372,6 +372,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_0025658C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: f32 * + (n * 4) and + byte offsets scaled twice (x4); fixed to byte arithmetic (stride lint) */
 /* equivalent: eq 110/110 seeds, cover 0.99 */
 extern "C" void func_002566C8(f32 *arg0, f32 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 *var_3;
@@ -402,12 +403,12 @@ loop_3:
         var_2 = arg2 * 4;
     }
     if ((var_8 > 0) && (var_8 < arg2)) {
-        temp_2 = (var_8 * 4) + arg0;
+        temp_2 = (u8 *)arg0 + (var_8 * 4);
         var_f1 = M2C_FIELD(temp_2, f32 *, 0) - M2C_FIELD(temp_2, f32 *, -4);
     } else {
-        var_f1 = fparg1 - (M2C_FIELD(((arg2 * 4) + arg0), f32 *, -4) - *arg0);
+        var_f1 = fparg1 - (M2C_FIELD(((u8 *)arg0 + (arg2 * 4)), f32 *, -4) - *arg0);
     }
-    var_f12 = fparg0 - M2C_FIELD((var_2 + arg0), f32 *, -4);
+    var_f12 = fparg0 - M2C_FIELD(((u8 *)arg0 + var_2), f32 *, -4);
     if (var_f12 < 0.0f) {
         var_f12 += fparg1;
     }
@@ -417,12 +418,12 @@ loop_3:
         var_2_2 = arg2 * 4;
     }
     if ((temp_hi > 0) && (temp_hi < arg2)) {
-        temp_2_2 = (temp_hi * 4) + arg1;
+        temp_2_2 = (u8 *)arg1 + (temp_hi * 4);
         var_f0 = M2C_FIELD(temp_2_2, f32 *, 0) - M2C_FIELD(temp_2_2, f32 *, -4);
     } else {
-        var_f0 = fparg2 - (M2C_FIELD(((arg2 * 4) + arg1), f32 *, -4) - *arg1);
+        var_f0 = fparg2 - (M2C_FIELD(((u8 *)arg1 + (arg2 * 4)), f32 *, -4) - *arg1);
     }
-    if (fparg2 < (M2C_FIELD((var_2_2 + arg1), f32 *, -4) + ((var_f12 / var_f1) * var_f0))) {
+    if (fparg2 < (M2C_FIELD(((u8 *)arg1 + var_2_2), f32 *, -4) + ((var_f12 / var_f1) * var_f0))) {
 
     }
 }
