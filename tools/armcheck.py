@@ -269,7 +269,7 @@ def states(name, need=24, seeds=64):
                 if orig.wild:                      # (see record)
                     continue
                 cpu = orig.cpu
-                out.append(dict(init=init, ints=orig._armcheck_args, floats=orig._armcheck_fargs,
+                out.append(dict(init=init, ints=orig._armcheck_args, his=orig._armcheck_hi, floats=orig._armcheck_fargs,
                                 log=orig.log, calls=rec, sites=dict(orig._armcheck_sites), final=bytes(cpu.ram),
                                 v0=cpu.gpr[2] & M32, f0=cpu.fpr[0] & M32, mode=mode))
                 trace |= cpu.trace
@@ -296,6 +296,9 @@ def _run_init(self, *a, **k):
     st = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i)[0] if sp + 8 * i + 4 <= len(self.cpu.ram) else 0
           for i in range(4)]
     self._armcheck_args = [self.cpu.gpr[r] & M32 for r in range(4, 12)] + st
+    stv = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i + 4)[0] if sp + 8 * i + 8 <= len(self.cpu.ram) else 0
+           for i in range(4)]
+    self._armcheck_hi = [(self.cpu.gpr[r] >> 32) & M32 for r in range(4, 12)] + stv
     self._armcheck_fargs = [self.cpu.fpr[12 + i] & M32 for i in range(8)]
 
 
@@ -308,11 +311,42 @@ def pages(init, base):
             yield o
 
 
+def arm_layout(name, cpp):
+    """How the EE's argument registers map to ARM's core argument words for `name`'s own
+    signature, or None if it has no 64-bit int params: [('lo'|'hi', ee index) or None (pad)].
+    The EE passes each int param in one 64-bit register; ARM gives a 64-bit one an
+    even-aligned register pair (func_003C9804: (u8 *, u64) -> r0, r2:r3)."""
+    import abi_lint as L
+    m = re.search(rf'^extern "C"[^\n(]*\b{name}\s*\(([^()]*)\)\s*\{{', target_text(name, cpp), re.M)
+    if not m:
+        return None
+    cls = [c for c in L.split_params(m.group(1)) if c not in ("f", "d", "...")]
+    if "l" not in cls:
+        return None
+    out, ee = [], 0
+    for c in cls:
+        if c == "l":
+            if len(out) % 2:
+                out.append(None)
+            out += [("lo", ee), ("hi", ee)]
+        else:
+            out.append(("lo", ee))
+        ee += 1
+    while ee < 12 and len(out) < 12:                 # the rest as they come (unused, or the original's leftovers)
+        out.append(("lo", ee)); ee += 1
+    return out[:12]
+
+
 def write_seeds(path, sts, base):
     with open(path, "wb") as f:
         f.write(struct.pack("<I", len(sts)))
         for s in sts:
-            f.write(struct.pack("<12I", *s["ints"]))
+            ints = s["ints"]
+            if s.get("layout"):
+                his = s.get("his") or [0] * 12
+                ints = [0 if x is None else (s["ints"][x[1]] if x[0] == "lo" else his[x[1]]) for x in s["layout"]]
+                ints += [0] * (12 - len(ints))
+            f.write(struct.pack("<12I", *ints))
             fl = (s["floats"] + [0] * 16)[:16]
             f.write(struct.pack("<16I", *fl))
             ps = list(pages(s["init"], base))
@@ -645,6 +679,33 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
 VCALL_RE = re.compile(r"\(\(\s*\w+_V\d+\s*\*\s*\)[^;]*?\)\s*->")
 
 
+_USED = {}
+
+
+def result_used(name):
+    """Does any C++ caller use `name`'s result (a call that isn't a statement of its own)?
+    Declared types say s32 often enough for calls that drop it (func_003C9954)."""
+    if not _USED:
+        alias = {}
+        files = glob.glob(str(ROOT / "src/cod/*.cpp"))
+        texts = {f: Path(f).read_text() for f in files}
+        for f, tx in texts.items():
+            for m in re.finditer(r'\b(\w+)\s*\([^()]*\)\s*__asm__\("(func_[0-9A-F]{8})"\)', tx):
+                alias.setdefault(m.group(2), set()).add((f, m.group(1)))
+        for fn, al in alias.items():
+            used = False
+            for f, a in al:
+                for c in re.finditer(rf"\b{re.escape(a)}\s*\(", texts[f]):
+                    pre = texts[f][texts[f].rfind("\n", 0, c.start()) + 1:c.start()]
+                    if pre.strip() and "extern" not in pre and not pre.strip().endswith(("{", "}", ";")):
+                        used = True
+                        break
+                if used:
+                    break
+            _USED[fn] = used
+    return _USED.get(name, True)
+
+
 def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
     if Q.reads_count(name):
@@ -659,6 +720,10 @@ def check(name, cpp, need=24):
     if not sts:
         return "unsupported", "the original finished no state"
     ret = Q.own_returns(name, target_text(name, cpp), insns)
+    # declared void and no caller uses a result: what's left in $v0 is incidental (func_003C9804's
+    # last unaligned load of its value), not a return value the port must reproduce
+    if re.search(rf'^extern "C"\s+void\s+{name}\s*\(', target_text(name, cpp), re.M) and not result_used(name):
+        ret = set()
     per_site = site_arities(name, cpp, insns)
     fjunk = float_junk(name, insns)
     lits = frozenset(re.findall(r'"((?:[^"\\]|\\.)*)"', target_text(name, cpp)))
@@ -668,6 +733,9 @@ def check(name, cpp, need=24):
         if not exe:
             return "no_build", why
         sp, op = os.path.join(wd, "seeds.bin"), os.path.join(wd, "out.bin")
+        lay = arm_layout(name, cpp)
+        for s_ in sts:
+            s_["layout"] = lay
         write_seeds(sp, sts, base)
         r = subprocess.run(["qemu-arm", exe, str(base_path), sp, op], capture_output=True, text=True, timeout=1800)
         if r.returncode:
