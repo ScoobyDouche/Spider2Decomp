@@ -636,7 +636,8 @@ def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
     if Q.reads_count(name):
         return "unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand"
-    if VCALL_RE.search(target_text(name, cpp)):
+    own = target_text(name, cpp)
+    if VCALL_RE.search(own) or (re.search(r"\bvirtual\b", cpp) and re.search(r"->\s*\w+\s*\(", own)):
         # gcc 2.9 object/vtable layout (vptr after the data, {delta, pfn} entries) that the ARM
         # compiler doesn't reproduce: the port keeps the recompiled copy of such a function until
         # its call sites are rewritten to SM2_VCALL (docs/superpowers/specs/2026-12-12-native-port-design.md §4)
