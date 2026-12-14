@@ -159,22 +159,23 @@ extern "C" void func_001935F0(void *arg0)
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2, arg3 on to func_001EB8D0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" s32 func_00159B50__0019361C(void *) __asm__("func_00159B50");
-extern "C" void func_001EB8D0__0019361C(void *) __asm__("func_001EB8D0");
+extern "C" void func_001EB8D0__0019361C(void *, s32, s32, s32) __asm__("func_001EB8D0");
 extern "C" s32 func_0030E51C__0019361C(s32, M2C_UNK *, void *, M2C_UNK) __asm__("func_0030E51C");
 extern "C" s32 func_0030F1FC__0019361C(s32, M2C_UNK) __asm__("func_0030F1FC");
 extern "C" s32 D_005E1CB8__0019361C __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_0062CEE8__0019361C __asm__("D_0062CEE8");
 extern "C" M2C_UNK func_0019448C__0019361C __asm__("func_0019448C");
 
-extern "C" void *func_0019361C(void *arg0) {
+extern "C" void *func_0019361C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_3;
     void *temp_3_2;
     void *temp_4;
     void *temp_4_2;
 
-    func_001EB8D0__0019361C(arg0);
+    func_001EB8D0__0019361C(arg0, arg1, arg2, arg3);
     M2C_FIELD(arg0, s8 *, 0x168) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062CEE8__0019361C;
     M2C_FIELD(arg0, s32 *, 0x174) = 0;

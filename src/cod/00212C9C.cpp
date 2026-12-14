@@ -4,15 +4,16 @@
 INCLUDE_ASM("asm/nonmatchings/cod/00212C9C", func_00212C9C);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_001C09C8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" M2C_UNK func_001C09C8__00212F88(void *) __asm__("func_001C09C8");
+extern "C" M2C_UNK func_001C09C8__00212F88(void *, s32) __asm__("func_001C09C8");
 extern "C" M2C_UNK D_0063E6B0__00212F88 __asm__("D_0063E6B0");
 
-extern "C" void *func_00212F88(void *arg0) {
+extern "C" void *func_00212F88(void *arg0, s32 arg1) {
     void *temp_3;
     void *temp_4;
 
-    func_001C09C8__00212F88(arg0);
+    func_001C09C8__00212F88(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;

@@ -77,10 +77,11 @@ extern "C" void func_002298E0(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2, arg3, arg4 on to func_001F2544 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_001E78FC__002298FC(void *, s32) __asm__("func_001E78FC");
-extern "C" void func_001F2544__002298FC(void *) __asm__("func_001F2544");
+extern "C" void func_001F2544__002298FC(void *, s32, s32, s32, s32) __asm__("func_001F2544");
 extern "C" s32 func_00457AB0__002298FC(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__002298FC(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00466C58__002298FC(s32, s32, s32) __asm__("func_00466C58");
@@ -88,7 +89,7 @@ extern "C" s32 D_005DED38__002298FC __asm__("D_005DED38");
 extern "C" M2C_UNK D_0063A3F0__002298FC __asm__("D_0063A3F0");
 extern "C" M2C_UNK D_0063A418__002298FC __asm__("D_0063A418");
 
-extern "C" void func_002298FC(void *arg0) {
+extern "C" void func_002298FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s64 sp[2];
     s32 var_2;
     s32 var_2_2;
@@ -99,7 +100,7 @@ extern "C" void func_002298FC(void *arg0) {
     void *temp_3_3;
     void *temp_4;
 
-    func_001F2544__002298FC(arg0);
+    func_001F2544__002298FC(arg0, arg1, arg2, arg3, arg4);
     func_001E78FC__002298FC(M2C_FIELD(arg0, void **, 0x100), D_005DED38__002298FC);
     func_00457AB0__002298FC((s32) sp, (s32) &D_0063A3F0__002298FC, -1);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);

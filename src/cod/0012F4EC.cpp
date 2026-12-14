@@ -101,7 +101,10 @@ extern "C" void func_00130390(void *arg0, f32 fparg0, f32 fparg1) {
         M2C_FIELD(arg0, f32 *, 0x38) = fparg0;
         return;
     }
-    M2C_FIELD(arg0, f32 *, 0x54) = (f32) ((M2C_FIELD(arg0, f32 *, 0x50) - func_001303FC__00130390(arg0)) / fparg1);
+    {   /* the call may change +0x50: call first, then read it (the EE build does; ARM evaluated the read first) */
+        f32 r = func_001303FC__00130390(arg0);
+        M2C_FIELD(arg0, f32 *, 0x54) = (f32) ((M2C_FIELD(arg0, f32 *, 0x50) - r) / fparg1);
+    }
 }
 
 struct Unk001303FC_0;

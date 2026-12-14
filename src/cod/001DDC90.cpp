@@ -267,19 +267,20 @@ extern "C" void func_001DEEA4(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, arg1, arg2 on to func_001C87AC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" int D_005E1CB8;
 extern "C" u8 D_00635AF8;
-extern "C" s32 func_001C87AC__001DEEC0() __asm__("func_001C87AC");
+extern "C" s32 func_001C87AC__001DEEC0(s32, s32, s32) __asm__("func_001C87AC");
 
-extern "C" s32 func_001DEEC0(s32 param_1) {
+extern "C" s32 func_001DEEC0(s32 param_1, s32 arg1, s32 arg2) {
   bool bVar1;
   int iVar2;
   int *piVar3;
   
-  func_001C87AC__001DEEC0();
+  func_001C87AC__001DEEC0(param_1, arg1, arg2);
   piVar3 = (int *)param_1;
   *(u8 *)(piVar3 + 0x16) = 0;
   bVar1 = D_005E1CB8 == 0;

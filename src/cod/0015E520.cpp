@@ -959,13 +959,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_00161E68);
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_00161F88);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_001C09C8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" int func_001C09C8__001620F0(void *) __asm__("func_001C09C8");
+extern "C" int func_001C09C8__001620F0(void *, s32) __asm__("func_001C09C8");
 extern "C" void func_00457A7C__001620F0(void *) __asm__("func_00457A7C");
 extern "C" int D_0062DB60__001620F0 __asm__("D_0062DB60");
 struct R_001620F0 { char pad[0x10]; int *vt; char p2[0x30-0x14]; int x30; char p3[0x4C-0x34]; char m[0x58-0x4C]; char b[8]; };
-extern "C" R_001620F0 *func_001620F0(R_001620F0 *p) {
-  func_001C09C8__001620F0(p); p->vt = &D_0062DB60__001620F0; p->x30 = 0; func_00457A7C__001620F0(p->m);
+extern "C" R_001620F0 *func_001620F0(R_001620F0 *p, s32 arg1) {
+  func_001C09C8__001620F0(p, arg1); p->vt = &D_0062DB60__001620F0; p->x30 = 0; func_00457A7C__001620F0(p->m);
   p->b[0]=0; p->b[1]=0; p->b[2]=0; p->b[3]=0; p->b[4]=0; p->b[5]=0; p->b[6]=0; p->b[7]=0; return p; }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_001620F0);

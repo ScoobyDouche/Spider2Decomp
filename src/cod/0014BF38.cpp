@@ -2,8 +2,9 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_0014BBF4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.98 */
-extern "C" M2C_UNK func_0014BBF4__0014BF38(void *) __asm__("func_0014BBF4");
+extern "C" M2C_UNK func_0014BBF4__0014BF38(void *, s32) __asm__("func_0014BBF4");
 extern "C" M2C_UNK func_003B239C__0014BF38(void *) __asm__("func_003B239C");
 extern "C" M2C_UNK func_003B23C4__0014BF38(void *, void *) __asm__("func_003B23C4");
 extern "C" M2C_UNK func_003B2514__0014BF38(void *, M2C_UNK *) __asm__("func_003B2514");
@@ -19,7 +20,7 @@ extern "C" M2C_UNK D_0062F4C8__0014BF38 __asm__("D_0062F4C8");
 extern "C" M2C_UNK D_006817B8__0014BF38 __asm__("D_006817B8");
 extern "C" M2C_UNK D_006817C8__0014BF38 __asm__("D_006817C8");
 
-extern "C" void *func_0014BF38(void *arg0) {
+extern "C" void *func_0014BF38(void *arg0, s32 arg1) {
     s64 sp[4];
     void *sp20;
     void *sp24;
@@ -41,7 +42,7 @@ extern "C" void *func_0014BF38(void *arg0) {
 
     var_16 = arg0 + 0x80;
     var_18 = 2;
-    func_0014BBF4__0014BF38(arg0);
+    func_0014BBF4__0014BF38(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0062F4C8__0014BF38;
     do {
         var_18 -= 1;

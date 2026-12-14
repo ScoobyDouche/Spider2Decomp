@@ -129,6 +129,7 @@ extern "C" int func_0039AE50(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg2 on to func_0039A400 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code_0039AE58 {
@@ -153,16 +154,16 @@ extern "C" void func_00302A60__0039AE58(void *, void *, s32) __asm__("func_00302
 extern "C" void func_00302DFC__0039AE58(void *, void *) __asm__("func_00302DFC");
 extern "C" void func_00303644__0039AE58(void *, s32) __asm__("func_00303644");
 extern "C" void func_00303668__0039AE58(void *, s32) __asm__("func_00303668");
-extern "C" s32 func_0039A400__0039AE58(void *, s32) __asm__("func_0039A400");
+extern "C" s32 func_0039A400__0039AE58(void *, s32, s32) __asm__("func_0039A400");
 extern "C" void func_0039E0C4__0039AE58(void *) __asm__("func_0039E0C4");
 
-extern "C" void * func_0039AE58(void *param_1) {
+extern "C" void * func_0039AE58(void *param_1, s32 arg1, s32 arg2) {
   void *pvVar1;
   int iVar2;
   s32 lVar3;
   int *piVar4;
   
-  lVar3 = func_0039A400__0039AE58(*(void **)((int)param_1 + 0x3f8),(s32)(int)param_1);
+  lVar3 = func_0039A400__0039AE58(*(void **)((int)param_1 + 0x3f8),(s32)(int)param_1, arg2);
   piVar4 = (int *)lVar3;
   pvVar1 = (void *)(**(code_0039AE58 **)(*piVar4 + 0x234))((int)piVar4 + (int)*(short *)(*piVar4 + 0x230));
   func_002FFD00__0039AE58(pvVar1,(u32)((*(u32 *)((int)param_1 + 0x11c) & 0x4000) == 0));

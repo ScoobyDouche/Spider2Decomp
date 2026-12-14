@@ -154,6 +154,7 @@ extern "C" void func_003CDB04(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: s32 * + (n * 8) scaled twice (x4); fixed to bytes (ARM audit) */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 D_005E1AC8__003CDB20 __asm__("D_005E1AC8");
@@ -168,7 +169,7 @@ extern "C" s32 func_003CDB20(void *arg0, void *arg1) {
         M2C_FIELD(arg1, s32 *, 0x84) = (s32) D_005E1AC8__003CDB20;
         sp0 = arg1;
         sp4 = M2C_FIELD(arg0, s32 *, 8);
-        M2C_UFIELD(((*D_005E2930__003CDB20 * 8) + D_005E2930__003CDB20), 4) = M2C_ULD(sp0);
+        M2C_UFIELD(((u8 *)D_005E2930__003CDB20 + (*D_005E2930__003CDB20 * 8)), 4) = M2C_ULD(sp0);
         *D_005E2930__003CDB20 += 1;
     }
     return 0;

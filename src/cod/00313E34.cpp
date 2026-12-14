@@ -943,6 +943,7 @@ extern "C" void func_00315DE4(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_00313470 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 struct A_00315DEC {
     s32 *data;
@@ -951,11 +952,11 @@ struct A_00315DEC {
     bool multi() { return n >= 2; }
     s32 get() { return multi() ? data[idx] : (s32)data; }
 };
-extern "C" M2C_UNK func_00313470__00315DEC(A_00315DEC *) __asm__("func_00313470");
+extern "C" M2C_UNK func_00313470__00315DEC(A_00315DEC *, s32) __asm__("func_00313470");
 
-extern "C" void func_00315DEC(void *arg0) {
+extern "C" void func_00315DEC(void *arg0, s32 arg1) {
     A_00315DEC *a = (A_00315DEC *)((u8 *)arg0 + 0xA8);
-    func_00313470__00315DEC(a);
+    func_00313470__00315DEC(a, arg1);
     if (a->get() != 0) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x100;
     } else {

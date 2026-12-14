@@ -4,14 +4,15 @@
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028ABA8);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg0 on to func_0013E0E4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code(...);
 extern "C" s64 D_00683448;
-extern "C" s32 func_0013E0E4__0028AFAC() __asm__("func_0013E0E4");
+extern "C" s32 func_0013E0E4__0028AFAC(s32) __asm__("func_0013E0E4");
 extern "C" s32 func_00419D04__0028AFAC(void *) __asm__("func_00419D04");
 
-extern "C" u32 func_0028AFAC() {
+extern "C" u32 func_0028AFAC(s32 arg0) {
   int *piVar1;
   u32 uVar2;
   s64 lVar3;
@@ -21,7 +22,7 @@ extern "C" u32 func_0028AFAC() {
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
-  piVar1 = (int *)func_0013E0E4__0028AFAC();
+  piVar1 = (int *)func_0013E0E4__0028AFAC(arg0);
   auStack_20[0] = (**(code **)(*piVar1 + 0x48c))((int)piVar1 + (int)*(short *)(*piVar1 + 0x488),2);
   lVar3 = func_00419D04__0028AFAC(auStack_20);
   uVar2 = 0;

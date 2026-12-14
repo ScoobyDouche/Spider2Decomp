@@ -73,20 +73,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BA94);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2, arg3, arg4, arg5, arg6, arg7 on to func_0055A6F4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_0055A6F4__0055BBE4(s32) __asm__("func_0055A6F4");
+extern "C" s32 func_0055A6F4__0055BBE4(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0055A6F4");
 extern "C" s32 func_0055BA94__0055BBE4(s32, s32, s32, void *) __asm__("func_0055BA94");
 extern "C" s32 func_0055C2AC__0055BBE4(s32) __asm__("func_0055C2AC");
 
-extern "C" u32 func_0055BBE4(s32 param_1) {
+extern "C" u32 func_0055BBE4(s32 param_1, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
   s32 lVar1;
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
   
   auStack_20[0] = 0;
-  func_0055A6F4__0055BBE4(0x67c9a8);
+  func_0055A6F4__0055BBE4(0x67c9a8, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
   lVar1 = func_0055BA94__0055BBE4(0,0,param_1,auStack_20);
   if ((lVar1 == 0) || (lVar1 = func_0055BA94__0055BBE4(4,4,param_1,auStack_20), lVar1 == 0)) {
     auStack_20[0] = 0xffffffff;

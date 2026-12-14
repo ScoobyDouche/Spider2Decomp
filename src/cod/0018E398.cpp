@@ -12,16 +12,17 @@ extern "C" void func_0018E5F0(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, arg1, arg2 on to func_00191C0C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" void func_00181174__0018E61C(void *) __asm__("func_00181174");
-extern "C" void func_00191C0C__0018E61C() __asm__("func_00191C0C");
+extern "C" void func_00191C0C__0018E61C(s32, s32, s32) __asm__("func_00191C0C");
 
-extern "C" void func_0018E61C(s32 param_1) {
+extern "C" void func_0018E61C(s32 param_1, s32 arg1, s32 arg2) {
   int iVar1;
   
-  func_00191C0C__0018E61C();
+  func_00191C0C__0018E61C(param_1, arg1, arg2);
   func_00181174__0018E61C(param_1);
   iVar1 = (int)param_1;
   *(u32 *)(iVar1 + 0xdc) = 0;

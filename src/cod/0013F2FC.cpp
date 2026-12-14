@@ -544,16 +544,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140AB0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg0, arg1, arg2 on to func_001402D0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__00140D4C(...);
 extern "C" float D_006292BC__00140D4C __asm__("D_006292BC");
-extern "C" float func_001402D0__00140D4C() __asm__("func_001402D0");
+extern "C" float func_001402D0__00140D4C(s32, s32, s32) __asm__("func_001402D0");
 
-extern "C" bool func_00140D4C(float param_1) {
+extern "C" bool func_00140D4C(float param_1, s32 arg0, s32 arg1, s32 arg2) {
   float fVar1;
   
-  fVar1 = (float)func_001402D0__00140D4C();
+  fVar1 = (float)func_001402D0__00140D4C(arg0, arg1, arg2);
   return M2C_ABS(fVar1) <= param_1 * D_006292BC__00140D4C;
 }
 #else
@@ -561,16 +562,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140D4C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg0, arg1, arg2 on to func_001406C0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__00140D98(...);
 extern "C" float D_006292C0__00140D98 __asm__("D_006292C0");
-extern "C" float func_001406C0__00140D98() __asm__("func_001406C0");
+extern "C" float func_001406C0__00140D98(s32, s32, s32) __asm__("func_001406C0");
 
-extern "C" bool func_00140D98(float param_1) {
+extern "C" bool func_00140D98(float param_1, s32 arg0, s32 arg1, s32 arg2) {
   float fVar1;
   
-  fVar1 = (float)func_001406C0__00140D98();
+  fVar1 = (float)func_001406C0__00140D98(arg0, arg1, arg2);
   return M2C_ABS(fVar1) <= param_1 * D_006292C0__00140D98;
 }
 #else

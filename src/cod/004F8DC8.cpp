@@ -63,15 +63,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F913C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg6, arg7 on to func_003FCFB8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 26/26 seeds, cover 1.00 */
-extern "C" M2C_UNK func_003FCFB8__004F91A4(void *, M2C_UNK, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *) __asm__("func_003FCFB8");
+extern "C" M2C_UNK func_003FCFB8__004F91A4(void *, M2C_UNK, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *, s32, s32) __asm__("func_003FCFB8");
 extern "C" s32 func_004D3358__004F91A4(void *, s32 *, M2C_UNK, M2C_UNK) __asm__("func_004D3358");
 extern "C" void *func_004F913C__004F91A4(s32) __asm__("func_004F913C");
 extern "C" M2C_UNK D_0060A698__004F91A4 __asm__("D_0060A698");
 extern "C" M2C_UNK D_00679610__004F91A4 __asm__("D_00679610");
 extern "C" M2C_UNK D_00679618__004F91A4 __asm__("D_00679618");
 
-extern "C" void *func_004F91A4(void **arg0, s32 arg1) {
+extern "C" void *func_004F91A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     u8 _sm2f[0x120] __attribute__((aligned(16)));
     s64 (&sp)[32] = *(s64 (*)[32])(_sm2f + 0x0);
     s32 &sp100 = *(s32 *)(_sm2f + 0x100);
@@ -79,7 +80,7 @@ extern "C" void *func_004F91A4(void **arg0, s32 arg1) {
     void *temp_2;
     void *temp_3;
 
-    func_003FCFB8__004F91A4(sp, 0x100, &D_00679610__004F91A4, &D_0060A698__004F91A4, arg1 + 4, &D_00679618__004F91A4);
+    func_003FCFB8__004F91A4(sp, 0x100, &D_00679610__004F91A4, &D_0060A698__004F91A4, arg1 + 4, &D_00679618__004F91A4, arg6, arg7);
     if (func_004D3358__004F91A4(sp, &sp100, 0x10, 0) == 0) {
         return NULL;
     }

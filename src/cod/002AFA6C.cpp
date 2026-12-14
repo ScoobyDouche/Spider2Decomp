@@ -408,8 +408,9 @@ extern "C" void func_002B0D58(T002B0D58 *p, f32 dt) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1, arg2 on to func_001C87AC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_001C87AC__002B0E08(void *) __asm__("func_001C87AC");
+extern "C" void func_001C87AC__002B0E08(void *, s32, s32) __asm__("func_001C87AC");
 extern "C" void func_00301784__002B0E08(void *) __asm__("func_00301784");
 extern "C" void func_003B23C4__002B0E08(s32, M2C_UNK *) __asm__("func_003B23C4");
 extern "C" void func_003B2608__002B0E08(s32, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
@@ -421,7 +422,7 @@ extern "C" M2C_UNK D_006438D8__002B0E08 __asm__("D_006438D8");
 extern "C" M2C_UNK D_006472C8__002B0E08 __asm__("D_006472C8");
 extern "C" M2C_UNK D_00684030__002B0E08 __asm__("D_00684030");
 
-extern "C" void *func_002B0E08(void *arg0) {
+extern "C" void *func_002B0E08(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_16;
     s32 temp_18;
     s32 temp_19;
@@ -429,7 +430,7 @@ extern "C" void *func_002B0E08(void *arg0) {
     temp_16 = arg0 + 0x58;
     temp_18 = arg0 + 0xB8;
     temp_19 = arg0 + 0xC4;
-    func_001C87AC__002B0E08(arg0);
+    func_001C87AC__002B0E08(arg0, arg1, arg2);
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006472C8__002B0E08;
     func_003B2608__002B0E08(temp_16, &D_006438D8__002B0E08, 0x2C);
     func_00301784__002B0E08(arg0 + 0x78);

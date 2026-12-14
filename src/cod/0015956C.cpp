@@ -4,12 +4,13 @@
 extern "C" M2C_UNK func_00159E94__ext() __asm__("func_00159E94");
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg7 on to func_003F4990 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.95 */
-extern "C" M2C_UNK func_003F4990__0015956C(void *, s32, M2C_UNK *, M2C_UNK *, s32, void *, M2C_UNK *) __asm__("func_003F4990");
+extern "C" M2C_UNK func_003F4990__0015956C(void *, s32, M2C_UNK *, M2C_UNK *, s32, void *, M2C_UNK *, s32) __asm__("func_003F4990");
 extern "C" M2C_UNK D_00628E68__0015956C __asm__("D_00628E68");
 extern "C" M2C_UNK D_00629E68__0015956C __asm__("D_00629E68");
 
-extern "C" void *func_0015956C(void *arg0, s32 arg1, void *arg2, M2C_UNK *arg3) {
+extern "C" void *func_0015956C(void *arg0, s32 arg1, void *arg2, M2C_UNK *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     struct { f32 x, y, z; } spv0;
     s8 sp10[16];
     M2C_UNK *var_7;
@@ -25,7 +26,7 @@ extern "C" void *func_0015956C(void *arg0, s32 arg1, void *arg2, M2C_UNK *arg3) 
     if (var_7 == NULL) {
         var_7 = &D_00628E68__0015956C;
     }
-    func_003F4990__0015956C(arg2, (s32) sp10[0], &D_00629E68__0015956C, var_7, arg1 + 0x18, arg2, &D_00629E68__0015956C);
+    func_003F4990__0015956C(arg2, (s32) sp10[0], &D_00629E68__0015956C, var_7, arg1 + 0x18, arg2, &D_00629E68__0015956C, arg7);
     M2C_FIELD(arg0, f32 *, 0) = spv0.x;
     M2C_FIELD(arg0, f32 *, 4) = spv0.y;
     M2C_FIELD(arg0, f32 *, 8) = spv0.z;

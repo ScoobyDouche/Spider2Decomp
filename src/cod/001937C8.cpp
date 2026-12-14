@@ -404,6 +404,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019502C);
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00195048);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, arg1, arg2, arg3 on to func_001E8720 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__00195DB0(...);
@@ -422,9 +423,9 @@ extern "C" u32 D_0062BAE8__00195DB0 __asm__("D_0062BAE8");
 extern "C" u32 D_0062BAF0__00195DB0 __asm__("D_0062BAF0");
 extern "C" u32 D_0062BAF4__00195DB0 __asm__("D_0062BAF4");
 extern "C" u8 D_0062C938__00195DB0 __asm__("D_0062C938");
-extern "C" s32 * func_001E8720__00195DB0() __asm__("func_001E8720");
+extern "C" s32 * func_001E8720__00195DB0(s32, s32, s32, s32) __asm__("func_001E8720");
 
-extern "C" s32 func_00195DB0(s32 param_1) {
+extern "C" s32 func_00195DB0(s32 param_1, s32 arg1, s32 arg2, s32 arg3) {
   u32 uVar1;
   u32 uVar2;
   u32 uVar3;
@@ -444,7 +445,7 @@ extern "C" s32 func_00195DB0(s32 param_1) {
   int iVar17;
   int iVar18;
   
-  func_001E8720__00195DB0();
+  func_001E8720__00195DB0(param_1, arg1, arg2, arg3);
   iVar18 = (int)param_1;
   *(u8 **)(iVar18 + 0x10) = &D_0062C938__00195DB0;
   *(u32 *)(iVar18 + 300) = 0;

@@ -2,18 +2,19 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, arg1, arg2 on to func_00313808 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__0033BC90(...);
 extern "C" int D_005E1CB8__0033BC90 __asm__("D_005E1CB8");
 extern "C" u8 D_0064FB48__0033BC90 __asm__("D_0064FB48");
-extern "C" s32 * func_00313808__0033BC90() __asm__("func_00313808");
+extern "C" s32 * func_00313808__0033BC90(s32, s32, s32) __asm__("func_00313808");
 
-extern "C" s32 func_0033BC90(s32 param_1) {
+extern "C" s32 func_0033BC90(s32 param_1, s32 arg1, s32 arg2) {
   bool bVar1;
   u32 *puVar2;
   
-  func_00313808__0033BC90();
+  func_00313808__0033BC90(param_1, arg1, arg2);
   puVar2 = (u32 *)param_1;
   *(u8 *)(puVar2 + 0x34) = 0;
   bVar1 = D_005E1CB8__0033BC90 == 0;

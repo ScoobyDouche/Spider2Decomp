@@ -87,13 +87,14 @@ extern "C" s32 func_00457D28(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg4, arg5, arg6, arg7 on to func_003FCFB8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" int func_003FCFB8__00457D84(char *, s32, const char *, const char *) __asm__("func_003FCFB8");
+extern "C" int func_003FCFB8__00457D84(char *, s32, const char *, const char *, s32, s32, s32, s32) __asm__("func_003FCFB8");
 extern "C" void func_00457B38__00457D84(void *, const char *, s32) __asm__("func_00457B38");
 extern "C" const char D_0066A598[];
-extern "C" void *func_00457D84(void *self, const char *s) {
+extern "C" void *func_00457D84(void *self, const char *s, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
   char buf[1024];
-  func_003FCFB8__00457D84(buf, sizeof(buf), D_0066A598, s);
+  func_003FCFB8__00457D84(buf, sizeof(buf), D_0066A598, s, arg4, arg5, arg6, arg7);
   func_00457B38__00457D84(self, buf, -1);
   return self;
 }

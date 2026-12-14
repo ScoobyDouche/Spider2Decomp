@@ -397,12 +397,13 @@ extern "C" s32 func_002E3F58(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_002E2410 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_002E2410__002E3F64(void *) __asm__("func_002E2410");
+extern "C" void func_002E2410__002E3F64(void *, s32) __asm__("func_002E2410");
 extern "C" M2C_UNK D_00646128__002E3F64 __asm__("D_00646128");
 
-extern "C" void *func_002E3F64(void *arg0) {
-    func_002E2410__002E3F64(arg0);
+extern "C" void *func_002E3F64(void *arg0, s32 arg1) {
+    func_002E2410__002E3F64(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
     M2C_FIELD(arg0, s8 *, 0x104) = 0;
     M2C_FIELD(arg0, s8 *, 0x105) = 0;

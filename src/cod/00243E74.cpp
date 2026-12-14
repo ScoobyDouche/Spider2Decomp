@@ -661,14 +661,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/00243E74", func_0024684C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_001C09C8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.96 */
-extern "C" M2C_UNK func_001C09C8__00246928(void *) __asm__("func_001C09C8");
+extern "C" M2C_UNK func_001C09C8__00246928(void *, s32) __asm__("func_001C09C8");
 extern "C" M2C_UNK func_003FCC74__00246928(void *, M2C_UNK *, void *, void *, void *, void *, void *, void *) __asm__("func_003FCC74");
 extern "C" M2C_UNK D_0063BE88__00246928 __asm__("D_0063BE88");
 extern "C" M2C_UNK D_00682990__00246928 __asm__("D_00682990");
 extern "C" M2C_UNK D_006829A0__00246928 __asm__("D_006829A0");
 
-extern "C" void *func_00246928(void *arg0) {
+extern "C" void *func_00246928(void *arg0, s32 arg1) {
     void *temp_10;
     void *temp_11;
     void *temp_6;
@@ -676,7 +677,7 @@ extern "C" void *func_00246928(void *arg0) {
     void *temp_8;
     void *temp_9;
 
-    func_001C09C8__00246928(arg0);
+    func_001C09C8__00246928(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063BE88__00246928;
     temp_11 = arg0 + 0x34;

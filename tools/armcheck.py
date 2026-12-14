@@ -543,7 +543,7 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
-def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None):
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset()):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
                 4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
@@ -625,6 +625,13 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 # compared that word against the original with the same frame
                 if b"\xa5\xa5\xa5\xa5" in (g, w) and init[o + k:o + k + 4] != b"\xa5\xa5\xa5\xa5":
                     continue
+                # a pointer to a string literal: the port's own copy of it. Accepted when the
+                # original's points at that string in RAM and the function's C++ has the literal
+                # (func_0015E520 stores "SHOCK CONE")
+                if gi >= 0x60000000 and RAM_LO <= wi < R.RAM and lits:
+                    sv = Q.cstr(fin, wi) if wi < len(fin) else None
+                    if sv and (sv.decode("latin-1") if isinstance(sv, bytes) else sv) in lits:
+                        continue
                 return f"memory {o + k:08x}: {g.hex()} != {w.hex()}"
     return None
 
@@ -648,6 +655,7 @@ def check(name, cpp, need=24):
     ret = Q.own_returns(name, target_text(name, cpp), insns)
     per_site = site_arities(name, cpp, insns)
     fjunk = float_junk(name, insns)
+    lits = frozenset(re.findall(r'"((?:[^"\\]|\\.)*)"', target_text(name, cpp)))
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
         exe, why = build(name, cpp, wd)
@@ -661,7 +669,7 @@ def check(name, cpp, need=24):
         res = read_out(op, len(sts))
     for i, (s, x) in enumerate(zip(sts, res)):
         own = target_text(name, cpp)
-        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk)
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits)
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"

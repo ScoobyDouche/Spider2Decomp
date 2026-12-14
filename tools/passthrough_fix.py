@@ -29,7 +29,8 @@ import autodecomp as A
 import eqcheck as Q
 
 APPLY = "--apply" in sys.argv
-EXACT = "--exact" in sys.argv          # exact-match callers instead (check each file with ninja: tools/passthrough_exact.sh)
+EXACT = "--exact" in sys.argv
+WIDEN = "--widen" in sys.argv          # caller lacks the param but reads it itself (arity.py): add it to its definition          # exact-match callers instead (check each file with ninja: tools/passthrough_exact.sh)
 
 
 def int_params(params):
@@ -119,6 +120,19 @@ def main():
                     ok = False; why = "past $t3"; break
                 if any(st[pc][reg] != frozenset("E") for pc in sites):
                     ok = False; why = "not the caller's own incoming register on every path"; break
+                if j >= len(mine) and WIDEN and ar.get(caller, (0, 0))[0] > j \
+                        and all(x[2] == "i" for x in mine) and len(mine) <= j \
+                        and not re.search(rf"\barg{j}\b", scope[d.end():]):
+                    # forwarding chain: the caller receives it too (its own code reads it) but its C++
+                    # never named it (func_001935F0 -> func_001F2544, 5 args): widen the caller
+                    while len(mine) < j:
+                        k = len(mine)
+                        if re.search(rf"\barg{k}\b", scope[d.end():]):
+                            break
+                        mine.append((f"arg{k}", "s32", "i", "new"))
+                    if len(mine) < j:
+                        ok = False; why = "caller's C++ has no such int param"; break
+                    mine.append((f"arg{j}", "s32", "i", "new"))
                 if j >= len(mine) or mine[j][0] is None or mine[j][2] != "i":
                     ok = False; why = "caller's C++ has no such int param"; break
                 add.append(mine[j][:2])
@@ -126,8 +140,9 @@ def main():
                 report[why] += 1
                 detail.append((why, caller, callee))
                 continue
-            report["fixable: passes on its own argument"] += 1
-            edits[f].append((caller, alias, callee, add))
+            widen = [(x[0], x[1]) for x in mine if len(x) > 3]
+            report["fixable: widens the caller" if widen else "fixable: passes on its own argument"] += 1
+            edits[f].append((caller, alias, callee, add, widen))
     for k, v in report.most_common():
         print(f"{v:5d}  {k}")
     if "-v" in sys.argv:
@@ -138,7 +153,7 @@ def main():
     changed = []
     for f, lst in edits.items():
         t = Path(f).read_text()
-        for caller, alias, callee, add in lst:
+        for caller, alias, callee, add, widen in lst:
             if EXACT:
                 own = __import__("armcheck").own_text(t, caller)
                 dm0 = re.search(rf'extern "C"[^\n;]*\b{re.escape(alias)}\s*\([^()]*\)\s*__asm__\("{callee}"\);', t)
@@ -159,6 +174,16 @@ def main():
             types = ", ".join(ty for _, ty in add)
             newp = types if old in ("", "void") else old + ", " + types
             b = b[:dm.start(2)] + newp + b[dm.end(2):]
+            # a widened caller's definition gains the params it receives (once)
+            if widen:
+                dd = re.search(rf'(^extern "C"[^\n(]*\b{caller}\s*\()([^()]*)(\)\s*\{{)', b, re.M)
+                if not dd:
+                    continue
+                have = dd.group(2).strip()
+                need = [f"{ty} {nm}" for nm, ty in widen if not re.search(rf"\b{nm}\b", have)]
+                if need:
+                    newd = ", ".join(need) if have in ("", "void") else have + ", " + ", ".join(need)
+                    b = b[:dd.start(2)] + newd + b[dd.end(2):]
             # every call gains the caller's own params
             for i, j in reversed(call_spans(b, alias)):
                 args = b[i:j].strip()

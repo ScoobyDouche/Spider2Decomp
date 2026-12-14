@@ -13,7 +13,7 @@ extern "C" void func_003B239C__0014BBF4(void *) __asm__("func_003B239C");
 extern "C" void func_003B2608__0014BBF4(void *, s32, s32) __asm__("func_003B2608");
 
 extern "C" u8 D_006290A0__0014BBF4 __asm__("D_006290A0");
-extern "C" void * func_0014BBF4(void *param_1,s64 param_2) {
+extern "C" void * func_0014BBF4(void *param_1,s32 param_2) {   /* 2026-12-14: was s64; callers pass 32-bit (abi_lint) */
   u32 uVar1;
   
   func_00159608__0014BBF4(param_1,0);

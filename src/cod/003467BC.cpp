@@ -1114,16 +1114,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A4B0);
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A5A0);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg1 on to func_003475AC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_003475AC__0034A690(void *) __asm__("func_003475AC");
+extern "C" void func_003475AC__0034A690(void *, s32) __asm__("func_003475AC");
 extern "C" M2C_UNK D_00658DE0__0034A690 __asm__("D_00658DE0");
 
 struct V3_0034A690 { f32 x, y, z; };
-extern "C" void *func_0034A690(void *arg0) {
+extern "C" void *func_0034A690(void *arg0, s32 arg1) {
     V3_0034A690 t;
     V3_0034A690 *d;
 
-    func_003475AC__0034A690(arg0);
+    func_003475AC__0034A690(arg0, arg1);
     *(s32 *)&t.x = 0;
     *(s32 *)&t.z = 0;
     d = (V3_0034A690 *)((char *)arg0 + 0x80);

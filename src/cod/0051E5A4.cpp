@@ -8,10 +8,11 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0051E5A4", D_0067AAD8);
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051E5A4);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own arg5, arg6, arg7 on to func_003FCFB8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code_0051ECD0(...);
-extern "C" void func_003FCFB8__0051ECD0(s32, int, s32, s32, s32) __asm__("func_003FCFB8");
+extern "C" void func_003FCFB8__0051ECD0(s32, int, s32, s32, s32, s32, s32, s32) __asm__("func_003FCFB8");
 extern "C" s32 func_004D3358__0051ECD0(s32, u32 *, s32, s32) __asm__("func_004D3358");
 extern "C" void func_004D3480__0051ECD0(void *, s32) __asm__("func_004D3480");
 extern "C" s32 func_004D34D4__0051ECD0(s32, s32, s32) __asm__("func_004D34D4");
@@ -20,7 +21,7 @@ extern "C" s32 func_0051E5A4__0051ECD0(s32, s32) __asm__("func_0051E5A4");
 
 extern "C" u8 D_0067AAF8;
 extern "C" u8 D_00612090;
-extern "C" s64 * func_0051ECD0(int *param_1,s64 *param_2) {
+extern "C" s64 * func_0051ECD0(int *param_1,s64 *param_2, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
   s64 *puVar1;
   s64 lVar2;
   s64 *puVar3;
@@ -29,7 +30,7 @@ extern "C" s64 * func_0051ECD0(int *param_1,s64 *param_2) {
   u8 _frame[0x130] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_130)[256] = *(u8 (*)[256])(_frame + 0x0);
   
-  func_003FCFB8__0051ECD0(auStack_130,0x100,((s32)&D_0067AAF8),((s32)&D_00612090),(int)param_2 + 4);
+  func_003FCFB8__0051ECD0(auStack_130,0x100,((s32)&D_0067AAF8),((s32)&D_00612090),(int)param_2 + 4, arg5, arg6, arg7);
   puVar1 = (s64 *)func_004D34D4__0051ECD0(0x48,4,0);
   iVar5 = 3;
   puVar4 = param_2;

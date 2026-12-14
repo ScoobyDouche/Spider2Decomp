@@ -88,6 +88,7 @@ extern "C" void func_001DBAC8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_1, arg1, arg2 on to func_001C87AC explicitly (tools/passthrough_fix.py) */
 /* 2026-12-14: 64-bit params made 32-bit to match callers (ARM passes 64-bit ints in register pairs; tools/abi_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
@@ -98,14 +99,14 @@ extern "C" u32 D_006321A8__001DBAF0 __asm__("D_006321A8");
 extern "C" u32 D_006321B0__001DBAF0 __asm__("D_006321B0");
 extern "C" u32 D_006321B4__001DBAF0 __asm__("D_006321B4");
 extern "C" u8 D_00636358__001DBAF0 __asm__("D_00636358");
-extern "C" s32 func_001C87AC__001DBAF0() __asm__("func_001C87AC");
+extern "C" s32 func_001C87AC__001DBAF0(s32, s32, s32) __asm__("func_001C87AC");
 
-extern "C" s64 func_001DBAF0(s32 param_1) {
+extern "C" s64 func_001DBAF0(s32 param_1, s32 arg1, s32 arg2) {
   int iVar1;
   u32 uVar2;
   int iVar3;
   
-  func_001C87AC__001DBAF0();
+  func_001C87AC__001DBAF0(param_1, arg1, arg2);
   iVar1 = D_005E1CB8__001DBAF0;
   iVar3 = (int)param_1;
   *(u32 *)(iVar3 + 0x70) = 0;
