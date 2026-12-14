@@ -12,7 +12,7 @@
  *
  *   harness BASE.bin SEEDS.bin OUT.bin      (TARGET is the function, -DTARGET=func_X)
  *
- * SEEDS.bin: u32 count, then per state: u32 ints[8], u32 floats[16], u32 npages,
+ * SEEDS.bin: u32 count, then per state: u32 ints[12] (8 regs + 4 EE stack args), u32 floats[16], u32 npages,
  *   {u32 addr, u8[4096]}*, u32 ncalls, {u32 v0, u32 f0, u32 nscr, {u32 addr, u32 len, u8[len]}*}*
  * OUT.bin per state: u32 status, fault_addr, fault_pc, r0, s0, u32 nlog, entries, u32 npages, {u32 addr, u8[4096]}*
  *   entry: u32 kind=0, pc, r[4], stack[8], s[16], 12 x {u32 class, u32 len, u8[len]}
@@ -45,9 +45,11 @@ __asm__(".text\n.arm\n.global tramp\ntramp:\n"
         "mov r4, r0\nmov r5, r1\nmov r6, r3\n"
         "mov r8, sp\nldr r7, =new_sp\nldr sp, [r7]\n"
         "vldmia r2, {s0-s15}\n"
-        "sub sp, sp, #16\n"
+        "sub sp, sp, #32\n"            /* args 5-12 on ARM's stack (AAPCS: 4-byte slots) */
         "ldr r0, [r5, #16]\nstr r0, [sp]\nldr r0, [r5, #20]\nstr r0, [sp, #4]\n"
         "ldr r0, [r5, #24]\nstr r0, [sp, #8]\nldr r0, [r5, #28]\nstr r0, [sp, #12]\n"
+        "ldr r0, [r5, #32]\nstr r0, [sp, #16]\nldr r0, [r5, #36]\nstr r0, [sp, #20]\n"
+        "ldr r0, [r5, #40]\nstr r0, [sp, #24]\nldr r0, [r5, #44]\nstr r0, [sp, #28]\n"
         "ldm r5, {r0-r3}\n"
         "blx r4\n"
         "mov sp, r8\n"
@@ -96,7 +98,10 @@ static void on_segv(int sig, siginfo_t *si, void *ctx) {
     ucontext_t *uc = ctx;
     mcontext_t *m = &uc->uc_mcontext;
     u32 pc = m->arm_pc;
-    if ((uintptr_t)si->si_addr != pc || pc >= bin_lo || in_handler) {   /* a data access: the draft faulted */
+    /* a data access, or a jump into the harness's own code/stack: the draft faulted. A jump anywhere
+       else (PS2 RAM, or unmapped like 0xbf800000 = -1.0f from a seeded vtable slot) is a call, as the
+       PS2 side logs it (2026-12-14: 61 of 76 audit "faults" were such vcalls) */
+    if ((uintptr_t)si->si_addr != pc || (pc >= bin_lo && pc < STK_LO + STK_LEN) || in_handler) {
         if (in_handler) { loglen = entry_start; in_handler = 0; }  /* (no half-written entry) */
         status = 1; fault_addr = (u32)(uintptr_t)si->si_addr; fault_pc = pc;
         siglongjmp(jb, 1);
@@ -190,8 +195,8 @@ int main(int argc, char **argv) {
     signal(SIGALRM, on_alarm);
     u32 nstates = rd32(in);
     for (u32 st = 0; st < nstates; st++) {
-        u32 ints[8], flts[16], res[2] = {0, 0};
-        rd(ints, 32, in);
+        u32 ints[12], flts[16], res[2] = {0, 0};
+        rd(ints, 48, in);
         rd(flts, 64, in);
         memcpy(ram, base, len);
         memset(hw, 0, 0x2000000);

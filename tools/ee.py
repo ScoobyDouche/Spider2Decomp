@@ -56,6 +56,12 @@ def b2f(b):
     return struct.unpack("<f", struct.pack("<I", b))[0]
 
 
+def fz(b):
+    """An FPU result: the EE flushes a denormal to signed zero (2026-12-14: func_0015282C's
+    4.8e-38 * 0.01 stayed a denormal here; the EE and ARM with FPSCR.FZ store 0)."""
+    return b & 0x80000000 if (b & 0x7F800000) == 0 else b
+
+
 def rnd(f):
     """Round a Python float to f32 (with EE clamping)."""
     return b2f(f2b(f))
@@ -524,7 +530,7 @@ class EE:
             return b2f(F[r])
 
         def put(r, v):
-            F[r] = f2b(v)
+            F[r] = fz(f2b(v))
 
         ops = {
             0x00: lambda: put(fd, S(fs) + S(ft)),
@@ -537,13 +543,13 @@ class EE:
             0x06: lambda: F.__setitem__(fd, F[fs]),
             0x07: lambda: F.__setitem__(fd, F[fs] ^ 0x80000000),
             0x16: lambda: put(fd, S(fs) / (abs(S(ft)) ** 0.5) if S(ft) != 0 else 3.4028234663852886e38),
-            0x18: lambda: setattr(cpu, "acc", f2b(S(fs) + S(ft))),
-            0x19: lambda: setattr(cpu, "acc", f2b(S(fs) - S(ft))),
-            0x1A: lambda: setattr(cpu, "acc", f2b(S(fs) * S(ft))),
+            0x18: lambda: setattr(cpu, "acc", fz(f2b(S(fs) + S(ft)))),
+            0x19: lambda: setattr(cpu, "acc", fz(f2b(S(fs) - S(ft)))),
+            0x1A: lambda: setattr(cpu, "acc", fz(f2b(S(fs) * S(ft)))),
             0x1C: lambda: put(fd, b2f(cpu.acc) + S(fs) * S(ft)),
             0x1D: lambda: put(fd, b2f(cpu.acc) - S(fs) * S(ft)),
-            0x1E: lambda: setattr(cpu, "acc", f2b(b2f(cpu.acc) + S(fs) * S(ft))),
-            0x1F: lambda: setattr(cpu, "acc", f2b(b2f(cpu.acc) - S(fs) * S(ft))),
+            0x1E: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) + S(fs) * S(ft)))),
+            0x1F: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) - S(fs) * S(ft)))),
             0x24: lambda: F.__setitem__(fd, int(max(-2**31, min(2**31 - 1, int(S(fs))))) & M32),
             0x28: lambda: put(fd, max(S(fs), S(ft))),
             0x29: lambda: put(fd, min(S(fs), S(ft))),

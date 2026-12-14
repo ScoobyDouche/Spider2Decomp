@@ -66,12 +66,12 @@ def base_image():
     return ram, p
 
 
-def draft_for(name, path=None):
+def draft_for(name, path=None, src=False):
     if path:
         t = Path(path).read_text()
         return t.split("*/\n", 1)[1] if t.startswith("/* source") else t
     d = ROOT / f"build/repair/{name}.cpp"
-    if d.exists():
+    if d.exists() and not src:
         import repair
         return repair.body(name)
     # a placed body: the NON_MATCHING block in its src file
@@ -79,9 +79,32 @@ def draft_for(name, path=None):
     t = (ROOT / f"src/cod/{Path(s).parent.name}.cpp").read_text()
     m = A.NM_BLOCK_RE(name).search(t)
     if not m:
-        raise SystemExit(f"{name}: no draft and no NON_MATCHING block")
+        if own_text(t, name):           # an exact match: its whole file, built as the port builds it
+            return WHOLE + t
+        raise SystemExit(f"{name}: no draft, no NON_MATCHING block and no C++ definition")
     blk = m.group(0)
     return blk.split("*/\n", 1)[1].rsplit("#else", 1)[0]
+
+
+WHOLE = "/*armcheck whole file*/\n"
+
+
+def own_text(t, name):
+    """The C++ definition of `name` in a file (its text up to the matching brace), or None."""
+    m = re.search(rf"^[^\n;#]*\b{name}\s*\([^;{{]*\)\s*\{{", t, re.M)
+    if not m:
+        return None
+    d, i = 0, m.end() - 1
+    for j in range(i, len(t)):
+        d += {"{": 1, "}": -1}.get(t[j], 0)
+        if d == 0:
+            return t[m.start():j + 1]
+    return None
+
+
+def target_text(name, cpp):
+    """What the text checks (return type, ignores, pointer arity) read: the function itself."""
+    return (own_text(cpp, name) or cpp) if cpp.startswith(WHOLE) else cpp
 
 
 def port_text(name, cpp):
@@ -117,9 +140,11 @@ def elf_syms():
 def build(name, cpp, wd):
     """The ARM harness binary for `name`, or (None, why)."""
     src = os.path.join(wd, "d.cpp")
-    Path(src).write_text(port_text(name, cpp))
-    r = subprocess.run([CXX, *FLAGS, "-I", str(ROOT / "include"), "-c", src, "-o", os.path.join(wd, "d.o")],
-                       capture_output=True, text=True)
+    whole = cpp.startswith(WHOLE)
+    Path(src).write_text(cpp if whole else port_text(name, cpp))
+    # a whole file: no inlining, so its other functions' calls stay calls (traps, as logged on the PS2)
+    r = subprocess.run([CXX, *FLAGS, *(["-fno-inline"] if whole else []), "-I", str(ROOT / "include"), "-c", src,
+                        "-o", os.path.join(wd, "d.o")], capture_output=True, text=True)
     if r.returncode:
         return None, "port compile: " + r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "port compile"
     # (no _FORTIFY_SOURCE: its siglongjmp check aborts on a jump from the function's
@@ -130,6 +155,14 @@ def build(name, cpp, wd):
         return None, "harness compile: " + r.stderr[-300:]
     und = subprocess.run(["arm-linux-gnueabihf-nm", "-u", os.path.join(wd, "d.o")],
                          capture_output=True, text=True).stdout.split()
+    if whole:
+        # the file's other game functions: weak here, so syms.ld's PS2 address wins and calls trap
+        others = [l.split()[2] for l in subprocess.run(["arm-linux-gnueabihf-nm", "--defined-only", os.path.join(wd, "d.o")],
+                  capture_output=True, text=True).stdout.splitlines()
+                  if len(l.split()) == 3 and l.split()[1] in "TW" and l.split()[2] != name and l.split()[2] in elf_syms()]
+        if others:
+            subprocess.run(["arm-linux-gnueabihf-objcopy", *[x for s in others for x in ("-W", s)], os.path.join(wd, "d.o")], check=True)
+        und += others
     defs, missing = [], []
     for s in und:
         if s == "U" or s.startswith("sm2_port_") or s.startswith("_Z") or s.startswith("__"):
@@ -236,7 +269,11 @@ _RUN_INIT = Q.Run.__init__
 
 def _run_init(self, *a, **k):
     _RUN_INIT(self, *a, **k)
-    self._armcheck_args = [self.cpu.gpr[r] & M32 for r in range(4, 12)]
+    # $a0-$t3, then the EE's stack args (9th+: 8-byte slots from the caller's $sp)
+    sp = self.cpu.gpr[29] & M32
+    st = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i)[0] if sp + 8 * i + 4 <= len(self.cpu.ram) else 0
+          for i in range(4)]
+    self._armcheck_args = [self.cpu.gpr[r] & M32 for r in range(4, 12)] + st
     self._armcheck_fargs = [self.cpu.fpr[12 + i] & M32 for i in range(8)]
 
 
@@ -253,7 +290,7 @@ def write_seeds(path, sts, base):
     with open(path, "wb") as f:
         f.write(struct.pack("<I", len(sts)))
         for s in sts:
-            f.write(struct.pack("<8I", *s["ints"]))
+            f.write(struct.pack("<12I", *s["ints"]))
             fl = (s["floats"] + [0] * 16)[:16]
             f.write(struct.pack("<16I", *fl))
             ps = list(pages(s["init"], base))
@@ -387,9 +424,56 @@ def pointer_arity(cpp):
     n = None
     for m in re.finditer(r"\(\s*\*\s*\w*\s*\)\s*\(([^()]*)\)", cpp):
         p = m.group(1).strip()
+        if re.fullmatch(r"A0(, A\d+)*", p):
+            continue        # the ghidra `code` functor's templates (up to 10): not what a call passes
         k = 0 if p in ("", "void") else p.count(",") + 1
         n = k if n is None else max(n, k)
+    # calls through that functor, `(**(code__X **)(EXPR))(ARGS)`: what they pass
+    floats = set(re.findall(r"\b(?:float|f32|double)\s+\*?\s*(\w+)", cpp))
+    for m in re.finditer(r"\(\s*code\w*\s*\*+\s*\)", cpp):
+        k = _call_args_after(cpp, m.end(), floats)
+        if k is not None:
+            n = k if n is None else max(n, k)
     return n
+
+
+def _call_args_after(s, i, floats=frozenset()):
+    """After a cast inside `(*(cast)(EXPR))(ARGS)`: how many ARGS go in integer registers
+    (None if not that shape). Floats go in their own registers on both CPUs: an arg that is
+    a float variable, literal or cast doesn't count (func_00157EEC passes (float, ptr))."""
+    def group(j):                       # s[j] == "(": index past its matching ")"
+        d = 0
+        for q in range(j, len(s)):
+            d += {"(": 1, ")": -1}.get(s[q], 0)
+            if d == 0:
+                return q + 1
+        return None
+    while i < len(s) and s[i].isspace():
+        i += 1
+    if i >= len(s) or s[i] != "(" or (i := group(i)) is None:
+        return None
+    while i < len(s) and s[i] in ") \n\t":
+        i += 1
+    if i >= len(s) or s[i] != "(":
+        return None
+    j = group(i)
+    if j is None:
+        return None
+    inner, d, parts, cur = s[i + 1:j - 1].strip(), 0, [], ""
+    if not inner:
+        return 0
+    for c in inner:
+        d += {"(": 1, ")": -1}.get(c, 0)
+        if c == "," and d == 0:
+            parts.append(cur.strip()); cur = ""
+        else:
+            cur += c
+    parts.append(cur.strip())
+
+    def isfloat(a):
+        return (a in floats or re.fullmatch(r"-?\d+\.\d*(e[+-]?\d+)?f?|-?\d+f", a) is not None
+                or re.match(r"\((?:float|f32|double)\)", a) is not None)
+    return sum(not isfloat(a) for a in parts)
 
 
 def compare(s, r, ret, skip=frozenset(), written=None, parity=None):
@@ -472,7 +556,7 @@ def check(name, cpp, need=24):
     sts, insns, cover = states(name, need)
     if not sts:
         return "unsupported", "the original finished no state"
-    ret = Q.own_returns(name, cpp, insns)
+    ret = Q.own_returns(name, target_text(name, cpp), insns)
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
         exe, why = build(name, cpp, wd)
@@ -485,7 +569,8 @@ def check(name, cpp, need=24):
             return "no_build", f"harness exit {r.returncode}: {r.stderr[-200:]}"
         res = read_out(op, len(sts))
     for i, (s, x) in enumerate(zip(sts, res)):
-        why = compare(s, x, ret, ignored(cpp), written_regs(insns), pointer_arity(cpp))
+        own = target_text(name, cpp)
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own))
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"
@@ -493,13 +578,15 @@ def check(name, cpp, need=24):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    src = "--src" in a              # the placed body, even when build/repair has a draft (audits)
+    a = [x for x in a if x != "--src"]
     if len(a) == 2 and not a[1].startswith("func_"):
         names, path = [a[0]], a[1]
     else:
         names, path = a, None
     for name in names:
         try:
-            st, detail = check(name, draft_for(name, path))
+            st, detail = check(name, draft_for(name, path, src))
         except Exception as e:                 # one function's trouble doesn't stop a batch
             st, detail = "error", f"{type(e).__name__}: {e}"[:200]
         print(name, st, detail, flush=True)
