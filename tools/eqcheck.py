@@ -173,7 +173,16 @@ def stale_arg_regs(name):
         s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))
         p = A.parse(s[0]) if s else None
         if p:
-            out = _stale_flow(p[2])
+            # an argument register past what the function itself reads (tools/arity.py)
+            # holds its caller's leftover, not an argument of its own (func_001480B8's $a3)
+            # Only when that count is sure: arity.py stops at the first call, and a first call
+            # through a pointer (jalr) or to a callee of unknown arity may forward registers
+            # the function never reads itself (a thunk's $a1-$a3 into a virtual call).
+            own = arity().get(name)
+            first = next(((op, a) for _, op, a in p[2] if op in ("jal", "jalr")), None)
+            sure = own is not None and (first is None or (first[0] == "jal" and
+                    (m := re.search(r"func_[0-9A-F]{8}", " ".join(first[1]))) and m.group(0) in arity()))
+            out = _stale_flow(p[2], own[0] if sure else 8)
         _STALE[name] = out
     return _STALE[name]
 
@@ -181,7 +190,7 @@ def stale_arg_regs(name):
 _BRANCH_RE = re.compile(r"^(b\w*|j)$")
 
 
-def _stale_flow(insns):
+def _stale_flow(insns, own_ints=8):
     at = {pc: k for k, (pc, _, _) in enumerate(insns)}
     n = len(insns)
 
@@ -223,7 +232,7 @@ def _stale_flow(insns):
             return succ
         return [(k + 1, lambda st: apply(st, k))]
 
-    entry = {r: frozenset("E") for r in range(4, 12)}
+    entry = {r: frozenset("E" if r - 4 < own_ints else "C") for r in range(4, 12)}
     state, work = {0: entry}, [0]
     while work:
         k = work.pop()

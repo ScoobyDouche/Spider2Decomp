@@ -137,11 +137,30 @@ def elf_syms():
     return _ELF_SYMS
 
 
+def selfcalls(name, code):
+    """Recursion as a call: the body's calls of itself go to `self__func_X` at its PS2
+    address, so they trap and replay as level 1 logs them (natively they ran on the
+    seeded RAM and faulted: func_001480B8)."""
+    own = own_text(code, name)
+    if not own:
+        return code
+    head, body = own.split("{", 1)
+    if not re.search(rf"\b{name}\s*\(", body):
+        return code
+    sig = re.sub(r"\s+", " ", head).strip()
+    decl = sig.replace(name, f"self__{name}", 1) + f' __asm__("self__{name}");\n'
+    if not sig.startswith('extern "C"'):
+        decl = 'extern "C" ' + decl
+    new = head + "{" + re.sub(rf"\b{name}(\s*\()", rf"self__{name}\1", body)
+    i = code.index(own)
+    return code[:i] + decl + new + code[i + len(own):]
+
+
 def build(name, cpp, wd):
     """The ARM harness binary for `name`, or (None, why)."""
     src = os.path.join(wd, "d.cpp")
     whole = cpp.startswith(WHOLE)
-    Path(src).write_text(cpp if whole else port_text(name, cpp))
+    Path(src).write_text(selfcalls(name, cpp if whole else port_text(name, cpp)))
     # a whole file: no inlining, so its other functions' calls stay calls (traps, as logged on the PS2)
     r = subprocess.run([CXX, *FLAGS, *(["-fno-inline"] if whole else []), "-I", str(ROOT / "include"), "-c", src,
                         "-o", os.path.join(wd, "d.o")], capture_output=True, text=True)
