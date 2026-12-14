@@ -216,6 +216,7 @@ def record(run):
     cpu0 = run.cpu
     loc = cpu0._loc
     run.wild = []
+    run._armcheck_sites = {}                         # log index -> the original's call site
 
     def _loc(a, n):
         # an access the ARM side can't mirror: past RAM (the EE reads zeros
@@ -231,7 +232,9 @@ def record(run):
         regs += [cpu.r32((cpu.gpr[29] & M32) + 8 * i) for i in range(4)]
         watch = sorted({v for v in regs if 0x100000 <= v < R.RAM - Q.SCRIBBLE and v % 4 == 0})
         before = {v: bytes(cpu.ram[v:v + Q.SCRIBBLE]) for v in watch}
+        site = ((cpu.gpr[31] & M32) - 8) & M32       # jal/jalr leave $ra = site + 8
         inner(cpu)
+        run._armcheck_sites[len(run.log) - 1] = site
         scr = [(v, bytes(cpu.ram[v:v + Q.SCRIBBLE])) for v in watch if cpu.ram[v:v + Q.SCRIBBLE] != before[v]]
         rec.append((cpu.gpr[2] & M32, cpu.fpr[0] & M32, scr))
     run.cpu.on_exit = on_exit
@@ -267,7 +270,7 @@ def states(name, need=24, seeds=64):
                     continue
                 cpu = orig.cpu
                 out.append(dict(init=init, ints=orig._armcheck_args, floats=orig._armcheck_fargs,
-                                log=orig.log, calls=rec, final=bytes(cpu.ram),
+                                log=orig.log, calls=rec, sites=dict(orig._armcheck_sites), final=bytes(cpu.ram),
                                 v0=cpu.gpr[2] & M32, f0=cpu.fpr[0] & M32, mode=mode))
                 trace |= cpu.trace
                 if len(out) >= need:
@@ -456,6 +459,33 @@ def pointer_arity(cpp):
     return n
 
 
+FLOAT_T = re.compile(r"^\s*(?:const\s+)?(?:f32|float|double)\s*$")
+
+
+def site_arities(name, cpp, insns):
+    """{call site: int args} for the original's calls through pointers (jalr), when the
+    draft's calls through pointers line up with them one for one (text order = address
+    order); else {}. One count per function compared leftovers on its shorter calls
+    (func_003110C8: vcalls of 1, 1 and 4 args)."""
+    own = target_text(name, cpp)
+    floats = set(re.findall(r"\b(?:float|f32|double)\s+\*?\s*(\w+)", own))
+    calls = []
+    for m in re.finditer(r"\(\s*code\w*\s*\*+\s*\)", own):
+        k = _call_args_after(own, m.end(), floats)
+        if k is not None:
+            calls.append((m.start(), k))
+    for m in re.finditer(r"\(\s*\*\*?\s*\)\s*\(([^()]*)\)", own):
+        p = m.group(1).strip()
+        if re.fullmatch(r"A0(, A\d+)*", p):
+            continue
+        ps = [] if p in ("", "void", "...") else [x for x in p.split(",") if not FLOAT_T.match(x)]
+        calls.append((m.start(), len(ps)))
+    sites = sorted(pc for pc, op, _ in insns if op == "jalr")
+    if not calls or len(calls) != len(sites):
+        return {}
+    return {s: k for s, (_, k) in zip(sites, sorted(calls))}
+
+
 def _call_args_after(s, i, floats=frozenset()):
     """After a cast inside `(*(cast)(EXPR))(ARGS)`: how many ARGS go in integer registers
     (None if not that shape). Floats go in their own registers on both CPUs: an arg that is
@@ -495,7 +525,7 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
-def compare(s, r, ret, skip=frozenset(), written=None, parity=None):
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
                 4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
@@ -528,6 +558,9 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None):
                 continue
             # ... and past what the draft's own function-pointer types pass (the
             # original's $a2/$a3 there can be temporaries; level 1 compared them)
+            site_k = (per_site or {}).get(s.get("sites", {}).get(i))
+            if unknown and site_k is not None and k >= max(site_k, 1):
+                continue
             if unknown and parity is not None and k >= max(parity, 1):
                 continue
             if reads is not None and k < 8 and k >= reads[0]:
@@ -576,6 +609,7 @@ def check(name, cpp, need=24):
     if not sts:
         return "unsupported", "the original finished no state"
     ret = Q.own_returns(name, target_text(name, cpp), insns)
+    per_site = site_arities(name, cpp, insns)
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
         exe, why = build(name, cpp, wd)
@@ -589,7 +623,7 @@ def check(name, cpp, need=24):
         res = read_out(op, len(sts))
     for i, (s, x) in enumerate(zip(sts, res)):
         own = target_text(name, cpp)
-        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own))
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site)
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"
