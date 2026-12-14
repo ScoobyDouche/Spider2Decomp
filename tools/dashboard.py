@@ -263,7 +263,7 @@ def tracked():
         tail, prog = log_tail(lp) if lp.exists() else ([], None)
         out.append({"name": j["name"], "desc": j.get("desc", ""), "running": running, "state": state,
                     "rc": j.get("rc"), "secs": int((end or time.time()) - j.get("start", time.time())),
-                    "ago": int(time.time() - end) if end else None, "tail": tail[-4:], "prog": prog})
+                    "ago": int(time.time() - end) if end else None, "tail": tail[-12:], "prog": prog})
     out.sort(key=lambda x: (not x["running"], x["ago"] or 0))
     return out
 
@@ -588,7 +588,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
   <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span></div></div>
- <div class="p" style="grid-column:span 3"><h2>Jobs</h2><div id="tracked" style="margin-bottom:8px"></div><h2>Processes</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
+ <div class="p" style="grid-column:span 3"><h2>Jobs <span class="dim" style="text-transform:none;letter-spacing:0">(scroll; click a job for more of its log)</span></h2><div id="tracked" style="margin-bottom:8px;max-height:460px;overflow-y:auto;padding-right:4px"></div><h2>Processes</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
  <div class="p" style="grid-column:span 3"><h2>Ghidra <span class="tag" id="gfile"></span></h2><div id="gstats" class="dim" style="margin-bottom:4px;flex:none"></div><table id="conv" style="flex:none;margin-bottom:4px"></table><pre id="gcode" class="sc"></pre></div>
@@ -643,6 +643,9 @@ function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll(
  const row=(n,o)=>o?'<tr><td style="white-space:nowrap">'+n+'</td><td style="text-align:right"><b>'+fmt(tot(o))+'</b></td><td class="dim o" style="white-space:nowrap">out '+fmt(o.out)+'</td></tr>':'';
  $('toksum').innerHTML=row('Session',U.sess)+row('Today',U.days[U.days.length-1])+row('Week',U.week)+row('Month',U.month);$('toksum').title='week since Monday, month since the 1st; transcripts kept from '+(U.since||'?');
  $('tokmod').innerHTML=U.models.slice(0,2).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}
+function drawJobs(){window.OPENJ=window.OPENJ||{};if(!S)return;
+ $('tracked').innerHTML=(S.tracked||[]).map(j=>'<div style="margin-bottom:10px;cursor:pointer" onclick="OPENJ[\''+esc(j.name)+'\']=!OPENJ[\''+esc(j.name)+'\'];drawJobs()"><b>'+esc(j.name)+'</b> '+(j.running?'<span class="tag">running</span>':'<span class="tag">'+(j.rc===0?'done':j.rc!=null?'exit '+j.rc:esc(j.state))+'</span> <span class="dim">'+(j.ago!=null?dur(j.ago)+' ago':'')+'</span>')+' <span class="dim">· '+dur(j.secs)+'</span><div>'+esc(j.desc)+'</div>'+(j.prog?'<div class="bar" style="margin:4px 0"><i style="width:'+(100*j.prog[0]/j.prog[1]).toFixed(1)+'%"></i></div><span class="dim">'+j.prog[0]+'/'+j.prog[1]+'</span>':'')+'<pre class="dim" style="white-space:pre-wrap;word-break:break-all">'+esc((OPENJ[j.name]?j.tail:j.tail.slice(-4)).join('\n'))+'</pre></div>').join('')||'<span class="dim">no jobs</span>';
+}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
 setInterval(()=>{if(S)plan()},20000);
@@ -661,7 +664,7 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  gains();tokens();
  $('now').textContent=S.now?'Now: '+S.now.text+' ('+dur(S.now.age)+' ago)':'';
  $('jobs').innerHTML=S.jobs.length?S.jobs.map(j=>'<tr><td>'+esc(j.name)+(j.stopped?' <span class="tag">paused</span>':'')+(j.total?'<div class="bar" style="margin-top:3px"><i style="width:'+(100*j.done/j.total).toFixed(1)+'%"></i></div><span class="dim">'+j.done+'/'+j.total+' ('+(100*j.done/j.total).toFixed(0)+'%)'+(j.eta!=null?' · eta '+dur(j.eta):'')+'</span>':'')+'</td><td class="dim">'+j.procs+' proc</td><td>'+j.cpu.toFixed(0)+'% <span class="dim">CPU</span></td><td class="dim">'+dur(j.secs)+'</td></tr>').join(''):'<tr><td class="dim">nothing running</td></tr>';
- $('tracked').innerHTML=(S.tracked||[]).map(j=>'<div style="margin-bottom:10px"><b>'+esc(j.name)+'</b> '+(j.running?'<span class="tag">running</span>':'<span class="tag">'+(j.rc===0?'done':j.rc!=null?'exit '+j.rc:esc(j.state))+'</span> <span class="dim">'+(j.ago!=null?dur(j.ago)+' ago':'')+'</span>')+' <span class="dim">· '+dur(j.secs)+'</span><div>'+esc(j.desc)+'</div>'+(j.prog?'<div class="bar" style="margin:4px 0"><i style="width:'+(100*j.prog[0]/j.prog[1]).toFixed(1)+'%"></i></div><span class="dim">'+j.prog[0]+'/'+j.prog[1]+'</span>':'')+'<pre class="dim">'+esc(j.tail.join('\n'))+'</pre></div>').join('')||'<span class="dim">no jobs</span>';
+ drawJobs();
  $('logs').innerHTML=S.logs.map(l=>'<div style="margin-bottom:10px"><b>'+esc(l.name)+'</b> <span class="dim">updated '+dur(l.age)+' ago</span>'+(l.prog?' <span class="dim">'+l.prog[0]+'/'+l.prog[1]+'</span><div class="bar" style="margin:4px 0"><i style="width:'+(100*l.prog[0]/l.prog[1])+'%"></i></div>':'')+'<pre class="dim">'+esc(l.tail.slice(-4).join('\n'))+'</pre></div>').join('')||'<span class="dim">no recent logs</span>';
  $('codesrc').textContent=S.code.src;$('codenames').textContent=S.code.names.join('  ');$('code').textContent=S.code.code;
  if(S.ghidra){const g=S.ghidra;$('gfile').textContent=g.file;$('gstats').textContent=g.n+' functions · '+g.clean+' clean · '+g.float+' with floats · '+g.vcall+' with virtual calls · latest '+g.last_name;$('gcode').textContent=g.last.split('\n').slice(0,40).join('\n')}
