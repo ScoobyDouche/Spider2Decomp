@@ -198,7 +198,75 @@ extern "C" void func_0051EFC0() {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 111/111 seeds, cover 1.00 */
+/* ghidra */
+struct code__0051F000 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" u32 D_0067AB0C__0051F000 __asm__("D_0067AB0C");
+extern "C" int D_00611FFC__0051F000 __asm__("D_00611FFC");
+extern "C" s32 func_00579568__0051F000(s32, s32, s32) __asm__("func_00579568");
+
+extern "C" int func_0051F000(int param_1,u32 param_2,int param_3,u32 *param_4) {
+  u32 uVar1;
+  float *pfVar2;
+  int iVar3;
+  int *piVar4;
+  float fVar5;
+  u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
+  u32 &uStack_30 = *(u32 *)(_frame + 0x0);
+  u32 &uStack_2c = *(u32 *)(_frame + 0x4);
+  u32 &uStack_28 = *(u32 *)(_frame + 0x8);
+  u32 &uStack_24 = *(u32 *)(_frame + 0xC);
+  u8 (&auStack_20)[8] = *(u8 (*)[8])(_frame + 0x10);
+  float &fStack_18 = *(float *)(_frame + 0x18);
+  
+  if ((param_2 & 0x80) == 0) {
+    uStack_2c = param_4[1];
+    uStack_28 = param_4[2];
+    uStack_30 = *param_4;
+    uStack_24 = D_0067AB0C__0051F000;
+    func_00579568__0051F000(auStack_20,D_00611FFC__0051F000 + 0x80,&uStack_30);
+    iVar3 = *(int *)(param_1 + 0x18) + -2;
+    if (iVar3 != -1) {
+      piVar4 = (int *)(iVar3 * 8 + *(int *)(param_1 + 0x1c));
+      pfVar2 = (float *)(iVar3 * 8 + 4 + *(int *)(param_1 + 0x1c));
+      do {
+        fVar5 = *pfVar2;
+        pfVar2 = pfVar2 + -2;
+        if (fVar5 < fStack_18) {
+          return *piVar4;
+        }
+        iVar3 = iVar3 + -1;
+        piVar4 = piVar4 + -2;
+      } while (iVar3 != -1);
+    }
+  }
+  else {
+    uVar1 = *(u32 *)(param_3 + 0x20);
+    if (uVar1 != 0) {
+      if (*(u32 *)(param_1 + 0x18) < uVar1 - 1) {
+        uVar1 = *(u32 *)(param_1 + 0x18);
+      }
+      return *(int *)(uVar1 * 8 + *(int *)(param_1 + 0x1c) + -8);
+    }
+  }
+  return param_1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F000);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 66/66 seeds, cover 1.00 */

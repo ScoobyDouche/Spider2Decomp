@@ -1,7 +1,191 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 215/215 seeds, cover 0.97 */
+extern "C" s32 func_001919F8__0018E398(void *, s64 *, f32 *, s32) __asm__("func_001919F8");
+extern "C" M2C_UNK func_003B2608__0018E398(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" s32 D_005DF9D4__0018E398 __asm__("D_005DF9D4");
+extern "C" s32 D_005DF9D8__0018E398 __asm__("D_005DF9D8");
+extern "C" s32 D_005DF9F4__0018E398 __asm__("D_005DF9F4");
+extern "C" M2C_UNK D_0062B070__0018E398 __asm__("D_0062B070");
+extern "C" M2C_UNK D_0062B080__0018E398 __asm__("D_0062B080");
+extern "C" M2C_UNK D_0062B768__0018E398 __asm__("D_0062B768");
+extern "C" M2C_UNK D_0062B790__0018E398 __asm__("D_0062B790");
+extern "C" M2C_UNK D_0062B7B0__0018E398 __asm__("D_0062B7B0");
+
+extern "C" s32 func_0018E398(void *arg0, s64 *arg1, f32 *arg2, s32 arg3) {
+    s64 sp[4];
+    f32 var_f1;
+    s32 temp_2;
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_2_3;
+    s32 var_2_5;
+    s32 var_2_6;
+    s32 var_f0;
+    s64 *var_4;
+    s64 *var_4_2;
+    s64 *var_4_3;
+    s64 *var_4_4;
+    s64 *var_4_5;
+    s64 *var_5;
+    s64 *var_5_2;
+    s64 *var_5_3;
+    s64 *var_5_4;
+    s64 *var_5_5;
+    s8 var_2_4;
+    u32 var_6;
+    u32 var_6_2;
+    u32 var_6_3;
+    u32 var_6_4;
+    u32 var_6_5;
+
+    func_003B2608__0018E398(sp, &D_0062B070__0018E398, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 != *var_4) {
+        goto block_6;
+    }
+    var_4 += 1;
+    var_5 += 1;
+    if (var_6 < 4U) {
+        goto loop_1;
+    }
+    var_2 = 1;
+block_4:
+    if (var_2 == 0) {
+        goto block_8;
+    }
+    var_f0 = D_005DF9D4__0018E398;
+    goto block_30;
+block_6:
+    var_2 = 0;
+    goto block_4;
+block_7:
+    var_2_2 = 0;
+    goto block_12;
+block_8:
+    func_003B2608__0018E398(sp, &D_0062B080__0018E398, 0x33);
+    var_6_2 = 0;
+    var_5_2 = arg1;
+    var_4_2 = sp;
+loop_9:
+    var_6_2 += 1;
+    if (*var_5_2 != *var_4_2) {
+        goto block_7;
+    }
+    var_4_2 += 1;
+    var_5_2 += 1;
+    if (var_6_2 < 4U) {
+        goto loop_9;
+    }
+    var_2_2 = 1;
+block_12:
+    if (var_2_2 == 0) {
+        goto block_15;
+    }
+    var_f0 = D_005DF9D8__0018E398;
+    goto block_30;
+block_14:
+    var_2_3 = 0;
+    goto block_19;
+block_15:
+    func_003B2608__0018E398(sp, &D_0062B768__0018E398, 0x33);
+    var_6_3 = 0;
+    var_5_3 = arg1;
+    var_4_3 = sp;
+loop_16:
+    var_6_3 += 1;
+    if (*var_5_3 != *var_4_3) {
+        goto block_14;
+    }
+    var_4_3 += 1;
+    var_5_3 += 1;
+    if (var_6_3 < 4U) {
+        goto loop_16;
+    }
+    var_2_3 = 1;
+block_19:
+    if (var_2_3 != 0) {
+        goto block_21;
+    }
+    goto block_24;
+block_21:
+    var_2_4 = M2C_FIELD(arg0, s8 *, 0xE2);
+    goto block_40;
+block_23:
+    var_2_5 = 0;
+    goto block_28;
+block_24:
+    func_003B2608__0018E398(sp, &D_0062B790__0018E398, 0x33);
+    var_6_4 = 0;
+    var_5_4 = arg1;
+    var_4_4 = sp;
+loop_25:
+    var_6_4 += 1;
+    if (*var_5_4 != *var_4_4) {
+        goto block_23;
+    }
+    var_4_4 += 1;
+    var_5_4 += 1;
+    if (var_6_4 < 4U) {
+        goto loop_25;
+    }
+    var_2_5 = 1;
+block_28:
+    if (var_2_5 == 0) {
+        goto block_32;
+    }
+    var_f0 = D_005DF9F4__0018E398;
+block_30:
+    *arg2 = (f32) var_f0;
+    return 1;
+block_31:
+    var_2_6 = 0;
+    goto block_36;
+block_32:
+    func_003B2608__0018E398(sp, &D_0062B7B0__0018E398, 0x33);
+    var_6_5 = 0;
+    var_5_5 = arg1;
+    var_4_5 = sp;
+loop_33:
+    var_6_5 += 1;
+    if (*var_5_5 != *var_4_5) {
+        goto block_31;
+    }
+    var_4_5 += 1;
+    var_5_5 += 1;
+    if (var_6_5 < 4U) {
+        goto loop_33;
+    }
+    var_2_6 = 1;
+block_36:
+    if (var_2_6 != 0) {
+        goto block_38;
+    }
+    goto block_43;
+block_38:
+    var_2_4 = M2C_FIELD(arg0, s8 *, 0xED);
+block_40:
+    temp_2 = var_2_4 != 0;
+    var_f1 = (f32) temp_2;
+    if (temp_2 >= 0) {
+        goto block_42;
+    }
+    var_f1 += 4294967296.0f;
+block_42:
+    *arg2 = var_f1;
+    return 1;
+block_43:
+    return func_001919F8__0018E398(arg0, arg1, arg2, arg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018E398", func_0018E398);
+#endif
 
 extern "C" M2C_UNK func_00182018();
 extern "C" M2C_UNK func_00191BE0(s32);

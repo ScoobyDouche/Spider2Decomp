@@ -313,7 +313,153 @@ extern "C" void func_003A1690(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 86/86 seeds, cover 0.99 */
+/* ghidra */
+struct code_003A1700 {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int D_0065A408__003A1700 __asm__("D_0065A408");
+extern "C" u32 D_006090E0__003A1700 __asm__("D_006090E0");
+extern "C" void func_002F7784__003A1700(s32, u32) __asm__("func_002F7784");
+extern "C" void func_002FB0C8__003A1700(s32) __asm__("func_002FB0C8");
+extern "C" void func_00303644__003A1700(void *, s32) __asm__("func_00303644");
+extern "C" void func_00303668__003A1700(void *, s32) __asm__("func_00303668");
+extern "C" void func_0030C020__003A1700(int) __asm__("func_0030C020");
+extern "C" void func_0030C6B8__003A1700(void *) __asm__("func_0030C6B8");
+extern "C" s32 func_0030E600__003A1700(int, u32) __asm__("func_0030E600");
+extern "C" void func_0039A5D0__003A1700(int, s32) __asm__("func_0039A5D0");
+extern "C" s32 func_0039C4EC__003A1700(int *) __asm__("func_0039C4EC");
+extern "C" void func_0039E0C4__003A1700(void *) __asm__("func_0039E0C4");
+extern "C" s32 func_0039E560__003A1700(s32) __asm__("func_0039E560");
+extern "C" int func_003BABC0__003A1700(u32 *) __asm__("func_003BABC0");
+extern "C" s32 func_0041005C__003A1700(void *) __asm__("func_0041005C");
+extern "C" s32 func_00467128__003A1700(void *, s32, s32) __asm__("func_00467128");
+
+struct func_003A1700_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(s32, s32); };
+struct func_003A1700_GV2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void f(s32); };
+struct func_003A1700_GV3 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void f(s32); };
+struct func_003A1700_GV4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
+struct func_003A1700_GV5 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
+struct func_003A1700_GV6 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
+struct func_003A1700_GV7 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void f(s32); };
+struct func_003A1700_GV8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(s32, s32); };
+struct func_003A1700_GV9 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual s32 f(); };
+struct func_003A1700_GV10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual s32 f(); };
+struct func_003A1700_GV11 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual s32 f(); };
+struct func_003A1700_GV12 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual s32 f(); };
+struct func_003A1700_GV13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void f(s32); };
+extern "C" void func_003A1700(s32 param_1,s32 param_2) {
+  int iVar1;
+  s32 lVar2;
+  s32 lVar3;
+  s32 uVar4;
+  int *piVar5;
+  int *piVar6;
+  
+  func_0039A5D0__003A1700(param_1,0);
+  piVar5 = (int *)param_1;
+  lVar2 = func_0041005C__003A1700(piVar5 + 0x38);
+  ((func_003A1700_GV1 *)(piVar5))->f(0, 0);
+  ((func_003A1700_GV2 *)(piVar5))->f(0);
+  piVar5[0x3d] = 0;
+  piVar6 = (int *)piVar5[0x43];
+  if (piVar6 != (int *)0x0) {
+    ((func_003A1700_GV3 *)(piVar6))->f(0);
+    iVar1 = *(int *)piVar5[0x43];
+    (**(code_003A1700 **)(iVar1 + 0x7c))(piVar5[0x43] + (int)*(short *)(iVar1 + 0x78),0,0);
+  }
+  lVar3 = ((func_003A1700_GV4 *)(piVar5))->f();
+  if (lVar3 != 0) {
+    lVar3 = func_003BABC0__003A1700(piVar5 + 0x3e);
+    if (lVar3 != 0) {
+      uVar4 = ((func_003A1700_GV5 *)(piVar5))->f();
+      func_002F7784__003A1700(uVar4,piVar5[0x3e]);
+      piVar5[0x3e] = 0;
+    }
+    lVar3 = func_003BABC0__003A1700(piVar5 + 0x3f);
+    if (lVar3 != 0) {
+      uVar4 = ((func_003A1700_GV6 *)(piVar5))->f();
+      func_002F7784__003A1700(uVar4,piVar5[0x3f]);
+      piVar5[0x3f] = 0;
+    }
+  }
+  lVar3 = func_0039E560__003A1700(param_1);
+  if (lVar3 != 0) {
+    piVar6 = (int *)lVar3;
+    ((func_003A1700_GV7 *)(piVar6))->f(0);
+    ((func_003A1700_GV8 *)(piVar6))->f(0, 0);
+    func_0030C6B8__003A1700(lVar3);
+  }
+  func_0030C6B8__003A1700(param_1);
+  piVar5[0x39] = 0;
+  *(u8 *)(piVar5 + 0x37) = 0;
+  iVar1 = D_0065A408__003A1700;
+  *(u8 *)((int)piVar5 + 0xd9) = 0;
+  piVar5[0x44] = iVar1;
+  piVar5[0x3a] = 0;
+  piVar5[0x3c] = 0;
+  func_0030C020__003A1700(param_1);
+  *(u8 *)((int)piVar5 + 0xdf) = 0;
+  *(u8 *)((int)piVar5 + 0xde) = 1;
+  *(u8 *)(piVar5 + 0x36) = 1;
+  *(u8 *)((int)piVar5 + 0xdd) = 1;
+  if (piVar5[0x48] != 0) {
+    func_00467128__003A1700(piVar5[0x48],piVar5[0x49],D_006090E0__003A1700);
+    piVar5[0x48] = 0;
+    piVar5[0x49] = 0;
+  }
+  iVar1 = ((func_003A1700_GV9 *)(piVar5))->f();
+  *(u32 *)(iVar1 + 0xc) = *(u32 *)(iVar1 + 0xc) & 0x7fffff7f;
+  uVar4 = ((func_003A1700_GV10 *)(piVar5))->f();
+  func_002FB0C8__003A1700(uVar4);
+  uVar4 = ((func_003A1700_GV11 *)(piVar5))->f();
+  func_00303644__003A1700(uVar4,0);
+  uVar4 = ((func_003A1700_GV12 *)(piVar5))->f();
+  func_00303668__003A1700(uVar4,1);
+  if (param_2 == 0) {
+    iVar1 = piVar5[0x41];
+  }
+  else if (lVar2 == 0) {
+    iVar1 = piVar5[0x41];
+  }
+  else {
+    lVar2 = func_0039C4EC__003A1700(lVar2);
+    if (lVar2 == 0) {
+      iVar1 = piVar5[0x41];
+    }
+    else {
+      iVar1 = *(int *)lVar2;
+      (**(code_003A1700 **)(iVar1 + 0x55c))((int)(int *)lVar2 + (int)*(short *)(iVar1 + 0x558));
+      iVar1 = piVar5[0x41];
+    }
+  }
+  if (iVar1 == 0) {
+    iVar1 = *piVar5;
+  }
+  else {
+    func_0030E600__003A1700(iVar1,piVar5[0x40]);
+    iVar1 = *piVar5;
+  }
+  piVar5[0x41] = 0;
+  piVar5[0x40] = 0;
+  ((func_003A1700_GV13 *)(piVar5))->f(0x14);
+  func_0039E0C4__003A1700(param_1);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A1700);
+#endif
 
 extern "C" M2C_UNK func_0030AD58__003A19F8(void *) __asm__("func_0030AD58");
 extern "C" M2C_UNK func_0033822C__003A19F8(s32, M2C_UNK, s32, s32, s32, void *, M2C_UNK, M2C_UNK *, s32, s32) __asm__("func_0033822C");

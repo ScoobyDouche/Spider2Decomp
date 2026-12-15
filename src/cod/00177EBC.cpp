@@ -100,7 +100,62 @@ block_13:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 105/105 seeds, cover 0.99 */
+/* m2c --context */
+extern "C" s32 func_0031B4D0__0017884C(void *, s32) __asm__("func_0031B4D0");
+extern "C" s32 func_003244C0__0017884C(void *, s32, s32) __asm__("func_003244C0");
+extern "C" void func_003B239C__0017884C(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__0017884C(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_0017884C(void *arg0, s32 arg1) {
+    s64 sp[4];
+    s32 (*temp_5)(void *, M2C_UNK);
+    s32 temp_2_2;
+    s32 var_2;
+    void **temp_16;
+    void **temp_2;
+    void *temp_3;
+    void *temp_3_2;
+    void *temp_3_3;
+    void *temp_3_4;
+    void *temp_3_5;
+
+    temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
+    temp_2 = M2C_FIELD(temp_3_2, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_2, s16 *, 0x68));
+    temp_3_3 = *temp_2;
+    temp_5 = M2C_FIELD(temp_3_3, s32 (**)(void *, M2C_UNK), 0xBC);
+    if (temp_5((void *)temp_2 + M2C_FIELD(temp_3_3, s16 *, 0xB8), temp_5) != 0) {
+        goto block_2;
+    }
+    temp_3_4 = M2C_FIELD(arg0, void **, 0x10);
+    goto block_4;
+block_2:
+    func_003B239C__0017884C(sp);
+    func_003B2608__0017884C(sp, arg1, 0x2C);
+    temp_3 = M2C_FIELD(arg0, void **, 0x10);
+    return func_0031B4D0__0017884C(M2C_FIELD(temp_3, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x68)), (s32) sp);
+block_4:
+    var_2 = 0;
+    if (!(M2C_FIELD(M2C_FIELD(temp_3_4, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_4, s16 *, 0x68)), s32 *, 4) & 4)) {
+        goto block_9;
+    }
+    temp_3_5 = M2C_FIELD(arg0, void **, 0x10);
+    temp_16 = M2C_FIELD(temp_3_5, void **(**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_5, s16 *, 0x68));
+    func_003B239C__0017884C(sp);
+    func_003B2608__0017884C(sp, arg1, 0x2C);
+    temp_2_2 = func_003244C0__0017884C(temp_16, (s32) sp, 1);
+    if (temp_2_2 != 0) {
+        goto block_7;
+    }
+    return 0;
+block_7:
+    var_2 = ({ s32 sm2_b = M2C_FIELD(temp_2_2, s32 *, 4) & 0x200; sm2_b; }) != 0;
+block_9:
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017884C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017895C);
 
@@ -177,6 +232,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017923C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: a decimal constant/field was read through an int type (cvt_lint.py) */
 /* 2026-12-15: the virtual calls return floats (were read as ints) */
 /* equivalent: eq 62/62 seeds, cover 0.93 */
 /* ghidra */
@@ -195,7 +251,7 @@ struct code__00179390 {
 };
 extern "C" float D_0062AE74__00179390 __asm__("D_0062AE74");
 extern "C" float D_0062AE78__00179390 __asm__("D_0062AE78");
-extern "C" u8 D_0062AE7C__00179390 __asm__("D_0062AE7C");
+extern "C" float D_0062AE7C__00179390 __asm__("D_0062AE7C");
 extern "C" s32 func_0030AD58__00179390(s32) __asm__("func_0030AD58");
 
 extern "C" void func_00179390(int param_1,s32 param_2,u32 *param_3,u32 *param_4, u32 *param_5) {

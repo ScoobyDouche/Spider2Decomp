@@ -58,9 +58,164 @@ extern "C" s32 func_00352324(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_00352324);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_00352390);
+#ifdef NON_MATCHING
+/* equivalent: eq 270/270 seeds, cover 1.00 */
+extern "C" s32 func_003522A0__00352390(M2C_UNK) __asm__("func_003522A0");
+extern "C" s32 func_00352308__00352390(M2C_UNK) __asm__("func_00352308");
 
+extern "C" s32 func_00352390(u32 arg0) {
+    M2C_UNK var_4;
+    s32 var_16;
+
+    switch (arg0) {
+    case 0:
+        return func_003522A0__00352390(0xB7);
+    case 1:
+        return func_003522A0__00352390(0xB6);
+    case 2:
+        var_16 = -1;
+block_5:
+        var_4 = 0xC4;
+        if (func_00352308__00352390(0xC8) != var_16) {
+block_6:
+            if (func_00352308__00352390(var_4) == var_16) {
+                goto block_7;
+            }
+            return 0;
+        }
+block_7:
+        return 1;
+    case 3:
+        var_16 = 1;
+        goto block_5;
+    case 4:
+        var_16 = -1;
+block_11:
+        var_4 = 0xC5;
+        if (func_00352308__00352390(0xC9) != var_16) {
+            goto block_6;
+        }
+        goto block_7;
+    case 5:
+        var_16 = 1;
+        goto block_11;
+    case 6:
+        return func_003522A0__00352390(0xAA);
+    case 7:
+        return func_003522A0__00352390(0xAC);
+    case 9:
+        return func_003522A0__00352390(0xAB);
+    case 8:
+        return func_003522A0__00352390(0xAD);
+    case 10:
+        return func_003522A0__00352390(0xAE);
+    case 11:
+        return func_003522A0__00352390(0xB1);
+    case 12:
+        return func_003522A0__00352390(0xAF);
+    case 13:
+        return func_003522A0__00352390(0xB2);
+    default:
+        
+        return 0;
+    }
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_00352390);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 266/266 seeds, cover 1.00 */
+/* ghidra */
+struct code_003524DC {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" bool func_003522BC__003524DC(s32, s32) __asm__("func_003522BC");
+extern "C" s32 func_00352308__003524DC(void *, ...) __asm__("func_00352308");
+
+extern "C" s32 func_003524DC(s32 param_1,s32 param_2) {
+  s32 lVar1;
+  s32 uVar2;
+  
+  switch(param_1) {
+  case 0:
+    uVar2 = func_003522BC__003524DC(0xb7,param_2);
+    break;
+  case 1:
+    uVar2 = func_003522BC__003524DC(0xb6,param_2);
+    break;
+  case 2:
+    lVar1 = func_00352308__003524DC(200);
+    if (lVar1 != -1) {
+      func_00352308__003524DC(0xc4);
+      goto switchD_0035250c_caseD_3;
+    }
+    goto LAB_0035255c;
+  case 3:
+switchD_0035250c_caseD_3:
+LAB_0035255c:
+    lVar1 = func_00352308__003524DC(200);
+    if (lVar1 != 1) {
+      func_00352308__003524DC(0xc4);
+switchD_0035250c_caseD_4:;
+    }
+    lVar1 = func_00352308__003524DC(0xc9);
+    if (lVar1 != -1) {
+      func_00352308__003524DC(0xc5);
+switchD_0035250c_caseD_5:;
+    }
+    lVar1 = func_00352308__003524DC(0xc9);
+    if (lVar1 != 1) {
+      func_00352308__003524DC(0xc5,param_2);
+switchD_0035250c_caseD_6:;
+    }
+    uVar2 = func_003522BC__003524DC(0xaa,param_2);
+    break;
+  case 4:
+    goto switchD_0035250c_caseD_4;
+  case 5:
+    goto switchD_0035250c_caseD_5;
+  case 6:
+    goto switchD_0035250c_caseD_6;
+  case 7:
+    uVar2 = func_003522BC__003524DC(0xac,param_2);
+    break;
+  case 8:
+    uVar2 = func_003522BC__003524DC(0xad,param_2);
+    break;
+  case 9:
+    uVar2 = func_003522BC__003524DC(0xab,param_2);
+    break;
+  case 10:
+    uVar2 = func_003522BC__003524DC(0xae,param_2);
+    break;
+  case 0xb:
+    uVar2 = func_003522BC__003524DC(0xb1,param_2);
+    break;
+  case 0xc:
+    uVar2 = func_003522BC__003524DC(0xaf,param_2);
+    break;
+  case 0xd:
+    uVar2 = func_003522BC__003524DC(0xb2,param_2);
+    break;
+  default:
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_003524DC);
+#endif
 
 /* m2c --context */
 extern "C" s32 * func_0038BB58__00352664(void *) __asm__("func_0038BB58");

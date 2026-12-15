@@ -5,7 +5,123 @@ INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00101628);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00102004);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 96/96 seeds, cover 0.98 */
+/* m2c --context */
+extern "C" void func_00101354__001026C8(void *) __asm__("func_00101354");
+extern "C" void func_00102004__001026C8(void *) __asm__("func_00102004");
+extern "C" void func_001274DC__001026C8(s32) __asm__("func_001274DC");
+extern "C" void func_0012887C__001026C8(void *) __asm__("func_0012887C");
+extern "C" void func_001395AC__001026C8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_0013AAA4__001026C8(void *) __asm__("func_0013AAA4");
+extern "C" void func_002F0ABC__001026C8(void *) __asm__("func_002F0ABC");
+extern "C" void func_003C7EF0__001026C8(s32) __asm__("func_003C7EF0");
+extern "C" void func_0043BEB8__001026C8(void) __asm__("func_0043BEB8");
+extern "C" void func_001026C8(void *arg0) {
+    M2C_UNK *sp0;
+    s32 sp10;
+    M2C_UNK *temp_3;
+    M2C_UNK *temp_4_3;
+    M2C_UNK *var_2;
+    s32 temp_2_5;
+    void *temp_16;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_4;
+    void *temp_4_2;
+    void *temp_6;
+    void *temp_6_2;
+
+    func_00101354__001026C8(arg0);
+    func_001274DC__001026C8(M2C_FIELD(arg0, s32 *, 0x34));
+    func_0012887C__001026C8(M2C_FIELD(arg0, void **, 0x38));
+    temp_6 = M2C_FIELD(arg0, void **, 0x44);
+    if (temp_6 == NULL) {
+        goto block_5;
+    }
+    if (M2C_FIELD(temp_6, s8 *, 0x14F) == 0) {
+        goto block_3;
+    }
+    temp_2 = M2C_FIELD(temp_6, void **, 0x150);
+    M2C_FIELD(temp_2, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1C4)((void *)temp_6 + M2C_FIELD(temp_2, s16 *, 0x1C0), 3, temp_6);
+    goto block_4;
+block_3:
+    temp_2_2 = M2C_FIELD(temp_6, void **, 0x150);
+    M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1B4)((void *)temp_6 + M2C_FIELD(temp_2_2, s16 *, 0x1B0), 3, temp_6);
+block_4:
+    M2C_FIELD(arg0, void **, 0x44) = NULL;
+block_5:
+    func_002F0ABC__001026C8(arg0 + 0x3C);
+    temp_4 = M2C_FIELD(arg0, void **, 0x68);
+    if (temp_4 == NULL) {
+        goto block_10;
+    }
+    if (M2C_FIELD(temp_4, s8 *, 0xA3) == 0) {
+        goto block_8;
+    }
+    func_003C7EF0__001026C8((s32) temp_4);
+    goto block_9;
+block_8:
+    func_0043BEB8__001026C8();
+block_9:
+    M2C_FIELD(arg0, void **, 0x68) = NULL;
+block_10:
+    temp_4_2 = M2C_FIELD(arg0, void **, 0x2C);
+    if (temp_4_2 == NULL) {
+        goto block_24;
+    }
+    var_2 = M2C_FIELD(temp_4_2, M2C_UNK **, 4);
+    goto loop_18;
+block_12:
+    var_2 = sp0;
+    temp_6_2 = M2C_FIELD(var_2, void **, 8);
+    if (temp_6_2 == NULL) {
+        goto block_17;
+    }
+    if (M2C_FIELD(temp_6_2, s8 *, 4) == 0) {
+        goto block_15;
+    }
+    temp_2_3 = M2C_FIELD(temp_6_2, void **, 8);
+    M2C_FIELD(temp_2_3, M2C_UNK (**)(void *, M2C_UNK, void *), 0x14)((void *)temp_6_2 + M2C_FIELD(temp_2_3, s16 *, 0x10), 3, temp_6_2);
+    goto block_16;
+block_15:
+    temp_2_4 = M2C_FIELD(temp_6_2, void **, 8);
+    M2C_FIELD(temp_2_4, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1C)((void *)temp_6_2 + M2C_FIELD(temp_2_4, s16 *, 0x18), 3, temp_6_2);
+block_16:
+    M2C_FIELD(sp0, void **, 8) = NULL;
+    var_2 = sp0;
+block_17:
+loop_18:
+    temp_3 = *var_2;
+    sp0 = temp_3;
+    temp_2_5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 4);
+    sp10 = temp_2_5;
+    if ((s32) (temp_3) != (s32) (temp_2_5)) {
+        goto block_12;
+    }
+    temp_16 = M2C_FIELD(arg0, void **, 0x2C);
+    if (temp_16 == NULL) {
+        goto block_23;
+    }
+    func_0013AAA4__001026C8(temp_16);
+    temp_4_3 = M2C_FIELD(temp_16, M2C_UNK **, 4);
+    if (temp_4_3 == NULL) {
+        goto block_22;
+    }
+    func_001395AC__001026C8(temp_4_3, 0xC);
+block_22:
+    func_003C7EF0__001026C8((s32) temp_16);
+block_23:
+    M2C_FIELD(arg0, void **, 0x2C) = NULL;
+block_24:
+    func_00102004__001026C8(arg0);
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_001026C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.92 */

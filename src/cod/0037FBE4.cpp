@@ -62,6 +62,237 @@ extern "C" void func_0037FE30(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0037FBE4", func_0037FE30);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 262/262 seeds, cover 0.92 */
+/* ghidra */
+struct code_0037FF0C {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" float D_00655A60__0037FF0C __asm__("D_00655A60");
+extern "C" float D_00655A64__0037FF0C __asm__("D_00655A64");
+extern "C" float D_00655A68__0037FF0C __asm__("D_00655A68");
+extern "C" float D_00655A6C__0037FF0C __asm__("D_00655A6C");
+extern "C" float D_00655A70__0037FF0C __asm__("D_00655A70");
+extern "C" float D_00655A74__0037FF0C __asm__("D_00655A74");
+extern "C" float D_00655A78__0037FF0C __asm__("D_00655A78");
+extern "C" float D_00655A7C__0037FF0C __asm__("D_00655A7C");
+extern "C" float D_00655A80__0037FF0C __asm__("D_00655A80");
+extern "C" float D_00655A84__0037FF0C __asm__("D_00655A84");
+extern "C" float D_00655A88__0037FF0C __asm__("D_00655A88");
+extern "C" float D_00655A8C__0037FF0C __asm__("D_00655A8C");
+extern "C" float D_00655A90__0037FF0C __asm__("D_00655A90");
+extern "C" float D_00655A94__0037FF0C __asm__("D_00655A94");
+extern "C" float D_00655A98__0037FF0C __asm__("D_00655A98");
+extern "C" float D_00655A9C__0037FF0C __asm__("D_00655A9C");
+extern "C" float D_00655AA0__0037FF0C __asm__("D_00655AA0");
+extern "C" float D_00655AA4__0037FF0C __asm__("D_00655AA4");
+extern "C" float D_00655AA8__0037FF0C __asm__("D_00655AA8");
+extern "C" float D_00655AAC__0037FF0C __asm__("D_00655AAC");
+extern "C" float D_00655AB0__0037FF0C __asm__("D_00655AB0");
+extern "C" float D_00655AB4__0037FF0C __asm__("D_00655AB4");
+extern "C" float D_00655AB8__0037FF0C __asm__("D_00655AB8");
+extern "C" float D_00655ABC__0037FF0C __asm__("D_00655ABC");
+extern "C" float D_00655AC0__0037FF0C __asm__("D_00655AC0");
+extern "C" float D_00655AC4__0037FF0C __asm__("D_00655AC4");
+extern "C" float D_00655AC8__0037FF0C __asm__("D_00655AC8");
+extern "C" float D_00655ACC__0037FF0C __asm__("D_00655ACC");
+
+extern "C" s32 func_0037FF0C(void *param_1) {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  
+  fVar3 = *(float *)param_1;
+  if (D_00655A60__0037FF0C <= fVar3) {
+    if ((fVar3 <= D_00655A64__0037FF0C) && (D_00655A68__0037FF0C <= *(float *)((int)param_1 + 8))) {
+      if (D_00655A6C__0037FF0C < *(float *)((int)param_1 + 8)) {
+        return 0x1d;
+      }
+      return 0;
+    }
+  }
+  else if (D_00655A70__0037FF0C <= fVar3) {
+    fVar3 = *(float *)((int)param_1 + 8);
+    if ((D_00655A74__0037FF0C <= fVar3) && (fVar3 <= D_00655A78__0037FF0C)) {
+      return 1;
+    }
+    if (D_00655A7C__0037FF0C <= fVar3) {
+      if (D_00655A80__0037FF0C < fVar3) {
+        return 0x1d;
+      }
+      return 2;
+    }
+  }
+  else if (D_00655A84__0037FF0C <= fVar3) {
+    fVar2 = *(float *)((int)param_1 + 8);
+    if ((((fVar3 <= D_00655A88__0037FF0C) && (D_00655A6C__0037FF0C <= fVar2)) && (fVar2 <= D_00655A8C__0037FF0C)) &&
+       (fVar2 <= fVar3 * D_00655A90__0037FF0C - D_00655A94__0037FF0C)) {
+      return 3;
+    }
+    if (((D_00655A8C__0037FF0C <= fVar2) && (*(float *)param_1 <= D_00655A98__0037FF0C)) &&
+       ((fVar2 <= D_00655A9C__0037FF0C && (fVar2 <= D_00655AA0__0037FF0C - *(float *)param_1)))) {
+      return 6;
+    }
+    if (fVar2 <= D_00655AA4__0037FF0C) {
+      if (fVar2 < 0.0f) {
+        return 0x1d;
+      }
+      return 4;
+    }
+  }
+  else if (fVar3 < D_00655AA8__0037FF0C) {
+    if (D_00655AB0__0037FF0C <= fVar3) {
+      fVar3 = *(float *)((int)param_1 + 8);
+      if ((D_00655A68__0037FF0C <= fVar3) && (fVar3 <= 0.0f)) {
+        return 10;
+      }
+      if ((0.0f <= fVar3) && (fVar3 <= D_00655A7C__0037FF0C)) {
+        return 0xb;
+      }
+      if (D_00655A7C__0037FF0C <= fVar3) {
+        if (D_00655AB0__0037FF0C < fVar3) {
+          return 0x1d;
+        }
+        return 0xc;
+      }
+    }
+    else if (D_00655A7C__0037FF0C <= fVar3) {
+      fVar3 = *(float *)((int)param_1 + 8);
+      if ((D_00655AB4__0037FF0C <= fVar3) && (fVar3 <= 0.0f)) {
+        return 0xd;
+      }
+      if ((0.0f <= fVar3) && (fVar3 <= D_00655AB8__0037FF0C)) {
+        return 0xe;
+      }
+      if (D_00655AB8__0037FF0C <= fVar3) {
+        if (D_00655A94__0037FF0C < fVar3) {
+          return 0x1d;
+        }
+        return 0xf;
+      }
+    }
+    else if (D_00655A74__0037FF0C <= fVar3) {
+      fVar2 = *(float *)((int)param_1 + 8);
+      if ((D_00655AB4__0037FF0C <= fVar2) && (fVar2 <= 0.0f)) {
+        if (D_00655A78__0037FF0C <= fVar2) {
+          if (fVar3 <= D_00655AB8__0037FF0C) {
+            if (D_00655A78__0037FF0C <= fVar3) {
+              return 0x14;
+            }
+            fVar3 = *(float *)param_1;
+          }
+          else {
+            fVar3 = *(float *)param_1;
+          }
+          if (fVar3 <= D_00655A78__0037FF0C) {
+            return 0x16;
+          }
+        }
+        else if (fVar3 <= 0.0f) {
+          return 0x13;
+        }
+        return 0x10;
+      }
+      if ((0.0f <= fVar2) && (fVar2 <= D_00655A9C__0037FF0C)) {
+        if ((*(float *)param_1 <= D_00655A78__0037FF0C) && (fVar2 <= D_00655A8C__0037FF0C)) {
+          return 0x16;
+        }
+        return 0x11;
+      }
+      if ((D_00655A9C__0037FF0C <= fVar2) && (fVar2 <= D_00655AA4__0037FF0C)) {
+        return 0x12;
+      }
+      if (D_00655A94__0037FF0C <= fVar2) {
+LAB_00380638:
+        if (D_00655AB0__0037FF0C < fVar2) {
+          return 0x1d;
+        }
+        return 0x18;
+      }
+    }
+    else if (D_00655ABC__0037FF0C <= fVar3) {
+      fVar2 = *(float *)((int)param_1 + 8);
+      if ((D_00655AB4__0037FF0C <= fVar2) && (fVar2 <= D_00655A78__0037FF0C)) {
+        return 0x15;
+      }
+      if ((D_00655A78__0037FF0C <= fVar2) && (fVar2 <= D_00655A8C__0037FF0C)) {
+        return 0x16;
+      }
+      if ((D_00655A8C__0037FF0C <= fVar2) && (fVar2 <= D_00655AA4__0037FF0C)) {
+        return 0x17;
+      }
+      if (D_00655AC0__0037FF0C <= fVar2) goto LAB_00380638;
+    }
+    else if (D_00655AC4__0037FF0C <= fVar3) {
+      fVar3 = *(float *)((int)param_1 + 8);
+      if ((D_00655AB4__0037FF0C <= fVar3) && (fVar3 <= D_00655A78__0037FF0C)) {
+        return 0x19;
+      }
+      if ((D_00655A78__0037FF0C <= fVar3) && (fVar3 <= D_00655A8C__0037FF0C)) {
+        if (D_00655AC8__0037FF0C <= *(float *)param_1) {
+          return 0x16;
+        }
+        return 0x1a;
+      }
+      if (D_00655A8C__0037FF0C <= fVar3) {
+        if (D_00655AA4__0037FF0C < fVar3) {
+          return 0x1d;
+        }
+        return 0x1b;
+      }
+    }
+    else if (((D_00655ACC__0037FF0C <= fVar3) && (D_00655AB4__0037FF0C <= *(float *)((int)param_1 + 8))) &&
+            (*(float *)((int)param_1 + 8) <= D_00655AB8__0037FF0C)) {
+      return 0x1c;
+    }
+  }
+  else {
+    fVar2 = *(float *)((int)param_1 + 8);
+    if ((fVar2 < D_00655A78__0037FF0C) || (D_00655A8C__0037FF0C < fVar2)) {
+      fVar3 = *(float *)param_1;
+    }
+    else {
+      if (fVar2 <= fVar3 * D_00655A90__0037FF0C - D_00655AA4__0037FF0C) {
+        return 5;
+      }
+      fVar3 = *(float *)param_1;
+    }
+    if (D_00655AAC__0037FF0C <= fVar3) {
+      if ((D_00655A8C__0037FF0C <= fVar2) && (fVar2 <= D_00655A9C__0037FF0C)) {
+        return 6;
+      }
+      fVar1 = D_00655A80__0037FF0C;
+      if ((D_00655A9C__0037FF0C <= fVar2) && (fVar2 <= D_00655A80__0037FF0C)) {
+        return 7;
+      }
+    }
+    else {
+      fVar1 = D_00655A7C__0037FF0C;
+      if ((fVar2 <= D_00655A7C__0037FF0C) && (fVar3 * D_00655A90__0037FF0C - D_00655AA4__0037FF0C <= fVar2)) {
+        return 8;
+      }
+    }
+    if (fVar1 <= fVar2) {
+      if (D_00655AB0__0037FF0C < fVar2) {
+        return 0x1d;
+      }
+      return 9;
+    }
+  }
+  return 0x1d;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0037FBE4", func_0037FF0C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0037FBE4", D_00655ACC);

@@ -257,7 +257,166 @@ extern "C" void func_00103B30(void *param_1,float param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00103B30);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 101/101 seeds, cover 0.90 */
+/* ghidra */
+struct code__00103CBC {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" float D_006261F0__00103CBC __asm__("D_006261F0");
+extern "C" float D_006261EC__00103CBC __asm__("D_006261EC");
+extern "C" s32 func_00103228__00103CBC(void *) __asm__("func_00103228");
+extern "C" s32 func_00302E54__00103CBC(void *) __asm__("func_00302E54");
+
+struct func_00103CBC_GV1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual s32 f(); };
+struct func_00103CBC_GV2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual s32 f(); };
+struct func_00103CBC_GV3B { char pad[16]; };
+struct func_00103CBC_GV3 : func_00103CBC_GV3B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void f(s32); };
+extern "C" void func_00103CBC__def(int *param_1) __asm__("func_00103CBC");
+extern "C" void func_00103CBC__def(int *param_1) {
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  s32 lVar4;
+  s32 uVar5;
+  int iVar6;
+  u32 uVar7;
+  int iVar8;
+  float fVar9;
+  float fVar10;
+  
+  lVar4 = func_00103228__00103CBC((void *)param_1);
+  if (lVar4 == 0) {
+    iVar6 = param_1[0x15];
+  }
+  else {
+    piVar1 = (int *)param_1[1];
+    if ((piVar1[1] & 0x200U) == 0) {
+      iVar6 = *piVar1;
+LAB_00103d18:
+      lVar4 = (**(code__00103CBC **)(iVar6 + 0x84))((int)piVar1 + (int)*(short *)(iVar6 + 0x80));
+      if (lVar4 == 0) {
+        iVar6 = param_1[0x15];
+      }
+      else if (param_1[0x13] == 0) {
+        iVar6 = param_1[0x16];
+      }
+      else {
+        iVar3 = *(int *)(param_1[0x13] + 0x14);
+        if (iVar3 == 10) {
+          iVar6 = 0;
+        }
+        else {
+          iVar6 = 0;
+          if (iVar3 != 0x33) {
+            iVar6 = param_1[0x16];
+          }
+        }
+      }
+    }
+    else if (param_1[0x15] == 0) {
+      iVar6 = param_1[0x15];
+    }
+    else {
+      if (*(float *)(param_1[0x15] + 0x50) != 0.0f) {
+        iVar6 = *piVar1;
+        goto LAB_00103d18;
+      }
+      iVar6 = param_1[0x15];
+    }
+  }
+  if (iVar6 == 0) {
+LAB_00103d8c:
+    uVar7 = param_1[7];
+    piVar1 = (int *)((int *)param_1[0x12])[1];
+    piVar2 = *(int **)param_1[0x12];
+    fVar10 = D_006261F0__00103CBC;
+    if (piVar2 != piVar1) {
+      iVar3 = *piVar2;
+      while( true ) {
+        fVar9 = *(float *)(iVar3 + 0x4c) * *(float *)(iVar3 + 0x50);
+        piVar2 = piVar2 + 1;
+        if (fVar10 < fVar9) {
+          fVar10 = fVar9;
+          iVar6 = iVar3;
+        }
+        if (piVar2 == piVar1) break;
+        iVar3 = *piVar2;
+      }
+    }
+  }
+  else {
+    if (*(float *)(iVar6 + 0x50) == 0.0f) {
+      iVar6 = 0;
+    }
+    if (iVar6 == 0) goto LAB_00103d8c;
+    uVar7 = param_1[7];
+    fVar10 = D_006261EC__00103CBC;
+  }
+  if ((uVar7 & 0x2000000) == 0) {
+    iVar3 = *param_1;
+  }
+  else {
+    iVar3 = *(int *)param_1[1];
+    lVar4 = ((func_00103CBC_GV1 *)(param_1[1]))->f();
+    if (lVar4 == 0) {
+      uVar7 = param_1[7];
+    }
+    else {
+      iVar3 = *(int *)param_1[1];
+      uVar5 = ((func_00103CBC_GV2 *)(param_1[1]))->f();
+      lVar4 = func_00302E54__00103CBC(uVar5);
+      if (lVar4 == 0) {
+        iVar3 = *param_1;
+        goto LAB_00103e5c;
+      }
+      uVar7 = param_1[7];
+    }
+    param_1[7] = uVar7 & 0xfdffffff;
+    iVar3 = *param_1;
+  }
+LAB_00103e5c:
+  (**(code__00103CBC **)(iVar3 + 0x16c))((int)param_1 + (int)*(short *)(iVar3 + 0x168),0);
+  iVar3 = param_1[0x13];
+  if (iVar3 != iVar6) {
+    iVar8 = 0;
+    if (iVar3 != 0) {
+      if (fVar10 <= *(float *)(iVar3 + 0x4c) * *(float *)(iVar3 + 0x50)) {
+        return;
+      }
+      lVar4 = (**(code__00103CBC **)(*(int *)(iVar3 + 0x10) + 0xec))
+                        (iVar3 + *(short *)(*(int *)(iVar3 + 0x10) + 0xe8),iVar6);
+      if (lVar4 == 0) {
+        iVar6 = param_1[0x13];
+      }
+      iVar8 = param_1[0x13];
+    }
+    if (iVar8 != iVar6) {
+      param_1[0x14] = iVar8;
+      param_1[0x13] = iVar6;
+      if ((iVar8 != 0) && ((*(int *)(iVar8 + 0x18) >> 3 & 1U) != 0)) {
+        (**(code__00103CBC **)(*(int *)(iVar8 + 0x10) + 0xdc))
+                  (iVar8 + *(short *)(*(int *)(iVar8 + 0x10) + 0xd8),iVar6);
+      }
+      iVar6 = *(int *)(param_1[0x13] + 0x10);
+      ((func_00103CBC_GV3 *)(param_1[0x13]))->f(param_1[0x14]);
+    }
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00103698", func_00103CBC);
+#endif
 
 extern "C" void func_00103B30__00103F30(void *, f32) __asm__("func_00103B30");
 extern "C" s32 func_003108AC__00103F30(s32) __asm__("func_003108AC");

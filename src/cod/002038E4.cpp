@@ -29,7 +29,7 @@ extern "C" void func_00457DD0__002038E4(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00458338__002038E4(void *, s32, s32) __asm__("func_00458338");
 
 extern "C" u8 D_00638C80__002038E4 __asm__("D_00638C80");
-extern "C" void func_002038E4(void *param_1,void *param_2,void *param_3,s64 param_4,s64 param_5,s64 param_6) {
+extern "C" void func_002038E4(void *param_1, void *param_2, void *param_3, s32 param_4, s32 param_5, s32 param_6) {
   void *pvVar1;
   int iVar2;
   s64 lVar3;

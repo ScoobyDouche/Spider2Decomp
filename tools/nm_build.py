@@ -108,6 +108,23 @@ def nm_source(src):
             out += f'\n__asm__(".section .rodata\\n.include \\"{ro}\\"\\n.section .text");'
         return out
     new = INCLUDE_ASM_RE.sub(lambda m: asm_in_own_section(m.group(1), m.group(2)), BLOCK_RE.sub(block, text))
+    # a jump table splat put in a file of its own (INCLUDE_RODATA jtbl_...) whose function is replaced:
+    # its labels are gone, and only that function used it (func_0035A3AC)
+    gone = [(f, n) for _, _, f, n in BLOCK_RE.findall(text) if n not in EXCLUDE]
+
+    def table(m):
+        folder, name = m.groups()
+        body = (ROOT / folder / f"{name}.s").read_text()
+        label = re.search(r"\.word\s+(\.L[0-9A-F]{8})\b", body)
+        if not label or not any(f"{label.group(1)}:" in (ROOT / f / f"{n}.s").read_text() for f, n in gone):
+            return m.group(0)
+        o = NM / "rodata" / f"{name}.s"
+        o.parent.mkdir(parents=True, exist_ok=True)
+        body = re.sub(r"(\.word\s+)\.L[0-9A-F]{8}\b", r"\g<1>0", body)
+        if not o.exists() or o.read_text() != body:
+            o.write_text(body)
+        return f'__asm__(".section .rodata\\n.include \\"{o.relative_to(ROOT)}\\"\\n.section .text");'
+    new = re.sub(r'^INCLUDE_RODATA\("([^"]+)", (jtbl_\w+)\);', table, new, flags=re.M)
     if new == text:
         return src
     out = NM / "mod" / src

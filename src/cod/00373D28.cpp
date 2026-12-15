@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
@@ -79,6 +80,33 @@ extern "C" void func_00373E28(A_00373E28 *a, s32 x, f32 t) {
     if (x || b) func_00348EF4__00373E28(a->h, 1, x, t);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 101/101 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0037418C__00373ED8(void *, f32) __asm__("func_0037418C");
+extern "C" void func_00373ED8(void *arg0, f32 fparg0, f32 fparg1) {
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_6;
+    void *temp_6_2;
+
+    if (fparg0 == 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x148) = -1.0f;
+        func_0037418C__00373ED8(arg0, fparg1);
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x148) = fparg0;
+    temp_6 = M2C_FIELD(arg0, void **, 0x114);
+    M2C_FIELD(arg0, f32 *, 0x154) = fparg1;
+    M2C_FIELD(arg0, f32 *, 0x14C) = (f32) ((fparg1 - M2C_FIELD(arg0, f32 *, 0x150)) / fparg0);
+    temp_2 = M2C_FIELD(temp_6, void **, 0x4C);
+    M2C_FIELD(temp_2, M2C_UNK (**)(void *, M2C_UNK, void *, f32), 0x9C)((void *)temp_6 + M2C_FIELD(temp_2, s16 *, 0x98), 1, temp_6, fparg1);
+    temp_6_2 = M2C_FIELD(arg0, void **, 0x118);
+    temp_2_2 = M2C_FIELD(temp_6_2, void **, 0x4C);
+    M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, M2C_UNK, void *), 0x9C)((void *)temp_6_2 + M2C_FIELD(temp_2_2, s16 *, 0x98), 1, temp_6_2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00373D28", func_00373ED8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00373D28", D_00655128);

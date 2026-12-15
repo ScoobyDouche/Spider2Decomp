@@ -104,7 +104,86 @@ extern "C" void func_00375714(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* 2026-12-15: a decimal constant/field was read through an int type (cvt_lint.py) */
+/* equivalent: eq 84/84 seeds, cover 1.00 */
+/* ghidra */
+struct code_00375730 {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" float D_00655198__00375730 __asm__("D_00655198");
+extern "C" float D_0065519C__00375730 __asm__("D_0065519C");
+extern "C" float D_006551A0__00375730 __asm__("D_006551A0");
+extern "C" void func_00348FB8__00375730(void *, f32) __asm__("func_00348FB8");
+
+extern "C" void func_00375730(void *param_1,s32 param_2) {
+  bool bVar1;
+  int iVar2;
+  void *pvVar3;
+  int *piVar4;
+  int iVar5;
+  int *piVar6;
+  float fVar7;
+  float fVar8;
+  
+  iVar5 = 0;
+  piVar6 = (int *)((int)param_1 + 0x1c);
+  *(int *)((int)param_1 + 0x38) = (int)param_2;
+  iVar2 = *piVar6;
+  piVar4 = piVar6;
+  while( true ) {
+    piVar4 = piVar4 + 1;
+    bVar1 = iVar5 <= *(int *)((int)param_1 + 0x38);
+    iVar5 = iVar5 + 1;
+    (**(code_00375730 **)(*(int *)(iVar2 + 0x4c) + 0x9c))
+              (iVar2 + *(short *)(*(int *)(iVar2 + 0x4c) + 0x98),bVar1);
+    if (2 < iVar5) break;
+    iVar2 = *piVar4;
+  }
+  iVar2 = *(int *)((int)param_1 + 0x38);
+  iVar5 = 0;
+  if (0 < iVar2) {
+    pvVar3 = (void *)*piVar6;
+    piVar4 = piVar6;
+    while( true ) {
+      iVar5 = iVar5 + 1;
+      piVar4 = piVar4 + 1;
+      func_00348FB8__00375730(pvVar3,D_00655198__00375730);
+      if (*(int *)((int)param_1 + 0x38) <= iVar5) break;
+      pvVar3 = (void *)*piVar4;
+    }
+    iVar2 = *(int *)((int)param_1 + 0x38);
+  }
+  iVar5 = *(int *)(piVar6[iVar2] + 0x4c);
+  fVar7 = (**(float (**)(int))(iVar5 + 0x14c))(piVar6[iVar2] + (int)*(short *)(iVar5 + 0x148));
+  if (*(int *)((int)param_1 + 0x38) == 0) {
+    fVar8 = fVar7 + D_0065519C__00375730;
+  }
+  else {
+    iVar2 = *(int *)(piVar6[*(int *)((int)param_1 + 0x38) + -1] + 0x4c);
+    fVar8 = (**(float (**)(int))(iVar2 + 0x14c))
+                             (piVar6[*(int *)((int)param_1 + 0x38) + -1] +
+                              (int)*(short *)(iVar2 + 0x148));
+  }
+  iVar2 = *(int *)(*(int *)((int)param_1 + 0x28) + 0x4c);
+  (**(code_00375730 **)(iVar2 + 0x114))
+            ((fVar8 - fVar7) * D_006551A0__00375730 + fVar7,
+             *(int *)((int)param_1 + 0x28) + (int)*(short *)(iVar2 + 0x110));
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00375730);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

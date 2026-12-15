@@ -890,7 +890,48 @@ extern "C" void func_00254198(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00253154", func_00254198);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 42/42 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" void func_00253C68__00254268(void *, s32) __asm__("func_00253C68");
+extern "C" void func_003C7F0C__00254268(s32) __asm__("func_003C7F0C");
+extern "C" void func_00254268(s32 arg0) {
+    s32 var_3;
+    s32 var_4;
+    void *temp_17;
+    void *temp_3;
+    void *var_16;
+
+    var_3 = 0;
+    do {
+        var_4 = 0;
+loop_2:
+        temp_17 = (var_4 * 8) + ((var_3 * 0x60) + arg0);
+        if (M2C_FIELD(temp_17, s8 *, 7) == 0) {
+            temp_3 = M2C_FIELD(temp_17, void **, 0);
+            if (temp_3 != NULL) {
+                var_16 = temp_3 + (M2C_FIELD(temp_3, s32 *, -0x10) * 0xF8);
+                if (temp_3 != var_16) {
+                    do {
+                        var_16 -= 0xF8;
+                        func_00253C68__00254268(var_16, 0);
+                    } while (M2C_FIELD(temp_17, void **, 0) != var_16);
+                }
+                func_003C7F0C__00254268((s32) (M2C_FIELD(temp_17, void **, 0) - 0x10));
+            }
+        }
+        M2C_FIELD(temp_17, s16 *, 4) = 0;
+        var_4 += 1;
+        M2C_FIELD(temp_17, void **, 0) = NULL;
+        if (var_4 < 0xC) {
+            goto loop_2;
+        }
+        var_3 += 1;
+    } while (var_3 < 4);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00253154", func_00254268);
+#endif
 
 extern "C" M2C_UNK func_002F0560(s32);
 
@@ -1489,7 +1530,7 @@ extern "C" u8 D_00640CD0__00255B04 __asm__("D_00640CD0");
 extern "C" u8 D_00640CD8__00255B04 __asm__("D_00640CD8");
 extern "C" u8 D_00640CE8__00255B04 __asm__("D_00640CE8");
 extern "C" u8 D_00640CF8__00255B04 __asm__("D_00640CF8");
-extern "C" s64 func_00255B04(s64 param_1,void *param_2,float param_3,s64 param_4) {
+extern "C" s64 func_00255B04(s32 param_1, void *param_2, float param_3, s32 param_4) {
   bool bVar1;
   s64 *plVar2;
   s64 *plVar3;

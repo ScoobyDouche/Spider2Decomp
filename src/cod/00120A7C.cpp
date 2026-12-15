@@ -3,7 +3,88 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00120A7C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 82/82 seeds, cover 0.99 */
+/* equivalent: eq 64/64 seeds, cover 0.99 */
+/* m2c --context */
+extern "C" void func_00120A7C__00120FC0(void *, void *, s32) __asm__("func_00120A7C");
+extern "C" s32 func_0058F890__00120FC0(s32, s32) __asm__("func_0058F890");
+
+extern "C" void func_00120FC0(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK *sp0;
+    s32 sp10;
+    s32 sp20;
+    M2C_UNK *temp_2;
+    M2C_UNK *temp_3;
+    s32 var_2;
+    s32 var_2_2;
+    s32 var_3;
+    s32 var_4;
+
+    var_4 = 0;
+    var_2 = 0 * 0x30;
+loop_1:
+    var_3 = 0;
+    var_2_2 = 0 * 0xC;
+loop_2:
+    temp_3 = M2C_FIELD((var_2_2 + (var_2 + arg0)), M2C_UNK **, 0x14);
+    sp10 = 0;
+    sp0 = temp_3;
+    if (temp_3 == NULL) {
+        goto block_9;
+    }
+loop_4:
+    if (func_0058F890__00120FC0(M2C_FIELD(sp0, s32 *, 0x28) + 0x60, arg1) != 0) {
+        goto block_6;
+    }
+    func_00120A7C__00120FC0(arg0, sp0, arg2);
+block_6:
+    if (sp0 == NULL) {
+        goto block_8;
+    }
+    sp0 = M2C_FIELD(sp0, M2C_UNK **, 0);
+block_8:
+    if ((s32) (sp0) != (s32) (sp10)) {
+        goto loop_4;
+    }
+block_9:
+    var_3 += 1;
+    var_2_2 = var_3 * 0xC;
+    if (var_3 < 4) {
+        goto loop_2;
+    }
+    var_4 += 1;
+    var_2 = var_4 * 0x30;
+    if (var_4 < 2) {
+        goto loop_1;
+    }
+    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 0x74);
+    sp20 = 0;
+    sp0 = temp_2;
+    if (temp_2 == NULL) {
+        goto block_18;
+    }
+loop_13:
+    if (func_0058F890__00120FC0(M2C_FIELD(sp0, s32 *, 0x28) + 0x60, arg1) != 0) {
+        goto block_15;
+    }
+    func_00120A7C__00120FC0(arg0, sp0, arg2);
+block_15:
+    if (sp0 == NULL) {
+        goto block_17;
+    }
+    sp0 = M2C_FIELD(sp0, M2C_UNK **, 0);
+block_17:
+    sp20 = 0;
+    if (sp0 != NULL) {
+        goto loop_13;
+    }
+block_18:
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_00120FC0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.99 */
