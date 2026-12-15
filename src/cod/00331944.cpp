@@ -346,8 +346,7 @@ extern "C" int D_005E2710;
 extern "C" s32 * func_0030A308__00331F84(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0030A308");
 extern "C" s32 func_00430518__00331F84(s32, s32, s32, s32) __asm__("func_00430518");
 
-extern "C" void func_00331F84(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_00331F84(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   s32 *plVar1;
   s32 lVar2;
   int iVar3;

@@ -49,8 +49,7 @@ struct code__0033EE5C {
 extern "C" void func_0030C710__0033EE5C(void *, s32, s32, s32, s32) __asm__("func_0030C710");
 extern "C" s32 func_00328940__0033EE5C(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 
-extern "C" u32 func_0033EE5C(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0033EE5C(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
@@ -141,10 +140,7 @@ extern "C" void func_0013A4D8__0033EFB0(void *, void *) __asm__("func_0013A4D8")
 extern "C" void func_003B239C__0033EFB0(void *) __asm__("func_003B239C");
 extern "C" void func_003B23C4__0033EFB0(void *, void *) __asm__("func_003B23C4");
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * func_0033EFB0(void *param_1,void *param_2,s64 param_3,void *param_4,void *param_5,
-                    s64 param_6) {
+extern "C" void *func_0033EFB0(void *param_1, void *param_2, s32 param_3, void *param_4, void *param_5, s32 param_6) {
   bool bVar1;
   void *pvVar2;
   u64 *puVar3;

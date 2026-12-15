@@ -200,8 +200,7 @@ extern "C" float D_0065A938__003AE968 __asm__("D_0065A938");
 extern "C" float D_0065A93C__003AE968 __asm__("D_0065A93C");
 extern "C" f32 func_003ACCCC__003AE968(void *, s32, s32, void *, f32) __asm__("func_003ACCCC");
 
-extern "C" s32 func_003AE968(void *param_1,void *param_2,s32 param_3,float param_4,float param_5,s32 param_6
-                  ,s32 param_7) {
+extern "C" s32 func_003AE968(void *param_1,void *param_2,s32 param_3,float param_4,float param_5,s32 param_6 ,s32 param_7) {
   bool bVar1;
   s32 lVar2;
   float fVar3;

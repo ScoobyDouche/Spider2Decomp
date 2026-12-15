@@ -94,8 +94,7 @@ extern "C" void func_003BC614__002F65B8(void *, f32) __asm__("func_003BC614");
 extern "C" void func_003BC6D8__002F65B8(void *, f32) __asm__("func_003BC6D8");
 extern "C" void func_003BC7E8__002F65B8(void *, f32) __asm__("func_003BC7E8");
 
-extern "C" void func_002F65B8(s32 param_1,s32 param_2,void *param_3,float param_4,float param_5,float param_6
-                  ,float param_7,float param_8) {
+extern "C" void func_002F65B8(s32 param_1,s32 param_2,void *param_3,float param_4,float param_5,float param_6 ,float param_7,float param_8) {
   void *pvVar1;
   s32 lVar2;
   u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
@@ -192,8 +191,7 @@ extern "C" void func_003BC614__002F67B8(float, int) __asm__("func_003BC614");
 extern "C" void func_003BC6D8__002F67B8(float, int) __asm__("func_003BC6D8");
 extern "C" void func_003BC7E8__002F67B8(void *, f32) __asm__("func_003BC7E8");
 
-extern "C" void func_002F67B8(float param_1,float param_2,float param_3,float param_4,float param_5,
-                  s32 param_6,u32 param_7,s32 param_8) {
+extern "C" void func_002F67B8(float param_1,float param_2,float param_3,float param_4,float param_5, s32 param_6,u32 param_7,s32 param_8) {
   bool bVar1;
   int iVar2;
   void *pvVar3;
@@ -327,8 +325,7 @@ extern "C" void func_003BC614__002F6A78(float, int) __asm__("func_003BC614");
 extern "C" void func_003BC6D8__002F6A78(float, int) __asm__("func_003BC6D8");
 extern "C" void func_003BC7E8__002F6A78(void *, f32) __asm__("func_003BC7E8");
 
-extern "C" void func_002F6A78(float param_1,float param_2,float param_3,float param_4,float param_5,
-                  s32 param_6,u32 param_7,s32 param_8) {
+extern "C" void func_002F6A78(float param_1,float param_2,float param_3,float param_4,float param_5, s32 param_6,u32 param_7,s32 param_8) {
   bool bVar1;
   int iVar2;
   void *pvVar3;
@@ -436,8 +433,7 @@ extern "C" s32 func_003BABC0__002F6D38(void *) __asm__("func_003BABC0");
 extern "C" void func_003BC164__002F6D38(void *) __asm__("func_003BC164");
 extern "C" s32 func_003BD80C__002F6D38(s32) __asm__("func_003BD80C");
 
-extern "C" s32 func_002F6D38(s32 param_1,s32 param_2,float param_3,float param_4,float param_5,float param_6
-                  ,float param_7) {
+extern "C" s32 func_002F6D38(s32 param_1,s32 param_2,float param_3,float param_4,float param_5,float param_6 ,float param_7) {
   s32 lVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x0);
@@ -471,8 +467,7 @@ extern "C" s32 func_003BABC0__002F7358(void *) __asm__("func_003BABC0");
 extern "C" void func_003BC164__002F7358(void *) __asm__("func_003BC164");
 extern "C" s32 func_003BD80C__002F7358(s32) __asm__("func_003BD80C");
 
-extern "C" s32 func_002F7358(s32 param_1,s32 param_2,float param_3,float param_4,float param_5,float param_6
-                  ,float param_7) {
+extern "C" s32 func_002F7358(s32 param_1,s32 param_2,float param_3,float param_4,float param_5,float param_6 ,float param_7) {
   s32 lVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   int (&aiStack_40)[4] = *(int (*)[4])(_frame + 0x0);

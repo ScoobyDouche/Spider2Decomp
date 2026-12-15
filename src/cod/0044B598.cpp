@@ -76,8 +76,7 @@ extern "C" void func_0044B510__0044B6D8(void *) __asm__("func_0044B510");
 extern "C" s32 func_0044B520__0044B6D8(void *, void *, void *) __asm__("func_0044B520");
 extern "C" s32 func_0044B598__0044B6D8(void *, void *, void *, s32, f32) __asm__("func_0044B598");
 
-extern "C" s32 func_0044B6D8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, f32 fparg0) {
+extern "C" s32 func_0044B6D8(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, f32 fparg0) {
   int iVar1;
   u32 *puVar2;
   s32 lVar3;

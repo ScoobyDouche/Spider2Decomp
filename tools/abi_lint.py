@@ -166,6 +166,17 @@ def main():
                 print(f"  few {fn} {x[0]} {x[1]}: {x[2]}")
     print(f"{len(sigs)} functions declared; {sum(1 for v in sigs.values() if any(x[1] == 'def' for x in v))} with a C++ definition")
     print(f"{len(bad)} functions with an ARM-incompatible declaration somewhere ({dict(kinds)})")
+    # the software-double helpers: every declaration must be exactly the library's
+    import rc_test as _r
+    norm = lambda s: re.sub(r"\bu(32|64)\b", r"s\1", re.sub(r"\bfloat\b", "f32", s)).replace(" ", "")
+    nsoft = 0
+    for f in sorted(glob.glob(str(ROOT / "src/cod/*.cpp"))):
+        for m in DECL.finditer(Path(f).read_text()):
+            want = _r.SOFT_DOUBLE.get(m.group(4))
+            if want and norm(f"{m.group(1).strip()}({m.group(3)})") != norm(want[1]):
+                nsoft += 1
+                print(f"  soft double {m.group(4)} {Path(f).name} {m.group(2)}: {m.group(1).strip()} ({m.group(3)}), want {want[1]}")
+    print(f"{nsoft} wrong declarations of the software-double helpers")
     for fn in sorted(bad):
         ref = next(x for x in sigs[fn] if x[1] == "def")
         print(f"{fn}  def {ref[0]} ({''.join(ref[2]) or '-'})")

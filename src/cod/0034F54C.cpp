@@ -40,8 +40,7 @@ extern "C" u8 D_00652010__0034F54C __asm__("D_00652010");
 extern "C" u8 D_00651CE0__0034F54C __asm__("D_00651CE0");
 extern "C" u8 D_00651CC0__0034F54C __asm__("D_00651CC0");
 extern "C" u8 D_00652098__0034F54C __asm__("D_00652098");
-extern "C" s32 func_0034F54C(void *param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,float param_6,
-                  float param_7) {
+extern "C" s32 func_0034F54C(void *param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,float param_6, float param_7) {
   char cVar1;
   u32 uVar2;
   char *pcVar3;

@@ -142,6 +142,9 @@ def selfcalls(name, code):
     """Recursion as a call: the body's calls of itself go to `self__func_X` at its PS2
     address, so they trap and replay as level 1 logs them (natively they ran on the
     seeded RAM and faulted: func_001480B8)."""
+    # an alias of itself (func_X__X, asm label "func_X"): the same, by its label (func_00105BA8)
+    if not re.search(rf"\b{name}__def\b", code):
+        code = re.sub(rf'(\b{name}__[0-9A-F]{{8}}\s*\([^;{{]*\)\s*__asm__\(")({name}"\)\s*;)', r"\1self__\2", code)
     own = own_text(code, name)
     if not own:
         return code
@@ -157,14 +160,85 @@ def selfcalls(name, code):
     return code[:i] + decl + new + code[i + len(own):]
 
 
+def callee_words(cpp):
+    """{callee address: [ARM word of each EE integer argument]} for the direct calls whose prototype
+    in the draft has a 64-bit (or 128-bit) one: r0-r3 are words 0-3, the stack goes on from 4. A
+    64-bit argument takes an even-aligned pair (its low word is what level 1 logged). Past the
+    named parameters of a variadic prototype the layout isn't known: None."""
+    import abi_lint as L
+    out = {}
+    for m in L.DECL.finditer(cpp):
+        cls = L.split_params(m.group(3)) if m.group(3).strip() else []
+        if not any(c in ("l", "q") for c in cls) and "..." not in cls:
+            continue
+        w, words = 0, []
+        for c in cls:
+            if c in ("f", "d"):
+                continue
+            if c == "...":
+                words += [None] * 12
+                break
+            if c in ("l", "q"):
+                w += w % 2
+            words.append(w)
+            w += 2 if c == "l" else 4 if c == "q" else 1
+        out[int(m.group(4)[5:], 16)] = words
+    return out
+
+
+def label_calls(s):
+    """Label each call's return address `armsite_N_I_F`: I core registers and F float registers
+    passed, from the RTL's CALL_INSN_FUNCTION_USAGE (`(use (reg:SI 1 r1))`). `x` for I: a 64-bit or
+    aggregate argument in there, counted the old way. The text of the C++ can't say it reliably
+    (macros, casts, calls the compiler duplicated)."""
+    out, rtl, n = [], None, 0
+    for l in s.split("\n"):
+        if l.startswith("@"):
+            if re.match(r"@\s*\((?:\w+_)?insn|@\s*\(\w+", l) and not l.startswith("@ "):
+                rtl = []                       # a new insn (its continuation lines are indented)
+            if rtl is not None:
+                rtl.append(l)
+            out.append(l)
+            continue
+        out.append(l)
+        if rtl and "call_insn" in rtl[0] and re.match(r"\s*blx?\w*\s", l):
+            txt = "\n".join(rtl)
+            uses = re.findall(r"\(use \(reg:(\w+) (\d+) ", txt)
+            core = [(m, int(k)) for m, k in uses if int(k) < 4]
+            flt = [(m, int(k) - 16) for m, k in uses if 16 <= int(k) < 80]
+            wide = any(m not in ("SI", "HI", "QI") for m, _ in core) or any(m != "SF" for m, _ in flt)
+            i = "x" if wide else str(max((k + 1 for _, k in core), default=0))
+            f = str(max((k + 1 for _, k in flt), default=0))
+            out.append(f".global armsite_{n}_{i}_{f}\narmsite_{n}_{i}_{f}:")
+            n += 1
+            rtl = None
+    return "\n".join(out)
+
+
+def call_regs(exe):
+    """{return address: (core registers, float registers) the call passes}"""
+    out = {}
+    for l in subprocess.run(["arm-linux-gnueabihf-nm", exe], capture_output=True, text=True).stdout.splitlines():
+        if m := re.match(r"([0-9a-f]+) \w armsite_\d+_(\d+)_(\d+)$", l):
+            out[int(m.group(1), 16)] = (int(m.group(2)), int(m.group(3)))
+    return out
+
+
 def build(name, cpp, wd):
     """The ARM harness binary for `name`, or (None, why)."""
     src = os.path.join(wd, "d.cpp")
     whole = cpp.startswith(WHOLE)
     Path(src).write_text(selfcalls(name, cpp if whole else port_text(name, cpp)))
     # a whole file: no inlining, so its other functions' calls stay calls (traps, as logged on the PS2)
-    r = subprocess.run([CXX, *FLAGS, *(["-fno-inline", "-fno-ipa-icf"] if whole else []), "-I", str(ROOT / "include"), "-c", src,
-                        "-o", os.path.join(wd, "d.o")], capture_output=True, text=True)
+    # (-dP: the RTL of each call says which registers it passes, see label_calls; a tail call has no
+    # return address to know it by)
+    asm = os.path.join(wd, "d.s")
+    r = subprocess.run([CXX, *FLAGS, *(["-fno-inline", "-fno-ipa-icf"] if whole else []), "-I", str(ROOT / "include"),
+                        "-fno-optimize-sibling-calls", "-S", "-dP", src, "-o", asm], capture_output=True, text=True)
+    if not r.returncode:
+        Path(asm).write_text(label_calls(Path(asm).read_text()))
+        r = subprocess.run([CC, "-marm", "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-c", asm, "-o", os.path.join(wd, "d.o")],
+                           capture_output=True, text=True)
     if r.returncode:
         return None, "port compile: " + r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "port compile"
     # (no _FORTIFY_SOURCE: its siglongjmp check aborts on a jump from the function's
@@ -379,7 +453,7 @@ def read_out(path, n):
         for _ in range(u()):
             kind = u()
             if kind == 0:
-                pc = u()
+                pc, lr = u(2)
                 r = list(u(4))
                 st = list(u(8))
                 s = list(u(16))
@@ -388,7 +462,7 @@ def read_out(path, n):
                     cls, ln = u(2)
                     dumps.append((cls, data[o:o + ln]))
                     o += ln
-                log.append(("call", pc, r + st, s, dumps))
+                log.append(("call", pc, r + st, s, dumps, lr))
             else:
                 a = u()
                 vi = u(16)
@@ -584,7 +658,7 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
-def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset(), fzero=False):
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset(), fzero=False, regs=None, cwords=None):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
                 4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
@@ -599,7 +673,8 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                     not all(R.feq(x, y) for x, y in zip(o[2], a[3])):
                 return f"call {i}: vcallms differs"
             continue
-        _, pc, ints, fl, dumps = a
+        _, pc, ints, fl, dumps, lr = a
+        passed = (regs or {}).get(lr)          # what this call hands over, as compiled
         if o[0] != pc and o[0] != Q.ORIG_ADDR[0]:
             return f"call {i}: target {pc:08x} != {o[0]:08x}"
         oargs, ofl = o[1], o[2]
@@ -617,20 +692,31 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 continue
             # ... and past what the draft's own function-pointer types pass (the
             # original's $a2/$a3 there can be temporaries; level 1 compared them)
-            site_k = (per_site or {}).get(s.get("sites", {}).get(i))
+            if passed and unknown and passed[0] < 4:
+                if k >= passed[0]:
+                    continue
+            site_k = None if passed and passed[0] < 4 else (per_site or {}).get(s.get("sites", {}).get(i))
             if unknown and site_k is not None and k >= max(site_k, 1):
                 continue
-            if unknown and parity is not None and k >= max(parity, 1):
+            if unknown and not (passed and passed[0] < 4) and parity is not None and k >= max(parity, 1):
                 continue
             if reads is not None and k < 8 and k >= reads[0]:
                 continue
-            y = norm_arg(ints[k], dumps[k][0], dumps[k][1], stack_ids)
+            j = k                                  # where ARM has the EE's k-th integer argument
+            if cwords and o[0] in cwords:
+                ws = cwords[o[0]]
+                j = ws[k] if k < len(ws) else None
+                if j is None or j >= len(ints):
+                    continue
+            y = norm_arg(ints[j], dumps[j][0], dumps[j][1], stack_ids)
             # the original logged a plain int (its callee takes one) that happens to fall in
             # RAM, where the ARM side saw a pointer: compare the values (func_003EBC78: n / 1024
             # = 0xFC000)
-            if isinstance(x, int) and isinstance(y, tuple) and ints[k] == x & M32:
+            if isinstance(x, int) and isinstance(y, tuple) and ints[j] == x & M32:
                 continue
             if not same_arg(x, y):
+                if passed and passed[0] < 4 and k >= passed[0]:
+                    return f"call {i} ({pc:08x}): arg {k} not passed (the callee reads {reads[0] if reads else '?'}): {str(y)[:40]} != {str(x)[:60]}"
                 return f"call {i} ({pc:08x}): arg {k} {str(y)[:80]} != {str(x)[:80]}"
         for k, x in enumerate(ofl):
             if reads is not None and k >= reads[1]:
@@ -639,6 +725,8 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             # caller's leftover in both runs, not an argument (func_004B0B6C hands 0 to
             # func_0051A720, which reads $f12-$f15 only in other modes)
             if fjunk is not None and k in fjunk:
+                continue
+            if passed and unknown and k >= passed[1]:
                 continue
             if not R.feq(x, fl[k]):
                 return f"call {i} ({pc:08x}): float arg {k} {E.b2f(fl[k])} != {E.b2f(x)}"
@@ -749,9 +837,11 @@ def check(name, cpp, need=24):
         if r.returncode:
             return "no_build", f"harness exit {r.returncode}: {r.stderr[-200:]}"
         res = read_out(op, len(sts))
+        regs = call_regs(exe)
+        cwords = callee_words(cpp)
     for i, (s, x) in enumerate(zip(sts, res)):
         own = target_text(name, cpp)
-        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits, fzero)
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits, fzero, regs, cwords)
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"

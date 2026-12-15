@@ -286,10 +286,11 @@ extern "C" void func_00126804(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the pointer to free (was left over in $a0) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_003B23C4__00126820(void *, void *) __asm__("func_003B23C4");
-extern "C" void func_003C7EF0__00126820(void) __asm__("func_003C7EF0");
+extern "C" void func_003C7EF0__00126820(void *) __asm__("func_003C7EF0");
 extern "C" void *func_003C7EA0__00126820(M2C_UNK) __asm__("func_003C7EA0");
 
 extern "C" void func_00126820__def(void *arg0, void *arg1) __asm__("func_00126820");
@@ -319,7 +320,7 @@ extern "C" void func_00126820__def(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x40);
     M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(arg1, s32 *, 0x44);
     if (M2C_FIELD(arg0, void **, 0xC) != NULL) {
-        func_003C7EF0__00126820();
+        func_003C7EF0__00126820(M2C_FIELD(arg0, void **, 0xC));
     }
     M2C_FIELD(arg0, void **, 0xC) = NULL;
     if (M2C_FIELD(arg1, void **, 0xC) != NULL) {

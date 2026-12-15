@@ -66,8 +66,7 @@ typedef void code__0039A4E8(...);
 extern "C" s32 func_00399EB4__0039A4E8(s32, s32) __asm__("func_00399EB4");
 extern "C" s32 func_003C7EA0__0039A4E8(s32) __asm__("func_003C7EA0");
 
-extern "C" void func_0039A4E8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  int param_5) {
+extern "C" void func_0039A4E8(s32 param_1,s32 param_2,s32 param_3,s32 param_4, int param_5) {
   u32 *puVar1;
   int iVar2;
   u32 *puVar3;

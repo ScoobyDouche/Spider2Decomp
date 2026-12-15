@@ -72,8 +72,7 @@ extern "C" u32 D_00686508__003E0BF8 __asm__("D_00686508");
 extern "C" void func_003E0B10__003E0BF8(s32) __asm__("func_003E0B10");
 extern "C" s32 func_0058BBD4__003E0BF8(s32, s32, s32) __asm__("func_0058BBD4");
 
-extern "C" s32 func_003E0BF8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7) {
+extern "C" s32 func_003E0BF8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7) {
   u8 *puVar1;
   u32 *puVar2;
   float fVar3;

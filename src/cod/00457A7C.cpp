@@ -1260,8 +1260,7 @@ struct code__0045A5DC {
 extern "C" s32 func_00328940__0045A5DC(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_004466F0__0045A5DC(s32, s32, s32, s32, s32) __asm__("func_004466F0");
 
-extern "C" u32 func_0045A5DC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0045A5DC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);

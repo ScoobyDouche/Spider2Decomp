@@ -347,8 +347,7 @@ struct code__0038E404 {
 extern "C" s32 func_00328940__0038E404(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_0034B008__0038E404(s32, s32, s32, s32, s32) __asm__("func_0034B008");
 
-extern "C" u32 func_0038E404(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0038E404(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);

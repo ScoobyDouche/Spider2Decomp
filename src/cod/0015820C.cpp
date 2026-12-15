@@ -2,14 +2,15 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: soft-double helpers take f32 / 64-bit doubles (32-bit ints lost half of each on ARM) */
 /* equivalent: eq 67/67 seeds, cover 0.99 */
 struct v3_0015820C { f32 x, y, z; };
 union c4_0015820C { u8 b[4]; s32 w; };
 extern "C" void func_003FC1B4__0015820C(void *) __asm__("func_003FC1B4");
 extern "C" void func_003FC198__0015820C(void *) __asm__("func_003FC198");
 extern "C" void func_003F4698__0015820C(s32, v3_0015820C *, s32, s32, f32) __asm__("func_003F4698");
-extern "C" void func_003F4990__0015820C(s32, s32, void *, void *, void *, s32, s32, s32) __asm__("func_003F4990");
-extern "C" s32 func_0059FDF0__0015820C(void *, f32) __asm__("func_0059FDF0");
+extern "C" void func_003F4990__0015820C(s32, s32, void *, void *, void *, s64, s64, s64) __asm__("func_003F4990");
+extern "C" s64 func_0059FDF0__0015820C(f32) __asm__("func_0059FDF0");
 extern "C" u8 D_00628E68__0015820C[] __asm__("D_00628E68");
 extern "C" u8 D_00629AC8__0015820C[] __asm__("D_00629AC8");
 extern "C" f32 D_00629E88__0015820C __asm__("D_00629E88");
@@ -20,7 +21,8 @@ extern "C" v3_0015820C *func_0015820C(v3_0015820C *ret, u8 *a, s32 arg2, void *a
     v3_0015820C &pos = *(v3_0015820C *)(f + 0x70);
     c4_0015820C &c = *(c4_0015820C *)(f + 0x80);
     c4_0015820C &c3 = *(c4_0015820C *)(f + 0x84);
-    s32 i, x, y, z;
+    s32 i;
+    s64 x, y, z;
     *(s32 *)(o + 0x4C) = 0;
     o[0x60] = 0; o[0x61] = 0; o[0x62] = 0; o[0x63] = 0;
     for (i = 0; i < 6; i++) ((v3_0015820C *)o)[i] = ((v3_0015820C *)(a + 0x4C))[i];
@@ -37,9 +39,9 @@ extern "C" v3_0015820C *func_0015820C(v3_0015820C *ret, u8 *a, s32 arg2, void *a
     func_003F4698__0015820C(arg2, &pos, c.w, 0, D_00629E88__0015820C);
     c3.b[0] = 0xFF; c3.b[3] = 0xFF; c3.b[1] = 0xFF; c3.b[2] = 0xFF;
     if (arg3 == 0) arg3 = D_00628E68__0015820C;
-    x = func_0059FDF0__0015820C(&c3, pos.x);
-    y = func_0059FDF0__0015820C(&c3, pos.y);
-    z = func_0059FDF0__0015820C(&c3, pos.z);
+    x = func_0059FDF0__0015820C(pos.x);
+    y = func_0059FDF0__0015820C(pos.y);
+    z = func_0059FDF0__0015820C(pos.z);
     func_003F4990__0015820C(arg2, c3.w, D_00629AC8__0015820C, arg3, a + 0x18, x, y, z);
     *ret = pos;
     func_003FC198__0015820C(o);

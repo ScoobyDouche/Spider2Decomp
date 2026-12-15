@@ -1006,8 +1006,7 @@ struct code_004F1D58 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" void func_004F1D58(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_004F1D58(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   int *piVar1;
   int iVar2;
   int iVar3;
@@ -2284,8 +2283,7 @@ struct code_004F68D4 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" void func_004F68D4(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_004F68D4(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   int *piVar1;
   u32 uVar2;
   int iVar3;

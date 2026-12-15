@@ -42,6 +42,7 @@ extern "C" void func_0011F390(s32 param_1,u32 param_2) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: a float was read through an int type (value converted); bits kept now (cvt_lint.py) */
 /* equivalent: eq 130/130 seeds, cover 0.97 */
 /* equivalent: eq 173/173 seeds, cover 0.90 */
 /* ghidra */
@@ -133,7 +134,7 @@ LAB_0011f4f0:
           fVar8 = fVar9 - param_2;
           fVar9 = fVar9 - *(float *)(iVar5 + 0x80);
         }
-        *(float *)(iVar7 + 0x20) = D_00626D60__0011F468 - fVar8 / fVar9;
+        *(float *)(iVar7 + 0x20) = *(float *)&D_00626D60__0011F468 - fVar8 / fVar9;
         goto LAB_0011f610;
       }
       puVar2 = &D_00626D60__0011F468;

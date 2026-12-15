@@ -929,10 +929,11 @@ block_5:
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 176/176 seeds, cover 0.98 */
 /* m2c --context */
 extern "C" s32 func_001E9FEC__001982C4(s32, s32) __asm__("func_001E9FEC");
-extern "C" void func_001982C4(void *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 func_001982C4(void *arg0, s32 arg1, s32 arg2) {
     void *temp_3;
     void *temp_3_2;
     void *temp_3_3;
@@ -941,22 +942,21 @@ extern "C" void func_001982C4(void *arg0, s32 arg1, s32 arg2) {
     case 9:
         temp_3 = M2C_FIELD(arg0, void **, 0x10);
         if (M2C_FIELD(temp_3, s32 (**)(void *, M2C_UNK, s32), 0x28C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x288), 9, arg2) != 0) {
-            return;
+            return 7;
         }
     default:
 block_15:
-        func_001E9FEC__001982C4((s32) arg0, arg1);
-        return;
+        return func_001E9FEC__001982C4((s32) arg0, arg1);
     case 13:
         temp_3_2 = M2C_FIELD(arg0, void **, 0x10);
         if (M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_2, s16 *, 0x288), 0xD) == 0) {
             goto block_15;
         }
-        break;
+        return 3;
     case 12:
         temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
         if (M2C_FIELD(temp_3_3, s32 (**)(void *, M2C_UNK), 0x28C)(arg0 + M2C_FIELD(temp_3_3, s16 *, 0x288), 0xC) != 0) {
-            return;
+            return 1;
         }
         goto block_15;
     }
@@ -966,12 +966,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001982C4);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.94 */
 /* m2c --context */
 extern "C" f32 func_001EAB30__0019839C(s32, s32) __asm__("func_001EAB30");
 extern "C" void func_0030AD58__0019839C(void *) __asm__("func_0030AD58");
 extern "C" s32 func_0040FD8C__0019839C(void *) __asm__("func_0040FD8C");
-extern "C" void func_0019839C(void *arg0, s32 arg1) {
+extern "C" f32 func_0019839C(void *arg0, s32 arg1) {
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f20;
@@ -1037,34 +1038,19 @@ extern "C" void func_0019839C(void *arg0, s32 arg1) {
             case 2:
             case 4:
             case 5:
-                if (var_19 == 0) {
-                    if (var_20 == 0) {
-                        return;
-                    }
-                } else {
-                    return;
-                }
-                break;
+                return (var_19 != 0 || var_20 != 0) ? 1.0f : 0.0f;
             case 1:
             case 3:
             case 6:
-                if (var_19 != 0) {
-                    if (var_20 == 0) {
-                        return;
-                    }
-                }
-                break;
+                return (var_19 != 0 && var_20 != 0) ? 1.0f : 0.0f;
             case 7:
-                if ((var_19 != 0) || (var_20 != 0)) {
-
-                }
-                break;
+                return (var_19 != 0 || var_20 != 0) ? 1.0f : 0.0f;
             default:
-                func_001EAB30__0019839C((s32) arg0, arg1);
-                break;
+                return func_001EAB30__0019839C((s32) arg0, arg1);
             }
         }
     }
+    return 0.0f;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019839C);

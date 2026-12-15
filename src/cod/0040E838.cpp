@@ -139,11 +139,12 @@ extern "C" void func_0040EA2C(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.84 */
 /* m2c --context */
 extern "C" M2C_UNK D_005E4528__0040EA34 __asm__("D_005E4528");
 
-extern "C" void func_0040EA34(void *arg0) {
+extern "C" void * func_0040EA34(void *arg0) {
     M2C_UNK *temp_2;
     M2C_UNK *temp_2_3;
     M2C_UNK *temp_3_2;
@@ -178,8 +179,11 @@ extern "C" void func_0040EA34(void *arg0) {
         }
     } else {
 block_7:
-        M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 4) = (M2C_UNK *) *M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 4);
+        temp_2 = M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 4);
+        M2C_FIELD(&D_005E4528__0040EA34, M2C_UNK **, 4) = (M2C_UNK *) *temp_2;
+        return temp_2;
     }
+    return NULL;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EA34);
@@ -194,11 +198,12 @@ extern "C" void func_0040EB30(void *arg0, M2C_UNK *arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.84 */
 /* m2c --context */
 extern "C" M2C_UNK D_005E4550__0040EB54 __asm__("D_005E4550");
 
-extern "C" void func_0040EB54(void *arg0) {
+extern "C" void * func_0040EB54(void *arg0) {
     M2C_UNK *temp_2;
     M2C_UNK *temp_2_3;
     M2C_UNK *temp_3_2;
@@ -233,8 +238,11 @@ extern "C" void func_0040EB54(void *arg0) {
         }
     } else {
 block_7:
-        M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 4) = (M2C_UNK *) *M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 4);
+        temp_2 = M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 4);
+        M2C_FIELD(&D_005E4550__0040EB54, M2C_UNK **, 4) = (M2C_UNK *) *temp_2;
+        return temp_2;
     }
+    return NULL;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EB54);

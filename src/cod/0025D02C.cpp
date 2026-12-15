@@ -438,13 +438,14 @@ extern "C" void func_00261680(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: soft-double helpers take f32 / 64-bit doubles (32-bit ints lost half of each on ARM) */
 /* equivalent: eq 64/64 seeds, cover 0.98 */
 /* m2c --context */
 extern "C" void func_003ED63C__0026169C(void *, void *, void *) __asm__("func_003ED63C");
-extern "C" s32 func_0059F300__0026169C(M2C_UNK, s32) __asm__("func_0059F300");
-extern "C" s32 func_0059F890__0026169C(s32, M2C_UNK) __asm__("func_0059F890");
-extern "C" f32 func_0059FB00__0026169C(s32) __asm__("func_0059FB00");
-extern "C" s32 func_0059FDF0__0026169C(f32, f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059F300__0026169C(s64, s64) __asm__("func_0059F300");
+extern "C" s32 func_0059F890__0026169C(s64, s64) __asm__("func_0059F890");
+extern "C" f32 func_0059FB00__0026169C(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__0026169C(f32) __asm__("func_0059FDF0");
 extern "C" M2C_UNK D_006830A0__0026169C __asm__("D_006830A0");
 
 extern "C" s32 *func_0026169C(void *arg0, s32 arg1, void *arg2, f32 fparg0, f32 fparg1) {
@@ -536,9 +537,9 @@ extern "C" s32 *func_0026169C(void *arg0, s32 arg1, void *arg2, f32 fparg0, f32 
     f32 var_f22;
     f32 var_f2;
     f32 var_f3;
-    s32 var_16;
-    s32 var_16_2;
-    s32 var_16_3;
+    s64 var_16;
+    s64 var_16_2;
+    s64 var_16_3;
 
     var_f21 = fparg0;
     var_f22 = sqrtf((var_f21 * var_f21) + (fparg1 * fparg1));
@@ -595,7 +596,7 @@ block_4:
         spv60.x = temp_f0_2 + temp_f3_2;
         spv60.y = temp_f1_2 + temp_f4_2;
         spv60.z = temp_f2_2 + temp_f5_2;
-        var_16 = func_0059FDF0__0026169C(temp_f12, var_f13);
+        var_16 = func_0059FDF0__0026169C(temp_f12);
         if (func_0059F890__0026169C(var_16, 0) < 0) {
             var_16 = func_0059F300__0026169C(0, var_16);
         }
@@ -651,7 +652,7 @@ block_4:
         spv50.x = temp_f7_2 + temp_f1_4;
         spv50.y = temp_f9 + temp_f2_4;
         spv50.z = temp_f4_4 + temp_f0_6;
-        var_16_2 = func_0059FDF0__0026169C(temp_f12_2, fparg1);
+        var_16_2 = func_0059FDF0__0026169C(temp_f12_2);
         if (func_0059F890__0026169C(var_16_2, 0) < 0) {
             var_16_2 = func_0059F300__0026169C(0, var_16_2);
         }
@@ -697,7 +698,7 @@ block_4:
         spv50.x = temp_f0_10 + temp_f4_5;
         spv50.y = temp_f1_6 + temp_f3_5;
         spv50.z = temp_f5_5 + temp_f2_6;
-        var_16_3 = func_0059FDF0__0026169C(temp_f12_3, fparg1);
+        var_16_3 = func_0059FDF0__0026169C(temp_f12_3);
         if (func_0059F890__0026169C(var_16_3, 0) < 0) {
             var_16_3 = func_0059F300__0026169C(0, var_16_3);
         }

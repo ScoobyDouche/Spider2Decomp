@@ -97,10 +97,7 @@ struct code_004DC710 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_004DC710(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_004DC710(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   u32 *puVar1;
   u8 *puVar2;
   int iVar3;
@@ -501,10 +498,7 @@ struct code_004DCC80 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_004DCC80(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_004DCC80(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   int *piVar1;
   u32 *puVar2;
   u8 *puVar3;
@@ -740,10 +734,7 @@ struct code_004DD034 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_004DD034(s32 param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7) {
+extern "C" void func_004DD034(s32 param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7) {
   int *piVar1;
   int iVar2;
   u32 uVar3;

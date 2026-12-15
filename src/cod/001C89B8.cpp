@@ -2,11 +2,12 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.81 */
 extern "C" M2C_UNK func_003B2608__001C89B8(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 extern "C" M2C_UNK D_006318D8__001C89B8 __asm__("D_006318D8");
 
-extern "C" void func_001C89B8(void *arg0, s64 *arg1, f32 fparg0) {
+extern "C" s32 func_001C89B8(void *arg0, s64 *arg1, f32 fparg0) {
     s64 sp[4];
     s32 var_2;
     s64 *var_16;
@@ -32,7 +33,9 @@ loop_1:
     }
     if (var_2 != 0) {
         M2C_FIELD(arg0, f32 *, 0x50) = fparg0;
+        return 1;
     }
+    return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/001C89B8", func_001C89B8);

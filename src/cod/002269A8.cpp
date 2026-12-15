@@ -31,14 +31,16 @@ extern "C" s32 func_00226A18(s32, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" f32 func_001F071C__00226A48(void *, s32) __asm__("func_001F071C");
 extern "C" s32 func_0040FD8C__00226A48(void *) __asm__("func_0040FD8C");
-extern "C" void func_00226A48(void *arg0, s32 arg1) {
+extern "C" f32 func_00226A48(void *arg0, s32 arg1) {
     if ((func_0040FD8C__00226A48(M2C_SFIELD(arg0, s32 *, 0x100) + 0x5C) != 0) && !(M2C_SFIELD(arg0, f32 *, 0x1A4) <= 0.0f) && (arg1 != 0xD)) {
-        func_001F071C__00226A48(arg0, arg1);
+        return func_001F071C__00226A48(arg0, arg1);
     }
+    return 0.0f;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/002269A8", func_00226A48);

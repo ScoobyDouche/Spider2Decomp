@@ -169,8 +169,7 @@ extern "C" void func_003FC198__00145094(s32) __asm__("func_003FC198");
 extern "C" s32 func_003FC2C8__00145094(void *, s32, s32, void *) __asm__("func_003FC2C8");
 extern "C" s32 func_0040FD8C__00145094(void *) __asm__("func_0040FD8C");
 
-extern "C" s32 func_00145094(void *param_1,void *param_2,s32 param_3,void *param_4,void *param_5,
-                  void *param_6,void *param_7,void *param_8) {
+extern "C" s32 func_00145094(void *param_1,void *param_2,s32 param_3,void *param_4,void *param_5, void *param_6,void *param_7,void *param_8) {
   s32 lVar1;
   float fVar2;
   u8 _frame[0x1A0] __attribute__((aligned(16)));   /* the original frame */

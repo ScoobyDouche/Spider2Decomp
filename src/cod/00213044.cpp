@@ -513,8 +513,7 @@ extern "C" s32 func_00217694__00214CF8(void *, void *) __asm__("func_00217694");
 extern "C" s32 func_003C74B4__00214CF8(s32) __asm__("func_003C74B4");
 extern "C" s32 func_004326D8__00214CF8(s32, s32) __asm__("func_004326D8");
 
-extern "C" u32 func_00214CF8(float param_1,int param_2,s32 param_3,s32 param_4,float *param_5,
-             s32 param_6,s32 param_7) {
+extern "C" u32 func_00214CF8(float param_1,int param_2,s32 param_3,s32 param_4,float *param_5, s32 param_6,s32 param_7) {
   int iVar1;
   s32 lVar2;
   float *pfVar3;
@@ -593,8 +592,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00214E88);
 typedef void code_00214F54(...);
 extern "C" int func_002162D4__00214F54(void *, void *, void *, void *, u32 *, u32 *, u32 *, u32 *) __asm__("func_002162D4");
 
-extern "C" void func_00214F54(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7) {
+extern "C" void func_00214F54(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7) {
   func_002162D4__00214F54(param_1,param_2,param_3,0x6829a0,param_4,param_5,param_6,param_7);
   return;
 }
@@ -886,8 +884,7 @@ typedef void code(...);
 extern "C" u8 D_005E0668;
 extern "C" void func_00217AA0__002177F8(float, u32 *, s32, int) __asm__("func_00217AA0");
 
-extern "C" void func_002177F8(s32 param_1,s32 param_2,u32 param_3,u32 param_4,
-                  s32 param_5) {
+extern "C" void func_002177F8(s32 param_1,s32 param_2,u32 param_3,u32 param_4, s32 param_5) {
   u32 *puVar1;
   
   puVar1 = (u32 *)param_1;

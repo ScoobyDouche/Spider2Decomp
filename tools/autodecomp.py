@@ -727,6 +727,13 @@ def hidden_entries(name):
     return [a for a in _PINS if lo < a < lo + p[1]]
 
 
+def join_heads(cpp):
+    """`extern "C"` and the signature Ghidra's WARNING comments put lines below it, on one line."""
+    cpp = re.sub(r'^extern "C"[ \t]*(?:(?:/\*(?:(?!\*/)[^\n])*\*/)?[ \t]*\n)+(?=[A-Za-z_])', 'extern "C" ', cpp, flags=re.M)
+    # a parameter list over several lines: one line too
+    return re.sub(r'^(extern "C" [^\n;{}()]*\([^;{}()]*\) ?\{)', lambda m: re.sub(r"\s*\n\s*", " ", m.group(1)), cpp, flags=re.M)
+
+
 def place_equivalent(name, cpp, summary):
     """Put `cpp` (checked by tools/eqcheck.py) in `name`'s file as a
     NON_MATCHING block around its INCLUDE_ASM line. The matching build must
@@ -742,6 +749,7 @@ def place_equivalent(name, cpp, summary):
     # every declaration private to the block (privatize leaves lines that
     # already carry an asm label alone), and Ghidra's `code` typedef too:
     # blocks share the file with each other and with the matched code
+    cpp = join_heads(cpp)
     tag = name[5:]
     lines, keep = [], []
     for l in cpp.splitlines():                  # (privatize would label these twice)

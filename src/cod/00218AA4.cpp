@@ -38,6 +38,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00218AA4);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: a float was read through an int type (value converted); bits kept now (cvt_lint.py) */
 /* equivalent: eq 80/80 seeds, cover 0.96 */
 /* ghidra */
 struct code_00218B94 {
@@ -115,8 +116,8 @@ extern "C" s32 func_00218B94(void *param_1,s32 param_2,s32 param_3,void *param_4
     lVar3 = func_002180D4__00218B94(lVar7,4);
     iVar1 = (int)lVar3 * 0xc;
     puVar6 = (u32 *)lVar4;
-    afStack_d0[0] = (float)puVar6[iStack_7c];
-    afStack_d0[1] = (float)puVar6[iStack_78];
+    afStack_d0[0] = *(float *)&puVar6[iStack_7c];
+    afStack_d0[1] = *(float *)&puVar6[iStack_78];
     fStack_c0 = *(float *)((int)param_1 + iStack_7c * 4 + iVar1);
     fStack_bc = *(float *)((int)param_1 + iStack_78 * 4 + iVar1);
     lVar4 = func_00439908__00218B94(pfStack_70,puStack_6c,afStack_d0,&fStack_c0,pfStack_68);
@@ -257,10 +258,7 @@ typedef void code_00218FBC(...);
 extern "C" s32 func_002186B8__00218FBC(s32, s32) __asm__("func_002186B8");
 extern "C" f32 func_00218E9C__00218FBC(void *, void *) __asm__("func_00218E9C");
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-s32 func_00218FBC(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5,
-                  void *param_6) {
+extern "C" s32 func_00218FBC(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5, void *param_6) {
   u16 uVar1;
   bool bVar2;
   u32 uVar3;
@@ -839,8 +837,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219D0C);
 typedef void code__00219E1C(...);
 extern "C" void func_00219EE0__00219E1C(void *, s32, s32, s32) __asm__("func_00219EE0");
 
-extern "C" void func_00219E1C(int param_1,s32 param_2,u32 param_3,s32 param_4,int param_5,
-                  s32 param_6) {
+extern "C" void func_00219E1C(int param_1,s32 param_2,u32 param_3,s32 param_4,int param_5, s32 param_6) {
   int iVar1;
   u32 uVar2;
   

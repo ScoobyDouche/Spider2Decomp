@@ -100,8 +100,7 @@ extern "C" float D_00629C78__0014F798 __asm__("D_00629C78");
 extern "C" void func_0014C1E8__0014F798(void *, s32, s32, s32, s32, s32, s32, f32, f32) __asm__("func_0014C1E8");
 extern "C" s32 func_00439C14__0014F798(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");
 
-extern "C" void func_0014F798(void *param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8,float param_9,float param_10) {
+extern "C" void func_0014F798(void *param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8,float param_9,float param_10) {
   int *piVar1;
   s32 lVar2;
   u8 _frame[0xB0] __attribute__((aligned(16)));   /* the original frame */

@@ -177,6 +177,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017923C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: the virtual calls return floats (were read as ints) */
 /* equivalent: eq 62/62 seeds, cover 0.93 */
 /* ghidra */
 struct code__00179390 {
@@ -197,10 +198,7 @@ extern "C" float D_0062AE78__00179390 __asm__("D_0062AE78");
 extern "C" u8 D_0062AE7C__00179390 __asm__("D_0062AE7C");
 extern "C" s32 func_0030AD58__00179390(s32) __asm__("func_0030AD58");
 
-extern "C" /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void func_00179390(int param_1,s32 param_2,u32 *param_3,u32 *param_4,
-                  u32 *param_5) {
+extern "C" void func_00179390(int param_1,s32 param_2,u32 *param_3,u32 *param_4, u32 *param_5) {
   int iVar1;
   int *piVar2;
   s32 uVar3;
@@ -232,8 +230,8 @@ void func_00179390(int param_1,s32 param_2,u32 *param_3,u32 *param_4,
     fVar8 = fVar8 * fVar8 + fVar7 * fVar7 + fVar6 * fVar6;
     piVar2 = (int *)(**(code__00179390 **)(*(int *)(param_1 + 0x10) + 0x6c))
                               (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
-    fVar6 = (float)(**(code__00179390 **)(*piVar2 + 0x4cc))((int)piVar2 + (int)*(short *)(*piVar2 + 0x4c8));
-    fVar7 = (float)(**(code__00179390 **)(*piVar5 + 0x4cc))((int)piVar5 + (int)*(short *)(*piVar5 + 0x4c8));
+    fVar6 = (**(float (**)(int))(*piVar2 + 0x4cc))((int)piVar2 + (int)*(short *)(*piVar2 + 0x4c8));
+    fVar7 = (**(float (**)(int))(*piVar5 + 0x4cc))((int)piVar5 + (int)*(short *)(*piVar5 + 0x4c8));
     fVar6 = fVar7 * D_0062AE74__00179390 + fVar6 * D_0062AE74__00179390 + *(float *)(param_1 + 0xcc);
     if (D_0062AE78__00179390 <= *(float *)(param_1 + 0xb0)) {
       fVar6 = fVar6 * *(float *)(param_1 + 0xb0);

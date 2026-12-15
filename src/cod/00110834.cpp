@@ -31,8 +31,7 @@ extern "C" s32 func_00458338__00110834(void *, s32, s32) __asm__("func_00458338"
 extern "C" s32 func_00458394__00110834(s32, s32, s32) __asm__("func_00458394");
 extern "C" s32 func_004583F4__00110834(void *, s32, s32) __asm__("func_004583F4");
 
-extern "C" s32 func_00110834(s32 param_1,int *param_2,int *param_3,s32 param_4,s32 param_5,
-             s32 param_6) {
+extern "C" s32 func_00110834(s32 param_1,int *param_2,int *param_3,s32 param_4,s32 param_5, s32 param_6) {
   bool bVar1;
   s32 lVar2;
   s32 uVar3;

@@ -40,6 +40,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00227A90", func_00227A90);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: soft-double helpers take f32 / 64-bit doubles (32-bit ints lost half of each on ARM) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code_00227BA4 {
@@ -58,12 +59,13 @@ struct code_00227BA4 {
 extern "C" s32 func_0044AB7C__00227BA4(s32, s32) __asm__("func_0044AB7C");
 extern "C" s32 func_00457AD8__00227BA4(s32, ...) __asm__("func_00457AD8");
 extern "C" void func_00457DD0__00227BA4(s32, s32) __asm__("func_00457DD0");
-extern "C" s32 func_0059FDF0__00227BA4(s32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059FDF0__00227BA4(f32) __asm__("func_0059FDF0");
 
 extern "C" u8 D_0063A0A8__00227BA4 __asm__("D_0063A0A8");
 extern "C" s32 func_00227BA4(s32 param_1,void *param_2,s32 param_3,s32 param_4) {
-  s32 uVar1;
-  s32 uVar2;
+  s64 uVar1;
+  s64 uVar2;
+  s64 uVar3;
   float fVar3;
   float fVar4;
   u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
@@ -72,10 +74,10 @@ extern "C" s32 func_00227BA4(s32 param_1,void *param_2,s32 param_3,s32 param_4) 
   func_0044AB7C__00227BA4((s32)(int)auStack_60,param_4);
   fVar4 = *(float *)((int)param_2 + 0xc);
   fVar3 = sqrtf(*(float *)((int)param_2 + 0x10));
-  uVar1 = func_0059FDF0__00227BA4(*(u32 *)((int)param_2 + 8));
+  uVar1 = func_0059FDF0__00227BA4(*(float *)((int)param_2 + 8));
   uVar2 = func_0059FDF0__00227BA4(sqrtf(fVar4));
-  func_0059FDF0__00227BA4(fVar3);
-  func_00457AD8__00227BA4(param_1,0,((s32)&D_0063A0A8__00227BA4),auStack_60[0],uVar1,param_3,auStack_60[0],uVar2);
+  uVar3 = func_0059FDF0__00227BA4(fVar3);
+  func_00457AD8__00227BA4(param_1,0,((s32)&D_0063A0A8__00227BA4),auStack_60[0],uVar1,param_3,auStack_60[0],uVar2,param_3,auStack_60[0],uVar3,param_3);
   func_00457DD0__00227BA4((s32)(int)auStack_60,2);
   return param_1;
 }

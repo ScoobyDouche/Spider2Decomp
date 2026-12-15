@@ -84,6 +84,52 @@ def cast_u8_assignments(cpp, tries=6):
     return cpp
 
 
+def _variants(item):
+    """One function's drafts with their fixed-up variants, best first, distinct texts only."""
+    n, lst = item
+    # a callee declared short of its m2c_context arity: try the caller's
+    # pass-through registers first (ghidra2cpp.pad_passthrough)
+    padded = []
+    for rank, src, cpp in lst:
+        try:
+            v = G.pad_passthrough(cpp, n)
+        except Exception:
+            v = None
+        if v:
+            padded.append((rank, src + "+pad", v))
+    lst[:0] = padded
+    # stack objects laid out like the original frame (tools/stackfix.py)
+    framed = []
+    for rank, src, cpp in lst:
+        try:
+            v = S.fix(cpp, n)
+        except Exception:
+            v = None
+        if v:
+            framed.append((rank, src + "+frame", v))
+    # m2c's split stack objects as views into one frame (stackfix.overlay):
+    # after the others, at the same rank
+    over = []
+    for rank, src, cpp in lst:
+        try:
+            v = S.overlay(cpp)
+        except Exception:
+            v = None
+        if v:
+            over.append((rank, src + "+overlay", v))
+    if VARIANTS_ONLY:                  # the plain drafts failed before: only the fixed ones
+        lst[:] = framed + over
+    else:
+        lst[:0] = framed
+        lst += over
+    seen, keep = set(), []
+    for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
+        if cpp not in seen:
+            seen.add(cpp)
+            keep.append((rank, src, cpp))
+    return n, keep[:MAX_DRAFTS]
+
+
 def drafts(names, maxdist):
     """{name: [(rank, source, cpp)]}, best first, distinct texts only."""
     out = {n: [] for n in names}
@@ -111,48 +157,12 @@ def drafts(names, maxdist):
                 if g != fixed:
                     g = cast_u8_assignments(g)
                 out[e["name"]].append((e["dist"], Path(f).stem, g))
-    for n, lst in out.items():
-        # a callee declared short of its m2c_context arity: try the caller's
-        # pass-through registers first (ghidra2cpp.pad_passthrough)
-        padded = []
-        for rank, src, cpp in lst:
-            try:
-                v = G.pad_passthrough(cpp, n)
-            except Exception:
-                v = None
-            if v:
-                padded.append((rank, src + "+pad", v))
-        lst[:0] = padded
-        # stack objects laid out like the original frame (tools/stackfix.py)
-        framed = []
-        for rank, src, cpp in lst:
-            try:
-                v = S.fix(cpp, n)
-            except Exception:
-                v = None
-            if v:
-                framed.append((rank, src + "+frame", v))
-        # m2c's split stack objects as views into one frame (stackfix.overlay):
-        # after the others, at the same rank
-        over = []
-        for rank, src, cpp in lst:
-            try:
-                v = S.overlay(cpp)
-            except Exception:
-                v = None
-            if v:
-                over.append((rank, src + "+overlay", v))
-        if VARIANTS_ONLY:                  # the plain drafts failed before: only the fixed ones
-            lst[:] = framed + over
-        else:
-            lst[:0] = framed
-            lst += over
-        seen, keep = set(), []
-        for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
-            if cpp not in seen:
-                seen.add(cpp)
-                keep.append((rank, src, cpp))
-        out[n] = keep[:MAX_DRAFTS]
+    # in parallel: the variants of ~2,300 functions took most of an hour on one core (2026-12-15)
+    with Pool(M.JOBS, maxtasksperchild=50) as pool:
+        for i, (n, keep) in enumerate(pool.imap_unordered(_variants, [(n, l) for n, l in out.items() if l], 4), 1):
+            out[n] = keep
+            if i % 200 == 0:
+                print(f"drafts prepared for {i} functions", flush=True)
     return {n: l for n, l in out.items() if l}
 
 

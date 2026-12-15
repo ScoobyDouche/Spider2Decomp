@@ -15,6 +15,7 @@ of RAM outside the stack, and the callee-saved registers.
     .venv/bin/python3 tools/eqcheck.py FUNC FILE.cpp [-n SEEDS]
     .venv/bin/python3 tools/eqcheck.py --self-sample N [SEED]   # matched functions vs their own C++
 """
+import array
 import gc
 import glob
 import hashlib
@@ -68,6 +69,7 @@ def callee_returns():
         for m in re.finditer(r"^([\w *]+?)\s*\b(func_[0-9A-F]{8})\(", (ROOT / "build/m2c_context.h").read_text(), re.M):
             t = m.group(1).strip()
             _RET[m.group(2)] = "void" if t == "void" else "float" if t in ("f32", "f64") else "int"
+        _RET.update({f: "float" if s.startswith("f32") else "int" for f, (_, s) in R.SOFT_DOUBLE.items()})
     return _RET
 
 
@@ -93,6 +95,10 @@ def own_returns(name, cpp, insns):
     # match that way, and its void draft passed)
     for t in caller_return_types().get(name, ()):
         out.add("f0" if t in FLOAT_TYPES else "v0")
+    import voidret                             # a result no caller shows (vtable calls only)
+    r = voidret.result(name)
+    if r:
+        out.add("f0" if r[0] == "$f0" else "v0")
     return out
 
 
@@ -311,6 +317,10 @@ class Run:
         # the original's own call sites: argument registers holding a previous
         # callee's leftovers (stale_arg_regs), compared as wildcards
         self.stale = stale_arg_regs(name) if entry == int(name[5:], 16) else {}
+        import vslots
+        self.vbounds = vslots.bounds(name) if entry == int(name[5:], 16) else {}
+        self.vobj = vslots.object_regs(name) if entry == int(name[5:], 16) else {}
+        self.vgiven = vslots.given(name) if entry == int(name[5:], 16) else {}
         cpu.low_fault = True                       # a null/garbage dereference faults, as on the EE
         self.peer = None                           # the draft's run: the original's, run first
         args, fargs = R.make_state(seed, name)
@@ -434,7 +444,12 @@ class Run:
         # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
         # each from the caller's $sp (func_0033EE5C passed 0 where the game
         # hands on its own $t2/$t3, and the boot crashed)
-        site = self.stale.get(((cpu.gpr[31] & M32) - 8) & M32)
+        site = set(self.stale.get(((cpu.gpr[31] & M32) - 8) & M32) or ())
+        if kinds is None:
+            # a virtual call: a register no function in that slot reads (tools/vslots.py), or that only
+            # held the object, is a leftover, unless it was plainly set for this call
+            ra = ((cpu.gpr[31] & M32) - 8) & M32
+            site |= (self.vobj.get(ra, set()) | set(range(self.vbounds.get(ra, 4), 4))) - self.vgiven.get(ra, set())
         if site:
             args = tuple(TGT if i in site else x for i, x in enumerate(args))
         sp = cpu.gpr[29] & M32
@@ -462,6 +477,8 @@ class Run:
                 words = [self.word(rng) & M32 for _ in range(SCRIBBLE // 4)]
                 buf, o = cpu._loc(v, 4)
                 if buf is not None and o + SCRIBBLE <= len(buf):
+                    if not any(a <= o and o + SCRIBBLE <= b for a, b in LIVE):
+                        cpu.far = True
                     buf[o:o + SCRIBBLE] = struct.pack(f"<{len(words)}I", *words)
                 else:                                  # the end of RAM: word by word, as before
                     for k, w in enumerate(words):
@@ -492,9 +509,42 @@ ORIG_ADDR = [0]
 UNALIGNED_RE = re.compile(r"\b(lwl|lwr|ldl|ldr|swl|swr|sdl|sdr)\b")
 
 
+_POOL, _TEMPLATE = [], []             # [(buffer, written outside LIVE?)], [the image with the ROM in]
+# the RAM a state sets up or the code normally writes: code and data, heap, the draft, stack. The rest
+# stays zero unless a store went there (ee.EE.far)
+LIVE = ((0x100000, 0x6C0000), (R.HEAP, R.HEAP + R.HEAP_LEN), (SCRATCH, SCRATCH + 0x100000), (STACK_LO, R.SP))
+assert LIVE[1] == (0x1800000, 0x1840000) and LIVE[3] == (0x1EF0000, 0x1F00000)      # as ee.EE.wr has them
+
+
+def ram_copy(src):
+    """A 32 MB RAM image with `src`'s bytes, in a buffer ram_free gave back if there is one: a fresh
+    one costs 8,192 page faults, more than the copy itself (2026-12-15: half of a check's time)."""
+    if _POOL:
+        buf, far = _POOL.pop()
+        if far:
+            buf[:] = src
+        else:
+            for a, b in LIVE:
+                buf[a:b] = memoryview(src)[a:b]
+        return buf
+    return bytearray(src)
+
+
+def ram_free(*runs):
+    """The RAM of runs that are done with; nothing may look at them afterwards."""
+    for r in runs:
+        cpu = getattr(r, "cpu", None)
+        if cpu is not None and cpu.ram is not None and len(cpu.ram) == R.RAM and len(_POOL) < 4:
+            if not any(b is cpu.ram for b, _ in _POOL):
+                _POOL.append((cpu.ram, cpu.far))
+            cpu.ram = None
+
+
 def base_ram(seed, image, misalign=False):
-    ram = bytearray(R.RAM)
-    ram[0x100000:0x100000 + len(A.ROM)] = A.ROM
+    if not _TEMPLATE:
+        _TEMPLATE.append(bytearray(R.RAM))
+        _TEMPLATE[0][0x100000:0x100000 + len(A.ROM)] = A.ROM
+    ram = ram_copy(_TEMPLATE[0])
     R.xorshift_fill(ram, seed)
     if misalign:                                   # heap pointers to any byte
         rng = random.Random(seed * 6007 + 1)
@@ -543,25 +593,63 @@ def harvest(insns):
     return sorted(consts), sorted(globs)
 
 
-def mutate(ram, seed, consts, globs, strides=(4,)):
+def _layout(seed):
+    """Where a mutated state puts constants, nulls and STL ranges: the same for every function, so it
+    is kept on disk (65,000 random draws per state otherwise). arrays: (word index, pick) of the
+    constants, word index of the nulls, (pair index, begin, stride pick, count) of the ranges."""
+    f = R._HEAP_CACHE / f"m{int(SPARSE[0])}{seed}.bin"
+    try:
+        d = f.read_bytes()
+        n = struct.unpack_from("<3I", d)
+        if len(d) == 12 + 8 * n[0] + 4 * n[1] + 16 * n[2]:
+            o = 12
+            out = []
+            for k, w in zip(n, (2, 1, 4)):
+                out.append(array.array("I", d[o:o + 4 * w * k])); o += 4 * w * k
+            return out
+    except (OSError, struct.error):
+        pass
     rng = random.Random(seed * 7919 + 17)
     c, z = (0.04, 0.06) if SPARSE[0] else (0.25, 0.35)
-    for p in range(R.HEAP, R.HEAP + R.HEAP_LEN, 4):
+    picks, nulls, ranges = array.array("I"), array.array("I"), array.array("I")
+    for i in range(R.HEAP_LEN // 4):
         x = rng.random()
         if x < c:
-            ram[p:p + 4] = rng.choice(consts).to_bytes(4, "little")
+            picks.extend((i, rng.getrandbits(30)))
         elif x < z:                                 # null pointers / zero fields
-            ram[p:p + 4] = bytes(4)
+            nulls.append(i)
     # STL-style ranges: some aligned word pairs become (begin, begin + k * stride)
     # with a stride the original steps a pointer by, so `for (it = b; it != e;
     # it += stride)` loops end instead of running off through the heap (random
     # pairs almost never do: a vector loop's body stayed uncovered)
-    for p in range(R.HEAP, R.HEAP + R.HEAP_LEN - 8, 8):
+    for i in range(0, R.HEAP_LEN // 4 - 2, 2):
         if rng.random() < 0.15:
-            b = R.HEAP + 16 * rng.randrange(R.HEAP_LEN // 16 - 64)
-            e = b + rng.choice(strides) * rng.randrange(0, 5)
-            ram[p:p + 4] = b.to_bytes(4, "little")
-            ram[p + 4:p + 8] = e.to_bytes(4, "little")
+            ranges.extend((i, R.HEAP + 16 * rng.randrange(R.HEAP_LEN // 16 - 64), rng.getrandbits(30), rng.randrange(0, 5)))
+    try:
+        import os
+        R._HEAP_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}")
+        tmp.write_bytes(struct.pack("<3I", len(picks) // 2, len(nulls), len(ranges) // 4)
+                        + picks.tobytes() + nulls.tobytes() + ranges.tobytes())
+        tmp.replace(f)
+    except OSError:
+        pass
+    return picks, nulls, ranges
+
+
+def mutate(ram, seed, consts, globs, strides=(4,)):
+    heap = array.array("I", ram[R.HEAP:R.HEAP + R.HEAP_LEN])
+    picks, nulls, ranges = _layout(seed)
+    n, ns = len(consts), len(strides)
+    for i, k in zip(picks[::2], picks[1::2]):
+        heap[i] = consts[k % n]
+    for i in nulls:
+        heap[i] = 0
+    for i, b, s, k in zip(ranges[::4], ranges[1::4], ranges[2::4], ranges[3::4]):
+        heap[i] = b
+        heap[i + 1] = b + strides[s % ns] * k
+    ram[R.HEAP:R.HEAP + R.HEAP_LEN] = heap.tobytes()
+    rng = random.Random(seed * 7919 + 18)
     for g in globs:
         for p in range(g, min(g + GLOBAL_SPAN, R.RAM), 4):
             if not any(lo <= p < hi for lo, hi in WRITABLE):
@@ -653,7 +741,9 @@ def compare(a, b, ret):
         if cb.fpr[r] != b.saved[1][i]:
             return f"callee-saved f{r} not restored"
     ra, rb = ca.ram, cb.ram
-    if ra[:STACK_LO] != rb[:STACK_LO] or ra[R.SP:] != rb[R.SP:]:
+    ra[STACK_LO:R.SP] = rb[STACK_LO:R.SP]          # (not compared; both runs are over)
+    far = ca.far or cb.far
+    if ra != rb if far else any(ra[lo:hi] != rb[lo:hi] for lo, hi in LIVE):
         for lo, hi in ((0, STACK_LO), (R.SP, R.RAM)):
             if ra[lo:hi] != rb[lo:hi]:
                 i = next(k for k in range(lo, hi, 4) if ra[k:k + 4] != rb[k:k + 4])
@@ -678,10 +768,11 @@ def run_orig(build, ram, limit):
         orig, draft = build(ram)
         orig.cpu.run(limit)
         return orig, draft
-    ram0, force = bytearray(ram), {}
+    ram0, force, orig, draft = ram_copy(ram), {}, None, None
     rng = random.Random(hashlib.sha1(bytes(ram0[R.HEAP:R.HEAP + 64])).digest()[0])
     for attempt in range(12):
-        orig, draft = build(bytearray(ram0))
+        ram_free(orig, draft)
+        orig, draft = build(ram_copy(ram0))
         orig.force = draft.force = force
         orig.prov = prov = {}
         rd0 = orig.cpu.rd
@@ -835,21 +926,26 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     trace, ran, first_skip = set(), 0, None
     need = min(16, seeds)                          # states the original must finish
     last = seeds
+    orig = draft = None
+    runs = []
     for seed in range(1, 4 * seeds + 1):
         # past the usual seeds only while too few states finished (the original
         # skips many of them: garbage pointers, endless loops)
         if seed > seeds and ran >= need:
             break
         last = seed
+        ram_free(*runs)                            # the last state's RAM images (faulted ones too)
+        runs.clear()
         orig = draft = ram = None
-        gc.collect()                               # the last state's RAM images
+        gc.collect()
         # lwl/lwr code: every 4th state with misaligned argument pointers,
         # every 4th with misaligned pointers in the heap
         ram = base_ram(seed, image, misalign=unaligned and seed % 4 == 3)
         def build(ram, seed=seed):
-            orig = Run(bytearray(ram), addr, size, seed, name, misalign=unaligned and seed % 4 == 1)
+            orig = Run(ram_copy(ram), addr, size, seed, name, misalign=unaligned and seed % 4 == 1)
             draft = Run(ram, entry, text, seed, name, funcs, misalign=unaligned and seed % 4 == 1)
             draft.peer = orig
+            runs.extend((orig, draft))
             orig.cpu.trace = set()                 # merged only once the seed passes
             return orig, draft
         try:
@@ -896,14 +992,17 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
                       and re.fullmatch(r"0x[0-9A-F]+|\d+", a[2]) and 4 <= int(a[2], 0) <= 0x100
                       and int(a[2], 0) % 4 == 0}) or [4]
     for seed in range(last + 1, last + 1 + (extra if more else 0)):
+        ram_free(*runs)
+        runs.clear()
         orig = draft = ram = None
         gc.collect()
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs, strides)
         def build(ram, seed=seed):
-            orig = Run(bytearray(ram), addr, size, seed, name, consts=consts)
+            orig = Run(ram_copy(ram), addr, size, seed, name, consts=consts)
             draft = Run(ram, entry, text, seed, name, funcs, consts=consts)
             draft.peer = orig
+            runs.extend((orig, draft))
             orig.cpu.trace = set()                 # merged only once the seed passes
             return orig, draft
         before = len(trace)

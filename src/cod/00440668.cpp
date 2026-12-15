@@ -1340,8 +1340,7 @@ typedef void code__00446294(...);
 extern "C" void func_002F3F70__00446294(void *, s32, s32, void *, s32) __asm__("func_002F3F70");
 extern "C" void func_002F408C__00446294(void *, s32, s32, void *, s32) __asm__("func_002F408C");
 
-extern "C" void func_00446294(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_00446294(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   int iVar1;
   u32 uVar2;
   int *piVar3;

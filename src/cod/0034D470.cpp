@@ -343,8 +343,7 @@ extern "C" u8 D_00659420__0034DF14 __asm__("D_00659420");
 extern "C" s32 * func_0034C2A8__0034DF14(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034C2A8");
 extern "C" void func_0034E3C8__0034DF14(void *, s32) __asm__("func_0034E3C8");
 
-extern "C" s32 func_0034DF14(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, f32 fparg0, f32 fparg1, f32 fparg2) {
+extern "C" s32 func_0034DF14(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, f32 fparg0, f32 fparg1, f32 fparg2) {
   bool bVar1;
   int iVar2;
   u32 uVar3;

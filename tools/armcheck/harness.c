@@ -15,7 +15,7 @@
  * SEEDS.bin: u32 count, then per state: u32 ints[12] (8 regs + 4 EE stack args), u32 floats[16], u32 npages,
  *   {u32 addr, u8[4096]}*, u32 ncalls, {u32 v0, u32 f0, u32 nscr, {u32 addr, u32 len, u8[len]}*}*
  * OUT.bin per state: u32 status, fault_addr, fault_pc, r0, s0, u32 nlog, entries, u32 npages, {u32 addr, u8[4096]}*
- *   entry: u32 kind=0, pc, r[4], stack[8], s[16], 12 x {u32 class, u32 len, u8[len]}
+ *   entry: u32 kind=0, pc, lr, r[4], stack[8], s[16], 12 x {u32 class, u32 len, u8[len]}
  *          u32 kind=1 (vcallms), addr, vi[16], vf[128]
  */
 #define _GNU_SOURCE
@@ -120,7 +120,7 @@ static void on_segv(int sig, siginfo_t *si, void *ctx) {
     u32 *sp = (u32 *)(uintptr_t)m->arm_sp;
     /* a call to an odd address (a garbage pointer: 1) entered Thumb state: the target is pc|1 */
     u32 target = pc | ((m->arm_cpsr & 0x20) ? 1 : 0);
-    lput32(0); lput32(target); lput(r, 16); lput(sp, 32);
+    lput32(0); lput32(target); lput32(m->arm_lr & ~1u); lput(r, 16); lput(sp, 32);
     u32 s[16] = {0};
     if (v) for (int i = 0; i < 16; i++) s[i] = (u32)(v->ufp.fpregs[i / 2] >> (32 * (i & 1)));
     lput(s, 64);

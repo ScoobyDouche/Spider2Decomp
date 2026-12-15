@@ -30,13 +30,14 @@ extern "C" void func_003D0DE4(M2C_UNK **arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D0E30);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 35/35 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_00438104__003D114C(s32, s32, void *, void *, s32, s32) __asm__("func_00438104");
 extern "C" s32 func_00449A54__003D114C(void *) __asm__("func_00449A54");
 extern "C" M2C_UNK D_006865E0__003D114C __asm__("D_006865E0");
 
-extern "C" void func_003D114C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, f32 fparg0, f32 fparg1) {
+extern "C" s32 func_003D114C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, f32 fparg0, f32 fparg1) {
     u8 _sm2f[0x190] __attribute__((aligned(16)));
     f32 &sp0 = *(f32 *)(_sm2f + 0x0);
     s32 (&sp)[1] = *(s32 (*)[1])(_sm2f + 0x0);
@@ -361,7 +362,7 @@ extern "C" void func_003D114C(void *arg0, void *arg1, void *arg2, void *arg3, vo
     sp114 += temp_f1_3;
     sp118 += temp_f2_3;
     if (func_00438104__003D114C((s32) &sp100, (s32) &sp110, arg1, &D_006865E0__003D114C, (s32) temp_16, (s32) temp_19) == 0) {
-        return;
+        return 0;
     }
     M2C_FIELD(arg3, f32 *, 0) = sp100;
     M2C_FIELD(arg3, f32 *, 8) = sp108;
@@ -419,6 +420,7 @@ extern "C" void func_003D114C(void *arg0, void *arg1, void *arg2, void *arg3, vo
     M2C_FIELD(temp_19, f32 *, 4) = temp_f10_3;
     sp174 = temp_f10_3;
     sp144 = temp_f10_3;
+    return 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D114C);
@@ -1587,8 +1589,7 @@ extern "C" void func_003D4680(void) {
 typedef void code(...);
 extern "C" s32 func_003D48E0__003D4688(s32, s32, s32, s32) __asm__("func_003D48E0");
 
-extern "C" void func_003D4688(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_003D4688(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   func_003D48E0__003D4688(param_1,param_2,param_5,0);
   return;
 }

@@ -17,8 +17,7 @@ extern "C" s32 func_002F7184__0012AD2C(void *, void *, void *, f32, f32, f32, f3
 extern "C" void func_003B23C4__0012AD2C(void *, void *) __asm__("func_003B23C4");
 extern "C" s32 func_003BABC0__0012AD2C(void *) __asm__("func_003BABC0");
 
-extern "C" s32 func_0012AD2C(void *param_1,void *param_2,s32 param_3,void *param_4,float param_5,
-                  float param_6,float param_7,float param_8,float param_9,float param_10) {
+extern "C" s32 func_0012AD2C(void *param_1,void *param_2,s32 param_3,void *param_4,float param_5, float param_6,float param_7,float param_8,float param_9,float param_10) {
   int *piVar1;
   int iVar2;
   bool bVar3;
@@ -160,8 +159,7 @@ struct func_0012AFA8_GV1 { virtual void v0(); virtual void v1(); virtual void f(
 struct func_0012AFA8_GV2 { virtual void v0(); virtual void v1(); virtual s32 f(); };
 struct func_0012AFA8_GV3 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual s32 f(); };
 struct func_0012AFA8_GV4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
-extern "C" s32 func_0012AFA8(s32 param_1,void *param_2,void *param_3,float param_4,float param_5,
-                  float param_6,float param_7,float param_8,float param_9) {
+extern "C" s32 func_0012AFA8(s32 param_1,void *param_2,void *param_3,float param_4,float param_5, float param_6,float param_7,float param_8,float param_9) {
   int *piVar1;
   int iVar2;
   void *pvVar3;

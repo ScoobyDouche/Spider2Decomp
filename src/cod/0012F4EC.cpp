@@ -348,14 +348,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0012F4EC", func_001310A4);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns the angle (was void), table read as float (was s32) */
 /* equivalent: eq 64/64 seeds, cover 0.85 */
 /* m2c --context */
 extern "C" s32 func_0012F61C__00131210(void *) __asm__("func_0012F61C");
 extern "C" M2C_UNK func_0030AD58__00131210(void *) __asm__("func_0030AD58");
-extern "C" M2C_UNK func_00584E48__00131210(f32, f32) __asm__("func_00584E48");
+extern "C" f32 func_00584E48__00131210(f32, f32) __asm__("func_00584E48");
 extern "C" s32 D_00605CB0__00131210 __asm__("D_00605CB0");
 
-extern "C" void func_00131210(void *arg0) {
+extern "C" f32 func_00131210(void *arg0) {
     f32 sp4;
     f32 sp8;
     f32 sp10;
@@ -402,9 +403,9 @@ extern "C" void func_00131210(void *arg0) {
         } else {
             temp_f1_2 = (s32) (temp_f1 * 3071.0f);
             if (temp_f1 < 0.0f) {
-                var_f0 = -*(s32 *)(D_00605CB0__00131210 - (temp_f1_2 * 4));
+                var_f0 = -*(f32 *)(D_00605CB0__00131210 - (temp_f1_2 * 4));
             } else {
-                var_f0 = *(s32 *)((temp_f1_2 * 4) + D_00605CB0__00131210);
+                var_f0 = *(f32 *)((temp_f1_2 * 4) + D_00605CB0__00131210);
             }
             var_f1 = fabsf(var_f0 - 1.5707964f);
         }
@@ -419,9 +420,9 @@ extern "C" void func_00131210(void *arg0) {
         var_f12_2 = 6.2831855f - var_f12;
     }
     if (var_f12_2 >= 0.0f) {
-        func_00584E48__00131210(var_f12_2, 6.2831855f);
+        return func_00584E48__00131210(var_f12_2, 6.2831855f);
     } else {
-        func_00584E48__00131210(-var_f12_2, 6.2831855f);
+        return 6.2831855f - func_00584E48__00131210(-var_f12_2, 6.2831855f);
     }
 }
 #else

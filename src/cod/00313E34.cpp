@@ -25,8 +25,7 @@ extern "C" s32 func_003B2CC4__00313E34(s32) __asm__("func_003B2CC4");
 extern "C" void func_00419D04__00313E34(void *) __asm__("func_00419D04");
 extern "C" s32 func_00419F60__00313E34(s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_00419F60");
 
-extern "C" s32 func_00313E34(void *param_1,s32 param_2,void *param_3,s32 param_4,s32 param_5,float param_6,
-                  float param_7) {
+extern "C" s32 func_00313E34(void *param_1,s32 param_2,void *param_3,s32 param_4,s32 param_5,float param_6, float param_7) {
   float fVar1;
   s32 lVar2;
   u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
@@ -81,8 +80,7 @@ extern "C" s32 func_003B2CC4__00313F70(s32) __asm__("func_003B2CC4");
 extern "C" void func_00419D04__00313F70(void *) __asm__("func_00419D04");
 extern "C" s32 func_00419F60__00313F70(s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_00419F60");
 
-extern "C" s32 func_00313F70(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,float param_6,
-                  float param_7) {
+extern "C" s32 func_00313F70(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,float param_6, float param_7) {
   float fVar1;
   s32 lVar2;
   u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
@@ -134,8 +132,7 @@ extern "C" s32 func_003B2CC4__00314098(s32) __asm__("func_003B2CC4");
 extern "C" void func_00419D04__00314098(void *) __asm__("func_00419D04");
 extern "C" s32 func_0041A1A8__00314098(void *, void *, void *, s32, s32, s32, f32, f32, f32, f32) __asm__("func_0041A1A8");
 
-extern "C" s32 func_00314098(void *param_1,s32 param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  float param_7,float param_8,float param_9) {
+extern "C" s32 func_00314098(void *param_1,s32 param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, float param_7,float param_8,float param_9) {
   s32 lVar1;
   u8 _frame[0xA0] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_a0)[31] = *(u8 (*)[31])(_frame + 0x0);
@@ -192,8 +189,7 @@ extern "C" s32 func_003B2CC4__003141F8(s32) __asm__("func_003B2CC4");
 extern "C" void func_00419D04__003141F8(void *) __asm__("func_00419D04");
 extern "C" s32 func_0041A1A8__003141F8(void *, void *, void *, s32, s32, s32, f32, f32, f32, f32) __asm__("func_0041A1A8");
 
-extern "C" s32 func_003141F8(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  float param_7,float param_8,float param_9) {
+extern "C" s32 func_003141F8(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, float param_7,float param_8,float param_9) {
   s32 lVar1;
   u8 _frame[0x60] __attribute__((aligned(16)));   /* the original frame */
   int (&aiStack_60)[4] = *(int (*)[4])(_frame + 0x0);
@@ -1751,6 +1747,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003187C8);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 62/62 seeds, cover 0.98 */
 /* ghidra */
 struct code_00318840 {
@@ -1768,7 +1765,7 @@ struct code_00318840 {
 };
 extern "C" s32 func_003110C8__00318840(void *, s32, s32, s32) __asm__("func_003110C8");
 
-extern "C" void func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
+extern "C" s32 func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
   int *piVar1;
   s32 lVar2;
   int iVar3;
@@ -1781,7 +1778,7 @@ extern "C" void func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318840 **)(*piVar1 + 0x14))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x10),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1792,7 +1789,7 @@ extern "C" void func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318840 **)(*piVar1 + 0x14))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x10),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1803,7 +1800,7 @@ extern "C" void func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318840 **)(*piVar1 + 0x14))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x10),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1814,11 +1811,10 @@ extern "C" void func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318840 **)(*piVar1 + 0x14))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x10),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
   }
-  func_003110C8__00318840(param_1,param_2,param_3,param_4);
-  return;
+  return func_003110C8__00318840(param_1,param_2,param_3,param_4);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00318840);
@@ -1827,6 +1823,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00318840);
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003189EC);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 65/65 seeds, cover 0.98 */
 /* ghidra */
 struct code_00318B98 {
@@ -1844,7 +1841,7 @@ struct code_00318B98 {
 };
 extern "C" s32 func_00311210__00318B98(s32, s32, s32, s32) __asm__("func_00311210");
 
-extern "C" void func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
+extern "C" s32 func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4) {
   int *piVar1;
   s32 lVar2;
   int iVar3;
@@ -1857,7 +1854,7 @@ extern "C" void func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318B98 **)(*piVar1 + 0x24))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x20),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1868,7 +1865,7 @@ extern "C" void func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318B98 **)(*piVar1 + 0x24))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x20),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1879,7 +1876,7 @@ extern "C" void func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318B98 **)(*piVar1 + 0x24))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x20),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
     iVar3 = *(int *)param_1;
   }
@@ -1890,11 +1887,10 @@ extern "C" void func_00318B98(void *param_1,s32 param_2,s32 param_3,s32 param_4)
     lVar2 = (**(code_00318B98 **)(*piVar1 + 0x24))
                       ((int)piVar1 + (int)*(short *)(*piVar1 + 0x20),param_2,param_3,param_4);
     if (lVar2 != 0) {
-      return;
+      return 1;
     }
   }
-  func_00311210__00318B98((s32)(int)param_1,param_2,param_3,param_4);
-  return;
+  return func_00311210__00318B98((s32)(int)param_1,param_2,param_3,param_4);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00318B98);

@@ -98,6 +98,19 @@ def _xorshift_gen(ram, seed):
 
 
 PROTOS = {}
+# libgcc's software doubles (a double is the 64 bits of one integer register on the EE): parameter
+# kinds and C signature. m2c_context guessed these from callers that happened to leave pointers in
+# $a0-$a2, and so demanded those of every draft (2026-12-15). On ARM a double is a register pair.
+SOFT_DOUBLE = {
+    "func_0059F2A8": ("ii", "s64 (s64, s64)"),       # __adddf3
+    "func_0059F300": ("ii", "s64 (s64, s64)"),       # __subdf3
+    "func_0059F368": ("ii", "s64 (s64, s64)"),       # __muldf3
+    "func_0059F890": ("ii", "s32 (s64, s64)"),       # __cmpdf2
+    "func_0059F8E0": ("i", "s64 (s32)"),             # __floatsidf
+    "func_0059FB00": ("i", "f32 (s64)"),             # __truncdfsf2
+    "func_0059FD28": ("f", "s32 (f32)"),             # __fixunssfsi
+    "func_0059FDF0": ("f", "s64 (f32)"),             # __extendsfdf2
+}
 POINTER_ARGS = [False]   # eqcheck: retry with every integer argument a pointer
 
 
@@ -113,6 +126,7 @@ def protos():
                     continue
                 kinds.append("p" if "*" in p else "f" if p in ("f32", "f64") else "i")
             PROTOS[m.group(1)] = kinds
+        PROTOS.update({f: list(k) for f, (k, _) in SOFT_DOUBLE.items()})
     return PROTOS
 
 

@@ -710,8 +710,7 @@ extern "C" s32 func_003D0728__003E3C94(void *, void *, s32, void *) __asm__("fun
 extern "C" s32 func_003D1DC0__003E3C94(void *, void *, void *, void *, void *) __asm__("func_003D1DC0");
 extern "C" s32 func_0058BBD4__003E3C94(s32, s32, s32) __asm__("func_0058BBD4");
 
-extern "C" s32 func_003E3C94(s32 param_1,void *param_2,void *param_3,void *param_4,void *param_5,
-                  void *param_6,s32 param_7) {
+extern "C" s32 func_003E3C94(s32 param_1,void *param_2,void *param_3,void *param_4,void *param_5, void *param_6,s32 param_7) {
   int *piVar1;
   s32 lVar2;
   s32 lVar3;

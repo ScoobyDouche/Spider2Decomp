@@ -59,7 +59,23 @@ class Arity(unittest.TestCase):
         ins = [("addiu", "$29, $29, -0x10"), ("daddu", "$7, $0, $0"), ("sd", "$31, 0x0($29)"),
                ("jal", "func_0030ECE0"), ("daddu", "$16, $4, $0")]
         # $a0 read in the delay slot, $a3 written: the callee's 4 ints make $a1/$a2 pass-throughs
-        self.assertEqual(AR.scan(ins, {"0030ECE0": (4, 0)}), (3, 0))
+        self.assertEqual(__import__("arity").scan((ins, {}), {"0030ECE0": (4, 0)}), (3, 0))
+
+    def test_mtc1_writes_its_second_operand(self):
+        # func_003BB570: `mtc1 $0, $f12` is the constant 0.0f for the next call
+        ins = [("mtc1", "$0, $f12"), ("jal", "func_00570FB4"), ("lw", "$4, 0x0($4)")]
+        self.assertEqual(__import__("arity").scan((ins, {}), {"00570FB4": (2, 1)}), (2, 0))
+
+    def test_three_operand_mult_writes_the_first(self):
+        ins = [("mult", "$5, $4, $2"), ("jr", "$31"), ("addu", "$2, $5, $0")]
+        self.assertEqual(__import__("arity").scan((ins, {}), {}), (1, 0))
+
+    def test_scan_follows_both_branches(self):
+        # $5 is written on the fall-through path and read on the taken one
+        ins = [("beqz", "$4, .L00100010"), ("nop", ""), ("addiu", "$5, $0, 0x1"), ("jr", "$31"), ("nop", ""),
+               ("addu", "$2, $5, $0"), ("jr", "$31"), ("nop", "")]
+        self.assertEqual(__import__("arity").scan((ins, {".L00100010": 5}), {}), (2, 0))
+
 
     def test_game_arity_of_a_known_function(self):
         self.assertEqual(G.ARITY.get("func_0030ECE0"), (4, 0))

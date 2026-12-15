@@ -201,10 +201,7 @@ struct code_0042E554 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_0042E554(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" void func_0042E554(s32 param_1,void *param_2,void *param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   u32 *puVar1;
   u32 *puVar2;
   u8 *puVar3;
@@ -480,8 +477,7 @@ struct code__0042E980 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 
-extern "C" void func_0042E980(s32 param_1,int *param_2,int param_3,int param_4,char param_5,
-                  s32 param_6,int param_7) {
+extern "C" void func_0042E980(s32 param_1,int *param_2,int param_3,int param_4,char param_5, s32 param_6,int param_7) {
   u32 *puVar1;
   int iVar2;
   u32 uVar3;
@@ -657,8 +653,7 @@ extern "C" void func_0042EBE8(s32, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, f32 f
 typedef void code(...);
 extern "C" float D_00668434__0042EC58 __asm__("D_00668434");
 
-extern "C" void func_0042EC58(s32 param_1,int param_2,u32 *param_3,u32 *param_4,
-                  u32 *param_5,int *param_6) {
+extern "C" void func_0042EC58(s32 param_1,int param_2,u32 *param_3,u32 *param_4, u32 *param_5,int *param_6) {
   float fVar1;
   float fVar2;
   u32 uVar3;

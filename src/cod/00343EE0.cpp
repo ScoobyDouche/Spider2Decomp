@@ -444,12 +444,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00344354);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_00344420(...);
 
-extern "C" void func_00344420(void *param_1) {
-  return;
+extern "C" f32 func_00344420(void *param_1) {
+  void *p = M2C_FIELD(param_1, void **, 0xA4);
+  if (p != NULL && (p = M2C_FIELD(p, void **, 8)) != NULL) {
+    return M2C_FIELD(p, f32 *, 0x14);
+  }
+  return 1.0f;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00344420);
@@ -577,12 +582,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_00344580);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0034464C(...);
 
-extern "C" void func_0034464C(void *param_1) {
-  return;
+extern "C" f32 func_0034464C(void *param_1) {
+  void *p = M2C_FIELD(param_1, void **, 0xA4);
+  if (p != NULL && (p = M2C_FIELD(p, void **, 8)) != NULL) {
+    return M2C_FIELD(p, f32 *, 0x10);
+  }
+  return 1.0f;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00343EE0", func_0034464C);

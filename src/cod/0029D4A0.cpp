@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: a float was read through an int type (value converted); bits kept now (cvt_lint.py) */
 /* equivalent: eq 19/19 seeds, cover 0.99 */
 /* ghidra */
 struct code_0029D4A0 {
@@ -105,11 +106,11 @@ extern "C" void func_0029D4A0(void *param_1) {
   uStack_c0 = D_006830A8__0029D4A0;
   uStack_c4 = D_006830A4__0029D4A0;
   fStack_c8 = D_006830A0__0029D4A0;
-  fStack_cc = (float)D_006830A8__0029D4A0;
-  fStack_d0 = (float)D_006830A4__0029D4A0;
+  fStack_cc = *(float *)&D_006830A8__0029D4A0;
+  fStack_d0 = *(float *)&D_006830A4__0029D4A0;
   fStack_d4 = D_006830A0__0029D4A0;
-  fStack_d8 = (float)D_006830A8__0029D4A0;
-  fStack_dc = (float)D_006830A4__0029D4A0;
+  fStack_d8 = *(float *)&D_006830A8__0029D4A0;
+  fStack_dc = *(float *)&D_006830A4__0029D4A0;
   fStack_e0 = D_006830A0__0029D4A0;
   lVar3 = func_0013E0E4__0029D4A0(param_1);
   pvVar4 = (void *)lVar3;

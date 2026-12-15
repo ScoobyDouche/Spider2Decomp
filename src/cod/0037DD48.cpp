@@ -157,9 +157,7 @@ extern "C" u32 * D_005E2100__0037F440 __asm__("D_005E2100");
 extern "C" void * func_0037DB3C__0037F440(void *) __asm__("func_0037DB3C");
 extern "C" void func_003B23C4__0037F440(void *, void *) __asm__("func_003B23C4");
 
-extern "C" s32 func_0037F440(void *param_1,s32 param_2,s32 param_3,void *param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8,float param_9,float param_10,float param_11,
-                  s32 param_12,s32 param_13) {
+extern "C" s32 func_0037F440(void *param_1,s32 param_2,s32 param_3,void *param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8,float param_9,float param_10,float param_11, s32 param_12,s32 param_13) {
   u32 uVar1;
   int iVar2;
   u16 uVar3;

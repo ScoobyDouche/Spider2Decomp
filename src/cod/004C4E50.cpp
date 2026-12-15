@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.75 */
 extern "C" M2C_UNK func_001D8098__004C4E50(void *, s64 *, f32 *, s32) __asm__("func_001D8098");
 extern "C" s32 func_001E7FE8__004C4E50(s32, s64 *, f32 *, s32) __asm__("func_001E7FE8");
@@ -11,7 +12,7 @@ extern "C" M2C_UNK D_006764A0__004C4E50 __asm__("D_006764A0");
 extern "C" M2C_UNK D_006764B0__004C4E50 __asm__("D_006764B0");
 extern "C" M2C_UNK D_006764C0__004C4E50 __asm__("D_006764C0");
 
-extern "C" void func_004C4E50(void *arg0, s64 *arg1, f32 *arg2, s32 arg3) {
+extern "C" s32 func_004C4E50(void *arg0, s64 *arg1, f32 *arg2, s32 arg3) {
     s64 sp[4];
     f32 var_f0;
     s32 var_2;
@@ -113,13 +114,14 @@ loop_23:
     }
     if (var_2_4 == 0) {
         if (func_001E7FE8__004C4E50(M2C_FIELD(arg0, s32 *, 0x100), arg1, arg2, arg3) == 0) {
-            func_001D8098__004C4E50(arg0, arg1, arg2, arg3);
+            return func_001D8098__004C4E50(arg0, arg1, arg2, arg3);
         }
-        return;
+        return 1;
     }
     var_f0 = M2C_FIELD(arg0, f32 *, 0xE4);
 block_30:
     *arg2 = var_f0;
+    return 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/004C4E50", func_004C4E50);

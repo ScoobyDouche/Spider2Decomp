@@ -26,8 +26,7 @@ extern "C" s32 func_00436A30__004378FC(s32, s32, s32, s32, f32) __asm__("func_00
 extern "C" void * func_00449180__004378FC(void *, void *, void *) __asm__("func_00449180");
 extern "C" s32 func_00449A54__004378FC(void *) __asm__("func_00449A54");
 
-extern "C" s32 func_004378FC(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5,
-                  float param_6) {
+extern "C" s32 func_004378FC(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5, float param_6) {
   bool bVar1;
   float *pfVar2;
   s32 lVar3;
@@ -2294,8 +2293,7 @@ extern "C" s32 func_003541A4__0043CB74(void *) __asm__("func_003541A4");
 extern "C" void func_0043C794__0043CB74(void *, void *) __asm__("func_0043C794");
 extern "C" void * func_00447DC4__0043CB74(void *, s32) __asm__("func_00447DC4");
 
-extern "C" void func_0043CB74(void *param_1,s32 param_2,float param_3,float param_4,float param_5,
-                  float param_6,float param_7) {
+extern "C" void func_0043CB74(void *param_1,s32 param_2,float param_3,float param_4,float param_5, float param_6,float param_7) {
   int iVar1;
   float fVar2;
   float fVar3;

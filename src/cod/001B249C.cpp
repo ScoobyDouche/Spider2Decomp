@@ -166,8 +166,7 @@ extern "C" s32 func_0014F5D8__001B2840(void *, s32) __asm__("func_0014F5D8");
 extern "C" void func_0014F798__001B2840(void *, void *, s32, s32, s32, s32, s32, s32, f32, f32) __asm__("func_0014F798");
 extern "C" s32 func_003C7EA0__001B2840(s32) __asm__("func_003C7EA0");
 
-extern "C" s32 func_001B2840(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  float param_7) {
+extern "C" s32 func_001B2840(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, float param_7) {
   int iVar1;
   void *pvVar2;
   s32 lVar3;

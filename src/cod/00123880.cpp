@@ -356,8 +356,7 @@ extern "C" void func_0011F750__00124678(void *, s32, s32, void *) __asm__("func_
 extern "C" void func_0011FCC4__00124678(void *) __asm__("func_0011FCC4");
 extern "C" void func_00159EA8__00124678(void *, s32, s32) __asm__("func_00159EA8");
 
-extern "C" void func_00124678(s32 param_1,u32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_00124678(s32 param_1,u32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   int *piVar1;
   int iVar2;
   int iVar3;

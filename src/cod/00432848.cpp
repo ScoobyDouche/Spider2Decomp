@@ -438,8 +438,7 @@ extern "C" float D_00669730__004334B0 __asm__("D_00669730");
 extern "C" float D_00669728__004334B0 __asm__("D_00669728");
 extern "C" void func_00433304__004334B0(float *, float *, ...) __asm__("func_00433304");
 
-extern "C" void func_004334B0(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  float *param_5,s32 param_6) {
+extern "C" void func_004334B0(s32 param_1,s32 param_2,s32 param_3,s32 param_4, float *param_5,s32 param_6) {
   float *pfVar1;
   float *pfVar2;
   int iVar3;

@@ -30,8 +30,7 @@ typedef void code(...);
 extern "C" u32 D_00609260__00493F40 __asm__("D_00609260");
 extern "C" u8 D_00673E60__00493F40 __asm__("D_00673E60");
 
-extern "C" s32 func_00493F40(s32 param_1,u32 param_2,u32 param_3,u32 param_4,
-             u32 param_5) {
+extern "C" s32 func_00493F40(s32 param_1,u32 param_2,u32 param_3,u32 param_4, u32 param_5) {
   int iVar1;
   
   iVar1 = (int)param_1;

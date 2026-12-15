@@ -605,15 +605,19 @@ extern "C" void func_004F9CFC(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" void func_004F9D04(void **arg0) {
+extern "C" f32 func_004F9D04(void **arg0) {
     void *temp_5;
+    union { u32 i; f32 f; } v;
 
+    v.i = M2C_FIELD(*arg0, u8 *, 0) | (M2C_FIELD(*arg0, u8 *, 1) << 8) | (M2C_FIELD(*arg0, u8 *, 2) << 16) | (M2C_FIELD(*arg0, u8 *, 3) << 24);
     temp_5 = *arg0 + 1;
     *arg0 = temp_5;
     *arg0 = temp_5 + 1;
     *arg0 = temp_5 + 2;
     *arg0 = temp_5 + 3;
+    return v.f;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F9D04);
@@ -5588,8 +5592,7 @@ struct code_00505A0C {
 };
 extern "C" u8 D_11000000__00505A0C __asm__("D_11000000");
 
-extern "C" void func_00505A0C(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  float param_7,float param_8,float param_9,float param_10) {
+extern "C" void func_00505A0C(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, float param_7,float param_8,float param_9,float param_10) {
   u32 *puVar1;
   int iVar2;
   int *piVar3;
@@ -6708,10 +6711,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B5F8);
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B69C);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" void func_0050B8BC(s32 arg0) {
+extern "C" s32 D_0060AA10__0050B8BC[2] __asm__("D_0060AA10");
+extern "C" s32 D_0060AA18__0050B8BC[2] __asm__("D_0060AA18");
+extern "C" s32 D_0060AAA0__0050B8BC __asm__("D_0060AAA0");
 
+extern "C" s32 func_0050B8BC(void) {
+    return (D_0060AA10__0050B8BC[1] - (D_0060AA18__0050B8BC[1] - 1)) * D_0060AAA0__0050B8BC + (D_0060AA10__0050B8BC[0] - D_0060AA18__0050B8BC[0]);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B8BC);

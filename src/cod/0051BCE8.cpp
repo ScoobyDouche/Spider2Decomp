@@ -2,15 +2,14 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own param_1, param_2, param_3, fparg3 on to func_0051A720 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0051BCE8(...);
 extern "C" float D_0067A924;
 extern "C" int D_00611FFC;
-extern "C" s32 func_0051A720__0051BCE8(s32, float, float, float, f32) __asm__("func_0051A720");
+extern "C" s32 func_0051A720__0051BCE8(s32) __asm__("func_0051A720");
 
-extern "C" void func_0051BCE8(float param_1,float param_2,float param_3, f32 fparg3) {
+extern "C" void func_0051BCE8(float param_1,float param_2,float param_3) {
   int iVar1;
   float fVar2;
   
@@ -21,7 +20,7 @@ extern "C" void func_0051BCE8(float param_1,float param_2,float param_3, f32 fpa
   *(float *)(iVar1 + 0x364) = param_2;
   *(float *)(iVar1 + 0x368) = param_3;
   *(float *)(iVar1 + 0x36c) = fVar2;
-  func_0051A720__0051BCE8(1, param_1, param_2, param_3, fparg3);
+  func_0051A720__0051BCE8(1);
   return;
 }
 #else
@@ -29,15 +28,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BCE8);
 #endif
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own param_1, param_2, fparg2, fparg3 on to func_0051A720 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" float D_0067A928;
 extern "C" int D_00611FFC;
-extern "C" s32 func_0051A720__0051BD40(s32, float, float, f32, f32) __asm__("func_0051A720");
+extern "C" s32 func_0051A720__0051BD40(s32) __asm__("func_0051A720");
 
-extern "C" void func_0051BD40(float param_1,float param_2, f32 fparg2, f32 fparg3) {
+extern "C" void func_0051BD40(float param_1,float param_2) {
   int iVar1;
   float fVar2;
   
@@ -48,7 +46,7 @@ extern "C" void func_0051BD40(float param_1,float param_2, f32 fparg2, f32 fparg
   *(float *)(iVar1 + 0x364) = param_1;
   *(float *)(iVar1 + 0x368) = param_2;
   *(float *)(iVar1 + 0x36c) = fVar2;
-  func_0051A720__0051BD40(1, param_1, param_2, fparg2, fparg3);
+  func_0051A720__0051BD40(1);
   return;
 }
 #else
@@ -56,13 +54,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BD40);
 #endif
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own fparg0, fparg1, fparg2, fparg3 on to func_0051A720 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" M2C_UNK func_0051A720__0051BD94(M2C_UNK, void *, f32, f32, f32, f32) __asm__("func_0051A720");
+extern "C" M2C_UNK func_0051A720__0051BD94(M2C_UNK, void *) __asm__("func_0051A720");
 extern "C" void *D_00611FFC__0051BD94 __asm__("D_00611FFC");
 
-extern "C" void func_0051BD94(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+extern "C" void func_0051BD94(void *arg0) {
     void *temp_5;
 
     temp_5 = D_00611FFC__0051BD94 + 0x80;
@@ -70,7 +67,7 @@ extern "C" void func_0051BD94(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f3
     M2C_FIELD(temp_5, s128 *, 0x10) = (s128) M2C_FIELD(arg0, s128 *, 0x10);
     M2C_FIELD(temp_5, s128 *, 0x20) = (s128) M2C_FIELD(arg0, s128 *, 0x20);
     M2C_FIELD(temp_5, s128 *, 0x30) = (s128) M2C_FIELD(arg0, s128 *, 0x30);
-    func_0051A720__0051BD94(1, temp_5, fparg0, fparg1, fparg2, fparg3);
+    func_0051A720__0051BD94(1, temp_5);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BD94);
@@ -98,15 +95,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BDDC);
 #endif
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own fparg0, fparg1, fparg2, fparg3 on to func_0051BE7C explicitly (tools/passthrough_fix.py) */
 /* 2026-12-14: passes its own arg1 on to func_0051BE7C explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" M2C_UNK func_0051BE7C__0051BE30(void *, s32, f32, f32, f32, f32) __asm__("func_0051BE7C");
+extern "C" M2C_UNK func_0051BE7C__0051BE30(void *, s32) __asm__("func_0051BE7C");
 
-extern "C" void func_0051BE30(void *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+extern "C" void func_0051BE30(void *arg0, s32 arg1) {
     s64 sp[8];
-    func_0051BE7C__0051BE30(sp, arg1, fparg0, fparg1, fparg2, fparg3);
+    func_0051BE7C__0051BE30(sp, arg1);
     M2C_FIELD(arg0, s128 *, 0) = (*(s128 *)((u8 *)sp + 0x0));
     M2C_FIELD(arg0, s128 *, 0x10) = (s128) M2C_FIELD(sp, s128 *, 0x10);
     M2C_FIELD(arg0, s128 *, 0x20) = (s128) M2C_FIELD(sp, s128 *, 0x20);

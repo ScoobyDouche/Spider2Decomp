@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code_0014A098 {
@@ -21,7 +22,7 @@ extern "C" float D_006299B8__0014A098 __asm__("D_006299B8");
 extern "C" s32 func_0013E0E4__0014A098(void *) __asm__("func_0013E0E4");
 extern "C" s32 func_002F6DF4__0014A098(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
 
-extern "C" void func_0014A098(void *param_1,s32 param_2) {
+extern "C" s32 func_0014A098(void *param_1,s32 param_2) {
   int iVar1;
   void *pvVar2;
   s32 lVar3;
@@ -33,9 +34,9 @@ extern "C" void func_0014A098(void *param_1,s32 param_2) {
     lVar3 = func_0013E0E4__0014A098(*(void **)param_1);
     iVar1 = *(int *)lVar3;
     pvVar2 = (void *)(**(code_0014A098 **)(iVar1 + 0x24))((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x20));
-    func_002F6DF4__0014A098(pvVar2, (void *)param_2, 0.0f, D_006299B8__0014A098, D_006299B8__0014A098, D_006299B8__0014A098, D_006299B8__0014A098, (f32)0, (f32)0, (f32)0);
+    return func_002F6DF4__0014A098(pvVar2, (void *)param_2, 0.0f, D_006299B8__0014A098, D_006299B8__0014A098, D_006299B8__0014A098, D_006299B8__0014A098, (f32)0, (f32)0, (f32)0);
   }
-  return;
+  return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0014A098", func_0014A098);

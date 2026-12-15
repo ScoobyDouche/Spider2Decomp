@@ -372,9 +372,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_0025658C);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* 2026-12-14: f32 * + (n * 4) and + byte offsets scaled twice (x4); fixed to byte arithmetic (stride lint) */
 /* equivalent: eq 110/110 seeds, cover 0.99 */
-extern "C" void func_002566C8(f32 *arg0, f32 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
+extern "C" f32 func_002566C8(f32 *arg0, f32 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 *var_3;
     f32 var_f0;
     f32 var_f12;
@@ -423,9 +424,11 @@ loop_3:
     } else {
         var_f0 = fparg2 - (M2C_FIELD(((u8 *)arg1 + (arg2 * 4)), f32 *, -4) - *arg1);
     }
-    if (fparg2 < (M2C_FIELD(((u8 *)arg1 + var_2_2), f32 *, -4) + ((var_f12 / var_f1) * var_f0))) {
-
+    var_f0 = M2C_FIELD(((u8 *)arg1 + var_2_2), f32 *, -4) + ((var_f12 / var_f1) * var_f0);
+    if (fparg2 < var_f0) {
+        var_f0 -= fparg2;
     }
+    return var_f0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_002566C8);

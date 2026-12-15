@@ -121,6 +121,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B5E20);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 41/41 seeds, cover 1.00 */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
@@ -128,7 +129,7 @@ extern "C" void *func_003C7EA0__004B5F18(M2C_UNK) __asm__("func_003C7EA0");
 extern "C" M2C_UNK D_00673A30__004B5F18 __asm__("D_00673A30");
 extern "C" M2C_UNK D_00673AB8__004B5F18 __asm__("D_00673AB8");
 
-extern "C" void func_004B5F18(void *arg0) {
+extern "C" void * func_004B5F18(void *arg0) {
     void *temp_2;
 
     temp_2 = func_003C7EA0__004B5F18(0x24);
@@ -139,6 +140,7 @@ extern "C" void func_004B5F18(void *arg0) {
     M2C_FIELD(temp_2, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
     M2C_FIELD(temp_2, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
     M2C_FIELD(temp_2, M2C_UNK **, 0) = &D_00673A30__004B5F18;
+    return temp_2;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B5F18);

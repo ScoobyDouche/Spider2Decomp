@@ -1541,8 +1541,7 @@ typedef void code__00328940(...);
 extern "C" s32 func_003C7F50__00328940(s32, s32) __asm__("func_003C7F50");
 extern "C" s32 func_0058BA2C__00328940(s32, s32, s32) __asm__("func_0058BA2C");
 
-extern "C" int func_00328940(int *param_1,int param_2,u32 *param_3,int *param_4,int param_5,int param_6,
-                 int param_7,s32 param_8,int param_9,int param_10) {
+extern "C" int func_00328940(int *param_1,int param_2,u32 *param_3,int *param_4,int param_5,int param_6, int param_7,s32 param_8,int param_9,int param_10) {
   int iVar1;
   int iVar2;
   

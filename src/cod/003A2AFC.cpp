@@ -582,8 +582,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3734);
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3808);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 131/131 seeds, cover 0.81 */
-extern "C" void func_003A3B54(void *arg0, s64 *arg1) {
+extern "C" void * func_003A3B54(void *arg0, s64 *arg1) {
     s32 var_2;
     s32 var_2_2;
     s32 var_2_3;
@@ -627,7 +628,7 @@ loop_3:
             }
             goto loop_2;
         }
-        return;
+        return var_8;
     }
 block_12:
     var_8_2 = M2C_FIELD(arg0, void **, 8);
@@ -657,7 +658,7 @@ loop_15:
             }
             goto loop_14;
         }
-        return;
+        return var_8_2;
     }
 block_24:
     var_4 = M2C_FIELD(arg0, void **, 4);
@@ -682,13 +683,14 @@ loop_26:
         if (var_2_3 == 0) {
             var_4 = M2C_FIELD(var_4, void **, 0x50);
             var_8_3 = 0;
-            if (var_4 == NULL) {
-
-            } else {
+            if (var_4 != NULL) {
                 goto loop_25;
             }
+            return NULL;
         }
+        return var_4;
     }
+    return NULL;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A3B54);

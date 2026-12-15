@@ -25,8 +25,7 @@ extern "C" float D_006864E8__003DCAB0 __asm__("D_006864E8");
 extern "C" float D_006864E4__003DCAB0 __asm__("D_006864E4");
 extern "C" s32 func_003DBA28__003DCAB0(s32, s32, s32, s32, s32, s32, s32) __asm__("func_003DBA28");
 
-extern "C" void func_003DCAB0(float param_1,s32 param_2,float *param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_003DCAB0(float param_1,s32 param_2,float *param_3,s32 param_4, s32 param_5) {
   u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */
   float &fStack_30 = *(float *)(_frame + 0x0);
   float &fStack_2c = *(float *)(_frame + 0x4);

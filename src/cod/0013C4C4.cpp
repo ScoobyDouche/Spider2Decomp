@@ -112,14 +112,18 @@ extern "C" void func_0013C5D0(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 65/65 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 D_005DED54__0013C5D8 __asm__("D_005DED54");
+extern "C" s32 D_005DECE0__0013C5D8 __asm__("D_005DECE0");
+extern "C" s32 D_005DED48__0013C5D8 __asm__("D_005DED48");
 
-extern "C" void func_0013C5D8(void *arg0) {
-    if (D_005DED54__0013C5D8 != 0) {
-
+extern "C" s32 func_0013C5D8(void *arg0) {
+    if (D_005DED54__0013C5D8 == 0) {
+        return 0;
     }
+    return (M2C_FIELD(arg0, s32 *, 0x74) - D_005DECE0__0013C5D8) == D_005DED48__0013C5D8;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0013C4C4", func_0013C5D8);

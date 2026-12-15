@@ -127,20 +127,19 @@ extern "C" void *func_00132818(void *arg0, void **arg1) {
 }
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own param_2 on to func_00132A84 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.98 */
 /* ghidra */
 typedef void code__001328C0(...);
 extern "C" int D_005E1CB8__001328C0 __asm__("D_005E1CB8");
 extern "C" u8 D_006277E8__001328C0 __asm__("D_006277E8");
-extern "C" void func_00132A84__001328C0(void *, s32) __asm__("func_00132A84");
+extern "C" void func_00132A84__001328C0(void *) __asm__("func_00132A84");
 extern "C" void func_00136540__001328C0(void *, s32) __asm__("func_00136540");
 extern "C" void func_003C7F0C__001328C0(s32) __asm__("func_003C7F0C");
 
 extern "C" void func_001328C0(void *param_1,s32 param_2) {
   *(u8 **)((int)param_1 + 8) = &D_006277E8__001328C0;
   if (D_005E1CB8__001328C0 == 0) {
-    func_00132A84__001328C0(param_1, param_2);
+    func_00132A84__001328C0(param_1);
   }
   if (*(char *)((int)param_1 + 0x27) == '\0') {
     if ((s32)*(int *)((int)param_1 + 0x20) != 0) {

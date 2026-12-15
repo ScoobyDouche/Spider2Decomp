@@ -1602,8 +1602,7 @@ extern "C" void func_005753E4(void *arg0, s32 arg1, s32 arg2) {
 typedef void code_00575408(...);
 extern "C" s32 func_00575448__00575408(int, u32, s32, s32, s32, u32 *) __asm__("func_00575448");
 
-extern "C" void func_00575408(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_00575408(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   func_00575448__00575408(0x61e688,param_1,param_2,param_3,param_4,param_5);
   return;
 }
@@ -1870,14 +1869,13 @@ extern "C" void func_00575CFC(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
-/* 2026-12-14: passes its own arg4, arg5, arg6, arg7 on to func_00576A44 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" void * func_00576A44__00575D20(s32, s32, void *, void *, s32, s32, s32, s32) __asm__("func_00576A44");
+extern "C" void * func_00576A44__00575D20(s32, s32, void *, void *) __asm__("func_00576A44");
 extern "C" M2C_UNK D_0061EBB8__00575D20 __asm__("D_0061EBB8");
 
-extern "C" void func_00575D20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_00576A44__00575D20((s32) &D_0061EBB8__00575D20, arg0, (void *) arg1, NULL, arg4, arg5, arg6, arg7);
+extern "C" void func_00575D20(s32 arg0, s32 arg1) {
+    func_00576A44__00575D20((s32) &D_0061EBB8__00575D20, arg0, (void *) arg1, NULL);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575D20);

@@ -29,10 +29,15 @@ struct M2C_UW { int w; } __attribute__((packed));
 #define M2C_UNALIGNED32(x) (((M2C_UW *)&(x))->w)
 
 /* ldl/ldr + sdl/sdr: an 8-byte struct copy at alignment below 8 */
-typedef struct { int w[2]; } M2C_U64;
+#ifdef SM2_PORT
+#define M2C_PACKED __attribute__((packed))      /* ARM: ldm/ldrd need the alignment the type claims (func_003EAD40) */
+#else
+#define M2C_PACKED
+#endif
+typedef struct { int w[2]; } M2C_PACKED M2C_U64;
 #define M2C_ULD(lvalue) (*(M2C_U64 *)&(lvalue))
 #define M2C_UFIELD(expr, offset) (*(M2C_U64 *)((s8 *)(expr) + (offset)))
-template <int N> struct M2C_UBYTES { int w[N / 4]; };
+template <int N> struct M2C_UBYTES { int w[N / 4]; } M2C_PACKED;
 #define M2C_UCOPY(dst, doff, src, soff, n) \
     (*(M2C_UBYTES<n> *)((s8 *)(dst) + (doff)) = *(M2C_UBYTES<n> *)((s8 *)(src) + (soff)))
 

@@ -42,12 +42,13 @@ extern "C" void func_003F0454(char *arg0, s32 arg1, V3_003F0454 *arg2) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_0030B168__003F0494(void *, s32) __asm__("func_0030B168");
 extern "C" void func_0030B1E4__003F0494(void *) __asm__("func_0030B1E4");
 extern "C" void func_0030B3C0__003F0494(void *) __asm__("func_0030B3C0");
-extern "C" void func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32 fparg1) {
+extern "C" s32 func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32 fparg1) {
     struct { f32 x, y, z; } spv0;
     struct { f32 x, y, z; } spv10;
     struct { f32 x, y, z; } spv20;
@@ -195,9 +196,10 @@ extern "C" void func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f3
         spv20.x = temp_f1_7;
         spv20.y = temp_f2_5;
         if ((fabsf(sqrtf((temp_f1_7 * temp_f1_7) + (temp_f2_5 * temp_f2_5) + (temp_f0_9 * temp_f0_9))) < 0.01f) && (fabsf(fparg0 - temp_f7_3) < 0.01f)) {
-
+            return 1;
         }
     }
+    return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003EF798", func_003F0494);

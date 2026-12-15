@@ -509,10 +509,11 @@ extern "C" void func_004896C0(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: func_0059FD28 takes the float itself (was its bits as an int) */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* hand repair: script VM, pop a float; the callee's 2nd argument is the VM itself ($a1 untouched), the slot pointer stays in $a2, the caller's own $a3 too */
 extern "C" void func_003EB198__004896DC(s32, s32) __asm__("func_003EB198");
-extern "C" s32 func_0059FD28__004896DC(void *, void *, void *, s32, f32) __asm__("func_0059FD28");
+extern "C" s32 func_0059FD28__004896DC(f32) __asm__("func_0059FD28");
 extern "C" u8 *D_00608314__004896DC __asm__("D_00608314");
 
 extern "C" s32 func_004896DC(s32 arg0, u8 *vm, s32 arg2, s32 arg3) {
@@ -521,7 +522,7 @@ extern "C" s32 func_004896DC(s32 arg0, u8 *vm, s32 arg2, s32 arg3) {
     s32 h;
     *(u8 **)(vm + 0x104) = sp - 4;
     h = *(s32 *)(obj + 0x138);
-    func_003EB198__004896DC(h, func_0059FD28__004896DC(obj, vm, sp, arg3, *(f32 *)(sp - 4)));
+    func_003EB198__004896DC(h, func_0059FD28__004896DC(*(f32 *)(sp - 4)));
     return 1;
 }
 #else

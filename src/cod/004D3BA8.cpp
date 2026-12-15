@@ -157,8 +157,7 @@ extern "C" void func_004D3F78(s32, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, f32 f
 typedef void code(...);
 extern "C" float D_00677518__004D3FE8 __asm__("D_00677518");
 
-extern "C" void func_004D3FE8(s32 param_1,int param_2,u8 *param_3,u8 *param_4,
-                  u8 *param_5,int *param_6) {
+extern "C" void func_004D3FE8(s32 param_1,int param_2,u8 *param_3,u8 *param_4, u8 *param_5,int *param_6) {
   float fVar1;
   u8 uVar2;
   float fVar3;
@@ -221,8 +220,7 @@ typedef void code_004D40A8(...);
 extern "C" float D_00677524__004D40A8 __asm__("D_00677524");
 extern "C" float D_00677528__004D40A8 __asm__("D_00677528");
 
-extern "C" void func_004D40A8(s32 param_1,int param_2,u8 *param_3,u8 *param_4,u8 *param_5,
-                  int *param_6) {
+extern "C" void func_004D40A8(s32 param_1,int param_2,u8 *param_3,u8 *param_4,u8 *param_5, int *param_6) {
   u8 bVar1;
   u8 bVar2;
   float fVar3;

@@ -153,8 +153,7 @@ extern "C" void func_00457DD0__0034D024(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00457F78__0034D024(s32, void *, s32, s32) __asm__("func_00457F78");
 extern "C" void func_00511858__0034D024(void *, void *, s32, f32, f32, f32, f32, f32) __asm__("func_00511858");
 
-extern "C" void func_0034D024(void *param_1,s32 param_2,s32 param_3,float param_4,float param_5,float param_6
-                  ,float param_7,float param_8) {
+extern "C" void func_0034D024(void *param_1,s32 param_2,s32 param_3,float param_4,float param_5,float param_6 ,float param_7,float param_8) {
   short sVar1;
   s32 lVar2;
   int iVar3;

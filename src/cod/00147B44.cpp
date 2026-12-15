@@ -356,12 +356,13 @@ extern "C" void func_00148220(void *arg0, s32 arg1, s32, s32, s32 arg4) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 64/64 seeds, cover 0.98 */
 /* ghidra */
 typedef s32 code_001482A0(...);
 extern "C" s32 func_00143A44__001482A0(void *, void *, f32, s32) __asm__("func_00143A44");
 
-extern "C" void func_001482A0(void *param_1,s32 param_2,s32 param_3,float param_4) {
+extern "C" s32 func_001482A0(void *param_1,s32 param_2,s32 param_3,float param_4) {
   int iVar1;
   int *piVar2;
   int *piVar3;
@@ -382,10 +383,10 @@ extern "C" void func_001482A0(void *param_1,s32 param_2,s32 param_3,float param_
        (lVar4 = (**(code_001482A0 **)(*(int *)(iVar1 + 0x14) + 0xc4))
                           (iVar1 + *(short *)(*(int *)(iVar1 + 0x14) + 0xc0),param_2,param_3),
        lVar4 == 0)) {
-      func_00143A44__001482A0(param_1,(void *)param_2,param_4,param_3);
+      return func_00143A44__001482A0(param_1,(void *)param_2,param_4,param_3);
     }
   }
-  return;
+  return 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00147B44", func_001482A0);

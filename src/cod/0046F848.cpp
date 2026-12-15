@@ -216,6 +216,7 @@ extern "C" void func_0046FCDC(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: func_0059FD28 takes the float itself (was its bits as an int) */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0046FCF8(...);
@@ -224,7 +225,7 @@ extern "C" u32 D_00698F88__0046FCF8 __asm__("D_00698F88");
 extern "C" s32 * func_003E6000__0046FCF8(void *, void *, void *) __asm__("func_003E6000");
 extern "C" s32 func_00439DC4__0046FCF8(void *, s32, s32, void *, s32, s32, s32, f32) __asm__("func_00439DC4");
 extern "C" s32 func_0058BA2C__0046FCF8(s32, s32, s32) __asm__("func_0058BA2C");
-extern "C" s32 func_0059FD28__0046FCF8(s32) __asm__("func_0059FD28");
+extern "C" s32 func_0059FD28__0046FCF8(f32) __asm__("func_0059FD28");
 
 extern "C" u8 D_00698F98__0046FCF8 __asm__("D_00698F98");
 extern "C" u8 D_00608EC8__0046FCF8 __asm__("D_00608EC8");
@@ -243,7 +244,7 @@ extern "C" s32 func_0046FCF8(s32 param_1,void *param_2) {
   pvVar6 = (void *)(iVar1 + -0x14);
   *(void **)((int)param_2 + 0x104) = pvVar6;
   pvVar3 = func_003E6000__0046FCF8(*(void **)(iVar2 + 0x1c4),pvVar6,(void *)0x0);
-  uVar4 = func_0059FD28__0046FCF8(*(u32 *)(iVar1 + -4));
+  uVar4 = func_0059FD28__0046FCF8(*(f32 *)(iVar1 + -4));
   lVar5 = func_00439DC4__0046FCF8(pvVar6,(s32)(int)pvVar3,uVar4 | 0x40000,&D_00698F88__0046FCF8,((s32)&D_00698F98__0046FCF8),0,((s32)&D_00608EC8__0046FCF8),
                         *(float *)(iVar1 + -8));
   if (lVar5 != 0) {
@@ -1404,6 +1405,7 @@ extern "C" void func_00471658(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: func_0059FD28 takes the float itself (was its bits as an int) */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* ghidra */
 struct code_00471674 {
@@ -1421,7 +1423,7 @@ struct code_00471674 {
 };
 extern "C" s32 func_0040FDC8__00471674(void *) __asm__("func_0040FDC8");
 extern "C" s32 func_0058BA2C__00471674(s32, s32, s32) __asm__("func_0058BA2C");
-extern "C" s32 func_0059FD28__00471674(s32) __asm__("func_0059FD28");
+extern "C" s32 func_0059FD28__00471674(f32) __asm__("func_0059FD28");
 
 extern "C" s32 func_00471674(s32 param_1,void *param_2) {
   short sVar1;
@@ -1455,7 +1457,7 @@ extern "C" s32 func_00471674(s32 param_1,void *param_2) {
                                     ((int)piVar4 + (int)*(short *)(*piVar4 + 0x210));
           iVar3 = *piVar4;
           sVar1 = *(short *)(iVar3 + 0x270);
-          uVar7 = func_0059FD28__00471674(*(u32 *)(iVar5 + -4));
+          uVar7 = func_0059FD28__00471674(*(f32 *)(iVar5 + -4));
           iVar5 = (**(code_00471674 **)(iVar3 + 0x274))((int)piVar4 + (int)sVar1,uVar7);
           auStack_40[0] = *(u32 *)(*(int *)(iVar5 + 4) + 0x38);
         }

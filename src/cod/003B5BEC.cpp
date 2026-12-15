@@ -22,8 +22,7 @@ struct code_003B5BEC {
 extern "C" int func_003C9EC8__003B5BEC(s32, int, int, int, s32, code_003B5BEC *) __asm__("func_003C9EC8");
 
 extern "C" void func_003CBADC__p003B5BEC() __asm__("func_003CBADC");
-extern "C" s32 func_003B5BEC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" s32 func_003B5BEC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   s32 lVar1;
   u16 uVar2;
   int *piVar3;

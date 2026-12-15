@@ -190,6 +190,7 @@ extern "C" void func_0029A4C4(void *arg0) {
 INCLUDE_RODATA("asm/nonmatchings/cod/00295B74", D_00642C14);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns the angle (was void), table read as float (was s32) */
 /* equivalent: eq 64/64 seeds, cover 0.84 */
 /* m2c --context */
 extern "C" s32 func_0013E0E4__0029A4EC(void *) __asm__("func_0013E0E4");
@@ -197,10 +198,10 @@ extern "C" f32 func_0029B270__0029A4EC(s32, void *, void *, void *) __asm__("fun
 extern "C" void func_0030AD58__0029A4EC(void *) __asm__("func_0030AD58");
 extern "C" s32 func_0040FCB8__0029A4EC(void *) __asm__("func_0040FCB8");
 extern "C" s32 func_00449180__0029A4EC(void *, void *, void *) __asm__("func_00449180");
-extern "C" void func_00584E48__0029A4EC(f32, f32) __asm__("func_00584E48");
+extern "C" f32 func_00584E48__0029A4EC(f32, f32) __asm__("func_00584E48");
 extern "C" s32 D_00605CB0__0029A4EC __asm__("D_00605CB0");
 
-extern "C" void func_0029A4EC(void *arg0) {
+extern "C" f32 func_0029A4EC(void *arg0) {
     struct { f32 x, y, z; } spv0;
     struct { f32 x, y, z; } spv10;
     struct { f32 x, y, z; } spv20;
@@ -294,9 +295,9 @@ block_12:
             } else {
                 temp_f1_4 = (s32) (temp_f12 * 3071.0f);
                 if (temp_f12 < 0.0f) {
-                    var_f0_2 = -*(s32 *)(D_00605CB0__0029A4EC - (temp_f1_4 * 4));
+                    var_f0_2 = -*(f32 *)(D_00605CB0__0029A4EC - (temp_f1_4 * 4));
                 } else {
-                    var_f0_2 = *(s32 *)((temp_f1_4 * 4) + D_00605CB0__0029A4EC);
+                    var_f0_2 = *(f32 *)((temp_f1_4 * 4) + D_00605CB0__0029A4EC);
                 }
                 var_f12 = fabsf(var_f0_2 - 1.5707964f);
             }
@@ -306,13 +307,11 @@ block_12:
         }
         temp_f0_3 = var_f12 + 4.712389f;
         if (temp_f0_3 >= 0.0f) {
-            func_00584E48__0029A4EC(temp_f0_3, 6.2831855f);
-            return;
+            return func_00584E48__0029A4EC(temp_f0_3, 6.2831855f);
         }
-        func_00584E48__0029A4EC(-temp_f0_3, 6.2831855f);
-        return;
+        return 6.2831855f - func_00584E48__0029A4EC(-temp_f0_3, 6.2831855f);
     }
-    func_0029B270__0029A4EC((s32) (arg0 + 0x185C), func_0013E0E4__0029A4EC(arg0), NULL, NULL);
+    return func_0029B270__0029A4EC((s32) (arg0 + 0x185C), func_0013E0E4__0029A4EC(arg0), NULL, NULL);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00295B74", func_0029A4EC);

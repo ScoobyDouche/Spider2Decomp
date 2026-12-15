@@ -40,6 +40,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00227E54", func_00227E54);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: all 23 arguments of its debug string, doubles as 64 bits */
 /* equivalent: eq 16/16 seeds, cover 1.00 */
 /* ghidra */
 struct code__00227F68 {
@@ -56,29 +57,35 @@ struct code__00227F68 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 extern "C" s32 func_0044AB7C__00227F68(s32, int) __asm__("func_0044AB7C");
-extern "C" s32 func_00457AD8__00227F68(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00457AD8");
+extern "C" s32 func_00457AD8__00227F68(s32, s32, s32, ...) __asm__("func_00457AD8");
 extern "C" void func_00457DD0__00227F68(s32, s32) __asm__("func_00457DD0");
-extern "C" s32 func_0059FDF0__00227F68(u32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059FDF0__00227F68(f32) __asm__("func_0059FDF0");
 
 extern "C" u8 D_0063A0F0__00227F68 __asm__("D_0063A0F0");
 extern "C" u32 func_00227F68(u32 param_1,int param_2,s32 param_3,s32 param_4) {
-  s32 uVar1;
-  s32 uVar2;
+  s64 uVar1, uVar2, uVar3, uVar4, uVar5, uVar6, uVar7;
+  s32 f28, f29, f2a, f2b, s;
   u32 auStack_70 [4];
   u32 uStack_60;
-  s32 uStack_58;
+  s64 uStack_58;
   
   uStack_60 = param_1;
   func_0044AB7C__00227F68(auStack_70,param_4);
-  uStack_58 = func_0059FDF0__00227F68(*(u32 *)(param_2 + 8));
-  uVar1 = func_0059FDF0__00227F68(*(u32 *)(param_2 + 0xc));
-  uVar2 = func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x10));
-  func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x14));
-  func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x18));
-  func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x1c));
-  func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x20));
-  func_0059FDF0__00227F68(*(u32 *)(param_2 + 0x24));
-  func_00457AD8__00227F68(uStack_60,0,((s32)&D_0063A0F0__00227F68),auStack_70[0],uStack_58,uVar1,uVar2,param_3);
+  f28 = *(s8 *)(param_2 + 0x28) != 0;
+  f29 = *(s8 *)(param_2 + 0x29) != 0;
+  f2a = *(s8 *)(param_2 + 0x2A) != 0;
+  f2b = *(s8 *)(param_2 + 0x2B) != 0;
+  s = auStack_70[0];
+  uStack_58 = func_0059FDF0__00227F68(*(float *)(param_2 + 8));
+  uVar1 = func_0059FDF0__00227F68(*(float *)(param_2 + 0xc));
+  uVar2 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x10));
+  uVar3 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x14));
+  uVar4 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x18));
+  uVar5 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x1c));
+  uVar6 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x20));
+  uVar7 = func_0059FDF0__00227F68(*(float *)(param_2 + 0x24));
+  func_00457AD8__00227F68(uStack_60,0,((s32)&D_0063A0F0__00227F68),s,uStack_58,uVar1,uVar2,param_3,
+    s,uVar3,uVar4,uVar5,param_3,s,f28,param_3,s,f29,param_3,s,uVar6,param_3,s,uVar7,param_3,s,f2a,param_3,s,f2b,param_3);
   func_00457DD0__00227F68(auStack_70,2);
   return uStack_60;
 }

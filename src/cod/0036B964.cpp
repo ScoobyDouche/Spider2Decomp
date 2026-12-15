@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own param_2, arg2, arg3, arg4, arg5, arg6, arg7 on to func_003EBCD0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.95 */
 /* ghidra */
 typedef void code_0036B964(...);
@@ -11,13 +12,13 @@ extern "C" void func_003573A8__0036B964(int, s32, s32, u32, s32) __asm__("func_0
 extern "C" void func_0036BB34__0036B964(s32, s32) __asm__("func_0036BB34");
 extern "C" s32 func_0038D450__0036B964(void *, s32) __asm__("func_0038D450");
 extern "C" s32 func_003EACB0__0036B964(s32) __asm__("func_003EACB0");
-extern "C" s32 func_003EBCD0__0036B964(s32) __asm__("func_003EBCD0");
+extern "C" s32 func_003EBCD0__0036B964(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_003EBCD0");
 extern "C" s32 func_00457AB0__0036B964(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__0036B964(s32, s32) __asm__("func_00457DD0");
 extern "C" s32 func_004583F4__0036B964(void *, s32, s32) __asm__("func_004583F4");
 
 extern "C" u8 D_00651CE0__0036B964 __asm__("D_00651CE0");
-extern "C" void func_0036B964(s32 param_1,s32 param_2) {
+extern "C" void func_0036B964(s32 param_1,s32 param_2, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
   s32 lVar1;
   s32 uVar2;
   int iVar3;
@@ -36,7 +37,7 @@ extern "C" void func_0036B964(s32 param_1,s32 param_2) {
   if (*(char *)(iVar3 + 0x73) == '\0') {
     *(u8 *)(iVar3 + 0x74) = 0;
     *(u8 *)(iVar3 + 0x73) = 1;
-    lVar1 = func_003EBCD0__0036B964(*(u32 *)(D_00608314__0036B964 + 0x138));
+    lVar1 = func_003EBCD0__0036B964(*(u32 *)(D_00608314__0036B964 + 0x138), param_2, arg2, arg3, arg4, arg5, arg6, arg7);
     if (lVar1 == 0) {
       func_0036BB34__0036B964(param_1,0);
     }

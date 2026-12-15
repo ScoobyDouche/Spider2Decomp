@@ -327,22 +327,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CA28);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: returns its value (was void; tools/voidret.py) */
 /* equivalent: eq 82/82 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0022CB0C(...);
 extern "C" s32 func_001EF30C__0022CB0C(void *, s32) __asm__("func_001EF30C");
-extern "C" void func_0022D32C__0022CB0C(void *) __asm__("func_0022D32C");
+extern "C" s32 func_0022D32C__0022CB0C(void *) __asm__("func_0022D32C");
 
-extern "C" void func_0022CB0C(void *param_1,s32 param_2) {
+extern "C" s32 func_0022CB0C(void *param_1,s32 param_2) {
   if (param_2 != 0xd) {
     if (param_2 == 0xe) {
-      func_0022D32C__0022CB0C(param_1);
+      return func_0022D32C__0022CB0C(param_1);
     }
     else {
-      func_001EF30C__0022CB0C(param_1,param_2);
+      return func_001EF30C__0022CB0C(param_1,param_2);
     }
   }
-  return;
+  return 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0022A4A8", func_0022CB0C);

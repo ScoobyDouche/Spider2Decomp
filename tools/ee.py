@@ -97,6 +97,7 @@ class EE:
         self.bounds = None
         self.on_exit = None
         self.on_vcallms = None               # vcallms: no VU0 micro mode; a hook may log it
+        self.far = False                     # wrote outside the usual regions (see wr)
         self.low_fault = False               # raise MemoryFault on kuseg addresses below 0x80000
 
     # -- memory ----------------------------------------------------------
@@ -124,6 +125,8 @@ class EE:
         buf, o = self._loc(a, n)
         if buf is None:
             return
+        if not (0x1800000 <= o < 0x1840000 or 0x1EF0000 <= o <= 0x1EFFFF0 or 0x100000 <= o < 0x6BFFF0):
+            self.far = True                  # outside eqcheck.LIVE: that RAM image needs a full reset
         buf[o:o + n] = (v & ((1 << (8 * n)) - 1)).to_bytes(n, "little")
 
     def r32(self, a):

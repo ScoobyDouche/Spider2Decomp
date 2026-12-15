@@ -49,8 +49,7 @@ struct code__004E0B84 {
 };
 extern "C" s32 func_004DD8DC__004E0B84(s32, s32, s32, s32, s32, s32, s32) __asm__("func_004DD8DC");
 
-extern "C" void func_004E0B84(s32 param_1,int *param_2,u32 *param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" void func_004E0B84(s32 param_1,int *param_2,u32 *param_3,s32 param_4, s32 param_5) {
   u32 *puVar1;
   u32 *puVar2;
   u32 uVar3;

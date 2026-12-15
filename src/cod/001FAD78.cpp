@@ -127,15 +127,7 @@ extern "C" u32 D_005E0528__001FAD78 __asm__("D_005E0528");
 extern "C" s32 func_003B2608__001FAD78(void *, s32, s32) __asm__("func_003B2608");
 extern "C" s32 func_0058C0A8__001FAD78(s32, s32, s32, s32) __asm__("func_0058C0A8");
 
-extern "C" /* WARNING: Removing unreachable block (ram,0x001fb508) */
-/* WARNING: Removing unreachable block (ram,0x001fb4d4) */
-/* WARNING: Removing unreachable block (ram,0x001fb4a0) */
-/* WARNING: Removing unreachable block (ram,0x001fb46c) */
-/* WARNING: Removing unreachable block (ram,0x001fb494) */
-/* WARNING: Removing unreachable block (ram,0x001fb4c8) */
-/* WARNING: Removing unreachable block (ram,0x001fb4fc) */
-
-extern "C" s32 func_001FAD78(s32 param_1,s32 param_2) {
+extern "C" extern "C" s32 func_001FAD78(s32 param_1,s32 param_2) {
   u32 *puVar1;
   int iVar2;
   u32 *puVar3;

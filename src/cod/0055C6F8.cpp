@@ -1144,8 +1144,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00561DE8);
 typedef void code__00562278(...);
 extern "C" s32 func_00561DE8__00562278(s32, s32, s32, s32, f32) __asm__("func_00561DE8");
 
-extern "C" void func_00562278(s32 param_1,s32 param_2,float *param_3,s32 param_4,
-                  s32 param_5, f32 fparg0) {
+extern "C" void func_00562278(s32 param_1,s32 param_2,float *param_3,s32 param_4, s32 param_5, f32 fparg0) {
   float *pfVar1;
   float *pfVar2;
   float fVar3;
@@ -2980,8 +2979,7 @@ extern "C" s32 func_0056B6C0__0056B708() __asm__("func_0056B6C0");
 extern "C" s32 func_0056B6C8__0056B708(s32, s32) __asm__("func_0056B6C8");
 extern "C" s32 func_0056B6E0__0056B708() __asm__("func_0056B6E0");
 
-extern "C" s32 func_0056B708(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6,
-                  s32 param_7,s32 param_8) {
+extern "C" s32 func_0056B708(void *param_1,s32 param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8) {
   int iVar1;
   int *piVar2;
   s32 lVar3;

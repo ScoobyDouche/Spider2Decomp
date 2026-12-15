@@ -687,17 +687,18 @@ extern "C" float func_003BC374(Unk003BC374_0* a4) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: soft-double helpers take f32 / 64-bit doubles (32-bit ints lost half of each on ARM) */
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 extern "C" s32 func_003BAB84__003BC37C(void *) __asm__("func_003BAB84");
 extern "C" f32 func_003BB570__003BC37C(void *) __asm__("func_003BB570");
 extern "C" f32 func_003BBDA8__003BC37C(s32) __asm__("func_003BBDA8");
 extern "C" s32 func_0057258C__003BC37C(s32, f32) __asm__("func_0057258C");
 extern "C" M2C_UNK func_005726A4__003BC37C(s32, M2C_UNK, f32) __asm__("func_005726A4");
-extern "C" s32 func_0059F300__003BC37C(M2C_UNK, s32) __asm__("func_0059F300");
-extern "C" s32 func_0059F368__003BC37C(s32, s32) __asm__("func_0059F368");
-extern "C" s32 func_0059F890__003BC37C(s32, M2C_UNK) __asm__("func_0059F890");
-extern "C" f32 func_0059FB00__003BC37C(s32) __asm__("func_0059FB00");
-extern "C" s32 func_0059FDF0__003BC37C(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059F300__003BC37C(s64, s64) __asm__("func_0059F300");
+extern "C" s64 func_0059F368__003BC37C(s64, s64) __asm__("func_0059F368");
+extern "C" s32 func_0059F890__003BC37C(s64, s64) __asm__("func_0059F890");
+extern "C" f32 func_0059FB00__003BC37C(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__003BC37C(f32) __asm__("func_0059FDF0");
 
 extern "C" void func_003BC37C(void *arg0, f32 fparg0) {
     f32 temp_f0;
@@ -706,9 +707,9 @@ extern "C" void func_003BC37C(void *arg0, f32 fparg0) {
     f32 var_f0;
     f32 var_f12;
     f32 var_f20;
-    s32 temp_16;
+    s64 temp_16;
     s32 temp_2;
-    s32 var_16;
+    s64 var_16;
 
     var_f12 = fparg0;
     if (var_f12 < 0.0f) {

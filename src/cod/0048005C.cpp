@@ -44,6 +44,7 @@ extern "C" void func_00480280(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: floats truncated to ints (were read as ints), the test of func_003108AC's result, stack object in one piece */
 /* equivalent: eq 80/80 seeds, cover 0.96 */
 /* ghidra */
 struct code_0048029C {
@@ -78,14 +79,14 @@ extern "C" s32 func_0048029C(s32 param_1,void *param_2,s32 param_3) {
   u32 uVar7;
   int *piVar8;
   int *piVar9;
-  u8 auStack_80 [16];
-  u32 uStack_70;
-  u32 uStack_6c;
-  u32 uStack_68;
-  int iStack_48;
-  int iStack_44;
-  int iStack_40;
-  int iStack_3c;
+  u8 auStack_80[0x50] __attribute__((aligned(16)));   /* one object (built by func_00126698, read by func_00127778) */
+  u32 &uStack_70 = *(u32 *)(auStack_80 + 0x10);
+  u32 &uStack_6c = *(u32 *)(auStack_80 + 0x14);
+  u32 &uStack_68 = *(u32 *)(auStack_80 + 0x18);
+  int &iStack_48 = *(int *)(auStack_80 + 0x38);
+  int &iStack_44 = *(int *)(auStack_80 + 0x3C);
+  int &iStack_40 = *(int *)(auStack_80 + 0x40);
+  int &iStack_3c = *(int *)(auStack_80 + 0x44);
   
   piVar1 = *(int **)((int)param_2 + 0x104);
   *(int **)((int)param_2 + 0x104) = piVar1 + -5;
@@ -105,8 +106,7 @@ extern "C" s32 func_0048029C(s32 param_1,void *param_2,s32 param_3) {
           iVar3 = *piVar9;
         }
         else {
-          func_003108AC__0048029C(piVar9);
-          if (uVar7 == 0) {
+          if (func_003108AC__0048029C(piVar9) == 0) {
             *piVar1 = *piVar1 + 1;
             return 0;
           }
@@ -115,9 +115,9 @@ extern "C" s32 func_0048029C(s32 param_1,void *param_2,s32 param_3) {
         pvVar2 = (void *)(**(code_0048029C **)(iVar3 + 0x214))((int)piVar9 + (int)*(short *)(iVar3 + 0x210));
         func_00126698__0048029C(auStack_80,pvVar2,0x18,D_0067216C__0048029C,D_00672170__0048029C);
         iStack_48 = piVar8[0xe];
-        iStack_44 = (int)(float)piVar1[-3];
-        iStack_40 = (int)(float)piVar1[-2];
-        iStack_3c = (int)(float)piVar1[-1];
+        iStack_44 = (int)*(float *)&piVar1[-3];
+        iStack_40 = (int)*(float *)&piVar1[-2];
+        iStack_3c = (int)*(float *)&piVar1[-1];
         if ((piVar8[2] & 0x10000000U) == 0) {
           iVar3 = piVar8[0xc];
         }

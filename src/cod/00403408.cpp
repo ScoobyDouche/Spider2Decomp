@@ -550,10 +550,7 @@ extern "C" float D_00662330__00407504 __asm__("D_00662330");
 extern "C" float D_00662334__00407504 __asm__("D_00662334");
 extern "C" float D_0066232C__00407504 __asm__("D_0066232C");
 
-extern "C" /* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void func_00407504(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5,
-                  float param_6,float param_7,float param_8) {
+extern "C" void func_00407504(void *param_1,void *param_2,void *param_3,void *param_4,void *param_5, float param_6,float param_7,float param_8) {
   float fVar1;
   float fVar2;
   float fVar3;
@@ -1828,8 +1825,7 @@ struct code__0040AE30 {
 extern "C" s32 func_00328940__0040AE30(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_003C7DDC__0040AE30(s32, s32, s32, s32, s32) __asm__("func_003C7DDC");
 
-extern "C" u32 func_0040AE30(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0040AE30(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
@@ -1945,8 +1941,7 @@ struct code__0040AFB4 {
 extern "C" s32 func_00328940__0040AFB4(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_003C77CC__0040AFB4(s32, s32, s32, s32, s32) __asm__("func_003C77CC");
 
-extern "C" u32 func_0040AFB4(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0040AFB4(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
@@ -2149,8 +2144,7 @@ struct code__0040B56C {
 extern "C" s32 func_00328940__0040B56C(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_003FEB7C__0040B56C(s32, s32, s32, s32, s32) __asm__("func_003FEB7C");
 
-extern "C" u32 func_0040B56C(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0040B56C(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
@@ -2210,8 +2204,7 @@ struct code__0040B640 {
 extern "C" s32 func_00328940__0040B640(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_004008E8__0040B640(s32, s32, s32, s32, s32) __asm__("func_004008E8");
 
-extern "C" u32 func_0040B640(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0040B640(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);
@@ -2248,8 +2241,7 @@ struct code__0040B6BC {
 extern "C" s32 func_00328940__0040B6BC(void *, s32, void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00328940");
 extern "C" void func_00402478__0040B6BC(s32, s32, s32, s32, s32) __asm__("func_00402478");
 
-extern "C" u32 func_0040B6BC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
+extern "C" u32 func_0040B6BC(u32 *param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6, s32 parg6, s32 parg7) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x0);

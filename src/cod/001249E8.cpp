@@ -107,6 +107,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001249E8", func_001249E8);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: the virtual call returns a float (was read as an int) */
 /* equivalent: eq 30/30 seeds, cover 0.79 */
 /* ghidra */
 struct code_00124B70 {
@@ -190,7 +191,7 @@ extern "C" s32 func_00124B70(void *param_1,void *param_2,void *param_3,float par
     }
     piVar2 = (int *)(**(code_00124B70 **)(*(int *)param_3 + 0x214))
                               ((int)param_3 + (int)*(short *)(*(int *)param_3 + 0x210));
-    fVar6 = (float)(**(code_00124B70 **)(*piVar2 + 0x39c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x398));
+    fVar6 = (**(float (**)(int))(*piVar2 + 0x39c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x398));
   }
   pvVar1 = *(void **)((int)param_1 + 0x68);
 LAB_00124c70:

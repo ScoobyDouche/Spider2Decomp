@@ -4408,6 +4408,7 @@ extern "C" void func_0048FD3C(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: func_0059FD28 takes the float itself (was its bits as an int) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_0048FD58(...);
@@ -4419,7 +4420,7 @@ extern "C" void func_0041D9C0__0048FD58(void *, s32, s32) __asm__("func_0041D9C0
 extern "C" s32 func_0042271C__0048FD58(s32, s32) __asm__("func_0042271C");
 extern "C" s32 func_0058BA2C__0048FD58(s32, s32, s32) __asm__("func_0058BA2C");
 extern "C" s32 func_0058C1C0__0048FD58(s32) __asm__("func_0058C1C0");
-extern "C" s32 func_0059FD28__0048FD58(s32) __asm__("func_0059FD28");
+extern "C" s32 func_0059FD28__0048FD58(f32) __asm__("func_0059FD28");
 
 extern "C" s32 func_0048FD58(s32 param_1,s32 param_2) {
   int iVar1;
@@ -4439,7 +4440,7 @@ extern "C" s32 func_0048FD58(s32 param_1,s32 param_2) {
   apuStack_30[0][2] = 0;
   apuStack_30[0][1] = *(u32 *)(iVar1 + -0xc);
   *apuStack_30[0] = *(u32 *)(iVar1 + -8);
-  uVar2 = func_0059FD28__0048FD58(*(u32 *)(iVar1 + -4));
+  uVar2 = func_0059FD28__0048FD58(*(f32 *)(iVar1 + -4));
   apuStack_30[0][2] = uVar2;
   lVar4 = func_0042271C__0048FD58(*(u32 *)(iVar5 + 0x108),*apuStack_30[0]);
   if (lVar4 != 0) {

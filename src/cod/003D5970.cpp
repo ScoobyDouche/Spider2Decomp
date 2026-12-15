@@ -385,8 +385,7 @@ extern "C" s32 func_003D4F44__003D6D94(int, s32, s32, u32, s32, s32, s32) __asm_
 
 /* a0-a3 pass straight through; t0-t2 get param_6, param_7, 3 (Ghidra had the
    call with no arguments). The callee's v0 comes back unchanged. */
-extern "C" s32 func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4,
-                  u32 param_5,s32 param_6,s32 param_7) {
+extern "C" s32 func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4, u32 param_5,s32 param_6,s32 param_7) {
   s32 r;
   *(u32 *)(param_1 + 0x54) = param_4;
   r = func_003D4F44__003D6D94(param_1,param_2,param_3,param_4,param_6,param_7,3);
@@ -474,8 +473,7 @@ extern "C" void * func_003D4F14__003D6FE8(void *) __asm__("func_003D4F14");
 extern "C" void func_003D6D94__003D6FE8(int, s32, s32, u32, u32, s32, s32) __asm__("func_003D6D94");
 
 extern "C" u8 D_006867F8__003D6FE8 __asm__("D_006867F8");
-extern "C" void func_003D6FE8(int param_1,s64 param_2,u32 param_3,s64 param_4,
-                  s64 param_5,int *param_6) {
+extern "C" void func_003D6FE8(int param_1,s64 param_2,u32 param_3,s64 param_4, s64 param_5,int *param_6) {
   int iVar1;
   s64 lVar2;
   int iVar3;

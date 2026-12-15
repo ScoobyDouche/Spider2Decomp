@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: a float was read through an int type (value converted); bits kept now (cvt_lint.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" f32 D_00651D70__00346240 __asm__("D_00651D70");
@@ -108,7 +109,7 @@ extern "C" void func_00346240(void *arg0, void *arg1) {
         sp40 = sp80;
         sp44 = sp84;
         sp48 = sp88;
-        sp4C = sp8C;
+        sp4C = *(M2C_UNK32 *)&sp8C;
         sp50 = sp90[0];
         temp_f10 = M2C_FIELD(sp90, f32 *, 4);
         sp54 = temp_f10;
@@ -129,7 +130,7 @@ extern "C" void func_00346240(void *arg0, void *arg1) {
         M2C_FIELD(&sp20, M2C_UNK32 *, 0xC) = sp6C;
         M2C_FIELD(&sp30, f32 *, 0xC) = temp_f0;
         sp8 = sp88;
-        spC = sp8C;
+        spC = *(M2C_UNK32 *)&sp8C;
         sp10 = sp90[0];
         M2C_FIELD(&sp10, f32 *, 4) = temp_f10;
         M2C_FIELD(&sp10, f32 *, 8) = sp58;

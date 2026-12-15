@@ -214,8 +214,7 @@ extern "C" u32 * D_005E1A90__0030E358 __asm__("D_005E1A90");
 extern "C" s32 * func_00139810__0030E358(s32) __asm__("func_00139810");
 extern "C" s32 * func_0030DBB0__0030E358(void *, s32, s32, void *, s32) __asm__("func_0030DBB0");
 
-extern "C" u32 func_0030E358(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-                  s32 param_5) {
+extern "C" u32 func_0030E358(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s32 param_5) {
   u32 *puVar1;
   int iVar2;
   u32 *puVar3;
