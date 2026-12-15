@@ -80,11 +80,20 @@ def call_spans(body, alias):
     return out
 
 
+def callers_of(t, alias):
+    """The plain `extern "C" ... func_X(...) {` definitions of file text `t` whose body calls `alias`"""
+    out = []
+    for m in re.finditer(r'^extern "C"[^\n;]*\b(func_[0-9A-F]{8})\s*\([^;{]*\{.*?^\}', t, re.M | re.S):
+        if re.search(rf"\b{re.escape(alias)}\s*\(", m.group(0)):
+            out.append(m.group(1))
+    return out
+
+
 def main():
     ar = _ar.load()
     report = Counter()
     edits = defaultdict(list)                 # file -> [(caller, alias, callee, add [(name, type)])]
-    detail = []
+    detail, todo, seen_ext = [], [], set()
     for f in sorted(glob.glob(str(ROOT / "src/cod/*.cpp"))):
         t = Path(f).read_text()
         for m in L.DECL.finditer(t):
@@ -101,9 +110,19 @@ def main():
                 continue
             suffix = alias.rsplit("__", 1)[-1]
             if not re.fullmatch(r"[0-9A-F]{8}", suffix):
-                report["caller not a plain func_X alias"] += 1
+                # a file-wide alias (func_X__ext): the functions that call it, each getting its own
+                for c in callers_of(t, alias):
+                    if (c, alias) not in seen_ext:
+                        seen_ext.add((c, alias))
+                        todo.append((f, t, m, c))
                 continue
-            caller = f"func_{suffix}"
+            todo.append((f, t, m, f"func_{suffix}"))
+    for f, t, m, caller in todo:
+            alias, callee, params = m.group(2), m.group(4), m.group(3).strip()
+            cls = L.split_params(params) if params else []
+            ni = sum(1 if c == "i" else 2 if c == "l" else 4 if c == "q" else 0 for c in cls)
+            nf = sum(1 for c in cls if c in ("f", "d"))
+            ri, rf = ar[callee]
             nm = A.NM_BLOCK_RE(caller).search(t)
             if not nm and not EXACT:
                 report["caller is an exact match (left alone)"] += 1
@@ -117,6 +136,12 @@ def main():
                 report["caller definition not found"] += 1
                 continue
             mine = int_params(d.group(1))
+            # only the caller's own body (an exact match's scope is its whole file)
+            end = scope.find("\n}", d.end())
+            body = scope[d.end():end if end > 0 else len(scope)]
+            for k, x in enumerate(mine):
+                if x[0] is None and WIDEN and x[2] == "i" and not re.search(rf"\barg{k}\b", body + d.group(1)):
+                    mine[k] = (f"arg{k}", x[1], "i", "named")     # `void *, s32` in the definition
             s = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{caller}.s"))
             if not s:
                 report["no caller asm"] += 1
@@ -139,7 +164,7 @@ def main():
                 if k < len(fmine) and fmine[k][0]:
                     fadd.append(fmine[k])
                 elif WIDEN and len(fmine) == k and ar.get(caller, (0, 0))[1] > k \
-                        and not re.search(rf"\bfparg{k}\b", scope[d.end():]):
+                        and not re.search(rf"\bfparg{k}\b", body):
                     fmine.append((f"fparg{k}", "f32"))
                     fwiden.append((f"fparg{k}", "f32"))
                     fadd.append((f"fparg{k}", "f32"))
@@ -153,12 +178,12 @@ def main():
                     ok = False; why = "not the caller's own incoming register on every path"; break
                 if j >= len(mine) and WIDEN and ar.get(caller, (0, 0))[0] > j \
                         and all(x[2] == "i" for x in mine) and len(mine) <= j \
-                        and not re.search(rf"\barg{j}\b", scope[d.end():]):
+                        and not re.search(rf"\barg{j}\b", body):
                     # forwarding chain: the caller receives it too (its own code reads it) but its C++
                     # never named it (func_001935F0 -> func_001F2544, 5 args): widen the caller
                     while len(mine) < j:
                         k = len(mine)
-                        if re.search(rf"\barg{k}\b", scope[d.end():]):
+                        if re.search(rf"\barg{k}\b", body):
                             break
                         mine.append((f"arg{k}", "s32", "i", "new"))
                     if len(mine) < j:
@@ -171,11 +196,13 @@ def main():
                 report[why] += 1
                 detail.append((why, caller, callee))
                 continue
-            widen = [(x[0], x[1]) for x in mine if len(x) > 3] + fwiden
+            widen = [(x[0], x[1]) for x in mine if len(x) > 3 and x[3] == "new"] + fwiden
+            used = {n for n, _ in add}
+            names = {k: x[0] for k, x in enumerate(mine) if len(x) > 3 and x[3] == "named" and x[0] in used}
             # ints first, floats after (separate register banks on both CPUs: order between them is free)
             add = add + fadd
             report["fixable: widens the caller" if widen else "fixable: passes on its own argument"] += 1
-            edits[f].append((caller, alias, callee, add, widen))
+            edits[f].append((caller, alias, callee, add, widen, names))
     for k, v in report.most_common():
         print(f"{v:5d}  {k}")
     if "-v" in sys.argv:
@@ -186,7 +213,7 @@ def main():
     changed = []
     for f, lst in edits.items():
         t = Path(f).read_text()
-        for caller, alias, callee, add, widen in lst:
+        for caller, alias, callee, add, widen, names in lst:
             if EXACT:
                 own = __import__("armcheck").own_text(t, caller)
                 dm0 = re.search(rf'extern "C"[^\n;]*\b{re.escape(alias)}\s*\([^()]*\)\s*__asm__\("{callee}"\);', t)
@@ -199,6 +226,25 @@ def main():
             else:
                 m = A.NM_BLOCK_RE(caller).search(t)
                 b = o = m.group(0)
+            if not re.fullmatch(r"[0-9A-F]{8}", alias.rsplit("__", 1)[-1]):
+                # a file-wide alias: this caller gets its own declaration, ahead of its definition
+                old, alias = alias, f"{callee}__{caller[5:]}"
+                dm1 = re.search(rf'extern "C"[^\n;]*\b{re.escape(old)}\s*\([^()]*\)\s*__asm__\("{callee}"\);', t)
+                own = re.search(rf'^extern "C"[^\n;]*\b{caller}\s*\([^;{{]*\{{.*?^\}}', b, re.M | re.S)
+                if not dm1 or not own or re.search(rf"\b{alias}\b", b):
+                    continue
+                b = (b[:own.start()] + dm1.group(0).replace(old, alias, 1) + "\n"
+                     + re.sub(rf"\b{re.escape(old)}\b", alias, own.group(0)) + b[own.end():])
+            if names:
+                dd = re.search(rf'(^extern "C"[^\n(]*\b{caller}\s*\()([^()]*)(\)\s*\{{)', b, re.M)
+                ps, k = [], 0
+                for p_ in L.split_raw(dd.group(2)):
+                    if L.classify(p_) == "i":
+                        if k in names and not re.search(rf"\b{names[k]}\b", p_):
+                            p_ = f"{p_.strip()} {names[k]}"
+                        k += 1
+                    ps.append(p_.strip())
+                b = b[:dd.start(2)] + ", ".join(ps) + b[dd.end(2):]
             # the declaration (in the block, or the file's) gains the types
             dm = re.search(rf'(extern "C"[^\n;]*\b{re.escape(alias)}\s*\()([^()]*)(\)\s*__asm__\("{callee}"\);)', b)
             if not dm:
