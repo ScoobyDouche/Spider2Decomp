@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern "C" void func_004288D8__0042A378(void *) __asm__("func_004288D8");
+extern "C" void func_004288D8__0042A378(void *, s32) __asm__("func_004288D8");
 extern "C" void func_0056AB90__0042A378(void *) __asm__("func_0056AB90");
 
-extern "C" void func_0042A378(void *arg0, s32, s32 arg2) {
+extern "C" void func_0042A378(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1A40) = arg2;
-    func_004288D8__0042A378(arg0);
+    func_004288D8__0042A378(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0x1A44) = 0;
     M2C_FIELD(arg0, f32 *, 0x1A48) = 0.15f;
     func_0056AB90__0042A378(arg0);

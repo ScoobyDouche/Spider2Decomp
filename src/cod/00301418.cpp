@@ -120,10 +120,10 @@ extern "C" void func_003017C8(void *arg0, u32 arg1) {
 }
 
 struct X_003017DC { s32 a; s32 f4; s32 f8; char pad[0x30]; X_003017DC *parent; };
-extern "C" X_003017DC *func_0040FCB8__003017DC(void) __asm__("func_0040FCB8");
+extern "C" X_003017DC *func_0040FCB8__003017DC(s32) __asm__("func_0040FCB8");
 extern "C" X_003017DC *func_0030B618__003017DC(X_003017DC *) __asm__("func_0030B618");
-extern "C" s32 func_003017DC(void) {
-    X_003017DC *r = func_0040FCB8__003017DC();
+extern "C" s32 func_003017DC(s32 arg0) {
+    X_003017DC *r = func_0040FCB8__003017DC(arg0);
     if (!r) return 0;
     X_003017DC *p = r;
     do {

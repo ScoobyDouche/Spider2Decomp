@@ -354,8 +354,9 @@ extern "C" int func_0055C330(void) {
 
 extern "C" M2C_UNK func_0055C364__ext() __asm__("func_0055C364");
 
+extern "C" M2C_UNK func_0055C364__0055C33C(s32) __asm__("func_0055C364");
 extern "C" s32 func_0055C33C(s32 arg0) {
-    func_0055C364__ext();
+    func_0055C364__0055C33C(arg0);
     return arg0;
 }
 

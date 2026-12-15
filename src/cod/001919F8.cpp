@@ -178,12 +178,12 @@ extern "C" void func_00191C0C(void *arg0, s32 arg1, s32 arg2) {
 
 extern "C" void func_00191D94__00191C74(void *) __asm__("func_00191D94");
 extern "C" void func_00192750__00191C74(void *) __asm__("func_00192750");
-extern "C" void func_001C87AC__00191C74(void *) __asm__("func_001C87AC");
+extern "C" void func_001C87AC__00191C74(void *, s32, s32) __asm__("func_001C87AC");
 extern "C" void func_0058C688__00191C74(void *, s32, M2C_UNK) __asm__("func_0058C688");
 extern "C" M2C_UNK D_0062D498__00191C74 __asm__("D_0062D498");
-extern "C" void *func_00191C74(void *arg0, s32, s32, s32 arg3, s32 arg4)
+extern "C" void *func_00191C74(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  func_001C87AC__00191C74(arg0);
+  func_001C87AC__00191C74(arg0, arg1, arg2);
   *((s32 *) (((s8 *) arg0) + 0xE0)) = 0;
   *((s16 *) (((s8 *) arg0) + 0xE4)) = 0;
   *((M2C_UNK **) (((s8 *) arg0) + 0x10)) = &D_0062D498__00191C74;

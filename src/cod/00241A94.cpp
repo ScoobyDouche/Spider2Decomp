@@ -12,9 +12,9 @@ extern "C" void func_00241FA8(void) {
 }
 
 /* m2c --context */
-extern "C" void func_001D30A0__00241FC4(void *) __asm__("func_001D30A0");
-extern "C" void func_00241FC4(void *arg0) {
-    func_001D30A0__00241FC4(arg0);
+extern "C" void func_001D30A0__00241FC4(void *, s32, s32) __asm__("func_001D30A0");
+extern "C" void func_00241FC4(void *arg0, s32 arg1, s32 arg2) {
+    func_001D30A0__00241FC4(arg0, arg1, arg2);
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s8 *, 0xA1) = 1;

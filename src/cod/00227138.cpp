@@ -18,12 +18,12 @@ __asm__(".section .rodata\n"
         "    .word 0x00000000\n"
         ".section .text");
 
-extern "C" M2C_UNK func_00138D14__002272AC(void *) __asm__("func_00138D14");
+extern "C" M2C_UNK func_00138D14__002272AC(void *, s32) __asm__("func_00138D14");
 extern "C" M2C_UNK D_0063D748__002272AC __asm__("D_0063D748");
 
-extern "C" void func_002272AC(void *arg0) {
+extern "C" void func_002272AC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0063D748__002272AC;
-    func_00138D14__002272AC(arg0);
+    func_00138D14__002272AC(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_00138D44();

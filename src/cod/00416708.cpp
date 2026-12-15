@@ -934,8 +934,9 @@ extern "C" void func_00419D04(s32 *arg0) {
 
 extern "C" s32 func_00419D04__ext() __asm__("func_00419D04");
 
-extern "C" s32 func_00419D28(void) {
-    return func_00419D04__ext() != 0;
+extern "C" s32 func_00419D04__00419D28(s32) __asm__("func_00419D04");
+extern "C" s32 func_00419D28(s32 arg0) {
+    return func_00419D04__00419D28(arg0) != 0;
 }
 
 #ifdef NON_MATCHING

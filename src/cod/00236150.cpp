@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 extern "C" u8 D_0063F6D0__00236150 __asm__("D_0063F6D0");
-extern "C" void func_00235864__00236150() __asm__("func_00235864");
-extern "C" s32 func_00236150(s32 param_1) {
+extern "C" void func_00235864__00236150(s32, s32) __asm__("func_00235864");
+extern "C" s32 func_00236150(s32 param_1, s32 arg1) {
   int pad[4];
-  func_00235864__00236150();
+  func_00235864__00236150(param_1, arg1);
   int iVar1 = (int)param_1;
   *(u32 *)(iVar1 + 0x30) = 0;
   *(u32 *)(iVar1 + 0x34) = 0;

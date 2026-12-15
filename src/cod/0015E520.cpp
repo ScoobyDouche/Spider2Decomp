@@ -155,12 +155,12 @@ extern "C" s32 *func_0015ECAC(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015ECAC);
 #endif
 
-extern "C" M2C_UNK func_00136540__0015EE44(void *) __asm__("func_00136540");
+extern "C" M2C_UNK func_00136540__0015EE44(void *, s32) __asm__("func_00136540");
 extern "C" M2C_UNK D_0062E050__0015EE44 __asm__("D_0062E050");
 
-extern "C" void func_0015EE44(void *arg0) {
+extern "C" void func_0015EE44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_0062E050__0015EE44;
-    func_00136540__0015EE44(arg0);
+    func_00136540__0015EE44(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_001366AC();

@@ -2557,8 +2557,9 @@ extern "C" void func_0056AB6C(void *arg0) {
 
 extern "C" M2C_UNK func_0056AB6C__ext() __asm__("func_0056AB6C");
 
+extern "C" M2C_UNK func_0056AB6C__0056AB90(void *) __asm__("func_0056AB6C");
 extern "C" void func_0056AB90(void *arg0) {
-    func_0056AB6C__ext();
+    func_0056AB6C__0056AB90(arg0);
     M2C_FIELD(arg0, s32 *, 0x46C) = 0;
 }
 

@@ -42,8 +42,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C7D28);
 
 extern "C" M2C_UNK func_003C7DF8__ext() __asm__("func_003C7DF8");
 
-extern "C" void func_003C7DDC(void) {
-    func_003C7DF8__ext();
+extern "C" M2C_UNK func_003C7DF8__003C7DDC(s32, s32, s32, s32) __asm__("func_003C7DF8");
+extern "C" void func_003C7DDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_003C7DF8__003C7DDC(arg0, arg1, arg2, arg3);
 }
 
 /* m2c --context */
@@ -172,12 +173,12 @@ extern "C" void func_003C7F94(void) {
 INCLUDE_RODATA("asm/nonmatchings/cod/003C78B0", D_0065C4D0);
 
 extern "C" M2C_UNK func_003C80B8__003C7FB0(M2C_UNK *) __asm__("func_003C80B8");
-extern "C" s32 func_004102C4__003C7FB0() __asm__("func_004102C4");
+extern "C" s32 func_004102C4__003C7FB0(s32) __asm__("func_004102C4");
 
-extern "C" s32 func_003C7FB0(void) {
+extern "C" s32 func_003C7FB0(s32 arg0) {
     s32 temp_2;
 
-    temp_2 = func_004102C4__003C7FB0();
+    temp_2 = func_004102C4__003C7FB0(arg0);
     if (temp_2 == 0) {
         func_003C80B8__003C7FB0((void *)"mem_malloc failed");
     }
@@ -185,12 +186,12 @@ extern "C" s32 func_003C7FB0(void) {
 }
 
 extern "C" M2C_UNK func_003C80B8__003C7FF0(M2C_UNK *) __asm__("func_003C80B8");
-extern "C" s32 func_004102FC__003C7FF0() __asm__("func_004102FC");
+extern "C" s32 func_004102FC__003C7FF0(s32, s32) __asm__("func_004102FC");
 
-extern "C" s32 func_003C7FF0(void) {
+extern "C" s32 func_003C7FF0(s32 arg0, s32 arg1) {
     s32 temp_2;
 
-    temp_2 = func_004102FC__003C7FF0();
+    temp_2 = func_004102FC__003C7FF0(arg0, arg1);
     if (temp_2 == 0) {
         func_003C80B8__003C7FF0((void *)"mem_memalign failed\0\0\0\0\0very first allocation");
     }

@@ -161,11 +161,12 @@ extern "C" s64 func_0044EE08(void *param_1,s64 param_2,s64 param_3) {
 extern "C" s32 func_0044EE08__ext() __asm__("func_0044EE08");
 extern "C" s32 func_00450894__ext(s32) __asm__("func_00450894");
 
+extern "C" s32 func_0044EE08__0044EE30(void *) __asm__("func_0044EE08");
 extern "C" s32 func_0044EE30(void *arg0) {
     s32 var_2;
 
     var_2 = 0;
-    if (func_0044EE08__ext() != 0) {
+    if (func_0044EE08__0044EE30(arg0) != 0) {
         var_2 = func_00450894__ext(M2C_FIELD(arg0, s32 *, 0x68)) != 0;
     }
     return var_2;

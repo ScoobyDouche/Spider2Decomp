@@ -284,12 +284,12 @@ extern "C" void *func_003F7C84(void *arg0, s32 arg1)
   return arg0;
 }
 
-extern "C" M2C_UNK func_003F8858__003F7CE8(void *) __asm__("func_003F8858");
+extern "C" M2C_UNK func_003F8858__003F7CE8(void *, s32) __asm__("func_003F8858");
 extern "C" M2C_UNK D_00665AB0__003F7CE8 __asm__("D_00665AB0");
 
-extern "C" void func_003F7CE8(void *arg0) {
+extern "C" void func_003F7CE8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_00665AB0__003F7CE8;
-    func_003F8858__003F7CE8(arg0);
+    func_003F8858__003F7CE8(arg0, arg1);
 }
 
 #ifdef NON_MATCHING

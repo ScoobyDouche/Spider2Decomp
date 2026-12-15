@@ -140,21 +140,21 @@ extern "C" void func_00331340(void *param_1,s32 param_2,s32 param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00331164", func_00331340);
 #endif
 
-extern "C" M2C_UNK func_0030FFD8__00331470(void *) __asm__("func_0030FFD8");
+extern "C" M2C_UNK func_0030FFD8__00331470(void *, s32, s32) __asm__("func_0030FFD8");
 extern "C" M2C_UNK D_0064E4F8__00331470 __asm__("D_0064E4F8");
 
-extern "C" M2C_UNK **func_00331470(M2C_UNK **arg0) {
-    func_0030FFD8__00331470(arg0);
+extern "C" M2C_UNK **func_00331470(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    func_0030FFD8__00331470(arg0, arg1, arg2);
     *arg0 = &D_0064E4F8__00331470;
     return arg0;
 }
 
-extern "C" M2C_UNK func_00310028__003314A4(void *) __asm__("func_00310028");
+extern "C" M2C_UNK func_00310028__003314A4(void *, s32) __asm__("func_00310028");
 extern "C" M2C_UNK D_0064E4F8__003314A4 __asm__("D_0064E4F8");
 
-extern "C" void func_003314A4(M2C_UNK **arg0) {
+extern "C" void func_003314A4(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_0064E4F8__003314A4;
-    func_00310028__003314A4(arg0);
+    func_00310028__003314A4(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_00328DC0__003314CC(void *, M2C_UNK, M2C_UNK) __asm__("func_00328DC0");

@@ -16,10 +16,10 @@ extern "C" void func_001262F8(void) {
 }
 
 struct sm2_b4 { char c[4]; };
-extern "C" M2C_UNK func_00125274__00126300(void *) __asm__("func_00125274");
+extern "C" M2C_UNK func_00125274__00126300(void *, s32, s32, s32, void *) __asm__("func_00125274");
 
-extern "C" void func_00126300(void *arg0, s32, s32, s32, void *arg4) {
-    func_00125274__00126300(arg0);
+extern "C" void func_00126300(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    func_00125274__00126300(arg0, arg1, arg2, arg3, arg4);
     *(sm2_b4 *)&(M2C_FIELD(arg0, M2C_UNK *, 0x80)) = *(sm2_b4 *)&(M2C_FIELD(M2C_FIELD(arg4, void **, 4), M2C_UNK *, 0));
     M2C_FIELD(arg4, void **, 4) = (void *) (M2C_FIELD(arg4, void **, 4) + 4);
 }
@@ -42,12 +42,12 @@ extern "C" void *func_00126350(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_00126350);
 #endif
 
-extern "C" M2C_UNK func_001249B8__001263B4(void *) __asm__("func_001249B8");
+extern "C" M2C_UNK func_001249B8__001263B4(void *, s32) __asm__("func_001249B8");
 extern "C" M2C_UNK D_006278C0__001263B4 __asm__("D_006278C0");
 
-extern "C" void func_001263B4(void *arg0) {
+extern "C" void func_001263B4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x7C) = &D_006278C0__001263B4;
-    func_001249B8__001263B4(arg0);
+    func_001249B8__001263B4(arg0, arg1);
 }
 
 /* m2c --context */
@@ -965,7 +965,8 @@ extern "C" void func_001274DC(void) {
 
 extern "C" M2C_UNK func_00126988__ext() __asm__("func_00126988");
 
+extern "C" M2C_UNK func_00126988__001274F8(s32 *) __asm__("func_00126988");
 extern "C" void func_001274F8(s32 *arg0, s32, s32 arg2) {
     *arg0 = arg2;
-    func_00126988__ext();
+    func_00126988__001274F8(arg0);
 }

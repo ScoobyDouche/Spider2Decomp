@@ -396,8 +396,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B643C);
 
 extern "C" M2C_UNK func_003B6508__ext() __asm__("func_003B6508");
 
+extern "C" M2C_UNK func_003B6508__003B64C8(s32) __asm__("func_003B6508");
 extern "C" s32 func_003B64C8(s32 arg0) {
-    func_003B6508__ext();
+    func_003B6508__003B64C8(arg0);
     return arg0;
 }
 

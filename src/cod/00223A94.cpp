@@ -140,14 +140,14 @@ extern "C" void func_00223F90(void *param_1,void *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00223A94", func_00223F90);
 #endif
 
-extern "C" void func_0021D00C__00224088(void *) __asm__("func_0021D00C");
+extern "C" void func_0021D00C__00224088(void *, s32) __asm__("func_0021D00C");
 extern "C" void func_002F6DF4__00224088(s32, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
 extern "C" void func_003B2608__00224088(void *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 
 struct func_00224088_V1B { char pad[16]; };
 struct func_00224088_V1 : func_00224088_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void * f(); };
 struct func_00224088_V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(); };
-extern "C" void func_00224088(void *arg0) {
+extern "C" void func_00224088(void *arg0, s32 arg1) {
     s64 sp[4];
     s32 (*temp_5)(void *);
     s32 temp_16;
@@ -155,7 +155,7 @@ extern "C" void func_00224088(void *arg0) {
     void *temp_3;
     void *temp_3_2;
 
-    func_0021D00C__00224088(arg0);
+    func_0021D00C__00224088(arg0, arg1);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_2 = ((func_00224088_V1 *)arg0)->f();
     temp_3_2 = *temp_2;

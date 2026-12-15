@@ -960,18 +960,19 @@ extern "C" void func_0042FF9C(void *arg0, s32 arg1, void *arg2) {
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_0043000C(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__0043000C(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_0043000C(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__0043000C(arg0, arg1, arg2);
 }
 
 /* m2c --context */
-extern "C" s32 func_004306A0__00430028(void *, void *) __asm__("func_004306A0");
+extern "C" s32 func_004306A0__00430028(void *, void *, s32, s32, s32, s32, s32) __asm__("func_004306A0");
 
-extern "C" void func_00430028(void *arg0, void *arg1) {
+extern "C" void func_00430028(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     void *temp_2;
     void *temp_2_2;
 
-    if (func_004306A0__00430028(arg0, arg1) == 0) {
+    if (func_004306A0__00430028(arg0, arg1, arg2, arg3, arg4, arg5, arg6) == 0) {
         goto block_7;
     }
     if (M2C_FIELD(arg1, s32 *, 8) < 0) {
@@ -994,62 +995,72 @@ block_7:
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430094(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430094(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430094(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430094(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_004300B0(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__004300B0(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_004300B0(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__004300B0(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_004300CC(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__004300CC(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_004300CC(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__004300CC(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_004300E8(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__004300E8(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_004300E8(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__004300E8(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430104(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430104(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430104(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430104(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430120(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430120(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430120(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430120(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_0043013C(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__0043013C(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_0043013C(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__0043013C(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430158(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430158(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430158(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430158(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430174(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430174(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430174(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430174(arg0, arg1, arg2);
 }
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430190(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430190(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430190(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430190(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004301AC);
@@ -1128,8 +1139,9 @@ extern "C" s32 func_00430600(s32, s32 *arg1, s32 arg2, s32 arg3) {
 
 extern "C" M2C_UNK func_0042FF9C__ext() __asm__("func_0042FF9C");
 
-extern "C" void func_00430684(void) {
-    func_0042FF9C__ext();
+extern "C" M2C_UNK func_0042FF9C__00430684(s32, s32, s32) __asm__("func_0042FF9C");
+extern "C" void func_00430684(s32 arg0, s32 arg1, s32 arg2) {
+    func_0042FF9C__00430684(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_004306A0);

@@ -653,10 +653,10 @@ extern "C" void func_00347320(void *param_1,void *param_2,float param_3,float pa
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347320);
 #endif
 
-extern "C" M2C_UNK func_003474C0__0034749C(f32) __asm__("func_003474C0");
+extern "C" M2C_UNK func_003474C0__0034749C(f32, s32) __asm__("func_003474C0");
 
-extern "C" void func_0034749C(void) {
-    func_003474C0__0034749C(1.25f);
+extern "C" void func_0034749C(s32 arg0) {
+    func_003474C0__0034749C(1.25f, arg0);
 }
 
 #ifdef NON_MATCHING
@@ -1484,10 +1484,10 @@ extern "C" void func_0034AFD0(void) {
     func_0034AE88();
 }
 
-extern "C" M2C_UNK func_0034AFA4__0034AFEC() __asm__("func_0034AFA4");
-extern "C" void func_0034AFEC(void)
+extern "C" M2C_UNK func_0034AFA4__0034AFEC(s32) __asm__("func_0034AFA4");
+extern "C" void func_0034AFEC(s32 arg0)
 {
-  func_0034AFA4__0034AFEC();
+  func_0034AFA4__0034AFEC(arg0);
 }
 
 extern "C" M2C_UNK func_0034B024();

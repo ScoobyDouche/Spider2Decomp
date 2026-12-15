@@ -60,11 +60,11 @@ extern "C" void func_003596EC(void *arg0) {
     ((func_003596EC_V3 *)temp_3_3)->f();
 }
 
-extern "C" void func_00351464__00359758(void *) __asm__("func_00351464");
+extern "C" void func_00351464__00359758(void *, f32) __asm__("func_00351464");
 extern "C" void func_0035AC14__00359758(void *) __asm__("func_0035AC14");
 
-extern "C" void func_00359758(void *arg0) {
-    func_00351464__00359758(arg0);
+extern "C" void func_00359758(void *arg0, f32 fparg0) {
+    func_00351464__00359758(arg0, fparg0);
     if (M2C_FIELD(arg0, s8 *, 0x1E7) != 0) {
         func_0035AC14__00359758(arg0);
     }

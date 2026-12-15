@@ -5105,8 +5105,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00503514);
 
 extern "C" M2C_UNK func_004FF608__ext() __asm__("func_004FF608");
 
-extern "C" void func_00503638(void) {
-    func_004FF608__ext();
+extern "C" M2C_UNK func_004FF608__00503638(s32, s32, s32, s32) __asm__("func_004FF608");
+extern "C" void func_00503638(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_004FF608__00503638(arg0, arg1, arg2, arg3);
 }
 
 extern "C" u8 D_0060A530;
@@ -7605,10 +7606,10 @@ extern "C" void func_0050DB48(s32 arg0, s32 arg1) {
     D_0060AAD0__0050DB48 = v + arg0;
 }
 
-extern "C" M2C_UNK func_004D34D4__0050DB6C() __asm__("func_004D34D4");
-extern "C" void func_0050DB6C(void)
+extern "C" M2C_UNK func_004D34D4__0050DB6C(s32, s32) __asm__("func_004D34D4");
+extern "C" void func_0050DB6C(s32 arg0, s32 arg1)
 {
-  func_004D34D4__0050DB6C();
+  func_004D34D4__0050DB6C(arg0, arg1);
 }
 
 #ifdef NON_MATCHING

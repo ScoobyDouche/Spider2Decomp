@@ -434,11 +434,11 @@ struct VT2_00223218 { char pad[0x218]; s16 d; s16 i; s32 (*f)(void *); };
 struct X_00223218 { VT2_00223218 *vt; };
 struct VT1_00223218 { char pad[0x68]; s16 d; s16 i; X_00223218 *(*f)(void *); };
 struct O_00223218 { char pad[0x10]; VT1_00223218 *vt; };
-extern "C" s32 func_0021DBA0__00223218(O_00223218 *) __asm__("func_0021DBA0");
+extern "C" s32 func_0021DBA0__00223218(O_00223218 *, s32) __asm__("func_0021DBA0");
 static inline X_00223218 *get_00223218(O_00223218 *o) { VT1_00223218 *v = o->vt; X_00223218 *(*f)(void *) = v->f; return f((char *)o + v->d); }
 static inline s32 test_00223218(X_00223218 *x) { VT2_00223218 *v = x->vt; s32 (*f)(void *) = v->f; return f((char *)x + v->d); }
-extern "C" s32 func_00223218(O_00223218 *o) {
-    if (func_0021DBA0__00223218(o)) {
+extern "C" s32 func_00223218(O_00223218 *o, s32 arg1) {
+    if (func_0021DBA0__00223218(o, arg1)) {
         if (test_00223218(get_00223218(o))) return 1;
     }
     return 0;

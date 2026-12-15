@@ -50,12 +50,12 @@ extern "C" void *func_00235F88(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" M2C_UNK func_00235D28__00235FC0(void *) __asm__("func_00235D28");
+extern "C" M2C_UNK func_00235D28__00235FC0(void *, s32) __asm__("func_00235D28");
 extern "C" M2C_UNK D_0063F718__00235FC0 __asm__("D_0063F718");
 
-extern "C" void func_00235FC0(void *arg0) {
+extern "C" void func_00235FC0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x18) = &D_0063F718__00235FC0;
-    func_00235D28__00235FC0(arg0);
+    func_00235D28__00235FC0(arg0, arg1);
 }
 
 #ifdef NON_MATCHING

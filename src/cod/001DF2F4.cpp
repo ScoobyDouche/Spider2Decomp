@@ -10,7 +10,7 @@ extern "C" void func_001DF2F4(void *arg0) {
 }
 
 extern "C" M2C_UNK func_00104D80__001DF358(void **, M2C_UNK) __asm__("func_00104D80");
-extern "C" M2C_UNK func_001C8910__001DF358(void *) __asm__("func_001C8910");
+extern "C" M2C_UNK func_001C8910__001DF358(void *, s32) __asm__("func_001C8910");
 
 struct func_001DF358_V1B { char pad[16]; };
 struct func_001DF358_V1 : func_001DF358_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void * f(); };
@@ -19,7 +19,7 @@ struct func_001DF358_V2 : func_001DF358_V2B { virtual void v0(); virtual void v1
 struct func_001DF358_V3B { char pad[16]; };
 struct func_001DF358_V3 : func_001DF358_V3B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void * f(); };
 struct func_001DF358_V4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual s32 f(); };
-extern "C" void func_001DF358(void *arg0) {
+extern "C" void func_001DF358(void *arg0, s32 arg1) {
     M2C_UNK (*temp_5_2)(void *);
     void **temp_2;
     void **temp_2_2;
@@ -28,7 +28,7 @@ extern "C" void func_001DF358(void *arg0) {
     void *temp_3_3;
     void *temp_5;
 
-    func_001C8910__001DF358(arg0);
+    func_001C8910__001DF358(arg0, arg1);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_2 = ((func_001DF358_V1 *)arg0)->f();
     M2C_FIELD(temp_2, s32 *, 0x18) = (s32) (M2C_FIELD(temp_2, s32 *, 0x18) | 0x40000);

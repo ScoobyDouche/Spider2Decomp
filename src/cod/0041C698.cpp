@@ -67,8 +67,9 @@ extern "C" M2C_UNK func_003C7EF0(s32);
 extern "C" M2C_UNK func_0041C818__ext() __asm__("func_0041C818");
 extern "C" M2C_UNK func_00421DE0(s32, M2C_UNK);
 
+extern "C" M2C_UNK func_0041C818__0041C7C8(s32) __asm__("func_0041C818");
 extern "C" void func_0041C7C8(s32 arg0, s32 arg1) {
-    func_0041C818__ext();
+    func_0041C818__0041C7C8(arg0);
     func_00421DE0(arg0, 2);
     if (arg1 & 1) {
         func_003C7EF0(arg0);

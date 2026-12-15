@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern "C" M2C_UNK func_003ED044__0040DA58(void *) __asm__("func_003ED044");
+extern "C" M2C_UNK func_003ED044__0040DA58(void *, s32) __asm__("func_003ED044");
 extern "C" M2C_UNK D_00664E90__0040DA58 __asm__("D_00664E90");
 
-extern "C" void func_0040DA58(M2C_UNK **arg0) {
+extern "C" void func_0040DA58(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_00664E90__0040DA58;
-    func_003ED044__0040DA58(arg0);
+    func_003ED044__0040DA58(arg0, arg1);
 }
 
 extern "C" int func_0040DA80(void) {
@@ -31,12 +31,12 @@ extern "C" int func_0040DAB8(void) {
     return 512;
 }
 
-extern "C" M2C_UNK func_003ED044__0040DAC0(void *) __asm__("func_003ED044");
+extern "C" M2C_UNK func_003ED044__0040DAC0(void *, s32) __asm__("func_003ED044");
 extern "C" M2C_UNK D_00664E90__0040DAC0 __asm__("D_00664E90");
 
-extern "C" void func_0040DAC0(M2C_UNK **arg0) {
+extern "C" void func_0040DAC0(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_00664E90__0040DAC0;
-    func_003ED044__0040DAC0(arg0);
+    func_003ED044__0040DAC0(arg0, arg1);
 }
 
 extern "C" int func_0040DAE8(void) {

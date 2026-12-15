@@ -621,14 +621,14 @@ extern "C" void func_003F6C08(s32 arg0) {
     func_00310098(arg0);
 }
 
-extern "C" M2C_UNK func_00311230__003F6C34(void *) __asm__("func_00311230");
+extern "C" M2C_UNK func_00311230__003F6C34(void *, s32, s32, s32 *) __asm__("func_00311230");
 extern "C" M2C_UNK func_003F6878__003F6C34(s32, s32, s32, s32 *) __asm__("func_003F6878");
 
-extern "C" void func_003F6C34(void *arg0, s32 arg1, s32, s32 *arg3) {
+extern "C" void func_003F6C34(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 temp_5;
     u32 temp_2;
 
-    func_00311230__003F6C34(arg0);
+    func_00311230__003F6C34(arg0, arg1, arg2, arg3);
     temp_5 = *arg3;
     temp_2 = 4 - (temp_5 & 3);
     if (temp_2 < 4U) {

@@ -366,8 +366,9 @@ block_4:
 
 extern "C" M2C_UNK func_003FCC74__ext() __asm__("func_003FCC74");
 
-extern "C" void func_003FC198(void) {
-    func_003FCC74__ext();
+extern "C" M2C_UNK func_003FCC74__003FC198(s32) __asm__("func_003FCC74");
+extern "C" void func_003FC198(s32 arg0) {
+    func_003FCC74__003FC198(arg0);
 }
 
 #ifdef NON_MATCHING
@@ -555,8 +556,9 @@ extern "C" Unk003FCE70_0* func_003FCE70(Unk003FCE70_0* a4) {
 extern "C" M2C_UNK func_003C7EF0(s32);
 extern "C" M2C_UNK func_003FCF3C__ext() __asm__("func_003FCF3C");
 
+extern "C" M2C_UNK func_003FCF3C__003FCE7C(s32) __asm__("func_003FCF3C");
 extern "C" void func_003FCE7C(s32 arg0, s32 arg1) {
-    func_003FCF3C__ext();
+    func_003FCF3C__003FCE7C(arg0);
     if (arg1 & 1) {
         func_003C7EF0(arg0);
     }

@@ -102,10 +102,11 @@ block_7:
 
 extern "C" void *func_00465A48__ext() __asm__("func_00465A48");
 
-extern "C" s32 func_00465AA8(void) {
+extern "C" void *func_00465A48__00465AA8(s32) __asm__("func_00465A48");
+extern "C" s32 func_00465AA8(s32 arg0) {
     void *temp_2;
 
-    temp_2 = func_00465A48__ext();
+    temp_2 = func_00465A48__00465AA8(arg0);
     return (s32) (M2C_FIELD(temp_2, s32 *, 8) - M2C_FIELD(temp_2, s32 *, 4)) >> 2;
 }
 

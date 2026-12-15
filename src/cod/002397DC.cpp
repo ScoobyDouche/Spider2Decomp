@@ -294,12 +294,12 @@ extern "C" s32 *func_0023BA10(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023BA10);
 #endif
 
-extern "C" M2C_UNK func_001EBC44__0023BD90(void *) __asm__("func_001EBC44");
+extern "C" M2C_UNK func_001EBC44__0023BD90(void *, s32) __asm__("func_001EBC44");
 extern "C" M2C_UNK D_0063C348__0023BD90 __asm__("D_0063C348");
 
-extern "C" void func_0023BD90(void *arg0) {
+extern "C" void func_0023BD90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063C348__0023BD90;
-    func_001EBC44__0023BD90(arg0);
+    func_001EBC44__0023BD90(arg0, arg1);
 }
 
 extern "C" s32 func_0023BDB8(void *arg0) {
@@ -455,15 +455,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023E854);
 /* ghidra */
 typedef s32 code(...);
 extern "C" u32 D_005E2710;
-extern "C" void func_0023E854__0023ED58(int) __asm__("func_0023E854");
+extern "C" void func_0023E854__0023ED58(int, f32) __asm__("func_0023E854");
 extern "C" s32 func_003AA328__0023ED58(s32) __asm__("func_003AA328");
 extern "C" s32 func_0040FDC8__0023ED58(void *) __asm__("func_0040FDC8");
 
-extern "C" void func_0023ED58(int param_1) {
+extern "C" void func_0023ED58(int param_1, f32 fparg0) {
   int *piVar1;
   s32 lVar2;
   
-  func_0023E854__0023ED58(param_1);
+  func_0023E854__0023ED58(param_1, fparg0);
   lVar2 = func_0040FDC8__0023ED58(param_1 + 0x168);
   if (lVar2 == 0) {
     *(u32 *)(param_1 + 0x4c) = 0;

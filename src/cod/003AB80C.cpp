@@ -1472,8 +1472,9 @@ extern "C" void func_003B2664(s32 arg0, s32 arg1) {
 
 extern "C" M2C_UNK func_003B2664__ext() __asm__("func_003B2664");
 
-extern "C" void func_003B26F4(void) {
-    func_003B2664__ext();
+extern "C" M2C_UNK func_003B2664__003B26F4(s32, s32) __asm__("func_003B2664");
+extern "C" void func_003B26F4(s32 arg0, s32 arg1) {
+    func_003B2664__003B26F4(arg0, arg1);
 }
 
 #ifdef NON_MATCHING
@@ -1543,8 +1544,9 @@ extern "C" s32 func_003B27A0(s32 param_1,s32 param_2,s32 param_3) {
 
 extern "C" M2C_UNK func_003B2664__ext() __asm__("func_003B2664");
 
-extern "C" s32 func_003B27F0(s32 arg0) {
-    func_003B2664__ext();
+extern "C" M2C_UNK func_003B2664__003B27F0(s32, s32) __asm__("func_003B2664");
+extern "C" s32 func_003B27F0(s32 arg0, s32 arg1) {
+    func_003B2664__003B27F0(arg0, arg1);
     return arg0;
 }
 

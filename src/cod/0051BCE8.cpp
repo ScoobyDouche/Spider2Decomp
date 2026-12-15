@@ -114,11 +114,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BE30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051BE7C);
 
-extern "C" u8 func_0051C0EC__0051C0A4(void *) __asm__("func_0051C0EC");
-extern "C" void func_0051C0A4(void *arg0)
+extern "C" u8 func_0051C0EC__0051C0A4(void *, s32) __asm__("func_0051C0EC");
+extern "C" void func_0051C0A4(void *arg0, s32 arg1)
 {
   s64 sp[2];
-  func_0051C0EC__0051C0A4(sp);
+  func_0051C0EC__0051C0A4(sp, arg1);
   *((f32 *) (((s8 *) arg0) + 0)) = *((f32 *) (((s8 *) sp) + 0x0));
   *((f32 *) (((s8 *) arg0) + 4)) = *((f32 *) (((u8 *) sp) + 0x4));
   *((f32 *) (((s8 *) arg0) + 8)) = *((f32 *) (0x8 + ((u8 *) sp)));

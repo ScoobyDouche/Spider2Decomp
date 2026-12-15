@@ -6,13 +6,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00366080);
 /* ghidra */
 typedef void code(...);
 extern "C" s32 func_0055C2E8__00366390(s32) __asm__("func_0055C2E8");
-extern "C" s32 func_0055C540__00366390() __asm__("func_0055C540");
+extern "C" s32 func_0055C540__00366390(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0055C540");
 
-extern "C" int func_00366390() {
+extern "C" int func_00366390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
   s32 lVar1;
   s32 lVar2;
   
-  lVar1 = func_0055C540__00366390();
+  lVar1 = func_0055C540__00366390(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
   lVar2 = 0;
   if (lVar1 != 0) {
     lVar2 = -1;
@@ -33,13 +33,13 @@ extern "C" s32 func_003663D0() {
 }
 
 extern "C" s32 func_003EBC10__00366418(s32) __asm__("func_003EBC10");
-extern "C" s32 func_003EBCD0__00366418(s32) __asm__("func_003EBCD0");
+extern "C" s32 func_003EBCD0__00366418(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_003EBCD0");
 extern "C" void *D_00608314__00366418 __asm__("D_00608314");
-extern "C" s32 func_00366418(void)
+extern "C" s32 func_00366418(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   s32 var_2;
   var_2 = 0;
-  if (!(func_003EBCD0__00366418(*((s32 *) (((s8 *) D_00608314__00366418) + 0x138))) == 0))
+  if (!(func_003EBCD0__00366418(*((s32 *) (((s8 *) D_00608314__00366418) + 0x138)), arg1, arg2, arg3, arg4, arg5, arg6, arg7) == 0))
   {
     return var_2;
   }
@@ -1040,7 +1040,8 @@ extern "C" M2C_UNK func_00367404__ext(s32) __asm__("func_00367404");
 extern "C" M2C_UNK func_003674C0(s32);
 extern "C" M2C_UNK func_00367548__ext(s32) __asm__("func_00367548");
 
-extern "C" void func_00368F28(void *arg0, s32 arg1) {
+extern "C" M2C_UNK func_00367548__00368F28(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00367548");
+extern "C" void func_00368F28(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 temp_3;
     s8 temp_2;
 
@@ -1070,7 +1071,7 @@ block_11:
         }
     } else if (temp_3 == 1) {
         if (M2C_FIELD(arg0, s8 *, 0xC0) != 0) {
-            func_00367548__ext(M2C_FIELD(arg0, s32 *, 0x6C));
+            func_00367548__00368F28(M2C_FIELD(arg0, s32 *, 0x6C), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
         } else {
             func_00365D8C(M2C_FIELD(arg0, s32 *, 0x68));
         }

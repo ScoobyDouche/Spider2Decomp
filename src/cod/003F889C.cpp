@@ -13,12 +13,12 @@ extern "C" s32 *func_003F889C(void *arg0) {
     return (s32 *) arg0;
 }
 
-extern "C" M2C_UNK func_003F8858__003F88DC(void *) __asm__("func_003F8858");
+extern "C" M2C_UNK func_003F8858__003F88DC(void *, s32) __asm__("func_003F8858");
 extern "C" M2C_UNK D_00665A28__003F88DC __asm__("D_00665A28");
 
-extern "C" void func_003F88DC(void *arg0) {
+extern "C" void func_003F88DC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_00665A28__003F88DC;
-    func_003F8858__003F88DC(arg0);
+    func_003F8858__003F88DC(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F889C", func_003F8904);

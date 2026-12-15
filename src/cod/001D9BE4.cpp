@@ -105,14 +105,14 @@ extern "C" void func_001D9F24(void *arg0) {
 /* ghidra */
 typedef s32 code(...);
 extern "C" void func_00104D80__001D9F38(void *, s32) __asm__("func_00104D80");
-extern "C" void func_001D78F0__001D9F38() __asm__("func_001D78F0");
+extern "C" void func_001D78F0__001D9F38(int, s32) __asm__("func_001D78F0");
 
-extern "C" void func_001D9F38(int param_1) {
+extern "C" void func_001D9F38(int param_1, s32 arg1) {
   int iVar1;
   int *piVar2;
   s32 uVar3;
   
-  func_001D78F0__001D9F38();
+  func_001D78F0__001D9F38(param_1, arg1);
   iVar1 = (**(code **)(*(int *)(param_1 + 0x10) + 100))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
   *(u32 *)(iVar1 + 0x18) = *(u32 *)(iVar1 + 0x18) | 0x40000;

@@ -2118,9 +2118,10 @@ extern "C" void func_0043C304(void) {
 extern "C" M2C_UNK func_0043C370__ext() __asm__("func_0043C370");
 extern "C" void *D_00608D28;
 
+extern "C" M2C_UNK func_0043C370__0043C324(void *) __asm__("func_0043C370");
 extern "C" void func_0043C324(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-        func_0043C370__ext();
+        func_0043C370__0043C324(arg0);
     }
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     M2C_FIELD(D_00608D28, s32 *, 0x28) = (s32) (M2C_FIELD(D_00608D28, s32 *, 0x28) | 2);

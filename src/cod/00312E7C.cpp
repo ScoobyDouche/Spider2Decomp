@@ -178,17 +178,19 @@ extern "C" M2C_UNK func_00310028(M2C_UNK **, s32);
 extern "C" M2C_UNK func_00313920__ext() __asm__("func_00313920");
 extern "C" M2C_UNK D_00650678;
 
+extern "C" M2C_UNK func_00313920__00313884(M2C_UNK **) __asm__("func_00313920");
 extern "C" void func_00313884(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_00650678;
-    func_00313920__ext();
+    func_00313920__00313884(arg0);
     func_00310028(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_00310098(s32);
 extern "C" M2C_UNK func_00313920__ext() __asm__("func_00313920");
 
+extern "C" M2C_UNK func_00313920__003138CC(s32) __asm__("func_00313920");
 extern "C" void func_003138CC(s32 arg0) {
-    func_00313920__ext();
+    func_00313920__003138CC(arg0);
     func_00310098(arg0);
 }
 

@@ -167,8 +167,9 @@ extern "C" s32 func_003B69B8(s32 arg0)
 
 extern "C" M2C_UNK func_003B6960__ext() __asm__("func_003B6960");
 
-extern "C" void func_003B69E8(void) {
-    func_003B6960__ext();
+extern "C" M2C_UNK func_003B6960__003B69E8(s32, s32) __asm__("func_003B6960");
+extern "C" void func_003B69E8(s32 arg0, s32 arg1) {
+    func_003B6960__003B69E8(arg0, arg1);
 }
 
 /* m2c --context */

@@ -521,8 +521,9 @@ extern "C" void func_003A368C(void) {
 
 extern "C" M2C_UNK func_003A36B0__a313() __asm__("func_003A36B0");
 
-extern "C" void func_003A3694(void) {
-    func_003A36B0__a313();
+extern "C" M2C_UNK func_003A36B0__003A3694(s32) __asm__("func_003A36B0");
+extern "C" void func_003A3694(s32 arg0) {
+    func_003A36B0__003A3694(arg0);
 }
 
 /* m2c --context */

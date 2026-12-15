@@ -328,7 +328,7 @@ class Run:
             # equality searches (a key compared field by field): plant copies
             # of what the pointer arguments point at around the heap, the same
             # in both runs (the RAM image is shared before the copy)
-            rng = random.Random(seed * 1299709 + 5)
+            rng = random.Random(seed * 1299709 + 5)      # (inside the heap: LIVE)
             for a in args[:4]:
                 if R.HEAP <= a < R.HEAP + R.HEAP_LEN:
                     blob = bytes(ram[a:a + 64])
@@ -478,7 +478,7 @@ class Run:
                 buf, o = cpu._loc(v, 4)
                 if buf is not None and o + SCRIBBLE <= len(buf):
                     if not any(a <= o and o + SCRIBBLE <= b for a, b in LIVE):
-                        cpu.far = True
+                        cpu.far.update((o >> 16, (o + SCRIBBLE - 1) >> 16))
                     buf[o:o + SCRIBBLE] = struct.pack(f"<{len(words)}I", *words)
                 else:                                  # the end of RAM: word by word, as before
                     for k, w in enumerate(words):
@@ -510,9 +510,9 @@ UNALIGNED_RE = re.compile(r"\b(lwl|lwr|ldl|ldr|swl|swr|sdl|sdr)\b")
 
 
 _POOL, _TEMPLATE = [], []             # [(buffer, written outside LIVE?)], [the image with the ROM in]
-# the RAM a state sets up or the code normally writes: code and data, heap, the draft, stack. The rest
-# stays zero unless a store went there (ee.EE.far)
-LIVE = ((0x100000, 0x6C0000), (R.HEAP, R.HEAP + R.HEAP_LEN), (SCRATCH, SCRATCH + 0x100000), (STACK_LO, R.SP))
+# the RAM a state sets up or the code normally writes: data (.data/.sdata/.bss), heap, the draft, stack.
+# The rest (code, and zeros) is the same in every image but for the pages a store went to (ee.EE.far)
+LIVE = [(0x5D0000, 0x6C0000), (R.HEAP, R.HEAP + R.HEAP_LEN), (SCRATCH, SCRATCH + 0x20000), (STACK_LO, R.SP)]
 assert LIVE[1] == (0x1800000, 0x1840000) and LIVE[3] == (0x1EF0000, 0x1F00000)      # as ee.EE.wr has them
 
 
@@ -521,11 +521,11 @@ def ram_copy(src):
     one costs 8,192 page faults, more than the copy itself (2026-12-15: half of a check's time)."""
     if _POOL:
         buf, far = _POOL.pop()
-        if far:
-            buf[:] = src
-        else:
-            for a, b in LIVE:
-                buf[a:b] = memoryview(src)[a:b]
+        v = memoryview(src)
+        for a, b in LIVE:
+            buf[a:b] = v[a:b]
+        for p in far:
+            buf[p << 16:(p + 1) << 16] = v[p << 16:(p + 1) << 16]
         return buf
     return bytearray(src)
 
@@ -534,7 +534,7 @@ def ram_free(*runs):
     """The RAM of runs that are done with; nothing may look at them afterwards."""
     for r in runs:
         cpu = getattr(r, "cpu", None)
-        if cpu is not None and cpu.ram is not None and len(cpu.ram) == R.RAM and len(_POOL) < 4:
+        if cpu is not None and cpu.ram is not None and len(cpu.ram) == R.RAM and len(_POOL) < 6:
             if not any(b is cpu.ram for b, _ in _POOL):
                 _POOL.append((cpu.ram, cpu.far))
             cpu.ram = None
@@ -544,6 +544,8 @@ def base_ram(seed, image, misalign=False):
     if not _TEMPLATE:
         _TEMPLATE.append(bytearray(R.RAM))
         _TEMPLATE[0][0x100000:0x100000 + len(A.ROM)] = A.ROM
+    if len(image) > LIVE[2][1] - SCRATCH:          # a draft with more data than that: from now on more
+        LIVE[2] = (SCRATCH, SCRATCH + (len(image) + 0xFFFF & ~0xFFFF))
     ram = ram_copy(_TEMPLATE[0])
     R.xorshift_fill(ram, seed)
     if misalign:                                   # heap pointers to any byte
@@ -742,8 +744,7 @@ def compare(a, b, ret):
             return f"callee-saved f{r} not restored"
     ra, rb = ca.ram, cb.ram
     ra[STACK_LO:R.SP] = rb[STACK_LO:R.SP]          # (not compared; both runs are over)
-    far = ca.far or cb.far
-    if ra != rb if far else any(ra[lo:hi] != rb[lo:hi] for lo, hi in LIVE):
+    if any(ra[lo:hi] != rb[lo:hi] for lo, hi in LIVE + [(p << 16, (p + 1) << 16) for p in ca.far | cb.far]):
         for lo, hi in ((0, STACK_LO), (R.SP, R.RAM)):
             if ra[lo:hi] != rb[lo:hi]:
                 i = next(k for k in range(lo, hi, 4) if ra[k:k + 4] != rb[k:k + 4])
@@ -768,39 +769,45 @@ def run_orig(build, ram, limit):
         orig, draft = build(ram)
         orig.cpu.run(limit)
         return orig, draft
-    ram0, force, orig, draft = ram_copy(ram), {}, None, None
-    rng = random.Random(hashlib.sha1(bytes(ram0[R.HEAP:R.HEAP + 64])).digest()[0])
-    for attempt in range(12):
-        ram_free(orig, draft)
-        orig, draft = build(ram_copy(ram0))
-        orig.force = draft.force = force
-        orig.prov = prov = {}
-        rd0 = orig.cpu.rd
+    ram0, force, orig, draft, patched = ram_copy(ram), {}, None, None, set()
+    try:
+        rng = random.Random(hashlib.sha1(bytes(ram0[R.HEAP:R.HEAP + 64])).digest()[0])
+        for attempt in range(12):
+            ram_free(orig, draft)
+            orig, draft = build(ram_copy(ram0))
+            orig.force = draft.force = force
+            orig.prov = prov = {}
+            rd0 = orig.cpu.rd
 
-        def rd(a, n, rd0=rd0, prov=prov):
-            v = rd0(a, n)
-            if n == 4 and v < 0x80000 and (a & 0x1FFFFFFF) >= 0x580000:
-                prov[v] = ("mem", a & 0x1FFFFFFF)
-            return v
-        orig.cpu.rd = rd
-        try:
-            orig.cpu.run(limit)
-            del orig.cpu.rd
-            return orig, draft
-        except E.MemoryFault as e:
-            m = re.fullmatch(r"access to ([0-9a-f]{8})", str(e))
-            near = [v for v in prov if m and v <= int(m.group(1), 16) < v + 0x10000]
-            if not near or attempt == 11:
-                raise
-            kind, where = prov[max(near)]
-            ptr = (R.HEAP + 0x1000 * (1 + rng.randrange(R.TIGHT_NODES)) if R.TIGHT_HEAP[0]
-                   else R.HEAP + rng.randrange(R.HEAP_LEN // 16) * 16)
-            if kind == "call":
-                force[where] = ptr
-            elif where + 4 <= len(ram0):
-                ram0[where:where + 4] = ptr.to_bytes(4, "little")
-            else:
-                raise       # mutated states with few constants / nulls (check()'s last low-cover retry)
+            def rd(a, n, rd0=rd0, prov=prov):
+                v = rd0(a, n)
+                if n == 4 and v < 0x80000 and (a & 0x1FFFFFFF) >= 0x580000:
+                    prov[v] = ("mem", a & 0x1FFFFFFF)
+                return v
+            orig.cpu.rd = rd
+            try:
+                orig.cpu.run(limit)
+                del orig.cpu.rd
+                return orig, draft
+            except E.MemoryFault as e:
+                m = re.fullmatch(r"access to ([0-9a-f]{8})", str(e))
+                near = [v for v in prov if m and v <= int(m.group(1), 16) < v + 0x10000]
+                if not near or attempt == 11:
+                    raise
+                kind, where = prov[max(near)]
+                ptr = (R.HEAP + 0x1000 * (1 + rng.randrange(R.TIGHT_NODES)) if R.TIGHT_HEAP[0]
+                       else R.HEAP + rng.randrange(R.HEAP_LEN // 16) * 16)
+                if kind == "call":
+                    force[where] = ptr
+                elif where + 4 <= len(ram0):
+                    ram0[where:where + 4] = ptr.to_bytes(4, "little")
+                    patched.add(where)
+                else:
+                    raise       # mutated states with few constants / nulls (check()'s last low-cover retry)
+    finally:                                       # neither is a run's RAM: back to the pool, clean
+        for b in (ram, ram0):
+            if len(_POOL) < 6 and not any(x is b for x, _ in _POOL):
+                _POOL.append((b, {p >> 16 for p in patched}))
 
 
 def reads_count(name):

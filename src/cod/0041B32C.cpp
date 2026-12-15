@@ -7,7 +7,8 @@ extern "C" M2C_UNK func_0041C0B0__ext(void *) __asm__("func_0041C0B0");
 extern "C" M2C_UNK func_0041C3B8(void *);
 extern "C" M2C_UNK D_00668158;
 
-extern "C" void *func_0041BF48(void *arg0, s32, s32 arg2, s8 *arg3, s32 arg4) {
+extern "C" M2C_UNK func_0041C0B0__0041BF48(void *, s32) __asm__("func_0041C0B0");
+extern "C" void *func_0041BF48(void *arg0, s32 arg1, s32 arg2, s8 *arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 4) = arg2;
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &D_00668158;
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -20,7 +21,7 @@ extern "C" void *func_0041BF48(void *arg0, s32, s32 arg2, s8 *arg3, s32 arg4) {
     } else {
         M2C_FIELD(arg0, s8 **, 8) = NULL;
     }
-    func_0041C0B0__ext(arg0);
+    func_0041C0B0__0041BF48(arg0, arg1);
     if (arg4 == 0) {
         func_0041C3B8(arg0);
     }

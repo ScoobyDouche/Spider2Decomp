@@ -3,10 +3,10 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4E24);
 
-extern "C" M2C_UNK func_003B4F3C__003B4F18(f32) __asm__("func_003B4F3C");
+extern "C" M2C_UNK func_003B4F3C__003B4F18(f32, s32, s32) __asm__("func_003B4F3C");
 
-extern "C" void func_003B4F18(void) {
-    func_003B4F3C__003B4F18(0.02f);
+extern "C" void func_003B4F18(s32 arg0, s32 arg1) {
+    func_003B4F3C__003B4F18(0.02f, arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4F3C);

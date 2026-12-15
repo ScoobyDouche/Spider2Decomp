@@ -81,12 +81,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00151C4C", func_00151C4C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00151C4C", func_00151D90);
 
-extern "C" M2C_UNK func_001503B0__00151EF8(void *) __asm__("func_001503B0");
+extern "C" M2C_UNK func_001503B0__00151EF8(void *, void *, s32, s32, s32, s32, f32) __asm__("func_001503B0");
 
-extern "C" void func_00151EF8(void *arg0, void *arg1) {
+extern "C" void func_00151EF8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 fparg0) {
     void *temp_2;
 
-    func_001503B0__00151EF8(arg0);
+    func_001503B0__00151EF8(arg0, arg1, arg2, arg3, arg4, arg5, fparg0);
     temp_2 = arg0 + 0xA0;
     M2C_FIELD(arg0, f32 *, 0xA0) = (f32) M2C_FIELD(arg1, f32 *, 0);
     M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);

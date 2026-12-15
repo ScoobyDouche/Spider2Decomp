@@ -106,12 +106,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00145D38);
 
 /* ghidra */
 typedef void code(...);
-extern "C" void func_0013F2FC__0014605C() __asm__("func_0013F2FC");
+extern "C" void func_0013F2FC__0014605C(int, s32) __asm__("func_0013F2FC");
 
-extern "C" void func_0014605C(int param_1) {
+extern "C" void func_0014605C(int param_1, s32 arg1) {
   int iVar1;
   
-  func_0013F2FC__0014605C();
+  func_0013F2FC__0014605C(param_1, arg1);
   *(u8 *)(param_1 + 0x160) = 0;
   iVar1 = *(int *)(*(int *)(param_1 + 0x164) + 0x14);
   (**(code **)(iVar1 + 0xdc))(*(int *)(param_1 + 0x164) + (int)*(short *)(iVar1 + 0xd8));

@@ -66,8 +66,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_00331944);
 extern "C" M2C_UNK func_00331CBC__ext() __asm__("func_00331CBC");
 extern "C" M2C_UNK func_003C7EF0(s32);
 
+extern "C" M2C_UNK func_00331CBC__00331A00(s32) __asm__("func_00331CBC");
 extern "C" void func_00331A00(s32 arg0, s32 arg1) {
-    func_00331CBC__ext();
+    func_00331CBC__00331A00(arg0);
     if (arg1 & 1) {
         func_003C7EF0(arg0);
     }
@@ -243,8 +244,9 @@ extern "C" void func_00331CBC(void *arg0) {
 
 extern "C" M2C_UNK func_00331CBC__ext() __asm__("func_00331CBC");
 
-extern "C" void func_00331D84(void) {
-    func_00331CBC__ext();
+extern "C" M2C_UNK func_00331CBC__00331D84(s32) __asm__("func_00331CBC");
+extern "C" void func_00331D84(s32 arg0) {
+    func_00331CBC__00331D84(arg0);
 }
 
 #ifdef NON_MATCHING
@@ -311,8 +313,9 @@ extern "C" Unk00331ECC_0* func_00331ECC(Unk00331ECC_0* a4) {
 extern "C" M2C_UNK func_00331F28__ext() __asm__("func_00331F28");
 extern "C" M2C_UNK func_003C7EF0(s32);
 
+extern "C" M2C_UNK func_00331F28__00331EE4(s32) __asm__("func_00331F28");
 extern "C" void func_00331EE4(s32 arg0, s32 arg1) {
-    func_00331F28__ext();
+    func_00331F28__00331EE4(arg0);
     if (arg1 & 1) {
         func_003C7EF0(arg0);
     }
@@ -334,8 +337,9 @@ extern "C" void func_00331F28(s32 *arg0) {
 
 extern "C" M2C_UNK func_00331F28__ext() __asm__("func_00331F28");
 
-extern "C" void func_00331F68(void) {
-    func_00331F28__ext();
+extern "C" M2C_UNK func_00331F28__00331F68(s32) __asm__("func_00331F28");
+extern "C" void func_00331F68(s32 arg0) {
+    func_00331F28__00331F68(arg0);
 }
 
 #ifdef NON_MATCHING

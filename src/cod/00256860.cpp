@@ -824,14 +824,14 @@ extern "C" void func_0025BD04(s32 arg0, s32 arg1, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BD04);
 #endif
 
-extern "C" void func_002584F8__0025BDC8(void *) __asm__("func_002584F8");
+extern "C" void func_002584F8__0025BDC8(void *, s32, s32, s32, s32, s32, s32, f32) __asm__("func_002584F8");
 
-extern "C" void *func_0025BDC8(void *arg0) {
+extern "C" void *func_0025BDC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 fparg0) {
     s32 temp_2;
     void *temp_17;
 
     temp_17 = arg0 + ((M2C_FIELD(arg0, s32 *, 0x1CFC) << 6) + 0x20C);
-    func_002584F8__0025BDC8(temp_17);
+    func_002584F8__0025BDC8(temp_17, arg1, arg2, arg3, arg4, arg5, arg6, fparg0);
     temp_2 = M2C_FIELD(arg0, s32 *, 0x1CFC) + 1;
     M2C_FIELD(arg0, s32 *, 0x1CFC) = temp_2;
     if (temp_2 >= 8) {

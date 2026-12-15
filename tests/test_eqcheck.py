@@ -1,6 +1,7 @@
 import struct
 from pathlib import Path
 import tempfile
+import re
 import unittest
 
 from tests.util import function_cpp, rom_bytes
@@ -98,8 +99,9 @@ class Checker(unittest.TestCase):
         self.assertEqual(r.status, "pass", r.detail)
 
     def test_undefined_callee_is_no_compile(self):
-        cpp = function_cpp(*F65).replace('extern "C" M2C_UNK func_002B3A00__001A65DC(void *) __asm__("func_002B3A00");',
-                                         'M2C_UNK mangled_callee(void *);').replace("func_002B3A00__001A65DC(", "mangled_callee(")
+        cpp = re.sub(r'extern "C" M2C_UNK func_002B3A00__001A65DC(\([^)]*\)) __asm__\("func_002B3A00"\);',
+                     r'M2C_UNK mangled_callee\1;', function_cpp(*F65)).replace("func_002B3A00__001A65DC(", "mangled_callee(")
+        self.assertNotIn("func_002B3A00", cpp)
         r = Q.check(F65[0], cpp, seeds=2)
         self.assertEqual(r.status, "no_compile", r.detail)
 

@@ -129,9 +129,10 @@ extern "C" M2C_UNK func_003B5514(void *, s32);
 extern "C" M2C_UNK func_003B7E80__ext() __asm__("func_003B7E80");
 extern "C" M2C_UNK D_0065E010;
 
+extern "C" M2C_UNK func_003B7E80__003B7E38(void *) __asm__("func_003B7E80");
 extern "C" void func_003B7E38(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x84) = &D_0065E010;
-    func_003B7E80__ext();
+    func_003B7E80__003B7E38(arg0);
     func_003B5514(arg0, arg1);
 }
 

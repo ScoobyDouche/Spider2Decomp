@@ -85,12 +85,12 @@ extern "C" s32 *func_0022689C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s32 *) arg0;
 }
 
-extern "C" M2C_UNK func_0021C164__00226900(void *) __asm__("func_0021C164");
+extern "C" M2C_UNK func_0021C164__00226900(void *, s32) __asm__("func_0021C164");
 extern "C" M2C_UNK D_0063D0A0__00226900 __asm__("D_0063D0A0");
 
-extern "C" void func_00226900(void *arg0) {
+extern "C" void func_00226900(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063D0A0__00226900;
-    func_0021C164__00226900(arg0);
+    func_0021C164__00226900(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_0021C208();

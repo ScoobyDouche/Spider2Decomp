@@ -1155,9 +1155,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A7E8);
 
 struct St21 { s32 *base; s32 *top; s32 pop() { s32 v = top[-1]; top--; return v; } };
 struct P21 { char pad[0x30]; St21 st; };
-extern "C" s32 func_0021B0A8__0021A900(P21 *) __asm__("func_0021B0A8");
-extern "C" s32 func_0021A900(P21 *p) {
-    if (func_0021B0A8__0021A900(p) != 0) return p->st.pop();
+extern "C" s32 func_0021B0A8__0021A900(P21 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0021B0A8");
+extern "C" s32 func_0021A900(P21 *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    if (func_0021B0A8__0021A900(p, arg1, arg2, arg3, arg4, arg5, arg6, arg7) != 0) return p->st.pop();
     return 0;
 }
 

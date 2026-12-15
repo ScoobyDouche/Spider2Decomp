@@ -502,9 +502,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF5DC);
 
 extern "C" M2C_UNK func_003EF664__ext() __asm__("func_003EF664");
 
+extern "C" M2C_UNK func_003EF664__003EF638(void *) __asm__("func_003EF664");
 extern "C" void *func_003EF638(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1A) = 0;
-    func_003EF664__ext();
+    func_003EF664__003EF638(arg0);
     return arg0;
 }
 

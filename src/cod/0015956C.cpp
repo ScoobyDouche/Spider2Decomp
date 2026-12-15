@@ -169,10 +169,10 @@ block_9:
 INCLUDE_ASM("asm/nonmatchings/cod/0015956C", func_001598F4);
 #endif
 
-extern "C" s32 func_001599C8__001599A8() __asm__("func_001599C8");
+extern "C" s32 func_001599C8__001599A8(s32, s32) __asm__("func_001599C8");
 
-extern "C" s32 func_001599A8(void) {
-    return func_001599C8__001599A8() != 0;
+extern "C" s32 func_001599A8(s32 arg0, s32 arg1) {
+    return func_001599C8__001599A8(arg0, arg1) != 0;
 }
 
 struct N_001599C8 { char pad[0x18]; N_001599C8 *next; char pad2[8]; s32 v; };
@@ -385,7 +385,8 @@ extern "C" void func_00159E94(void *arg0)
 
 extern "C" M2C_UNK func_00159E94__ext() __asm__("func_00159E94");
 
+extern "C" M2C_UNK func_00159E94__00159EA8(s32 *) __asm__("func_00159E94");
 extern "C" void func_00159EA8(s32 *arg0, s32, s32 arg2) {
     *arg0 = arg2;
-    func_00159E94__ext();
+    func_00159E94__00159EA8(arg0);
 }

@@ -92,10 +92,10 @@ extern "C" void func_001DB0F8(void) {
     func_001C8BA0();
 }
 
-extern "C" s32 func_001C8BCC__001DB114(void *) __asm__("func_001C8BCC");
-extern "C" void func_001DB114(void *arg0)
+extern "C" s32 func_001C8BCC__001DB114(void *, s32, s32) __asm__("func_001C8BCC");
+extern "C" void func_001DB114(void *arg0, s32 arg1, s32 arg2)
 {
-  func_001C8BCC__001DB114(arg0);
+  func_001C8BCC__001DB114(arg0, arg1, arg2);
   *((u8 *) (0x64 + ((s8 *) arg0))) = 0;
   *((u32 *) (((u8 *) arg0) + 0x58)) = 0;
 }

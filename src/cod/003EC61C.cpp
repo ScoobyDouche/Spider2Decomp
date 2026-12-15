@@ -46,14 +46,14 @@ extern "C" void func_003EC7F4(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003EC61C", func_003EC7F4);
 #endif
 
-extern "C" M2C_UNK func_0030FFD8__003EC8A0(void *) __asm__("func_0030FFD8");
+extern "C" M2C_UNK func_0030FFD8__003EC8A0(void *, s32, s32) __asm__("func_0030FFD8");
 extern "C" M2C_UNK func_003EC7F4__003EC8A0(M2C_UNK **) __asm__("func_003EC7F4");
 extern "C" M2C_UNK func_00457A7C__003EC8A0(s32) __asm__("func_00457A7C");
 extern "C" s32 D_005E1CB8__003EC8A0 __asm__("D_005E1CB8");
 extern "C" M2C_UNK D_00662720__003EC8A0 __asm__("D_00662720");
 
-extern "C" M2C_UNK **func_003EC8A0(M2C_UNK **arg0) {
-    func_0030FFD8__003EC8A0(arg0);
+extern "C" M2C_UNK **func_003EC8A0(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    func_0030FFD8__003EC8A0(arg0, arg1, arg2);
     *arg0 = &D_00662720__003EC8A0;
     func_00457A7C__003EC8A0(arg0 + 36);
     if (D_005E1CB8__003EC8A0 == 0) {

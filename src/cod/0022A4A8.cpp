@@ -412,8 +412,9 @@ extern "C" void func_0022CC38(void *arg0) {
 extern "C" M2C_UNK func_001F2528(s32);
 extern "C" M2C_UNK func_0022D2D4__ext() __asm__("func_0022D2D4");
 
+extern "C" M2C_UNK func_0022D2D4__0022CC4C(s32) __asm__("func_0022D2D4");
 extern "C" void func_0022CC4C(s32 arg0) {
-    func_0022D2D4__ext();
+    func_0022D2D4__0022CC4C(arg0);
     func_001F2528(arg0);
 }
 

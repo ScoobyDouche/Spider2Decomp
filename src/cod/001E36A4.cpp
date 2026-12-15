@@ -5,10 +5,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/001E36A4", func_001E36A4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001E36A4", func_001E3B28);
 
-extern "C" void func_001C8910__001E3BF4(void *) __asm__("func_001C8910");
+extern "C" void func_001C8910__001E3BF4(void *, s32) __asm__("func_001C8910");
 
-extern "C" void func_001E3BF4(void *arg0) {
-    func_001C8910__001E3BF4(arg0);
+extern "C" void func_001E3BF4(void *arg0, s32 arg1) {
+    func_001C8910__001E3BF4(arg0, arg1);
     M2C_FIELD(arg0, f32 *, 0x58) = 0.5f;
 }
 

@@ -154,8 +154,9 @@ extern "C" void *func_0020035C(void *arg0, s32 arg1) {
 
 extern "C" M2C_UNK func_002001C8__ext() __asm__("func_002001C8");
 
-extern "C" void func_00200398(void) {
-    func_002001C8__ext();
+extern "C" M2C_UNK func_002001C8__00200398(s32) __asm__("func_002001C8");
+extern "C" void func_00200398(s32 arg0) {
+    func_002001C8__00200398(arg0);
 }
 
 #ifdef NON_MATCHING

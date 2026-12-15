@@ -19,12 +19,12 @@ extern "C" void *func_0030EB2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0030EB2C", func_0030EB2C);
 #endif
 
-extern "C" M2C_UNK func_0030DED8__0030EB9C(void *) __asm__("func_0030DED8");
+extern "C" M2C_UNK func_0030DED8__0030EB9C(void *, s32) __asm__("func_0030DED8");
 extern "C" M2C_UNK D_006512E8__0030EB9C __asm__("D_006512E8");
 
-extern "C" void func_0030EB9C(void *arg0) {
+extern "C" void func_0030EB9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_006512E8__0030EB9C;
-    func_0030DED8__0030EB9C(arg0);
+    func_0030DED8__0030EB9C(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_0030E234(void *, s32);

@@ -19,8 +19,9 @@ extern "C" void func_00319D90(M2C_UNK **arg0, s32 arg1) {
 extern "C" M2C_UNK func_003138CC(s32);
 extern "C" M2C_UNK func_00319E24__ext() __asm__("func_00319E24");
 
+extern "C" M2C_UNK func_00319E24__00319DEC(s32) __asm__("func_00319E24");
 extern "C" void func_00319DEC(s32 arg0) {
-    func_00319E24__ext();
+    func_00319E24__00319DEC(arg0);
     func_003138CC(arg0);
 }
 

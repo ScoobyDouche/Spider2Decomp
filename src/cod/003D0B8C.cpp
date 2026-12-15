@@ -1809,10 +1809,10 @@ extern "C" void *func_003D4F14(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D4F44);
 
-extern "C" M2C_UNK func_003D4F0C__003D50DC() __asm__("func_003D4F0C");
-extern "C" void func_003D50DC(void)
+extern "C" M2C_UNK func_003D4F0C__003D50DC(s32) __asm__("func_003D4F0C");
+extern "C" void func_003D50DC(s32 arg0)
 {
-  func_003D4F0C__003D50DC();
+  func_003D4F0C__003D50DC(arg0);
 }
 
 #ifdef NON_MATCHING

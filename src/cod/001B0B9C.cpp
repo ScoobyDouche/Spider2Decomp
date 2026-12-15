@@ -199,16 +199,17 @@ extern "C" void func_001B12B4(s32 *arg0) {
 extern "C" void func_001B12D4(void) {
 }
 
-extern "C" M2C_UNK func_001B0C2C__001B12DC() __asm__("func_001B0C2C");
-extern "C" void func_001B12DC(void)
+extern "C" M2C_UNK func_001B0C2C__001B12DC(s32) __asm__("func_001B0C2C");
+extern "C" void func_001B12DC(s32 arg0)
 {
-  func_001B0C2C__001B12DC();
+  func_001B0C2C__001B12DC(arg0);
 }
 
 extern "C" M2C_UNK func_001B0C00__ext() __asm__("func_001B0C00");
 
-extern "C" void func_001B12F8(void) {
-    func_001B0C00__ext();
+extern "C" M2C_UNK func_001B0C00__001B12F8(s32) __asm__("func_001B0C00");
+extern "C" void func_001B12F8(s32 arg0) {
+    func_001B0C00__001B12F8(arg0);
 }
 
 extern "C" int func_001B1314(void) {

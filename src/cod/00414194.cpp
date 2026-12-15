@@ -66,8 +66,9 @@ extern "C" void *func_004143DC(void *arg0) {
 
 extern "C" M2C_UNK func_004144A8__ext() __asm__("func_004144A8");
 
-extern "C" s32 func_00414480(s32 arg0) {
-    func_004144A8__ext();
+extern "C" M2C_UNK func_004144A8__00414480(s32, s32, s32, s32) __asm__("func_004144A8");
+extern "C" s32 func_00414480(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_004144A8__00414480(arg0, arg1, arg2, arg3);
     return arg0;
 }
 
@@ -418,10 +419,11 @@ extern "C" M2C_UNK func_004144D0__a318() __asm__("func_004144D0");
 extern "C" f32 func_00414DBC__a319(void *) __asm__("func_00414DBC");
 extern "C" M2C_UNK func_00415964(s32, void *, f32);
 
+extern "C" M2C_UNK func_004144D0__00414F88(void *) __asm__("func_004144D0");
 extern "C" s32 func_00414F88(void *arg0) {
     f32 temp_f0;
 
-    func_004144D0__a318();
+    func_004144D0__00414F88(arg0);
     temp_f0 = func_00414DBC__a319(arg0);
     if (fabsf(temp_f0) > 0.0f) {
         func_00415964(M2C_FIELD(arg0, s32 *, 0x4C), arg0 + 0x18, -temp_f0);

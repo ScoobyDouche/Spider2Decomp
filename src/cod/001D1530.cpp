@@ -31,12 +31,12 @@ struct N_1D35B0 { s32 x[8]; };
 struct B_1D35B0 { char d[0x10]; };
 struct O_1D35B0 : B_1D35B0 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10(); virtual s32 owner(); };
 struct P_1D35B0 : O_1D35B0 { char pad[0x58 - 0x14]; s32 f58; };
-extern "C" void func_001C8910__001D35B0(P_1D35B0 *) __asm__("func_001C8910");
+extern "C" void func_001C8910__001D35B0(P_1D35B0 *, s32) __asm__("func_001C8910");
 extern "C" void func_003B2608__001D35B0(N_1D35B0 *, const char *, s32) __asm__("func_003B2608");
 extern "C" void func_00106CC4__001D35B0(s32, N_1D35B0 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
-extern "C" void func_001D35B0(P_1D35B0 *o) {
+extern "C" void func_001D35B0(P_1D35B0 *o, s32 arg1) {
     s32 one = 1;
-    func_001C8910__001D35B0(o);
+    func_001C8910__001D35B0(o, arg1);
     o->f58 = 0;
     s32 w = o->owner();
     N_1D35B0 n;

@@ -27,12 +27,12 @@ extern "C" M2C_UNK **func_00464154(M2C_UNK **arg0) {
     return arg0;
 }
 
-extern "C" M2C_UNK func_0030ED1C__0046418C(void *) __asm__("func_0030ED1C");
+extern "C" M2C_UNK func_0030ED1C__0046418C(void *, s32) __asm__("func_0030ED1C");
 extern "C" M2C_UNK D_00671B60__0046418C __asm__("D_00671B60");
 
-extern "C" void func_0046418C(M2C_UNK **arg0) {
+extern "C" void func_0046418C(M2C_UNK **arg0, s32 arg1) {
     *arg0 = &D_00671B60__0046418C;
-    func_0030ED1C__0046418C(arg0);
+    func_0030ED1C__0046418C(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_0030F674__004641B4(s32, s32, M2C_UNK) __asm__("func_0030F674");

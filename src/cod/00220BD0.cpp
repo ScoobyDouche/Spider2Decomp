@@ -306,10 +306,11 @@ extern "C" M2C_UNK func_00221CBC__ext() __asm__("func_00221CBC");
 extern "C" s32 D_005E1CB8;
 extern "C" M2C_UNK D_0063DCB0;
 
+extern "C" M2C_UNK func_00221CBC__00221C64(void *) __asm__("func_00221CBC");
 extern "C" void func_00221C64(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_0063DCB0;
     if (D_005E1CB8 == 0) {
-        func_00221CBC__ext();
+        func_00221CBC__00221C64(arg0);
     }
     func_0021C164(arg0, arg1);
 }

@@ -137,12 +137,12 @@ done:
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCC34);
 #endif
 
-extern "C" M2C_UNK func_003D8F14__003CCC88(void *) __asm__("func_003D8F14");
+extern "C" M2C_UNK func_003D8F14__003CCC88(void *, s32) __asm__("func_003D8F14");
 extern "C" M2C_UNK D_0065C618__003CCC88 __asm__("D_0065C618");
 
-extern "C" void func_003CCC88(void *arg0) {
+extern "C" void func_003CCC88(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0065C618__003CCC88;
-    func_003D8F14__003CCC88(arg0);
+    func_003D8F14__003CCC88(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/003CCAC4", func_003CCCB0);

@@ -273,12 +273,12 @@ extern "C" void func_00337B0C(s32 arg0) {
 /* ghidra */
 typedef void code(...);
 extern "C" void func_00337AD4__00337B48(void *) __asm__("func_00337AD4");
-extern "C" void func_003394F8__00337B48() __asm__("func_003394F8");
+extern "C" void func_003394F8__00337B48(s32, s32) __asm__("func_003394F8");
 
-extern "C" void func_00337B48(s32 param_1) {
+extern "C" void func_00337B48(s32 param_1, s32 arg1) {
   int iVar1;
   
-  func_003394F8__00337B48();
+  func_003394F8__00337B48(param_1, arg1);
   func_00337AD4__00337B48(param_1);
   iVar1 = *(int *)param_1;
   (**(code **)(iVar1 + 0x62c))((int)(int *)param_1 + (int)*(short *)(iVar1 + 0x628));

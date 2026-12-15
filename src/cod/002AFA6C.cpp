@@ -205,9 +205,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B0970);
 
 extern "C" M2C_UNK func_002B0970__ext() __asm__("func_002B0970");
 
+extern "C" M2C_UNK func_002B0970__002B0A30(void *) __asm__("func_002B0970");
 extern "C" void func_002B0A30(void *arg0, s32, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg2;
-    func_002B0970__ext();
+    func_002B0970__002B0A30(arg0);
 }
 
 #ifdef NON_MATCHING

@@ -6,8 +6,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0021C208", func_0021C208);
 extern "C" M2C_UNK func_001ECDF4(s32, s32);
 extern "C" M2C_UNK func_0021DF08__ext() __asm__("func_0021DF08");
 
+extern "C" M2C_UNK func_0021DF08__0021C878(s32) __asm__("func_0021DF08");
 extern "C" void func_0021C878(s32 arg0, s32 arg1) {
-    func_0021DF08__ext();
+    func_0021DF08__0021C878(arg0);
     func_001ECDF4(arg0, arg1);
 }
 

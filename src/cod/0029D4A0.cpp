@@ -474,17 +474,17 @@ struct Q4 {
 };
 typedef s32 code_0029E670(...);
 extern "C" s64 D_005E0BE8[];
-extern "C" s32 func_0013E0E4__0029E670() __asm__("func_0013E0E4");
+extern "C" s32 func_0013E0E4__0029E670(s32) __asm__("func_0013E0E4");
 extern "C" s32 func_00419D04__0029E670(void *) __asm__("func_00419D04");
 
-extern "C" void func_0029E670() {
+extern "C" void func_0029E670(s32 arg0) {
     int *p;
     s32 r;
     s64 *a, *b;
     u32 i;
     u32 st[4];
 
-    p = (int *)func_0013E0E4__0029E670();
+    p = (int *)func_0013E0E4__0029E670(arg0);
     st[0] = (**(code_0029E670 **)(*p + 0x48c))((int)p + (int)*(short *)(*p + 0x488), 9);
     r = func_00419D04__0029E670(st);
     if (r != 0) {

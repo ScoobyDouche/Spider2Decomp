@@ -20,8 +20,9 @@ extern "C" s32 func_00356B90__a19() __asm__("func_00356B90");
 extern "C" s32 func_004326D8(s32, M2C_UNK);
 extern "C" s32 D_00608940;
 
+extern "C" s32 func_00356B90__00356A80(s32) __asm__("func_00356B90");
 extern "C" s32 func_00356A80(s32 arg0) {
-    if (func_00356B90__a19() != 0) {
+    if (func_00356B90__00356A80(arg0) != 0) {
         if (func_004326D8(D_00608940, 0x43) == 0) {
             func_00356B40__a18(arg0, 0);
             return 1;
