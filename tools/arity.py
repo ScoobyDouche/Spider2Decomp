@@ -60,7 +60,7 @@ def tables():
     return _TABLES
 
 
-def scan(fn, arity):
+def scan(fn, arity, fwd=None):
     """(ints read, floats read): the argument registers some path reads while they still hold what
     the caller passed. Every path is followed (2026-12-15: a straight scan took a register written
     on the first branch as never read: func_0051A720 reads $f12-$f15 only in some modes). A call
@@ -100,6 +100,10 @@ def scan(fn, arity):
                 st = run(k, st)
             st = run(k + 1, st)                         # the delay slot runs before the callee
             m = re.search(r"func_([0-9A-F]{8})", args)
+            if fwd is not None:
+                # still the caller's at a call whose callee may take them: possibly handed on
+                cap = 8 if op == "jalr" or not m else max(fwd[1].get(m.group(1), 8), arity.get(m.group(1), (8, 8))[0])
+                fwd[0].update(INT_ARGS.index(r[1]) + 1 for r in st if r[0] == "r" and INT_ARGS.index(r[1]) < cap)
             if op != "jalr" and m and m.group(1) in arity:
                 ni, nf = arity[m.group(1)]
                 read.update(r for r in [("r", x) for x in INT_ARGS[:ni]] + [("f", x) for x in FLT_ARGS[:nf]] if r in st)
@@ -162,6 +166,36 @@ def step(op, args, use, written):
     for r in rs[1:]:
         use(r)
     written.add(rs[0])
+
+
+def load_max():
+    """{func name: the most integer argument registers it can use}: what it reads, or still holds
+    untouched when it makes a virtual call (which may take them). Library functions included."""
+    path = ROOT / "build/arity_max.json"
+    if not path.exists() or path.stat().st_mtime < (ROOT / "build/arity.json").stat().st_mtime:
+        funcs = {}
+        for p in glob.glob(str(ROOT / "asm/nonmatchings/*/*/func_*.s")):
+            fn = parse(p)
+            if fn[0] and not any(op in (".word", "c1", "syscall") and False for op, _ in fn[0]):
+                funcs[Path(p).stem[5:]] = fn
+        ar = {k[5:]: v for k, v in load().items()}
+        for _ in range(4):                            # library functions' own counts
+            new = {a: scan(fn, ar) for a, fn in funcs.items() if a not in ar or int(a, 16) >= GAME_END}
+            if all(ar.get(a) == v for a, v in new.items()):
+                break
+            ar.update(new)
+        mx = {}
+        for _ in range(4):
+            nxt = {}
+            for a, fn in funcs.items():
+                got = set()
+                scan(fn, ar, (got, mx))
+                nxt[a] = max([ar[a][0], *got])
+            if nxt == mx:
+                break
+            mx = nxt
+        path.write_text(json.dumps({f"func_{a}": v for a, v in sorted(mx.items())}))
+    return json.loads(path.read_text())
 
 
 def load():

@@ -422,6 +422,7 @@ class Run:
             # a loop over a random count (func_00349920: a u16 from the heap): the
             # logs grew past 8 GB; skipped like a state over the instruction limit
             raise RuntimeError(f"instruction limit hit (call limit {MAX_CALLS})")
+        regs0 = [cpu.gpr[4 + i] & M32 for i in range(4)]
         target = cpu.pc & M32
         if target == self.entry:
             target = ORIG_ADDR[0]                  # recursion: same callee in both runs
@@ -436,6 +437,11 @@ class Run:
             ni_read, nf_read = arity()[name]
             ints += ["p"] * (ni_read - len(ints))
             nf = max(nf, nf_read)
+        mx = arity_max().get(name)
+        if mx is not None and mx < 8:
+            # no more than the callee can use at all (tools/arity.py load_max): a guessed prototype, or none
+            # (func_0058E6C8, rand(): $a0-$a3 compared), demanded the caller's leftovers in the rest
+            ints = ints[:mx] if kinds is not None else ["p"] * mx
         # a call of unknown arity (a virtual call) logs $a0-$a3, but the
         # register holding the call's own target (jalr $5) is no argument:
         # a wildcard, so the two runs' unrelated leftovers there don't differ
@@ -502,6 +508,9 @@ class Run:
         if prov is not None and (cpu.gpr[2] & M32) < 0x80000:
             prov[cpu.gpr[2] & M32] = ("call", self.calls - 1)
         cpu.fpr[0] = E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0]))
+        if getattr(self, "patch", None) is not None:
+            import fuzzcov
+            fuzzcov.after_call(self, regs0)
         cpu.pc = cpu.gpr[31] & M32
 
 
@@ -664,6 +673,17 @@ TGT = ("target",)       # see on_call
 _ARITY = {}
 
 
+_ARITY_MAX = {}
+
+
+def arity_max():
+    """func name -> the most integer argument registers it can use (tools/arity.py load_max)"""
+    if not _ARITY_MAX:
+        import arity as _a
+        _ARITY_MAX.update(_a.load_max())
+    return _ARITY_MAX
+
+
 def arity():
     """func name -> (int, float) argument registers the game's code reads (build/arity.json)."""
     if not _ARITY:
@@ -752,6 +772,7 @@ def compare(a, b, ret):
     return None
 
 
+FUZZ_GOAL, FUZZ_SECONDS = 0.97, float(__import__("os").environ.get("SM2_FUZZ_S", 20))
 SPARSE = [False]
 REPAIR = [False]
 LAST_TRACE = [None]       # run_orig: repair the original's near-null faults (check()'s last low-cover retry)
@@ -823,7 +844,7 @@ def reads_count(name):
 
 def preload():
     """Fill the per-process tables; call before forking workers, which then share them."""
-    caller_return_types(), callee_returns(), arity(), R.protos()
+    caller_return_types(), callee_returns(), arity(), arity_max(), R.protos()
 
 
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
@@ -934,7 +955,7 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     need = min(16, seeds)                          # states the original must finish
     last = seeds
     orig = draft = None
-    runs = []
+    runs, novel = [], []                           # novel: the seeds that reached new code (mutated ones negative)
     for seed in range(1, 4 * seeds + 1):
         # past the usual seeds only while too few states finished (the original
         # skips many of them: garbage pointers, endless loops)
@@ -984,6 +1005,8 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         if why:
             return Result("fail", f"seed {seed}: {why}", seeds=ran)
         ran += 1
+        if seed_trace - trace:
+            novel.append(seed)
         trace |= seed_trace
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
@@ -1026,11 +1049,47 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         if why:
             return Result("fail", f"seed {seed} (mutated): {why}", seeds=ran)
         ran += 1
+        if seed_trace - trace:
+            novel.append(-seed)
         trace |= seed_trace
         stale = 0 if len(trace) > before else stale + 1
         cover = cov()
         if ran >= need and (cover >= 1.0 or stale >= 64):
             break
+    if ran and cover < FUZZ_GOAL and extra:
+        # branches no random state takes: change what they read (tools/fuzzcov.py)
+        import fuzzcov
+        ram_free(*runs)
+        runs.clear()
+        orig = draft = ram = None
+        consts = consts or harvest(insns)[0]
+        bases = {}
+
+        def make(s, is_draft):
+            if s not in bases:
+                if len(bases) >= 3:
+                    _POOL.append((bases.pop(next(iter(bases))), set()))
+                b = base_ram(abs(s), image)
+                if s < 0:
+                    mutate(b, -s, consts, globs, strides)
+                bases[s] = b
+            return Run(ram_copy(bases[s]), *((entry, text) if is_draft else (addr, size)), abs(s), name,
+                       funcs if is_draft else None, consts=consts if s < 0 else None)
+        make.ret = ret
+        # the addresses its code names too: `obj->type == &D_005DF688` (func_0012C8F4)
+        named = sorted({int(x, 16) for _, _, args in insns for y in args
+                        for x in re.findall(r"\b(?:D|B|func)_([0-9A-F]{8})\b", y)})
+        why, more_ran = fuzzcov.explore(sys.modules[__name__], make, 
+                                        novel[-24:] + [1, 2, 3, -301, -302, -303], insns,
+                                        lambda pc: addr <= pc < addr + size, trace, consts + named, FUZZ_GOAL,
+                                        min(limit, 100_000), FUZZ_SECONDS)
+        for b in bases.values():
+            if len(_POOL) < 6:
+                _POOL.append((b, set()))
+        ran += more_ran
+        cover = cov()
+        if why:
+            return Result("fail", why, seeds=ran)
     if ran < need:                                 # still too few states the original finishes
         return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
     LAST_TRACE[0] = trace                          # for diagnosis: what the passing states ran

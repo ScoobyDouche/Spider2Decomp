@@ -1,0 +1,258 @@
+"""Coverage-guided states for tools/eqcheck.py.
+
+Random heaps rarely satisfy `if (obj->kind == 7 && (flags & 0x40))`, so a correct draft stopped at
+"all seeds agree, 47% of the code ran" (a third of all drafts, 2026-12-15). Here the original is run
+with its reads recorded; for a branch with a side that never ran, one of the values read just before
+it (memory, a callee's result or what it left in a stack object, an argument) is changed, and the
+state is kept if it reaches new code. Each state that does, and that the original finishes, is run
+by the draft too and compared like any other: this only adds tests.
+
+A patch is {key: value}, the same in both runs:
+  ("mem", k, addr, n)    n bytes at addr, once k calls have returned (a callee overwrites what its
+                         pointer arguments reach, so a later read needs a later patch)
+  ("stk", k, i, off, n)  n bytes at off in the stack object call k got as argument i
+  ("call", k) ("fcall", k)  call k's result in $v0 / $f0
+  ("arg", i) ("farg", i)    the function's own arguments"""
+import random
+import re
+import struct
+import time
+
+import ee as E
+import rc_test as R
+
+M32 = 0xFFFFFFFF
+FILL = 0xA5
+
+
+def branches(insns):
+    """{pc of a conditional branch or table jump: its successors ([] if unknown)}"""
+    out = {}
+    for pc, op, a in insns:
+        if op.startswith("b") and op not in ("b", "bal", "break") and a:
+            m = re.search(r"\.L([0-9A-F]{8})", a[-1])
+            if m:
+                out[pc] = (int(m.group(1), 16), pc + 8)
+        elif op == "jr" and a and a[0] not in ("$31", "$ra"):
+            out[pc] = ()
+    return out
+
+
+class Trace(set):
+    """The executed pcs; at each branch, what was read last."""
+
+    def __init__(self, br, recent):
+        super().__init__()
+        self.br, self.recent, self.at = br, recent, {}
+
+    def add(self, pc):
+        set.add(self, pc)
+        if pc in self.br:
+            self.at[pc] = self.recent[-12:]
+
+
+def apply(run, k):
+    """The patches due once k calls have returned (memory only)"""
+    for key, v in run.patch_by.get(k, ()):
+        run.cpu.wr(key[2], key[3], v)
+
+
+def arm(run, patch):
+    """Give a fresh eqcheck.Run its patches"""
+    run.patch_by, run.patch = {}, patch
+    for key, v in patch.items():
+        if key[0] == "mem":
+            run.patch_by.setdefault(key[1], []).append((key, v))
+        elif key[0] == "arg":
+            run.cpu.gpr[4 + key[1]] = v & M32
+        elif key[0] == "farg":
+            run.cpu.fpr[12 + key[1]] = v & M32
+    apply(run, 0)
+
+
+def after_call(run, args):
+    """eqcheck.Run.on_call's end: call number run.calls - 1 has returned; `args` its $a0-$a3"""
+    k = run.calls - 1
+    p = run.patch
+    if ("call", k) in p:
+        run.cpu.gpr[2] = E.sx32(p[("call", k)])
+    if ("fcall", k) in p:
+        run.cpu.fpr[0] = p[("fcall", k)] & M32
+    for key, v in p.items():
+        if key[0] == "stk" and key[1] == k:
+            at = (args[key[2]] + key[3]) & 0x1FFFFFFF
+            # only bytes nothing has set (a 32-byte block can reach past the object, onto saved registers)
+            if at + key[4] <= len(run.cpu.ram) and run.cpu.ram[at:at + key[4]] == bytes([FILL]) * key[4]:
+                run.cpu.wr(at, key[4], v)
+    apply(run, run.calls)
+    rec = getattr(run, "rec", None)
+    if rec is not None:
+        rec.recent += [("call", k), ("fcall", k)]
+        rec.vals[("call", k)], rec.vals[("fcall", k)] = run.cpu.gpr[2] & M32, run.cpu.fpr[0]
+        rec.stk += [(args[i], k, i) for i in range(4) if rec.lo <= args[i] < rec.hi]
+
+
+class Recorder:
+    def __init__(self, run, br, writable, scratch, stack):
+        self.recent = [("arg", i) for i in range(4)]
+        self.vals = {("arg", i): run.cpu.gpr[4 + i] & M32 for i in range(8)}
+        self.vals.update({("farg", i): run.cpu.fpr[12 + i] for i in range(4)})
+        self.stk, (self.lo, self.hi), self.rodata = [], stack, []
+        run.rec = self
+        cpu, rd0 = run.cpu, run.cpu.rd
+        recent, vals = self.recent, self.vals
+
+        def rd(a, n):
+            v = rd0(a, n)
+            p = a & 0x1FFFFFFF
+            if n > 8:
+                return v
+            if self.lo <= p < self.hi:
+                for base, k, i in reversed(self.stk):
+                    if base <= p < base + 64:
+                        if v == int.from_bytes(bytes([FILL]) * n, "little"):
+                            key = ("stk", k, i, p - base, n)
+                            recent.append(key)
+                            vals[key] = v
+                        break
+            elif scratch[0] <= p < scratch[1]:
+                pass
+            elif p >= writable[-1][1] or any(lo <= p < hi for lo, hi in writable):
+                key = ("mem", run.calls, p, n)
+                recent.append(key)
+                vals[key] = v
+            elif n == 4 and 0x580000 <= p:
+                self.rodata.append(v)                       # a literal it compares with
+            return v
+        cpu.rd = rd
+        cpu.trace = self.trace = Trace(br, recent)
+
+
+def value(rng, key, old, rec, consts, pool):
+    """Something for `key` to hold that a comparison may be waiting for"""
+    n = key[-1] if key[0] in ("mem", "stk") else 4
+    x = rng.random()
+    if n == 8:
+        same = [v for k, v in rec.vals.items() if k != key and k[0] in ("mem", "stk") and k[-1] == 8]
+        return rng.choice(same) if same and x < 0.7 else rng.getrandbits(64) if x < 0.85 else 0
+    if key[0] in ("farg", "fcall") or x < 0.12:
+        f = E.b2f(rng.choice(pool)) if pool else 1.0
+        f = rng.choice([f, f * 1.5, f * 0.5, f + 1, f - 1, -f, 0.0, 1.0, -1.0, 1e6, -1e6])
+        return E.f2b(f) & M32
+    if x < 0.34:
+        v = rng.choice(consts)
+    elif x < 0.44:
+        v = old ^ rng.choice(consts)                        # `flags & 4`
+    elif x < 0.50:
+        v = old ^ (1 << rng.randrange(8 * n))
+    elif x < 0.58:
+        v = rng.choice([0, 0, 1, M32, 2])
+    elif x < 0.72:
+        v = R.HEAP + 0x1000 * rng.randrange(1, 48)
+    elif x < 0.80:
+        v = rng.randrange(0, 40)
+    elif x < 0.93:
+        v = rng.choice(list(rec.vals.values())[-24:]) + rng.choice([0, 0, 0, 1, -1])
+    else:
+        v = (old + rng.choice([1, -1, 4, -4, 16, 0x100])) & M32
+    return v & ((1 << (8 * n)) - 1)
+
+
+def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=20.0, tries=3000):
+    """Add covering states. make(state) -> a fresh Run of (original?, seed) as `make(seed, draft)`;
+    `trace`: pcs the agreeing states ran (grows). Returns (why it fails or None, states compared)."""
+    br = branches(insns)
+    rng = random.Random(0xC0F)
+    reach, corpus, ran, t0, tried = set(trace), [], 0, time.time(), {}
+    stack = (Q.STACK_LO, R.SP)
+    scratch = (Q.SCRATCH, Q.SCRATCH + 0x100000)
+    total = len(insns)
+
+    def execute(seed, patch):
+        run = make(seed, False)
+        arm(run, patch)
+        rec = Recorder(run, br, Q.WRITABLE, scratch, stack)
+        try:
+            run.cpu.run(limit)
+            ok = True
+        except (RuntimeError, ArithmeticError, struct.error, IndexError, OverflowError):
+            ok = False
+        finally:
+                run.cpu.__dict__.pop("rd", None)
+        # what follows each 8-byte value read: names and hashes are compared 32 bytes at a time
+        rec.block = {k: bytes(run.cpu.ram[k[2]:k[2] + 32]) for k in rec.recent[-40:] if k[0] == "mem" and k[-1] == 8}
+        return run, rec, ok
+
+    def note(seed, patch, rec, ok):
+        corpus.append((seed, patch, rec, ok))
+        if len(corpus) > 400:
+            del corpus[40:80]
+
+    for seed in seeds:
+        run, rec, ok = execute(seed, {})
+        reach |= rec.trace
+        note(seed, {}, rec, ok)
+        Q.ram_free(run)
+    for _ in range(tries):
+        if time.time() - t0 > seconds or sum(1 for pc in trace if inside(pc)) >= goal * total:
+            break
+        front = [pc for pc, s in br.items() if pc in reach and (not s or any(x not in reach for x in s)
+                                                                or any(x not in trace for x in s))]
+        known = set().union(*(c[2].trace.at for c in corpus)) if _ % 16 == 0 or not front else known
+        front = [pc for pc in front if pc in known]
+        if not front:
+            break
+        # the branch tried least, from a state that got to it
+        pc = min(rng.sample(front, min(4, len(front))), key=lambda p: tried.get(p, 0))
+        tried[pc] = tried.get(pc, 0) + 1
+        have = [c for c in corpus if pc in c[2].trace.at]
+        if not have:
+            continue
+        # prefer states the original finishes; a faulting one gets its last read repaired
+        good = [c for c in have if c[3]]
+        seed, patch, rec, ok = rng.choice((good or have)[-8:])
+        new = dict(patch)
+        for _m in range(1 if rng.random() < 0.65 else 2):
+            keys = rec.trace.at[pc] if ok or rng.random() < 0.5 else rec.recent[-5:]
+            if rng.random() < 0.08:
+                keys = [("arg", i) for i in range(4)] + [("farg", i) for i in range(2)]
+            if not keys:
+                break
+            key = keys[-1 - min(int(rng.expovariate(0.45)), len(keys) - 1)]
+            other = [b for k, b in rec.block.items() if k != key] if key[0] in ("mem", "stk") and key[-1] == 8 else []
+            if other and rng.random() < 0.6:
+                b = rng.choice(other)                  # `name == other_name`: the whole 32 bytes
+                base = key[2] if key[0] == "mem" else key[3]
+                for q in range(4):
+                    k2 = ("mem", key[1], base + 8 * q, 8) if key[0] == "mem" else ("stk", key[1], key[2], base + 8 * q, 8)
+                    new[k2] = int.from_bytes(b[8 * q:8 * q + 8], "little")
+            elif not ok and rng.random() < 0.6 and key[0] != "fcall":
+                new[key] = R.HEAP + 0x1000 * rng.randrange(1, 48)        # a garbage pointer: a good one
+            else:
+                new[key] = value(rng, key, new.get(key, rec.vals.get(key, 0)), rec, consts,
+                                 rec.rodata[-12:] + R.FLOATS)
+        run, rec2, ok2 = execute(seed, new)
+        fresh = rec2.trace - trace if ok2 else rec2.trace - reach
+        reach |= rec2.trace
+        if not any(inside(x) for x in fresh):
+            Q.ram_free(run)
+            continue
+        note(seed, new, rec2, ok2)
+        if ok2:
+            d = make(seed, True)
+            d.peer = run
+            arm(d, new)
+            why = None
+            try:
+                d.cpu.run(limit * 4)
+            except Exception as e:
+                why = f"draft {type(e).__name__}: {e}"[:200]
+            why = why or Q.compare(run, d, make.ret)
+            Q.ram_free(run, d)
+            if why:
+                return f"seed {seed} + {len(new)} patches: {why}", ran
+            ran += 1
+            trace |= set(rec2.trace)
+        else:
+            Q.ram_free(run)
+    return None, ran

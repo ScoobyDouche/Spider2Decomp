@@ -701,7 +701,8 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 continue
             if unknown and not (passed and passed[0] < 4) and parity is not None and k >= max(parity, 1):
                 continue
-            if reads is not None and k < 8 and k >= reads[0]:
+            mx = Q.arity_max().get(f"func_{o[0]:08X}", 8)
+            if reads is not None and k < 8 and k >= max(reads[0], mx if mx < 8 else 0):
                 continue
             j = k                                  # where ARM has the EE's k-th integer argument
             if cwords and o[0] in cwords:
