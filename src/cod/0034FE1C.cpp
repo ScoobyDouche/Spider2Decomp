@@ -2,14 +2,15 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0, fparg1, fparg2, fparg3 on to func_0051C0A4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 102/102 seeds, cover 0.99 */
 /* hand repair: vcall takes two floats (f12/f13) from the stack result; frame at original offsets */
 extern "C" f32 D_006520B8__0034FE1C __asm__("D_006520B8");
 extern "C" u8 *D_005E5440__0034FE1C __asm__("D_005E5440");
-extern "C" void func_0051C0A4__0034FE1C(void *, void *) __asm__("func_0051C0A4");
+extern "C" void func_0051C0A4__0034FE1C(void *, void *, f32, f32, f32, f32) __asm__("func_0051C0A4");
 extern "C" void func_00579568__0034FE1C(void *, void *, void *) __asm__("func_00579568");
 
-extern "C" void func_0034FE1C(u8 *p, s32 flag) {
+extern "C" void func_0034FE1C(u8 *p, s32 flag, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
     u8 fr[0x50] __attribute__((aligned(16)));
     f32 *a = (f32 *)fr;
     f32 *b = (f32 *)(fr + 0x10);
@@ -19,7 +20,7 @@ extern "C" void func_0034FE1C(u8 *p, s32 flag) {
     b[1] = *(f32 *)(p + 0xf4);
     b[2] = *(f32 *)(p + 0xf8);
     b[3] = k;
-    func_0051C0A4__0034FE1C(a, b);
+    func_0051C0A4__0034FE1C(a, b, fparg0, fparg1, fparg2, fparg3);
     u8 *vt = *(u8 **)(p + 0x4c);
     ((void (*)(void *, f32, f32))*(void **)(vt + 0xfc))(p + *(s16 *)(vt + 0xf8), a[0], a[1]);
     if (flag != 0) return;

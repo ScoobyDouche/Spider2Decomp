@@ -39,21 +39,22 @@ extern "C" void func_0033C36C(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0, fparg1 on to func_00316624 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
 extern "C" int D_00611F74;
 extern "C" int D_00612008;
-extern "C" s32 func_00316624__0033C388(s32, s32) __asm__("func_00316624");
+extern "C" s32 func_00316624__0033C388(s32, s32, f32, f32) __asm__("func_00316624");
 
-extern "C" void func_0033C388(s64 param_1) {
+extern "C" void func_0033C388(s64 param_1, f32 fparg0, f32 fparg1) {
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   s64* (&apuStack_20)[4] = *(s64* (*)[4])(_frame + 0x0);
   
   apuStack_20[0] = (s64 *)(D_00612008 + 7U & 0xfffffff8);
   D_00612008 = (int)apuStack_20[0] + (D_00611F74 + 2) * 4;
   *apuStack_20[0] = 0;
-  func_00316624__0033C388(param_1,apuStack_20);
+  func_00316624__0033C388(param_1,apuStack_20, fparg0, fparg1);
   return;
 }
 #else

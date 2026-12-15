@@ -441,61 +441,9 @@ extern "C" void func_003BDB30(u32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDB30);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.92 */
-/* ghidra */
-typedef void code(...);
-extern "C" int D_005E38F0;
-extern "C" void func_003BC2EC__003BDBF0() __asm__("func_003BC2EC");
-
-extern "C" void func_003BDBF0() {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar2 = 0x7f;
-  iVar3 = 0;
-  do {
-    iVar2 = iVar2 + -1;
-    iVar1 = iVar3 + D_005E38F0;
-    iVar3 = iVar3 + 0x50;
-    if (*(int *)(iVar1 + 0x4c) != 0) {
-      func_003BC2EC__003BDBF0();
-    }
-  } while (-1 < iVar2);
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDBF0);
-#endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.92 */
-/* ghidra */
-typedef void code(...);
-extern "C" int D_005E38F0;
-extern "C" void func_003BC31C__003BDC50() __asm__("func_003BC31C");
-
-extern "C" void func_003BDC50() {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar2 = 0x7f;
-  iVar3 = 0;
-  do {
-    iVar2 = iVar2 + -1;
-    iVar1 = iVar3 + D_005E38F0;
-    iVar3 = iVar3 + 0x50;
-    if (*(int *)(iVar1 + 0x4c) != 0) {
-      func_003BC31C__003BDC50();
-    }
-  } while (-1 < iVar2);
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BDC50);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1138,13 +1138,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_005619D8);
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00561DE8);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_00561DE8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__00562278(...);
-extern "C" s32 func_00561DE8__00562278(s32, s32, s32, s32) __asm__("func_00561DE8");
+extern "C" s32 func_00561DE8__00562278(s32, s32, s32, s32, f32) __asm__("func_00561DE8");
 
 extern "C" void func_00562278(s32 param_1,s32 param_2,float *param_3,s32 param_4,
-                  s32 param_5) {
+                  s32 param_5, f32 fparg0) {
   float *pfVar1;
   float *pfVar2;
   float fVar3;
@@ -1156,7 +1157,7 @@ extern "C" void func_00562278(s32 param_1,s32 param_2,float *param_3,s32 param_4
   float fVar9;
   float fVar10;
   
-  func_00561DE8__00562278(param_1,param_2,param_4,param_5);
+  func_00561DE8__00562278(param_1,param_2,param_4,param_5, fparg0);
   fVar6 = *param_3;
   pfVar1 = (float *)param_2;
   fVar5 = param_3[1];

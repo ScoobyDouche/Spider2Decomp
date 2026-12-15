@@ -225,6 +225,7 @@ def main():
         tmp.write_text(json.dumps({"done": sorted(done), "passed": passed}))
         tmp.replace(PROGRESS)               # atomic: a kill mid-write keeps the old file
 
+    Q.preload()
     with Pool(M.JOBS, maxtasksperchild=8) as pool:
         jobs = [(n, c, seeds, min_cover) for n, c in sorted(cands.items()) if n not in done]
         total = len(cands) + len(done)
@@ -345,6 +346,7 @@ def recheck():
             by_file[f] = names
     from collections import Counter
     c = Counter()
+    Q.preload()
     with Pool(M.JOBS, maxtasksperchild=8) as pool:
         for res in pool.imap_unordered(_recheck_file, by_file.values()):
             for n, what in res:

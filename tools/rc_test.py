@@ -62,7 +62,33 @@ def heap_word(x):
     return FLOATS[(x >> 8) & 7]
 
 
+_HEAP_CACHE = ROOT / "build/heap_cache"
+
+
 def xorshift_fill(ram, seed):
+    """Fill the heap from the PRNG. The bytes depend only on the seed and the heap mode, so they
+    are kept on disk: generating them was ~40% of an equivalence check's time."""
+    mode = "t" if TIGHT_HEAP[0] else "p" if POINTER_HEAP[0] else "n"
+    f = _HEAP_CACHE / f"{mode}{seed}.bin"
+    try:
+        data = f.read_bytes()
+        if len(data) == HEAP_LEN:
+            ram[HEAP:HEAP + HEAP_LEN] = data
+            return
+    except OSError:
+        pass
+    _xorshift_gen(ram, seed)
+    try:
+        import os
+        _HEAP_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}")
+        tmp.write_bytes(bytes(ram[HEAP:HEAP + HEAP_LEN]))
+        tmp.replace(f)                   # atomic: parallel workers share the folder
+    except OSError:
+        pass
+
+
+def _xorshift_gen(ram, seed):
     x = seed or 1
     for p in range(HEAP, HEAP + HEAP_LEN, 4):
         x ^= (x << 13) & 0xFFFFFFFF

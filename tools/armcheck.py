@@ -19,6 +19,7 @@ differences are the port's, not the decomp's.
     .venv/bin/python3 tools/armcheck.py FUNC [FILE.cpp]   # default: build/repair/FUNC.cpp, else src's NON_MATCHING block
     .venv/bin/python3 tools/armcheck.py FUNC FUNC ...    # a batch, one line each
 """
+import gc
 import glob
 import hashlib
 import os
@@ -252,6 +253,8 @@ def states(name, need=24, seeds=64):
             _flag(k)[0] = True
         try:
             for seed in range(1, 4 * seeds + 1):
+                orig = cpu = got = None
+                gc.collect()                       # the last state's RAM images (eqcheck.check)
                 ram = Q.base_ram(seed, b"")
                 got = {}
 
@@ -581,7 +584,7 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
-def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset()):
+def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset(), fzero=False):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
                 4: f"VU0 macro op {r['fpc']:08x} (no port VU0 interpreter here)"}[r["status"]]
@@ -658,6 +661,10 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 wi, gi = int.from_bytes(w, "little"), int.from_bytes(g, "little")
                 if floatish(wi) and floatish(gi) and R.feq(wi, gi):
                     continue
+                # 0.0 against -0.0 where the function does float arithmetic: the sign of a zero sum
+                # depends on the rounding mode (EE: toward zero). The PS2 check compared the word exactly.
+                if fzero and {wi, gi} == {0, 0x80000000}:
+                    continue
                 # a stack fill (both checkers' 0xa5) copied out: the code stored a local it
                 # never set (func_00345508's w, garbage in the game too); the PS2 check
                 # compared that word against the original with the same frame
@@ -726,6 +733,7 @@ def check(name, cpp, need=24):
         ret = set()
     per_site = site_arities(name, cpp, insns)
     fjunk = float_junk(name, insns)
+    fzero = any(re.match(r"(add|sub|mul|neg|div)a?\.s$|m(add|sub)a?\.s$|v(add|sub|mul|madd|msub)", op) for _, op, _ in insns)
     lits = frozenset(re.findall(r'"((?:[^"\\]|\\.)*)"', target_text(name, cpp)))
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
@@ -743,7 +751,7 @@ def check(name, cpp, need=24):
         res = read_out(op, len(sts))
     for i, (s, x) in enumerate(zip(sts, res)):
         own = target_text(name, cpp)
-        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits)
+        why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits, fzero)
         if why:
             return "fail", f"state {i} {s['mode']}: {why}"
     return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"

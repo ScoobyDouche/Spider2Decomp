@@ -2,13 +2,14 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_00388500 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.79 */
 extern "C" M2C_UNK func_0030AD58__00386B6C(void *) __asm__("func_0030AD58");
 extern "C" M2C_UNK func_0030B3C0__00386B6C(void *) __asm__("func_0030B3C0");
 extern "C" s32 func_00387634__00386B6C(void *, s32, M2C_UNK, M2C_UNK) __asm__("func_00387634");
 extern "C" M2C_UNK func_0038802C__00386B6C(void *) __asm__("func_0038802C");
 extern "C" M2C_UNK func_003880D8__00386B6C(void *) __asm__("func_003880D8");
-extern "C" M2C_UNK func_00388500__00386B6C(void *) __asm__("func_00388500");
+extern "C" M2C_UNK func_00388500__00386B6C(void *, f32) __asm__("func_00388500");
 extern "C" M2C_UNK func_00388560__00386B6C(void *, f32) __asm__("func_00388560");
 extern "C" M2C_UNK func_00388A1C__00386B6C(s32, f32) __asm__("func_00388A1C");
 extern "C" M2C_UNK func_003894EC__00386B6C(s32, s32) __asm__("func_003894EC");
@@ -78,7 +79,7 @@ extern "C" void func_00386B6C(void *arg0, f32 fparg0) {
     void *temp_3_3;
     void *var_20;
 
-    func_00388500__00386B6C(arg0);
+    func_00388500__00386B6C(arg0, fparg0);
     if ((M2C_FIELD(arg0, s32 *, 0x4EE4) < 0) && (D_005E2710__00386B6C != NULL)) {
         temp_2 = M2C_FIELD(D_005E2710__00386B6C, void **, 0x1C8);
         if (temp_2 != NULL) {

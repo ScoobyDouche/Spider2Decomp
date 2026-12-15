@@ -15,6 +15,7 @@ of RAM outside the stack, and the callee-saved registers.
     .venv/bin/python3 tools/eqcheck.py FUNC FILE.cpp [-n SEEDS]
     .venv/bin/python3 tools/eqcheck.py --self-sample N [SEED]   # matched functions vs their own C++
 """
+import gc
 import glob
 import hashlib
 import random
@@ -98,6 +99,49 @@ def own_returns(name, cpp, insns):
 _CALLER_RET = None
 
 
+def _asm_result_readers():
+    """Functions whose result some asm caller reads ($2 after the call, before writing it).
+    Reading all ~20,000 asm files takes ~10 s, so the answer is kept in build/ until one changes."""
+    import json, os
+    files = sorted((ROOT / "asm/nonmatchings").glob("*/*/*.s"))
+    key = [len(files), max((os.stat(f).st_mtime_ns for f in files), default=0)]
+    cache = ROOT / "build/asm_result_readers.json"
+    try:
+        c = json.loads(cache.read_text())
+        if c["key"] == key:
+            return c["names"]
+    except (OSError, ValueError, KeyError):
+        pass
+    out = set()
+    for f in files:
+        text = f.read_text()
+        if "jal " not in text:
+            continue
+        ins = re.findall(r"^[ \t]*/\*[^*]*\*/[ \t]+(\w[\w.]*)[ \t]*([^\n]*)$", text, re.M)   # [ \t]: a bare nop must not take the next line as operands
+        for i, (op, ops) in enumerate(ins):
+            if op != "jal":
+                continue
+            callee = ops.strip()
+            for op2, ops2 in ins[i + 2:i + 8]:
+                regs = [r.strip() for r in re.split(r",", re.sub(r"\s*#.*", "", ops2))]
+                if not regs or not regs[0]:
+                    continue
+                if op2 in ("jal", "jalr") or re.match(r"^(b|j)", op2):
+                    if any(re.search(r"\$2\b", r) for r in regs):
+                        out.add(callee)
+                    break
+                srcs = regs if re.match(r"^(s[bhwdq]|swc1|sdc1|sqc2)$|^(mt|ctc)", op2) else regs[1:]
+                if any(re.search(r"\$2\b", r) for r in srcs):
+                    out.add(callee)
+                    break
+                if re.fullmatch(r"\$2", regs[0]):
+                    break
+    tmp = cache.with_suffix(f".{os.getpid()}")
+    tmp.write_text(json.dumps({"key": key, "names": sorted(out)}))
+    tmp.replace(cache)
+    return sorted(out)
+
+
 def caller_return_types():
     """func name -> the non-void return types the C++ sources declare it with
     (their extern "C" ... func_X__CALLER(...) prototypes)."""
@@ -113,30 +157,8 @@ def caller_return_types():
                 # no evidence of a result (func_0044B3C8 is void)
                 if t not in ("void", "M2C_UNK"):
                     _CALLER_RET.setdefault(m.group(2), set()).add(t)
-        # asm callers that read $2 after the call before writing it
-        for f in (ROOT / "asm/nonmatchings").glob("*/*/*.s"):
-            text = f.read_text()
-            if "jal " not in text:
-                continue
-            ins = re.findall(r"^[ \t]*/\*[^*]*\*/[ \t]+(\w[\w.]*)[ \t]*([^\n]*)$", text, re.M)   # [ \t]: a bare nop must not take the next line as operands
-            for i, (op, ops) in enumerate(ins):
-                if op != "jal":
-                    continue
-                callee = ops.strip()
-                for op2, ops2 in ins[i + 2:i + 8]:
-                    regs = [r.strip() for r in re.split(r",", re.sub(r"\s*#.*", "", ops2))]
-                    if not regs or not regs[0]:
-                        continue
-                    if op2 in ("jal", "jalr") or re.match(r"^(b|j)", op2):
-                        if any(re.search(r"\$2\b", r) for r in regs):
-                            _CALLER_RET.setdefault(callee, set()).add("int")
-                        break
-                    srcs = regs if re.match(r"^(s[bhwdq]|swc1|sdc1|sqc2)$|^(mt|ctc)", op2) else regs[1:]
-                    if any(re.search(r"\$2\b", r) for r in srcs):
-                        _CALLER_RET.setdefault(callee, set()).add("int")
-                        break
-                    if re.fullmatch(r"\$2", regs[0]):
-                        break
+        for callee in _asm_result_readers():      # asm callers
+            _CALLER_RET.setdefault(callee, set()).add("int")
     return _CALLER_RET
 
 
@@ -197,6 +219,9 @@ def site_states(insns):
     return _stale_flow(insns, 8, full=True)
 
 
+_FNOWRITE = {"swc1", "sdc1", "sqc2", "mfc1", "cfc1", "swl", "swr", "sw", "sd", "sq", "sb", "sh"}
+
+
 def _stale_flow(insns, own_ints=8, full=False):
     at = {pc: k for k, (pc, _, _) in enumerate(insns)}
     n = len(insns)
@@ -207,6 +232,13 @@ def _stale_flow(insns, own_ints=8, full=False):
             m = re.fullmatch(r"\$(\d+)", args[0])
             if m and 4 <= int(m.group(1)) <= 11:
                 return int(m.group(1))
+        # float argument registers ($f12-$f19, keys "f12".."f19"): mtc1/ctc1 write their
+        # second operand; stores, compares and moves out don't write one
+        if args and op not in _FNOWRITE and not op.startswith("c.") and not op.startswith("bc1"):
+            reg = args[1] if op in ("mtc1", "ctc1") and len(args) > 1 else args[0]
+            m = re.fullmatch(r"\$f(\d+)", reg)
+            if m and 12 <= int(m.group(1)) <= 19:
+                return f"f{m.group(1)}"
         return None
 
     def apply(st, k, clobber=False):
@@ -215,7 +247,7 @@ def _stale_flow(insns, own_ints=8, full=False):
         if r is not None:
             st[r] = frozenset("W")
         if clobber:
-            for r in range(4, 12):
+            for r in list(range(4, 12)) + [f"f{i}" for i in range(12, 20)]:
                 st[r] = frozenset("C")
         return st
 
@@ -240,6 +272,7 @@ def _stale_flow(insns, own_ints=8, full=False):
         return [(k + 1, lambda st: apply(st, k))]
 
     entry = {r: frozenset("E" if r - 4 < own_ints else "C") for r in range(4, 12)}
+    entry.update({f"f{i}": frozenset("E") for i in range(12, 20)})
     state, work = {0: entry}, [0]
     while work:
         k = work.pop()
@@ -690,7 +723,25 @@ def reads_count(name):
     return False
 
 
+def preload():
+    """Fill the per-process tables; call before forking workers, which then share them."""
+    caller_return_types(), callee_returns(), arity(), R.protos()
+
+
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
+    """_check_modes with the garbage collector kept on the runs: a Run and its EE point at each
+    other, so every state left two 32 MB RAM images behind until a collection happened to come
+    (553 functions ran into the workers' 3 GB cap, 2026-12-15). Frozen, the tables loaded so far
+    are not rescanned, and a collection per state (see _check) costs next to nothing."""
+    gc.collect()
+    gc.freeze()
+    try:
+        return _check_modes(name, cpp, seeds, limit, extra, want)
+    finally:
+        gc.unfreeze()
+
+
+def _check_modes(name, cpp, seeds, limit, extra, want):
     if reads_count(name):
         return Result("unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand")
     r = _check(name, cpp, seeds, limit, extra, want)
@@ -790,6 +841,8 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         if seed > seeds and ran >= need:
             break
         last = seed
+        orig = draft = ram = None
+        gc.collect()                               # the last state's RAM images
         # lwl/lwr code: every 4th state with misaligned argument pointers,
         # every 4th with misaligned pointers in the heap
         ram = base_ram(seed, image, misalign=unaligned and seed % 4 == 3)
@@ -843,6 +896,8 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
                       and re.fullmatch(r"0x[0-9A-F]+|\d+", a[2]) and 4 <= int(a[2], 0) <= 0x100
                       and int(a[2], 0) % 4 == 0}) or [4]
     for seed in range(last + 1, last + 1 + (extra if more else 0)):
+        orig = draft = ram = None
+        gc.collect()
         ram = base_ram(seed, image)
         mutate(ram, seed, consts, globs, strides)
         def build(ram, seed=seed):

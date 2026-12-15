@@ -114,6 +114,7 @@ extern "C" void func_0033C1C4(M2C_UNK **arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0, fparg1 on to func_00316624 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code__0033C1EC {
@@ -132,9 +133,9 @@ struct code__0033C1EC {
 extern "C" int D_00611F74__0033C1EC __asm__("D_00611F74");
 extern "C" int D_00612008__0033C1EC __asm__("D_00612008");
 extern "C" u32 D_006093C8__0033C1EC __asm__("D_006093C8");
-extern "C" s32 func_00316624__0033C1EC(s32, s32) __asm__("func_00316624");
+extern "C" s32 func_00316624__0033C1EC(s32, s32, f32, f32) __asm__("func_00316624");
 
-extern "C" void func_0033C1EC(int param_1) {
+extern "C" void func_0033C1EC(int param_1, f32 fparg0, f32 fparg1) {
   int iVar1;
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   u64* (&apuStack_20)[4] = *(u64* (*)[4])(_frame + 0x0);
@@ -145,7 +146,7 @@ extern "C" void func_0033C1EC(int param_1) {
   iVar1 = D_006093C8__0033C1EC * 4;
   *apuStack_20[0] = (s64)(1 << (D_006093C8__0033C1EC & 0x1f)) | *apuStack_20[0];
   *(int *)((int)apuStack_20[0] + iVar1 + 8) = param_1 + 0xd0;
-  func_00316624__0033C1EC(param_1,apuStack_20);
+  func_00316624__0033C1EC(param_1,apuStack_20, fparg0, fparg1);
   return;
 }
 #else

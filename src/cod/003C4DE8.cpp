@@ -355,34 +355,7 @@ extern "C" s32 func_003C74B4(s32 arg0) {
     return func_003C74EC__003C74B4(arg0) != 0;
 }
 
-#ifdef NON_MATCHING
-/* equivalent: eq 80/80 seeds, cover 1.00 */
-/* ghidra */
-typedef void code_003C74EC(...);
-extern "C" int * D_005E3AB0__003C74EC __asm__("D_005E3AB0");
-extern "C" int D_005E3AB4__003C74EC __asm__("D_005E3AB4");
-extern "C" s32 func_003C725C__003C74EC() __asm__("func_003C725C");
-extern "C" s32 func_003DCB2C__003C74EC(s32, s32) __asm__("func_003DCB2C");
-
-extern "C" int func_003C74EC(s32 param_1) {
-  s32 lVar1;
-  int iVar2;
-  
-  lVar1 = func_003C725C__003C74EC();
-  if ((lVar1 != 0) && (iVar2 = *D_005E3AB0__003C74EC, iVar2 != D_005E3AB0__003C74EC[1])) {
-    do {
-      lVar1 = func_003DCB2C__003C74EC(iVar2,param_1);
-      if ((lVar1 != 0) && ((int)(u32)*(u16 *)(iVar2 + 1) <= D_005E3AB4__003C74EC)) {
-        return iVar2;
-      }
-      iVar2 = iVar2 + 0x48;
-    } while (iVar2 != D_005E3AB0__003C74EC[1]);
-  }
-  return 0;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C74EC);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 62/62 seeds, cover 1.00 */

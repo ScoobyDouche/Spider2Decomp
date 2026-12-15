@@ -5377,7 +5377,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679968);
 /* equivalent: eq 64/64 seeds, cover 0.91 */
 extern "C" M2C_UNK func_00504648__00504860(void *) __asm__("func_00504648");
 extern "C" M2C_UNK func_00504738__00504860() __asm__("func_00504738");
-extern "C" M2C_UNK func_0050B1F8__00504860(s32, u32, M2C_UNK) __asm__("func_0050B1F8");
+extern "C" M2C_UNK func_0050B1F8__00504860(s32, u32, u64) __asm__("func_0050B1F8");   /* its 3rd arg is 64-bit (lui/ori sign-extend to all ones) */
 extern "C" M2C_UNK func_00514110__00504860(M2C_UNK, s32 *) __asm__("func_00514110");
 extern "C" M2C_UNK func_00578988__00504860(M2C_UNK *, M2C_UNK, s16, s16, M2C_UNK, M2C_UNK) __asm__("func_00578988");
 extern "C" s32 D_0060A980__00504860 __asm__("D_0060A980");
@@ -5407,9 +5407,9 @@ extern "C" void func_00504860(s32 arg0) {
         var_f1 += 4294967296.0f;
     }
     M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 8) = (f32) (var_f1 * 0.000003390842f);
-    func_0050B1F8__00504860(D_0060A9AC__00504860, ((u32) (D_0060A980__00504860 * D_0060A984__00504860) >> 6) << (D_006110CC__00504860 & 1), 0xFFFFFFFF);
+    func_0050B1F8__00504860(D_0060A9AC__00504860, ((u32) (D_0060A980__00504860 * D_0060A984__00504860) >> 6) << (D_006110CC__00504860 & 1), 0xFFFFFFFFFFFFFFFFull);
     temp_3 = (u32) (D_0060A980__00504860 * D_0060A984__00504860) >> 6;
-    func_0050B1F8__00504860(D_0060A9B0__00504860, (D_006110CC__00504860 & 1) ? temp_3 : (temp_3 * 2), 0xFFFFFFFF);
+    func_0050B1F8__00504860(D_0060A9B0__00504860, (D_006110CC__00504860 & 1) ? temp_3 : (temp_3 * 2), 0xFFFFFFFFFFFFFFFFull);
     D_006110CC__00504860 += 1;
     temp_3_2 = D_0060A994__00504860 - D_0060A998__00504860;
     var_f1_2 = (f32) temp_3_2;

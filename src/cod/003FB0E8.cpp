@@ -200,10 +200,11 @@ extern "C" u32 func_003FBF78(int param_1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_002177F8 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.96 */
 /* m2c --context */
-extern "C" void func_002177F8__003FBF9C(void *, s32, s32, s32, void *) __asm__("func_002177F8");
-extern "C" void func_003FBF9C(void *arg0, void *arg1, void *arg2) {
+extern "C" void func_002177F8__003FBF9C(void *, s32, s32, s32, void *, f32) __asm__("func_002177F8");
+extern "C" void func_003FBF9C(void *arg0, void *arg1, void *arg2, f32 fparg0) {
     f32 sp8;
     f32 sp10;
     f32 sp14;
@@ -244,7 +245,7 @@ extern "C" void func_003FBF9C(void *arg0, void *arg1, void *arg2) {
         var_f0 = 3.4028235e38f;
     }
     M2C_FIELD(arg0, f32 *, 0x44) = var_f0;
-    func_002177F8__003FBF9C(arg0, (s32) arg1, (s32) arg2, (s32) (arg0 + 0x28), NULL);
+    func_002177F8__003FBF9C(arg0, (s32) arg1, (s32) arg2, (s32) (arg0 + 0x28), NULL, fparg0);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FBF9C);

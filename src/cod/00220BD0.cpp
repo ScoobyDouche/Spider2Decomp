@@ -132,10 +132,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/00220BD0", func_00221520);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_0015F174 explicitly (tools/passthrough_fix.py) */
 /* 2026-12-14: passes its own arg1 on to func_0015F174 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" s32 func_0015D940__0022176C(s32, s32, s32, f32) __asm__("func_0015D940");
-extern "C" s32 func_0015F174__0022176C(s32, s32) __asm__("func_0015F174");
+extern "C" s32 func_0015F174__0022176C(s32, s32, f32) __asm__("func_0015F174");
 extern "C" s32 func_001C89B8__0022176C(void *, s32, s32, f32) __asm__("func_001C89B8");
 
 extern "C" s32 func_0022176C(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
@@ -144,7 +145,7 @@ extern "C" s32 func_0022176C(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s32 var_2;
 
     temp_4 = M2C_FIELD(arg0, s32 *, 0x58);
-    if (!(((temp_4 == 0) || (var_2 = 1, (func_0015F174__0022176C(temp_4, arg1) == 0))) && ((temp_4_2 = M2C_FIELD(arg0, s32 *, 0x5C), (temp_4_2 == 0)) || (var_2 = 1, (func_0015D940__0022176C(temp_4_2, arg1, arg2, fparg0) == 0))))) {
+    if (!(((temp_4 == 0) || (var_2 = 1, (func_0015F174__0022176C(temp_4, arg1, fparg0) == 0))) && ((temp_4_2 = M2C_FIELD(arg0, s32 *, 0x5C), (temp_4_2 == 0)) || (var_2 = 1, (func_0015D940__0022176C(temp_4_2, arg1, arg2, fparg0) == 0))))) {
         return var_2;
     }
     var_2 = func_001C89B8__0022176C(arg0, arg1, arg2, fparg0);

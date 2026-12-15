@@ -102,14 +102,15 @@ extern "C" void func_001B0524(void) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_00142768 explicitly (tools/passthrough_fix.py) */
 /* 2026-12-14: passes its own arg0, arg1 on to func_00142768 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_0013E0E4__001B052C(void *) __asm__("func_0013E0E4");
 extern "C" void func_0030AD58__001B052C(void *) __asm__("func_0030AD58");
-extern "C" M2C_UNK func_00142768__001B052C(void *, void *) __asm__("func_00142768");
+extern "C" M2C_UNK func_00142768__001B052C(void *, void *, f32) __asm__("func_00142768");
 
-extern "C" void func_001B052C(void *arg0, void *arg1) {
+extern "C" void func_001B052C(void *arg0, void *arg1, f32 fparg0) {
     struct { f32 x, y, z; } spv0;
     struct { f32 x, y, z; } spv10;
     f32 temp_f0;
@@ -128,7 +129,7 @@ extern "C" void func_001B052C(void *arg0, void *arg1) {
     void *temp_2_4;
     void *temp_2_5;
 
-    func_00142768__001B052C(arg0, arg1);
+    func_00142768__001B052C(arg0, arg1, fparg0);
     temp_2 = func_0013E0E4__001B052C(arg0);
     if (M2C_FIELD(temp_2, s32 *, 8) & 0x10000000) {
         func_0030AD58__001B052C(temp_2);

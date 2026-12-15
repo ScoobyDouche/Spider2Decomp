@@ -573,9 +573,10 @@ extern "C" void func_004495D8(void *arg0, f32 fparg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_004141F0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
-extern "C" M2C_UNK func_004141F0__004496C0(void *, f32 *) __asm__("func_004141F0");
+extern "C" M2C_UNK func_004141F0__004496C0(void *, f32 *, f32) __asm__("func_004141F0");
 
 extern "C" void func_004496C0(void *arg0, void *arg1, f32 fparg0) {
     s32 sp[1];
@@ -595,7 +596,7 @@ extern "C" void func_004496C0(void *arg0, void *arg1, f32 fparg0) {
     f32 temp_f6;
     f32 temp_f8;
 
-    func_004141F0__004496C0(sp, sp4);
+    func_004141F0__004496C0(sp, sp4, fparg0);
     temp_f1 = M2C_FIELD(arg1, f32 *, 8);
     temp_f3 = M2C_FIELD(arg1, f32 *, 0);
     temp_f2 = M2C_FIELD(arg1, f32 *, 4);
@@ -1279,6 +1280,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_0044A548);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_0044A6AC explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 struct code__0044A650 {
@@ -1295,9 +1297,9 @@ struct code__0044A650 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 extern "C" float D_0066A244__0044A650 __asm__("D_0066A244");
-extern "C" s32 func_0044A6AC__0044A650(void *, void *, void *) __asm__("func_0044A6AC");
+extern "C" s32 func_0044A6AC__0044A650(void *, void *, void *, f32) __asm__("func_0044A6AC");
 
-extern "C" s32 func_0044A650(s32 param_1,s32 param_2,float *param_3) {
+extern "C" s32 func_0044A650(s32 param_1,s32 param_2,float *param_3, f32 fparg0) {
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   float &fStack_20 = *(float *)(_frame + 0x0);
   float &fStack_1c = *(float *)(_frame + 0x4);
@@ -1306,7 +1308,7 @@ extern "C" s32 func_0044A650(s32 param_1,s32 param_2,float *param_3) {
   fStack_18 = param_3[2] * D_0066A244__0044A650;
   fStack_20 = *param_3 * D_0066A244__0044A650;
   fStack_1c = param_3[1] * D_0066A244__0044A650;
-  func_0044A6AC__0044A650(param_1,param_2,&fStack_20);
+  func_0044A6AC__0044A650(param_1,param_2,&fStack_20, fparg0);
   return param_1;
 }
 #else

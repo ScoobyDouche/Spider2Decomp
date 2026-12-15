@@ -612,6 +612,7 @@ extern "C" void func_00196178(void) {
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00196180);
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_00196180 explicitly (tools/passthrough_fix.py) */
 /* 2026-12-14: passes its own param_1 on to func_00196180 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 0.82 */
 /* ghidra */
@@ -631,16 +632,16 @@ struct code_00196328 {
 extern "C" u32 D_0062BAFC__00196328 __asm__("D_0062BAFC");
 extern "C" u32 D_0062BB00__00196328 __asm__("D_0062BB00");
 extern "C" u32 D_0062BB04__00196328 __asm__("D_0062BB04");
-extern "C" void func_00196180__00196328(int) __asm__("func_00196180");
+extern "C" void func_00196180__00196328(int, f32) __asm__("func_00196180");
 extern "C" s32 func_0040FD8C__00196328(void *) __asm__("func_0040FD8C");
 
-extern "C" void func_00196328(int param_1) {
+extern "C" void func_00196328(int param_1, f32 fparg0) {
   int *piVar1;
   int iVar2;
   s32 lVar3;
   float fVar4;
   
-  func_00196180__00196328(param_1);
+  func_00196180__00196328(param_1, fparg0);
   lVar3 = func_0040FD8C__00196328(*(int *)(param_1 + 0x100) + 0x5c);
   if (lVar3 == 0) {
     iVar2 = *(int *)(param_1 + 0xc);

@@ -30,7 +30,8 @@ import eqcheck as Q
 
 APPLY = "--apply" in sys.argv
 EXACT = "--exact" in sys.argv
-WIDEN = "--widen" in sys.argv          # caller lacks the param but reads it itself (arity.py): add it to its definition          # exact-match callers instead (check each file with ninja: tools/passthrough_exact.sh)
+WIDEN = "--widen" in sys.argv
+FLOATS = "--floats" in sys.argv        # missing float args too ($f12.. state from eqcheck.site_states)          # caller lacks the param but reads it itself (arity.py): add it to its definition          # exact-match callers instead (check each file with ninja: tools/passthrough_exact.sh)
 
 
 def int_params(params):
@@ -47,6 +48,18 @@ def int_params(params):
         out.append((name[0] if name else None, ty, c))
         if c == "l":
             out.append((None, None, "l2"))       # a 64-bit param: one EE register still, keep index
+    return out
+
+
+def float_params(params):
+    """The caller's C++ float params ($f12.. on the EE, s0.. on ARM), in order: [(name, type)]."""
+    out = []
+    for p in L.split_raw(params):
+        if L.classify(p) not in ("f",):
+            continue
+        name = re.findall(r"(\w+)\s*$", p.strip())
+        ty = p.strip()[: -len(name[0])].strip() if name else ""
+        out.append((name[0], ty) if name and ty else (None, p.strip()))
     return out
 
 
@@ -82,8 +95,9 @@ def main():
             if "..." in cls:
                 continue
             ni = sum(1 if c == "i" else 2 if c == "l" else 4 if c == "q" else 0 for c in cls)
+            nf = sum(1 for c in cls if c in ("f", "d"))
             ri, rf = ar[callee]
-            if ni >= ri:
+            if ni >= ri and (nf >= rf or not FLOATS):
                 continue
             suffix = alias.rsplit("__", 1)[-1]
             if not re.fullmatch(r"[0-9A-F]{8}", suffix):
@@ -113,8 +127,25 @@ def main():
             if not sites or any(pc not in st for pc in sites):
                 report["call site not found in asm"] += 1
                 continue
-            add, ok = [], True
-            for j in range(ni, ri):
+            add, fadd, ok = [], [], True
+            fmine = float_params(d.group(1))
+            fwiden = []
+            for k in range(nf, rf if FLOATS else nf):
+                key = f"f{12 + k}"
+                if k >= 8:
+                    ok = False; why = "past $f19"; break
+                if any(st[pc][key] != frozenset("E") for pc in sites):
+                    ok = False; why = "float not the caller's own incoming register on every path"; break
+                if k < len(fmine) and fmine[k][0]:
+                    fadd.append(fmine[k])
+                elif WIDEN and len(fmine) == k and ar.get(caller, (0, 0))[1] > k \
+                        and not re.search(rf"\bfparg{k}\b", scope[d.end():]):
+                    fmine.append((f"fparg{k}", "f32"))
+                    fwiden.append((f"fparg{k}", "f32"))
+                    fadd.append((f"fparg{k}", "f32"))
+                else:
+                    ok = False; why = "caller's C++ has no such float param"; break
+            for j in range(ni, ri if ok else ni):
                 reg = 4 + j
                 if j >= 8:
                     ok = False; why = "past $t3"; break
@@ -140,7 +171,9 @@ def main():
                 report[why] += 1
                 detail.append((why, caller, callee))
                 continue
-            widen = [(x[0], x[1]) for x in mine if len(x) > 3]
+            widen = [(x[0], x[1]) for x in mine if len(x) > 3] + fwiden
+            # ints first, floats after (separate register banks on both CPUs: order between them is free)
+            add = add + fadd
             report["fixable: widens the caller" if widen else "fixable: passes on its own argument"] += 1
             edits[f].append((caller, alias, callee, add, widen))
     for k, v in report.most_common():

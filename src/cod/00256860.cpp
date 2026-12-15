@@ -898,17 +898,18 @@ extern "C" void *func_0025BEE8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_0025ADC0 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" M2C_UNK func_0025ADC0__0025BF48(void *, s32, void *, M2C_UNK) __asm__("func_0025ADC0");
+extern "C" M2C_UNK func_0025ADC0__0025BF48(void *, s32, void *, M2C_UNK, f32) __asm__("func_0025ADC0");
 
-extern "C" void func_0025BF48(void *arg0) {
+extern "C" void func_0025BF48(void *arg0, f32 fparg0) {
     s32 temp_5;
     s32 temp_5_2;
 
     temp_5 = M2C_FIELD(arg0, s32 *, 0x1D00) - 1;
     temp_5_2 = (temp_5 <= -1) ? 7 : temp_5;
     if (M2C_FIELD(((temp_5_2 * 0x3C) + arg0), s8 *, 0x444) != 0) {
-        func_0025ADC0__0025BF48(arg0 + ((temp_5_2 * 0x3C) + 0x40C), temp_5_2, arg0, 0x3C);
+        func_0025ADC0__0025BF48(arg0 + ((temp_5_2 * 0x3C) + 0x40C), temp_5_2, arg0, 0x3C, fparg0);
     }
 }
 #else

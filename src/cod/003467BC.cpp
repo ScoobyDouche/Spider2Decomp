@@ -1140,6 +1140,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A690);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0, fparg1, fparg2, fparg3 on to func_0051C0A4 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 50/50 seeds, cover 1.00 */
 /* ghidra */
 struct code__0034A6E8 {
@@ -1156,9 +1157,9 @@ struct code__0034A6E8 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 extern "C" u32 D_00651E84__0034A6E8 __asm__("D_00651E84");
-extern "C" s32 func_0051C0A4__0034A6E8(s32, s32) __asm__("func_0051C0A4");
+extern "C" s32 func_0051C0A4__0034A6E8(s32, s32, f32, f32, f32, f32) __asm__("func_0051C0A4");
 
-extern "C" void func_0034A6E8(int param_1) {
+extern "C" void func_0034A6E8(int param_1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u32 &uStack_40 = *(u32 *)(_frame + 0x0);
   u32 &uStack_3c = *(u32 *)(_frame + 0x4);
@@ -1173,7 +1174,7 @@ extern "C" void func_0034A6E8(int param_1) {
   uStack_3c = *(u32 *)(param_1 + 0x84);
   uStack_38 = *(u32 *)(param_1 + 0x88);
   uStack_34 = D_00651E84__0034A6E8;
-  func_0051C0A4__0034A6E8(&uStack_30,&uStack_40);
+  func_0051C0A4__0034A6E8(&uStack_30,&uStack_40, fparg0, fparg1, fparg2, fparg3);
   uStack_20 = uStack_30;
   uStack_1c = uStack_2c;
   (**(code__0034A6E8 **)(*(int *)(param_1 + 0x4c) + 0x134))

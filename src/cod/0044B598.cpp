@@ -56,6 +56,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044B598);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-14: passes its own fparg0 on to func_0044B598 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 49/49 seeds, cover 1.00 */
 /* ghidra */
 struct code__0044B6D8 {
@@ -73,10 +74,10 @@ struct code__0044B6D8 {
 };
 extern "C" void func_0044B510__0044B6D8(void *) __asm__("func_0044B510");
 extern "C" s32 func_0044B520__0044B6D8(void *, void *, void *) __asm__("func_0044B520");
-extern "C" s32 func_0044B598__0044B6D8(void *, void *, void *, s32) __asm__("func_0044B598");
+extern "C" s32 func_0044B598__0044B6D8(void *, void *, void *, s32, f32) __asm__("func_0044B598");
 
 extern "C" s32 func_0044B6D8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
-             s32 param_5,s32 param_6) {
+             s32 param_5,s32 param_6, f32 fparg0) {
   int iVar1;
   u32 *puVar2;
   s32 lVar3;
@@ -99,7 +100,7 @@ extern "C" s32 func_0044B6D8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,
     uStack_30 = *puVar2;
     uStack_2c = puVar2[1];
     uStack_28 = puVar2[2];
-    lVar3 = func_0044B598__0044B6D8(&uStack_30,param_2,param_3,param_6);
+    lVar3 = func_0044B598__0044B6D8(&uStack_30,param_2,param_3,param_6, fparg0);
     if (lVar3 != 0) {
       func_0044B510__0044B6D8(param_1);
     }
