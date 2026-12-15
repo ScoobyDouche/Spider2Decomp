@@ -398,11 +398,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0011EF34", func_0011FA24);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the argument the callee reads (was left over in a register) */
 /* equivalent: eq 64/64 seeds, cover 0.98 */
 /* ghidra */
 typedef void code__0011FAEC(...);
 extern "C" void func_0011F390__0011FAEC(void *, s32) __asm__("func_0011F390");
-extern "C" void func_0011F6A4__0011FAEC() __asm__("func_0011F6A4");
+extern "C" void func_0011F6A4__0011FAEC(int *) __asm__("func_0011F6A4");
 
 extern "C" void func_0011FAEC(int param_1) {
   int *piVar1;
@@ -443,7 +444,7 @@ extern "C" void func_0011FAEC(int param_1) {
             piVar1[2] = 0;
           }
           if (*(char *)((int)piVar1 + 0x2d) == '\0') {
-            func_0011F6A4__0011FAEC();
+            func_0011F6A4__0011FAEC(piVar1);
           }
           else if (piVar1 != (int *)0x0) {
             func_0011F390__0011FAEC(piVar1,3);
@@ -477,7 +478,7 @@ extern "C" void func_0011FAEC(int param_1) {
         piVar1[2] = 0;
       }
       if (*(char *)((int)piVar1 + 0x2d) == '\0') {
-        func_0011F6A4__0011FAEC();
+        func_0011F6A4__0011FAEC(piVar1);
       }
       else if (piVar1 != (int *)0x0) {
         func_0011F390__0011FAEC(piVar1,3);

@@ -179,13 +179,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_0018A3A0);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the argument the callee reads (was left over in a register) */
 /* equivalent: eq 214/214 seeds, cover 0.78 */
 /* ghidra */
 typedef void code__0018A4B4(...);
 extern "C" int D_005DF9CC__0018A4B4 __asm__("D_005DF9CC");
 extern "C" int D_005DF9E0__0018A4B4 __asm__("D_005DF9E0");
 extern "C" int * D_005DF9BC__0018A4B4 __asm__("D_005DF9BC");
-extern "C" void func_0018C984__0018A4B4() __asm__("func_0018C984");
+extern "C" void func_0018C984__0018A4B4(int) __asm__("func_0018C984");
 extern "C" void func_003C7EF0__0018A4B4(s32) __asm__("func_003C7EF0");
 
 extern "C" int func_0018A4B4(int param_1,int param_2) {
@@ -210,7 +211,7 @@ extern "C" int func_0018A4B4(int param_1,int param_2) {
           iVar2 = *piVar3;
           while( true ) {
             if (*(int *)(iVar2 + 0xcc) == iVar1) {
-              func_0018C984__0018A4B4();
+              func_0018C984__0018A4B4(iVar2);
               iVar2 = *piVar3;
             }
             else {

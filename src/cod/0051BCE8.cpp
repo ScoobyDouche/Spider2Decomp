@@ -416,6 +416,7 @@ extern "C" void func_0051C9A4(int param_1, u32 *param_2, int param_3)
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the argument the callee reads (was left over in a register) */
 /* 2026-12-14: passes its own param_1 on to func_0050B300 explicitly (tools/passthrough_fix.py) */
 /* equivalent: eq 78/78 seeds, cover 1.00 */
 /* ghidra */
@@ -425,7 +426,7 @@ extern "C" int D_0060AAF8__0051C9DC __asm__("D_0060AAF8");
 extern "C" s32 func_0050B300__0051C9DC(s32) __asm__("func_0050B300");
 extern "C" void func_0050B5F8__0051C9DC(s32) __asm__("func_0050B5F8");
 extern "C" void func_0050C760__0051C9DC(s32, void *) __asm__("func_0050C760");
-extern "C" s32 func_00514908__0051C9DC(s32) __asm__("func_00514908");
+extern "C" s32 func_00514908__0051C9DC(s32, u32 *) __asm__("func_00514908");
 extern "C" void func_00518470__0051C9DC(s32) __asm__("func_00518470");
 extern "C" void func_005187C0__0051C9DC(void *, s64) __asm__("func_005187C0");
 extern "C" void func_005188F4__0051C9DC(s32) __asm__("func_005188F4");
@@ -500,7 +501,7 @@ extern "C" void func_0051C9DC(s32 param_1) {
     uVar3 = *puVar5;
   }
   else {
-    func_00514908__0051C9DC(param_1);
+    func_00514908__0051C9DC(param_1, puVar5);
     puVar5 = *(u32 **)(D_00611FFC__0051C9DC + 0x1e8);
     uVar3 = *puVar5;
   }

@@ -325,11 +325,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E3A84);
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E3B54);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the argument the callee reads (was left over in a register) */
 /* equivalent: eq 64/64 seeds, cover 0.78 */
 extern "C" M2C_UNK func_002E17D4__002E3DBC(f32 *, void *, f32 *) __asm__("func_002E17D4");
 extern "C" M2C_UNK func_002E25D8__002E3DBC(void *, void *, f32 *, f32) __asm__("func_002E25D8");
 extern "C" s32 func_002E3A84__002E3DBC(void *) __asm__("func_002E3A84");
-extern "C" s32 func_002E3B54__002E3DBC(void *, M2C_UNK) __asm__("func_002E3B54");
+extern "C" s32 func_002E3B54__002E3DBC(void *, f32) __asm__("func_002E3B54");
 extern "C" M2C_UNK func_0030AD58__002E3DBC(void *) __asm__("func_0030AD58");
 
 extern "C" f32 func_002E3DBC(void *arg0, f32 fparg0) {
@@ -382,7 +383,7 @@ extern "C" f32 func_002E3DBC(void *arg0, f32 fparg0) {
     temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x90);
     spv40.x = spv30.x;
     spv40.y = spv30.z;
-    if ((((spv30.x * spv30.x) + (spv30.z * spv30.z)) < (temp_f0_2 * temp_f0_2)) && (func_002E3B54__002E3DBC(arg0, 0) != 0)) {
+    if ((((spv30.x * spv30.x) + (spv30.z * spv30.z)) < (temp_f0_2 * temp_f0_2)) && (func_002E3B54__002E3DBC(arg0, 0.0f) != 0)) {
         return fparg0 * 0.5f;
     }
     return fparg0;

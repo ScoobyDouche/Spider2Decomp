@@ -46,10 +46,11 @@ block_9:
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: passes the argument the callee reads (was left over in a register) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_0043F88C__0015E348(void *, f32) __asm__("func_0043F88C");
-extern "C" void func_0043FE44__0015E348(void *) __asm__("func_0043FE44");
+extern "C" void func_0043FE44__0015E348(void *, f32) __asm__("func_0043FE44");
 extern "C" void func_0015E348(void *arg0, f32 fparg0) {
     f32 temp_f0;
     f32 temp_f0_2;
@@ -86,7 +87,7 @@ block_5:
     }
     func_0043F88C__0015E348(arg0 + 0xC, fparg0);
     func_0043F88C__0015E348(arg0 + 0x2C, fparg0);
-    func_0043FE44__0015E348(arg0 + 0x68);
+    func_0043FE44__0015E348(arg0 + 0x68, fparg0);
     temp_f0 = M2C_FIELD(arg0, f32 *, 0x4C);
     if (temp_f0 > 0.0f) {
         temp_f0_2 = temp_f0 - fparg0;
