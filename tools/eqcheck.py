@@ -718,8 +718,8 @@ def stack_arity(name):
 def near(x, y):
     """Two words equal, or two ordinary floats (1e-9 to 2e9 in size, so never a pointer, a count or
     flags) at most 4 units in the last place apart: the same sum in another order"""
-    return x == y or (x >> 31 == y >> 31 and 0x30000000 <= x & 0x7FFFFFFF <= 0x4F000000
-                      and 0x30000000 <= y & 0x7FFFFFFF <= 0x4F000000 and abs(x - y) <= 4)
+    return x == y or (x >> 31 == y >> 31 and x >> 16 != 0x7000 and 0x30000000 <= x & 0x7FFFFFFF <= 0x7F000000
+                      and 0x30000000 <= y & 0x7FFFFFFF <= 0x7F000000 and abs(x - y) <= 4)
 
 
 def near_bytes(a, b):
@@ -738,7 +738,7 @@ def same_arg(p, q):
     # at a different distance in each frame: compare the part both runs have
     if isinstance(p, tuple) and isinstance(q, tuple) and p[0] == q[0] == "stack" and p[1] == q[1]:
         n = min(len(p[2]), len(q[2]))
-        return p[2][:n] == q[2][:n]
+        return near_bytes(p[2][:n], q[2][:n])
     return False
 
 

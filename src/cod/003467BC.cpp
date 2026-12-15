@@ -312,6 +312,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00346CA4);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: byte 2 unsigned (lbu) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00513860__00346DA4(s32, s32, s32) __asm__("func_00513860");
@@ -319,7 +320,7 @@ extern "C" void func_00346DA4(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp0[4];
 
     sp0[0] = arg2;
-    func_00513860__00346DA4(arg0 + 0x40, arg1, ((s32) ((*(s8 *) ((s8 *) sp0 + 0x2)) + 1) >> 1) | (((s32) ((*(u8 *) ((s8 *) sp0 + 0x1)) + 1) >> 1) << 8) | (((s32) ((u8) sp0[0] + 1) >> 1) << 0x10) | (((s32) ((*(u8 *) ((s8 *) sp0 + 0x3)) + 1) >> 1) << 0x18));
+    func_00513860__00346DA4(arg0 + 0x40, arg1, ((s32) ((*(u8 *) ((s8 *) sp0 + 0x2)) + 1) >> 1) | (((s32) ((*(u8 *) ((s8 *) sp0 + 0x1)) + 1) >> 1) << 8) | (((s32) ((u8) sp0[0] + 1) >> 1) << 0x10) | (((s32) ((*(u8 *) ((s8 *) sp0 + 0x3)) + 1) >> 1) << 0x18));
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00346DA4);

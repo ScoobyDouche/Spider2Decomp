@@ -778,12 +778,15 @@ extern "C" void func_003C8C28(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: the call first, then the field it may change (C++ leaves the order open; ARM's compiler reads first) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 extern "C" s32 func_003C8BDC__003C8C44(void *) __asm__("func_003C8BDC");
 extern "C" M2C_UNK func_003C8C28__003C8C44(s32, s32, s32, s32) __asm__("func_003C8C28");
 
 extern "C" void func_003C8C44(void *arg0, s32 arg1) {
-    func_003C8C28__003C8C44(M2C_FIELD(arg0, s32 *, 0xC) + (func_003C8BDC__003C8C44(arg0) * 8), arg1, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 4));
+    s32 n = func_003C8BDC__003C8C44(arg0);
+
+    func_003C8C28__003C8C44(M2C_FIELD(arg0, s32 *, 0xC) + (n * 8), arg1, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
 }
 #else

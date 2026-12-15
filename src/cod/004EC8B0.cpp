@@ -990,6 +990,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F1C88);
 #endif
 
 #ifdef NON_MATCHING
+/* 2026-12-15: copies 16 bytes (was 8) */
 /* equivalent: eq 57/57 seeds, cover 0.76 */
 /* ghidra */
 struct code_004F1D58 {
@@ -1037,9 +1038,7 @@ extern "C" void func_004F1D58(s32 param_1,void *param_2,void *param_3,void *para
           lVar6 = param_7;
           do {
             lVar6 = (s32)((int)lVar6 + -1);
-            uVar8 = ((s32 *)*piVar1)[1];
-            *puVar7 = *(s32 *)*piVar1;
-            puVar7[1] = uVar8;
+            M2C_UCOPY(puVar7, 0, *piVar1, 0, 16);
             puVar7 = (s32 *)((int)puVar7 + (int)param_8);
             *piVar1 = *piVar1 + 0x10;
           } while (lVar6 != 0);

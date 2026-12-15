@@ -86,6 +86,7 @@ extern "C" void func_00201E90(void *arg0, void *arg1) {
 }
 
 #ifdef NON_MATCHING
+/* 2026-12-15: the call first, then the field it may change (C++ leaves the order open; ARM's compiler reads first) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_00159BD0__00201EF8(void *) __asm__("func_00159BD0");
@@ -101,7 +102,8 @@ extern "C" void func_00201EF8(void *arg0, s32 arg1, s32 arg2) {
     void *temp_2;
 
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
-    func_0039CE7C__00201EF8(sp, (void *) M2C_FIELD(arg0, s32 *, 0x2C), (void *) arg2, func_00159BD0__00201EF8(arg0));
+    void *owner = (void *) func_00159BD0__00201EF8(arg0);
+    func_0039CE7C__00201EF8(sp, (void *) M2C_FIELD(arg0, s32 *, 0x2C), (void *) arg2, owner);
     temp_2 = arg0 + 0x30;
     M2C_FIELD(arg0, f32 *, 0x30) = (*(f32 *)((u8 *)sp + 0x0));
     M2C_FIELD(temp_2, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));

@@ -23,6 +23,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_003050C4);
 INCLUDE_ASM("asm/nonmatchings/cod/00304E0C", func_00305208);
 
 #ifdef NON_MATCHING
+/* 2026-12-15: compares four 8-byte values (was 4-byte) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_003053D8(...);
@@ -30,13 +31,13 @@ typedef void code_003053D8(...);
 extern "C" s32 func_003053D8(void *param_1,void *param_2) {
   bool bVar1;
   s32 lVar2;
-  u32 *puVar3;
-  u32 *puVar4;
+  u64 *puVar3;
+  u64 *puVar4;
   u32 uVar5;
   
   uVar5 = 0;
-  puVar3 = (u32 *)**(int **)param_1;
-  puVar4 = (u32 *)**(u32 **)param_2;
+  puVar3 = (u64 *)**(int **)param_1;
+  puVar4 = (u64 *)**(u32 **)param_2;
   do {
     uVar5 = uVar5 + 1;
     if (*puVar3 != *puVar4) {
@@ -52,8 +53,8 @@ LAB_00305410:
     return 1;
   }
   uVar5 = 0;
-  puVar3 = (u32 *)**(int **)param_1;
-  puVar4 = (u32 *)**(u32 **)param_2;
+  puVar3 = (u64 *)**(int **)param_1;
+  puVar4 = (u64 *)**(u32 **)param_2;
   do {
     uVar5 = uVar5 + 1;
     if (*puVar3 != *puVar4) {

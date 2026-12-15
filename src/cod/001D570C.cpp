@@ -2,13 +2,15 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* 2026-12-15: the call first, then the field it may change (C++ leaves the order open; ARM's compiler reads first) */
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* m2c --context */
 extern "C" s32 func_0058E6C8__001D570C() __asm__("func_0058E6C8");
 
 extern "C" void func_001D570C(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x80) > 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x78) = (f32) (M2C_FIELD(arg0, f32 *, 0x80) + ((((f32) func_0058E6C8__001D570C() * 9.313226e-10f) - 1.0f) * M2C_FIELD(arg0, f32 *, 0x84)));
+        s32 n = func_0058E6C8__001D570C();
+        M2C_FIELD(arg0, f32 *, 0x78) = (f32) (M2C_FIELD(arg0, f32 *, 0x80) + ((((f32) n * 9.313226e-10f) - 1.0f) * M2C_FIELD(arg0, f32 *, 0x84)));
     }
 }
 #else
