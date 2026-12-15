@@ -984,11 +984,11 @@ block_12:
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00459D84);
 #endif
 
-extern "C" M2C_UNK func_0045915C__00459F8C(s32, void *, M2C_UNK, M2C_UNK) __asm__("func_0045915C");
+extern "C" M2C_UNK func_0045915C__00459F8C(s32, void *, M2C_UNK, M2C_UNK, f32) __asm__("func_0045915C");
 
-extern "C" void *func_00459F8C(void *arg0, s32 arg1) {
+extern "C" void *func_00459F8C(void *arg0, s32 arg1, f32 fparg0) {
     s64 sp[2];
-    func_0045915C__00459F8C(arg1, sp, 0, 0);
+    func_0045915C__00459F8C(arg1, sp, 0, 0, fparg0);
     M2C_FIELD(arg0, f32 *, 0) = (*(f32 *)((u8 *)sp + 0x0));
     M2C_FIELD(arg0, f32 *, 4) = (*(f32 *)((u8 *)sp + 0x4));
     M2C_FIELD(arg0, f32 *, 8) = (*(f32 *)((u8 *)sp + 0x8));

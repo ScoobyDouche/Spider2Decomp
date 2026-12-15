@@ -271,12 +271,12 @@ extern "C" s32 *func_001C09C8(void *arg0, s32 arg1) {
     return (s32 *) arg0;
 }
 
-extern "C" M2C_UNK func_00159650__001C0A44(void *) __asm__("func_00159650");
+extern "C" M2C_UNK func_00159650__001C0A44(void *, s32) __asm__("func_00159650");
 extern "C" M2C_UNK D_006348B0__001C0A44 __asm__("D_006348B0");
 
-extern "C" void func_001C0A44(void *arg0) {
+extern "C" void func_001C0A44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_006348B0__001C0A44;
-    func_00159650__001C0A44(arg0);
+    func_00159650__001C0A44(arg0, arg1);
 }
 
 struct Unk001C0A6C_0;

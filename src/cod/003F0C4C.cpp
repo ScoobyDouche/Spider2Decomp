@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern "C" void func_003EDB7C__003F0C4C(void *) __asm__("func_003EDB7C");
+extern "C" void func_003EDB7C__003F0C4C(void *, s32, s32) __asm__("func_003EDB7C");
 extern "C" M2C_UNK D_00663DC8__003F0C4C __asm__("D_00663DC8");
 
-extern "C" void *func_003F0C4C(void *arg0) {
-    func_003EDB7C__003F0C4C(arg0);
+extern "C" void *func_003F0C4C(void *arg0, s32 arg1, s32 arg2) {
+    func_003EDB7C__003F0C4C(arg0, arg1, arg2);
     M2C_FIELD(arg0, s32 *, 0x200) = 0;
     M2C_FIELD(arg0, s32 *, 0x204) = 0;
     M2C_FIELD(arg0, s32 *, 0x210) = 0;
@@ -16,12 +16,12 @@ extern "C" void *func_003F0C4C(void *arg0) {
     return arg0;
 }
 
-extern "C" s8 func_003EDD10__003F0CA4(void *) __asm__("func_003EDD10");
-extern "C" void func_003F0CA4(void *arg0)
+extern "C" s8 func_003EDD10__003F0CA4(void *, s32) __asm__("func_003EDD10");
+extern "C" void func_003F0CA4(void *arg0, s32 arg1)
 {
   if (!((*((u32 *) (4 + ((u8 *) arg0)))) & 0x400000))
   {
-    func_003EDD10__003F0CA4(arg0);
+    func_003EDD10__003F0CA4(arg0, arg1);
     *((s32 *) (0x200 + ((u8 *) arg0))) = 0;
     *((s32 *) (((u8 *) arg0) + 0x204)) = 0;
   }

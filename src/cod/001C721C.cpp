@@ -287,7 +287,7 @@ extern "C" void func_001C81FC(void)
   func_001C7EC0__001C81FC();
 }
 
-extern "C" M2C_UNK func_001596C4__001C8218(void *) __asm__("func_001596C4");
+extern "C" M2C_UNK func_001596C4__001C8218(void *, f32) __asm__("func_001596C4");
 extern "C" M2C_UNK func_001C7EC0__001C8218(void *) __asm__("func_001C7EC0");
 extern "C" M2C_UNK func_001C7FD4__001C8218(void *) __asm__("func_001C7FD4");
 extern "C" s32 func_001C808C__001C8218(void *, f32) __asm__("func_001C808C");
@@ -297,7 +297,7 @@ extern "C" s32 func_001C8218(void *arg0, f32 fparg0) {
     void *temp_3;
     void *temp_5;
 
-    func_001596C4__001C8218(arg0);
+    func_001596C4__001C8218(arg0, fparg0);
     if (func_001C808C__001C8218(arg0, fparg0) == 0) {
         goto block_7;
     }

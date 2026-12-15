@@ -13,9 +13,9 @@ extern "C" s32 func_002C8C1C(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/002C7024", func_002C8C2C);
 
-extern "C" void func_002C7024__002C8E9C(void *) __asm__("func_002C7024");
-extern "C" void func_002C8E9C(void *arg0) {
-    func_002C7024__002C8E9C(arg0);
+extern "C" void func_002C7024__002C8E9C(void *, f32) __asm__("func_002C7024");
+extern "C" void func_002C8E9C(void *arg0, f32 fparg0) {
+    func_002C7024__002C8E9C(arg0, fparg0);
     if (M2C_FIELD(arg0, s8 *, 0x7CD) != 0) M2C_FIELD(arg0, f32 *, 0x4C) = 4.506f; else M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
 }
 

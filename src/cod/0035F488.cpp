@@ -122,9 +122,9 @@ extern "C" s32 func_0035F7E0(s32 arg0, s32 arg1) {
 
 struct E_0035F7F4 { s32 a[6]; };
 struct P_0035F7F4 { char pad[0x60]; E_0035F7F4 e[1]; };
-extern "C" s32 func_0035FBA8__0035F7F4(P_0035F7F4 *, E_0035F7F4 *, s32) __asm__("func_0035FBA8");
-extern "C" u32 func_0035F7F4(P_0035F7F4 *p, s32 i, u32 *out) {
-  *out = func_0035FBA8__0035F7F4(p, &p->e[i], i);
+extern "C" s32 func_0035FBA8__0035F7F4(P_0035F7F4 *, E_0035F7F4 *, s32, s32, s32, s32, s32, s32) __asm__("func_0035FBA8");
+extern "C" u32 func_0035F7F4(P_0035F7F4 *p, s32 i, u32 *out, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+  *out = func_0035FBA8__0035F7F4(p, &p->e[i], i, arg3, arg4, arg5, arg6, arg7);
   return *(u32 *)(i * 0xc + (char *)p + 0x38f4);
 }
 

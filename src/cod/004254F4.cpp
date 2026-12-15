@@ -202,10 +202,10 @@ extern "C" void func_00425E4C(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_00425E68);
 
-extern "C" M2C_UNK func_00425E68__00426228(void *, M2C_UNK) __asm__("func_00425E68");
+extern "C" M2C_UNK func_00425E68__00426228(void *, M2C_UNK, f32) __asm__("func_00425E68");
 
-extern "C" void func_00426228(void *arg0) {
-    func_00425E68__00426228(arg0, 0);
+extern "C" void func_00426228(void *arg0, f32 fparg0) {
+    func_00425E68__00426228(arg0, 0, fparg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_00426244);

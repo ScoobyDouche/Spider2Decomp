@@ -279,10 +279,10 @@ extern "C" s32 func_003607F8(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00360434", func_003607F8);
 #endif
 
-extern "C" M2C_UNK func_00350B24__003609F0(void *) __asm__("func_00350B24");
+extern "C" M2C_UNK func_00350B24__003609F0(void *, s32) __asm__("func_00350B24");
 extern "C" M2C_UNK D_00658300__003609F0 __asm__("D_00658300");
 
-extern "C" void func_003609F0(void *arg0) {
+extern "C" void func_003609F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x5C) = &D_00658300__003609F0;
-    func_00350B24__003609F0(arg0);
+    func_00350B24__003609F0(arg0, arg1);
 }

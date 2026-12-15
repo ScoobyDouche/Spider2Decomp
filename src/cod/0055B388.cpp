@@ -215,15 +215,15 @@ extern "C" s32 func_0055B9C8(void) {
     return func_0055C2A0__0055B9C8();
 }
 
-extern "C" M2C_UNK func_0055A6F4__0055BA30(M2C_UNK *) __asm__("func_0055A6F4");
+extern "C" M2C_UNK func_0055A6F4__0055BA30(M2C_UNK *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0055A6F4");
 extern "C" M2C_UNK func_0055C2AC__0055BA30(M2C_UNK) __asm__("func_0055C2AC");
 extern "C" M2C_UNK func_0055C4C8__0055BA30(M2C_UNK *) __asm__("func_0055C4C8");
 extern "C" s32 func_00577618__0055BA30() __asm__("func_00577618");
 extern "C" s32 D_00619808__0055BA30 __asm__("D_00619808");
 extern "C" M2C_UNK D_0067CAC8__0055BA30 __asm__("D_0067CAC8");
 
-extern "C" s32 func_0055BA30(s32 arg0) {
-    func_0055A6F4__0055BA30((void *)"\nMemoryUnitManager: Initialized for PS2...\n");
+extern "C" s32 func_0055BA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0055A6F4__0055BA30((void *)"\nMemoryUnitManager: Initialized for PS2...\n", arg1, arg2, arg3, arg4, arg5, arg6, arg7);
     D_00619808__0055BA30 = arg0;
     if (func_00577618__0055BA30() == 0) {
         func_0055C4C8__0055BA30(&D_0067CAC8__0055BA30);

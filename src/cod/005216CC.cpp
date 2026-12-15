@@ -647,10 +647,10 @@ INCLUDE_RODATA("asm/nonmatchings/cod/005216CC", D_0067B280);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005216CC", D_0067B2C0);
 
-extern "C" char *func_00526A4C__005269C8(void *) __asm__("func_00526A4C");
+extern "C" char *func_00526A4C__005269C8(void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00526A4C");
 
-extern "C" char *func_005269C8(u32 id) {
-    char *buf = func_00526A4C__005269C8(((void *)"...."));
+extern "C" char *func_005269C8(u32 id, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    char *buf = func_00526A4C__005269C8(((void *)"...."), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
     s32 i = 0;
     do {
         s32 c = (char)id;

@@ -64,12 +64,12 @@ extern "C" void *func_00138F00(void *arg0) {
     return arg0;
 }
 
-extern "C" M2C_UNK func_00138D14__00138F34(void *) __asm__("func_00138D14");
+extern "C" M2C_UNK func_00138D14__00138F34(void *, s32) __asm__("func_00138D14");
 extern "C" M2C_UNK D_006276B0__00138F34 __asm__("D_006276B0");
 
-extern "C" void func_00138F34(void *arg0) {
+extern "C" void func_00138F34(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 4) = &D_006276B0__00138F34;
-    func_00138D14__00138F34(arg0);
+    func_00138D14__00138F34(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_00138D44();

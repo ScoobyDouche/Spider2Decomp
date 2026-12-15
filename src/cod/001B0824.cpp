@@ -81,10 +81,10 @@ extern "C" void func_001B0938(void) {
     func_001AE0C4();
 }
 
-extern "C" s32 func_001AE0F0__001B0954(void *) __asm__("func_001AE0F0");
-extern "C" void func_001B0954(void *arg0)
+extern "C" s32 func_001AE0F0__001B0954(void *, s32, s32) __asm__("func_001AE0F0");
+extern "C" void func_001B0954(void *arg0, s32 arg1, s32 arg2)
 {
-  func_001AE0F0__001B0954(arg0);
+  func_001AE0F0__001B0954(arg0, arg1, arg2);
   *((u32 *) (0x1F0 + ((s8 *) arg0))) = 0;
   *((s32 *) (0x1F4 + ((u8 *) arg0))) = 0;
 }

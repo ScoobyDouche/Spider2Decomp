@@ -881,14 +881,14 @@ extern "C" void func_0025BE24(s32 arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_0025BE24);
 #endif
 
-extern "C" void func_00259E20__0025BEE8(void *) __asm__("func_00259E20");
+extern "C" void func_00259E20__0025BEE8(void *, s32, s32) __asm__("func_00259E20");
 
-extern "C" void *func_0025BEE8(void *arg0) {
+extern "C" void *func_0025BEE8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_2;
     void *temp_17;
 
     temp_17 = arg0 + ((M2C_FIELD(arg0, s32 *, 0x1D00) * 0x3C) + 0x40C);
-    func_00259E20__0025BEE8(temp_17);
+    func_00259E20__0025BEE8(temp_17, arg1, arg2);
     temp_2 = M2C_FIELD(arg0, s32 *, 0x1D00) + 1;
     M2C_FIELD(arg0, s32 *, 0x1D00) = temp_2;
     if (temp_2 >= 8) {

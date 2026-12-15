@@ -36,6 +36,7 @@ import autodecomp as A
 import ee as E
 import eqcheck as Q
 import m2c_batch as M
+import portvirt
 import rc_test as R
 
 ROOT = A.ROOT
@@ -228,7 +229,7 @@ def build(name, cpp, wd):
     """The ARM harness binary for `name`, or (None, why)."""
     src = os.path.join(wd, "d.cpp")
     whole = cpp.startswith(WHOLE)
-    Path(src).write_text(selfcalls(name, cpp if whole else port_text(name, cpp)))
+    Path(src).write_text(portvirt.port(selfcalls(name, cpp if whole else port_text(name, cpp))))
     # a whole file: no inlining, so its other functions' calls stay calls (traps, as logged on the PS2)
     # (-dP: the RTL of each call says which registers it passes, see label_calls; a tail call has no
     # return address to know it by)
@@ -806,11 +807,9 @@ def check(name, cpp, need=24):
     if Q.reads_count(name):
         return "unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand"
     own = target_text(name, cpp)
-    if VCALL_RE.search(own) or (re.search(r"\bvirtual\b", cpp) and re.search(r"->\s*\w+\s*\(", own)):
-        # gcc 2.9 object/vtable layout (vptr after the data, {delta, pfn} entries) that the ARM
-        # compiler doesn't reproduce: the port keeps the recompiled copy of such a function until
-        # its call sites are rewritten to SM2_VCALL (docs/superpowers/specs/2026-12-12-native-port-design.md §4)
-        return "unsupported", "C++ virtual call (gcc 2.9 layout): recompiled copy until the SM2_VCALL rewrite"
+    if re.search(r"\bvirtual\b", re.sub(r"/\*.*?\*/|//[^\n]*", "", portvirt.port(cpp), flags=re.S)) and (VCALL_RE.search(own) or re.search(r"->\s*\w+\s*\(|\bdelete\b", own)):
+        # a class with virtuals that tools/portvirt.py can't give its gcc 2.9 layout on ARM
+        return "unsupported", "C++ virtual call through a class tools/portvirt.py doesn't convert"
     sts, insns, cover = states(name, need)
     if not sts:
         return "unsupported", "the original finished no state"

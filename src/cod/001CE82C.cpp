@@ -225,12 +225,12 @@ extern "C" s32 *func_001CF060(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001CE82C", func_001CF060);
 #endif
 
-extern "C" M2C_UNK func_001C8888__001CF1C8(void *) __asm__("func_001C8888");
+extern "C" M2C_UNK func_001C8888__001CF1C8(void *, s32) __asm__("func_001C8888");
 extern "C" M2C_UNK D_00637420__001CF1C8 __asm__("D_00637420");
 
-extern "C" void func_001CF1C8(void *arg0) {
+extern "C" void func_001CF1C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00637420__001CF1C8;
-    func_001C8888__001CF1C8(arg0);
+    func_001C8888__001CF1C8(arg0, arg1);
 }
 
 /* ghidra */

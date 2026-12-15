@@ -2338,10 +2338,10 @@ block_8:
 }
 
 struct X576 { char pad[0x35]; u8 b35, b36, b37, b38, b39; };
-extern "C" X576 *func_00576B20__00576AB8(void *) __asm__("func_00576B20");
+extern "C" X576 *func_00576B20__00576AB8(void *, s32) __asm__("func_00576B20");
 
-extern "C" s32 func_00576AB8(void *arg0) {
-    X576 *x = func_00576B20__00576AB8(arg0);
+extern "C" s32 func_00576AB8(void *arg0, s32 arg1) {
+    X576 *x = func_00576B20__00576AB8(arg0, arg1);
     if (x == 0) return -1;
     if (x->b36 == 0) return -1;
     if (x->b38 != 0) return 2;

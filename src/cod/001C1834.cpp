@@ -113,12 +113,12 @@ extern "C" void func_001C214C(void *arg0) {
 /* ghidra */
 typedef void code(...);
 extern "C" u8 D_006344C8;
-extern "C" s32 * func_001C0B54__001C2174() __asm__("func_001C0B54");
+extern "C" s32 * func_001C0B54__001C2174(s32, s32) __asm__("func_001C0B54");
 
-extern "C" s32 func_001C2174(s32 param_1) {
+extern "C" s32 func_001C2174(s32 param_1, s32 arg1) {
   int iVar1;
   
-  func_001C0B54__001C2174();
+  func_001C0B54__001C2174(param_1, arg1);
   iVar1 = (int)param_1;
   *(u8 *)(iVar1 + 0x78) = 0;
   *(u8 *)(iVar1 + 0x79) = 0;
@@ -127,7 +127,7 @@ extern "C" s32 func_001C2174(s32 param_1) {
   return param_1;
 }
 
-extern "C" void func_001596C4__001C21B4(void *) __asm__("func_001596C4");
+extern "C" void func_001596C4__001C21B4(void *, f32) __asm__("func_001596C4");
 extern "C" s32 func_001C0BC4__001C21B4(void *, f32) __asm__("func_001C0BC4");
 
 struct func_001C21B4_V1B { char pad[16]; };
@@ -147,7 +147,7 @@ extern "C" s32 func_001C21B4(void *arg0, f32 fparg0) {
     void *temp_3_2;
     void *temp_5;
 
-    func_001596C4__001C21B4(arg0);
+    func_001596C4__001C21B4(arg0, fparg0);
     temp_3 = M2C_FIELD(arg0, void **, 0x10);
     temp_19 = func_001C0BC4__001C21B4(arg0, fparg0);
     if ((((func_001C21B4_V1 *)arg0)->f() != NULL) && (M2C_FIELD(arg0, void ***, 0x74) != NULL) && (M2C_FIELD(arg0, s8 *, 0x78) == 0)) {

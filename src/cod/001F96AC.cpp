@@ -39,10 +39,10 @@ extern "C" s32 *func_001F9A6C(void *arg0, s32 arg1, s32 arg2) {
     return (s32 *) arg0;
 }
 
-extern "C" M2C_UNK func_002B0F64__001F9AB0(void *) __asm__("func_002B0F64");
+extern "C" M2C_UNK func_002B0F64__001F9AB0(void *, s32) __asm__("func_002B0F64");
 extern "C" M2C_UNK D_00632F50__001F9AB0 __asm__("D_00632F50");
 
-extern "C" void func_001F9AB0(void *arg0) {
+extern "C" void func_001F9AB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00632F50__001F9AB0;
-    func_002B0F64__001F9AB0(arg0);
+    func_002B0F64__001F9AB0(arg0, arg1);
 }

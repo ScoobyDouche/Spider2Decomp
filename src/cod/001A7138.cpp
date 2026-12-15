@@ -1550,12 +1550,12 @@ extern "C" s32 *func_001A9920(void *arg0, s32 arg1, s32 arg2) {
     return (s32 *) arg0;
 }
 
-extern "C" M2C_UNK func_0013DE4C__001A9990(void *) __asm__("func_0013DE4C");
+extern "C" M2C_UNK func_0013DE4C__001A9990(void *, s32) __asm__("func_0013DE4C");
 extern "C" M2C_UNK D_00638050__001A9990 __asm__("D_00638050");
 
-extern "C" void func_001A9990(void *arg0) {
+extern "C" void func_001A9990(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x150) = &D_00638050__001A9990;
-    func_0013DE4C__001A9990(arg0);
+    func_0013DE4C__001A9990(arg0, arg1);
 }
 
 /* ghidra */
@@ -1641,12 +1641,12 @@ extern "C" void func_001A9AE0(void *arg0) {
     func_0044B4FC(M2C_FIELD(arg0, s32 *, 0x17C));
 }
 
-extern "C" u32 func_0013EFC4__001A9AFC(void *) __asm__("func_0013EFC4");
-extern "C" u8 func_001A9AFC(void *arg0)
+extern "C" u32 func_0013EFC4__001A9AFC(void *, s32, s32, s32, s32, s32, f32) __asm__("func_0013EFC4");
+extern "C" u8 func_001A9AFC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 fparg0)
 {
   void *temp_3;
   void *temp_4;
-  if (0 == func_0013EFC4__001A9AFC(arg0))
+  if (0 == func_0013EFC4__001A9AFC(arg0, arg1, arg2, arg3, arg4, arg5, fparg0))
   {
     goto block_2;
   }

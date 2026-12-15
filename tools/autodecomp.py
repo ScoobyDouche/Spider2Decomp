@@ -697,10 +697,11 @@ def port_compiles(cpp, whole=False):
     """Whether a draft (or, with `whole`, a whole src file's text) compiles
     for the Vita port (SM2_PORT, NON_MATCHING)."""
     import m2c_batch
+    import portvirt
     with tempfile.TemporaryDirectory() as wd:
         src = os.path.join(wd, "t.cpp")
         with open(src, "w") as f:
-            f.write(cpp if whole else m2c_batch.PRELUDE + cpp)
+            f.write(portvirt.port(cpp if whole else m2c_batch.PRELUDE + cpp))
         r = subprocess.run([str(VITA_GXX), "-DSM2_PORT", "-DNON_MATCHING", "-fsigned-char", "-fpermissive", "-w",
                             "-I", str(ROOT / "include"), "-c", src, "-o", os.path.join(wd, "t.o")],
                            capture_output=True, text=True)

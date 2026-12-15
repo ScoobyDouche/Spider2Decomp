@@ -13,9 +13,9 @@ struct N_001523F8 {
 extern "C" char D_00629570__001523F8[] __asm__("D_00629570");
 extern "C" char D_0062EDD0__001523F8[] __asm__("D_0062EDD0");
 struct O_001523F8 { char pad[0x10]; void *vt; s32 a; N_001523F8 n; };
-extern "C" O_001523F8 *func_00152118__001523F8(O_001523F8 *) __asm__("func_00152118");
-extern "C" O_001523F8 *func_001523F8(O_001523F8 *o) {
-    func_00152118__001523F8(o);
+extern "C" O_001523F8 *func_00152118__001523F8(O_001523F8 *, s32) __asm__("func_00152118");
+extern "C" O_001523F8 *func_001523F8(O_001523F8 *o, s32 arg1) {
+    func_00152118__001523F8(o, arg1);
     o->vt = D_0062EDD0__001523F8;
     o->n = N_001523F8(D_00629570__001523F8, 0x2F);
     return o;

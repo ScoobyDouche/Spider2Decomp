@@ -295,12 +295,12 @@ extern "C" s32 func_001DEEC0(s32 param_1, s32 arg1, s32 arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001DDC90", func_001DEEC0);
 #endif
 
-extern "C" M2C_UNK func_001C8888__001DEF1C(void *) __asm__("func_001C8888");
+extern "C" M2C_UNK func_001C8888__001DEF1C(void *, s32) __asm__("func_001C8888");
 extern "C" M2C_UNK D_00635AF8__001DEF1C __asm__("D_00635AF8");
 
-extern "C" void func_001DEF1C(void *arg0) {
+extern "C" void func_001DEF1C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_00635AF8__001DEF1C;
-    func_001C8888__001DEF1C(arg0);
+    func_001C8888__001DEF1C(arg0, arg1);
 }
 
 extern "C" M2C_UNK func_001C88E0();

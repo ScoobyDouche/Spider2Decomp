@@ -15,13 +15,13 @@ extern "C" void func_002DA330(void) {
 extern "C" void func_002DA338(void) {
 }
 
-extern "C" M2C_UNK func_004141F0__002DA340(void *, f32 *) __asm__("func_004141F0");
+extern "C" M2C_UNK func_004141F0__002DA340(void *, f32 *, f32) __asm__("func_004141F0");
 
-extern "C" void func_002DA340(void *arg0) {
+extern "C" void func_002DA340(void *arg0, f32 fparg0) {
     s32 sp[1];
     f32 sp4;
 
-    func_004141F0__002DA340(sp, &sp4);
+    func_004141F0__002DA340(sp, &sp4, fparg0);
     M2C_FIELD(arg0, f32 *, 0x608) = sp4;
 }
 

@@ -1010,13 +1010,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368D5C);
 
 struct VB_368E40 { char pad[0x5C]; };
 struct V_368E40 : VB_368E40 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44(); virtual void a(); virtual void b(); };
-extern "C" void func_00351464__00368E40(void *) __asm__("func_00351464");
+extern "C" void func_00351464__00368E40(void *, f32) __asm__("func_00351464");
 extern "C" void func_00365F7C__00368E40(f32) __asm__("func_00365F7C");
 extern "C" void func_00367DE8__00368E40(void *) __asm__("func_00367DE8");
 extern "C" void func_003694FC__00368E40(void *, f32) __asm__("func_003694FC");
 
 extern "C" void func_00368E40(void *arg0, f32 fparg0) {
-    func_00351464__00368E40(arg0);
+    func_00351464__00368E40(arg0, fparg0);
     func_00365F7C__00368E40(fparg0);
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x74) != 7) {
         M2C_FIELD(arg0, V_368E40 **, 0x6C)->a();

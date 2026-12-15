@@ -1721,7 +1721,7 @@ extern "C" void func_001E8910(void *arg0, s32 arg1) {
 }
 
 /* m2c --context */
-extern "C" void func_001E6C54__001E89D8(s32, void *) __asm__("func_001E6C54");
+extern "C" void func_001E6C54__001E89D8(s32, void *, f32) __asm__("func_001E6C54");
 
 extern "C" void func_001E89D8(void *arg0, f32 fparg0) {
     f32 temp_f0;
@@ -1729,7 +1729,7 @@ extern "C" void func_001E89D8(void *arg0, f32 fparg0) {
     void *temp_3;
     void *temp_3_2;
 
-    func_001E6C54__001E89D8(M2C_FIELD(arg0, s32 *, 0x100), arg0);
+    func_001E6C54__001E89D8(M2C_FIELD(arg0, s32 *, 0x100), arg0, fparg0);
     if (((s32) M2C_FIELD(arg0, s32 *, 0x18) >> 3) & 1) {
         temp_3 = M2C_FIELD(arg0, void **, 0x10);
         if (M2C_FIELD(temp_3, s32 (**)(void *), 0x1E4)(arg0 + M2C_FIELD(temp_3, s16 *, 0x1E0)) == 0) {
