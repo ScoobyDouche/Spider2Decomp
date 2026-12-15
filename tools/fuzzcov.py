@@ -94,7 +94,7 @@ def after_call(run, args):
 
 class Recorder:
     def __init__(self, run, br, writable, scratch, stack):
-        self.recent = [("arg", i) for i in range(4)]
+        self.recent = [("arg", i) for i in range(7, -1, -1)]
         self.vals = {("arg", i): run.cpu.gpr[4 + i] & M32 for i in range(8)}
         self.vals.update({("farg", i): run.cpu.fpr[12 + i] for i in range(4)})
         self.stk, (self.lo, self.hi), self.rodata = [], stack, []
@@ -134,13 +134,21 @@ def value(rng, key, old, rec, consts, pool):
     x = rng.random()
     if n == 8:
         same = [v for k, v in rec.vals.items() if k != key and k[0] in ("mem", "stk") and k[-1] == 8]
-        return rng.choice(same) if same and x < 0.7 else rng.getrandbits(64) if x < 0.85 else 0
+        v = rng.choice(same) if same and x < 0.6 else old if x < 0.8 else rng.getrandbits(64) if x < 0.92 else 0
+        return v ^ (1 << rng.randrange(64)) if rng.random() < 0.4 else v
     if key[0] in ("farg", "fcall") or x < 0.12:
         f = E.b2f(rng.choice(pool)) if pool else 1.0
         f = rng.choice([f, f * 1.5, f * 0.5, f + 1, f - 1, -f, 0.0, 1.0, -1.0, 1e6, -1e6])
         return E.f2b(f) & M32
+    if key[0] == "arg" and x >= 0.5:
+        # an argument: the random pointers and small integers callers pass (not the address of the
+        # function's own constants, func_004174C8, nor a misaligned one)
+        return rng.choice([R.HEAP + 0x1000 * rng.randrange(1, 48), R.HEAP + 16 * rng.randrange(R.HEAP_LEN // 16 - 64),
+                           rng.randrange(0, 40), 0, old])
     if x < 0.34:
         v = rng.choice(consts)
+        if key[0] == "arg" and 0x80000 <= v < 0x2000000:
+            v = old
     elif x < 0.44:
         v = old ^ rng.choice(consts)                        # `flags & 4`
     elif x < 0.50:
@@ -158,7 +166,8 @@ def value(rng, key, old, rec, consts, pool):
     return v & ((1 << (8 * n)) - 1)
 
 
-def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=20.0, tries=3000):
+def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=20.0, tries=3000,
+            stress=80):
     """Add covering states. make(state) -> a fresh Run of (original?, seed) as `make(seed, draft)`;
     `trace`: pcs the agreeing states ran (grows). Returns (why it fails or None, states compared)."""
     br = branches(insns)
@@ -174,7 +183,7 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         rec = Recorder(run, br, Q.WRITABLE, scratch, stack)
         try:
             run.cpu.run(limit)
-            ok = True
+            ok = not run.cpu.misq                      # (a misaligned quadword: not a state of the game)
         except (RuntimeError, ArithmeticError, struct.error, IndexError, OverflowError):
             ok = False
         finally:
@@ -187,6 +196,20 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         corpus.append((seed, patch, rec, ok))
         if len(corpus) > 400:
             del corpus[40:80]
+
+    def both(run, seed, patch):
+        """The draft from the same state as the original's finished `run`: what differs, or None"""
+        d = make(seed, True)
+        d.peer = run
+        arm(d, patch)
+        why = None
+        try:
+            d.cpu.run(limit * 4)
+        except Exception as e:
+            why = f"draft {type(e).__name__}: {e}"[:200]
+        why = why or Q.compare(run, d, make.ret)
+        Q.ram_free(run, d)
+        return f"seed {seed} + {len(patch)} patches: {why}" if why else None
 
     for seed in seeds:
         run, rec, ok = execute(seed, {})
@@ -215,7 +238,7 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         for _m in range(1 if rng.random() < 0.65 else 2):
             keys = rec.trace.at[pc] if ok or rng.random() < 0.5 else rec.recent[-5:]
             if rng.random() < 0.08:
-                keys = [("arg", i) for i in range(4)] + [("farg", i) for i in range(2)]
+                keys = [("arg", i) for i in range(8)] + [("farg", i) for i in range(4)]
             if not keys:
                 break
             key = keys[-1 - min(int(rng.expovariate(0.45)), len(keys) - 1)]
@@ -239,20 +262,32 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
             continue
         note(seed, new, rec2, ok2)
         if ok2:
-            d = make(seed, True)
-            d.peer = run
-            arm(d, new)
-            why = None
-            try:
-                d.cpu.run(limit * 4)
-            except Exception as e:
-                why = f"draft {type(e).__name__}: {e}"[:200]
-            why = why or Q.compare(run, d, make.ret)
-            Q.ram_free(run, d)
+            why = both(run, seed, new)
             if why:
-                return f"seed {seed} + {len(new)} patches: {why}", ran
+                return why, ran
             ran += 1
             trace |= set(rec2.trace)
         else:
             Q.ram_free(run)
+    # every line reached is not every value tried: func_003053D8 compared 4 bytes of 8 and passed its 16
+    # states. So the values the finished states read are varied too, new code or not
+    good, done, t1 = [c for c in corpus if c[3]], 0, time.time()
+    for _ in range(stress * 4):
+        if not good or done >= stress or time.time() - t1 > max(3.0, seconds / 2):
+            break
+        seed, patch, rec, ok = rng.choice(good[-60:])
+        new = dict(patch)
+        keys = list(dict.fromkeys(rec.recent[8:])) or rec.recent
+        for _m in range(rng.choice((1, 1, 2, 3, 5))):
+            key = rng.choice(keys)
+            new[key] = value(rng, key, new.get(key, rec.vals.get(key, 0)), rec, consts, rec.rodata[-12:] + R.FLOATS)
+        run, rec2, ok2 = execute(seed, new)
+        if not ok2:
+            Q.ram_free(run)
+            continue
+        why = both(run, seed, new)
+        if why:
+            return why, ran
+        done += 1
+        ran += 1
     return None, ran

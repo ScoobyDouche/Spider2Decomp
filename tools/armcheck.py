@@ -344,7 +344,7 @@ def states(name, need=24, seeds=64):
                 except Exception:
                     continue
                 init, orig, rec = got["x"]
-                if orig.wild:                      # (see record)
+                if orig.wild or orig.cpu.misq:     # (see record; lq/sq drop a pointer's low bits, ARM faults)
                     continue
                 cpu = orig.cpu
                 out.append(dict(init=init, ints=orig._armcheck_args, his=orig._armcheck_hi, floats=orig._armcheck_fargs,

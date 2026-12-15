@@ -98,6 +98,7 @@ class EE:
         self.on_exit = None
         self.on_vcallms = None               # vcallms: no VU0 micro mode; a hook may log it
         self.far = set()                     # 64 KB pages written outside the usual regions (see wr)
+        self.misq = False                    # a 16-byte load/store had a misaligned address
         self.low_fault = False               # raise MemoryFault on kuseg addresses below 0x80000
 
     # -- memory ----------------------------------------------------------
@@ -392,6 +393,11 @@ class EE:
             return lambda _pc: setr(rt, g[rs] + simm)
 
         rd_, wr_ = self.rd, self.wr
+        cpu_ = self
+        def al16(a):
+            if a & 15:                       # lq/sq drop the low bits; no real caller passes such a pointer
+                cpu_.misq = True
+            return a & ~15
 
         def ea():
             return (g[rs] + simm) & M32
@@ -420,7 +426,7 @@ class EE:
             return lambda _pc: wr_(ea(), 8, g[rt])
         if op == 0x1E:                       # LQ
             def f(_pc):
-                a = ea() & ~15
+                a = al16(ea())
                 v = rd_(a, 16)
                 if rt:
                     g[rt] = v & M64
@@ -428,7 +434,7 @@ class EE:
             return f
         if op == 0x1F:                       # SQ
             def f(_pc):
-                wr_(ea() & ~15, 16, (cpu.gprh[rt] << 64) | g[rt])
+                wr_(al16(ea()), 16, (cpu.gprh[rt] << 64) | g[rt])
             return f
         if op in (0x22, 0x26, 0x1A, 0x1B, 0x2A, 0x2E, 0x2C, 0x2D):
             return self._unaligned(op, rs, rt, simm, setr)
@@ -442,13 +448,13 @@ class EE:
             return lambda _pc: wr_(ea(), 4, cpu.fpr[rt])
         if op == 0x36:                       # LQC2
             def f(_pc):
-                a = ea() & ~15
+                a = al16(ea())
                 if rt:
                     cpu.vf[rt] = [b2f(rd_(a + 4 * i, 4)) for i in range(4)]
             return f
         if op == 0x3E:                       # SQC2
             def f(_pc):
-                a = ea() & ~15
+                a = al16(ea())
                 for i in range(4):
                     wr_(a + 4 * i, 4, f2b(cpu.vf[rt][i]))
             return f
