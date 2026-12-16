@@ -11,6 +11,26 @@ A work-in-progress decompilation of **Spider-Man 2** for the PlayStation 2
 game. The disc image and everything derived from it (the ELF, the disassembly, the
 build output) stay on your machine and are git-ignored.
 
+The end goal is a native **PS Vita** port built from the decompiled C++ (see
+[docs/vita-port.md](docs/vita-port.md)).
+
+## Progress
+
+As of 2026-12-16, of 13,409 game functions (Sony's library code not counted):
+
+| | Functions | |
+|---|---|---|
+| Byte-identical C++ | 7,686 | 57.3% |
+| Equivalent C++ | 3,900 | 29.1% |
+| **Any C++** | **11,586** | **86.4%** |
+| Still assembly | 1,823 | 13.6% |
+
+*Equivalent* functions behave like the original in testing but don't compile to the
+same bytes. They sit in `#ifdef NON_MATCHING` blocks, so the ROM build still uses the
+game's assembly for them and stays byte-identical. Most code still has placeholder names.
+
+`python3 tools/progress.py` prints the current numbers.
+
 ## You only need one file from the disc
 
 The ISO is big, but the decomp only cares about the game's main executable,
@@ -87,23 +107,23 @@ does, stop and fix `.gitignore` before committing.
       rebuilds it from source as `compilers/ps2/ee-gcc2.9-991111-sm2`. Flags:
       `-O2 -G0 -fno-strict-aliasing -fno-exceptions -fno-rtti -malign-loops=2
       -malign-functions=2`.
-      `tools/cc_probe/` has 28 hand-decompiled functions and 24 match
-      byte for byte (see the residuals below)
+      `tools/cc_probe/` has 28 hand-decompiled functions and 27 match
+      byte for byte (`t_004672F4` is two instructions off)
 - [ ] Identify and label SDK/library code (libc, `libkernl`, `libgraph`, `libpad`, ...)
       so effort goes into game code
 - [x] Matching build (`configure.py` + ninja): every `src/` file goes through
-      the game compiler and the linked image is byte-identical to the retail one.
-      24 functions are decompiled so far (the matching probe set)
+      the game compiler and the linked image is byte-identical to the retail one
+- [ ] C++ for every game function (see Progress), then byte matches for the equivalent ones
+- [ ] Real names and classes. `names.txt` holds the names recovered from the game's own
+      strings and vtables (`tools/names.py`); real classes live in `include/game/`
 - [ ] Real file boundaries. The 1,221 `src/cod/<addr>.cpp` files are guesses;
       merge/split them as files get identified
 - [x] Per-file `.rodata`: 847 files own a slice, strings and jump tables are
       migrated into the function `.s` that uses them (`tools/assign_rodata.py`)
 - [ ] Per-file `.data` (vtables, initialised globals) the same way
-- [ ] Compiler residuals. `t_004672F4`, `t_003A3358`: prologue order.
-      `t_002CA988`: the game reuses a dead argument register (`a1`) for a loaded
-      value where ours takes `v1`. `t_0015E520`: two temporaries' registers
-      swapped. The return-value-copy case is fixed (scheduler tie-break)
 - [ ] Set up [objdiff](https://github.com/encounter/objdiff) for per-function diffing
+- [ ] Native PS Vita port. Today's port runs a recompiled (machine-translated) copy of the
+      game; the goal is to build it from `src/`
 
 ## Building
 
@@ -135,8 +155,8 @@ reference it as `extern "C"` `D_XXXXXXXX`. `.data` is still one blob, so
 initialised globals and vtables must stay extern. Soft-float `double`
 constants (`li.d`) don't assemble with modern gas yet.
 
-Bulk decompilation (both only ever write exact matches, and both re-verify
-the whole file at its real address before writing):
+Bulk decompilation of exact matches (both re-verify the whole file at its real
+address before writing):
 
 ```sh
 python3 tools/autodecomp.py     # pattern decompiler: ctors, setters, getters, copies
@@ -162,6 +182,23 @@ ninja
 Editing the `.text`/`.rodata` subsegments in `SLUS_207.76.yaml` by hand works too;
 then run `tools/regen_stubs.py`. A slice must start on a symbol boundary aligned for
 everything in it (16 if it holds a jump table, 8 for strings).
+
+## Equivalent functions
+
+A function that won't match byte for byte can still be placed as a `NON_MATCHING` block
+once it passes two tests against the game's own code
+(details in [docs/verification.md](docs/verification.md)):
+
+```sh
+python3 tools/eqcheck.py FUNC FILE.cpp    # built with the PS2 compiler, run beside the original
+python3 tools/armcheck.py FUNC FILE.cpp   # built for ARM like the Vita, run under qemu-arm
+python3 tools/nm_build.py                 # a PS2 ELF using all the C++, to boot in PCSX2
+python3 -m unittest discover -s tests -t .
+```
+
+`armcheck.py` needs `gcc-arm-linux-gnueabihf`, `g++-arm-linux-gnueabihf` and `qemu-user`.
+Code that relies on PS2 float behaviour (no infinity or NaN) uses `EE_DIV`, `EE_CLAMP` and
+`EE_SQRT` from `include/m2c_macros.h`; they are plain arithmetic in the PS2 build.
 
 ## Compiler
 
