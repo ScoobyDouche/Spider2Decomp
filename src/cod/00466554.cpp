@@ -537,31 +537,7 @@ extern "C" s32 func_00466F38() {
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466F38);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 66/66 seeds, cover 1.00 */
-extern "C" M2C_UNK func_003B2514__00466FA0(void *, M2C_UNK *) __asm__("func_003B2514");
-extern "C" M2C_UNK func_0041D874__00466FA0(s32, s32 *, s32, M2C_UNK, void *) __asm__("func_0041D874");
-extern "C" s32 *D_006090E4__00466FA0 __asm__("D_006090E4");
-extern "C" M2C_UNK D_0066AE98__00466FA0 __asm__("D_0066AE98");
-
-extern "C" s32 func_00466FA0(s32 arg0) {
-    s64 sp[4];
-    s32 *temp_17;
-    s32 temp_16;
-
-    temp_17 = D_006090E4__00466FA0;
-    if (temp_17 == NULL) {
-        return 0;
-    }
-    temp_16 = *temp_17;
-    D_006090E4__00466FA0 = NULL;
-    func_003B2514__00466FA0(sp, &D_0066AE98__00466FA0);
-    func_0041D874__00466FA0(temp_16, temp_17, arg0, 4, sp);
-    return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/00466554", func_00466FA0);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 66/66 seeds, cover 1.00 */

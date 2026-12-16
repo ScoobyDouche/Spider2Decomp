@@ -225,6 +225,18 @@ def call_regs(exe):
     return out
 
 
+def vu0_inc():
+    """The VU0 interpreter of port/runtime.c (the code the port runs), for harness.c."""
+    t = (ROOT / "port/runtime.c").read_text()
+    out = []
+    for start, end in (("static int fzero(", "\n}\n\nf32 ee_rsqrts("), ("s32 ee_cvtws(", "\n}\n"),
+                       ("static void vstore(", "\n    ee_unimpl(0, w);\n}\n")):
+        i = t.index(start)
+        j = t.index(end, i)
+        out.append(t[i:j] + (end if not end.endswith("ee_rsqrts(") else "\n}\n"))
+    return "\n".join(out)
+
+
 def build(name, cpp, wd):
     """The ARM harness binary for `name`, or (None, why)."""
     src = os.path.join(wd, "d.cpp")
@@ -244,7 +256,8 @@ def build(name, cpp, wd):
         return None, "port compile: " + r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "port compile"
     # (no _FORTIFY_SOURCE: its siglongjmp check aborts on a jump from the function's
     # own stack back to main's, which sits below it)
-    r = subprocess.run([CC, *FLAGS, "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=0", f"-DTARGET={name}", "-c", str(ROOT / "tools/armcheck/harness.c"),
+    Path(wd, "vu0_port.inc").write_text(vu0_inc())
+    r = subprocess.run([CC, *FLAGS, "-I", wd, "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=0", f"-DTARGET={name}", "-c", str(ROOT / "tools/armcheck/harness.c"),
                         "-o", os.path.join(wd, "h.o")], capture_output=True, text=True)
     if r.returncode:
         return None, "harness compile: " + r.stderr[-300:]
@@ -487,6 +500,8 @@ def norm_arg(v, cls, blob, stack_ids):
             return ("heap", v, hashlib.sha1(blob).hexdigest())
         if (s := Q.cstr(blob, 0)) is not None:
             return ("str", s)
+        if Q.SCRATCH <= v < Q.SCRATCH + 0x100000:    # eqcheck logs its draft's area by bytes (func_003E26E4)
+            return ("ptr", bytes(blob[:64]))
         return ("ptr", hashlib.sha1(blob).hexdigest())
     if cls == 2:                               # the native stack: by identity and bytes
         if v not in stack_ids:
@@ -499,7 +514,7 @@ def norm_arg(v, cls, blob, stack_ids):
     return v
 
 
-def same_arg(o, a):
+def same_arg(o, a, fzero=False):
     if o == Q.TGT or o == a:
         return True
     if isinstance(o, tuple) and isinstance(a, tuple) and o[0] == a[0] == "stack" and o[1] == a[1]:
@@ -522,6 +537,9 @@ def same_arg(o, a):
             # floats in the object within feq, as everywhere else (func_0022CCCC: last bit)
             wi, gi = int.from_bytes(ob[k:k + 4], "little"), int.from_bytes(ab[k:k + 4], "little")
             if wi != gi and floatish(wi) and floatish(gi) and R.feq(wi, gi):
+                ab[k:k + 4] = ob[k:k + 4]
+            # ... and 0.0 against -0.0 in a function with float arithmetic, as in compare()'s RAM check (func_00486E6C)
+            if fzero and {wi, gi} == {0, 0x80000000}:
                 ab[k:k + 4] = ob[k:k + 4]
         return bytes(ab) == ob
     return False
@@ -716,7 +734,7 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             # = 0xFC000)
             if isinstance(x, int) and isinstance(y, tuple) and ints[j] == x & M32:
                 continue
-            if not same_arg(x, y):
+            if not same_arg(x, y, fzero):
                 if passed and passed[0] < 4 and k >= passed[0]:
                     return f"call {i} ({pc:08x}): arg {k} not passed (the callee reads {reads[0] if reads else '?'}): {str(y)[:40]} != {str(x)[:60]}"
                 return f"call {i} ({pc:08x}): arg {k} {str(y)[:80]} != {str(x)[:80]}"

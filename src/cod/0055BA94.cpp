@@ -3,74 +3,7 @@
 
 extern "C" M2C_UNK func_0055C364__ext() __asm__("func_0055C364");
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.85 */
-extern "C" void func_0055A6F4__0055BA94(...) __asm__("func_0055A6F4");
-extern "C" s32 func_0055A720__0055BA94(s32, void *, s32 *) __asm__("func_0055A720");
-extern "C" s32 func_0055AA04__0055BA94(s32) __asm__("func_0055AA04");
-extern "C" s32 func_0055AA50__0055BA94(...) __asm__("func_0055AA50");
-extern "C" s32 func_0055AC80__0055BA94(void *) __asm__("func_0055AC80");
-extern "C" void func_0055AD78__0055BA94(M2C_UNK) __asm__("func_0055AD78");
-extern "C" void func_0055C2AC__0055BA94(s32) __asm__("func_0055C2AC");
-extern "C" s32 func_00577ED8__0055BA94(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK) __asm__("func_00577ED8");
-extern "C" M2C_UNK D_0067C960__0055BA94 __asm__("D_0067C960");
-extern "C" M2C_UNK D_0067C990__0055BA94 __asm__("D_0067C990");
-extern "C" M2C_UNK D_0067C998__0055BA94 __asm__("D_0067C998");
-
-extern "C" s32 func_0055BA94(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 sp[1];
-    s32 sp4[3];
-    s32 temp_2;
-    s32 var_16;
-    s32 var_4;
-
-    var_16 = arg0;
-    var_4 = -0x11;
-    if (func_0055AC80__0055BA94(arg0) == 0) {
-        goto block_5;
-    }
-    goto block_3;
-block_2:
-    var_4 = func_0055AA04__0055BA94(temp_2);
-block_3:
-    func_0055C2AC__0055BA94(var_4);
-block_4:
-    return 0;
-block_5:
-    func_0055AA50__0055BA94(-0x11);
-    func_0055AD78__0055BA94(0);
-    if (arg1 < var_16) {
-        goto block_14;
-    }
-loop_7:
-    if (func_0055A720__0055BA94(var_16, sp, sp4) == 0) {
-        goto block_4;
-    }
-    func_0055A6F4__0055BA94(&D_0067C960__0055BA94, var_16);
-    temp_2 = func_00577ED8__0055BA94((*(s32 *)((u8 *)sp + 0x0)), sp4[0], 0, 0, 0);
-    if (temp_2 < 0) {
-        goto block_2;
-    }
-    if ((u32) (func_0055AA50__0055BA94() + 2) >= 3U) {
-        goto block_11;
-    }
-    *(s32 *)((*arg3 * 4) + arg2) = var_16;
-    *arg3 += 1;
-    func_0055A6F4__0055BA94(&D_0067C990__0055BA94);
-    goto block_12;
-block_11:
-    func_0055A6F4__0055BA94(&D_0067C998__0055BA94);
-block_12:
-    var_16 += 1;
-    if (arg1 >= var_16) {
-        goto loop_7;
-    }
-block_14:
-    return 1;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BA94);
-#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own arg1, arg2, arg3, arg4, arg5, arg6, arg7 on to func_0055A6F4 explicitly (tools/passthrough_fix.py) */

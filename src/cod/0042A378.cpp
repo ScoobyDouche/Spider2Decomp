@@ -112,9 +112,9 @@ extern "C" void func_0042A8F0(void *arg0, void *arg1, void *arg2, f32 fparg0) {
 /* m2c --context */
 extern "C" void func_0042A92C(void *arg0, s32 arg1) {
     struct { f32 x, y, z; } spv0;
-    struct { f32 x, y, z; } spv10;
-    struct { f32 x, y, z; } spv20;
-    struct { f32 x, y, z; } spv30;
+    struct { f32 x, y, z, w; } spv10 __attribute__((aligned(16)));   /* lqc2/sqc2: 16 bytes */
+    struct { f32 x, y, z, w; } spv20 __attribute__((aligned(16)));   /* lqc2/sqc2: 16 bytes */
+    struct { f32 x, y, z, w; } spv30 __attribute__((aligned(16)));   /* lqc2/sqc2: 16 bytes */
     void *temp_2;
     void *temp_2_2;
     void *temp_3;
@@ -345,8 +345,8 @@ extern "C" M2C_UNK func_0042A92C__0042AE8C(void *, s32, f32 *, f32) __asm__("fun
 extern "C" void func_0042AE8C(void *arg0) {
     f32 sp4;
     f32 sp8;
-    struct { f32 x, y, z; } spv10;
-    struct { f32 x, y, z; } spv20;
+    struct { f32 x, y, z, w; } spv10 __attribute__((aligned(16)));   /* lqc2/sqc2: 16 bytes */
+    struct { f32 x, y, z, w; } spv20 __attribute__((aligned(16)));   /* lqc2/sqc2: 16 bytes */
     s32 temp_2_2;
     void *temp_2;
     void *temp_2_3;

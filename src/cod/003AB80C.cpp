@@ -69,53 +69,7 @@ extern "C" void func_003AC7EC(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC7EC);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-/* ghidra */
-typedef void code_003AC8E0(...);
-extern "C" float * D_00612008__003AC8E0 __asm__("D_00612008");
-extern "C" int D_00611F74__003AC8E0 __asm__("D_00611F74");
-extern "C" float D_0065A8C8__003AC8E0 __asm__("D_0065A8C8");
-extern "C" u32 D_00611F78__003AC8E0 __asm__("D_00611F78");
-extern "C" u32 D_00685C40__003AC8E0 __asm__("D_00685C40");
-extern "C" void func_0051F324__003AC8E0(void *, void *, void *, void *) __asm__("func_0051F324");
-
-extern "C" void func_003AC8E0(s32 param_1,void *param_2,float param_3) {
-  float fVar1;
-  int iVar2;
-  float *pfVar3;
-  u8 _frame[0x50] __attribute__((aligned(16)));   /* the original frame */
-  u32 (&auStack_50)[12] = *(u32 (*)[12])(_frame + 0x0);
-  u32* (&apuStack_20)[4] = *(u32* (*)[4])(_frame + 0x30);
-  
-  iVar2 = D_00611F74__003AC8E0;
-  if (param_2 != (void *)0x0) {
-    *(u32 *)((int)param_2 + 4) = *(u32 *)((int)param_2 + 4) & 0xffffff | 0x2000000;
-    fVar1 = D_0065A8C8__003AC8E0;
-    apuStack_20[0] = (u32 *)((int)D_00612008__003AC8E0 + 7U & 0xfffffff8);
-    D_00612008__003AC8E0 = (float *)((int)apuStack_20[0] + (iVar2 + 2) * 4);
-    *apuStack_20[0] = 0;
-    auStack_50[0] = 0x40;
-    if (param_3 != fVar1) {
-      pfVar3 = (float *)((int)D_00612008__003AC8E0 + 0xfU & 0xfffffff0);
-      D_00612008__003AC8E0 = pfVar3 + 4;
-      if (pfVar3 != (float *)0x0) {
-        pfVar3[3] = param_3;
-        *pfVar3 = param_3;
-        pfVar3[1] = param_3;
-        pfVar3[2] = param_3;
-      }
-      iVar2 = D_00611F78__003AC8E0 * 4;
-      *apuStack_20[0] = (s32)(1 << (D_00611F78__003AC8E0 & 0x1f)) | *apuStack_20[0];
-      *(float **)((int)apuStack_20[0] + iVar2 + 8) = pfVar3;
-    }
-    func_0051F324__003AC8E0(param_2,&D_00685C40__003AC8E0,auStack_50,apuStack_20);
-  }
-  return;
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC8E0);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC9E4);
 

@@ -1,52 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-#ifdef NON_MATCHING
-/* equivalent: eq 67/67 seeds, cover 1.00 */
-/* m2c --context */
-extern "C" s32 func_003108AC__003EC94C(...) __asm__("func_003108AC");
-extern "C" void *D_00608314__003EC94C __asm__("D_00608314");
-
-extern "C" void func_003EC94C(void *arg0, f32 fparg0) {
-    s32 sp[1];
-    f32 sp4;
-    f32 sp8;
-    f32 spC;
-    f32 *var_2;
-    f32 *var_3;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 var_f0;
-    s32 temp_16;
-
-    temp_16 = func_003108AC__003EC94C();
-    temp_f0 = M2C_FIELD(arg0, f32 *, 0xC0);
-    if (temp_16 == func_003108AC__003EC94C(M2C_FIELD(M2C_FIELD(D_00608314__003EC94C, void **, 0x60), s32 *, 0x1C8))) {
-        if (temp_f0 < 1.0f) {
-            sp4 = 1.0f;
-            var_3 = (f32 *) (sp);
-            if ((temp_f0 + fparg0) > 1.0f) {
-                var_3 = &sp4;
-            }
-            var_f0 = *var_3;
-            goto block_9;
-        }
-    } else if (temp_f0 > 0.0f) {
-        temp_f0_2 = temp_f0 - fparg0;
-        spC = 0.0f;
-        var_2 = &sp8;
-        sp8 = temp_f0_2;
-        if (temp_f0_2 < 0.0f) {
-            var_2 = &spC;
-        }
-        var_f0 = *var_2;
-block_9:
-        M2C_FIELD(arg0, f32 *, 0xC0) = var_f0;
-    }
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EC94C", func_003EC94C);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

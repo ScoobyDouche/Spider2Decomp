@@ -332,6 +332,9 @@ def recheck_one(name, seeds=64, min_cover=0.75, limit_s=0):
         # only a shown difference takes a placed body out: a check that now
         # runs out of time or memory (the checker grew) says nothing new
         return "kept" if r.status == "pass" else f"kept ({r.summary()[:80]})"
+    t = p.read_text()                             # the check took minutes: keep edits made meanwhile
+    if m.group(0) not in t:
+        return "kept (edited during the check)"
     p.write_text(t.replace(m.group(0), f'INCLUDE_ASM("asm/nonmatchings/cod/{unit}", {name});', 1))
     return f"removed ({r.summary()[:120]})"
 

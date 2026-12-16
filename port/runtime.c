@@ -223,8 +223,16 @@ static void vstore(int reg, const int *mask, const f32 *v) {
 
 static void vflags(const int *mask, const f32 *v);
 
+/* The VU has no infinity or NaN: an FMAC result past the range is +-max (as tools/ee.py). */
+static f32 vclamp(f32 x) {
+    u32 b;
+    memcpy(&b, &x, 4);
+    if ((b & 0x7F800000) == 0x7F800000) { b = (b & 0x80000000) | 0x7F7FFFFF; memcpy(&x, &b, 4); }
+    return x;
+}
+
 static void vacc(const int *mask, const f32 *v) {          /* (only FMAC ops write ACC: they set the flags) */
-    for (int i = 0; i < 4; i++) if (mask[i]) ee.vacc[i] = v[i];
+    for (int i = 0; i < 4; i++) if (mask[i]) ee.vacc[i] = vclamp(v[i]);
     vflags(mask, v);
 }
 
@@ -286,7 +294,10 @@ void ee_vu0(u32 w) {
             default: ee_unimpl(0, w); return;
             }
         }
-        if (fn >> 2 != 4 && fn >> 2 != 5 && fn != 0x2B && fn != 0x2F) vflags(mask, o);   /* not MAX, MINI */
+        if (fn >> 2 != 4 && fn >> 2 != 5 && fn != 0x2B && fn != 0x2F) {                  /* not MAX, MINI */
+            vflags(mask, o);
+            for (i = 0; i < 4; i++) o[i] = vclamp(o[i]);
+        }
         vstore(fd, mask, o);
         return;
     }

@@ -147,14 +147,33 @@ static void on_alarm(int sig) { status = 2; siglongjmp(jb, 1); }
  * a microprogram call is logged like eqcheck's vcallms */
 void sm2_port_vu0_lqc2(int r, const void *src) { if (r) memcpy(vf[r], src, 16); }
 void sm2_port_vu0_sqc2(int r, void *dst) { memcpy(dst, vf[r], 16); }
-u32 sm2_port_vu0_cfc2(int reg) { return reg < 16 ? vi[reg] : 0; }
-void sm2_port_vu0_ctc2(int reg, u32 x) { if (reg > 0 && reg < 16) vi[reg] = x & 0xFFFF; }
 void sm2_port_vu0_callms(u32 addr) {
     if (nlog >= MAX_LOG) { status = 3; siglongjmp(jb, 1); }
     lput32(1); lput32(addr); lput(vi, 64); lput(vf, 512);
     nlog++;
 }
-void sm2_port_vu0_op(u32 w) { status = 4; fault_pc = w; siglongjmp(jb, 1); }
+
+/* Macro-mode instructions run on the port's own interpreter: vu0_port.inc is the VU0 part of
+ * port/runtime.c (ee_vu0 and what it uses), cut out by tools/armcheck.py's vu0_inc(). */
+typedef float f32;
+typedef int s32;
+#define FMAX 3.4028234663852886e38f
+static struct { f32 (*vf)[4]; u32 *vi; f32 vacc[4], q; u32 vc[32]; } ee = { (f32 (*)[4])vf, vi };
+static void (*ee_vcallms_hook)(u32 pc);
+static void ee_unimpl(u32 pc, u32 w) { status = 4; fault_pc = w; siglongjmp(jb, 1); }
+#include "vu0_port.inc"
+void sm2_port_vu0_op(u32 w) { ee_vu0(w); }
+u32 sm2_port_vu0_cfc2(int reg) {
+    u32 b;
+    if (reg < 16) return vi[reg];
+    if (reg == 22) { memcpy(&b, &ee.q, 4); return b; }
+    return reg == 29 ? 0 : ee.vc[reg & 31];
+}
+void sm2_port_vu0_ctc2(int reg, u32 x) {
+    if (reg > 0 && reg < 16) vi[reg] = x & 0xFFFF;
+    else if (reg == 22) memcpy(&ee.q, &x, 4);
+    else if (reg >= 16) ee.vc[reg & 31] = x;
+}
 u32 sm2_port_cycles(void) { return 0; }       /* mfc0 Count reads zero in tools/ee.py */
 
 static void rd(void *p, size_t n, FILE *f) { if (fread(p, 1, n, f) != n) { fprintf(stderr, "short read\n"); exit(2); } }
@@ -222,6 +241,7 @@ int main(int argc, char **argv) {
         memset(vi, 0, sizeof vi);
         memset(vf, 0, sizeof vf);
         vf[0][3] = 1.0f;
+        memset(ee.vacc, 0, sizeof ee.vacc); memset(ee.vc, 0, sizeof ee.vc); ee.q = 0;
         status = fault_addr = fault_pc = 0;
         in_handler = 0;
         call_i = 0; nlog = 0; loglen = 0;

@@ -711,53 +711,7 @@ block_2:
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00321F58);
 #endif
 
-#ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.99 */
-/* m2c --context */
-extern "C" void func_0030AD58__0032205C(void *) __asm__("func_0030AD58");
-extern "C" s32 func_0040FD8C__0032205C(void *) __asm__("func_0040FD8C");
-extern "C" struct V3_0032205C { f32 x, y, z;
-  V3_0032205C() {}
-  V3_0032205C(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
-  V3_0032205C operator-(const V3_0032205C &o) const { return V3_0032205C(x - o.x, y - o.y, z - o.z); }
-  f32 lenSq() const { return x*x + y*y + z*z; } };
-extern "C" f32 func_0032205C(void *arg0, s32 arg1) {
-    f32 temp_f0_2;
-    s32 temp_17;
-    s32 temp_18;
-    s32 temp_3;
-    void *temp_17_2;
-    void *temp_19;
-    void *temp_2;
-    void *temp_2_2;
-
-    temp_18 = func_0040FD8C__0032205C(arg0 + 4);
-    temp_3 = M2C_FIELD(arg0, s32 *, 0);
-    temp_17 = func_0040FD8C__0032205C(arg0 + 8);
-    if (!(temp_3 & 2) || (arg1 != 0)) {
-        if (((temp_3 ^ 1) & 1) || (arg1 != 0)) {
-            if (M2C_FIELD(temp_17, s32 *, 8) & 0x10000000) {
-                func_0030AD58__0032205C((void *) temp_17);
-            }
-            temp_17_2 = M2C_FIELD(temp_17, void **, 0x30);
-            temp_19 = temp_17_2 + 0x30;
-            if (M2C_FIELD(temp_18, s32 *, 8) & 0x10000000) {
-                func_0030AD58__0032205C((void *) temp_18);
-            }
-            temp_2 = M2C_FIELD(temp_18, void **, 0x30);
-            V3_0032205C v3d = *(V3_0032205C *)((char *)temp_17_2 + 48) - *(V3_0032205C *)((char *)temp_2 + 48);
-            temp_2_2 = temp_2 + 0x30;
-            M2C_FIELD(arg0, f32 *, 0xC) = (f32) (v3d.lenSq());
-        }
-        temp_f0_2 = sqrtf(M2C_FIELD(arg0, f32 *, 0xC));
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 3);
-        M2C_FIELD(arg0, f32 *, 0x10) = temp_f0_2;
-    }
-    return M2C_FIELD(arg0, f32 *, 0x10);
-}
-#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032205C);
-#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

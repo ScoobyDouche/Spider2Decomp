@@ -24,6 +24,29 @@ static inline s32 M2C_ABS(s32 x) { return x < 0 ? -x : x; }
 #define M2C_MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define M2C_MINF(a, b) ((a) < (b) ? (a) : (b))
 
+/* The EE FPU has no infinity or NaN: a result past the range and x / 0 are +-3.4028235e38.
+ * ARM gives inf/NaN, which then spread. Plain arithmetic on the PS2 build. */
+#ifdef SM2_PORT
+static inline float EE_CLAMP(float x) {
+    union { float f; unsigned int u; } v;
+    v.f = x;
+    if ((v.u & 0x7F800000) == 0x7F800000) v.u = (v.u & 0x80000000) | 0x7F7FFFFF;
+    if (!(v.u & 0x7F800000)) v.u &= 0x80000000;      /* g++ folds x * 1.0f to x: a denormal stays one (func_00426244) */
+    return v.f;
+}
+static inline float EE_DIV(float a, float b) {
+    union { float f; unsigned int u; } x, y;
+    x.f = a; y.f = b;
+    if (!(y.u & 0x7F800000)) { x.u = ((x.u ^ y.u) & 0x80000000) | 0x7F7FFFFF; return x.f; }   /* zero or a denormal */
+    return EE_CLAMP(a / b);
+}
+#define EE_SQRT(x) sqrtf(fabsf(x))                  /* sqrt.s takes the absolute value */
+#else
+#define EE_CLAMP(x) (x)
+#define EE_DIV(a, b) ((a) / (b))
+#define EE_SQRT(x) sqrtf(x)
+#endif
+
 /* lwl/lwr (swl/swr as an lvalue): a 4-byte access at alignment below 4 */
 struct M2C_UW { int w; } __attribute__((packed));
 #define M2C_UNALIGNED32(x) (((M2C_UW *)&(x))->w)
