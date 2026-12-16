@@ -278,7 +278,7 @@ extern "C" void func_00425C1C(void *arg0, void *arg1) {
     s32 temp_18;
     s32 temp_18_2;
     s32 temp_5_2;
-    u8 var_2;
+    s16 var_2;   /* 0xFF in the byte means -1: skip */
     void *temp_17;
     void *temp_2;
     void *temp_2_2;
@@ -305,7 +305,7 @@ loop_4:
     var_2 = M2C_FIELD(var_16, u8 *, 0x5C);
     goto block_8;
 block_6:
-    var_2 = -1U;
+    var_2 = -1;
 block_8:
     if ((s16) var_2 == -1) {
         goto block_22;

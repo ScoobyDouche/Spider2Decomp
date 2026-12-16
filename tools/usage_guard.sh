@@ -1,8 +1,8 @@
 #!/bin/sh
 # Plan usage guard: prints 5h/7d usage from the status line's saved rate limits and exits 1 when
-# either is at or over the limit (default 90%). Data: ~/.claude/state/plan-usage.json
+# either is at or over the limit (default 95%). Data: ~/.claude/state/plan-usage.json
 # (~/.claude/statusline-usage.sh refreshes it every 60 s while a session is open).
-LIM=${1:-90}; F=$HOME/.claude/state/plan-usage.json
+LIM=${1:-95}; F=$HOME/.claude/state/plan-usage.json
 [ -f "$F" ] || { echo "usage: no data"; exit 0; }
 jq -r --argjson lim "$LIM" --arg now "$(date +%s)" '
   .rate_limits as $r | (($now|tonumber) - .saved_at) as $age |
