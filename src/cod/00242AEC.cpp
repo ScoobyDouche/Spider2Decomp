@@ -44,7 +44,7 @@ extern "C" void func_00242CCC(void *arg0) {
     temp_f2 = M2C_FIELD(temp_16, f32 *, 4) - M2C_FIELD(temp_2, f32 *, 4);
     temp_f0 = M2C_FIELD(temp_16, f32 *, 8) - M2C_FIELD(temp_2, f32 *, 8);
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x50) - M2C_FIELD(temp_2, f32 *, 0);
-    var_f20 = (sqrtf((temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / M2C_FIELD(arg0, f32 *, 0x9C)) * 0.25f;
+    var_f20 = (EE_DIV(EE_SQRT((temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f0 * temp_f0)), M2C_FIELD(arg0, f32 *, 0x9C))) * 0.25f;
     if (var_f20 > 0.25f) {
         var_f20 = 0.25f;
     }

@@ -480,7 +480,7 @@ extern "C" u32 func_0047008C(s32 param_1,int param_2,s32 param_3) {
     afStack_2c[0] = D_00671FB0__0047008C;
     fVar4 = *pfVar1;
     *pfVar1 = fVar4 + fVar5;
-    fStack_30 = (fVar4 + fVar5) / pfVar1[-1];
+    fStack_30 = EE_DIV((fVar4 + fVar5), pfVar1[-1]);
     if (afStack_2c[0] < fStack_30) {
       pfVar3 = afStack_2c;
     }
@@ -4315,7 +4315,7 @@ extern "C" s32 func_00474C90(s32 param_1,void *param_2) {
       afStack_2c[0] = 0.0f;
     }
     else {
-      fVar6 = fVar6 / sqrtf(fVar6 * fVar6 + fVar5 * fVar5);
+      fVar6 = EE_RSQRT(fVar6, fVar6 * fVar6 + fVar5 * fVar5);
       if (D_0067201C__00474C90 < fVar6) {
         afStack_2c[0] = 0.0f;
       }

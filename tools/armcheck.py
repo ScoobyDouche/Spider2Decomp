@@ -121,7 +121,7 @@ def port_text(name, cpp):
     code = A.privatize("\n".join(lines), name)
     for k, l in enumerate(keep):
         code = code.replace(f"/*keep{k}*/", l, 1)
-    return code if code.lstrip().startswith("#include") else M.PRELUDE + code
+    return code if '#include "common.h"' in code else M.PRELUDE + code
 
 
 _ELF_SYMS = {}

@@ -1082,10 +1082,11 @@ extern "C" M2C_UNK func_003B2608__0015F9B4(s64 *, M2C_UNK *, M2C_UNK) __asm__("f
 extern "C" M2C_UNK D_0062A5A0__0015F9B4 __asm__("D_0062A5A0");
 
 extern "C" s32 func_0015F9B4(void *arg0, s64 *arg1, void *arg2) {
-    s64 sp[4];
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
+    u8 _sm2f[0x40] __attribute__((aligned(16)));
+    s64 (&sp)[4] = *(s64 (*)[4])(_sm2f + 0x0);
+    f32 &sp20 = *(f32 *)(_sm2f + 0x20);
+    f32 &sp24 = *(f32 *)(_sm2f + 0x24);
+    f32 &sp28 = *(f32 *)(_sm2f + 0x28);
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -1876,7 +1877,8 @@ extern "C" void func_00161E68(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x80) < var_17) {
 loop_5:
         temp_3 = M2C_FIELD(arg0, void **, 0x10);
-        func_00466C90__00161E68(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_3, void *(**)(void *), 0x6C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x68)), void **, 0xA4), void **, 0x10));
+        s32 item = M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_3, void *(**)(void *), 0x6C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x68)), s32 **, 0xA4), s32 *, 0x10);
+        func_00466C90__00161E68(M2C_FIELD(arg0, s32 *, 0x34), (void *)item);   /* +0x34 is read after the call */
         func_00466FA0__00161E68((s32) (arg0 + ((M2C_FIELD(arg0, s32 *, 0x80) * 4) + 0x60)));
         temp_3_2 = M2C_FIELD(arg0, s32 *, 0x80);
         temp_2 = temp_3_2 + 1;

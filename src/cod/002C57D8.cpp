@@ -296,7 +296,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002C57D8", func_002C65C8);
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 struct C_2C6FDC { char pad[0x530]; f32 v; char p2[0x544 - 0x534]; f32 t[3]; s32 i; };
 extern "C" f32 func_002C6FDC(C_2C6FDC *a) {
-    if (a->v / a->t[a->i] >= 0.975f) return 1.5f;
+    if (EE_DIV(a->v, a->t[a->i]) >= 0.975f) return 1.5f;
     return 1.0f;
 }
 #else

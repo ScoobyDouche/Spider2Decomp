@@ -150,13 +150,12 @@ extern "C" void func_001320D8(int param_1) {
         iVar5 = *(int *)(iVar5 + 0x30);
       }
       fStack_58 = fStack_58 *
-                  (D_006273EC__001320D8 /
-                  sqrtf(*(float *)(iVar5 + 0x28) * *(float *)(iVar5 + 0x28) +
+                  (EE_RSQRT(D_006273EC__001320D8, *(float *)(iVar5 + 0x28) * *(float *)(iVar5 + 0x28) +
                        *(float *)(iVar5 + 0x24) * *(float *)(iVar5 + 0x24) +
                        *(float *)(iVar5 + 0x20) * *(float *)(iVar5 + 0x20)));
-      fStack_60 = fStack_60 * (D_006273EC__001320D8 / sqrtf(fVar10 * fVar10 + fVar6 * fVar6 + fVar9 * fVar9))
+      fStack_60 = fStack_60 * (EE_RSQRT(D_006273EC__001320D8, fVar10 * fVar10 + fVar6 * fVar6 + fVar9 * fVar9))
       ;
-      fStack_5c = fStack_5c * (D_006273EC__001320D8 / sqrtf(fVar8 * fVar8 + fVar11 * fVar11 + fVar7 * fVar7))
+      fStack_5c = fStack_5c * (EE_RSQRT(D_006273EC__001320D8, fVar8 * fVar8 + fVar11 * fVar11 + fVar7 * fVar7))
       ;
     }
     iVar5 = *(int *)(param_1 + 4);
@@ -267,13 +266,12 @@ extern "C" void func_00132340(int param_1) {
         iVar5 = *(int *)(iVar5 + 0x30);
       }
       fStack_58 = fStack_58 *
-                  (D_006273F0__00132340 /
-                  sqrtf(*(float *)(iVar5 + 0x28) * *(float *)(iVar5 + 0x28) +
+                  (EE_RSQRT(D_006273F0__00132340, *(float *)(iVar5 + 0x28) * *(float *)(iVar5 + 0x28) +
                        *(float *)(iVar5 + 0x24) * *(float *)(iVar5 + 0x24) +
                        *(float *)(iVar5 + 0x20) * *(float *)(iVar5 + 0x20)));
-      fStack_60 = fStack_60 * (D_006273F0__00132340 / sqrtf(fVar10 * fVar10 + fVar6 * fVar6 + fVar9 * fVar9))
+      fStack_60 = fStack_60 * (EE_RSQRT(D_006273F0__00132340, fVar10 * fVar10 + fVar6 * fVar6 + fVar9 * fVar9))
       ;
-      fStack_5c = fStack_5c * (D_006273F0__00132340 / sqrtf(fVar8 * fVar8 + fVar11 * fVar11 + fVar7 * fVar7))
+      fStack_5c = fStack_5c * (EE_RSQRT(D_006273F0__00132340, fVar8 * fVar8 + fVar11 * fVar11 + fVar7 * fVar7))
       ;
     }
     iVar5 = *(int *)(param_1 + 4);

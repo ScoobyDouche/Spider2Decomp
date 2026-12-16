@@ -1060,12 +1060,13 @@ extern "C" void func_003D3114__003D3188(s32) __asm__("func_003D3114");
 extern "C" M2C_UNK func_005795B8__003D3188(s128 *, M2C_UNK) __asm__("func_005795B8");
 
 extern "C" void func_003D3188(s32 arg0) {
-    s128 sp0;
-    s64 sp[2];
-    s128 sp10;
-    s128 sp20;
-    s128 sp30;
-    s128 sp40[4];
+    u8 _sm2f[0x90] __attribute__((aligned(16)));
+    s128 &sp0 = *(s128 *)(_sm2f + 0x0);
+    s64 (&sp)[2] = *(s64 (*)[2])(_sm2f + 0x0);
+    s128 &sp10 = *(s128 *)(_sm2f + 0x10);
+    s128 &sp20 = *(s128 *)(_sm2f + 0x20);
+    s128 &sp30 = *(s128 *)(_sm2f + 0x30);
+    s128 (&sp40)[4] = *(s128 (*)[4])(_sm2f + 0x40);
     s32 var_3;
     void *var_2;
     void *var_4;

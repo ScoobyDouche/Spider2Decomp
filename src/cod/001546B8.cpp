@@ -6,18 +6,18 @@
 /* ghidra */
 typedef void code_001546B8(...);
 extern "C" u8 D_0062EAC0;
-extern "C" s32 func_00152118__001546B8() __asm__("func_00152118");
+extern "C" s32 func_00152118__001546B8(s32, s32) __asm__("func_00152118");
 extern "C" void func_003B239C__001546B8(void *) __asm__("func_003B239C");
 extern "C" void func_003B23C4__001546B8(void *, void *) __asm__("func_003B23C4");
 extern "C" void func_003B2608__001546B8(s32, s32, u8) __asm__("func_003B2608");
 
 extern "C" u8 D_006295A8;
-extern "C" s64 func_001546B8(s64 param_1) {
+extern "C" s64 func_001546B8(s64 param_1, s32 param_2) {
   int iVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
   u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   
-  func_00152118__001546B8();
+  func_00152118__001546B8((s32)param_1, param_2);
   iVar1 = (int)param_1;
   *(u8 *)(iVar1 + 0x50) = 0;
   *(u8 *)(iVar1 + 0x51) = 0;

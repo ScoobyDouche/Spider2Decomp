@@ -1059,7 +1059,7 @@ extern "C" void func_0042B958(s32 param_1,s32 param_2,s32 param_3,float param_4)
         fStack_a8 = 0.0f;
       }
       else {
-        fVar11 = (*(float *)(iVar5 + 0xc4) * D_00667E78__0042B958) / sqrtf(fVar11);
+        fVar11 = EE_RSQRT((*(float *)(iVar5 + 0xc4) * D_00667E78__0042B958), fVar11);
         fVar8 = *(float *)(iVar1 + 0x34) + fVar11 * fVar8;
         fVar9 = *(float *)(iVar1 + 0x38) + fVar11 * fVar10;
         fVar10 = *(float *)(iVar1 + 0x30) + fVar11 * fVar12;

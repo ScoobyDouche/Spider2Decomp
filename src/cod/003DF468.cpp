@@ -525,26 +525,26 @@ extern "C" s32 func_003E0BF8(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32
   *(u32 *)(puVar1 + 0x34) = puVar2[1];
   *(u32 *)(puVar1 + 0x38) = puVar2[2];
   *(float *)(puVar1 + 0x3c) =
-       sqrtf(*(float *)(puVar1 + 0x20) * *(float *)(puVar1 + 0x20) +
+       EE_SQRT(*(float *)(puVar1 + 0x20) * *(float *)(puVar1 + 0x20) +
             *(float *)(puVar1 + 0x1c) * *(float *)(puVar1 + 0x1c) +
             *(float *)(puVar1 + 0x18) * *(float *)(puVar1 + 0x18));
   *(float *)(puVar1 + 0x40) =
-       sqrtf(*(float *)(puVar1 + 0x2c) * *(float *)(puVar1 + 0x2c) +
+       EE_SQRT(*(float *)(puVar1 + 0x2c) * *(float *)(puVar1 + 0x2c) +
             *(float *)(puVar1 + 0x28) * *(float *)(puVar1 + 0x28) +
             *(float *)(puVar1 + 0x24) * *(float *)(puVar1 + 0x24));
   *(float *)(puVar1 + 0x44) =
-       sqrtf(*(float *)(puVar1 + 0x38) * *(float *)(puVar1 + 0x38) +
+       EE_SQRT(*(float *)(puVar1 + 0x38) * *(float *)(puVar1 + 0x38) +
             *(float *)(puVar1 + 0x34) * *(float *)(puVar1 + 0x34) +
             *(float *)(puVar1 + 0x30) * *(float *)(puVar1 + 0x30));
-  fVar4 = fVar3 / *(float *)(puVar1 + 0x3c);
+  fVar4 = EE_DIV(fVar3, *(float *)(puVar1 + 0x3c));
   *(float *)(puVar1 + 0x18) = *(float *)(puVar1 + 0x18) * fVar4;
   *(float *)(puVar1 + 0x1c) = *(float *)(puVar1 + 0x1c) * fVar4;
   *(float *)(puVar1 + 0x20) = *(float *)(puVar1 + 0x20) * fVar4;
-  fVar4 = fVar3 / *(float *)(puVar1 + 0x40);
+  fVar4 = EE_DIV(fVar3, *(float *)(puVar1 + 0x40));
   *(float *)(puVar1 + 0x24) = *(float *)(puVar1 + 0x24) * fVar4;
   *(float *)(puVar1 + 0x28) = *(float *)(puVar1 + 0x28) * fVar4;
   *(float *)(puVar1 + 0x2c) = *(float *)(puVar1 + 0x2c) * fVar4;
-  fVar3 = fVar3 / *(float *)(puVar1 + 0x44);
+  fVar3 = EE_DIV(fVar3, *(float *)(puVar1 + 0x44));
   *(float *)(puVar1 + 0x30) = *(float *)(puVar1 + 0x30) * fVar3;
   *(float *)(puVar1 + 0x34) = *(float *)(puVar1 + 0x34) * fVar3;
   *(float *)(puVar1 + 0x38) = *(float *)(puVar1 + 0x38) * fVar3;

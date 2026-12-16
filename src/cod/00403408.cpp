@@ -843,35 +843,35 @@ extern "C" void func_00407504(void *param_1,void *param_2,void *param_3,void *pa
   float fVar6;
   float fVar7;
   
-  fVar4 = *(float *)((int)param_1 + 8);
-  fVar6 = *(float *)((int)param_1 + 4);
-  fVar7 = *(float *)((int)param_3 + 4);
-  fVar3 = *(float *)((int)param_3 + 8);
+  fVar4 = EE_CLAMP(*(float *)((int)param_1 + 8));
+  fVar6 = EE_CLAMP(*(float *)((int)param_1 + 4));
+  fVar7 = EE_CLAMP(*(float *)((int)param_3 + 4));
+  fVar3 = EE_CLAMP(*(float *)((int)param_3 + 8));
   fVar5 = *(float *)param_3;
   fVar1 = 0.0;
   if (param_6 != D_0066232C__00407504) {
-    fVar1 = D_00662330__00407504 / param_6;
+    fVar1 = EE_DIV(D_00662330__00407504, param_6);
   }
   if (param_7 != D_0066232C__00407504) {
-    fVar1 = fVar1 + D_00662330__00407504 / param_7;
+    fVar1 = EE_CLAMP(fVar1 + EE_DIV(D_00662330__00407504, param_7));
   }
-  fVar1 = ((((fVar4 - *(float *)((int)param_2 + 8)) * fVar3 +
+  fVar1 = EE_CLAMP((EE_DIV((((fVar4 - *(float *)((int)param_2 + 8)) * fVar3 +
              (fVar6 - *(float *)((int)param_2 + 4)) * fVar7 +
              (*(float *)param_1 - *(float *)param_2) * fVar5 + D_00662334__00407504) *
-           -(param_8 + D_00662330__00407504)) / (fVar3 * fVar3 + fVar7 * fVar7 + fVar5 * fVar5)) *
-          (D_00662330__00407504 / fVar1);
-  fVar2 = fVar1 / param_7;
-  fVar1 = fVar1 / param_6;
-  *(float *)param_4 = *(float *)param_1 + fVar1 * fVar5;
-  *(float *)((int)param_4 + 8) = fVar4 + fVar1 * fVar3;
-  *(float *)((int)param_4 + 4) = fVar6 + fVar1 * fVar7;
-  fVar1 = *(float *)((int)param_3 + 8);
-  fVar3 = *(float *)((int)param_3 + 4);
-  fVar5 = *(float *)((int)param_2 + 8);
-  fVar4 = *(float *)((int)param_2 + 4);
-  *(float *)param_5 = *(float *)param_2 - fVar2 * *(float *)param_3;
-  *(float *)((int)param_5 + 8) = fVar5 - fVar2 * fVar1;
-  *(float *)((int)param_5 + 4) = fVar4 - fVar2 * fVar3;
+           -(param_8 + D_00662330__00407504)), (fVar3 * fVar3 + fVar7 * fVar7 + fVar5 * fVar5))) *
+          (EE_DIV(D_00662330__00407504, fVar1)));
+  fVar2 = EE_DIV(fVar1, param_7);
+  fVar1 = EE_DIV(fVar1, param_6);
+  *(float *)param_4 = EE_CLAMP(*(float *)param_1 + fVar1 * fVar5);
+  *(float *)((int)param_4 + 8) = EE_CLAMP(fVar4 + fVar1 * fVar3);
+  *(float *)((int)param_4 + 4) = EE_CLAMP(fVar6 + fVar1 * fVar7);
+  fVar1 = EE_CLAMP(*(float *)((int)param_3 + 8));
+  fVar3 = EE_CLAMP(*(float *)((int)param_3 + 4));
+  fVar5 = EE_CLAMP(*(float *)((int)param_2 + 8));
+  fVar4 = EE_CLAMP(*(float *)((int)param_2 + 4));
+  *(float *)param_5 = EE_CLAMP(*(float *)param_2 - fVar2 * *(float *)param_3);
+  *(float *)((int)param_5 + 8) = EE_CLAMP(fVar5 - fVar2 * fVar1);
+  *(float *)((int)param_5 + 4) = EE_CLAMP(fVar4 - fVar2 * fVar3);
   return;
 }
 #else

@@ -37,7 +37,7 @@ extern "C" void func_00401250(float param_1,s32 param_2,float *param_3) {
     param_1 = 0.0f;
   }
   if (param_1 < D_006091FC__00401250) {
-    param_1 = param_1 / D_006091FC__00401250;
+    param_1 = EE_DIV(param_1, D_006091FC__00401250);
     fVar1 = D_006621C0__00401250 - param_1;
     fVar3 = D_006091DC__00401250 * param_1;
     fVar8 = D_006091C8__00401250 * fVar1;
@@ -51,7 +51,7 @@ extern "C" void func_00401250(float param_1,s32 param_2,float *param_3) {
     *param_3 = fVar2 + fVar6;
   }
   else {
-    fVar8 = (param_1 - D_006091FC__00401250) / D_0060920C__00401250;
+    fVar8 = EE_DIV((param_1 - D_006091FC__00401250), D_0060920C__00401250);
     if (D_006621C0__00401250 < fVar8) {
       fVar8 = D_006621C0__00401250;
     }

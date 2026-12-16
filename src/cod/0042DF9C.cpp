@@ -1391,10 +1391,10 @@ extern "C" void func_004310E4__004308C0(s32, s32) __asm__("func_004310E4");
 extern "C" s32 D_00680684__004308C0 __asm__("D_00680684");
 
 extern "C" s32 func_004308C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK *sp0;
-    s32 sp[1];
-    M2C_UNK *sp4;
-    s32 sp8;
+    s32 sp[4];                                /* one object: sp+0, +4, +8 */
+    M2C_UNK *&sp0 = *(M2C_UNK **)&sp[0];
+    M2C_UNK *&sp4 = *(M2C_UNK **)&sp[1];
+    s32 &sp8 = sp[2];
     M2C_UNK *sp10;
     M2C_UNK *sp14;
     s32 sp18;

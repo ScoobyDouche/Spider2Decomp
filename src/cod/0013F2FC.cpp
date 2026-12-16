@@ -417,7 +417,7 @@ extern "C" f32 func_001406C0(u8 *p, f32 *a, s32 back, s32 r7) {
     f32 e = s[2] * na0 - a[2] * ns0;
     f32 ac = __builtin_fabsf(c), ae = __builtin_fabsf(e);
     if (ac + ae == 0.0f) return 0.0f;
-    f32 k = D_0062925C__001406C0 / __builtin_sqrtf(c * c + e * e);
+    f32 k = EE_DIV(D_0062925C__001406C0, __builtin_sqrtf(c * c + e * e));
     f32 r;
     if (ac < ae) {
         f32 t = ac * k;
@@ -487,7 +487,7 @@ extern "C" float func_00140AB0(s32 param_1,void *param_2,s32 param_3) {
   if (fVar1 + fVar3 == 0.0f) {
     return 0.0f;
   }
-  fVar2 = D_0062928C__00140AB0 / sqrtf(fVar6 * fVar6 + fVar4 * fVar4);
+  fVar2 = EE_RSQRT(D_0062928C__00140AB0, fVar6 * fVar6 + fVar4 * fVar4);
   if (fVar1 < fVar3) {
     fVar1 = fVar1 * fVar2;
     fVar2 = M2C_ABS(fVar1);
@@ -498,7 +498,7 @@ extern "C" float func_00140AB0(s32 param_1,void *param_2,s32 param_3) {
               fVar2;
     }
     else {
-      fVar5 = sqrtf((D_0062928C__00140AB0 - fVar2) * D_00629290__00140AB0);
+      fVar5 = EE_SQRT((D_0062928C__00140AB0 - fVar2) * D_00629290__00140AB0);
       fVar2 = fVar5 * fVar5;
       fVar3 = fVar2 * fVar2 * fVar5;
       fVar2 = fVar5 * D_006292AC__00140AB0 +
@@ -520,7 +520,7 @@ extern "C" float func_00140AB0(s32 param_1,void *param_2,s32 param_3) {
               fVar2;
     }
     else {
-      fVar5 = sqrtf((D_0062928C__00140AB0 - fVar2) * D_00629290__00140AB0);
+      fVar5 = EE_SQRT((D_0062928C__00140AB0 - fVar2) * D_00629290__00140AB0);
       fVar2 = fVar5 * fVar5;
       fVar1 = fVar2 * fVar2 * fVar5;
       fVar2 = fVar5 * D_006292AC__00140AB0 +

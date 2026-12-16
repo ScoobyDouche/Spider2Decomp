@@ -71,7 +71,8 @@ extern "C" M2C_UNK D_0062B6C0__0018BEFC __asm__("D_0062B6C0");
 extern "C" M2C_UNK D_006817A8__0018BEFC __asm__("D_006817A8");
 
 extern "C" void func_0018BEFC(void *arg0, void *arg1) {
-    f32 sp10;
+    f32 sp10v[4] __attribute__((aligned(16)));   /* x, y, z */
+    f32 &sp10 = sp10v[0];
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;

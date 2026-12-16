@@ -95,27 +95,27 @@ extern "C" s32 func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
     void *temp_3;
     void *temp_3_2;
 
-    temp_f20 = 1.0f / fparg1;
+    temp_f20 = EE_DIV(1.0f, fparg1);
     if (M2C_FIELD(arg0, u8 *, 0x5A) & 1) {
         func_0030B3C0__003F0494(arg0);
     }
     temp_2 = M2C_FIELD(arg0, void **, 0xC);
     temp_f9 = M2C_FIELD(temp_2, f32 *, 0x30);
     temp_2_2 = temp_2 + 0x30;
-    temp_f7 = M2C_FIELD(arg1, f32 *, 0) - temp_f9;
+    temp_f7 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 0) - temp_f9);
     spv0.x = temp_f9;
     temp_f8 = M2C_FIELD(temp_2_2, f32 *, 4);
     spv0.y = temp_f8;
-    temp_f6 = M2C_FIELD(arg1, f32 *, 4) - temp_f8;
+    temp_f6 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 4) - temp_f8);
     temp_f4 = M2C_FIELD(temp_2_2, f32 *, 8);
-    temp_f5 = M2C_FIELD(arg1, f32 *, 8) - temp_f4;
+    temp_f5 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 8) - temp_f4);
     spv10.x = temp_f7;
     spv0.z = temp_f4;
     spv10.y = temp_f6;
-    temp_f1 = sqrtf((temp_f7 * temp_f7) + (temp_f6 * temp_f6) + (temp_f5 * temp_f5));
+    temp_f1 = EE_CLAMP(EE_SQRT((temp_f7 * temp_f7) + (temp_f6 * temp_f6) + (temp_f5 * temp_f5)));
     spv10.z = temp_f5;
     if ((temp_f1 != 0.0f) && ((temp_f1 * temp_f20) < 0.7f)) {
-        temp_f0 = 0.7f / temp_f1;
+        temp_f0 = EE_DIV(0.7f, temp_f1);
         sp44[0] = 1.0f;
         var_2 = &sp40;
         sp40 = temp_f0;
@@ -123,11 +123,11 @@ extern "C" s32 func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
             var_2 = sp44;
         }
         temp_f0_2 = *var_2;
-        temp_f1_2 = temp_f0_2 * temp_f5;
-        temp_f2 = temp_f0_2 * temp_f7;
+        temp_f1_2 = EE_CLAMP(temp_f0_2 * temp_f5);
+        temp_f2 = EE_CLAMP(temp_f0_2 * temp_f7);
         spv20.x = temp_f7;
         spv20.y = temp_f6;
-        temp_f0_3 = temp_f0_2 * temp_f6;
+        temp_f0_3 = EE_CLAMP(temp_f0_2 * temp_f6);
         spv10.z = temp_f1_2;
         spv20.z = temp_f5;
         spv10.x = temp_f2;
@@ -136,14 +136,14 @@ extern "C" s32 func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
         spv0.x = temp_f9 + temp_f2;
         spv0.y = temp_f8 + temp_f0_3;
     } else {
-        temp_f0_4 = M2C_FIELD(arg1, f32 *, 0) - spv0.x;
-        temp_f1_3 = M2C_FIELD(arg1, f32 *, 4) - spv0.y;
-        temp_f2_2 = M2C_FIELD(arg1, f32 *, 8) - spv0.z;
-        temp_f6_2 = temp_f20 * temp_f0_4;
+        temp_f0_4 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 0) - spv0.x);
+        temp_f1_3 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 4) - spv0.y);
+        temp_f2_2 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 8) - spv0.z);
+        temp_f6_2 = EE_CLAMP(temp_f20 * temp_f0_4);
         spv30.x = temp_f0_4;
-        temp_f7_2 = temp_f20 * temp_f1_3;
+        temp_f7_2 = EE_CLAMP(temp_f20 * temp_f1_3);
         spv30.y = temp_f1_3;
-        temp_f0_5 = temp_f20 * temp_f2_2;
+        temp_f0_5 = EE_CLAMP(temp_f20 * temp_f2_2);
         spv30.z = temp_f2_2;
         spv10.x = temp_f6_2;
         spv10.y = temp_f7_2;
@@ -165,37 +165,37 @@ extern "C" s32 func_003F0494(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
     M2C_FIELD(temp_3, M2C_UNK (**)(void *), 0x5C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x58));
     temp_3_2 = arg0 + 0x20C;
     temp_f3 = M2C_FIELD(arg0, f32 *, 0x20C);
-    temp_f0_6 = M2C_FIELD(arg2, f32 *, 0) - temp_f3;
-    temp_f1_4 = M2C_FIELD(arg2, f32 *, 4) - M2C_FIELD(temp_3_2, f32 *, 4);
+    temp_f0_6 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 0) - temp_f3);
+    temp_f1_4 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 4) - M2C_FIELD(temp_3_2, f32 *, 4));
     spv20.x = temp_f0_6;
-    temp_f2_3 = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(temp_3_2, f32 *, 8);
-    temp_f0_7 = temp_f20 * temp_f0_6;
+    temp_f2_3 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(temp_3_2, f32 *, 8));
+    temp_f0_7 = EE_CLAMP(temp_f20 * temp_f0_6);
     spv20.y = temp_f1_4;
-    temp_f5_2 = temp_f20 * temp_f1_4;
+    temp_f5_2 = EE_CLAMP(temp_f20 * temp_f1_4);
     spv10.x = temp_f0_7;
     spv10.y = temp_f5_2;
     spv10.z = temp_f20 * temp_f2_3;
     spv20.z = temp_f2_3;
-    M2C_FIELD(arg0, f32 *, 0x20C) = (f32) (temp_f3 + temp_f0_7);
-    M2C_FIELD(temp_3_2, f32 *, 4) = (f32) (M2C_FIELD(temp_3_2, f32 *, 4) + temp_f5_2);
-    M2C_FIELD(temp_3_2, f32 *, 8) = (f32) (M2C_FIELD(temp_3_2, f32 *, 8) + spv10.z);
+    M2C_FIELD(arg0, f32 *, 0x20C) = EE_CLAMP((f32) (temp_f3 + temp_f0_7));
+    M2C_FIELD(temp_3_2, f32 *, 4) = EE_CLAMP((f32) (M2C_FIELD(temp_3_2, f32 *, 4) + temp_f5_2));
+    M2C_FIELD(temp_3_2, f32 *, 8) = EE_CLAMP((f32) (M2C_FIELD(temp_3_2, f32 *, 8) + spv10.z));
     temp_f1_5 = M2C_FIELD(arg0, f32 *, 0x218);
-    temp_f7_3 = temp_f1_5 + ((fparg0 - temp_f1_5) * temp_f20);
+    temp_f7_3 = EE_CLAMP(temp_f1_5 + ((fparg0 - temp_f1_5) * temp_f20));
     M2C_FIELD(arg0, f32 *, 0x218) = temp_f7_3;
-    temp_f0_8 = M2C_FIELD(arg1, f32 *, 8) - spv0.z;
-    temp_f1_6 = M2C_FIELD(arg1, f32 *, 0) - spv0.x;
-    temp_f2_4 = M2C_FIELD(arg1, f32 *, 4) - spv0.y;
+    temp_f0_8 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 8) - spv0.z);
+    temp_f1_6 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 0) - spv0.x);
+    temp_f2_4 = EE_CLAMP(M2C_FIELD(arg1, f32 *, 4) - spv0.y);
     spv10.z = temp_f0_8;
     spv10.x = temp_f1_6;
     spv10.y = temp_f2_4;
-    if (fabsf(sqrtf((temp_f1_6 * temp_f1_6) + (temp_f2_4 * temp_f2_4) + (temp_f0_8 * temp_f0_8))) < 0.001f) {
-        temp_f0_9 = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(temp_3_2, f32 *, 8);
-        temp_f1_7 = M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0x20C);
-        temp_f2_5 = M2C_FIELD(arg2, f32 *, 4) - M2C_FIELD(temp_3_2, f32 *, 4);
+    if (fabsf(EE_SQRT((temp_f1_6 * temp_f1_6) + (temp_f2_4 * temp_f2_4) + (temp_f0_8 * temp_f0_8))) < 0.001f) {
+        temp_f0_9 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(temp_3_2, f32 *, 8));
+        temp_f1_7 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0x20C));
+        temp_f2_5 = EE_CLAMP(M2C_FIELD(arg2, f32 *, 4) - M2C_FIELD(temp_3_2, f32 *, 4));
         spv20.z = temp_f0_9;
         spv20.x = temp_f1_7;
         spv20.y = temp_f2_5;
-        if ((fabsf(sqrtf((temp_f1_7 * temp_f1_7) + (temp_f2_5 * temp_f2_5) + (temp_f0_9 * temp_f0_9))) < 0.01f) && (fabsf(fparg0 - temp_f7_3) < 0.01f)) {
+        if ((fabsf(EE_SQRT((temp_f1_7 * temp_f1_7) + (temp_f2_5 * temp_f2_5) + (temp_f0_9 * temp_f0_9))) < 0.01f) && (fabsf(fparg0 - temp_f7_3) < 0.01f)) {
             return 1;
         }
     }

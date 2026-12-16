@@ -992,15 +992,15 @@ extern "C" void func_00411694(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f3
     M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
     M2C_FIELD(arg0, f32 *, 8) = 0.0f;
     M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-    temp_f0 = func_00584310__00411694(fparg0 * 0.5f);
+    temp_f0 = EE_CLAMP(func_00584310__00411694(fparg0 * 0.5f));
     M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
-    temp_f0_2 = D_00666C7C__00411694 / temp_f0;
+    temp_f0_2 = EE_DIV(D_00666C7C__00411694, temp_f0);
     M2C_FIELD(arg0, f32 *, 0x2C) = (f32) D_00666C7C__00411694;
-    temp_f22 = fparg3 / (fparg3 - fparg2);
+    temp_f22 = EE_CLAMP(EE_DIV(fparg3, (fparg3 - fparg2)));
     M2C_FIELD(arg0, f32 *, 0) = temp_f0_2;
     M2C_FIELD(arg0, f32 *, 0x28) = temp_f22;
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) ((fparg4 - fparg2) * temp_f22);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f0_2 / fparg1);
+    M2C_FIELD(arg0, f32 *, 0x38) = EE_CLAMP((f32) ((fparg4 - fparg2) * temp_f22));
+    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (EE_DIV(temp_f0_2, fparg1));
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411694);

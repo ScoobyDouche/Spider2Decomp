@@ -236,7 +236,7 @@ extern "C" void func_002446EC(u8 *p, s32 r5, s32 r6, s32 r7) {
     s32 o = *(s32 *)(p + 0x50);
     d[2] = z;
     d[0] = x;
-    *(f32 *)(p + 0x6C) = __builtin_sqrtf(x * x + y * y + z * z) / *(f32 *)(p + 0x64) * *(f32 *)(p + 0x68);
+    *(f32 *)(p + 0x6C) = EE_DIV(__builtin_sqrtf(x * x + y * y + z * z), *(f32 *)(p + 0x64)) * *(f32 *)(p + 0x68);
     func_00231074__002446EC(o, 1);
     func_00230EA0__002446EC(o, D_0063AFD8__002446EC, 0.0f);
     s32 c = func_00233C44__002446EC(func_003C7EA0__002446EC(0x30), *(s32 *)(p + 0x50));

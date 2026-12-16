@@ -5654,7 +5654,7 @@ extern "C" void func_00504860(s32 arg0) {
     temp_f0 = M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 4) + temp_f1;
     M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 0xC) = temp_f1;
     M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 4) = temp_f0;
-    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 0) = (f32) (1000.0f / temp_f1);
+    M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 0) = (f32) (EE_DIV(1000.0f, temp_f1));
     M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611EA8__00504860; sm2_s; }), f32 *, 0x28) = (f32) (temp_f0 * 0.001f);
     if (M2C_FIELD(({ u8 *sm2_s = (u8 *)&D_00611E78__00504860; sm2_s; }), u8 *, 1) != 0) {
         func_00514110__00504860(0, &D_0060A998__00504860);

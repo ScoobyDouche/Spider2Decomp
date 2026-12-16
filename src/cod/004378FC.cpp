@@ -1694,8 +1694,8 @@ extern "C" s32 func_0043A688(void *arg0, void *arg1, void *arg2, f32 fparg0, f32
             temp_f3 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
             temp_f1 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
             temp_f0 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-            temp_f21 = sqrtf((temp_f1 * temp_f1) + (temp_f0 * temp_f0) + (temp_f3 * temp_f3));
-            temp_f4 = 1.0f / temp_f21;
+            temp_f21 = EE_SQRT((temp_f1 * temp_f1) + (temp_f0 * temp_f0) + (temp_f3 * temp_f3));
+            temp_f4 = EE_DIV(1.0f, temp_f21);
             temp_f3_2 = temp_f3 * temp_f4;
             temp_f1_2 = temp_f1 * temp_f4;
             temp_f0_2 = temp_f0 * temp_f4;

@@ -33,12 +33,12 @@ extern "C" s32 func_0039CE7C(s32 param_1,int param_2,float *param_3,float *param
     fStack_28 = param_3[2] - param_4[2];
     fStack_30 = *param_3 - *param_4;
     fVar5 = param_3[1] - param_4[1];
-    fVar4 = sqrtf(fStack_28 * fStack_28 + fStack_30 * fStack_30);
+    fVar4 = EE_SQRT(fStack_28 * fStack_28 + fStack_30 * fStack_30);
     if (0.0f < fVar4) {
-      fStack_28 = fStack_28 * (D_0065A358__0039CE7C / fVar4);
-      fStack_30 = fStack_30 * (D_0065A358__0039CE7C / fVar4);
+      fStack_28 = fStack_28 * (EE_DIV(D_0065A358__0039CE7C, fVar4));
+      fStack_30 = fStack_30 * (EE_DIV(D_0065A358__0039CE7C, fVar4));
     }
-    fVar4 = fVar4 / D_0065A35C__0039CE7C;
+    fVar4 = EE_DIV(fVar4, D_0065A35C__0039CE7C);
     fVar2 = D_005E54A4__0039CE7C * D_0065A360__0039CE7C;
     if (M2C_ABS(fVar5) <= D_0065A364__0039CE7C) {
       fVar2 = fVar2 * fVar4 * D_0065A368__0039CE7C;
@@ -47,7 +47,7 @@ extern "C" s32 func_0039CE7C(s32 param_1,int param_2,float *param_3,float *param
       fVar2 = fVar2 * D_0065A36C__0039CE7C;
     }
     else {
-      fVar2 = fVar5 / fVar4 + fVar2 * fVar4 * D_0065A368__0039CE7C;
+      fVar2 = EE_DIV(fVar5, fVar4) + fVar2 * fVar4 * D_0065A368__0039CE7C;
     }
     fVar3 = fVar2 * D_00685C18__0039CE7C;
     fVar5 = fVar2 * D_00685C14__0039CE7C;
@@ -63,7 +63,7 @@ extern "C" s32 func_0039CE7C(s32 param_1,int param_2,float *param_3,float *param
     fStack_2c = param_3[1] - param_4[1];
     fVar4 = fStack_28 * fStack_28 + fStack_2c * fStack_2c + fStack_30 * fStack_30;
     if (D_0065A354__0039CE7C < fVar4) {
-      fVar4 = D_0065A358__0039CE7C / sqrtf(fVar4);
+      fVar4 = EE_RSQRT(D_0065A358__0039CE7C, fVar4);
       fStack_28 = fStack_28 * fVar4;
       fStack_30 = fStack_30 * fVar4;
       fStack_2c = fStack_2c * fVar4;

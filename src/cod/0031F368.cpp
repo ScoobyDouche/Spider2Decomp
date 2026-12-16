@@ -1037,8 +1037,8 @@ extern "C" s64 func_003228C0(void *param_1,s64 param_2) {
       iVar2 = *(int *)((int)pvVar3 + 0x30);
     }
     uVar5 = *(u32 *)(iVar2 + 0x38);
-    fVar4 = *(float *)(iVar2 + 0x34) - D_00649210__003228C0;
-    *(float *)((int)param_1 + 0x38) = *(float *)(iVar2 + 0x30) - 0.0f;
+    fVar4 = EE_CLAMP(*(float *)(iVar2 + 0x34) - D_00649210__003228C0);
+    *(float *)((int)param_1 + 0x38) = EE_CLAMP(*(float *)(iVar2 + 0x30) - 0.0f);
     *(float *)((int)param_1 + 0x3c) = fVar4;
     *(u32 *)((int)param_1 + 0x40) = uVar5;
     if ((*(u32 *)((int)pvVar3 + 8) & 0x10000000) != 0) {
@@ -1074,12 +1074,12 @@ extern "C" s64 func_003228C0(void *param_1,s64 param_2) {
     uStack_68 = 0;
     lVar1 = func_003FC2C8__003228C0(&uStack_b0,0x4003,0,(void *)0x0);
     if (lVar1 != 0) {
-      fStack_40 = fStack_8c * D_00649214__003228C0;
-      fStack_3c = fStack_88 * D_00649214__003228C0;
-      fStack_38 = fStack_84 * D_00649214__003228C0;
-      *(float *)((int)param_1 + 0x38) = fStack_98 + fStack_40;
-      *(float *)((int)param_1 + 0x3c) = fStack_94 + fStack_3c;
-      *(float *)((int)param_1 + 0x40) = fStack_90 + fStack_38;
+      fStack_40 = EE_CLAMP(fStack_8c * D_00649214__003228C0);
+      fStack_3c = EE_CLAMP(fStack_88 * D_00649214__003228C0);
+      fStack_38 = EE_CLAMP(fStack_84 * D_00649214__003228C0);
+      *(float *)((int)param_1 + 0x38) = EE_CLAMP(fStack_98 + fStack_40);
+      *(float *)((int)param_1 + 0x3c) = EE_CLAMP(fStack_94 + fStack_3c);
+      *(float *)((int)param_1 + 0x40) = EE_CLAMP(fStack_90 + fStack_38);
     }
     *(u32 *)param_1 = *(u32 *)param_1 | 0x400;
     func_003FC198__003228C0((s64)(int)&uStack_b0);
@@ -1199,7 +1199,7 @@ extern "C" float func_00322BD0(void *param_1,s32 param_2,void *param_3,void *par
   if (fVar1 + fVar3 == 0.0f) {
     return 0.0f;
   }
-  fVar2 = D_00649218__00322BD0 / sqrtf(fVar5 * fVar5 + fVar6 * fVar6);
+  fVar2 = EE_RSQRT(D_00649218__00322BD0, fVar5 * fVar5 + fVar6 * fVar6);
   if (fVar1 < fVar3) {
     fVar1 = fVar1 * fVar2;
     fVar2 = M2C_ABS(fVar1);
@@ -1210,7 +1210,7 @@ extern "C" float func_00322BD0(void *param_1,s32 param_2,void *param_3,void *par
               fVar2;
     }
     else {
-      fVar4 = sqrtf((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
+      fVar4 = EE_SQRT((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
       fVar2 = fVar4 * fVar4;
       fVar3 = fVar2 * fVar2 * fVar4;
       fVar2 = fVar4 * D_00649238__00322BD0 +
@@ -1232,7 +1232,7 @@ extern "C" float func_00322BD0(void *param_1,s32 param_2,void *param_3,void *par
               fVar2;
     }
     else {
-      fVar4 = sqrtf((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
+      fVar4 = EE_SQRT((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
       fVar2 = fVar4 * fVar4;
       fVar1 = fVar2 * fVar2 * fVar4;
       fVar2 = fVar4 * D_00649238__00322BD0 +
@@ -1305,7 +1305,7 @@ extern "C" float func_00322E8C(s32 param_1,void *param_2,void *param_3,void *par
   if (fVar1 + fVar3 == 0.0f) {
     return 0.0f;
   }
-  fVar2 = D_00649278__00322E8C / sqrtf(fVar4 * fVar4 + fVar6 * fVar6);
+  fVar2 = EE_RSQRT(D_00649278__00322E8C, fVar4 * fVar4 + fVar6 * fVar6);
   if (fVar1 < fVar3) {
     fVar1 = fVar1 * fVar2;
     fVar2 = M2C_ABS(fVar1);
@@ -1316,7 +1316,7 @@ extern "C" float func_00322E8C(s32 param_1,void *param_2,void *param_3,void *par
               fVar2;
     }
     else {
-      fVar5 = sqrtf((D_00649278__00322E8C - fVar2) * D_0064927C__00322E8C);
+      fVar5 = EE_SQRT((D_00649278__00322E8C - fVar2) * D_0064927C__00322E8C);
       fVar2 = fVar5 * fVar5;
       fVar3 = fVar2 * fVar2 * fVar5;
       fVar2 = fVar5 * D_00649298__00322E8C +
@@ -1338,7 +1338,7 @@ extern "C" float func_00322E8C(s32 param_1,void *param_2,void *param_3,void *par
               fVar2;
     }
     else {
-      fVar5 = sqrtf((D_00649278__00322E8C - fVar2) * D_0064927C__00322E8C);
+      fVar5 = EE_SQRT((D_00649278__00322E8C - fVar2) * D_0064927C__00322E8C);
       fVar2 = fVar5 * fVar5;
       fVar1 = fVar2 * fVar2 * fVar5;
       fVar2 = fVar5 * D_00649298__00322E8C +

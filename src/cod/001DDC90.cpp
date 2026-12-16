@@ -74,7 +74,8 @@ extern "C" M2C_UNK D_00681F60__001DE1E4 __asm__("D_00681F60");
 extern "C" s64 D_006820A0__001DE1E4 __asm__("D_006820A0");
 
 extern "C" void func_001DE1E4(void *arg0, f32 fparg0) {
-    f32 sp10;
+    f32 sp10v[4] __attribute__((aligned(16)));   /* x, y, z */
+    f32 &sp10 = sp10v[0];
     struct { f32 x, y, z; } spv20;
     struct { f32 x, y, z; } spv30;
     struct { f32 x, y, z; } spv40;

@@ -2338,7 +2338,7 @@ extern "C" void func_0034C63C(void *arg0, f32 fparg0) {
 
     temp_3 = M2C_FIELD(arg0, s32 *, 0x90);
     if (temp_3 & 0x2000) {
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0x9C) + (fparg0 / M2C_FIELD(arg0, f32 *, 0xA0));
+        temp_f1 = M2C_FIELD(arg0, f32 *, 0x9C) + (EE_DIV(fparg0, M2C_FIELD(arg0, f32 *, 0xA0)));
         M2C_FIELD(arg0, f32 *, 0x9C) = temp_f1;
         if (temp_f1 >= 1.0f) {
             temp_2 = M2C_FIELD(arg0, void **, 0x4C);
@@ -2346,7 +2346,7 @@ extern "C" void func_0034C63C(void *arg0, f32 fparg0) {
             M2C_FIELD(arg0, f32 *, 0x9C) = 1.0f;
         }
     } else if (temp_3 & 0x4000) {
-        temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x9C) - (fparg0 / M2C_FIELD(arg0, f32 *, 0xA0));
+        temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x9C) - (EE_DIV(fparg0, M2C_FIELD(arg0, f32 *, 0xA0)));
         M2C_FIELD(arg0, f32 *, 0x9C) = temp_f1_2;
         if (temp_f1_2 <= 0.0f) {
             temp_2_2 = M2C_FIELD(arg0, void **, 0x4C);

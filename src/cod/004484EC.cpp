@@ -34,14 +34,14 @@ extern "C" s32 func_00448B58(void *arg0, void *arg1, f32 fparg0) {
     temp_f1 = M2C_FIELD(arg1, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 4) = temp_f1;
     temp_f3 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f0 = sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f3 * temp_f3));
-    temp_f4 = D_0066A1B4__00448B58 / temp_f0;
+    temp_f0 = EE_SQRT((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f3 * temp_f3));
+    temp_f4 = EE_DIV(D_0066A1B4__00448B58, temp_f0);
     temp_f3_2 = temp_f3 * temp_f4;
     temp_f1_2 = temp_f1 * temp_f4;
     temp_f2_2 = temp_f2 * temp_f4;
     M2C_FIELD(arg0, f32 *, 8) = temp_f3_2;
     M2C_FIELD(arg0, f32 *, 4) = temp_f1_2;
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (-fparg0 / temp_f0);
+    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (EE_DIV(-fparg0, temp_f0));
     M2C_FIELD(arg0, f32 *, 0) = temp_f2_2;
     spv0.x = temp_f2_2;
     spv0.y = temp_f1_2;
@@ -604,7 +604,7 @@ extern "C" void func_004496C0(void *arg0, void *arg1, f32 fparg0) {
     M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    temp_f0 = 1.0f / sqrtf((temp_f3 * temp_f3) + (temp_f2 * temp_f2) + (temp_f1 * temp_f1));
+    temp_f0 = EE_RSQRT(1.0f, (temp_f3 * temp_f3) + (temp_f2 * temp_f2) + (temp_f1 * temp_f1));
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
@@ -1201,26 +1201,25 @@ extern "C" s32 func_0044A3F0(s32 param_1,void *param_2) {
   u32 &uStack_14 = *(u32 *)(_frame + 0x3C);
   
   fStack_50 = *(float *)param_2;
-  fStack_4c = *(float *)((int)param_2 + 4);
-  fStack_48 = *(float *)((int)param_2 + 8);
+  fStack_4c = EE_CLAMP(*(float *)((int)param_2 + 4));
+  fStack_48 = EE_CLAMP(*(float *)((int)param_2 + 8));
   uStack_44 = *(u32 *)((int)param_2 + 0xc);
   uStack_20 = *(u32 *)((int)param_2 + 0x30);
-  fStack_28 = D_0066A234__0044A3F0 /
-              sqrtf(fStack_48 * fStack_48 + fStack_4c * fStack_4c + fStack_50 * fStack_50);
+  fStack_28 = EE_CLAMP(EE_RSQRT(D_0066A234__0044A3F0, fStack_48 * fStack_48 + fStack_4c * fStack_4c + fStack_50 * fStack_50));
   uStack_34 = *(u32 *)((int)param_2 + 0x1c);
   uStack_24 = *(u32 *)((int)param_2 + 0x2c);
   uStack_1c = *(u32 *)((int)param_2 + 0x34);
   uStack_18 = *(u32 *)((int)param_2 + 0x38);
   uStack_14 = *(u32 *)((int)param_2 + 0x3c);
-  fStack_50 = fStack_50 * fStack_28;
-  fStack_4c = fStack_4c * fStack_28;
-  fStack_48 = fStack_48 * fStack_28;
-  fStack_40 = *(float *)((int)param_2 + 0x10) * fStack_28;
-  fStack_3c = *(float *)((int)param_2 + 0x14) * fStack_28;
-  fStack_38 = *(float *)((int)param_2 + 0x18) * fStack_28;
-  fStack_30 = *(float *)((int)param_2 + 0x20) * fStack_28;
-  fStack_2c = *(float *)((int)param_2 + 0x24) * fStack_28;
-  fStack_28 = *(float *)((int)param_2 + 0x28) * fStack_28;
+  fStack_50 = EE_CLAMP(fStack_50 * fStack_28);
+  fStack_4c = EE_CLAMP(fStack_4c * fStack_28);
+  fStack_48 = EE_CLAMP(fStack_48 * fStack_28);
+  fStack_40 = EE_CLAMP(*(float *)((int)param_2 + 0x10) * fStack_28);
+  fStack_3c = EE_CLAMP(*(float *)((int)param_2 + 0x14) * fStack_28);
+  fStack_38 = EE_CLAMP(*(float *)((int)param_2 + 0x18) * fStack_28);
+  fStack_30 = EE_CLAMP(*(float *)((int)param_2 + 0x20) * fStack_28);
+  fStack_2c = EE_CLAMP(*(float *)((int)param_2 + 0x24) * fStack_28);
+  fStack_28 = EE_CLAMP(*(float *)((int)param_2 + 0x28) * fStack_28);
   func_00411AAC__0044A3F0(param_1,&fStack_50);
   return param_1;
 }

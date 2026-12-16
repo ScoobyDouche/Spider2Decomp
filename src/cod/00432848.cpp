@@ -255,7 +255,7 @@ extern "C" void func_00432F9C(void *arg0, void *arg1, void *arg2, void *arg3, vo
         temp_f1_2 = temp_f9_2 - M2C_FIELD(arg2, f32 *, 0);
         temp_f2_2 = temp_f8_2 - M2C_FIELD(arg2, f32 *, 4);
         sp68 = temp_f0_3;
-        temp_f5_2 = 1.0f / ((temp_f3_2 * temp_f3_2) + (temp_f6_2 * temp_f6_2) + (temp_f4 * temp_f4));
+        temp_f5_2 = EE_DIV(1.0f, ((temp_f3_2 * temp_f3_2) + (temp_f6_2 * temp_f6_2) + (temp_f4 * temp_f4)));
         temp_f0_4 = (temp_f1_2 * temp_f3_2) + (temp_f2_2 * temp_f6_2) + (temp_f0_3 * temp_f4);
         sp60 = temp_f1_2;
         sp64 = temp_f2_2;
@@ -293,7 +293,7 @@ extern "C" void func_00432F9C(void *arg0, void *arg1, void *arg2, void *arg3, vo
         sp20 = temp_f8_3;
         sp24 = temp_f9_3;
         sp28 = temp_f7_2;
-        temp_f0_6 = (((M2C_FIELD(arg2, f32 *, 0) * temp_f5_4) + (M2C_FIELD(arg2, f32 *, 4) * temp_f6_3) + (M2C_FIELD(arg2, f32 *, 8) * temp_f10_3)) - ((temp_f11 * temp_f5_4) + (temp_f12 * temp_f6_3) + (temp_f4_3 * temp_f10_3))) / temp_f13;
+        temp_f0_6 = EE_DIV((((M2C_FIELD(arg2, f32 *, 0) * temp_f5_4) + (M2C_FIELD(arg2, f32 *, 4) * temp_f6_3) + (M2C_FIELD(arg2, f32 *, 8) * temp_f10_3)) - ((temp_f11 * temp_f5_4) + (temp_f12 * temp_f6_3) + (temp_f4_3 * temp_f10_3))), temp_f13);
         temp_f2_4 = temp_f0_6 * temp_f7_2;
         temp_f3_4 = temp_f0_6 * temp_f8_3;
         temp_f4_4 = temp_f4_3 + temp_f2_4;
@@ -328,7 +328,7 @@ block_10:
     temp_f1_5 = temp_f9_4 - M2C_FIELD(arg2, f32 *, 0);
     temp_f2_6 = temp_f8_4 - M2C_FIELD(arg2, f32 *, 4);
     sp38 = temp_f0_8;
-    temp_f5_5 = 1.0f / ((temp_f3_5 * temp_f3_5) + (temp_f6_4 * temp_f6_4) + (temp_f4_5 * temp_f4_5));
+    temp_f5_5 = EE_DIV(1.0f, ((temp_f3_5 * temp_f3_5) + (temp_f6_4 * temp_f6_4) + (temp_f4_5 * temp_f4_5)));
     temp_f0_9 = (temp_f1_5 * temp_f3_5) + (temp_f2_6 * temp_f6_4) + (temp_f0_8 * temp_f4_5);
     sp30 = temp_f1_5;
     sp34 = temp_f2_6;

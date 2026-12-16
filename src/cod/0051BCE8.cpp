@@ -14,7 +14,7 @@ extern "C" void func_0051BCE8(float param_1,float param_2,float param_3) {
   float fVar2;
   
   iVar1 = D_00611FFC;
-  fVar2 = D_0067A924 / (param_3 - param_2);
+  fVar2 = EE_DIV(D_0067A924, (param_3 - param_2));
   *(u32 *)(D_00611FFC + 0x220) = 1;
   *(float *)(iVar1 + 0x360) = param_1;
   *(float *)(iVar1 + 0x364) = param_2;
@@ -40,7 +40,7 @@ extern "C" void func_0051BD40(float param_1,float param_2) {
   float fVar2;
   
   iVar1 = D_00611FFC;
-  fVar2 = D_0067A928 / (param_2 - param_1);
+  fVar2 = EE_DIV(D_0067A928, (param_2 - param_1));
   *(u32 *)(D_00611FFC + 0x220) = 0;
   *(u32 *)(iVar1 + 0x360) = 0;
   *(float *)(iVar1 + 0x364) = param_1;

@@ -31,7 +31,7 @@ extern "C" s32 func_0058C4C0__0014737C(s32, s32, s32) __asm__("func_0058C4C0");
 extern "C" u8 D_00628E68__0014737C __asm__("D_00628E68");
 extern "C" u8 D_00629558__0014737C __asm__("D_00629558");
 extern "C" u8 D_00629568__0014737C __asm__("D_00629568");
-extern "C" s32 func_0014737C(s32 param_1,s32 param_2,s8 param_3,s32 r7,s32 t0,s32 t1,s32 t2,s32 t3) {
+extern "C" s32 func_0014737C(s32 param_1,s32 param_2,s32 param_3,s32 r7,s32 t0,s32 t1,s32 t2,s32 t3) {
   s32 uVar1;
   s32 lVar2;
   int iVar3;
@@ -87,7 +87,7 @@ extern "C" s32 func_0014737C(s32 param_1,s32 param_2,s8 param_3,s32 r7,s32 t0,s3
   if (lVar2 != 0) {
     func_0045801C__0014737C(auStack_90,((s32)&D_00629568__0014737C));
   }
-  func_00144948__0014737C((u32)aiStack_80,param_2,param_3,0,t0,t1,t2,t3);
+  func_00144948__0014737C((u32)aiStack_80,param_2,(s8)param_3,0,t0,t1,t2,t3);
   func_00458338__0014737C(param_1,auStack_90,aiStack_80);
   func_00457DD0__0014737C(aiStack_80,2);
   func_00457DD0__0014737C(auStack_90,2);

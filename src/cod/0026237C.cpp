@@ -233,7 +233,7 @@ extern "C" void func_00264E68(void *arg0, s32 arg1) {
         temp_2_4 = M2C_FIELD(temp_2_3, void **, 0x30);
         temp_2_5 = temp_2_4 + 0x30;
         V3_00264E68 v3d = *(V3_00264E68 *)((char *)temp_2_4 + 48) - *(V3_00264E68 *)((char *)arg0 + 6372);
-        M2C_FIELD(arg0, f32 *, 0x1FD0) = (f32) ((sqrtf(v3d.lenSq()) / M2C_FIELD(arg0, f32 *, 0x1FD4)) + 1.0f);
+        M2C_FIELD(arg0, f32 *, 0x1FD0) = (f32) ((EE_DIV(EE_SQRT(v3d.lenSq()), M2C_FIELD(arg0, f32 *, 0x1FD4))) + 1.0f);
     }
     temp_2_6 = arg0 + 0x18E4;
     temp_3_5 = arg0 + 0x1F4C;

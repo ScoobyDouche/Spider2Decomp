@@ -40,11 +40,19 @@ static inline float EE_DIV(float a, float b) {
     if (!(y.u & 0x7F800000)) { x.u = ((x.u ^ y.u) & 0x80000000) | 0x7F7FFFFF; return x.f; }   /* zero or a denormal */
     return EE_CLAMP(a / b);
 }
-#define EE_SQRT(x) sqrtf(fabsf(x))                  /* sqrt.s takes the absolute value */
+#define EE_SQRT(x) __builtin_sqrtf(__builtin_fabsf(x))                  /* sqrt.s takes the absolute value */
+/* rsqrt.s, what gcc 2.9 makes of a / sqrtf(b): b zero gives the maximum with b's sign, whatever a's is */
+static inline float EE_RSQRT(float a, float b) {
+    union { float f; unsigned int u; } y;
+    y.f = b;
+    if (!(y.u & 0x7F800000)) { y.u = (y.u & 0x80000000) | 0x7F7FFFFF; return y.f; }
+    return EE_CLAMP(a / __builtin_sqrtf(__builtin_fabsf(b)));
+}
 #else
 #define EE_CLAMP(x) (x)
 #define EE_DIV(a, b) ((a) / (b))
 #define EE_SQRT(x) sqrtf(x)
+#define EE_RSQRT(a, b) ((a) / sqrtf(b))
 #endif
 
 /* lwl/lwr (swl/swr as an lvalue): a 4-byte access at alignment below 4 */

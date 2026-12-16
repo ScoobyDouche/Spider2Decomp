@@ -270,7 +270,7 @@ block_17:
             func_0029A4C4__0029A158(arg0);
         } else {
 block_18:
-            temp_f12 = sqrtf(spB8[0]);
+            temp_f12 = EE_SQRT(spB8[0]);
             sp90 = (*(f32 *)((u8 *)sp + 0x0));
             sp94 = (*(f32 *)((u8 *)sp + 0x4));
             sp98 = (*(f32 *)((u8 *)sp + 0x8));

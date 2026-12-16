@@ -475,13 +475,13 @@ extern "C" s32 *func_00301F4C(void *arg0, void *arg1, void *arg2, f32 fparg0, f3
     f32 temp_f4;
 
     temp_f1 = D_005E54A4__00301F4C * fparg1 * 0.5f;
-    temp_f0 = sqrtf(temp_f1 * ((fparg0 - M2C_FIELD(arg1, f32 *, 4)) * D_0064807C__00301F4C));
-    temp_f12 = sqrtf((fparg0 - M2C_FIELD(arg2, f32 *, 4)) / temp_f1);
+    temp_f0 = EE_SQRT(temp_f1 * ((fparg0 - M2C_FIELD(arg1, f32 *, 4)) * D_0064807C__00301F4C));
+    temp_f12 = EE_SQRT(EE_DIV((fparg0 - M2C_FIELD(arg2, f32 *, 4)), temp_f1));
     M2C_FIELD(arg0, f32 *, 4) = temp_f0;
     sp4 = temp_f0;
-    temp_f12_2 = temp_f12 + (temp_f0 / (2.0f * temp_f1));
-    temp_f4 = (M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) / temp_f12_2;
-    temp_f3 = (M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) / temp_f12_2;
+    temp_f12_2 = temp_f12 + (EE_DIV(temp_f0, (2.0f * temp_f1)));
+    temp_f4 = EE_DIV((M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)), temp_f12_2);
+    temp_f3 = EE_DIV((M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)), temp_f12_2);
     M2C_FIELD(arg0, f32 *, 8) = temp_f4;
     sp8 = temp_f4;
     M2C_FIELD(arg0, f32 *, 0) = temp_f3;

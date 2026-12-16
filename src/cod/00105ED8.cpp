@@ -477,8 +477,8 @@ extern "C" void *func_00419D04__00106990(void *) __asm__("func_00419D04");
 extern "C" void func_00419E3C__00106990(void *, f32, f32, f32) __asm__("func_00419E3C");
 
 extern "C" s32 func_00106990(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 *arg6, f32 *arg7, f32 fparg1, f32 *arg_sp0, s32 *arg_sp8, s32 arg_sp10) {
-    s32 sp[1];
-    s32 sp4;
+    s32 sp[2];                                /* one object: sp+0, +4 */
+    s32 &sp4 = sp[1];
     f32 var_f0;
     f32 var_f0_2;
     f32 var_f0_3;

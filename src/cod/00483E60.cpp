@@ -1444,10 +1444,10 @@ extern "C" u32 func_0048691C(s32 param_1,int param_2) {
   fStack_1c = D_006721FC__0048691C;
   iVar1 = *(int *)(param_2 + 0x104);
   *(int *)(param_2 + 0x104) = iVar1 + -0x10;
-  fStack_1c = fStack_1c / *(float *)(iVar1 + -4);
-  fStack_20 = *(float *)(iVar1 + -0x10) * fStack_1c;
-  fStack_18 = *(float *)(iVar1 + -8) * fStack_1c;
-  fStack_1c = *(float *)(iVar1 + -0xc) * fStack_1c;
+  fStack_1c = EE_CLAMP(EE_DIV(fStack_1c, *(float *)(iVar1 + -4)));
+  fStack_20 = EE_CLAMP(*(float *)(iVar1 + -0x10) * fStack_1c);
+  fStack_18 = EE_CLAMP(*(float *)(iVar1 + -8) * fStack_1c);
+  fStack_1c = EE_CLAMP(*(float *)(iVar1 + -0xc) * fStack_1c);
   func_0058BA2C__0048691C(iVar1 + -0x10,&fStack_20,0xc);
   *(int *)(param_2 + 0x104) = *(int *)(param_2 + 0x104) + 0xc;
   return 1;

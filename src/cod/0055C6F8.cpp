@@ -1099,35 +1099,35 @@ extern "C" void func_00561884(void **arg0, s32 arg1, void *arg2, void *arg3, f32
             temp_2 = temp_9 + 0x30;
             if (temp_9 != NULL) {
                 temp_3 = temp_9 + 0xA4;
-                temp_f6 = 1.0f / M2C_FIELD(temp_9, f32 *, 0xF0);
-                temp_f0 = temp_f6 * M2C_FIELD(temp_9, f32 *, 0x30);
-                temp_f1 = temp_f6 * M2C_FIELD(temp_2, f32 *, 4);
-                temp_f5 = temp_f6 * M2C_FIELD(temp_2, f32 *, 8);
+                temp_f6 = EE_DIV(1.0f, M2C_FIELD(temp_9, f32 *, 0xF0));
+                temp_f0 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_9, f32 *, 0x30));
+                temp_f1 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_2, f32 *, 4));
+                temp_f5 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_2, f32 *, 8));
                 sp0 = temp_f0;
                 sp4 = temp_f1;
                 sp8 = temp_f5;
-                M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg2, f32 *, 0) + temp_f0);
-                M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg2, f32 *, 4) + temp_f1);
-                M2C_FIELD(arg2, f32 *, 8) = (f32) (M2C_FIELD(arg2, f32 *, 8) + temp_f5);
-                temp_f0_2 = temp_f6 * M2C_FIELD(temp_9, f32 *, 0xA4);
-                temp_f2 = temp_f6 * M2C_FIELD(temp_3, f32 *, 8);
-                temp_f3 = temp_f6 * M2C_FIELD(temp_3, f32 *, 4);
+                M2C_FIELD(arg2, f32 *, 0) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 0) + temp_f0));
+                M2C_FIELD(arg2, f32 *, 4) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 4) + temp_f1));
+                M2C_FIELD(arg2, f32 *, 8) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 8) + temp_f5));
+                temp_f0_2 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_9, f32 *, 0xA4));
+                temp_f2 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_3, f32 *, 8));
+                temp_f3 = EE_CLAMP(temp_f6 * M2C_FIELD(temp_3, f32 *, 4));
                 sp0 = temp_f0_2;
                 sp8 = temp_f2;
                 sp4 = temp_f3;
-                M2C_FIELD(arg3, f32 *, 0) = (f32) (M2C_FIELD(arg3, f32 *, 0) + temp_f0_2);
-                M2C_FIELD(arg3, f32 *, 8) = (f32) (M2C_FIELD(arg3, f32 *, 8) + temp_f2);
-                M2C_FIELD(arg3, f32 *, 4) = (f32) (M2C_FIELD(arg3, f32 *, 4) + temp_f3);
-                *arg4 += temp_f6;
+                M2C_FIELD(arg3, f32 *, 0) = EE_CLAMP((f32) (M2C_FIELD(arg3, f32 *, 0) + temp_f0_2));
+                M2C_FIELD(arg3, f32 *, 8) = EE_CLAMP((f32) (M2C_FIELD(arg3, f32 *, 8) + temp_f2));
+                M2C_FIELD(arg3, f32 *, 4) = EE_CLAMP((f32) (M2C_FIELD(arg3, f32 *, 4) + temp_f3));
+                *arg4 = EE_CLAMP(*arg4 + (temp_f6));
             }
             var_5 -= 1;
             var_4 += 1;
         } while (var_5 != 0);
     }
-    temp_f1_2 = 1.0f / *arg4;
-    M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg2, f32 *, 0) * temp_f1_2);
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (M2C_FIELD(arg2, f32 *, 8) * temp_f1_2);
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg2, f32 *, 4) * temp_f1_2);
+    temp_f1_2 = EE_DIV(1.0f, *arg4);
+    M2C_FIELD(arg2, f32 *, 0) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 0) * temp_f1_2));
+    M2C_FIELD(arg2, f32 *, 8) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 8) * temp_f1_2));
+    M2C_FIELD(arg2, f32 *, 4) = EE_CLAMP((f32) (M2C_FIELD(arg2, f32 *, 4) * temp_f1_2));
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00561884);
@@ -1422,10 +1422,10 @@ extern "C" void func_00562690(void *arg0, void *arg1) {
     f32 temp_f2;
     void *temp_2;
 
-    temp_f0 = 1.0f / M2C_FIELD(arg1, f32 *, 0);
+    temp_f0 = EE_DIV(1.0f, M2C_FIELD(arg1, f32 *, 0));
     temp_2 = arg0 + 0x80;
-    temp_f2 = 1.0f / M2C_FIELD(arg1, f32 *, 4);
-    spv0.z = 1.0f / M2C_FIELD(arg1, f32 *, 8);
+    temp_f2 = EE_DIV(1.0f, M2C_FIELD(arg1, f32 *, 4));
+    spv0.z = EE_DIV(1.0f, M2C_FIELD(arg1, f32 *, 8));
     M2C_FIELD(arg0, f32 *, 0x80) = temp_f0;
     spv0.x = temp_f0;
     spv0.y = temp_f2;
@@ -3593,8 +3593,8 @@ extern "C" void func_0056B1C0(float param_1,int param_2) {
   piVar6 = *(int **)(param_2 + 0x28);
   *(u32 *)(param_2 + 0x450) = 0;
   piVar4 = piVar6 + *(int *)(param_2 + 0x2c);
-  *(float *)(param_2 + 0x454) = *(float *)(param_2 + 0x454) / fVar7;
-  *(float *)(param_2 + 0x458) = *(float *)(param_2 + 0x458) / fVar7;
+  *(float *)(param_2 + 0x454) = EE_DIV(*(float *)(param_2 + 0x454), fVar7);
+  *(float *)(param_2 + 0x458) = EE_DIV(*(float *)(param_2 + 0x458), fVar7);
   if (piVar4 != piVar6) {
     iVar5 = *piVar6;
     while( true ) {
@@ -3606,7 +3606,7 @@ extern "C" void func_0056B1C0(float param_1,int param_2) {
       iVar5 = *piVar6;
     }
   }
-  *(float *)(param_2 + 0x45c) = (float)*(int *)(param_2 + 0x450) / fVar7;
+  *(float *)(param_2 + 0x45c) = EE_DIV((float)*(int *)(param_2 + 0x450), fVar7);
   if (*(int *)(param_2 + 0x450) == iVar2) {
     *(u32 *)(param_2 + 0x44c) = 1;
   }

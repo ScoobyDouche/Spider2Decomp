@@ -254,10 +254,11 @@ extern "C" M2C_UNK func_003B2608__0015E178(s64 *, M2C_UNK *, M2C_UNK) __asm__("f
 extern "C" M2C_UNK D_0062A410__0015E178 __asm__("D_0062A410");
 
 extern "C" s32 func_0015E178(void *arg0, s64 *arg1, void *arg2) {
-    s64 sp[4];
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
+    u8 _sm2f[0x40] __attribute__((aligned(16)));
+    s64 (&sp)[4] = *(s64 (*)[4])(_sm2f + 0x0);
+    f32 &sp20 = *(f32 *)(_sm2f + 0x20);
+    f32 &sp24 = *(f32 *)(_sm2f + 0x24);
+    f32 &sp28 = *(f32 *)(_sm2f + 0x28);
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;

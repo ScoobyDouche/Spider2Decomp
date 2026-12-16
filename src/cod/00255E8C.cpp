@@ -186,7 +186,7 @@ extern "C" float func_00256218(float param_1,float *param_2) {
     }
     fVar1 = *param_2;
   }
-  return (param_1 - fVar1) / (fVar2 - fVar1);
+  return EE_DIV((param_1 - fVar1), (fVar2 - fVar1));
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00255E8C", func_00256218);
@@ -424,7 +424,7 @@ loop_3:
     } else {
         var_f0 = fparg2 - (M2C_FIELD(((u8 *)arg1 + (arg2 * 4)), f32 *, -4) - *arg1);
     }
-    var_f0 = M2C_FIELD(((u8 *)arg1 + var_2_2), f32 *, -4) + ((var_f12 / var_f1) * var_f0);
+    var_f0 = M2C_FIELD(((u8 *)arg1 + var_2_2), f32 *, -4) + ((EE_DIV(var_f12, var_f1)) * var_f0);
     if (fparg2 < var_f0) {
         var_f0 -= fparg2;
     }
