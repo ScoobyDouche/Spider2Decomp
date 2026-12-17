@@ -67,6 +67,13 @@ def rnd(f):
     return b2f(f2b(f))
 
 
+def hw_register(a):
+    """DMAC, GIF, VIF, INTC, timers and IPU; the VUs' memories; the GS (not any other unmapped address: a
+    float used as a pointer)"""
+    p = a & 0x1FFFFFFF
+    return p < 0x10010000 and p >= 0x10000000 or 0x11000000 <= p < 0x11010000 or 0x12000000 <= p < 0x12002000
+
+
 class MemoryFault(RuntimeError):
     """User-mode access below 0x80000 (the kernel's RAM): a TLB miss on the EE."""
 
@@ -96,6 +103,8 @@ class EE:
         # (recursion), on_exit(cpu) runs instead; it must set cpu.pc
         self.bounds = None
         self.on_exit = None
+        self.hw = None                       # a list: every hardware register access and sync, in order
+        self.hw_reads = True
         self.clock = None                    # () -> what mfc0 Count reads (zero without one)
         self.on_vcallms = None               # vcallms: no VU0 micro mode; a hook may log it
         self.far = set()                     # 64 KB pages written outside the usual regions (see wr)
@@ -120,6 +129,8 @@ class EE:
     def rd(self, a, n):
         buf, o = self._loc(a, n)
         if buf is None:
+            if self.hw is not None and self.hw_reads and hw_register(a):
+                self.hw.append(("read", a & 0x1FFFFFFF, n))
             return 0                         # hardware registers read as zero
         return int.from_bytes(buf[o:o + n], "little")
 
@@ -130,6 +141,8 @@ class EE:
             # whose stored value never reads back (func_0021F9A8)
             if self.low_fault and not 0x10000000 <= a & 0x1FFFFFFF < 0x13000000:
                 raise MemoryFault(f"store to {a & M32:08x}")
+            if self.hw is not None and hw_register(a):
+                self.hw.append(("write", a & 0x1FFFFFFF, n, v & ((1 << (8 * n)) - 1)))
             return
         if not (0x1800000 <= o < 0x183FFF0 or 0x1EF0000 <= o <= 0x1EFFFF0 or 0x5D0000 <= o < 0x6BFFF0):
             self.far.update((o >> 16, (o + n - 1) >> 16))   # outside eqcheck.LIVE: a page to reset
@@ -278,7 +291,7 @@ class EE:
                     raise RuntimeError(f"BREAK at {_pc:08x}")
                 return f
             if fn in (0x0C, 0x0F):           # syscall / sync
-                return lambda _pc: None
+                return lambda _pc: cpu.hw.append(("syscall" if fn == 0x0C else "sync",)) if cpu.hw is not None else None
             if fn == 0x10:
                 return lambda _pc: setr(rd, cpu.hi)
             if fn == 0x11:

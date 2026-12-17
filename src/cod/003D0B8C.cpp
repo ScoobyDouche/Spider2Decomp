@@ -1004,7 +1004,7 @@ extern "C" void func_003D3114(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code_003D311C {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -1023,32 +1023,15 @@ extern "C" u32 D_005D59B0__003D311C __asm__("D_005D59B0");
 extern "C" void func_003D3114__003D311C(s32) __asm__("func_003D3114");
 
 extern "C" void func_003D311C(s32 param_1,s32 param_2,s32 param_3) {
-  u32 *puVar1;
-  u32 uVar2;
-  u32 uVar3;
-  u32 uVar4;
-  int iVar5;
-  u32 *puVar6;
-  s32 lVar7;
-  
-  puVar1 = &D_005D59B0__003D311C;
-  iVar5 = 0x2f;
-  lVar7 = 0x11000800;
-  do {
-    uVar2 = puVar1[1];
-    uVar3 = puVar1[2];
-    uVar4 = puVar1[3];
-    iVar5 = iVar5 + -1;
-    puVar6 = (u32 *)lVar7;
-    *puVar6 = *puVar1;
-    puVar6[1] = uVar2;
-    puVar6[2] = uVar3;
-    puVar6[3] = uVar4;
-    puVar1 = puVar1 + 4;
-    lVar7 = (s32)(int)(puVar6 + 4);
-  } while (iVar5 != -1);
-  func_003D3114__003D311C(lVar7);
-  return;
+  s128 *src = (s128 *)&D_005D59B0__003D311C;
+  volatile s128 *dst = (volatile s128 *)0x11000800;             /* VU0 micro memory: whole quadwords */
+  int i;
+  for (i = 0x2f; i != -1; i--) {
+    *dst = *src;
+    src++;
+    dst++;
+  }
+  func_003D3114__003D311C((s32)dst);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D311C);

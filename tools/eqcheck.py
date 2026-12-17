@@ -16,6 +16,7 @@ of RAM outside the stack, and the callee-saved registers.
     .venv/bin/python3 tools/eqcheck.py --self-sample N [SEED]   # matched functions vs their own C++
 """
 import array
+import functools
 import gc
 import glob
 import hashlib
@@ -362,6 +363,8 @@ class Run:
             cpu.fpr[r] = E.f2b(float(r) + 0.25)
         cpu.gpr[29] = R.SP
         cpu.clock = R.clock()
+        cpu.hw = self.hw = []
+        cpu.hw_reads = names_hardware(name)
         if R.MIXED_ARGS[0]:                        # arguments past the registers: pointers too (func_004279C4)
             rng = random.Random(seed * 7349 + 1)
             for i in range(12):
@@ -472,9 +475,12 @@ class Run:
         # each from the caller's $sp (func_0033EE5C passed 0 where the game
         # hands on its own $t2/$t3, and the boot crashed)
         sp = cpu.gpr[29] & M32
-        args += tuple(self.arg(cpu.r32(sp + 8 * i)) for i in range(min(len(ints) - 8, stack_arity(name))))
+        # (past 8 register arguments: as many as the callee reads, whatever its prototype says: func_003FC2C8
+        # dropped the 9th and froze the game)
+        args += tuple(self.arg(cpu.r32(sp + 8 * i)) for i in range((stack_arity(name) if len(ints) >= 8 else 0) if stack_arity(name) < 99 else max(0, len(ints) - 8)))
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
         self.log.append((target, args, fargs))
+        self.hw.append(("call", self.calls))
         rng = random.Random(self.seed * 100003 + self.calls)
         # a callee may change what its pointer arguments point at: overwrite
         # SCRIBBLE bytes there alike in both runs, so a draft that reads them on the
@@ -741,7 +747,21 @@ def stack_arity(name):
             fm = _FRAME_RE.search(text)
             frame = int(fm.group(1), 16) if fm else 0
             offs = [int(o, 16) - frame for o in _SPLOAD_RE.findall(text)]
-            _STACK_ARITY[name] = max((o // 8 + 1 for o in offs if o >= 0), default=0)
+            n = max((o // 8 + 1 for o in offs if o >= 0), default=0)
+            # the address of the incoming stack arguments taken (`addiu $2, $sp, frame`, then loads through
+            # it: func_00439C14's 9th)
+            lines = text.splitlines()
+            for k, l in enumerate(lines):
+                m = re.search(rf"addiu\s+(\$\w+), \$29, {fm.group(1) if fm else 'x'}\b", l)
+                if not m:
+                    continue
+                for l2 in lines[k + 1:k + 40]:        # loads through it before it is set again
+                    if re.search(rf"\b(?:lw|ld|lwc1)\s+\$\w+, 0x[0-9A-F]+\({re.escape(m.group(1))}\)", l2):
+                        n = max(n, 1)
+                        break
+                    if re.search(rf"^\s*/\*.*\*/\s+\w+\s+{re.escape(m.group(1))},", l2) and "sw" not in l2.split()[4:5]:
+                        break
+            _STACK_ARITY[name] = n
     return _STACK_ARITY[name]
 
 
@@ -795,6 +815,12 @@ def compare(a, b, ret):
                     what = f"arg {k} {str(x[1][k])[:60]} != {str(y[1][k])[:60]}"
                 return f"call {i}: {what}; {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:400]
         return f"{len(a.log)} calls != {len(b.log)} calls"
+    # the hardware: every register written and read, and every sync, in the original's order
+    # (func_0050BEDC started a DMA transfer before it had set the address: the compiler moved plain stores)
+    if a.hw != b.hw:
+        k = next((i for i, (x, y) in enumerate(zip(a.hw, b.hw)) if x != y), min(len(a.hw), len(b.hw)))
+        sh = lambda h: " ".join(x if isinstance(x, str) else f"{x:x}" for x in h[k]) if k < len(h) else "nothing"
+        return f"hardware access {k}: {sh(a.hw)} != {sh(b.hw)}"
     ca, cb = a.cpu, b.cpu
     va, vb = ca.gpr[2] & M32, cb.gpr[2] & M32
     if "v0" in ret and va != vb and not (in_ram(va) and in_ram(vb)
@@ -878,6 +904,15 @@ def run_orig(build, ram, limit):
         for b in (ram, ram0):
             if len(_POOL) < 6 and not any(x is b for x, _ in _POOL):
                 _POOL.append((b, {p >> 16 for p in patched}))
+
+
+@functools.lru_cache(None)
+def names_hardware(name):
+    """The original's code names a hardware address: then its register reads are compared too, not only the
+    writes (elsewhere a read there is a garbage pointer of the test state)"""
+    import glob as _g
+    return any(re.search(r"0x(?:1[0-2]|B[0-2])00[0-9A-F]{4} >> 16|\blui\s+\$\w+, \(?0x(?:1[0-2]|B[0-2])00\b", Path(f).read_text())
+               for f in _g.glob(str(Path(__file__).resolve().parents[1] / f"asm/nonmatchings/cod/*/{name}.s")))
 
 
 def reads_count(name):

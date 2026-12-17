@@ -7058,7 +7058,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B8FC);
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050BD94);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.97 */
 /* m2c --context */
 extern "C" void func_0050C040__0050BEDC() __asm__("func_0050C040");
 
@@ -7066,11 +7066,11 @@ extern "C" void func_0050BEDC(void *arg0) {
     func_0050C040__0050BEDC();
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         M2C_SYNC();
-        *(s32 *)0x1000E010 = 4;
-        *(s32 *)0x1000A020 = 0;
-        *(s32 *)0x1000A010 = 0;
-        *(s32 *)0x1000A030 = M2C_FIELD(arg0, s32 *, 0) & 0x0FFFFFFF;
-        *(s32 *)0x1000A000 = 0x105;
+        *(volatile s32 *)0x1000E010 = 4;
+        *(volatile s32 *)0x1000A020 = 0;
+        *(volatile s32 *)0x1000A010 = 0;
+        *(volatile s32 *)0x1000A030 = M2C_FIELD(arg0, s32 *, 0) & 0x0FFFFFFF;
+        *(volatile s32 *)0x1000A000 = 0x105;
         M2C_SYNC();
     }
 }

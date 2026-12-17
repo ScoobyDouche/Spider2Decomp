@@ -63,7 +63,11 @@ class Checker(unittest.TestCase):
         self.assertEqual(Q.check(F[0], bad, seeds=8).status, "fail")
 
     def test_stack_slots_the_callee_never_reads(self):
-        self.assertEqual(Q.stack_arity("func_00106CC4"), 0)   # prototype says 9 ints, reads 8
+        # the 9th read through the address of the stack arguments (`addiu $5, $sp, frame; lw $3, 0($5)`):
+        # the callers do write it (sw 0($sp)); a draft that dropped func_00439C14's froze the game (func_003FC2C8)
+        self.assertEqual(Q.stack_arity("func_00106CC4"), 1)
+        self.assertEqual(Q.stack_arity("func_00439C14"), 1)
+        self.assertEqual(Q.stack_arity("func_00141BDC"), 0)
         self.assertEqual(Q.stack_arity("func_00328940"), 2)
 
     def test_stack_arg_by_content(self):

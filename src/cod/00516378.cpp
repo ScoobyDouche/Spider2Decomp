@@ -799,13 +799,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005173C8);
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005175F8);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00517684() {
-    *(s32 *)0x10009000 = 5;
-    *(s32 *)0x1000A000 = 5;
-    *(s32 *)0x10003C10 = 9;
-    *(s32 *)0x10003000 = 1;
+    *(volatile s32 *)0x10009000 = 5;
+    *(volatile s32 *)0x1000A000 = 5;
+    *(volatile s32 *)0x10003C10 = 9;
+    *(volatile s32 *)0x10003000 = 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517684);
@@ -1052,8 +1052,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005187C0);
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005188F4);
 
 #ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.90 */
 /* 2026-12-14: 64/128-bit pointers stepped by byte counts; fixed to one element (stride lint) */
-/* equivalent: eq 64/64 seeds, cover 0.90 */
 /* m2c --context */
 extern "C" s32 func_0050E214__00518BF0(void) __asm__("func_0050E214");
 extern "C" s32 func_0051C73C__00518BF0(s32) __asm__("func_0051C73C");
@@ -1138,6 +1138,7 @@ loop_16:
     var_3_2 -= 1;
     *var_4 = *var_5;
     var_5 += 1;
+    var_4 += 1;
     if (var_3_2 != -1) {
         goto loop_16;
     }
