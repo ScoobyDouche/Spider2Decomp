@@ -174,12 +174,19 @@ void sm2_port_vu0_ctc2(int reg, u32 x) {
     else if (reg == 22) memcpy(&ee.q, &x, 4);
     else if (reg >= 16) ee.vc[reg & 31] = x;
 }
-u32 sm2_port_cycles(void) { return 0; }       /* mfc0 Count reads zero in tools/ee.py */
+static u32 clk[2];                            /* the Count timer, as rc_test.clock() */
+u32 sm2_port_cycles(void) {
+    static const u32 step[4] = {1, 40, 4000, 60000};
+    clk[0] = clk[0] * 1103515245u + 12345u;
+    u32 r = clk[0] >> 16 & 0x7FFF;
+    return clk[1] += r * step[r & 3];
+}
 
 static void rd(void *p, size_t n, FILE *f) { if (fread(p, 1, n, f) != n) { fprintf(stderr, "short read\n"); exit(2); } }
 static u32 rd32(FILE *f) { u32 v; rd(&v, 4, f); return v; }
 
 static void __attribute__((noinline)) run(const u32 *ints, const u32 *flts, u32 *res) {
+    clk[0] = 1; clk[1] = 0x7FF00000;
     memset((void *)STK_LO, 0xA5, STK_LEN);    /* unset locals read 0xA5, as on eqcheck's stack */
     tramp((void *)TARGET, ints, flts, res);
 }

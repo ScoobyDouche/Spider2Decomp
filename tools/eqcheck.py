@@ -361,6 +361,11 @@ class Run:
         for r in SAVED_FPR:
             cpu.fpr[r] = E.f2b(float(r) + 0.25)
         cpu.gpr[29] = R.SP
+        cpu.clock = R.clock()
+        if R.MIXED_ARGS[0]:                        # arguments past the registers: pointers too (func_004279C4)
+            rng = random.Random(seed * 7349 + 1)
+            for i in range(12):
+                cpu.wr(R.SP + 8 * i, 8, R.HEAP + 0x1000 * rng.randrange(1, 48) if rng.random() < 0.75 else rng.randrange(6))
         cpu.gpr[31] = E.RETURN_MAGIC
         self.saved = ([cpu.gpr[r] for r in SAVED_GPR], [cpu.fpr[r] for r in SAVED_FPR])
         cpu.vf[0] = [0.0, 0.0, 0.0, 1.0]
@@ -497,6 +502,15 @@ class Run:
                 else:                                  # the end of RAM: word by word, as before
                     for k, w in enumerate(words):
                         cpu.w32(v + 4 * k, w)
+            elif OUT_PARAMS[0] and STACK_LO <= v < R.SP and v % 4 == 0 and cpu.r32(v) == 0:
+                # `T *out = 0; find(&out); out->x`: a local the caller cleared is filled in, and what follows
+                # it as far as nothing is set (func_003E635C: a count, then that many pointers)
+                orng = random.Random(self.seed * 7907 + self.calls * 8 + i)
+                cpu.w32(v, orng.choice((0, 1, 2, 3)) if orng.random() < 0.4 else R.HEAP + 0x1000 * orng.randrange(1, 48))
+                for k in range(1, 7):
+                    if v + 4 * k >= R.SP or cpu.r32(v + 4 * k) != STACK_FILL * 0x01010101:
+                        break
+                    cpu.w32(v + 4 * k, R.HEAP + 0x1000 * orng.randrange(1, 48))
         self.calls += 1
         cpu.gpr[2] = R.heap_word(rng.getrandbits(32))
         if self.consts:
@@ -508,6 +522,9 @@ class Run:
                 cpu.gpr[2] = 0
             elif x < c:
                 cpu.gpr[2] = rng.choice(self.consts)
+        if target in NEW and (R.MIXED_ARGS[0] or R.EMPTY_HEAP[0]):
+            # operator new never fails in the game: func_004675C4 sets up hundreds of objects in a row
+            cpu.gpr[2] = R.HEAP + 0x100 * rng.randrange(1, R.HEAP_LEN // 0x100 - 16)
         force = getattr(self, "force", None)
         if force and self.calls - 1 in force:
             cpu.gpr[2] = force[self.calls - 1]
@@ -522,6 +539,8 @@ class Run:
         cpu.pc = cpu.gpr[31] & M32
 
 
+NEW = {0x3C7EA0, 0x3C7EC8, 0x139810}          # operator new, new[], the small-block allocator
+OUT_PARAMS = [False]                          # the retries: see on_call (tools/armcheck.py can't replay it)
 ORIG_ADDR = [0]
 UNALIGNED_RE = re.compile(r"\b(lwl|lwr|ldl|ldr|swl|swr|sdl|sdr)\b")
 
@@ -675,6 +694,9 @@ def mutate(ram, seed, consts, globs, strides=(4,)):
                 break
             v = rng.choice(consts) if rng.random() < 0.5 else R.heap_word(rng.getrandbits(32))
             ram[p:p + 4] = v.to_bytes(4, "little")
+        if rng.random() < 0.3 and any(lo <= g < hi - 8 for lo, hi in WRITABLE):      # a vector: begin, end
+            b = R.HEAP + 0x1000 * rng.randrange(1, 40)
+            ram[g:g + 8] = b.to_bytes(4, "little") + (b + rng.choice(strides) * rng.randrange(4)).to_bytes(4, "little")
 
 
 TGT = ("target",)       # see on_call
@@ -859,9 +881,9 @@ def run_orig(build, ram, limit):
 
 
 def reads_count(name):
-    """The original reads COP0 Count (mfc0 $x, $9), the cycle timer: ee.py reads
-    it as 0, so time never passes and a draft that drops a timeout or a wait
-    looks equivalent (2026-12-14: func_005176C8 passed and hung the game)."""
+    """The original reads COP0 Count (mfc0 $x, $9), the cycle timer. Read as 0, time never passed and a
+    draft that dropped a timeout looked equivalent (2026-12-14: func_005176C8 hung the game); now the
+    n-th read of both runs gets the same growing value (rc_test.clock)."""
     import glob as _g
     for f in _g.glob(str(Path(__file__).resolve().parents[1] / f"asm/nonmatchings/cod/*/{name}.s")):
         if re.search(r"\bmfc0\s+\$\w+,\s*\$9\b", Path(f).read_text()):
@@ -898,8 +920,6 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
 
 
 def _check_modes(name, cpp, seeds, limit, extra, want):
-    if reads_count(name):
-        return Result("unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand")
     r = _check(name, cpp, seeds, limit, extra, want)
     # the retries: a state that runs this long there is a list walk that
     # never gets back to its head (each such seed took seconds at the full limit)
@@ -943,6 +963,17 @@ def _check_modes(name, cpp, seeds, limit, extra, want):
             R.POINTER_ARGS[0] = R.POINTER_HEAP[0] = REPAIR[0] = R.TIGHT_HEAP[0] = False
         if r5.status != "unsupported":
             return r5
+        # an index or a count among the pointers (func_0032AAE0), pointers on the stack (func_004279C4)
+        for more in ((), (R.POINTER_HEAP,), (R.POINTER_HEAP, REPAIR), (R.POINTER_HEAP, REPAIR, R.TIGHT_HEAP), (R.EMPTY_HEAP, REPAIR)):
+            for f in (R.MIXED_ARGS, OUT_PARAMS, *more):
+                f[0] = True
+            try:
+                r6 = _check(name, cpp, seeds, min(limit, 50_000), extra, want)
+            finally:
+                for f in (R.MIXED_ARGS, OUT_PARAMS, *more):
+                    f[0] = False
+            if r6.status != "unsupported":
+                return r6
     elif r.status == "pass" and r.cover < want:
         # short of coverage: the same pointer-heavy states reach past the null
         # checks random words stop at. A difference they show is a real one.
@@ -968,6 +999,21 @@ def _check_modes(name, cpp, seeds, limit, extra, want):
                 return r4
             if r4.status == "pass" and r4.cover > r.cover:
                 r = r4
+        if len(set().union(*PASSED)) / PASSED_WORDS[0] < want:
+            for modes in ((R.MIXED_ARGS, R.POINTER_HEAP, REPAIR, OUT_PARAMS), (R.EMPTY_HEAP, R.POINTER_ARGS, REPAIR, OUT_PARAMS)):
+                for f in modes:
+                    f[0] = True
+                try:
+                    r5 = _check(name, cpp, seeds, limit, extra, want)
+                finally:
+                    for f in modes:
+                        f[0] = False
+                if r5.status == "fail":
+                    return r5
+                if r5.status == "pass" and r5.cover > r.cover:
+                    r = r5
+                if len(set().union(*PASSED)) / PASSED_WORDS[0] >= want:
+                    break
     return r
 
 

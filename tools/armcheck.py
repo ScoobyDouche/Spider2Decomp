@@ -49,8 +49,10 @@ FLAGS = ["-O2", "-fno-pic", "-fno-pie", "-w", "-fwrapv", "-fno-strict-aliasing",
          "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-DSM2_PORT", "-DNON_MATCHING"]
 CACHE = ROOT / "build/armcheck"
 MODES = [(), ("POINTER_ARGS",), ("POINTER_ARGS", "POINTER_HEAP"),
-         ("POINTER_ARGS", "POINTER_HEAP", "REPAIR"), ("POINTER_ARGS", "POINTER_HEAP", "REPAIR", "TIGHT_HEAP")]
-LIMITS = [2_000_000, 200_000, 200_000, 200_000, 50_000]
+         ("POINTER_ARGS", "POINTER_HEAP", "REPAIR"), ("POINTER_ARGS", "POINTER_HEAP", "REPAIR", "TIGHT_HEAP"),
+         ("MIXED_ARGS", "POINTER_HEAP"), ("MIXED_ARGS", "POINTER_HEAP", "REPAIR"),
+         ("EMPTY_HEAP", "REPAIR", "MIXED_ARGS"), ("EMPTY_HEAP", "REPAIR", "POINTER_ARGS")]
+LIMITS = [2_000_000, 200_000, 200_000, 200_000, 50_000, 50_000, 50_000, 50_000, 50_000]
 
 
 def _flag(k):
@@ -347,8 +349,8 @@ def states(name, need=24, seeds=64):
                 got = {}
 
                 def bld(ram, seed=seed):
-                    init = bytes(ram)
                     orig = Q.Run(bytearray(ram), addr, size, seed, name)
+                    init = bytes(orig.cpu.ram)           # (with the stack arguments Run wrote)
                     orig.cpu.trace = set()
                     got["x"] = (init, orig, record(orig))
                     return orig, types.SimpleNamespace()     # (run_orig sets .force on the draft's run too)
@@ -823,8 +825,6 @@ def result_used(name):
 
 def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
-    if Q.reads_count(name):
-        return "unsupported", "reads the Count timer (mfc0 $9): time-dependent, check by hand"
     own = target_text(name, cpp)
     if re.search(r"\bvirtual\b", re.sub(r"/\*.*?\*/|//[^\n]*", "", portvirt.port(cpp), flags=re.S)) and (VCALL_RE.search(own) or re.search(r"->\s*\w+\s*\(|\bdelete\b", own)):
         # a class with virtuals that tools/portvirt.py can't give its gcc 2.9 layout on ARM

@@ -33,6 +33,7 @@ NULL_ARGS = [False]      # eqcheck: some pointer arguments null (its last low-co
 POINTER_HEAP = [False]   # eqcheck: retry with a heap of (almost) only pointers
 TIGHT_HEAP = [False]     # eqcheck: retry with those pointers all to a few nodes (lists close)
 TIGHT_NODES = 3
+EMPTY_HEAP = [False]     # eqcheck: retry with a heap mostly zero (an array of list heads, most lists empty)
 
 
 def heap_word(x):
@@ -41,6 +42,10 @@ def heap_word(x):
     With POINTER_HEAP set, 7 in 8 are pointers: code that follows long pointer
     chains (obj->vtbl->slot, three or four deep) otherwise lands on a small int
     in nearly every state, so the original faults and no seed counts."""
+    if EMPTY_HEAP[0]:
+        # func_001273F4 walks 29 lists: with random words in every head none of its states ended
+        k = x >> 27
+        return HEAP + ((x >> 4) % (HEAP_LEN // 16)) * 16 if k < 6 else (x >> 8) & 15 if k < 8 else 0
     if TIGHT_HEAP[0]:
         # circular lists (`for (it = head->next; it != head; it = it->next)`)
         # never come back to their head through a heap of random pointers:
@@ -68,7 +73,7 @@ _HEAP_CACHE = ROOT / "build/heap_cache"
 def xorshift_fill(ram, seed):
     """Fill the heap from the PRNG. The bytes depend only on the seed and the heap mode, so they
     are kept on disk: generating them was ~40% of an equivalence check's time."""
-    mode = "t" if TIGHT_HEAP[0] else "p" if POINTER_HEAP[0] else "n"
+    mode = "e" if EMPTY_HEAP[0] else "t" if TIGHT_HEAP[0] else "p" if POINTER_HEAP[0] else "n"
     f = _HEAP_CACHE / f"{mode}{seed}.bin"
     try:
         data = f.read_bytes()
@@ -130,6 +135,22 @@ def protos():
     return PROTOS
 
 
+MIXED_ARGS = [False]     # eqcheck: retry with each argument a pointer or a small number, whatever the prototype says
+
+
+def clock():
+    """What successive reads of the Count timer give: growing, by steps from a few ticks to seconds.
+    tools/armcheck/harness.c has the same (sm2_port_cycles)."""
+    s = [1, 0x7FF00000]
+
+    def read():
+        s[0] = (s[0] * 1103515245 + 12345) & 0xFFFFFFFF
+        r = s[0] >> 16 & 0x7FFF
+        s[1] = (s[1] + r * (1, 40, 4000, 60000)[r & 3]) & 0xFFFFFFFF
+        return s[1]
+    return read
+
+
 def make_state(seed, name=None):
     """Arguments by the prototype: pointers into the random heap, small
     integers, floats; unknown positions get pointers (always mapped)."""
@@ -149,6 +170,10 @@ def make_state(seed, name=None):
         nrng = random.Random(seed * 31 + 7)
         args = [0 if (i >= len(ints) or ints[i] == "p") and nrng.random() < 0.15 else v
                 for i, v in enumerate(args)]
+    if MIXED_ARGS[0]:
+        mrng = random.Random(seed * 37 + 11)
+        args = [HEAP + 0x1000 * mrng.randrange(1, 48) if mrng.random() < (0.5 if i else 0.95) else mrng.randrange(6)
+                for i in range(8)]
     fargs = [E.f2b(rng.choice([0.0, 0.5, 1.0, 2.5, -1.0, 100.0])) for _ in range(8)]
     return args, fargs
 

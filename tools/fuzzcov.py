@@ -141,6 +141,9 @@ class Recorder:
         cpu.trace = self.trace = Trace(br, recent)
 
 
+STRIDES = []                                  # what the function steps its pointers by: `it != end`
+
+
 def value(rng, key, old, rec, consts, pool):
     """Something for `key` to hold that a comparison may be waiting for"""
     n = key[-1] if key[0] in ("mem", "stk") else 4
@@ -173,7 +176,7 @@ def value(rng, key, old, rec, consts, pool):
     elif x < 0.80:
         v = rng.randrange(0, 40)
     elif x < 0.93:
-        v = rng.choice(list(rec.vals.values())[-24:]) + rng.choice([0, 0, 0, 1, -1])
+        v = rng.choice(list(rec.vals.values())[-24:]) + rng.choice([0, 0, 0, 1, -1, *STRIDES])
     else:
         v = (old + rng.choice([1, -1, 4, -4, 16, 0x100])) & M32
     return v & ((1 << (8 * n)) - 1)
@@ -187,6 +190,8 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
     """Add covering states. make(state) -> a fresh Run of (original?, seed) as `make(seed, draft)`;
     `trace`: pcs the agreeing states ran (grows). Returns (why it fails or None, states compared)."""
     br = branches(insns)
+    STRIDES[:] = [k * n for k in sorted({int(a[2], 0) for _, op, a in insns if op == "addiu" and len(a) == 3
+                  and a[0] == a[1] != "$29" and re.fullmatch(r"0x[0-9A-F]+|\d+", a[2])} - {1})[:3] for n in (1, 2)]
     rng = random.Random(0xC0F)
     reach, corpus, ran, t0, tried = set(trace), [], 0, time.time(), {}
     stack = (Q.STACK_LO, R.SP)

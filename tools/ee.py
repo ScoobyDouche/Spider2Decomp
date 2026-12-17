@@ -96,6 +96,7 @@ class EE:
         # (recursion), on_exit(cpu) runs instead; it must set cpu.pc
         self.bounds = None
         self.on_exit = None
+        self.clock = None                    # () -> what mfc0 Count reads (zero without one)
         self.on_vcallms = None               # vcallms: no VU0 micro mode; a hook may log it
         self.far = set()                     # 64 KB pages written outside the usual regions (see wr)
         self.misq = False                    # a 16-byte load/store had a misaligned address
@@ -468,6 +469,8 @@ class EE:
             return self._cop2(w, rs, rt, rd, sa, fn, setr)
         if op == 0x1C:
             return self._mmi(w, rs, rt, rd, sa, fn, setr)
+        if op == 0x10 and rs == 0 and rd == 9 and self.clock:     # mfc0 Count
+            return lambda _pc: setr(rt, (self.clock() ^ 0x80000000) - 0x80000000)
         if op == 0x10:                       # COP0: mfc0 etc. -> zero
             return lambda _pc: setr(rt, 0) if rs == 0 else None
         return bad
