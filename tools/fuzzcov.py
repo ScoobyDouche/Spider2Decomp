@@ -59,7 +59,8 @@ class Trace(set):
 def apply(run, k):
     """The patches due once k calls have returned (memory only)"""
     for key, v in run.patch_by.get(k, ()):
-        run.cpu.wr(key[2], key[3], v)
+        if key[2] & 0x1FFFFFFF < 0x2000000 or 0x70000000 <= key[2] & M32 < 0x70004000:   # (else nothing is there)
+            run.cpu.wr(key[2], key[3], v)
 
 
 def arm(run, patch):
@@ -178,6 +179,9 @@ def value(rng, key, old, rec, consts, pool):
     return v & ((1 << (8 * n)) - 1)
 
 
+UNDEFINED = "undefined"                       # a state whose outcome depends on the stack address
+
+
 def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=20.0, tries=3000,
             stress=80):
     """Add covering states. make(state) -> a fresh Run of (original?, seed) as `make(seed, draft)`;
@@ -212,6 +216,25 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         if len(corpus) > 400:
             del corpus[40:80]
 
+    def by_stack_address(run, seed, patch):
+        """Whether the original itself ends differently with its stack 0x100 lower: an index far outside
+        its stack array (func_004E0188, a tree level of 0x3FBFFFFF) hits another address then. No state
+        of the game, and no draft's frame could agree"""
+        o = make(seed, False)
+        low = R.SP - 0x100
+        o.cpu.ram[low:low + 0x100] = o.cpu.ram[R.SP:R.SP + 0x100]       # (stack arguments)
+        o.cpu.gpr[29] = low
+        o.saved[0][Q.SAVED_GPR.index(29)] = low
+        o.peer = run
+        arm(o, patch)
+        try:
+            o.cpu.run(limit * 4)
+            return bool(Q.compare(run, o, make.ret))
+        except Exception:
+            return True
+        finally:
+            Q.ram_free(o)
+
     def both(run, seed, patch):
         """The draft from the same state as the original's finished `run`: what differs, or None"""
         d = make(seed, True)
@@ -223,6 +246,10 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         except Exception as e:
             why = f"draft {type(e).__name__}: {e}"[:200]
         why = why or Q.compare(run, d, make.ret)
+        if why and by_stack_address(run, seed, patch):
+            why = None
+            Q.ram_free(run, d)
+            return UNDEFINED
         Q.ram_free(run, d)
         return f"seed {seed} + {len(patch)} patches: {why}" if why else None
 
@@ -278,6 +305,8 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         note(seed, new, rec2, ok2)
         if ok2:
             why = both(run, seed, new)
+            if why == UNDEFINED:
+                continue
             if why:
                 return why, ran
             ran += 1
@@ -320,6 +349,8 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
                 Q.ram_free(run)
                 continue
             why = both(run, seed, new)
+            if why == UNDEFINED:
+                continue
             if why:
                 return f"{why} (load at {pc:08x} varied)", ran
             done += 1
@@ -349,6 +380,8 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
             Q.ram_free(run)
             continue
         why = both(run, seed, new)
+        if why == UNDEFINED:
+            continue
         if why:
             return why, ran
         done += 1

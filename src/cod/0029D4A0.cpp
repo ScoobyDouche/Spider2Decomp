@@ -181,7 +181,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029D4A0);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 139/139 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
 extern "C" s32 func_0013E0E4__0029D7CC(void *) __asm__("func_0013E0E4");
 extern "C" s32 func_0013E0F0__0029D7CC(void *) __asm__("func_0013E0F0");
 extern "C" void *func_0013E174__0029D7CC(void *) __asm__("func_0013E174");
@@ -286,8 +286,8 @@ extern "C" void func_0029D7CC(void *arg0, f32 fparg0) {
             sp8 = temp_f6 + temp_f1_2;
             sp20 = temp_f8;
             sp4 = temp_f7 + temp_f3_2;
-            temp_f0_4 = temp_f20 * M2C_FIELD(arg0, f32 *, 0x1E20);
             sp4 = M2C_FIELD(func_0013E174__0029D7CC(arg0), f32 *, 4);
+            temp_f0_4 = temp_f20 * M2C_FIELD(arg0, f32 *, 0x1E20);
             temp_2_2 = arg0 + 0x1E20;
             temp_f2_2 = temp_f20 * M2C_FIELD(temp_2_2, f32 *, 8);
             temp_f6_2 = M2C_FIELD(arg0, f32 *, 0x1E64);

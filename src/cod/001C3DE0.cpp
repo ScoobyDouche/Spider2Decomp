@@ -6,7 +6,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C3DE0", func_001C3DE0);
 INCLUDE_ASM("asm/nonmatchings/cod/001C3DE0", func_001C42C0);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 82/82 seeds, cover 0.91 */
+/* equivalent: eq, cover 0.91; ARM 24/24 states, cover 0.60 */
 /* ghidra */
 struct code_001C4A28 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -24,7 +24,7 @@ struct code_001C4A28 {
 extern "C" float D_006316C8__001C4A28 __asm__("D_006316C8");
 extern "C" float D_006316CC__001C4A28 __asm__("D_006316CC");
 extern "C" float D_006316D0__001C4A28 __asm__("D_006316D0");
-extern "C" void func_001596C4__001C4A28() __asm__("func_001596C4");
+extern "C" void func_001596C4__001C4A28(s32, float) __asm__("func_001596C4");
 extern "C" s32 func_00159BD0__001C4A28(void *) __asm__("func_00159BD0");
 extern "C" void func_002FCA18__001C4A28(void *, s32) __asm__("func_002FCA18");
 extern "C" s32 func_00302E54__001C4A28(void *) __asm__("func_00302E54");
@@ -68,7 +68,7 @@ extern "C" s32 func_001C4A28(float param_1,s32 param_2) {
   float &fStack_3c = *(float *)(_frame + 0x14);
   float &fStack_38 = *(float *)(_frame + 0x18);
   
-  func_001596C4__001C4A28();
+  func_001596C4__001C4A28(param_2,param_1);
   iVar1 = func_00159BD0__001C4A28(param_2);
   iVar9 = (int)param_2;
   *(u32 *)(iVar9 + 0x34) = *(u32 *)(iVar1 + 4);
@@ -76,16 +76,16 @@ extern "C" s32 func_001C4A28(float param_1,s32 param_2) {
   fVar14 = *(float *)(iVar9 + 0x38) - pfVar2[2];
   fVar11 = *(float *)(iVar9 + 0x34) - pfVar2[1];
   fVar12 = *(float *)(iVar9 + 0x30) - *pfVar2;
-  fVar13 = sqrtf(fVar14 * fVar14 + fVar11 * fVar11 + fVar12 * fVar12);
+  fVar13 = sqrtf(fVar12 * fVar12 + fVar11 * fVar11 + fVar14 * fVar14);
   if (D_006316C8__001C4A28 < fVar13) {
     fVar10 = D_006316CC__001C4A28 / fVar13;
     fStack_4c = param_1 * D_006316D0__001C4A28;
     if (fVar13 < fStack_4c) {
       fStack_4c = fVar13;
     }
-    fStack_50 = fStack_4c * fVar12 * fVar10;
-    fStack_48 = fStack_4c * fVar14 * fVar10;
-    fStack_4c = fStack_4c * fVar11 * fVar10;
+    fStack_50 = fStack_4c * (fVar12 * fVar10);
+    fStack_48 = fStack_4c * (fVar14 * fVar10);
+    fStack_4c = fStack_4c * (fVar11 * fVar10);
     uVar8 = (**(code_001C4A28 **)(*(int *)(iVar9 + 0x10) + 0x6c))
                       (iVar9 + *(short *)(*(int *)(iVar9 + 0x10) + 0x68));
     pfVar2 = (float *)func_00159BD0__001C4A28(param_2);

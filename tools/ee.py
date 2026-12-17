@@ -125,6 +125,10 @@ class EE:
     def wr(self, a, n, v):
         buf, o = self._loc(a, n)
         if buf is None:
+            # hardware registers ignore the write here; anywhere else nothing is there: a garbage pointer
+            # whose stored value never reads back (func_0021F9A8)
+            if self.low_fault and not 0x10000000 <= a & 0x1FFFFFFF < 0x13000000:
+                raise MemoryFault(f"store to {a & M32:08x}")
             return
         if not (0x1800000 <= o < 0x183FFF0 or 0x1EF0000 <= o <= 0x1EFFFF0 or 0x5D0000 <= o < 0x6BFFF0):
             self.far.update((o >> 16, (o + n - 1) >> 16))   # outside eqcheck.LIVE: a page to reset

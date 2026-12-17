@@ -1527,7 +1527,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4C04);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 136/136 seeds, cover 0.99 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.20 */
 /* ghidra */
 struct code_003A4CCC {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -1580,7 +1580,7 @@ extern "C" s32 func_003A4CCC(void *param_1,void *param_2) {
   fVar7 = *(float *)param_2 - *(float *)((int)param_1 + 0x80);
   fVar6 = *(float *)((int)param_2 + 4) - *(float *)((int)param_1 + 0x84);
   fVar8 = *(float *)((int)param_2 + 8) - *(float *)((int)param_1 + 0x88);
-  if (fVar8 * fVar8 + fVar6 * fVar6 + fVar7 * fVar7 <
+  if (fVar7 * fVar7 + fVar6 * fVar6 + fVar8 * fVar8 <
       *(float *)((int)param_1 + 0xc) * *(float *)((int)param_1 + 0xc)) {
     lVar1 = func_0040FCB8__003A4CCC((void *)((int)param_1 + 0x70));
     if (lVar1 == 0) {
@@ -1588,9 +1588,9 @@ extern "C" s32 func_003A4CCC(void *param_1,void *param_2) {
       iVar5 = 0;
       do {
         iVar5 = iVar5 + 1;
-        if (0.0f < (pfVar4[2] * (*(float *)((int)param_2 + 8) - *(float *)((int)param_1 + 0x7c)) +
+        if (0.0f < (*pfVar4 * (*(float *)param_2 - *(float *)((int)param_1 + 0x74)) +
                   pfVar4[1] * (*(float *)((int)param_2 + 4) - *(float *)((int)param_1 + 0x78)) +
-                  *pfVar4 * (*(float *)param_2 - *(float *)((int)param_1 + 0x74))) - pfVar4[3]) {
+                  pfVar4[2] * (*(float *)((int)param_2 + 8) - *(float *)((int)param_1 + 0x7c))) - pfVar4[3]) {
           return 0;
         }
         pfVar4 = pfVar4 + 4;
@@ -1609,12 +1609,12 @@ extern "C" s32 func_003A4CCC(void *param_1,void *param_2) {
       pfVar4 = (float *)((int)param_1 + 0x98);
       iVar5 = 0;
       puVar3 = (u32 *)((int)param_1 + 0x8c);
-      fVar6 = (*(float *)((int)param_1 + 0xf8) + *(float *)((int)pvVar2 + 0x30) +
-              *(float *)((int)param_1 + 0xec) + *(float *)((int)pvVar2 + 0x30)) * D_0065A520__003A4CCC;
-      fVar7 = (*(float *)((int)param_1 + 0xfc) + *(float *)((int)pvVar2 + 0x34) +
-              *(float *)((int)param_1 + 0xf0) + *(float *)((int)pvVar2 + 0x34)) * D_0065A520__003A4CCC;
-      fVar8 = (*(float *)((int)param_1 + 0x100) + *(float *)((int)pvVar2 + 0x38) +
-              *(float *)((int)param_1 + 0xf4) + *(float *)((int)pvVar2 + 0x38)) * D_0065A520__003A4CCC;
+      fVar6 = ((*(float *)((int)param_1 + 0xf8) + *(float *)((int)pvVar2 + 0x30)) +
+              (*(float *)((int)param_1 + 0xec) + *(float *)((int)pvVar2 + 0x30))) * D_0065A520__003A4CCC;
+      fVar7 = ((*(float *)((int)param_1 + 0xfc) + *(float *)((int)pvVar2 + 0x34)) +
+              (*(float *)((int)param_1 + 0xf0) + *(float *)((int)pvVar2 + 0x34))) * D_0065A520__003A4CCC;
+      fVar8 = ((*(float *)((int)param_1 + 0x100) + *(float *)((int)pvVar2 + 0x38)) +
+              (*(float *)((int)param_1 + 0xf4) + *(float *)((int)pvVar2 + 0x38))) * D_0065A520__003A4CCC;
       do {
         uStack_8c = puVar3[1];
         uStack_90 = *puVar3;
@@ -1623,7 +1623,7 @@ extern "C" s32 func_003A4CCC(void *param_1,void *param_2) {
         fStack_60 = fVar6 - *(float *)((int)pvVar2 + 0x30);
         fStack_5c = fVar7 - *(float *)((int)pvVar2 + 0x34);
         fStack_58 = fVar8 - *(float *)((int)pvVar2 + 0x38);
-        fStack_4c = fStack_78 * fStack_58 + fStack_7c * fStack_5c + fStack_80 * fStack_60 +
+        fStack_4c = fStack_80 * fStack_60 + fStack_7c * fStack_5c + fStack_78 * fStack_58 +
                     fStack_74;
         fStack_50 = fStack_4c * fStack_80;
         fStack_48 = fStack_4c * fStack_78;
@@ -1637,8 +1637,8 @@ extern "C" s32 func_003A4CCC(void *param_1,void *param_2) {
         fStack_68 = fStack_58 + *(float *)((int)pvVar2 + 0x38);
         func_00448DC4__003A4CCC(&fStack_80,(s32)(int)pvVar2,&fStack_70);
         iVar5 = iVar5 + 1;
-        if (0.0f < fStack_78 * *(float *)((int)param_2 + 8) +
-                  fStack_7c * *(float *)((int)param_2 + 4) + fStack_80 * *(float *)param_2 +
+        if (0.0f < fStack_80 * *(float *)param_2 +
+                  fStack_7c * *(float *)((int)param_2 + 4) + fStack_78 * *(float *)((int)param_2 + 8) +
                   fStack_74) {
           return 0;
         }

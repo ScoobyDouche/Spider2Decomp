@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 193/193 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.86 */
 /* m2c --context */
 extern "C" void func_003DB640__003DF468(void *, void *) __asm__("func_003DB640");
 extern "C" s32 * func_00449214__003DF468(void *, void *, void *) __asm__("func_00449214");
@@ -241,9 +241,9 @@ extern "C" void func_003DF468(void *arg0, void *arg1, void *arg2) {
             sp50 = temp_f20;
             sp58 = temp_f20;
             temp_f2_4 = M2C_FIELD(temp_18, f32 *, 8);
-            temp_f3_5 = (temp_f4_2 * 1.0f) - (M2C_FIELD(temp_18, f32 *, 4) * temp_f20);
+            temp_f3_5 = (temp_f4_2 * sp54) - (M2C_FIELD(temp_18, f32 *, 4) * temp_f20);
             temp_f2_5 = temp_f2_4 * temp_f20;
-            temp_f0_8 = -(temp_f2_4 * 1.0f);
+            temp_f0_8 = -(temp_f2_4 * sp54);
             sp48 = temp_f3_5;
             sp68 = temp_f3_5;
             sp44 = temp_f2_5;

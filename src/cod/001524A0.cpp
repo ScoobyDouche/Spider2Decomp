@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 136/136 seeds, cover 0.80 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.40 */
 extern "C" void *func_0014BB68__001524A0(void *) __asm__("func_0014BB68");
 extern "C" M2C_UNK func_00152244__001524A0(void *, f32) __asm__("func_00152244");
 extern "C" M2C_UNK func_001596C4__001524A0(void *, f32) __asm__("func_001596C4");
@@ -11,7 +11,6 @@ extern "C" M2C_UNK func_0030CCD8__001524A0(s32, void *) __asm__("func_0030CCD8")
 
 extern "C" s32 func_001524A0(void *arg0, f32 fparg0) {
     struct { f32 x, y, z; } spv0;
-    s32 sp[4];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -46,7 +45,7 @@ extern "C" s32 func_001524A0(void *arg0, f32 fparg0) {
     if (M2C_FIELD(temp_3, s32 (**)(void *, void *), 0x2D4)((void *)temp_5 + M2C_FIELD(temp_3, s16 *, 0x2D0), temp_5) == 1) {
         temp_5_2 = M2C_FIELD(arg0, void **, 0x14);
         temp_3_2 = M2C_FIELD(temp_5_2, void **, 0x150);
-        if ((M2C_FIELD(M2C_FIELD(temp_3_2, void *(**)(void *, void *), 0x2CC)((void *)temp_5_2 + M2C_FIELD(temp_3_2, s16 *, 0x2C8), temp_5_2), s8 *, 0x24) != 0) && (func_0021BF20__001524A0(func_0014BB68__001524A0(arg0), sp, 0) != 0)) {
+        if ((M2C_FIELD(M2C_FIELD(temp_3_2, void *(**)(void *, void *), 0x2CC)((void *)temp_5_2 + M2C_FIELD(temp_3_2, s16 *, 0x2C8), temp_5_2), s8 *, 0x24) != 0) && (func_0021BF20__001524A0(func_0014BB68__001524A0(arg0), ((s32 *)&spv0), 0) != 0)) {
             temp_2 = func_0014BB68__001524A0(arg0);
             var_3 = 0;
             if ((spv0.x != M2C_FIELD(temp_2, f32 *, 0)) || (spv0.y != M2C_FIELD(temp_2, f32 *, 4)) || (spv0.z != M2C_FIELD(temp_2, f32 *, 8))) {
@@ -54,7 +53,7 @@ extern "C" s32 func_001524A0(void *arg0, f32 fparg0) {
             }
             if (var_3 != 0) {
                 temp_3_3 = M2C_FIELD(arg0, void **, 0x10);
-                func_0030CCD8__001524A0(M2C_FIELD(temp_3_3, s32 (**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_3, s16 *, 0x68)), sp);
+                func_0030CCD8__001524A0(M2C_FIELD(temp_3_3, s32 (**)(void *), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_3, s16 *, 0x68)), ((s32 *)&spv0));
             }
         }
     }

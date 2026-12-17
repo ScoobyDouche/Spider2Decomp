@@ -453,19 +453,19 @@ class Run:
         # in it would number the draft's stack objects differently from then on, func_004898B0)
         px = self.peer.log[self.calls] if self.peer is not None and len(self.peer.log) > self.calls else None
         skip = {i for i, x in enumerate(px[1]) if x == TGT} if px and px[0] == target else ()
-        args = tuple(TGT if i in skip or (kinds is None or ra in self.vbounds) and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
-                     for i in range(min(len(ints), 8)))
-        # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
-        # each from the caller's $sp (func_0033EE5C passed 0 where the game
-        # hands on its own $t2/$t3, and the boot crashed)
+        # (left out of self.arg() too: a leftover stack address would number the original's stack objects
+        # differently from the draft's, func_0031C420)
         site = set(self.stale.get(((cpu.gpr[31] & M32) - 8) & M32) or ())
-        if kinds is None or ra in self.vbounds:
+        if kinds is None or ra in self.vbounds or ra in self.vobj:
             # a virtual call (also one whose slot a fuzzed state filled with a function that has a
             # prototype, func_002CB038): a register no function in that slot reads (tools/vslots.py), or
             # that only held the object, is a leftover, unless it was plainly set for this call
             site |= (self.vobj.get(ra, set()) | set(range(self.vbounds.get(ra, 4), 4))) - self.vgiven.get(ra, set())
-        if site:
-            args = tuple(TGT if i in site else x for i, x in enumerate(args))
+        args = tuple(TGT if i in site or i in skip or (kinds is None or ra in self.vbounds) and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
+                     for i in range(min(len(ints), 8)))
+        # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
+        # each from the caller's $sp (func_0033EE5C passed 0 where the game
+        # hands on its own $t2/$t3, and the boot crashed)
         sp = cpu.gpr[29] & M32
         args += tuple(self.arg(cpu.r32(sp + 8 * i)) for i in range(min(len(ints) - 8, stack_arity(name))))
         fargs = tuple(cpu.fpr[12 + i] for i in range(nf))
@@ -874,6 +874,9 @@ def preload():
     caller_return_types(), callee_returns(), arity(), arity_max(), R.protos()
 
 
+PASSED, PASSED_WORDS = [], [1]                 # the lines each passing mode ran (check)
+
+
 def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     """_check_modes with the garbage collector kept on the runs: a Run and its EE point at each
     other, so every state left two 32 MB RAM images behind until a collection happened to come
@@ -881,8 +884,15 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     are not rescanned, and a collection per state (see _check) costs next to nothing."""
     gc.collect()
     gc.freeze()
+    PASSED.clear()
     try:
-        return _check_modes(name, cpp, seeds, limit, extra, want)
+        r = _check_modes(name, cpp, seeds, limit, extra, want)
+        if r.status == "pass":
+            # each mode reaches other lines (func_001E63E8: 0.19, 0.28 and 0.47): all that a passing
+            # mode's states ran was compared
+            r.cover = max(r.cover, len(set().union(*PASSED)) / PASSED_WORDS[0])
+            LAST_TRACE[0] = set().union(*PASSED)
+        return r
     finally:
         gc.unfreeze()
 
@@ -1120,6 +1130,8 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     if ran < need:                                 # still too few states the original finishes
         return Result("unsupported", f"{last - ran} of {last} seeds skipped; {first_skip}"[:200], seeds=ran)
     LAST_TRACE[0] = trace                          # for diagnosis: what the passing states ran
+    PASSED.append({pc for pc in trace if addr <= pc < addr + size})
+    PASSED_WORDS[0] = size // 4
     return Result("pass", cover=cover, seeds=ran)
 
 

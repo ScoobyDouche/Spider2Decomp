@@ -173,7 +173,7 @@ extern "C" s32 func_0021F980(s32 arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 313/313 seeds, cover 0.99 (hand-written) */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.42 */
 extern "C" void *func_0021F910__0021F9A8(void *, void *) __asm__("func_0021F910");
 extern "C" void *func_0044B994__0021F9A8(void *, s32) __asm__("func_0044B994");
 

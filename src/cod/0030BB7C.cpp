@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
 /* ghidra */
 struct code_0030BB7C {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -49,29 +49,29 @@ extern "C" s32 func_0030BB7C(void *param_1,void *param_2,float param_3) {
   }
   iVar1 = *(int *)((int)param_1 + 0x30);
   fStack_60 = *(float *)param_2 - *(float *)(iVar1 + 0x30);
-  fVar2 = fStack_68 * fStack_68 + fStack_6c * fStack_6c + fStack_70 * fStack_70;
+  fVar2 = fStack_70 * fStack_70 + fStack_6c * fStack_6c + fStack_68 * fStack_68;
   fStack_58 = *(float *)((int)param_2 + 8) - *(float *)(iVar1 + 0x38);
   fStack_5c = *(float *)((int)param_2 + 4) - *(float *)(iVar1 + 0x34);
   if (D_00648790__0030BB7C < fVar2) {
-    fVar2 = D_00648794__0030BB7C / sqrtf(fVar2);
+    fVar2 = EE_RSQRT(D_00648794__0030BB7C, fVar2);
     fStack_68 = fStack_68 * fVar2;
     fStack_70 = fStack_70 * fVar2;
     fStack_6c = fStack_6c * fVar2;
   }
-  fVar2 = fStack_58 * fStack_58 + fStack_5c * fStack_5c + fStack_60 * fStack_60;
+  fVar2 = fStack_60 * fStack_60 + fStack_5c * fStack_5c + fStack_58 * fStack_58;
   if (D_00648790__0030BB7C < fVar2) {
-    fVar2 = D_00648794__0030BB7C / sqrtf(fVar2);
+    fVar2 = EE_RSQRT(D_00648794__0030BB7C, fVar2);
     fStack_58 = fStack_58 * fVar2;
     fStack_60 = fStack_60 * fVar2;
     fStack_5c = fStack_5c * fVar2;
   }
+  fVar2 = fStack_70 * fStack_60 + fStack_6c * fStack_5c + fStack_68 * fStack_58;
   if (D_005E1A88__0030BB7C == 0) {
     func_004141F0__0030BB7C((s32)(int)auStack_40,(s32)(int)afStack_3c,param_3);
     D_00684510__0030BB7C = afStack_3c[0];
     D_005E1A88__0030BB7C = 1;
   }
-  return (u32)(D_00684510__0030BB7C <
-                fStack_68 * fStack_58 + fStack_6c * fStack_5c + fStack_70 * fStack_60);
+  return (u32)(D_00684510__0030BB7C < fVar2);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030BB7C);

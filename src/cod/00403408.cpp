@@ -497,7 +497,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00405F30);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef void code_00405FAC(...);
 
@@ -554,13 +554,13 @@ extern "C" void * func_00405FAC(void *param_1,void *param_2) {
   fVar4 = *(float *)((int)param_2 + 0xd4);
   fVar10 = *(float *)((int)param_2 + 0xd0);
   *(float *)((int)param_1 + 4) =
-       fVar13 * *(float *)((int)param_2 + 200) +
-       fVar20 * *(float *)((int)param_2 + 0xc4) + fVar16 * fVar1 + fVar23;
-  *(float *)((int)param_1 + 8) = fVar12 * fVar11 + fVar22 * fVar7 + fVar19 * fVar1 + fVar24;
-  *(float *)((int)param_1 + 0xc) = fVar15 * fVar2 + fVar25 * fVar8 + fVar18 * fVar17 + fVar21;
-  *(float *)param_1 = fVar15 * fVar14 + fVar25 * fVar6 + fVar18 * fVar1 + fVar21;
-  *(float *)((int)param_1 + 0x10) = fVar13 * fVar3 + fVar20 * fVar9 + fVar16 * fVar17 + fVar23;
-  *(float *)((int)param_1 + 0x14) = fVar12 * fVar4 + fVar22 * fVar10 + fVar19 * fVar17 + fVar24;
+       fVar16 * fVar1 + fVar20 * *(float *)((int)param_2 + 0xc4) +
+       fVar13 * *(float *)((int)param_2 + 200) + fVar23;
+  *(float *)((int)param_1 + 8) = fVar19 * fVar1 + fVar22 * fVar7 + fVar12 * fVar11 + fVar24;
+  *(float *)((int)param_1 + 0xc) = fVar18 * fVar17 + fVar25 * fVar8 + fVar15 * fVar2 + fVar21;
+  *(float *)param_1 = fVar18 * fVar1 + fVar25 * fVar6 + fVar15 * fVar14 + fVar21;
+  *(float *)((int)param_1 + 0x10) = fVar16 * fVar17 + fVar20 * fVar9 + fVar13 * fVar3 + fVar23;
+  *(float *)((int)param_1 + 0x14) = fVar19 * fVar17 + fVar22 * fVar10 + fVar12 * fVar4 + fVar24;
   *(u32 *)((int)param_1 + 0x18) = uVar5;
   return param_1;
 }

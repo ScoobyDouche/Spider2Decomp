@@ -83,7 +83,7 @@ extern "C" void func_00223F08(void *arg0) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code_00223F90 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -125,8 +125,8 @@ extern "C" void func_00223F90(void *param_1,void *param_2) {
     func_0030AD58__00223F90(pvVar1);
     iVar2 = *(int *)((int)pvVar1 + 0x30);
   }
-  if (0.0f < fVar4 * *(float *)(iVar2 + 0x28) +
-            fVar5 * *(float *)(iVar2 + 0x24) + fVar3 * *(float *)(iVar2 + 0x20)) {
+  if (0.0f < fVar3 * *(float *)(iVar2 + 0x20) +
+            fVar5 * *(float *)(iVar2 + 0x24) + fVar4 * *(float *)(iVar2 + 0x28)) {
     func_003B2514__00223F90(auStack_40,((s32)&D_00639DD8__00223F90));
     func_00166590__00223F90((s32)(int)param_2,0,(s32)(int)auStack_40);
   }

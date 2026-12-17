@@ -728,13 +728,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0041084C);
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410974);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.91 */
+/* equivalent: eq, cover 0.90; ARM 24/24 states, cover 0.31 */
 /* ghidra */
 typedef void code_00410F04(...);
 extern "C" u32 D_006979A0__00410F04 __asm__("D_006979A0");
 extern "C" u32 * D_006979CC__00410F04 __asm__("D_006979CC");
 extern "C" u32 * D_006979DC__00410F04 __asm__("D_006979DC");
-extern "C" u32 D_00697CE8__00410F04 __asm__("D_00697CE8");
+extern "C" u64 D_00697CE8__00410F04 __asm__("D_00697CE8");
 extern "C" u32 D_00697CF0__00410F04 __asm__("D_00697CF0");
 extern "C" u8 D_0069799C__00410F04 __asm__("D_0069799C");
 extern "C" u8 D_006979D4__00410F04 __asm__("D_006979D4");
@@ -797,7 +797,7 @@ extern "C" void func_00410F04__def(s32 param_1) {
           if ((D_006979A0__00410F04 & 2) != 0) {
             func_00411090__00410F04((int)&D_006979A0__00410F04);
           }
-          if (D_00697CE8__00410F04 <= ((s32)(int)D_006979CC__00410F04[1] & 0xfffffffcU)) {
+          if (D_00697CE8__00410F04 <= (u64)(D_006979CC__00410F04[1] & 0xfffffffcU)) {
             func_0041084C__00410F04(D_00697CF0__00410F04,(int)&D_006979A0__00410F04);
           }
         }

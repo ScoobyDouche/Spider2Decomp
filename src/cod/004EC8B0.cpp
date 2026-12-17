@@ -504,14 +504,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004EFC38);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 111/111 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.90; ARM 12/12 states, cover 0.18 */
 extern "C" void func_004EFCE0(s32, void *arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5) {
-    struct { f32 x, y, z; } spv0;
-    struct { f32 x, y, z; } spvC;
-    struct { f32 x, y, z; } spv18;
-    struct { f32 x, y, z; } spv24;
-    struct { f32 x, y, z; } spv30;
-    f32 sp3C;
+    struct V3_004EFCE0 { f32 x, y, z; };
+    u8 _sm2f[0x40] __attribute__((aligned(16)));
+    V3_004EFCE0 &spv0 = *(V3_004EFCE0 *)(_sm2f + 0x0);
+    V3_004EFCE0 &spvC = *(V3_004EFCE0 *)(_sm2f + 0xC);
+    V3_004EFCE0 &spv18 = *(V3_004EFCE0 *)(_sm2f + 0x18);
+    V3_004EFCE0 &spv24 = *(V3_004EFCE0 *)(_sm2f + 0x24);
+    V3_004EFCE0 &spv30 = *(V3_004EFCE0 *)(_sm2f + 0x30);
+    f32 &sp3C = *(f32 *)(_sm2f + 0x3C);
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f1;
@@ -579,7 +581,7 @@ extern "C" void func_004EFCE0(s32, void *arg1, s32 arg2, void **arg3, s32 arg4, 
                     M2C_UFIELD(temp_13, 8) = M2C_ULD(spv0.z);
                     goto block_7;
                 }
-                M2C_UCOPY(temp_13, 0, temp_5, 0, 16);
+                { M2C_U64 q_0 = M2C_UFIELD(temp_5, 0); M2C_U64 q_1 = M2C_UFIELD(temp_5, 8); M2C_UFIELD(temp_13, 0) = q_0; M2C_UFIELD(temp_13, 8) = q_1; }
             } else if (*(s32 *)((((s32) ((temp_2 != 0) ? temp_7 : (temp_7 + 0x1F)) >> 5) * 4) + M2C_FIELD(M2C_FIELD(arg1, void **, 0), s32 *, 0x60)) & (1 << (temp_7 & 0x1F))) {
 block_7:
                 *arg3 += 4;
@@ -1509,7 +1511,7 @@ extern "C" void func_004F227C(s32, void *arg1, s32 *arg2) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 43/43 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 extern "C" void func_004F22C4(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 *temp_5;
     s32 *temp_9;
@@ -1517,6 +1519,7 @@ extern "C" void func_004F22C4(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 temp_4_2;
     s32 var_8;
     u8 *temp_2;
+    s32 b_0;
     u8 *temp_2_2;
     u8 *temp_2_3;
     u8 *temp_2_4;
@@ -1541,6 +1544,7 @@ loop_2:
     }
     temp_2 = *arg3;
     temp_4_2 = *arg2;
+    b_0 = *temp_2;
     temp_2_2 = temp_2 + 1;
     *arg3 = temp_2_2;
     if (temp_4_2 == 0) {
@@ -1552,8 +1556,9 @@ loop_2:
     M2C_FIELD(temp_4_2, s16 *, 6) = 0;
 block_5:
     temp_3 = temp_4_2 + 0x10;
-    temp_2_3 = *arg3 + *temp_2;
+    temp_2_3 = *arg3 + b_0;
     *arg3 = temp_2_3;
+    b_0 = *temp_2_3;
     temp_5_2 = temp_2_3 + 1;
     *arg3 = temp_5_2;
     if (temp_3 == NULL) {
@@ -1565,8 +1570,9 @@ block_5:
     M2C_FIELD(temp_3, s8 *, 5) = 0xFF;
 block_7:
     temp_3_2 = temp_4_2 + 0x20;
-    temp_2_4 = *arg3 + *temp_2_3;
+    temp_2_4 = *arg3 + b_0;
     *arg3 = temp_2_4;
+    b_0 = *temp_2_4;
     temp_5_3 = temp_2_4 + 1;
     *arg3 = temp_5_3;
     if (temp_3_2 == NULL) {
@@ -1577,7 +1583,7 @@ block_7:
     M2C_FIELD(temp_3_2, s8 *, 4) = 0;
     M2C_FIELD(temp_3_2, s8 *, 5) = 0xFF;
 block_9:
-    *arg3 += *temp_2_4;
+    *arg3 += b_0;
     *arg2 += 0x30;
 block_10:
     var_8 += 1;
@@ -1888,7 +1894,7 @@ extern "C" void func_004F3A60(s32, void *arg1, s32 *arg2) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 43/43 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 extern "C" void func_004F3AA8(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 *temp_5;
     s32 *temp_9;
@@ -1896,6 +1902,7 @@ extern "C" void func_004F3AA8(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 temp_4_2;
     s32 var_8;
     u8 *temp_2;
+    s32 b_0;
     u8 *temp_2_2;
     u8 *temp_2_3;
     u8 *temp_2_4;
@@ -1920,6 +1927,7 @@ loop_2:
     }
     temp_2 = *arg3;
     temp_4_2 = *arg2;
+    b_0 = *temp_2;
     temp_2_2 = temp_2 + 1;
     *arg3 = temp_2_2;
     if (temp_4_2 == 0) {
@@ -1931,8 +1939,9 @@ loop_2:
     M2C_FIELD(temp_4_2, s16 *, 6) = 0;
 block_5:
     temp_3 = temp_4_2 + 0x10;
-    temp_2_3 = *arg3 + *temp_2;
+    temp_2_3 = *arg3 + b_0;
     *arg3 = temp_2_3;
+    b_0 = *temp_2_3;
     temp_5_2 = temp_2_3 + 1;
     *arg3 = temp_5_2;
     if (temp_3 == NULL) {
@@ -1944,8 +1953,9 @@ block_5:
     M2C_FIELD(temp_3, s8 *, 5) = 0xFF;
 block_7:
     temp_3_2 = temp_4_2 + 0x20;
-    temp_2_4 = *arg3 + *temp_2_3;
+    temp_2_4 = *arg3 + b_0;
     *arg3 = temp_2_4;
+    b_0 = *temp_2_4;
     temp_5_3 = temp_2_4 + 1;
     *arg3 = temp_5_3;
     if (temp_3_2 == NULL) {
@@ -1956,7 +1966,7 @@ block_7:
     M2C_FIELD(temp_3_2, s8 *, 4) = 0;
     M2C_FIELD(temp_3_2, s8 *, 5) = 0xFF;
 block_9:
-    *arg3 += *temp_2_4;
+    *arg3 += b_0;
     *arg2 += 0x30;
 block_10:
     var_8 += 1;
@@ -2262,7 +2272,7 @@ extern "C" void func_004F51F0(s32, void *arg1, s32 *arg2) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 43/43 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 extern "C" void func_004F5238(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 *temp_5;
     s32 *temp_9;
@@ -2270,6 +2280,7 @@ extern "C" void func_004F5238(s32, void *arg1, s32 *arg2, u8 **arg3) {
     s32 temp_4_2;
     s32 var_8;
     u8 *temp_2;
+    s32 b_0;
     u8 *temp_2_2;
     u8 *temp_2_3;
     u8 *temp_2_4;
@@ -2294,6 +2305,7 @@ loop_2:
     }
     temp_2 = *arg3;
     temp_4_2 = *arg2;
+    b_0 = *temp_2;
     temp_2_2 = temp_2 + 1;
     *arg3 = temp_2_2;
     if (temp_4_2 == 0) {
@@ -2305,8 +2317,9 @@ loop_2:
     M2C_FIELD(temp_4_2, s16 *, 6) = 0;
 block_5:
     temp_3 = temp_4_2 + 0x10;
-    temp_2_3 = *arg3 + *temp_2;
+    temp_2_3 = *arg3 + b_0;
     *arg3 = temp_2_3;
+    b_0 = *temp_2_3;
     temp_5_2 = temp_2_3 + 1;
     *arg3 = temp_5_2;
     if (temp_3 == NULL) {
@@ -2318,8 +2331,9 @@ block_5:
     M2C_FIELD(temp_3, s8 *, 5) = 0xFF;
 block_7:
     temp_3_2 = temp_4_2 + 0x20;
-    temp_2_4 = *arg3 + *temp_2_3;
+    temp_2_4 = *arg3 + b_0;
     *arg3 = temp_2_4;
+    b_0 = *temp_2_4;
     temp_5_3 = temp_2_4 + 1;
     *arg3 = temp_5_3;
     if (temp_3_2 == NULL) {
@@ -2330,7 +2344,7 @@ block_7:
     M2C_FIELD(temp_3_2, s8 *, 4) = 0;
     M2C_FIELD(temp_3_2, s8 *, 5) = 0xFF;
 block_9:
-    *arg3 += *temp_2_4;
+    *arg3 += b_0;
     *arg2 += 0x30;
 block_10:
     var_8 += 1;

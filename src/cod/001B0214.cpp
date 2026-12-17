@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 17/17 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.79; ARM 24/24 states, cover 0.99 */
 /* hand repair: frame from sp+0x10 (str, name, strings 0x40-0x60, buf 0x70, handles 0x90/0x94); stack arg 1; live a1-a3 */
 extern "C" s32 func_00106CC4__001B0214(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" u8 *func_0013E0E4__001B0214(void *) __asm__("func_0013E0E4");
@@ -37,8 +37,9 @@ extern "C" void func_001B0214(u8 *p) {
     u8 *s = f, *nm = f + 0x10, *b0 = f + 0x30, *b1 = f + 0x40, *b2 = f + 0x50, *buf = f + 0x60;
     func_001ABCB4__001B0214(p);
     func_00457AB0__001B0214(s, D_00630D30__001B0214, -1);
+    u8 *o0 = *(u8 **)(p + 0x20);
     func_003B2608__001B0214(nm, *(s32 *)s, 1);
-    s32 ok0 = func_00106CC4__001B0214(*(u8 **)(p + 0x20), nm, 2, 0xA05, 0, 0, 0, 0, 1);
+    s32 ok0 = func_00106CC4__001B0214(o0, nm, 2, 0xA05, 0, 0, 0, 0, 1);
     s32 r6 = 2, r7 = 0xA05;
     u8 *c = *(u8 **)(p + 0x20);
     if (vc_001B0214(c, 0, 0x2D0, (s32)c, r6, r7) != 0) {

@@ -974,7 +974,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042B64C);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 35/35 seeds, cover 0.92 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.86 */
 /* ghidra */
 struct code_0042B958 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -1043,10 +1043,10 @@ extern "C" void func_0042B958(s32 param_1,s32 param_2,s32 param_3,float param_4)
       fVar12 = *(float *)(iVar1 + 0x30) - *(float *)(iVar5 + 200);
       fVar8 = *(float *)(iVar1 + 0x34) - *(float *)(iVar5 + 0xcc);
       fVar10 = *(float *)(iVar1 + 0x38) - *(float *)(iVar5 + 0xd0);
-      fVar11 = fVar10 * fVar10 + fVar8 * fVar8 + fVar12 * fVar12;
-      if (fVar14 * (*(float *)(iVar1 + 0xac) * *(float *)(iVar1 + 0xac) +
+      fVar11 = fVar12 * fVar12 + fVar8 * fVar8 + fVar10 * fVar10;
+      if (fVar14 * (*(float *)(iVar1 + 0xa4) * *(float *)(iVar1 + 0xa4) +
                    *(float *)(iVar1 + 0xa8) * *(float *)(iVar1 + 0xa8) +
-                   *(float *)(iVar1 + 0xa4) * *(float *)(iVar1 + 0xa4)) < fVar11) {
+                   *(float *)(iVar1 + 0xac) * *(float *)(iVar1 + 0xac)) < fVar11) {
         *(int *)(iVar5 + 0xe0) = *(int *)(iVar5 + 0xe0) + 1;
       }
       else {
@@ -1080,8 +1080,8 @@ extern "C" void func_0042B958(s32 param_1,s32 param_2,s32 param_3,float param_4)
           fVar12 = fStack_88 - *(float *)(iVar5 + 200);
           fVar11 = fStack_84 - *(float *)(iVar5 + 0xcc);
           fVar13 = fStack_80 - *(float *)(iVar5 + 0xd0);
-          if ((fVar13 * fVar13 + fVar11 * fVar11 + fVar12 * fVar12 < fVar3) ||
-             (0.0f <= fVar13 * fStack_74 + fVar11 * fStack_78 + fVar12 * fStack_7c)) {
+          if ((fVar12 * fVar12 + fVar11 * fVar11 + fVar13 * fVar13 < fVar3) ||
+             (0.0f <= fVar12 * fStack_7c + fVar11 * fStack_78 + fVar13 * fStack_74)) {
             bVar2 = true;
           }
           if (!bVar2) {

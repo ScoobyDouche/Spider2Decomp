@@ -162,7 +162,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002AFCDC);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 97/97 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.95 */
 /* m2c --context */
 extern "C" s32 func_00106CC4__002AFE08(void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_0012AD2C__002AFE08(void *, void *, s32, void *, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
@@ -206,8 +206,8 @@ extern "C" void func_002AFE08(void *arg0, s32 arg1, s32 arg2) {
 
     temp_16 = arg0 + 0x2C;
     func_001C0AB0__002AFE08(arg0);
-    temp_3 = M2C_FIELD(arg0, void **, 0x10);
     if (func_004100D4__002AFE08(temp_16) != 0) {
+        temp_3 = M2C_FIELD(arg0, void **, 0x10);
         temp_19 = M2C_FIELD(temp_3, void *(**)(void *), 0x64)((void *)arg0 + M2C_FIELD(temp_3, s16 *, 0x60));
         if (M2C_FIELD(func_004100D4__002AFE08(temp_16), s8 *, 0xF2) != 0) {
             var_5 = &D_006442D0__002AFE08;
@@ -415,7 +415,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002AFA6C", func_002B0200);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 147/147 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.17 */
 /* m2c --context */
 extern "C" void func_0030FD74__002B0404(void *, s32) __asm__("func_0030FD74");
 extern "C" void func_003AB3AC__002B0404(void *, f32) __asm__("func_003AB3AC");
@@ -451,8 +451,8 @@ extern "C" void func_002B0404(void *arg0) {
         temp_2 = M2C_FIELD(temp_3, void **(**)(void *, void *), 0x6C)((void *)temp_5 + M2C_FIELD(temp_3, s16 *, 0x68), temp_5);
         temp_3_2 = *temp_2;
         temp_5_2 = M2C_FIELD(temp_3_2, s32 (**)(void *, M2C_UNK), 0x1FC);
-        temp_5_3 = M2C_FIELD(arg0, void **, 0);
         if (temp_5_2((void *)temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x1F8), temp_5_2) == 0) {
+            temp_5_3 = M2C_FIELD(arg0, void **, 0);
             temp_3_3 = M2C_FIELD(temp_5_3, void **, 0x10);
             func_0030FD74__002B0404(M2C_FIELD(temp_3_3, void *(**)(void *, void *), 0x6C)((void *)temp_5_3 + M2C_FIELD(temp_3_3, s16 *, 0x68), temp_5_3), (s32)0);
         }

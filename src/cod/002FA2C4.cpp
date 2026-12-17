@@ -124,7 +124,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FA2C4);
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FA4F4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.81 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.66 */
 /* m2c --context */
 extern "C" void func_002F874C__002FAA10(s32) __asm__("func_002F874C");
 extern "C" void func_00339178__002FAA10(void *, s32, s32, void *) __asm__("func_00339178");
@@ -136,13 +136,14 @@ extern "C" void func_00457DD0__002FAA10(s32, s32) __asm__("func_00457DD0");
 extern "C" f32 D_00647CE8__002FAA10 __asm__("D_00647CE8");
 
 extern "C" void func_002FAA10(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    s32 sp[3];
-    s32 spC[3];
-    M2C_UNK sp18[6];
-    M2C_UNK sp30[4];
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
+    u8 _sm2f[0x50] __attribute__((aligned(16)));
+    s32 (&sp)[3] = *(s32 (*)[3])(_sm2f + 0x0);
+    s32 (&spC)[3] = *(s32 (*)[3])(_sm2f + 0xC);
+    M2C_UNK (&sp18)[6] = *(M2C_UNK (*)[6])(_sm2f + 0x18);
+    M2C_UNK (&sp30)[4] = *(M2C_UNK (*)[4])(_sm2f + 0x30);
+    s32 &sp40 = *(s32 *)(_sm2f + 0x40);
+    s32 &sp44 = *(s32 *)(_sm2f + 0x44);
+    s32 &sp48 = *(s32 *)(_sm2f + 0x48);
     s32 temp_2_10;
     s32 temp_2_11;
     s32 temp_2_12;

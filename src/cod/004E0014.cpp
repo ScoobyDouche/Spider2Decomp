@@ -27,7 +27,7 @@ extern "C" void *func_004E0014(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/004E0014", func_004E007C);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 87/87 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code__004E0188 {
     void operator()() { return ((void (*)())(void *)this)(); }

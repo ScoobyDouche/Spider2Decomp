@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 232/232 seeds, cover 0.86 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 0.60 */
 extern "C" s32 func_001D8098__004C1254(void *, s64 *, f32 *, s32) __asm__("func_001D8098");
 extern "C" M2C_UNK func_003B2608__004C1254(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
 extern "C" s32 D_005E0F78__004C1254 __asm__("D_005E0F78");
@@ -930,10 +930,10 @@ block_192:
     if (!(temp_f2 < 0.0f)) {
         goto block_194;
     }
-    var_f0_3 = -*(s32 *)(D_00605CB0__004C1254 - (temp_f1 * 4));
+    var_f0_3 = -*(f32 *)(D_00605CB0__004C1254 - (temp_f1 * 4));
     goto block_195;
 block_194:
-    var_f0_3 = *(s32 *)((temp_f1 * 4) + D_00605CB0__004C1254);
+    var_f0_3 = *(f32 *)((temp_f1 * 4) + D_00605CB0__004C1254);
 block_195:
     var_f0_2 = fabsf(var_f0_3 - 1.5707964f);
 block_196:
@@ -977,10 +977,10 @@ block_206:
     if (!(temp_f2_2 < 0.0f)) {
         goto block_208;
     }
-    var_f0_4 = -*(s32 *)(D_00605CB0__004C1254 - (temp_f1_2 * 4));
+    var_f0_4 = -*(f32 *)(D_00605CB0__004C1254 - (temp_f1_2 * 4));
     goto block_209;
 block_208:
-    var_f0_4 = *(s32 *)((temp_f1_2 * 4) + D_00605CB0__004C1254);
+    var_f0_4 = *(f32 *)((temp_f1_2 * 4) + D_00605CB0__004C1254);
 block_209:
     var_f1_2 = fabsf(var_f0_4 - 1.5707964f);
 block_210:

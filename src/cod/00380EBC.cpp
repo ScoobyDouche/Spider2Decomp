@@ -112,8 +112,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003810F8);
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00381138);
 
 #ifdef NON_MATCHING
+/* equivalent: eq, cover 0.91; ARM 24/24 states, cover 0.08 */
 /* 2026-12-15: pointer stepped too far (stride_lint.py) */
-/* equivalent: eq 117/117 seeds, cover 0.91 */
 /* m2c --context */
 extern "C" void func_00351328__0038142C(void *) __asm__("func_00351328");
 extern "C" void func_00457DD0__0038142C(s32, s32) __asm__("func_00457DD0");
@@ -307,10 +307,10 @@ block_21:
     func_0051BC6C__0038142C(180.0f, 140.0f, 460.0f, 310.0f);
     temp_5_11 = M2C_FIELD(arg0, void **, 0xB4);
     temp_3_9 = M2C_FIELD(temp_5_11, void **, 0x4C);
-    temp_5_12 = M2C_FIELD(arg0, void **, 0xB4);
     if (M2C_FIELD(temp_3_9, s32 (**)(void *, void *), 0x184)((void *)temp_5_11 + M2C_FIELD(temp_3_9, s16 *, 0x180), temp_5_11) <= 0) {
         goto block_25;
     }
+    temp_5_12 = M2C_FIELD(arg0, void **, 0xB4);
     temp_3_10 = M2C_FIELD(temp_5_12, void **, 0x4C);
     var_16_2 = (M2C_FIELD(temp_3_10, s32 (**)(void *, void *), 0x184)((void *)temp_5_12 + M2C_FIELD(temp_3_10, s16 *, 0x180), temp_5_12) + 1) * 0x14;
 block_25:
@@ -803,7 +803,7 @@ extern "C" void *func_003832C8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 83/83 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.74 */
 extern "C" void *func_0034A9DC__00383304(s32, M2C_UNK *) __asm__("func_0034A9DC");
 extern "C" s32 func_0034AA94__00383304(s32, M2C_UNK) __asm__("func_0034AA94");
 extern "C" M2C_UNK func_0038E404__00383304(void *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK) __asm__("func_0038E404");
@@ -820,6 +820,7 @@ extern "C" void func_00383304(void *arg0) {
     s64 sp[4];
     M2C_UNK sp20[4];
     f32 temp_f20;
+    f32 r_f;
     void *temp_16;
     void *temp_2;
     void *temp_2_2;
@@ -836,10 +837,11 @@ extern "C" void func_00383304(void *arg0) {
         temp_4 = M2C_FIELD(arg0, void **, 8);
         temp_2 = M2C_FIELD(temp_4, void **, 0x4C);
         temp_16 = temp_4 + M2C_FIELD(temp_2, s16 *, 0xC8);
-        temp_5 = M2C_FIELD(arg0, void **, 8);
         temp_f20 = M2C_FIELD(temp_2, f32 (**)(void *), 0x14C)(temp_4 + M2C_FIELD(temp_2, s16 *, 0x148)) * 0.9f;
+        temp_5 = M2C_FIELD(arg0, void **, 8);
         temp_2_2 = M2C_FIELD(temp_5, void **, 0x4C);
-        M2C_FIELD((temp_2 + 0xC8), M2C_UNK (**)(void *, f32, f32), 4)(temp_16, temp_f20, M2C_FIELD(temp_2_2, f32 (**)(void *, void *), 0x154)(temp_5 + M2C_FIELD(temp_2_2, s16 *, 0x150), temp_5) * 0.9f);
+        r_f = M2C_FIELD(temp_2_2, f32 (**)(void *, void *), 0x154)(temp_5 + M2C_FIELD(temp_2_2, s16 *, 0x150), temp_5) * 0.9f;
+        M2C_FIELD((temp_2 + 0xC8), M2C_UNK (**)(void *, f32, f32), 4)(temp_16, temp_f20, r_f);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = func_0034AA94__00383304(M2C_FIELD(arg0, s32 *, 0), 0);
     M2C_FIELD(arg0, s32 *, 0x18) = func_0034AA94__00383304(M2C_FIELD(arg0, s32 *, 0), 1);
@@ -1206,7 +1208,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00384154);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 245/245 seeds, cover 0.80 */
+/* equivalent: eq, cover 0.80; ARM 24/24 states, cover 0.11 */
 /* m2c --context */
 extern "C" void func_00387420__00384410(void *, s32, f32, f32) __asm__("func_00387420");
 extern "C" M2C_UNK D_005E20A8__00384410 __asm__("D_005E20A8");
@@ -1251,6 +1253,7 @@ extern "C" void func_00384410(void *arg0) {
     void *temp_3_9;
     void *temp_5_2;
     void *temp_6;
+    s32 r_2;
     void *var_5_2;
 
     if (M2C_FIELD(arg0, s8 *, 0x3D) == 0) {
@@ -1284,13 +1287,14 @@ block_4:
     }
     temp_2_2 = M2C_FIELD(temp_3_2, void **, 0x4C);
     temp_5 = M2C_FIELD(temp_2_2, f32 (**)(void *, M2C_UNK *), 0x15C);
-    temp_6 = M2C_FIELD(arg0, void **, 0xC);
     temp_f21 = temp_5((void *)temp_3_2 + M2C_FIELD(temp_2_2, s16 *, 0x158), &D_005E20A8__00384410);
+    temp_6 = M2C_FIELD(arg0, void **, 0xC);
     temp_2_3 = M2C_FIELD(temp_6, void **, 0x4C);
-    temp_5_2 = M2C_FIELD(arg0, void **, 0xC);
     temp_f20 = M2C_FIELD(temp_2_3, f32 (**)(void *), 0x164)((void *)temp_6 + M2C_FIELD(temp_2_3, s16 *, 0x160));
+    temp_5_2 = M2C_FIELD(arg0, void **, 0xC);
     temp_3_3 = M2C_FIELD(temp_5_2, void **, 0x4C);
-    func_00387420__00384410(M2C_FIELD(temp_17, void **, 0x50), M2C_FIELD(temp_3_3, s32 (**)(void *, void *), 0x184)((void *)temp_5_2 + M2C_FIELD(temp_3_3, s16 *, 0x180), temp_5_2), temp_f21, temp_f20);
+    r_2 = M2C_FIELD(temp_3_3, s32 (**)(void *, void *), 0x184)((void *)temp_5_2 + M2C_FIELD(temp_3_3, s16 *, 0x180), temp_5_2);
+    func_00387420__00384410(M2C_FIELD(temp_17, void **, 0x50), r_2, temp_f21, temp_f20);
     goto block_32;
 block_9:
     temp_2_4 = M2C_FIELD(temp_3_2, void **, 0x4C);

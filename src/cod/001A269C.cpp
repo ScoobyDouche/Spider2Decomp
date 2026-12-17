@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 25/25 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
 /* m2c --context */
 extern "C" void func_00104D80__001A269C(void *, s32) __asm__("func_00104D80");
 extern "C" void func_00138A58__001A269C(void *, void *, s32, s32) __asm__("func_00138A58");
@@ -17,6 +17,7 @@ extern "C" M2C_UNK D_00628E68__001A269C __asm__("D_00628E68");
 
 extern "C" s32 func_001A269C(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s64 sp[2];
+    s32 r_0;
     f32 temp_f20;
     f32 temp_f21;
     s32 temp_16_2;
@@ -43,9 +44,10 @@ extern "C" s32 func_001A269C(void *arg0, void *arg1, s32 arg2, void *arg3) {
         temp_2_4 = M2C_FIELD(temp_2, void **, 0x10);
         M2C_FIELD(temp_2_4, void (**)(void *), 0xB4)(temp_2 + M2C_FIELD(temp_2_4, s16 *, 0xB0));
         temp_16 = M2C_FIELD(arg0, void **, 0x100);
+        r_0 = func_0058E6C8__001A269C();
+        temp_f20 = M2C_FIELD(temp_16, f32 *, 0x354) + (M2C_FIELD((temp_16 + 0x354), f32 *, 4) * (((f32) r_0 * 9.313226e-10f) - 1.0f));
         temp_f21 = M2C_FIELD(arg1, f32 *, 0x8C);
         temp_16_2 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), s32 *, 0x50) & 0x20000) != 0;
-        temp_f20 = M2C_FIELD(temp_16, f32 *, 0x354) + (M2C_FIELD((temp_16 + 0x354), f32 *, 4) * (((f32) func_0058E6C8__001A269C() * 9.313226e-10f) - 1.0f));
         func_00457AB0__001A269C((s32) sp, (s32) &D_00628E68__001A269C, -1);
         func_0020E060__001A269C(temp_2, 0, temp_16_2, (s32) sp, temp_f20, temp_f21);
         func_00457DD0__001A269C((s32) sp, 2);

@@ -4,7 +4,7 @@
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_0018F1D4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.36 */
 /* m2c --context */
 extern "C" s32 func_00159B7C__0018F54C(void *) __asm__("func_00159B7C");
 extern "C" s32 func_00159BD0__0018F54C(void *) __asm__("func_00159BD0");
@@ -13,6 +13,7 @@ extern "C" s32 D_005DFA4C__0018F54C __asm__("D_005DFA4C");
 extern "C" s32 D_005DFA50__0018F54C __asm__("D_005DFA50");
 
 extern "C" void func_0018F54C(void *arg0, f32 fparg0) {
+    s32 r_0;
     s32 temp_16;
     s32 temp_17;
     void *temp_16_2;
@@ -27,8 +28,9 @@ extern "C" void func_0018F54C(void *arg0, f32 fparg0) {
     if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
         *(s32 *)((D_005DFA50__0018F54C * 0x28) + D_005DFA4C__0018F54C) = arg0;
         temp_3 = M2C_FIELD(arg0, void **, 0x10);
+        r_0 = M2C_FIELD(temp_3, s32 (**)(void *), 0x6C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x68));
         temp_16 = D_005DFA50__0018F54C * 0x28;
-        M2C_FIELD((temp_16 + D_005DFA4C__0018F54C), s32 *, 4) = M2C_FIELD(temp_3, s32 (**)(void *), 0x6C)(arg0 + M2C_FIELD(temp_3, s16 *, 0x68));
+        M2C_FIELD((temp_16 + D_005DFA4C__0018F54C), s32 *, 4) = r_0;
         temp_2 = func_00159BD0__0018F54C(arg0);
         temp_17 = D_005DFA50__0018F54C;
         temp_16_2 = temp_16 + D_005DFA4C__0018F54C;
@@ -37,13 +39,14 @@ extern "C" void func_0018F54C(void *arg0, f32 fparg0) {
         M2C_FIELD(temp_16_3, f32 *, 4) = (f32) M2C_FIELD(temp_2, f32 *, 4);
         M2C_FIELD(temp_16_3, f32 *, 8) = (f32) M2C_FIELD(temp_2, f32 *, 8);
         temp_2_2 = func_00159B7C__0018F54C(arg0);
+        r_0 = D_005DFA50__0018F54C + 1;
         temp_2_3 = temp_2_2 + 0x20;
         temp_17_2 = (temp_17 * 0x28) + D_005DFA4C__0018F54C;
         temp_17_3 = temp_17_2 + 0x14;
         M2C_FIELD(temp_17_2, f32 *, 0x14) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x20);
         M2C_FIELD(temp_17_3, f32 *, 4) = (f32) M2C_FIELD(temp_2_3, f32 *, 4);
         M2C_FIELD(temp_17_3, f32 *, 8) = (f32) M2C_FIELD(temp_2_3, f32 *, 8);
-        D_005DFA50__0018F54C += 1;
+        D_005DFA50__0018F54C = r_0;
     }
     func_001C88E0__0018F54C(arg0, fparg0);
 }

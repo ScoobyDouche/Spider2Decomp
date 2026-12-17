@@ -4,7 +4,7 @@
 INCLUDE_ASM("asm/nonmatchings/cod/003E69F8", func_003E69F8);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 30/30 seeds, cover 0.99 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.91 */
 /* ghidra */
 struct code_003E7024 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -22,7 +22,7 @@ struct code_003E7024 {
 extern "C" int D_005E25BC__003E7024 __asm__("D_005E25BC");
 extern "C" int D_00608318__003E7024 __asm__("D_00608318");
 extern "C" int D_005E2710__003E7024 __asm__("D_005E2710");
-extern "C" void func_001395AC__003E7024(void *) __asm__("func_001395AC");
+extern "C" void func_001395AC__003E7024(void *, u32) __asm__("func_001395AC");
 extern "C" void func_00352BB4__003E7024(s32) __asm__("func_00352BB4");
 extern "C" void func_00352D44__003E7024(void *) __asm__("func_00352D44");
 extern "C" void func_00352D88__003E7024(void *) __asm__("func_00352D88");
@@ -135,8 +135,9 @@ extern "C" void func_003E7024(s32 param_1,u32 param_2) {
     iVar2 = *(int *)(iVar5 + 0xf0);
   }
   if (iVar2 != 0) {
-    if ((u32)(((*(int *)(iVar5 + 0xfc) - iVar2) * -0x55555555 >> 3) * 0x18) < 0x81) {
-      func_001395AC__003E7024(iVar2);
+    iVar3 = ((*(int *)(iVar5 + 0xfc) - iVar2) * -0x55555555 >> 3) * 0x18;
+    if ((u32)iVar3 < 0x81) {
+      func_001395AC__003E7024(iVar2, iVar3);
     }
     else {
       func_003C7EF0__003E7024(iVar2);

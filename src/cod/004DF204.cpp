@@ -269,7 +269,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DF3FC);
 INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DF5F4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 87/87 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code__004DF700 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -556,7 +556,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DFB38);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 88/88 seeds, cover 1.00 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code__004DFC44 {
     void operator()() { return ((void (*)())(void *)this)(); }

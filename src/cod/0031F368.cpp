@@ -760,7 +760,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0032205C);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.99 */
 /* m2c --context */
 extern "C" s32 func_0040FD8C__00322188(void *) __asm__("func_0040FD8C");
 extern "C" M2C_UNK func_0030AD58__00322188(s32) __asm__("func_0030AD58");
@@ -778,8 +778,8 @@ extern "C" f32 func_00322188(void *arg0, s32 arg1) {
     void *temp_2;
 
     temp_18 = func_0040FD8C__00322188(arg0 + 4);
-    temp_3 = M2C_FIELD(arg0, s32 *, 0);
     temp_17 = func_0040FD8C__00322188(arg0 + 8);
+    temp_3 = M2C_FIELD(arg0, s32 *, 0);
     if (!(temp_3 & 0x100) || (arg1 != 0)) {
         if (temp_3 & 4) {
             if (arg1 == 0) {

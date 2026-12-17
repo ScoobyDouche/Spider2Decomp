@@ -389,7 +389,7 @@ block_5:
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 83/83 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code_0036703C {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -1106,7 +1106,7 @@ extern "C" void func_00368AE4(void *arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 90/90 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* m2c --context */
 extern "C" void * func_00355178__00368B48(void *, s32) __asm__("func_00355178");
 extern "C" s32 func_00457D84__00368B48(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00457D84");
@@ -1166,14 +1166,14 @@ extern "C" void func_00368B48(void *arg0, s32, s32 arg2, s32 arg3, s32 arg4, s32
     } while (var_20 < 0xE);
     temp_5_3 = M2C_FIELD(arg0, void **, 0x64);
     temp_3_3 = M2C_FIELD(temp_5_3, void **, 0x3C);
-    temp_5_4 = M2C_FIELD(arg0, void **, 0x64);
     M2C_FIELD(arg0, void **, 0xAC) = func_00355178__00368B48(M2C_FIELD(temp_3_3, void *(**)(void *, void *), 0xAC)((void *)temp_5_3 + M2C_FIELD(temp_3_3, s16 *, 0xA8), temp_5_3), (s32) &D_00654298__00368B48);
+    temp_5_4 = M2C_FIELD(arg0, void **, 0x64);
     temp_3_4 = M2C_FIELD(temp_5_4, void **, 0x3C);
-    temp_5_5 = M2C_FIELD(arg0, void **, 0x64);
     M2C_FIELD(arg0, void **, 0xB0) = func_00355178__00368B48(M2C_FIELD(temp_3_4, void *(**)(void *, void *), 0xAC)((void *)temp_5_4 + M2C_FIELD(temp_3_4, s16 *, 0xA8), temp_5_4), (s32) &D_006542A8__00368B48);
+    temp_5_5 = M2C_FIELD(arg0, void **, 0x64);
     temp_3_5 = M2C_FIELD(temp_5_5, void **, 0x3C);
-    temp_5_6 = M2C_FIELD(arg0, void **, 0);
     M2C_FIELD(arg0, void **, 0xB4) = func_00355178__00368B48(M2C_FIELD(temp_3_5, void *(**)(void *, void *), 0xAC)((void *)temp_5_5 + M2C_FIELD(temp_3_5, s16 *, 0xA8), temp_5_5), (s32) &D_006542B8__00368B48);
+    temp_5_6 = M2C_FIELD(arg0, void **, 0);
     temp_3_6 = M2C_FIELD(temp_5_6, void **, 0x40);
     sp20[0] = M2C_FIELD(temp_3_6, s32 (**)(void *, void *), 0x10C)((void *)temp_5_6 + M2C_FIELD(temp_3_6, s16 *, 0x108), temp_5_6);
     temp_6 = M2C_FIELD(arg0, void **, 0xB4);
