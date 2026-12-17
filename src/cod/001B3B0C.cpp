@@ -1717,7 +1717,51 @@ extern "C" void func_001BC75C(s32 *arg0, s32, s32 arg2) {
     func_001BC6D0();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.96 */
+extern "C" M2C_UNK func_001BC6C8__001BC77C(s32 *, void *) __asm__("func_001BC6C8");
+extern "C" s32 func_002380B4__001BC77C(s32, s32) __asm__("func_002380B4");
+extern "C" M2C_UNK func_00238610__001BC77C(s32, s32, void *, M2C_UNK) __asm__("func_00238610");
+extern "C" M2C_UNK func_00239200__001BC77C(s32, s32, f32, f32) __asm__("func_00239200");
+extern "C" M2C_UNK func_00239298__001BC77C(s32, s32, f32, f32) __asm__("func_00239298");
+extern "C" M2C_UNK func_003B2608__001BC77C(void *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" s32 func_0058E6C8__001BC77C() __asm__("func_0058E6C8");
+extern "C" M2C_UNK D_00631410__001BC77C __asm__("D_00631410");
+
+extern "C" void func_001BC77C(s32 *arg0, void *arg1) {
+    s64 sp[4];
+    f32 f;
+    s32 o, i;
+
+    o = M2C_FIELD(arg1, s32 *, 4);
+    i = func_002380B4__001BC77C(o, M2C_FIELD(arg1, s32 *, 8));
+    if (M2C_FIELD(o + (i << 2), f32 *, 0x2D8) <= 0.0f) {
+        f = ((((f32) func_0058E6C8__001BC77C() * 9.313226e-10f) - 1.0f) * 0.25f) + 0.4f;
+        o = M2C_FIELD(arg1, s32 *, 4);
+        i = func_002380B4__001BC77C(o, M2C_FIELD(arg1, s32 *, 8));
+        func_00239200__001BC77C(o, i, 1.0f, f);
+        func_00239298__001BC77C(o, i, 1.0f, f);
+        i = M2C_FIELD(arg1, s32 *, 4);
+        o = M2C_FIELD(arg1, s32 *, 8);
+        func_003B2608__001BC77C(sp, &D_00631410__001BC77C, 0x18);
+        func_00238610__001BC77C(i, o, sp, 0);
+        if (--*arg0 <= 0) {
+            func_001BC6C8__001BC77C(arg0, arg1);
+            return;
+        }
+    }
+    o = M2C_FIELD(arg1, s32 *, 4);
+    i = func_002380B4__001BC77C(o, M2C_FIELD(arg1, s32 *, 8));
+    if (M2C_FIELD(o + (i << 2), f32 *, 0x2D8) >= 1.0f) {
+        o = M2C_FIELD(arg1, s32 *, 4);
+        i = func_002380B4__001BC77C(o, M2C_FIELD(arg1, s32 *, 8));
+        func_00239200__001BC77C(o, i, 0.0f, 0.125f);
+        func_00239298__001BC77C(o, i, 0.0f, 0.125f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC77C);
+#endif
 
 struct Unk001BC95C_S { int a, b, c; char pad[0xC]; int x18, x1C; };
 extern "C" Unk001BC95C_S* func_001BC95C(Unk001BC95C_S* s, int a, int b) { s->a = a; s->b = b; s->c = 0; s->x1C = 0; s->x18 = 0; return s; }

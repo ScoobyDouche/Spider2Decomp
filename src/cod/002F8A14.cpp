@@ -7,7 +7,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9410);
 
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F97D4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 0.94; ARM 24/24 states, cover 0.47 */
+/* every non-null object in the vector<T*> at D_00680600.8: virtual (vptr at 0, entry 0x58) with x */
+struct VtE_002F9B84 { s16 delta; s16 index; void (*fn)(void *, f32); };
+struct Vec_002F9B84 { void **begin; void **end; };
+extern "C" u8 D_00680600__002F9B84[] __asm__("D_00680600");
+
+extern "C" void func_002F9B84(f32 x) {
+    Vec_002F9B84 *v = *(Vec_002F9B84 **)(D_00680600__002F9B84 + 8);
+    if (v == 0)
+        return;
+    void **end = v->end;
+    for (void **p = v->begin; p != end; p++) {
+        u8 *e = (u8 *)*p;
+        if (e) {
+            VtE_002F9B84 *s = (VtE_002F9B84 *)(*(u8 **)e + 0x58);
+            s->fn(e + s->delta, x);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F9B84);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own fparg0 on to func_00338EBC explicitly (tools/passthrough_fix.py) */

@@ -718,6 +718,7 @@ struct code__0021DCEC {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_006397A8__0021DCEC[] __asm__("D_006397A8");
 extern "C" s32 func_00108BBC__0021DCEC(void *, void *) __asm__("func_00108BBC");
 extern "C" s32 * func_0021DC2C__0021DCEC() __asm__("func_0021DC2C");
 extern "C" void func_003B239C__0021DCEC(void *) __asm__("func_003B239C");
@@ -745,7 +746,7 @@ extern "C" u32 func_0021DCEC__def() {
     else {
       uVar5 = (**(code__0021DCEC **)(*piVar1 + 0x214))((int)piVar1 + (int)*(short *)(*piVar1 + 0x210));
       func_003B239C__0021DCEC(auStack_40);
-      func_003B2608__0021DCEC(auStack_40,0x6397a8,0x2f);
+      func_003B2608__0021DCEC(auStack_40,(int)D_006397A8__0021DCEC,0x2f);
       iVar2 = func_00108BBC__0021DCEC(uVar5,auStack_40);
       uVar3 = *(u32 *)(iVar2 + 0x58);
     }

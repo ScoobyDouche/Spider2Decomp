@@ -1,7 +1,33 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.79 */
+/* m2c --context */
+extern "C" void func_0036F87C__004889A8(void *, s32) __asm__("func_0036F87C");
+extern "C" s32 func_0038D478__004889A8(void *, s32) __asm__("func_0038D478");
+extern "C" void *D_005E20C0__004889A8 __asm__("D_005E20C0");
+extern "C" void *D_00608314__004889A8 __asm__("D_00608314");
+extern "C" M2C_UNK D_0066AE98__004889A8 __asm__("D_0066AE98");
+
+extern "C" s32 func_004889A8(s32 arg0, void *arg1) {
+    f32 temp_f1;
+    void *temp_3;
+
+    temp_3 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_3 - 4);
+    temp_f1 = M2C_FIELD(temp_3, f32 *, -4);
+    if (temp_f1 == 0.0f) {
+        func_0036F87C__004889A8(M2C_FIELD(D_005E20C0__004889A8, void **, 0x20), (s32) &D_0066AE98__004889A8);
+    } else {
+        s32 s = func_0038D478__004889A8(M2C_FIELD(D_00608314__004889A8, void **, 0x100), (s32) temp_f1);
+        func_0036F87C__004889A8(M2C_FIELD(D_005E20C0__004889A8, void **, 0x20), s);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004889A8", func_004889A8);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

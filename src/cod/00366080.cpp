@@ -911,6 +911,8 @@ extern "C" void func_00367FFC(int param_1) {
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__0036805C(...);
+extern "C" u8 D_00651D58__0036805C[] __asm__("D_00651D58");
+extern "C" u8 D_00652060__0036805C[] __asm__("D_00652060");
 extern "C" s32 func_00457AB0__0036805C(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void * func_00457CF8__0036805C(void *, void *) __asm__("func_00457CF8");
 extern "C" s32 func_00457D84__0036805C(s32, s32) __asm__("func_00457D84");
@@ -928,12 +930,12 @@ extern "C" s32 func_0036805C(s32 param_1,int param_2,int param_3) {
   
   lVar3 = (s32)(int)auStack_60;
   iVar1 = 1;
-  func_00457AB0__0036805C(lVar3,0x651d58,-1);
+  func_00457AB0__0036805C(lVar3,(int)D_00651D58__0036805C,-1);
   lVar2 = (s32)(int)auStack_50;
   if (0 < param_3) {
     do {
       if (param_2 < iVar1 + -1) {
-        func_0045801C__0036805C(lVar3,0x652060);
+        func_0045801C__0036805C(lVar3,(int)D_00652060__0036805C);
       }
       param_3 = param_3 + -1;
       iVar1 = iVar1 + 10;

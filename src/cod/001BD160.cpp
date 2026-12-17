@@ -17,6 +17,8 @@ struct code__001BD160 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_006307B8__001BD160[] __asm__("D_006307B8");
+extern "C" u8 D_00682060__001BD160[] __asm__("D_00682060");
 extern "C" int D_00681F60__001BD160 __asm__("D_00681F60");
 extern "C" int D_00681F64__001BD160 __asm__("D_00681F64");
 extern "C" int D_00681F68__001BD160 __asm__("D_00681F68");
@@ -103,8 +105,8 @@ extern "C" s32 func_001BD160(s32 param_1,int param_2,int param_3) {
     iVar6 = D_005E2710__001BD160 + 0xa8;
     bVar1 = true;
     func_00457AB0__001BD160(auStack_70,param_2 + 0x28,0xffffffffffffffff);
-    func_00457AB0__001BD160(auStack_60,0x6307b8,0xffffffffffffffff);
-    lVar4 = func_0042FB9C__001BD160(iVar6,auStack_70,auStack_90,0x682060,auStack_60,1,0);
+    func_00457AB0__001BD160(auStack_60,(int)D_006307B8__001BD160,0xffffffffffffffff);
+    lVar4 = func_0042FB9C__001BD160(iVar6,auStack_70,auStack_90,(int)D_00682060__001BD160,auStack_60,1,0);
   }
   if (bVar1) {
     func_00457DD0__001BD160(auStack_60,2);

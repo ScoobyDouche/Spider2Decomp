@@ -1,7 +1,7 @@
 #include "common.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 117/117 seeds, cover 0.79 */
+/* equivalent: eq, cover 0.79; ARM 24/24 states, cover 0.73 */
 /* ghidra */
 struct code__001AFC50 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -115,9 +115,8 @@ extern "C" void func_001AFC50(s32 param_1,s32 param_2) {
       auStack_5c[0] =
            (**(code__001AFC50 **)(iVar2 + 0x48c))((int)(int *)lVar5 + (int)*(short *)(iVar2 + 0x488),2);
       iVar2 = func_00419D04__001AFC50(auStack_5c);
-      uVar12 = (**(code__001AFC50 **)(*(int *)(iVar2 + 0x70) + 0x14))
-                         (iVar2 + *(short *)(*(int *)(iVar2 + 0x70) + 0x10));
-      (**(code__001AFC50 **)(iVar4 + 0x1c))(uVar12,iVar3 + sVar1);
+      float value = (**(float (**)(int))(*(int *)(iVar2 + 0x70) + 0x14))(iVar2 + *(short *)(*(int *)(iVar2 + 0x70) + 0x10));
+      (**(void (**)(int, float))(iVar4 + 0x1c))(iVar3 + sVar1, value);
       piVar8 = *(int **)((int)pvVar11 + 0x20);
     }
     iVar4 = (**(code__001AFC50 **)(*piVar8 + 0x2d4))((int)piVar8 + (int)*(short *)(*piVar8 + 0x2d0));

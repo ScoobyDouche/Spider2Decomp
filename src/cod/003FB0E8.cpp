@@ -1451,7 +1451,39 @@ extern "C" void func_003FD370(void *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FD370);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" M2C_UNK D_005E5928__003FD3E0 __asm__("D_005E5928");
+extern "C" s32 D_005E5AAC__003FD3E0 __asm__("D_005E5AAC");
+
+extern "C" s32 func_003FD3E0(s32 arg0, f32 fparg0) {
+    f32 *var_4;
+    f32 temp_f0;
+    f32 var_f1;
+    s32 var_3;
+    s32 var_5;
+
+    var_f1 = 3.4028235e38f;
+    var_5 = 0;
+    var_3 = 0;
+    if (D_005E5AAC__003FD3E0 > 0) {
+        var_4 = (f32 *) ((u8 *)&D_005E5928__003FD3E0 + 4);
+        do {
+            temp_f0 = fabsf(*var_4 - fparg0);
+            if (temp_f0 < var_f1) {
+                var_f1 = temp_f0;
+                var_5 = var_3;
+            }
+            var_3 += 1;
+            var_4 += 6;
+        } while (var_3 < D_005E5AAC__003FD3E0);
+    }
+    return var_5;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FD3E0);
+#endif
 
 extern "C" M2C_UNK func_005267B4();
 

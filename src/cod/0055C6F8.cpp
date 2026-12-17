@@ -4598,7 +4598,30 @@ extern "C" void func_0056CEB4(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056CEB4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 18/18 states, cover 1.00 */
+struct V3_0056D7B4 { f32 x, y, z; };
+struct Node_0056D7B4 { Node_0056D7B4 *next; V3_0056D7B4 a, b; };
+extern "C" u8 *D_0061980C__0056D7B4 __asm__("D_0061980C");
+extern "C" V3_0056D7B4 D_006A1708__0056D7B4 __asm__("D_006A1708");
+extern "C" void func_0056CEB4__0056D7B4(int *, int) __asm__("func_0056CEB4");
+
+extern "C" void func_0056D7B4() {
+    V3_0056D7B4 *v = &D_006A1708__0056D7B4;
+    for (Node_0056D7B4 *n = *(Node_0056D7B4 **)(D_0061980C__0056D7B4 + 0x190); n != 0; n = n->next) {
+        n->a.x = v->x;
+        n->a.y = v->y;
+        n->a.z = v->z;
+        n->b.x = v->x;
+        n->b.y = v->y;
+        n->b.z = v->z;
+    }
+    for (int *p = *(int **)(D_0061980C__0056D7B4 + 0x19C); p != 0; p = (int *)*p)
+        func_0056CEB4__0056D7B4(p, p[0x1B] & 7);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056D7B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 78/78 seeds, cover 1.00 */

@@ -4,6 +4,7 @@
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_004032CC(...);
+extern "C" u8 D_00661648__004032CC[] __asm__("D_00661648");
 extern "C" u32 D_005E5B08;
 extern "C" u32 D_005E5BA0;
 extern "C" u32 D_005E5BA4;
@@ -24,10 +25,10 @@ extern "C" void func_004032CC() {
   D_005E5B08 = 1;
   lVar2 = func_003B366C__004032CC(6);
   iVar1 = **(int **)((int)lVar2 + 4);
-  func_003B2608__004032CC(auStack_70,0x661648,0x20);
+  func_003B2608__004032CC(auStack_70,(int)D_00661648__004032CC,0x20);
   lVar2 = func_003B5B00__004032CC(*(void **)(iVar1 + 0x30),(s32)(int)auStack_70,auStack_30,0);
   func_0040B640__004032CC(&D_005E5BA0,lVar2,0,0,0,0,0,0);
-  func_003B2608__004032CC(auStack_50,0x661648,0x1f);
+  func_003B2608__004032CC(auStack_50,(int)D_00661648__004032CC,0x1f);
   lVar2 = func_003B5B00__004032CC(*(void **)(iVar1 + 0x30),(s32)(int)auStack_50,auStack_30,0);
   func_0040B6BC__004032CC(&D_005E5BA4,lVar2,0,0,0,0,0,0);
   return;

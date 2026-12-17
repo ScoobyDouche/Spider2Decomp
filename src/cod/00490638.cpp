@@ -515,6 +515,7 @@ struct code_00490FC0 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_0066B3E0__00490FC0[] __asm__("D_0066B3E0");
 extern "C" void * D_005DECE8__00490FC0 __asm__("D_005DECE8");
 extern "C" s32 func_00108BBC__00490FC0(void *, void *) __asm__("func_00108BBC");
 extern "C" void func_002DA4B0__00490FC0(void *, s32, s32) __asm__("func_002DA4B0");
@@ -534,7 +535,7 @@ extern "C" s32 func_00490FC0(s32 param_1,void *param_2) {
     if ((*(int *)((int)pvVar1 + 0x44) != 0) && (*(int *)(*(int *)((int)pvVar1 + 0x44) + 0xc) == 3))
     {
       func_003B239C__00490FC0(auStack_60);
-      func_003B2608__00490FC0(auStack_60,0x66b3e0,0x2f);
+      func_003B2608__00490FC0(auStack_60,(int)D_0066B3E0__00490FC0,0x2f);
       lVar2 = func_00108BBC__00490FC0(pvVar1,auStack_60);
       if (lVar2 != 0) {
         func_002DA4B0__00490FC0((void *)lVar2,(u32)(*pfVar3 != 0.0f),0);

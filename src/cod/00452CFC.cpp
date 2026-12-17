@@ -1007,7 +1007,138 @@ extern "C" void func_004565D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32, s32
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_004565D4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.91 */
+extern "C" s32 func_0044F42C__00456704(void *) __asm__("func_0044F42C");
+extern "C" s32 func_00450AA4__00456704(s32, s32) __asm__("func_00450AA4");
+extern "C" s32 func_00450BCC__00456704(void *, void *) __asm__("func_00450BCC");
+extern "C" s32 func_00450C7C__00456704(void *, void *, void *, s32, M2C_UNK) __asm__("func_00450C7C");
+extern "C" void *func_00451B00__00456704(void *, s32, s32) __asm__("func_00451B00");
+extern "C" void *func_00451BC4__00456704(void *, s32, M2C_UNK) __asm__("func_00451BC4");
+extern "C" void *func_00454298__00456704(s32, void *, void *) __asm__("func_00454298");
+extern "C" s32 func_004565D4__00456704(void *, void *, s32, void *, void *, s32, M2C_UNK, void *) __asm__("func_004565D4");
+
+extern "C" void *func_00456704(void *arg0, s32 arg1, s32 arg2, void *arg3, void **arg4, s32 arg5) {
+    u8 _sm2f[0x20] __attribute__((aligned(16)));
+    s32 (&sp)[1] = *(s32 (*)[1])(_sm2f + 0x0);
+    void * &sp0 = *(void * *)(_sm2f + 0x0);
+    s32 &sp4 = *(s32 *)(_sm2f + 0x4);
+    void ** &sp8 = *(void ** *)(_sm2f + 0x8);
+    s32 temp_16;
+    s32 temp_16_2;
+    s32 temp_18;
+    s32 temp_23;
+    s32 var_17;
+    s32 var_18;
+    s32 var_2_6;
+    s32 var_6;
+    u8 var_2_2;
+    void **var_2_3;
+    void **var_2_4;
+    void *temp_20;
+    void *temp_3;
+    void *temp_6;
+    void *var_19;
+    void *var_2;
+    void *var_2_5;
+
+    temp_20 = M2C_FIELD(arg3, void **, 0x68);
+    sp4 = arg1;
+    sp8 = arg4;
+    if (arg5 > 0) {
+        var_2_2 = M2C_FIELD(temp_20, u8 *, 0x14);
+    } else {
+        var_2_2 = M2C_FIELD(temp_20, u8 *, 0x15);
+    }
+    temp_18 = var_2_2 + arg2;
+    if (temp_18 >= 4) {
+        var_18 = temp_18 - (((s32) ((temp_18 > -1) ? temp_18 : (temp_18 + 3)) >> 2) * 4);
+    } else {
+        var_18 = (temp_18 <= -1) ? 3 : temp_18;
+    }
+    var_19 = NULL;
+    var_17 = M2C_FIELD(arg0, u16 *, 0x50) != 0;
+    temp_23 = var_18 * 4;
+    if (var_17 != 0) {
+        temp_6 = M2C_FIELD(arg0, void **, 0x4C);
+        var_19 = func_00454298__00456704(M2C_FIELD(temp_6, s32 *, 0x18), arg0, temp_6);
+        if ((var_19 != NULL) && (temp_16 = *(s32 *)(var_19 + temp_23), (temp_16 != 0))) {
+            var_17 = (var_19 == NULL) ? 0 : var_17;
+            if (func_00450AA4__00456704(temp_16, func_0044F42C__00456704(arg3)) == 0) {
+                var_19 = NULL;
+                var_17 = 0;
+                goto block_11;
+            }
+        } else {
+block_11:
+            var_17 = (var_19 == NULL) ? 0 : var_17;
+        }
+        var_2_3 = var_19 + temp_23;
+        if (var_17 == 0) {
+            goto block_13;
+        }
+    } else {
+block_13:
+        var_2_3 = arg0 + temp_23;
+    }
+    temp_3 = *var_2_3;
+    sp0 = temp_3;
+    var_2 = NULL;
+    if (temp_3 != temp_20) {
+        *sp8 = M2C_FIELD(arg0, void **, 0x4C);
+        if (var_17 != 0) {
+            var_2_4 = arg0 + temp_23;
+            if (temp_3 != NULL) {
+                if (func_00451B00__00456704(sp0, 0, func_0044F42C__00456704(arg3)) != NULL) {
+                    *sp8 = M2C_FIELD(var_19, void **, 0x4C);
+                } else {
+                    var_2_4 = arg0 + temp_23;
+                    goto block_21;
+                }
+            } else {
+block_21:
+                sp0 = *var_2_4;
+            }
+        }
+        if (sp0 == NULL) {
+            return NULL;
+        }
+        if (sp0 == temp_20) {
+            return NULL;
+        }
+        var_2 = NULL;
+        if (M2C_FIELD(sp0, s32 *, 0xC) > 0) {
+            if (func_0044F42C__00456704(arg3) != 0) {
+                if ((arg2 == 1) || (arg2 == -1)) {
+                    var_2_5 = func_00451BC4__00456704(sp0, sp4, 1);
+                } else {
+                    var_2_6 = func_004565D4__00456704(arg0, temp_20, var_18, arg3, sp0, func_00450BCC__00456704(temp_20, arg3), 0, sp);
+                    var_6 = 1;
+                    goto block_36;
+                }
+            } else {
+                var_2_6 = func_00450C7C__00456704(temp_20, arg3, sp0, func_00450BCC__00456704(temp_20, arg3), 0);
+                var_6 = 0;
+block_36:
+                var_2_5 = func_00451B00__00456704(sp0, var_2_6, var_6);
+            }
+            var_2 = NULL;
+            if (var_2_5 != NULL) {
+                temp_16_2 = func_0044F42C__00456704(var_2_5);
+                var_2 = NULL;
+                if (temp_16_2 == func_0044F42C__00456704(arg3)) {
+                    var_2 = var_2_5;
+                }
+            }
+        }
+        
+        return var_2;
+    }
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00456704);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0(s32);
 extern "C" M2C_UNK func_0044DEEC();

@@ -30,6 +30,7 @@ extern "C" void func_0036E504(int param_1,s32 param_2) {
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
+extern "C" u8 D_006547A8__0036E590[] __asm__("D_006547A8");
 extern "C" s32 func_0038E404__0036E590(void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0038E404");
 extern "C" void func_003B2608__0036E590(void *, s32, s32) __asm__("func_003B2608");
 extern "C" s32 func_003B2A8C__0036E590(s32, s32, s32) __asm__("func_003B2A8C");
@@ -40,7 +41,7 @@ extern "C" void func_0036E590(int param_1) {
   u8 (&auStack_40)[32] = *(u8 (*)[32])(_frame + 0x0);
   u8 (&auStack_20)[16] = *(u8 (*)[16])(_frame + 0x20);
   
-  func_003B2608__0036E590(auStack_40,0x6547a8,0xe);
+  func_003B2608__0036E590(auStack_40,(int)D_006547A8__0036E590,0xe);
   uVar1 = func_003B2A8C__0036E590(auStack_40,auStack_20,0);
   func_0038E404__0036E590(param_1 + 8,uVar1,0,0,0,0,0,0);
   (**(code **)(*(int *)(param_1 + 4) + 0x14))

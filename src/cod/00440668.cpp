@@ -323,6 +323,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00440668", D_0066A020);
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code_00441B64(...);
+extern "C" u8 D_00698A94__00441B64[] __asm__("D_00698A94");
 extern "C" s32 func_00421BDC__00441B64(void *, void *, s32) __asm__("func_00421BDC");
 extern "C" s32 func_00457AB0__00441B64(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__00441B64(s32, s32) __asm__("func_00457DD0");
@@ -355,7 +356,7 @@ extern "C" void func_00441B64() {
     *(int *)((int)lVar1 + 0x20) = (int)lVar2;
     lVar1 = (s32)((int)lVar1 + 0x28);
     func_00457DD0__00441B64((s32)(int)auStack_60,2);
-  } while (lVar1 < 0x698ae8);
+  } while (lVar1 < ((int)D_00698A94__00441B64 + 0x54));
   return;
 }
 #else

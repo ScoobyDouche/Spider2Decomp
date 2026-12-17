@@ -473,9 +473,33 @@ extern "C" void func_00347134(void *arg0) {
     } while (var_17 < 4);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* component-wise max of four 2D points; on a tie the first one (max.s copies its second operand) */
+extern "C" f32 *func_00347190(f32 *out, u8 *p) {
+    f32 x = EE_MAXF(EE_MAXF(*(f32 *)(p + 0x40), *(f32 *)(p + 0x54)), EE_MAXF(*(f32 *)(p + 0x68), *(f32 *)(p + 0x7C)));
+    f32 y = EE_MAXF(EE_MAXF(*(f32 *)(p + 0x44), *(f32 *)(p + 0x58)), EE_MAXF(*(f32 *)(p + 0x6C), *(f32 *)(p + 0x80)));
+    out[0] = x;
+    out[1] = y;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347190);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* component-wise min of four 2D points; on a tie the first one (min.s copies its second operand) */
+extern "C" f32 *func_003471E8(f32 *out, u8 *p) {
+    f32 x = EE_MINF(EE_MINF(*(f32 *)(p + 0x40), *(f32 *)(p + 0x54)), EE_MINF(*(f32 *)(p + 0x68), *(f32 *)(p + 0x7C)));
+    f32 y = EE_MINF(EE_MINF(*(f32 *)(p + 0x44), *(f32 *)(p + 0x58)), EE_MINF(*(f32 *)(p + 0x6C), *(f32 *)(p + 0x80)));
+    out[0] = x;
+    out[1] = y;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003471E8);
+#endif
 
 extern "C" M2C_UNK func_0034ADD8__ext(s32, s32) __asm__("func_0034ADD8");
 
@@ -520,7 +544,111 @@ extern "C" void func_003472E4(void *arg0, void *arg1) {
     } while ((s32) var_4 < temp_3);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* ghidra */
+struct code_00347320 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" float D_00651E10__00347320 __asm__("D_00651E10");
+extern "C" void func_0034706C__00347320(s32, void *, void *) __asm__("func_0034706C");
+
+extern "C" void func_00347320(void *param_1,void *param_2,float param_3,float param_4,float param_5) {
+  bool bVar1;
+  float fVar2;
+  int iVar3;
+  float *pfVar4;
+  s32 lVar5;
+  float *pfVar6;
+  s32 lVar7;
+  u32 *puVar8;
+  s32 lVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  u8 _frame[0x80] __attribute__((aligned(16)));   /* the original frame */
+  float &fStack_80 = *(float *)(_frame + 0x0);
+  u32 (&auStack_7c)[11] = *(u32 (*)[11])(_frame + 0x4);
+  u8 (&auStack_50)[16] = *(u8 (*)[16])(_frame + 0x30);
+  u8 (&auStack_40)[16] = *(u8 (*)[16])(_frame + 0x40);
+  float &fStack_30 = *(float *)(_frame + 0x50);
+  float &fStack_2c = *(float *)(_frame + 0x54);
+  float &fStack_28 = *(float *)(_frame + 0x58);
+  float &fStack_20 = *(float *)(_frame + 0x60);
+  float &fStack_1c = *(float *)(_frame + 0x64);
+  float &fStack_18 = *(float *)(_frame + 0x68);
+  
+  fVar2 = D_00651E10__00347320;
+  pfVar6 = &fStack_80;
+  lVar9 = (s32)(int)auStack_50;
+  lVar7 = (s32)(int)auStack_40;
+  puVar8 = auStack_7c;
+  iVar3 = 2;
+  do {
+    bVar1 = iVar3 != -1;
+    iVar3 = iVar3 + -1;
+  } while (bVar1);
+  fVar17 = EE_CLAMP(*(float *)((int)param_2 + 0xc));
+  fVar15 = EE_CLAMP(*(float *)((int)param_2 + 0x1c));
+  fVar16 = EE_CLAMP(*(float *)((int)param_2 + 0x2c));
+  fVar13 = EE_CLAMP(*(float *)((int)param_2 + 0x3c));
+  iVar3 = 3;
+  lVar5 = (s32)(int)param_1;
+  do {
+    pfVar4 = (float *)lVar5;
+    fVar10 = *pfVar4;
+    fVar12 = pfVar4[1];
+    fVar14 = pfVar4[2];
+    fStack_28 = EE_CLAMP(fVar17 * fVar10 + fVar15 * fVar12 + fVar16 * fVar14 + fVar13);
+    if (fStack_28 != 0.0f) {
+      fStack_28 = EE_DIV(fVar2, fStack_28);
+    }
+    lVar5 = (s32)(int)(pfVar4 + 3);
+    iVar3 = iVar3 + -1;
+    fVar11 = EE_CLAMP((*(float *)param_2 * fVar10 + *(float *)((int)param_2 + 0x10) * fVar12 +
+              *(float *)((int)param_2 + 0x20) * fVar14 +
+             *(float *)((int)param_2 + 0x30)) * fStack_28);
+    fStack_2c = EE_CLAMP((*(float *)((int)param_2 + 4) * fVar10 + *(float *)((int)param_2 + 0x14) * fVar12 +
+                 *(float *)((int)param_2 + 0x24) * fVar14 +
+                *(float *)((int)param_2 + 0x34)) * fStack_28);
+    fStack_28 = EE_CLAMP((*(float *)((int)param_2 + 8) * fVar10 + *(float *)((int)param_2 + 0x18) * fVar12 +
+                 *(float *)((int)param_2 + 0x28) * fVar14 +
+                *(float *)((int)param_2 + 0x38)) * fStack_28);
+    fStack_20 = fVar11;
+    fStack_1c = fStack_2c;
+    fStack_18 = fStack_28;
+    fStack_30 = fVar11;
+    *pfVar6 = fVar11;
+    pfVar6[1] = fStack_2c;
+    pfVar6[2] = fStack_28;
+    *(float *)lVar9 = fVar11;
+    pfVar6 = pfVar6 + 3;
+    lVar9 = (s32)(int)((float *)lVar9 + 1);
+    *(u32 *)lVar7 = *puVar8;
+    puVar8 = puVar8 + 3;
+    lVar7 = (s32)(int)((u32 *)lVar7 + 1);
+  } while (-1 < iVar3);
+  func_0034706C__00347320((s32)(int)param_1,auStack_50,auStack_40);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347320);
+#endif
 
 extern "C" M2C_UNK func_003474C0__0034749C(f32, s32) __asm__("func_003474C0");
 
@@ -1529,7 +1657,19 @@ extern "C" s32 func_0034AA94(s32 *arg0, s32 arg1) {
     return *arg0 + ((arg1 & 0xFFFF) * 0x24);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* reads a little-endian u32 at any alignment and steps the offset */
+extern "C" u32 func_0034AAAC(u8 *base, s32 *off) {
+    s32 o = *off;
+    u8 *p = base + o;
+    u32 v = p[0] | (p[1] << 8) | (p[2] << 16) | ((u32)p[3] << 24);
+    *off = o + 4;
+    return v;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAAC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 50/50 seeds, cover 1.00 */

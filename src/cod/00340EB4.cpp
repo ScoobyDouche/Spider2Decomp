@@ -1,7 +1,43 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
+extern "C" void *func_003404C4__00340EB4(s32) __asm__("func_003404C4");
+extern "C" M2C_UNK func_003404E0__00340EB4(void *, void *, f32, f32) __asm__("func_003404E0");
+extern "C" M2C_UNK func_003406FC__00340EB4(void *, void *, M2C_UNK, M2C_UNK, f32) __asm__("func_003406FC");
+extern "C" s32 func_004D34D4__00340EB4(M2C_UNK, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
+extern "C" M2C_UNK func_004F95B0__00340EB4(void *, s32) __asm__("func_004F95B0");
+extern "C" M2C_UNK func_004F98AC__00340EB4(void *, M2C_UNK) __asm__("func_004F98AC");
+extern "C" M2C_UNK func_004F99C4__00340EB4(void *, void *) __asm__("func_004F99C4");
+extern "C" void *func_004FE100__00340EB4(s32, void *, s32) __asm__("func_004FE100");
+
+extern "C" void func_00340EB4(void *arg0, s32 arg1, f32 fparg0) {
+    s64 sp[2];
+    s32 var_16;
+    void *temp_16;
+    void *temp_17;
+    void *temp_2;
+
+    temp_17 = func_003404C4__00340EB4(arg1);
+    var_16 = M2C_FIELD(arg0, s32 *, 4);
+    if (var_16 == 0) {
+        var_16 = M2C_FIELD(temp_17, s32 *, 0x30);
+    }
+    temp_16 = func_004FE100__00340EB4(func_004D34D4__00340EB4(0x2C, 4, 0), temp_17, var_16);
+    func_004F95B0__00340EB4(sp, M2C_FIELD(arg0, s32 *, 4));
+    func_003404E0__00340EB4(temp_16, sp, fparg0, fparg0);
+    func_003406FC__00340EB4(arg0, sp, 0, 0, -1.0f);
+    func_004F99C4__00340EB4(arg0 + 0x174, sp);
+    if (temp_16 != NULL) {
+        temp_2 = M2C_FIELD(temp_16, void **, 0x10);
+        M2C_FIELD(temp_2, void (**)(void *, M2C_UNK), 0xC)(temp_16 + M2C_FIELD(temp_2, s16 *, 8), 3);
+    }
+    func_004F98AC__00340EB4(sp, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00340EB4", func_00340EB4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 210/210 seeds, cover 0.84 */

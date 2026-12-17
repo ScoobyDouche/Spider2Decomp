@@ -938,6 +938,7 @@ extern "C" void func_002B1C6C(T_2B1C6C *self) {
 /* equivalent: eq 131/131 seeds, cover 0.77 */
 /* ghidra */
 typedef s32 code__002B1D5C(...);
+extern "C" u8 D_00644418__002B1D5C[] __asm__("D_00644418");
 extern "C" s64 D_00684030__002B1D5C __asm__("D_00684030");
 extern "C" s32 func_003244C0__002B1D5C(s32, s32, s32) __asm__("func_003244C0");
 extern "C" s32 func_00324558__002B1D5C(s32, s32, s32) __asm__("func_00324558");
@@ -965,7 +966,7 @@ extern "C" s64 func_002B1D5C(int param_1) {
     uVar4 = (**(code__002B1D5C **)(*(int *)(param_1 + 0x10) + 0x6c))
                       (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
     func_003B239C__002B1D5C(auStack_50);
-    func_003B2608__002B1D5C(auStack_50,0x644418,0x2c);
+    func_003B2608__002B1D5C(auStack_50,(int)D_00644418__002B1D5C,0x2c);
     lVar5 = func_00324558__002B1D5C(uVar4,auStack_50,1);
     if (lVar5 != 0) {
       return lVar5;

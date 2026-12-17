@@ -300,7 +300,10 @@ def _stale_flow(insns, own_ints=8, full=False):
             if full:
                 out[pc] = st
                 continue
-            idx = {r - 4 for r in range(4, 12) if st[r] == frozenset("C")}
+            # (an indirect call: also one that is the incoming argument on one path and a callee's leftover
+            # on another. Garbage on some path is no argument; a forwarded one is saved over the calls and
+            # moved back, which is a write. func_003CFB0C)
+            idx = {r - 4 for r in range(4, 12) if st[r] == frozenset("C") or op == "jalr" and st[r] == frozenset("EC")}
             if idx:
                 out[pc] = idx
     return out
@@ -352,7 +355,7 @@ class Run:
         for i, b in enumerate(fargs):
             cpu.fpr[12 + i] = b
         for r, v in zip(range(4, 12), args):
-            cpu.gpr[r] = v
+            cpu.gpr[r] = E.sx32(v)                 # a 32-bit argument arrives sign-extended (func_00456704: -2 == -2 failed)
         for r in SAVED_GPR:
             cpu.gpr[r] = 0x5EED0000 + r
         for r in SAVED_FPR:
@@ -442,19 +445,24 @@ class Run:
             # no more than the callee can use at all (tools/arity.py load_max): a guessed prototype, or none
             # (func_0058E6C8, rand(): $a0-$a3 compared), demanded the caller's leftovers in the rest
             ints = ints[:mx] if kinds is not None else ["p"] * mx
+        ra = ((cpu.gpr[31] & M32) - 8) & M32
         # a call of unknown arity (a virtual call) logs $a0-$a3, but the
         # register holding the call's own target (jalr $5) is no argument:
         # a wildcard, so the two runs' unrelated leftovers there don't differ
-        args = tuple(TGT if kinds is None and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
+        # (nor is one the original's log has as a wildcard: not looked at here, or a stack address left
+        # in it would number the draft's stack objects differently from then on, func_004898B0)
+        px = self.peer.log[self.calls] if self.peer is not None and len(self.peer.log) > self.calls else None
+        skip = {i for i, x in enumerate(px[1]) if x == TGT} if px and px[0] == target else ()
+        args = tuple(TGT if i in skip or (kinds is None or ra in self.vbounds) and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
                      for i in range(min(len(ints), 8)))
         # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
         # each from the caller's $sp (func_0033EE5C passed 0 where the game
         # hands on its own $t2/$t3, and the boot crashed)
         site = set(self.stale.get(((cpu.gpr[31] & M32) - 8) & M32) or ())
-        if kinds is None:
-            # a virtual call: a register no function in that slot reads (tools/vslots.py), or that only
-            # held the object, is a leftover, unless it was plainly set for this call
-            ra = ((cpu.gpr[31] & M32) - 8) & M32
+        if kinds is None or ra in self.vbounds:
+            # a virtual call (also one whose slot a fuzzed state filled with a function that has a
+            # prototype, func_002CB038): a register no function in that slot reads (tools/vslots.py), or
+            # that only held the object, is a leftover, unless it was plainly set for this call
             site |= (self.vobj.get(ra, set()) | set(range(self.vbounds.get(ra, 4), 4))) - self.vgiven.get(ra, set())
         if site:
             args = tuple(TGT if i in site else x for i, x in enumerate(args))
@@ -773,10 +781,11 @@ def compare(a, b, ret):
     if "f0" in ret and not R.feq(ca.fpr[0], cb.fpr[0]):
         return f"f0 {E.b2f(ca.fpr[0])} != {E.b2f(cb.fpr[0])}"
     for i, r in enumerate(SAVED_GPR):
-        if r != 31 and cb.gpr[r] != b.saved[0][i]:
+        # (not where the original smashed its own frame and lost the register too: func_00457EC4)
+        if r != 31 and cb.gpr[r] != b.saved[0][i] and ca.gpr[r] == a.saved[0][i]:
             return f"callee-saved r{r} not restored"
     for i, r in enumerate(SAVED_FPR):
-        if cb.fpr[r] != b.saved[1][i]:
+        if cb.fpr[r] != b.saved[1][i] and ca.fpr[r] == a.saved[1][i]:
             return f"callee-saved f{r} not restored"
     ra, rb = ca.ram, cb.ram
     ra[STACK_LO:R.SP] = rb[STACK_LO:R.SP]          # (not compared; both runs are over)

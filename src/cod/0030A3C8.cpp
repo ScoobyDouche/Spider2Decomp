@@ -96,6 +96,7 @@ block_6:
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code__0030A57C(...);
+extern "C" u8 D_00647630__0030A57C[] __asm__("D_00647630");
 extern "C" u32 D_0064876C__0030A57C __asm__("D_0064876C");
 extern "C" u8 D_006513D8__0030A57C __asm__("D_006513D8");
 extern "C" void func_0030A900__0030A57C(void *) __asm__("func_0030A900");
@@ -112,7 +113,7 @@ extern "C" s32 func_0030A57C(s32 param_1,s32 param_2) {
   
   puVar4 = (u32 *)param_1;
   *puVar4 = &D_006513D8__0030A57C;
-  func_003B2608__0030A57C(puVar4 + 4,0x647630,0x2c);
+  func_003B2608__0030A57C(puVar4 + 4,(int)D_00647630__0030A57C,0x2c);
   puVar4[0x15] = 0;
   *(u8 *)((int)puVar4 + 0x5e) = 0xff;
   uVar3 = 0x80000000;

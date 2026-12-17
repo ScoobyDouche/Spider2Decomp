@@ -77,6 +77,7 @@ struct code__003565F0 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_006525E8__003565F0[] __asm__("D_006525E8");
 extern "C" char D_005E20E8__003565F0 __asm__("D_005E20E8");
 extern "C" int D_00608D28__003565F0 __asm__("D_00608D28");
 extern "C" int D_00608314__003565F0 __asm__("D_00608314");
@@ -132,7 +133,7 @@ extern "C" bool func_003565F0(int param_1) {
     if (D_005E244C__003565F0 == 0) {
       lVar3 = func_00504DD8__003565F0();
       if (lVar3 == 2) {
-        func_00457E60__003565F0(lVar6,0x6525e8);
+        func_00457E60__003565F0(lVar6,(int)D_006525E8__003565F0);
         iVar4 = *(int *)(param_1 + 0x14);
       }
       else {

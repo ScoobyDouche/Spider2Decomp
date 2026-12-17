@@ -69,7 +69,50 @@ extern "C" void func_003AC7EC(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC7EC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.65 */
+/* ghidra */
+typedef void code_003AC8E0(...);
+extern "C" float * D_00612008__003AC8E0 __asm__("D_00612008");
+extern "C" int D_00611F74__003AC8E0 __asm__("D_00611F74");
+extern "C" float D_0065A8C8__003AC8E0 __asm__("D_0065A8C8");
+extern "C" u32 D_00611F78__003AC8E0 __asm__("D_00611F78");
+extern "C" u32 D_00685C40__003AC8E0 __asm__("D_00685C40");
+extern "C" void func_0051F324__003AC8E0(void *, void *, void *, void *) __asm__("func_0051F324");
+
+extern "C" void func_003AC8E0(s32 param_1, void *param_2, float param_3) {
+    u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
+    u32 *pass = (u32 *)_frame;
+    u8 **list = (u8 **)(_frame + 0x30);
+
+    if (param_2 != 0) {
+        int top = (int)D_00612008__003AC8E0;
+        int n = D_00611F74__003AC8E0;
+        *(u32 *)((int)param_2 + 4) = (*(u32 *)((int)param_2 + 4) & 0xFFFFFF) | 0x2000000;
+        u8 *l = (u8 *)((top + 7) & ~7);
+        *list = l;
+        D_00612008__003AC8E0 = (float *)(l + (n + 2) * 4);
+        *(s64 *)l = 0;                              /* 64 mask bits */
+        pass[0] = 0x40;
+        if (param_3 != 1.0f) {
+            float *v = (float *)(((int)D_00612008__003AC8E0 + 0xF) & ~0xF);
+            D_00612008__003AC8E0 = v + 4;
+            if (v != 0) {
+                v[3] = param_3;
+                v[0] = param_3;
+                v[1] = param_3;
+                v[2] = param_3;
+            }
+            u32 bit = D_00611F78__003AC8E0;
+            *(s64 *)*list |= (s64)(s32)(1 << (bit & 0x1F));
+            *(float **)(*list + bit * 4 + 8) = v;
+        }
+        func_0051F324__003AC8E0(param_2, &D_00685C40__003AC8E0, pass, list);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC8E0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC9E4);
 

@@ -17,6 +17,7 @@ struct code_0034E9E0 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_00651CE8__0034E9E0[] __asm__("D_00651CE8");
 extern "C" void func_0034CEB8__0034E9E0(void *, s32, s32, f32, f32) __asm__("func_0034CEB8");
 extern "C" bool func_0034F8D8__0034E9E0(int, int) __asm__("func_0034F8D8");
 extern "C" void func_0034FA44__0034E9E0(int) __asm__("func_0034FA44");
@@ -74,7 +75,7 @@ extern "C" void func_0034E9E0(s32 param_1,s32 param_2) {
     do {
       iVar7 = iVar7 + 1;
       iVar6 = iStack_60 + iVar9;
-      uVar2 = func_0058F910__0034E9E0(iVar6,0x651ce8);
+      uVar2 = func_0058F910__0034E9E0(iVar6,(int)D_00651CE8__0034E9E0);
       func_0058C688__0034E9E0((s32)(int)auStack_170,iVar6,uVar2);
       auStack_170[(int)uVar2] = 0;
       iVar9 = iVar9 + 1 + (int)uVar2;

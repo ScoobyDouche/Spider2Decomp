@@ -159,7 +159,7 @@ extern "C" void func_0044B798(void *param_1,s32 param_2) {
       *piVar2 = 0;
     }
     piVar2 = piVar2 + 6;
-    if (0x608def < (int)piVar2) break;
+    if (((int)&D_00608DA8__0044B798 + 0x47) < (int)piVar2) break;
     iVar3 = *piVar2;
   }
   func_0044BFE8__0044B798(param_1);

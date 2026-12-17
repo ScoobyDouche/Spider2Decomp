@@ -40,6 +40,10 @@ static inline float EE_DIV(float a, float b) {
     if (!(y.u & 0x7F800000)) { x.u = ((x.u ^ y.u) & 0x80000000) | 0x7F7FFFFF; return x.f; }   /* zero or a denormal */
     return EE_CLAMP(a / b);
 }
+/* max.s / min.s copy their second operand when the two are equal (two denormals are): the first one here.
+ * ee-gcc turns `a > b ? a : b` into max.s b, a */
+static inline float EE_MAXF(float a, float b) { return b > a ? b : a; }
+static inline float EE_MINF(float a, float b) { return b < a ? b : a; }
 #define EE_SQRT(x) __builtin_sqrtf(__builtin_fabsf(x))                  /* sqrt.s takes the absolute value */
 /* rsqrt.s, what gcc 2.9 makes of a / sqrtf(b): b zero gives the maximum with b's sign, whatever a's is */
 static inline float EE_RSQRT(float a, float b) {
@@ -51,6 +55,8 @@ static inline float EE_RSQRT(float a, float b) {
 #else
 #define EE_CLAMP(x) (x)
 #define EE_DIV(a, b) ((a) / (b))
+static inline float EE_MAXF(float a, float b) { return a > b ? a : b; }
+static inline float EE_MINF(float a, float b) { return a < b ? a : b; }
 #define EE_SQRT(x) sqrtf(x)
 #define EE_RSQRT(a, b) ((a) / sqrtf(b))
 #endif

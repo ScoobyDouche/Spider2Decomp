@@ -51,6 +51,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/00431AF0", func_00431AF0);
 /* equivalent: eq 64/64 seeds, cover 0.98 */
 /* ghidra */
 typedef void code__00431BD0(...);
+extern "C" u8 D_006684D8__00431BD0[] __asm__("D_006684D8");
+extern "C" u8 D_00698540__00431BD0[] __asm__("D_00698540");
 extern "C" void func_003B239C__00431BD0(void *) __asm__("func_003B239C");
 extern "C" void func_003B23C4__00431BD0(void *, void *) __asm__("func_003B23C4");
 extern "C" s32 * func_0042FB9C__00431BD0(s32, void *, s32, void *, s32, s32, void *) __asm__("func_0042FB9C");
@@ -74,8 +76,8 @@ extern "C" s32 func_00431BD0(s32 param_1,u32 *param_2,u8 *param_3,s32 param_4) {
     uVar1 = *param_2;
   }
   func_00457AB0__00431BD0(auStack_50,uVar1,0xffffffffffffffff);
-  func_00457AB0__00431BD0(auStack_40,0x6684d8,0xffffffffffffffff);
-  uVar2 = func_0042FB9C__00431BD0(param_1,auStack_50,auStack_70,0x698540,auStack_40,param_4,0);
+  func_00457AB0__00431BD0(auStack_40,(int)D_006684D8__00431BD0,0xffffffffffffffff);
+  uVar2 = func_0042FB9C__00431BD0(param_1,auStack_50,auStack_70,(int)D_00698540__00431BD0,auStack_40,param_4,0);
   func_00457DD0__00431BD0(auStack_40,2);
   func_00457DD0__00431BD0(auStack_50,2);
   return uVar2;

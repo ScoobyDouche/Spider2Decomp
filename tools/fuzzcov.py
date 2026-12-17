@@ -18,11 +18,14 @@ import re
 import struct
 import time
 
+import autodecomp as A
 import ee as E
 import rc_test as R
 
 M32 = 0xFFFFFFFF
+SWEEP_SECONDS = 40
 FILL = 0xA5
+ROD = (0x625980, 0x100000 + len(A.ROM))      # .rodata: between eqcheck.WRITABLE's two ranges (the ROM ends 4 bytes short of the .bss)
 
 
 def branches(insns):
@@ -44,9 +47,11 @@ class Trace(set):
     def __init__(self, br, recent):
         super().__init__()
         self.br, self.recent, self.at = br, recent, {}
+        self.last = 0
 
     def add(self, pc):
         set.add(self, pc)
+        self.last = pc
         if pc in self.br:
             self.at[pc] = self.recent[-12:]
 
@@ -64,7 +69,7 @@ def arm(run, patch):
         if key[0] == "mem":
             run.patch_by.setdefault(key[1], []).append((key, v))
         elif key[0] == "arg":
-            run.cpu.gpr[4 + key[1]] = v & M32
+            run.cpu.gpr[4 + key[1]] = E.sx32(v)
         elif key[0] == "farg":
             run.cpu.fpr[12 + key[1]] = v & M32
     apply(run, 0)
@@ -89,7 +94,11 @@ def after_call(run, args):
     if rec is not None:
         rec.recent += [("call", k), ("fcall", k)]
         rec.vals[("call", k)], rec.vals[("fcall", k)] = run.cpu.gpr[2] & M32, run.cpu.fpr[0]
-        rec.stk += [(args[i], k, i) for i in range(4) if rec.lo <= args[i] < rec.hi]
+        # (what the call was compared with: a leftover register can hold a stack address too, and the
+        # draft's holds another, so the patch went elsewhere: func_00218B94)
+        seen = run.log[k][1]
+        rec.stk += [(args[i], k, i) for i in range(min(4, len(seen)))
+                    if isinstance(seen[i], tuple) and seen[i][0] == "stack" and rec.lo <= args[i] < rec.hi]
 
 
 class Recorder:
@@ -98,6 +107,7 @@ class Recorder:
         self.vals = {("arg", i): run.cpu.gpr[4 + i] & M32 for i in range(8)}
         self.vals.update({("farg", i): run.cpu.fpr[12 + i] for i in range(4)})
         self.stk, (self.lo, self.hi), self.rodata = [], stack, []
+        self.sites = {}                                     # pc of a load: the first value it read
         run.rec = self
         cpu, rd0 = run.cpu, run.cpu.rd
         recent, vals = self.recent, self.vals
@@ -114,6 +124,7 @@ class Recorder:
                             key = ("stk", k, i, p - base, n)
                             recent.append(key)
                             vals[key] = v
+                            self.sites.setdefault(self.trace.last, (key, len(recent) - 1))
                         break
             elif scratch[0] <= p < scratch[1]:
                 pass
@@ -121,6 +132,7 @@ class Recorder:
                 key = ("mem", run.calls, p, n)
                 recent.append(key)
                 vals[key] = v
+                self.sites.setdefault(self.trace.last, (key, len(recent) - 1))
             elif n == 4 and 0x580000 <= p:
                 self.rodata.append(v)                       # a literal it compares with
             return v
@@ -184,7 +196,10 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         try:
             run.cpu.run(limit)
             ok = not run.cpu.misq                      # (a misaligned quadword: not a state of the game)
-        except (RuntimeError, ArithmeticError, struct.error, IndexError, OverflowError):
+            # nor one that writes to read-only data: a patched pointer to the function's own float
+            # constants changed what it then loaded (func_001F2578)
+            ok = ok and run.cpu.ram[ROD[0]:ROD[1]] == A.ROM[ROD[0] - 0x100000:]
+        except (RuntimeError, ArithmeticError, struct.error, IndexError, OverflowError, E.Unhandled):
             ok = False
         finally:
                 run.cpu.__dict__.pop("rd", None)
@@ -269,6 +284,54 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
             trace |= set(rec2.trace)
         else:
             Q.ram_free(run)
+    # every load's value is varied, whatever the random picks below leave out: two values of any kind, and
+    # what the loads just before and after it read (so `list[i] == id` comes true). func_0028D010 reached
+    # its virtual call from one state only, whose `this` offset was 0, and passed with the offset times 4
+    by_pc, t1 = {}, time.time()
+    for c in corpus:
+        if c[3]:
+            for pc, (key, at) in c[2].sites.items():
+                if inside(pc):
+                    by_pc.setdefault(pc, []).append((c, key, at))
+    todo = sorted(by_pc)
+    for pc in todo:                                # (grows: a varied value can reach new code)
+        done = 0
+        tried_near = set()
+        for k in range(14):
+            if done >= 9 or time.time() - t1 > SWEEP_SECONDS:
+                break
+            (seed, patch, rec, _ok), key, at = rng.choice(by_pc[pc][-8:])
+            old = rec.vals.get(key, 0)
+            near = [rec.recent[j] for j in (at - 1, at + 1, at - 2, at + 2) if 0 <= j < len(rec.recent)]
+            near += [("arg", 0), ("arg", 1), ("arg", 2)]
+            near = [rec.vals[x] & ((1 << (8 * key[-1])) - 1) for x in near if rec.vals.get(x, old) != old]
+            near = [x for x in near if x not in tried_near]
+            if done >= 2 and not near:
+                break
+            if done >= 2:
+                v = near[0]
+                tried_near.add(v)
+            else:
+                v = next((x for x in (value(rng, key, old, rec, consts, rec.rodata[-12:] + R.FLOATS)
+                                      for _ in range(8)) if x != old), old ^ 8)
+            new = {**patch, key: v}
+            run, rec2, ok2 = execute(seed, new)
+            if not ok2:
+                Q.ram_free(run)
+                continue
+            why = both(run, seed, new)
+            if why:
+                return f"{why} (load at {pc:08x} varied)", ran
+            done += 1
+            ran += 1
+            if any(inside(x) and x not in trace for x in rec2.trace):
+                trace |= set(rec2.trace)
+                note(seed, new, rec2, ok2)
+                for pc2, (key2, at2) in rec2.sites.items():
+                    if inside(pc2):
+                        if pc2 not in by_pc:
+                            todo.append(pc2)
+                        by_pc.setdefault(pc2, []).append((corpus[-1], key2, at2))
     # every line reached is not every value tried: func_003053D8 compared 4 bytes of 8 and passed its 16
     # states. So the values the finished states read are varied too, new code or not
     good, done, t1 = [c for c in corpus if c[3]], 0, time.time()

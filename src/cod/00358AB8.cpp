@@ -299,6 +299,8 @@ struct code_0035A3AC {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_00652A78__0035A3AC[] __asm__("D_00652A78");
+extern "C" u8 D_00652A88__0035A3AC[] __asm__("D_00652A88");
 extern "C" int D_00608D28__0035A3AC __asm__("D_00608D28");
 extern "C" float D_00652A94__0035A3AC __asm__("D_00652A94");
 extern "C" float D_00652A98__0035A3AC __asm__("D_00652A98");
@@ -405,13 +407,13 @@ extern "C" void func_0035A3AC(void *param_1,s32 param_2) {
   }
   iVar1 = *(int *)(iVar1 + 0x1c);
   if (iVar1 == 3) {
-    func_00352E78__0035A3AC(0x652a78,D_00652A9C__0035A3AC);
+    func_00352E78__0035A3AC((int)D_00652A78__0035A3AC,D_00652A9C__0035A3AC);
   }
   else if (iVar1 == 4) {
-    func_00352E78__0035A3AC(0x652a78,(float)*(int *)((int)param_1 + 0x1d0) * D_00652AA0__0035A3AC);
+    func_00352E78__0035A3AC((int)D_00652A78__0035A3AC,(float)*(int *)((int)param_1 + 0x1d0) * D_00652AA0__0035A3AC);
   }
   else if ((iVar1 != 5) && (iVar1 != 9)) {
-    func_00352E78__0035A3AC(0x652a88,D_00652A9C__0035A3AC);
+    func_00352E78__0035A3AC((int)D_00652A88__0035A3AC,D_00652A9C__0035A3AC);
   }
   return;
 }

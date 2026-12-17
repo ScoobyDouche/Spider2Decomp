@@ -141,7 +141,61 @@ extern "C" s32 func_003A9CCC(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003A9CCC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.97 */
+/* m2c --context */
+extern "C" void func_001395AC__003A9F88(void *, s32) __asm__("func_001395AC");
+extern "C" void * func_0033F2D0__003A9F88(void *, void *, void *, void *) __asm__("func_0033F2D0");
+extern "C" void func_00446A60__003A9F88(s32, void *) __asm__("func_00446A60");
+extern "C" s32 func_00457A7C__003A9F88(s32) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__003A9F88(s32, s32) __asm__("func_00457DD0");
+extern "C" void * func_00458168__003A9F88(void *) __asm__("func_00458168");
+extern "C" s32 func_00458454__003A9F88(void *, s32) __asm__("func_00458454");
+extern "C" void func_003A9F88(s32 arg0, s32 arg1) {
+    /* three string objects (12 bytes each) and the iterators, where the game keeps them */
+    struct { s32 a[3], b[3], c[3], p0[3]; void *found; s32 p1[3]; s32 end; s32 p2[3]; void *x; s32 p3[3]; void *y; s32 p4[3]; } sp;
+    void *m = (void *)(arg0 + 4);
+    void *node, *cur, *del;
+    s32 h;
+
+    func_00457A7C__003A9F88((s32) sp.a);
+    func_00457A7C__003A9F88((s32) sp.b);
+    func_00457A7C__003A9F88((s32) sp.c);
+    func_00446A60__003A9F88((s32) sp.a, (void *) arg1);
+    func_00458168__003A9F88(sp.b);
+    node = M2C_FIELD(m, void **, 4);
+    cur = M2C_FIELD(node, void **, 4);
+    while (cur != NULL) {
+        if (func_00458454__003A9F88((u8 *)cur + 0x10, sp.b[0]) == 1) {
+            cur = M2C_FIELD(cur, void **, 0xC);
+        } else {
+            node = cur;
+            cur = M2C_FIELD(node, void **, 8);
+        }
+    }
+    if (node == M2C_FIELD(m, void **, 4) || func_00458454__003A9F88(sp.b, M2C_FIELD(node, s32 *, 0x10)) == 1) {
+        node = M2C_FIELD(m, void **, 4);
+    }
+    sp.found = node;
+    sp.end = M2C_FIELD(m, s32 *, 4);
+    if ((s32) node != sp.end) {
+        sp.x = node;
+        sp.y = node;
+        h = M2C_FIELD(m, s32 *, 4);
+        del = func_0033F2D0__003A9F88(node, (void *)(h + 4), (void *)(h + 8), (void *)(h + 0xC));
+        func_00457DD0__003A9F88((s32) del + 0x10, 2);
+        if (del != NULL) {
+            func_001395AC__003A9F88(del, 0x20);
+        }
+        M2C_FIELD(m, s32 *, 8) = M2C_FIELD(m, s32 *, 8) - 1;
+    }
+    func_00457DD0__003A9F88((s32) sp.c, 2);
+    func_00457DD0__003A9F88((s32) sp.b, 2);
+    func_00457DD0__003A9F88((s32) sp.a, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A9CCC", func_003A9F88);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -74,6 +74,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BD4BC);
 /* equivalent: eq 64/64 seeds, cover 0.80 */
 /* ghidra */
 typedef void code_003BD60C(...);
+extern "C" u8 D_0068637C__003BD60C[] __asm__("D_0068637C");
 extern "C" u32 D_00608940__003BD60C __asm__("D_00608940");
 extern "C" u32 D_005E3918__003BD60C __asm__("D_005E3918");
 extern "C" u32 D_00686378__003BD60C __asm__("D_00686378");
@@ -111,7 +112,7 @@ extern "C" u32 func_003BD60C(s32 param_1,s32 param_2) {
           iVar4 = 0;
         }
         else {
-          lVar2 = func_003BABC0__003BD60C(0x68637c);
+          lVar2 = func_003BABC0__003BD60C((int)D_0068637C__003BD60C);
           if (lVar2 == 0) {
             iVar4 = 1;
           }

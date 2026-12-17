@@ -17,6 +17,10 @@ struct code__003EA9EC {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_00661928__003EA9EC[] __asm__("D_00661928");
+extern "C" u8 D_00661970__003EA9EC[] __asm__("D_00661970");
+extern "C" u8 D_00661980__003EA9EC[] __asm__("D_00661980");
+extern "C" u8 D_00661990__003EA9EC[] __asm__("D_00661990");
 extern "C" void func_003B2608__003EA9EC(void *, s32, s32) __asm__("func_003B2608");
 extern "C" s32 func_003B2A8C__003EA9EC(s32, s32, s32) __asm__("func_003B2A8C");
 extern "C" s32 func_003C7EC8__003EA9EC(s32) __asm__("func_003C7EC8");
@@ -62,12 +66,12 @@ extern "C" void func_003EA9EC(s32 param_1,int param_2) {
   
   iVar9 = (int)param_1;
   iStack_60 = param_2;
-  func_0055C364__003EA9EC(iVar9 + 4,0x661970);
+  func_0055C364__003EA9EC(iVar9 + 4,(int)D_00661970__003EA9EC);
   uVar4 = func_003EBB18__003EA9EC(param_1);
   uVar4 = func_0055C040__003EA9EC(uVar4);
   uVar5 = func_0055C2DC__003EA9EC();
   func_00457AB0__003EA9EC(auStack_a0,uVar5,0xffffffffffffffff);
-  func_004583F4__003EA9EC(auStack_b0,auStack_a0,0x661970);
+  func_004583F4__003EA9EC(auStack_b0,auStack_a0,(int)D_00661970__003EA9EC);
   func_00457DD0__003EA9EC(auStack_a0,2);
   puStack_58 = auStack_80;
   puVar1 = (u8 *)(iVar9 + 0x810);
@@ -117,8 +121,8 @@ extern "C" void func_003EA9EC(s32 param_1,int param_2) {
   else {
     uVar2 = *(u32 *)(iVar9 + 0x660);
   }
-  func_0055C394__003EA9EC(iVar12,0x661980,uVar2,uVar4);
-  func_003B2608__003EA9EC(auStack_80,0x661990,0x10);
+  func_0055C394__003EA9EC(iVar12,(int)D_00661980__003EA9EC,uVar2,uVar4);
+  func_003B2608__003EA9EC(auStack_80,(int)D_00661990__003EA9EC,0x10);
   uVar4 = func_003B2A8C__003EA9EC(puStack_58,iStack_5c,0);
   uVar2 = *(u32 *)(iVar9 + 0x65c);
   if (*(int *)(iVar9 + 0x664) == 0) {
@@ -133,7 +137,7 @@ extern "C" void func_003EA9EC(s32 param_1,int param_2) {
   else {
     uVar3 = *(u32 *)(iVar9 + 0x664);
   }
-  func_0055C394__003EA9EC(iVar12,0x661928,uVar3,uVar2);
+  func_0055C394__003EA9EC(iVar12,(int)D_00661928__003EA9EC,uVar3,uVar2);
   func_00457DD0__003EA9EC(auStack_b0,2);
   return;
 }
@@ -266,6 +270,7 @@ struct code__003EAFF4 {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
+extern "C" u8 D_00661990__003EAFF4[] __asm__("D_00661990");
 extern "C" void func_003B2608__003EAFF4(void *, s32, s32) __asm__("func_003B2608");
 extern "C" s32 func_003B2A8C__003EAFF4(s32, s32, s32) __asm__("func_003B2A8C");
 extern "C" void func_003EA92C__003EAFF4(s32) __asm__("func_003EA92C");
@@ -298,7 +303,7 @@ extern "C" u32 func_003EAFF4(s32 param_1) {
   lVar5 = func_0058B998__003EAFF4(*(u32 *)(iVar7 + 0x660),uVar3,uVar4);
   uVar2 = 0;
   if (lVar5 == 0) {
-    func_003B2608__003EAFF4(auStack_60,0x661990,0x10);
+    func_003B2608__003EAFF4(auStack_60,(int)D_00661990__003EAFF4,0x10);
     uVar3 = func_003B2A8C__003EAFF4(auStack_60,iVar7 + 0x65c,0);
     lVar5 = func_0058B998__003EAFF4(*(u32 *)(iVar7 + 0x664),uVar3,*(u32 *)(iVar7 + 0x65c));
     if (lVar5 == 0) {

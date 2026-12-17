@@ -1,7 +1,39 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.79 */
+/* ghidra */
+extern "C" int D_005E244C__0036F64C __asm__("D_005E244C");
+extern "C" f32 D_00654A00__0036F64C __asm__("D_00654A00");
+extern "C" s32 func_0034A930__0036F64C(int, s32) __asm__("func_0034A930");
+extern "C" s32 func_0034A9DC__0036F64C(int, s32) __asm__("func_0034A9DC");
+
+extern "C" u8 D_006549C8__0036F64C __asm__("D_006549C8");
+extern "C" u8 D_006549E0__0036F64C __asm__("D_006549E0");
+extern "C" u8 D_006549F0__0036F64C __asm__("D_006549F0");
+extern "C" void func_0036F64C(int param_1,s32 param_2) {
+  int iVar1;
+  u32 uVar2;
+  
+  uVar2 = func_0034A930__0036F64C(param_2,((s32)&D_006549C8__0036F64C));
+  *(u32 *)(param_1 + 8) = uVar2;
+  uVar2 = func_0034A9DC__0036F64C(param_2,((s32)&D_006549E0__0036F64C));
+  *(u32 *)(param_1 + 0xc) = uVar2;
+  uVar2 = func_0034A9DC__0036F64C(param_2,((s32)&D_006549F0__0036F64C));
+  *(u32 *)(param_1 + 0x10) = uVar2;
+  iVar1 = *(int *)(*(int *)(param_1 + 0xc) + 0x4c);
+  (**(void (**)(int, int))(iVar1 + 0xec))(*(int *)(param_1 + 0xc) + (int)*(short *)(iVar1 + 0xe8),0x66);
+  if (D_005E244C__0036F64C == 2) {
+    iVar1 = *(int *)(*(int *)(param_1 + 0xc) + 0x4c);
+    (**(void (**)(int, f32))(iVar1 + 0xbc))
+              (*(int *)(param_1 + 0xc) + (int)*(short *)(iVar1 + 0xb8), D_00654A00__0036F64C);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036F64C", func_0036F64C);
+#endif
 
 /* m2c --context */
 struct func_0036F708_V1B { char pad[76]; };

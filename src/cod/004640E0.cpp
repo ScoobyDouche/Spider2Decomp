@@ -165,7 +165,37 @@ loop_2:
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464878);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" s32 * func_00139810__0046499C(s32) __asm__("func_00139810");
+extern "C" s32 *func_003C7EA0__0046499C(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" void *D_00609140__0046499C __asm__("D_00609140");
+
+extern "C" s32 *func_0046499C() {
+    s32 *list, *node, *prev;
+    s32 *end;
+
+    list = func_003C7EA0__0046499C(0x10);
+    end = (s32 *) D_00609140__0046499C;          /* read before the fields are cleared, as the game does */
+    list[0] = 0;
+    list[1] = 0;
+    list[3] = 0;
+    end = (s32 *) end[1];
+    node = func_00139810__0046499C(0xC);
+    if ((node + 2) != 0) {
+        node[2] = (s32) list;
+    }
+    prev = (s32 *) end[1];
+    node[0] = (s32) end;
+    node[1] = (s32) prev;
+    *prev = (s32) node;
+    end[1] = (s32) node;
+    return list;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_0046499C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 165/165 seeds, cover 0.98 */
@@ -235,7 +265,37 @@ loop_1:
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464A18);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" s32 * func_00139810__00464B00(s32) __asm__("func_00139810");
+extern "C" s32 *func_003C7EA0__00464B00(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" void *D_00609144__00464B00 __asm__("D_00609144");
+
+extern "C" s32 *func_00464B00() {
+    s32 *list, *node, *prev;
+    s32 *end;
+
+    list = func_003C7EA0__00464B00(0x10);
+    end = (s32 *) D_00609144__00464B00;          /* read before the fields are cleared, as the game does */
+    list[0] = 0;
+    list[1] = 0;
+    list[3] = 0;
+    end = (s32 *) end[1];
+    node = func_00139810__00464B00(0xC);
+    if ((node + 2) != 0) {
+        node[2] = (s32) list;
+    }
+    prev = (s32 *) end[1];
+    node[0] = (s32) end;
+    node[1] = (s32) prev;
+    *prev = (s32) node;
+    end[1] = (s32) node;
+    return list;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464B00);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 157/157 seeds, cover 0.99 */
@@ -314,7 +374,37 @@ loop_1:
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464B7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" s32 * func_00139810__00464C90(s32) __asm__("func_00139810");
+extern "C" s32 *func_003C7EA0__00464C90(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" void *D_00609148__00464C90 __asm__("D_00609148");
+
+extern "C" s32 *func_00464C90() {
+    s32 *list, *node, *prev;
+    s32 *end;
+
+    list = func_003C7EA0__00464C90(0x10);
+    end = (s32 *) D_00609148__00464C90;          /* read before the fields are cleared, as the game does */
+    list[0] = 0;
+    list[1] = 0;
+    list[3] = 0;
+    end = (s32 *) end[1];
+    node = func_00139810__00464C90(0xC);
+    if ((node + 2) != 0) {
+        node[2] = (s32) list;
+    }
+    prev = (s32 *) end[1];
+    node[0] = (s32) end;
+    node[1] = (s32) prev;
+    *prev = (s32) node;
+    end[1] = (s32) node;
+    return list;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464C90);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464D0C);
 
@@ -386,7 +476,37 @@ loop_1:
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464E4C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" s32 * func_00139810__00464F34(s32) __asm__("func_00139810");
+extern "C" s32 *func_003C7EA0__00464F34(M2C_UNK) __asm__("func_003C7EA0");
+extern "C" void *D_00609150__00464F34 __asm__("D_00609150");
+
+extern "C" s32 *func_00464F34() {
+    s32 *list, *node, *prev;
+    s32 *end;
+
+    list = func_003C7EA0__00464F34(0x10);
+    end = (s32 *) D_00609150__00464F34;          /* read before the fields are cleared, as the game does */
+    list[0] = 0;
+    list[1] = 0;
+    list[3] = 0;
+    end = (s32 *) end[1];
+    node = func_00139810__00464F34(0xC);
+    if ((node + 2) != 0) {
+        node[2] = (s32) list;
+    }
+    prev = (s32 *) end[1];
+    node[0] = (s32) end;
+    node[1] = (s32) prev;
+    *prev = (s32) node;
+    end[1] = (s32) node;
+    return list;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464F34);
+#endif
 
 struct LNodeB_00464FB0 { LNodeB_00464FB0 *next; LNodeB_00464FB0 *prev; };
 struct LNode_00464FB0 : LNodeB_00464FB0 { s32 data; };

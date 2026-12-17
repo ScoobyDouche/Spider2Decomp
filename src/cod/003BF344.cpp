@@ -568,7 +568,45 @@ extern "C" s32 func_003C1354(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C1354);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.96 */
+extern "C" void func_001395AC__003C13F0(M2C_UNK *, u32, M2C_UNK *) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__003C13F0(...) __asm__("func_003C7EF0");
+
+extern "C" void func_003C13F0(M2C_UNK *arg0, s32 arg1) {
+    M2C_UNK *temp_16;
+    M2C_UNK *temp_6;
+    s32 temp_3;
+    s32 var_2;
+    u32 temp_5;
+
+    temp_16 = *arg0;
+    if (temp_16 != NULL) {
+        temp_6 = M2C_FIELD(temp_16, M2C_UNK **, 0);
+        temp_3 = M2C_FIELD(temp_16, s32 *, 4);
+        if ((s32) (temp_6) != (s32) (temp_3)) {
+            var_2 = (s32) temp_6;
+            do {
+                var_2 += 0x38;
+            } while (var_2 != temp_3);
+        }
+        if (temp_6 != NULL) {
+            temp_5 = ((s32) (((s32) (M2C_FIELD(temp_16, s32 *, 0xC)) - (s32) (temp_6)) * 0xB6DB6DB7) >> 3) * 0x38;
+            if (temp_5 >= 0x81U) {
+                func_003C7EF0__003C13F0(temp_6, temp_5, temp_6);
+            } else {
+                func_001395AC__003C13F0(temp_6, temp_5, temp_6);
+            }
+        }
+        func_003C7EF0__003C13F0(temp_16);
+    }
+    if (arg1 & 1) {
+        func_003C7EF0__003C13F0(arg0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C13F0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C14C0);
 

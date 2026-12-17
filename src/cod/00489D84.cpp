@@ -2471,7 +2471,64 @@ extern "C" void func_0048D190(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.69 */
+/* m2c --context */
+extern "C" void func_003B2514__0048D1AC(void *, s32) __asm__("func_003B2514");
+extern "C" s32 func_00457AB0__0048D1AC(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0048D1AC(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00465814__0048D1AC(s32) __asm__("func_00465814");
+extern "C" s32 func_00466770__0048D1AC(s32) __asm__("func_00466770");
+extern "C" M2C_UNK func_00465EB4__0048D1AC(M2C_UNK *, M2C_UNK *, s32) __asm__("func_00465EB4");
+
+extern "C" s32 func_0048D1AC(s32 arg0, void *arg1, s32 arg2) {
+    s64 sp[4];
+    M2C_UNK sp20[4];
+    s8 sp30[0x20];      /* a string object: its last byte is its kind */
+    s32 temp_19;
+    s32 var_2;
+    void *temp_18;
+
+    temp_18 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_18 - 4);
+    func_003B2514__0048D1AC(sp, M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg1, void ***, 0x108), void **, 0x20), s32 *, 0x30));
+    func_00457AB0__0048D1AC((s32) sp20, (s32) sp, -1);
+    temp_19 = func_00465814__0048D1AC((s32) sp20);
+    func_00457DD0__0048D1AC((s32) sp20, 2);
+    if (arg2 == 0) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    M2C_FIELD(temp_18, f32 *, 0) = 0.0f;
+    return 0;
+block_4:
+    if (M2C_FIELD(temp_18, f32 *, 0) != 0.0f) {
+        goto block_7;
+    }
+    if (func_00466770__0048D1AC(temp_19) != 0) {
+        goto block_8;
+    }
+    M2C_FIELD(temp_18, f32 *, 0) = 1.0f;
+    func_003B2514__0048D1AC(sp30, M2C_FIELD(temp_18, s32 *, -4));
+    sp30[0x1F] = 0x13;
+    func_00457AB0__0048D1AC((s32) sp20, (s32) sp, -1);
+    func_00465EB4__0048D1AC(sp20, (M2C_UNK *) sp30, temp_19);
+    func_00457DD0__0048D1AC((s32) sp20, 2);
+    return 0;
+block_7:
+    var_2 = 0;
+    if (func_00466770__0048D1AC(temp_19) != 0) {
+        goto block_9;
+    }
+block_8:
+    var_2 = 1;
+block_9:
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048D1AC);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 
@@ -2479,7 +2536,63 @@ extern "C" void func_0048D2D8(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.69 */
+/* m2c --context */
+extern "C" void func_003B2514__0048D2F4(void *, s32) __asm__("func_003B2514");
+extern "C" s32 func_00457AB0__0048D2F4(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0048D2F4(s32, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00465814__0048D2F4(s32) __asm__("func_00465814");
+extern "C" void func_00466244__0048D2F4(s32, void *, s32) __asm__("func_00466244");
+extern "C" s32 func_00466770__0048D2F4(s32) __asm__("func_00466770");
+extern "C" s32 func_0048D2F4(s32 arg0, void *arg1, s32 arg2) {
+    s64 sp[4];
+    M2C_UNK sp20[4];
+    s8 sp30[0x20];      /* a string object: its last byte is its kind */
+    s32 temp_19;
+    s32 var_2;
+    void *temp_18;
+
+    temp_18 = M2C_FIELD(arg1, void **, 0x104);
+    M2C_FIELD(arg1, void **, 0x104) = (void *) (temp_18 - 4);
+    func_003B2514__0048D2F4(sp, M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg1, void ***, 0x108), void **, 0x20), s32 *, 0x30));
+    func_00457AB0__0048D2F4((s32) sp20, (s32) sp, -1);
+    temp_19 = func_00465814__0048D2F4((s32) sp20);
+    func_00457DD0__0048D2F4((s32) sp20, 2);
+    if (arg2 == 0) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    M2C_FIELD(temp_18, f32 *, 0) = 0.0f;
+    return 0;
+block_4:
+    if (M2C_FIELD(temp_18, f32 *, 0) != 0.0f) {
+        goto block_7;
+    }
+    if (func_00466770__0048D2F4(temp_19) != 0) {
+        goto block_8;
+    }
+    M2C_FIELD(temp_18, f32 *, 0) = 1.0f;
+    func_003B2514__0048D2F4(sp30, M2C_FIELD(temp_18, s32 *, -4));
+    sp30[0x1F] = 0x13;
+    func_00457AB0__0048D2F4((s32) sp20, (s32) sp, -1);
+    func_00466244__0048D2F4((s32) sp20, sp30, temp_19);
+    func_00457DD0__0048D2F4((s32) sp20, 2);
+    return 0;
+block_7:
+    var_2 = 0;
+    if (func_00466770__0048D2F4(temp_19) != 0) {
+        goto block_9;
+    }
+block_8:
+    var_2 = 1;
+block_9:
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00489D84", func_0048D2F4);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

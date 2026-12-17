@@ -727,7 +727,31 @@ extern "C" void func_00126D50(s32 arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 0.95; ARM not tested: no state finishes there */
+/* m2c --context */
+extern "C" s32 *func_00126DF8(u8 *arg0, s32 arg1) {
+    s32 *best = NULL;
+    u8 *e = arg0 + arg1 * 0xC;
+
+    if (*(s32 *)(e + 0xC) != 0) {
+        s32 *p = *(s32 **)(e + 4);
+        best = p;
+        if (p != NULL) {
+            p = (s32 *) *p;
+        }
+        while (p != NULL) {
+            if (M2C_FIELD(best, f32 *, 0x30) < M2C_FIELD(p, f32 *, 0x30)) {
+                best = p;
+            }
+            p = (s32 *) *p;
+        }
+    }
+    return best;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001254FC", func_00126DF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.91 */

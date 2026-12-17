@@ -23,4 +23,31 @@ extern "C" s32 *func_00211EE8(void *arg0, s32 arg1) {
     return (s32 *) arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+/* ghidra */
+typedef s32 code__00211F34(...);
+extern "C" int D_005E20C0__00211F34 __asm__("D_005E20C0");
+extern "C" void func_001C0A84__00211F34(void *) __asm__("func_001C0A84");
+extern "C" void func_0037F7AC__00211F34(void *, void *) __asm__("func_0037F7AC");
+
+extern "C" void func_00211F34(s32 param_1) {
+  int iVar1;
+  int *piVar2;
+  s32 uVar3;
+  int iVar4;
+  
+  iVar4 = (int)param_1;
+  piVar2 = (int *)(**(code__00211F34 **)(*(int *)(iVar4 + 0x10) + 0x6c))
+                            (iVar4 + *(short *)(*(int *)(iVar4 + 0x10) + 0x68));
+  (**(code__00211F34 **)(*piVar2 + 0x474))((int)piVar2 + (int)*(short *)(*piVar2 + 0x470),7);
+  iVar1 = D_005E20C0__00211F34;
+  uVar3 = (**(code__00211F34 **)(*(int *)(iVar4 + 0x10) + 0x6c))
+                    (iVar4 + *(short *)(*(int *)(iVar4 + 0x10) + 0x68));
+  func_0037F7AC__00211F34(*(u32 *)(iVar1 + 0x14),uVar3);
+  func_001C0A84__00211F34(param_1);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00211020", func_00211F34);
+#endif

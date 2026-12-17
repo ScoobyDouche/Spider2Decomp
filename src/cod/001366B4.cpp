@@ -800,7 +800,7 @@ LAB_001387d0:
     puVar9 = puVar9 + 1;
     piVar5 = piVar5 + 1;
     piVar10 = piVar10 + 1;
-  } while ((int)puVar9 < 0x6b1f24);
+  } while ((int)puVar9 < ((int)&D_006B1F10__001386B8 + 0x14));
   lVar4 = func_0040FD8C__001386B8((void *)(iVar3 + 0x5c));
   if (lVar4 != 0) r5 = 0;
   if ((lVar4 != 0) && (fVar13 = (float)func_003222CC__001386B8(iVar3 + 0x54,0), D_00627574__001386B8 < M2C_ABS(fVar13))) {
