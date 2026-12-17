@@ -1198,7 +1198,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00322B14);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 128/128 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.99 */
 /* ghidra */
 struct code_00322BD0 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -1234,33 +1234,29 @@ extern "C" float func_00322BD0(void *param_1,s32 param_2,void *param_3,void *par
   float fVar5;
   float fVar6;
   
-  fVar6 = *(float *)((int)param_4 + 8) * *(float *)((int)param_3 + 8) +
-          *(float *)((int)param_4 + 4) * *(float *)((int)param_3 + 4) +
-          *(float *)param_4 * *(float *)param_3;
-  fVar5 = -(*(float *)((int)param_4 + 8) * *(float *)((int)param_1 + 8) +
-           *(float *)((int)param_4 + 4) * *(float *)((int)param_1 + 4) +
-           *(float *)param_4 * *(float *)param_1);
+  fVar6 = *(float *)param_4 * *(float *)param_3 + *(float *)((int)param_4 + 4) * *(float *)((int)param_3 + 4) +
+          *(float *)((int)param_4 + 8) * *(float *)((int)param_3 + 8);
+  fVar5 = -(*(float *)param_4 * *(float *)param_1 + *(float *)((int)param_4 + 4) * *(float *)((int)param_1 + 4) +
+          *(float *)((int)param_4 + 8) * *(float *)((int)param_1 + 8));
   fVar1 = M2C_ABS(fVar6);
   fVar3 = M2C_ABS(fVar5);
   if (fVar1 + fVar3 == 0.0f) {
     return 0.0f;
   }
-  fVar2 = EE_RSQRT(D_00649218__00322BD0, fVar5 * fVar5 + fVar6 * fVar6);
+  fVar2 = EE_RSQRT(D_00649218__00322BD0, fVar6 * fVar6 + fVar5 * fVar5);
   if (fVar1 < fVar3) {
     fVar1 = fVar1 * fVar2;
     fVar2 = M2C_ABS(fVar1);
     if (fVar2 < D_0064921C__00322BD0) {
       fVar4 = fVar2 * fVar2;
       fVar3 = fVar4 * fVar4 * fVar2;
-      fVar2 = fVar4 * fVar2 * D_00649228__00322BD0 + fVar3 * D_00649224__00322BD0 + fVar4 * fVar3 * D_00649220__00322BD0 +
-              fVar2;
+      fVar2 = fVar4 * fVar3 * D_00649220__00322BD0 + fVar3 * D_00649224__00322BD0 + fVar4 * fVar2 * D_00649228__00322BD0 + fVar2;
     }
     else {
       fVar4 = EE_SQRT((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
       fVar2 = fVar4 * fVar4;
       fVar3 = fVar2 * fVar2 * fVar4;
-      fVar2 = fVar4 * D_00649238__00322BD0 +
-              fVar2 * fVar4 * D_00649234__00322BD0 + fVar3 * D_00649230__00322BD0 + fVar2 * fVar3 * D_0064922C__00322BD0 +
+      fVar2 = fVar2 * fVar3 * D_0064922C__00322BD0 + fVar3 * D_00649230__00322BD0 + fVar2 * fVar4 * D_00649234__00322BD0 + fVar4 * D_00649238__00322BD0 +
               D_0064923C__00322BD0;
     }
     if (fVar1 < 0.0f) {
@@ -1274,15 +1270,13 @@ extern "C" float func_00322BD0(void *param_1,s32 param_2,void *param_3,void *par
     if (fVar2 < D_0064921C__00322BD0) {
       fVar4 = fVar2 * fVar2;
       fVar1 = fVar4 * fVar4 * fVar2;
-      fVar2 = fVar4 * fVar2 * D_00649228__00322BD0 + fVar1 * D_00649224__00322BD0 + fVar4 * fVar1 * D_00649220__00322BD0 +
-              fVar2;
+      fVar2 = fVar4 * fVar1 * D_00649220__00322BD0 + fVar1 * D_00649224__00322BD0 + fVar4 * fVar2 * D_00649228__00322BD0 + fVar2;
     }
     else {
       fVar4 = EE_SQRT((D_00649218__00322BD0 - fVar2) * D_0064921C__00322BD0);
       fVar2 = fVar4 * fVar4;
       fVar1 = fVar2 * fVar2 * fVar4;
-      fVar2 = fVar4 * D_00649238__00322BD0 +
-              fVar2 * fVar4 * D_00649234__00322BD0 + fVar1 * D_00649230__00322BD0 + fVar2 * fVar1 * D_0064922C__00322BD0 +
+      fVar2 = fVar2 * fVar1 * D_0064922C__00322BD0 + fVar1 * D_00649230__00322BD0 + fVar2 * fVar4 * D_00649234__00322BD0 + fVar4 * D_00649238__00322BD0 +
               D_0064923C__00322BD0;
     }
     if (fVar3 < 0.0f) {

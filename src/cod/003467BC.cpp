@@ -1687,15 +1687,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AAE8);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
-extern "C" s16 func_0034AB28(s32 arg0, s32 *arg1) {
-    s32 temp_6;
-    void *temp_4;
-
-    temp_6 = *arg1;
-    temp_4 = arg0 + temp_6;
-    *arg1 = temp_6 + 2;
-    return (s16) (M2C_FIELD(temp_4, u8 *, 0) | (M2C_FIELD(temp_4, u8 *, 1) << 8));
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
+extern "C" s16 func_0034AB28(u8 *base, s32 *off) {
+    s32 o = *off;
+    u8 *p = base + o;
+    s16 v = p[0] | (p[1] << 8);      /* read before the offset is stored */
+    *off = o + 2;
+    return v;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034AB28);
