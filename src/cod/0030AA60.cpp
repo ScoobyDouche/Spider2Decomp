@@ -167,12 +167,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030AA60);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.98 */
+/* equivalent: eq, cover 0.77; ARM 24/24 states, cover 0.69 */
 extern "C" M2C_UNK func_0030B3C0__0030AD58(void *, u8) __asm__("func_0030B3C0");
 extern "C" s32 func_0030B570__0030AD58(void *, u8) __asm__("func_0030B570");
 
-extern "C" void func_0030AD58__def(void *arg0) __asm__("func_0030AD58");
-extern "C" void func_0030AD58__def(void *arg0) {
+extern "C" s32 func_0030AD58__def(void *arg0) __asm__("func_0030AD58");
+extern "C" s32 func_0030AD58__def(void *arg0) {
     s32 temp_18;
     s32 var_2;
     u8 temp_5;
@@ -310,6 +310,7 @@ block_14:
         }
     }
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) & 0xEFFFFFFF);
+    return (s32)0xEFFFFFFF;   /* the original's $v0: the mask, left from its one exit */
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030AD58);

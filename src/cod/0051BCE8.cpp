@@ -947,15 +947,13 @@ extern "C" void func_0051CEF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 48/48 seeds, cover 1.00 */
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef void code__0051CF18(...);
 
 extern "C" s64 * func_0051CF18(s64 *param_1,s64 *param_2,int param_3) {
   u32 uVar1;
   u32 uVar2;
-  s64 uVar3;
   s64 *puVar4;
   
   while( true ) {
@@ -971,10 +969,12 @@ extern "C" s64 * func_0051CF18(s64 *param_1,s64 *param_2,int param_3) {
       }
     }
     if (puVar4 <= param_1) break;
-    uVar3 = *param_1;
-    *param_1 = *puVar4;
-    param_1 = param_1 + 1;
-    *puVar4 = uVar3;
+    {   /* 8-byte elements of two words: 4-aligned (the original's ldl/ldr, sdl/sdr) */
+      M2C_U64 uTmp = M2C_ULD(*param_1);
+      M2C_ULD(*param_1) = M2C_ULD(*puVar4);
+      param_1 = param_1 + 1;
+      M2C_ULD(*puVar4) = uTmp;
+    }
     param_2 = puVar4;
   }
   return param_1;

@@ -1680,7 +1680,7 @@ extern "C" void *func_003D4C84(void *arg0) {
 INCLUDE_RODATA("asm/nonmatchings/cod/003D0B8C", D_006610E8);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* m2c --context */
 extern "C" f32 D_006610F4__003D4D4C __asm__("D_006610F4");
 
@@ -1743,28 +1743,28 @@ extern "C" void func_003D4D4C(void *arg0, s32 arg1, s32 arg2, void *arg3, void *
     M2C_FIELD(temp_2, f32 *, 4) = temp_f3_2;
     M2C_FIELD(temp_2, f32 *, 8) = spv0.z;
     temp_f3_3 = M2C_FIELD(arg0, f32 *, 0x24);
-    temp_f2 = 1.0f / (f32) M2C_FIELD(arg0, s32 *, 0x54);
-    M2C_FIELD(arg0, f32 *, 0x40) = (f32) (1.0f / M2C_FIELD(arg0, f32 *, 0x28));
-    temp_f4 = temp_f3_3 * temp_f2;
-    M2C_FIELD(arg0, f32 *, 0x44) = (f32) (1.0f / M2C_FIELD(arg0, f32 *, 0x2C));
-    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) (1.0f / temp_f3_3);
-    temp_f0_2 = M2C_FIELD(temp_2, f32 *, 4) * temp_f2;
+    temp_f2 = EE_DIV(1.0f, (f32) M2C_FIELD(arg0, s32 *, 0x54));
+    M2C_FIELD(arg0, f32 *, 0x40) = (f32) (EE_DIV(1.0f, M2C_FIELD(arg0, f32 *, 0x28)));
+    temp_f4 = EE_CLAMP(temp_f3_3 * temp_f2);
+    M2C_FIELD(arg0, f32 *, 0x44) = (f32) (EE_DIV(1.0f, M2C_FIELD(arg0, f32 *, 0x2C)));
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) (EE_DIV(1.0f, temp_f3_3));
+    temp_f0_2 = EE_CLAMP(M2C_FIELD(temp_2, f32 *, 4) * temp_f2);
     spv0.x = temp_f4;
     M2C_FIELD(arg0, f32 *, 0x30) = temp_f4;
-    temp_f5 = temp_f0_2 * D_006610F4__003D4D4C;
+    temp_f5 = EE_CLAMP(temp_f0_2 * D_006610F4__003D4D4C);
     spv0.y = temp_f0_2;
-    spv0.z = M2C_FIELD(temp_2, f32 *, 8) * temp_f2;
+    spv0.z = EE_CLAMP(M2C_FIELD(temp_2, f32 *, 8) * temp_f2);
     M2C_FIELD(temp_5, f32 *, 4) = temp_f0_2;
     M2C_FIELD(temp_5, f32 *, 8) = spv0.z;
-    temp_f4_2 = spv0.z * D_006610F4__003D4D4C;
+    temp_f4_2 = EE_CLAMP(spv0.z * D_006610F4__003D4D4C);
     spv10.y = temp_f5;
     spv10.z = temp_f4_2;
-    temp_f0_3 = M2C_FIELD(arg0, f32 *, 0x30) * D_006610F4__003D4D4C;
+    temp_f0_3 = EE_CLAMP(M2C_FIELD(arg0, f32 *, 0x30) * D_006610F4__003D4D4C);
     spv10.x = temp_f0_3;
-    temp_f3_4 = M2C_FIELD(arg0, f32 *, 0x24) - temp_f0_3;
-    temp_f1_2 = M2C_FIELD(temp_2, f32 *, 4) - temp_f5;
+    temp_f3_4 = EE_CLAMP(M2C_FIELD(arg0, f32 *, 0x24) - temp_f0_3);
+    temp_f1_2 = EE_CLAMP(M2C_FIELD(temp_2, f32 *, 4) - temp_f5);
     M2C_FIELD(arg0, f32 *, 0x48) = temp_f3_4;
-    spv0.z = M2C_FIELD(temp_2, f32 *, 8) - temp_f4_2;
+    spv0.z = EE_CLAMP(M2C_FIELD(temp_2, f32 *, 8) - temp_f4_2);
     spv0.x = temp_f3_4;
     spv0.y = temp_f1_2;
     M2C_FIELD(temp_6, f32 *, 4) = temp_f1_2;

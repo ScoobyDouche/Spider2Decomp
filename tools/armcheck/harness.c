@@ -135,6 +135,7 @@ static void on_segv(int sig, siginfo_t *si, void *ctx) {
     }
     call_i++;
     m->arm_r0 = rv;
+    m->arm_r1 = (rv & 0x80000000u) ? 0xFFFFFFFFu : 0;   /* a 64-bit result's high word: eqcheck's stand-in sign-extends $v0 (func_00414194) */
     if (v) v->ufp.fpregs[0] = (v->ufp.fpregs[0] & ~0xFFFFFFFFull) | fv;
     if (m->arm_lr & 1) { m->arm_pc = m->arm_lr & ~1u; m->arm_cpsr |= 0x20; }    /* back in the caller's state */
     else { m->arm_pc = m->arm_lr; m->arm_cpsr &= ~0x20u; }

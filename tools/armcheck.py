@@ -169,24 +169,36 @@ def callee_words(cpp):
     64-bit argument takes an even-aligned pair (its low word is what level 1 logged). Past the
     named parameters of a variadic prototype the layout isn't known: None."""
     import abi_lint as L
-    out = {}
+    out, every = {}, {}
     for m in L.DECL.finditer(cpp):
         cls = L.split_params(m.group(3)) if m.group(3).strip() else []
-        if not any(c in ("l", "q") for c in cls) and "..." not in cls:
+        every.setdefault(int(m.group(4)[5:], 16), []).append(cls)
+    for addr, decls in every.items():
+        if not any(c in ("l", "q", "...") for cls in decls for c in cls):
             continue
-        w, words = 0, []
-        for c in cls:
-            if c in ("f", "d"):
-                continue
-            if c == "...":
-                words += [None] * 12
-                break
-            if c in ("l", "q"):
-                w += w % 2
-            words.append(w)
-            w += 2 if c == "l" else 4 if c == "q" else 1
-        out[int(m.group(4)[5:], 16)] = words
+        lays = [layout(cls) for cls in decls]
+        n = max(len(x) for x in lays)
+        # several prototypes for one address (func_002200EC's fmt6/fmt10/fmtx aliases of a printf):
+        # a word is known only where they all agree
+        out[addr] = [lays[0][k] if all(k < len(x) and x[k] == lays[0][k] for x in lays) else None
+                     for k in range(n)]
     return out
+
+
+def layout(cls):
+    """ARM word of each EE integer argument of one prototype"""
+    w, words = 0, []
+    for c in cls:
+        if c in ("f", "d"):
+            continue
+        if c == "...":
+            words += [None] * 12
+            break
+        if c in ("l", "q"):
+            w += w % 2
+        words.append(w)
+        w += 2 if c == "l" else 4 if c == "q" else 1
+    return words
 
 
 def label_calls(s):
@@ -525,8 +537,10 @@ def same_arg(o, a, fzero=False):
             and o[1] == a[1] and len(o[3]) == len(a[3])):
         for k in range(0, len(o[3]) - 3, 4):
             wi, gi = int.from_bytes(o[3][k:k + 4], "little"), int.from_bytes(a[3][k:k + 4], "little")
+            # (a never-set local copied in: both checkers' 0xa5 stack fill, as compare()'s RAM check;
+            # func_0015ECAC copies its sp18)
             if wi != gi and not (floatish(wi) and floatish(gi) and R.feq(wi, gi)) \
-                    and not (fzero and {wi, gi} == {0, 0x80000000}):
+                    and not (fzero and {wi, gi} == {0, 0x80000000}) and 0xA5A5A5A5 not in (wi, gi):
                 return False
         return True
     if isinstance(o, tuple) and isinstance(a, tuple) and o[0] == a[0] == "stack" and o[1] == a[1]:
@@ -716,6 +730,15 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
         for k, x in enumerate(oargs):
             if k >= 12:
                 break
+            # a va_list handed on (vsprintf): the port's caller and callee both use ARM's layout,
+            # so its bytes are not the EE's; the format and buffer are still compared (func_00457AD8)
+            if k in VALIST.get(o[0], ()):
+                continue
+            # $a0+k the original never writes, past the function's own integer parameters: its caller's
+            # garbage in the original too, which only a variadic consumer downstream might pass along
+            # unread (func_00141BDC -> func_0021A224 -> a "%s and %s" message)
+            if written is not None and k < 8 and 4 + k not in written and k >= OWN_INTS[0]:
+                continue
             # a call of unknown arity (through a vtable or pointer) logs $a0-$a3; a
             # register the original never writes is its caller's leftover there, which
             # the callee doesn't read and the port's draft has no reason to reproduce
@@ -749,6 +772,11 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             if not same_arg(x, y, fzero):
                 if passed and passed[0] < 4 and k >= passed[0]:
                     return f"call {i} ({pc:08x}): arg {k} not passed (the callee reads {reads[0] if reads else '?'}): {str(y)[:40]} != {str(x)[:60]}"
+                if isinstance(x, tuple) and isinstance(y, tuple) and len(x) == len(y) == 4 and x[0] == y[0] == "heap":
+                    d = next((q for q in range(0, min(len(x[3]), len(y[3])), 4) if x[3][q:q + 4] != y[3][q:q + 4]), None)
+                    if d is not None:
+                        return (f"call {i} ({pc:08x}): arg {k} heap {x[1]:x}+{d:x}: "
+                                f"{y[3][d:d + 4].hex()} != {x[3][d:d + 4].hex()}")
                 return f"call {i} ({pc:08x}): arg {k} {str(y)[:80]} != {str(x)[:80]}"
         for k, x in enumerate(ofl):
             if reads is not None and k >= reads[1]:
@@ -848,7 +876,39 @@ def check(name, cpp, need=24):
         Q.KEEP_HEAP_BYTES[0] = False
 
 
+VALIST = {}                                  # callee address -> argument indices declared va_list
+OWN_INTS = [8]                               # the checked function's own integer parameters (8: unknown)
+
+
+def own_int_params(name, cpp):
+    """How many integer registers the function itself takes (8 when variadic or not found)"""
+    m = re.search(r'\b' + name + r'\s*\(([^)]*)\)\s*\{', cpp)
+    if not m or "..." in m[1]:
+        return 8
+    ps = [p.strip() for p in m[1].split(",") if p.strip() and p.strip() != "void"]
+    return min(8, sum(1 for p in ps if not re.match(r"(const\s+)?(f32|float|double)\b(?!\s*\*)", p)))
+
+
+def valist_args(cpp):
+    """The draft's declarations taking a va_list: {address: {argument index}}"""
+    out = {}
+    for m in re.finditer(r'extern "C"[^;(]*\((.*?)\)\s*__asm__\("func_([0-9A-F]{8})"\)', cpp):
+        ps = [p.strip() for p in m[1].split(",")]
+        ix = {i for i, p in enumerate(ps) if re.search(r"\bva_list\b", p)}
+        if ix:
+            out.setdefault(int(m[2], 16), set()).update(ix)
+    return out
+
+
 def _check(name, cpp, need=24):
+    VALIST.clear()
+    VALIST.update(valist_args(cpp))
+    OWN_INTS[0] = own_int_params(name, cpp)
+    # a variadic function takes even its named floats in core registers (AAPCS base standard); the
+    # harness calls with hard-float registers, so they would arrive as garbage (func_005117B0)
+    m = re.search(r'\b' + name + r'\s*\(([^)]*\.\.\.)\s*\)\s*\{', cpp)
+    if m and re.search(r"\b(f32|float|double)\b", m[1]):
+        return "unsupported", "variadic with float parameters: the harness passes floats in VFP registers"
     own = target_text(name, cpp)
     if re.search(r"\bvirtual\b", re.sub(r"/\*.*?\*/|//[^\n]*", "", portvirt.port(cpp), flags=re.S)) and (VCALL_RE.search(own) or re.search(r"->\s*\w+\s*\(|\bdelete\b", own)):
         # a class with virtuals that tools/portvirt.py can't give its gcc 2.9 layout on ARM
