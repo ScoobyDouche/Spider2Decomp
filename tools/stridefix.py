@@ -59,6 +59,23 @@ def fix(cpp):
     return out if out != cpp else None
 
 
+
+_T = r"(?:\*?[\w\[\]]+)"
+_PROD = rf"((?<![\w\]\[*]){_T} \* {_T}(?![\w\[]))"
+
+
+def madd_order(cpp):
+    """Ghidra writes the EE's mula/madda/madd sums last product first (`c*z + b*y + a*x` where
+    the asm accumulates a*x, then b*y, then c*z); the accumulator rounds once at the end, so the
+    order shows in the last bit (func_0025F398's acosf argument). Sums of two or three products,
+    reversed; for Ghidra drafts only (m2c keeps the asm's order). None if nothing matched."""
+    if "/* ghidra" not in cpp[:200]:
+        return None
+    out = re.sub(rf"{_PROD} \+ {_PROD} \+ {_PROD}", lambda m: f"{m[3]} + {m[2]} + {m[1]}", cpp)
+    out = re.sub(rf"(?<![+*] ){_PROD} \+ {_PROD}(?= *[;)<>])", lambda m: f"{m[2]} + {m[1]}", out)
+    return out if out != cpp else None
+
+
 if __name__ == "__main__":
     import sys
     t = open(sys.argv[1]).read()

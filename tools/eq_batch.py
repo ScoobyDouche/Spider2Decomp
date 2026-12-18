@@ -149,6 +149,12 @@ def _variants(item):
             v = None
         if v:
             strided.append((rank, src + "+stride", v))
+        try:
+            v = SF.madd_order(v or cpp)
+        except Exception:
+            v = None
+        if v:
+            strided.append((rank, src + "+madd", v))
     lst[:0] = strided
     seen, keep = set(), []
     for rank, src, cpp in sorted(lst, key=lambda x: x[0]):

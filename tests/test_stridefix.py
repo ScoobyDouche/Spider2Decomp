@@ -36,6 +36,12 @@ class StrideFix(unittest.TestCase):
         self.assertIsNone(S.fix("    u8 *p;\n    p += 4;\n"))
         self.assertIsNone(S.fix(S.fix(DRAFT)))
 
+    def test_ghidra_madd_order(self):
+        # func_0025F398: mula p0*D80, madda p1*D84, madd p2*D88; Ghidra wrote it last product first
+        g = "/* ghidra */\n  x = acosf(param_2[2] * D_88 + param_2[1] * D_84 + *param_2 * D_80);\n"
+        self.assertIn("*param_2 * D_80 + param_2[1] * D_84 + param_2[2] * D_88", S.madd_order(g))
+        self.assertIsNone(S.madd_order(g.replace("/* ghidra */", "/* m2c --context */")))
+
 
 if __name__ == "__main__":
     unittest.main()
