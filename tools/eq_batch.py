@@ -190,7 +190,11 @@ def try_one(job):
         signal.alarm(DRAFT_LIMIT_S)
         try:
             _mem_cap(True)
-            r = Q.check(name, cpp, seeds=seeds)
+            # the decompiler mistakes the 2026-12-18 sweep found in placed drafts (tools/draft_lint.py):
+            # a definite one rejects the draft before the check; `unaligned` is only a lead
+            import draft_lint
+            hits = [h for h in draft_lint.lint(name, cpp) if h[0] != "unaligned"]
+            r = Q.Result("fail", f"lint {hits[0][0]}: {hits[0][1]}"[:200]) if hits else Q.check(name, cpp, seeds=seeds)
         except _Timeout:
             r = Q.Result("unsupported", f"over {DRAFT_LIMIT_S}s")
         except MemoryError:

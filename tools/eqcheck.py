@@ -452,9 +452,11 @@ class Run:
             ints += ["p"] * (ni_read - len(ints))
             nf = max(nf, nf_read)
         mx = arity_max().get(name)
-        if mx is not None and mx < 8:
+        if mx is not None and (mx < 8 or kinds is None):
             # no more than the callee can use at all (tools/arity.py load_max): a guessed prototype, or none
-            # (func_0058E6C8, rand(): $a0-$a3 compared), demanded the caller's leftovers in the rest
+            # (func_0058E6C8, rand(): $a0-$a3 compared), demanded the caller's leftovers in the rest.
+            # With no prototype, as many as it can use: a library call of 9 (sceSifCallRpc, func_00599530)
+            # was compared on $a0-$a3 only, and func_00576194's dropped end_param went through
             ints = ints[:mx] if kinds is not None else ["p"] * mx
         ra = ((cpu.gpr[31] & M32) - 8) & M32
         # a call of unknown arity (a virtual call) logs $a0-$a3, but the

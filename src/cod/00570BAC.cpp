@@ -2791,12 +2791,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00576070);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef void code__00576194(...);
 extern "C" u8 D_006A5800__00576194[] __asm__("D_006A5800");
 extern "C" int D_006A5898__00576194 __asm__("D_006A5898");
-extern "C" s32 func_00599530__00576194(int *, u32, u32, s32, s32, s32, s32, s32) __asm__("func_00599530");
+extern "C" s32 func_00599530__00576194(int *, u32, u32, s32, s32, s32, s32, s32, s32) __asm__("func_00599530");
 
 extern "C" void func_00575FB8__p00576194() __asm__("func_00575FB8");
 extern "C" void func_00576194(int param_1) {
@@ -2804,7 +2804,7 @@ extern "C" void func_00576194(int param_1) {
   D_006A5898__00576194 = param_1;
   func_00599530__00576194(((int)D_006A5800__00576194 + 0x9C),*(u32 *)(param_1 + 0xc),*(int *)(param_1 + 8) != 0,
                 *(u32 *)(param_1 + 0x10),*(u32 *)(param_1 + 0x14),
-                *(u32 *)(param_1 + 0x18),*(u32 *)(param_1 + 0x1c),((s32)func_00575FB8__p00576194));
+                *(u32 *)(param_1 + 0x18),*(u32 *)(param_1 + 0x1c),((s32)func_00575FB8__p00576194), param_1);   /* sceSifCallRpc's end_param: the callback's argument */
   return;
 }
 #else
