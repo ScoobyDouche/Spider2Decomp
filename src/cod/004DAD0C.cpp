@@ -1018,7 +1018,32 @@ extern "C" void func_004DD3D0(void *arg0, s32 arg1, f32 fparg0) {
     func_00516A3C__004DD3D0((void *) arg1, temp_5, 0, fparg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 141/141 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_004DD434(void *arg0, s32 arg1, f32 fparg0) {
+    f32 temp_f12;
+    s32 var_17;
+    void *temp_2;
+    void *temp_6;
+    void *var_16;
+
+    var_17 = 0;
+    var_16 = arg0 + 0xC;
+    if (M2C_FIELD(arg0, s32 *, 8) > 0) {
+        do {
+            temp_6 = M2C_FIELD(var_16, void **, 4);
+            var_17 += 1;
+            temp_2 = M2C_FIELD(temp_6, void **, 4);
+            temp_f12 = M2C_FIELD(var_16, f32 *, 0) * fparg0;
+            var_16 += 8;
+            M2C_FIELD(temp_2, void (**)(void *, s32, void *, f32), 0x1C)((void *)temp_6 + M2C_FIELD(temp_2, s16 *, 0x18), arg1, temp_6, temp_f12);
+        } while (var_17 < M2C_FIELD(arg0, s32 *, 8));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD434);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD4C8);
 

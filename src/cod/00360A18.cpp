@@ -542,7 +542,93 @@ extern "C" void func_00361770(void *arg0) {
     } while (var_2 >= 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 364/364 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_0034BE34__003617A4(void *, s32, s32) __asm__("func_0034BE34");
+extern "C" f32 func_003607A8__003617A4(s32) __asm__("func_003607A8");
+extern "C" void func_003617A4(void *arg0, s32 arg1, s32 arg2) {
+    s8 temp_7;
+    void *temp_16;
+    void *temp_16_2;
+    void *temp_16_3;
+    void *temp_16_4;
+    void *temp_16_5;
+    void *temp_16_6;
+    void *temp_16_7;
+    void *temp_16_8;
+    void *temp_16_9;
+    void *temp_17;
+    void *temp_17_2;
+    void *temp_17_3;
+    void *temp_17_4;
+    void *temp_17_5;
+    void *temp_17_6;
+    void *temp_17_7;
+    void *temp_17_8;
+    void *temp_19;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_2_4;
+    void *temp_2_5;
+    void *temp_2_6;
+    void *temp_6;
+    void *temp_6_2;
+    void *temp_6_3;
+    void *temp_6_4;
+
+    temp_2 = arg0 + 0x6790;
+    temp_7 = M2C_FIELD(arg0, s8 *, 0x6AC3);
+    temp_2_2 = arg0 + ((M2C_FIELD(arg0, s32 *, 0x6ABC) * 0x19C8) + 0x60);
+    temp_19 = temp_2_2 + (*(s32 *)(temp_2 + (arg2 << 2)) * 0x2C);
+    temp_16 = temp_2_2 + (*(s32 *)(temp_2 + (arg1 << 2)) * 0x2C);
+    if (temp_7 != 0) {
+        temp_6 = M2C_FIELD(arg0, void **, 0x6A40);
+        temp_2_3 = M2C_FIELD(temp_6, void **, 0x4C);
+        M2C_FIELD(temp_2_3, M2C_UNK (**)(void *, s32, void *, s8), 0xE4)((void *)temp_6 + M2C_FIELD(temp_2_3, s16 *, 0xE0), M2C_FIELD(temp_16, s32 *, 0x28), temp_6, temp_7);
+        temp_6_2 = M2C_FIELD(arg0, void **, 0x6A44);
+        temp_2_4 = M2C_FIELD(temp_6_2, void **, 0x4C);
+        M2C_FIELD(temp_2_4, M2C_UNK (**)(void *, s32, void *), 0xE4)((void *)temp_6_2 + M2C_FIELD(temp_2_4, s16 *, 0xE0), M2C_FIELD(temp_19, s32 *, 0x28), temp_6_2);
+        temp_17 = M2C_FIELD(arg0, void **, 0x6A40);
+        temp_16_2 = M2C_FIELD(temp_17, void **, 0x4C);
+        temp_16_3 = temp_16_2 + 0x198;
+        temp_17_2 = (void *)temp_17 + M2C_FIELD(temp_16_2, s16 *, 0x198);
+        M2C_FIELD(temp_16_3, M2C_UNK (**)(void *, f32), 4)(temp_17_2, func_003607A8__003617A4((s32) temp_16));
+        temp_17_3 = M2C_FIELD(arg0, void **, 0x6A44);
+        temp_16_4 = M2C_FIELD(temp_17_3, void **, 0x4C);
+        temp_16_5 = temp_16_4 + 0x198;
+        temp_17_4 = (void *)temp_17_3 + M2C_FIELD(temp_16_4, s16 *, 0x198);
+        M2C_FIELD(temp_16_5, M2C_UNK (**)(void *, f32), 4)(temp_17_4, func_003607A8__003617A4((s32) temp_19));
+        func_0034BE34__003617A4(M2C_FIELD(arg0, void **, 0x69F4), 0, 0);
+    } else {
+        temp_6_3 = M2C_FIELD(arg0, void **, 0x6A44);
+        temp_2_5 = M2C_FIELD(temp_6_3, void **, 0x4C);
+        M2C_FIELD(temp_2_5, M2C_UNK (**)(void *, s32, void *, s8), 0xE4)((void *)temp_6_3 + M2C_FIELD(temp_2_5, s16 *, 0xE0), M2C_FIELD(temp_16, s32 *, 0x28), temp_6_3, temp_7);
+        temp_6_4 = M2C_FIELD(arg0, void **, 0x6A40);
+        temp_2_6 = M2C_FIELD(temp_6_4, void **, 0x4C);
+        M2C_FIELD(temp_2_6, M2C_UNK (**)(void *, s32, void *), 0xE4)((void *)temp_6_4 + M2C_FIELD(temp_2_6, s16 *, 0xE0), M2C_FIELD(temp_19, s32 *, 0x28), temp_6_4);
+        temp_17_5 = M2C_FIELD(arg0, void **, 0x6A44);
+        temp_16_6 = M2C_FIELD(temp_17_5, void **, 0x4C);
+        temp_16_7 = temp_16_6 + 0x198;
+        temp_17_6 = (void *)temp_17_5 + M2C_FIELD(temp_16_6, s16 *, 0x198);
+        M2C_FIELD(temp_16_7, M2C_UNK (**)(void *, f32), 4)(temp_17_6, func_003607A8__003617A4((s32) temp_16));
+        temp_17_7 = M2C_FIELD(arg0, void **, 0x6A40);
+        temp_16_8 = M2C_FIELD(temp_17_7, void **, 0x4C);
+        temp_16_9 = temp_16_8 + 0x198;
+        temp_17_8 = (void *)temp_17_7 + M2C_FIELD(temp_16_8, s16 *, 0x198);
+        M2C_FIELD(temp_16_9, M2C_UNK (**)(void *, f32), 4)(temp_17_8, func_003607A8__003617A4((s32) temp_19));
+        func_0034BE34__003617A4(M2C_FIELD(arg0, void **, 0x69F4), 1, 0);
+    }
+    if (M2C_FIELD(arg0, s8 *, 0x6AC3) != 0) {
+        M2C_FIELD(arg0, s8 *, 0x6AC3) = 0;
+        return;
+    }
+    M2C_FIELD(arg0, s8 *, 0x6AC3) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003617A4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

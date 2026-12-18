@@ -922,7 +922,40 @@ extern "C" void func_005178C0(u32 **pp, s32 a, s32 b) {
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005178C0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 179/179 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" void func_00504738__00517918(s32, s32, s32, s32, s32, s32) __asm__("func_00504738");
+extern "C" u64 D_0060A510__00517918 __asm__("D_0060A510");
+extern "C" s32 D_00611EC4__00517918 __asm__("D_00611EC4");
+extern "C" s32 D_00611FC0__00517918 __asm__("D_00611FC0");
+
+extern "C" void func_00517918() {
+    u32 temp_4;
+    u64 var_2;
+    u64 var_3;
+
+    temp_4 = M2C_MFC0(9);
+    if (temp_4 >= (u32) ((s64) (D_0060A510__00517918 << 0x20) >> 0x20)) {
+        goto block_2;
+    }
+    goto block_4;
+block_2:
+    var_3 = ((u64) D_0060A510__00517918 >> 0x20) << 0x20;
+    var_2 = (u64) ((s64) temp_4 << 0x20) >> 0x20;
+    goto block_5;
+block_4:
+    var_3 = (u64) ((s64) temp_4 << 0x20) >> 0x20;
+    var_2 = (((u64) D_0060A510__00517918 >> 0x20) + 1) << 0x20;
+block_5:
+    D_00611EC4__00517918 = (s32) ((s64) ((var_2 | var_3) << 0x20) >> 0x20);
+    D_00611FC0__00517918 = 1;
+    func_00504738__00517918((s32)0, (s32)0, (s32)0, (s32)0, (s32)0, (s32)0);
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517918);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 45/45 seeds, cover 1.00 */

@@ -1131,7 +1131,77 @@ extern "C" int func_003C926C(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 197/197 seeds, cover 1.00 */
+/* m2c --context */
+extern "C" s32 func_003AB3CC__003C9274(void *, void *) __asm__("func_003AB3CC");
+extern "C" void func_003C9274(s32 arg0, s32 arg1, s32 arg2, s64 arg3, s32 arg4) {
+    s64 sp0;
+    M2C_UNK sp10[4];
+    s32 temp_16;
+    s32 temp_20;
+    s32 temp_2_2;
+    s32 temp_4_2;
+    s32 var_16;
+    s32 var_16_2;
+    s32 var_17;
+    s32 var_18;
+    s32 var_4;
+    u32 temp_2;
+    void *temp_17;
+    void *temp_4;
+
+    var_17 = arg1;
+    temp_20 = var_17;
+    var_16 = (temp_20 * 2) + 2;
+    sp0 = arg3;
+    if (var_16 >= arg2) {
+        goto block_3;
+    }
+    var_4 = var_16 * 8;
+loop_2:
+    temp_4 = var_4 + arg0;
+    temp_4_2 = (var_17 * 8) + arg0;
+    temp_16 = (func_003AB3CC__003C9274(temp_4, temp_4 - 8) != 0) ? (var_16 - 1) : var_16;
+    var_17 = temp_16;
+    var_16 = (var_17 + 1) * 2;
+    M2C_UFIELD(temp_4_2, 0) = M2C_UFIELD(((temp_16 * 8) + arg0), 0);
+    var_4 = var_16 * 8;
+    if (var_16 < arg2) {
+        goto loop_2;
+    }
+block_3:
+    if (var_16 != arg2) {
+        goto block_5;
+    }
+    M2C_UFIELD(((var_17 * 8) + arg0), 0) = M2C_UFIELD(((var_16 * 8) + arg0), -8);
+    var_17 = var_16 - 1;
+block_5:
+    M2C_ULD(sp10[0]) = M2C_ULD(sp0);
+    var_16_2 = var_17;
+    temp_2 = var_16_2 - 1;
+    var_18 = (s32) (temp_2 + (temp_2 >> 0x1F)) >> 1;
+    goto loop_7;
+block_6:
+    temp_2_2 = (var_16_2 * 8) + arg0;
+    var_16_2 = var_18;
+    M2C_UFIELD(temp_2_2, 0) = M2C_UFIELD(temp_17, 0);
+    var_18 = (s32) (var_16_2 - 1) / 2;
+loop_7:
+    if (temp_20 >= var_16_2) {
+        goto block_9;
+    }
+    temp_17 = (var_18 * 8) + arg0;
+    if (func_003AB3CC__003C9274(temp_17, sp10) != 0) {
+        goto block_6;
+    }
+block_9:
+    M2C_UFIELD(((var_16_2 * 8) + arg0), 0) = M2C_ULD(sp10[0]);
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9274);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 79/79 seeds, cover 1.00 */
