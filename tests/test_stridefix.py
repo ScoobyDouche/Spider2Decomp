@@ -45,3 +45,39 @@ class StrideFix(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FloatFixes(unittest.TestCase):
+    def test_float_args(self):
+        cpp = ('extern "C" s32 func_00411D94__X(s32, s32) __asm__("func_00411D94");\n'
+               'void f(void) {\n  float fVar1;\n  s32 n;\n  func_00411D94__X(fVar1, n);\n}\n')
+        r = S.float_args(cpp, {"func_00411D94": [1, 1]})
+        self.assertIn("func_00411D94__X(f32, s32)", r)
+        self.assertIsNone(S.float_args(cpp, {"func_00411D94": [2, 0]}))   # callee takes no float
+
+    def test_float_stores(self):
+        cpp = "void f(void) {\n  float fVar1;\n  u32 *puVar1;\n  u32 n;\n  puVar1[4] = fVar1;\n  puVar1[5] = n;\n}\n"
+        r = S.float_stores(cpp)
+        self.assertIn("((f32 *)puVar1)[4] = fVar1;", r)
+        self.assertIn("  puVar1[5] = n;", r)
+
+    def test_scaled_index(self):
+        cpp = "void f(s32 a) {\n    s32 t;\n    t = i * 4;\n    x = *(M2C_FIELD(a, void ***, 0x28) + t);\n}\n"
+        r = S.scaled_index(cpp)
+        self.assertIn("*((void ***)((u8 *)M2C_FIELD(a, void ***, 0x28) + t))", r)
+
+    def test_float_param_of_int_callee(self):
+        cpp = ('extern "C" bool func_003FC2C8__X(s32, float, s32) __asm__("func_003FC2C8");\n'
+               'void f(void) {\n  func_003FC2C8__X(0, 0x4003, 0);\n}\n')
+        r = S.float_args(cpp, {"func_003FC2C8": [3, 0]})
+        self.assertIn("func_003FC2C8__X(s32, s32, s32)", r)
+
+
+class GhidraFrame(unittest.TestCase):
+    def test_locals_at_frame_offsets(self):
+        import stackfix
+        cpp = "void f() {\n  int *piStack_10;\n  float fStack_8;\n  g(a,\n    fStack_8);\n}\n"
+        r = stackfix.ghidra_frame(cpp, 0x20)
+        self.assertIn("int * &piStack_10 = *(int * *)(_sm2f + 0x10);", r)
+        self.assertIn("float &fStack_8 = *(float *)(_sm2f + 0x18);", r)
+        self.assertIn("    fStack_8);", r)          # a continuation line is no declaration

@@ -545,7 +545,66 @@ block_9:
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219400);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 1.00, ARM pass (2026-12-18) */
+extern "C" s32 func_00218FBC__00219504(void *, f32 *, s32 *, void *, s32 *, f32 *) __asm__("func_00218FBC");
+
+extern "C" void *func_00219504(void *arg0, f32 *arg1, s32 *arg2, s32 arg3, void *arg4) {
+    u8 _sm2f[0x20] __attribute__((aligned(16)));
+    s32 &sp = *(s32 *)(_sm2f + 0x0);
+    void * &sp0 = *(void * *)(_sm2f + 0x0);
+    s32 &sp4 = *(s32 *)(_sm2f + 0x4);
+    f32 &sp8 = *(f32 *)(_sm2f + 0x8);
+    s32 var_18;
+    s32 var_23;
+    void *temp_19;
+    void *temp_3;
+    void *var_16;
+    void *var_2;
+
+    var_18 = 0;
+    var_23 = 0;
+    sp0 = NULL;
+    sp4 = 0;
+    sp8 = 3.4028235e38f;
+    if (arg4 != NULL) {
+        if (func_00218FBC__00219504(arg4, arg1, arg2, (arg3 != 0) ? (void *)&sp0 : NULL, &sp4, &sp8) != 0) {
+            return arg4;
+        }
+        goto block_11;
+    }
+    temp_19 = arg0 + 0x40;
+    var_16 = temp_19;
+loop_5:
+    if (var_18 < M2C_FIELD(arg0, s32 *, 0x14)) {
+        M2C_FIELD(arg0, void **, 0x10) = temp_19;
+        if (func_00218FBC__00219504(var_16, arg1, arg2, (arg3 != 0) ? (void *)&sp0 : NULL, &sp4, &sp8) == 0) {
+            var_16 += 0x34;
+            var_18 += 1;
+            goto loop_5;
+        }
+        var_23 = 1;
+    }
+    if (var_23 == 0) {
+block_11:
+        var_2 = NULL;
+        if (arg3 != 0) {
+            if (arg2 != NULL) {
+                *arg2 = sp4;
+            }
+            return sp0;
+        }
+        
+        return var_2;
+    }
+    temp_3 = arg0 + 0x40;
+    M2C_FIELD(arg0, void **, 0x10) = temp_3;
+    var_2 = temp_3 + (var_18 * 0x34);
+    return var_2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_00219504);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.82 */

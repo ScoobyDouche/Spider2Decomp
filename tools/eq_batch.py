@@ -101,6 +101,15 @@ def cast_u8_assignments(cpp, tries=6):
     return cpp
 
 
+def _frame_size(name):
+    """The function's stack frame size from its prologue (`addiu $29, $29, -N`), or 0."""
+    for f in glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s")):
+        m = re.search(r"addiu\s+\$29, \$29, -(0x[0-9A-Fa-f]+|\d+)", Path(f).read_text())
+        if m:
+            return int(m.group(1), 0)
+    return 0
+
+
 def _variants(item):
     """One function's drafts with their fixed-up variants, best first, distinct texts only."""
     n, lst = item
@@ -134,6 +143,14 @@ def _variants(item):
             v = None
         if v:
             over.append((rank, src + "+overlay", v))
+        # Ghidra's xStack_X locals at their real frame offsets (stackfix.ghidra_frame, func_001587E8)
+        if cpp.lstrip().startswith("/* ghidra"):
+            try:
+                v = S.ghidra_frame(cpp, _frame_size(n))
+            except Exception:
+                v = None
+            if v:
+                over.append((rank, src + "+gframe", v))
     if VARIANTS_ONLY:                  # the plain drafts failed before: only the fixed ones
         lst[:] = framed + over
     else:
@@ -145,6 +162,7 @@ def _variants(item):
     for rank, src, cpp in lst:
         try:
             v = SF.fix(cpp)
+            v = SF.scaled_index(v or cpp) or v
         except Exception:
             v = None
         if v:
@@ -162,6 +180,19 @@ def _variants(item):
             seen.add(cpp)
             keep.append((rank, src, cpp))
     return n, keep[:MAX_DRAFTS]
+
+
+_ARITY = []
+
+
+def _arity():
+    """build/arity.json, {func: [ints, floats]}, read once."""
+    if not _ARITY:
+        try:
+            _ARITY.append(json.loads((ROOT / "build/arity.json").read_text()))
+        except (OSError, ValueError):
+            _ARITY.append({})
+    return _ARITY[0]
 
 
 def drafts(names, maxdist):
@@ -184,6 +215,9 @@ def drafts(names, maxdist):
                 cpp = e["cpp"]
                 if cpp.lstrip().startswith("/* ghidra"):      # surveys made before single_float
                     cpp = G.single_float(cpp)
+                    # floats Ghidra handed to int params/arrays (fptoui: no_compile, 2026-12-18)
+                    cpp = SF.float_args(cpp, _arity()) or cpp
+                    cpp = SF.float_stores(cpp) or cpp
                 # surveys older than m2c_batch.fix_this_adjust scale a virtual
                 # call's `this` delta by the pointer's type (2026-12-09)
                 fixed = fix_soft_double(M.fix_this_adjust(cpp))

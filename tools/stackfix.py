@@ -26,7 +26,7 @@ import ghidra_frame
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = {"s8": 1, "u8": 1, "char": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "int": 4, "f32": 4,
          "M2C_UNK": 4, "M2C_UNK32": 4, "s64": 8, "u64": 8, "f64": 8, "void": 4}
-DECL = re.compile(r"^(\s+)([A-Za-z_]\w*)\s*(\**)\s*(sp([0-9A-F]*))(?:\[(0x[0-9A-Fa-f]+|\d+)\])?;[ \t]*$", re.M)
+DECL = re.compile(r"^(\s+)(?!return\b)([A-Za-z_]\w*)\s*(\**)\s*(sp([0-9A-F]*))(?:\[(0x[0-9A-Fa-f]+|\d+)\])?;[ \t]*$", re.M)
 SAVE = re.compile(r"\b(?:sd|sq|swc1|sdc1)\s+\$(?:1[6-9]|2[0-3]|30|31|f2[0-9]|f3[01]), (0x[0-9A-F]+|\d+)\(\$29\)")
 
 
@@ -108,4 +108,34 @@ def overlay(cpp):
         out = out[:d.start()] + rep + out[d.end():]
     first = ds[0]
     size = (end + 15) // 16 * 16 + 16
+    return out[:first.start()] + f"{first.group(1)}u8 _sm2f[0x{size:X}] __attribute__((aligned(16)));\n" + out[first.start():]
+
+
+
+GSTACK = re.compile(r"^([ \t]+)((?:unsigned\s+)?[A-Za-z_]\w*)(?:[ \t]+|[ \t]*(?=\*))(\**)[ \t]*(\w*Stack_([0-9a-f]+))(?:[ \t]*\[(0x[0-9a-fA-F]+|\d+)\])?;[ \t]*$", re.M)
+GSIZES = dict(SIZES, float=4, uint=4, ushort=2, short=2, byte=1, char=1, double=8, longlong=8, ulonglong=8,
+              undefined=1, undefined1=1, undefined2=2, undefined4=4, undefined8=8)
+
+
+def ghidra_frame(cpp, frame):
+    """Ghidra's `T xStack_X;` locals as views into one frame buffer at their real offsets
+    (frame - X, `frame` the asm's stack size): a callee handed &fStack_120 reads the vector
+    Ghidra split into fStack_120/11c/118, and whatever the original kept after it
+    (func_001587E8). None when there are none or one doesn't fit."""
+    ds = list(GSTACK.finditer(cpp))
+    if not ds:
+        return None
+    for d in ds:
+        if int(d.group(5), 16) > frame:
+            return None
+    out = cpp
+    for d in reversed(ds):
+        ind, t, stars, v, x, n = d.groups()
+        off = frame - int(x, 16)
+        T = f"{t} {stars}".strip()
+        rep = (f"{ind}{T} (&{v})[{n}] = *({T} (*)[{n}])(_sm2f + 0x{off:X});" if n
+               else f"{ind}{T} &{v} = *({T} *)(_sm2f + 0x{off:X});")
+        out = out[:d.start()] + rep + out[d.end():]
+    first = ds[0]
+    size = (frame + 15) // 16 * 16
     return out[:first.start()] + f"{first.group(1)}u8 _sm2f[0x{size:X}] __attribute__((aligned(16)));\n" + out[first.start():]

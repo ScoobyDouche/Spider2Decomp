@@ -76,6 +76,128 @@ def madd_order(cpp):
     return out if out != cpp else None
 
 
+_INT_T = re.compile(r"(?:const\s+)?(?:u8|s8|u16|s16|u32|s32|int|uint|undefined4|M2C_UNK|M2C_UNK32|unsigned(?: int)?|long)")
+
+
+def _args(s):
+    """Top-level comma-separated pieces of s."""
+    out, d, start = [], 0, 0
+    for i, c in enumerate(s):
+        if c in "([{":
+            d += 1
+        elif c in ")]}":
+            d -= 1
+        elif c == "," and d == 0:
+            out.append(s[start:i]); start = i + 1
+    if s.strip():
+        out.append(s[start:])
+    return [a.strip() for a in out]
+
+
+def _call_args(cpp, alias):
+    """[(args start, args end)] of each call alias(...) in cpp (declarations skipped)."""
+    out = []
+    for m in re.finditer(rf"\b{re.escape(alias)}\(", cpp):
+        line = cpp[cpp.rfind("\n", 0, m.start()) + 1:m.start()]
+        if "extern" in line:
+            continue
+        i, d = m.end(), 1
+        while d and i < len(cpp):
+            d += {"(": 1, ")": -1}.get(cpp[i], 0)
+            i += 1
+        out.append((m.end(), i - 1))
+    return out
+
+
+def float_args(cpp, arity):
+    """A float passed where the callee's prototype says integer (Ghidra types a callee's float
+    params from a caller that never touched them): gcc converts it with fptoui, which nothing links
+    (2026-12-18: 5 of the last no_compile drafts). Those params retyped f32 when the callee takes
+    that many floats ({func: [ints, floats]}, build/arity.json); EABI passes floats in $f12.. in
+    order whatever their place among the ints. None if nothing changed."""
+    fl = set(re.findall(r"\b(?:float|f32)\s+\**\s*(\w+)\s*[;,)=\[]", cpp))
+    fl = {n for n in fl if not re.search(rf"\b(?:float|f32)\s*\*+\s*{n}\b", cpp)}
+
+    def is_float(a):
+        a = a.strip()
+        if re.match(r"\(\s*(?:s32|u32|int|uint|s16|u16|s8|u8|void\s*\*)\s*\)", a):
+            return False
+        if re.match(r"\(\s*(?:float|f32)\s*\)", a) or re.fullmatch(r"-?\d+\.\d*f?", a):
+            return True
+        if re.search(r"M2C_FIELD\([^,]*,\s*f32 \*,", a) or re.match(r"\*\s*\(\s*(?:float|f32)\s*\*\s*\)", a):
+            return True
+        if "&" in a or "[" in a:
+            return False
+        return any(w in fl for w in re.findall(r"\b[A-Za-z_]\w*\b", a))
+
+    out = cpp
+    for m in re.finditer(r'(extern "C" [^;(]*?\b(\w+)\()([^;()]*)(\) __asm__\("(func_[0-9A-F]{8})"\);)', cpp):
+        a = arity.get(m.group(5))
+        params = _args(m.group(3))
+        if a and not a[1] and any(re.fullmatch(r"(?:float|f32)(?:\s+\w+)?", p) for p in params):
+            # the reverse: a callee that takes no floats, a param Ghidra typed float
+            # (func_001587E8: 0x4003 went to $f12 for func_003FC2C8's $a1)
+            new = ", ".join("s32" if re.fullmatch(r"(?:float|f32)(?:\s+\w+)?", p) else p for p in params)
+            out = out.replace(m.group(0), m.group(1) + new + m.group(4), 1)
+            continue
+        if not a or not a[1]:
+            continue
+        if not params or params == ["void"] or "..." in params:
+            continue
+        have = sum(1 for p in params if re.fullmatch(r"(?:float|f32)(?:\s+\w+)?", p))
+        mark = set()
+        for s, e in _call_args(cpp, m.group(2)):
+            for i, arg in enumerate(_args(cpp[s:e])):
+                if i < len(params) and _INT_T.fullmatch(re.sub(r"\s+\w+$", "", params[i]) if " " in params[i] and not params[i].startswith(("unsigned", "const")) else params[i]) and is_float(arg):
+                    mark.add(i)
+        if not mark or have + len(mark) > a[1]:
+            continue
+        new = ", ".join("f32" if i in mark else p for i, p in enumerate(params))
+        out = out.replace(m.group(0), m.group(1) + new + m.group(4), 1)
+    return out if out != cpp else None
+
+
+def float_stores(cpp):
+    """`p[i] = <float>;` into an integer array (Ghidra's `u32 *puVar1` over a struct with float
+    fields): C converts the value (fptoui, which nothing links) where the asm copies its bits
+    (swc1). Stored through an f32 view instead. None if nothing changed."""
+    fl = set(re.findall(r"\b(?:float|f32)\s+(\w+)\s*[;,)=\[]", cpp))
+    ip = set(re.findall(r"\b(?:u32|uint|undefined4|s32|int)\s*\*\s*(\w+)\s*[;,)=]", cpp))
+
+    def is_float(a):
+        a = a.strip()
+        if re.match(r"\(\s*(?:s32|u32|int|uint|s16|u16|s8|u8)\s*\)", a) and not re.match(r"\([^()]*\)\s*\w+\s*[-+*/]", a):
+            return False
+        if re.match(r"\(\s*(?:float|f32)\s*\)", a) or re.fullmatch(r"-?\d+\.\d*f?", a):
+            return True
+        if re.search(r"\*\s*\(\s*(?:float|f32)\s*\*\s*\)", a):
+            return True
+        return any(w in fl for w in re.findall(r"\b[A-Za-z_]\w*\b", re.sub(r"\[[^\]]*\]", "", a)))
+
+    def sub(m):
+        v, idx, rhs = m.group(2), m.group(3), m.group(4)
+        if v not in ip or not is_float(rhs):
+            return m.group(0)
+        return f"{m.group(1)}((f32 *){v})[{idx}] = {rhs};"
+    out = re.sub(r"^(\s*)(\w+)\[([^\]]+)\] = ([^;]+);", sub, cpp, flags=re.M)
+    out = re.sub(r"^(\s*)\*(\w+) = ([^;]+);",
+                 lambda m: (f"{m.group(1)}*(f32 *){m.group(2)} = {m.group(3)};"
+                            if m.group(2) in ip and is_float(m.group(3)) else m.group(0)), out, flags=re.M)
+    return out if out != cpp else None
+
+
+def scaled_index(cpp):
+    """`t = i * 4; ... *(M2C_FIELD(p, void ***, 0x28) + t)`: m2c keeps the asm's byte offset in t
+    and adds it to a typed pointer, so it is scaled again (func_00302A60: 16-byte steps through
+    a pointer array, a MemoryFault). The addition done in bytes instead. None if nothing changed."""
+    vs = set(re.findall(r"^\s*(\w+) = \w+ \* (?:4|0x4);", cpp, re.M))
+    if not vs:
+        return None
+    pat = re.compile(r"\((M2C_FIELD\([^()]*?, (\w+ \*+)\*, [^()]*?\)) \+ (" + "|".join(sorted(vs)) + r")\)")
+    out = pat.sub(lambda m: f"(({m.group(2)}*)((u8 *){m.group(1)} + {m.group(3)}))", cpp)
+    return out if out != cpp else None
+
+
 if __name__ == "__main__":
     import sys
     t = open(sys.argv[1]).read()
