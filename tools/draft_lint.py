@@ -50,6 +50,8 @@ def insns(name):
         m = re.search(r"\*/\s+(\S+)\s+(.*)$", l)
         if m:
             out.append((m[1], [x.strip() for x in m[2].split(",")]))
+        elif re.match(r"\s*\.L[0-9A-F]+:", l):
+            out.append(("label", []))
     return out
 
 
@@ -118,6 +120,55 @@ def stack_args(I):
     return out
 
 
+NO_WRITE = re.compile(r"(s[bhwdq]|swc1|sdc1|swl|swr|sdl|sdr|b\w*|j|jr|jal|jalr|mt\w*|ctc\w*|nop|syscall|break|c\.\w+)$")
+ARG = {f"${4 + k}": k for k in range(8)}
+
+
+def arg_sets(I):
+    """{callee address: [the run of argument registers $a0.. set since the previous call, per call
+    site]}: a register counts if an instruction writes it between the previous call and the jal's
+    delay slot, and the run stops at the first one not set"""
+    out = {}
+    for i, (op, a) in enumerate(I):
+        if op != "jal" or not a or not a[0].startswith("func_"):
+            continue
+        got, skip = set(), False
+        # back to the previous call, branch or label: what this path set (a delay slot belongs to its jump)
+        for op2, a2 in I[max(0, i - 24):i] + I[i + 1:i + 2]:
+            if skip:
+                skip = False
+                got = set()
+            elif op2 == "label":
+                got = set()
+            elif op2 in ("jal", "jalr", "j", "b", "jr") or op2.startswith("b") and op2 not in ("break",):
+                got, skip = set(), True
+            elif a2 and not NO_WRITE.match(op2) and a2[0] in ARG:
+                got.add(ARG[a2[0]])
+            elif op2.startswith("mtc1") or op2 == "mfc1":
+                if op2 == "mfc1" and a2 and a2[0] in ARG:
+                    got.add(ARG[a2[0]])
+        run = 0
+        while run in got:
+            run += 1
+        out.setdefault(a[0][5:], []).append(set(range(run)))
+    return out
+
+
+_AR = {}
+
+
+def arity_ints():
+    """{callee address: integer argument registers it reads} (tools/arity.py's build/arity.json)"""
+    if not _AR:
+        import json
+        try:
+            for k, v in json.loads((ROOT / "build/arity.json").read_text()).items():
+                _AR[k[5:]] = v[0] if isinstance(v, list) else v
+        except (OSError, ValueError):
+            pass
+    return _AR
+
+
 _SA = {}
 
 
@@ -154,6 +205,18 @@ def lint(name, cpp):
                         hits.append(("stack-arg", f"{alias}: passes {ia[8]} as the 9th argument where the "
                                                   f"original stores {stores[0]}"))
                         break
+    # short-call
+    ar = arity_ints()
+    for callee, sets in arg_sets(I).items():
+        want = min(len(s) for s in sets)          # set at every call site
+        need = min(want, ar.get(callee, 0))
+        for alias, ps in D.get(callee, []):
+            if "..." in ps:
+                continue
+            nints = sum(1 for p in ps if not is_float(p))
+            if nints < need:
+                hits.append(("short-call", f"{alias}: the original sets $a0-$a{need - 1} for func_{callee}, "
+                                           f"which reads {ar[callee]}, but the prototype takes {nints}"))
     # empty-loop
     for m in re.finditer(r"(\w+) = (\w+) \+ (0x[0-9A-Fa-f]+|\d+);\s*do \{\s*\1 \+= \3;\s*\} while \(\1 != \w+\);", cpp):
         hits.append(("empty-loop", f"`{m[0][:50]}...`: the original's first test is {m[2]} + {m[3]}; start at {m[1]} = {m[2]}"))

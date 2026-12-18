@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autodecomp as A
 import eqcheck as Q
 import ghidra2cpp as G
+import stridefix as SF
 import m2c_batch as M
 import vu0port as V
 import stackfix as S
@@ -122,6 +123,17 @@ def _variants(item):
     else:
         lst[:0] = framed
         lst += over
+    # a hand-rolled vector's pointer strides (tools/stridefix.py): a draft with the pattern fails
+    # as it is, so its rewrite goes first at the same rank
+    strided = []
+    for rank, src, cpp in lst:
+        try:
+            v = SF.fix(cpp)
+        except Exception:
+            v = None
+        if v:
+            strided.append((rank, src + "+stride", v))
+    lst[:0] = strided
     seen, keep = set(), []
     for rank, src, cpp in sorted(lst, key=lambda x: x[0]):
         if cpp not in seen:

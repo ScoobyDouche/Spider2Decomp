@@ -1520,7 +1520,72 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218178);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_00639200);
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 1.00, ARM pass (2026-12-18) */
+extern "C" void func_002180E4__00218200(s32, s32, f32 *, f32 *) __asm__("func_002180E4");
+extern "C" s32 func_00218508__00218200(s32, s32) __asm__("func_00218508");
+extern "C" s64 func_0059F300__00218200(s64, s64) __asm__("func_0059F300");
+extern "C" s32 func_0059F890__00218200(s64, s64) __asm__("func_0059F890");
+extern "C" f32 func_0059FB00__00218200(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__00218200(f32) __asm__("func_0059FDF0");
+extern "C" s32 D_00639200__00218200[4] __asm__("D_00639200");
+extern "C" f32 D_00639210__00218200 __asm__("D_00639210");
+extern "C" f32 D_00639214__00218200 __asm__("D_00639214");
+
+/* the midpoint of the middle two of four corner points, sorted along their longest axis */
+extern "C" f32 *func_00218200(f32 *arg0, s32 arg1, s32 arg2) {
+    u8 _sm2f[0x90] __attribute__((aligned(16)));
+    f32 *pt = (f32 *)(_sm2f + 0x0);           /* four points: 0x0, 0xC, 0x18, 0x24 */
+    f32 *d = (f32 *)(_sm2f + 0x30);
+    s32 *idx = (s32 *)(_sm2f + 0x40);
+    s32 ia, ib, axis, i, j, t;
+    s64 x;
+    f32 best, f, k, *p, *q;
+
+    ia = func_00218508__00218200(arg1, arg2);
+    ib = func_00218508__00218200(arg2, arg1);
+    func_002180E4__00218200(arg1, ia, pt, pt + 3);
+    best = D_00639210__00218200;
+    func_002180E4__00218200(arg2, ib, pt + 6, pt + 9);
+    axis = 0;
+    d[0] = pt[3] - pt[0];
+    d[1] = pt[4] - pt[1];
+    d[2] = pt[5] - pt[2];
+    for (i = 0; i < 3; i++) {
+        x = func_0059FDF0__00218200(d[i]);
+        if (func_0059F890__00218200(x, 0) < 0) {
+            x = func_0059F300__00218200(0, x);
+        }
+        f = func_0059FB00__00218200(x);
+        if (best < f) {
+            best = f;
+            axis = i;
+        }
+    }
+    idx[0] = D_00639200__00218200[0];
+    idx[1] = D_00639200__00218200[1];
+    idx[2] = D_00639200__00218200[2];
+    idx[3] = D_00639200__00218200[3];
+    for (i = 0; i < 4; i++) {
+        for (j = i + 1; j < 4; j++) {
+            if (!(pt[idx[i] * 3 + axis] < pt[idx[j] * 3 + axis])) {
+                t = idx[i];
+                idx[i] = idx[j];
+                idx[j] = t;
+            }
+        }
+    }
+    p = pt + idx[1] * 3;
+    q = pt + idx[2] * 3;
+    k = D_00639214__00218200;
+    arg0[2] = (p[2] + q[2]) * k;
+    arg0[0] = (p[0] + q[0]) * k;
+    arg0[1] = (p[1] + q[1]) * k;
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218200);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 129/129 seeds, cover 0.93 */

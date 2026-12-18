@@ -1082,7 +1082,7 @@ struct code_00443D1C {
 };
 extern "C" void func_001395AC__00443D1C(void *, s32) __asm__("func_001395AC");
 extern "C" s32 * func_00139810__00443D1C(s32) __asm__("func_00139810");
-extern "C" s32 func_003C7EA0__00443D1C() __asm__("func_003C7EA0");
+extern "C" s32 func_003C7EA0__00443D1C(u32) __asm__("func_003C7EA0");
 extern "C" void func_003C7EF0__00443D1C(s32) __asm__("func_003C7EF0");
 
 extern "C" s32 func_00443D1C(void *param_1,void *param_2,void *param_3) {
@@ -1136,7 +1136,7 @@ extern "C" s32 func_00443D1C(void *param_1,void *param_2,void *param_3) {
           puVar11 = puVar6;
         }
         else {
-          puVar6 = (u32 *)func_003C7EA0__00443D1C();
+          puVar6 = (u32 *)func_003C7EA0__00443D1C(iVar13 * 0xc);
           puVar7 = *(u32 **)param_3;
           puVar11 = puVar6;
         }
@@ -1230,7 +1230,7 @@ struct code_00443FB4 {
 };
 extern "C" void func_001395AC__00443FB4(void *, s32) __asm__("func_001395AC");
 extern "C" s32 * func_00139810__00443FB4(s32) __asm__("func_00139810");
-extern "C" s32 func_003C7EA0__00443FB4() __asm__("func_003C7EA0");
+extern "C" s32 func_003C7EA0__00443FB4(u32) __asm__("func_003C7EA0");
 extern "C" void func_003C7EF0__00443FB4(s32) __asm__("func_003C7EF0");
 
 extern "C" s32 func_00443FB4(void *param_1,void *param_2,void *param_3) {
@@ -1284,7 +1284,7 @@ extern "C" s32 func_00443FB4(void *param_1,void *param_2,void *param_3) {
           puVar7 = *(u32 **)param_3;
         }
         else {
-          puVar4 = (u32 *)func_003C7EA0__00443FB4();
+          puVar4 = (u32 *)func_003C7EA0__00443FB4(iVar15 * 0x18);
           puVar7 = *(u32 **)param_3;
         }
         puVar13 = puVar4;

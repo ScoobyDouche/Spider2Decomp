@@ -2,7 +2,356 @@
 #include "m2c_macros.h"
 #include "game/ai_locomotion.h"
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 0.94, ARM pass (2026-12-18) */
+extern "C" M2C_UNK func_003B2608__00143FC8(s64 *, M2C_UNK *, M2C_UNK) __asm__("func_003B2608");
+extern "C" M2C_UNK D_00629318__00143FC8 __asm__("D_00629318");
+extern "C" M2C_UNK D_00629328__00143FC8 __asm__("D_00629328");
+extern "C" M2C_UNK D_00629338__00143FC8 __asm__("D_00629338");
+extern "C" M2C_UNK D_00629348__00143FC8 __asm__("D_00629348");
+extern "C" M2C_UNK D_00629360__00143FC8 __asm__("D_00629360");
+extern "C" M2C_UNK D_00629378__00143FC8 __asm__("D_00629378");
+extern "C" M2C_UNK D_00629388__00143FC8 __asm__("D_00629388");
+extern "C" M2C_UNK D_00629398__00143FC8 __asm__("D_00629398");
+extern "C" M2C_UNK D_006293A8__00143FC8 __asm__("D_006293A8");
+extern "C" M2C_UNK D_006293B8__00143FC8 __asm__("D_006293B8");
+extern "C" M2C_UNK D_006293C8__00143FC8 __asm__("D_006293C8");
+extern "C" M2C_UNK D_006293D8__00143FC8 __asm__("D_006293D8");
+
+extern "C" s32 func_00143FC8(void *arg0, s64 *arg1, f32 *arg2) {
+    u8 _sm2f[0x30] __attribute__((aligned(16)));
+    s64 (&sp)[4] = *(s64 (*)[4])(_sm2f + 0x0);
+    f32 var_f0;
+    f32 var_f0_3;
+    f32 var_f1;
+    s32 temp_2;
+    s32 var_2;
+    s32 var_2_10;
+    s32 var_2_11;
+    s32 var_2_12;
+    s32 var_2_2;
+    s32 var_2_3;
+    s32 var_2_4;
+    s32 var_2_5;
+    s32 var_2_6;
+    s32 var_2_7;
+    s32 var_2_8;
+    s32 var_2_9;
+    s32 var_f0_2;
+    s64 *var_4;
+    s64 *var_4_10;
+    s64 *var_4_11;
+    s64 *var_4_12;
+    s64 *var_4_2;
+    s64 *var_4_3;
+    s64 *var_4_4;
+    s64 *var_4_5;
+    s64 *var_4_6;
+    s64 *var_4_7;
+    s64 *var_4_8;
+    s64 *var_4_9;
+    s64 *var_5;
+    s64 *var_5_10;
+    s64 *var_5_11;
+    s64 *var_5_12;
+    s64 *var_5_2;
+    s64 *var_5_3;
+    s64 *var_5_4;
+    s64 *var_5_5;
+    s64 *var_5_6;
+    s64 *var_5_7;
+    s64 *var_5_8;
+    s64 *var_5_9;
+    s8 var_2_13;
+    u32 var_6;
+    u32 var_6_10;
+    u32 var_6_11;
+    u32 var_6_12;
+    u32 var_6_2;
+    u32 var_6_3;
+    u32 var_6_4;
+    u32 var_6_5;
+    u32 var_6_6;
+    u32 var_6_7;
+    u32 var_6_8;
+    u32 var_6_9;
+    void **temp_5;
+    void *temp_3;
+
+    func_003B2608__00143FC8(sp, &D_00629318__00143FC8, 0x33);
+    var_6 = 0;
+    var_5 = arg1;
+    var_4 = sp;
+loop_1:
+    var_6 += 1;
+    if (*var_5 == *var_4) {
+        var_4 += 1;
+        var_5 += 1;
+        if (var_6 >= 4U) {
+            var_2 = 1;
+        } else {
+            goto loop_1;
+        }
+    } else {
+        var_2 = 0;
+    }
+    if (var_2 != 0) {
+        var_f0 = M2C_FIELD(arg0, f32 *, 0x44);
+        goto block_98;
+    }
+    func_003B2608__00143FC8(sp, &D_00629328__00143FC8, 0x33);
+    var_6_2 = 0;
+    var_5_2 = arg1;
+    var_4_2 = sp;
+loop_9:
+    var_6_2 += 1;
+    if (*var_5_2 == *var_4_2) {
+        var_4_2 += 1;
+        var_5_2 += 1;
+        if (var_6_2 >= 4U) {
+            var_2_2 = 1;
+        } else {
+            goto loop_9;
+        }
+    } else {
+        var_2_2 = 0;
+    }
+    if (var_2_2 != 0) {
+        var_f0 = M2C_FIELD(arg0, f32 *, 0x5C);
+        goto block_98;
+    }
+    func_003B2608__00143FC8(sp, &D_00629338__00143FC8, 0x33);
+    var_6_3 = 0;
+    var_5_3 = arg1;
+    var_4_3 = sp;
+loop_16:
+    var_6_3 += 1;
+    if (*var_5_3 == *var_4_3) {
+        var_4_3 += 1;
+        var_5_3 += 1;
+        if (var_6_3 >= 4U) {
+            var_2_3 = 1;
+        } else {
+            goto loop_16;
+        }
+    } else {
+        var_2_3 = 0;
+    }
+    if (var_2_3 != 0) {
+        var_f0 = M2C_FIELD(arg0, f32 *, 0x50);
+        goto block_98;
+    }
+    func_003B2608__00143FC8(sp, &D_00629348__00143FC8, 0x33);
+    var_6_4 = 0;
+    var_5_4 = arg1;
+    var_4_4 = sp;
+loop_23:
+    var_6_4 += 1;
+    if (*var_5_4 == *var_4_4) {
+        var_4_4 += 1;
+        var_5_4 += 1;
+        if (var_6_4 >= 4U) {
+            var_2_4 = 1;
+        } else {
+            goto loop_23;
+        }
+    } else {
+        var_2_4 = 0;
+    }
+    if (var_2_4 == 0) {
+        func_003B2608__00143FC8(sp, &D_00629360__00143FC8, 0x33);
+        var_6_5 = 0;
+        var_5_5 = arg1;
+        var_4_5 = sp;
+loop_32:
+        var_6_5 += 1;
+        if (*var_5_5 == *var_4_5) {
+            var_4_5 += 1;
+            var_5_5 += 1;
+            if (var_6_5 >= 4U) {
+                var_2_5 = 1;
+            } else {
+                goto loop_32;
+            }
+        } else {
+            var_2_5 = 0;
+        }
+        if (var_2_5 != 0) {
+            var_f0 = M2C_FIELD(arg0, f32 *, 0x60);
+            goto block_98;
+        }
+        func_003B2608__00143FC8(sp, &D_00629378__00143FC8, 0x33);
+        var_6_6 = 0;
+        var_5_6 = arg1;
+        var_4_6 = sp;
+loop_39:
+        var_6_6 += 1;
+        if (*var_5_6 == *var_4_6) {
+            var_4_6 += 1;
+            var_5_6 += 1;
+            if (var_6_6 >= 4U) {
+                var_2_6 = 1;
+            } else {
+                goto loop_39;
+            }
+        } else {
+            var_2_6 = 0;
+        }
+        if (var_2_6 != 0) {
+            var_f0 = M2C_FIELD(arg0, f32 *, 0x4C);
+            goto block_98;
+        }
+        func_003B2608__00143FC8(sp, &D_00629388__00143FC8, 0x33);
+        var_6_7 = 0;
+        var_5_7 = arg1;
+        var_4_7 = sp;
+loop_46:
+        var_6_7 += 1;
+        if (*var_5_7 == *var_4_7) {
+            var_4_7 += 1;
+            var_5_7 += 1;
+            if (var_6_7 >= 4U) {
+                var_2_7 = 1;
+            } else {
+                goto loop_46;
+            }
+        } else {
+            var_2_7 = 0;
+        }
+        if (var_2_7 == 0) {
+            func_003B2608__00143FC8(sp, &D_00629398__00143FC8, 0x33);
+            var_6_8 = 0;
+            var_5_8 = arg1;
+            var_4_8 = sp;
+loop_57:
+            var_6_8 += 1;
+            if (*var_5_8 == *var_4_8) {
+                var_4_8 += 1;
+                var_5_8 += 1;
+                if (var_6_8 >= 4U) {
+                    var_2_8 = 1;
+                } else {
+                    goto loop_57;
+                }
+            } else {
+                var_2_8 = 0;
+            }
+            if (var_2_8 != 0) {
+                var_f0 = M2C_FIELD(arg0, f32 *, 0x30);
+                goto block_98;
+            }
+            func_003B2608__00143FC8(sp, &D_006293A8__00143FC8, 0x33);
+            var_6_9 = 0;
+            var_5_9 = arg1;
+            var_4_9 = sp;
+loop_64:
+            var_6_9 += 1;
+            if (*var_5_9 == *var_4_9) {
+                var_4_9 += 1;
+                var_5_9 += 1;
+                if (var_6_9 >= 4U) {
+                    var_2_9 = 1;
+                } else {
+                    goto loop_64;
+                }
+            } else {
+                var_2_9 = 0;
+            }
+            if (var_2_9 != 0) {
+                var_f0 = M2C_FIELD(arg0, f32 *, 0x2C);
+                goto block_98;
+            }
+            func_003B2608__00143FC8(sp, &D_006293B8__00143FC8, 0x33);
+            var_6_10 = 0;
+            var_5_10 = arg1;
+            var_4_10 = sp;
+loop_71:
+            var_6_10 += 1;
+            if (*var_5_10 == *var_4_10) {
+                var_4_10 += 1;
+                var_5_10 += 1;
+                if (var_6_10 >= 4U) {
+                    var_2_10 = 1;
+                } else {
+                    goto loop_71;
+                }
+            } else {
+                var_2_10 = 0;
+            }
+            if (var_2_10 == 0) {
+                func_003B2608__00143FC8(sp, &D_006293C8__00143FC8, 0x33);
+                var_6_11 = 0;
+                var_5_11 = arg1;
+                var_4_11 = sp;
+loop_83:
+                var_6_11 += 1;
+                if (*var_5_11 == *var_4_11) {
+                    var_4_11 += 1;
+                    var_5_11 += 1;
+                    if (var_6_11 >= 4U) {
+                        var_2_11 = 1;
+                    } else {
+                        goto loop_83;
+                    }
+                } else {
+                    var_2_11 = 0;
+                }
+                if (var_2_11 != 0) {
+                    var_f0_2 = M2C_FIELD(arg0, s32 *, 0x11C);
+                    goto block_97;
+                }
+                func_003B2608__00143FC8(sp, &D_006293D8__00143FC8, 0x33);
+                var_5_12 = arg1;
+                var_6_12 = 0;
+                var_4_12 = sp;
+loop_90:
+                var_6_12 += 1;
+                if (*var_5_12 == *var_4_12) {
+                    var_4_12 += 1;
+                    var_5_12 += 1;
+                    if (var_6_12 >= 4U) {
+                        var_2_12 = 1;
+                    } else {
+                        goto loop_90;
+                    }
+                } else {
+                    var_2_12 = 0;
+                }
+                if (var_2_12 != 0) {
+                    var_f0_2 = M2C_FIELD(arg0, s32 *, 0x120);
+block_97:
+                    var_f0 = (f32) var_f0_2;
+block_98:
+                    *arg2 = var_f0;
+                    return 1;
+                }
+                return 0;
+            }
+            var_2_13 = M2C_FIELD(arg0, s8 *, 0x141);
+            goto block_78;
+        }
+        temp_5 = M2C_FIELD(arg0, void ***, 0x20);
+        temp_3 = *temp_5;
+        var_f0_3 = 0.0f;
+        if (M2C_FIELD(temp_3, s32 (**)(void *, void **, u32), 0x4DC)((void *)temp_5 + M2C_FIELD(temp_3, s16 *, 0x4D8), temp_5, var_6_7) != 0) {
+            var_f0_3 = 1.0f;
+        }
+        *arg2 = var_f0_3;
+        return 1;
+    }
+    var_2_13 = M2C_FIELD(arg0, s8 *, 0x13C);
+block_78:
+    temp_2 = var_2_13 != 0;
+    var_f1 = (f32) temp_2;
+    if (temp_2 < 0) {
+        var_f1 += 4294967296.0f;
+    }
+    *arg2 = var_f1;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00143FC8", func_00143FC8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 36/36 seeds, cover 0.90 */

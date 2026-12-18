@@ -111,7 +111,72 @@ extern "C" void func_0022443C(void) {
     func_001F3434();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 0.84, ARM pass (2026-12-18) */
+/* m2c --context */
+extern "C" s32 func_00123D8C__00224458(s32, s32) __asm__("func_00123D8C");
+extern "C" s32 func_00123F10__00224458(s32, s32) __asm__("func_00123F10");
+extern "C" s32 func_001F556C__00224458(void *, s32, s32, s32) __asm__("func_001F556C");
+extern "C" s32 func_0040FD8C__00224458(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0040FFA8__00224458(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_00224458(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp_2;
+    s32 temp_2_2;
+    s32 temp_4;
+    s32 var_19;
+    s32 var_21;
+    s32 var_2;
+    s32 var_3;
+    s8 *var_20;
+
+    if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), void **, 0x32C), s32 *, 0xC) == 0) {
+        switch (arg1) {
+        case 0:
+            return func_001F556C__00224458(arg0, 0, arg2, arg3);
+        case 1:
+            var_19 = 0;
+            var_21 = 0;
+            var_20 = arg0 + 0x125;
+loop_6:
+            if ((*var_20 != 0) && (temp_2 = func_00123D8C__00224458((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), void **, 0x32C), var_19), (temp_2 == 1)) && (temp_2_2 = func_00123F10__00224458((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x100), void **, 0x32C), var_19), var_3 = 0, (temp_2_2 != 0))) {
+                if (M2C_FIELD(temp_2_2, s32 *, 0xC) != 0) {
+                    var_3 = (func_0040FFA8__00224458(temp_2_2 + 0xC) != 0) ? temp_2 : 0;
+                }
+                if ((var_3 != 0) && (M2C_FIELD(temp_2_2, s32 *, 0x18) == 3)) {
+                    temp_4 = M2C_FIELD((M2C_FIELD(arg0, void **, 0x100) + var_21), s32 *, 0x2D4);
+                    var_2 = 0;
+                    if (temp_4 != 0) {
+                        var_2 = func_0040FD8C__00224458(temp_4 + 8);
+                    }
+                    var_19 += 1;
+                    if (var_2 != 0) {
+                        return (M2C_FIELD(arg0, f32 *, 0x114) <= 0.0f) ? 1 : 0;
+                    } else {
+                        goto block_19;
+                    }
+                } else {
+                    goto block_18;
+                }
+            } else {
+block_18:
+                var_19 += 1;
+block_19:
+                var_21 += 0x38;
+                var_20 += 1;
+                if (var_19 >= 2) {
+
+                } else {
+                    goto loop_6;
+                }
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00224264", func_00224458);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -31,6 +31,15 @@ class DraftLint(unittest.TestCase):
         self.assertIn("maxf", kinds("func_0051A648", "x = M2C_MAXF(a, b);"))
         self.assertEqual(kinds("func_0051A648", "x = EE_MAXS(a, b);"), set())
 
+    def test_constructor_owner_dropped(self):
+        # func_00222ABC: `daddu $5, $18; jal func_00159FDC` (a 2-argument constructor) drafted as new(N) alone
+        cpp = ('extern "C" void *ctor__X(void *) __asm__("func_00159FDC");\n'
+               'extern "C" void *new__X(u32) __asm__("func_003C7EA0");\n'
+               'extern "C" s32 func_00222ABC(void *arg0, s32 arg1) { ctor__X(new__X(0xD0)); return 0; }\n')
+        self.assertIn("short-call", kinds("func_00222ABC", cpp))
+        fixed = cpp.replace("ctor__X(void *)", "ctor__X(void *, void *)").replace("(0xD0))", "(0xD0), arg0)")
+        self.assertNotIn("short-call", kinds("func_00222ABC", fixed))
+
 
 if __name__ == "__main__":
     unittest.main()

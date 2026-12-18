@@ -115,6 +115,7 @@ SOFT_DOUBLE = {
     "func_0059FB00": ("i", "f32 (s64)"),             # __truncdfsf2
     "func_0059FD28": ("f", "s32 (f32)"),             # __fixunssfsi
     "func_0059FDF0": ("f", "s64 (f32)"),             # __extendsfdf2
+    "func_005845A8": ("i", "s64 (s64)"),             # log10 (its error name string sits just before it)
 }
 POINTER_ARGS = [False]   # eqcheck: retry with every integer argument a pointer
 
