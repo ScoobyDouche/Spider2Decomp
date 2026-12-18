@@ -28,7 +28,7 @@ extern "C" void func_0042A3BC(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A3F0);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* m2c --context */
 extern "C" void func_00425E4C__0042A7A4(void *) __asm__("func_00425E4C");
 extern "C" void func_00426228__0042A7A4(void *, f32) __asm__("func_00426228");
@@ -49,7 +49,7 @@ extern "C" void func_0042A7A4(void *arg0, f32 fparg0) {
         temp_f0_2 = temp_f0 + fparg0;
         var_16 = arg0 + 0x480;
         M2C_FIELD(arg0, f32 *, 0x1A44) = temp_f0_2;
-        func_00426228__0042A7A4(var_16, M2C_MINF(temp_f0_2 / temp_f2, 1.0f));
+        func_00426228__0042A7A4(var_16, EE_MINS(temp_f0_2 / temp_f2, 1.0f));
     } else {
         var_16 = arg0 + 0x480;
         func_00425E4C__0042A7A4(var_16);

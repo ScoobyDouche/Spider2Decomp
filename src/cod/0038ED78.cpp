@@ -3039,7 +3039,7 @@ extern "C" s32 *func_003950FC(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.92 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.53 */
 /* m2c --context */
 extern "C" s32 func_004326D8__00395124(s32, s32) __asm__("func_004326D8");
 extern "C" s32 func_004326F8__00395124(s32, s32) __asm__("func_004326F8");
@@ -3150,7 +3150,7 @@ extern "C" void func_00395124(void *arg0, f32 fparg0) {
             var_f22_4 *= 0.2f;
         }
         var_f20_4 = 0.0f;
-        temp_f26 = M2C_MINF(var_f22_4, 10.0f);
+        temp_f26 = EE_MINS(var_f22_4, 10.0f);
         temp_f0 = func_004484EC__00395124(temp_16, 0x55, -1);
         if (temp_f0 >= 0.75f) {
             var_f20_4 = 1.0f;

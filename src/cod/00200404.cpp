@@ -88,7 +88,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00200404", func_00200514);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 121/121 seeds, cover 0.95 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.95 */
 /* ghidra */
 struct code_0020060C {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -160,7 +160,7 @@ extern "C" void func_0020060C(void *param_1,float param_2) {
     lVar4 = func_00159BD0__0020060C(param_1);
     pfVar3 = (float *)lVar4;
     fStack_90 = *(float *)((int)param_1 + 0x54) - *pfVar3;
-    fVar5 = *(float *)((int)param_1 + 0x70) / *(float *)((int)param_1 + 0x74) - D_00638BC4__0020060C;
+    fVar5 = EE_CLAMP(EE_DIV(*(float *)((int)param_1 + 0x70), *(float *)((int)param_1 + 0x74)) - D_00638BC4__0020060C);
     fStack_88 = *(float *)((int)param_1 + 0x5c) - pfVar3[2];
     fStack_8c = *(float *)((int)param_1 + 0x58) - pfVar3[1];
     uStack_44 = D_00638BC8__0020060C;
@@ -180,7 +180,7 @@ extern "C" void func_0020060C(void *param_1,float param_2) {
     uStack_4c = 0;
     uStack_48 = 0;
     func_004496C0__0020060C(&uStack_80,(void *)((int)param_1 + 0x60),
-                  *(float *)((int)param_1 + 0x6c) * (fVar5 + fVar5) * D_00638BC4__0020060C);
+                  EE_CLAMP(EE_CLAMP(*(float *)((int)param_1 + 0x6c) * EE_CLAMP(fVar5 + fVar5)) * D_00638BC4__0020060C));   /* the EE clamps each step */
     func_00449214__0020060C(&fStack_40,&uStack_80,&fStack_90);
     fStack_90 = fStack_40;
     fStack_8c = fStack_3c;

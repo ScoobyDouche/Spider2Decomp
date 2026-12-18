@@ -43,6 +43,7 @@ M32 = 0xFFFFFFFF
 STACK_FILL = 0xA5
 MAX_CALLS = 2048                               # calls one run may make
 SCRIBBLE = 0x400                              # bytes a call may change behind each pointer argument
+KEEP_HEAP_BYTES = [False]                     # armcheck: heap arguments carry their bytes
 SAVED_MARKS = {0x5EED0000 + r for r in SAVED_GPR} | {E.RETURN_MAGIC}
 
 
@@ -419,7 +420,9 @@ class Run:
         # (the same window a call may overwrite: a store ahead of the call
         # must be seen by it, else the overwrite would hide a dropped store)
         if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
-            return ("heap", v, hashlib.sha1(self.cpu.ram[v:v + SCRIBBLE]).hexdigest())
+            blob = bytes(self.cpu.ram[v:v + SCRIBBLE])
+            # armcheck keeps the bytes too: its float tolerance needs them (func_002347D0)
+            return ("heap", v, hashlib.sha1(blob).hexdigest()) + ((blob,) if KEEP_HEAP_BYTES[0] else ())
         if in_ram(v) and (s := cstr(self.cpu.ram, v)) is not None:
             return ("str", s)
         if in_ram(v) and not (SCRATCH <= v < SCRATCH + 0x100000):

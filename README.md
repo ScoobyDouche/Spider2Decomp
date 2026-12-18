@@ -16,14 +16,14 @@ The end goal is a native **PS Vita** port built from the decompiled C++ (see
 
 ## Progress
 
-As of 2026-12-16, of 13,409 game functions (Sony's library code not counted):
+As of 2026-12-18, of 13,409 game functions (Sony's library code not counted):
 
 | | Functions | |
 |---|---|---|
 | Byte-identical C++ | 7,686 | 57.3% |
-| Equivalent C++ | 3,900 | 29.1% |
-| **Any C++** | **11,586** | **86.4%** |
-| Still assembly | 1,823 | 13.6% |
+| Equivalent C++ | 4,021 | 30.0% |
+| **Any C++** | **11,707** | **87.3%** |
+| Still assembly | 1,702 | 12.7% |
 
 *Equivalent* functions behave like the original in testing but don't compile to the
 same bytes. They sit in `#ifdef NON_MATCHING` blocks, so the ROM build still uses the

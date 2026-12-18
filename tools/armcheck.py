@@ -46,7 +46,7 @@ RAM_LO = 0x80000
 CXX = "arm-linux-gnueabihf-g++"
 CC = "arm-linux-gnueabihf-gcc"
 FLAGS = ["-O2", "-fno-pic", "-fno-pie", "-w", "-fwrapv", "-fno-strict-aliasing", "-fsigned-char", "-fpermissive", "-marm",
-         "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-DSM2_PORT", "-DNON_MATCHING"]
+         "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-ffp-contract=off", "-DSM2_PORT", "-DNON_MATCHING"]   # as port/vita/build.sh
 CACHE = ROOT / "build/armcheck"
 MODES = [(), ("POINTER_ARGS",), ("POINTER_ARGS", "POINTER_HEAP"),
          ("POINTER_ARGS", "POINTER_HEAP", "REPAIR"), ("POINTER_ARGS", "POINTER_HEAP", "REPAIR", "TIGHT_HEAP"),
@@ -499,7 +499,7 @@ def norm_arg(v, cls, blob, stack_ids):
     """An ARM argument as eqcheck.Run.arg represents the original's."""
     if cls == 1:                               # the PS2 map: same address
         if R.HEAP <= v < R.HEAP + R.HEAP_LEN:
-            return ("heap", v, hashlib.sha1(blob).hexdigest())
+            return ("heap", v, hashlib.sha1(blob).hexdigest(), bytes(blob))
         if (s := Q.cstr(blob, 0)) is not None:
             return ("str", s)
         if Q.SCRATCH <= v < Q.SCRATCH + 0x100000:    # eqcheck logs its draft's area by bytes (func_003E26E4)
@@ -518,6 +518,16 @@ def norm_arg(v, cls, blob, stack_ids):
 
 def same_arg(o, a, fzero=False):
     if o == Q.TGT or o == a:
+        return True
+    # a heap object: its floats within feq, as in the stack objects below (func_002347D0 normalises a
+    # vector with 1/sqrt: the last bit differs)
+    if (isinstance(o, tuple) and isinstance(a, tuple) and len(o) == len(a) == 4 and o[0] == a[0] == "heap"
+            and o[1] == a[1] and len(o[3]) == len(a[3])):
+        for k in range(0, len(o[3]) - 3, 4):
+            wi, gi = int.from_bytes(o[3][k:k + 4], "little"), int.from_bytes(a[3][k:k + 4], "little")
+            if wi != gi and not (floatish(wi) and floatish(gi) and R.feq(wi, gi)) \
+                    and not (fzero and {wi, gi} == {0, 0x80000000}):
+                return False
         return True
     if isinstance(o, tuple) and isinstance(a, tuple) and o[0] == a[0] == "stack" and o[1] == a[1]:
         # the object ends at the first never-written (0xa5-filled) word: past it each
@@ -775,6 +785,12 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 # depends on the rounding mode (EE: toward zero). The PS2 check compared the word exactly.
                 if fzero and {wi, gi} == {0, 0x80000000}:
                     continue
+                # an exact zero against a tiny float: the EE's msub/madd round once (ee.py: the product
+                # unrounded), ARM rounds the product first, so `a*b - c*d` of parallel vectors leaves
+                # a residue on one side only (func_003F5804's cross product: 0 against -1.2e-9)
+                if fzero and (wi & 0x7FFFFFFF == 0 and floatish(gi) or gi & 0x7FFFFFFF == 0 and floatish(wi)) \
+                        and R.feq(wi & 0x80000000 if not floatish(wi) else wi, gi & 0x80000000 if not floatish(gi) else gi):
+                    continue
                 # a stack fill (both checkers' 0xa5) copied out: the code stored a local it
                 # never set (func_00345508's w, garbage in the game too); the PS2 check
                 # compared that word against the original with the same frame
@@ -825,6 +841,14 @@ def result_used(name):
 
 def check(name, cpp, need=24):
     """('pass'|'fail'|'unsupported'|'no_build', detail)"""
+    Q.KEEP_HEAP_BYTES[0] = True              # heap arguments with their bytes (same_arg's float tolerance)
+    try:
+        return _check(name, cpp, need)
+    finally:
+        Q.KEEP_HEAP_BYTES[0] = False
+
+
+def _check(name, cpp, need=24):
     own = target_text(name, cpp)
     if re.search(r"\bvirtual\b", re.sub(r"/\*.*?\*/|//[^\n]*", "", portvirt.port(cpp), flags=re.S)) and (VCALL_RE.search(own) or re.search(r"->\s*\w+\s*\(|\bdelete\b", own)):
         # a class with virtuals that tools/portvirt.py can't give its gcc 2.9 layout on ARM

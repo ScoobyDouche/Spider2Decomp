@@ -961,7 +961,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE5B4);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 36/36 seeds, cover 0.76 */
+/* equivalent: eq, cover 0.76; ARM 24/24 states, cover 0.64 */
 /* m2c --context */
 extern "C" s32 func_004F95B0__004FE6C0(void *, void *) __asm__("func_004F95B0");
 extern "C" s32 func_004F9718__004FE6C0(s32, void *, s32) __asm__("func_004F9718");
@@ -1077,8 +1077,8 @@ block_11:
     sp74 = var_8 - var_2;
     goto block_13;
 block_12:
-    var_f20 = M2C_MAXF(M2C_MINF(1.0f, fparg1), 0.0f);
-    var_f21 = M2C_MAXF(M2C_MINF(1.0f, fparg0), 0.0f);
+    var_f20 = EE_MAXS(EE_MINS(1.0f, fparg1), 0.0f);
+    var_f21 = EE_MAXS(EE_MINS(1.0f, fparg0), 0.0f);
 block_13:
     temp_3 = M2C_FIELD(temp_20, s32 *, 0x34);
     sp7C = arg0 + 0x14;
@@ -9169,7 +9169,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_0067A2BC);
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_0067A2C4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 205/205 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.97; ARM 24/24 states, cover 0.57 */
 extern "C" f32 func_0058F620__00511BC0(...) __asm__("func_0058F620");
 extern "C" void func_0058F858__00511BC0(u8 *, void *, M2C_UNK) __asm__("func_0058F858");
 extern "C" s32 func_0059FD28__00511BC0(f32) __asm__("func_0059FD28");
@@ -9285,7 +9285,7 @@ block_19:
         var_f22 += (f32) ((M2C_FIELD(temp_3_2, s32 *, 8) + M2C_FIELD(temp_3_2, s32 *, 0x10)) - M2C_FIELD(temp_3_2, s32 *, 0x18)) * var_f20;
     }
     if (arg2 != NULL) {
-        *arg2 = func_0059FD28__00511BC0(M2C_MAXF(var_f24, var_f22));
+        *arg2 = func_0059FD28__00511BC0(EE_MAXS(var_f24, var_f22));
     }
     if (arg3 != NULL) {
         *arg3 = func_0059FD28__00511BC0(var_f25 + ((f32) M2C_FIELD(arg0, s32 *, 0xC) * var_f23));
