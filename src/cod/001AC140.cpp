@@ -660,7 +660,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AC628);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 211/211 seeds, cover 0.76 */
+/* equivalent: eq, cover 0.76; ARM 24/24 states, cover 0.42 */
 /* m2c --context */
 extern "C" void func_001395AC__001ACA94(void *, s32) __asm__("func_001395AC");
 extern "C" s32 * func_00139810__001ACA94(s32) __asm__("func_00139810");

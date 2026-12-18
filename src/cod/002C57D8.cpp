@@ -4,7 +4,7 @@
 INCLUDE_ASM("asm/nonmatchings/cod/002C57D8", func_002C57D8);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 34/34 seeds, cover 0.83 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.82 */
 /* ghidra */
 struct code_002C5FC8 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -22,7 +22,7 @@ struct code_002C5FC8 {
 extern "C" u32 D_00608940__002C5FC8 __asm__("D_00608940");
 extern "C" s32 * func_001599C8__002C5FC8(void *, s32) __asm__("func_001599C8");
 extern "C" s32 func_00204678__002C5FC8(int, int) __asm__("func_00204678");
-extern "C" int func_00254484__002C5FC8(int, s32, int, int, s32, int, int, int) __asm__("func_00254484");
+extern "C" int func_00254484__002C5FC8(int, s32, int, int, s32, int, int, int, s32, s32) __asm__("func_00254484");
 extern "C" s32 func_0040FD8C__002C5FC8(void *) __asm__("func_0040FD8C");
 extern "C" s32 func_004326D8__002C5FC8(s32, s32) __asm__("func_004326D8");
 
@@ -87,7 +87,7 @@ extern "C" u32 func_002C5FC8(s32 param_1) {
         else {
           uVar8 = func_0040FD8C__002C5FC8(iVar11 + 0x158);
         }
-        lVar4 = func_00254484__002C5FC8(uVar6,uVar7,3,0,uVar8,uVar5,0,0);
+        lVar4 = func_00254484__002C5FC8(uVar6,uVar7,3,0,uVar8,uVar5,0,0, 1, 0);
         if (lVar4 != 0) {
           return 1;
         }
@@ -160,7 +160,7 @@ extern "C" s32 func_002C61A8(void *arg0) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 165/165 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.25 */
 /* ghidra */
 struct code_002C62BC {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -176,7 +176,7 @@ struct code_002C62BC {
     template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
 };
 extern "C" s32 * func_001599C8__002C62BC(void *, s32) __asm__("func_001599C8");
-extern "C" int func_00254484__002C62BC(int, s32, int, int, s32, int, int, int) __asm__("func_00254484");
+extern "C" int func_00254484__002C62BC(int, s32, int, int, s32, int, int, int, s32, s32) __asm__("func_00254484");
 extern "C" s32 func_0040FD8C__002C62BC(void *) __asm__("func_0040FD8C");
 
 extern "C" void func_002C62BC(s32 param_1,int *param_2) {
@@ -247,7 +247,7 @@ extern "C" void func_002C62BC(s32 param_1,int *param_2) {
                         (iVar11 + *(short *)(*(int *)(iVar11 + 0x10) + 0x68));
       uVar9 = func_0040FD8C__002C62BC(iVar11 + 0x5b4);
       uVar10 = func_001599C8__002C62BC(param_1,*(u32 *)(iVar11 + 0x5bc));
-      uVar5 = func_00254484__002C62BC(lVar6,uVar8,8,0,uVar9,uVar10,0,0);
+      uVar5 = func_00254484__002C62BC(lVar6,uVar8,8,0,uVar9,uVar10,0,0, 0, 0);
       *(u32 *)(iVar11 + 0x5b8) = uVar5;
     }
   }

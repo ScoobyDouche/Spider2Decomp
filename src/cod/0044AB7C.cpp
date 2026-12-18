@@ -313,8 +313,7 @@ extern "C" void func_0044B1C0(Unk0044B1C0_0* a4, int a5) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 88/88 seeds, cover 0.99 */
-/* equivalent: eq 64/64 seeds, cover 0.96 */
+/* equivalent: eq, cover 0.99; ARM 8/8 states, cover 0.96 */
 /* ghidra */
 typedef s32 code__0044B1C8(...);
 extern "C" u32 D_006B2050__0044B1C8 __asm__("D_006B2050");
@@ -332,7 +331,7 @@ extern "C" void func_0044B1C8(s32 param_1,s32 param_2,u32 param_3,s32 param_4, s
   *(u8 *)(iVar5 + 0x28) = 1;
   *(u32 *)(iVar5 + 0xc) = 0;
   puVar4 = (u32 *)param_5;
-  iVar2 = *(int *)puVar4[1];
+  iVar2 = M2C_UNALIGNED32(*(int *)puVar4[1]);   /* lwl/lwr */
   puVar4[1] = (u32)((int *)puVar4[1] + 1);
   if (iVar2 == 0xb) {
     *(u32 *)(iVar5 + 0x14) = 0;
@@ -350,7 +349,7 @@ extern "C" void func_0044B1C8(s32 param_1,s32 param_2,u32 param_3,s32 param_4, s
     }
     uVar3 = *puVar4;
     *(u32 *)(iVar5 + 0x14) = uVar3;
-    *(u32 *)(uVar3 + 4) = (&D_006B2050__0044B1C8)[iVar2];
+    M2C_UNALIGNED32(*(u32 *)(uVar3 + 4)) = M2C_UNALIGNED32((&D_006B2050__0044B1C8)[iVar2]);   /* swl/swr */
     iVar2 = *(int *)(*(int *)(iVar5 + 0x14) + 4);
     iVar2 = (**(code__0044B1C8 **)(iVar2 + 0x34))(*(int *)(iVar5 + 0x14) + (int)*(short *)(iVar2 + 0x30));
     *puVar4 = *puVar4 + iVar2;

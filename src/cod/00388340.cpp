@@ -907,7 +907,7 @@ extern "C" void func_0038A7A4(O_0038A7A4 *o) {
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A83C);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 82/82 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.46 */
 extern "C" M2C_UNK func_001395AC__0038A938(s32, M2C_UNK) __asm__("func_001395AC");
 extern "C" void *func_0033D2E8__0038A938(void *) __asm__("func_0033D2E8");
 extern "C" s32 func_0033F2D0__0038A938(void *, void *, void *, void *) __asm__("func_0033F2D0");
@@ -918,8 +918,9 @@ extern "C" void func_0038A938(void *arg0, s32 arg1) {
     void *sp0;
     void *sp10;
     void *sp20;
-    s32 sp30;
-    void *sp34[3];
+    u8 _sm2f[0x40] __attribute__((aligned(16)));
+    s32 &sp30 = *(s32 *)(_sm2f + 0x30);
+    void *(&sp34)[3] = *(void *(*)[3])(_sm2f + 0x34);
     s32 temp_2_3;
     void *temp_16;
     void *temp_2;

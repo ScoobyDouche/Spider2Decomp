@@ -1,12 +1,12 @@
 #include "common.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef s32 code_002013F4(...);
 extern "C" float D_00638BF8__002013F4 __asm__("D_00638BF8");
 extern "C" float D_00638BFC__002013F4 __asm__("D_00638BFC");
-extern "C" s32 func_00106CC4__002013F4(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__002013F4(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_00110F30__002013F4(s32, s32, s32, s32) __asm__("func_00110F30");
 extern "C" s32 func_0012AD2C__002013F4(void *, void *, s32, void *, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
 extern "C" void func_001C0AB0__002013F4(void *) __asm__("func_001C0AB0");
@@ -45,7 +45,7 @@ extern "C" void func_002013F4(void *param_1) {
   uVar3 = (**(code_002013F4 **)(*(int *)((int)param_1 + 0x10) + 100))
                     ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
   func_003B2608__002013F4(auStack_50,auStack_70[0],1);
-  func_00106CC4__002013F4(uVar3,auStack_50,7,0xa01,0,0,0,0);
+  func_00106CC4__002013F4(uVar3,auStack_50,7,0xa01,0,0,0,0, 1);
   func_00457DD0__002013F4((s32)(int)auStack_70,2);
   return;
 }

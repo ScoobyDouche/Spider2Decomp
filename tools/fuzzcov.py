@@ -65,6 +65,9 @@ def apply(run, k):
 
 def arm(run, patch):
     """Give a fresh eqcheck.Run its patches"""
+    # no invented hardware register addresses: a flag word such as 0x10000000 copied into a pointer aims
+    # at the timers and DMAC, where the order of plain stores is compared (func_00132340, func_0050D414)
+    patch = {k: v for k, v in patch.items() if not (E.hw_register(v & M32) or E.hw_register(v >> 32 & M32))}
     run.patch_by, run.patch = {}, patch
     for key, v in patch.items():
         if key[0] == "mem":

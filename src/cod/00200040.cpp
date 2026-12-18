@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.96 */
 /* ghidra */
 typedef s32 code_00200040(...);
-extern "C" s32 func_00106CC4__00200040(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__00200040(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_00110F30__00200040(s32, s32, s32, s32) __asm__("func_00110F30");
 extern "C" void func_0012CC84__00200040(s32, u32) __asm__("func_0012CC84");
 extern "C" void func_003B2608__00200040(s32, s32, u8) __asm__("func_003B2608");
@@ -53,7 +53,7 @@ extern "C" u32 func_00200040(int param_1) {
   uVar3 = (**(code_00200040 **)(*(int *)(param_1 + 0x10) + 100))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
   func_003B2608__00200040(auStack_50,auStack_70[0],1);
-  lVar4 = func_00106CC4__00200040(uVar3,auStack_50,7,0xa09,0,0,0,0);
+  lVar4 = func_00106CC4__00200040(uVar3,auStack_50,7,0xa09,0,0,0,0, 1);
   if (lVar4 == 0) {
     if ((*(int *)(param_1 + 0x40) != 0) && (*(char *)(param_1 + 0x4d) != '\0')) {
       func_0012CC84__00200040(*(int *)(param_1 + 0x40),1);

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 105/105 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.99 */
 /* ghidra */
 struct code__0028D180 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -20,7 +20,7 @@ struct code__0028D180 {
 extern "C" u8 D_00640C18__0028D180[] __asm__("D_00640C18");
 extern "C" s32 func_0013E0E4__0028D180(void *) __asm__("func_0013E0E4");
 extern "C" void func_00256AD8__0028D180(void *) __asm__("func_00256AD8");
-extern "C" s32 func_00260378__0028D180(void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" s32 func_00260378__0028D180(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
 extern "C" void func_0028CB44__0028D180() __asm__("func_0028CB44");
 extern "C" void func_00303644__0028D180(void *, s32) __asm__("func_00303644");
 extern "C" s32 func_00457AB0__0028D180(s32, s32, s32) __asm__("func_00457AB0");
@@ -47,7 +47,7 @@ extern "C" void func_0028D180(s32 param_1) {
   if (lVar2 == 0) {
     (**(code__0028D180 **)(*piVar1 + 0x474))((int)piVar1 + (int)*(short *)(*piVar1 + 0x470),2);
     func_00457AB0__0028D180(auStack_30,(int)D_00640C18__0028D180,0xffffffffffffffff);
-    lVar2 = func_00260378__0028D180(param_1,auStack_30,2,0x205,0,0,0,0);
+    lVar2 = func_00260378__0028D180(param_1,auStack_30,2,0x205,0,0,0,0, 1);
     func_00457DD0__0028D180(auStack_30,2);
     if (lVar2 == 0) {
       *(u32 *)(iVar4 + 0x1df8) = 0;
@@ -108,7 +108,7 @@ extern "C" void func_0028D390(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 107/107 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.42 */
 /* ghidra */
 struct code__0028D3AC {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -146,7 +146,7 @@ extern "C" void func_0028D3AC(s32 param_1) {
                       (iVar2 + *(short *)(*(int *)(iVar2 + 0x150) + 0x218));
     if (lVar1 == 0) {
       func_00457AB0__0028D3AC(auStack_20,(int)D_00640C18__0028D3AC,0xffffffffffffffff);
-      func_00260378__0028D3AC(param_1,auStack_20,2,0xa05,0,0,0,0, (s32)0);
+      func_00260378__0028D3AC(param_1,auStack_20,2,0xa05,0,0,0,0, 1);
       func_00457DD0__0028D3AC(auStack_20,2);
     }
   }

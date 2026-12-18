@@ -335,7 +335,7 @@ extern "C" void func_0026033C(s32 arg0, s32 arg1) {
 INCLUDE_RODATA("asm/nonmatchings/cod/0025D02C", D_00641198);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 88/88 seeds, cover 0.98 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.97 */
 /* ghidra */
 struct code__00260378 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -360,7 +360,7 @@ extern "C" void func_0030AD58__00260378(s32) __asm__("func_0030AD58");
 extern "C" void func_003B2608__00260378(s32, s32, u8) __asm__("func_003B2608");
 extern "C" void func_003FD0FC__00260378(void *, f32) __asm__("func_003FD0FC");
 
-extern "C" u32 func_00260378(s32 param_1,u32 *param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6,s32 param_7,s32 param_8) {
+extern "C" u32 func_00260378(s32 param_1,u32 *param_2,s32 param_3,s32 param_4, s32 param_5,s32 param_6,s32 param_7,s32 param_8,s32 param_9) {
   u32 uVar1;
   int iVar2;
   int iVar3;
@@ -409,7 +409,7 @@ extern "C" u32 func_00260378(s32 param_1,u32 *param_2,s32 param_3,s32 param_4, s
     }
     uVar1 = *(u32 *)((int)pvVar6 + 0x20);
     func_003B2608__00260378(auStack_80,*param_2,1);
-    uStack_60 = func_00106CC4__00260378(uVar1,auStack_80,param_3,param_4,param_5,param_6,param_7,param_8, (s32)0);
+    uStack_60 = func_00106CC4__00260378(uVar1,auStack_80,param_3,param_4,param_5,param_6,param_7,param_8, param_9);   /* its own 9th, forwarded */
     lVar4 = func_002607C4__00260378(param_1);
     if (lVar4 != 0) {
       lVar4 = func_0013E0E4__00260378(pvVar6);

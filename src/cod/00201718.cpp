@@ -1,10 +1,10 @@
 #include "common.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef s32 code__00201718(...);
-extern "C" s32 func_00106CC4__00201718(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__00201718(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_00110F30__00201718(s32, s32, s32, s32) __asm__("func_00110F30");
 extern "C" void func_001C0AB0__00201718(void *) __asm__("func_001C0AB0");
 extern "C" void func_003B2608__00201718(s32, s32, u8) __asm__("func_003B2608");
@@ -35,7 +35,7 @@ extern "C" void func_00201718(void *param_1) {
   uVar3 = (**(code__00201718 **)(*(int *)((int)param_1 + 0x10) + 100))
                     ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
   func_003B2608__00201718(auStack_50,auStack_70[0],1);
-  func_00106CC4__00201718(uVar3,auStack_50,7,0xa01,0,0,0,0);
+  func_00106CC4__00201718(uVar3,auStack_50,7,0xa01,0,0,0,0, 1);
   func_00457DD0__00201718((s64)(int)auStack_70,2);
   return;
 }

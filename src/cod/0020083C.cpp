@@ -111,7 +111,7 @@ block_3:
 INCLUDE_ASM("asm/nonmatchings/cod/0020083C", func_00200AA8);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 96/96 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
 /* ghidra */
 struct code_00200CFC {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -183,7 +183,7 @@ extern "C" void func_00200CFC(int param_1) {
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
   uVar1 = *(u32 *)(param_1 + 0x40);
   func_003B2608__00200CFC(auStack_50,*(u32 *)(param_1 + 0x34),1);
-  func_00106CC4__00200CFC(uVar4,auStack_50,uVar1,0xa09,0,0,0,0, (s32)0);
+  func_00106CC4__00200CFC(uVar4,auStack_50,uVar1,0xa09,0,0,0,0, 1);
   iVar2 = (**(code_00200CFC **)(*(int *)(param_1 + 0x10) + 0x6c))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x68));
   *(u32 *)(iVar2 + 0x68) = *(u32 *)(iVar2 + 0x68) & 0xfbffffff;

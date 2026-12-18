@@ -4,7 +4,7 @@
 INCLUDE_ASM("asm/nonmatchings/cod/0038ACC4", func_0038ACC4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 86/86 seeds, cover 0.97 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.88 */
 /* ghidra */
 struct code_0038B1D0 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -143,29 +143,29 @@ extern "C" s32 func_0038B1D0(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32
   fVar10 = pfVar4[1];
   fVar7 = pfVar4[2];
   fVar13 = 0.0f;
-  fVar12 = *(float *)(iVar1 + 0x160) * fVar7 +
-           *(float *)(iVar1 + 0x150) * fVar10 + *(float *)(iVar1 + 0x140) * fVar9 +
+  fVar12 = *(float *)(iVar1 + 0x140) * fVar9 +
+           *(float *)(iVar1 + 0x150) * fVar10 + *(float *)(iVar1 + 0x160) * fVar7 +
            *(float *)(iVar1 + 0x170);
-  fVar11 = *(float *)(iVar1 + 0x164) * fVar7 +
-           *(float *)(iVar1 + 0x154) * fVar10 + *(float *)(iVar1 + 0x144) * fVar9 +
+  fVar11 = *(float *)(iVar1 + 0x144) * fVar9 +
+           *(float *)(iVar1 + 0x154) * fVar10 + *(float *)(iVar1 + 0x164) * fVar7 +
            *(float *)(iVar1 + 0x174);
-  fVar9 = *(float *)(iVar1 + 0x168) * fVar7 +
-          *(float *)(iVar1 + 0x158) * fVar10 + *(float *)(iVar1 + 0x148) * fVar9 +
+  fVar9 = *(float *)(iVar1 + 0x148) * fVar9 +
+          *(float *)(iVar1 + 0x158) * fVar10 + *(float *)(iVar1 + 0x168) * fVar7 +
           *(float *)(iVar1 + 0x178);
   iVar1 = *(int *)(D_005E5440__0038B1D0 + 4);
-  fVar7 = *(float *)(iVar1 + 0x1ac) * fVar9 +
-          *(float *)(iVar1 + 0x19c) * fVar11 + *(float *)(iVar1 + 0x18c) * fVar12 +
+  fVar7 = *(float *)(iVar1 + 0x18c) * fVar12 +
+          *(float *)(iVar1 + 0x19c) * fVar11 + *(float *)(iVar1 + 0x1ac) * fVar9 +
           *(float *)(iVar1 + 0x1bc);
   lVar2 = param_1;
   if (fVar7 != 0.0f) {
     fVar7 = D_00656384__0038B1D0 / fVar7;
     lVar2 = ((s32)&D_00656384__0038B1D0);
   }
-  fVar8 = (*(float *)(iVar1 + 0x1a0) * fVar9 +
-           *(float *)(iVar1 + 400) * fVar11 + *(float *)(iVar1 + 0x180) * fVar12 +
+  fVar8 = (*(float *)(iVar1 + 0x180) * fVar12 +
+           *(float *)(iVar1 + 400) * fVar11 + *(float *)(iVar1 + 0x1a0) * fVar9 +
           *(float *)(iVar1 + 0x1b0)) * fVar7;
-  fVar7 = (*(float *)(iVar1 + 0x1a4) * fVar9 +
-           *(float *)(iVar1 + 0x194) * fVar11 + *(float *)(iVar1 + 0x184) * fVar12 +
+  fVar7 = (*(float *)(iVar1 + 0x184) * fVar12 +
+           *(float *)(iVar1 + 0x194) * fVar11 + *(float *)(iVar1 + 0x1a4) * fVar9 +
           *(float *)(iVar1 + 0x1b4)) * fVar7;
   fStack_1f0 = func_00374C28__0038B1D0(lVar2);
   fStack_1f0 = fStack_1f0 + fVar6;
@@ -254,8 +254,8 @@ extern "C" s32 func_0038B1D0(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32
       fStack_1b0 = fStack_90 + *pfVar5;
       fStack_1ac = fStack_8c + pfVar5[1];
       iVar1 = *(int *)(D_005E5440__0038B1D0 + 4);
-      fVar6 = *(float *)(iVar1 + 0x22c) * fStack_1a8 +
-              *(float *)(iVar1 + 0x21c) * fStack_1ac + *(float *)(iVar1 + 0x20c) * fStack_1b0 +
+      fVar6 = *(float *)(iVar1 + 0x20c) * fStack_1b0 +
+              *(float *)(iVar1 + 0x21c) * fStack_1ac + *(float *)(iVar1 + 0x22c) * fStack_1a8 +
               *(float *)(iVar1 + 0x23c);
       if (fVar6 == 0.0f) {
         fVar7 = *(float *)(iVar1 + 0x200);
@@ -264,14 +264,14 @@ extern "C" s32 func_0038B1D0(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32
         fVar6 = D_00656384__0038B1D0 / fVar6;
         fVar7 = *(float *)(iVar1 + 0x200);
       }
-      fStack_90 = (*(float *)(iVar1 + 0x220) * fStack_1a8 +
-                   *(float *)(iVar1 + 0x210) * fStack_1ac + fVar7 * fStack_1b0 +
+      fStack_90 = (fVar7 * fStack_1b0 +
+                   *(float *)(iVar1 + 0x210) * fStack_1ac + *(float *)(iVar1 + 0x220) * fStack_1a8 +
                   *(float *)(iVar1 + 0x230)) * fVar6;
-      fStack_8c = (*(float *)(iVar1 + 0x224) * fStack_1a8 +
-                   *(float *)(iVar1 + 0x214) * fStack_1ac + *(float *)(iVar1 + 0x204) * fStack_1b0 +
+      fStack_8c = (*(float *)(iVar1 + 0x204) * fStack_1b0 +
+                   *(float *)(iVar1 + 0x214) * fStack_1ac + *(float *)(iVar1 + 0x224) * fStack_1a8 +
                   *(float *)(iVar1 + 0x234)) * fVar6;
-      fStack_1e8 = (*(float *)(iVar1 + 0x228) * fStack_1a8 +
-                    *(float *)(iVar1 + 0x218) * fStack_1ac + *(float *)(iVar1 + 0x208) * fStack_1b0
+      fStack_1e8 = (*(float *)(iVar1 + 0x208) * fStack_1b0 +
+                    *(float *)(iVar1 + 0x218) * fStack_1ac + *(float *)(iVar1 + 0x228) * fStack_1a8
                    + *(float *)(iVar1 + 0x238)) * fVar6;
       if (fStack_8c < fVar10) {
       }

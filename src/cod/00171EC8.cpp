@@ -92,7 +92,7 @@ extern "C" void func_00172DF8(A_00172DF8 *o, s32 a1) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code_00172E80 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -109,7 +109,7 @@ struct code_00172E80 {
 };
 extern "C" float D_0062AB40__00172E80 __asm__("D_0062AB40");
 extern "C" float func_00104244__00172E80(int *, s32, s32) __asm__("func_00104244");
-extern "C" s32 func_00106CC4__00172E80(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__00172E80(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" void func_0030AD58__00172E80(s32) __asm__("func_0030AD58");
 extern "C" void func_003B2608__00172E80(s32, s32, u8) __asm__("func_003B2608");
 extern "C" s32 func_0040FD8C__00172E80(void *) __asm__("func_0040FD8C");
@@ -145,14 +145,14 @@ extern "C" void func_00172E80(int param_1,s32 param_2) {
       uVar2 = (**(code_00172E80 **)(*(int *)(param_1 + 0x10) + 100))
                         (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
       func_003B2608__00172E80(auStack_50,((s32)&D_0062AB18__00172E80),1);
-      func_00106CC4__00172E80(uVar2,auStack_50,param_2,0x209,0,0,0,0);
+      func_00106CC4__00172E80(uVar2,auStack_50,param_2,0x209,0,0,0,0, 1);
       return;
     }
     iVar3 = *(int *)(param_1 + 0x10);
   }
   uVar2 = ((func_00172E80_GV2 *)(param_1))->f();
   func_003B2608__00172E80(auStack_50,((s32)&D_0062AB28__00172E80),1);
-  func_00106CC4__00172E80(uVar2,auStack_50,param_2,0x209,0,0,0,0);
+  func_00106CC4__00172E80(uVar2,auStack_50,param_2,0x209,0,0,0,0, 1);
   return;
 }
 #else

@@ -80,7 +80,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0014F654", func_0014F654);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 19/19 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code_0014F798 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -98,7 +98,7 @@ struct code_0014F798 {
 extern "C" float D_00629C74__0014F798 __asm__("D_00629C74");
 extern "C" float D_00629C78__0014F798 __asm__("D_00629C78");
 extern "C" void func_0014C1E8__0014F798(void *, s32, s32, s32, s32, s32, s32, f32, f32) __asm__("func_0014C1E8");
-extern "C" s32 func_00439C14__0014F798(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" s32 func_00439C14__0014F798(void *, void *, s32, void *, void *, void *, void *, void *, void *) __asm__("func_00439C14");
 
 extern "C" void func_0014F798(void *param_1,void *param_2,s32 param_3,s32 param_4,s32 param_5,s32 param_6, s32 param_7,s32 param_8,float param_9,float param_10) {
   int *piVar1;
@@ -137,7 +137,7 @@ extern "C" void func_0014F798(void *param_1,void *param_2,s32 param_3,s32 param_
     fStack_8c = *(float *)((int)param_1 + 0x1dc) + D_00629C74__0014F798;
     uStack_88 = *(u32 *)((int)param_1 + 0x1e0);
     lVar2 = func_00439C14__0014F798((void *)((int)param_1 + 0x1d8),&fStack_90,0,(void *)0x4003,&fStack_b0,
-                          &fStack_a0,(void *)0x0,(void *)0x0);
+                          &fStack_a0,(void *)0x0,(void *)0x0, NULL);
     if (lVar2 != 0) {
       fStack_60 = fStack_a0 * D_00629C78__0014F798;
       fStack_5c = fStack_9c * D_00629C78__0014F798;

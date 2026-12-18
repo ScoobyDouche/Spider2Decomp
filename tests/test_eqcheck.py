@@ -70,6 +70,14 @@ class Checker(unittest.TestCase):
         self.assertEqual(Q.stack_arity("func_00141BDC"), 0)
         self.assertEqual(Q.stack_arity("func_00328940"), 2)
 
+    def test_names_hardware(self):
+        # the upper half used as an address names hardware (DMA set-up, VU0 memory); used as a flag mask
+        # (`& 0x10000000`) or stored as a packet word it does not, and register order is then not compared
+        for n in ("func_0050BEDC", "func_00517684", "func_003D311C", "func_00518BF0"):
+            self.assertTrue(Q.names_hardware(n), n)
+        for n in ("func_00132340", "func_0050D414", "func_00572844", "func_00517998"):
+            self.assertFalse(Q.names_hardware(n), n)
+
     def test_stack_arg_by_content(self):
         cpp = function_cpp(*F67).replace("    s64 sp[2];", "    s64 pad[2];\n    s64 sp[2];\n    pad[0] = 0;")
         r = Q.check(F67[0], cpp, seeds=8)

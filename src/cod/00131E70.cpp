@@ -188,7 +188,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00131E70", func_001320D8);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 22/22 seeds, cover 0.96 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.94 */
 /* ghidra */
 struct code__00132340 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }

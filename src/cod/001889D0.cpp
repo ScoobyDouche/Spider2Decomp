@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.98 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.75 */
 /* ghidra */
 typedef s32 code__001889D0(...);
 extern "C" int D_005E2710__001889D0 __asm__("D_005E2710");
 extern "C" u32 D_005DFA34__001889D0 __asm__("D_005DFA34");
-extern "C" s32 func_00106CC4__001889D0(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__001889D0(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" s32 func_00111380__001889D0(int) __asm__("func_00111380");
 extern "C" void func_003B2608__001889D0(s32, s32, u8) __asm__("func_003B2608");
 extern "C" int func_003E635C__001889D0(s32, s32) __asm__("func_003E635C");
@@ -48,7 +48,7 @@ extern "C" void func_001889D0(int param_1,int param_2) {
         uVar2 = (**(code__001889D0 **)(*(int *)(param_1 + 0x10) + 100))
                           (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
         func_003B2608__001889D0(auStack_50,((s32)&D_0062B480__001889D0),1);
-        func_00106CC4__001889D0(uVar2,auStack_50,0,0x805,0,0,0,0);
+        func_00106CC4__001889D0(uVar2,auStack_50,0,0x805,0,0,0,0, 1);
         *(u8 *)(param_1 + 0xe6) = 1;
       }
     }
@@ -56,7 +56,7 @@ extern "C" void func_001889D0(int param_1,int param_2) {
       uVar2 = (**(code__001889D0 **)(*(int *)(param_1 + 0x10) + 100))
                         (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
       func_003B2608__001889D0(auStack_50,((s32)&D_00629BA8__001889D0),1);
-      func_00106CC4__001889D0(uVar2,auStack_50,0,0x805,0,0,0,0);
+      func_00106CC4__001889D0(uVar2,auStack_50,0,0x805,0,0,0,0, 1);
       *(u8 *)(param_1 + 0xe6) = 0;
     }
   }

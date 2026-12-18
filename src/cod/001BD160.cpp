@@ -189,7 +189,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/001BD160", func_001BD464);
 INCLUDE_ASM("asm/nonmatchings/cod/001BD160", func_001BD54C);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 95/95 seeds, cover 0.99 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.67 */
 extern "C" void *func_0013E0E4__001BDA0C(void *) __asm__("func_0013E0E4");
 extern "C" s32 func_001454C4__001BDA0C(f32 *, M2C_UNK, M2C_UNK, f32 *, f32 *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, s32) __asm__("func_001454C4");
 extern "C" M2C_UNK func_00231870__001BDA0C(f32 *, void *) __asm__("func_00231870");
@@ -286,11 +286,11 @@ extern "C" s32 func_001BDA0C(void *arg0, void *arg1) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x9C) != 3) {
         var_6 = 1;
 loop_2:
-        if (var_6 < 4) {
-            var_6 += 1;
+        if (var_6 < 4) {   /* entries 1..3 (the increment is the branch's delay slot) */
             if (M2C_FIELD((M2C_FIELD(arg0, void **, 0) + (var_6 * 4)), s32 *, 0x9C) == 3) {
                 goto block_4;
             }
+            var_6 += 1;
             goto loop_2;
         }
     } else {

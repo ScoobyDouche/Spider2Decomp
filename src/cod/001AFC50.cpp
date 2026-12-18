@@ -62,7 +62,7 @@ extern "C" void func_001AFC50(s32 param_1,s32 param_2) {
   func_00457AB0__001AFC50((s32)(int)auStack_e0,((s32)&D_00630D28__001AFC50),-1);
   uVar12 = *(u32 *)((int)pvVar11 + 0x20);
   func_003B2608__001AFC50(acStack_d0,auStack_e0[0],1);
-  lVar5 = func_00106CC4__001AFC50(uVar12,acStack_d0,2,0xa05,0,0,0,0, (s32)0);
+  lVar5 = func_00106CC4__001AFC50(uVar12,acStack_d0,2,0xa05,0,0,0,0, 1);
   if (lVar5 == 0) {
     piVar8 = *(int **)((int)pvVar11 + 0x20);
   }
@@ -96,7 +96,7 @@ extern "C" void func_001AFC50(s32 param_1,s32 param_2) {
     uVar7 = (**(code__001AFC50 **)(iVar4 + 0x2d4))
                       ((int)*(int **)((int)pvVar11 + 0x20) + (int)*(short *)(iVar4 + 0x2d0));
     func_003B2608__001AFC50(acStack_d0,auStack_e0[0],1);
-    lVar6 = func_00106CC4__001AFC50(uVar7,acStack_d0,2,0xa05,0,0,0,0, (s32)0);
+    lVar6 = func_00106CC4__001AFC50(uVar7,acStack_d0,2,0xa05,0,0,0,0, 1);
     if (lVar6 == 0) {
       uVar12 = *(u32 *)((int)pvVar11 + 0x20);
       goto LAB_001aff10;

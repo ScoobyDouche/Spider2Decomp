@@ -1143,8 +1143,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005727BC);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 106/106 seeds, cover 0.97 */
-/* equivalent: eq 64/64 seeds, cover 0.97 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.97 */
 /* m2c --context */
 extern "C" s32 func_00576E28__00572844(M2C_UNK *, s32) __asm__("func_00576E28");
 extern "C" M2C_UNK D_0061AFC0__00572844 __asm__("D_0061AFC0");
@@ -1863,7 +1862,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005748B4);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.94 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.94 */
 extern "C" void *func_00570EE8__00574A0C(void *) __asm__("func_00570EE8");
 extern "C" u8 func_00574514__00574A0C(void *) __asm__("func_00574514");
 extern "C" void func_0058BBD4__00574A0C(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32 *) __asm__("func_0058BBD4");
@@ -1874,9 +1873,9 @@ extern "C" M2C_UNK D_0061C708__00574A0C __asm__("D_0061C708");
 extern "C" s32 func_00574A0C(s32 arg0, s32 arg1) {
     s32 var_4;
     u8 *temp_2_3;
-    u8 temp_17;
+    u32 temp_17;   /* a full register in the original: no wrap at 256 */
     u8 temp_2_2;
-    u8 var_17;
+    u32 var_17;
     void *temp_16;
     void *temp_2;
 

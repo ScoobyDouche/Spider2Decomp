@@ -1670,7 +1670,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051A5E0);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* m2c --context */
 extern "C" void *D_00611FFC__0051A648 __asm__("D_00611FFC");
 
@@ -1678,7 +1678,7 @@ extern "C" void func_0051A648(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
     f32 temp_f0;
 
     M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x33C) = fparg3;
-    temp_f0 = M2C_MAXF(M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x364), fparg0);
+    temp_f0 = EE_MAXS(M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x364), fparg0);
     M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x334) = fparg1;
     M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x338) = fparg2;
     M2C_FIELD(D_00611FFC__0051A648, f32 *, 0x330) = temp_f0;

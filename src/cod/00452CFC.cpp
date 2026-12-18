@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 160/160 seeds, cover 0.83 */
+/* equivalent: eq, cover 0.77; ARM 24/24 states, cover 0.36 */
 extern "C" void *func_003E63E4__00452CFC(s32, f32 *) __asm__("func_003E63E4");
 extern "C" f32 *func_00421BDC__00452CFC(f32 *, M2C_UNK, M2C_UNK) __asm__("func_00421BDC");
 extern "C" s32 func_0044F42C__00452CFC(void *) __asm__("func_0044F42C");
@@ -159,13 +159,13 @@ block_12:
                 temp_2_3 = M2C_FIELD(arg1, u8 *, 0x6C);
                 if (sp94 != 2) {
                     if (((((u64) temp_2_3 >> 7) ^ 1) != 0) || (arg6 != 0)) {
-                        sp64 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
+                        sp64 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
                     }
                     if ((((M2C_FIELD(arg1, u8 *, 0x6D) & 1) ^ 1) != 0) || (arg6 != 0)) {
-                        sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
+                        sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
                     }
                     if (!((u16) M2C_FIELD(arg1, u8 *, 0x6C) & 0x40) || (arg6 != 0)) {
-                        sp5C = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
+                        sp5C = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
                     }
                     if (sp58 > 0.0f) {
                         if (sp98 >= 2) {
@@ -188,10 +188,10 @@ block_61:
                     }
                 } else {
                     if (((((u64) temp_2_3 >> 7) ^ 1) != 0) || (arg6 != 0)) {
-                        sp64 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
+                        sp64 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
                     }
                     if ((((M2C_FIELD(arg1, u8 *, 0x6D) & 1) ^ 1) != 0) || (arg6 != 0)) {
-                        sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
+                        sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
                     }
                     var_2_3 = &sp58;
                     if (sp58 < sp64) {
@@ -200,7 +200,7 @@ block_61:
                     temp_f1_3 = *var_2_3;
                     sp68 = temp_f1_3;
                     if ((arg6 != 0) && (temp_f1_3 <= 0.0f)) {
-                        temp_f0_3 = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
+                        temp_f0_3 = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
                         sp5C = temp_f0_3;
                         var_2_4 = &sp5C;
                         if (temp_f0_3 < sp68) {
@@ -212,10 +212,10 @@ block_61:
                 }
             } else {
                 if (!((u16) M2C_FIELD(arg1, u8 *, 0x6C) & 0x40) || (arg6 != 0)) {
-                    sp5C = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
+                    sp5C = func_00451F1C__00452CFC(arg0, arg1, &sp50, var_23 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
                 }
                 if ((((M2C_FIELD(arg1, u8 *, 0x6D) & 1) ^ 1) != 0) || (arg6 != 0)) {
-                    sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
+                    sp58 = func_00451F1C__00452CFC(arg0, arg1, &sp54, var_23 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
                 }
                 var_2_5 = &sp58;
                 if (sp58 < sp5C) {
@@ -224,7 +224,7 @@ block_61:
                 temp_f1_4 = *var_2_5;
                 sp68 = temp_f1_4;
                 if ((arg6 != 0) && (temp_f1_4 <= 0.0f)) {
-                    temp_f0_4 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
+                    temp_f0_4 = func_00451F1C__00452CFC(arg0, arg1, &sp60, var_23 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
                     sp64 = temp_f0_4;
                     var_2_6 = &sp64;
                     if (temp_f0_4 < sp68) {
@@ -283,9 +283,9 @@ block_73:
     sp84 = 0.0f;
     if (var_3_3 != 1) {
         if (var_3_3 != 2) {
-            sp80 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
-            sp74 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
-            sp78 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
+            sp80 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
+            sp74 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
+            sp78 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
             if (sp74 > 0.0f) {
                 if (sp9C >= 2) {
                     sp84 = sp74;
@@ -306,8 +306,8 @@ block_101:
                 goto block_106;
             }
         } else {
-            sp80 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
-            temp_f0_5 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
+            sp80 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
+            temp_f0_5 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
             sp74 = temp_f0_5;
             var_2_8 = &sp74;
             if (temp_f0_5 < sp80) {
@@ -316,7 +316,7 @@ block_101:
             temp_f0_6 = *var_2_8;
             sp84 = temp_f0_6;
             if ((arg6 != 0) || (temp_f0_6 <= 0.0f)) {
-                temp_f0_7 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
+                temp_f0_7 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
                 sp78 = temp_f0_7;
                 var_2_9 = &sp78;
                 if (temp_f0_7 < sp84) {
@@ -327,8 +327,8 @@ block_101:
             }
         }
     } else {
-        sp78 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, (s32)0);
-        temp_f0_8 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, (s32)0);
+        sp78 = func_00451F1C__00452CFC(arg0, arg1, &sp6C, var_19 + 1, arg4, 1, &spv10.x, 0, 0.1f, arg7);
+        temp_f0_8 = func_00451F1C__00452CFC(arg0, arg1, &sp70, var_19 + 2, arg4, 2, &spv10.x, 0, 0.2f, arg7);
         sp74 = temp_f0_8;
         var_2_10 = &sp74;
         if (temp_f0_8 < sp78) {
@@ -337,7 +337,7 @@ block_101:
         temp_f0_9 = *var_2_10;
         sp84 = temp_f0_9;
         if ((arg6 != 0) || (temp_f0_9 <= 0.0f)) {
-            temp_f0_10 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, (s32)0);
+            temp_f0_10 = func_00451F1C__00452CFC(arg0, arg1, &sp7C, var_19 - 1, arg4, -1, &spv10.x, 0, 0.1f, arg7);
             sp80 = temp_f0_10;
             var_2_11 = &sp80;
             if (temp_f0_10 < sp84) {

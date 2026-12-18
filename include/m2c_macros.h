@@ -44,6 +44,14 @@ static inline float EE_DIV(float a, float b) {
  * ee-gcc turns `a > b ? a : b` into max.s b, a */
 static inline float EE_MAXF(float a, float b) { return b > a ? b : a; }
 static inline float EE_MINF(float a, float b) { return b < a ? b : a; }
+/* max.s fs, ft exactly: fs if it compares greater (a denormal as 0), else ft, bits copied (func_0051A648) */
+static inline float EE_MAXS(float s, float t) {
+    union { float f; unsigned int u; } x, y;
+    x.f = s; y.f = t;
+    if (!(x.u & 0x7F800000)) x.u &= 0x80000000;
+    if (!(y.u & 0x7F800000)) y.u &= 0x80000000;
+    return x.f > y.f ? s : t;
+}
 #define EE_SQRT(x) __builtin_sqrtf(__builtin_fabsf(x))                  /* sqrt.s takes the absolute value */
 /* rsqrt.s, what gcc 2.9 makes of a / sqrtf(b): b zero gives the maximum with b's sign, whatever a's is */
 static inline float EE_RSQRT(float a, float b) {
@@ -57,6 +65,9 @@ static inline float EE_RSQRT(float a, float b) {
 #define EE_DIV(a, b) ((a) / (b))
 static inline float EE_MAXF(float a, float b) { return a > b ? a : b; }
 static inline float EE_MINF(float a, float b) { return a < b ? a : b; }
+/* max.s fs, ft as written: gcc takes max as commutative and may swap them, which picks the other operand
+ * when the two compare equal (two denormals) */
+static inline float EE_MAXS(float s, float t) { float d; __asm__("max.s %0, %1, %2" : "=f"(d) : "f"(s), "f"(t)); return d; }
 #define EE_SQRT(x) sqrtf(x)
 #define EE_RSQRT(a, b) ((a) / sqrtf(b))
 #endif

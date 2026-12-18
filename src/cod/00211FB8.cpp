@@ -2,16 +2,16 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* 2026-12-14: passes its own param_1 on to func_001C0AB0 explicitly (tools/passthrough_fix.py) */
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code_00211FB8(...);
 extern "C" void func_00104D80__00211FB8(void *, s32) __asm__("func_00104D80");
-extern "C" s32 func_00106CC4__00211FB8(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__00211FB8(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" void func_001C0AB0__00211FB8(int) __asm__("func_001C0AB0");
 extern "C" void func_003B2608__00211FB8(s32, s32, u8) __asm__("func_003B2608");
 
-extern "C" u8 D_00639068;
+extern "C" u8 D_00639068__00211FB8 __asm__("D_00639068");
 extern "C" void func_00211FB8(int param_1) {
   s32 uVar1;
   u8 _frame[0x40] __attribute__((aligned(16)));   /* the original frame */
@@ -20,8 +20,8 @@ extern "C" void func_00211FB8(int param_1) {
   func_001C0AB0__00211FB8(param_1);
   uVar1 = (**(code_00211FB8 **)(*(int *)(param_1 + 0x10) + 100))
                     (param_1 + *(short *)(*(int *)(param_1 + 0x10) + 0x60));
-  func_003B2608__00211FB8(auStack_40,((s32)&D_00639068),1);
-  func_00106CC4__00211FB8(uVar1,auStack_40,7,0x209,0,0,0,0);
+  func_003B2608__00211FB8(auStack_40,((s32)&D_00639068__00211FB8),1);
+  func_00106CC4__00211FB8(uVar1,auStack_40,7,0x209,0,0,0,0, 1);
   *(u32 *)(param_1 + 0x48) = 0;
   *(u8 *)(param_1 + 0x54) = 0;
   uVar1 = (**(code_00211FB8 **)(*(int *)(param_1 + 0x10) + 100))

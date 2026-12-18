@@ -706,15 +706,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/00145BA0", func_00146C08);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 148/148 seeds, cover 0.78 */
+/* equivalent: eq, cover 0.94; ARM 24/24 states, cover 0.41 */
 /* m2c --context */
 extern "C" s32 func_00146C08__00146D5C(void *, void *) __asm__("func_00146C08");
 extern "C" void func_00146D5C(void *arg0) {
-    void *sp0;
-    s32 sp10;
-    void *sp20;
-    void *sp30;
-    void *sp40;
+    u8 _sm2f[0x50] __attribute__((aligned(16)));   /* the original keeps these in its frame and reloads them after calls */
+    void *&sp0 = *(void **)(_sm2f + 0x0);
+    s32 &sp10 = *(s32 *)(_sm2f + 0x10);
+    void *&sp20 = *(void **)(_sm2f + 0x20);
+    void *&sp30 = *(void **)(_sm2f + 0x30);
+    void *&sp40 = *(void **)(_sm2f + 0x40);
     M2C_UNK (*temp_11)(void *, void *, s32, s32, s32, s32, M2C_UNK, f32);
     void **temp_3_2;
     void *temp_2;
@@ -803,8 +804,8 @@ block_16:
     if ((s32) (sp0) == (s32) (sp10)) {
         goto block_29;
     }
-    temp_5_2 = sp0;
 loop_18:
+    temp_5_2 = sp0;   /* the cursor, re-read every pass */
     if (temp_5_2 == NULL) {
         goto block_28;
     }

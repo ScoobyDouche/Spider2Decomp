@@ -817,7 +817,11 @@ def compare(a, b, ret):
         return f"{len(a.log)} calls != {len(b.log)} calls"
     # the hardware: every register written and read, and every sync, in the original's order
     # (func_0050BEDC started a DMA transfer before it had set the address: the compiler moved plain stores)
-    if a.hw != b.hw:
+    # A function that names no hardware address reaches one only through a garbage pointer of the test
+    # state (a flag word such as 0x10000000): then that is memory, and only what was written counts, not
+    # the order (func_0050D414, func_00572844 store a packet's words in another order)
+    named = getattr(a.cpu, "hw_reads", True)
+    if (a.hw != b.hw) if named else (sorted(map(repr, a.hw)) != sorted(map(repr, b.hw))):
         k = next((i for i, (x, y) in enumerate(zip(a.hw, b.hw)) if x != y), min(len(a.hw), len(b.hw)))
         sh = lambda h: " ".join(x if isinstance(x, str) else f"{x:x}" for x in h[k]) if k < len(h) else "nothing"
         return f"hardware access {k}: {sh(a.hw)} != {sh(b.hw)}"
@@ -911,8 +915,16 @@ def names_hardware(name):
     """The original's code names a hardware address: then its register reads are compared too, not only the
     writes (elsewhere a read there is a garbage pointer of the test state)"""
     import glob as _g
-    return any(re.search(r"0x(?:1[0-2]|B[0-2])00[0-9A-F]{4} >> 16|\blui\s+\$\w+, \(?0x(?:1[0-2]|B[0-2])00\b", Path(f).read_text())
-               for f in _g.glob(str(Path(__file__).resolve().parents[1] / f"asm/nonmatchings/cod/*/{name}.s")))
+    # the upper half loaded must be used as an address (`lw $x, 0x30($r)`, `addiu $y, $r, ...`), not as a
+    # flag mask (`and $x, $y, $r` with 0x10000000: func_00132340)
+    for f in _g.glob(str(Path(__file__).resolve().parents[1] / f"asm/nonmatchings/cod/*/{name}.s")):
+        lines = [l.split("*/")[-1].strip() for l in Path(f).read_text().splitlines()]
+        for i, l in enumerate(lines):
+            m = re.match(r"lui\s+(\$\w+), \(?0x(?:1[0-2]|B[0-2])00", l)
+            if m and any(re.search(r"\(" + re.escape(m[1]) + r"\)|^(?:addiu|ori|daddu|addu|daddiu)\s+\$\w+, "
+                                   + re.escape(m[1]) + r"\b", x) for x in lines[i + 1:i + 24]):
+                return True
+    return False
 
 
 def reads_count(name):

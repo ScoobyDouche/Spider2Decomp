@@ -1187,7 +1187,7 @@ extern "C" s32 func_004241D0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 129/129 seeds, cover 0.88 */
+/* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.88 */
 /* m2c --context */
 extern "C" s32 func_0042420C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_2;
@@ -1214,7 +1214,7 @@ loop_1:
     if (arg0 >= 0) {
         goto block_4;
     }
-    *(s32 *)(arg1 + var_8) = 0x2D;
+    *(s8 *)(arg1 + var_8) = 0x2D;
     var_8 += 1;
 block_4:
     temp_3_2 = arg1 + var_8;
@@ -1223,7 +1223,7 @@ block_4:
         goto block_6;
     }
 loop_5:
-    temp_2_2 = *(s32 *)var_4_2;
+    temp_2_2 = *(s8 *)var_4_2;
     *(s8 *)var_4_2 = (s8) *(s8 *)var_5;
     *(u8 *)var_5 = (u8) temp_2_2;
     var_4_2 += 1;

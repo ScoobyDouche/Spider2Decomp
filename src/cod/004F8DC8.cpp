@@ -600,14 +600,15 @@ extern "C" int func_004F99B8(Unk004F99B8_1* a4) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004F99C4);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 96/96 seeds, cover 0.82 */
+/* equivalent: eq, cover 0.82; ARM 24/24 states, cover 0.65 */
 /* m2c --context */
 extern "C" s32 * func_004D31FC__004F9A50(void *, void *) __asm__("func_004D31FC");
 extern "C" M2C_UNK D_0060A550__004F9A50 __asm__("D_0060A550");
 
 extern "C" void func_004F9A50(void *arg0) {
-    s32 sp[1];
-    s32 sp4[3];
+    s32 _pair[4] __attribute__((aligned(16)));   /* sp+0 and sp+4 of the original: one pair */
+    s32 *sp = _pair;
+    s32 *sp4 = _pair + 1;
     s32 temp_10;
     s32 temp_14;
     s32 temp_16;
@@ -682,6 +683,7 @@ extern "C" void func_004F9A50(void *arg0) {
     }
     var_22_3 = 0;
     sp4[0] = M2C_FIELD(arg0, s32 *, 0xA0);
+    sp[0] = M2C_FIELD(arg0, s32 *, 0x98);
     var_16_3 = M2C_FIELD(arg0, s32 *, 0x8C);
     if (M2C_FIELD(arg0, s32 *, 0x88) > 0) {
         do {
@@ -695,6 +697,7 @@ extern "C" void func_004F9A50(void *arg0) {
     }
     var_22_4 = 0;
     sp4[0] = M2C_FIELD(arg0, s32 *, 0xBC);
+    sp[0] = M2C_FIELD(arg0, s32 *, 0xB4);
     var_16_4 = M2C_FIELD(arg0, s32 *, 0xA8);
     if (M2C_FIELD(arg0, s32 *, 0xA4) > 0) {
         do {
@@ -7669,7 +7672,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050D340);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.88 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.83 */
 extern "C" void func_0050D414(s32, void **arg1, s32, void **arg3) {
     s32 temp_6;
     void *temp_2;

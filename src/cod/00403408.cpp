@@ -1555,7 +1555,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00409284);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 28/28 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.99 */
 /* ghidra */
 struct code_00409398 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -1643,13 +1643,13 @@ extern "C" s32 * func_00409398(void *param_1,void *param_2) {
   if (*(u32 **)((int)param_2 + 0x16c) != (u32 *)0x0) {
     puVar2 = *(u32 **)((int)param_2 + 0x16c);
     puVar4 = D_005F2364__00409398;
-    while( true ) {
+    do {   /* the original reads the next link first, then links the node in */
+      u32 *next = (u32 *)puVar2[1];
+      *puVar2 = (u32)puVar4;
       D_005F2364__00409398 = puVar2;
-      *D_005F2364__00409398 = puVar4;
-      if ((u32 *)D_005F2364__00409398[1] == (u32 *)0x0) break;
-      puVar2 = (u32 *)D_005F2364__00409398[1];
+      puVar2 = next;
       puVar4 = D_005F2364__00409398;
-    }
+    } while (puVar2 != (u32 *)0x0);
   }
   *(u32 *)((int)param_2 + 0x16c) = 0;
   *(float *)param_1 = fStack_90;

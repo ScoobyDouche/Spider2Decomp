@@ -88,7 +88,7 @@ extern "C" void func_0046F9EC(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 96/96 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.98 */
 /* ghidra */
 struct code_0046FA08 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -106,7 +106,7 @@ struct code_0046FA08 {
 extern "C" u32 D_00671FA4__0046FA08 __asm__("D_00671FA4");
 extern "C" int D_005E2710__0046FA08 __asm__("D_005E2710");
 extern "C" s32 * func_003E6000__0046FA08(void *, void *, void *) __asm__("func_003E6000");
-extern "C" s32 func_00439C14__0046FA08(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" s32 func_00439C14__0046FA08(void *, void *, s32, void *, void *, void *, void *, void *, void *) __asm__("func_00439C14");
 extern "C" s32 func_0058BA2C__0046FA08(s32, s32, s32) __asm__("func_0058BA2C");
 
 extern "C" s32 func_0046FA08(s32 param_1,void *param_2) {
@@ -130,7 +130,7 @@ extern "C" s32 func_0046FA08(s32 param_1,void *param_2) {
   plVar4 = func_003E6000__0046FA08(*(void **)(iVar3 + 0x1c4),pvVar6,(void *)0x0);
   if ((s32)(int)plVar4 != 0) {
     lVar5 = func_00439C14__0046FA08(pvVar6,(void *)(iVar1 + -0xc),(s32)(int)plVar4,(void *)0x4025,auStack_50,
-                          auStack_40,(void *)0x0,auStack_30);
+                          auStack_40,(void *)0x0,auStack_30, NULL);
     if (lVar5 == 0) {
       uVar2 = *(u32 *)((int)param_2 + 0x104);
       goto LAB_0046fa90;
@@ -2178,11 +2178,11 @@ extern "C" void func_00472278(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 typedef s32 code_00472294(...);
 extern "C" u32 D_00671FE0__00472294 __asm__("D_00671FE0");
-extern "C" s32 func_00106CC4__00472294(s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106CC4__00472294(s32, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
 extern "C" void func_003B2608__00472294(s32, s32, u8) __asm__("func_003B2608");
 extern "C" s32 func_0040FDC8__00472294(void *) __asm__("func_0040FDC8");
 extern "C" s32 * func_0058BA2C__00472294(s32 *, s32 *, u32) __asm__("func_0058BA2C");
@@ -2212,7 +2212,7 @@ extern "C" u32 func_00472294(s32 param_1,int param_2) {
       fVar6 = *(float *)(iVar1 + -8);
       fVar5 = *(float *)(iVar1 + -4);
       func_003B2608__00472294(auStack_70,*(u32 *)(iVar1 + -0xc),1);
-      lVar2 = func_00106CC4__00472294(uVar3,auStack_70,(int)fVar6,(int)fVar5,0,0,0,0);
+      lVar2 = func_00106CC4__00472294(uVar3,auStack_70,(int)fVar6,(int)fVar5,0,0,0,0, 1);
       if (lVar2 != 0) {
         auStack_50[0] = D_00671FE0__00472294;
         goto LAB_00472378;
@@ -4823,7 +4823,7 @@ extern "C" void func_00475884(void) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 64/64 seeds, cover 0.90 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.79 */
 /* m2c --context */
 extern "C" void func_0030B168__004758A0(void *, s32) __asm__("func_0030B168");
 extern "C" void func_0030B1E4__004758A0(void *) __asm__("func_0030B1E4");
@@ -4941,7 +4941,7 @@ extern "C" s32 func_004758A0(s32 arg0, void *arg1) {
         M2C_FIELD(temp_2_4, f32 *, 8) = spv10.z;
         M2C_FIELD(temp_2_4, f32 *, 0xC) = spv3C.x;
         M2C_FIELD(temp_2_4, f32 *, 0x10) = spv3C.y;
-        M2C_FIELD(temp_3_2, f32 *, 4) = (f32) M2C_FIELD(&D_00698C30__004758A0, f32 *, 4);
+        M2C_FIELD(temp_3_2, f32 *, 4) = spv3C.z;   /* the copy, not a re-read: the matrix may be the global */
         M2C_FIELD(temp_3_2, f32 *, 8) = spv48.x;
         M2C_FIELD(temp_3_2, f32 *, 0xC) = spv48.y;
         M2C_FIELD(temp_2_4, f32 *, 0x20) = spv48.z;

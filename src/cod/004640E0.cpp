@@ -89,7 +89,7 @@ extern "C" s32 func_00464434(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464450);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 165/165 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.40 */
 /* m2c --context */
 extern "C" void func_001395AC__00464878(void *, s32) __asm__("func_001395AC");
 extern "C" void func_003C7EF0__00464878(s32) __asm__("func_003C7EF0");
@@ -133,7 +133,7 @@ loop_2:
                 temp_4_2 = M2C_FIELD(temp_16, s32 *, 0);
                 temp_3_2 = M2C_FIELD(temp_16, s32 *, 4);
                 if (temp_4_2 != temp_3_2) {
-                    var_2 = temp_4_2 + 0xC;
+                    var_2 = temp_4_2;   /* the original tests begin + 0xC first */
                     do {
                         var_2 += 0xC;
                     } while (var_2 != temp_3_2);
@@ -298,7 +298,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/004640E0", func_00464B00);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 157/157 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.38 */
 /* m2c --context */
 extern "C" void func_001395AC__00464B7C(void *, s32) __asm__("func_001395AC");
 extern "C" void func_003C7EF0__00464B7C(s32) __asm__("func_003C7EF0");
@@ -342,7 +342,7 @@ loop_1:
                 temp_4_2 = M2C_FIELD(temp_16, s32 *, 0);
                 temp_3_2 = M2C_FIELD(temp_16, s32 *, 4);
                 if (temp_4_2 != temp_3_2) {
-                    var_2 = temp_4_2 + 4;
+                    var_2 = temp_4_2;   /* the original tests begin + 4 first */
                     do {
                         var_2 += 4;
                     } while (var_2 != temp_3_2);

@@ -6,7 +6,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_006390C0);
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00213044);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 20/20 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.99 */
 /* m2c --context */
 extern "C" void func_001C0A84__0021398C(void *) __asm__("func_001C0A84");
 extern "C" void func_0037F7AC__0021398C(void *, void *) __asm__("func_0037F7AC");
@@ -62,7 +62,7 @@ extern "C" void func_0021398C(void *arg0) {
             temp_4 = M2C_FIELD(temp_5_2, s32 *, 0);
             temp_3_7 = M2C_FIELD(temp_5_2, s32 *, 4);
             if (temp_4 != temp_3_7) {
-                var_2 = temp_4 + 4;
+                var_2 = temp_4;   /* the original tests begin + 4 first */
                 do {
                     var_2 += 4;
                 } while (var_2 != temp_3_7);

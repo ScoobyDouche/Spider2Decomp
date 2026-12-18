@@ -105,7 +105,7 @@ extern "C" void func_00204348(Unk00204348_0* a4, float f12) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 108/108 seeds, cover 0.80 */
+/* equivalent: eq, cover 0.86; ARM 24/24 states, cover 0.60 */
 /* ghidra */
 struct code_00204350 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -124,7 +124,7 @@ extern "C" u32 D_00608940__00204350 __asm__("D_00608940");
 extern "C" void func_0013A734__00204350(void *) __asm__("func_0013A734");
 extern "C" s32 func_002045D8__00204350(int, s32, u32, u32) __asm__("func_002045D8");
 extern "C" s32 func_002046D8__00204350(int) __asm__("func_002046D8");
-extern "C" int func_00254484__00204350(int, s32, int, int, s32, int, int, int) __asm__("func_00254484");
+extern "C" int func_00254484__00204350(int, s32, int, int, s32, int, int, int, s32, s32) __asm__("func_00254484");
 extern "C" s32 func_0040FD8C__00204350(void *) __asm__("func_0040FD8C");
 extern "C" s32 func_004326F8__00204350(s32, s32) __asm__("func_004326F8");
 
@@ -145,6 +145,7 @@ extern "C" s32 func_00204350(s32 param_1,u32 param_2,s32 param_3,u32 param_4, u3
   u32 uVar10;
   int iVar11;
   s32 lVar12;
+  s32 sv19;
   u8 _frame[0x70] __attribute__((aligned(16)));   /* the original frame */
   u32 &uStack_68 = *(u32 *)(_frame + 0x8);
   u32 &uStack_64 = *(u32 *)(_frame + 0xC);
@@ -182,6 +183,7 @@ extern "C" s32 func_00204350(s32 param_1,u32 param_2,s32 param_3,u32 param_4, u3
         lVar12 = func_002046D8__00204350(param_1);
       }
     }
+    sv19 = lVar12;
     if (lVar12 == 0) {
       iVar3 = *(int *)(iVar11 + 0x10);
     }
@@ -213,7 +215,7 @@ extern "C" s32 func_00204350(s32 param_1,u32 param_2,s32 param_3,u32 param_4, u3
       uVar7 = (**(code_00204350 **)(*(int *)(iVar11 + 0x10) + 0x6c))
                         (iVar11 + *(short *)(*(int *)(iVar11 + 0x10) + 0x68));
       uVar8 = func_0040FD8C__00204350(&uStack_68);
-      lVar12 = func_00254484__00204350(uVar9,uVar7,uStack_64,param_3,uVar8,param_1,param_6,param_7);
+      lVar12 = func_00254484__00204350(uVar9,uVar7,uStack_64,param_3,uVar8,param_1,param_6,param_7, param_8, sv19);
     }
     if (lVar12 != 0) {
       if ((param_9 == 0) || ((*(int *)((int)lVar12 + 0x70) >> 0xc & 1U) != 0)) {

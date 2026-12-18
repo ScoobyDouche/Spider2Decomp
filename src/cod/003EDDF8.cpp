@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 128/128 seeds, cover 0.99 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.99 */
 /* m2c --context */
-extern "C" s32 func_00439C14__003EDDF8(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" s32 func_00439C14__003EDDF8(void *, void *, s32, void *, void *, void *, void *, void *, void *) __asm__("func_00439C14");
 extern "C" s32 func_0043AB50__003EDDF8(s32, s32, s32, s32, s32, f32) __asm__("func_0043AB50");
 extern "C" s32 func_003EDDF8(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, f32 fparg0) {
     u8 _sm2f[0xA0] __attribute__((aligned(16)));
@@ -66,7 +66,7 @@ extern "C" s32 func_003EDDF8(void *arg0, s32 arg1, void *arg2, void *arg3, s32 a
     sp40 = M2C_FIELD(arg2, f32 *, 0) + sp10[0];
     sp44 = M2C_FIELD(arg2, f32 *, 4) + temp_f0;
     sp48 = M2C_FIELD(arg2, f32 *, 8) + temp_f1;
-    if (func_00439C14__003EDDF8(arg2, &sp40, arg4, (void *)0x11, &sp20, &sp30, sp80, NULL) == 0) {
+    if (func_00439C14__003EDDF8(arg2, &sp40, arg4, (void *)0x11, &sp20, &sp30, sp80, NULL, NULL) == 0) {
         goto block_3;
     }
     temp_f2 = sp20 - M2C_FIELD(arg2, f32 *, 0);
@@ -168,12 +168,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EDDF8);
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE158);
 
 #ifdef NON_MATCHING
-/* equivalent: eq 51/51 seeds, cover 0.95 */
+/* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.94 */
 /* m2c --context */
 extern "C" void func_0030AD58__003EE284(void *) __asm__("func_0030AD58");
 extern "C" s32 func_003EDDF8__003EE284(void *, s32, void *, void *, s32, f32) __asm__("func_003EDDF8");
 extern "C" void func_003EE8B8__003EE284(void *, s32, void *, f32) __asm__("func_003EE8B8");
-extern "C" s32 func_00439C14__003EE284(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" s32 func_00439C14__003EE284(void *, void *, s32, void *, void *, void *, void *, void *, void *) __asm__("func_00439C14");
 extern "C" s32 func_003108AC__003EE284(void *) __asm__("func_003108AC");
 extern "C" M2C_UNK D_006868E0__003EE284 __asm__("D_006868E0");
 
@@ -363,7 +363,7 @@ extern "C" void func_003EE284(void *arg0, f32 fparg0) {
     spA0 = M2C_FIELD(arg0, f32 *, 0x170);
     spA8 = M2C_FIELD(temp_3, f32 *, 8);
     spA4 = M2C_FIELD(temp_3, f32 *, 4) + 3.0f;
-    if ((var_16 == 0) && (func_00439C14__003EE284(temp_3, &spA0, 0, (void *)0x11, &sp60, &sp70, NULL, NULL) != 0)) {
+    if ((var_16 == 0) && (func_00439C14__003EE284(temp_3, &spA0, 0, (void *)0x11, &sp60, &sp70, NULL, NULL, NULL) != 0)) {
         temp_f2_3 = sp64 - 0.3f;
         spA0 = sp60;
         spA8 = sp68;
@@ -385,7 +385,7 @@ extern "C" void func_003EE284(void *arg0, f32 fparg0) {
         M2C_FIELD(&D_006868E0__003EE284, f32 *, 4) = spA4;
     }
     if (var_16 == 0) {
-        if (func_00439C14__003EE284(temp_3, &sp90, 0, (void *)0x11, &sp60, &sp70, NULL, NULL) != 0) {
+        if (func_00439C14__003EE284(temp_3, &sp90, 0, (void *)0x11, &sp60, &sp70, NULL, NULL, NULL) != 0) {
             temp_f6 = sp74 * 0.3f;
             temp_f2_4 = sp70 * 0.3f;
             temp_f3 = sp78 * 0.3f;

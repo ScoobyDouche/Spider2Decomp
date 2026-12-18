@@ -133,7 +133,7 @@ extern "C" void func_001C4F94(void *arg0) {
 }
 
 #ifdef NON_MATCHING
-/* equivalent: eq 72/72 seeds, cover 1.00 */
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
 /* ghidra */
 struct code__001C5130 {
     s32 operator()() { return ((s32 (*)())(void *)this)(); }
@@ -177,7 +177,7 @@ extern "C" void func_001C5130(void *param_1) {
   *(u32 *)((int)param_1 + 0x48) = *(u32 *)(*(int *)(iVar5 + 4) + 0x38);
   uVar6 = (**(code__001C5130 **)(*(int *)((int)param_1 + 0x10) + 100))
                     ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
-  func_00106CC4__001C5130(uVar6,iVar4 + 0xc0,0xe,0x201,0,0,0,0, (s32)0);
+  func_00106CC4__001C5130(uVar6,iVar4 + 0xc0,0xe,0x201,0,0,0,0, 1);
   piVar2 = (int *)(**(code__001C5130 **)(*(int *)((int)param_1 + 0x10) + 100))
                             ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60));
   iVar5 = (**(code__001C5130 **)(*piVar2 + 0x2cc))((int)piVar2 + (int)*(short *)(*piVar2 + 0x2c8));
@@ -186,7 +186,7 @@ extern "C" void func_001C5130(void *param_1) {
                               ((int)param_1 + (int)*(short *)(*(int *)((int)param_1 + 0x10) + 0x60))
     ;
     uVar6 = (**(code__001C5130 **)(*piVar2 + 0x284))((int)piVar2 + (int)*(short *)(*piVar2 + 0x280));
-    lVar7 = func_00106CC4__001C5130(uVar6,iVar4 + 0x140,0xe,0x201,0,0,0,0, (s32)0);
+    lVar7 = func_00106CC4__001C5130(uVar6,iVar4 + 0x140,0xe,0x201,0,0,0,0, 1);
     iVar4 = *(int *)((int)param_1 + 0x10);
     if (lVar7 == 0) goto LAB_001c52fc;
     piVar2 = (int *)(**(code__001C5130 **)(iVar4 + 100))((int)param_1 + (int)*(short *)(iVar4 + 0x60));

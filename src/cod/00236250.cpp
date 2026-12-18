@@ -1,7 +1,7 @@
 #include "common.h"
 
 #ifdef NON_MATCHING
-/* equivalent: eq 163/163 seeds, cover 0.90 */
+/* equivalent: eq, cover 0.90; ARM 24/24 states, cover 0.45 */
 /* ghidra */
 struct code_00236250 {
     void operator()() { return ((void (*)())(void *)this)(); }
@@ -28,7 +28,7 @@ extern "C" void * func_00139810__00236250(s32) __asm__("func_00139810");
 extern "C" void func_00139E28__00236250(s32, s32) __asm__("func_00139E28");
 extern "C" s32 func_00231520__00236250(void *) __asm__("func_00231520");
 extern "C" void func_00235900__00236250(void *, s32, s32, s32, f32) __asm__("func_00235900");
-extern "C" void func_003C7EA0__00236250(s32) __asm__("func_003C7EA0");
+extern "C" void *func_003C7EA0__00236250(s32) __asm__("func_003C7EA0");
 extern "C" void func_003C7EF0__00236250(s32) __asm__("func_003C7EF0");
 
 extern "C" void func_00236250(void *param_1,s32 param_2,s32 param_3) {
@@ -83,7 +83,7 @@ extern "C" void func_00236250(void *param_1,s32 param_2,s32 param_3) {
           uVar5 = (u32)(iVar13 * 0xc);
           uVar4 = (u32)(uVar5 < 0x81);
           if (uVar4 == 0) {
-            func_003C7EA0__00236250(uVar5);
+            uVar4 = (u32)(int)func_003C7EA0__00236250(uVar5);   /* operator new: the buffer */
             puVar7 = (u32 *)*piVar12;
             uVar5 = uVar4;
           }

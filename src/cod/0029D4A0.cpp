@@ -911,14 +911,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_0029E6F0);
 #endif
 
 #ifdef NON_MATCHING
+/* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.57 */
 /* 2026-12-14: passes its own param_1 on to func_0013E0E4 explicitly (tools/passthrough_fix.py) */
-/* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef s32 code__0029E784(...);
 extern "C" u8 D_00642F58__0029E784[] __asm__("D_00642F58");
 extern "C" s32 func_0013E0E4__0029E784(s32) __asm__("func_0013E0E4");
 extern "C" s32 func_00256BF0__0029E784(s32) __asm__("func_00256BF0");
-extern "C" s32 func_00260378__0029E784(void *, void *, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" s32 func_00260378__0029E784(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
 extern "C" void func_0029E670__0029E784(void *) __asm__("func_0029E670");
 extern "C" s32 func_00457AB0__0029E784(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__0029E784(s32, s32) __asm__("func_00457DD0");
@@ -943,7 +943,7 @@ extern "C" void func_0029E784(s32 param_1) {
       if (((bVar1) && (lVar3 = func_00256BF0__0029E784(param_1), lVar3 == 0)) &&
          (*(char *)(iVar4 + 0x1f1c) == '\0')) {
         func_00457AB0__0029E784(auStack_20,(int)D_00642F58__0029E784,0xffffffffffffffff);
-        func_00260378__0029E784(param_1,auStack_20,9,0xa05,0,0,0,0);
+        func_00260378__0029E784(param_1,auStack_20,9,0xa05,0,0,0,0, 1);
         func_00457DD0__0029E784(auStack_20,2);
         func_0029E670__0029E784(param_1);
       }
