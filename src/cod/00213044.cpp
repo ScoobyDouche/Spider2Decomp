@@ -1150,7 +1150,69 @@ extern "C" void func_00217A14(C_217A14 *self) {
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217A14);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 1.00, ARM pass (2026-12-18) */
+extern "C" void func_00217E60__00217AA0(void *, s32 *) __asm__("func_00217E60");
+extern "C" void func_00217FE8__00217AA0(void *, s32 *) __asm__("func_00217FE8");
+extern "C" s32 *func_002513C0__00217AA0(s32, s32 *) __asm__("func_002513C0");
+extern "C" s32 func_00251620__00217AA0(s32, void *) __asm__("func_00251620");
+extern "C" void func_00251690__00217AA0(s32, s32 *) __asm__("func_00251690");
+
+/* an entry {key, handle, arg, start, end, queued} per key: an existing one that would end later
+   is moved earlier; a new one takes a handle, gets its length and is queued */
+extern "C" void func_00217AA0(s32 *self, s32 key, s32 arg, f32 t) {
+    u8 _sm2f[0x30] __attribute__((aligned(16)));
+    s32 &sp20 = *(s32 *)(_sm2f + 0x20);
+    s32 &sp24 = *(s32 *)(_sm2f + 0x24);
+    void *vt;
+    s32 *e;
+    f32 base = 0.0f, s, end, len;
+
+    sp20 = arg;
+    vt = *(void **)(self + 9);
+    sp24 = (*(s32 (**)(void *))((u8 *)vt + 0x14))((u8 *)self + *(s16 *)((u8 *)vt + 0x10));
+    if (sp20 != 0) {
+        e = func_002513C0__00217AA0(self[5], &sp20);
+        base = *(f32 *)&e[3];
+    }
+    if (sp24 == 0) {
+        sp24 = func_00251620__00217AA0(self[5], _sm2f);
+        vt = *(void **)(self + 9);
+        if ((*(s32 (**)(void *, s32, s32))((u8 *)vt + 0xC))((u8 *)self + *(s16 *)((u8 *)vt + 0x8), key, sp24) == 0) {
+            func_00251690__00217AA0(self[5], &sp24);
+            return;
+        }
+        e = func_002513C0__00217AA0(self[5], &sp24);
+        e[0] = key;
+        e[1] = sp24;
+        e[5] = 1;
+        e[2] = sp20;
+        *(f32 *)&e[3] = t + base;
+        vt = *(void **)(self + 9);
+        len = (*(f32 (**)(void *, s32, s32))((u8 *)vt + 0x34))((u8 *)self + *(s16 *)((u8 *)vt + 0x30), key, self[0]);
+        *(f32 *)&e[4] = *(f32 *)&e[3] + len;
+        func_00217E60__00217AA0(self + 1, e);
+        return;
+    }
+    e = func_002513C0__00217AA0(self[5], &sp24);
+    s = t + base;
+    end = (*(f32 *)&e[4] - *(f32 *)&e[3]) + s;
+    if (end < *(f32 *)&e[4]) {
+        e[1] = sp24;
+        *(f32 *)&e[3] = s;
+        e[2] = sp20;
+        *(f32 *)&e[4] = end;
+        if (e[5] == 0) {
+            func_00217E60__00217AA0(self + 1, e);
+            e[5] = 1;
+        } else {
+            func_00217FE8__00217AA0(self + 1, e);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00217AA0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.23 */
