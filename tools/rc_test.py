@@ -116,6 +116,15 @@ SOFT_DOUBLE = {
     "func_0059FD28": ("f", "s32 (f32)"),             # __fixunssfsi
     "func_0059FDF0": ("f", "s64 (f32)"),             # __extendsfdf2
     "func_005845A8": ("i", "s64 (s64)"),             # log10 (its error name string sits just before it)
+    "func_00584E48": ("ff", "f32 (f32, f32)"),       # fmodf (its "fmodf" error name string)
+    # the rest of libm with an error name string in its own .rodata (tools: grep .asciz in asm/.../005*)
+    "func_00584398": ("i", "s64 (s64)"),             # acos
+    "func_00584488": ("ii", "s64 (s64, s64)"),       # fmod
+    "func_005846F0": ("ii", "s64 (s64, s64)"),       # pow
+    "func_00584B20": ("f", "f32 (f32)"),             # acosf
+    "func_00584C20": ("f", "f32 (f32)"),             # asinf
+    "func_00584D20": ("ff", "f32 (f32, f32)"),       # atan2f
+    "func_00584F88": ("ff", "f32 (f32, f32)"),       # powf
 }
 POINTER_ARGS = [False]   # eqcheck: retry with every integer argument a pointer
 

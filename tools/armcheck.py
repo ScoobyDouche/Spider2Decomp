@@ -712,6 +712,10 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
     if len(olog) != len(alog):
         return f"{len(alog)} calls != {len(olog)}"
     stack_ids = {}
+    # a stack object's identity as a one-to-one pairing of the two runs' numbers, not the numbers
+    # themselves: eqcheck numbers the stack pointers it logs in the original's leftover registers,
+    # which are skipped here (func_0017A82C: its call 15 vector is the original's 1, ARM's 0)
+    pair, rpair = {}, {}
     for i, (o, a) in enumerate(zip(olog, alog)):
         if a[0] == "vcallms":
             if o[0] != (0xFC000000 | a[1]) or tuple(a[2]) != tuple(o[1]) or \
@@ -763,12 +767,21 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 j = ws[k] if k < len(ws) else None
                 if j is None or j >= len(ints):
                     continue
+            # the original didn't log this one (its own call target, a function pointer): eqcheck
+            # gave it no stack number, so neither may we, or every later stack object's number
+            # is one off (func_0017A82C: its $a1 leftover is a native stack address on ARM)
+            if x == Q.TGT:
+                continue
             y = norm_arg(ints[j], dumps[j][0], dumps[j][1], stack_ids)
             # the original logged a plain int (its callee takes one) that happens to fall in
             # RAM, where the ARM side saw a pointer: compare the values (func_003EBC78: n / 1024
             # = 0xFC000)
             if isinstance(x, int) and isinstance(y, tuple) and ints[j] == x & M32:
                 continue
+            if isinstance(x, tuple) and isinstance(y, tuple) and len(x) == len(y) == 3 and x[0] == y[0] == "stack":
+                if pair.setdefault(x[1], y[1]) != y[1] or rpair.setdefault(y[1], x[1]) != x[1]:
+                    return f"call {i} ({pc:08x}): arg {k} is another stack object than the original's ({y[1]} != {x[1]})"
+                y = (y[0], x[1], y[2])
             if not same_arg(x, y, fzero):
                 if passed and passed[0] < 4 and k >= passed[0]:
                     return f"call {i} ({pc:08x}): arg {k} not passed (the callee reads {reads[0] if reads else '?'}): {str(y)[:40]} != {str(x)[:60]}"

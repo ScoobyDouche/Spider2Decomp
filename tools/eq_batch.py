@@ -62,6 +62,22 @@ def fix_global_stride(cpp):
     return cpp
 
 
+def fix_soft_double(cpp):
+    """The game's soft-double helpers (rc_test.SOFT_DOUBLE: __extendsfdf2 takes a float in $f12,
+    __truncdfsf2 a double in $a0:$a1) declared as Ghidra typed them: `func_0059FDF0(u32)` makes gcc
+    convert the float argument with fptoui, which nothing links (15 of the 2026-12-18 batch's
+    no_compile drafts). Their real prototypes instead."""
+    import rc_test as R
+
+    def sub(m):
+        sig = R.SOFT_DOUBLE.get("func_" + m.group(3))
+        if not sig:
+            return m.group(0)
+        ret, params = re.match(r"(\w+) \((.*)\)", sig[1]).groups()
+        return f'extern "C" {ret} {m.group(1)}({params}) __asm__("func_{m.group(3)}")'
+    return re.sub(r'extern "C" [^;(]*?\b(\w+)\(([^;]*?)\) __asm__\("func_([0-9A-F]{8})"\)', sub, cpp)
+
+
 def cast_u8_assignments(cpp, tries=6):
     """fix_global_stride can leave `T *p = n + (u8 *)&D_X;`, which C++ refuses:
     compile, and cast each such right-hand side to the type gcc names."""
@@ -164,7 +180,7 @@ def drafts(names, maxdist):
                     cpp = G.single_float(cpp)
                 # surveys older than m2c_batch.fix_this_adjust scale a virtual
                 # call's `this` delta by the pointer's type (2026-12-09)
-                fixed = M.fix_this_adjust(cpp)
+                fixed = fix_soft_double(M.fix_this_adjust(cpp))
                 g = fix_global_stride(fixed)
                 if g != fixed:
                     g = cast_u8_assignments(g)

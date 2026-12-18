@@ -2443,7 +2443,54 @@ INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A08EC);
 struct Unk002A0990_S { int a; char b; int c, d, e; char g; };
 extern "C" Unk002A0990_S* func_002A0990(Unk002A0990_S* s) { s->a = 0; s->b = 0; s->c = 0; s->e = -1; s->g = 0; s->d = 0; return s; }
 
+#ifdef NON_MATCHING
+/* equivalent: hand-fixed draft; eq PS2 cover 1.00, ARM pass (2026-12-18) */
+extern "C" s32 func_0043D51C__002A09B4(s32, void *, s32, s32) __asm__("func_0043D51C");
+extern "C" void func_0043D570__002A09B4(s32, s32, f32) __asm__("func_0043D570");
+extern "C" u8 D_00643210__002A09B4[] __asm__("D_00643210");
+
+/* a timer at p[2] (float) counts up by dt toward p[3]; when it gets there, (re)start or update a sound */
+extern "C" void func_002A09B4(s32 *p, f32 dt) {
+    s32 o = p[0];
+    s32 a, b, c, x, y, m, v;
+    void *vt;
+    f32 t;
+
+    if (*(s32 *)(o + 0x18C4) != 6) {
+        a = *(s32 *)(o + 0x1CDC);
+        vt = *(void **)(a + 0x10);
+        b = (*(s32 (**)(s32))((u8 *)vt + 0x64))(a + *(s16 *)((u8 *)vt + 0x60));
+        vt = *(void **)b;
+        c = (*(s32 (**)(s32))((u8 *)vt + 0xB4))(b + *(s16 *)((u8 *)vt + 0xB0));
+        *(u32 *)(c + 0x68) &= 0xF7FFFFFF;
+        p[4] = -1;
+        p[2] = 0;
+        *(s8 *)(p + 5) = 0;
+        return;
+    }
+    t = *(f32 *)&p[2] + dt;
+    *(f32 *)&p[2] = t;
+    if (!(*(f32 *)&p[3] <= t)) {
+        return;
+    }
+    x = *(s32 *)(o + 0x20);
+    vt = *(void **)x;
+    y = (*(s32 (**)(s32))((u8 *)vt + 0xB4))(x + *(s16 *)((u8 *)vt + 0xB0));
+    vt = *(void **)y;
+    (*(void (**)(s32, s32))((u8 *)vt + 0x2AC))(y + *(s16 *)((u8 *)vt + 0x2A8), 4);
+    o = p[0];
+    m = *(s32 *)(o + 0x1880);
+    v = (s32)(*(f32 *)(m + 0xC0) + (*(f32 *)&p[2] - *(f32 *)&p[3]) * *(f32 *)(m + 0xE8));
+    if (*(s8 *)(p + 5) == 0) {
+        p[4] = func_0043D51C__002A09B4(*(s32 *)(*(s32 *)(o + 0x1CDC) + 0x6E8), D_00643210__002A09B4, 0, v);
+        *(s8 *)(p + 5) = 1;
+    } else {
+        func_0043D570__002A09B4(*(s32 *)(*(s32 *)(o + 0x1CDC) + 0x6E8), p[4], (f32)v);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0029D4A0", func_002A09B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
