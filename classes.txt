@@ -15,3 +15,4 @@ ai_locomotion_walk_commander      D_00634A98  ai_locomotion_commander       game
 ai_locomotion_adv_walk_commander  D_00634978  ai_locomotion_walk_commander  game/ai_locomotion_adv_walk_commander.h
 ai_locomotion_doc_ock_commander   D_006339C0  ai_locomotion_walk_commander  game/ai_locomotion_doc_ock_commander.h
 ai_locomotion_vehicle_commander   D_0062F7B8  ai_locomotion_commander       game/ai_locomotion_vehicle_commander.h
+ai_locomotion_command_processor  D_0062FFB0  ai_locomotion  game/ai_locomotion_command_processor.h
