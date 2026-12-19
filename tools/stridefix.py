@@ -198,6 +198,22 @@ def scaled_index(cpp):
     return out if out != cpp else None
 
 
+def byte_index(cpp):
+    """`t = i * 4; ... *(t + list)` with list a local `void **` (or `(t + sp)` with sp an s64[8]):
+    the byte offset is scaled again (func_003A8184, 2026-12-19, a play-test freeze). The addition
+    done in bytes, typed as before. None if nothing changed (tools/draft_lint.py byte_index)."""
+    import draft_lint as L
+    hits = set(L.byte_index(cpp))
+    if not hits:
+        return None
+    out = cpp
+    for v, p in hits:
+        new = f"((__typeof__(&{p}[0]))((u8 *){p} + {v}))"
+        out = re.sub(rf"(?<![\w)])\(?{re.escape(v)} \+ {re.escape(p)}\b(?!\s*[\[(])\)?", new, out)
+        out = re.sub(rf"(?<![\w)])\({re.escape(p)} \+ {re.escape(v)}\)", new, out)
+    return out if out != cpp else None
+
+
 if __name__ == "__main__":
     import sys
     t = open(sys.argv[1]).read()

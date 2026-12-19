@@ -120,6 +120,50 @@ def stack_args(I):
     return out
 
 
+_ONE = {"u8", "s8", "char", "void", "bool8"}
+
+
+def byte_index(cpp):
+    """[(offset var, pointer local)] for `(v + p)` / `(p + v)` / `p + v)` where v was set to a multiple
+    of 4 (`v = i * 4`, `v = i << 2`, `v = 0 * 4`) and p is a local pointer or array whose element is
+    wider than one byte"""
+    offs = set(re.findall(r"^\s*(\w+) = [\w.]+ (?:\* (?:4|0x4|8|0x8|0x10|16)|<< [23]);", cpp, re.M))
+    if not offs:
+        return []
+    ptrs = {}
+    for m in re.finditer(r"^\s+((?:const )?\w+)\s*(\*+)\s*(\w+);$", cpp, re.M):
+        if len(m[2]) > 1 or m[1] not in _ONE:
+            ptrs[m[3]] = m[1]
+    for m in re.finditer(r"^\s+(\w+) \(&(\w+)\)\[\d+\]", cpp, re.M):      # T (&name)[n] = ...
+        if m[1] not in _ONE:
+            ptrs[m[2]] = m[1]
+    for m in re.finditer(r"^\s+(\w+) (\w+)\[[^\]]+\];", cpp, re.M):         # T name[n];
+        if m[1] not in _ONE:
+            ptrs[m[2]] = m[1]
+    out = []
+    o, q = "|".join(map(re.escape, sorted(offs))), "|".join(map(re.escape, sorted(ptrs))) or r"(?!x)x"
+    for m in re.finditer(rf"(?<![\w)])\(?({o}) \+ ({q})\b(?!\s*[\[(])|(?<![\w)])\(({q}) \+ ({o})\)", cpp):
+        out.append((m[1], m[2]) if m[1] else (m[4], m[3]))
+    return out
+
+
+def sp_passed(I, nregs):
+    """callee addresses whose call hands over $sp itself (daddu/addu $aN, $29, $0 or addiu $aN, $29, 0)
+    in one of the first `nregs` argument registers"""
+    out = set()
+    for i, (op, a) in enumerate(I):
+        if op != "jal" or not a or not a[0].startswith("func_"):
+            continue
+        for op2, a2 in I[max(0, i - 24):i + 2]:
+            if op2 in ("jal", "jalr") and (op2, a2) != (op, a):
+                continue
+            if len(a2) == 3 and a2[0] in ARG and ARG[a2[0]] < nregs and (
+                    op2 in ("daddu", "addu", "or") and "$29" in a2[1:] and ("$0" in a2[1:] or "$zero" in a2[1:])
+                    or op2 in ("addiu", "daddiu") and a2[1] == "$29" and a2[2] in ("0", "0x0")):
+                out.add(a[0][5:])
+    return out
+
+
 NO_WRITE = re.compile(r"(s[bhwdq]|swc1|sdc1|swl|swr|sdl|sdr|b\w*|j|jr|jal|jalr|mt\w*|ctc\w*|nop|syscall|break|c\.\w+)$")
 ARG = {f"${4 + k}": k for k in range(8)}
 
@@ -169,6 +213,17 @@ def arity_ints():
     return _AR
 
 
+_MX = {}
+
+
+def _arity_max():
+    """{func name: the most integer argument registers it can use} (tools/arity.py load_max)"""
+    if not _MX:
+        import arity as _a
+        _MX.update(_a.load_max())
+    return _MX
+
+
 _SA = {}
 
 
@@ -205,6 +260,27 @@ def lint(name, cpp):
                         hits.append(("stack-arg", f"{alias}: passes {ia[8]} as the 9th argument where the "
                                                   f"original stores {stores[0]}"))
                         break
+    # stack-local: the original fills a local at sp+0.. and passes its address, but m2c read the
+    # stores as o32 stack arguments (args 5, 6, ...) of a callee that uses fewer registers than the
+    # draft passes; the draft hands over the address of a local it never filled (func_003B74A4,
+    # 2026-12-19: black screen at the title, the call path was in the checker's uncovered 18%)
+    mx = _arity_max()
+    for callee in stack_args(I):
+        if stack_reads(callee) != 0 or ("func_" + callee) not in mx or callee not in sp_passed(I, mx["func_" + callee]):
+            continue
+        for alias, ps in D.get(callee, []):
+            nints = sum(1 for p in ps if not is_float(p))
+            given = max((len(s) for s in arg_sets(I).get(callee, [])), default=0)   # what the original sets
+            if "..." not in ps and nints > max(mx["func_" + callee], 4, given):
+                hits.append(("stack-local", f"{alias}: takes {nints} integers but func_{callee} uses at most "
+                                            f"{mx['func_' + callee]}; the original stores a local at sp+0 for it: "
+                                            f"the extra arguments are that local's fields (fill it, pass its address)"))
+    # byte-index: m2c keeps the asm's byte offset (`t = i * 4`) and adds it to a typed pointer or
+    # array local, which C scales again (func_003A8184, 2026-12-19: `*(t + list)` with list a void **,
+    # and `(t + sp)` with sp an s64[8]: the play test froze; the checker's states held one item)
+    for v, p in byte_index(cpp):
+        hits.append(("byte-index", f"`{v} + {p}`: {v} is a byte offset, {p} a pointer to wider elements: "
+                                   f"add in bytes ((u8 *) {p} + {v})"))
     # short-call
     ar = arity_ints()
     for callee, sets in arg_sets(I).items():

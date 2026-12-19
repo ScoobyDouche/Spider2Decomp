@@ -17,6 +17,32 @@ class DraftLint(unittest.TestCase):
         fixed = cpp.replace("s32, s32) __asm__", "s32, s32, s32) __asm__").replace("0, 0);", "0, 0, p);")
         self.assertNotIn("stack-arg", kinds("func_00576194", fixed))
 
+    def test_stack_local_read_as_stack_args(self):
+        # func_003B74A4 (black title screen): the original fills {x, 0} at sp+0 and passes $sp in $a3;
+        # m2c made x and 0 a 5th and 6th argument and passed an unfilled local
+        cpp = ('extern "C" void f__X(s32, s32, u32, void *, s32, s32) __asm__("func_003B3FEC");\n'
+               'extern "C" u32 func_003B74A4(void *a, s32 b) { s64 sp[2]; f__X(0, b, 0, sp, b, 0); return 1; }\n')
+        self.assertIn("stack-local", kinds("func_003B74A4", cpp))
+        fixed = ('extern "C" void f__X(s32, s32, u32, void *) __asm__("func_003B3FEC");\n'
+                 'extern "C" u32 func_003B74A4(void *a, s32 b) { s32 sp[2] = {b, 0}; f__X(0, b, 0, sp); return 1; }\n')
+        self.assertNotIn("stack-local", kinds("func_003B74A4", fixed))
+        # the original also sets $t0 = 0 for func_0051CBC4: a 5th argument there is not that local
+        cpp5 = 'extern "C" void g__Y(s32, s32, s32, void *, s32) __asm__("func_0051CBC4");\n'
+        self.assertNotIn("stack-local", kinds("func_0051CD18", cpp5))
+
+    def test_byte_offset_added_to_typed_pointer(self):
+        # func_003A8184 (play-test freeze): m2c's byte offsets added to a void ** and an s64[8]
+        cpp = ("void f(void **list, s32 n) {\n    u8 _f[0x40];\n    s64 (&sp)[8] = *(s64 (*)[8])(_f + 0);\n"
+               "    void **temp_23;\n    s32 var_2;\n    s32 var_2_3;\n    void *x;\n    s32 y;\n"
+               "    temp_23 = list;\n    var_2 = n * 4;\n    var_2_3 = n * 4;\n"
+               "    x = *(var_2 + temp_23);\n    y = M2C_FIELD((var_2_3 + sp), s32 *, 4);\n}\n")
+        self.assertEqual(sorted(L.byte_index(cpp)), [("var_2", "temp_23"), ("var_2_3", "sp")])
+        self.assertIn("byte-index", kinds("func_003A8184", cpp))
+        import stridefix
+        fixed = stridefix.byte_index(cpp)
+        self.assertIn("(u8 *)temp_23 + var_2", fixed)
+        self.assertNotIn("byte-index", kinds("func_003A8184", fixed))
+
     def test_empty_loop_starting_late(self):
         cpp = "x = a + 0xC;\n    do {\n        x += 0xC;\n    } while (x != e);\n"
         self.assertIn("empty-loop", kinds("func_00464878", cpp))

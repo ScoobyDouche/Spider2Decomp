@@ -163,6 +163,7 @@ def _variants(item):
         try:
             v = SF.fix(cpp)
             v = SF.scaled_index(v or cpp) or v
+            v = SF.byte_index(v or cpp) or v
         except Exception:
             v = None
         if v:
