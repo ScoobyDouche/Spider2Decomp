@@ -16,20 +16,37 @@ The end goal is a native **PS Vita** port built from the decompiled C++ (see
 
 ## Progress
 
-As of 2026-12-18, of 13,409 game functions (Sony's library code not counted):
+As of 2026-12-20, of 13,409 game functions (Sony's library code not counted):
 
 | | Functions | |
 |---|---|---|
-| Byte-identical C++ | 7,686 | 57.3% |
-| Equivalent C++ | 4,021 | 30.0% |
-| **Any C++** | **11,707** | **87.3%** |
-| Still assembly | 1,702 | 12.7% |
+| Byte-identical C++ | 7,687 | 57.3% |
+| Equivalent C++ | 4,225 | 31.5% |
+| **Any C++** | **11,912** | **88.8%** |
+| Still assembly | 1,497 | 11.2% |
 
 *Equivalent* functions behave like the original in testing but don't compile to the
 same bytes. They sit in `#ifdef NON_MATCHING` blocks, so the ROM build still uses the
 game's assembly for them and stays byte-identical. Most code still has placeholder names.
 
 `python3 tools/progress.py` prints the current numbers.
+
+### Local status page
+
+Run `.venv/bin/python3 tools/dashboard.py` and open [localhost:8765](http://localhost:8765).
+The token panel switches between Codex and Claude and remembers your selection.
+It shows the last reported percentage **used** and reset times. Token charts
+exclude cache reads. The session row uses the most recently active transcript.
+Usage covers local projects for the selected tool. Codex records come from
+`$CODEX_HOME/sessions` and `archived_sessions` (default home `~/.codex`).
+
+In a running Codex terminal, `/statusline five-hour-limit weekly-limit`
+shows the percentages **remaining** for this session. Use `/statusline` to
+save your preferred fields for future sessions.
+
+For a long run, use `tools/job.sh NAME "description" COMMAND [ARGS...]` on Linux
+with user systemd. The page tracks its log and exit status. Put a short current
+task description in `build/now.txt`.
 
 ## You only need one file from the disc
 

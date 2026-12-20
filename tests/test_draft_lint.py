@@ -9,6 +9,12 @@ def kinds(name, cpp):
 
 
 class DraftLint(unittest.TestCase):
+    def test_pool_release_requires_size(self):
+        cpp = ('extern "C" void release(void *, s32) __asm__("func_001395AC");\n'
+               'void f(void *p, s32 bytes) { release(p, (s32)0); }')
+        self.assertIn("free-size", kinds("func_0018EA34", cpp))
+        self.assertNotIn("free-size", kinds("func_0018EA34", cpp.replace("(s32)0", "bytes")))
+
     def test_dropped_ninth_argument(self):
         # func_00576194 called sceSifCallRpc (func_00599530) without its end_param
         cpp = ('extern "C" s32 rpc__X(int *, u32, u32, s32, s32, s32, s32, s32) __asm__("func_00599530");\n'

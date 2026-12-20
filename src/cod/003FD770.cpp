@@ -1,7 +1,61 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 233/233 seeds, cover 1.00; arm 24/24 states, cover 0.99 */
+/* ghidra */
+extern "C" float D_00662070__003FD770 __asm__("D_00662070");
+extern "C" s32 func_0030FE14__003FD770(void *) __asm__("func_0030FE14");
+extern "C" s32 func_0030FEA0__003FD770(void *) __asm__("func_0030FEA0");
+extern "C" s32 func_0030FEEC__003FD770(s32) __asm__("func_0030FEEC");
+extern "C" f32 func_0030FF38__003FD770(void *) __asm__("func_0030FF38");
+extern "C" f32 func_0030FF80__003FD770(void *) __asm__("func_0030FF80");
+extern "C" void func_003FD888__003FD770(void *, void *, void *) __asm__("func_003FD888");
+
+extern "C" void func_003FD770(void *param_1,float param_2,float param_3) {
+  s32 lVar1;
+  float fVar2;
+  u8 _sm2f[0x40] __attribute__((aligned(16)));
+  float &fStack_40 = *(float *)(_sm2f + 0x0);
+  float &fStack_3c = *(float *)(_sm2f + 0x4);
+  float &fStack_38 = *(float *)(_sm2f + 0x8);
+  float &fStack_34 = *(float *)(_sm2f + 0xC);
+  float &fStack_30 = *(float *)(_sm2f + 0x10);
+  float &fStack_2c = *(float *)(_sm2f + 0x14);
+  float &fStack_28 = *(float *)(_sm2f + 0x18);
+  float &fStack_24 = *(float *)(_sm2f + 0x1C);
+
+  if ((*(void **)((int)param_1 + 0x7c) != (void *)0x0) &&
+     (lVar1 = func_0030FE14__003FD770(*(void **)((int)param_1 + 0x7c)), lVar1 == 0)) {
+    return;
+  }
+  fStack_24 = (float)*(u8 *)((int)param_1 + 0xb7) * D_00662070__003FD770;
+  fStack_34 = fStack_24 * param_3;
+  fStack_40 = (float)*(u8 *)((int)param_1 + 0xb6) * D_00662070__003FD770;
+  fStack_3c = (float)*(u8 *)((int)param_1 + 0xb5) * D_00662070__003FD770;
+  fStack_38 = (float)*(u8 *)((int)param_1 + 0xb4) * D_00662070__003FD770;
+  fStack_30 = fStack_40;
+  fStack_2c = fStack_3c;
+  fStack_28 = fStack_38;
+  if ((*(u32 *)((int)param_1 + 8) & 0x20) != 0) {
+    lVar1 = func_0030FEA0__003FD770(*(void **)((int)param_1 + 0x7c));
+    if (lVar1 == 0) {
+      lVar1 = func_0030FEEC__003FD770((s32)*(int *)((int)param_1 + 0x7c));
+      if (lVar1 == 0) goto LAB_003fd868;
+      fVar2 = func_0030FF80__003FD770(*(void **)((int)param_1 + 0x7c));
+    }
+    else {
+      fVar2 = func_0030FF38__003FD770(*(void **)((int)param_1 + 0x7c));
+    }
+    fStack_34 = fStack_34 * fVar2;
+  }
+LAB_003fd868:
+  func_003FD888__003FD770(param_1,*(void **)((int)param_1 + 0x30),&fStack_40);
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FD770);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

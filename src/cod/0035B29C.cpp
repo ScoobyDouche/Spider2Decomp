@@ -26,7 +26,62 @@ extern "C" void func_0035B304(void *arg0) {
     ((func_0035B304_V1 *)temp_6)->f(2);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 254/254 seeds, cover 1.00; arm 24/24 states, cover 0.55 */
+/* ghidra */
+struct code__0035B334 {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int D_00608314__0035B334 __asm__("D_00608314");
+extern "C" void func_0035B458__0035B334(void *, s32) __asm__("func_0035B458");
+extern "C" void func_0035B78C__0035B334(void *, s32) __asm__("func_0035B78C");
+extern "C" void func_0035BAD8__0035B334(void *, s32) __asm__("func_0035BAD8");
+extern "C" s32 func_0038D450__0035B334(void *, s32) __asm__("func_0038D450");
+extern "C" s32 func_00457AB0__0035B334(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" s32 func_0058C908__0035B334(s32, s32, s32) __asm__("func_0058C908");
+
+extern "C" void func_0035B334(s32 param_1,u32 param_2) {
+  int iVar1;
+  s32 uVar2;
+  int iVar3;
+  u8 auStack_50 [32];
+  u8 auStack_30 [16];
+
+  iVar3 = (int)param_1;
+  iVar1 = *(int *)(*(int *)(iVar3 + 0x70) + 0x4c);
+  (**(code__0035B334 **)(iVar1 + 0x9c))(*(int *)(iVar3 + 0x70) + (int)*(short *)(iVar1 + 0x98),param_2 ^ 1);
+  iVar1 = *(int *)(*(int *)(iVar3 + 100) + 0x4c);
+  (**(code__0035B334 **)(iVar1 + 0x1e4))(*(int *)(iVar3 + 100) + (int)*(short *)(iVar1 + 0x1e0),param_2 ^ 1);
+  if (param_2 == 0) {
+    uVar2 = func_0038D450__0035B334(*(u32 *)(D_00608314__0035B334 + 0x100),0xa0);
+    func_0058C908__0035B334(auStack_50,uVar2,(int)((*(u8 *)(iVar3 + 0x68) + 0x41) * 0x1000000) >> 0x18);
+    func_00457AB0__0035B334(auStack_30,auStack_50,0xffffffffffffffff);
+    iVar1 = *(int *)(*(int *)(iVar3 + 100) + 0x4c);
+    (**(code__0035B334 **)(iVar1 + 0xf4))(*(int *)(iVar3 + 100) + (int)*(short *)(iVar1 + 0xf0),auStack_30);
+    func_0035B458__0035B334(param_1,0xffffffffffffffff);
+    func_0035B78C__0035B334(param_1,*(u32 *)(iVar3 + 0x68));
+    func_0035BAD8__0035B334(param_1,0xffffffffffffffff);
+  }
+  else {
+    func_0035B458__0035B334(param_1,0xffffffffffffffff);
+    func_0035B78C__0035B334(param_1,0xffffffffffffffff);
+    func_0035BAD8__0035B334(param_1,0xffffffffffffffff);
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035B29C", func_0035B334);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 24/24 seeds, cover 0.95 */

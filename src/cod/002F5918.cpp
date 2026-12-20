@@ -224,7 +224,65 @@ extern "C" void func_002F5BD4(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/002F5918", func_002F5BD4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 167/167 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+/* m2c --context */
+extern "C" void func_002EFA84__002F5C4C(void *, s32, s32, void *, s32) __asm__("func_002EFA84");
+extern "C" void func_002EFCD4__002F5C4C(void *, s32, s32, void *, s32) __asm__("func_002EFCD4");
+extern "C" void func_002F5BD4__002F5C4C(void *) __asm__("func_002F5BD4");
+extern "C" void func_0033C3D8__002F5C4C(s32, void *) __asm__("func_0033C3D8");
+extern "C" void func_0033C5B8__002F5C4C(void *, void *, void *) __asm__("func_0033C5B8");
+extern "C" void func_003B23C4__002F5C4C(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_002F5C4C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s64 sp[2];
+    // The insertion routine reads the record pointer immediately after the key.
+    struct {
+        u64 key[4];
+        void *record;
+    } entry;
+    s32 var_2;
+    u32 var_18;
+    void *temp_16;
+    void *temp_16_2;
+    void *temp_17;
+    void *temp_20;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_4;
+
+    temp_20 = arg0 + 8;
+    M2C_FIELD(arg0, s8 *, 0) = 0;
+    func_002EFA84__002F5C4C(temp_20, arg1, (s32) temp_20, (void *) arg3, (s32)0);
+    temp_4 = arg0 + 0x14;
+    func_002EFCD4__002F5C4C(temp_4, arg1, (s32) temp_4, (void *) arg3, (s32)0);
+    func_002F5BD4__002F5C4C(arg0);
+    temp_16 = M2C_FIELD(arg0, void **, 0x10);
+    if (M2C_FIELD(temp_16, s32 *, 8) != 0) {
+        func_0033C3D8__002F5C4C((s32) temp_16, M2C_FIELD(M2C_FIELD(temp_16, void **, 4), void **, 4));
+        temp_2 = M2C_FIELD(temp_16, void **, 4);
+        M2C_FIELD(temp_2, void **, 8) = temp_2;
+        M2C_FIELD(M2C_FIELD(temp_16, void **, 4), void **, 4) = NULL;
+        temp_2_2 = M2C_FIELD(temp_16, void **, 4);
+        M2C_FIELD(temp_2_2, void **, 0xC) = temp_2_2;
+        M2C_FIELD(temp_16, s32 *, 8) = 0;
+    }
+    var_18 = 0;
+    if (M2C_FIELD(temp_20, u16 *, 4) != 0) {
+        var_2 = 0 & 0xFFFF;
+        do {
+            temp_17 = M2C_FIELD(arg0, void **, 0x10);
+            var_18 += 1;
+            temp_16_2 = M2C_FIELD(arg0, s32 *, 8) + (var_2 * 0x38);
+            func_003B23C4__002F5C4C(entry.key, temp_16_2);
+            entry.record = temp_16_2;
+            func_0033C5B8__002F5C4C(sp, temp_17, &entry);
+            var_2 = var_18 & 0xFFFF;
+        } while (var_18 < (u16) M2C_FIELD(temp_20, u16 *, 4));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F5918", func_002F5C4C);
+#endif
 
 /* m2c --context */
 extern "C" void func_002F5E1C__002F5D64(void *) __asm__("func_002F5E1C");

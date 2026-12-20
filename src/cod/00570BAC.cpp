@@ -185,15 +185,47 @@ extern "C" s64 func_00570E1C(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570E1C);
 #endif
 
+extern "C" u8 *func_00570EE8(u32);
+
+#ifdef NON_MATCHING
+/* equivalent: eq 178/178 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+struct BankData {
+    u8 pad[0x40];
+    u32 lastIndex;
+    u8 *entries;
+};
+
+struct BankSlot {
+    u32 handle;
+    u32 state;
+    u8 pad[0x10];
+    BankData *data;
+};
+
+extern "C" BankSlot bankSlots__00570EE8[32] __asm__("D_00619958");
+
+extern "C" u8 *func_00570EE8(u32 handle) {
+    u32 bankHandle = handle | 0xFFFF;
+    BankSlot *slot = &bankSlots__00570EE8[(handle >> 16) & 31];
+    if (slot->handle != bankHandle || slot->state != 3) {
+        return 0;
+    }
+    u32 index = handle & 0xFFFF;
+    BankData *data = slot->data;
+    if (index > data->lastIndex) {
+        return 0;
+    }
+    return data->entries + index * 0x28;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00570EE8);
+#endif
 
-extern "C" s32 *func_00570EE8();
-
-extern "C" s32 func_00570F5C(void) {
+extern "C" s32 func_00570F5C(u32 handle) {
     s32 *temp_2;
     s32 var_3;
 
-    temp_2 = func_00570EE8();
+    temp_2 = (s32 *)func_00570EE8(handle);
     var_3 = 0;
     if (temp_2 != NULL) {
         var_3 = *temp_2;
@@ -1807,7 +1839,56 @@ loop_12:
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005745FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 257/257 seeds, cover 0.98; arm 24/24 states, cover 0.95 */
+/* ghidra */
+extern "C" int D_0061C5CC__00574764 __asm__("D_0061C5CC");
+extern "C" int D_0061C5C8__00574764 __asm__("D_0061C5C8");
+extern "C" int D_0061C5D0__00574764 __asm__("D_0061C5D0");
+extern "C" u32 D_0061C4C8__00574764 __asm__("D_0061C4C8");
+extern "C" s32 func_005745FC__00574764(void *, void *, s32, s32, s32) __asm__("func_005745FC");
+
+extern "C" int func_00574764(u32 param_1,int param_2) {
+  int iVar1;
+  u32 uVar2;
+  int iVar3;
+  u32 uVar4;
+  int iVar5;
+  int iVar6;
+  u8 _sm2f[0x30] __attribute__((aligned(16)));
+  int &iStack_30 = *(int *)(_sm2f + 0x0);
+  int &iStack_2c = *(int *)(_sm2f + 0x4);
+
+  iVar1 = (param_2 + 0x23f) / 0x240;
+  uVar2 = iVar1 * 0x240;
+  uVar4 = func_005745FC__00574764(&iStack_30,(u32)&iStack_30 | 4, (s32)0, (s32)0, (s32)0);
+  iVar3 = D_0061C5D0__00574764;
+  iVar6 = 0;
+  if (uVar2 <= uVar4) {
+    iVar6 = D_0061C5CC__00574764 + 1;
+    if (iVar6 < D_0061C5C8__00574764) {
+      iVar5 = D_0061C5C8__00574764 + -1;
+      if ((param_1 & 1) == 0) {
+        D_0061C5CC__00574764 = iVar6;
+        (&D_0061C4C8__00574764)[iVar6] = uVar2;
+      }
+      else {
+        D_0061C5C8__00574764 = iVar5;
+        (&D_0061C4C8__00574764)[iVar5] = uVar2;
+        iStack_30 = iStack_2c + iVar1 * -0x240;
+      }
+      iVar6 = iVar3 + iStack_30;
+      func_005745FC__00574764(0,0, (s32)0, (s32)0, (s32)0);
+    }
+    else {
+      iVar6 = 0;
+    }
+  }
+  return iVar6;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00574764);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.96 */

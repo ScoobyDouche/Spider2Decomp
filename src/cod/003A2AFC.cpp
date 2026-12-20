@@ -1037,7 +1037,55 @@ block_4:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 183/183 seeds, cover 1.00; arm 24/24 states, cover 0.44 */
+/* ghidra */
+extern "C" void func_001395AC__003A4208(void *, s32) __asm__("func_001395AC");
+extern "C" s32 func_0040FD8C__003A4208(void *) __asm__("func_0040FD8C");
+
+extern "C" s32 func_003A4208(void *param_1,s32 param_2,s32 param_3) {
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  s32 lVar4;
+  s32 lVar5;
+  int *piStack_60;
+
+  if (((*(int *)((int)param_1 + 4) >> 5 & 1U) != 0) || (lVar4 = 0, param_3 != 0)) {
+    iVar1 = *(int *)((int)param_1 + 0x4c);
+    lVar4 = 0;
+    if (iVar1 != 0) {
+      piStack_60 = (int *)**(int **)(iVar1 + 4);
+      lVar4 = 0;
+      if (piStack_60 != *(int **)(iVar1 + 4)) {
+        do {
+          lVar5 = func_0040FD8C__003A4208(piStack_60 + 2);
+          if (lVar5 == 0) {
+            piVar2 = (int *)*piStack_60;
+            piVar3 = (int *)piStack_60[1];
+            *piVar3 = (int)piVar2;
+            piVar2[1] = (int)piVar3;
+            if (piStack_60 != (int *)0x0) {
+              func_001395AC__003A4208(piStack_60,0xc);
+            }
+            piStack_60 = piVar2;
+          }
+          else {
+            piVar2 = piStack_60 + 2;
+            piStack_60 = (int *)*piStack_60;
+            if (*piVar2 == param_2) {
+              lVar4 = 1;
+            }
+          }
+        } while (piStack_60 != *(int **)(*(int *)((int)param_1 + 0x4c) + 4));
+      }
+    }
+  }
+  return lVar4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A2AFC", func_003A4208);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 229/229 seeds, cover 0.80 */

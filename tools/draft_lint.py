@@ -9,6 +9,7 @@ Lint a decompiled draft against its original assembly for the decompiler mistake
   empty-loop    `x = a + S; do { x += S; } while (x != e);` : the original tests a+S first, the
                 draft a+2S (func_00464878: a one-element range never ends)
   new-void      operator new / the allocators declared void: their result is dropped (func_00236250)
+  free-size     a zero byte count selects an invalid free list (func_0018EA34)
   wide-const    a compare with a 64-bit Ghidra constant (`< 0xffffffffffffffe0`) that a 32-bit
                 value always passes (func_004111C4)
   maxf          M2C_MAXF / M2C_MINF: gcc may swap max.s operands; EE_MAXS / EE_MINS keep them
@@ -301,6 +302,12 @@ def lint(name, cpp):
         for alias, ps in D.get(a, []):
             if re.search(r'extern "C"\s+void\s+' + alias + r"\b", cpp):
                 hits.append(("new-void", f"{alias} (func_{a}) declared void: the allocation's result is dropped"))
+    # func_001395AC indexes the free lists by (size - 1) >> 3.
+    for alias, _ in D.get("001395AC", []):
+        for args in calls(cpp, alias):
+            if len(args) >= 2 and re.fullmatch(r"(?:\([su]32\)\s*)?(?:0|0x0+)[uU]?", args[1]):
+                hits.append(("free-size", f"{alias}: zero size for pool release, check the buffer and byte count"))
+                break
     # wide-const
     for m in re.finditer(r"[<>]=?\s*0xffffffff[0-9a-f]{8}\b", cpp, re.I):
         hits.append(("wide-const", f"`{m[0]}`: a 64-bit constant; a 32-bit value always compares one way"))

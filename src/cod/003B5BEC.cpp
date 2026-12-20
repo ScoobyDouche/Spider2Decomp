@@ -392,7 +392,43 @@ extern "C" bool func_003B62AC(s32 param_1,u32 *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B62AC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 137/137 seeds, cover 1.00; arm 24/24 states, cover 0.63 */
+/* ghidra */
+extern "C" void func_003B23C4__003B643C(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_003B5E14__003B643C(void *, void *, void *, void *) __asm__("func_003B5E14");
+
+extern "C" u32 func_003B643C(int param_1,s32 param_2,int param_3) {
+  int iVar1;
+  int iVar2;
+  u32 uVar3;
+  s32 lVar4;
+  u8 _sm2f[0x30] __attribute__((aligned(16)));
+  u32 &uStack_30 = *(u32 *)(_sm2f + 0x0);
+  int &iStack_2c = *(int *)(_sm2f + 0x4);
+
+  uStack_30 = 0;
+  iStack_2c = 0;
+  lVar4 = func_003B5E14__003B643C(*(u32 *)(param_1 + 0x28),param_2,&uStack_30,(u32)&uStack_30 | 4);
+  iVar2 = iStack_2c;
+  if (lVar4 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    if (iStack_2c != param_3) {
+      func_003B23C4__003B643C(param_3,iStack_2c);
+    }
+    iVar1 = *(int *)(iVar2 + 0x20);
+    uVar3 = 1;
+    *(int *)(param_3 + 0x20) = iVar1;
+    *(u32 *)(param_3 + 0x24) = *(u32 *)(iVar2 + 0x24);
+    *(int *)(param_3 + 0x20) = iVar1 + *(int *)(param_1 + 0x30);
+  }
+  return uVar3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B5BEC", func_003B643C);
+#endif
 
 extern "C" M2C_UNK func_003B6508__ext() __asm__("func_003B6508");
 

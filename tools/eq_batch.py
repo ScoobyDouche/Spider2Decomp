@@ -8,7 +8,11 @@ and classify entries closest-first — go through tools/eqcheck.py; the first
 that passes (with enough of the original's instructions exercised) and
 compiles for the port is placed with autodecomp.place_equivalent.
 
-    .venv/bin/python3 tools/eq_batch.py [--maxdist 30] [--min-cover 0.75] [--seeds 64] [--dry] [--resume] [@names.txt]
+    .venv/bin/python3 tools/eq_batch.py [--maxdist 30] [--min-cover 0.75] [--seeds 64] [--dry] [--resume] [--drafts 0:6] [@names.txt]
+
+--drafts A:B tries each function's variants A..B-1, best first (default 0:6). A rerun
+with --drafts 6:20 reaches the ones a 0:6 run cut: the +overlay variants sort last, so
+they were never tried (2026-12-19, func_0021B948 passed as +overlay+stride, 8th of 8).
 
 Results go to build/equivalent.json ({name: {status, detail, cover, source}}).
 Every CHECKPOINT_EVERY functions the results and the passing drafts are saved
@@ -34,7 +38,8 @@ import stackfix as S
 ROOT = A.ROOT
 OUT = ROOT / "build/equivalent.json"
 PROGRESS = ROOT / "build/eq_progress.json"
-MAX_DRAFTS = 6                      # per function: the closest few
+_D = sys.argv[sys.argv.index("--drafts") + 1] if "--drafts" in sys.argv else "0:6"
+DRAFT_FROM, MAX_DRAFTS = (int(x) for x in _D.split(":"))   # per function: the closest few
 VARIANTS_ONLY = "--variants-only" in sys.argv     # only the stackfix variants of each draft
 CHECKPOINT_EVERY = 25
 
@@ -180,7 +185,7 @@ def _variants(item):
         if cpp not in seen:
             seen.add(cpp)
             keep.append((rank, src, cpp))
-    return n, keep[:MAX_DRAFTS]
+    return n, keep[DRAFT_FROM:MAX_DRAFTS]
 
 
 _ARITY = []
@@ -237,7 +242,7 @@ def drafts(names, maxdist):
 
 WORKER_MEM_GB = float(__import__("os").environ.get("SM2_EQ_MEM_GB", 3))   # per worker (2026-11-25 OOM)
 DRAFT_LIMIT_S = 240                                # per draft check
-STALL_S = DRAFT_LIMIT_S * MAX_DRAFTS + 16 * 60     # no result at all this long: a lost worker
+STALL_S = DRAFT_LIMIT_S * (MAX_DRAFTS - DRAFT_FROM) + 16 * 60     # no result at all this long: a lost worker
 
 
 def _mem_cap(on):
@@ -349,11 +354,16 @@ def main():
     if "--dry" in sys.argv:
         return
     # the port side too (docs/verification.md): only drafts armcheck passes get placed
+    # Report finished replays immediately, even if one function takes minutes.
+    arm = {}
     with Pool(M.JOBS, maxtasksperchild=4) as pool:
-        arm = pool.map(_arm_one, passed)
-    for (n, _, _), (st, detail) in zip(passed, arm):
-        print(n, "ARM", st, detail, flush=True)
-    passed = [p for p, (st, _) in zip(passed, arm) if st == "pass"]
+        for n, (st, detail) in pool.imap_unordered(_arm_one, passed):
+            arm[n] = st, detail
+            results.setdefault(n, {}).update(arm_status=st, arm_detail=detail)
+            print(n, "ARM", st, detail, flush=True)
+            print(f"[ARM] {len(arm)}/{len(passed)}", flush=True)
+    checkpoint()
+    passed = [(n, cpp, f"{summ}; {arm[n][1]}") for n, cpp, summ in passed if arm[n][0] == "pass"]
     by_file = {}
     for n, cpp, summ in passed:
         unit = Path(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{n}.s"))[0]).parent.name
@@ -445,9 +455,9 @@ def _arm_one(item):
     import armcheck
     n, cpp, _ = item
     try:                    # no RLIMIT_AS here: qemu-arm reserves a large guest space (the unit's MemoryMax caps it)
-        return armcheck.check(n, cpp)
+        return n, armcheck.check(n, cpp)
     except Exception as e:
-        return "error", f"{type(e).__name__}: {e}"[:200]
+        return n, ("error", f"{type(e).__name__}: {e}"[:200])
 
 
 def _place_file(items):

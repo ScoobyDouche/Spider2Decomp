@@ -769,7 +769,8 @@ def place_equivalent(name, cpp, summary):
     def with_block(code):
         block = f"#ifdef NON_MATCHING\n/* equivalent: {summary} */\n{code.strip()}\n#else\n{line}\n#endif"
         new = t.replace(line, block, 1)
-        if "M2C_" in code and '#include "m2c_macros.h"' not in new:
+        # The standalone draft prelude also gets sqrtf and EE helpers here.
+        if re.search(r"\b(?:M2C_|EE_|sqrtf\s*\()", code) and '#include "m2c_macros.h"' not in new:
             new = new.replace('#include "common.h"\n', '#include "common.h"\n#include "m2c_macros.h"\n', 1)
         return new
 

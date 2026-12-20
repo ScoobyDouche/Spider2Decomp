@@ -203,7 +203,62 @@ extern "C" void func_0047C7A8(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 223/223 seeds, cover 1.00; arm 24/24 states, cover 0.90 */
+/* ghidra */
+struct code_0047C7C4 {
+    s32 operator()() { return ((s32 (*)())(void *)this)(); }
+    template <class A0> s32 operator()(A0 a0) { return ((s32 (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> s32 operator()(A0 a0, A1 a1) { return ((s32 (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> s32 operator()(A0 a0, A1 a1, A2 a2) { return ((s32 (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((s32 (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((s32 (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((s32 (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> s32 operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((s32 (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" int D_005E2710__0047C7C4 __asm__("D_005E2710");
+extern "C" void func_0010423C__0047C7C4(void *, s32) __asm__("func_0010423C");
+extern "C" s32 * func_003AB068__0047C7C4(void *, void *) __asm__("func_003AB068");
+extern "C" void func_003B2608__0047C7C4(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_0040FCB8__0047C7C4(void *) __asm__("func_0040FCB8");
+extern "C" s32 func_00457AB0__0047C7C4(s32, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0047C7C4(s32, s32) __asm__("func_00457DD0");
+
+extern "C" s32 func_0047C7C4(s32 param_1,void *param_2) {
+  int iVar1;
+  void *pvVar2;
+  s32 lVar3;
+  s32 lVar4;
+  u8 _sm2f[0x60] __attribute__((aligned(16)));
+  u8 (&auStack_60)[32] = *(u8 (*)[32])(_sm2f + 0x0);
+  u8 (&auStack_40)[4] = *(u8 (*)[4])(_sm2f + 0x20);
+  int &iStack_3c = *(int *)(_sm2f + 0x24);
+
+  iVar1 = *(int *)((int)param_2 + 0x104);
+  *(void **)((int)param_2 + 0x104) = (void *)(iVar1 + -8);
+  lVar3 = func_0040FCB8__0047C7C4((void *)(iVar1 + -8));
+  if (lVar3 != 0) {
+    lVar4 = 0;
+    func_003B2608__0047C7C4(auStack_60,(s32)*(int *)(iVar1 + -4),0x26);
+    func_00457AB0__0047C7C4((s32)(int)auStack_40,(s32)*(int *)(iVar1 + -4),-1);
+    func_00457DD0__0047C7C4((s32)(int)auStack_40,2);
+    if (0 < iStack_3c) {
+      pvVar2 = func_003AB068__0047C7C4((void *)(D_005E2710__0047C7C4 + 0x40),auStack_60);
+      lVar4 = (s32)(int)pvVar2;
+    }
+    iVar1 = *(int *)lVar3;
+    pvVar2 = (void *)(**(code_0047C7C4 **)(iVar1 + 0x214))
+                               ((int)(int *)lVar3 + (int)*(short *)(iVar1 + 0x210));
+    func_0010423C__0047C7C4(pvVar2,lVar4);
+  }
+  return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047B9FC", func_0047C7C4);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

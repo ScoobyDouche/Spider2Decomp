@@ -68,7 +68,61 @@ extern "C" void func_0030DED8(void *arg0, u32 arg1)
   }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 253/253 seeds, cover 1.00; arm 24/24 states, cover 0.70 */
+/* ghidra */
+extern "C" s32 * func_00139810__0030DF94(s32) __asm__("func_00139810");
+extern "C" s32 func_0033CFBC__0030DF94(void *, void *, void *, void *) __asm__("func_0033CFBC");
+extern "C" s32 func_003C7EA0__0030DF94(s32) __asm__("func_003C7EA0");
+
+extern "C" void func_0030DF94(int param_1,int param_2) {
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  u8 _sm2f[0x90] __attribute__((aligned(16)));
+  int (&aiStack_90)[8] = *(int (*)[8])(_sm2f + 0x0);
+  u32 (&auStack_70)[4] = *(u32 (*)[4])(_sm2f + 0x20);
+  u32 (&auStack_60)[8] = *(u32 (*)[8])(_sm2f + 0x30);
+  int &iStack_40 = *(int *)(_sm2f + 0x50);
+  int (&aiStack_30)[4] = *(int (*)[4])(_sm2f + 0x60);
+
+  aiStack_30[0] = param_2;
+  if (*(int *)(param_1 + 8) == 0) {
+    iVar2 = func_003C7EA0__0030DF94(8);
+    *(u32 *)(iVar2 + 4) = 0;
+    iVar3 = func_00139810__0030DF94(0xc);
+    *(int *)iVar3 = iVar3;
+    *(int *)(iVar3 + 4) = iVar3;
+    *(int *)(iVar2 + 4) = iVar3;
+    *(int *)(param_1 + 8) = iVar2;
+    iVar2 = *(int *)(param_1 + 8);
+  }
+  else {
+    iVar2 = *(int *)(param_1 + 8);
+  }
+  auStack_70[0] = **(u32 **)(iVar2 + 4);
+  auStack_60[0] = *(u32 *)(iVar2 + 4);
+  func_0033CFBC__0030DF94(aiStack_90,auStack_70,auStack_60,aiStack_30);
+  iVar2 = *(int *)(*(int *)(param_1 + 8) + 4);
+  if (aiStack_90[0] == iVar2) {
+    iStack_40 = **(int **)(*(int *)(param_1 + 8) + 4);
+    aiStack_90[0] = iVar2;
+    piVar4 = (int *)func_00139810__0030DF94(0xc);
+    if (piVar4 != (int *)0xfffffff8) {
+      piVar4[2] = aiStack_30[0];
+    }
+    piVar1 = *(int **)(iStack_40 + 4);
+    *piVar4 = iStack_40;
+    piVar4[1] = (int)piVar1;
+    *piVar1 = (int)piVar4;
+    *(int **)(iStack_40 + 4) = piVar4;
+  }
+  return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030DE68", func_0030DF94);
+#endif
 
 extern "C" M2C_UNK func_001395AC(s32, M2C_UNK);
 extern "C" M2C_UNK func_0033CF54(void *);

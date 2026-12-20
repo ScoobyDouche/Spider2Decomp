@@ -10,13 +10,14 @@ the newest placed C++ and Ghidra's latest output. Standard library only.
 Read-only: it never writes to the repo. State is gathered in a background
 thread every few seconds; the page polls /api/state.
 """
-import calendar, glob, json, os, re, subprocess, sys, threading, time
+import calendar, glob, hashlib, json, os, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import progress as P
+import codex_usage
 
 GAME_END = 0x576CB0
 inc_re = re.compile(r'^INCLUDE_ASM\("[^"]+", func_([0-9A-F]{8})\);', re.M)
@@ -401,12 +402,17 @@ def token_usage():
     for f in list(USAGE_FILES):
         if f not in seen:
             del USAGE_FILES[f]
+    USAGE_AT[:] = [time.time(), summarize_usage(USAGE_FILES)]
+    return USAGE_AT[1]
+
+
+def summarize_usage(files):
     today = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
     days = [{"day": time.strftime("%a %d", time.localtime(today - i * 86400)), "in": 0, "out": 0, "cw": 0, "cr": 0}
             for i in range(6, -1, -1)]
     models = {}
     uniq = {}
-    for _, _, recs in USAGE_FILES.values():
+    for _, _, recs in files.values():
         uniq.update(recs)
     for ts, model, i, o, cw, cr in uniq.values():
         k = 6 - int((today + 86400 - 1e-6 - ts) // 86400) if ts < today + 86400 else 6
@@ -446,13 +452,12 @@ def token_usage():
         mst.append(time.mktime((y, m, 1, 0, 0, 0, 0, 0, -1)))
     months = bucket(mst, [time.strftime("%b", time.localtime(t)) for t in mst])
     since = min((r[0] for r in uniq.values()), default=time.time())
-    live = max(USAGE_FILES, key=lambda f: USAGE_FILES[f][0], default=None)
-    sess = total(USAGE_FILES[live][2].values()) if live else total([])
-    USAGE_AT[:] = [time.time(), {"days": days, "weeks": weeks, "months": months,
-                                 "models": sorted(models.items(), key=lambda x: -x[1][0]),
-                                 "win5": win5, "sess": sess, "week": week, "month": month,
-                                 "since": time.strftime("%b %d", time.localtime(since))}]
-    return USAGE_AT[1]
+    live = max(files, key=lambda f: files[f][0], default=None)
+    sess = total(files[live][2].values()) if live else total([])
+    return {"days": days, "weeks": weeks, "months": months,
+            "models": sorted(models.items(), key=lambda x: -x[1][0]),
+            "win5": win5, "sess": sess, "week": week, "month": month,
+            "since": time.strftime("%b %d", time.localtime(since))}
 
 
 def plan_usage():
@@ -490,6 +495,7 @@ def gather():
     while True:
         try:
             left, eq = counts()
+            codex_files, codex_plan = codex_usage.collect()
             m2c = cached(str(ROOT / "build/survey.json"), survey_best) or {}
             gh = cached(str(ROOT / "build/ghidra_survey.json"), survey_best) or {}
             status = []
@@ -518,12 +524,12 @@ def gather():
             CPUHIST.append([now, sum(c) / max(1, len(c)), mp]); del CPUHIST[:-600]
             rom = ROOT / "build/SLUS_207.76.rom"
             st = {
-                "time": now, "done": done, "total": total, "equiv": P.equiv_count(),
+                "ui": UI_VERSION, "time": now, "done": done, "total": total, "equiv": P.equiv_count(),
                 "map": "".join(map(str, status)), "sizes": [s for _, s in FUNCS], "addrs": [a for a, _ in FUNCS],
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "sensors": sensors(), "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "tracked": tracked(), "now": now_doing(), "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
+                "jobs": jobs(), "tracked": tracked(), "now": now_doing(), "codex": {"usage": summarize_usage(codex_files), "plan": codex_plan}, "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
@@ -571,6 +577,9 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
  .grid>.p:nth-child(5){grid-column:span 4!important}
  .grid>.p:nth-child(2),.grid>.p:nth-child(3),.grid>.p:nth-child(n+6){grid-column:span 3!important}
 }
+.quota{display:grid;grid-template-columns:95px minmax(36px,1fr) 38px auto;align-items:center;gap:6px;margin:2px 0}
+.quota b{text-align:right}.quota .reset{font-size:11px;color:var(--dim)}
+@container (max-width:390px){.quota{grid-template-columns:95px 1fr 38px;row-gap:0}.quota .reset{grid-column:1/-1}}
 .tb{cursor:pointer;margin-left:4px;user-select:none}
 </style></head><body>
 <header><h1>Spider-Man 2 PS2 decomp</h1><div style="white-space:nowrap"><span class="big" id="pct">–</span> <span class="dim">exact</span> &nbsp;<span class="big" id="vpct" style="color:var(--b)"></span> <span class="dim" id="vlbl"></span> <span class="dim" id="cnt"></span></div>
@@ -584,10 +593,10 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div><div id="sens" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div></div>
- <div class="p" style="grid-column:span 4"><h2>Claude tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
+ <div class="p" style="grid-column:span 4"><h2><select aria-label="Token provider" id="provider" style="background:var(--bg);color:inherit;font:inherit"><option>Codex</option><option>Claude</option></select> tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
-  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span></div></div>
+  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">excludes cache reads</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Jobs <span class="dim" style="text-transform:none;letter-spacing:0">(scroll; click a job for more of its log)</span></h2><div id="tracked" style="margin-bottom:8px;max-height:460px;overflow-y:auto;padding-right:4px"></div><h2>Processes</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
@@ -625,18 +634,54 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)!=0).map(c=>({t:c.
  x.fillStyle='#d6dde6';x.font='600 13px system-ui';x.fillText((cum>=0?'+':'')+cum+' functions (net)'+(U!=0?'  ('+(U>0?'+':'')+U+' uncommitted)':''),8,16);x.fillStyle='#7d8590';x.font='11px system-ui';
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
+const provider=$('provider');
+provider.value=localStorage.provider==='Claude'?'Claude':'Codex';
+provider.onchange=()=>{localStorage.provider=provider.value;tokens()};
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
 function left(t){const s=Math.max(0,Math.round(t-Date.now()/1000));return s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
-function plan(){const P=S.plan,el=$('plan');const pc=p=>p>=90?'var(--r)':p>=70?'var(--o)':p>=50?'var(--y)':'var(--acc)';
-
- if(!P||!P.limits.length){el.innerHTML='<span class="dim">plan usage: waiting for Claude Code\'s status line (~/.claude/statusline-usage.sh)</span>';return}
- const NM={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
- const when=t=>{if(!t)return'';const d=new Date(t*1000),now=new Date(),s=t-now/1000;const hm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true});
-  return 'resets '+(s<86400&&d.getDate()==now.getDate()?hm:d.toLocaleDateString([], {weekday:'short'})+' '+hm)+(s>0?' (in '+(s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':dur(Math.round(s)))+')':'')};
- el.innerHTML=P.limits.map(l=>{const c=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
-  return '<div style="display:flex;align-items:center;gap:8px;margin:1px 0"><span style="width:96px;white-space:nowrap">'+(NM[l.k]||esc(l.k))+'</span><div class="bar" style="flex:1;height:10px"><i style="width:'+Math.min(100,l.pct)+'%;background:'+c+'"></i></div><b style="width:40px;text-align:right">'+l.pct.toFixed(0)+'%</b><span style="width:200px;white-space:nowrap">'+when(l.reset)+'</span></div>'}).join('')+
-  ''; el.title='plan quota, as /usage; seen '+dur(Math.max(0,Math.round(S.time-(P.at||S.time))))+' ago'}
-function tokens(){plan();const U=S.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
+function tokenSource(){return provider.value==='Codex'?S.codex:S}
+const limitsByProvider=new Map();
+function plan(){
+ const el=$('plan'), name=provider.value, snapshot=tokenSource()?.plan;
+ if(!limitsByProvider.has(name))limitsByProvider.set(name,new Map());
+ const limits=limitsByProvider.get(name);
+ for(const l of snapshot?.limits||[]){
+  const at=l.at||snapshot.at||S.time;
+  if(Number.isFinite(l.pct)&&at>=(limits.get(l.k)?.at||0))limits.set(l.k,{...l,at});
+ }
+ if(!limits.size){delete el.dataset.rows;el.textContent='Waiting for '+name+' usage data';return}
+ const labels={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
+ const ordered=[...limits.values()].sort((a,b)=>(a.k==='five_hour'?-1:b.k==='five_hour'?1:0));
+ const key=JSON.stringify([name,...ordered.map(l=>l.k)]);
+ if(el.dataset.rows!==key){
+  el.replaceChildren();
+  for(const l of ordered){
+   const row=document.createElement('div');
+   row.className='quota';
+   row.innerHTML='<span></span><div class="bar"><i></i></div><b></b><span class="reset"></span>';
+   row.firstChild.textContent=labels[l.k]||l.k;
+   el.append(row);
+  }
+  el.dataset.rows=key;
+ }
+ const now=Date.now()/1000;
+ ordered.forEach((l,i)=>{
+  const row=el.children[i], bar=row.querySelector('i');
+  bar.style.width=Math.max(0,Math.min(100,l.pct))+'%';
+  bar.style.background=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
+  row.querySelector('b').textContent=l.pct.toFixed(0)+'%';
+  const age=dur(Math.max(0,Math.round(now-l.at)));
+  row.title=name+' usage last seen '+age+' ago';
+  let reset='last seen '+age+' ago';
+  if(l.reset>now){
+   const date=new Date(l.reset*1000);
+   const day=date.toDateString()===new Date().toDateString()?'':date.toLocaleDateString([],{weekday:'short'})+' ';
+   reset='resets '+day+date.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:true})+' ('+left(l.reset)+')';
+  }else if(l.reset)reset='last reported · awaiting update';
+  row.querySelector('.reset').textContent=reset;
+ });
+}
+function tokens(){if(!S)return;plan();const U=tokenSource()?.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   const cur={days:'today',weeks:'this wk',months:'this mo'}[TOKV]||'now',lb=i==L?cur:d.day,sl=x.measureText(lb).width>g-2?(i==L?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==L?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
@@ -648,10 +693,11 @@ function drawJobs(){window.OPENJ=window.OPENJ||{};if(!S)return;
 }
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function dur(s){return s>3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>60?Math.floor(s/60)+'m':s+'s'}
-setInterval(()=>{if(S)plan()},20000);
+const UI='__PAGE_VERSION__';
 let FIRST=/*STATE*/null;
 async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch('/api/state')).json()}catch(e){return}
  if(!S||S.done==null)return;
+ if(S.ui&&S.ui!==UI){location.reload();return}
  if(S.error)console.warn(S.error);const pct=100*S.done/S.total;$('pct').textContent=pct.toFixed(2)+'%';
  $('cnt').textContent=S.done.toLocaleString()+' / '+S.total.toLocaleString()+' functions'+(S.equiv?'  ·  +'+S.equiv.toLocaleString()+' equivalent (port)':'');$('pbar').style.width=pct+'%';const vp=100*(S.done+(S.equiv||0))/S.total;$('vbar').style.width=(vp-pct)+'%';$('vpct').textContent=S.equiv?vp.toFixed(2)+'%':'';$('vlbl').textContent=S.equiv?'for Vita':'';
  const nx=p=>Math.ceil((Math.floor(p/5)+1)*5),pd=S.done+(S.equiv||0),ex=nx(pct),vt=nx(vp);$('goal').textContent=(Math.ceil(S.total*ex/100)-S.done)+' to '+ex+'% exact  ·  '+(Math.ceil(S.total*vt/100)-pd)+' to '+vt+'% for Vita  ·  '+(S.total-pd).toLocaleString()+' with no C++  ·  '+S.near+' near misses (≤4)';
@@ -672,6 +718,11 @@ async function tick(){if(FIRST){S=FIRST;FIRST=null}else try{S=await (await fetch
  $('commits').innerHTML=S.commits.slice().reverse().slice(0,30).map(c=>'<tr><td>'+(c.gain?'<b class="'+(c.gain>0?'ok':'bad')+'">'+(c.gain>0?'+':'')+c.gain+'</b> ':'')+(c.eq?'<b style="color:'+(c.eq>0?'#a371f7':'#f85149')+'">'+(c.eq>0?'+':'')+c.eq+' equiv</b> ':'')+esc(c.s)+'<div class="dim" style="font-size:11px">'+new Date(c.t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true})+' · '+c.h+'</div></td></tr>').join('')}
 tick();setInterval(tick,3000);window.onresize=()=>S&&tick();
 </script></body></html>"""
+
+
+# A tab polling a restarted server needs its current rendering code as well.
+UI_VERSION = hashlib.sha256(PAGE.encode()).hexdigest()[:12]
+PAGE = PAGE.replace("__PAGE_VERSION__", UI_VERSION)
 
 
 class H(BaseHTTPRequestHandler):
