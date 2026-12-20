@@ -529,7 +529,77 @@ extern "C" void func_00485090(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 182/182 seeds, cover 0.89 */
+/* ghidra */
+struct code__004850AC {
+    void operator()() { return ((void (*)())(void *)this)(); }
+    template <class A0> void operator()(A0 a0) { return ((void (*)(A0))(void *)this)(a0); }
+    template <class A0, class A1> void operator()(A0 a0, A1 a1) { return ((void (*)(A0, A1))(void *)this)(a0, a1); }
+    template <class A0, class A1, class A2> void operator()(A0 a0, A1 a1, A2 a2) { return ((void (*)(A0, A1, A2))(void *)this)(a0, a1, a2); }
+    template <class A0, class A1, class A2, class A3> void operator()(A0 a0, A1 a1, A2 a2, A3 a3) { return ((void (*)(A0, A1, A2, A3))(void *)this)(a0, a1, a2, a3); }
+    template <class A0, class A1, class A2, class A3, class A4> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4) { return ((void (*)(A0, A1, A2, A3, A4))(void *)this)(a0, a1, a2, a3, a4); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ((void (*)(A0, A1, A2, A3, A4, A5))(void *)this)(a0, a1, a2, a3, a4, a5); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6))(void *)this)(a0, a1, a2, a3, a4, a5, a6); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+    template <class A0, class A1, class A2, class A3, class A4, class A5, class A6, class A7, class A8, class A9> void operator()(A0 a0, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ((void (*)(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9))(void *)this)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+};
+extern "C" s32 func_003BC774__004850AC(void *) __asm__("func_003BC774");
+extern "C" f32 func_00421BD0__004850AC() __asm__("func_00421BD0");
+extern "C" s32 func_00461C38__004850AC(void *) __asm__("func_00461C38");
+extern "C" s32 func_00461DEC__004850AC(s32) __asm__("func_00461DEC");
+extern "C" void func_00461E78__004850AC(void *, f32) __asm__("func_00461E78");
+extern "C" s32 func_0059FD28__004850AC(f32) __asm__("func_0059FD28");
+
+extern "C" bool func_004850AC(s32 param_1,int param_2,s32 param_3) {
+  float *pfVar1;
+  bool bVar2;
+  u32 uVar3;
+  s32 lVar4;
+  s32 uVar5;
+  float fVar6;
+  float afStack_30 [4];
+  
+  pfVar1 = *(float **)(param_2 + 0x104);
+  *(float **)(param_2 + 0x104) = pfVar1 + -2;
+  afStack_30[0] = pfVar1[-2];
+  uVar3 = func_0059FD28__004850AC(pfVar1[-1]);
+  lVar4 = func_00461C38__004850AC(afStack_30);
+  bVar2 = true;
+  if (lVar4 != 0) {
+    uVar5 = func_00461C38__004850AC(afStack_30);
+    lVar4 = func_00461DEC__004850AC(uVar5);
+    bVar2 = true;
+    if (lVar4 != 0) {
+      if (param_3 == 0) {
+        *pfVar1 = 0.0f;
+        uVar5 = func_00461C38__004850AC(afStack_30);
+        func_00461E78__004850AC(uVar5, (f32)0);
+      }
+      else {
+        fVar6 = (float)func_00421BD0__004850AC();
+        *pfVar1 = *pfVar1 + fVar6;
+      }
+      if ((uVar3 & 3) != 0) {
+        uVar5 = func_00461C38__004850AC(afStack_30);
+        uVar5 = func_00461DEC__004850AC(uVar5);
+        lVar4 = func_003BC774__004850AC(uVar5);
+        if (lVar4 == 2) {
+          return true;
+        }
+      }
+      bVar2 = true;
+      if (((uVar3 & 4) == 0) && (bVar2 = true, (uVar3 & 8) == 0)) {
+        bVar2 = uVar3 == 0;
+      }
+    }
+  }
+  return bVar2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_004850AC);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

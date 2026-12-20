@@ -2275,7 +2275,37 @@ extern "C" void func_0045C668(void *arg0, u32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045C668);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 146/146 seeds, cover 0.94 */
+/* m2c --context */
+extern "C" s32 func_0058E6C8__0045C7D0(s32) __asm__("func_0058E6C8");
+
+extern "C" void func_0045C7D0(s32 arg0, s32 arg1) {
+    s32 *temp_3;
+    s32 *var_17;
+    s32 temp_18;
+    s32 temp_hi;
+    s32 var_4;
+
+    var_4 = arg0;
+    temp_18 = var_4;
+    if (temp_18 != arg1) {
+        var_17 = temp_18 + 4;
+        if ((s32) (var_17) != (s32) (arg1)) {
+            do {
+                temp_hi = func_0058E6C8__0045C7D0(var_4) % (s32) (((s32) ((u8 *) var_17 - (u8 *) temp_18) >> 2) + 1);
+                var_4 = *var_17;
+                temp_3 = (temp_hi * 4) + temp_18;
+                *var_17 = *temp_3;
+                var_17 += 1;
+                *temp_3 = var_4;
+            } while ((s32) (var_17) != (s32) (arg1));
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045C7D0);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00457A7C", D_0066A668);
 

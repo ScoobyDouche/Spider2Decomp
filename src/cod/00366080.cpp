@@ -916,7 +916,79 @@ extern "C" void func_003676E4(u8 *self, s32 x) {
     } while (i >= 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 240/240 seeds, cover 0.97 */
+/* m2c --context */
+extern "C" void * func_00457CF8__00367778(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00367778(void *arg0) {
+    s64 sp[2];
+    M2C_UNK var_5;
+    M2C_UNK var_5_2;
+    s32 temp_20;
+    s32 temp_5;
+    s32 var_18;
+    void **var_17;
+    void **var_19;
+    void *temp_2;
+    void *temp_2_2;
+    void *temp_2_3;
+    void *temp_3;
+    void *temp_4;
+    void *temp_6;
+    void *var_2;
+    void *var_3;
+
+    var_3 = M2C_FIELD(arg0, void **, 4);
+    if (var_3 != NULL) {
+        goto block_2;
+    }
+    var_3 = M2C_FIELD(arg0, void **, 0);
+block_2:
+    var_18 = 0;
+    var_17 = arg0 + 0x7C;
+    var_19 = arg0 + 0x70;
+    temp_20 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x1C) - M2C_FIELD(var_3, s32 *, 0x1C);
+loop_3:
+    temp_2 = *var_19;
+    var_5 = 0x3F000000;
+    temp_3 = M2C_FIELD(temp_2, void **, 0x4C);
+    if (temp_20 != var_18) {
+        goto block_5;
+    }
+    var_5 = 0x3F800000;
+block_5:
+    M2C_FIELD((temp_3 + 0x100), void (**)(void *, M2C_UNK, M2C_UNK), 4)((void *)temp_2 + M2C_FIELD(temp_3, s16 *, 0x100), var_5, var_5);
+    temp_4 = *var_17;
+    var_5_2 = 0x3F000000;
+    temp_2_2 = M2C_FIELD(temp_4, void **, 0x4C);
+    if (temp_20 != var_18) {
+        goto block_7;
+    }
+    var_5_2 = 0x3F800000;
+block_7:
+    M2C_FIELD((temp_2_2 + 0x110), void (**)(void *, M2C_UNK, M2C_UNK), 4)((void *)temp_4 + M2C_FIELD(temp_2_2, s16 *, 0x110), var_5_2, var_5_2);
+    var_2 = M2C_FIELD(arg0, void **, 4);
+    if (var_2 != NULL) {
+        goto block_9;
+    }
+    var_2 = M2C_FIELD(arg0, void **, 0);
+block_9:
+    var_19 += 1;
+    temp_5 = (var_18 + M2C_FIELD(var_2, s32 *, 0x1C)) * 0x1C;
+    var_18 += 1;
+    func_00457CF8__00367778(sp, temp_5 + arg0 + 0x94);
+    temp_6 = *var_17;
+    temp_2_3 = M2C_FIELD(temp_6, void **, 0x4C);
+    var_17 += 1;
+    M2C_FIELD(temp_2_3, void (**)(void *, void *, void *), 0xF4)((void *)temp_6 + M2C_FIELD(temp_2_3, s16 *, 0xF0), sp, temp_6);
+    if (var_18 < 3) {
+        goto loop_3;
+    }
+    return;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00367778);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_003678A0);
 
