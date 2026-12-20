@@ -106,7 +106,18 @@ extern "C" void func_002501A0(void *arg0, u32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_002501A0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_00250348(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250348);
+#endif
 
 extern "C" int func_00250414(void) {
     return 0;

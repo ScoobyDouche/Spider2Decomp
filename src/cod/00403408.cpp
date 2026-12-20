@@ -2416,9 +2416,31 @@ extern "C" void func_0040B0F8(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B0F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_0040B218(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B218);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_0040B2E4(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040B2E4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

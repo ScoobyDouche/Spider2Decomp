@@ -1599,7 +1599,29 @@ extern "C" void func_003D48C0(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 172/172 seeds, cover 1.00; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" s32 func_003D48E0(void *, const void *list, u8 *visitor) {
+    struct Node {
+        void *value;
+        Node *next;
+    };
+    struct { u32 owner; Node *head; } cursor;
+    M2C_UCOPY(&cursor, 0, list, 0, 8);
+    s32 result = 0;
+    for (Node *node = cursor.head; node; node = node->next) {
+        u8 *table = *(u8 **)(visitor + 4);
+        typedef s32 (*Visit)(void *, void *);
+        Visit visit = *(Visit *)(table + 12);
+        s32 status = visit(visitor + *(s16 *)(table + 8), node->value);
+        if (status == 3) return 3;
+        if (status) result = 2;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D48E0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D4974);
 

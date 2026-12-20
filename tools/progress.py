@@ -47,8 +47,23 @@ def counts():
     return game(allf - left), game(allf)
 
 
-eq_re = re.compile(r"#ifdef NON_MATCHING\n(?:(?!#else\n).)*?\n#else\n"
-                   r'INCLUDE_ASM\("[^"]+", func_([0-9A-F]{8})\);\n#endif', re.S)
+directive_re = re.compile(r"^#(if|ifdef|ifndef|else|endif)\b([^\n]*)\n", re.M)
+
+
+def equivalent_addresses(text):
+    """Only count assembly fallbacks belonging to the outer NON_MATCHING guard."""
+    guards = []
+    for match in directive_re.finditer(text):
+        directive, arg = match.groups()
+        if directive.startswith("if"):
+            guards.append(directive == "ifdef" and arg.strip() == "NON_MATCHING")
+        elif directive == "endif":
+            if guards:
+                guards.pop()
+        elif guards and guards[-1]:
+            fallback = inc_re.match(text, match.end())
+            if fallback and text.startswith("\n#endif", fallback.end()):
+                yield int(fallback[1], 16)
 
 
 def equiv_count():
@@ -56,7 +71,7 @@ def equiv_count():
     C++ for the port, not yet byte-matched (counts() leaves them out)."""
     eq = set()
     for f in (ROOT / "src").rglob("*.cpp"):
-        eq |= {int(a, 16) for a in eq_re.findall(f.read_text(errors="replace"))}
+        eq.update(equivalent_addresses(f.read_text(errors="replace")))
     return sum(1 for a in eq if a < GAME_END)
 
 

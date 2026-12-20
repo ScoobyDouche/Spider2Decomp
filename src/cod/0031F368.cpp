@@ -158,11 +158,52 @@ extern "C" void func_0031F6AC(void **arg0) {
     ((func_0031F6AC_V1 *)arg0)->f();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 180/180 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0031FE68__0031F6D4(void *, s32, s32) __asm__("func_0031FE68");
+extern "C" void func_00320F48__0031F6D4(void *) __asm__("func_00320F48");
+extern "C" void func_00320EE4__0031F6D4(void *) __asm__("func_00320EE4");
+
+extern "C" void func_0031F6D4(u8 *self) {
+    func_0031FE68__0031F6D4(self, -1, 0);
+    func_00320F48__0031F6D4(self);
+    func_00320EE4__0031F6D4(self);
+
+    // Both vectors hold 12-byte records with trivial destructors.
+    *(u32 *)(self + 0xB0) = *(u32 *)(self + 0xAC);
+    *(u32 *)(self + 0xD0) = *(u32 *)(self + 0xCC);
+    self[0xE9] = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F6D4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F788);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 156/156 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0031E848__0031FA04(void *) __asm__("func_0031E848");
+extern "C" void func_0033EA98__0031FA04(void *, void *, u32, const u32 *) __asm__("func_0033EA98");
+
+extern "C" void func_0031FA04(u8 *self, s32 value) {
+    *(s32 *)(self + 0x150) = value;
+
+    // One word per 12-byte record. Preserve the EE's low-word multiply by 1/3.
+    u32 bytes = *(u32 *)(self + 0xB0) - *(u32 *)(self + 0xAC);
+    u32 count = (s32)(bytes * 0xAAAAAAABu) >> 2;
+    u32 *words = (u32 *)(self + 0x154);
+    u32 size = (s32)(words[1] - words[0]) >> 2;
+    if (count < size) {
+        words[1] = words[0] + count * 4;
+    } else {
+        u32 zero = 0;
+        func_0033EA98__0031FA04(words, (void *)words[1], count - size, &zero);
+    }
+    func_0031E848__0031FA04(self);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031FA04);
+#endif
 
 /* m2c --context */
 extern "C" void func_0031FAB8(void *arg0, s32 arg1, s32 arg2) {

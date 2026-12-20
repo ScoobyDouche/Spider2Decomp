@@ -259,9 +259,44 @@ extern "C" void func_0030FAFC(int param_1,u32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FAFC);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FC74);
+#ifdef NON_MATCHING
+/* equivalent: eq 262/262 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void *func_0058BAD8__0030FC74(void *, void *, u32) __asm__("func_0058BAD8");
 
+extern "C" void func_0030FC74(u8 *self, u32 *item) {
+    if (!item || !(*item & 2)) return;
+    u32 **begin = *(u32 ***)(self + 0x14);
+    u32 **&end = *(u32 ***)(self + 0x18);
+    for (u32 **it = begin; it != end; ++it) {
+        if (*it == item) {
+            if (it + 1 != end) {
+                func_0058BAD8__0030FC74(it, it + 1, (u32)end - (u32)(it + 1));
+            }
+            --end;
+            return;
+        }
+    }
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FC74);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 166/166 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030FCFC(u8 *self) {
+    u8 **it = *(u8 ***)(self + 0x14);
+    u8 **end = *(u8 ***)(self + 0x18);
+    while (it != end) {
+        u8 *item = *it++;
+        u8 *vt = *(u8 **)(item + 0x14);
+        void (*release)(void *) = *(void (**)(void *))(vt + 0x1C);
+        release(item + *(s16 *)(vt + 0x18));
+    }
+    *(u8 ***)(self + 0x18) = *(u8 ***)(self + 0x14);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030F508", func_0030FCFC);
+#endif
 
 extern "C" void func_0030FD68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x14);

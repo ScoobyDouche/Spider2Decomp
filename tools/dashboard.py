@@ -300,7 +300,7 @@ def counts():
     for f in (ROOT / "src").rglob("*.cpp"):
         t = f.read_text(errors="replace")
         left |= {int(a, 16) for a in inc_re.findall(t)}
-        eq |= {int(a, 16) for a in P.eq_re.findall(t)}
+        eq.update(P.equivalent_addresses(t))
     return left, eq
 
 

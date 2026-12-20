@@ -1097,7 +1097,18 @@ extern "C" void func_00347C50(void *param_1,void *param_2,void *param_3,char *pa
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347C50);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 208/208 seeds, cover 0.98; arm 24/24 states, cover 0.98 */
+extern "C" u32 func_00348190(u32 rgba, u32 argb) {
+    u32 r = (rgba & 255) * ((argb >> 16) & 255) / 255;
+    u32 g = ((rgba >> 8) & 255) * ((argb >> 8) & 255) / 255;
+    u32 b = ((rgba >> 16) & 255) * (argb & 255) / 255;
+    u32 a = (rgba >> 24) * (argb >> 24) / 255;
+    return r | (g << 8) | (b << 16) | (a << 24);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348190);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348238);
 

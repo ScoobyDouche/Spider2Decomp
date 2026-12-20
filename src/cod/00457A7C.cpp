@@ -1126,7 +1126,18 @@ extern "C" void func_0045A144(s32 arg0, void *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_0045A1B4(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045A1B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 35/35 seeds, cover 0.80 */
@@ -1920,7 +1931,18 @@ extern "C" void func_0045BE50(s32 arg0, void *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_0045BEDC(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045BEDC);
+#endif
 
 extern "C" void *func_00139810__0045BFA8(M2C_UNK) __asm__("func_00139810");
 extern "C" M2C_UNK func_0013A4D8__0045BFA8(void *, void *) __asm__("func_0013A4D8");

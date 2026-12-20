@@ -1,7 +1,32 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 130/130 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" u8 D_0065D840__004B5128[] __asm__("D_0065D840");
+
+extern "C" void **func_004B5128(void **out, u8 *owner) {
+    struct Iterator {
+        u8 *vtable;
+        u8 *owner;
+        u32 index;
+        u8 data[16];
+        u32 offset;
+    } it;
+
+    it.vtable = D_0065D840__004B5128;
+    it.owner = owner;
+    it.index = 0;
+    M2C_UCOPY(it.data, 0, *(u8 **)(owner + 0xC), 0, 16);
+    it.offset = 0;
+    s16 adjust = *(s16 *)(it.vtable + 0x10);
+    void *(*clone)(void *) = *(void *(**)(void *))(it.vtable + 0x14);
+    *out = clone((u8 *)&it + adjust);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5128", func_004B5128);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 26/26 seeds, cover 1.00 */

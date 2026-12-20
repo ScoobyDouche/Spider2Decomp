@@ -5,9 +5,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F5CAC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F63A4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F654C);
+#ifdef NON_MATCHING
+/* equivalent: eq 194/194 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_001EA068__001F654C(void *, s32) __asm__("func_001EA068");
 
+extern "C" s32 func_001F654C(u8 *self, s32 mode) {
+    if (!(*(u32 *)(self + 0x18) & 8) || *(s32 *)(*(u8 **)(self + 0x100) + 0x38) != mode) {
+        return 0;
+    }
+    if (mode != 12 && mode != 13) {
+        return func_001EA068__001F654C(self, mode);
+    }
+    s32 state = mode == 12 ? 3 : 1;
+    return *(s32 *)(self + 0xC0) == state ||
+           (*(s32 *)(self + 0xC8) == state && *(u32 *)(self + 0xC) != 0);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F654C);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 191/191 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_001EA0C4__001F65EC(void *, s32) __asm__("func_001EA0C4");
+
+extern "C" s32 func_001F65EC(u8 *self, s32 mode) {
+    if (!(*(u32 *)(self + 0x18) & 8) || *(s32 *)(*(u8 **)(self + 0x100) + 0x38) != mode) {
+        return 1;
+    }
+    if (mode != 12 && mode != 13) {
+        return func_001EA0C4__001F65EC(self, mode);
+    }
+    s32 state = mode == 12 ? 3 : 1;
+    return (*(s32 *)(self + 0xC8) == state && *(u32 *)(self + 0xC) != 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F65EC);
+#endif
 
 extern "C" void func_001F6680(void) {
 }

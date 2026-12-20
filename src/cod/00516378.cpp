@@ -796,7 +796,23 @@ extern "C" void func_005173A8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005173C8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 173/173 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0051F668__005175F8(u32 *, void *, u32 *) __asm__("func_0051F668");
+
+extern "C" void func_005175F8(u32 *volatile *cursor, void *source, u32 *info) {
+    u32 count = info[2];
+    u32 vectors = count * 4;
+    u32 *packet = *cursor;
+    packet[0] = packet[1] = packet[2] = 0;
+    packet[3] = 0x6C000000 | ((count == 64 ? 0 : vectors) << 16) | (0x39B - vectors);
+    *cursor += 4;
+    func_0051F668__005175F8(*cursor, source, info);
+    *cursor += info[2] * 16;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005175F8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */

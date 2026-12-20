@@ -746,7 +746,18 @@ It_003C8860 T_003C8860::insert_unique(It_003C8860 __position, const Str_003C8860
   }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_003C8B10(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C8B10);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own param_1 on to func_003C8238 explicitly (tools/passthrough_fix.py) */

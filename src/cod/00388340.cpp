@@ -904,7 +904,44 @@ extern "C" void func_0038A7A4(O_0038A7A4 *o) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 101/101 seeds, cover 0.79; linked EE and ARM lookup and insertion tests */
+extern "C" s32 func_003C7EA0__0038A83C(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_00389FC0__0038A83C(s32, u32, u32) __asm__("func_00389FC0");
+extern "C" s32 func_0038E7C8__0038A83C(void *, s32 *) __asm__("func_0038E7C8");
+extern "C" void func_0038EA70__0038A83C(void *, void *, void *, void *) __asm__("func_0038EA70");
+
+extern "C" s32 func_0038A83C(u8 *owner, u32 id) {
+    struct { s32 object; u32 key; } record;
+    record.key = id;
+    record.object = func_00389FC0__0038A83C(func_003C7EA0__0038A83C(0x24), (u32)owner, id);
+    s32 handle = func_0038E7C8__0038A83C(owner + 0x10, &record.object);
+    u32 key = record.key;
+
+    // Find the first node whose unsigned key is at least the requested key.
+    u8 *end = *(u8 **)(owner + 4);
+    u8 *hint = end;
+    u8 *node = *(u8 **)(end + 4);
+    while (node) {
+        if (*(u32 *)(node + 0x10) < key) {
+            node = *(u8 **)(node + 0xC);
+        } else {
+            hint = node;
+            node = *(u8 **)(node + 8);
+        }
+    }
+    if (hint == end || key < *(u32 *)(hint + 0x10)) {
+        u32 entry[2] = { key, 0 };
+        u8 *inserted;
+        func_0038EA70__0038A83C(&inserted, owner, &hint, entry);
+        hint = inserted;
+    }
+    *(s32 *)(hint + 0x14) = handle;
+    return handle;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038A83C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.46 */

@@ -25,7 +25,7 @@ extern "C" s32 *func_0030DE68(void *arg0, s32 arg1) {
 
 extern "C" M2C_UNK func_001395AC__0030DED8(s32, s8) __asm__("func_001395AC");
 extern "C" u8 func_0030E6CC__0030DED8(void *) __asm__("func_0030E6CC");
-extern "C" u16 func_0030FC74__0030DED8(s32, void *) __asm__("func_0030FC74");
+extern "C" void func_0030FC74__0030DED8(s32, void *) __asm__("func_0030FC74");
 extern "C" u32 func_0033CEEC__0030DED8(void *) __asm__("func_0033CEEC");
 extern "C" M2C_UNK func_0033CF54__0030DED8(void *) __asm__("func_0033CF54");
 extern "C" M2C_UNK func_003C7EF0__0030DED8(void *) __asm__("func_003C7EF0");

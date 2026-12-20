@@ -421,7 +421,18 @@ extern "C" s32 func_0033CD50(s32 key, s32 base, s32 lo, s32 hi, s32 *out, s32 (*
     return found;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 228/228 seeds, cover 1.00; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" u32 *func_0033CE20(u32 *first, u32 *last, const u32 *value) {
+    s32 count = (s32)((u32)last - (u32)first) >> 2;
+    for (; count > 0; --count, ++first) {
+        if (*first == *value) return first;
+    }
+    return last;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033CE20);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__0033CEEC(void *, s32) __asm__("func_001395AC");

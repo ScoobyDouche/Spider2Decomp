@@ -106,7 +106,26 @@ extern "C" s32 func_004B63DC(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 337/337 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004B6408(u32 *it, u32 step) {
+    u32 *owner = (u32 *)it[1];
+    it[8] += step;
+    if (it[2] >= owner[2] || it[8] < it[3]) return;
+
+    it[8] = it[8] + 2 - it[3];
+    ++it[2];
+    while (it[2] < owner[2]) {
+        u32 *entry = (u32 *)owner[3] + 5 * it[2];
+        if (it[8] < entry[0]) break;
+        it[8] = it[8] + 2 - entry[0];
+        ++it[2];
+    }
+    M2C_UCOPY(it, 0xC, (u32 *)owner[3] + 5 * it[2], 0, 20);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B61D8", func_004B6408);
+#endif
 
 struct E14 { s32 a; s32 b; s32 c; s32 d; s32 e; };
 struct H { s32 x; s32 a; u32 n; E14 *p; };

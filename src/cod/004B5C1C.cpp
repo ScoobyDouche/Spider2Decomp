@@ -1,7 +1,32 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 138/138 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" u8 D_00673220__004B5C1C[] __asm__("D_00673220");
+
+extern "C" void **func_004B5C1C(void **out, u8 *owner) {
+    struct Iterator {
+        u8 *vtable;
+        u8 *owner;
+        u32 index;
+        u8 data[20];
+        u32 offset;
+    } it;
+
+    it.vtable = D_00673220__004B5C1C;
+    it.owner = owner;
+    it.index = 0;
+    M2C_UCOPY(it.data, 0, *(u8 **)(owner + 0xC), 0, 20);
+    it.offset = 0;
+    s16 adjust = *(s16 *)(it.vtable + 0x10);
+    void *(*clone)(void *) = *(void *(**)(void *))(it.vtable + 0x14);
+    *out = clone((u8 *)&it + adjust);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B5C1C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 26/26 seeds, cover 0.99 */
@@ -156,7 +181,26 @@ extern "C" s32 func_004B5FA0(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 337/337 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004B5FCC(u32 *it, u32 step) {
+    u32 *owner = (u32 *)it[1];
+    it[8] += step;
+    if (it[2] >= owner[2] || it[8] < it[3]) return;
+
+    it[8] = it[8] + 2 - it[3];
+    ++it[2];
+    while (it[2] < owner[2]) {
+        u32 *entry = (u32 *)owner[3] + 5 * it[2];
+        if (it[8] < entry[0]) break;
+        it[8] = it[8] + 2 - entry[0];
+        ++it[2];
+    }
+    M2C_UCOPY(it, 0xC, (u32 *)owner[3] + 5 * it[2], 0, 20);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5C1C", func_004B5FCC);
+#endif
 
 struct E_4B60E0 { s32 a, b, c, d, e; };
 struct S_4B60E0 { s32 x; s32 f4; u32 n; E_4B60E0 *arr; };
