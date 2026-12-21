@@ -400,7 +400,49 @@ extern "C" void func_0033CBA0(void *arg0) {
     M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
 }
 
+#ifdef NON_MATCHING
+static inline s32 key_lt_0033CC08(const u64* a, const u64* b) {
+    for (u32 i = 0; i < 4; i++) {
+        if (a[i] != b[i]) {
+            return a[i] < b[i];
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_0033CC08(const u64* key, const u8* arr, s32 count, s32* out_idx) {
+    s32 lo = 0;
+    s32 hi = count;
+    s32 found = 0;
+    while (lo < hi) {
+        s32 mid = (lo + hi) / 2;
+        const u64* elem = (const u64*)(arr + mid * 0x28);
+        if (key_lt_0033CC08(key, elem)) {
+            hi = mid;
+        } else if (key_lt_0033CC08(elem, key)) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            if (out_idx != 0) {
+                *out_idx = mid;
+            }
+            break;
+        }
+    }
+    if (!found && out_idx != 0) {
+        if (hi == count - 1) {
+            const u64* elem = (const u64*)(arr + hi * 0x28);
+            if (key_lt_0033CC08(elem, key)) {
+                hi = count;
+            }
+        }
+        *out_idx = hi;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033CC08);
+#endif
 
 extern "C" s32 func_0033CD50(s32 key, s32 base, s32 lo, s32 hi, s32 *out, s32 (*cmp)(s32, s32)) {
     s32 found = 0;

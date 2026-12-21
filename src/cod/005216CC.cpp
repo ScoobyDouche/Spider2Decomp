@@ -1201,7 +1201,54 @@ extern "C" void func_005261C0(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 0xB0) = -1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 311/311 seeds, cover 1.00; arm 24/24 states, cover 0.34 (2026-12-20) */
+extern "C" void func_005261C0__00526270(void) __asm__("func_005261C0");
+extern "C" s32 func_00575CB4__00526270(void *) __asm__("func_00575CB4");
+
+extern "C" void func_00526270(u8 *arg0) {
+    u32 req[10];
+    req[0] = (u32)-1;
+    req[1] = 0;
+    req[2] = 0;
+    req[3] = (u32)-1;
+    req[4] = 2;
+    req[5] = 0;
+    req[6] = 0;
+    req[7] = 0;
+    req[8] = 0;
+    req[9] = 0;
+    if (M2C_FIELD(arg0, s32 *, 0xA4) != 0) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xB8) != -1) {
+        return;
+    }
+    u32 bufIdx = M2C_FIELD(arg0, u32 *, 0x94);
+    u32 curOff = M2C_FIELD(arg0, u32 *, 0x90);
+    u32 rem = M2C_FIELD(arg0, u32 *, 0x8C) - curOff;
+    req[0] = M2C_FIELD(arg0, u32 *, 0xB4);
+    req[1] = 0;
+    req[2] = (u32)(void *)func_005261C0__00526270;
+    req[3] = 0;
+    req[5] = M2C_FIELD(arg0, u32 *, 0x34) + curOff;
+    req[6] = M2C_FIELD(arg0 + bufIdx * 4, u32 *, 0x14);
+    req[8] = 0;
+    req[9] = (u32)arg0;
+    if (rem > 0x40000U) {
+        req[7] = 0x40000U;
+        M2C_FIELD(arg0, u32 *, 0x90) = curOff + 0x40000U;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0x9C) = bufIdx;
+        M2C_FIELD(arg0, u32 *, 0xA0) = rem;
+        M2C_FIELD(arg0, u32 *, 0x90) = 0;
+        req[7] = (rem + 0x7FFU) & 0xFFFFF800U;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB8) = func_00575CB4__00526270(req);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526270);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1,7 +1,50 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+extern "C" s32 func_0040FCB8__002B6198(s32) __asm__("func_0040FCB8");
+extern "C" void func_0030AD58__002B6198(s32) __asm__("func_0030AD58");
+extern "C" void func_00449180__002B6198(f32*, s32, s32) __asm__("func_00449180");
+extern "C" void func_00231E5C__002B6198(s32, f32*, s32) __asm__("func_00231E5C");
+extern "C" void func_00231074__002B6198(s32, s32) __asm__("func_00231074");
+extern "C" void func_00230EA0__002B6198(s32, f32, f32) __asm__("func_00230EA0");
+extern "C" s32 func_003C7EA0__002B6198(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_00235F88__002B6198(s32, s32) __asm__("func_00235F88");
+extern "C" void func_00235FE8__002B6198(s32, s32, s32, s32, f32, f32) __asm__("func_00235FE8");
+extern "C" s32 func_00232450__002B6198(s32, s32) __asm__("func_00232450");
+extern "C" void func_0022E594__002B6198(s32, s32) __asm__("func_0022E594");
+
+extern "C" void func_002B6198(s32 a0, s32 a1) {
+    f32 pos[4];
+    f32 tmp[4];
+    *(s32*)(a0 + 0x10) = a1;
+    s32 obj = func_0040FCB8__002B6198(a1);
+    if (obj != 0) {
+        if ((*(u32*)(obj + 8) & 0x10000000U) != 0) {
+            func_0030AD58__002B6198(obj);
+        }
+        func_00449180__002B6198(tmp, *(s32*)(obj + 0x30), a1 + 4);
+        *(f32*)(a1 + 0x10) = tmp[0];
+        *(f32*)(a1 + 0x14) = tmp[1];
+        *(f32*)(a1 + 0x18) = tmp[2];
+    }
+    pos[0] = *(f32*)(a1 + 0x10);
+    pos[1] = *(f32*)(a1 + 0x14);
+    pos[2] = *(f32*)(a1 + 0x18);
+    func_00231E5C__002B6198(*(s32*)(a0 + 0x14), pos, 0);
+    s32 ent = *(s32*)(a0 + 0x14);
+    func_00231074__002B6198(ent, 1);
+    func_00230EA0__002B6198(ent, 1.0f, 0.0f);
+    s32 mem = func_003C7EA0__002B6198(0x38);
+    s32 node = func_00235F88__002B6198(mem, *(s32*)(a0 + 0x14));
+    func_00235FE8__002B6198(node, 0, 1, 0, *(f32*)(a1 + 0x1C), 1.0f);
+    s32 h = func_00232450__002B6198(*(s32*)(a0 + 0x14), node);
+    *(s32*)(a0 + 0x18) = h;
+    func_0022E594__002B6198(*(s32*)(a0 + 0x14), 1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B6198", func_002B6198);
+#endif
 
 extern "C" u8 func_00232520__002B62D4(s32, s32) __asm__("func_00232520");
 extern "C" void func_002B62D4(void *arg0)

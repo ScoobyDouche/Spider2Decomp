@@ -249,7 +249,31 @@ extern "C" void func_0047EC4C(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_0040FCB8__0047EC68(s32) __asm__("func_0040FCB8");
+extern "C" s32 func_00108C30__0047EC68(s32, s32) __asm__("func_00108C30");
+
+extern "C" s32 func_0047EC68(s32 a0, s32 a1) {
+    s32 sp_val = *(s32*)(a1 + 0x104);
+    s32 base = sp_val - 0x1C;
+    *(s32*)(a1 + 0x104) = base;
+    s32 obj = func_0040FCB8__0047EC68(base);
+    if (obj != 0) {
+        s32 flag = (*(f32*)(base + 0x14) == 2.0f) ? 2 : 1;
+        s32 vt = *(s32*)obj;
+        s32 r = ((s32 (*)(s32))*(s32*)(vt + 0x214))(obj + *(s16*)(vt + 0x210));
+        s32 c = func_00108C30__0047EC68(r, 0x32);
+        s32 vt2 = *(s32*)(c + 0x10);
+        s32 b1 = ((u32)flag > 0U) ? 1 : 0;
+        s32 b2 = (*(f32*)(base + 0x18) == 1.0f) ? 1 : 0;
+        ((void (*)(s32, s32, s32, s32, f32))*(s32*)(vt2 + 0x19C))(
+            c + *(s16*)(vt2 + 0x198), sp_val - 0x18, b1, b2, *(f32*)(base + 0x10));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047E760", func_0047EC68);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

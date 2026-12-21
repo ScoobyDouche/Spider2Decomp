@@ -314,7 +314,53 @@ block_7:
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_003610E8);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" void func_00361984__00361224(s32, s32) __asm__("func_00361984");
+extern "C" void func_003617A4__00361224(s32, s32, s32) __asm__("func_003617A4");
+extern "C" void func_0036214C__00361224(s32) __asm__("func_0036214C");
+
+extern "C" void func_00361224(s32 a0) {
+    if (*(s32*)(a0 + 0x6AB4) == 0) {
+        return;
+    }
+    if (*(s8*)(*(s32*)(a0 + 0x69EC) + 0x21) != 0) {
+        return;
+    }
+    if (*(s8*)(a0 + 0x6AC1) != 0) {
+        return;
+    }
+    if (*(s32*)(a0 + 0x6AA8) == 0 && *(u8*)(a0 + 0x6AC0) != 0) {
+        func_00361984__00361224(a0, 0);
+        s32 old_idx = *(s32*)(a0 + 0x6AAC);
+        s32 next_idx = old_idx - 1;
+        *(s32*)(a0 + 0x6AAC) = next_idx;
+        if (next_idx < 0) {
+            *(s32*)(a0 + 0x6AAC) = *(s32*)(a0 + 0x6AB4) - 1;
+        }
+        func_003617A4__00361224(a0, old_idx, *(s32*)(a0 + 0x6AAC));
+    } else {
+        if (*(s8*)(a0 + 0x6AC0) != 0 || *(s32*)(a0 + 0x6AAC) > 0) {
+            f32 vec[2];
+            vec[0] = -50.0f;
+            vec[1] = 0.0f;
+            s32 obj = *(s32*)(a0 + 0x6A3C);
+            s32 vt = *(s32*)(obj + 0x4C);
+            ((void (*)(s32, f32*))*(s32*)(vt + 0x18C))(obj + *(s16*)(vt + 0x188), vec);
+            *(s32*)(a0 + 0x6AA8) -= 1;
+            s32 old_idx = *(s32*)(a0 + 0x6AAC);
+            s32 next_idx = old_idx - 1;
+            *(s32*)(a0 + 0x6AAC) = next_idx;
+            if (*(s8*)(a0 + 0x6AC0) != 0 && next_idx < 0) {
+                *(s32*)(a0 + 0x6AAC) = *(s32*)(a0 + 0x6AB4) - 1;
+            }
+            func_003617A4__00361224(a0, old_idx, *(s32*)(a0 + 0x6AAC));
+        }
+    }
+    func_0036214C__00361224(a0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361224);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 330/330 seeds, cover 1.00 */

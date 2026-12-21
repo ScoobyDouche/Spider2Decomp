@@ -2446,9 +2446,88 @@ extern "C" s32 func_00198670(char *p) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001986F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001991F0);
+#ifdef NON_MATCHING
+extern "C" s32 func_001E9FF4__001991F0(s32, s32) __asm__("func_001E9FF4");
 
+extern "C" s32 func_001991F0(s32 a0, s32 a1) {
+    if (*(s32*)(a0 + 0xC) != 0) {
+        return 0;
+    }
+    if (((*(s32*)(a0 + 0x18) >> 3) & 1) == 0) {
+        return 0;
+    }
+    if (*(s32*)(a0 + 0xC4) != -1 || *(s32*)(a0 + 0xC8) != -1) {
+        return 0;
+    }
+    switch (a1) {
+    case 3:
+    case 4:
+    case 5:
+        return 0;
+    case 9: {
+        s32 vt = *(s32*)(a0 + 0x10);
+        f32 v = ((f32 (*)(s32, s32))*(s32*)(vt + 0x1FC))(a0 + *(s16*)(vt + 0x1F8), 7);
+        return (0.0f < v) ? 1 : 0;
+    }
+    case 12: {
+        s32 vt = *(s32*)(a0 + 0x10);
+        f32 v = ((f32 (*)(s32, s32))*(s32*)(vt + 0x1FC))(a0 + *(s16*)(vt + 0x1F8), 1);
+        return (0.0f < v) ? 1 : 0;
+    }
+    case 13: {
+        s32 vt = *(s32*)(a0 + 0x10);
+        f32 v = ((f32 (*)(s32, s32))*(s32*)(vt + 0x1FC))(a0 + *(s16*)(vt + 0x1F8), 3);
+        return (0.0f < v) ? 1 : 0;
+    }
+    default:
+        return func_001E9FF4__001991F0(a0, a1);
+    }
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001991F0);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 229/229 seeds, cover 0.40; arm 24/24 states, cover 0.29 (2026-12-20) */
+extern "C" s32 func_001EA068__00199314(void *, s32) __asm__("func_001EA068");
+
+extern "C" s32 func_00199314(u8 *arg0, s32 arg1) {
+    if (((M2C_FIELD(arg0, s32 *, 0x18) >> 3) & 1) == 0) {
+        return 0;
+    }
+    u8 *sub = M2C_FIELD(arg0, u8 **, 0x100);
+    if (M2C_FIELD(sub, s32 *, 0x38) != arg1) {
+        return 0;
+    }
+    s32 target;
+    switch (arg1) {
+    case 3:
+    case 4:
+    case 5:
+        return M2C_FIELD(arg0, u32 *, 0xC) != 0;
+    case 9:
+        target = 7;
+        break;
+    case 12:
+        target = 1;
+        break;
+    case 13:
+        target = 3;
+        break;
+    default:
+        return func_001EA068__00199314(arg0, arg1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xC0) == target) {
+        return 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xC8) == target && M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_00199314);
+#endif
 
 /* ghidra */
 typedef void code(...);

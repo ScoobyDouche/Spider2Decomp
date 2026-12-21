@@ -127,7 +127,43 @@ extern "C" s32 func_004B5444(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 340/340 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_004B5470(u8 *arg0, u32 delta) {
+    u8 *list = M2C_FIELD(arg0, u8 **, 0x4);
+    u32 off = M2C_FIELD(arg0, u32 *, 0x24) + delta;
+    M2C_FIELD(arg0, u32 *, 0x24) = off;
+    u32 idx = M2C_FIELD(arg0, u32 *, 0x8);
+    if (idx >= M2C_FIELD(list, u32 *, 0x8)) {
+        return;
+    }
+    u32 curLen = M2C_FIELD(arg0, u32 *, 0xC);
+    if (off < curLen) {
+        return;
+    }
+    idx++;
+    M2C_FIELD(arg0, u32 *, 0x8) = idx;
+    off = (off + 2) - curLen;
+    M2C_FIELD(arg0, u32 *, 0x24) = off;
+    while (idx < M2C_FIELD(list, u32 *, 0x8)) {
+        u8 *entry = M2C_FIELD(list, u8 **, 0xC) + idx * 0x18;
+        u32 len = M2C_FIELD(entry, u32 *, 0x0);
+        if (off < len) {
+            break;
+        }
+        idx++;
+        off = (off + 2) - len;
+        M2C_FIELD(arg0, u32 *, 0x8) = idx;
+        M2C_FIELD(arg0, u32 *, 0x24) = off;
+    }
+    u8 *src = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4), u8 **, 0xC) + M2C_FIELD(arg0, u32 *, 0x8) * 0x18;
+    M2C_UCOPY(arg0, 0xC, src, 0, 8);
+    M2C_UCOPY(arg0, 0x14, src, 8, 8);
+    M2C_UCOPY(arg0, 0x1C, src, 0x10, 8);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B5128", func_004B5470);
+#endif
 
 extern "C" void func_004B558C(void) {
 }

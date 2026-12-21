@@ -694,7 +694,47 @@ extern "C" int func_0011E178(int param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011E178);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" s32 func_00419D04__0011E230(s32*) __asm__("func_00419D04");
+
+extern "C" s32 func_0011E230(s32 a0, s32 a1) {
+    s32 obj = *(s32*)(a1 + 4);
+    s32 found = 0;
+    for (s32 i = 0xF; i >= 0; i--) {
+        s32 vt = *(s32*)obj;
+        if (((s32 (*)(s32, s32))*(s32*)(vt + 0x46C))(obj + *(s16*)(vt + 0x468), i) == 0) {
+            vt = *(s32*)obj;
+            s32 id = ((s32 (*)(s32, s32))*(s32*)(vt + 0x48C))(obj + *(s16*)(vt + 0x488), i);
+            found = func_00419D04__0011E230(&id);
+            break;
+        }
+    }
+    if (found == 0) {
+        return 0;
+    }
+    s32 fvt = *(s32*)(found + 0x70);
+    s32 use60 = 0;
+    if (((s32 (*)(s32))*(s32*)(fvt + 0x94))(found + *(s16*)(fvt + 0x90)) != 0) {
+        fvt = *(s32*)(found + 0x70);
+        f32 v = ((f32 (*)(s32))*(s32*)(fvt + 0x8C))(found + *(s16*)(fvt + 0x88));
+        if (0.5f <= v) {
+            use60 = 1;
+        }
+    }
+    u32 buf[8];
+    fvt = *(s32*)(found + 0x70);
+    s32 avt = *(s32*)a0;
+    s32 adj = a0 + *(s16*)(avt + 0x598);
+    if (use60) {
+        ((void (*)(u32*, s32))*(s32*)(fvt + 0x64))(buf, found + *(s16*)(fvt + 0x60));
+    } else {
+        ((void (*)(u32*, s32))*(s32*)(fvt + 0x54))(buf, found + *(s16*)(fvt + 0x50));
+    }
+    return ((s32 (*)(s32, u32*))*(s32*)(avt + 0x59C))(adj, buf);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0011D31C", func_0011E230);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 386/386 seeds, cover 0.98; arm 24/24 states, cover 0.18 */

@@ -3300,7 +3300,36 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D2BC);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D2D4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 150/150 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" float D_0067D2E8__00567168 __asm__("D_0067D2E8");
+extern "C" float func_00584030__00567168(float) __asm__("func_00584030");
+extern "C" float func_00584220__00567168(float) __asm__("func_00584220");
+
+extern "C" void func_00567168(float *arg0, const float *arg1, float angle) {
+    float x = arg1[0];
+    float y = arg1[1];
+    float z = arg1[2];
+    float len2 = EE_CLAMP(EE_CLAMP(EE_CLAMP(x * x) + EE_CLAMP(y * y)) + EE_CLAMP(z * z));
+    float tmp[3];
+    if (len2 > 9.99999944e-11f) {
+        float inv = EE_RSQRT(D_0067D2E8__00567168, len2);
+        tmp[0] = EE_CLAMP(x * inv);
+        tmp[1] = EE_CLAMP(y * inv);
+        tmp[2] = EE_CLAMP(z * inv);
+    } else {
+        M2C_UCOPY(tmp, 0, arg1, 0, 8);
+        tmp[2] = arg1[2];
+    }
+    arg0[0] = tmp[0];
+    arg0[1] = tmp[1];
+    arg0[2] = tmp[2];
+    arg0[3] = func_00584030__00567168(angle);
+    arg0[4] = func_00584220__00567168(angle);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00567168);
+#endif
 
 extern "C" void func_00567240(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
     void *temp_2;

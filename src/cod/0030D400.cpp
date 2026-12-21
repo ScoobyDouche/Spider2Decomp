@@ -10,7 +10,38 @@ extern "C" s32 func_0030D9E4(void *arg0) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+extern "C" void func_003AF834__0030D9F8(s32, s32) __asm__("func_003AF834");
+extern "C" s32 D_005E5AA8__0030D9F8 __asm__("D_005E5AA8");
+extern "C" u8 D_005E58B0__0030D9F8[] __asm__("D_005E58B0");
+extern "C" u8 D_005E5928__0030D9F8[] __asm__("D_005E5928");
+extern "C" s32 D_005E2710__0030D9F8 __asm__("D_005E2710");
+
+extern "C" void func_0030D9F8(s32 a0, s32 a1) {
+    f32 val;
+    if (a1 == 0) {
+        s32 vt = *(s32*)a0;
+        f32 f1 = ((f32 (*)(s32))*(s32*)(vt + 0x364))(a0 + *(s16*)(vt + 0x360));
+        s32 n = D_005E5AA8__0030D9F8 - 1;
+        s32 i = 0;
+        if (0 < n) {
+            for (; i < n; i++) {
+                if (f1 < *(f32*)(D_005E58B0__0030D9F8 + i * 0x18)) {
+                    break;
+                }
+            }
+        }
+        val = *(f32*)(D_005E58B0__0030D9F8 + i * 0x18 + 4);
+    } else {
+        val = *(f32*)(D_005E5928__0030D9F8 + a1 * 0x18 + 4);
+    }
+    if (140.0f < val) {
+        func_003AF834__0030D9F8(D_005E2710__0030D9F8 + 0xE0, *(s32*)(a0 + 0x38));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030D400", func_0030D9F8);
+#endif
 
 struct Unk0030DAF0_0;
 struct Unk0030DAF0_0 {

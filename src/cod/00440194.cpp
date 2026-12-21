@@ -1,7 +1,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+extern "C" void func_00457AB0__00440194(u32*, void*, s32) __asm__("func_00457AB0");
+extern "C" void func_00458338__00440194(s32, u32*, u32*) __asm__("func_00458338");
+extern "C" void func_00457DD0__00440194(u32*, s32) __asm__("func_00457DD0");
+extern "C" s32 D_005F2BF0__00440194 __asm__("D_005F2BF0");
+extern "C" s32 D_00669F38__00440194[4] __asm__("D_00669F38");
+extern "C" u8 D_00669DC0__00440194[] __asm__("D_00669DC0");
+
+extern "C" s32 func_00440194(s32 a0, s32 a1, s32 a2) {
+    s32 exts[4];
+    exts[0] = D_00669F38__00440194[0];
+    exts[1] = D_00669F38__00440194[1];
+    exts[2] = D_00669F38__00440194[2];
+    exts[3] = D_00669F38__00440194[3];
+    if (D_005F2BF0__00440194 != 0) {
+        u32 s1[4];
+        func_00457AB0__00440194(s1, (void*)exts[a2], -1);
+        func_00458338__00440194(a0, (u32*)a1, s1);
+        func_00457DD0__00440194(s1, 2);
+    } else {
+        u32 s1[4], s2[4], s3[4];
+        func_00457AB0__00440194(s2, D_00669DC0__00440194, -1);
+        func_00458338__00440194((s32)s1, s2, (u32*)a1);
+        func_00457AB0__00440194(s3, (void*)exts[a2], -1);
+        func_00458338__00440194(a0, s1, s3);
+        func_00457DD0__00440194(s3, 2);
+        func_00457DD0__00440194(s1, 2);
+        func_00457DD0__00440194(s2, 2);
+    }
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440194", func_00440194);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

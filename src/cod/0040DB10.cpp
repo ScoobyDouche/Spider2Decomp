@@ -172,7 +172,40 @@ extern "C" void func_0040E334(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 260/260 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" u32 D_005E4FF0__0040E350 __asm__("D_005E4FF0");
+extern "C" s32 func_003DCAB0__0040E350(void *, void *, float *, float *, float) __asm__("func_003DCAB0");
+
+extern "C" s32 func_0040E350(u8 *arg0, u8 *arg1) {
+    u32 stamp = D_005E4FF0__0040E350;
+    if ((u32)M2C_UNALIGNED32(arg1[0x10]) == stamp) {
+        return 0;
+    }
+    M2C_UNALIGNED32(arg1[0x10]) = (s32)stamp;
+    float pos[4];
+    float norm[4];
+    if (func_003DCAB0__0040E350(arg1, arg0 + 8, pos, norm, M2C_FIELD(arg0, float *, 0x14)) == 0) {
+        return 0;
+    }
+    float d = EE_CLAMP(M2C_FIELD(arg0, float *, 0xC) - pos[1]);
+    if (d < M2C_FIELD(arg0, float *, 0x14) && 0.0f <= d) {
+        M2C_FIELD(arg0, float *, 0x14) = d;
+        float *outPos = M2C_FIELD(arg0, float **, 0x18);
+        outPos[0] = pos[0];
+        outPos[1] = pos[1];
+        outPos[2] = pos[2];
+        float *outNorm = M2C_FIELD(arg0, float **, 0x1C);
+        outNorm[0] = norm[0];
+        outNorm[1] = norm[1];
+        outNorm[2] = norm[2];
+        M2C_FIELD(arg0, s32 *, 0x20) = 1;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x24) != 0 ? 3 : 2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040E350);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 

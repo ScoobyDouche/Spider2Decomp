@@ -497,7 +497,44 @@ extern "C" void func_00381CE0(u32 *param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00381CE0);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" s32 D_005E20C0__00381D60 __asm__("D_005E20C0");
+
+extern "C" void func_00381D60(s32 a0, s32 a1, s32 a2) {
+    if (*(s8*)(*(s32*)(a0 + 0x9C) + 0x21) != 0) {
+        return;
+    }
+    if ((*(u16*)(a0 + 0x108) & 1U) == 0) {
+        return;
+    }
+    if (a2 == 2) {
+        *(u16*)(a0 + 0x108) &= 0xFFFDU;
+        s32 g = D_005E20C0__00381D60;
+        s32 obj;
+        if (*(s8*)(*(s32*)(g + 0x4C) + 0xC4) != 0 && *(s32*)(a0 + 0xA8) != 0) {
+            obj = *(s32*)(a0 + 0xA4);
+        } else {
+            obj = *(s32*)(a0 + 0x8C);
+        }
+        s32 vt = *(s32*)(obj + 0x4C);
+        ((void (*)(s32, f32))*(s32*)(vt + 0x104))(obj + *(s16*)(vt + 0x100), 0.5f);
+    }
+    if (a2 == 3) {
+        *(u16*)(a0 + 0x108) &= 0xFFFBU;
+        s32 g = D_005E20C0__00381D60;
+        s32 obj;
+        if (*(s8*)(*(s32*)(g + 0x4C) + 0xC4) != 0 && *(s32*)(a0 + 0xA8) != 0) {
+            obj = *(s32*)(a0 + 0xA8);
+        } else {
+            obj = *(s32*)(a0 + 0x90);
+        }
+        s32 vt = *(s32*)(obj + 0x4C);
+        ((void (*)(s32, f32))*(s32*)(vt + 0x104))(obj + *(s16*)(vt + 0x100), 0.5f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00381D60);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.90 */

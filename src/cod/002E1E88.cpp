@@ -575,7 +575,35 @@ extern "C" s32 *func_002E376C(void *arg0, void *arg1, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E376C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 309/309 seeds, cover 1.00; arm 24/24 states, cover 0.75 (2026-12-20) */
+extern "C" void func_0030AD58__002E3A84(void *) __asm__("func_0030AD58");
+
+extern "C" s32 func_002E3A84(u8 *arg0) {
+    if ((s8)arg0[0xAD] == 0) {
+        return 0;
+    }
+    if (!(M2C_FIELD(arg0, float *, 0xB4) < M2C_FIELD(arg0, float *, 0xB0))) {
+        return 0;
+    }
+    u8 *ent = M2C_FIELD(arg0, u8 **, 0x0);
+    if ((M2C_FIELD(ent, u32 *, 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__002E3A84(ent);
+    }
+    u8 *mat = M2C_FIELD(ent, u8 **, 0x30);
+    float x = M2C_FIELD(mat, float *, 0x30);
+    float y = M2C_FIELD(mat, float *, 0x34);
+    float z = M2C_FIELD(mat, float *, 0x38);
+    if (x == M2C_FIELD(arg0, float *, 0xB8) &&
+        y == M2C_FIELD(arg0, float *, 0xBC) &&
+        z == M2C_FIELD(arg0, float *, 0xC0)) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E1E88", func_002E3A84);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 97/97 seeds, cover 0.98 */

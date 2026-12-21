@@ -105,9 +105,100 @@ INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1890);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1DE4);
 
-INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F2264);
+#ifdef NON_MATCHING
+extern "C" s32 func_001EA068__001F2264(void *, s32) __asm__("func_001EA068");
 
+extern "C" s32 func_001F2264(u8 *arg0, s32 arg1) {
+    if (((M2C_FIELD(arg0, s32 *, 0x18) >> 3) & 1) == 0) {
+        return 0;
+    }
+    u8 *sub = M2C_FIELD(arg0, u8 **, 0x100);
+    if (M2C_FIELD(sub, s32 *, 0x38) != arg1) {
+        return 0;
+    }
+    s32 target;
+    switch (arg1) {
+    case 3:
+    case 4:
+    case 5:
+        return M2C_FIELD(arg0, u32 *, 0xC) != 0;
+    case 7:
+        return 1;
+    case 9:
+        target = 8;
+        break;
+    case 10:
+        target = 9;
+        break;
+    case 11:
+        target = 10;
+        break;
+    case 12:
+        target = 5;
+        break;
+    case 13:
+        target = 6;
+        break;
+    default:
+        return func_001EA068__001F2264(arg0, arg1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xC0) == target) {
+        return 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xC8) == target && M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F2264);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 229/229 seeds, cover 0.33; arm 24/24 states, cover 0.24 (2026-12-20) */
+extern "C" s32 func_001EA0C4__001F235C(void *, s32) __asm__("func_001EA0C4");
+
+extern "C" s32 func_001F235C(u8 *arg0, s32 arg1) {
+    if (((M2C_FIELD(arg0, s32 *, 0x18) >> 3) & 1) == 0) {
+        return 1;
+    }
+    u8 *sub = M2C_FIELD(arg0, u8 **, 0x100);
+    if (M2C_FIELD(sub, s32 *, 0x38) != arg1) {
+        return 1;
+    }
+    s32 target;
+    switch (arg1) {
+    case 7:
+        if (M2C_FIELD(arg0, s32 *, 0xC8) == 7 || M2C_FIELD(arg0, s32 *, 0xC0) == 7) {
+            return 0;
+        }
+        return 1;
+    case 9:
+        target = 8;
+        break;
+    case 10:
+        target = 9;
+        break;
+    case 11:
+        target = 10;
+        break;
+    case 12:
+        target = 5;
+        break;
+    case 13:
+        target = 6;
+        break;
+    default:
+        return func_001EA0C4__001F235C(arg0, arg1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xC8) != target) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, u32 *, 0xC) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F235C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

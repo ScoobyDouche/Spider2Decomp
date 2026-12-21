@@ -256,7 +256,40 @@ extern "C" s32 *func_003F809C(void *arg0, void *arg1, void *arg2, void *arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F809C);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" void func_003F809C__003F82B4(f32*, s32, s32, s32) __asm__("func_003F809C");
+
+extern "C" s32 func_003F82B4(s32 a0, s32 a1, u32 a2) {
+    f32 res[3];
+    res[0] = 0.0f;
+    res[1] = 0.0f;
+    res[2] = 0.0f;
+    if (a2 < 8U) {
+        f32 tmp[4];
+        s32 p1, p2, p3;
+        switch (a2) {
+        case 0: p1 = a1 + 0x40; p2 = a1 + 0x10; p3 = a1 + 0x20; break;
+        case 1: p1 = a1 + 0x40; p2 = a1 + 0x10; p3 = a1 + 0x30; break;
+        case 2: p1 = a1 + 0x50; p2 = a1 + 0x10; p3 = a1 + 0x30; break;
+        case 3: p1 = a1 + 0x50; p2 = a1 + 0x10; p3 = a1 + 0x20; break;
+        case 4: p1 = a1 + 0x40; p2 = a1;        p3 = a1 + 0x20; break;
+        case 5: p1 = a1 + 0x40; p2 = a1;        p3 = a1 + 0x30; break;
+        case 6: p1 = a1 + 0x50; p2 = a1;        p3 = a1 + 0x30; break;
+        default: p1 = a1 + 0x50; p2 = a1;       p3 = a1 + 0x20; break;
+        }
+        func_003F809C__003F82B4(tmp, p1, p2, p3);
+        res[0] = tmp[0];
+        res[1] = tmp[1];
+        res[2] = tmp[2];
+    }
+    *(f32*)(a0 + 0) = res[0];
+    *(f32*)(a0 + 4) = res[1];
+    *(f32*)(a0 + 8) = res[2];
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F7DC8", func_003F82B4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003F7DC8", D_00661F30);
 

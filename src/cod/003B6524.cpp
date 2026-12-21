@@ -785,7 +785,41 @@ LAB_003b726c:
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B71F0);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" f32 D_0065BF54__003B729C __asm__("D_0065BF54");
+
+extern "C" void func_003B729C(s32 a0, s32 a1, s32 a2, s32 a3) {
+    f32 v = ((f32 (*)(s32))*(s32*)(a0 + 0x24))(a1 + 0x20);
+    if (v == D_0065BF54__003B729C) {
+        return;
+    }
+    if (a2 <= 0) {
+        return;
+    }
+    s32 i = 0;
+    do {
+        s32 cur = *(s32*)(a3 + i * 4);
+        s32 insert = (cur == 0);
+        if (!insert) {
+            f32 f20 = ((f32 (*)(s32))*(s32*)(a0 + 0x24))(cur + 0x20);
+            f32 f0 = ((f32 (*)(s32))*(s32*)(a0 + 0x24))(a1 + 0x20);
+            insert = (f0 < f20);
+        }
+        if (insert) {
+            if (a1 != *(s32*)(a3 + i * 4)) {
+                for (s32 j = a2 - 1; i < j; j--) {
+                    *(s32*)(a3 + j * 4) = *(s32*)(a3 + (j - 1) * 4);
+                }
+                *(s32*)(a3 + i * 4) = a1;
+            }
+            return;
+        }
+        i++;
+    } while (i < a2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B729C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 121/121 seeds, cover 1.00 */

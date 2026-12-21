@@ -1444,7 +1444,43 @@ extern "C" void func_0051D794(u8 *src, u8 *end) {
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D794);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 201/201 seeds, cover 1.00; arm 24/24 states, cover 0.45 (2026-12-20) */
+extern "C" void func_0051D6FC__0051D7F4(void *, void *, s32) __asm__("func_0051D6FC");
+extern "C" void func_0051D574__0051D7F4(void *, s32, s32, void *, s32) __asm__("func_0051D574");
+extern "C" void func_0051D794__0051D7F4(void *, void *, s32) __asm__("func_0051D794");
+
+extern "C" void func_0051D7F4(u8 *first, u8 *mid, u8 *last) {
+    func_0051D6FC__0051D7F4(first, mid, 0);
+    s32 heapLen = (s32)(mid - first) >> 3;
+    for (u8 *it = mid; it < last; it += 8) {
+        float f0 = M2C_FIELD(first, float *, 0x4);
+        float f1 = M2C_FIELD(it, float *, 0x4);
+        s32 lt;
+        if (f0 < f1) {
+            lt = 1;
+        } else if (f1 < f0) {
+            lt = 0;
+        } else {
+            lt = M2C_FIELD(it, u32 *, 0x0) < M2C_FIELD(first, u32 *, 0x0);
+        }
+        if (lt != 0) {
+            u32 tmp[2];
+            tmp[0] = M2C_FIELD(it, u32 *, 0x0);
+            tmp[1] = M2C_FIELD(it, u32 *, 0x4);
+            M2C_UCOPY(it, 0, first, 0, 8);
+            func_0051D574__0051D7F4(first, 0, heapLen, tmp, 0);
+        }
+    }
+    u8 *cur = mid;
+    while (((s32)(cur - first) >> 3) >= 2) {
+        func_0051D794__0051D7F4(first, cur, 0);
+        cur -= 8;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051D7F4);
+#endif
 
 /* m2c --context */
 extern "C" void func_0051D7F4__0051D908(void *, s32, s32, s32, s32) __asm__("func_0051D7F4");

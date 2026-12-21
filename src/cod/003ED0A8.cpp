@@ -164,7 +164,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED6F4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED778);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 162/162 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" float func_003ED6F4__003ED964(void) __asm__("func_003ED6F4");
+extern "C" float func_00583CB0__003ED964(float) __asm__("func_00583CB0");
+extern "C" float func_00584030__003ED964(float) __asm__("func_00584030");
+extern "C" float D_00686400__003ED964 __asm__("D_00686400");
+extern "C" s32 D_005E53F4__003ED964 __asm__("D_005E53F4");
+
+extern "C" float func_003ED964(void) {
+    float a = M2C_ABS(func_003ED6F4__003ED964());
+    if (D_005E53F4__003ED964 == 0) {
+        D_00686400__003ED964 = func_00583CB0__003ED964(0.75f);
+        D_005E53F4__003ED964 = 1;
+    }
+    float s = func_00584030__003ED964(D_00686400__003ED964 - a);
+    if (s < 0.75f) {
+        s = 0.75f;
+    }
+    float r = func_00583CB0__003ED964(EE_SQRT(1.5625f * s));
+    return (r + r) + 9.999999747e-05f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED964);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDA20);
 

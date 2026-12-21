@@ -21,7 +21,37 @@ extern "C" void func_003F88DC(void *arg0, s32 arg1) {
     func_003F8858__003F88DC(arg0, arg1);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 268/268 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_003F8894__003F8904(void *, void *, void *) __asm__("func_003F8894");
+extern "C" void func_003B239C__003F8904(void *) __asm__("func_003B239C");
+extern "C" u8 *func_003B2A8C__003F8904(void *, s32 *, s32) __asm__("func_003B2A8C");
+extern "C" s32 D_005E54A0__003F8904 __asm__("D_005E54A0");
+extern "C" u8 D_006864B0__003F8904[0x20] __asm__("D_006864B0");
+
+extern "C" void func_003F8904(u8 *arg0, void *arg1, void *arg2, u8 *arg3) {
+    func_003F8894__003F8904(arg0, arg1, arg2);
+    arg0[5] = 0;
+    if (D_005E54A0__003F8904 == 0) {
+        func_003B239C__003F8904(D_006864B0__003F8904);
+        D_005E54A0__003F8904 = 1;
+    }
+    u8 *src = M2C_FIELD(arg3, u8 **, 0x4);
+    M2C_UCOPY(D_006864B0__003F8904, 0x0, src, 0x0, 8);
+    M2C_UCOPY(D_006864B0__003F8904, 0x8, src, 0x8, 8);
+    M2C_UCOPY(D_006864B0__003F8904, 0x10, src, 0x10, 8);
+    M2C_UCOPY(D_006864B0__003F8904, 0x18, src, 0x18, 8);
+    s32 zero = 0;
+    M2C_FIELD(arg3, u8 **, 0x4) = src + 0x20;
+    u8 *r = func_003B2A8C__003F8904(D_006864B0__003F8904, &zero, 0);
+    M2C_FIELD(arg0, u8 **, 0x10) = r;
+    if (r[3] != 0x5A) {
+        r[3] = 0x5A;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F889C", func_003F8904);
+#endif
 
 /* m2c --context */
 extern "C" void * func_003F889C__003F89E8(void *) __asm__("func_003F889C");

@@ -1767,9 +1767,55 @@ extern "C" void func_0034A41C(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A41C);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A4B0);
+#ifdef NON_MATCHING
+/* equivalent: eq 198/198 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_00347190__0034A4B0(float *, void *) __asm__("func_00347190");
 
+extern "C" float *func_0034A4B0(float *arg0, u8 *arg1) {
+    float acc[2];
+    float tmp[2];
+    func_00347190__0034A4B0(acc, M2C_FIELD(arg1, void **, 0x5C));
+    u32 i = 1;
+    while (i < M2C_FIELD(arg1, u16 *, 0x60)) {
+        u32 off = (i & 0xFFFF) * 0xA8;
+        i++;
+        func_00347190__0034A4B0(tmp, M2C_FIELD(arg1, u8 **, 0x5C) + off);
+        acc[0] = EE_MAXS(acc[0], tmp[0]);
+        func_00347190__0034A4B0(tmp, M2C_FIELD(arg1, u8 **, 0x5C) + off);
+        acc[1] = EE_MAXS(acc[1], tmp[1]);
+    }
+    arg0[0] = acc[0];
+    arg0[1] = acc[1];
+    return arg0;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A4B0);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 198/198 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_003471E8__0034A5A0(float *, void *) __asm__("func_003471E8");
+
+extern "C" float *func_0034A5A0(float *arg0, u8 *arg1) {
+    float acc[2];
+    float tmp[2];
+    func_003471E8__0034A5A0(acc, M2C_FIELD(arg1, void **, 0x5C));
+    u32 i = 1;
+    while (i < M2C_FIELD(arg1, u16 *, 0x60)) {
+        u32 off = (i & 0xFFFF) * 0xA8;
+        i++;
+        func_003471E8__0034A5A0(tmp, M2C_FIELD(arg1, u8 **, 0x5C) + off);
+        acc[0] = EE_MINS(acc[0], tmp[0]);
+        func_003471E8__0034A5A0(tmp, M2C_FIELD(arg1, u8 **, 0x5C) + off);
+        acc[1] = EE_MINS(acc[1], tmp[1]);
+    }
+    arg0[0] = acc[0];
+    arg0[1] = acc[1];
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A5A0);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own arg1 on to func_003475AC explicitly (tools/passthrough_fix.py) */

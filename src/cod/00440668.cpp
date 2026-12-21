@@ -2420,7 +2420,39 @@ extern "C" s32 func_00446870(s32 arg0, s32 *arg1) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 121/121 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" s8 D_0066A0B0__0044689C[] __asm__("D_0066A0B0");
+
+extern "C" void func_0044689C(u64 *arg0, const s8 *arg1) {
+    if (*arg1 == 0) {
+        for (s32 i = 3; i >= 0; i--) {
+            arg0[i] = 0;
+        }
+    }
+    s32 done = 0;
+    u32 total = 0;
+    for (u32 w = 0; w < 4; w++) {
+        arg0[w] = 0;
+        if (!done) {
+            for (s32 shift = 0x3A; shift >= 4; shift -= 6) {
+                s8 ch = *arg1;
+                if (ch == 0) {
+                    done = 1;
+                    break;
+                }
+                s64 code = (s64)D_0066A0B0__0044689C[ch];
+                arg0[w] |= (u64)(code << shift);
+                total++;
+                arg1++;
+            }
+            arg0[w] |= (u64)(s64)(s32)(total - w * 10);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_0044689C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00440668", D_0066A070);
 

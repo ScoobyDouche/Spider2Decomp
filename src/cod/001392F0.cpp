@@ -983,7 +983,49 @@ INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013ACAC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013AE14);
 
+#ifdef NON_MATCHING
+static inline s32 key_lt_0013AFFC(const u64* a, const u64* b) {
+    for (u32 i = 0; i < 4; i++) {
+        if (a[i] != b[i]) {
+            return a[i] < b[i];
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_0013AFFC(const u64* key, const u8* arr, s32 count, s32* out_idx) {
+    s32 lo = 0;
+    s32 hi = count;
+    s32 found = 0;
+    while (lo < hi) {
+        s32 mid = (lo + hi) / 2;
+        const u64* elem = (const u64*)(arr + mid * 0x98);
+        if (key_lt_0013AFFC(key, elem)) {
+            hi = mid;
+        } else if (key_lt_0013AFFC(elem, key)) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            if (out_idx != 0) {
+                *out_idx = mid;
+            }
+            break;
+        }
+    }
+    if (!found && out_idx != 0) {
+        if (hi == count - 1) {
+            const u64* elem = (const u64*)(arr + hi * 0x98);
+            if (key_lt_0013AFFC(elem, key)) {
+                hi = count;
+            }
+        }
+        *out_idx = hi;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013AFFC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 292/292 seeds, cover 0.82 */
@@ -1096,9 +1138,97 @@ extern "C" void func_0013B144(void *arg0, u32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013B144);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013B3A8);
+#ifdef NON_MATCHING
+static inline s32 key_lt_0013B3A8(const u64* a, const u64* b) {
+    for (u32 i = 0; i < 4; i++) {
+        if (a[i] != b[i]) {
+            return a[i] < b[i];
+        }
+    }
+    return 0;
+}
 
+extern "C" s32 func_0013B3A8(const u64* const* key_ptr, const u8* arr, s32 count, s32* out_idx) {
+    s32 lo = 0;
+    s32 hi = count;
+    s32 found = 0;
+    while (lo < hi) {
+        const u64* key = *key_ptr;
+        s32 mid = (lo + hi) / 2;
+        const u64* elem = *(const u64* const*)(arr + mid * 0x4C);
+        if (key_lt_0013B3A8(key, elem)) {
+            hi = mid;
+        } else if (key_lt_0013B3A8(elem, key)) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            if (out_idx != 0) {
+                *out_idx = mid;
+            }
+            break;
+        }
+    }
+    if (!found && out_idx != 0) {
+        if (hi == count - 1) {
+            const u64* key = *key_ptr;
+            const u64* elem = *(const u64* const*)(arr + hi * 0x4C);
+            if (key_lt_0013B3A8(elem, key)) {
+                hi = count;
+            }
+        }
+        *out_idx = hi;
+    }
+    return found;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013B3A8);
+#endif
+
+#ifdef NON_MATCHING
+static inline s32 key_lt_0013B504(const u64* a, const u64* b) {
+    for (u32 i = 0; i < 4; i++) {
+        if (a[i] != b[i]) {
+            return a[i] < b[i];
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_0013B504(const u64* const* key_ptr, const u8* arr, s32 count, s32* out_idx) {
+    s32 lo = 0;
+    s32 hi = count;
+    s32 found = 0;
+    while (lo < hi) {
+        const u64* key = *key_ptr;
+        s32 mid = (lo + hi) / 2;
+        const u64* elem = *(const u64* const*)(arr + mid * 0x48);
+        if (key_lt_0013B504(key, elem)) {
+            hi = mid;
+        } else if (key_lt_0013B504(elem, key)) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            if (out_idx != 0) {
+                *out_idx = mid;
+            }
+            break;
+        }
+    }
+    if (!found && out_idx != 0) {
+        if (hi == count - 1) {
+            const u64* key = *key_ptr;
+            const u64* elem = *(const u64* const*)(arr + hi * 0x48);
+            if (key_lt_0013B504(elem, key)) {
+                hi = count;
+            }
+        }
+        *out_idx = hi;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013B504);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 148/148 seeds, cover 0.95 */

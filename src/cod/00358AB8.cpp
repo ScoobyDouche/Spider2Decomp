@@ -758,4 +758,23 @@ extern "C" s32 func_0035AC90(void) {
     return D_005E244C == 0;
 }
 
+#ifdef NON_MATCHING
+extern "C" void func_00350984__0035ACA0(s32, s32, s32, s32, s32, s32) __asm__("func_00350984");
+extern u8 D_00658480[];
+
+extern "C" s32 func_0035ACA0(s32 a0, s32 a1, s32 a2, s32 a3) {
+    func_00350984__0035ACA0(a0, a1, a2, a3, 8, 0);
+    *(s32*)(a0 + 0x60) = a1;
+    s32 vt = (s32)D_00658480;
+    *(s32*)(a0 + 0x5C) = vt;
+    ((void (*)(s32, f32, f32))*(s32*)(vt + 0x13C))(a0 + *(s16*)(vt + 0x138), 0.8f, 0.8f);
+    s32 vt2 = *(s32*)(a0 + 0x5C);
+    ((void (*)(s32, u32, u32, u32))*(s32*)(vt2 + 0x124))(
+        a0 + *(s16*)(vt2 + 0x120), 0x7FE6D03FU, 0xFFE6D03FU, 0xFFE6D03FU);
+    *(s32*)(a0 + 0x68) = 0;
+    *(s32*)(a0 + 0x6C) = 0;
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035ACA0);
+#endif

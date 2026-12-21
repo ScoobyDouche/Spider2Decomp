@@ -33,6 +33,36 @@ extern "C" void func_0014F488(void) {
     func_0014D29C();
 }
 
+#ifdef NON_MATCHING
+extern "C" f32* func_0014BB68__0014F4A4(s32) __asm__("func_0014BB68");
+extern "C" void func_003F4698__0014F4A4(f32*, f32*, u32, s32, f32) __asm__("func_003F4698");
+extern "C" void func_0014E260__0014F4A4(s32, s32, s32, void*) __asm__("func_0014E260");
+extern "C" f32 D_00629C6C__0014F4A4 __asm__("D_00629C6C");
+extern "C" u8 D_00629C60__0014F4A4[] __asm__("D_00629C60");
+
+extern "C" s32 func_0014F4A4(s32 a0, s32 a1, s32 a2) {
+    if (*(s32*)(a1 + 0x1F4) == 2) {
+        f32* p = func_0014BB68__0014F4A4(a1);
+        f32 prev[4];
+        prev[0] = p[0];
+        prev[1] = p[1];
+        prev[2] = p[2];
+        s32 head = *(s32*)(a1 + 0x1F0);
+        s32 cur = *(s32*)head;
+        while (cur != head) {
+            f32* pt = (f32*)(cur + 8);
+            func_003F4698__0014F4A4(prev, pt, 0x80804080U, 0, D_00629C6C__0014F4A4);
+            prev[0] = pt[0];
+            prev[1] = pt[1];
+            prev[2] = pt[2];
+            cur = *(s32*)cur;
+        }
+    }
+    func_0014E260__0014F4A4(a0, a1, a2, D_00629C60__0014F4A4);
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0014F404", func_0014F4A4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0014F404", D_00629C6C);

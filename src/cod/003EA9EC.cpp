@@ -239,7 +239,35 @@ extern "C" s32 func_003EAD40__def(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EAD40);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 135/135 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" s32 func_003E9BD0__003EAEEC(void *, void *) __asm__("func_003E9BD0");
+
+extern "C" s32 func_003EAEEC__def(u8 *arg0) __asm__("func_003EAEEC");
+extern "C" s32 func_003EAEEC__def(u8 *arg0) {
+    s16 best[6];
+    best[0] = 0x7C6;
+    best[1] = 1;
+    best[2] = 1;
+    best[3] = 0;
+    best[4] = 0;
+    best[5] = 0;
+    s32 idx = -1;
+    for (s32 i = 0; i < 3; i++) {
+        if (arg0[0x810 + i] != 0) {
+            u8 *entry = arg0 + 0x668 + i * 0x3C;
+            if (func_003E9BD0__003EAEEC(entry, best) != 0) {
+                M2C_UCOPY(best, 0, entry, 0, 8);
+                M2C_UCOPY(best, 8, entry, 8, 4);
+                idx = i;
+            }
+        }
+    }
+    return idx;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EA9EC", func_003EAEEC);
+#endif
 
 extern "C" s32 func_003EAD40(s32, s32);
 extern "C" s32 func_003EAEEC();
