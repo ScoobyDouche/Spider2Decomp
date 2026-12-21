@@ -1308,7 +1308,33 @@ extern "C" void func_003C95E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_003C94E4__003C95E4(arg0, arg1, arg2, 0, arg3);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 179/179 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" s32 func_003AB3CC__003C9604(void *, void *) __asm__("func_003AB3CC");
+
+extern "C" void *func_003C9604(u8 *arg0, u8 *arg1, u64 arg2) {
+    u64 pivot = arg2;
+    while (1) {
+        arg1 -= 8;
+        while (func_003AB3CC__003C9604(arg0, &pivot) != 0) {
+            arg0 += 8;
+        }
+        while (func_003AB3CC__003C9604(&pivot, arg1) != 0) {
+            arg1 -= 8;
+        }
+        if (arg0 >= arg1) {
+            return arg0;
+        }
+        u8 tmp[8];
+        M2C_UCOPY(tmp, 0, arg0, 0, 8);
+        M2C_UCOPY(arg0, 0, arg1, 0, 8);
+        M2C_UCOPY(arg1, 0, tmp, 0, 8);
+        arg0 += 8;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9604);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 213/213 seeds, cover 0.92 */

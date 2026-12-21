@@ -384,7 +384,34 @@ extern "C" void func_00492A7C(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 196/196 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" u32 D_005E4FF0__00492A98 __asm__("D_005E4FF0");
+extern "C" s32 func_003DCB2C__00492A98(void *, void *) __asm__("func_003DCB2C");
+
+extern "C" s32 func_00492A98(u8 *arg0, u8 *arg1) {
+    u32 stamp = D_005E4FF0__00492A98;
+    if ((u32)M2C_UNALIGNED32(arg1[0x10]) == stamp) {
+        return 0;
+    }
+    M2C_UNALIGNED32(arg1[0x10]) = (s32)stamp;
+    if (func_003DCB2C__00492A98(arg1, arg0 + 8) == 0) {
+        return 0;
+    }
+    u16 flags = (u16)(arg1[0x14] | (arg1[0x15] << 8));
+    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        flags &= 0xFFFE;
+    } else {
+        flags |= 1;
+    }
+    arg1[0x14] = (u8)(flags & 0xFF);
+    arg1[0x15] = (u8)((flags >> 8) & 0xFF);
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492A98);
+#endif
 
 extern "C" M2C_UNK func_0046E6A8(M2C_UNK, M2C_UNK);
 

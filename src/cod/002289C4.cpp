@@ -116,4 +116,34 @@ extern "C" void func_00228EC8(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/002289C4", func_00228EC8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 248/248 seeds, cover 0.74; arm 24/24 states, cover 0.36 (2026-12-20) */
+extern "C" void func_00228EC8__00228FE4(void *, s32, s32 *, s32 *) __asm__("func_00228EC8");
+
+extern "C" s32 func_00228FE4(u8 *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        return 0;
+    }
+    s32 state = M2C_FIELD(arg0, s32 *, 0x168);
+    if (state != 1) {
+        return 0;
+    }
+    s32 a, b;
+    func_00228EC8__00228FE4(arg0, arg1, &a, &b);
+    switch (arg1) {
+    case 14:
+        return b;
+    case 15:
+        if (a != 0) {
+            return b != 0 ? state : 0;
+        }
+        return 0;
+    case 16:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002289C4", func_00228FE4);
+#endif

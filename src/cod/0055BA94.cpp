@@ -186,7 +186,30 @@ extern "C" int func_0055C040(int a4) {
     return a4;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 155/155 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_0055C048(const s8 *data, u32 len, u8 *out, u32 *outLen) {
+    if (data != NULL && out != NULL) {
+        u32 crc = 0xFFFFFFFFU;
+        for (u32 i = 0; i < len; i++) {
+            s8 b = data[i];
+            for (u32 bit = 0; bit < 8; bit++) {
+                /* Original compares sign-extended (b >> 7) against logical (crc >> 31). */
+                if ((s32)(b >> 7) == (s32)(crc >> 31)) {
+                    crc <<= 1;
+                } else {
+                    crc = (crc << 1) ^ 0x04C11DB7U;
+                }
+                b = (s8)(b << 1);
+            }
+        }
+        M2C_UNALIGNED32(*out) = crc;
+    }
+    *outLen = 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055C048);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055BA94", D_0067CAB0);
 

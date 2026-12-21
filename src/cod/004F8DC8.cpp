@@ -7674,7 +7674,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B1F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B300);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 195/195 seeds, cover 1.00; arm 24/24 states, cover 0.98 (2026-12-20) */
+extern "C" u8 *D_00611FFC__0050B5F8 __asm__("D_00611FFC");
+extern "C" u32 D_0060AA98__0050B5F8 __asm__("D_0060AA98");
+extern "C" u32 D_0060AA9C__0050B5F8 __asm__("D_0060AA9C");
+extern "C" u32 D_0060AAA0__0050B5F8 __asm__("D_0060AAA0");
+extern "C" u32 D_0060AA18__0050B5F8 __asm__("D_0060AA18");
+extern "C" u64 D_0060AA10__0050B5F8 __asm__("D_0060AA10");
+
+extern "C" void func_0050B5F8(void) {
+    u8 *obj = D_00611FFC__0050B5F8;
+    u8 *node = M2C_FIELD(obj, u8 **, 0x1F4);
+    if (node != NULL) {
+        u32 lo = M2C_FIELD(obj, u32 *, 0x1F8);
+        u32 hi = M2C_FIELD(obj, u32 *, 0x1FC);
+        D_0060AA98__0050B5F8 = lo;
+        D_0060AA9C__0050B5F8 = hi;
+        D_0060AAA0__0050B5F8 = hi - lo;
+        do {
+            u8 *p = M2C_FIELD(node, u8 **, 0x0);
+            if (p != NULL) {
+                M2C_FIELD(p, u32 *, 0x0) = M2C_FIELD(node, u32 *, 0x4);
+                u32 v = M2C_FIELD(p, u32 *, 0x8);
+                u32 c = M2C_FIELD(&D_0060AA18__0050B5F8, u32 *, 0x4);
+                M2C_FIELD(p, u32 *, 0xC) = (D_0060AA18__0050B5F8 < v) ? (c - 1) : c;
+                u64 d = M2C_FIELD(p, u64 *, 0x8);
+                if (d < D_0060AA10__0050B5F8) {
+                    D_0060AA10__0050B5F8 = d;
+                }
+            }
+            node = M2C_FIELD(node, u8 **, 0x8);
+        } while (node != NULL);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B5F8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B69C);
 

@@ -3483,7 +3483,37 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3FEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4150);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 122/122 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
+extern "C" void func_003B239C__003B4288(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__003B4288(void *, void *) __asm__("func_003B23C4");
+extern "C" void *func_00139810__003B4288(s32) __asm__("func_00139810");
+
+extern "C" void func_003B4288(u8 *arg0, s32 arg1) {
+    u8 sp[0x48];
+    func_003B239C__003B4288(sp);
+    M2C_FIELD(sp, s32 *, 0x20) = arg1;
+    void *list = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(sp, void **, 0x40) = list;
+    M2C_FIELD(sp, s32 *, 0x24) = 0;
+    M2C_FIELD(sp, s32 *, 0x28) = 0;
+    u8 *node = (u8 *)func_00139810__003B4288(0x38);
+    u8 *inner = node + 8;
+    if (inner != NULL) {
+        func_003B23C4__003B4288(inner, sp);
+        M2C_FIELD(inner, s32 *, 0x20) = M2C_FIELD(sp, s32 *, 0x20);
+        M2C_UCOPY(node, 0x2C, sp, 0x24, 8);
+    }
+    void *l = M2C_FIELD(sp, void **, 0x40);
+    void *prev = M2C_FIELD(l, void **, 0x4);
+    M2C_FIELD(node, void **, 0x0) = l;
+    M2C_FIELD(node, void **, 0x4) = prev;
+    M2C_FIELD(prev, void **, 0x0) = node;
+    M2C_FIELD(l, void **, 0x4) = node;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4288);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4324);
 

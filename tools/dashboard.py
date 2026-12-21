@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import progress as P
+import agy_usage
 import codex_usage
 
 GAME_END = 0x576CB0
@@ -496,6 +497,7 @@ def gather():
         try:
             left, eq = counts()
             codex_files, codex_plan = codex_usage.collect()
+            agy_files, agy_plan = agy_usage.collect()
             m2c = cached(str(ROOT / "build/survey.json"), survey_best) or {}
             gh = cached(str(ROOT / "build/ghidra_survey.json"), survey_best) or {}
             status = []
@@ -529,7 +531,7 @@ def gather():
                 "hist_m2c": hist(m2c), "hist_ghidra": hist(gh),
                 "near": sum(1 for s in status if s == 1),
                 "cpu": c, "mem": mp, "memtotal": mt, "sensors": sensors(), "cpuhist": CPUHIST[-300:], "hist": HIST[-500:],
-                "jobs": jobs(), "tracked": tracked(), "now": now_doing(), "codex": {"usage": summarize_usage(codex_files), "plan": codex_plan}, "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
+                "jobs": jobs(), "tracked": tracked(), "now": now_doing(), "codex": {"usage": summarize_usage(codex_files), "plan": codex_plan}, "agy": {"usage": summarize_usage(agy_files), "plan": agy_plan}, "usage": token_usage(), "plan": plan_usage(), "logs": logs(), "code": newest_code(), "commits": commits(), "uncommitted": uncommitted(),
                 "ghidra": cached(dumps[-1], ghidra_dump) if dumps else None,
                 "conv": cached(str(ROOT / "build/g2c_why.json"), converter_why) if (ROOT / "build/g2c_why.json").exists() else None,
                 "rom": cached(str(rom), rom_ok) if rom.exists() else None,
@@ -593,7 +595,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div><div id="sens" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div></div>
- <div class="p" style="grid-column:span 4"><h2><select aria-label="Token provider" id="provider" style="background:var(--bg);color:inherit;font:inherit"><option>Codex</option><option>Claude</option></select> tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
+ <div class="p" style="grid-column:span 4"><h2><select aria-label="Token provider" id="provider" style="background:var(--bg);color:inherit;font:inherit"><option>Codex</option><option>Claude</option><option>Antigravity</option></select> tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
   <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">excludes cache reads</span></div></div>
@@ -635,11 +637,11 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)!=0).map(c=>({t:c.
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
 const provider=$('provider');
-provider.value=localStorage.provider==='Claude'?'Claude':'Codex';
+provider.value=['Claude','Antigravity'].includes(localStorage.provider)?localStorage.provider:'Codex';
 provider.onchange=()=>{localStorage.provider=provider.value;tokens()};
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
 function left(t){const s=Math.max(0,Math.round(t-Date.now()/1000));return s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
-function tokenSource(){return provider.value==='Codex'?S.codex:S}
+function tokenSource(){return provider.value==='Codex'?S.codex:provider.value==='Antigravity'?S.agy:S}
 const limitsByProvider=new Map();
 function plan(){
  const el=$('plan'), name=provider.value, snapshot=tokenSource()?.plan;
@@ -649,7 +651,7 @@ function plan(){
   const at=l.at||snapshot.at||S.time;
   if(Number.isFinite(l.pct)&&at>=(limits.get(l.k)?.at||0))limits.set(l.k,{...l,at});
  }
- if(!limits.size){delete el.dataset.rows;el.textContent='Waiting for '+name+' usage data';return}
+ if(!limits.size){delete el.dataset.rows;el.textContent=name==='Antigravity'?'No local quota limits recorded for Antigravity':'Waiting for '+name+' usage data';return}
  const labels={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
  const ordered=[...limits.values()].sort((a,b)=>(a.k==='five_hour'?-1:b.k==='five_hour'?1:0));
  const key=JSON.stringify([name,...ordered.map(l=>l.k)]);
