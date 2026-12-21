@@ -30,7 +30,55 @@ extern "C" void func_00492B94() {
 INCLUDE_ASM("asm/nonmatchings/cod/00492B94", func_00492B94);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" void func_003B239C__00492C3C(char*) __asm__("func_003B239C");
+extern "C" s32 func_0058B900__00492C3C(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00492C3C(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__00492C3C(char*, const char*, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00492C3C(char*) __asm__("func_0058F980");
+extern "C" s32 func_005146C8__00492C3C(void*) __asm__("func_005146C8");
+extern "C" s32 D_00609164__00492C3C __asm__("D_00609164");
+extern "C" char D_006991E0__00492C3C[0x20] __asm__("D_006991E0");
+
+extern "C" void func_00492C3C(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (D_00609164__00492C3C == 0) {
+        func_003B239C__00492C3C(D_006991E0__00492C3C);
+        D_00609164__00492C3C = 1;
+    }
+    const u8* src = *(const u8**)(a3 + 0x4);
+    for (s32 i = 0; i < 0x20; i++) {
+        D_006991E0__00492C3C[i] = (char)src[i];
+    }
+    *(s32*)(a3 + 0x4) += 0x20;
+    if (D_006991E0__00492C3C[0] != 0) {
+        struct {
+            u32 hash;
+            char name[0x1C];
+        } tex;
+        u32* p = (u32*)&tex;
+        for (s32 i = 0; i < 8; i++) {
+            p[i] = 0;
+        }
+        u32 h = 0;
+        for (const volatile char* s = D_006991E0__00492C3C; *s != 0; s++) {
+            u32 rot = (h << 5) | (h >> 27);
+            s32 c;
+            if (func_0058B900__00492C3C((s32)(s8)*s) != 0) {
+                c = func_0058B948__00492C3C((s32)(s8)*s);
+            } else {
+                c = (s32)(s8)*s;
+            }
+            h = rot ^ (u32)c;
+        }
+        tex.hash = h;
+        func_0058C688__00492C3C(tex.name, D_006991E0__00492C3C, 0x1B);
+        func_0058F980__00492C3C(tex.name);
+        *(s32*)(a0 + 0x60) = func_005146C8__00492C3C(&tex);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492B94", func_00492C3C);
+#endif
 
 extern "C" M2C_UNK func_00492B84__00492DB0(s32, s32, s32, s32 *) __asm__("func_00492B84");
 extern "C" M2C_UNK func_00492B8C__00492DB0(s32, s32, s32, s32 *) __asm__("func_00492B8C");

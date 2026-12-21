@@ -103,7 +103,35 @@ INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BBE4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BC5C);
 
+#ifdef NON_MATCHING
+extern "C" const char* func_0055C2DC__0055BDE8(void) __asm__("func_0055C2DC");
+extern "C" void func_0058C0A8__0055BDE8(char*, const char*) __asm__("func_0058C0A8");
+extern "C" const char* func_0055C4B4__0055BDE8(const void*) __asm__("func_0055C4B4");
+extern "C" void func_0058BC8C__0055BDE8(char*, const char*) __asm__("func_0058BC8C");
+extern "C" void func_0055AD48__0055BDE8(char*) __asm__("func_0055AD48");
+extern "C" void func_0055A6F4__0055BDE8(const char*, const char*, char*) __asm__("func_0055A6F4");
+extern "C" void func_0055BF34__0055BDE8(void) __asm__("func_0055BF34");
+extern "C" u8 D_00619578__0055BDE8[0x288] __asm__("D_00619578");
+extern "C" s32 D_00619800__0055BDE8 __asm__("D_00619800");
+extern "C" const char D_0067CA10__0055BDE8[] __asm__("D_0067CA10");
+
+extern "C" s32 func_0055BDE8(const u8* a0) {
+    for (s32 i = 0; i < 0x288; i++) {
+        D_00619578__0055BDE8[i] = a0[i];
+    }
+    D_00619800__0055BDE8 = 1;
+    char buf[0x40];
+    func_0058C0A8__0055BDE8(buf, func_0055C2DC__0055BDE8());
+    func_0058BC8C__0055BDE8(buf, func_0055C4B4__0055BDE8(D_00619578__0055BDE8));
+    func_0055AD48__0055BDE8(buf);
+    const char* name = func_0055C4B4__0055BDE8(a0);
+    func_0055A6F4__0055BDE8(D_0067CA10__0055BDE8, name, buf);
+    func_0055BF34__0055BDE8();
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BDE8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 83/83 seeds, cover 1.00 */

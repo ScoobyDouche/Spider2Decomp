@@ -707,7 +707,76 @@ LAB_003fe5a0:
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE2F8);
 #endif
 
+#ifdef NON_MATCHING
+/* eq 105/105 (1.00), arm 24/24 (1.00) */
+extern "C" s32 func_0050CA58__003FE5DC(void) __asm__("func_0050CA58");
+extern "C" s32 func_0050CA60__003FE5DC(void) __asm__("func_0050CA60");
+extern "C" void func_0058BBD4__003FE5DC(void*, s32, s32) __asm__("func_0058BBD4");
+extern f32 D_00662098__003FE5DC __asm__("D_00662098");
+
+extern "C" f32* func_003FE5DC(f32* out) {
+    f32 w = (f32)func_0050CA58__003FE5DC();
+    f32 c = D_00662098__003FE5DC;
+    f32 h = (f32)func_0050CA60__003FE5DC();
+    f32 buf[64];
+    func_0058BBD4__003FE5DC(&buf[0], 0, 0x40);
+    f32 hw = w * 0.5f;
+    f32 hh = h * 0.5f;
+    f32 wm = w - c;
+    f32 hm = h - c;
+    f32 hwm = hw - c;
+    f32 hhm = hh - c;
+    buf[2] = wm;
+    buf[3] = hm;
+    buf[16] = 0.0f;
+    buf[17] = 0.0f;
+    buf[18] = hwm;
+    buf[19] = hm;
+    buf[20] = hw;
+    buf[21] = 0.0f;
+    buf[22] = wm;
+    buf[23] = hm;
+    func_0058BBD4__003FE5DC(&buf[24], 0, 0x10);
+    func_0058BBD4__003FE5DC(&buf[28], 0, 0x10);
+    buf[32] = 0.0f;
+    buf[33] = 0.0f;
+    buf[34] = hwm;
+    buf[35] = hhm;
+    buf[36] = hw;
+    buf[37] = 0.0f;
+    buf[38] = wm;
+    buf[39] = hhm;
+    buf[40] = 0.0f;
+    buf[41] = hh;
+    buf[42] = hwm;
+    buf[43] = hm;
+    func_0058BBD4__003FE5DC(&buf[44], 0, 0x10);
+    buf[48] = 0.0f;
+    buf[49] = 0.0f;
+    buf[50] = hwm;
+    buf[51] = hhm;
+    buf[52] = hw;
+    buf[53] = 0.0f;
+    buf[54] = wm;
+    buf[55] = hhm;
+    buf[56] = 0.0f;
+    buf[57] = hh;
+    buf[58] = hwm;
+    buf[59] = hm;
+    buf[60] = hw;
+    buf[61] = hh;
+    buf[62] = wm;
+    buf[63] = hm;
+    for (s32 i = 0; i < 64; i++) {
+        out[i] = buf[i];
+    }
+    *(s32*)((u8*)out + 0x104) = 1;
+    *(s32*)((u8*)out + 0x100) = 1;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FD770", func_003FE5DC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 149/149 seeds, cover 0.95 */

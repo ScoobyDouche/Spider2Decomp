@@ -105,7 +105,38 @@ extern "C" void func_00374308(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_00447DC4__00374364(s32, s32) __asm__("func_00447DC4");
+extern "C" s32 D_00608D28__00374364 __asm__("D_00608D28");
+
+extern "C" s32 func_00374364(s32 a0) {
+    s32 mgr = D_00608D28__00374364;
+    s32 obj;
+    if (a0 == 9) {
+        obj = *(s32*)(mgr + 0x58);
+    } else if (a0 == 10) {
+        obj = *(s32*)(mgr + 0x5C);
+    } else if (a0 > 0 && a0 < 10) {
+        obj = *(s32*)(mgr + 0x38 + (a0 - 1) * 4);
+    } else {
+        obj = func_00447DC4__00374364(mgr, a0);
+    }
+    if (a0 == -1 || obj == 0) {
+        return 0;
+    }
+    s32 vt = *(s32*)(obj + 0x4);
+    s32 adj1 = *(s16*)(vt + 0x28);
+    s32 adj2 = *(s16*)(vt + 0x30);
+    s32 r = ((s32(*)(s32, s32))(*(s32*)(vt + 0x2C)))(obj + adj1, 0x16);
+    f32 f = ((f32(*)(s32, s32, s32))(*(s32*)(vt + 0x34)))(obj + adj2, r, 0x16);
+    if (f == 1.0f) {
+        return 0;
+    }
+    return (f == 0.0f) ? 1 : 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00373F84", func_00374364);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 89/89 seeds, cover 1.00 */

@@ -21,11 +21,12 @@ def read_session(path):
                 model = event.get("model") if isinstance(event.get("model"), str) else "Antigravity"
                 i = int(event.get("input_tokens") or 0)
                 o = int(event.get("output_tokens") or 0)
+                cw = int(event.get("cache_creation_tokens") or event.get("cache_write_tokens") or 0)
                 cached = int(event.get("cache_read_tokens") or 0)
-                if i < 0 or o < 0 or cached < 0 or (i == 0 and o == 0 and cached == 0):
+                if i < 0 or o < 0 or cw < 0 or cached < 0 or (i == 0 and o == 0 and cw == 0 and cached == 0):
                     continue
                 key = (conv_id, event.get("step_index", ts))
-                rows[key] = (ts, model, i, o, 0, cached)
+                rows[key] = (ts, model, i, o, cw, cached)
             except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
                 continue  # includes an incomplete last line while Antigravity appends
     return rows
@@ -35,11 +36,17 @@ _cache = {}
 
 
 def collect():
-    home = Path(os.environ.get("ANTIGRAVITY_HOME") or Path.home() / ".gemini/antigravity-cli")
+    env_home = os.environ.get("ANTIGRAVITY_HOME")
+    homes = [Path(env_home)] if env_home else [
+        Path.home() / ".gemini/antigravity-cli",
+        Path.home() / ".gemini/antigravity",
+    ]
     files = {}
     cutoff = time.time() - 190 * 86400
-    brain = home / "brain"
-    if brain.is_dir():
+    for home in homes:
+        brain = home / "brain"
+        if not brain.is_dir():
+            continue
         for path in brain.glob("*/.system_generated/logs/transcript.jsonl"):
             try:
                 st = path.stat()

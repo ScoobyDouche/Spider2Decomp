@@ -1601,7 +1601,68 @@ extern "C" void func_0041E3D8(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_003C7EA0__0041E444(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_0041CBE0__0041E444(s32, const char*, s32, s32) __asm__("func_0041CBE0");
+extern "C" s32 func_0041CF48__0041E444(s32, s32) __asm__("func_0041CF48");
+extern "C" void func_0058BA2C__0041E444(s32, s32*, s32) __asm__("func_0058BA2C");
+extern "C" const char D_006674C8__0041E444[] __asm__("D_006674C8");
+
+extern "C" s32 func_0041E444(s32 a0, f32 f12) {
+    s32 res = 0;
+    s32 p17 = *(s32*)*(s32*)(a0 + 0x4C);
+    if (*(s32*)(p17 + 8) == 4) {
+        s32 mem = func_003C7EA0__0041E444(0x4C);
+        res = func_0041CBE0__0041E444(mem, D_006674C8__0041E444, *(s32*)(a0 + 0x48), 0);
+        *(s32*)(res + 0x20) = a0;
+        s32 list = *(s32*)(a0 + 0x58);
+        if ((*(u32*)(a0 + 0x5C) & 1) != 0) {
+            if (*(s32*)(list + 4) != 0) {
+                *(s32*)(*(s32*)(list + 4) + 0x40) = res;
+                *(s32*)(res + 0x40) = 0;
+                *(s32*)(res + 0x44) = *(s32*)(list + 4);
+                *(s32*)(list + 4) = res;
+            } else {
+                *(s32*)(res + 0x44) = 0;
+                *(s32*)(res + 0x40) = *(s32*)(list + 0);
+                if (*(s32*)(list + 0) != 0) {
+                    *(s32*)(*(s32*)(list + 0) + 0x44) = res;
+                }
+                *(s32*)(list + 0) = res;
+                if (*(s32*)(res + 0x40) == 0) {
+                    *(s32*)(list + 4) = res;
+                }
+            }
+            *(s32*)(res + 0x48) = list;
+            *(s32*)(list + 8) += 1;
+            *(s32*)(a0 + 0x34) = res;
+        } else {
+            *(s32*)(res + 0x44) = 0;
+            *(s32*)(res + 0x40) = *(s32*)(list + 0);
+            if (*(s32*)(list + 0) != 0) {
+                *(s32*)(*(s32*)(list + 0) + 0x44) = res;
+            }
+            *(s32*)(list + 0) = res;
+            if (*(s32*)(res + 0x40) == 0) {
+                *(s32*)(list + 4) = res;
+            }
+            *(s32*)(res + 0x48) = list;
+            *(s32*)(list + 8) += 1;
+        }
+        s32 th = func_0041CF48__0041E444(res, p17) + 0x10;
+        if ((*(u32*)(a0 + 0x5C) & 1) == 0) {
+            func_0058BA2C__0041E444(*(s32*)(th + 0x104), &res, 4);
+            *(s32*)(th + 0x104) += 4;
+        } else {
+            **(f32**)(th + 0x104) = f12;
+            *(s32*)(th + 0x104) += 4;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041E444);
+#endif
 
 struct Unk0041E5D8_0;
 struct Unk0041E5D8_0 {

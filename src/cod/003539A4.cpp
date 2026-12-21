@@ -437,7 +437,45 @@ extern "C" void func_0035420C(int param_1) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003539A4", D_00652370);
 
+#ifdef NON_MATCHING
+extern "C" void func_00354D1C__00354250(s32, s32, s8*, s8*, s32) __asm__("func_00354D1C");
+extern "C" void func_00352E78__00354250(const char*, f32) __asm__("func_00352E78");
+extern "C" const char D_00652370__00354250[] __asm__("D_00652370");
+
+extern "C" void func_00354250(s32 a0, s32 a1) {
+    if (*(s8*)(a0 + 0x5E) == 0) {
+        return;
+    }
+    if (*(s8*)(a0 + 0x62) != 0) {
+        return;
+    }
+    if (*(s32*)(a0 + 0x14) == 4) {
+        return;
+    }
+    s32* arr = *(s32**)(a0 + 0x40);
+    s32 count = (*(s32*)(a0 + 0x44) - (s32)arr) >> 2;
+    if (count < 2) {
+        return;
+    }
+    s32 idx = *(s32*)(a0 + 0x58);
+    if (a1 != 0) {
+        idx = (idx + 1) % count;
+    } else {
+        idx = (idx + count - 1) % count;
+    }
+    s32 vt = *(s32*)(a0 + 0x3C);
+    ((void(*)(s32, s32))(*(s32*)(vt + 0x24)))(a0 + *(s16*)(vt + 0x20), arr[idx]);
+    *(s32*)(a0 + 0x58) = idx;
+    s8 b0[16];
+    s8 b1[16];
+    b0[0] = 1;
+    b1[0] = (a1 != 0) ? 1 : 0;
+    func_00354D1C__00354250(*(s32*)(a0 + 0x50), *(s32*)(a0 + 0x58), b0, b1, (*(s8*)(a0 + 0x5E) != 0) ? 1 : 0);
+    func_00352E78__00354250(D_00652370__00354250, 1.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003539A4", func_00354250);
+#endif
 
 extern "C" M2C_UNK func_003556AC(s32);
 

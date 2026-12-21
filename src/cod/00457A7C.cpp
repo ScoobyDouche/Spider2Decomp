@@ -40,7 +40,63 @@ extern "C" void *func_00457AD8(void *self, s32 unused, const char *fmt, ...) {
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457AD8);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" s32 func_0058C1C0__00457B38(const char*) __asm__("func_0058C1C0");
+extern "C" s32 func_00457848__00457B38(s32) __asm__("func_00457848");
+extern "C" char* func_003C7EC8__00457B38(s32) __asm__("func_003C7EC8");
+extern "C" void func_0058C688__00457B38(char*, const char*, s32) __asm__("func_0058C688");
+
+extern "C" void func_00457B38__def(s32 a0, const char* a1, s32 a2) __asm__("func_00457B38");
+extern "C" void func_00457B38__def(s32 a0, const char* a1, s32 a2) {
+    s32 len = a2;
+    if (len == -1) {
+        len = func_0058C1C0__00457B38(a1);
+    }
+    s32 pool = func_00457848__00457B38(len);
+    *(s32*)(a0 + 0x8) = pool;
+    char* buf;
+    if (pool == 0) {
+        buf = func_003C7EC8__00457B38(len + 1);
+    } else {
+        s32 head = *(s32*)(pool + 0x4);
+        if (head != 0) {
+            *(s32*)(pool + 0x4) = *(s32*)head;
+            buf = (char*)head;
+        } else if (*(s32*)(pool + 0x18) == 0 && *(s32*)(pool + 0x14) > 0) {
+            buf = 0;
+        } else {
+            s32 alloc_obj = *(s32*)(pool + 0x1C);
+            s32 vt = *(s32*)(alloc_obj + 0x4);
+            s32 sz = *(s32*)(pool + 0x8) * *(s32*)(pool + 0x10) + *(s32*)(pool + 0xC) + 4;
+            s32 mem = ((s32(*)(s32, s32))(*(s32*)(vt + 0xC)))(alloc_obj + *(s16*)(vt + 0x8), sz);
+            *(s32*)mem = *(s32*)(pool + 0x0);
+            *(s32*)(pool + 0x0) = mem;
+            u32 align = *(u32*)(pool + 0xC);
+            s32 count = *(s32*)(pool + 0x10);
+            s32 stride = *(s32*)(pool + 0x8);
+            s32 old_free = *(s32*)(pool + 0x4);
+            u32 start = (((u32)(mem + 4)) & (~align + 1U)) + align;
+            u32 cur = start;
+            for (s32 k = count - 1; k > 0; k--) {
+                *(u32*)cur = cur + stride;
+                cur += stride;
+            }
+            *(s32*)cur = old_free;
+            *(s32*)(pool + 0x4) = (s32)start;
+            *(s32*)(pool + 0x14) += 1;
+            s32 h2 = *(s32*)(pool + 0x4);
+            *(s32*)(pool + 0x4) = *(s32*)h2;
+            buf = (char*)h2;
+        }
+    }
+    *(char**)(a0 + 0x0) = buf;
+    func_0058C688__00457B38(*(char**)(a0 + 0x0), a1, len);
+    (*(char**)(a0 + 0x0))[len] = 0;
+    *(s32*)(a0 + 0x4) = len;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_00457B38);
+#endif
 
 extern "C" u8 func_003C7F0C__00457C9C(s32 *) __asm__("func_003C7F0C");
 extern "C" void func_00457C9C(void *arg0)

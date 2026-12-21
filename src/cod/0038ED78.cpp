@@ -4087,7 +4087,80 @@ block_10:
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395FFC);
 #endif
 
+#ifdef NON_MATCHING
+/* eq 128/128 (0.77), arm 24/24 (0.77) */
+extern char D_00659EA0__00396198[] __asm__("D_00659EA0");
+extern "C" s32 func_003B366C__00396198(s32) __asm__("func_003B366C");
+extern "C" void func_003B2514__00396198(u8*, const char*) __asm__("func_003B2514");
+extern "C" void func_00457A7C__00396198(s32*) __asm__("func_00457A7C");
+extern "C" void func_00446A60__00396198(s32*, s32) __asm__("func_00446A60");
+extern "C" void func_00458168__00396198(s32*) __asm__("func_00458168");
+extern "C" s32 func_0058C1C0__00396198(s32) __asm__("func_0058C1C0");
+extern "C" void func_0058BA2C__00396198(u64*, s32, s32) __asm__("func_0058BA2C");
+extern "C" s32 func_003B5B00__00396198(s32, u8*, s32*, s32) __asm__("func_003B5B00");
+extern "C" void func_003B2E7C__00396198(s32) __asm__("func_003B2E7C");
+extern "C" void func_00457DD0__00396198(s32*, s32) __asm__("func_00457DD0");
+
+extern "C" void func_00396198(s32 a0) {
+    *(s32*)a0 = 0;
+    s32 r = func_003B366C__00396198(0);
+    s32 bank = *(s32*)(*(s32*)(r + 4));
+    u8 desc_name[32];
+    func_003B2514__00396198(desc_name, D_00659EA0__00396198);
+    struct {
+        s32 s0[3];
+        s32 s1[3];
+        s32 s2[3];
+    } st;
+    func_00457A7C__00396198(st.s0);
+    func_00457A7C__00396198(st.s1);
+    func_00457A7C__00396198(st.s2);
+    func_00446A60__00396198(st.s0, a0 + 4);
+    func_00458168__00396198(st.s1);
+    s32 s1_ptr = st.s1[0];
+    s32 len = func_0058C1C0__00396198(s1_ptr);
+    u64 key[4];
+    key[0] = 0;
+    key[1] = 0;
+    key[2] = 0;
+    key[3] = 0;
+    func_0058BA2C__00396198(key, s1_ptr, len);
+    s32 size = 0;
+    s32 data = func_003B5B00__00396198(*(s32*)(bank + 0x30), desc_name, &size, 0);
+    if (data != 0) {
+        s32 count = size / 0x70;
+        s32 i = 0;
+        if (count > 0) {
+            s32 cur = data;
+            while (i < count) {
+                u64* entry_key = (u64*)cur;
+                s32 eq = 1;
+                for (s32 j = 0; j < 4; j++) {
+                    if (key[j] != entry_key[j]) {
+                        eq = 0;
+                        break;
+                    }
+                }
+                if (eq != 0) {
+                    break;
+                }
+                i++;
+                cur += 0x70;
+            }
+        }
+        if (i != count) {
+            s32 entry = data + i * 0x70;
+            *(s32*)a0 = entry;
+            func_003B2E7C__00396198(*(s32*)(entry + 0x50));
+        }
+    }
+    func_00457DD0__00396198(st.s2, 2);
+    func_00457DD0__00396198(st.s1, 2);
+    func_00457DD0__00396198(st.s0, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00396198);
+#endif
 
 struct Unk00396348_0;
 struct Unk00396348_0 {

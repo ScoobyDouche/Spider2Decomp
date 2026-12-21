@@ -245,6 +245,68 @@ extern "C" s32 func_003EA478(u16 arg0)
   return (((temp_4 >> 4) * 0xA) + (temp_4 & 0xF)) & 0xFF;
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_0057BD68__003EA498(u8*) __asm__("func_0057BD68");
+extern "C" void func_005775D0__003EA498(u8*) __asm__("func_005775D0");
+extern "C" s32 func_003EA478__003EA498(u32) __asm__("func_003EA478");
+
+extern "C" s16* func_003EA498(s16* out) {
+    s16 dt[6];
+    u8 clk[8];
+    dt[0] = 2000;
+    dt[1] = 1;
+    dt[2] = 1;
+    dt[3] = 0;
+    dt[4] = 0;
+    dt[5] = 0;
+    if (func_0057BD68__003EA498(clk) == 1) {
+        func_005775D0__003EA498(clk);
+        dt[0] = (s16)(func_003EA478__003EA498(clk[7]) + 2000);
+        dt[1] = (s16)func_003EA478__003EA498(clk[6]);
+        dt[2] = (s16)func_003EA478__003EA498(clk[5]);
+        dt[3] = (s16)func_003EA478__003EA498(clk[3]);
+        dt[4] = (s16)func_003EA478__003EA498(clk[2]);
+        dt[5] = (s16)func_003EA478__003EA498(clk[1]);
+    }
+    if (dt[1] <= 0) {
+        dt[1] = 1;
+    }
+    if (dt[1] >= 13) {
+        dt[1] = 12;
+    }
+    if (dt[2] <= 0) {
+        dt[1] = 1;
+    }
+    if (dt[2] >= 32) {
+        dt[1] = 31;
+    }
+    if (dt[3] < 0) {
+        dt[3] = 0;
+    }
+    if (dt[3] >= 24) {
+        dt[3] = 23;
+    }
+    if (dt[4] < 0) {
+        dt[4] = 0;
+    }
+    if (dt[4] >= 60) {
+        dt[4] = 59;
+    }
+    if (dt[5] < 0) {
+        dt[5] = 0;
+    }
+    if (dt[5] >= 60) {
+        dt[5] = 59;
+    }
+    const u8* src = (const u8*)dt;
+    u8* dst = (u8*)out;
+    for (s32 i = 0; i < 12; i++) {
+        dst[i] = src[i];
+    }
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E9EB0", func_003EA498);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E9EB0", D_00661928);

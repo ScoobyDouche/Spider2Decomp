@@ -529,11 +529,209 @@ extern "C" s32 func_002F6D38(s32 param_1,s32 param_2,float param_3,float param_4
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F6D38);
 #endif
 
+#ifdef NON_MATCHING
+/* eq 230/230 (1.00), arm 24/24 (0.69) */
+extern "C" s32 func_00399968__002F6DF4(s32) __asm__("func_00399968");
+extern "C" s32 func_003BD80C__002F6DF4(s32) __asm__("func_003BD80C");
+extern "C" void func_002F67B8__002F6DF4(s32, s32, s32, f32, f32, f32, f32, f32) __asm__("func_002F67B8");
+extern "C" s32 func_003BABC0__002F6DF4(s32*) __asm__("func_003BABC0");
+extern "C" void func_003BC164__002F6DF4(s32) __asm__("func_003BC164");
+
+extern "C" s32 func_002F6DF4(s32 a0, u64* key, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4) {
+    s32 map = *(s32*)(a0 + 0x3C);
+    s32 res = 0;
+    if (map != 0) {
+        s32 tree = *(s32*)(map + 0x10);
+        s32 end = *(s32*)(tree + 4);
+        s32 cur = *(s32*)(end + 4);
+        while (cur != 0) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(cur + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = node_key[i];
+                u64 b = key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                cur = *(s32*)(cur + 0xC);
+            } else {
+                end = cur;
+                cur = *(s32*)(cur + 8);
+            }
+        }
+        s32 head = *(s32*)(tree + 4);
+        if (end != head) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(end + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = key[i];
+                u64 b = node_key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                end = head;
+            }
+        }
+        s32 head2 = *(s32*)(*(s32*)(map + 0x10) + 4);
+        if (end != head2) {
+            res = func_00399968__002F6DF4(*(s32*)(end + 0x30));
+        }
+    }
+    if (res == 0) {
+        return 0;
+    }
+    s32 h = func_003BD80C__002F6DF4(0x18);
+    func_002F67B8__002F6DF4(a0, h, res, f0, f1, f2, f3, f4);
+    if (func_003BABC0__002F6DF4(&h) != 0) {
+        func_003BC164__002F6DF4(func_003BABC0__002F6DF4(&h));
+    }
+    return h;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F6DF4);
+#endif
 
+#ifdef NON_MATCHING
+/* eq 230/230 (1.00), arm 24/24 (0.69) */
+extern "C" s32 func_00399968__002F6FB4(s32) __asm__("func_00399968");
+extern "C" s32 func_003BD80C__002F6FB4(s32) __asm__("func_003BD80C");
+extern "C" void func_002F65B8__002F6FB4(s32, s32, s32, f32, f32, f32, f32, f32) __asm__("func_002F65B8");
+extern "C" s32 func_003BABC0__002F6FB4(s32*) __asm__("func_003BABC0");
+extern "C" void func_003BC1F0__002F6FB4(s32, s32) __asm__("func_003BC1F0");
+
+extern "C" s32 func_002F6FB4(s32 a0, u64* key, s32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4) {
+    s32 map = *(s32*)(a0 + 0x3C);
+    s32 res = 0;
+    if (map != 0) {
+        s32 tree = *(s32*)(map + 0x10);
+        s32 end = *(s32*)(tree + 4);
+        s32 cur = *(s32*)(end + 4);
+        while (cur != 0) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(cur + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = node_key[i];
+                u64 b = key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                cur = *(s32*)(cur + 0xC);
+            } else {
+                end = cur;
+                cur = *(s32*)(cur + 8);
+            }
+        }
+        s32 head = *(s32*)(tree + 4);
+        if (end != head) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(end + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = key[i];
+                u64 b = node_key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                end = head;
+            }
+        }
+        s32 head2 = *(s32*)(*(s32*)(map + 0x10) + 4);
+        if (end != head2) {
+            res = func_00399968__002F6FB4(*(s32*)(end + 0x30));
+        }
+    }
+    if (res == 0) {
+        return 0;
+    }
+    s32 h = func_003BD80C__002F6FB4(0x19);
+    func_002F65B8__002F6FB4(a0, h, res, f0, f1, f2, f3, f4);
+    if (func_003BABC0__002F6FB4(&h) != 0) {
+        func_003BC1F0__002F6FB4(func_003BABC0__002F6FB4(&h), a2);
+    }
+    return h;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F6FB4);
+#endif
 
+#ifdef NON_MATCHING
+/* eq 230/230 (1.00), arm 24/24 (0.68) */
+extern "C" s32 func_00399B54__002F7184(s32, s32) __asm__("func_00399B54");
+extern "C" s32 func_003BD80C__002F7184(s32) __asm__("func_003BD80C");
+extern "C" void func_002F6A78__002F7184(s32, s32, s32, s32, f32, f32, f32, f32, f32) __asm__("func_002F6A78");
+extern "C" s32 func_003BABC0__002F7184(s32*) __asm__("func_003BABC0");
+extern "C" void func_003BC164__002F7184(s32) __asm__("func_003BC164");
+
+extern "C" s32 func_002F7184(s32 a0, u64* key, s32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4) {
+    s32 map = *(s32*)(a0 + 0x3C);
+    s32 res = 0;
+    if (map != 0) {
+        s32 tree = *(s32*)(map + 0x10);
+        s32 end = *(s32*)(tree + 4);
+        s32 cur = *(s32*)(end + 4);
+        while (cur != 0) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(cur + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = node_key[i];
+                u64 b = key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                cur = *(s32*)(cur + 0xC);
+            } else {
+                end = cur;
+                cur = *(s32*)(cur + 8);
+            }
+        }
+        s32 head = *(s32*)(tree + 4);
+        if (end != head) {
+            s32 lt = 0;
+            u64* node_key = (u64*)(end + 0x10);
+            for (s32 i = 0; i < 4; i++) {
+                u64 a = key[i];
+                u64 b = node_key[i];
+                if (a != b) {
+                    lt = (a < b) ? 1 : 0;
+                    break;
+                }
+            }
+            if (lt != 0) {
+                end = head;
+            }
+        }
+        s32 head2 = *(s32*)(*(s32*)(map + 0x10) + 4);
+        if (end != head2) {
+            res = func_00399B54__002F7184(*(s32*)(end + 0x30), a2);
+        }
+    }
+    if (res == 0) {
+        return 0;
+    }
+    s32 h = func_003BD80C__002F7184(0x1A);
+    func_002F6A78__002F7184(a0, h, res, a2, f0, f1, f2, f3, f4);
+    if (func_003BABC0__002F7184(&h) != 0) {
+        func_003BC164__002F7184(func_003BABC0__002F7184(&h));
+    }
+    return h;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F7184);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

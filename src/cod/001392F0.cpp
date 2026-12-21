@@ -86,7 +86,64 @@ extern "C" void func_001395AC(M2C_UNK *arg0, s32 arg1) {
     *temp_5 = arg0;
 }
 
+#ifdef NON_MATCHING
+extern "C" u32 func_003C7EA0__001395DC(u32) __asm__("func_003C7EA0");
+extern "C" u32 D_005DF778__001395DC __asm__("D_005DF778");
+extern "C" u32 D_005DF77C__001395DC __asm__("D_005DF77C");
+extern "C" u32 D_005DF780__001395DC __asm__("D_005DF780");
+extern "C" u32 D_005DF738__001395DC[16] __asm__("D_005DF738");
+
+extern "C" u32 func_001395DC(u32 size, s32* nobjs) {
+    for (;;) {
+        u32 total = size * (u32)*nobjs;
+        u32 start = D_005DF778__001395DC;
+        u32 end = D_005DF77C__001395DC;
+        u32 left = end - start;
+        if (left >= total) {
+            D_005DF778__001395DC = start + total;
+            return start;
+        }
+        if (left >= size) {
+            u32 n = left / size;
+            *nobjs = (s32)n;
+            u32 s = D_005DF778__001395DC;
+            D_005DF778__001395DC = s + size * n;
+            return s;
+        }
+        u32 to_get = (total << 1) + (((D_005DF780__001395DC >> 4) + 7U) & ~7U);
+        if (left != 0) {
+            u32* slot = &D_005DF738__001395DC[(left - 1U) >> 3];
+            *(u32*)start = *slot;
+            *slot = start;
+        }
+        u32 mem = func_003C7EA0__001395DC(to_get);
+        D_005DF778__001395DC = mem;
+        if (mem == 0) {
+            s32 found = 0;
+            for (u32 i = size; i <= 0x80U; i += 8U) {
+                u32* slot = &D_005DF738__001395DC[(i - 1U) >> 3];
+                u32 p = *slot;
+                if (p != 0) {
+                    *slot = *(u32*)p;
+                    D_005DF778__001395DC = p;
+                    D_005DF77C__001395DC = p + i;
+                    found = 1;
+                    break;
+                }
+            }
+            if (found) {
+                continue;
+            }
+            D_005DF77C__001395DC = 0;
+            D_005DF778__001395DC = func_003C7EA0__001395DC(to_get);
+        }
+        D_005DF780__001395DC += to_get;
+        D_005DF77C__001395DC = D_005DF778__001395DC + to_get;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_001395DC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -18,17 +18,20 @@ class AntigravityUsage(unittest.TestCase):
         self.path = Path(tmp.name) / "brain" / "conv-1" / ".system_generated" / "logs" / "transcript.jsonl"
         self.path.parent.mkdir(parents=True)
 
-    def emit(self, second, step, model, inp, out, cached=0):
+    def emit(self, second, step, model, inp, out, cached=0, cache_write=None):
+        payload = {
+            "type": "PLANNER_RESPONSE",
+            "created_at": f"2026-12-20T10:00:0{second}Z",
+            "step_index": step,
+            "model": model,
+            "input_tokens": inp,
+            "output_tokens": out,
+            "cache_read_tokens": cached,
+        }
+        if cache_write is not None:
+            payload["cache_creation_tokens"] = cache_write
         with self.path.open("a") as f:
-            print(json.dumps({
-                "type": "PLANNER_RESPONSE",
-                "created_at": f"2026-12-20T10:00:0{second}Z",
-                "step_index": step,
-                "model": model,
-                "input_tokens": inp,
-                "output_tokens": out,
-                "cache_read_tokens": cached,
-            }), file=f)
+            print(json.dumps(payload), file=f)
 
     def test_reads_and_dedups_planner_responses(self):
         self.emit(0, 1, "gemini-helium-medium", 1200, 150, 0)
@@ -36,6 +39,7 @@ class AntigravityUsage(unittest.TestCase):
         with self.path.open("a") as f:
             print(json.dumps({"type": "USER_INPUT", "created_at": "2026-12-20T10:00:02Z"}), file=f)
         self.emit(3, 4, "gemini-helium-medium", 300, 40, 1200)
+        self.emit(4, 5, "claude-opus-4-6", 500, 80, 2000, cache_write=400)
         with self.path.open("a") as f:
             f.write('{"type":"PLANNER_RESPONSE"')
         files, plan = agy_usage.collect()
@@ -43,4 +47,5 @@ class AntigravityUsage(unittest.TestCase):
         self.assertEqual([r[1:] for r in files[self.path][2].values()], [
             ("gemini-helium-medium", 1200, 150, 0, 0),
             ("gemini-helium-medium", 300, 40, 0, 1200),
+            ("claude-opus-4-6", 500, 80, 400, 2000),
         ])

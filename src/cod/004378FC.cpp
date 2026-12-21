@@ -1830,7 +1830,69 @@ extern "C" s32 func_0043A838(void *arg0, void *arg1, f32 *arg2, f32 *arg3, f32 f
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043A838);
 #endif
 
+#ifdef NON_MATCHING
+extern "C" void func_003D6F50__0043A92C(s32, const f32*, void*) __asm__("func_003D6F50");
+extern "C" void func_003D8F14__0043A92C(void*, s32) __asm__("func_003D8F14");
+extern "C" f32 D_00669840__0043A92C __asm__("D_00669840");
+extern "C" s32 D_005E54A8__0043A92C __asm__("D_005E54A8");
+extern "C" s32 D_0066A688__0043A92C __asm__("D_0066A688");
+
+extern "C" s32 func_0043A92C(const f32* pos, s32 obj, s32 a2, f32* out_pos, f32* out_norm, s32* out_obj, s32* out_hit, f32 f12) {
+    s32 ret = 0;
+    *(s32*)(obj + 0x64) = D_005E54A8__0043A92C;
+    if (D_00669840__0043A92C < f12 && *(s32*)(obj + 0x0) != 0) {
+        struct {
+            s32 f0;
+            void* vt;
+            f32 p[3];
+            f32 rad;
+            s32 f18;
+            s32 hit;
+            s32 flag;
+            f32 hp[3];
+            f32 hn[3];
+            s32 pad;
+            f32 diff[3];
+        } ctx;
+        ctx.f0 = 0;
+        ctx.vt = &D_0066A688__0043A92C;
+        ctx.p[0] = pos[0];
+        ctx.p[1] = pos[1];
+        ctx.p[2] = pos[2];
+        ctx.rad = f12;
+        ctx.f18 = a2;
+        ctx.hit = 0;
+        ctx.flag = 0;
+        func_003D6F50__0043A92C(*(s32*)(obj + 0x0), pos, &ctx);
+        if (ctx.flag != 0) {
+            ret = 1;
+            if (out_hit != 0) {
+                *out_hit = ctx.hit;
+            }
+            if (out_pos != 0) {
+                out_pos[0] = ctx.hp[0];
+                out_pos[1] = ctx.hp[1];
+                out_pos[2] = ctx.hp[2];
+            }
+            if (out_norm != 0) {
+                out_norm[0] = ctx.hn[0];
+                out_norm[1] = ctx.hn[1];
+                out_norm[2] = ctx.hn[2];
+            }
+            if (out_obj != 0) {
+                *out_obj = obj;
+            }
+            ctx.diff[0] = pos[0] - ctx.hp[0];
+            ctx.diff[1] = pos[1] - ctx.hp[1];
+            ctx.diff[2] = pos[2] - ctx.hp[2];
+        }
+        func_003D8F14__0043A92C(&ctx, 2);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043A92C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

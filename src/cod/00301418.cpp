@@ -1599,7 +1599,45 @@ extern "C" int func_003036DC(int param_1) {
   return -1;
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_003036DC__00303720(s32) __asm__("func_003036DC");
+extern "C" s32 func_0040FD8C__00303720(s32*) __asm__("func_0040FD8C");
+extern "C" void func_003038B4__00303720(s32) __asm__("func_003038B4");
+extern "C" s32 D_005E1958__00303720 __asm__("D_005E1958");
+extern "C" u8 D_005E1158__00303720[] __asm__("D_005E1158");
+extern "C" u8 D_005E1164__00303720[] __asm__("D_005E1164");
+extern "C" f32 D_006852C8__00303720[3] __asm__("D_006852C8");
+
+extern "C" void func_00303720(s32 handle, const f32* vec, f32 scale) {
+    s32 h = handle;
+    s32 idx = func_003036DC__00303720(handle);
+    if (idx == -1) {
+        if (func_0040FD8C__00303720(&h) != 0 && D_005E1958__00303720 + 1 < 0x80) {
+            idx = D_005E1958__00303720;
+            D_005E1958__00303720 = idx + 1;
+            *(s32*)(D_005E1164__00303720 + idx * 0x10) = h;
+            f32* dst = (f32*)(D_005E1158__00303720 + idx * 0x10);
+            dst[0] = scale * vec[0];
+            dst[1] = scale * vec[1];
+            dst[2] = scale * vec[2];
+        }
+        if (idx == -1) {
+            return;
+        }
+    }
+    if (func_0040FD8C__00303720(&h) == 0 || scale == 0.0f ||
+        (vec[0] == D_006852C8__00303720[0] && vec[1] == D_006852C8__00303720[1] && vec[2] == D_006852C8__00303720[2])) {
+        func_003038B4__00303720(idx);
+    } else {
+        f32* dst = (f32*)(D_005E1158__00303720 + idx * 0x10);
+        dst[0] = scale * vec[0];
+        dst[1] = scale * vec[1];
+        dst[2] = scale * vec[2];
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303720);
+#endif
 
 /* m2c --context */
 extern "C" M2C_UNK D_005E1158__003038B4 __asm__("D_005E1158");

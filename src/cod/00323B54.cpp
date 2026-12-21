@@ -326,7 +326,64 @@ extern "C" void func_00324354(void) {
     func_003109B4();
 }
 
+#ifdef NON_MATCHING
+extern "C" s32 func_00324370(const u64* key, const s32* arr, s32 n, s32* out_idx) {
+    s32 lo = 0;
+    s32 hi = n;
+    s32 found = 0;
+    while (lo < hi) {
+        s32 mid = (lo + hi) >> 1;
+        const u64* elem = (const u64*)(arr[mid] + 0x10);
+        s32 lt = 0;
+        for (u32 i = 0; i < 4; i++) {
+            if (key[i] != elem[i]) {
+                lt = (key[i] < elem[i]) ? 1 : 0;
+                break;
+            }
+        }
+        if (lt != 0) {
+            hi = mid;
+            continue;
+        }
+        const u64* elem2 = (const u64*)(arr[mid] + 0x10);
+        s32 gt = 0;
+        for (u32 i = 0; i < 4; i++) {
+            if (key[i] != elem2[i]) {
+                gt = (elem2[i] < key[i]) ? 1 : 0;
+                break;
+            }
+        }
+        if (gt != 0) {
+            lo = mid + 1;
+            continue;
+        }
+        found = 1;
+        if (out_idx != 0) {
+            *out_idx = mid;
+        }
+        break;
+    }
+    if (found == 0 && out_idx != 0) {
+        if (hi == n - 1) {
+            const u64* elem = (const u64*)(arr[hi] + 0x10);
+            s32 gt = 0;
+            for (u32 i = 0; i < 4; i++) {
+                if (key[i] != elem[i]) {
+                    gt = (elem[i] < key[i]) ? 1 : 0;
+                    break;
+                }
+            }
+            if (gt != 0) {
+                hi = n;
+            }
+        }
+        *out_idx = hi;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324370);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

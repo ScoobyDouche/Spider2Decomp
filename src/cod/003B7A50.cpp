@@ -441,9 +441,65 @@ extern "C" u32 func_003B8078(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003B7A50", func_003B8078);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/003B7A50", func_003B81C8);
+#ifdef NON_MATCHING
+/* eq 241/241 (0.71), arm 24/24 (0.21) */
+extern "C" s32 func_00139810__003B81C8(s32) __asm__("func_00139810");
+extern s32 D_005E2710__003B81C8 __asm__("D_005E2710");
 
+extern "C" s32 func_003B81C8(s32 a0) {
+    if (*(s32*)(a0 + 0x128) != 0) {
+        return *(s32*)(a0 + 0x128);
+    }
+    s32 list = D_005E2710__003B81C8 + 0xA8;
+    s32 head = *(s32*)(list + 4);
+    s32 node = func_00139810__003B81C8(0x18);
+    if (node + 8 != 0) {
+        *(s32*)(node + 8) = 0;
+        *(s32*)(node + 0xC) = 0;
+        *(s32*)(node + 0x14) = 0;
+    }
+    s32 prev = *(s32*)(head + 4);
+    *(s32*)(node + 0) = head;
+    *(s32*)(node + 4) = prev;
+    *(s32*)(prev + 0) = node;
+    *(s32*)(head + 4) = node;
+    s32 back = *(s32*)(*(s32*)(list + 4) + 4) + 8;
+    *(s32*)(a0 + 0x128) = back;
+    return *(s32*)(a0 + 0x128);
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/003B7A50", func_003B81C8);
+#endif
+
+#ifdef NON_MATCHING
+/* eq 243/243 (0.71), arm 24/24 (0.21) */
+extern "C" s32 func_00139810__003B8370(s32) __asm__("func_00139810");
+extern s32 D_005E2710__003B8370 __asm__("D_005E2710");
+
+extern "C" s32 func_003B8370(s32 a0) {
+    if (*(s32*)(a0 + 0x12C) != 0) {
+        return *(s32*)(a0 + 0x12C);
+    }
+    s32 list = D_005E2710__003B8370 + 0xB0;
+    s32 head = *(s32*)(list + 4);
+    s32 node = func_00139810__003B8370(0x18);
+    if (node + 8 != 0) {
+        *(s32*)(node + 8) = 0;
+        *(s32*)(node + 0xC) = 0;
+        *(s32*)(node + 0x14) = 0;
+    }
+    s32 prev = *(s32*)(head + 4);
+    *(s32*)(node + 0) = head;
+    *(s32*)(node + 4) = prev;
+    *(s32*)(prev + 0) = node;
+    *(s32*)(head + 4) = node;
+    s32 back = *(s32*)(*(s32*)(list + 4) + 4) + 8;
+    *(s32*)(a0 + 0x12C) = back;
+    return *(s32*)(a0 + 0x12C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B7A50", func_003B8370);
+#endif
 
 /* m2c --context */
 extern "C" s32 *func_003C7EA0__003B8518(M2C_UNK) __asm__("func_003C7EA0");

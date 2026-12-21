@@ -3,7 +3,51 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F5CAC);
 
+#ifdef NON_MATCHING
+extern "C" s32 func_0040FD8C__001F63A4(s32) __asm__("func_0040FD8C");
+extern "C" s32 func_001E9FF4__001F63A4(s32, s32) __asm__("func_001E9FF4");
+
+extern "C" s32 func_001F63A4(s32 a0, s32 a1) {
+    if (*(s32*)(a0 + 0xC) != 0) {
+        return 0;
+    }
+    if (((*(s32*)(a0 + 0x18) >> 3) & 1) == 0) {
+        return 0;
+    }
+    if (*(s32*)(a0 + 0xC4) != -1 || *(s32*)(a0 + 0xC8) != -1) {
+        return 0;
+    }
+    if (a1 == 12) {
+        s32 vt = *(s32*)(a0 + 0x10);
+        return (0.0f < ((f32(*)(s32, s32))(*(s32*)(vt + 0x1FC)))(a0 + *(s16*)(vt + 0x1F8), 3)) ? 1 : 0;
+    }
+    if (a1 == 13) {
+        s32 vt = *(s32*)(a0 + 0x10);
+        return (0.0f < ((f32(*)(s32, s32))(*(s32*)(vt + 0x1FC)))(a0 + *(s16*)(vt + 0x1F8), 1)) ? 1 : 0;
+    }
+    if (a1 == 8) {
+        s32 p100 = *(s32*)(a0 + 0x100);
+        if ((*(u32*)(p100 + 0x50) & 0x40000U) != 0) {
+            if (func_0040FD8C__001F63A4(p100 + 0x5C) == 0) {
+                return 0;
+            }
+            s32 vt = *(s32*)(a0 + 0x10);
+            s32 o1 = ((s32(*)(s32))(*(s32*)(vt + 0x64)))(a0 + *(s16*)(vt + 0x60));
+            s32 vt1 = *(s32*)o1;
+            s32 o2 = ((s32(*)(s32))(*(s32*)(vt1 + 0x374)))(o1 + *(s16*)(vt1 + 0x370));
+            s32 vt2 = *(s32*)(o2 + 0x7C);
+            s32 adj2 = *(s16*)(vt2 + 0x60);
+            s32 target = func_0040FD8C__001F63A4(*(s32*)(a0 + 0x100) + 0x5C);
+            if (((s32(*)(s32, s32, f32))(*(s32*)(vt2 + 0x64)))(o2 + adj2, target, 0.0f) == 0) {
+                return 0;
+            }
+        }
+    }
+    return func_001E9FF4__001F63A4(a0, a1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F63A4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 194/194 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
