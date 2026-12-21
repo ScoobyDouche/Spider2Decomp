@@ -1,7 +1,42 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 259/259 seeds, cover 1.00; arm 24/24 states, cover 0.97 */
+extern "C" void func_00138EA0__00227480(M2C_UNK **, void *, s32, s32) __asm__("func_00138EA0");
+extern "C" void func_0044AB7C__00227480(M2C_UNK **, s32) __asm__("func_0044AB7C");
+extern "C" void func_00457AD8__00227480(s32, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32, M2C_UNK *, s32, s32, M2C_UNK *, s32, s32) __asm__("func_00457AD8");
+extern "C" void func_00457DD0__00227480(M2C_UNK **, M2C_UNK) __asm__("func_00457DD0");
+extern "C" s64 func_0059FDF0__00227480(f32) __asm__("func_0059FDF0");
+extern "C" M2C_UNK D_006385A0__00227480 __asm__("D_006385A0");
+extern "C" M2C_UNK D_00639FE0__00227480 __asm__("D_00639FE0");
+
+extern "C" s32 func_00227480(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    u8 _sm2f[0x60] __attribute__((aligned(16)));
+    M2C_UNK * &sp30 = *(M2C_UNK * *)(_sm2f + 0x30);
+    M2C_UNK * &sp40 = *(M2C_UNK * *)(_sm2f + 0x40);
+    s32 &sp44 = *(s32 *)(_sm2f + 0x44);
+    M2C_UNK *var_22;
+    s32 temp_16;
+    s32 temp_18;
+
+    func_0044AB7C__00227480(&sp30, arg3);
+    func_00138EA0__00227480(&sp40, arg1, arg2, arg3);
+    if (sp44 >= 3) {
+        var_22 = sp40;
+    } else {
+        var_22 = &D_006385A0__00227480;
+    }
+    temp_18 = (M2C_FIELD(arg1, s8 *, 0xC) != 0) ? 1 : 0;
+    temp_16 = (M2C_FIELD(arg1, s8 *, 0xD) == 0) ? 0 : 1;
+    func_00457AD8__00227480(arg0, 0, &D_00639FE0__00227480, var_22, sp30, func_0059FDF0__00227480(M2C_FIELD(arg1, f32 *, 8)), arg2, sp30, temp_18, arg2, sp30, temp_16, arg2);
+    func_00457DD0__00227480(&sp40, 2);
+    func_00457DD0__00227480(&sp30, 2);
+    return arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00227480", func_00227480);
+#endif
 
 extern "C" void func_0022725C__002275B4(void *) __asm__("func_0022725C");
 extern "C" M2C_UNK D_0063D6E0__002275B4 __asm__("D_0063D6E0");
