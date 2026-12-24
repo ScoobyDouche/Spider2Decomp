@@ -554,7 +554,59 @@ extern "C" void func_00381914(u8 *self) {
     } while (i >= 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 272/272 seeds, cover 1.00; arm 24/24 states, cover 0.30 */
+extern "C" void func_00352E78__003819A8(const char *, f32) __asm__("func_00352E78");
+extern "C" void func_00382DF4__003819A8(void *) __asm__("func_00382DF4");
+extern "C" u8 D_005E20A8__003819A8[] __asm__("D_005E20A8");
+extern "C" const char D_00655C28__003819A8[] __asm__("D_00655C28");
+extern "C" const char D_00655C30__003819A8[] __asm__("D_00655C30");
+
+extern "C" void func_003819A8(u8 *a0) {
+    if (*(s8 *)(*(u8 **)(a0 + 0x9C) + 0x21) != 0) {
+        return;
+    }
+    if (*(f32 *)(a0 + 0x104) < 0.75f) {
+        return;
+    }
+    if ((*(s16 *)(a0 + 0x108) & 0x80) != 0) {
+        return;
+    }
+    u8 *g = *(u8 **)(D_005E20A8__003819A8 + 0x18);
+    if (*(s8 *)(g + 0x17F) == 0) {
+        *(s32 *)(a0 + 0xC8) = 3;
+    }
+    s32 st = *(s32 *)(a0 + 0xC4);
+    if (st == 2) {
+        return;
+    }
+    if (st == 0) {
+        if (*(s32 *)(a0 + 0xC) == *(s32 *)a0) {
+            if (*(s8 *)(*(u8 **)(D_005E20A8__003819A8 + 0x18) + 0x17F) == 0) {
+                *(s32 *)(a0 + 0xC8) = 0;
+            }
+            func_00352E78__003819A8(D_00655C28__003819A8, 1.0f);
+        } else {
+            if (*(s8 *)(*(u8 **)(D_005E20A8__003819A8 + 0x18) + 0x17F) == 0) {
+                *(s32 *)(a0 + 0xC8) = 1;
+            }
+            func_00352E78__003819A8(D_00655C30__003819A8, 1.0f);
+        }
+    } else {
+        if (*(s8 *)(*(u8 **)(D_005E20A8__003819A8 + 0x18) + 0x17F) == 0) {
+            *(s32 *)(a0 + 0xC8) = 2;
+        }
+        func_00352E78__003819A8(D_00655C28__003819A8, 1.0f);
+    }
+    func_00382DF4__003819A8(a0);
+    u8 *g2 = *(u8 **)(D_005E20A8__003819A8 + 0x18);
+    if (*(s8 *)(g2 + 0x179) != 0) {
+        *(s8 *)(g2 + 0x17D) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003819A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 198/198 seeds, cover 0.98 */
@@ -1128,7 +1180,44 @@ extern "C" void func_00383480(float param_1,u32 *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00383480);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 205/205 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" const char *func_0038D450__003835C4(void *, s32) __asm__("func_0038D450");
+extern "C" void func_0058C908__003835C4(char *, const char *, s32) __asm__("func_0058C908");
+extern "C" void func_00457AB0__003835C4(void *, const void *, s32) __asm__("func_00457AB0");
+extern "C" void func_0034BF08__003835C4(void *, s32, s32, f32, f32) __asm__("func_0034BF08");
+extern "C" void func_003E9408__003835C4(void *) __asm__("func_003E9408");
+extern "C" u8 *D_00608314__003835C4 __asm__("D_00608314");
+
+extern "C" void func_003835C4(u8 *a0, s32 a1, const void *a2) {
+    *(s8 *)(a0 + 0x28) = 1;
+    const char *fmt = func_0038D450__003835C4(*(void **)(D_00608314__003835C4 + 0x100), 0x2D);
+    char buf[0x20];
+    func_0058C908__003835C4(buf, fmt, a1);
+    u8 str[0x10];
+    func_00457AB0__003835C4(str, buf, -1);
+    u8 *o1 = *(u8 **)(a0 + 4);
+    u8 *vt1 = *(u8 **)(o1 + 0x4C);
+    ((void (*)(void *, void *))(*(void **)(vt1 + 0xF4)))(o1 + *(s16 *)(vt1 + 0xF0), str);
+    func_00457AB0__003835C4(str, a2, -1);
+    u8 *o2 = *(u8 **)(a0 + 8);
+    u8 *vt2 = *(u8 **)(o2 + 0x4C);
+    ((void (*)(void *, void *))(*(void **)(vt2 + 0xF4)))(o2 + *(s16 *)(vt2 + 0xF0), str);
+    *(u32 *)(a0 + 0x24) = 0;
+    *(s8 *)(a0 + 0x29) = 0;
+    u8 *o3 = *(u8 **)(a0 + 0xC);
+    u8 *vt3 = *(u8 **)(o3 + 0x4C);
+    ((void (*)(void *, f32))(*(void **)(vt3 + 0x114)))(o3 + *(s16 *)(vt3 + 0x110), 0.0f);
+    u8 *o4 = *(u8 **)(a0 + 0x10);
+    u8 *vt4 = *(u8 **)(o4 + 0x4C);
+    ((void (*)(void *, f32))(*(void **)(vt4 + 0x114)))(o4 + *(s16 *)(vt4 + 0x110), 0.0f);
+    func_0034BF08__003835C4(*(void **)(a0 + 0x14), 0, 0, 0.0f, 3.0f);
+    *(u32 *)(a0 + 0x20) = 0;
+    func_003E9408__003835C4(D_00608314__003835C4);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003835C4);
+#endif
 
 extern "C" M2C_UNK func_003E95E8(s32, M2C_UNK);
 extern "C" s32 D_00608314;

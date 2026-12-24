@@ -165,7 +165,42 @@ block_14:
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EDDF8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 233/233 seeds, cover 1.00; arm 24/24 states, cover 0.95 */
+extern "C" void func_0030AD58__003EE158(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003E3C94__003EE158(void *, void *, void *, void *, void *, s32, s32) __asm__("func_003E3C94");
+extern "C" u8 *D_005E2710__003EE158 __asm__("D_005E2710");
+
+extern "C" void *func_003EE158(f32 *a0, u8 *a1, f32 f12) {
+    u8 *obj = *(u8 **)(a1 + 0x16C);
+    if ((*(u32 *)(obj + 8) & 0x10000000u) != 0) {
+        func_0030AD58__003EE158(obj);
+    }
+    f32 *p = (f32 *)(*(u8 **)(obj + 0x30) + 0x30);
+    f32 dst[4];
+    dst[0] = p[0];
+    dst[1] = p[1] + (f12 + 0.3f);
+    dst[2] = p[2];
+    void *mgr = *(void **)(D_005E2710__003EE158 + 0x1C4);
+    u8 *obj2 = *(u8 **)(a1 + 0x16C);
+    if ((*(u32 *)(obj2 + 8) & 0x10000000u) != 0) {
+        func_0030AD58__003EE158(obj2);
+    }
+    f32 hit[4], norm[4];
+    if (func_003E3C94__003EE158(mgr, *(u8 **)(obj2 + 0x30) + 0x30, dst, hit, norm, 0, 0) != 0) {
+        dst[0] = hit[0];
+        dst[1] = hit[1];
+        dst[2] = hit[2];
+    }
+    dst[1] -= 0.3f;
+    a0[0] = dst[0];
+    a0[1] = dst[1];
+    a0[2] = dst[2];
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE158);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.94 */

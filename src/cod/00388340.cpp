@@ -422,7 +422,36 @@ extern "C" void func_003894EC(u8 *self, s32 n, s32 arg2, s32 arg3, s32 arg4, s32
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_003894EC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 153/153 seeds, cover 1.00; arm 24/24 states, cover 0.24 */
+extern "C" void func_0038966C(u8 *a0, s32 a1) {
+    if ((u32)(a1 - 1) >= 2u) {
+        return;
+    }
+    f32 alpha = (a1 == 2) ? 0.8f : 1.0f;
+    u8 *o0 = *(u8 **)(a0 + 0xD0);
+    u8 *vt0 = *(u8 **)(o0 + 0x4C);
+    ((void (*)(void *, s32, f32))(*(void **)(vt0 + 0xBC)))(o0 + *(s16 *)(vt0 + 0xB8), 1, alpha);
+    u8 *o1 = *(u8 **)(a0 + 0xC4);
+    u8 *vt1 = *(u8 **)(o1 + 0x4C);
+    ((void (*)(void *, s32, f32))(*(void **)(vt1 + 0xBC)))(o1 + *(s16 *)(vt1 + 0xB8), 1, alpha);
+    for (s32 i = 0; i < 11; i++) {
+        u8 *oi = *(u8 **)(a0 + 0x10 + i * 0xC);
+        u8 *vti = *(u8 **)(oi + 0x4C);
+        ((void (*)(void *, s32, f32))(*(void **)(vti + 0xBC)))(oi + *(s16 *)(vti + 0xB8), 1, alpha);
+        if ((u32)(i - 1) < 2u) {
+            u8 *oa = *(u8 **)(a0 + 0x88 + i * 0x18 - 0xC);
+            u8 *vta = *(u8 **)(oa + 0x4C);
+            ((void (*)(void *, s32, f32))(*(void **)(vta + 0xBC)))(oa + *(s16 *)(vta + 0xB8), 1, alpha);
+            u8 *ob = *(u8 **)(a0 + 0x88 + i * 0x18);
+            u8 *vtb = *(u8 **)(ob + 0x4C);
+            ((void (*)(void *, s32, f32))(*(void **)(vtb + 0xBC)))(ob + *(s16 *)(vtb + 0xB8), 1, alpha);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_0038966C);
+#endif
 
 /* m2c --context */
 struct func_003897A4_V1B { char pad[76]; };

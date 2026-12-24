@@ -3,7 +3,60 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F8A50", func_003F8A50);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 337/337 seeds, cover 1.00; arm 24/24 states, cover 0.97 */
+extern "C" s32 func_004326D8__003F8E38(void *, s32) __asm__("func_004326D8");
+extern "C" void func_003153C4__003F8E38(void *, f32 *) __asm__("func_003153C4");
+extern "C" f32 D_005E54A4__003F8E38 __asm__("D_005E54A4");
+extern "C" void *D_00608940__003F8E38 __asm__("D_00608940");
+extern "C" u8 D_00686888__003F8E38[] __asm__("D_00686888");
+
+extern "C" void func_003F8E38(u8 *a0) {
+    if (*(u32 *)(a0 + 0x18) == 0) {
+        return;
+    }
+    f32 v = ((f32 (*)(void *))(*(void **)(a0 + 0x20)))(*(void **)(a0 + 0x1C));
+    f32 t = v * D_005E54A4__003F8E38;
+    f32 t2 = t + t;
+    f32 r;
+#ifdef SM2_PORT
+    r = (t2 <= 0.0f) ? 0.0f : __builtin_sqrtf(t2);
+#else
+    __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(t2));
+#endif
+    f32 vel[4];
+    f32 vec[4];
+    if (func_004326D8__003F8E38(D_00608940__003F8E38, 0x15) != 0) {
+        func_003153C4__003F8E38(*(void **)(a0 + 0x14), vel);
+        if (0.0f < vel[1]) {
+            r -= vel[1];
+        }
+        if (r < 0.0f) {
+            r = 0.0f;
+        }
+    }
+    u8 *ent = *(u8 **)(a0 + 0x14);
+    u8 *vt = *(u8 **)ent;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x22C)))(ent + *(s16 *)(vt + 0x228)) == 0) {
+        return;
+    }
+    u8 *ent2 = *(u8 **)(a0 + 0x14);
+    u8 *vt2 = *(u8 **)ent2;
+    u8 *phys = ((u8 *(*)(void *))(*(void **)(vt2 + 0x234)))(ent2 + *(s16 *)(vt2 + 0x230));
+    f32 imp = r * *(f32 *)(phys + 0x10);
+    u8 *ent3 = *(u8 **)(a0 + 0x14);
+    u8 *vt3 = *(u8 **)ent3;
+    u8 *phys2 = ((u8 *(*)(void *))(*(void **)(vt3 + 0x234)))(ent3 + *(s16 *)(vt3 + 0x230));
+    vec[0] = imp * *(f32 *)(a0 + 8);
+    vec[1] = imp * *(f32 *)(a0 + 0xC);
+    vec[2] = imp * *(f32 *)(a0 + 0x10);
+    u8 *pvt = *(u8 **)phys2;
+    ((void (*)(void *, f32 *, s32, void *, s32))(*(void **)(pvt + 0x64)))(
+        phys2 + *(s16 *)(pvt + 0x60), vec, 1, D_00686888__003F8E38, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F8A50", func_003F8E38);
+#endif
 
 /* m2c --context */
 extern "C" M2C_UNK D_006624A8__003F8F90 __asm__("D_006624A8");

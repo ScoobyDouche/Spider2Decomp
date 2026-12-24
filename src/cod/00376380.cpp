@@ -941,7 +941,19 @@ extern "C" void func_00378764(float param_1,s32 param_2,s32 param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00378764);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 282/282 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void func_003787D0(u8 *a0) {
+    for (s32 i = 0; i < 6; i++) {
+        u8 *o = *(u8 **)(a0 + 0x18 + i * 4);
+        u8 *vt = *(u8 **)(o + 0x4C);
+        ((void (*)(void *, u32, u32, f32))(*(void **)(vt + 0x12C)))(
+            o + *(s16 *)(vt + 0x128), 0xFFA03030u, 0xFFE37272u, 0.1f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_003787D0);
+#endif
 
 /* m2c --context */
 struct func_00378914_V1B { char pad[76]; };

@@ -215,7 +215,39 @@ INCLUDE_ASM("asm/nonmatchings/cod/001587E8", func_001587E8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001587E8", D_00629E94);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 308/308 seeds, cover 1.00; arm 24/24 states, cover 0.32 */
+extern "C" void *func_00419D04__00158C0C(u32 *) __asm__("func_00419D04");
+
+extern "C" s32 func_00158C0C(u8 *a0) {
+    u8 *vt = *(u8 **)(a0 + 0x10);
+    u8 *o1 = ((u8 *(*)(void *))(*(void **)(vt + 0x6C)))(a0 + *(s16 *)(vt + 0x68));
+    u8 *ovt1 = *(u8 **)o1;
+    if (((s32 (*)(void *, s32))(*(void **)(ovt1 + 0x46C)))(o1 + *(s16 *)(ovt1 + 0x468), 2) != 0) {
+        return 1;
+    }
+    u8 *vt2 = *(u8 **)(a0 + 0x10);
+    u8 *o2 = ((u8 *(*)(void *))(*(void **)(vt2 + 0x6C)))(a0 + *(s16 *)(vt2 + 0x68));
+    u8 *ovt2 = *(u8 **)o2;
+    u32 id = ((u32 (*)(void *, s32))(*(void **)(ovt2 + 0x48C)))(o2 + *(s16 *)(ovt2 + 0x488), 2);
+    u8 *anim = (u8 *)func_00419D04__00158C0C(&id);
+    if (anim == 0) {
+        return 1;
+    }
+    u8 *avt = *(u8 **)(anim + 0x70);
+    if ((*(u32 *)(anim + 0x10) & 2u) != 0) {
+        f32 t = ((f32 (*)(void *))(*(void **)(avt + 0x14)))(anim + *(s16 *)(avt + 0x10));
+        return (t <= 0.1f) ? 1 : 0;
+    } else {
+        f32 d = ((f32 (*)(void *))(*(void **)(avt + 0x34)))(anim + *(s16 *)(avt + 0x30));
+        u8 *avt2 = *(u8 **)(anim + 0x70);
+        f32 t = ((f32 (*)(void *))(*(void **)(avt2 + 0x14)))(anim + *(s16 *)(avt2 + 0x10));
+        return ((d - t) <= 0.1f) ? 1 : 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001587E8", func_00158C0C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */

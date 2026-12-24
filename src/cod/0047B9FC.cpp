@@ -1,7 +1,56 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 290/290 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void *func_0040FCB8__0047B9FC(void *) __asm__("func_0040FCB8");
+extern "C" void *func_00419D04__0047B9FC(u32 *) __asm__("func_00419D04");
+extern "C" u32 func_00422700__0047B9FC(void *, const void *) __asm__("func_00422700");
+extern "C" void func_0058BA2C__0047B9FC(void *, u32 *, s32) __asm__("func_0058BA2C");
+extern "C" const u8 D_0066AE98__0047B9FC[] __asm__("D_0066AE98");
+
+extern "C" s32 func_0047B9FC(void *a0, u8 *a1) {
+    u8 *sp = *(u8 **)(a1 + 0x104) - 4;
+    *(u8 **)(a1 + 0x104) = sp;
+    u8 *ent = (u8 *)func_0040FCB8__0047B9FC(sp);
+    u8 strbuf[0x20];
+    u32 id_slot;
+    u32 res_slot;
+    const void *arg = D_0066AE98__0047B9FC;
+    void *mgr;
+    if (ent != 0) {
+        u8 *vt = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(vt + 0xAC)))(ent + *(s16 *)(vt + 0xA8)) != 0) {
+            for (s32 i = 15; i >= 0; i--) {
+                u8 *evt = *(u8 **)ent;
+                id_slot = ((u32 (*)(void *, s32))(*(void **)(evt + 0x48C)))(ent + *(s16 *)(evt + 0x488), i);
+                u8 *anim = (u8 *)func_00419D04__0047B9FC(&id_slot);
+                if (anim == 0) {
+                    continue;
+                }
+                u8 *avt = *(u8 **)(anim + 0x70);
+                s32 r = ((s32 (*)(void *))(*(void **)(avt + 0x6C)))(anim + *(s16 *)(avt + 0x68));
+                if (r != 0 && (*(u32 *)(anim + 0x10) & 8u) != 0) {
+                    continue;
+                }
+                u8 *avt2 = *(u8 **)(anim + 0x70);
+                mgr = *(void **)(a1 + 0x108);
+                ((void (*)(void *, void *))(*(void **)(avt2 + 0x54)))(strbuf, anim + *(s16 *)(avt2 + 0x50));
+                arg = strbuf;
+                goto do_call;
+            }
+        }
+    }
+    mgr = *(void **)(a1 + 0x108);
+do_call:
+    res_slot = func_00422700__0047B9FC(mgr, arg);
+    func_0058BA2C__0047B9FC(*(void **)(a1 + 0x104), &res_slot, 4);
+    *(u8 **)(a1 + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047B9FC", func_0047B9FC);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

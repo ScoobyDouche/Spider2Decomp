@@ -2,7 +2,39 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00398D3C", func_00398D3C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 218/218 seeds, cover 0.97; arm 24/24 states, cover 0.90 */
+extern "C" f32 func_00584E48__00398EFC(f32, f32) __asm__("func_00584E48");
+extern "C" void func_00397DCC__00398EFC(void *, u32) __asm__("func_00397DCC");
+extern "C" void func_00397B44__00398EFC(void *, u32, f32) __asm__("func_00397B44");
+extern "C" f32 func_00397C74__00398EFC(void *) __asm__("func_00397C74");
+extern "C" f32 *D_005E2574__00398EFC __asm__("D_005E2574");
+extern "C" f32 D_005E24B4__00398EFC __asm__("D_005E24B4");
+extern "C" f32 D_005E24B8__00398EFC __asm__("D_005E24B8");
+extern "C" u32 D_005E24B0__00398EFC __asm__("D_005E24B0");
+extern "C" f32 D_005E2578__00398EFC __asm__("D_005E2578");
+
+extern "C" void func_00398EFC(u8 *a0) {
+    f32 t = *D_005E2574__00398EFC;
+    while (86400.0f <= t) {
+        t -= 86400.0f;
+    }
+    f32 scaled = t * (1.0f / 1800.0f);
+    D_005E24B4__00398EFC = func_00584E48__00398EFC(scaled, 1.0f);
+    u32 n = *(u32 *)(a0 + 0xD0);
+    D_005E24B8__00398EFC = (*D_005E2574__00398EFC) * (1.0f / 3600.0f);
+    u32 idx = (u32)(s32)scaled % n;
+    if (*(u32 *)(a0 + 0xE8) != idx) {
+        *(u32 *)(a0 + 0xE8) = idx;
+        D_005E24B0__00398EFC = idx;
+        func_00397DCC__00398EFC(a0, idx);
+    }
+    func_00397B44__00398EFC(a0, *(u32 *)(a0 + 0xE8), D_005E24B4__00398EFC);
+    D_005E2578__00398EFC = func_00397C74__00398EFC(a0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00398D3C", func_00398EFC);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own fparg0, fparg1 on to func_00316624 explicitly (tools/passthrough_fix.py) */
