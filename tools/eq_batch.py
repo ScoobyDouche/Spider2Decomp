@@ -119,7 +119,7 @@ def _variants(item):
     """One function's drafts with their fixed-up variants, best first, distinct texts only."""
     n, lst = item
     # a callee declared short of its m2c_context arity: try the caller's
-    # pass-through registers first (ghidra2cpp.pad_passthrough)
+    # pass-through registers first (ghidra2cpp.pad_passthrough), and constant 9th stack args
     padded = []
     for rank, src, cpp in lst:
         try:
@@ -128,6 +128,14 @@ def _variants(item):
             v = None
         if v:
             padded.append((rank, src + "+pad", v))
+        try:
+            v2 = SF.stack_arg_const(v or cpp, n)
+            v2 = SF.empty_loop(v2 or v or cpp) or v2
+            v2 = SF.maxf(v2 or v or cpp) or v2
+        except Exception:
+            v2 = None
+        if v2:
+            padded.append((rank, src + "+lintfix", v2))
     lst[:0] = padded
     # stack objects laid out like the original frame (tools/stackfix.py)
     framed = []

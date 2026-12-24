@@ -450,7 +450,30 @@ extern "C" void func_004894F4(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 237/237 seeds, cover 1.00; arm 24/24 states, cover 0.94 */
+extern "C" s32 func_0038767C__00489510(void *, f32 *, s32, s32) __asm__("func_0038767C");
+extern "C" void func_0058BA2C__00489510(void *, f32 *, s32) __asm__("func_0058BA2C");
+extern "C" u8 *D_005E20C0__00489510 __asm__("D_005E20C0");
+
+extern "C" s32 func_00489510(void *a0, u8 *a1) {
+    u8 *sp = *(u8 **)(a1 + 0x104) - 0x10;
+    *(u8 **)(a1 + 0x104) = sp;
+    f32 w = *(f32 *)(sp + 0xC);
+    s32 mode = (w == 1.0f) ? 1 : ((w == 2.0f) ? 2 : 3);
+    f32 v[3];
+    v[0] = *(f32 *)(sp + 0);
+    v[1] = *(f32 *)(sp + 4);
+    v[2] = *(f32 *)(sp + 8);
+    s32 res = func_0038767C__00489510(*(void **)(D_005E20C0__00489510 + 0x50), v, mode, (s32)w);
+    f32 fres = (f32)res;
+    func_0058BA2C__00489510(*(void **)(a1 + 0x104), &fres, 4);
+    *(u8 **)(a1 + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004889A8", func_00489510);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

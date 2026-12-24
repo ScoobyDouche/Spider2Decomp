@@ -476,7 +476,32 @@ extern "C" void func_0036C5EC(int *param_1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C634);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 145/145 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void func_00575B10__0036C6FC(void) __asm__("func_00575B10");
+extern "C" void func_003BE138__0036C6FC(f32) __asm__("func_003BE138");
+extern "C" void func_005137FC__0036C6FC(void *, f32, f32, f32, f32) __asm__("func_005137FC");
+
+extern "C" void func_0036C6FC(u8 *a0, f32 f12) {
+    func_00575B10__0036C6FC();
+    func_003BE138__0036C6FC(0.0f);
+    f32 rate = -50.0f;
+    if (*(s8 *)(a0 + 0x275) != 0) {
+        rate = -100.0f;
+    } else if (*(s8 *)(a0 + 0x274) != 0) {
+        rate = 100.0f;
+    }
+    f32 delta = rate * f12;
+    f32 pos = *(f32 *)(a0 + 0x270) + delta;
+    *(f32 *)(a0 + 0x270) = pos;
+    func_005137FC__0036C6FC(a0 + 0x68, 50.0f, pos - 16.0f, 562.0f, pos + 16.0f);
+    u8 *obj = *(u8 **)a0;
+    u8 *vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, f32))(*(void **)(vt + 0x264)))(obj + *(s16 *)(vt + 0x260), delta);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C6FC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

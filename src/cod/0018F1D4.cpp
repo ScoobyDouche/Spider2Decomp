@@ -706,7 +706,37 @@ extern "C" void func_00190A3C(s32 arg0, s32 arg1, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190A3C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 240/240 seeds, cover 1.00; arm 24/24 states, cover 0.99 */
+extern "C" f32 func_0018F7C8__00190AA4(void *, f32 *) __asm__("func_0018F7C8");
+extern "C" void func_00456DBC__00190AA4(void *, void *, void *, f32, f32) __asm__("func_00456DBC");
+extern "C" void func_001A6FF0__00190AA4(void *, void *) __asm__("func_001A6FF0");
+extern "C" u8 *D_005DFA60__00190AA4 __asm__("D_005DFA60");
+extern "C" u32 D_005DFAD4__00190AA4 __asm__("D_005DFAD4");
+
+extern "C" void func_00190AA4(u8 *a0, u8 *a1) {
+    D_005DFAD4__00190AA4 = 0;
+    u8 *vec = D_005DFA60__00190AA4;
+    *(void **)(vec + 4) = *(void **)vec;
+    f32 v[3];
+    v[0] = *(f32 *)(a1 + 0x14);
+    v[1] = *(f32 *)(a1 + 0x18);
+    v[2] = *(f32 *)(a1 + 0x1C);
+    f32 scale = func_0018F7C8__00190AA4(a0, v);
+    f32 s0 = *(f32 *)(a0 + 0x84) * scale;
+    f32 s1 = *(f32 *)(a0 + 0x88) * scale;
+    u8 *vt = *(u8 **)(a0 + 0x10);
+    f32 base = ((f32 (*)(void *))(*(void **)(vt + 0x1FC)))(a0 + *(s16 *)(vt + 0x1F8));
+    u8 *p = *(u8 **)(a1 + 0x2C);
+    if (p != 0 && *(void **)(p + 0x108) != 0) {
+        func_00456DBC__00190AA4(*(void **)(p + 0x108), *(void **)(a1 + 0x10), D_005DFA60__00190AA4, s0 + base, s1 + base);
+    }
+    u8 *vec2 = D_005DFA60__00190AA4;
+    func_001A6FF0__00190AA4(*(void **)vec2, *(void **)(vec2 + 4));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00190AA4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 50/50 seeds, cover 0.93 */

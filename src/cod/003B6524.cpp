@@ -576,7 +576,39 @@ extern "C" void func_003B6D5C(int param_1,s32 param_2,s32 param_3,u32 *param_4,u
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6D5C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 185/185 seeds, cover 1.00; arm 24/24 states, cover 0.97 */
+extern "C" void func_003B23C4__003B6E8C(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003CA080__003B6E8C(void *) __asm__("func_003CA080");
+
+extern "C" void *func_003B6E8C(u8 *a0, u8 *a1, const u8 *a2, s32 a3) {
+    s32 idx = *(s32 *)(a0 + 8);
+    *(s32 *)(a0 + 8) = idx + 1;
+    u8 *slot = *(u8 **)(a0 + 0x10) + (idx << 6);
+    if (a1 != slot) {
+        func_003B23C4__003B6E8C(slot, a1);
+    }
+    for (s32 i = 0; i < 8; i++) {
+        slot[0x20 + i] = a2[i];
+    }
+    func_003CA080__003B6E8C(slot + 0x2C);
+    func_003CA080__003B6E8C(slot + 0x34);
+    *(s32 *)(slot + 0x28) = -1;
+    if (*(s32 *)(a0 + 0x1C) > 0) {
+        u8 *arr = *(u8 **)(a0 + 0x20);
+        for (s32 i = 0; i < *(s32 *)(a0 + 0x1C); i++) {
+            if (*(s32 *)(arr + i * 0xC) == a3) {
+                *(s32 *)(slot + 0x28) = i;
+                break;
+            }
+        }
+    }
+    *(s32 *)(a0 + 4) = 1;
+    return slot;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B6E8C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

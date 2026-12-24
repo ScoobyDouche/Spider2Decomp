@@ -417,7 +417,35 @@ extern "C" s32 func_003C74B4(s32 arg0) {
     return func_003C74EC__003C74B4(arg0) != 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 168/168 seeds, cover 1.00; arm 24/24 states, cover 0.43 */
+extern "C" s32 func_003C725C__003C74EC(void *) __asm__("func_003C725C");
+extern "C" s32 func_003DCB2C__003C74EC(void *, void *) __asm__("func_003DCB2C");
+extern "C" u8 *D_005E3AB0__003C74EC __asm__("D_005E3AB0");
+extern "C" s32 D_005E3AB4__003C74EC __asm__("D_005E3AB4");
+
+extern "C" void *func_003C74EC(void *a0) {
+    if (func_003C725C__003C74EC(a0) == 0) {
+        return 0;
+    }
+    u8 *vec = D_005E3AB0__003C74EC;
+    u8 *cur = *(u8 **)vec;
+    u8 *end = *(u8 **)(vec + 4);
+    while (cur != end) {
+        if (func_003DCB2C__003C74EC(cur, a0) != 0) {
+            s32 val = (s32)(((u32)cur[2] << 8) | (u32)cur[1]);
+            if (D_005E3AB4__003C74EC >= val) {
+                return cur;
+            }
+        }
+        cur += 0x48;
+        end = *(u8 **)(D_005E3AB0__003C74EC + 4);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C74EC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 62/62 seeds, cover 1.00 */

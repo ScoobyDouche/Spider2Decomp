@@ -3,7 +3,49 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001DBBA8", func_001DBBA8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 266/266 seeds, cover 0.99; arm 24/24 states, cover 0.63 */
+extern "C" void *func_0040FD8C__001DC240(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_00103228__001DC240(void *) __asm__("func_00103228");
+
+extern "C" void func_001DC240(u8 *a0) {
+    u8 *ent = (u8 *)func_0040FD8C__001DC240(a0 + 0x70);
+    u8 *vt = *(u8 **)(a0 + 0x10);
+    void *p = ((void *(*)(void *))(*(void **)(vt + 0x64)))(a0 + *(s16 *)(vt + 0x60));
+    if (func_00103228__001DC240(p) != 0) {
+        *(u32 *)(a0 + 0x70) = 0;
+    } else {
+        s32 alive = 0;
+        if (ent != 0) {
+            u8 *evt = *(u8 **)ent;
+            alive = ((s32 (*)(void *))(*(void **)(evt + 0x84)))(ent + *(s16 *)(evt + 0x80));
+        }
+        if (alive == 0) {
+            *(u32 *)(a0 + 0x70) = 0;
+            u8 *vt2 = *(u8 **)(a0 + 0x10);
+            u8 *p2 = ((u8 *(*)(void *))(*(void **)(vt2 + 0x64)))(a0 + *(s16 *)(vt2 + 0x60));
+            u8 *pvt = *(u8 **)p2;
+            u8 *res = ((u8 *(*)(void *, s32, s32, f32))(*(void **)(pvt + 0x5EC)))(
+                p2 + *(s16 *)(pvt + 0x5E8), *(s32 *)(a0 + 0x74), 9, 9999.0f);
+            if (res != 0) {
+                u8 *r4 = *(u8 **)(res + 4);
+                *(u32 *)(a0 + 0x70) = *(u32 *)(r4 + 0x38);
+                ent = *(u8 **)(res + 4);
+            }
+        }
+    }
+    if (ent != 0) {
+        u8 *evt = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(evt + 0x84)))(ent + *(s16 *)(evt + 0x80)) != 0) {
+            *(f32 *)(a0 + 0x4C) = 0.6f;
+            return;
+        }
+    }
+    *(u32 *)(a0 + 0x4C) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001DBBA8", func_001DC240);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

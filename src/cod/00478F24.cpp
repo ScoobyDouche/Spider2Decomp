@@ -1462,7 +1462,43 @@ extern "C" void func_0047B6D8(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 289/289 seeds, cover 1.00; arm 24/24 states, cover 0.68 */
+extern "C" void *func_0040FCB8__0047B6F4(void *) __asm__("func_0040FCB8");
+extern "C" void *func_003108AC__0047B6F4(void *) __asm__("func_003108AC");
+extern "C" void func_0030AD58__0047B6F4(void *) __asm__("func_0030AD58");
+extern "C" void *func_003E6000__0047B6F4(void *, void *, void *) __asm__("func_003E6000");
+extern "C" void func_0058BA2C__0047B6F4(void *, f32 *, s32) __asm__("func_0058BA2C");
+extern "C" u8 *D_005E2710__0047B6F4 __asm__("D_005E2710");
+
+extern "C" s32 func_0047B6F4(void *a0, u8 *a1) {
+    u8 *sp = *(u8 **)(a1 + 0x104) - 4;
+    *(u8 **)(a1 + 0x104) = sp;
+    u8 *ent = (u8 *)func_0040FCB8__0047B6F4(sp);
+    f32 out;
+    if (ent == 0) {
+        out = 1.0f;
+    } else {
+        u8 *vt = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(vt + 0xAC)))(ent + *(s16 *)(vt + 0xA8)) == 0) {
+            out = -1.0f;
+        } else {
+            void *r = func_003108AC__0047B6F4(ent);
+            void *mgr = *(void **)(D_005E2710__0047B6F4 + 0x1C4);
+            if ((*(u32 *)(ent + 8) & 0x10000000u) != 0) {
+                func_0030AD58__0047B6F4(ent);
+            }
+            u8 *found = (u8 *)func_003E6000__0047B6F4(mgr, *(u8 **)(ent + 0x30) + 0x30, r);
+            out = (found != 0) ? (f32)(*(s32 *)(found + 0xD0)) : -1.0f;
+        }
+    }
+    func_0058BA2C__0047B6F4(*(void **)(a1 + 0x104), &out, 4);
+    *(u8 **)(a1 + 0x104) += 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00478F24", func_0047B6F4);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

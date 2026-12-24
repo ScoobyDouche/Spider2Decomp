@@ -130,7 +130,31 @@ extern "C" u32 func_0035F7F4(P_0035F7F4 *p, s32 i, u32 *out, s32 arg3, s32 arg4,
 
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035F858);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 194/194 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void func_00354B60__0035FAEC(void *, s32, s32) __asm__("func_00354B60");
+extern "C" void func_00457AB0__0035FAEC(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" u8 *D_005E20C4__0035FAEC __asm__("D_005E20C4");
+
+extern "C" void func_0035FAEC(u8 *a0) {
+    u8 *g = D_005E20C4__0035FAEC;
+    u8 *vt = *(u8 **)(g + 0x3C);
+    s16 adj = *(s16 *)(vt + 0xA8);
+    void *r = ((void *(*)(void *))(*(void **)(vt + 0xAC)))(g + adj);
+    s32 idx = *(s32 *)(*(u8 **)(a0 + 0xC) + 0x1C);
+    func_00354B60__0035FAEC(r, idx, idx * 0x14 + 0x14);
+    s32 idx2 = *(s32 *)(*(u8 **)(a0 + 0xC) + 0x1C) + *(s32 *)(a0 + 0x3968);
+    s32 off = idx2 * 0x18 + *(s32 *)(a0 + 0x3964) * 0xB40;
+    u8 buf[16];
+    func_00457AB0__0035FAEC(buf, *(s32 *)(a0 + off + 0x64), -1);
+    u8 *obj = *(u8 **)(a0 + 0x3958);
+    u8 *vt2 = *(u8 **)(obj + 0x4C);
+    s16 adj2 = *(s16 *)(vt2 + 0x290);
+    ((void (*)(void *, void *, s32, f32))(*(void **)(vt2 + 0x294)))(obj + adj2, buf, 0x1E0, -1.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035FAEC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035FBA8);
 

@@ -214,6 +214,103 @@ def byte_index(cpp):
     return out if out != cpp else None
 
 
+def empty_loop(cpp):
+    """`x = a + S; do { x += S; } while (x != e);` starts one step past `a` and loops forever on
+    a one-element range (draft_lint empty-loop). Start at `x = a`. None if nothing changed."""
+    out = re.sub(r"(\w+) = (\w+) \+ (0x[0-9A-Fa-f]+|\d+);(\s*do \{\s*\1 \+= \3;\s*\} while \(\1 != \w+\);)",
+                 r"\1 = \2;\4", cpp)
+    return out if out != cpp else None
+
+
+def maxf(cpp):
+    """M2C_MAXF/M2C_MINF may swap operand order under gcc; EE_MAXS/EE_MINS preserve max.s/min.s."""
+    out = re.sub(r"\bM2C_MAXF\(", "EE_MAXS(", cpp)
+    out = re.sub(r"\bM2C_MINF\(", "EE_MINS(", out)
+    return out if out != cpp else None
+
+
+_SAVED = {f"${r}" for r in range(16, 24)}
+
+
+def _const_sp0(I, st_idx, reg):
+    """Constant integer value of `reg` at `I[st_idx]`, or None if not a simple constant."""
+    import draft_lint as L
+    if reg == "$0":
+        return 0
+    for k in range(st_idx - 1, -1, -1):
+        op, a = I[k]
+        if op == "label" or op in ("jal", "jalr", "j", "b", "jr") or (op.startswith("b") and op != "break"):
+            break
+        if a and a[0] == reg and not L.NO_WRITE.match(op):
+            if op in ("addiu", "daddiu", "ori") and len(a) >= 3 and a[1] == "$0":
+                return int(a[2], 0)
+            if op == "li" and len(a) >= 2:
+                return int(a[1], 0)
+            return None
+    if reg in _SAVED:
+        writes = [(op, a) for op, a in I[:st_idx] if a and a[0] == reg and not L.NO_WRITE.match(op)]
+        if len(writes) == 1:
+            op, a = writes[0]
+            if op in ("addiu", "daddiu", "ori") and len(a) >= 3 and a[1] == "$0":
+                return int(a[2], 0)
+            if op == "li" and len(a) >= 2:
+                return int(a[1], 0)
+    return None
+
+
+def stack_arg_const(cpp, name):
+    """A call whose original asm stores a constant 9th argument at `0x0($29)` (e.g. func_00106CC4's
+    flag `1` or func_00439C14's `0`), dropped by Ghidra/m2c when declaring 8 integer params.
+    Appends `, s32` to the declaration and `, <const>` to every call site when every asm call site
+    to that callee stores the same constant. None if nothing changed."""
+    import draft_lint as L
+    I = L.insns(name)
+    if not I:
+        return None
+    D = L.decls(cpp)
+    if not D:
+        return None
+    vals_by_callee = {}
+    for i, (op, a) in enumerate(I):
+        if op != "jal" or not a or not a[0].startswith("func_"):
+            continue
+        callee = a[0][5:]
+        if callee not in D or not 1 <= L.stack_reads(callee) < 99:
+            continue
+        st_idx = None
+        for j in range(max(0, i - 24), min(len(I), i + 2)):
+            op2, a2 = I[j]
+            if op2 in ("jal", "jalr") and j < i:
+                st_idx = None
+            if op2 in ("sw", "sd") and len(a2) > 1 and a2[1] == "0x0($29)":
+                st_idx = j
+        if st_idx is None:
+            vals_by_callee.setdefault(callee, []).append(None)
+        else:
+            vals_by_callee.setdefault(callee, []).append(_const_sp0(I, st_idx, I[st_idx][1][0]))
+    out = cpp
+    for callee, vals in vals_by_callee.items():
+        if not vals or any(v is None for v in vals) or len(set(vals)) != 1:
+            continue
+        cval = str(vals[0])
+        for alias, ps in D.get(callee, []):
+            if "..." in ps or sum(1 for p in ps if not L.is_float(p)) != 8:
+                continue
+            decl_re = re.compile(
+                rf'(extern "C"[^;{{]*?\b{re.escape(alias)}\s*\()([^;{{]*?)(\)\s*__asm__\("func_{callee}"\);)'
+            )
+            dm = decl_re.search(out)
+            if not dm:
+                continue
+            sites = _call_args(out, alias)
+            if not sites or any(len(_args(out[s:e])) != len(ps) for s, e in sites):
+                continue
+            for s, e in reversed(sites):
+                out = out[:e] + f", {cval}" + out[e:]
+            out = decl_re.sub(lambda m: f"{m[1]}{m[2]}, s32{m[3]}", out, count=1)
+    return out if out != cpp else None
+
+
 if __name__ == "__main__":
     import sys
     t = open(sys.argv[1]).read()

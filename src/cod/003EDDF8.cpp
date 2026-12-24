@@ -443,7 +443,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE8B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF1F4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 220/220 seeds, cover 0.69; arm 24/24 states, cover 0.69 */
+extern "C" void func_003EF6A0__003EF448(void *, u32) __asm__("func_003EF6A0");
+extern "C" void func_003EF690__003EF448(void *) __asm__("func_003EF690");
+
+extern "C" void func_003EF448(u8 *a0, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16) {
+    u8 *slot = a0 + 0x184;
+    if (*(s8 *)(a0 + 0x19E) != 0) {
+        for (s32 i = 1; i < 4; i++) {
+            u8 *c = a0 + 0x184 + i * 0x1C;
+            slot = c;
+            if (*(s8 *)(a0 + 0x19E + i * 0x1C) == 0) {
+                break;
+            }
+        }
+    }
+    if (slot == 0) {
+        for (s32 i = 0; i < 4; i++) {
+            u8 *c = a0 + 0x184 + i * 0x1C;
+            f32 r = *(f32 *)(c + 0xC) / ((*(f32 *)(c + 0x10) + *(f32 *)(c + 8)) + *(f32 *)(c + 0x14));
+            if (0.0f < r) {
+                slot = c;
+            }
+        }
+        func_003EF6A0__003EF448(slot, *(u16 *)(slot + 0x18));
+    }
+    func_003EF690__003EF448(slot);
+    *(f32 *)(slot + 0) = f12;
+    *(f32 *)(slot + 4) = f13;
+    *(f32 *)(slot + 8) = f14;
+    *(f32 *)(slot + 0x10) = f15;
+    *(f32 *)(slot + 0x14) = f16;
+    *(u32 *)(slot + 0xC) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF448);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1581,7 +1581,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00322E8C);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0031F368", D_006492A4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 110/110 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void *func_003C7F50__00323144(s32, s32) __asm__("func_003C7F50");
+extern "C" u32 D_00611F74__00323144 __asm__("D_00611F74");
+extern "C" u32 D_00612008__00323144 __asm__("D_00612008");
+
+extern "C" void *func_00323144(u8 *a0) {
+    u32 p = (D_00612008__00323144 + 7u) & ~7u;
+    D_00612008__00323144 = p + ((D_00611F74__00323144 + 2u) << 2);
+    *(u32 *)(a0 + 8) = p;
+    *(u64 *)p = 0;
+    *(u32 *)(a0 + 0x10) = 0;
+    *(u32 *)(a0 + 0x40) = 0;
+    f32 *m = (f32 *)func_003C7F50__00323144(0x10, 0x40);
+    for (s32 i = 0; i < 16; i++) {
+        m[i] = 0.0f;
+    }
+    m[0] = 1.0f;
+    m[5] = 1.0f;
+    m[10] = 1.0f;
+    m[15] = 1.0f;
+    *(f32 **)a0 = m;
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00323144);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0__00323204(M2C_UNK *) __asm__("func_003C7EF0");
 

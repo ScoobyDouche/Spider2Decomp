@@ -81,3 +81,29 @@ class GhidraFrame(unittest.TestCase):
         self.assertIn("int * &piStack_10 = *(int * *)(_sm2f + 0x10);", r)
         self.assertIn("float &fStack_8 = *(float *)(_sm2f + 0x18);", r)
         self.assertIn("    fStack_8);", r)          # a continuation line is no declaration
+
+
+class LintAutoFix(unittest.TestCase):
+    def test_empty_loop_and_maxf(self):
+        cpp = "x = a + 0xC;\n    do {\n        x += 0xC;\n    } while (x != e);\n    y = M2C_MAXF(u, v);\n"
+        r = S.empty_loop(cpp)
+        self.assertIn("x = a;\n", r)
+        self.assertIsNone(S.empty_loop(r))
+        r2 = S.maxf(r)
+        self.assertIn("EE_MAXS(u, v)", r2)
+        self.assertIsNone(S.maxf(r2))
+
+    def test_stack_arg_const(self):
+        import draft_lint as L
+        # func_00152AB4 stores $0 at sp+0 before calling func_00439C14
+        cpp = (
+            'extern "C" s32 func_00439C14__00152AB4(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_00439C14");\n'
+            'extern "C" void func_00152AB4(void) {\n'
+            '  func_00439C14__00152AB4(a, b, c, d, e, f, g, h);\n'
+            '}\n'
+        )
+        r = S.stack_arg_const(cpp, "func_00152AB4")
+        self.assertIsNotNone(r)
+        self.assertIn('void *, s32) __asm__("func_00439C14");', r)
+        self.assertIn("func_00439C14__00152AB4(a, b, c, d, e, f, g, h, 0);", r)
+        self.assertEqual([k for k, _ in L.lint("func_00152AB4", r) if k != "unaligned"], [])
