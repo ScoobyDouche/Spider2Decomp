@@ -63,7 +63,60 @@ INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CC0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CDC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 151/151 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" s32 func_0058B900__004A6FCC(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__004A6FCC(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__004A6FCC(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__004A6FCC(void *) __asm__("func_0058F980");
+extern "C" u8 *func_0051473C__004A6FCC(void *) __asm__("func_0051473C");
+extern "C" void *func_0050869C__004A6FCC(s32, u32, u32, s32) __asm__("func_0050869C");
+extern "C" s8 D_006729B0__004A6FCC[] __asm__("D_006729B0");
+extern "C" s8 D_006729C0__004A6FCC[] __asm__("D_006729C0");
+extern "C" u8 *D_0060A068__004A6FCC __asm__("D_0060A068");
+extern "C" void *D_0060A06C__004A6FCC __asm__("D_0060A06C");
+extern "C" u8 *D_0060A070__004A6FCC __asm__("D_0060A070");
+
+extern "C" void func_004A6FCC(void) {
+    u8 buf[0x20];
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    u32 h = 0;
+    s8 *p = D_006729B0__004A6FCC;
+    while (*p != 0) {
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = (func_0058B900__004A6FCC(*p) != 0) ? func_0058B948__004A6FCC(*p) : *p;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__004A6FCC(buf + 4, D_006729B0__004A6FCC, 0x1B);
+    func_0058F980__004A6FCC(buf + 4);
+    D_0060A068__004A6FCC = func_0051473C__004A6FCC(buf);
+
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    h = 0;
+    p = D_006729C0__004A6FCC;
+    while (*p != 0) {
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = (func_0058B900__004A6FCC(*p) != 0) ? func_0058B948__004A6FCC(*p) : *p;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__004A6FCC(buf + 4, D_006729C0__004A6FCC, 0x1B);
+    func_0058F980__004A6FCC(buf + 4);
+    D_0060A070__004A6FCC = func_0051473C__004A6FCC(buf);
+
+    u8 *t = D_0060A068__004A6FCC;
+    D_0060A06C__004A6FCC = func_0050869C__004A6FCC(0x1101, *(u16 *)(t + 0x5E), *(u16 *)(t + 0x60), 3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6FCC);
+#endif
 
 extern "C" M2C_UNK func_005084D8(s32);
 extern "C" s32 D_0060A06C;

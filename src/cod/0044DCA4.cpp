@@ -1512,7 +1512,79 @@ extern "C" s32 func_00450C7C(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4)
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450C7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 217/217 seeds, cover 0.99; arm 24/24 states, cover 0.85 */
+extern "C" u32 func_0044F42C__00450D94(void *) __asm__("func_0044F42C");
+extern "C" s32 func_00450B54__00450D94(void *, void *) __asm__("func_00450B54");
+
+extern "C" s32 func_00450D94(void *a0, u32 a1, u8 *a2, s32 a3, s32 a4) {
+    (void)a0;
+    s32 total = *(s32 *)(a2 + 4) + *(s32 *)(a2 + 0xC);
+    s32 idx = (total - a3) - 1;
+    void *item = (idx >= 0) ? (*(void ***)(a2 + 0x10))[idx] : 0;
+    if (item != 0 && func_0044F42C__00450D94(item) == a1) {
+        if (a4 != 0 || func_00450B54__00450D94(a2, item) == 0) {
+            return idx;
+        }
+    }
+    s32 last = total - 1;
+    s32 r23 = 0;
+    s32 r20 = -1;
+    s32 r30 = 0;
+    s32 r22 = 0;
+    if (last >= 0) {
+        s32 step = 0;
+        do {
+            if (r30 != 0) {
+                r20 += r22;
+                r23 += 1;
+                step += 1;
+            } else {
+                r20 += r22;
+                void *cur = (*(void ***)(a2 + 0x10))[last - step];
+                if (func_0044F42C__00450D94(cur) != a1) {
+                    step += 1;
+                } else if (step < a3) {
+                    if (a4 != 0) {
+                        r22 = 1;
+                        r20 = 0;
+                        step += 1;
+                    } else if (func_00450B54__00450D94(a2, cur) != 0) {
+                        step += 1;
+                    } else {
+                        r22 = 1;
+                        r20 = 0;
+                        step += 1;
+                    }
+                } else {
+                    r30 = 1;
+                    step += 1;
+                }
+            }
+        } while (last - step >= 0);
+    }
+    s32 res = r23;
+    s32 alt = (r22 != 0) ? r20 : res;
+    if (r30 == 0) {
+        res = alt;
+    }
+    if (a4 == 0) {
+        void *p = (*(void ***)(a2 + 0x10))[res];
+        if (func_00450B54__00450D94(a2, p) != 0) {
+            res = r20;
+            if (a2 != 0) {
+                void *p2 = (*(void ***)(a2 + 0x10))[res];
+                if (func_00450B54__00450D94(a2, p2) != 0) {
+                    res = -1;
+                }
+            }
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450D94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450F70);
 

@@ -3337,7 +3337,71 @@ extern "C" s32 func_003B3A44(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3A44);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 261/261 seeds, cover 0.93; arm 24/24 states, cover 0.46 */
+extern "C" void *func_003C7EA0__003B3A8C(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003B3A8C(void *, u32) __asm__("func_003C7EF0");
+extern "C" void *func_00139810__003B3A8C(u32) __asm__("func_00139810");
+extern "C" void func_001395AC__003B3A8C(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_003B7DBC__003B3A8C(void *) __asm__("func_003B7DBC");
+extern "C" void func_003B55E4__003B3A8C(void *, u32, s32) __asm__("func_003B55E4");
+extern "C" void *func_0058BAD8__003B3A8C(void *, void *, u32) __asm__("func_0058BAD8");
+extern "C" void func_003B3FE4__003B3A8C(void *) __asm__("func_003B3FE4");
+extern "C" s32 D_0065BDE0__003B3A8C __asm__("D_0065BDE0");
+
+extern "C" void *func_003B3A8C(u8 *a0, s32 a1) {
+    s32 align = D_0065BDE0__003B3A8C;
+    s32 rem = a1 % align;
+    if (rem > 0) {
+        a1 = ((a1 / align) + 1) * align;
+    }
+    void *mem = func_003C7EA0__003B3A8C(0x138);
+    void *obj = func_003B7DBC__003B3A8C(mem);
+    func_003B55E4__003B3A8C(obj, *(u32 *)(a0 + 0x70) + *(u32 *)(a0 + 0x74), a1);
+    *(u32 *)(a0 + 0x74) = *(u32 *)(a0 + 0x74) + (u32)a1;
+
+    u32 *vec = (u32 *)(a0 + 4);
+    u32 *end = (u32 *)vec[1];
+    u32 *cap = (u32 *)vec[3];
+    if (end != cap) {
+        if (end != 0) {
+            *end = (u32)obj;
+        }
+        vec[1] = (u32)(end + 1);
+    } else {
+        s32 old_n = (s32)((u32)end - vec[0]) >> 2;
+        u32 new_n = (u32)old_n + (old_n != 0 ? (u32)old_n : 1u);
+        u32 bytes = new_n << 2;
+        u8 *nb = 0;
+        if (bytes != 0) {
+            nb = (bytes < 0x81u) ? (u8 *)func_00139810__003B3A8C(bytes) : (u8 *)func_003C7EA0__003B3A8C(bytes);
+        }
+        u8 *dst = nb;
+        if ((u32)end != vec[0]) {
+            u32 cp = (u32)end - vec[0];
+            u8 *r = (u8 *)func_0058BAD8__003B3A8C(nb, (void *)vec[0], cp);
+            dst = r + cp;
+        }
+        *(u32 *)dst = (u32)obj;
+        dst += 4;
+        u32 old_cap_bytes = (u32)((s32)(vec[3] - vec[0]) >> 2) << 2;
+        if (vec[0] != 0) {
+            if (old_cap_bytes < 0x81u) {
+                func_001395AC__003B3A8C((void *)vec[0], old_cap_bytes);
+            } else {
+                func_003C7EF0__003B3A8C((void *)vec[0], old_cap_bytes);
+            }
+        }
+        vec[0] = (u32)nb;
+        vec[3] = (u32)(nb + bytes);
+        vec[1] = (u32)dst;
+    }
+    func_003B3FE4__003B3A8C(a0 + 0x18);
+    return obj;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3A8C);
+#endif
 
 /* m2c --context */
 extern "C" void func_003B3FE4__003B3C8C(s32) __asm__("func_003B3FE4");

@@ -9968,7 +9968,66 @@ block_19:
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00511BC0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 110/110 seeds, cover 0.98; arm 24/24 states, cover 0.98 */
+extern "C" void func_004D2D2C__00511EE4(void *) __asm__("func_004D2D2C");
+extern "C" void func_0058C688__00511EE4(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00511EE4(void *) __asm__("func_0058F980");
+extern "C" u8 *func_005147C0__00511EE4(void *, s32, void *, s32) __asm__("func_005147C0");
+extern "C" u8 *func_00510418__00511EE4(void *, void *) __asm__("func_00510418");
+extern "C" u8 D_00611088__00511EE4[] __asm__("D_00611088");
+extern "C" s8 D_0067A308__00511EE4[] __asm__("D_0067A308");
+extern "C" s8 D_0067A318__00511EE4[] __asm__("D_0067A318");
+extern "C" u8 D_0067F1D9__00511EE4[] __asm__("D_0067F1D9");
+extern "C" u8 D_0060CF00__00511EE4[] __asm__("D_0060CF00");
+extern "C" u8 D_0060AB80__00511EE4[] __asm__("D_0060AB80");
+extern "C" u8 *D_00611080__00511EE4 __asm__("D_00611080");
+
+extern "C" void func_00511EE4(void) {
+    func_004D2D2C__00511EE4(D_00611088__00511EE4);
+    u8 buf[0x20];
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    u32 h = 0;
+    s8 *p = D_0067A308__00511EE4;
+    while (*p != 0) {
+        s32 c = *p;
+        u8 fl = D_0067F1D9__00511EE4[c];
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = ((fl & 3u) != 0 && (fl & 1u) != 0) ? (c + 0x20) : c;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__00511EE4(buf + 4, D_0067A308__00511EE4, 0x1B);
+    func_0058F980__00511EE4(buf + 4);
+    u8 *t1 = func_005147C0__00511EE4(buf, 0, D_0060CF00__00511EE4, 0x2311);
+    *(u64 *)(t1 + 0x70) |= 2ULL;
+
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    h = 0;
+    p = D_0067A318__00511EE4;
+    while (*p != 0) {
+        s32 c = *p;
+        u8 fl = D_0067F1D9__00511EE4[c];
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = ((fl & 3u) != 0 && (fl & 1u) != 0) ? (c + 0x20) : c;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__00511EE4(buf + 4, D_0067A318__00511EE4, 0x1B);
+    func_0058F980__00511EE4(buf + 4);
+    u8 *t2 = func_00510418__00511EE4(buf, D_0060AB80__00511EE4);
+    D_00611080__00511EE4 = t2;
+    *(u32 *)(t2 + 0x2C) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00511EE4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_0067A308);
 

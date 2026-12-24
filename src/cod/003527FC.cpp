@@ -61,7 +61,56 @@ extern "C" void func_00352978(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" s32 func_0058B900__003529E0(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003529E0(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003529E0(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003529E0(void *) __asm__("func_0058F980");
+extern "C" void func_0051473C__003529E0(void *) __asm__("func_0051473C");
+extern "C" void *func_0051031C__003529E0(void *) __asm__("func_0051031C");
+extern "C" s8 *D_005E2090__003529E0[] __asm__("D_005E2090");
+
+extern "C" void func_003529E0__def(void **a0, s32 a1) __asm__("func_003529E0");
+extern "C" void func_003529E0__def(void **a0, s32 a1) {
+    u8 buf[0x20];
+    s8 *s = D_005E2090__003529E0[a1];
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    u32 h = 0;
+    s8 *p = s;
+    while (*p != 0) {
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = (func_0058B900__003529E0(*p) != 0) ? func_0058B948__003529E0(*p) : *p;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__003529E0(buf + 4, s, 0x1B);
+    func_0058F980__003529E0(buf + 4);
+    func_0051473C__003529E0(buf);
+
+    s = D_005E2090__003529E0[a1];
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    h = 0;
+    p = s;
+    while (*p != 0) {
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = (func_0058B900__003529E0(*p) != 0) ? func_0058B948__003529E0(*p) : *p;
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__003529E0(buf + 4, s, 0x1B);
+    func_0058F980__003529E0(buf + 4);
+    a0[a1] = func_0051031C__003529E0(buf);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003527FC", func_003529E0);
+#endif
 
 extern "C" void func_00352C10__00352BB4(s32, s32) __asm__("func_00352C10");
 extern "C" void func_00352BB4(s32 arg0) {

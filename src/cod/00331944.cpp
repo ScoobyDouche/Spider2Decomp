@@ -1128,7 +1128,64 @@ extern "C" void func_003331A0(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 378/378 seeds, cover 1.00; arm 24/24 states, cover 0.99 */
+extern "C" void func_003B239C__003331F0(void *) __asm__("func_003B239C");
+extern "C" s32 func_0058B900__003331F0(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003331F0(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003331F0(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003331F0(void *) __asm__("func_0058F980");
+extern "C" void *func_0051473C__003331F0(void *) __asm__("func_0051473C");
+extern "C" void func_00332E7C__003331F0(void *, u32, u32, void *, void *) __asm__("func_00332E7C");
+extern "C" s32 D_005E1ED0__003331F0 __asm__("D_005E1ED0");
+extern "C" s8 D_006851F0__003331F0[0x20] __asm__("D_006851F0");
+
+extern "C" void func_003331F0(u8 *a0, u32 a1, u32 a2, u32 a3, u8 **a4) {
+    (void)a3;
+    if (D_005E1ED0__003331F0 == 0) {
+        func_003B239C__003331F0(D_006851F0__003331F0);
+        D_005E1ED0__003331F0 = 1;
+    }
+    __builtin_memcpy(D_006851F0__003331F0, a4[1], 0x20);
+    a4[1] += 0x20;
+    if (D_006851F0__003331F0[0] != 0) {
+        u64 key_q[4];
+        key_q[0] = 0;
+        key_q[1] = 0;
+        key_q[2] = 0;
+        key_q[3] = 0;
+        u8 *key = (u8 *)key_q;
+        u32 h = 0;
+        s8 *p = D_006851F0__003331F0;
+        while (*p != 0) {
+            u32 rot = (h << 5) | (h >> 27);
+            s32 c = (func_0058B900__003331F0(*p) != 0) ? func_0058B948__003331F0(*p) : *p;
+            h = rot ^ (u32)c;
+            *(u32 *)key = h;
+            p++;
+        }
+        func_0058C688__003331F0(key + 4, D_006851F0__003331F0, 0x1B);
+        func_0058F980__003331F0(key + 4);
+        *(void **)(a0 + 0x18) = func_0051473C__003331F0(key);
+    } else {
+        *(u32 *)(a0 + 0x18) = 0;
+    }
+    if (*(s8 *)(a0 + 0x2D) != 0) {
+        u32 cur = (u32)a4[1];
+        cur = (cur + 3u) & ~3u;
+        a4[1] = (u8 *)cur;
+        *(u8 **)(a0 + 0x30) = (u8 *)cur;
+        a4[1] = (u8 *)(cur + 0x18u);
+        void *sub = *(void **)(a0 + 0x30);
+        func_00332E7C__003331F0(sub, a1, a2, sub, a4);
+    } else {
+        *(u32 *)(a0 + 0x30) = 0;
+    }
+    *(u32 *)(a0 + 0) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00331944", func_003331F0);
+#endif
 
 /* m2c --context */
 extern "C" s32 * func_00139810__003333F0(s32) __asm__("func_00139810");

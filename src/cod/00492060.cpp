@@ -368,7 +368,66 @@ extern "C" void func_0049272C(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 312/312 seeds, cover 0.97; arm 24/24 states, cover 0.51 */
+extern "C" void *func_0040FCB8__00492748(void *) __asm__("func_0040FCB8");
+extern "C" void *func_00108C30__00492748(void *, s32) __asm__("func_00108C30");
+extern "C" void func_003B239C__00492748(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00492748(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u32 func_0037F440__00492748(void *, void *, void *, s32, s32, s32, void *, s32, s32, s32, f32, f32, f32) __asm__("func_0037F440");
+extern "C" u32 func_0059FD28__00492748(f32) __asm__("func_0059FD28");
+extern "C" u8 *func_0037F680__00492748(void *, u32) __asm__("func_0037F680");
+extern "C" void func_0058BA2C__00492748(void *, void *, u32) __asm__("func_0058BA2C");
+extern "C" u8 *D_005E2710__00492748 __asm__("D_005E2710");
+extern "C" u8 *D_005E20C0__00492748 __asm__("D_005E20C0");
+
+extern "C" s32 func_00492748(void *a0, u8 *a1, s32 a2) {
+    (void)a0;
+    u8 tmp[0x20];
+    f32 out = 0.0f;
+    u8 *sp = *(u8 **)(a1 + 0x104);
+    u8 *args = sp - 0x10;
+    *(u8 **)(a1 + 0x104) = args;
+    void *ent = func_0040FCB8__00492748(args);
+    if (ent == 0) {
+        func_0058BA2C__00492748(*(void **)(a1 + 0x104), &out, 4);
+        *(u8 **)(a1 + 0x104) = *(u8 **)(a1 + 0x104) + 4;
+        return 1;
+    }
+    if (a2 == 0) {
+        u8 *p = *(u8 **)(D_005E2710__00492748 + 0x1C8);
+        u8 *vt = *(u8 **)p;
+        void *ai = ((void *(*)(void *))(*(void **)(vt + 0x214)))(p + *(s16 *)(vt + 0x210));
+        void *sub = func_00108C30__00492748(ai, 0x39);
+        void *name = *(void **)(args + 4);
+        func_003B239C__00492748(tmp);
+        func_003B2608__00492748(tmp, name, 0x2F);
+        u32 id = func_0037F440__00492748(
+            *(void **)(D_005E20C0__00492748 + 0x14), sub, ent,
+            0, 0, -1, tmp, 1, 0, -1,
+            *(f32 *)(args + 0xC), *(f32 *)(args + 8), 1.0f);
+        *(f32 *)sp = (f32)id;
+        return 0;
+    }
+    u32 id = func_0059FD28__00492748(*(f32 *)sp);
+    u8 *task = func_0037F680__00492748(*(void **)(D_005E20C0__00492748 + 0x14), id);
+    if (task == 0) {
+        out = 0.0f;
+        func_0058BA2C__00492748(*(void **)(a1 + 0x104), &out, 4);
+        *(u8 **)(a1 + 0x104) = *(u8 **)(a1 + 0x104) + 4;
+        return 1;
+    }
+    if ((*(u16 *)(task + 0x5E) & 1u) == 0) {
+        return 0;
+    }
+    out = 1.0f;
+    func_0058BA2C__00492748(*(void **)(a1 + 0x104), &out, 4);
+    *(u8 **)(a1 + 0x104) = *(u8 **)(a1 + 0x104) + 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492060", func_00492748);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

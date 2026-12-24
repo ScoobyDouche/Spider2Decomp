@@ -5,7 +5,67 @@ INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F7950);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F874C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 281/281 seeds, cover 1.00; arm 24/24 states, cover 0.23 */
+extern "C" u8 *func_0040FD8C__001F8E54(void *) __asm__("func_0040FD8C");
+extern "C" f32 func_003222CC__001F8E54(void *, s32) __asm__("func_003222CC");
+extern "C" f32 func_001F071C__001F8E54(void *, s32) __asm__("func_001F071C");
+
+static inline f32 absf_001F8E54(f32 x) {
+    return (x < 0.0f) ? -x : x;
+}
+
+extern "C" f32 func_001F8E54(u8 *a0, s32 a1) {
+    if (func_0040FD8C__001F8E54(*(u8 **)(a0 + 0x100) + 0x5C) == 0) {
+        return 0.0f;
+    }
+    switch (a1) {
+    case 2:
+    case 4:
+    case 9:
+    case 12:
+    case 13:
+        return 0.0f;
+    case 5:
+    case 8:
+    case 11: {
+        f32 v = absf_001F8E54(func_003222CC__001F8E54(*(u8 **)(a0 + 0x100) + 0x54, 0));
+        return (v > 5.0f) ? 0.0f : 1.0f;
+    }
+    case 6: {
+        f32 v = absf_001F8E54(func_003222CC__001F8E54(*(u8 **)(a0 + 0x100) + 0x54, 0));
+        if (v > 5.0f) {
+            return 4.0f;
+        }
+        f32 v2 = absf_001F8E54(func_003222CC__001F8E54(*(u8 **)(a0 + 0x100) + 0x54, 0));
+        return (v2 > 2.5f) ? 2.0f : 1.0f;
+    }
+    case 10: {
+        f32 v = absf_001F8E54(func_003222CC__001F8E54(*(u8 **)(a0 + 0x100) + 0x54, 0));
+        if (v > 5.0f) {
+            return 0.0f;
+        }
+        u8 *ent = func_0040FD8C__001F8E54(*(u8 **)(a0 + 0x100) + 0x5C);
+        u8 *vt = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(vt + 0x20C)))(ent + *(s16 *)(vt + 0x208)) == 0) {
+            return 0.0f;
+        }
+        ent = func_0040FD8C__001F8E54(*(u8 **)(a0 + 0x100) + 0x5C);
+        vt = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(vt + 0x22C)))(ent + *(s16 *)(vt + 0x228)) == 0) {
+            return 0.0f;
+        }
+        return 1.0f;
+    }
+    case 3:
+    case 7:
+    default:
+        return func_001F071C__001F8E54(a0, a1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F8E54);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F905C);
 

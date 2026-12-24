@@ -5930,7 +5930,70 @@ extern "C" void func_0056D868(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056D868);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 309/309 seeds, cover 1.00; arm 24/24 states, cover 0.86 */
+extern "C" void func_0056DE7C__0056DC7C(u32, u32, f32) __asm__("func_0056DE7C");
+extern "C" f32 func_00584030__0056DC7C(f32) __asm__("func_00584030");
+extern "C" f32 func_00584220__0056DC7C(f32) __asm__("func_00584220");
+extern "C" void func_0056C720__0056DC7C(void *, void *, f32, f32) __asm__("func_0056C720");
+extern "C" void func_0056C4F4__0056DC7C(void *, void *, void *) __asm__("func_0056C4F4");
+extern "C" u8 *D_0061980C__0056DC7C __asm__("D_0061980C");
+extern "C" f32 D_006A1708__0056DC7C[3] __asm__("D_006A1708");
+
+extern "C" void func_0056DC7C(u8 *a0) {
+    u8 *node = *(u8 **)(D_0061980C__0056DC7C + 0x190);
+    while (node != 0) {
+        *(f32 *)(node + 0x04) = D_006A1708__0056DC7C[0];
+        *(f32 *)(node + 0x08) = D_006A1708__0056DC7C[1];
+        *(f32 *)(node + 0x0C) = D_006A1708__0056DC7C[2];
+        *(f32 *)(node + 0x10) = D_006A1708__0056DC7C[0];
+        *(f32 *)(node + 0x14) = D_006A1708__0056DC7C[1];
+        *(f32 *)(node + 0x18) = D_006A1708__0056DC7C[2];
+        node = *(u8 **)node;
+    }
+    func_0056DE7C__0056DC7C(*(u32 *)(a0 + 0x34), *(u32 *)(a0 + 0x38), *(f32 *)(a0 + 0x3C));
+    node = *(u8 **)(D_0061980C__0056DC7C + 0x190);
+    while (node != 0) {
+        u8 *body = *(u8 **)(node + 0x20);
+        *(f32 *)(body + 0x30) += *(f32 *)(node + 0x04);
+        *(f32 *)(body + 0x34) += *(f32 *)(node + 0x08);
+        *(f32 *)(body + 0x38) += *(f32 *)(node + 0x0C);
+        f32 ax = *(f32 *)(node + 0x10);
+        f32 ay = *(f32 *)(node + 0x14);
+        f32 az = *(f32 *)(node + 0x18);
+        f32 sq = ax * ax + ay * ay + az * az;
+        f32 len;
+#ifdef SM2_PORT
+        len = (sq <= 0.0f) ? 0.0f : __builtin_sqrtf(sq);
+#else
+        __asm__("sqrt.s %0, %1" : "=f"(len) : "f"(sq));
+#endif
+        f32 mat[16];
+        if (len < 9.999999747e-06f) {
+            for (s32 i = 0; i < 16; i++) {
+                mat[i] = 0.0f;
+            }
+            mat[0] = 1.0f;
+            mat[5] = 1.0f;
+            mat[10] = 1.0f;
+            mat[15] = 1.0f;
+        } else {
+            f32 inv = 1.0f / len;
+            f32 axis[3];
+            axis[0] = inv * ax;
+            axis[1] = inv * ay;
+            axis[2] = inv * az;
+            f32 s = func_00584030__0056DC7C(len);
+            f32 c = func_00584220__0056DC7C(len);
+            func_0056C720__0056DC7C(mat, axis, s, c);
+        }
+        func_0056C4F4__0056DC7C(body, mat, body);
+        node = *(u8 **)node;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056DC7C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 117/117 seeds, cover 0.84 */

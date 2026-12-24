@@ -1,7 +1,76 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 342/342 seeds, cover 0.82; arm 24/24 states, cover 0.52 */
+extern "C" void *func_003BABC0__0034174C(void *) __asm__("func_003BABC0");
+extern "C" u32 func_002F6DF4__0034174C(void *, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" u32 func_003BC774__0034174C(void *) __asm__("func_003BC774");
+
+extern "C" void func_0034174C(u8 *a0, u8 *a1, u32 *a2, f32 f12) {
+    if (a1 == 0 || *(void **)(a1 + 0x2C) == 0) {
+        return;
+    }
+    u8 *vt0 = *(u8 **)(a0 + 0x70);
+    f32 cur = ((f32 (*)(void *))(*(void **)(vt0 + 0x14)))(a0 + *(s16 *)(vt0 + 0x10));
+    if (func_003BABC0__0034174C(a2) == 0) {
+        u32 flags = *(u32 *)(a0 + 0x10);
+        f32 trig = *(f32 *)(*(u8 **)(a1 + 0x2C) + 0x20);
+        s32 ok = 0;
+        if ((flags & 2u) != 0) {
+            if ((flags & 0x400u) != 0) {
+                if (cur <= trig || trig <= f12) {
+                    ok = 1;
+                }
+            } else {
+                if (trig <= f12 && cur <= trig) {
+                    ok = 1;
+                }
+            }
+        } else {
+            if ((flags & 0x400u) != 0) {
+                if (trig <= cur || f12 <= trig) {
+                    ok = 1;
+                }
+            } else {
+                if (f12 <= trig && trig <= cur) {
+                    ok = 1;
+                }
+            }
+        }
+        if (ok == 0) {
+            return;
+        }
+        u8 *vt = *(u8 **)(a0 + 0x70);
+        u8 *p = ((u8 *(*)(void *))(*(void **)(vt + 0x9C)))(a0 + *(s16 *)(vt + 0x98));
+        u8 *ent = *(u8 **)p;
+        u8 *vte = *(u8 **)ent;
+        if (((s32 (*)(void *))(*(void **)(vte + 0x1C)))(ent + *(s16 *)(vte + 0x18)) == 0) {
+            return;
+        }
+        vt = *(u8 **)(a0 + 0x70);
+        p = ((u8 *(*)(void *))(*(void **)(vt + 0x9C)))(a0 + *(s16 *)(vt + 0x98));
+        ent = *(u8 **)p;
+        vte = *(u8 **)ent;
+        void *snd = ((void *(*)(void *))(*(void **)(vte + 0x24)))(ent + *(s16 *)(vte + 0x20));
+        *a2 = func_002F6DF4__0034174C(snd, *(void **)(a1 + 0x2C), -1.0f, -1.0f, -1.0f, -1.0f, -1.0f);
+    } else {
+        u8 *vt = *(u8 **)(a0 + 0x70);
+        u8 *p = ((u8 *(*)(void *))(*(void **)(vt + 0x9C)))(a0 + *(s16 *)(vt + 0x98));
+        u8 *ent = *(u8 **)p;
+        u8 *vte = *(u8 **)ent;
+        ((void (*)(void *))(*(void **)(vte + 0x24)))(ent + *(s16 *)(vte + 0x20));
+        u32 h = *a2;
+        void *s = func_003BABC0__0034174C(&h);
+        s32 alive = (s != 0) ? (func_003BC774__0034174C(s) < 4u ? 1 : 0) : 0;
+        if (alive == 0) {
+            *a2 = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_0034174C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 195/195 seeds, cover 0.85 */
@@ -279,7 +348,69 @@ LAB_00341db4:
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_00341C74);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 333/333 seeds, cover 1.00; arm 24/24 states, cover 0.35 */
+extern "C" u8 *func_00419D04__00341EAC(u32 *) __asm__("func_00419D04");
+extern "C" void func_00341958__00341EAC(void *, f32) __asm__("func_00341958");
+extern "C" void func_004F99C4__00341EAC(void *, void *) __asm__("func_004F99C4");
+extern "C" void func_00341C74__00341EAC(void *, void *, void *, s32) __asm__("func_00341C74");
+extern "C" void func_003406FC__00341EAC(void *, void *, s32, s32, f32) __asm__("func_003406FC");
+
+extern "C" void func_00341EAC(u8 *a0, s32 a1, s32 a2, f32 f12) {
+    u32 *slots = (u32 *)(a0 + 0xEC);
+    for (s32 i = 0; i < 16; i++) {
+        u32 h = slots[i];
+        void *p = func_00419D04__00341EAC(&h);
+        if (p != 0) {
+            func_00341958__00341EAC(p, f12);
+        }
+    }
+    if (*(s32 *)(a0 + 0x19C) != 0) {
+        return;
+    }
+    s32 idx = (a2 != 0) ? 0 : *(s32 *)(a0 + 0x16C);
+    u8 *main_p = 0;
+    if (idx != -1) {
+        u32 h = slots[idx];
+        main_p = func_00419D04__00341EAC(&h);
+    }
+    if (a1 == 0 && main_p != 0) {
+        func_004F99C4__00341EAC(a0 + 0x174, *(u8 **)(a0 + 0x174) + 0xCC);
+        func_00341C74__00341EAC(main_p, a0 + 0x174, a0 + 0x180, 0);
+    }
+    *(u32 *)(a0 + 0x1A8) = 0;
+    if (main_p != 0) {
+        u8 *sub = *(u8 **)(main_p + 0x14);
+        if (sub != 0) {
+            u8 *sub2 = *(u8 **)(sub + 0x30);
+            f32 v = (sub2 != 0) ? *(f32 *)(sub2 + 0x1C) : *(f32 *)(a0 + 0x1A8);
+            if (0.0f < v) {
+                *(f32 *)(a0 + 0x1A8) = v;
+            }
+        }
+    }
+    s32 extra = 0;
+    if (a2 == 0) {
+        s32 start = *(s32 *)(a0 + 0x170);
+        if (start != -1) {
+            extra = 1;
+            for (s32 i = start; i < 16; i++) {
+                u32 h = slots[i];
+                void *p = func_00419D04__00341EAC(&h);
+                if (p != 0) {
+                    func_00341C74__00341EAC(p, a0 + 0x174, a0 + 0x180, 0);
+                }
+            }
+        }
+    }
+    if ((extra != 0 || main_p != 0) && a1 == 0) {
+        func_003406FC__00341EAC(a0, a0 + 0x174, 0, 0, f12);
+    }
+    *(s32 *)(a0 + 0x1A4) = a1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_00341EAC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_0034209C);
 

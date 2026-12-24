@@ -381,7 +381,74 @@ extern "C" s32 func_004D2DE8(void *arg0) {
     return (var_18 < 0x10) ? var_18 : 0xF;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 156/156 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" s32 func_004D2DE8__004D2E74(void *) __asm__("func_004D2DE8");
+extern "C" u8 *func_004D2DC0__004D2E74(void *, s32) __asm__("func_004D2DC0");
+
+extern "C" void *func_004D2E74(u8 *a0, u64 *a1, u32 a2) {
+    u8 *cur = *(u8 **)(a0 + 4);
+    s32 lvl = *(s32 *)(a0 + 0x10);
+    u8 *update[16];
+    u8 *next = 0;
+    do {
+        for (;;) {
+            next = *(u8 **)(cur + 0x28 + lvl * 4);
+            u64 *k1 = (u64 *)next;
+            s32 cmp = 0;
+            for (s32 j = 0; j < 4; j++) {
+                if (k1[j] != a1[j]) {
+                    cmp = (a1[j] < k1[j]) ? 1 : -1;
+                    break;
+                }
+            }
+            if (cmp >= 0) {
+                break;
+            }
+            cur = next;
+        }
+        update[lvl] = cur;
+        lvl--;
+    } while (lvl >= 0);
+    s32 eq = 1;
+    u64 *nk = (u64 *)next;
+    for (s32 j = 0; j < 4; j++) {
+        if (nk[j] != a1[j]) {
+            eq = 0;
+            break;
+        }
+    }
+    if (eq != 0) {
+        *(u32 *)(next + 0x24) = *(u32 *)(next + 0x24) + 1;
+        return next;
+    }
+    s32 new_lvl = func_004D2DE8__004D2E74(a0);
+    s32 cur_max = *(s32 *)(a0 + 0x10);
+    if (cur_max < new_lvl) {
+        cur_max++;
+        *(s32 *)(a0 + 0x10) = cur_max;
+        new_lvl = cur_max;
+        update[cur_max] = *(u8 **)(a0 + 4);
+    }
+    u8 *node = func_004D2DC0__004D2E74(a0, new_lvl);
+    u64 *dst = (u64 *)node;
+    for (s32 j = 0; j < 4; j++) {
+        dst[j] = a1[j];
+    }
+    *(u32 *)(node + 0x20) = a2;
+    *(u32 *)(node + 0x24) = 1;
+    s32 l = new_lvl;
+    do {
+        u8 *u = update[l];
+        *(u8 **)(node + 0x28 + l * 4) = *(u8 **)(u + 0x28 + l * 4);
+        *(u8 **)(u + 0x28 + l * 4) = node;
+        l--;
+    } while (l >= 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D2E74);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 194/194 seeds, cover 0.88; arm 24/24 states, cover 0.47 */
