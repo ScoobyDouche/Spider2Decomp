@@ -35,7 +35,7 @@ $CC -Wl,-q -Wl,--gc-sections -o $O/sm2.elf $O/rco/*.o $O/*.o $(ls $O/vurc/*.o 2>
     -lvitaGL -lvitashark -lSceShaccCgExt -lSceShaccCg_stub -ltaihen_stub -lmathneon \
     -lSceGxm_stub -lSceDisplay_stub -lSceKernelDmacMgr_stub -lSceAppMgr_stub \
     -lSceCommonDialog_stub -lSceRtc_stub -lSceLibKernel_stub \
-    -lSceCtrl_stub -lScePower_stub -lSceSysmem_stub -lSceIofilemgr_stub -lstdc++ -lpthread -lm
+    -lSceCtrl_stub -lSceTouch_stub -lScePower_stub -lSceSysmem_stub -lSceIofilemgr_stub -lstdc++ -lpthread -lm
 vita-elf-create $O/sm2.elf $O/sm2.velf
 vita-make-fself -s -c $O/sm2.velf $O/eboot.bin
 vita-mksfoex -s TITLE_ID=SPMN00002 -d ATTRIBUTE2=12 "Spider-Man 2" $O/param.sfo

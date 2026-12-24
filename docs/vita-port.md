@@ -226,6 +226,22 @@ Install the VPK with VitaShell, then copy your own disc image of the game (NTSC-
 to `ux0:data/sm2/sm2.iso`. Saves go to `ux0:data/sm2/memcard/`. The VPK contains code derived
 from the game: keep it to yourself, like the rest of build/.
 
+The Vita shoulder buttons act as L1 and R1. Hold the left or right third of the rear
+touchpad for L2 or R2. The same regions on the front screen act as L3 and R3.
+The middle third of each panel is neutral. Multiple touches can be held together.
+
+### Native RAM alignment probe
+
+Run `sh port/vita/alignment/build.sh` to build the standalone probe with VitaSDK.
+The script checks that the ARM ELF and Vita VELF carry a 32 MiB-aligned writable load
+segment with 32 MiB of zero-filled memory. It packages `build/vita-alignment/probe.vpk`
+under its own title ID, `SM2ALGN01`. The probe needs no disc image.
+
+On hardware, launch **SM2 RAM Alignment Probe** and read `ux0:data/sm2-alignment.txt`.
+`offset=0x0` confirms the loader placed the segment at a 32 MiB boundary.
+`zero=1 writable=1` confirms the first and last bytes started at zero and accepted writes.
+The build checks the file layout. The device log is still needed to verify the loader.
+
 ## Notes
 
 - `build/` holds everything generated from the game (recompiled C, objects, binaries): never commit it.

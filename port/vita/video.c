@@ -13,6 +13,7 @@
 #include "gpu/glq.h"
 #include "gpu/glr.h"
 #include "video.h"
+#include "touch.h"
 
 #define W 960
 #define H 544
@@ -27,10 +28,15 @@ static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t ready = PTHREAD_COND_INITIALIZER;
 static int started;
 
+static SceTouchPanelInfo panels[SCE_TOUCH_PORT_MAX_NUM];
+static int sampling[SCE_TOUCH_PORT_MAX_NUM];
+
 static void controls(void) {
     SceCtrlData c;
-    memset(&c, 0, sizeof c);
-    sceCtrlPeekBufferPositive(0, &c, 1);
+    if (sceCtrlPeekBufferPositive(0, &c, 1) <= 0) {
+        c.buttons = 0;
+        c.rx = c.ry = c.lx = c.ly = 0x80;
+    }
     static const struct { u32 vita; u16 ps2; } map[] = {
         { SCE_CTRL_SELECT, 0x0001 }, { SCE_CTRL_START, 0x0008 }, { SCE_CTRL_UP, 0x0010 },
         { SCE_CTRL_RIGHT, 0x0020 }, { SCE_CTRL_DOWN, 0x0040 }, { SCE_CTRL_LEFT, 0x0080 },
@@ -38,6 +44,13 @@ static void controls(void) {
         { SCE_CTRL_CIRCLE, 0x2000 }, { SCE_CTRL_CROSS, 0x4000 }, { SCE_CTRL_SQUARE, 0x8000 } };
     u16 b = 0;
     for (unsigned i = 0; i < sizeof map / sizeof map[0]; i++) if (c.buttons & map[i].vita) b |= map[i].ps2;
+    for (unsigned port = 0; port < SCE_TOUCH_PORT_MAX_NUM; port++) {
+        SceTouchData sample;
+        if (sampling[port] && sceTouchPeek(port, &sample, 1) > 0) {
+            /* Front L3/R3, rear L2/R2. */
+            b |= touch_buttons(&panels[port], &sample, port == SCE_TOUCH_PORT_FRONT ? 0x0002 : 0x0100);
+        }
+    }
     pad_buttons = b;
     pad_sticks[0] = c.rx; pad_sticks[1] = c.ry; pad_sticks[2] = c.lx; pad_sticks[3] = c.ly;
 }
@@ -75,6 +88,11 @@ static void *render_main(void *arg) {
 
 void video_init(void) {
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
+    for (unsigned port = 0; port < SCE_TOUCH_PORT_MAX_NUM; port++) {
+        sampling[port] = sceTouchGetPanelInfo(port, &panels[port]) >= 0 &&
+                         sceTouchSetSamplingState(port, SCE_TOUCH_SAMPLING_STATE_START) >= 0;
+        if (!sampling[port]) fprintf(stderr, "Touch panel %u unavailable\n", port);
+    }
     glq_init(24u << 20);
     pthread_attr_t at;
     pthread_attr_init(&at);
