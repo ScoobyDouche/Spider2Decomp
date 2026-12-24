@@ -2322,7 +2322,56 @@ extern "C" s32 func_00318840(void *param_1,s32 param_2,s32 param_3,s32 param_4) 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00318840);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 302/302 seeds, cover 0.85; arm 24/24 states, cover 0.54 */
+extern "C" s32 func_0031116C__003189EC(void *, void *, void *, f32) __asm__("func_0031116C");
+
+extern "C" s32 func_003189EC(u8 *a0, void *a1, void *a2, f32 f12) {
+    u8 *vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x21C)))(a0 + *(s16 *)(vt + 0x218)) != 0) {
+        vt = *(u8 **)a0;
+        u8 *sub = ((u8 *(*)(void *))(*(void **)(vt + 0x224)))(a0 + *(s16 *)(vt + 0x220));
+        u8 *svt = *(u8 **)sub;
+        if (((s32 (*)(void *, void *, void *, f32))(*(void **)(svt + 0x1C)))(
+                sub + *(s16 *)(svt + 0x18), a1, a2, f12) != 0) {
+            return 1;
+        }
+    }
+    vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x20C)))(a0 + *(s16 *)(vt + 0x208)) != 0) {
+        vt = *(u8 **)a0;
+        u8 *sub = ((u8 *(*)(void *))(*(void **)(vt + 0x214)))(a0 + *(s16 *)(vt + 0x210));
+        u8 *svt = *(u8 **)sub;
+        if (((s32 (*)(void *, void *, void *, f32))(*(void **)(svt + 0x1C)))(
+                sub + *(s16 *)(svt + 0x18), a1, a2, f12) != 0) {
+            return 1;
+        }
+    }
+    vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x22C)))(a0 + *(s16 *)(vt + 0x228)) != 0) {
+        vt = *(u8 **)a0;
+        u8 *sub = ((u8 *(*)(void *))(*(void **)(vt + 0x234)))(a0 + *(s16 *)(vt + 0x230));
+        u8 *svt = *(u8 **)sub;
+        if (((s32 (*)(void *, void *, void *, f32))(*(void **)(svt + 0x1C)))(
+                sub + *(s16 *)(svt + 0x18), a1, a2, f12) != 0) {
+            return 1;
+        }
+    }
+    vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x25C)))(a0 + *(s16 *)(vt + 0x258)) != 0) {
+        vt = *(u8 **)a0;
+        u8 *sub = ((u8 *(*)(void *))(*(void **)(vt + 0x264)))(a0 + *(s16 *)(vt + 0x260));
+        u8 *svt = *(u8 **)sub;
+        if (((s32 (*)(void *, void *, void *, f32))(*(void **)(svt + 0x1C)))(
+                sub + *(s16 *)(svt + 0x18), a1, a2, f12) != 0) {
+            return 1;
+        }
+    }
+    return func_0031116C__003189EC(a0, a1, a2, f12);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003189EC);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-15: returns its value (was void; tools/voidret.py) */

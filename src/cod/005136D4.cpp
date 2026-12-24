@@ -470,7 +470,56 @@ extern "C" void func_00513CF4() {
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513CF4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 142/142 seeds, cover 0.99; arm 24/24 states, cover 0.99 */
+extern "C" u8 *func_0050869C__00513D80(s32, s32, s32, s32) __asm__("func_0050869C");
+extern "C" void func_0058C688__00513D80(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00513D80(void *) __asm__("func_0058F980");
+extern "C" u8 *D_00611D64__00513D80 __asm__("D_00611D64");
+extern "C" u8 *D_00611D70__00513D80 __asm__("D_00611D70");
+extern "C" s8 D_0067A3D8__00513D80[] __asm__("D_0067A3D8");
+extern "C" u8 D_0067F1D9__00513D80[] __asm__("D_0067F1D9");
+
+extern "C" void func_00513D80(void) {
+    u8 *tex = func_0050869C__00513D80(1, 8, 8, 0);
+    D_00611D64__00513D80 = tex;
+    u8 *pixels = *(u8 **)(*(u8 **)(tex + 0x3C) + 0xC);
+    for (s32 y = 0; y < 8; y++) {
+        u32 *row = (u32 *)(pixels + (y << 5));
+        for (s32 x = 7; x >= 0; x--) {
+            row[x] = 0x80FFFFFFu;
+        }
+    }
+    u8 buf[0x20];
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    u32 h = 0;
+    s8 *p = D_0067A3D8__00513D80;
+    while (*p != 0) {
+        s32 c = *p;
+        u8 fl = D_0067F1D9__00513D80[c];
+        u32 rot = (h << 5) | (h >> 27);
+        s32 ch = c;
+        if ((fl & 3u) != 0 && (fl & 1u) != 0) {
+            ch = c + 0x20;
+        }
+        h = rot ^ (u32)ch;
+        *(u32 *)buf = h;
+        p++;
+    }
+    func_0058C688__00513D80(buf + 4, D_0067A3D8__00513D80, 0x1B);
+    func_0058F980__00513D80(buf + 4);
+    __builtin_memcpy(D_00611D64__00513D80 + 0x80, buf, 0x20);
+    u8 *tex2 = D_00611D64__00513D80;
+    *(u64 *)(tex2 + 0x70) |= 2ULL;
+    u8 *mgr = D_00611D70__00513D80;
+    u8 *vt = *(u8 **)mgr;
+    ((void (*)(void *, void *))(*(void **)(vt + 0x24)))(mgr + *(s16 *)(vt + 0x20), tex2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005136D4", func_00513D80);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005136D4", D_0067A390);
 

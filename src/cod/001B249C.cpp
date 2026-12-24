@@ -358,7 +358,48 @@ extern "C" s32 func_001B2AE4(void **arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2AE4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 411/411 seeds, cover 0.98; arm 24/24 states, cover 0.29 */
+extern "C" void *func_003C7EA0__001B2C38(s32) __asm__("func_003C7EA0");
+extern "C" void *func_001530C4__001B2C38(void *, void *) __asm__("func_001530C4");
+extern "C" void func_00146B94__001B2C38(void *, void *) __asm__("func_00146B94");
+
+extern "C" s32 func_001B2C38(u8 *a0, void *a1, f32 f12) {
+    u8 *ent = *(u8 **)a0;
+    u8 *vt = *(u8 **)(ent + 0x150);
+    if (((s32 (*)(void *))(*(void **)(vt + 0x25C)))(ent + *(s16 *)(vt + 0x258)) != 0) {
+        return 0;
+    }
+    u8 *ent2 = *(u8 **)a0;
+    u8 *vt2 = *(u8 **)(ent2 + 0x150);
+    if (((s32 (*)(void *))(*(void **)(vt2 + 0x1EC)))(ent2 + *(s16 *)(vt2 + 0x1E8)) != 0) {
+        u8 *ent3 = *(u8 **)a0;
+        u8 *obj = (*(u32 *)(ent3 + 0x15C) != 0) ? *(u8 **)(ent3 + 0x154) : (u8 *)0;
+        u8 *ovt = *(u8 **)(obj + 0x10);
+        ((void (*)(void *, void *, f32))(*(void **)(ovt + 0xF4)))(obj + *(s16 *)(ovt + 0xF0), a1, f12);
+        return 1;
+    }
+    u8 *ent3 = *(u8 **)a0;
+    u8 *mem = (u8 *)func_003C7EA0__001B2C38(0x88);
+    u8 *obj = (u8 *)func_001530C4__001B2C38(mem, ent3);
+    u8 *ovt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *, void *))(*(void **)(ovt + 0x94)))(obj + *(s16 *)(ovt + 0x90), ent3);
+    ovt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *))(*(void **)(ovt + 0x9C)))(obj + *(s16 *)(ovt + 0x98));
+    ovt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *, void *, f32))(*(void **)(ovt + 0xF4)))(obj + *(s16 *)(ovt + 0xF0), a1, f12);
+    u8 *ent4 = *(u8 **)a0;
+    if (*(u32 *)(ent4 + 0x15C) == 0) {
+        ovt = *(u8 **)(obj + 0x10);
+        ((void (*)(void *, s32, void *))(*(void **)(ovt + 0xBC)))(obj + *(s16 *)(ovt + 0xB8), 0, a0);
+        ent4 = *(u8 **)a0;
+    }
+    func_00146B94__001B2C38(ent4, obj);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B249C", func_001B2C38);
+#endif
 
 extern "C" M2C_UNK func_00147028__001B2DA0(void *, M2C_UNK) __asm__("func_00147028");
 

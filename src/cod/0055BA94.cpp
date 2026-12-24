@@ -101,7 +101,44 @@ extern "C" u32 func_0055BBE4(s32 param_1, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BBE4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 296/296 seeds, cover 1.00; arm 24/24 states, cover 0.74 */
+extern "C" void *func_0055C2DC__0055BC5C(void) __asm__("func_0055C2DC");
+extern "C" void func_0058C0A8__0055BC5C(void *, void *) __asm__("func_0058C0A8");
+extern "C" void *func_0055C4B4__0055BC5C(void *) __asm__("func_0055C4B4");
+extern "C" void func_0058BC8C__0055BC5C(void *, void *) __asm__("func_0058BC8C");
+extern "C" void func_0055A6F4__0055BC5C(void *, void *, void *) __asm__("func_0055A6F4");
+extern "C" void func_0055AD48__0055BC5C(void *) __asm__("func_0055AD48");
+extern "C" void func_00577DB8__0055BC5C(s32, void *, void *) __asm__("func_00577DB8");
+extern "C" void func_0055AE9C__0055BC5C(void) __asm__("func_0055AE9C");
+extern "C" void func_0055AA50__0055BC5C(void) __asm__("func_0055AA50");
+extern "C" void func_0055BF34__0055BC5C(void) __asm__("func_0055BF34");
+extern "C" u8 D_00619578__0055BC5C[] __asm__("D_00619578");
+extern "C" u32 D_00619800__0055BC5C __asm__("D_00619800");
+extern "C" u8 D_0067C9E8__0055BC5C[] __asm__("D_0067C9E8");
+
+extern "C" s32 func_0055BC5C(u8 *a0) {
+    u8 buf[0x40];
+    u32 out1;
+    u32 out2;
+    __builtin_memcpy(D_00619578__0055BC5C, a0, 0x288);
+    D_00619800__0055BC5C = 2;
+    void *s1 = func_0055C2DC__0055BC5C();
+    func_0058C0A8__0055BC5C(buf, s1);
+    void *s2 = func_0055C4B4__0055BC5C(D_00619578__0055BC5C);
+    func_0058BC8C__0055BC5C(buf, s2);
+    void *s3 = func_0055C4B4__0055BC5C(a0);
+    func_0055A6F4__0055BC5C(D_0067C9E8__0055BC5C, s3, buf);
+    func_0055AD48__0055BC5C(buf);
+    func_00577DB8__0055BC5C(0, &out1, &out2);
+    func_0055AE9C__0055BC5C();
+    func_0055AA50__0055BC5C();
+    func_0055BF34__0055BC5C();
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055BA94", func_0055BC5C);
+#endif
 
 #ifdef NON_MATCHING
 extern "C" const char* func_0055C2DC__0055BDE8(void) __asm__("func_0055C2DC");

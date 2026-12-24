@@ -371,7 +371,54 @@ extern "C" void func_003126B8() {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00311600", D_00648F1C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 320/320 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void func_00312714(u8 *a0, f32 *a1, f32 *a2) {
+    f32 c1[4];
+    f32 c2[4];
+    u8 *vt = *(u8 **)a0;
+    ((void (*)(f32 *, void *))(*(void **)(vt + 0x36C)))(c1, a0 + *(s16 *)(vt + 0x368));
+    vt = *(u8 **)a0;
+    f32 r1 = ((f32 (*)(void *))(*(void **)(vt + 0x364)))(a0 + *(s16 *)(vt + 0x360));
+    vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0xAC)))(a0 + *(s16 *)(vt + 0xA8)) != 0) {
+        vt = *(u8 **)a0;
+        if (((s32 (*)(void *))(*(void **)(vt + 0x3DC)))(a0 + *(s16 *)(vt + 0x3D8)) != 0) {
+            vt = *(u8 **)a0;
+            ((void (*)(f32 *, void *))(*(void **)(vt + 0x4D4)))(c2, a0 + *(s16 *)(vt + 0x4D0));
+            vt = *(u8 **)a0;
+            f32 r2 = ((f32 (*)(void *))(*(void **)(vt + 0x4CC)))(a0 + *(s16 *)(vt + 0x4C8));
+            f32 mx = (c1[0] + c2[0]) * 0.5f;
+            f32 my = (c1[1] + c2[1]) * 0.5f;
+            f32 mz = (c1[2] + c2[2]) * 0.5f;
+            a1[0] = mx;
+            a1[1] = my;
+            a1[2] = mz;
+            f32 dx = c1[0] - mx;
+            f32 dy = c1[1] - my;
+            f32 dz = c1[2] - mz;
+            f32 d2 = dx * dx + dy * dy + dz * dz;
+            f32 dist;
+#ifdef SM2_PORT
+            dist = (d2 <= 0.0f) ? 0.0f : __builtin_sqrtf(d2);
+#else
+            __asm__("sqrt.s %0, %1" : "=f"(dist) : "f"(d2));
+#endif
+            f32 rad2 = dist + r2;
+            f32 rad1 = dist + r1;
+            f32 best = (rad1 < rad2) ? rad2 : rad1;
+            *a2 = best + 9.999999747e-05f;
+            return;
+        }
+    }
+    a1[0] = c1[0];
+    a1[1] = c1[1];
+    a1[2] = c1[2];
+    *a2 = r1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00311600", func_00312714);
+#endif
 
 extern "C" void func_003128C8(void) {
 }

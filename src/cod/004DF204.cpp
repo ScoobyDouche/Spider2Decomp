@@ -815,4 +815,63 @@ LAB_004dfd74:
 INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DFC44);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 164/164 seeds, cover 0.87; arm 24/24 states, cover 0.50 */
+extern "C" void func_004D3514__004DFE80(void *) __asm__("func_004D3514");
+
+extern "C" s32 func_004DFE80(u8 *a0, u8 *a1) {
+    u8 *sl = a0 + 4;
+    u8 *cur = *(u8 **)(sl + 8);
+    if (cur == 0) {
+        return 0;
+    }
+    s32 max_lvl = *(s32 *)(sl + 0xC);
+    u8 *update[16];
+    u8 *next = 0;
+    for (s32 lvl = max_lvl; lvl >= 0; lvl--) {
+        for (;;) {
+            next = *(u8 **)(cur + 4 + lvl * 4);
+            if (next == 0) {
+                break;
+            }
+            u64 *k1 = (u64 *)(*(u8 **)next + 0x10);
+            u64 *k2 = (u64 *)(a1 + 0x10);
+            s32 cmp = 0;
+            for (s32 j = 0; j < 4; j++) {
+                if (k1[j] != k2[j]) {
+                    cmp = (k2[j] < k1[j]) ? 1 : -1;
+                    break;
+                }
+            }
+            if (cmp >= 0) {
+                break;
+            }
+            cur = next;
+        }
+        update[lvl] = cur;
+    }
+    if (next == 0 || *(u8 **)next != a1) {
+        return 0;
+    }
+    for (s32 lvl = 0; lvl <= max_lvl; lvl++) {
+        if (*(u8 **)(update[lvl] + 4 + lvl * 4) != next) {
+            break;
+        }
+        *(u8 **)(update[lvl] + 4 + lvl * 4) = *(u8 **)(next + 4 + lvl * 4);
+    }
+    func_004D3514__004DFE80(next);
+    u8 *head = *(u8 **)(sl + 8);
+    if (*(u8 **)(head + 4 + max_lvl * 4) == 0) {
+        while (max_lvl > 0) {
+            max_lvl--;
+            if (*(u8 **)(head + 4 + max_lvl * 4) != 0) {
+                break;
+            }
+        }
+    }
+    *(s32 *)(sl + 0xC) = max_lvl;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DFE80);
+#endif

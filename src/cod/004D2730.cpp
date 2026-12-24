@@ -383,7 +383,74 @@ extern "C" s32 func_004D2DE8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D2E74);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 194/194 seeds, cover 0.88; arm 24/24 states, cover 0.47 */
+extern "C" void func_004D3514__004D3040(void *) __asm__("func_004D3514");
+
+extern "C" s32 func_004D3040(u8 *a0, u64 *a1) {
+    s32 max_lvl = *(s32 *)(a0 + 0x10);
+    u8 *cur = *(u8 **)(a0 + 4);
+    u8 *update[16];
+    u8 *next = 0;
+    s32 lvl = max_lvl;
+    do {
+        for (;;) {
+            next = *(u8 **)(cur + 0x28 + lvl * 4);
+            u64 *k1 = (u64 *)next;
+            s32 cmp = 0;
+            for (s32 j = 0; j < 4; j++) {
+                if (k1[j] != a1[j]) {
+                    cmp = (a1[j] < k1[j]) ? 1 : -1;
+                    break;
+                }
+            }
+            if (cmp >= 0) {
+                break;
+            }
+            cur = next;
+        }
+        update[lvl] = cur;
+        lvl--;
+    } while (lvl >= 0);
+    s32 eq = 1;
+    u64 *nk = (u64 *)next;
+    for (s32 j = 0; j < 4; j++) {
+        if (nk[j] != a1[j]) {
+            eq = 0;
+            break;
+        }
+    }
+    if (eq == 0) {
+        return -1;
+    }
+    s32 rc = *(s32 *)(next + 0x24) - 1;
+    *(s32 *)(next + 0x24) = rc;
+    if (rc > 0) {
+        return rc;
+    }
+    for (s32 l = 0; l <= max_lvl; l++) {
+        if (*(u8 **)(update[l] + 0x28 + l * 4) != next) {
+            break;
+        }
+        *(u8 **)(update[l] + 0x28 + l * 4) = *(u8 **)(next + 0x28 + l * 4);
+    }
+    func_004D3514__004D3040(next);
+    u8 *head = *(u8 **)(a0 + 4);
+    u8 *nil = *(u8 **)(a0 + 0);
+    if (*(u8 **)(head + 0x28 + max_lvl * 4) == nil) {
+        while (max_lvl > 0) {
+            max_lvl--;
+            if (*(u8 **)(head + 0x28 + max_lvl * 4) != nil) {
+                break;
+            }
+        }
+    }
+    *(s32 *)(a0 + 0x10) = max_lvl;
+    return rc;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3040);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 94/94 seeds, cover 0.98 */

@@ -905,7 +905,58 @@ extern "C" s32 func_003BE854(void *param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BE854);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 144/144 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" u32 func_0058C1C0__003BE934(void *) __asm__("func_0058C1C0");
+extern "C" void func_0058BA2C__003BE934(void *, void *, u32) __asm__("func_0058BA2C");
+extern "C" void func_003DB5F8__003BE934(void *, s32, s32, void *, void *, void *, void *) __asm__("func_003DB5F8");
+extern "C" void func_0058BBD4__003BE934(void *, s32, u32) __asm__("func_0058BBD4");
+extern "C" void *func_003BFF40__003BE934(s32) __asm__("func_003BFF40");
+extern "C" u32 D_005E3960__003BE934 __asm__("D_005E3960");
+extern "C" u8 D_0065C3B8__003BE934[] __asm__("D_0065C3B8");
+extern "C" u8 D_005E3968__003BE934[] __asm__("D_005E3968");
+extern "C" u8 D_005E39A8__003BE934[] __asm__("D_005E39A8");
+extern "C" u8 D_005E39F8__003BE934[] __asm__("D_005E39F8");
+extern "C" u8 D_005E3C00__003BE934[] __asm__("D_005E3C00");
+extern "C" u8 D_00685C30__003BE934[] __asm__("D_00685C30");
+extern "C" u8 D_00685C00__003BE934[] __asm__("D_00685C00");
+extern "C" u8 D_00685C10__003BE934[] __asm__("D_00685C10");
+extern "C" u8 D_00685C20__003BE934[] __asm__("D_00685C20");
+extern "C" u8 D_0065C3D0__003BE934[] __asm__("D_0065C3D0");
+
+extern "C" void func_003BE934(void) {
+    u8 buf[0x20];
+    D_005E3960__003BE934 = 0;
+    u32 len1 = func_0058C1C0__003BE934(D_0065C3B8__003BE934);
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    func_0058BA2C__003BE934(buf, D_0065C3B8__003BE934, len1);
+    __builtin_memcpy(D_005E3968__003BE934, buf, 0x20);
+    *(void **)(D_005E3968__003BE934 + 0x30) = D_005E3C00__003BE934;
+    *(u32 *)(D_005E3968__003BE934 + 0x20) = 4;
+    *(u32 *)(D_005E3968__003BE934 + 0x24) = 1;
+    *(void **)(D_005E3968__003BE934 + 0x28) = D_005E39A8__003BE934;
+    func_003DB5F8__003BE934(
+        D_005E39A8__003BE934, 0, 0,
+        D_00685C30__003BE934, D_00685C00__003BE934, D_00685C10__003BE934, D_00685C20__003BE934);
+    func_0058BBD4__003BE934(D_005E3C00__003BE934, 0, 0x44);
+    *(void **)(D_005E3C00__003BE934 + 4) = func_003BFF40__003BE934(0x4B0);
+    void *p2 = func_003BFF40__003BE934(0x4B0);
+    *(u32 *)(D_005E3C00__003BE934 + 0) = 0;
+    *(void **)(D_005E3C00__003BE934 + 0x10) = D_005E39F8__003BE934;
+    *(void **)(D_005E3C00__003BE934 + 8) = p2;
+    *(u32 *)(D_005E3C00__003BE934 + 0xC) = 0;
+    u32 len2 = func_0058C1C0__003BE934(D_0065C3D0__003BE934);
+    for (s32 k = 0; k < 0x20; k++) {
+        buf[k] = 0;
+    }
+    func_0058BA2C__003BE934(buf, D_0065C3D0__003BE934, len2);
+    __builtin_memcpy(D_005E39F8__003BE934, buf, 0x20);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BE934);
+#endif
 
 extern "C" s32 D_005E3960;
 

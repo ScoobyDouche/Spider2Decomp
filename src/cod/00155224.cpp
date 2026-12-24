@@ -1,7 +1,61 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 282/282 seeds, cover 0.96; arm 24/24 states, cover 0.58 */
+extern "C" u8 *func_0014BB68__00155224(void) __asm__("func_0014BB68");
+extern "C" void func_00152378__00155224(void *, void *, void *) __asm__("func_00152378");
+extern "C" s32 func_00302E54__00155224(void *) __asm__("func_00302E54");
+extern "C" void func_003B2608__00155224(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__00155224(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" u8 D_006295A8__00155224[] __asm__("D_006295A8");
+
+extern "C" void func_00155224(u8 *a0, void *a1, void *a2) {
+    u8 *g = func_0014BB68__00155224();
+    *(f32 *)(a0 + 0x54) = *(f32 *)(g + 4);
+    func_00152378__00155224(a0, a1, a2);
+    u8 *vt = *(u8 **)(a0 + 0x10);
+    u8 *ent = ((u8 *(*)(void *))(*(void **)(vt + 0x6C)))(a0 + *(s16 *)(vt + 0x68));
+    u8 *evt = *(u8 **)ent;
+    if (((s32 (*)(void *))(*(void **)(evt + 0x22C)))(ent + *(s16 *)(evt + 0x228)) != 0) {
+        vt = *(u8 **)(a0 + 0x10);
+        ent = ((u8 *(*)(void *))(*(void **)(vt + 0x6C)))(a0 + *(s16 *)(vt + 0x68));
+        evt = *(u8 **)ent;
+        void *phys = ((void *(*)(void *))(*(void **)(evt + 0x234)))(ent + *(s16 *)(evt + 0x230));
+        if (func_00302E54__00155224(phys) == 0) {
+            vt = *(u8 **)(a0 + 0x10);
+            ent = ((u8 *(*)(void *))(*(void **)(vt + 0x6C)))(a0 + *(s16 *)(vt + 0x68));
+            evt = *(u8 **)ent;
+            u8 *phys2 = ((u8 *(*)(void *))(*(void **)(evt + 0x234)))(ent + *(s16 *)(evt + 0x230));
+            if ((*(u32 *)(phys2 + 0xC) & 0x80000u) != 0) {
+                a0[0x50] = 0;
+                a0[0x51] = 1;
+            } else {
+                a0[0x51] = 0;
+                vt = *(u8 **)(a0 + 0x10);
+                void *anim = ((void *(*)(void *))(*(void **)(vt + 0x64)))(a0 + *(s16 *)(vt + 0x60));
+                u8 tmp[0x20];
+                func_003B2608__00155224(tmp, D_006295A8__00155224, 1);
+                s32 res = func_00106CC4__00155224(anim, tmp, 2, 0x801, 0, 0, 0, 0, 1);
+                a0[0x50] = (res != 0) ? (u8)1 : (u8)0;
+            }
+            a0[0x53] = 0;
+            a0[0x52] = 0;
+            return;
+        }
+    }
+    vt = *(u8 **)(a0 + 0x10);
+    ent = ((u8 *(*)(void *))(*(void **)(vt + 0x6C)))(a0 + *(s16 *)(vt + 0x68));
+    evt = *(u8 **)ent;
+    ((void (*)(void *, s32))(*(void **)(evt + 0x474)))(ent + *(s16 *)(evt + 0x470), 2);
+    a0[0x50] = 0;
+    a0[0x51] = 0;
+    a0[0x53] = 0;
+    a0[0x52] = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00155224", func_00155224);
+#endif
 
 /* m2c --context */
 extern "C" void func_001523A8__001553C4(void *, s32, s32) __asm__("func_001523A8");

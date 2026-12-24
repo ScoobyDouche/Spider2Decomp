@@ -3634,7 +3634,53 @@ extern "C" void func_001BC4C0(void) {
     func_001BC39C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 216/216 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void *func_003BABC0__001BC4DC(void *, void *) __asm__("func_003BABC0");
+extern "C" u32 func_003BC774__001BC4DC(void *) __asm__("func_003BC774");
+extern "C" void func_001BC30C__001BC4DC(void *, void *) __asm__("func_001BC30C");
+extern "C" s32 func_0058E6C8__001BC4DC(void) __asm__("func_0058E6C8");
+extern "C" void *func_002380B4__001BC4DC(void *, void *) __asm__("func_002380B4");
+extern "C" void func_00239200__001BC4DC(void *, void *, f32, f32) __asm__("func_00239200");
+extern "C" void func_00239298__001BC4DC(void *, void *, f32, f32) __asm__("func_00239298");
+
+extern "C" void func_001BC4DC(u8 *a0, u8 *a1, f32 f12) {
+    u8 *p = *(u8 **)(*(u8 **)(a1 + 8) + 0x6C);
+    u8 *vt = *(u8 **)p;
+    s32 ok = 0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x1C)))(p + *(s16 *)(vt + 0x18)) != 0) {
+        p = *(u8 **)(*(u8 **)(a1 + 8) + 0x6C);
+        vt = *(u8 **)p;
+        void *res = ((void *(*)(void *))(*(void **)(vt + 0x24)))(p + *(s16 *)(vt + 0x20));
+        u32 key = *(u32 *)(a0 + 4);
+        void *found = func_003BABC0__001BC4DC(&key, res);
+        if (found != 0 && func_003BC774__001BC4DC(found) < 4u) {
+            ok = 1;
+        }
+    }
+    if (!ok) {
+        func_001BC30C__001BC4DC(a0, a1);
+        return;
+    }
+    f32 t = *(f32 *)(a0 + 8) - f12;
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    *(f32 *)(a0 + 8) = t;
+    if (*(f32 *)(a0 + 8) <= 0.0f) {
+        f32 r1 = ((f32)func_0058E6C8__001BC4DC() * 9.313225746e-10f - 1.0f) * 0.02500000037f + 0.1000000015f;
+        *(f32 *)(a0 + 8) = r1;
+        f32 r2 = ((f32)func_0058E6C8__001BC4DC() * 9.313225746e-10f - 1.0f) * 0.3000000119f + 0.6999999881f;
+        f32 dur = *(f32 *)(a0 + 8);
+        void *ctrl = *(void **)(a1 + 4);
+        void *h = func_002380B4__001BC4DC(ctrl, *(void **)(a1 + 8));
+        func_00239200__001BC4DC(ctrl, h, r2, dur);
+        func_00239298__001BC4DC(ctrl, h, r2, dur);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001BC4DC);
+#endif
 
 struct Unk001BC698_S { int a, b; };
 extern "C" Unk001BC698_S* func_001BC698(Unk001BC698_S* s) { s->b = 0; return s; }

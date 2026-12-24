@@ -917,7 +917,55 @@ extern "C" void func_00571CBC(B57b *a) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D488);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 278/278 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void *func_00571BDC__00571D08(void) __asm__("func_00571BDC");
+
+extern "C" void func_00571D08(f32 *a0, f32 *a1) {
+    u8 *obj = (u8 *)func_00571BDC__00571D08();
+    __builtin_memcpy(obj + 0xCC, a1, 12);
+    __builtin_memcpy(obj + 0xC0, a0, 12);
+    f32 *v1 = (f32 *)(obj + 0xC0);
+    f32 len2_1 = v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2];
+    f32 len1;
+#ifdef SM2_PORT
+    len1 = (len2_1 <= 0.0f) ? 0.0f : __builtin_sqrtf(len2_1);
+#else
+    __asm__("sqrt.s %0, %1" : "=f"(len1) : "f"(len2_1));
+#endif
+    if (len1 <= 1.192092896e-07f) {
+        v1[0] = 0.0f;
+        v1[1] = 0.0f;
+        v1[2] = 0.0f;
+    } else {
+        f32 inv = 1.0f / len1;
+        v1[0] *= inv;
+        v1[1] *= inv;
+        v1[2] *= inv;
+    }
+    f32 *v2 = (f32 *)(obj + 0xCC);
+    f32 len2_2 = v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2];
+    f32 len2;
+#ifdef SM2_PORT
+    len2 = (len2_2 <= 0.0f) ? 0.0f : __builtin_sqrtf(len2_2);
+#else
+    __asm__("sqrt.s %0, %1" : "=f"(len2) : "f"(len2_2));
+#endif
+    if (len2 <= 1.192092896e-07f) {
+        v2[0] = 0.0f;
+        v2[1] = 0.0f;
+        v2[2] = 0.0f;
+    } else {
+        f32 inv = 1.0f / len2;
+        v2[0] *= inv;
+        v2[1] *= inv;
+        v2[2] *= inv;
+    }
+    *(u64 *)obj |= 0x000FC00000000000ULL;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571D08);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 114/114 seeds, cover 0.98 */

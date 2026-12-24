@@ -367,7 +367,46 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00403D84);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00403408", D_006622DC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 315/315 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void func_0041561C__00404304(void *, void *, void *) __asm__("func_0041561C");
+extern "C" void func_00448EA0__00404304(void *, void *, void *, f32) __asm__("func_00448EA0");
+extern "C" f32 D_006864E0__00404304[] __asm__("D_006864E0");
+extern "C" f32 D_00686500__00404304[] __asm__("D_00686500");
+
+extern "C" void func_00404304(f32 *a0, f32 *a1, void *a2) {
+    f32 quat[4];
+    f32 diff[3];
+    quat[0] = 1.0f;
+    quat[1] = 0.0f;
+    quat[2] = 0.0f;
+    quat[3] = 0.0f;
+    diff[0] = a0[3] - a0[0];
+    diff[1] = a0[4] - a0[1];
+    diff[2] = a0[5] - a0[2];
+    func_0041561C__00404304(D_006864E0__00404304, diff, quat);
+    func_00448EA0__00404304(a2, a0, quat, 1.0f);
+    a1[6] = a0[6];
+    a1[0] = D_00686500__00404304[0];
+    a1[1] = D_00686500__00404304[1];
+    a1[2] = D_00686500__00404304[2];
+    f32 dx = a0[3] - a0[0];
+    f32 dy = a0[4] - a0[1];
+    f32 dz = a0[5] - a0[2];
+    f32 len2 = dx * dx + dy * dy + dz * dz;
+    f32 len;
+#ifdef SM2_PORT
+    len = (len2 <= 0.0f) ? 0.0f : __builtin_sqrtf(len2);
+#else
+    __asm__("sqrt.s %0, %1" : "=f"(len) : "f"(len2));
+#endif
+    a1[3] = len * D_006864E0__00404304[0];
+    a1[4] = len * D_006864E0__00404304[1];
+    a1[5] = len * D_006864E0__00404304[2];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00404304);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00404480);
 

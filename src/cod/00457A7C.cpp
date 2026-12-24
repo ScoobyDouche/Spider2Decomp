@@ -2255,7 +2255,55 @@ LAB_0045c448:
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045C1F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 144/144 seeds, cover 0.80; arm 24/24 states, cover 1.00 */
+extern "C" void func_001395AC__0045C470(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0045C470(s32) __asm__("func_00139810");
+
+extern "C" void *func_0045C470(u8 *a0, u8 *a1) {
+    if (a0 == a1) {
+        return a0;
+    }
+    u8 *dst_end = *(u8 **)(a0 + 4);
+    u8 *dst = *(u8 **)dst_end;
+    u8 *src_end = *(u8 **)(a1 + 4);
+    u8 *src = *(u8 **)src_end;
+    while (dst != dst_end && src != src_end) {
+        __builtin_memcpy(dst + 8, src + 8, 12);
+        dst = *(u8 **)dst;
+        src = *(u8 **)src;
+    }
+    if (src == src_end) {
+        while (dst != dst_end) {
+            u8 *cur = dst;
+            u8 *next = *(u8 **)cur;
+            u8 *prev = *(u8 **)(cur + 4);
+            *(u8 **)(prev + 0) = next;
+            *(u8 **)(next + 4) = prev;
+            if (cur != 0) {
+                func_001395AC__0045C470(cur, 0x14u);
+            }
+            dst = next;
+        }
+    } else {
+        while (src != src_end) {
+            u8 *node = (u8 *)func_00139810__0045C470(0x14);
+            if (node + 8 != 0) {
+                __builtin_memcpy(node + 8, src + 8, 12);
+            }
+            u8 *prev = *(u8 **)(dst_end + 4);
+            *(u8 **)(node + 0) = dst_end;
+            *(u8 **)(node + 4) = prev;
+            *(u8 **)(prev + 0) = node;
+            *(u8 **)(dst_end + 4) = node;
+            src = *(u8 **)src;
+        }
+    }
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045C470);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__0045C600(void *, s32) __asm__("func_001395AC");

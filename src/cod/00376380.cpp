@@ -1023,7 +1023,50 @@ extern "C" void func_00378914(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 148/148 seeds, cover 1.00; arm 24/24 states, cover 1.00 */
+extern "C" void *func_0034AA94__00378A1C(void *, s32) __asm__("func_0034AA94");
+extern "C" void *func_0034A930__00378A1C(void *, void *) __asm__("func_0034A930");
+extern "C" void *func_0034A9DC__00378A1C(void *, void *) __asm__("func_0034A9DC");
+extern "C" void func_00457AB0__00378A1C(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00378764__00378A1C(void *, u32, f32) __asm__("func_00378764");
+extern "C" u8 D_006553A8__00378A1C[] __asm__("D_006553A8");
+extern "C" u8 D_006553C0__00378A1C[] __asm__("D_006553C0");
+extern "C" u8 D_006553D8__00378A1C[] __asm__("D_006553D8");
+extern "C" u8 D_006553F0__00378A1C[] __asm__("D_006553F0");
+extern "C" u8 D_00655408__00378A1C[] __asm__("D_00655408");
+extern "C" u8 D_00655420__00378A1C[] __asm__("D_00655420");
+extern "C" u8 D_00655438__00378A1C[] __asm__("D_00655438");
+extern "C" u8 D_00655450__00378A1C[] __asm__("D_00655450");
+extern "C" u8 D_00655468__00378A1C[] __asm__("D_00655468");
+extern "C" u8 D_00653A10__00378A1C[] __asm__("D_00653A10");
+extern "C" u8 D_00652048__00378A1C[] __asm__("D_00652048");
+
+extern "C" void func_00378A1C(u8 *a0, void *a1) {
+    *(void **)(a0 + 8) = func_0034AA94__00378A1C(a1, 7);
+    *(void **)(a0 + 0xC) = func_0034A930__00378A1C(a1, D_006553A8__00378A1C);
+    *(void **)(a0 + 0x10) = func_0034A930__00378A1C(a1, D_006553C0__00378A1C);
+    *(void **)(a0 + 0x14) = func_0034A930__00378A1C(a1, D_006553D8__00378A1C);
+    *(void **)(a0 + 0x18) = func_0034A9DC__00378A1C(a1, D_006553F0__00378A1C);
+    *(void **)(a0 + 0x1C) = func_0034A9DC__00378A1C(a1, D_00655408__00378A1C);
+    *(void **)(a0 + 0x20) = func_0034A9DC__00378A1C(a1, D_00655420__00378A1C);
+    *(void **)(a0 + 0x24) = func_0034A9DC__00378A1C(a1, D_00655438__00378A1C);
+    *(void **)(a0 + 0x28) = func_0034A9DC__00378A1C(a1, D_00655450__00378A1C);
+    *(void **)(a0 + 0x2C) = func_0034A9DC__00378A1C(a1, D_00655468__00378A1C);
+    u8 s[0x10];
+    func_00457AB0__00378A1C(s, D_00653A10__00378A1C, -1);
+    u8 *p1c = *(u8 **)(a0 + 0x1C);
+    u8 *vt1 = *(u8 **)(p1c + 0x4C);
+    ((void (*)(void *, void *))(*(void **)(vt1 + 0xF4)))(p1c + *(s16 *)(vt1 + 0xF0), s);
+    func_00457AB0__00378A1C(s, D_00652048__00378A1C, -1);
+    u8 *p28 = *(u8 **)(a0 + 0x28);
+    u8 *vt2 = *(u8 **)(p28 + 0x4C);
+    ((void (*)(void *, void *))(*(void **)(vt2 + 0xF4)))(p28 + *(s16 *)(vt2 + 0xF0), s);
+    func_00378764__00378A1C(a0, 0xFF3CB43Cu, 1.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00378A1C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 93/93 seeds, cover 0.84 */

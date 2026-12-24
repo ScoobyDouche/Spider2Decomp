@@ -134,7 +134,65 @@ extern "C" float func_00323B54(void *param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00323B54);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 366/366 seeds, cover 1.00; arm 24/24 states, cover 0.17 */
+extern "C" f32 func_00315DAC__00323E28(void *) __asm__("func_00315DAC");
+
+extern "C" f32 func_00323E28(u8 *a0) {
+    if ((*(u32 *)(a0 + 0x11C) & 2u) == 0) {
+        return *(f32 *)(a0 + 0x118);
+    }
+    *(f32 *)(a0 + 0x118) = func_00315DAC__00323E28(a0);
+    u8 *lst = *(u8 **)(a0 + 0x10C);
+    s32 nonempty = 0;
+    if (lst != 0) {
+        u8 *head = *(u8 **)(lst + 4);
+        u8 *cur = *(u8 **)head;
+        u32 cnt = 0;
+        while (cur != head) {
+            cur = *(u8 **)cur;
+            cnt++;
+        }
+        nonempty = (cnt != 0) ? 1 : 0;
+    }
+    if (nonempty != 0) {
+        u8 *lst2 = *(u8 **)(a0 + 0x10C);
+        u8 *end = *(u8 **)(lst2 + 4);
+        u8 *it = *(u8 **)end;
+        while (it != end) {
+            u8 *child = *(u8 **)(it + 8);
+            f32 p1[4];
+            f32 p2[4];
+            u8 *cvt = *(u8 **)child;
+            ((void (*)(f32 *, void *))(*(void **)(cvt + 0x4D4)))(p1, child + *(s16 *)(cvt + 0x4D0));
+            u8 *avt = *(u8 **)a0;
+            ((void (*)(f32 *, void *))(*(void **)(avt + 0x4D4)))(p2, a0 + *(s16 *)(avt + 0x4D0));
+            f32 dx = p1[0] - p2[0];
+            f32 dy = p1[1] - p2[1];
+            f32 dz = p1[2] - p2[2];
+            f32 d2 = dx * dx + dy * dy + dz * dz;
+            f32 dist;
+#ifdef SM2_PORT
+            dist = (d2 <= 0.0f) ? 0.0f : __builtin_sqrtf(d2);
+#else
+            __asm__("sqrt.s %0, %1" : "=f"(dist) : "f"(d2));
+#endif
+            cvt = *(u8 **)child;
+            f32 r = ((f32 (*)(void *))(*(void **)(cvt + 0x4CC)))(child + *(s16 *)(cvt + 0x4C8));
+            f32 tot = dist + r;
+            if (*(f32 *)(a0 + 0x118) < tot) {
+                *(f32 *)(a0 + 0x118) = tot;
+            }
+            it = *(u8 **)it;
+        }
+        *(f32 *)(a0 + 0x118) = *(f32 *)(a0 + 0x118) * 1.100000024f;
+    }
+    *(u32 *)(a0 + 0x11C) &= ~2u;
+    return *(f32 *)(a0 + 0x118);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00323E28);
+#endif
 
 extern "C" M2C_UNK func_00315DE4__00323FCC(void *) __asm__("func_00315DE4");
 

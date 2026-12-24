@@ -984,7 +984,51 @@ extern "C" void func_0033A5C4(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00338BBC", D_00649ECC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 297/297 seeds, cover 0.97; arm 24/24 states, cover 0.97 */
+extern "C" s32 func_00302E54__0033A688(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__0033A688(void *) __asm__("func_0030AD58");
+extern "C" void func_002FFD34__0033A688(void *, f32) __asm__("func_002FFD34");
+extern "C" u8 D_006855E8__0033A688[] __asm__("D_006855E8");
+
+extern "C" void func_0033A688(u8 *a0, u32 a1, f32 *a2, f32 f12) {
+    (void)a1;
+    u8 *vt = *(u8 **)a0;
+    if (((s32 (*)(void *))(*(void **)(vt + 0x22C)))(a0 + *(s16 *)(vt + 0x228)) == 0) {
+        return;
+    }
+    if (!(0.0f < f12)) {
+        return;
+    }
+    f32 vec[3];
+    vec[0] = f12 * a2[0];
+    vec[1] = f12 * a2[1];
+    vec[2] = f12 * a2[2];
+    u8 *vt2 = *(u8 **)a0;
+    void *phys = ((void *(*)(void *))(*(void **)(vt2 + 0x234)))(a0 + *(s16 *)(vt2 + 0x230));
+    if (func_00302E54__0033A688(phys) != 0) {
+        if ((*(u32 *)(a0 + 8) & 0x10000000u) != 0) {
+            func_0030AD58__0033A688(a0);
+        }
+        u8 *m = *(u8 **)(a0 + 0x30);
+        if (0.8000000119f < *(f32 *)(m + 0x14)) {
+            if (vec[1] < 5.0f) {
+                vec[1] = 5.0f;
+            }
+        }
+    }
+    u8 *vt3 = *(u8 **)a0;
+    u8 *phys2 = ((u8 *(*)(void *))(*(void **)(vt3 + 0x234)))(a0 + *(s16 *)(vt3 + 0x230));
+    u8 *pvt = *(u8 **)phys2;
+    ((void (*)(void *, f32 *, s32, void *, s32))(*(void **)(pvt + 0x64)))(
+        phys2 + *(s16 *)(pvt + 0x60), vec, 1, D_006855E8__0033A688, 0);
+    u8 *vt4 = *(u8 **)a0;
+    void *phys3 = ((void *(*)(void *))(*(void **)(vt4 + 0x234)))(a0 + *(s16 *)(vt4 + 0x230));
+    func_002FFD34__0033A688(phys3, 1.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00338BBC", func_0033A688);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0__0033A7FC(void *, s32) __asm__("func_003C7EF0");
 

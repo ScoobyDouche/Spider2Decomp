@@ -1,7 +1,86 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 339/339 seeds, cover 1.00; arm 24/24 states, cover 0.17 */
+extern "C" void func_0038D814__0035686C(void *, void *, s32) __asm__("func_0038D814");
+extern "C" void func_0038BF2C__0035686C(void *) __asm__("func_0038BF2C");
+extern "C" void func_003EB4E4__0035686C(void *, s32) __asm__("func_003EB4E4");
+extern "C" void func_0038C058__0035686C(void *) __asm__("func_0038C058");
+extern "C" u32 D_00609160__0035686C __asm__("D_00609160");
+extern "C" u8 D_00652588__0035686C[] __asm__("D_00652588");
+extern "C" u8 D_00652598__0035686C[] __asm__("D_00652598");
+extern "C" void *D_005E20CC__0035686C __asm__("D_005E20CC");
+extern "C" u8 *D_00608314__0035686C __asm__("D_00608314");
+
+extern "C" void func_0035686C(u8 *a0, s32 a1) {
+    s32 st = *(s32 *)(a0 + 0x50);
+    if (st == 7) {
+        return;
+    }
+    if (a1 != -1) {
+        *(s32 *)(a0 + 0x50) = a1;
+    } else {
+        if (st == 8) {
+            u8 *p = *(u8 **)(*(u8 **)(a0 + 0xC) + 8);
+            *(s32 *)(a0 + 0x50) = (*(u32 *)(p + 0x98) != 0) ? 5 : 4;
+        }
+        if (*(s32 *)(a0 + 0x50) == 4) {
+            a0[0x74] = 1;
+        }
+        *(s32 *)(a0 + 0x50) = *(s32 *)(a0 + 0x50) + 1;
+    }
+    switch (*(s32 *)(a0 + 0x50)) {
+    case 1: {
+        u8 *vt = *(u8 **)(a0 + 0x3C);
+        ((void (*)(void *, s32))(*(void **)(vt + 0x24)))(a0 + *(s16 *)(vt + 0x20), 0);
+        break;
+    }
+    case 2:
+        if (D_00609160__0035686C == 0) {
+            func_0038D814__0035686C(D_00652588__0035686C, D_00652588__0035686C, 0);
+            func_0038D814__0035686C(D_00652598__0035686C, D_00652598__0035686C, 0);
+            u8 *vt = *(u8 **)(a0 + 0x3C);
+            ((void (*)(void *))(*(void **)(vt + 0x3C)))(a0 + *(s16 *)(vt + 0x38));
+            func_0035686C(a0, -1);
+        }
+        break;
+    case 3:
+        func_0038BF2C__0035686C(D_005E20CC__0035686C);
+        a0[0x75] = 0;
+        break;
+    case 4: {
+        u8 *p = *(u8 **)(*(u8 **)(a0 + 0xC));
+        if (*(s8 *)(p + 0x74) != 0) {
+            func_0035686C(a0, 7);
+        } else {
+            func_0035686C(a0, 5);
+        }
+        break;
+    }
+    case 5: {
+        func_003EB4E4__0035686C(*(void **)(D_00608314__0035686C + 0x138), 1);
+        u8 *vt = *(u8 **)(a0 + 0x3C);
+        ((void (*)(void *, s32))(*(void **)(vt + 0x24)))(a0 + *(s16 *)(vt + 0x20), 1);
+        break;
+    }
+    case 6: {
+        u8 *vt = *(u8 **)(a0 + 0x3C);
+        ((void (*)(void *, s32))(*(void **)(vt + 0x24)))(a0 + *(s16 *)(vt + 0x20), 3);
+        break;
+    }
+    case 7:
+        if (*(s8 *)(a0 + 0x75) != 0) {
+            func_0038C058__0035686C(D_005E20CC__0035686C);
+        }
+        break;
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035686C", func_0035686C);
+#endif
 
 extern "C" void func_00351CE0__00356A20(void *, s32) __asm__("func_00351CE0");
 extern "C" void func_0038BFD4__00356A20(s32) __asm__("func_0038BFD4");
