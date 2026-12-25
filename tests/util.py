@@ -12,7 +12,7 @@ def function_cpp(name, unit):
     t = (ROOT / f"src/cod/{unit}.cpp").read_text()
     addr = name[5:]
     decls = [l for l in t.splitlines() if l.startswith("extern") and f"__{addr}" in l and l.rstrip().endswith(";")]
-    m = re.search(rf'^extern "C" [^\n;]*\b{name}\([^)]*\)\s*\{{\n.*?^\}}\n', t, re.M | re.S)
+    m = re.search(rf'^extern "C" [^\n;]*\b{name}\([^;{{}}]*\)\s*\{{\n.*?^\}}\n', t, re.M | re.S)
     return "\n".join(decls) + "\n\n" + m.group(0)
 
 

@@ -1054,7 +1054,44 @@ extern "C" void func_003B772C(u8 *self, u8 *parent) {
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B772C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003B729C__003B7810(void *, void *, s32, u32 *) __asm__("func_003B729C");
+extern "C" void func_003B772C__003B7810(void *, void *) __asm__("func_003B772C");
+
+extern "C" void func_003B7810(u8 *self) {
+    struct Group {
+        u32 id;
+        s32 count;
+        u32 *slots;
+    };
+    struct Node {
+        Node *next;
+        Node *prev;
+        u8 *child;
+    };
+    Group **groups = (Group **)(self + 0x20);
+    for (s32 i = 0; i < *(s32 *)(self + 0x1C); ++i) {
+        for (s32 j = 0; j < (*groups)[i].count; ++j)
+            (*groups)[i].slots[j] = 0;
+    }
+
+    Node **children = (Node **)(self + 0x18);
+    Node *end = *children;
+    if (end->next != end) {
+        for (Node *node = end->next; node != end; node = node->next) {
+            u8 *child = node->child;
+            Group *group = *groups + *(u32 *)(child + 0x28);
+            func_003B729C__003B7810(self, child, group->count, group->slots);
+        }
+        for (Node *it = (*children)->next; it != end; it = it->next)
+            func_003B772C__003B7810(self, it->child);
+    }
+    *(u32 *)(self + 4) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B7810);
+#endif
 
 extern "C" s64 *func_003B7960(void *arg0, s64 *arg1) {
     s32 i;

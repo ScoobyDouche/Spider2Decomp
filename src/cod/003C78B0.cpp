@@ -1423,7 +1423,28 @@ extern "C" void func_003C9804(u8 *last, u64 val) {
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C9804);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_003AB3CC__003C986C(const void *, const void *) __asm__("func_003AB3CC");
+extern "C" void func_003C9804__003C986C(u8 *, u64, s32) __asm__("func_003C9804");
+
+extern "C" void func_003C986C(u8 *first, u8 *last, s32 context) {
+    if (first == last) return;
+    for (u8 *it = first + 8; it != last; it += 8) {
+        u64 value;
+        M2C_UCOPY(&value, 0, it, 0, 8);
+        if (func_003AB3CC__003C986C(&value, first)) {
+            for (u8 *dst = it; dst > first; dst -= 8)
+                M2C_UCOPY(dst, 0, dst - 8, 0, 8);
+            M2C_UCOPY(first, 0, &value, 0, 8);
+        } else {
+            func_003C9804__003C986C(it, value, context);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C986C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 18/18 seeds, cover 1.00 */

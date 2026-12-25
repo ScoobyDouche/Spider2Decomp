@@ -1113,7 +1113,36 @@ extern "C" void func_005722EC(s32 arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 D_0061AF90__00572348[] __asm__("D_0061AF90");
+extern "C" u8 *D_0061AFBC__00572348 __asm__("D_0061AFBC");
+extern "C" s32 func_00576FE8__00572348(void *) __asm__("func_00576FE8");
+extern "C" s32 func_00577000__00572348(void *, s32) __asm__("func_00577000");
+extern "C" s32 func_00576E28__00572348(void *, s32) __asm__("func_00576E28");
+
+typedef void (*VisitHandle_00572348)(s32);
+
+extern "C" u32 func_00572348__def(VisitHandle_00572348 visit) __asm__("func_00572348");
+extern "C" u32 func_00572348__def(VisitHandle_00572348 visit) {
+    u8 *pool = D_0061AF90__00572348;
+    // The original starts at zero and compares unsigned byte values.
+    u32 minimum = 0;
+    s32 handle = func_00576FE8__00572348(pool);
+    while (handle != -1) {
+        s32 next = func_00577000__00572348(pool, handle);
+        s32 index = func_00576E28__00572348(pool, handle);
+        u8 *entry = index == -1 ? 0 : D_0061AFBC__00572348 + index * 0xC0;
+        if (visit) visit(handle);
+        u32 value = entry[0x98];
+        if (value < minimum) minimum = value;
+        handle = next;
+    }
+    return minimum;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00572348);
+#endif
 
 extern "C" M2C_UNK func_00572204__a433() __asm__("func_00572204");
 
