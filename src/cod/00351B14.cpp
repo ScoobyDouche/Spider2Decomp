@@ -75,7 +75,33 @@ extern "C" void func_00351C5C(u8 *o, void *a1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351C5C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured selection cases, recovered vtable targets) */
+extern "C" void func_00351CE0(u8 *self, s32 index) {
+    typedef void (*Leave)(void *, void *);
+    typedef void (*Notify)(void *);
+    s32 current = *(s32 *)(self + 0x14);
+    if (current != -1) {
+        u8 **items = *(u8 ***)(self + 0xC);
+        u8 *old = items[current];
+        u8 *table = *(u8 **)(old + 0x5C);
+        Leave leave = *(Leave *)(table + 0x6C);
+        leave(old + *(s16 *)(table + 0x68), index < 0 ? 0 : items[index]);
+    }
+    if (index >= 0) {
+        u8 *item = (*(u8 ***)(self + 0xC))[index];
+        u8 *table = *(u8 **)(item + 0x5C);
+        Notify enter = *(Notify *)(table + 0x64);
+        enter(item + *(s16 *)(table + 0x60));
+    }
+    u8 *table = *(u8 **)(self + 0x3C);
+    Notify notify = *(Notify *)(table + 0x3C);
+    notify(self + *(s16 *)(table + 0x38));
+    *(s32 *)(self + 0x14) = index;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351B14", func_00351CE0);
+#endif
 
 /* ghidra */
 typedef void code(...);

@@ -1264,7 +1264,35 @@ extern "C" N_002324D0 *func_002324D0(void *arg0, s32 arg1) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 245/245 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_002324D0__00232520(void *, s32) __asm__("func_002324D0");
+
+extern "C" s32 func_00232520(u8 *self, s32 key) {
+    u8 *node = func_002324D0__00232520(self, key);
+    if (!node) return 0;
+
+    u8 *list = *(u8 **)(node + 8);
+    if (list == self + 0xC4) {
+        u8 *next = *(u8 **)node;
+        u8 *prev = *(u8 **)(node + 4);
+        *(u8 **)(prev ? prev : list) = next;
+        *(u8 **)((next ? next : list) + 4) = prev;
+        --*(u32 *)(list + 8);
+        *(u8 **)node = 0;
+        *(u8 **)(node + 4) = 0;
+        *(u8 **)(node + 8) = 0;
+    }
+
+    u8 *table = *(u8 **)(node + 0x18);
+    typedef void (*Destroy)(void *, s32);
+    Destroy destroy = *(Destroy *)(table + 0xC);
+    destroy(node + *(s16 *)(table + 8), 3);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00230A68", func_00232520);
+#endif
 
 extern "C" M2C_UNK func_0022D960(s32);
 extern "C" M2C_UNK func_002EF900(s32);

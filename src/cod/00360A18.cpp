@@ -30,7 +30,32 @@ extern "C" void func_00360A18(s32 param_1) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 172/172 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0034B09C__00360AB8(void *) __asm__("func_0034B09C");
+extern "C" s32 func_00328AAC__00360AB8(void *) __asm__("func_00328AAC");
+extern "C" void func_003C7F78__00360AB8(void *) __asm__("func_003C7F78");
+extern "C" void func_00328A90__00360AB8(void *) __asm__("func_00328A90");
+
+extern "C" void func_00360AB8(u8 *self) {
+    s32 *counts = (s32 *)(self + 0x6780);
+    for (int group = 0; group < 4; ++group) {
+        u8 *entry = self + 0x88 + group * 0x19C8;
+        for (int i = 0; i < counts[group]; ++i, entry += 0x2C)
+            *(u32 *)entry = 0;
+    }
+
+    void **object = (void **)(self + 0x69E8);
+    func_0034B09C__00360AB8(*object);
+    if (func_00328AAC__00360AB8(*object))
+        func_003C7F78__00360AB8(*object);
+    else
+        func_00328A90__00360AB8(*object);
+    *object = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360AB8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 65/65 seeds, cover 0.99 */
@@ -226,7 +251,26 @@ extern "C" void func_00360F18(void *arg0) {
     ((func_00360F18_V1 *)D_005E20C4__00360F18)->f();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 212/212 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00360F60(u8 *self, s32, s32 arg2, s32 arg3) {
+    if (!self[0x6AC1] || self[0x6AC2]) return;
+
+    typedef void (*SetColor)(void *, u32, s32, s32);
+    u8 *first = *(u8 **)(self + 0x6A78);
+    u8 *table = *(u8 **)(first + 0x4C);
+    SetColor setColor = *(SetColor *)(table + 0x124);
+    setColor(first + *(s16 *)(table + 0x120), 0xFFE6D03Fu, arg2, arg3);
+
+    u8 *second = *(u8 **)(self + 0x6A7C);
+    table = *(u8 **)(second + 0x4C);
+    setColor = *(SetColor *)(table + 0x124);
+    setColor(second + *(s16 *)(table + 0x120), 0x7FE6D03Fu, 0x7F, arg3);
+    self[0x6AC2] = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00360F60);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 34/34 seeds, cover 1.00 */

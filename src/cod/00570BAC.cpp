@@ -1486,7 +1486,29 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D508);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005729DC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 262/262 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 D_0061AFC0__00573110[] __asm__("D_0061AFC0");
+extern "C" u8 *D_0061AFEC__00573110 __asm__("D_0061AFEC");
+extern "C" s32 func_00576FE8__00573110(void *) __asm__("func_00576FE8");
+extern "C" s32 func_00577000__00573110(void *, s32) __asm__("func_00577000");
+extern "C" s32 func_00576E28__00573110(void *, s32) __asm__("func_00576E28");
+
+extern "C" void func_00573110() {
+    u8 *pool = D_0061AFC0__00573110;
+    s32 handle = func_00576FE8__00573110(pool);
+    while (handle != -1) {
+        s32 next = func_00577000__00573110(pool, handle);
+        s32 index = func_00576E28__00573110(pool, handle);
+        u64 *bits = index == -1 ? 0 : (u64 *)(D_0061AFEC__00573110 + index * 0x90);
+        bits[0] |= bits[1];
+        bits[1] = 0;
+        handle = next;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00573110);
+#endif
 
 extern "C" M2C_UNK func_00572348__c680(void (*)(void)) __asm__("func_00572348");
 extern "C" void func_005731C4(void) {

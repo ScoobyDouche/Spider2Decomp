@@ -1151,7 +1151,26 @@ extern "C" void func_00348D34(void *arg0, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 207/207 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00513464__00348E40(void *) __asm__("func_00513464");
+
+extern "C" void func_00348E40(u8 *self) {
+    if (!self[0x78]) return;
+    if (self[0x47]) {
+        u8 *table = *(u8 **)(self + 0x4C);
+        typedef void (*Update)(void *);
+        Update update = *(Update *)(table + 0x24);
+        update(self + *(s16 *)(table + 0x20));
+    }
+    for (u32 i = 0; i < *(u16 *)(self + 0x60); ++i) {
+        u8 *entry = *(u8 **)(self + 0x5C) + i * 0xA8;
+        if (entry[0xA4]) func_00513464__00348E40(entry + 0x40);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348E40);
+#endif
 
 struct O_00348EF4 { char pad[0x50]; s32 state; char pad2[0x14]; f32 t; f32 v; char pad3[8]; s8 flag; };
 extern "C" void func_00348EF4(O_00348EF4 *o, s32 on, s32 b, f32 v) {
