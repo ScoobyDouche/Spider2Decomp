@@ -1770,7 +1770,23 @@ extern "C" void func_00558664(int *param_1,u32 *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558664);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 153/153 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u32 D_006123B8__00558820 __asm__("D_006123B8");
+extern "C" u8 D_006123C0__00558820[] __asm__("D_006123C0");
+
+extern "C" void func_00558820(u32 value, u32 index) {
+    D_006123B8__00558820 = value;
+    u8 *entry = D_006123C0__00558820 + index * 0x70;
+    u8 *object = *(u8 **)(entry + 0x60);
+    u8 *table = *(u8 **)object;
+    typedef void (*Callback)(void *);
+    Callback callback = *(Callback *)(table + 0x24);
+    callback(object + *(s16 *)(table + 0x20));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558820);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

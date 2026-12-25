@@ -2176,7 +2176,40 @@ extern "C" void func_003D4688(s32 param_1,s32 param_2,s32 param_3,s32 param_4, s
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 308/308 seeds, cover 0.95; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" u8 *D_005E4FB8__003D46A8[] __asm__("D_005E4FB8");
+
+extern "C" void func_003D46A8(void *, const void *list, f32 *lower, f32 *upper) {
+    struct Node {
+        u8 *item;
+        Node *next;
+    };
+    struct { u32 owner; Node *head; } cursor;
+    M2C_UCOPY(&cursor, 0, list, 0, 8);
+
+    const f32 limit = 3.402823466e+38f;
+    f32 low[4] __attribute__((aligned(16)));
+    f32 high[4] __attribute__((aligned(16)));
+    low[0] = low[1] = low[2] = limit;
+    high[0] = high[1] = high[2] = -limit;
+    for (Node *node = cursor.head; node; node = node->next) {
+        u8 *item = node->item;
+        u8 *handler = D_005E4FB8__003D46A8[*item & 0x7F];
+        u8 *table = *(u8 **)handler;
+        typedef void (*Bounds)(void *, u8 *, f32 *, f32 *);
+        Bounds bounds = *(Bounds *)(table + 0x2C);
+        bounds(handler + *(s16 *)(table + 0x28), item, low, high);
+
+        for (int i = 0; i < 3; ++i)
+            if (low[i] < lower[i]) lower[i] = low[i];
+        for (int j = 0; j < 3; ++j)
+            if (upper[j] < high[j]) upper[j] = high[j];
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D46A8);
+#endif
 
 /* ghidra */
 typedef void code(...);

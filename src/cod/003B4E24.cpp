@@ -13,7 +13,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4F3C);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B505C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 158/158 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_003B5174(u8 *owner, u32 mask, u32 arg2, u32 arg3) {
+    struct Handler {
+        s32 (*invoke)(u32, void *, u32, u32);
+        u32 flags;
+    };
+    struct Node {
+        Node *next;
+        Node *prev;
+        Handler *handler;
+    };
+    Node *end = *(Node **)(owner + 0x3C);
+    for (Node *node = end->next; node != end; node = node->next) {
+        Handler *handler = node->handler;
+        if (handler->flags & mask)
+            return handler->invoke(mask, owner, arg2, arg3);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B5174);
+#endif
 
 extern "C" s32 func_003B51E8(void *arg0) {
     s32 *temp_3;
