@@ -867,17 +867,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FDE04);
 #endif
 
 #ifdef NON_MATCHING
-/* equivalent: eq 80/80 seeds, cover 0.83 */
+/* equivalent: eq 64/64 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured descriptors) */
 extern "C" void func_004D3514__004FDF10(s32, s32) __asm__("func_004D3514");
 extern "C" void func_004F9488__004FDF10(M2C_UNK *, s32, s32) __asm__("func_004F9488");
 extern "C" M2C_UNK D_0060A568__004FDF10 __asm__("D_0060A568");
 
 extern "C" void func_004FDF10(void *arg0) {
-    s64 sp[2];
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
+    struct Descriptor {
+        void *owner;
+        void *entry;
+        s32 *source;
+        s32 *destination;
+        s32 sourceValue;
+        s32 destinationValue;
+        s32 cursor;
+        s32 nextGroup;
+    } descriptor;
     s32 *temp_4_3;
     s32 temp_3;
     s32 temp_3_2;
@@ -898,28 +903,32 @@ extern "C" void func_004FDF10(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x64) > 0) {
         do {
             temp_3 = var_5 * 4;
-            sp1C = var_5 + 1;
+            descriptor.nextGroup = var_5 + 1;
             if (*(s32 *)(temp_3 + M2C_FIELD(arg0, s32 *, 0x78)) != 0) {
                 var_19 = M2C_FIELD(arg0, s32 *, 0x68);
                 temp_3_2 = M2C_FIELD(arg0, s32 *, 0x44);
-                if (temp_3_2 < (sp1C * var_19)) {
+                if (temp_3_2 < (descriptor.nextGroup * var_19)) {
                     var_19 = temp_3_2 - (var_5 * var_19);
                 }
                 var_3 = 0;
                 if (var_19 > 0) {
                     do {
-                        sp10 = M2C_FIELD(temp_22, s32 *, 0xC8);
-                        sp14 = M2C_FIELD(arg0, s32 *, 0x5C);
+                        descriptor.sourceValue = M2C_FIELD(temp_22, s32 *, 0xC8);
+                        descriptor.destinationValue = M2C_FIELD(arg0, s32 *, 0x5C);
                         var_16 = M2C_FIELD(temp_22, void **, 0x8C);
-                        sp18 = *(s32 *)(temp_3 + M2C_FIELD(arg0, s32 *, 0x78)) + (var_3 * M2C_FIELD(arg0, s32 *, 0x70));
+                        descriptor.cursor = *(s32 *)(temp_3 + M2C_FIELD(arg0, s32 *, 0x78)) + (var_3 * M2C_FIELD(arg0, s32 *, 0x70));
                         var_17 = 0;
                         if (M2C_FIELD(temp_22, s32 *, 0x88) > 0) {
                             do {
                                 var_17 += 1;
                                 temp_7 = M2C_FIELD(var_16, void ***, 0x20);
                                 temp_2 = *temp_7;
+                                descriptor.owner = arg0;
+                                descriptor.entry = var_16;
+                                descriptor.source = &descriptor.sourceValue;
+                                descriptor.destination = &descriptor.destinationValue;
                                 var_16 += 0x30;
-                                M2C_FIELD(temp_2, M2C_UNK (**)(void *, void *, s32 *, void **, void *, void *, s32 *, s32 *), 0x7C)((void *)temp_7 + M2C_FIELD(temp_2, s16 *, 0x78), sp, &sp18, temp_7, arg0, var_16, &sp10, &sp14);
+                                M2C_FIELD(temp_2, M2C_UNK (**)(void *, void *, s32 *, void **, void *, void *, s32 *, s32 *), 0x7C)((void *)temp_7 + M2C_FIELD(temp_2, s16 *, 0x78), &descriptor, &descriptor.cursor, temp_7, arg0, var_16, &descriptor.sourceValue, &descriptor.destinationValue);
                             } while (var_17 < M2C_FIELD(temp_22, s32 *, 0x88));
                         }
                         var_3 += 1;
@@ -927,7 +936,7 @@ extern "C" void func_004FDF10(void *arg0) {
                 }
                 func_004F9488__004FDF10(&D_0060A568__004FDF10, *(s32 *)(temp_3 + M2C_FIELD(arg0, s32 *, 0x78)), M2C_FIELD(arg0, s32 *, 0x78));
             }
-            var_5 = sp1C;
+            var_5 = descriptor.nextGroup;
         } while (var_5 < M2C_FIELD(arg0, s32 *, 0x64));
     }
     func_004D3514__004FDF10(M2C_FIELD(arg0, s32 *, 0x78), var_5);

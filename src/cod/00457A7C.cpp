@@ -1743,7 +1743,27 @@ extern "C" void func_0045AB30(s32 *last, s32 val, s32 (*comp)(s32, s32)) {
     *last = val;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_0058BAD8__0045AB98(void *, const void *, u32) __asm__("func_0058BAD8");
+extern "C" void func_0045AB30__0045AB98(s32 *, s32, s32 (*)(s32, s32)) __asm__("func_0045AB30");
+
+extern "C" void func_0045AB98(s32 *first, s32 *last, s32 (*less)(s32, s32)) {
+    if (first == last) return;
+    for (s32 *it = first + 1; it != last; ++it) {
+        s32 value = *it;
+        if (less(value, *first)) {
+            s32 bytes = (u8 *)it - (u8 *)first;
+            if (bytes > 0) func_0058BAD8__0045AB98(first + 1, first, bytes);
+            *first = value;
+        } else {
+            func_0045AB30__0045AB98(it, value, less);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045AB98);
+#endif
 
 extern "C" M2C_UNK func_0045AB30__0045AC50(s32 *, s32, s32) __asm__("func_0045AB30");
 

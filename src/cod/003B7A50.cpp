@@ -14,7 +14,38 @@ extern "C" void func_003B7A50(void *arg0) {
     func_003CA080__003B7A50(arg0 + 0x34);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_00680640__003B7A9C __asm__("D_00680640");
+extern "C" void *func_003B69B8__003B7A9C(void *) __asm__("func_003B69B8");
+extern "C" s32 func_003B3564__003B7A9C(void *, void *, void *) __asm__("func_003B3564");
+extern "C" void *func_003B7960__003B7A9C(void *, const void *) __asm__("func_003B7960");
+extern "C" void func_003B7B64__003B7A9C(void *, void *) __asm__("func_003B7B64");
+extern "C" void func_003B7C00__003B7A9C(void *, void *) __asm__("func_003B7C00");
+extern "C" void func_003B69E8__003B7A9C(void *, s32) __asm__("func_003B69E8");
+
+extern "C" void func_003B7A9C(void *self, void *registry) {
+    struct Record {
+        u8 data[0x30];
+        u32 start;
+        u32 count;
+    };
+    Record record;
+    func_003B69B8__003B7A9C(&record);
+    func_003B3564__003B7A9C(self, &record, 0);
+    for (u32 i = 0; i < record.count; ++i) {
+        const u8 *key = D_00680640__003B7A9C + (record.start + i) * 32;
+        void *other = func_003B7960__003B7A9C(registry, key);
+        if (other) {
+            func_003B7B64__003B7A9C(self, other);
+            func_003B7C00__003B7A9C(other, self);
+        }
+    }
+    func_003B69E8__003B7A9C(&record, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B7A50", func_003B7A9C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 200/200 seeds, cover 1.00; arm 24/24 states, cover 0.59 */

@@ -272,7 +272,52 @@ LAB_0039e178:
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 *D_005E26F0__0039E194 __asm__("D_005E26F0");
+extern "C" u8 *D_005E2710__0039E194 __asm__("D_005E2710");
+
+extern "C" void func_0039E194(f32 delta) {
+    typedef s32 (*HasSettings)(void *);
+    typedef u8 *(*GetSettings)(void *);
+    typedef void (*Update)(void *, f32);
+
+    u8 *next = D_005E26F0__0039E194;
+    while (next) {
+        u8 *item = next;
+        next = *(u8 **)(item + 0xD0);
+        u8 *table = *(u8 **)item;
+        u8 *slot = table + 0x330;
+        u8 *target = item + *(s16 *)slot;
+
+        u8 *settings = 0;
+        HasSettings has = *(HasSettings *)(table + 0x1FC);
+        if (has(item + *(s16 *)(table + 0x1F8))) {
+            table = *(u8 **)item;
+            GetSettings get = *(GetSettings *)(table + 0x204);
+            settings = get(item + *(s16 *)(table + 0x200));
+        }
+
+        s32 mode = settings ? *(s32 *)(settings + 0x2C) : 0;
+        f32 scale = 1.0f;
+        if (mode == 0 || mode == 2) {
+            f32 *factors = (f32 *)(D_005E2710__0039E194 + 0x1A4);
+            scale = factors[0] * factors[1] * factors[2];
+        }
+        if (mode == 1 || mode == 2)
+            scale *= *(f32 *)(settings + 0xC);
+        if (settings) {
+            s32 extra = *(s32 *)(settings + 0x30);
+            if (extra != 0 && extra != 2)
+                scale *= *(f32 *)(settings + 0x10);
+        }
+        Update update = *(Update *)(slot + 4);
+        update(target, delta * scale);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039DB80", func_0039E194);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

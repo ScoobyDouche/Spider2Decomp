@@ -1026,7 +1026,33 @@ block_22:
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B74A4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_003B71A0__003B772C(void *, void *) __asm__("func_003B71A0");
+extern "C" void func_003B729C__003B772C(void *, void *, u32, u32) __asm__("func_003B729C");
+
+extern "C" void func_003B772C(u8 *self, u8 *parent) {
+    struct Node {
+        Node *next;
+        Node *prev;
+        u8 *child;
+    };
+    Node **children = (Node **)(parent + 0x38);
+    if ((*children)->next == *children || !func_003B71A0__003B772C(self, parent)) return;
+
+    Node *end = *children;
+    for (Node *node = end->next; node != end; node = node->next) {
+        u8 *child = node->child;
+        u32 index = *(u32 *)(child + 0x28);
+        u32 *entry = *(u32 **)(self + 0x20) + index * 3;
+        func_003B729C__003B772C(self, child, entry[1], entry[2]);
+    }
+    for (Node *it = (*children)->next; it != end; it = it->next)
+        func_003B772C(self, it->child);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B772C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003B6524", func_003B7810);
 

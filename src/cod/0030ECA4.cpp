@@ -92,7 +92,44 @@ extern "C" s32 func_0030EE00(void *param_1) {
   return o->id != D_005E1AB4__30EE00;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_0033CF54__0030EE50(void *) __asm__("func_0033CF54");
+extern "C" void func_001395AC__0030EE50(void *, u32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0030EE50(void *) __asm__("func_003C7EF0");
+
+extern "C" void func_0030EE50(u8 *self) {
+    struct Node {
+        Node *next;
+        Node *prev;
+        u8 *value;
+    };
+    u8 **list = (u8 **)(self + 0x60);
+    if (!*list) return;
+
+    Node *end = *(Node **)(*list + 4);
+    for (Node *node = end->next; node != end; node = node->next) {
+        u8 *item = node->value;
+        if (item) {
+            u8 *table = *(u8 **)(item + 0x14);
+            typedef void (*Destroy)(void *, s32);
+            Destroy destroy = *(Destroy *)(table + 0xC);
+            destroy(item + *(s16 *)(table + 8), 3);
+        }
+    }
+
+    u8 *container = *list;
+    if (container) {
+        func_0033CF54__0030EE50(container);
+        Node *sentinel = *(Node **)(container + 4);
+        if (sentinel) func_001395AC__0030EE50(sentinel, 12);
+        func_003C7EF0__0030EE50(container);
+    }
+    *list = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030ECA4", func_0030EE50);
+#endif
 
 struct LNB_0030EF08 { LNB_0030EF08 *next; LNB_0030EF08 *prev; };
 struct LN_0030EF08 : LNB_0030EF08 { s32 data; };

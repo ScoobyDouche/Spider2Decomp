@@ -769,7 +769,30 @@ extern "C" void func_00426884(s32 param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_00426884);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 D_0060747C__00426984 __asm__("D_0060747C");
+extern "C" void func_00426984__00426984(u8 *, u8 *, s32) __asm__("func_00426984");
+
+extern "C" void func_00426984(u8 *self, u8 *parent, s32 inherited) {
+    if (!parent) {
+        D_0060747C__00426984 = -1;
+        func_00426984__00426984(self, *(u8 **)(self + 0xB40), 0);
+        return;
+    }
+    for (u8 *child = *(u8 **)(parent + 0x40); child; child = *(u8 **)(child + 0x44)) {
+        if (child[0x5C] == 0xFF) continue;
+        s32 index = ++D_0060747C__00426984;
+        u8 *entries = *(u8 **)(self + 0xB2C);
+        *(s32 *)(entries + index * 0x2C + 0x28) = inherited;
+        entries = *(u8 **)(self + 0xB2C);
+        s32 value = *(s32 *)(entries + index * 0x2C + 0x24);
+        func_00426984__00426984(self, child, value == -1 ? inherited : value);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_00426984);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

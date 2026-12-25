@@ -1907,7 +1907,36 @@ extern "C" void func_0034A6E8(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A6E8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 * func_0034A764(u8 *self) {
+    typedef s32 (*Update)(void *);
+    typedef void (*Fallback)(void *);
+
+    for (u32 i = 0; i < *(u16 *)(self + 0xC); ++i) {
+        u8 *item = (*(u8 ***)(self + 8))[i];
+        u8 *table = *(u8 **)(item + 0x4C);
+        Update update = *(Update *)(table + 0x94);
+        update(item + *(s16 *)(table + 0x90));
+    }
+    // Preserve the second array address left in v0 on the empty path.
+    if (!*(u16 *)(self + 0x14)) return self + 0x10;
+    for (u32 j = 0; j < *(u16 *)(self + 0x14); ++j) {
+        u8 *item = (*(u8 ***)(self + 0x10))[j];
+        u8 *table = *(u8 **)(item + 0x4C);
+        Update update = *(Update *)(table + 0x94);
+        if (!update(item + *(s16 *)(table + 0x90))) {
+            item = (*(u8 ***)(self + 0x10))[j];
+            table = *(u8 **)(item + 0x4C);
+            Fallback fallback = *(Fallback *)(table + 0x84);
+            fallback(item + *(s16 *)(table + 0x80));
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034A764);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 118/118 seeds, cover 0.98 */

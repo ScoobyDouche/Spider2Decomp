@@ -75,7 +75,35 @@ extern "C" int func_005273AC(void) {
     return 1094865744;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_00528250__005273B8(void *) __asm__("func_00528250");
+extern "C" void func_00526B30__005273B8(void *, u32) __asm__("func_00526B30");
+extern "C" u8 D_0067C1B8__005273B8[] __asm__("D_0067C1B8");
+extern "C" u8 D_006B98A0__005273B8[] __asm__("D_006B98A0");
+extern "C" u32 D_0061237C__005273B8 __asm__("D_0061237C");
+
+extern "C" u8 *func_005273B8(u8 *self) {
+    func_00528250__005273B8(self);
+    *(u8 **)self = D_0067C1B8__005273B8;
+    u32 *entries = (u32 *)(self + 0x28);
+    u32 offset = *entries;
+    *entries += D_0061237C__005273B8;
+    u32 i = 0;
+    do {
+        u32 *slot = (u32 *)(*entries + 4 * i);
+        if (slot) {
+            *slot += D_0061237C__005273B8;
+            func_00526B30__005273B8((void *)*slot, offset);
+        }
+        ++i;
+    } while (i <= *(u32 *)(self + 0x24) - 1);
+    func_00526B30__005273B8(D_006B98A0__005273B8, offset);
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005272B8", func_005273B8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005272B8", D_0067B4E0);
 

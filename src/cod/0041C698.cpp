@@ -2161,7 +2161,50 @@ extern "C" void func_0041EE40(int param_1)
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" void func_0041CD34__0041EE78(void *, s32) __asm__("func_0041CD34");
+extern "C" void func_003C7EF0__0041EE78(void *) __asm__("func_003C7EF0");
+
+extern "C" void func_0041EE78__def(u8 *self) __asm__("func_0041EE78");
+extern "C" void func_0041EE78__def(u8 *self) {
+    struct List {
+        u8 *head;
+        u8 *tail;
+        u32 count;
+    };
+    List **slot = (List **)(self + 0x58);
+    List *list = *slot;
+    if (list) {
+        while (list->count) {
+            u8 *item = list->head;
+            if (item) {
+                if (*(List **)(item + 0x48) == list) {
+                    u8 *next = *(u8 **)(item + 0x40);
+                    u8 *prev = *(u8 **)(item + 0x44);
+                    if (prev) *(u8 **)(prev + 0x40) = next;
+                    else list->head = next;
+                    if (next) *(u8 **)(next + 0x44) = prev;
+                    else list->tail = prev;
+                    --list->count;
+                    *(u8 **)(item + 0x40) = 0;
+                    *(u8 **)(item + 0x44) = 0;
+                    *(List **)(item + 0x48) = 0;
+                }
+                func_0041CD34__0041EE78(item, 3);
+            }
+            list = *slot;
+        }
+        list->head = list->tail = 0;
+        list->count = 0;
+        func_003C7EF0__0041EE78(list);
+        *slot = 0;
+    }
+    *(u32 *)(self + 0x34) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041EE78);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 32/32 seeds, cover 1.00 */

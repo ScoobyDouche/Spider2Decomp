@@ -528,7 +528,47 @@ LAB_004df830:
 INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DF700);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004D3514__004DF93C(void *) __asm__("func_004D3514");
+
+extern "C" s32 func_004DF93C(u8 *self, u8 *key) {
+    struct Node {
+        u8 *key;
+        Node *next[16];
+    };
+    Node *head = *(Node **)(self + 0xC);
+    if (!head) return 0;
+
+    Node *before[16];
+    Node *cursor = head;
+    Node *candidate = 0;
+    s32 top = *(s32 *)(self + 0x10);
+    for (s32 level = top; level >= 0; --level) {
+        while ((candidate = cursor->next[level]) != 0) {
+            const u64 *a = (const u64 *)(candidate->key + 8);
+            const u64 *b = (const u64 *)(key + 8);
+            int word = 0;
+            while (word < 4 && a[word] == b[word]) ++word;
+            if (word == 4 || a[word] > b[word]) break;
+            cursor = candidate;
+        }
+        before[level] = cursor;
+    }
+    // Ordering uses the key bytes, but removal requires the original key pointer.
+    if (!candidate || candidate->key != key) return 0;
+    for (s32 i = 0; i <= top && before[i]->next[i] == candidate; ++i)
+        before[i]->next[i] = candidate->next[i];
+    func_004D3514__004DF93C(candidate);
+
+    head = *(Node **)(self + 0xC);
+    while (top > 0 && !head->next[top]) --top;
+    *(s32 *)(self + 0x10) = top;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004DF204", func_004DF93C);
+#endif
 
 extern "C" void *func_004D34D4__004DFAD0(M2C_UNK, M2C_UNK, M2C_UNK) __asm__("func_004D34D4");
 extern "C" M2C_UNK D_006783A8__004DFAD0 __asm__("D_006783A8");

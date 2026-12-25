@@ -45,7 +45,37 @@ extern "C" void func_003883A8(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_003883A8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005E2710__00388410 __asm__("D_005E2710");
+extern "C" void func_0030AD58__00388410(void *) __asm__("func_0030AD58");
+extern "C" void func_003894EC__00388410(void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_003894EC");
+extern "C" void func_0038966C__00388410(void *, s32) __asm__("func_0038966C");
+
+extern "C" void func_00388410(u8 *self, s32 level, s32 force, s32, s32, s32 arg5, s32 arg6, s32 arg7) {
+    if (level < 1) level = 1;
+    if (level > 4) level = 4;
+    s32 *current = (s32 *)(self + 0x4EDC);
+    s32 previous = *current;
+    *current = level;
+    if (previous == level && !force) return;
+
+    u8 *obj = *(u8 **)(D_005E2710__00388410 + 0xA0);
+    if (*(u32 *)(obj + 8) & 0x10000000)
+        func_0030AD58__00388410(obj);
+    u8 *coords = *(u8 **)(obj + 0x30) + 0x30;
+    f32 *position = (f32 *)(self + 0x4E98);
+    position[0] = *(f32 *)coords;
+    position[1] = *(f32 *)(coords + 4);
+    position[2] = *(f32 *)(coords + 8);
+    position[1] = (f32)*current * 500.0f;
+    func_003894EC__00388410(*(void **)self, (s32)position[1], previous, level, force, arg5, arg6, arg7);
+    func_0038966C__00388410(*(void **)self, *current);
+    self[0x4FF8] = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388410);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */
@@ -180,7 +210,36 @@ block_27:
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388560);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_003C7F50__00388830(u32, u32) __asm__("func_003C7F50");
+extern "C" u8 *func_0034C2A8__00388830(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034C2A8");
+
+extern "C" u8 *func_00388830(u8 *self) {
+    self[0xFC] = 0;
+    for (int i = 0; i < 4; ++i) ((u32 *)self)[i] = 0;
+    *(u32 *)(self + 0xF0) = 0;
+    *(u32 *)(self + 0xDC) = 0;
+
+    void *memory = func_003C7F50__00388830(16, 0xB0);
+    u8 *item = func_0034C2A8__00388830(memory, 0, 0, 0, 32, 512, 0, 90.0f, 314.0f, 1.0f);
+    *(u8 **)(self + 0xF4) = item;
+    u8 *table = *(u8 **)(item + 0x4C);
+    typedef void (*SetColor)(void *, u32);
+    SetColor color = *(SetColor *)(table + 0x124);
+    color(item + *(s16 *)(table + 0x120), 0xFFE6D03Fu);
+    item = *(u8 **)(self + 0xF4);
+    table = *(u8 **)(item + 0x4C);
+    typedef void (*SetScale)(void *, f32);
+    SetScale scale = *(SetScale *)(table + 0xBC);
+    scale(item + *(s16 *)(table + 0xB8), 0.6f);
+    self[0xFC] = 0;
+    *(u32 *)(self + 0xF8) = 0;
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388830);
+#endif
 
 /* m2c --context */
 extern "C" void func_003C7EF0__0038893C(s32) __asm__("func_003C7EF0");

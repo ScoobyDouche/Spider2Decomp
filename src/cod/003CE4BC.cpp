@@ -33,7 +33,33 @@ extern "C" s32 func_003CE53C(void *arg0) {
     return var_5;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u32 func_003CE568(u8 *self, u32 delta) {
+    u8 *sequence = *(u8 **)(self + 4);
+    u32 *index = (u32 *)(self + 8);
+    u32 *elapsed = (u32 *)(self + 0x1C);
+    *elapsed += delta;
+    if (*index >= *(u32 *)(sequence + 8)) return 0;
+    u32 duration = *(u32 *)(self + 0xC);
+    if (*elapsed < duration) return 1;
+
+    for (;;) {
+        ++*index;
+        *elapsed = *elapsed + 2 - duration;
+        if (*index >= *(u32 *)(sequence + 8)) break;
+        u8 *entries = *(u8 **)(sequence + 0xC);
+        duration = *(u32 *)(entries + 16 * *index);
+        if (*elapsed < duration) break;
+    }
+    // The original also copies the terminal record when the cursor reaches the end.
+    u8 *records = *(u8 **)(sequence + 0xC);
+    M2C_UCOPY(self, 0xC, records + *index * 16, 0, 16);
+    return *(u32 *)(self + 0xC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CE4BC", func_003CE568);
+#endif
 
 extern "C" char D_0065F770;
 

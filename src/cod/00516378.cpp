@@ -364,7 +364,39 @@ extern "C" void func_005168F4(s32 arg0, void *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0050DFD8__0051692C(void *, void *) __asm__("func_0050DFD8");
+
+extern "C" void func_0051692C(u8 *self, u32 count, u8 *sources) {
+    if (!count) return;
+    typedef s32 (*Check)(void *);
+    typedef void (*Apply)(void *, void *, u32, f32);
+
+    u8 *first = *(u8 **)(sources + 4);
+    u8 *table = *(u8 **)first;
+    Check check = *(Check *)(table + 0xC);
+    if (check(first + *(s16 *)(table + 8))) {
+        first = *(u8 **)(sources + 4);
+        void *owner = *(void **)(first + 4);
+        if (owner != self) func_0050DFD8__0051692C(self, owner);
+    }
+
+    for (u32 i = 0; i < *(u32 *)(self + 8); ++i) {
+        for (u32 j = 0; j < count; ++j) {
+            u8 *source = sources + j * 8;
+            u8 *item = *(u8 **)(source + 4);
+            table = *(u8 **)item;
+            Apply apply = *(Apply *)(table + 0x14);
+            u8 *entries = *(u8 **)(self + 0xC);
+            void *target = *(void **)(entries + 8 * i + 4);
+            apply(item + *(s16 *)(table + 0x10), target, i, *(f32 *)source);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_0051692C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00516378", D_0067A638);
 

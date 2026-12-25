@@ -488,7 +488,23 @@ extern "C" void func_004D4278(s32, s32 arg1, void *arg2, f32 *arg3, void *arg4, 
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D4278);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004D434C(void *, s32 count, u8 *out, const f32 *a, const f32 *b, f32 t) {
+    f32 weight = 1.0f - t;
+    for (s32 i = 0; i < count; ++i) {
+        f32 value[4];
+        for (int j = 0; j < 4; ++j)
+            value[j] = a[j] * weight + b[j] * t;
+        M2C_UCOPY(out, 0, value, 0, 16);
+        a += 4;
+        b += 4;
+        out += 16;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D434C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 286/286 seeds, cover 1.00 */
