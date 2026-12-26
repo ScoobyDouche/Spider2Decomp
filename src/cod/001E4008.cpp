@@ -1762,7 +1762,209 @@ extern "C" s32 func_001E6A5C(u8 *a0, u8 *a1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6A5C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 119/119 seeds, cover 1.00; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00123504__001E6C54(void *, s32) __asm__("func_00123504");
+extern "C" u8 *func_001267C4__001E6C54(void *) __asm__("func_001267C4");
+extern "C" u8 *func_00126804__001E6C54(void *) __asm__("func_00126804");
+extern "C" u8 *func_00126DF8__001E6C54(s32, s32) __asm__("func_00126DF8");
+extern "C" s32 func_001367FC__001E6C54(s32, void *, void *, void *, void *, void *) __asm__("func_001367FC");
+extern "C" void func_001375FC__001E6C54(void *, f32) __asm__("func_001375FC");
+extern "C" s32 func_00137E60__001E6C54(void *, void *, s32) __asm__("func_00137E60");
+extern "C" s32 func_001386B8__001E6C54(void *, void *, s32) __asm__("func_001386B8");
+extern "C" void func_001E56F0__001E6C54(void *, f32) __asm__("func_001E56F0");
+extern "C" s32 func_001E6934__001E6C54(void *) __asm__("func_001E6934");
+extern "C" void func_001E7768__001E6C54(void *) __asm__("func_001E7768");
+extern "C" s32 func_001FC278__001E6C54(void *, void *) __asm__("func_001FC278");
+extern "C" void func_0030245C__001E6C54(void *, s32) __asm__("func_0030245C");
+extern "C" s32 func_00302E54__001E6C54(void *) __asm__("func_00302E54");
+extern "C" s32 func_00303D88__001E6C54(void *) __asm__("func_00303D88");
+extern "C" u8 *func_0040FD8C__001E6C54(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0041005C__001E6C54(void *) __asm__("func_0041005C");
+extern "C" u8 *func_004101C4__001E6C54(void *) __asm__("func_004101C4");
+extern "C" s32 func_0058E6C8__001E6C54(void) __asm__("func_0058E6C8");
+extern "C" u8 *D_005E2710__001E6C54 __asm__("D_005E2710");
+extern "C" u8 D_00632558__001E6C54[] __asm__("D_00632558");
+extern "C" u8 D_00632568__001E6C54[] __asm__("D_00632568");
+extern "C" f32 D_0063257C__001E6C54 __asm__("D_0063257C");
+extern "C" f32 D_00632580__001E6C54 __asm__("D_00632580");
+extern "C" f32 D_00632584__001E6C54 __asm__("D_00632584");
+extern "C" f32 D_00632588__001E6C54 __asm__("D_00632588");
+extern "C" f32 D_0063258C__001E6C54 __asm__("D_0063258C");
+
+static inline u8 *call_001E6C54(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001E6C54(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001E6C54(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* counts a timer down to nothing */
+static inline f32 tick_001E6C54(u8 *self, s32 at, f32 dt) {
+    f32 t = *(f32 *)(self + at) - dt;
+    if (t < 0.0f) t = 0.0f;
+    *(f32 *)(self + at) = t;
+    return t;
+}
+static inline f32 about_001E6C54(u8 *self, s32 at) {
+    f32 r = (f32)func_0058E6C8__001E6C54() * D_00632580__001E6C54 - D_00632584__001E6C54;
+    return *(f32 *)(self + at) + *(f32 *)(self + at + 4) * r;
+}
+static inline u8 *who_001E6C54(u8 *self) { return *(u8 **)(self + 0x1C); }
+static inline u8 *body_001E6C54(u8 *self) { return *(u8 **)(who_001E6C54(self) + 4); }
+static inline u8 *solid_001E6C54(u8 *self) { return call_001E6C54(body_001E6C54(self), 0x230); }
+/* does this blow come from one of the three it knows? */
+static inline s32 known_001E6C54(u8 *self, u8 *blow, s32 i) {
+    u8 *it = func_0040FD8C__001E6C54(self + 0x5C + i * 0xBC), *w;
+    s32 bits;
+    if (it == func_00126804__001E6C54(blow)) return 1;
+    if (!(self[0x51] & 0x80)) return 0;
+    w = who_001E6C54(self);
+    bits = *(s32 *)(func_001267C4__001E6C54(blow) + 0x24);
+    if ((bits & 0xFF) == w[0x24] && w[0x24] != 0) return 0;
+    return (*(s32 *)(w + 0x28) & 0xFFFFFF00 & bits) != 0;
+}
+/* the move that gets out of the way of what is coming */
+static inline void dodge_001E6C54(u8 *self, u8 *plan) {
+    s32 id[4] __attribute__((aligned(16)));
+    u8 *blow, *o, *foe, *a, *b, *c, *w;
+    s8 *name;
+    s32 i, move;
+
+    *(s32 *)(self + 0x344) = 0;
+    *(s32 *)(self + 0x34C) = 0;
+    blow = func_00126DF8__001E6C54(*(s32 *)(who_001E6C54(self) + 0x34), 9);
+    if (blow != 0) {
+        for (i = 0; i < 3; i++) {
+            if (!known_001E6C54(self, blow, i)) continue;
+            name = *(s8 **)(blow + 0xC);
+            if (name != 0 && *name != 0) {
+                move = with_001E6C54(who_001E6C54(self), 0x588, (s32)name);
+            } else {
+                w = who_001E6C54(self);
+                move = with_001E6C54(w, 0x5A8, (s32)func_001267C4__001E6C54(blow));
+            }
+            if (move == 0) move = with_001E6C54(who_001E6C54(self), 0x588, (s32)D_00632558__001E6C54);
+            *(s32 *)(self + 0x344) = move;
+            if (move != 0) *(s32 *)(self + 0x34C) = *(s32 *)(func_00126804__001E6C54(blow) + 0x38);
+            break;
+        }
+    }
+    if (*(s32 *)(self + 0x344) == 0 && (*(s32 *)(self + 0x50) & 0x1000)) {
+        id[0] = 0;
+        if (func_001FC278__001E6C54(body_001E6C54(self), id) != 0) {   /* a grenade close by */
+            o = func_004101C4__001E6C54(id);
+            id[1] = *(s32 *)(o + 0xE0);
+            if (func_0041005C__001E6C54(&id[1]) != 0) {
+                w = who_001E6C54(self);
+                id[2] = *(s32 *)(o + 0xE0);
+                move = with_001E6C54(w, 0x5A0, *(s32 *)(func_0041005C__001E6C54(&id[2]) + 0x110) + 0x60);
+                if (move == 0) move = with_001E6C54(who_001E6C54(self), 0x588, (s32)D_00632568__001E6C54);
+                *(s32 *)(self + 0x344) = move;
+                if (move != 0) *(s32 *)(self + 0x34C) = id[0];
+            }
+        }
+    }
+    if (*(s32 *)(self + 0x344) == 0) return;
+    foe = 0;
+    o = func_0040FD8C__001E6C54(self + 0x34C);
+    if (o != 0 && call_001E6C54(o, 0x208) != 0) foe = call_001E6C54(o, 0x210);
+    a = mine_001E6C54(plan, 0x2A8);
+    b = mine_001E6C54(plan, 0x2B0);
+    c = mine_001E6C54(plan, 0x2B8);
+    o = mine_001E6C54(plan, 0x2C0);
+    move = func_001367FC__001E6C54(*(s32 *)(self + 0x344), foe, a, b, c, o);
+    *(s32 *)(self + 0x348) = move;
+    if (move == 0) return;
+    *(s32 *)(who_001E6C54(self) + 0x1C) |= 0x72000250;
+    if (call_001E6C54(body_001E6C54(self), 0x228) != 0 && (*(s32 *)(solid_001E6C54(self) + 0xC) & 0x80000)) func_0030245C__001E6C54(solid_001E6C54(self), 0);
+    *(s32 *)(self + 0x50) |= 8;
+}
+/* down on the ground and not getting up by itself? */
+static inline s32 lying_001E6C54(u8 *self) {
+    u8 *n = *(u8 **)(who_001E6C54(self) + 0x4C);
+    if ((*(u8 **)(self + 0x32C))[0x143] == 0 || n == 0 || *(s32 *)(n + 0x14) != 1 || !(*(s32 *)(n + 0x18) >> 3 & 1)) return 0;
+    return !(call_001E6C54(body_001E6C54(self), 0x228) != 0 && (*(s32 *)(solid_001E6C54(self) + 0xC) & 4) && func_00302E54__001E6C54(solid_001E6C54(self)) == 0);
+}
+/* free to do something of its own accord? */
+static inline s32 free_001E6C54(u8 *self) {
+    s32 on;
+    if (!(D_00632588__001E6C54 < *(f32 *)(self + 0x394))) return 0;
+    if (call_001E6C54(body_001E6C54(self), 0x80) == 0 || call_001E6C54(body_001E6C54(self), 0x228) == 0) return 0;
+    if (func_00302E54__001E6C54(solid_001E6C54(self)) != 0 || call_001E6C54(who_001E6C54(self), 0x288) != 0) return 0;
+    on = *(s32 *)(who_001E6C54(self) + 0x1C);
+    if ((on & 0xC0) == 0x80 || (on & 0x30) == 0x20 || (on & 0x3000000) == 0x1000000) return 1;
+    return (*(s32 *)(solid_001E6C54(self) + 0xC) & 0x80000) && func_00303D88__001E6C54(solid_001E6C54(self)) == 0;
+}
+static inline void push_001E6C54(u8 *self, s32 at, s32 x) {
+    *(s32 *)(self + at) = *(s32 *)(self + at + 4);
+    *(s32 *)(self + at + 4) = x;
+}
+/* a fighter's mind for one frame */
+extern "C" void func_001E6C54(u8 *self, u8 *plan, f32 dt) {
+    s32 busy, now, x;
+    u8 *own;
+
+    *(u8 **)(self + 0x32C) = call_001E6C54(who_001E6C54(self), 0x98);
+    if (*(u8 **)(self + 0x32C) == 0) *(u8 **)(self + 0x32C) = call_001E6C54(who_001E6C54(self), 0x80);
+    if (plan == 0) return;
+    busy = *(s32 *)(self + 0x50) < 0 || (*(s32 *)(self + 0x50) & 0x40000000);
+    own = *(u8 **)(self + 0x20);
+    now = *(s32 *)(D_005E2710__001E6C54 + 0x1B8);
+    if (*(s32 *)(self + 0x33C) == now) return;
+    if (own != 0) plan = own;
+    *(s32 *)(self + 0x33C) = now;
+    *(s32 *)(self + 0x50) &= ~8;
+    if (call_001E6C54(body_001E6C54(self), 0x80) != 0 && mine_001E6C54(plan, 0x250) != 0 && call_001E6C54(who_001E6C54(self), 0x288) == 0
+        && call_001E6C54(who_001E6C54(self), 0x2D0) == 0 && mine_001E6C54(plan, 0x260) == 0
+        && (*(s32 *)(plan + 0xC) == 0 || (*(s32 *)(self + 0x50) & 0x800))) dodge_001E6C54(self, plan);
+    if (!(*(s32 *)(self + 0x50) & 0x10000)) {
+        if (!lying_001E6C54(self)) {
+            *(f32 *)(self + 0x338) = D_0063257C__001E6C54;
+        } else if (tick_001E6C54(self, 0x338, dt) <= 0.0f) {
+            func_00123504__001E6C54(*(void **)(self + 0x32C), 2);
+            *(f32 *)(self + 0x338) = D_0063257C__001E6C54;
+        }
+    }
+    if (busy) func_001E56F0__001E6C54(self, dt);
+    if (func_001E6934__001E6C54(self) == 0) tick_001E6C54(self, 0x35C, dt);
+    tick_001E6C54(self, 0x44, dt);
+    if (*(s32 *)(self + 0x2C) == 0xE) mine_001E6C54(plan, 0x230);
+    if (*(void **)(self + 0x28) != 0) {
+        func_001375FC__001E6C54(*(void **)(self + 0x28), dt);
+        if (*(f32 *)(self + 0x44) <= 0.0f || busy) {
+            x = func_001386B8__001E6C54(*(void **)(self + 0x28), self, 1);
+            push_001E6C54(self, 0x3C, x);
+        }
+        if (*(s32 *)(self + 0x2C) != 0xE || *(s32 *)(self + 0x30) != 0xE || busy
+            || *(s32 *)(plan + 0xC8) != -1 || *(s32 *)(plan + 0xC0) != -1 || *(s32 *)(plan + 0xC4) != -1) {
+            x = func_00137E60__001E6C54(*(void **)(self + 0x28), self, *(s32 *)(self + 0x2C));
+            push_001E6C54(self, 0x34, x);
+        }
+    } else {
+        push_001E6C54(self, 0x34, 1);
+        push_001E6C54(self, 0x3C, 1);
+        *(s32 *)(self + 0x30) = 0xE;
+    }
+    *(s32 *)(self + 0x2C) = 0xE;
+    if (*(f32 *)(self + 0x44) <= 0.0f) *(f32 *)(self + 0x44) = about_001E6C54(self, 0x48);
+    *(s32 *)(self + 0x50) &= ~0x200;
+    if (!free_001E6C54(self)) {
+        *(s32 *)(self + 0x3A0) = *(s32 *)(self + 0x390);
+    } else if (tick_001E6C54(self, 0x3A0, dt) <= 0.0f) {
+        if ((f32)func_0058E6C8__001E6C54() * D_0063258C__001E6C54 < *(f32 *)(self + 0x394)) func_001E7768__001E6C54(self);
+        else *(f32 *)(self + 0x3A0) = about_001E6C54(self, 0x398);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E6C54);
+#endif
 
 /* m2c --context */
 extern "C" void func_0030245C__001E7768(void *, s32) __asm__("func_0030245C");

@@ -1,7 +1,155 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_0030AD58__002C9E4C(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_00324558__002C9E4C(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_0033822C__002C9E4C(void *, s32, void *, void *, s32, void *, void *, void *, s32, s32) __asm__("func_0033822C");
+extern "C" void func_003B239C__002C9E4C(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__002C9E4C(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_003E7534__002C9E4C(s32, s32) __asm__("func_003E7534");
+extern "C" u8 *func_0040FD8C__002C9E4C(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_00438104__002C9E4C(void *, void *, void *, void *, void *, void *) __asm__("func_00438104");
+extern "C" void func_004397A8__002C9E4C(void *, void *, void *, void *) __asm__("func_004397A8");
+extern "C" void func_00449180__002C9E4C(void *, void *, void *) __asm__("func_00449180");
+extern "C" s32 D_00608314__002C9E4C __asm__("D_00608314");
+extern "C" u8 D_006442C0__002C9E4C[] __asm__("D_006442C0");
+extern "C" u8 D_00644418__002C9E4C[] __asm__("D_00644418");
+extern "C" u8 D_00644D10__002C9E4C[] __asm__("D_00644D10");
+extern "C" u8 D_00644D20__002C9E4C[] __asm__("D_00644D20");
+extern "C" f32 D_00644D30__002C9E4C __asm__("D_00644D30");
+extern "C" f32 D_00644D34__002C9E4C __asm__("D_00644D34");
+extern "C" f32 D_00644D38__002C9E4C __asm__("D_00644D38");
+extern "C" f32 D_00644D3C__002C9E4C __asm__("D_00644D3C");
+extern "C" u8 D_00683F10__002C9E4C[] __asm__("D_00683F10");
+
+static inline u8 *call_002C9E4C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_002C9E4C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_002C9E4C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_002C9E4C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_002C9E4C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_002C9E4C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_002C9E4C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_002C9E4C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__002C9E4C(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline s32 kind_002C9E4C(u8 *o) {
+    u8 *vt = *(u8 **)(o + 0xC);
+    return ((s32 (*)(void *))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60));
+}
+static inline void out_002C9E4C(f32 *to, f32 *m, f32 *v) {
+    f32 x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+    f32 y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+    f32 z = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* the flash where a blow lands, by the limb that struck and what it struck */
+extern "C" void func_002C9E4C(u8 *self, s32 id, s32 unused, s32 kind, s32 flags) {
+    struct {
+        f32 at[4], way[4], b[4], c[4], d[4], e[4], g[4], h[4], i[4];
+        s32 id, kind;
+    } f __attribute__((aligned(16)));
+    u8 *foe, *limb, *o, *vt, *eye;
+    void *name;
+    f32 *m, len;
+    s32 i, dull, block;
+
+    f.id = id;
+    f.kind = kind;
+    foe = func_0040FD8C__002C9E4C(&f.id);
+    if (foe == 0) return;
+    put_002C9E4C(f.at, place_002C9E4C(foe) + 12);
+    limb = mine_002C9E4C(self, 0x68);
+    name = (flags & 0x20) ? D_006442C0__002C9E4C : (flags & 0x40) ? D_00644D10__002C9E4C : (flags & 0x80) ? D_00644418__002C9E4C : (flags & 0x100) ? D_00644D20__002C9E4C : 0;
+    if (name != 0) {
+        o = mine_002C9E4C(self, 0x68);
+        func_003B239C__002C9E4C(f.way);
+        func_003B2608__002C9E4C(f.way, name, 0x2C);
+        limb = func_00324558__002C9E4C(o, f.way, 1);
+    }
+    if (call_002C9E4C(foe, 0x3D8) != 0 && kind_002C9E4C(call_002C9E4C(foe, 0x3D8)) == 1) {
+        o = call_002C9E4C(foe, 0x3D8);                       /* a capsule: the nearest point along it */
+        m = place_002C9E4C(foe);
+        out_002C9E4C(f.g, m, (f32 *)(o + 0x10));
+        out_002C9E4C(f.h, m, (f32 *)(o + 0x1C));
+        put_002C9E4C(f.e, f.h);
+        put_002C9E4C(f.c, f.g);
+        put_002C9E4C(f.c + 3, f.h);
+        f.c[6] = *(f32 *)(o + 0x28);
+        for (i = 0; i < 7; i++) f.way[i] = f.c[i];
+        func_004397A8__002C9E4C(place_002C9E4C(limb) + 12, f.way, f.way + 3, f.at);
+    }
+    sub_002C9E4C(f.way, f.at, place_002C9E4C(limb) + 12);
+    len = EE_SQRT(dot_002C9E4C(f.way, f.way));
+    if (D_00644D30__002C9E4C < len) times_002C9E4C(f.way, f.way, EE_DIV(D_00644D34__002C9E4C, len));
+    else put_002C9E4C(f.way, place_002C9E4C(mine_002C9E4C(self, 0x68)) + 8);
+    put_002C9E4C(f.b, place_002C9E4C(limb) + 12);
+    m = place_002C9E4C(mine_002C9E4C(self, 0x68));
+    sub_002C9E4C(f.d, f.b, m + 12);
+    for (i = 0; i < 3; i++) f.b[i] = f.c[i] = dot_002C9E4C(m + i * 4, f.d);
+    for (i = 0; i < 3; i++) {
+        o = mine_002C9E4C(self, 0x68);
+        vt = *(u8 **)o;
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x3AC))(f.c, o + *(s16 *)(vt + 0x3A8));
+        f.b[i] *= f.c[i];
+    }
+    func_00449180__002C9E4C(f.c, place_002C9E4C(mine_002C9E4C(self, 0x68)), f.b);
+    put_002C9E4C(f.b, f.c);
+    times_002C9E4C(f.d, f.way, D_00644D38__002C9E4C);
+    sub_002C9E4C(f.c, f.at, f.d);
+    put_002C9E4C(f.d, f.at);
+    if (call_002C9E4C(foe, 0x3D8) != 0 && func_00438104__002C9E4C(f.c, f.d, foe, place_002C9E4C(foe), f.e, f.g) != 0) {
+        times_002C9E4C(f.i, f.g, D_00644D3C__002C9E4C);
+        add_002C9E4C(f.b, f.e, f.i);
+        put_002C9E4C(f.h, f.b);
+    }
+    block = (flags & 0x1000) != 0;
+    dull = (f.kind == 6 || (flags & 0x2010)) && !block;
+    if (dull && call_002C9E4C(foe, 0x218) != 0 && call_002C9E4C(foe, 0x220)[0xAA] != 0) dull = 0;
+    i = call_002C9E4C(foe, 0x220)[0xAA] != 0 ? 0x2A0 : block ? 0x168 : dull ? 0x1D0 : 0x238;
+    o = *(u8 **)(self + 0x5B0);
+    eye = o[0x1EE1] != 0 ? *(u8 **)(o + 0x1CD8) : func_003E7534__002C9E4C(D_00608314__002C9E4C, *(s32 *)(o + 0x1D08));
+    m = place_002C9E4C(eye) + 8;
+    f.h[0] = -m[0];
+    f.h[1] = -m[1];
+    f.h[2] = -m[2];
+    func_0033822C__002C9E4C(self + i, 0, f.b, f.h, 0, foe, self[0x7CF] != 0 ? foe : 0, D_00683F10__002C9E4C, 0, 1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002C9E4C", func_002C9E4C);
+#endif
 
 extern "C" s32 func_002CA95C(s32, void *arg1) {
     s32 temp_5;
