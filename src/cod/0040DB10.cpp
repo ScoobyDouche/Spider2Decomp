@@ -233,7 +233,204 @@ extern "C" void func_0040DEBC(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" s32 D_005E1AD0__0040DED8 __asm__("D_005E1AD0");
+extern "C" u8 D_005E3CA8__0040DED8[] __asm__("D_005E3CA8");
+extern "C" u8 *func_0031B8A0__0040DED8(void *) __asm__("func_0031B8A0");
+extern "C" s32 func_003CFCA8__0040DED8(void *, void *, s32, s32, void *) __asm__("func_003CFCA8");
+extern "C" u8 *func_0040FE40__0040DED8(void *) __asm__("func_0040FE40");
+
+extern "C" s32 func_0040DED8(void *arg0, void *arg1)
+{
+    u8 *ctx = (u8 *)arg0;
+    u8 *obj = (u8 *)arg1;
+    u8 *pool = D_005E3CA8__0040DED8;
+    u8 *owner = 0;
+    u8 *target;
+    u8 *head;
+    u8 *iter;
+    u8 *entry;
+    u8 *vt;
+    s32 stack[2];
+    s32 a1 = 0;
+    s32 a2;
+    s32 a3;
+
+    if (*(s32 *)(obj + 0x8C) == D_005E1AD0__0040DED8)
+        return 0;
+
+    *(s32 *)(obj + 0x8C) = D_005E1AD0__0040DED8;
+    a2 = *(s32 *)(ctx + 0xC);
+    a3 = *(s32 *)(ctx + 0x10);
+
+    if (func_003CFCA8__0040DED8(obj, 0, a2, a3, ctx + 0x14)) {
+        entry = *(u8 **)(pool + 0x4);
+
+        if (!entry && (*(s32 *)(pool + 0x18) != 0 ||
+                       *(s32 *)(pool + 0x14) <= 0)) {
+            u8 *allocator = *(u8 **)(pool + 0x1C);
+            u8 *avt = *(u8 **)(allocator + 0x4);
+            u32 size = (u32)*(s32 *)(pool + 0x8) *
+                       (u32)*(s32 *)(pool + 0x10) +
+                       (u32)*(s32 *)(pool + 0xC) + 4;
+            u8 *block = ((u8 *(*)(void *, u32, s32))*(u32 *)(avt + 0xC))(
+                allocator + *(s16 *)(avt + 0x8), size,
+                *(s32 *)(pool + 0xC));
+
+            *(u8 **)block = *(u8 **)pool;
+            *(u8 **)pool = block;
+
+            u32 align = (u32)*(s32 *)(pool + 0xC);
+            a1 = *(s32 *)(pool + 0x10);
+            a2 = *(s32 *)(pool + 0x8);
+            a3 = *(s32 *)(pool + 0x4);
+            u8 *first = (u8 *)((((u32)block + 4) & (0U - align)) + align);
+            u8 *cur = first;
+            s32 remaining = (s32)((u32)a1 - 1);
+
+            if (remaining > 0) {
+                a1 = remaining;
+                do {
+                    u8 *next = cur + a2;
+                    --a1;
+                    *(u8 **)cur = next;
+                    cur = next;
+                } while (a1 != 0);
+            }
+
+            *(s32 *)cur = a3;
+            s32 blocks = *(s32 *)(pool + 0x14);
+            *(u8 **)(pool + 0x4) = first;
+            *(s32 *)(pool + 0x14) = (s32)((u32)blocks + 1);
+            entry = *(u8 **)(pool + 0x4);
+        }
+
+        if (entry)
+            *(u8 **)(pool + 0x4) = *(u8 **)entry;
+
+        s32 value = *(s32 *)(ctx + 0xC);
+        *(s32 *)(entry + 0x0) = 0;
+        *(s32 *)(entry + 0xC) = value;
+        *(s32 *)(entry + 0x10) = 1;
+        *(s32 *)(entry + 0x14) = 0;
+        *(u8 **)(entry + 0x4) = obj;
+        *(s32 *)(entry + 0x8) = 0;
+        *(u8 **)entry = **(u8 ***)(ctx + 0x8);
+        **(u8 ***)(ctx + 0x8) = entry;
+    }
+
+    u8 *current = *(u8 **)(ctx + 0x10);
+    if (current && *(u8 **)(current + 0x4) == obj)
+        return 0;
+
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0xBC))(
+            obj + *(s16 *)(vt + 0xB8)))
+        owner = obj;
+
+    if (owner) {
+        u8 *data = *(u8 **)(owner + 0xD0);
+        stack[0] = *(s32 *)(data + 0x24);
+        target = func_0040FE40__0040DED8(stack);
+    } else {
+        target = (*(s32 *)(obj + 0x4) & 4) ? obj : 0;
+    }
+
+    if (!target)
+        return 0;
+
+    u8 *list = *(u8 **)(target + 0x10C);
+    if (!list)
+        return 0;
+
+    head = *(u8 **)(list + 0x4);
+    iter = *(u8 **)head;
+    stack[1] = (s32)head;
+
+    u32 count = 0;
+    while (iter != head) {
+        iter = *(u8 **)iter;
+        ++count;
+    }
+
+    if (!count)
+        return 0;
+
+    if (owner)
+        list = func_0031B8A0__0040DED8(owner);
+    else
+        list = *(u8 **)(target + 0x10C);
+
+    head = *(u8 **)(list + 0x4);
+    iter = *(u8 **)head;
+
+    while (iter != head) {
+        obj = *(u8 **)(iter + 0x8);
+
+        if (func_003CFCA8__0040DED8(obj, owner, *(s32 *)(ctx + 0xC),
+                          *(s32 *)(ctx + 0x10), ctx + 0x14) &&
+            *(s32 *)(obj + 0x8C) != D_005E1AD0__0040DED8) {
+            entry = *(u8 **)(pool + 0x4);
+
+            if (!entry && (*(s32 *)(pool + 0x18) != 0 ||
+                           *(s32 *)(pool + 0x14) <= 0)) {
+                u8 *allocator = *(u8 **)(pool + 0x1C);
+                u8 *avt = *(u8 **)(allocator + 0x4);
+                u32 size = (u32)*(s32 *)(pool + 0x8) *
+                           (u32)*(s32 *)(pool + 0x10) +
+                           (u32)*(s32 *)(pool + 0xC) + 4;
+                u8 *block = ((u8 *(*)(void *, u32, s32))*(u32 *)(avt + 0xC))(
+                    allocator + *(s16 *)(avt + 0x8), size,
+                    *(s32 *)(pool + 0xC));
+
+                *(u8 **)block = *(u8 **)pool;
+                *(u8 **)pool = block;
+
+                u32 align = (u32)*(s32 *)(pool + 0xC);
+                s32 remaining = (s32)((u32)*(s32 *)(pool + 0x10) - 1);
+                s32 stride = *(s32 *)(pool + 0x8);
+                u8 *old = *(u8 **)(pool + 0x4);
+                u8 *first = (u8 *)((((u32)block + 4) & (0U - align)) + align);
+                u8 *cur = first;
+
+                while (remaining > 0) {
+                    u8 *next = cur + stride;
+                    --remaining;
+                    *(u8 **)cur = next;
+                    cur = next;
+                }
+
+                *(u8 **)cur = old;
+                s32 blocks = *(s32 *)(pool + 0x14);
+                *(u8 **)(pool + 0x4) = first;
+                *(s32 *)(pool + 0x14) = (s32)((u32)blocks + 1);
+                entry = *(u8 **)(pool + 0x4);
+            }
+
+            if (entry)
+                *(u8 **)(pool + 0x4) = *(u8 **)entry;
+
+            s32 value = *(s32 *)(ctx + 0xC);
+            *(s32 *)(entry + 0x0) = 0;
+            *(s32 *)(entry + 0xC) = value;
+            *(s32 *)(entry + 0x10) = 1;
+            *(s32 *)(entry + 0x14) = 0;
+            *(u8 **)(entry + 0x4) = obj;
+            *(u8 **)(entry + 0x8) = owner;
+            *(u8 **)entry = **(u8 ***)(ctx + 0x8);
+            **(u8 ***)(ctx + 0x8) = entry;
+            *(s32 *)(obj + 0x8C) = D_005E1AD0__0040DED8;
+        }
+
+        iter = *(u8 **)iter;
+    }
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DED8);
+#endif
 
 extern "C" int func_0040E2B8(void) {
     return 1;

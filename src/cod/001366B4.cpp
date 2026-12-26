@@ -905,7 +905,172 @@ extern "C" void func_001375FC(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001375FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__001377BC(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_0040FD8C__001377BC(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FDC8__001377BC(void *) __asm__("func_0040FDC8");
+extern "C" s32 func_0058E6C8__001377BC() __asm__("func_0058E6C8");
+extern "C" f32 D_00627540__001377BC __asm__("D_00627540");
+extern "C" f32 D_00627544__001377BC __asm__("D_00627544");
+extern "C" f32 D_00627548__001377BC __asm__("D_00627548");
+
+extern "C" void func_001377BC(void *arg0, s32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *reference;
+    u8 *filter;
+    u8 *list;
+    u8 *it;
+    u8 *end;
+    u8 *entry;
+    u8 *component;
+    u8 *selected;
+    u8 *node;
+    u8 *pos1;
+    u8 *pos2;
+    f32 best;
+    f32 distance;
+    f32 delta[3];
+    f32 scale;
+    f32 threshold;
+
+    switch (arg1) {
+    case 6:
+        obj = func_0040FDC8__001377BC(self + 0x28);
+        if (!obj)
+            return;
+
+        selected = 0;
+        best = D_00627540__001377BC;
+
+        vt = *(u8 **)(obj + 0x00);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+            obj + *(s16 *)(vt + 0x210));
+
+        vt = *(u8 **)(obj + 0x00);
+        reference = ((u8 *(*)(void *, s32))*(u32 *)(vt + 0x7C))(
+            obj + *(s16 *)(vt + 0x78), 1);
+
+        filter = func_0040FD8C__001377BC(self + 0x2C);
+        list = *(u8 **)(self + 0x24);
+        end = *(u8 **)(list + 0x04);
+        it = *(u8 **)(list + 0x00);
+
+        for (; it != end; it += 4) {
+            entry = *(u8 **)it;
+            if (entry == reference)
+                continue;
+
+            node = *(u8 **)(entry + 0x1C);
+            if (*(u8 **)(node + 0x04) == filter)
+                continue;
+
+            component = *(u8 **)(entry + 0x20);
+            if (!component)
+                continue;
+            if (!((*(s32 *)(component + 0x18) >> 3) & 1))
+                continue;
+            if (*(s32 *)(entry + 0x30) != 14)
+                continue;
+
+            vt = *(u8 **)(component + 0x10);
+            if (!((s32 (*)(void *, s32))*(u32 *)(vt + 0x28C))(
+                    component + *(s16 *)(vt + 0x288), 6))
+                continue;
+
+            if (filter && func_0040FD8C__001377BC(entry + 0x5C) != filter)
+                continue;
+
+            node = *(u8 **)(entry + 0x1C);
+            obj = *(u8 **)(node + 0x04);
+            if (*(s32 *)(obj + 0x08) & 0x10000000)
+                func_0030AD58__001377BC(obj);
+
+            node = *(u8 **)(reference + 0x1C);
+            pos1 = *(u8 **)(obj + 0x30);
+            obj = *(u8 **)(node + 0x04);
+            if (*(s32 *)(obj + 0x08) & 0x10000000)
+                func_0030AD58__001377BC(obj);
+
+            pos2 = *(u8 **)(obj + 0x30);
+            delta[0] = *(f32 *)(pos1 + 0x30) - *(f32 *)(pos2 + 0x30);
+            delta[2] = *(f32 *)(pos1 + 0x38) - *(f32 *)(pos2 + 0x38);
+            delta[1] = *(f32 *)(pos1 + 0x34) - *(f32 *)(pos2 + 0x34);
+
+            distance = delta[0] * delta[0] + delta[1] * delta[1]
+                     + delta[2] * delta[2];
+
+            if (!selected || distance < best) {
+                best = distance;
+                selected = entry;
+            }
+        }
+
+        if (selected)
+            *(s32 *)(selected + 0x30) = 6;
+        break;
+
+    case 8:
+    case 9:
+    case 12:
+    case 13:
+        if (arg1 == 8 && *(s8 *)(self + 0x7C) == 0)
+            return;
+
+        list = *(u8 **)(self + 0x24);
+        end = *(u8 **)(list + 0x04);
+        it = *(u8 **)(list + 0x00);
+        selected = 0;
+
+        if (it != end) {
+            scale = D_00627544__001377BC;
+            threshold = D_00627548__001377BC;
+
+            for (; it != end; it += 4) {
+                entry = *(u8 **)it;
+                component = *(u8 **)(entry + 0x20);
+                if (!component)
+                    continue;
+                if (!((*(s32 *)(component + 0x18) >> 3) & 1))
+                    continue;
+                if (*(s32 *)(entry + 0x30) != 14)
+                    continue;
+
+                vt = *(u8 **)(component + 0x10);
+                if (!((s32 (*)(void *, s32))*(u32 *)(vt + 0x28C))(
+                        component + *(s16 *)(vt + 0x288), arg1))
+                    continue;
+
+                vt = *(u8 **)(component + 0x10);
+                if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x1BC))(
+                        component + *(s16 *)(vt + 0x1B8),
+                        *(s32 *)(entry + 0x38))) {
+                    vt = *(u8 **)(component + 0x10);
+                    if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x294))(
+                            component + *(s16 *)(vt + 0x290),
+                            *(s32 *)(entry + 0x38)))
+                        continue;
+                }
+
+                if (!selected || (f32)func_0058E6C8__001377BC() * scale < threshold)
+                    selected = entry;
+            }
+        }
+
+        if (selected)
+            *(s32 *)(selected + 0x30) = arg1;
+        break;
+
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_001377BC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 231/231 seeds, cover 0.76 */

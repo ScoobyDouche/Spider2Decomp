@@ -596,7 +596,229 @@ extern "C" void func_00420D00(void *arg0, s32 arg1, s32 arg2, void *arg3)
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420D00);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 *D_00607230__00421084 __asm__("D_00607230");
+extern "C" u8 *D_00607234__00421084 __asm__("D_00607234");
+extern "C" u8 *D_00607244__00421084 __asm__("D_00607244");
+
+extern "C" void func_001395AC__00421084(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_0033F2D0__00421084(void *, void *, void *, void *) __asm__("func_0033F2D0");
+extern "C" void func_003B239C__00421084(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__00421084(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_0041F1E8__00421084(void *, s32) __asm__("func_0041F1E8");
+extern "C" void func_0041FAFC__00421084(void *) __asm__("func_0041FAFC");
+extern "C" void func_0041FB68__00421084(void *, s32) __asm__("func_0041FB68");
+extern "C" void func_0041FDA8__00421084(void *, s32, f32) __asm__("func_0041FDA8");
+extern "C" void func_0041FE9C__00421084(void *, s32, f32) __asm__("func_0041FE9C");
+extern "C" void func_00421D1C__00421084(s32, void *, s32) __asm__("func_00421D1C");
+
+extern "C" void func_00421084(u8 *arg0, s32 arg1, u8 *arg2)
+{
+    u64 storage[20];
+    u8 *frame = (u8 *)storage;
+    u8 *tree;
+    u8 *header;
+    u8 *candidate;
+    u8 *node;
+    u8 *key;
+    u8 *entry;
+    u8 *list;
+    u8 *current;
+    u8 *next;
+    u8 *prev;
+    u8 *obj;
+    void *removed;
+    u64 a;
+    u64 b;
+    s32 i;
+    s32 less;
+    s32 equal;
+    s32 count;
+
+    func_003B239C__00421084(frame);
+    func_003B239C__00421084(frame + 0x20);
+
+    if (arg0 != frame)
+        func_003B23C4__00421084(frame, arg0);
+
+    if (arg2 != frame + 0x20)
+        func_003B23C4__00421084(frame + 0x20, arg2);
+
+    tree = D_00607230__00421084;
+    candidate = *(u8 **)(tree + 0x04);
+    node = *(u8 **)(candidate + 0x04);
+
+    while (node != 0) {
+        key = node + 0x10;
+        equal = 1;
+
+        for (i = 0; i < 4; i++) {
+            a = *(u64 *)(key + i * 8);
+            b = *(u64 *)(frame + i * 8);
+            if (a != b) {
+                equal = 0;
+                break;
+            }
+        }
+
+        less = 0;
+
+        if (equal) {
+            for (i = 0; i < 4; i++) {
+                a = *(u64 *)(key + 0x20 + i * 8);
+                b = *(u64 *)(frame + 0x20 + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (!less) {
+            for (i = 0; i < 4; i++) {
+                a = *(u64 *)(key + i * 8);
+                b = *(u64 *)(frame + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (less) {
+            node = *(u8 **)(node + 0x0C);
+        } else {
+            candidate = node;
+            node = *(u8 **)(candidate + 0x08);
+        }
+    }
+
+    header = *(u8 **)(tree + 0x04);
+
+    if (candidate != header) {
+        key = candidate + 0x10;
+        equal = 1;
+
+        for (i = 0; i < 4; i++) {
+            a = *(u64 *)(frame + i * 8);
+            b = *(u64 *)(key + i * 8);
+            if (a != b) {
+                equal = 0;
+                break;
+            }
+        }
+
+        less = 0;
+
+        if (equal) {
+            for (i = 0; i < 4; i++) {
+                a = *(u64 *)(frame + 0x20 + i * 8);
+                b = *(u64 *)(key + 0x20 + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (!less) {
+            for (i = 0; i < 4; i++) {
+                a = *(u64 *)(frame + i * 8);
+                b = *(u64 *)(key + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (less)
+            candidate = header;
+    }
+
+    *(u8 **)(frame + 0x40) = candidate;
+    header = *(u8 **)(D_00607230__00421084 + 0x04);
+    *(u8 **)(frame + 0x50) = header;
+
+    if (candidate == header)
+        return;
+
+    entry = candidate + 0x50;
+    count = *(s32 *)(entry + 0x04) - 1;
+    *(s32 *)(entry + 0x04) = count;
+
+    if (count != 0)
+        return;
+
+    if (*(u8 **)(entry + 0x00) == D_00607234__00421084)
+        D_00607234__00421084 = 0;
+
+    list = D_00607244__00421084;
+    header = *(u8 **)(list + 0x04);
+    current = *(u8 **)(header + 0x00);
+
+    if (current != header) {
+        *(u8 **)(frame + 0x50) = current;
+        *(u8 **)(frame + 0x60) = *(u8 **)(list + 0x04);
+
+        while (*(u8 **)(frame + 0x50) != *(u8 **)(frame + 0x60)) {
+            current = *(u8 **)(frame + 0x50);
+            obj = *(u8 **)(current + 0x08);
+
+            if (obj == *(u8 **)(entry + 0x00)) {
+                func_0041FDA8__00421084(obj, 0, 0.0f);
+                func_00421D1C__00421084(6, *(u8 **)(entry + 0x00),
+                              *(s32 *)(entry + 0x08));
+                func_0041FE9C__00421084(*(u8 **)(entry + 0x00), 0, 0.0f);
+                func_00421D1C__00421084(7, *(u8 **)(entry + 0x00),
+                              *(s32 *)(entry + 0x08));
+
+                current = *(u8 **)(frame + 0x50);
+                *(u8 **)(frame + 0x80) = current;
+                next = *(u8 **)(current + 0x00);
+                prev = *(u8 **)(current + 0x04);
+                *(u8 **)(prev + 0x00) = next;
+                *(u8 **)(next + 0x04) = prev;
+
+                if (current != 0)
+                    func_001395AC__00421084(current, 0x0C);
+
+                *(u8 **)(frame + 0x70) = next;
+                break;
+            }
+
+            *(u8 **)(frame + 0x50) = *(u8 **)(current + 0x00);
+        }
+    }
+
+    func_0041FB68__00421084(*(u8 **)(entry + 0x00), arg1);
+
+    obj = *(u8 **)(entry + 0x00);
+
+    if ((*(s32 *)(obj + 0x4C) >> 1) & 1) {
+        func_0041FAFC__00421084(obj);
+    } else if (obj != 0) {
+        func_0041F1E8__00421084(obj, 3);
+    }
+
+    node = *(u8 **)(frame + 0x40);
+    tree = D_00607230__00421084;
+    *(u8 **)(frame + 0x50) = node;
+    *(u8 **)(frame + 0x90) = node;
+    header = *(u8 **)(tree + 0x04);
+
+    removed = func_0033F2D0__00421084(node, header + 0x04,
+                            header + 0x08, header + 0x0C);
+
+    if (removed != 0)
+        func_001395AC__00421084(removed, 0x60);
+
+    *(s32 *)(tree + 0x08) = *(s32 *)(tree + 0x08) - 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421084);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

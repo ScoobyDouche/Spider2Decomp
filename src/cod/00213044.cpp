@@ -3,7 +3,172 @@
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_006390C0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.86 (structured inputs) */
+extern "C" void func_003B239C__00213044(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00213044(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_001596C4__00213044(void *, f32) __asm__("func_001596C4");
+extern "C" u8 *func_0040FD8C__00213044(void *) __asm__("func_0040FD8C");
+extern "C" void func_0030AD58__00213044(void *) __asm__("func_0030AD58");
+extern "C" void func_00105170__00213044(void *, void *, f32) __asm__("func_00105170");
+extern "C" f32 *func_00159BD0__00213044(void *) __asm__("func_00159BD0");
+extern "C" u8 *func_00108BBC__00213044(void *, void *) __asm__("func_00108BBC");
+extern "C" s32 D_005E0658__00213044 __asm__("D_005E0658");
+extern "C" u8 D_006825E8__00213044[] __asm__("D_006825E8");
+extern "C" u8 D_006390C0__00213044[] __asm__("D_006390C0");
+extern "C" f32 D_006390CC__00213044 __asm__("D_006390CC");
+extern "C" f32 D_006390D0__00213044 __asm__("D_006390D0");
+
+static inline u8 *call_00213044(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 call1_00213044(u8 *o, u8 *vt, s32 slot, s32 a) {
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), a);
+}
+static inline u8 *mine_00213044(u8 *self, s32 slot) { return call_00213044(self, *(u8 **)(self + 0x10), slot); }
+static inline u8 *body_00213044(u8 *self) { return mine_00213044(self, 0x68); }
+static inline s32 plays_00213044(u8 *self) {
+    u8 *b = body_00213044(self);
+    return call1_00213044(b, *(u8 **)b, 0x468, 7);
+}
+static inline void tell_00213044(u8 *self, s32 slot, s32 a) { call1_00213044(self, *(u8 **)(self + 0x10), slot, a); }
+/* an event the animation raised, taken off the body's list */
+static inline s32 event_00213044(u8 *self, s32 bit) { return (*(s32 *)(body_00213044(self) + 0x68) & bit) != 0; }
+static inline void taken_00213044(u8 *self, s32 bit) { *(s32 *)(body_00213044(self) + 0x68) &= ~bit; }
+static inline f32 *matrix_00213044(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00213044(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline s32 pressed_00213044(u8 *key) {
+    if (*(s16 *)(key + 0x2A) & 0x10) return 0;
+    return (*(u16 *)(key + 0x2A) >> 1) & 1;
+}
+extern "C" s32 func_00213044(u8 *self, f32 dt) {
+    u8 *foe, *o, *pad;
+    f32 *m, *q;
+    f32 x, y, z;
+    s32 hit;
+
+    if (D_005E0658__00213044 == 0) {
+        func_003B239C__00213044(D_006825E8__00213044);
+        func_003B2608__00213044(D_006825E8__00213044, D_006390C0__00213044, 0x2F);
+        D_005E0658__00213044 = 1;
+    }
+    func_001596C4__00213044(self, dt);
+    foe = func_0040FD8C__00213044(self + 0x2C);
+    body_00213044(self);
+    switch (*(u32 *)(self + 0x30)) {
+    case 0:
+        if (mine_00213044(self, 0x100) != 0) {
+            if (event_00213044(self, 0x2000000)) {
+                self[0x75] = 1;
+                taken_00213044(self, 0x2000000);
+            }
+            if (event_00213044(self, 0x1000000)) {
+                self[0x75] = 0;
+                taken_00213044(self, 0x1000000);
+            }
+            if (event_00213044(self, 0x4000000) || *(s8 *)(self + 0x75) != 0) {
+                self[0x76] = 0;
+                taken_00213044(self, 0x4000000);
+            }
+        } else {
+            if (event_00213044(self, 0x2000000)) {
+                self[0x75] = 1;
+                taken_00213044(self, 0x2000000);
+            }
+            if (event_00213044(self, 0x1000000)) {
+                self[0x75] = 0;
+                taken_00213044(self, 0x1000000);
+            }
+            if (event_00213044(self, 0x4000000)) {
+                self[0x75] = 1;
+                taken_00213044(self, 0x4000000);
+            }
+            if (event_00213044(self, 0x800000)) {
+                self[0x75] = 1;
+                taken_00213044(self, 0x800000);
+            }
+            if (plays_00213044(self) != 0) self[0x75] = 1;
+        }
+        if (*(s8 *)(self + 0x76) != 0 && foe != 0) {
+            o = mine_00213044(self, 0x60);
+            func_00105170__00213044(o, matrix_00213044(foe) + 12, D_006390CC__00213044);
+        }
+        if (*(s8 *)(self + 0x75) != 0 && *(s8 *)(self + 0x74) == 0) {
+            m = matrix_00213044(foe);
+            q = func_00159BD0__00213044(self);
+            x = m[12] - q[0];
+            z = m[14] - q[2];
+            y = m[13] - q[1];
+            x = x * x + z * z;
+            if (EE_SQRT(x) < *(f32 *)(self + 0x40)) {
+                if (y < 0.0f) y = -y;
+                if (y < D_006390D0__00213044) {
+                    mine_00213044(self, 0xC0);
+                    self[0x74] = 1;
+                }
+            }
+        }
+        if (!(mine_00213044(self, 0x100) != 0 && plays_00213044(self) != 0)) {
+            if (mine_00213044(self, 0x100) != 0) break;
+            if (*(s8 *)(self + 0x74) == 0 && plays_00213044(self) == 0) break;
+        }
+        if (*(s8 *)(self + 0x74) != 0) tell_00213044(self, 0xD8, 7);
+        else if (mine_00213044(self, 0x100) != 0 || plays_00213044(self) != 0) tell_00213044(self, 0xE0, 7);
+        *(s32 *)(self + 0x30) = 1;
+        break;
+    case 1:
+        hit = event_00213044(self, 0x4000000);
+        if (plays_00213044(self) == 0 && hit == 0) break;
+        if (hit != 0) taken_00213044(self, 0x4000000);
+        if (*(s8 *)(self + 0x74) != 0) {
+            tell_00213044(self, 0xE8, 7);
+            *(s32 *)(self + 0x30) = 2;
+        } else {
+            *(s32 *)(self + 0x30) = 4;
+        }
+        break;
+    case 2:
+        if (*(s8 *)(self + 0x74) != 0) {
+            o = mine_00213044(self, 0x60);
+            if (call_00213044(o, *(u8 **)o, 0x280) != 0 && *(s32 *)(self + 0x38) > 0) {
+                o = mine_00213044(self, 0x60);
+                pad = func_00108BBC__00213044(call_00213044(o, *(u8 **)o, 0x280), D_006825E8__00213044);
+                if (pad != 0 && (pressed_00213044(pad + 0x3E4) || pressed_00213044(pad + 0x334) || pressed_00213044(pad + 0x360) ||
+                                 pressed_00213044(pad + 0x308) || pressed_00213044(pad + 0x410)))
+                    *(s32 *)(self + 0x38) -= 1;
+            } else {
+                mine_00213044(self, 0x18);
+                *(s32 *)(self + 0x34) = 0;
+            }
+        }
+        if (*(s32 *)(self + 0xC) != 0) break;
+        if (*(s32 *)(self + 0x34) <= 0) {
+            mine_00213044(self, 0xC8);
+            self[0x74] = 0;
+            tell_00213044(self, 0xF0, 7);
+            *(s32 *)(self + 0x30) = 3;
+        } else {
+            *(f32 *)(self + 0x44) -= dt;
+            if (*(f32 *)(self + 0x44) < 0.0f) *(f32 *)(self + 0x44) = 0.0f;
+            if (*(f32 *)(self + 0x44) <= 0.0f) {
+                tell_00213044(self, 0xF8, 9);
+                *(s32 *)(self + 0x34) -= 1;
+                *(f32 *)(self + 0x44) = *(f32 *)(self + 0x3C);
+            }
+        }
+        break;
+    case 3:
+        if (*(s32 *)(self + 0xC) == 0 && plays_00213044(self) != 0) *(s32 *)(self + 0x30) = 4;
+        break;
+    }
+    if (*(s32 *)(self + 0x30) == 4) return 1;
+    return *(s32 *)(*(u8 **)(mine_00213044(self, 0x60) + 0x34) + 0x90) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00213044);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.99 */

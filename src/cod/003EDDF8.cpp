@@ -474,7 +474,186 @@ extern "C" void func_003EE284(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE284);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_0030AD58__003EE8B8(void *) __asm__("func_0030AD58");
+extern "C" void func_004141F0__003EE8B8(void *, void *, f32) __asm__("func_004141F0");
+extern "C" s32 func_00439C14__003EE8B8(void *, void *, s32, s32, void *, void *, s32, s32, s32) __asm__("func_00439C14");
+extern "C" void *func_003108AC__003EE8B8(void *) __asm__("func_003108AC");
+extern "C" void func_003EDDF8__003EE8B8(void *, void *, void *, void *, void *, f32) __asm__("func_003EDDF8");
+extern "C" void func_0030B3C0__003EE8B8(void *) __asm__("func_0030B3C0");
+extern "C" void func_0030B168__003EE8B8(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__003EE8B8(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B6C4__003EE8B8(void *, s32) __asm__("func_0030B6C4");
+extern "C" f32 D_006868E0__003EE8B8[] __asm__("D_006868E0");
+extern "C" f32 *D_00605CB0__k __asm__("D_00605CB0");
+extern "C" f32 D_00661C24__k __asm__("D_00661C24");
+extern "C" f32 D_00661C28__k __asm__("D_00661C28");
+extern "C" f32 D_00661C2C__k __asm__("D_00661C2C");
+extern "C" f32 D_00661C30__k __asm__("D_00661C30");
+extern "C" f32 D_00661C34__k __asm__("D_00661C34");
+extern "C" f32 D_00661C38__003EE8B8 __asm__("D_00661C38");
+extern "C" f32 D_00661C3C__003EE8B8 __asm__("D_00661C3C");
+extern "C" f32 D_00661C40__003EE8B8 __asm__("D_00661C40");
+extern "C" f32 D_00661C44__003EE8B8 __asm__("D_00661C44");
+extern "C" f32 D_00661C48__003EE8B8 __asm__("D_00661C48");
+extern "C" f32 D_00661C4C__003EE8B8 __asm__("D_00661C4C");
+extern "C" f32 D_00661C50__003EE8B8 __asm__("D_00661C50");
+extern "C" f32 D_00661C54__003EE8B8 __asm__("D_00661C54");
+extern "C" f32 D_00661C5C__003EE8B8 __asm__("D_00661C5C");
+extern "C" f32 D_00661C60__003EE8B8 __asm__("D_00661C60");
+extern "C" f32 D_00661C64__003EE8B8 __asm__("D_00661C64");
+
+static inline f32 *matrix_003EE8B8(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__003EE8B8(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline f32 abs_003EE8B8(f32 x) { return x < 0.0f ? -x : x; }
+/* the heading of (x, z), from the arcsine table; d2 is its squared length */
+static inline f32 heading_003EE8B8(f32 x, f32 z, f32 d2) {
+    f32 c, a;
+    s32 i;
+    c = EE_RSQRT(z, d2);
+    if (D_00661C24__k < c) {
+        a = 0.0f;
+    } else if (c < D_00661C28__k) {
+        a = D_00661C2C__k;
+    } else {
+        i = (s32)(c * D_00661C30__k);
+        a = abs_003EE8B8((c < 0.0f ? -D_00605CB0__k[-i] : D_00605CB0__k[i]) - D_00661C34__k);
+    }
+    return x < 0.0f ? -a : a;
+}
+static inline s32 good_003EE8B8(f32 v, f32 lo, f32 hi) { return lo < v && v < hi; }
+
+extern "C" void func_003EE8B8(u8 *self, s32 mode, f32 *pos, f32 dt) {
+    struct {
+        f32 pad[4];
+        f32 p[4];
+        f32 now[4];
+        f32 d[4];
+        f32 gone[4];
+        f32 want[4];
+        f32 next[4];
+        f32 step[4];
+        f32 normal[4];
+        f32 off[4];
+        f32 s, c;
+    } f __attribute__((aligned(16)));
+    f32 *old = (f32 *)(self + 0x170);
+    f32 *m;
+    f32 a, b, had, has, turn, reach, limit, k, x, z, len;
+    volatile f32 px, py, pz;
+    u8 *vt;
+    s32 i;
+
+    f.p[0] = pos[0];
+    f.p[1] = pos[1];
+    f.p[2] = pos[2];
+    if (*(s8 *)(self + 0x180) != 0) {
+        m = matrix_003EE8B8(self) + 12;
+        f.now[0] = m[0];
+        f.now[1] = m[1];
+        f.now[2] = m[2];
+        for (i = 0; i < 3; i++) {
+            f.d[i] = f.p[i] - f.now[i];
+            f.gone[i] = f.now[i] - old[i];
+            f.want[i] = f.p[i] - old[i];
+        }
+        px = f.gone[0] * f.gone[0];
+        pz = f.gone[2] * f.gone[2];
+        x = px + pz;
+        had = EE_SQRT(x);
+        has = EE_SQRT(f.want[0] * f.want[0] + f.want[2] * f.want[2]);
+        a = 0.0f;
+        if (-f.gone[0] != 0.0f || f.gone[2] != 0.0f) a = heading_003EE8B8(-f.gone[0], f.gone[2], x);
+        b = 0.0f;
+        x = -f.want[0];
+        z = f.want[2];
+        if (x != 0.0f || z != 0.0f) b = heading_003EE8B8(x, z, x * x + z * z);
+        turn = b - a;
+        has = has - had;
+        if (turn < D_00661C38__003EE8B8) turn = turn + D_00661C3C__003EE8B8;
+        else if (D_00661C2C__k < turn) turn = turn - D_00661C3C__003EE8B8;
+        reach = 0.0f;
+        if (dt * D_00661C40__003EE8B8 < abs_003EE8B8(has)) reach = has * (dt * D_00661C44__003EE8B8);
+        k = 0.0f;
+        if (dt * D_00661C40__003EE8B8 < abs_003EE8B8(turn * had)) k = turn * (dt * D_00661C48__003EE8B8);
+        px = k;
+        func_004141F0__003EE8B8(&f.s, &f.c, px + a);
+        reach = reach + had;
+        pz = reach * f.c;
+        px = reach * -f.s;
+        f.p[2] = pz + old[2];
+        f.p[0] = px + old[0];
+        m = matrix_003EE8B8(self);
+        py = f.d[1] * (dt * D_00661C4C__003EE8B8);
+        f.p[1] = m[13] + py;
+        m = matrix_003EE8B8(self) + 12;
+        f.d[0] = f.p[0] - m[0];
+        f.d[1] = f.p[1] - m[1];
+        f.d[2] = f.p[2] - m[2];
+        f.next[0] = f.d[0];
+        f.next[1] = f.d[1];
+        f.next[2] = f.d[2];
+        len = EE_SQRT(f.d[0] * f.d[0] + f.d[1] * f.d[1] + f.d[2] * f.d[2]);
+        limit = dt * D_00661C50__003EE8B8;
+        if (limit < len) {
+            k = EE_DIV(limit, len);
+            f.step[2] = k * f.d[2];
+            f.step[0] = k * f.d[0];
+            f.step[1] = k * f.d[1];
+            m = matrix_003EE8B8(self) + 12;
+            f.next[0] = f.step[0] + m[0];
+            f.next[1] = f.step[1] + m[1];
+            f.next[2] = f.step[2] + m[2];
+            f.p[0] = f.next[0];
+            f.p[1] = f.next[1];
+            f.p[2] = f.next[2];
+        }
+        if (func_00439C14__003EE8B8(D_006868E0__003EE8B8, f.p, 0, 0x11, f.next, f.normal, 0, 0, 0) != 0) {
+            f.off[1] = D_006868E0__003EE8B8[1] - f.next[1];
+            f.off[2] = D_006868E0__003EE8B8[2] - f.next[2];
+            f.off[0] = D_006868E0__003EE8B8[0] - f.next[0];
+            if (D_00661C54__003EE8B8 < f.off[0] * f.off[0] + f.off[1] * f.off[1] + f.off[2] * f.off[2]) {
+                f.p[0] = pos[0];
+                f.p[1] = pos[1];
+                f.p[2] = pos[2];
+            }
+        }
+    }
+    m = matrix_003EE8B8(self) + 12;
+    f.d[0] = f.p[0] - m[0];
+    f.d[1] = f.p[1] - m[1];
+    f.d[2] = f.p[2] - m[2];
+    func_003EDDF8__003EE8B8(f.now, self, f.p, f.d, func_003108AC__003EE8B8(self), D_00661C5C__003EE8B8);
+    f.p[0] = f.now[0];
+    f.p[1] = f.now[1];
+    f.p[2] = f.now[2];
+    if (!(good_003EE8B8(f.p[0], D_00661C60__003EE8B8, D_00661C64__003EE8B8) && good_003EE8B8(f.p[1], D_00661C60__003EE8B8, D_00661C64__003EE8B8) &&
+          good_003EE8B8(f.p[2], D_00661C60__003EE8B8, D_00661C64__003EE8B8))) {
+        m = matrix_003EE8B8(*(u8 **)(self + 0x16C)) + 12;
+        f.p[0] = m[0];
+        f.p[1] = m[1];
+        f.p[2] = m[2];
+    }
+    if (self[0x5A] & 1) func_0030B3C0__003EE8B8(self);
+    m = *(f32 **)(self + 0xC);
+    m[12] = f.p[0];
+    m[13] = f.p[1];
+    m[14] = f.p[2];
+    func_0030B168__003EE8B8(self, 0);
+    func_0030B1E4__003EE8B8(self);
+    vt = *(u8 **)self;
+    ((void (*)(void *))*(u32 *)(vt + 0x5C))(self + *(s16 *)(vt + 0x58));
+    func_0030B6C4__003EE8B8(self, mode);
+    self[0x180] = 1;
+    m = matrix_003EE8B8(self);
+    for (i = 0; i < 16; i++) ((f32 *)(self + 0x120))[i] = m[i];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE8B8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 355/355 seeds, cover 0.98; arm 24/24 states, cover 0.97 (drafted by LLM) */
