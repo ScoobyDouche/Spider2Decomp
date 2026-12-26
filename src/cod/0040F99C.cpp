@@ -667,7 +667,143 @@ extern "C" void func_004103E4(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004103E4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 322/322 seeds, cover 1.00; arm 24/24 states, cover 0.70 (drafted by LLM) */
+extern "C" s32 *func_00410974__00410454(s32) __asm__("func_00410974");
+extern "C" void func_00410F04__00410454(void *) __asm__("func_00410F04");
+extern "C" void func_00411090__00410454(void *) __asm__("func_00411090");
+extern "C" s32 *func_0058B988__00410454() __asm__("func_0058B988");
+extern "C" u8 *func_005963B0__00410454(s32) __asm__("func_005963B0");
+
+extern "C" s32 *func_00410454(s32 size, void *state)
+{
+    u8 *p = (u8 *)state;
+    u32 mask = (u32)*(s32 *)(p + 0x364) - 1;
+    u8 *oldTop;
+    u32 oldSize;
+    u8 *oldEnd;
+    u64 amount;
+    u8 *base = (u8 *)-1;
+    u8 *end = (u8 *)-1;
+    u8 *newTop;
+    u64 correction;
+    u32 increment;
+    u32 address;
+    u32 remainder;
+    u64 saved;
+    u64 total;
+    u8 *top;
+    u64 topSize;
+    u8 *next;
+
+    if (*(s32 *)(p + 0x0) & 2) {
+        func_00411090__00410454(p);
+        return func_00410974__00410454(size - 7);
+    }
+
+    oldTop = *(u8 **)(p + 0x2C);
+    oldSize = (u32)*(s32 *)(oldTop + 0x4) & 0xFFFFFFFCU;
+    oldEnd = oldTop + oldSize;
+
+    amount = (u64)((u32)size + (u32)*(s32 *)(p + 0x350)) + 0x10;
+    if (*(s32 *)(p + 0x368) & 1)
+        amount -= (u64)oldSize;
+
+    amount = (amount + (u64)mask) & (u64)(u32)~mask;
+    if ((s64)amount > 0)
+        base = func_005963B0__00410454((s32)amount);
+
+    if (base != (u8 *)-1) {
+        increment = (u32)amount;
+        *(u32 *)(p + 0x370) += increment;
+
+        if (base == oldEnd) {
+            *(u32 *)(oldTop + 0x4) = (increment + oldSize) | 1;
+        } else {
+            correction = 0;
+            newTop = base;
+
+            if (*(s32 *)(p + 0x368) & 1) {
+                if (oldSize != 0 && (u32)newTop < (u32)oldEnd)
+                    *(u32 *)(p + 0x368) &= 0xFFFFFFFEU;
+            }
+
+            if (*(s32 *)(p + 0x368) & 1) {
+                if (oldSize != 0)
+                    *(u32 *)(p + 0x370) += (u32)base - (u32)oldEnd;
+
+                if ((u32)base & 7) {
+                    correction = 8 - ((u32)base & 7);
+                    newTop = base + (s32)correction;
+                }
+
+                oldEnd = base + increment;
+                correction += (u64)oldSize;
+                address = (u32)oldEnd + (u32)correction;
+                correction += (u64)(u32)(((address + mask) & ~mask) - address);
+
+                end = func_005963B0__00410454((s32)correction);
+                if (end == (u8 *)-1) {
+                    correction = 0;
+                    end = func_005963B0__00410454(0);
+                } else if ((u32)end < (u32)base) {
+                    *(u32 *)(p + 0x368) &= 0xFFFFFFFEU;
+                    end = oldEnd;
+                    correction = 0;
+                }
+            } else {
+                end = func_005963B0__00410454(0);
+                *(u32 *)(p + 0x370) += (u32)end - (u32)base - increment;
+            }
+
+            if (end != (u8 *)-1) {
+                *(u8 **)(p + 0x2C) = newTop;
+                *(u32 *)(newTop + 0x4) =
+                    ((u32)end - (u32)newTop + (u32)correction) | 1;
+                *(u32 *)(p + 0x370) += (u32)correction;
+
+                if (oldSize != 0) {
+                    remainder = (oldSize - 0xC) & 0xFFFFFFF8U;
+                    *(u32 *)(oldTop + 0x4) = remainder | 1;
+                    *(s32 *)(oldTop + remainder + 0x8) = 5;
+                    *(s32 *)(oldTop + remainder + 0x4) = 5;
+
+                    if (remainder >= 0x10) {
+                        saved = *(u64 *)(p + 0x348);
+                        *(u64 *)(p + 0x348) = (u64)0xFFFFFFFFU;
+                        func_00410F04__00410454(oldTop + 0x8);
+                        *(u64 *)(p + 0x348) = (u64)(u32)saved;
+                    }
+                }
+            }
+        }
+
+        total = (u64)*(u32 *)(p + 0x370);
+        if ((u64)*(u32 *)(p + 0x374) < total)
+            *(u32 *)(p + 0x374) = (u32)total;
+
+        total += (u64)*(u32 *)(p + 0x36C);
+        if ((u64)*(u32 *)(p + 0x37C) < total)
+            *(u32 *)(p + 0x37C) = (u32)total;
+
+        top = *(u8 **)(p + 0x2C);
+        topSize = (u64)((u32)*(s32 *)(top + 0x4) & 0xFFFFFFFCU);
+
+        if (topSize >= (u64)(u32)size + 0x10) {
+            next = top + size;
+            *(u8 **)(p + 0x2C) = next;
+            *(u32 *)(top + 0x4) = (u32)size | 1;
+            *(u32 *)(next + 0x4) = (u32)(topSize - (u64)(u32)size) | 1;
+            return (s32 *)(top + 0x8);
+        }
+    }
+
+    *func_0058B988__00410454() = 0xC;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410454);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 187/187 seeds, cover 0.99 */

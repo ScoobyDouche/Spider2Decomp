@@ -271,7 +271,191 @@ extern "C" void func_00264E68(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_00264E68);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0013E0E4__00265120(void *) __asm__("func_0013E0E4");
+extern "C" void func_0030AD58__00265120(void *) __asm__("func_0030AD58");
+extern "C" void func_003FCC74__00265120(void *) __asm__("func_003FCC74");
+extern "C" s32 func_003FC2C8__00265120(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" void func_003FC198__00265120(void *) __asm__("func_003FC198");
+extern "C" void func_00302924__00265120(void *, void *) __asm__("func_00302924");
+extern "C" void func_004141F0__00265120(void *, void *, f32) __asm__("func_004141F0");
+extern "C" f32 func_00584030__00265120(f32) __asm__("func_00584030");
+extern "C" void func_00214CD8__00265120(void *, f32, f32, f32, f32, f32, f32) __asm__("func_00214CD8");
+extern "C" void func_00292FF4__00265120(void *, void *) __asm__("func_00292FF4");
+extern "C" void func_00214E88__00265120(void *, void *, void *, void *, void *) __asm__("func_00214E88");
+extern "C" s32 func_0025D384__00265120(void *, void *) __asm__("func_0025D384");
+extern "C" s32 func_002162D4__00265120(void *, void *, void *, void *, void *, void *, void *, void *) __asm__("func_002162D4");
+extern "C" void func_00302A60__00265120(void *, void *, s32) __asm__("func_00302A60");
+extern "C" void func_00302DFC__00265120(void *, void *) __asm__("func_00302DFC");
+extern "C" void func_0030368C__00265120(void *, void *) __asm__("func_0030368C");
+extern "C" void func_00264E68__00265120(void *, s32) __asm__("func_00264E68");
+extern "C" f32 D_00683080__00265120[] __asm__("D_00683080");
+extern "C" f32 D_00683090__00265120[] __asm__("D_00683090");
+extern "C" f32 D_006830A0__00265120[] __asm__("D_006830A0");
+extern "C" f32 D_005E54A4__00265120 __asm__("D_005E54A4");
+extern "C" f32 D_00641368__00265120 __asm__("D_00641368");
+extern "C" f32 D_0064136C__00265120 __asm__("D_0064136C");
+extern "C" f32 D_00641370__00265120 __asm__("D_00641370");
+extern "C" f32 D_00641374__00265120 __asm__("D_00641374");
+extern "C" f32 D_00641378__00265120 __asm__("D_00641378");
+extern "C" f32 D_0064137C__00265120 __asm__("D_0064137C");
+extern "C" f32 D_00641380__00265120 __asm__("D_00641380");
+extern "C" f32 D_00641384__00265120 __asm__("D_00641384");
+extern "C" f32 D_00641388__00265120 __asm__("D_00641388");
+
+static inline f32 *matrix_00265120(u8 *self) {
+    u8 *o = func_0013E0E4__00265120(self);
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00265120(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline u8 *body_00265120(u8 *self) {
+    u8 *o = func_0013E0E4__00265120(self);
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(o + *(s16 *)(vt + 0x230));
+}
+static inline void set_00265120(f32 *to, f32 *from) {
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+}
+extern "C" s32 func_00265120(u8 *self, s32 how) {
+    struct {
+        f32 ray[28];
+        f32 v[4];
+        f32 off[4];
+        f32 arc[8];
+        f32 at[4];
+        f32 aim[4];
+        f32 w[4];
+        f32 e[4];
+        f32 nrm[4];
+        f32 down[4];
+        f32 lo, hi;
+        s32 best;
+        f32 dist;
+    } f;
+    f32 *line = (f32 *)(self + 0x18CC);
+    f32 *m;
+    f32 speed, reach, area;
+    s32 sweep, hit;
+    u8 *b;
+
+    if (*(f32 *)(self + 0x1E3C) < *(f32 *)(self + 0x1E4C)) return 0;
+    set_00265120(f.ray, D_006830A0__00265120);
+    set_00265120(f.ray + 3, D_006830A0__00265120);
+    set_00265120(f.ray + 6, D_006830A0__00265120);
+    set_00265120(f.ray + 9, D_00683090__00265120);
+    set_00265120(f.ray + 12, D_006830A0__00265120);
+    set_00265120(f.ray + 15, D_00683090__00265120);
+    ((s32 *)f.ray)[18] = 0;
+    ((s32 *)f.ray)[19] = 0;
+    ((s32 *)f.ray)[20] = 0;
+    ((s32 *)f.ray)[22] = 0;
+    ((s32 *)f.ray)[23] = 0;
+    ((s32 *)f.ray)[24] = 0;
+    if (*(s8 *)(self + 0x1FDA) != 0) how = 0;
+    sweep = *(s32 *)(self + 0x18C4) != 1;
+    m = matrix_00265120(self);
+    f.off[0] = D_00683080__00265120[0] * D_00641368__00265120;
+    f.off[1] = D_00683080__00265120[1] * D_00641368__00265120;
+    f.off[2] = D_00683080__00265120[2] * D_00641368__00265120;
+    set_00265120(f.ray, m + 12);
+    f.v[0] = f.ray[0] - f.off[0];
+    f.v[1] = f.ray[1] - f.off[1];
+    f.v[2] = f.ray[2] - f.off[2];
+    set_00265120(f.ray + 3, f.v);
+    speed = *(f32 *)(self + 0x1F58);
+    if (func_003FC2C8__00265120(f.ray, 3, 0, 0) != 0) speed = *(f32 *)(self + 0x1F5C);
+    b = body_00265120(self);
+    func_00302924__00265120(f.v, b);
+    f.v[1] = 0.0f;
+    f.v[0] *= D_0064136C__00265120;
+    f.v[2] *= D_0064136C__00265120;
+    func_004141F0__00265120(&f.lo, &f.hi, speed);
+    reach = *(f32 *)(self + 0x1F60) + EE_SQRT(f.v[0] * f.v[0] + f.v[1] * f.v[1] + f.v[2] * f.v[2]);
+    area = reach * reach * D_00641374__00265120;
+    speed = func_00584030__00265120(D_00641370__00265120);
+    func_00214CD8__00265120(f.arc, f.hi, f.lo, reach, D_00641378__00265120, area, speed);
+    func_00292FF4__00265120(f.at, self);
+    *(s8 *)(self + 0x192C) = 0;
+    *(s8 *)(self + 0x192D) = 0;
+    ((s32 *)line)[22] = 0;
+    ((s32 *)line)[23] = 0;
+    ((s32 *)line)[19] = 0;
+    set_00265120(line + 9, D_00683090__00265120);
+    set_00265120(line + 6, D_006830A0__00265120);
+    set_00265120(line + 12, D_006830A0__00265120);
+    set_00265120(line + 15, D_00683090__00265120);
+    ((s32 *)line)[18] = 0;
+    ((s32 *)line)[20] = 0;
+    if (*(s8 *)(self + 0x192E) != 0) func_003FCC74__00265120(line);
+    b = func_0013E0E4__00265120(self);
+    func_00214E88__00265120(f.arc, b, f.at, f.v, f.aim);
+    m = matrix_00265120(self);
+    set_00265120(line, m + 12);
+    if (*(s8 *)(self + 0x18C9) != 0) {
+        set_00265120(line + 3, f.aim);
+    } else {
+        f.e[2] = reach * D_00683080__00265120[2];
+        f.e[0] = reach * D_00683080__00265120[0];
+        f.e[1] = reach * D_00683080__00265120[1];
+        f.w[2] = line[2] + f.e[2];
+        f.w[0] = line[0] + f.e[0];
+        f.w[1] = line[1] + f.e[1];
+        set_00265120(line + 3, f.w);
+    }
+    hit = 0;
+    if (func_003FC2C8__00265120(line, 0x4C03, 0, 0) != 0) {
+        if (((*(s32 *)(self + 0x1924) ^ 1) & 1) != 0 || D_0064137C__00265120 < line[10]) hit = func_0025D384__00265120(self, line) != 0;
+    }
+    f.best = 0;
+    f.dist = D_00641380__00265120;
+    if (!hit) {
+        if (sweep) {
+            b = func_0013E0E4__00265120(self);
+            hit = func_002162D4__00265120(f.arc, b, f.at, f.v, f.w, f.nrm, &f.best, &f.dist);
+            if (hit) {
+                ((s32 *)line)[19] = 0;
+                set_00265120(line + 6, f.w);
+                set_00265120(line + 9, f.nrm);
+            }
+        }
+        if (!hit) {
+            func_003FC198__00265120(f.ray);
+            return 0;
+        }
+    }
+    b = body_00265120(self);
+    func_00302924__00265120(f.w, b);
+    if (f.w[1] < D_00641384__00265120) {
+        f32 fall, give, mass, push;
+        func_00302A60__00265120(b, f.w, 0);
+        func_00302DFC__00265120(b, D_006830A0__00265120);
+        set_00265120((f32 *)(b + 0x44), D_006830A0__00265120);
+        mass = 0.0f < *(f32 *)(b + 0xCC) ? *(f32 *)(b + 0xC8) : *(f32 *)(b + 0xC4);
+        fall = f.w[1] * D_0064136C__00265120;
+        give = (fall - D_005E54A4__00265120 * *(f32 *)(b + 0x10) * mass * D_00641388__00265120) * *(f32 *)(self + 0x1C68);
+        fall -= give;
+        fall = (fall + fall) * D_00641374__00265120;
+        mass = 0.0f < *(f32 *)(b + 0xCC) ? *(f32 *)(b + 0xC8) : *(f32 *)(b + 0xC4);
+        push = EE_DIV(fall, mass * *(f32 *)(b + 0x10) * D_005E54A4__00265120);
+        b = body_00265120(self);
+        f.down[0] = -D_00683080__00265120[0];
+        f.down[2] = -D_00683080__00265120[2];
+        f.down[1] = -D_00683080__00265120[1];
+        f.e[0] = push * f.down[0];
+        f.e[2] = push * f.down[2];
+        f.e[1] = push * f.down[1];
+        func_0030368C__00265120(b, f.e);
+    }
+    func_00264E68__00265120(self, how);
+    func_003FC198__00265120(f.ray);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_00265120);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 91/91 seeds, cover 0.99 */

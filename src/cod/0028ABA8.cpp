@@ -1,7 +1,154 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 315/315 seeds, cover 0.96; arm 24/24 states, cover 0.26 (drafted by LLM) */
+extern "C" s32 D_005E0B1C__0028ABA8 __asm__("D_005E0B1C");
+extern "C" f32 *D_005E0B20__0028ABA8 __asm__("D_005E0B20");
+extern "C" u8 D_00641948__0028ABA8[] __asm__("D_00641948");
+extern "C" u8 D_00641958__0028ABA8[] __asm__("D_00641958");
+extern "C" u8 D_00641968__0028ABA8[] __asm__("D_00641968");
+extern "C" u8 D_00642198__0028ABA8[] __asm__("D_00642198");
+extern "C" u8 D_006421A8__0028ABA8[] __asm__("D_006421A8");
+extern "C" u8 D_006421C0__0028ABA8[] __asm__("D_006421C0");
+extern "C" u8 D_006421D8__0028ABA8[] __asm__("D_006421D8");
+extern "C" f32 D_0064220C__0028ABA8 __asm__("D_0064220C");
+extern "C" f32 D_00642210__0028ABA8 __asm__("D_00642210");
+extern "C" u8 D_00682F38__0028ABA8[] __asm__("D_00682F38");
+
+extern "C" u8 *func_0013E0E4__0028ABA8(void *) __asm__("func_0013E0E4");
+extern "C" s32 func_00260378__0028ABA8(void *, void *, s32, s32, s32, s32, s32, s32 *, s32) __asm__("func_00260378");
+extern "C" s32 func_002F6DF4__0028ABA8(void *, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" void func_0030AD58__0028ABA8(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_00324558__0028ABA8(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_003B239C__0028ABA8(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__0028ABA8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" f32 *func_00421BDC__0028ABA8(void *, void *, s32) __asm__("func_00421BDC");
+extern "C" s32 func_00457AB0__0028ABA8(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0028ABA8(void *, s32) __asm__("func_00457DD0");
+
+extern "C" void func_0028ABA8(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 frame[0x60] __attribute__((aligned(16)));
+    u8 *obj;
+    u8 *vt;
+    u8 *node;
+    u8 *pos;
+    u8 *name;
+    f32 value;
+    f32 y1;
+    f32 y2;
+    s32 result;
+    s32 flags;
+
+    if (!D_005E0B1C__0028ABA8) {
+        func_003B2608__0028ABA8(D_00682F38__0028ABA8, D_00642198__0028ABA8, 0x18);
+        D_005E0B1C__0028ABA8 = 1;
+    }
+
+    obj = func_0013E0E4__0028ABA8(self);
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x1C))(obj + *(s16 *)(vt + 0x18))) {
+        obj = func_0013E0E4__0028ABA8(self);
+        vt = *(u8 **)obj;
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x24))(obj + *(s16 *)(vt + 0x20));
+        value = D_0064220C__0028ABA8;
+        func_002F6DF4__0028ABA8(obj, D_00682F38__0028ABA8, value, value, value, value, value);
+    }
+
+    obj = *(u8 **)(self + 0x20);
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x284))(obj + *(s16 *)(vt + 0x280))) {
+        *(u8 *)(self + 0x1F30) = 0;
+        *(u8 *)(self + 0x1F2E) = 0;
+        *(u8 *)(self + 0x1F2F) = 0;
+        return;
+    }
+
+    obj = func_0013E0E4__0028ABA8(self);
+    func_003B239C__0028ABA8(frame + 0x10);
+    func_003B2608__0028ABA8(frame + 0x10, D_00641968__0028ABA8, 0x2C);
+    node = func_00324558__0028ABA8(obj, frame + 0x10, 1);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__0028ABA8(node);
+    pos = *(u8 **)(node + 0x30);
+    *(f32 *)(frame + 0x00) = *(f32 *)(pos + 0x30);
+    *(f32 *)(frame + 0x04) = *(f32 *)(pos + 0x34);
+    *(f32 *)(frame + 0x08) = *(f32 *)(pos + 0x38);
+
+    obj = func_0013E0E4__0028ABA8(self);
+    func_003B239C__0028ABA8(frame + 0x30);
+    func_003B2608__0028ABA8(frame + 0x30, D_00641948__0028ABA8, 0x2C);
+    node = func_00324558__0028ABA8(obj, frame + 0x30, 1);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__0028ABA8(node);
+    pos = *(u8 **)(node + 0x30);
+    *(f32 *)(frame + 0x10) = *(f32 *)(pos + 0x30);
+    *(f32 *)(frame + 0x14) = *(f32 *)(pos + 0x34);
+    *(f32 *)(frame + 0x18) = *(f32 *)(pos + 0x38);
+
+    obj = func_0013E0E4__0028ABA8(self);
+    func_003B239C__0028ABA8(frame + 0x30);
+    func_003B2608__0028ABA8(frame + 0x30, D_00641958__0028ABA8, 0x2C);
+    node = func_00324558__0028ABA8(obj, frame + 0x30, 1);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__0028ABA8(node);
+    pos = *(u8 **)(node + 0x30);
+    y1 = *(f32 *)(frame + 0x14);
+    *(f32 *)(frame + 0x20) = *(f32 *)(pos + 0x30);
+    y2 = *(f32 *)(pos + 0x34);
+    *(f32 *)(frame + 0x24) = y2;
+    *(f32 *)(frame + 0x28) = *(f32 *)(pos + 0x38);
+
+    if (*(f32 *)(frame + 0x04) < (y2 < y1 ? y2 : y1))
+        name = D_006421A8__0028ABA8;
+    else
+        name = D_006421C0__0028ABA8;
+
+    *(s32 *)(frame + 0x50) = 0;
+    func_00457AB0__0028ABA8(frame + 0x30, name, -1);
+    result = func_00260378__0028ABA8(self, frame + 0x30, 0xA, 0xA09, 0, 0, 0,
+                           (s32 *)(frame + 0x50), 1);
+    func_00457DD0__0028ABA8(frame + 0x30, 2);
+
+    if (!result) {
+        *(u8 *)(self + 0x1F30) = 0;
+        *(u8 *)(self + 0x1F2E) = 0;
+        *(u8 *)(self + 0x1F2F) = 0;
+        return;
+    }
+
+    if (!D_005E0B20__0028ABA8) {
+        func_00457AB0__0028ABA8(frame + 0x40, D_006421D8__0028ABA8, -1);
+        D_005E0B20__0028ABA8 = func_00421BDC__0028ABA8(frame + 0x40, 0, 0);
+        func_00457DD0__0028ABA8(frame + 0x40, 2);
+    }
+
+    if (D_005E0B20__0028ABA8)
+        *D_005E0B20__0028ABA8 = *D_005E0B20__0028ABA8 + D_00642210__0028ABA8;
+
+    obj = func_0013E0E4__0028ABA8(self);
+    vt = *(u8 **)obj;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x474))(obj + *(s16 *)(vt + 0x470), 3);
+
+    obj = func_0013E0E4__0028ABA8(self);
+    vt = *(u8 **)obj;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x474))(obj + *(s16 *)(vt + 0x470), 2);
+
+    flags = *(s32 *)(frame + 0x50);
+    *(u8 *)(self + 0x1F2E) = 1;
+    if (flags & 0x40000000) {
+        *(u8 *)(self + 0x1F2F) = 1;
+        *(u8 *)(self + 0x1F30) = 0;
+    } else {
+        *(u8 *)(self + 0x1F30) = (flags & 0x20000000) ? 1 : 0;
+        *(u8 *)(self + 0x1F2F) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028ABA8", func_0028ABA8);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own arg0 on to func_0013E0E4 explicitly (tools/passthrough_fix.py) */

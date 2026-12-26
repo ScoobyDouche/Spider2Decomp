@@ -1214,6 +1214,116 @@ INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C13F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C14C0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.91; arm 24/24 states, cover 0.91 (structured inputs) */
+extern "C" void func_003CAAB8__003C1AEC(void *, s32) __asm__("func_003CAAB8");
+extern "C" void *func_003C7EA0__003C1AEC(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__003C1AEC(s32) __asm__("func_00139810");
+extern "C" void func_003C7EF0__003C1AEC(void *) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__003C1AEC(void *, s32) __asm__("func_001395AC");
+extern "C" f32 D_00685C30__003C1AEC[] __asm__("D_00685C30");
+
+struct Knot_003C1AEC {
+    s32 owner;
+    f32 at[3];
+    f32 was[3];
+    f32 pull[3];
+    f32 extra[3];
+    u8 first;
+    u8 other;
+};
+struct Knots_003C1AEC {
+    u8 *begin;
+    u8 *finish;
+    s32 pad;
+    u8 *end;
+};
+static inline void copy_003C1AEC(u8 *dst, u8 *src) {
+    Knot_003C1AEC *to = (Knot_003C1AEC *)dst;
+    Knot_003C1AEC *from = (Knot_003C1AEC *)src;
+    s32 i;
+    if (to == 0) return;
+    to->owner = from->owner;
+    for (i = 0; i < 12; i++) to->at[i] = from->at[i];
+    to->first = from->first;
+    to->other = from->other;
+}
+static inline void push_003C1AEC(Knots_003C1AEC *list, u8 *knot) {
+    if (list->finish != list->end) {
+        copy_003C1AEC(list->finish, knot);
+        list->finish += 0x38;
+    } else {
+        u8 *last = list->finish;
+        u32 count = (last - list->begin) / 0x38;
+        u32 bytes = (count + (count < 1 ? 1 : count)) * 0x38;
+        u8 *mem = 0;
+        u8 *to;
+        u8 *from;
+        if (bytes != 0) mem = (u8 *)(bytes > 0x80 ? func_003C7EA0__003C1AEC(bytes) : func_00139810__003C1AEC(bytes));
+        to = mem;
+        for (from = list->begin; from != last; from += 0x38, to += 0x38) copy_003C1AEC(to, from);
+        copy_003C1AEC(to, knot);
+        to += 0x38;
+        from = list->begin;
+        if (from != 0) {
+            u32 old = ((list->end - from) / 0x38) * 0x38;
+            if (old > 0x80) func_003C7EF0__003C1AEC(from);
+            else func_001395AC__003C1AEC(from, old);
+        }
+        list->begin = mem;
+        list->finish = to;
+        list->end = mem + bytes;
+    }
+}
+static inline f32 far_003C1AEC(f32 *a, f32 *b) {
+    f32 x = a[0] - b[0];
+    f32 y = a[1] - b[1];
+    f32 z = a[2] - b[2];
+    return EE_SQRT(x * x + y * y + z * z);
+}
+extern "C" void func_003C1AEC(u8 *self, f32 *start, f32 *stop, f32 *mid, s32 n, f32 *pull, s32 owner, f32 length) {
+    Knots_003C1AEC *list;
+    s32 i;
+
+    *(f32 *)(self + 0xC) = 0.0f;
+    *(s32 *)(self + 4) = n + 2;
+    if (length <= *(f32 *)(self + 0xC)) {
+        f32 *from = start;
+        for (i = 0; i < n; i++) {
+            *(f32 *)(self + 0xC) += far_003C1AEC(mid + i * 3, from);
+            from = mid + i * 3;
+        }
+        *(f32 *)(self + 0xC) += far_003C1AEC(stop, from);
+    } else {
+        *(f32 *)(self + 0xC) = length;
+    }
+    *(f32 *)(self + 0xC) = EE_DIV(*(f32 *)(self + 0xC), (f32)(*(s32 *)(self + 4) - 1));
+    list = *(Knots_003C1AEC **)self;
+    list->finish = list->begin;
+    func_003CAAB8__003C1AEC(list, *(s32 *)(self + 4));
+    for (i = 0; i < *(s32 *)(self + 4); i++) {
+        Knot_003C1AEC knot;
+        f32 t = EE_DIV((f32)i, (f32)(*(s32 *)(self + 4) - 1));
+        f32 *at;
+        s32 j;
+        knot.owner = i == 0 ? owner : 0;
+        if (i == 0) at = start;
+        else if (n < i) at = stop;
+        else at = mid + (i - 1) * 3;
+        for (j = 0; j < 3; j++) {
+            knot.at[j] = at[j];
+            knot.was[j] = at[j];
+            knot.pull[j] = t * pull[j];
+            knot.extra[j] = D_00685C30__003C1AEC[j];
+        }
+        knot.first = i == 0;
+        knot.other = 0;
+        push_003C1AEC(*(Knots_003C1AEC **)self, (u8 *)&knot);
+    }
+    *(s32 *)(self + 8) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C1AEC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003BF344", D_0065C42C);

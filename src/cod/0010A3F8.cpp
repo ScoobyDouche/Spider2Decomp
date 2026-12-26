@@ -355,7 +355,111 @@ extern "C" void func_0010AB90(void *arg0, void *arg1, s32 arg2) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_0030AD58__0010AC40(void *) __asm__("func_0030AD58");
+extern "C" f32 D_00626478__0010AC40 __asm__("D_00626478");
+extern "C" f32 D_0062647C__0010AC40 __asm__("D_0062647C");
+extern "C" f32 D_00626480__0010AC40 __asm__("D_00626480");
+extern "C" f32 D_00626484__0010AC40 __asm__("D_00626484");
+extern "C" f32 D_00626488__0010AC40 __asm__("D_00626488");
+extern "C" f32 D_00680D28__0010AC40[] __asm__("D_00680D28");
+
+static inline f32 *matrix_0010AC40(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0010AC40(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline u8 *get_0010AC40(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline f32 dot_0010AC40(f32 *a, f32 *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+static inline void toward_0010AC40(f32 *to, f32 *p, f32 *from, f32 eps, f32 *one) {
+    f32 d2;
+    to[0] = p[0] - from[0];
+    to[1] = p[1] - from[1];
+    to[2] = p[2] - from[2];
+    d2 = to[0] * to[0] + to[1] * to[1] + to[2] * to[2];
+    if (eps < d2) {
+        f32 k = EE_RSQRT(*one, d2);
+        to[0] *= k;
+        to[1] *= k;
+        to[2] *= k;
+    }
+}
+extern "C" f32 *func_0010AC40(f32 *out, u8 *obj, s32 ends) {
+    f32 a[4];
+    f32 b[4];
+    f32 da[4];
+    f32 db[4];
+    f32 *from;
+    u8 *o;
+
+    if (obj == 0) {
+        from = D_00680D28__0010AC40;
+    } else if (get_0010AC40(obj, *(u8 **)obj, 0xA8) == 0) {
+        from = matrix_0010AC40(obj) + 12;
+    } else {
+        u8 *vt = *(u8 **)obj;
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x4AC))(obj + *(s16 *)(vt + 0x4A8), 0);
+        if (ends != 0 && get_0010AC40(obj, *(u8 **)obj, 0x3D8) != 0 &&
+            (o = get_0010AC40(obj, *(u8 **)obj, 0x3D8), (s32)get_0010AC40(o, *(u8 **)(o + 0xC), 0x60) == 1)) {
+            f32 *p = (f32 *)get_0010AC40(obj, *(u8 **)obj, 0x3D8);
+            f32 *m = matrix_0010AC40(obj);
+            f32 near, t;
+            s32 i;
+            for (i = 0; i < 3; i++) {
+                a[i] = m[i] * p[4] + m[i + 4] * p[5] + m[i + 8] * p[6] + m[i + 12];
+                b[i] = m[i] * p[7] + m[i + 4] * p[8] + m[i + 8] * p[9] + m[i + 12];
+            }
+            toward_0010AC40(da, a, matrix_0010AC40(obj) + 12, D_00626478__0010AC40, &D_0062647C__0010AC40);
+            toward_0010AC40(db, b, matrix_0010AC40(obj) + 12, D_00626478__0010AC40, &D_0062647C__0010AC40);
+            near = D_00626480__0010AC40;
+            i = 4;
+            if (!(near < __builtin_fabsf(dot_0010AC40(da, matrix_0010AC40(obj) + 4)))) {
+                i = 8;
+                if (!(near < __builtin_fabsf(dot_0010AC40(da, matrix_0010AC40(obj) + 8)))) {
+                    f32 x = a[0] + b[0];
+                    f32 y = a[1] + b[1];
+                    f32 z = a[2] + b[2];
+                    f32 half = D_00626484__0010AC40;
+                    out[0] = x * half;
+                    out[1] = y * half;
+                    out[2] = z * half;
+                    return out;
+                }
+            }
+            t = dot_0010AC40(da, matrix_0010AC40(obj) + i);
+            from = t <= dot_0010AC40(db, matrix_0010AC40(obj) + i) ? b : a;
+        } else if (get_0010AC40(obj, *(u8 **)obj, 0x208) != 0) {
+            f32 *pos = matrix_0010AC40(obj) + 12;
+            f32 *up = matrix_0010AC40(obj) + 4;
+            f32 tall, x, y, z;
+            u8 *vt2 = *(u8 **)obj;
+            tall = ((f32 (*)(void *))*(u32 *)(vt2 + 0x4CC))(obj + *(s16 *)(vt2 + 0x4C8));
+            x = tall * up[0] * D_00626488__0010AC40;
+            y = tall * up[1] * D_00626488__0010AC40;
+            z = tall * up[2] * D_00626488__0010AC40;
+            x = pos[0] + x;
+            z = pos[2] + z;
+            y = pos[1] + y;
+            out[0] = x;
+            out[2] = z;
+            out[1] = y;
+            return out;
+        } else {
+            from = matrix_0010AC40(obj) + 12;
+        }
+    }
+    out[0] = from[0];
+    out[1] = from[1];
+    out[2] = from[2];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010AC40);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010B3AC);
 

@@ -345,7 +345,143 @@ extern "C" s32 *func_00140230(void *arg0, s32 arg1) {
     return (s32 *) arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 212/212 seeds, cover 0.99; arm 24/24 states, cover 0.62 (drafted by LLM) */
+extern "C" u8 *func_0013E0E4__001402D0(void *) __asm__("func_0013E0E4");
+extern "C" u8 *func_0013E174__001402D0(void *) __asm__("func_0013E174");
+extern "C" u8 *func_0013E200__001402D0(void *) __asm__("func_0013E200");
+extern "C" u8 *func_0013E290__001402D0(void *) __asm__("func_0013E290");
+extern "C" f32 func_00322B14__001402D0(void *, void *) __asm__("func_00322B14");
+extern "C" f32 D_006291F4__001402D0 __asm__("D_006291F4");
+extern "C" f32 D_006291F8__001402D0 __asm__("D_006291F8");
+extern "C" f32 D_006291FC__001402D0 __asm__("D_006291FC");
+extern "C" f32 D_00629200__001402D0 __asm__("D_00629200");
+extern "C" f32 D_00629204__001402D0 __asm__("D_00629204");
+extern "C" f32 D_00629208__001402D0 __asm__("D_00629208");
+extern "C" f32 D_0062920C__001402D0 __asm__("D_0062920C");
+extern "C" f32 D_00629210__001402D0 __asm__("D_00629210");
+extern "C" f32 D_00629214__001402D0 __asm__("D_00629214");
+extern "C" f32 D_00629218__001402D0 __asm__("D_00629218");
+extern "C" f32 D_0062921C__001402D0 __asm__("D_0062921C");
+extern "C" f32 D_00629220__001402D0 __asm__("D_00629220");
+extern "C" f32 D_00629224__001402D0 __asm__("D_00629224");
+
+extern "C" f32 func_001402D0(void *arg0, void *arg1, s32 reverse)
+{
+    f32 frame[12] __attribute__((aligned(16)));
+    u8 *self = (u8 *)arg0;
+    u8 *point = (u8 *)arg1;
+    u8 *p;
+    u8 *obj;
+    u8 *vt;
+    u8 *state;
+    f32 x, y, z;
+    f32 a, b, absA, absB;
+    f32 invLen, v, t;
+    f32 t2, t3, t5, t7;
+    f32 angle;
+    s32 complement;
+
+    p = func_0013E290__001402D0(self);
+    frame[0] = *(f32 *)(p + 0x00);
+    frame[1] = *(f32 *)(p + 0x04);
+    frame[2] = *(f32 *)(p + 0x08);
+
+    p = func_0013E174__001402D0(self);
+    z = *(f32 *)(point + 0x08) - *(f32 *)(p + 0x08);
+    x = *(f32 *)(point + 0x00) - *(f32 *)(p + 0x00);
+    y = *(f32 *)(point + 0x04) - *(f32 *)(p + 0x04);
+
+    frame[6] = z;
+    frame[4] = x;
+    frame[5] = y;
+
+    if (reverse != 0) {
+        x = -x;
+        y = -y;
+        z = -z;
+        frame[4] = x;
+        frame[5] = y;
+        frame[6] = z;
+        frame[8] = x;
+        frame[9] = y;
+        frame[10] = z;
+    }
+
+    if (*(s32 *)(self + 0x0C) != 2) {
+        obj = func_0013E0E4__001402D0(self);
+        vt = *(u8 **)(obj + 0x00);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))
+            (obj + *(s16 *)(vt + 0x228)) != 0) {
+            obj = func_0013E0E4__001402D0(self);
+            vt = *(u8 **)(obj + 0x00);
+            state = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                (obj + *(s16 *)(vt + 0x230));
+
+            if ((*(s32 *)(state + 0x0C) & 0x200) != 0 ||
+                !(D_006291F4__001402D0 <= *(f32 *)(func_0013E200__001402D0(self) + 0x04))) {
+                obj = func_0013E0E4__001402D0(self);
+                return func_00322B14__001402D0(obj, frame + 4);
+            }
+        }
+    }
+
+    a = frame[2] * frame[6] + (-frame[0]) * (-frame[4]);
+    b = frame[2] * (-frame[4]) - frame[6] * (-frame[0]);
+
+    absA = __builtin_fabsf(a);
+    absB = __builtin_fabsf(b);
+
+    if (absA + absB == 0.0f)
+        return 0.0f;
+
+    complement = absA < absB;
+    invLen = EE_DIV(D_006291F8__001402D0, EE_SQRT(a * a + b * b));
+
+    if (complement)
+        v = absA * invLen;
+    else
+        v = absB * invLen;
+
+    t = __builtin_fabsf(v);
+
+    if (t < D_006291FC__001402D0) {
+        t2 = t * t;
+        t3 = t2 * t;
+        t5 = t2 * t3;
+        t7 = t2 * t5;
+        angle = t7 * D_00629200__001402D0 + t5 * D_00629204__001402D0;
+        angle = angle + t3 * D_00629208__001402D0;
+        angle = angle + t;
+    } else {
+        t = EE_SQRT((D_006291F8__001402D0 - t) * D_006291FC__001402D0);
+        t2 = t * t;
+        t3 = t2 * t;
+        t5 = t2 * t3;
+        t7 = t2 * t5;
+        angle = t7 * D_0062920C__001402D0 + t5 * D_00629210__001402D0;
+        angle = angle + t3 * D_00629214__001402D0;
+        angle = angle + t * D_00629218__001402D0;
+        angle = angle + D_0062921C__001402D0;
+    }
+
+    if (v < 0.0f)
+        angle = -angle;
+
+    if (complement)
+        angle = D_00629220__001402D0 - angle;
+
+    if (a < 0.0f)
+        angle = D_00629224__001402D0 - angle;
+
+    if (b < 0.0f)
+        angle = -angle;
+
+    return angle;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_001402D0);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0013F2FC", D_00629224);
 

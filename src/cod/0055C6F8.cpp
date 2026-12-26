@@ -970,7 +970,178 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D108);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D114);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0042C00C__0055F654(s32) __asm__("func_0042C00C");
+extern "C" void func_0042C014__0055F654(s32) __asm__("func_0042C014");
+extern "C" void func_00561648__0055F654(void) __asm__("func_00561648");
+extern "C" void func_00561780__0055F654(f32) __asm__("func_00561780");
+extern "C" void func_00561DE8__0055F654(void *, void *, void *, void *, f32) __asm__("func_00561DE8");
+extern "C" f32 func_00584030__0055F654(f32) __asm__("func_00584030");
+extern "C" f32 func_00584220__0055F654(f32) __asm__("func_00584220");
+extern "C" void func_0056C720__0055F654(void *, void *, f32, f32) __asm__("func_0056C720");
+extern "C" void func_0056C4F4__0055F654(void *, void *, void *) __asm__("func_0056C4F4");
+extern "C" void func_0055FDC4__0055F654(void *, f32) __asm__("func_0055FDC4");
+extern "C" f32 D_0067D124__0055F654 __asm__("D_0067D124");
+extern "C" f32 D_0067D128__0055F654 __asm__("D_0067D128");
+extern "C" f32 D_0067D12C__0055F654 __asm__("D_0067D12C");
+extern "C" f32 D_006A1488__0055F654[] __asm__("D_006A1488");
+
+extern "C" void func_0055F654(u8 *self, f32 dt) {
+    struct {
+        f32 v[4];
+        f32 m[16];
+        f32 axis[8];
+    } f;
+    f32 time = *(f32 *)(self + 0x18) * dt;
+    f32 h, one;
+    s32 n, i, j;
+    u8 **it;
+    u8 **end;
+
+    n = (s32)EE_DIV(time, *(f32 *)(self + 0x14));
+    if (n <= 0) n = 1;
+    if (*(f32 *)(self + 0x14) < EE_DIV(time, (f32)n)) n++;
+    h = EE_DIV(time, (f32)n);
+    func_0042C00C__0055F654(2);
+    func_00561648__0055F654();
+    func_0042C014__0055F654(2);
+    it = *(u8 ***)(self + 0x6C);
+    end = it + *(s32 *)(self + 0x78);
+    for (; it != end; it++) {
+        u8 *e = *it;
+        func_00561DE8__0055F654(e, *(void **)(e + 0xEC), e + 0xA4, e + 0xB0, time);
+    }
+    it = *(u8 ***)(self + 0x80);
+    end = it + *(s32 *)(self + 0x8C);
+    one = D_0067D124__0055F654;
+    for (; it != end; it++) {
+        u8 *e = *it;
+        f32 *spin = (f32 *)(e + 0xB0);
+        f32 *acc = (f32 *)(e + 0xD4);
+        f32 *trq = (f32 *)(e + 0xE0);
+        f32 top = *(f32 *)(e + 0xF8);
+        f32 d2, inv;
+        *(s32 *)(e + 0xFC) |= 0xC;
+        d2 = spin[0] * spin[0] + spin[1] * spin[1] + spin[2] * spin[2];
+        if (top * top < d2) {
+            f32 k = EE_RSQRT(top, d2) - D_0067D124__0055F654;
+            f32 x = k * spin[0];
+            f32 y = k * spin[1];
+            f32 z = k * spin[2];
+            f.m[2] = z;
+            f.m[0] = x;
+            f.m[1] = y;
+            if (*(s32 *)(e + 0xFC) & 0x10) {
+                f32 s = EE_DIV(D_0067D124__0055F654, *(f32 *)(e + 0x80));
+                f.v[2] = z * s;
+                f.v[0] = x * s;
+                f.v[1] = y * s;
+            } else {
+                f32 *r = (f32 *)e;
+                f32 a = EE_DIV(x * r[0] + y * r[1] + z * r[2], r[0x20]);
+                f32 b = EE_DIV(x * r[4] + y * r[5] + z * r[6], r[0x21]);
+                f32 c = EE_DIV(x * r[8] + y * r[9] + z * r[10], r[0x22]);
+                f.m[4] = a;
+                f.m[5] = b;
+                f.m[6] = c;
+                f.m[12] = a * r[0];
+                f.m[13] = a * r[1];
+                f.m[14] = a * r[2];
+                f.axis[0] = b * r[4];
+                f.axis[1] = b * r[5];
+                f.axis[2] = b * r[6];
+                f.m[8] = f.m[12] + f.axis[0];
+                f.m[9] = f.m[13] + f.axis[1];
+                f.m[10] = f.m[14] + f.axis[2];
+                f.axis[4] = c * r[8];
+                f.axis[5] = c * r[9];
+                f.axis[6] = c * r[10];
+                f.v[2] = f.m[10] + f.axis[6];
+                f.v[0] = f.m[8] + f.axis[4];
+                f.v[1] = f.m[9] + f.axis[5];
+            }
+            trq[0] += f.v[0];
+            trq[1] += f.v[1];
+            trq[2] += f.v[2];
+        }
+        inv = EE_DIV(one, time);
+        acc[0] *= inv;
+        acc[1] *= inv;
+        acc[2] *= inv;
+        trq[0] *= inv;
+        trq[1] *= inv;
+        trq[2] *= inv;
+        if (!(*(s32 *)(e + 0xFC) & 2)) {
+            f32 g = EE_DIV(*(f32 *)(e + 0xF4) * D_0067D128__0055F654, *(f32 *)(e + 0xF0));
+            f.v[2] = g * *(f32 *)(e + 0xA0);
+            f.v[0] = g * *(f32 *)(e + 0x98);
+            f.v[1] = g * *(f32 *)(e + 0x9C);
+            acc[0] += f.v[0];
+            acc[1] += f.v[1];
+            acc[2] += f.v[2];
+        }
+    }
+    for (i = 0; i < n; i++) {
+        it = *(u8 ***)(self + 0x6C);
+        end = it + *(s32 *)(self + 0x78);
+        if (i == n - 1) {
+            for (; it != end; it++) {
+                f32 *to = *(f32 **)it;
+                f32 *from = *(f32 **)((u8 *)to + 0xEC);
+                for (j = 0; j < 16; j++) to[j] = from[j];
+            }
+        } else {
+            for (; it != end; it++) {
+                u8 *e = *it;
+                f32 *pos = (f32 *)(e + 0x30);
+                f32 *spin = (f32 *)(e + 0xB0);
+                f32 len;
+                f.v[0] = h * *(f32 *)(e + 0xA4);
+                f.v[2] = h * *(f32 *)(e + 0xAC);
+                f.v[1] = h * *(f32 *)(e + 0xA8);
+                pos[0] += f.v[0];
+                pos[1] += f.v[1];
+                pos[2] += f.v[2];
+                len = EE_SQRT(spin[0] * spin[0] + spin[1] * spin[1] + spin[2] * spin[2]);
+                if (len < D_0067D12C__0055F654) {
+                    for (j = 0; j < 16; j++) f.m[j] = 0.0f;
+                    f.m[0] = D_0067D124__0055F654;
+                    f.m[5] = D_0067D124__0055F654;
+                    f.m[10] = D_0067D124__0055F654;
+                    f.m[15] = D_0067D124__0055F654;
+                } else {
+                    f32 s = EE_DIV(D_0067D124__0055F654, len);
+                    f32 angle = len * h;
+                    f32 a;
+                    f.axis[2] = s * spin[2];
+                    f.axis[0] = s * spin[0];
+                    f.axis[1] = s * spin[1];
+                    a = func_00584030__0055F654(angle);
+                    func_0056C720__0055F654(f.m, f.axis, a, func_00584220__0055F654(angle));
+                }
+                func_0056C4F4__0055F654(e, f.m, e);
+            }
+        }
+        func_0055FDC4__0055F654(self, h);
+    }
+    it = *(u8 ***)(self + 0x80);
+    end = it + *(s32 *)(self + 0x8C);
+    for (; it != end; it++) {
+        u8 *e = *it;
+        *(s32 *)(e + 0xFC) &= ~0xC;
+        for (j = 0; j < 3; j++) {
+            *(f32 *)(e + 0xD4 + j * 4) = D_006A1488__0055F654[j];
+            *(f32 *)(e + 0xE0 + j * 4) = D_006A1488__0055F654[j];
+        }
+    }
+    func_0042C00C__0055F654(2);
+    func_00561780__0055F654(time);
+    func_0042C014__0055F654(2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055F654);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055FDC4);
 

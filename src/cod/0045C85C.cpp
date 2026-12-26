@@ -262,7 +262,89 @@ extern "C" s32 *func_0045DA98(void *arg0) {
     return (s32 *) arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_003B23C4__0045DB1C(void *, void *) __asm__("func_003B23C4");
+extern "C" void *func_003C7EA0__0045DB1C(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__0045DB1C(s32) __asm__("func_00139810");
+extern "C" void func_00457CF8__0045DB1C(void *, void *) __asm__("func_00457CF8");
+extern "C" u8 *func_0058BAD8__0045DB1C(void *, void *, s32) __asm__("func_0058BAD8");
+
+struct Vec_0045DB1C {
+    u8 *begin;
+    u8 *finish;
+    s32 pad;
+    u8 *end;
+};
+static inline u8 *room_0045DB1C(Vec_0045DB1C *to, Vec_0045DB1C *from, s32 size) {
+    s32 n = (from->finish - from->begin) / size;
+    s32 bytes = n * size;
+    u8 *mem = 0;
+    to->begin = 0;
+    to->finish = 0;
+    to->end = 0;
+    if (n != 0) mem = (u8 *)((u32)bytes > 0x80 ? func_003C7EA0__0045DB1C(bytes) : func_00139810__0045DB1C(bytes));
+    to->begin = mem;
+    to->finish = mem;
+    to->end = mem + bytes;
+    return mem;
+}
+static inline void copy_0045DB1C(u8 *self, u8 *other, s32 size) {
+    Vec_0045DB1C *to = (Vec_0045DB1C *)self;
+    Vec_0045DB1C *from = (Vec_0045DB1C *)other;
+    u8 *dst = room_0045DB1C(to, from, size);
+    u8 *last = from->finish;
+    u8 *src;
+    for (src = from->begin; src != last; src += size, dst += size) {
+        if (dst != 0) {
+            s32 i;
+            for (i = 0; i < size; i += 4) *(f32 *)(dst + i) = *(f32 *)(src + i);
+        }
+    }
+    to->finish = dst;
+}
+extern "C" void *func_0045DB1C(u8 *self, u8 *other) {
+    Vec_0045DB1C *to;
+    Vec_0045DB1C *from;
+    u8 *dst;
+    u8 *src;
+    u8 *last;
+
+    func_003B23C4__0045DB1C(self, other);
+    *(s32 *)(self + 0x20) = *(s32 *)(other + 0x20);
+    copy_0045DB1C(self + 0x24, other + 0x24, 0xC);
+    to = (Vec_0045DB1C *)(self + 0x34);
+    from = (Vec_0045DB1C *)(other + 0x34);
+    dst = room_0045DB1C(to, from, 0xC);
+    last = from->finish;
+    for (src = from->begin; src != last; src += 0xC, dst += 0xC) {
+        if (dst != 0) func_00457CF8__0045DB1C(dst, src);
+    }
+    to->finish = dst;
+    to = (Vec_0045DB1C *)(self + 0x44);
+    from = (Vec_0045DB1C *)(other + 0x44);
+    dst = room_0045DB1C(to, from, 4);
+    last = from->finish;
+    src = from->begin;
+    if (last != src) {
+        dst = func_0058BAD8__0045DB1C(dst, src, last - src) + (last - src);
+    }
+    to->finish = dst;
+    copy_0045DB1C(self + 0x54, other + 0x54, 0xC);
+    copy_0045DB1C(self + 0x64, other + 0x64, 0x18);
+    copy_0045DB1C(self + 0x74, other + 0x74, 0x24);
+    copy_0045DB1C(self + 0x84, other + 0x84, 0x30);
+    func_00457CF8__0045DB1C(self + 0x94, other + 0x94);
+    *(f32 *)(self + 0xA0) = *(f32 *)(other + 0xA0);
+    *(f32 *)(self + 0xA4) = *(f32 *)(other + 0xA4);
+    *(f32 *)(self + 0xA8) = *(f32 *)(other + 0xA8);
+    *(s32 *)(self + 0xAC) = *(s32 *)(other + 0xAC);
+    *(f32 *)(self + 0xB0) = *(f32 *)(other + 0xB0);
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045DB1C);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 

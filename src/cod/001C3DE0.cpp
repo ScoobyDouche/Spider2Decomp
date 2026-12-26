@@ -3,7 +3,151 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C3DE0", func_001C3DE0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001C0AB0__001C42C0(void *) __asm__("func_001C0AB0");
+extern "C" f32 *func_00159BD0__001C42C0(void *) __asm__("func_00159BD0");
+extern "C" f32 *func_00159C7C__001C42C0(void *) __asm__("func_00159C7C");
+extern "C" f32 *func_00159CD4__001C42C0(void *) __asm__("func_00159CD4");
+extern "C" s32 func_00106CC4__001C42C0(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_0030CE74__001C42C0(void *, void *) __asm__("func_0030CE74");
+extern "C" void func_00314594__001C42C0(void *, f32) __asm__("func_00314594");
+extern "C" void func_00448F88__001C42C0(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_003FC2C8__001C42C0(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" void func_0030C9E8__001C42C0(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00319CA8__001C42C0(void *, s32) __asm__("func_00319CA8");
+extern "C" void func_00314A98__001C42C0(void *, s32) __asm__("func_00314A98");
+extern "C" void func_003FC198__001C42C0(void *) __asm__("func_003FC198");
+extern "C" f32 D_00681F50__001C42C0[] __asm__("D_00681F50");
+extern "C" f32 D_00681F60__001C42C0[] __asm__("D_00681F60");
+extern "C" f32 D_006316C0__001C42C0 __asm__("D_006316C0");
+extern "C" f32 D_006316C4__001C42C0 __asm__("D_006316C4");
+
+static inline u8 *get_001C42C0(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *part_001C42C0(u8 *self, s32 slot) {
+    return get_001C42C0(self, *(u8 **)(self + 0x10), slot);
+}
+static inline u8 *body_001C42C0(u8 *self) {
+    u8 *o = part_001C42C0(self, 0x60);
+    return get_001C42C0(o, *(u8 **)o, 0x280);
+}
+static inline void set_001C42C0(f32 *to, f32 *from) {
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+}
+extern "C" void func_001C42C0(u8 *self) {
+    struct {
+        f32 ray[28];
+        f32 m[16];
+        f32 a[4];
+        f32 b[4];
+    } f;
+    f32 *home = (f32 *)(self + 0x30);
+    f32 *v;
+    f32 *w;
+    f32 *u;
+    f32 reach, t;
+    u8 *o;
+    u8 *q;
+    u8 *entry;
+    u8 *info;
+    u8 *node;
+
+    func_001C0AB0__001C42C0(self);
+    set_001C42C0(home, func_00159BD0__001C42C0(self));
+    set_001C42C0(f.ray, D_00681F60__001C42C0);
+    set_001C42C0(f.ray + 3, D_00681F60__001C42C0);
+    set_001C42C0(f.ray + 6, D_00681F60__001C42C0);
+    set_001C42C0(f.ray + 9, D_00681F50__001C42C0);
+    set_001C42C0(f.ray + 12, D_00681F60__001C42C0);
+    set_001C42C0(f.ray + 15, D_00681F50__001C42C0);
+    ((s32 *)f.ray)[18] = 0;
+    ((s32 *)f.ray)[19] = 0;
+    ((s32 *)f.ray)[20] = 0;
+    ((s32 *)f.ray)[22] = 0;
+    ((s32 *)f.ray)[23] = 0;
+    ((s32 *)f.ray)[24] = 0;
+
+    o = part_001C42C0(self, 0x60);
+    entry = *(u8 **)o + 0x298;
+    o += *(s16 *)entry;
+    q = body_001C42C0(self);
+    q = get_001C42C0(q, *(u8 **)q, 0x290);
+    info = ((u8 *(*)(void *, void *))*(u32 *)(entry + 4))(o, q);
+    func_00106CC4__001C42C0(part_001C42C0(self, 0x60), info + 0xA0, 0xD, 0x201, 0, 0, 0, 0, 1);
+    node = *(u8 **)(body_001C42C0(self) + 4);
+    func_0030CE74__001C42C0(node, 0);
+    if (func_00106CC4__001C42C0(body_001C42C0(self), info + 0x120, 0xD, 0x201, 0, 0, 0, 0, 1) != 0)
+        func_00314594__001C42C0(*(void **)(body_001C42C0(self) + 4), 0.0f);
+
+    reach = D_006316C0__001C42C0;
+    v = func_00159CD4__001C42C0(self);
+    f.a[0] = -v[0];
+    f.a[1] = -v[1];
+    f.a[2] = -v[2];
+    u = func_00159C7C__001C42C0(self);
+    w = func_00159BD0__001C42C0(self);
+    v = func_00159CD4__001C42C0(self);
+    t = *(f32 *)(info + 0x178);
+    f.b[0] = w[0] + t * v[0];
+    f.b[1] = w[1] + t * v[1];
+    f.b[2] = w[2] + t * v[2];
+    func_00448F88__001C42C0(f.m, f.a, u, f.b);
+    w = func_00159BD0__001C42C0(self);
+    v = func_00159CD4__001C42C0(self);
+    f.ray[0] = w[0] - v[0];
+    f.ray[1] = w[1] - v[1];
+    f.ray[2] = w[2] - v[2];
+    v = func_00159CD4__001C42C0(self);
+    f.ray[3] = f.m[12] + v[0] * reach;
+    f.ray[4] = f.m[13] + v[1] * reach;
+    f.ray[5] = f.m[14] + v[2] * reach;
+    if (func_003FC2C8__001C42C0(f.ray, 0x4003, 0, 0) != 0) {
+        f32 x = f.ray[0] - f.ray[6];
+        f32 y = f.ray[1] - f.ray[7];
+        f32 z = f.ray[2] - f.ray[8];
+        f32 k = EE_RSQRT(D_006316C4__001C42C0, x * x + y * y + z * z) * reach;
+        f.ray[3] = f.ray[6] + x * k;
+        f.ray[4] = f.ray[7] + y * k;
+        f.ray[5] = f.ray[8] + z * k;
+        f.ray[4] = func_00159BD0__001C42C0(self)[1];
+        v = func_00159CD4__001C42C0(self);
+        t = *(f32 *)(info + 0x178) + reach;
+        f.b[0] = f.ray[3] - t * v[0];
+        f.b[1] = f.ray[4] - t * v[1];
+        f.b[2] = f.ray[5] - t * v[2];
+        set_001C42C0(home, f.b);
+        set_001C42C0(f.m + 12, f.ray + 3);
+    }
+    func_0030C9E8__001C42C0(node, f.m);
+    q = *(u8 **)(body_001C42C0(self) + 4);
+    entry = *(u8 **)q;
+    ((void (*)(void *, s32))*(u32 *)(entry + 0x2AC))(q + *(s16 *)(entry + 0x2A8), 0x1C);
+    q = body_001C42C0(self);
+    *(s32 *)(q + 0x1C) |= 0x2000;
+    func_00319CA8__001C42C0(*(void **)(body_001C42C0(self) + 4), 1);
+    q = *(u8 **)(body_001C42C0(self) + 4);
+    get_001C42C0(q, *(u8 **)q, 0x520);
+    *(s8 *)(self + 0x2C) = 0;
+    o = part_001C42C0(self, 0x60);
+    *(s8 *)(self + 0x2D) = (*(s32 *)(o + 0x18) & 0x200) != 0;
+    o = part_001C42C0(self, 0x60);
+    *(s32 *)(o + 0x18) &= -0x201;
+    o = part_001C42C0(self, 0x60);
+    *(s8 *)(self + 0x2E) = (*(s32 *)(o + 0x18) & 0x2000000) != 0;
+    o = part_001C42C0(self, 0x60);
+    *(s32 *)(o + 0x18) &= 0xFDFFFFFF;
+    o = part_001C42C0(self, 0x68);
+    q = body_001C42C0(self);
+    func_00314A98__001C42C0(o, *(s32 *)(*(u8 **)(q + 4) + 0x38));
+    func_003FC198__001C42C0(f.ray);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C3DE0", func_001C42C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.91; ARM 24/24 states, cover 0.60 */
