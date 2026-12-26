@@ -413,7 +413,153 @@ INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402494);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004009D4", D_006621E8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_003C7F28__00402548(s32) __asm__("func_003C7F28");
+extern "C" void func_003C7F94__00402548(void *) __asm__("func_003C7F94");
+extern "C" void func_00446C2C__00402548(void *) __asm__("func_00446C2C");
+extern "C" void func_00446C80__00402548(void *, s32) __asm__("func_00446C80");
+extern "C" void func_00446D10__00402548(void *, void *, s32) __asm__("func_00446D10");
+extern "C" void func_00446EFC__00402548(void *, s32 *) __asm__("func_00446EFC");
+extern "C" void func_00446FE0__00402548(void *, f32 *) __asm__("func_00446FE0");
+extern "C" void func_00447310__00402548(void *, void *) __asm__("func_00447310");
+extern "C" void func_00447548__00402548(void *, void *) __asm__("func_00447548");
+extern "C" s32 func_00447828__00402548(void *) __asm__("func_00447828");
+extern "C" void func_00457A7C__00402548(void *) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__00402548(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 D_005E2984__k __asm__("D_005E2984");
+extern "C" s32 D_00608318__k __asm__("D_00608318");
+extern "C" f32 D_006621F8__k __asm__("D_006621F8");
+extern "C" f32 D_006621FC__k __asm__("D_006621FC");
+extern "C" f32 D_00662200__k __asm__("D_00662200");
+
+struct Probe_00402548 {
+    f32 *normals, *lights, *shades;
+    f32 scale, z, y, x, power, range;
+};
+static inline void words_00402548(void *file, void *word, s32 n) {
+    while (n-- > 0) func_00447310__00402548(file, word);
+}
+static inline void put_00402548(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2], w = from[3];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+    to[3] = w;
+}
+static inline f32 *renew_00402548(f32 *old, s32 size) {
+    func_003C7F94__00402548(old);
+    return (f32 *)func_003C7F28__00402548(size);
+}
+/* reads a set of light probes from a text file */
+extern "C" void func_00402548(Probe_00402548 *self, void *name) {
+    struct {
+        s32 file[28];
+        s32 word[4], junk[4];
+        f32 vec[4], n[4];
+        s32 last;
+        f32 light[3], power, dir[3], shade[3], tail[5];
+        s32 off;
+    } f __attribute__((aligned(16)));
+    f32 k, x, y, z;
+    s32 i, j, at, old;
+
+    func_00446C2C__00402548(f.file);
+    old = D_00608318__k;
+    D_00608318__k = 1;
+    func_00446D10__00402548(f.file, name, 1);
+    D_00608318__k = old;
+    if (func_00447828__00402548(f.file) == 0) {
+        func_00446C80__00402548(f.file, 2);
+        return;
+    }
+    if (D_00608318__k != 0) {
+        self->normals = renew_00402548(self->normals, 0xC00);
+        self->lights = renew_00402548(self->lights, 0xC00);
+        self->shades = renew_00402548(self->shades, 0x300);
+    }
+    for (i = 0; i < 4; i++) {
+        func_00457A7C__00402548(f.word);
+        words_00402548(f.file, f.word, 6);
+        for (j = 0; j < 48; j++) {
+            at = (i * 48 + j) * 4;
+            words_00402548(f.file, f.word, 5);
+            func_00446FE0__00402548(f.file, &f.light[0]);
+            func_00446FE0__00402548(f.file, &f.light[1]);
+            func_00446FE0__00402548(f.file, &f.light[2]);
+            func_00447548__00402548(f.file, f.junk);
+            func_00447310__00402548(f.file, f.word);
+            func_00446FE0__00402548(f.file, &f.power);
+            func_00447310__00402548(f.file, f.word);
+            func_00447548__00402548(f.file, f.junk);
+            func_00446FE0__00402548(f.file, &f.dir[0]);
+            func_00447548__00402548(f.file, f.junk);
+            func_00446FE0__00402548(f.file, &f.dir[1]);
+            func_00447548__00402548(f.file, f.junk);
+            func_00446FE0__00402548(f.file, &f.dir[2]);
+            func_00447548__00402548(f.file, f.junk);
+            words_00402548(f.file, f.word, 2);
+            x = -f.dir[0] * D_006621F8__k;
+            z = -f.dir[1] * D_006621F8__k;
+            y = f.dir[2] * D_006621F8__k;
+            f.n[0] = x;
+            f.n[1] = y;
+            f.n[2] = z;
+            f.n[3] = D_006621FC__k;
+            k = EE_RSQRT(D_006621FC__k, x * x + y * y + z * z);
+            f.vec[0] = x * k;
+            f.vec[1] = y * k;
+            f.vec[2] = z * k;
+            f.vec[3] = f.n[3] * k;
+            put_00402548(self->normals + at, f.vec);
+            f.vec[0] = f.light[0] * f.power * D_00662200__k;
+            f.vec[1] = f.light[1] * f.power * D_00662200__k;
+            f.vec[2] = f.light[2] * f.power * D_00662200__k;
+            f.vec[3] = D_006621FC__k;
+            put_00402548(self->lights + at, f.vec);
+        }
+        func_00457DD0__00402548(f.word, 2);
+    }
+    func_00457A7C__00402548(f.word);
+    words_00402548(f.file, f.word, 6);
+    for (j = 0; j < 48; j++) {
+        func_00457A7C__00402548(f.vec);
+        words_00402548(f.file, f.vec, 3);
+        func_00446FE0__00402548(f.file, &f.shade[0]);
+        func_00446FE0__00402548(f.file, &f.shade[1]);
+        func_00446FE0__00402548(f.file, &f.shade[2]);
+        func_00447548__00402548(f.file, &f.last);
+        f.n[0] = f.shade[0] * D_00662200__k;
+        f.n[1] = f.shade[1] * D_00662200__k;
+        f.n[2] = f.shade[2] * D_00662200__k;
+        f.n[3] = D_006621FC__k;
+        put_00402548(self->shades + j * 4, f.n);
+        func_00457DD0__00402548(f.vec, 2);
+    }
+    words_00402548(f.file, f.word, 2);
+    func_00446FE0__00402548(f.file, &self->scale);
+    for (j = 0; j < 3; j++) {
+        for (i = 0; i < 5; i++) {
+            words_00402548(f.file, f.word, 2);
+            func_00446FE0__00402548(f.file, &f.tail[i]);
+        }
+        if (j == 0) {
+            self->x = f.tail[0];
+            self->y = f.tail[1];
+            self->z = f.tail[2];
+            self->power = f.tail[3];
+            self->range = f.tail[4];
+        }
+    }
+    words_00402548(f.file, f.word, 2);
+    func_00446EFC__00402548(f.file, &f.off);
+    D_005E2984__k = f.off == 0;
+    func_00457DD0__00402548(f.word, 2);
+    func_00446C80__00402548(f.file, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402548);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
