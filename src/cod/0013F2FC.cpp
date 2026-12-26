@@ -306,7 +306,227 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0013F2FC", D_006291D0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0013F2FC", D_006291D8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 81/81 seeds, cover 0.99; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" u8 *func_0013E0E4__0013F8C4(void *) __asm__("func_0013E0E4");
+extern "C" f32 *func_0013E174__0013F8C4(void *) __asm__("func_0013E174");
+extern "C" f32 func_001406C0__0013F8C4(void *, void *, s32) __asm__("func_001406C0");
+extern "C" s32 func_00106CC4__0013F8C4(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_0010BD4C__0013F8C4(void *, s32, s32) __asm__("func_0010BD4C");
+extern "C" void func_003B2608__0013F8C4(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_00419D04__0013F8C4(void *) __asm__("func_00419D04");
+extern "C" void func_00457AB0__0013F8C4(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0013F8C4(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E14__0013F8C4(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00458338__0013F8C4(void *, void *, void *) __asm__("func_00458338");
+extern "C" void func_004583F4__0013F8C4(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_006291D0__0013F8C4[] __asm__("D_006291D0");
+extern "C" u8 D_006291D8__0013F8C4[] __asm__("D_006291D8");
+extern "C" f32 D_006291DC__0013F8C4 __asm__("D_006291DC");
+extern "C" f32 D_006291E0__0013F8C4 __asm__("D_006291E0");
+extern "C" f32 D_006291E4__0013F8C4 __asm__("D_006291E4");
+extern "C" f32 D_006291E8__0013F8C4 __asm__("D_006291E8");
+extern "C" f32 D_006291EC__0013F8C4 __asm__("D_006291EC");
+extern "C" f32 D_006291F0__0013F8C4 __asm__("D_006291F0");
+
+static inline u8 *call_0013F8C4(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 call1_0013F8C4(u8 *o, u8 *vt, s32 slot, s32 a) {
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), a);
+}
+static inline s32 mine_0013F8C4(u8 *self, s32 slot) { return (s32)call_0013F8C4(self, *(u8 **)(self + 0x150), slot); }
+static inline u8 *rider_0013F8C4(u8 *self) {
+    u8 *e = *(u8 **)(self + 0x20);
+    return call_0013F8C4(e, *(u8 **)e, 0x2D0);
+}
+static inline void title_0013F8C4(void *out, u8 *self) {
+    u8 *e = *(u8 **)(self + 0x20), *vt = *(u8 **)e;
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x2E4))(out, e + *(s16 *)(vt + 0x2E0));
+}
+/* stops the turning animation on the body, and on its rider */
+static inline void release_0013F8C4(u8 *self) {
+    u8 *o = func_0013E0E4__0013F8C4(self);
+    call1_0013F8C4(o, *(u8 **)o, 0x470, 2);
+    if (rider_0013F8C4(self) != 0) {
+        o = *(u8 **)(rider_0013F8C4(self) + 4);
+        call1_0013F8C4(o, *(u8 **)o, 0x470, 2);
+    }
+    self[0x13A] = 0;
+}
+extern "C" s32 func_0013F8C4(u8 *self, f32 dt) {
+    struct {
+        union {
+            f32 d[4];
+            void *name[4];
+        } u;
+        u8 key[32];
+        void *t1[4], *t2[4], *t3[4];
+        u8 title[32];
+        s32 h1, h2;
+    } f __attribute__((aligned(16)));
+    u8 *o, *vt, *n, *ent;
+    f32 *p;
+    f32 turn, limit, t, dot, k;
+    volatile f32 xx, yy, zz;
+    s32 done, got, stop;
+
+    done = 1;
+    o = func_0013E0E4__0013F8C4(self);
+    if (call_0013F8C4(o, *(u8 **)o, 0x80) == 0 || (*(s32 *)(func_0013E0E4__0013F8C4(self) + 8) & 0x40000)) {
+        o = *(u8 **)(self + 0x20);
+        call_0013F8C4(o, *(u8 **)o, 0x470);
+        mine_0013F8C4(self, 0xD0);
+        if (*(s8 *)(self + 0x13D) != 0) mine_0013F8C4(self, 0xC0);
+        if (*(s8 *)(self + 0x149) != 0) mine_0013F8C4(self, 0x30);
+        call1_0013F8C4(self, *(u8 **)(self + 0x150), 0x188, 1);
+        self[0x146] = 0;
+        return done;
+    }
+    if (*(s8 *)(self + 0x149) == 0 && *(s8 *)(self + 0x138) == 0 && *(s8 *)(self + 0x13A) != 0) release_0013F8C4(self);
+    if (*(s8 *)(self + 0x140) != 0) {
+        t = *(f32 *)(self + 0x6C) - dt;
+        *(f32 *)(self + 0x6C) = t;
+        if (t <= 0.0f) {
+            mine_0013F8C4(self, 0x30);
+            mine_0013F8C4(self, 0x28);
+        }
+        done = 0;
+    } else {
+        vt = *(u8 **)(self + 0x150);
+        done = 0;
+        if (((s32 (*)(void *, f32))*(u32 *)(vt + 0x8C))(self + *(s16 *)(vt + 0x88), dt) != 0) {
+            if (*(s8 *)(self + 0x149) != 0) mine_0013F8C4(self, 0x30);
+            self[0x146] = 0;
+            done = 1;
+        }
+    }
+    if (*(s8 *)(self + 0x138) != 0) {
+        if (*(s8 *)(self + 0x13B) != 0 && *(s8 *)(self + 0x13A) == 0 &&
+            (o = func_0013E0E4__0013F8C4(self), call1_0013F8C4(o, *(u8 **)o, 0x468, 2)) != 0 &&
+            *(s8 *)(self + 0x13D) == 0 && *(s8 *)(self + 0x148) == 0) {
+            func_00457AB0__0013F8C4(f.u.name, D_006291D0__0013F8C4, -1);
+            o = *(u8 **)(self + 0x20);
+            func_003B2608__0013F8C4(f.key, f.u.name[0], 1);
+            got = func_00106CC4__0013F8C4(o, f.key, 2, 0x4805, 0, 0, 0, 0, 1);
+            if (rider_0013F8C4(self) != 0) {
+                title_0013F8C4(f.key, self);
+                if (*(s8 *)f.key != 0) {
+                    title_0013F8C4(f.title, self);
+                    func_00457AB0__0013F8C4(f.t3, f.title, -1);
+                    func_004583F4__0013F8C4(f.t2, f.t3, D_006291D8__0013F8C4);
+                    func_00458338__0013F8C4(f.t1, f.t2, f.u.name);
+                    func_00457E14__0013F8C4(f.u.name, f.t1);
+                    func_00457DD0__0013F8C4(f.t1, 2);
+                    func_00457DD0__0013F8C4(f.t2, 2);
+                    func_00457DD0__0013F8C4(f.t3, 2);
+                }
+                o = rider_0013F8C4(self);
+                func_003B2608__0013F8C4(f.key, f.u.name[0], 1);
+                if (func_00106CC4__0013F8C4(o, f.key, 2, 0x4805, 0, 0, 0, 0, 1) != 0 && got != 0) {
+                    o = *(u8 **)(rider_0013F8C4(self) + 4);
+                    f.h1 = call1_0013F8C4(o, *(u8 **)o, 0x488, 2);
+                    n = func_00419D04__0013F8C4(&f.h1);
+                    ent = *(u8 **)(n + 0x70) + 0x18;
+                    n = n + *(s16 *)ent;
+                    o = func_0013E0E4__0013F8C4(self);
+                    f.h2 = call1_0013F8C4(o, *(u8 **)o, 0x488, 2);
+                    o = func_00419D04__0013F8C4(&f.h2);
+                    vt = *(u8 **)(o + 0x70);
+                    t = ((f32 (*)(void *))*(u32 *)(vt + 0x14))(o + *(s16 *)(vt + 0x10));
+                    ((void (*)(void *, f32))*(u32 *)(ent + 4))(n, t);
+                }
+            }
+            func_0010BD4C__0013F8C4(*(void **)(self + 0x20), 2, 2);
+            self[0x13A] = 1;
+            func_00457DD0__0013F8C4(f.u.name, 2);
+        }
+        turn = func_001406C0__0013F8C4(self, self + 0xD0, *(s8 *)(self + 0x139) != 0);
+        limit = *(f32 *)(self + 0x34) * dt * *(f32 *)(self + 0x4C);
+        if (limit < turn) {
+            turn = limit;
+        } else if (turn < -limit) {
+            turn = -limit;
+        } else if ((turn < 0.0f ? -turn : turn) < D_006291DC__0013F8C4) {
+            self[0x138] = 0;
+            self[0x139] = 0;
+            if (*(s8 *)(self + 0x13A) != 0) release_0013F8C4(self);
+        }
+        vt = *(u8 **)(self + 0x150);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0x5C))(self + *(s16 *)(vt + 0x58), turn);
+    }
+    if (*(s8 *)(self + 0x147) != 0) {
+        if (*(s8 *)(self + 0x138) == 0) mine_0013F8C4(self, 0x28);
+        done = 0;
+    }
+    if (*(s8 *)(self + 0x13D) != 0) {
+        f32 *way = (f32 *)(self + 0xF4);
+        s32 go = 0;
+        stop = 0;
+        t = *(f32 *)(self + 0x54);
+        if (0.0f <= t) {
+            t = t - dt;
+            *(f32 *)(self + 0x54) = t;
+            if (t <= 0.0f) stop = 1;
+            else go = 1;
+        } else {
+            f32 *goal = (f32 *)(self + 0xE8);
+            p = func_0013E174__0013F8C4(self);
+            f.u.d[2] = goal[2] - p[2];
+            f.u.d[1] = goal[1] - p[1];
+            f.u.d[0] = goal[0] - p[0];
+            xx = f.u.d[0] * f.u.d[0];
+            yy = f.u.d[1] * f.u.d[1];
+            zz = f.u.d[2] * f.u.d[2];
+            dot = f.u.d[0] * way[0] + f.u.d[1] * way[1] + f.u.d[2] * way[2];
+            if (dot <= 0.0f || xx + yy + zz <= D_006291E0__0013F8C4) {
+                stop = 1;
+            } else if (D_006291E4__0013F8C4 <= xx + zz || mine_0013F8C4(self, 0x2D0) != 1) {
+                t = f.u.d[0] * f.u.d[0] + f.u.d[1] * f.u.d[1] + f.u.d[2] * f.u.d[2];
+                if (D_006291E8__0013F8C4 < t) {
+                    k = EE_RSQRT(D_006291E4__0013F8C4, t);
+                    f.u.d[0] = f.u.d[0] * k;
+                    f.u.d[1] = f.u.d[1] * k;
+                    f.u.d[2] = f.u.d[2] * k;
+                }
+                way[0] = f.u.d[0];
+                way[1] = f.u.d[1];
+                way[2] = f.u.d[2];
+                go = 1;
+            }
+        }
+        if (stop) mine_0013F8C4(self, 0xC0);
+        if (go) {
+            vt = *(u8 **)(self + 0x150);
+            ((void (*)(void *, void *, f32))*(u32 *)(vt + 0x54))(self + *(s16 *)(vt + 0x50), way, dt);
+        }
+        if (*(s8 *)(self + 0x13D) != 0) {
+            f32 *last = (f32 *)(self + 0xDC);
+            p = func_0013E174__0013F8C4(self);
+            f.u.d[1] = last[1] - p[1];
+            f.u.d[0] = last[0] - p[0];
+            f.u.d[2] = last[2] - p[2];
+            if (f.u.d[0] * f.u.d[0] + f.u.d[1] * f.u.d[1] + f.u.d[2] * f.u.d[2] <= D_006291EC__0013F8C4) {
+                *(f32 *)(self + 0x58) = *(f32 *)(self + 0x58) + dt;
+            } else {
+                p = func_0013E174__0013F8C4(self);
+                last[0] = p[0];
+                last[1] = p[1];
+                last[2] = p[2];
+                *(f32 *)(self + 0x58) = 0.0f;
+            }
+            if (D_006291F0__0013F8C4 < *(f32 *)(self + 0x58)) mine_0013F8C4(self, 0xC0);
+        }
+        if (*(s8 *)(self + 0x149) == 0) done = *(s8 *)(self + 0x13D) == 0;
+    } else {
+        *(f32 *)(self + 0x58) = 0.0f;
+    }
+    if (done) self[0x146] = 0;
+    return done;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_0013F8C4);
+#endif
 
 void ai_locomotion::vfunc_15() {
 }

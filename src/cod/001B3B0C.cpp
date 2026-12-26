@@ -2423,7 +2423,216 @@ extern "C" void func_001B9428(void) {
     func_001B267C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0013E0E4__001B9444(void *) __asm__("func_0013E0E4");
+extern "C" void func_00146B94__001B9444(void *, void *) __asm__("func_00146B94");
+extern "C" void func_001B364C__001B9444(void *) __asm__("func_001B364C");
+extern "C" void func_001B36C0__001B9444(void *, s32) __asm__("func_001B36C0");
+extern "C" void func_001B36E4__001B9444(void *, void *, f32) __asm__("func_001B36E4");
+extern "C" u8 *func_001BE558__001B9444(void *, void *) __asm__("func_001BE558");
+extern "C" void func_001BE70C__001B9444(void *, void *, f32) __asm__("func_001BE70C");
+extern "C" u8 *func_001C04EC__001B9444(void *, void *) __asm__("func_001C04EC");
+extern "C" void func_001C07A4__001B9444(void *, void *, void *, f32) __asm__("func_001C07A4");
+extern "C" void func_0030AD58__001B9444(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__001B9444(s32) __asm__("func_003C7EA0");
+extern "C" void func_003FC198__001B9444(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__001B9444(void *, s32, void *, void *) __asm__("func_003FC2C8");
+extern "C" f32 D_00681F50__001B9444[] __asm__("D_00681F50");
+extern "C" f32 D_00681F60__001B9444[] __asm__("D_00681F60");
+extern "C" f32 D_006312B0__001B9444 __asm__("D_006312B0");
+extern "C" f32 D_006312B4__001B9444 __asm__("D_006312B4");
+extern "C" f32 D_006312B8__k __asm__("D_006312B8");
+extern "C" f32 D_006312BC__001B9444 __asm__("D_006312BC");
+extern "C" f32 D_006312C0__001B9444 __asm__("D_006312C0");
+extern "C" f32 D_006312C4__001B9444 __asm__("D_006312C4");
+extern "C" f32 D_006312C8__001B9444 __asm__("D_006312C8");
+extern "C" f32 D_006312CC__k __asm__("D_006312CC");
+
+struct Hit_001B9444 {
+    s32 found;
+    f32 at[3];
+    f32 depth;
+    f32 point[3];
+    f32 normal[3];
+};
+static inline void put_001B9444(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_001B9444(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001B9444(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+static inline f32 *place_001B9444(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001B9444(o);
+    return *(f32 **)(o + 0x30) + 12;
+}
+static inline void begin_001B9444(u8 *state, void *owner) {
+    u8 *vt = *(u8 **)(state + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(state + *(s16 *)(vt + 0x90), owner);
+    vt = *(u8 **)(state + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0x9C))(state + *(s16 *)(vt + 0x98));
+}
+/* crawls onto the surface that was hit */
+static inline void crawl_001B9444(u8 *self, Hit_001B9444 *hit, void *way) {
+    void *owner = *(void **)self;
+    u8 *state = func_001C04EC__001B9444(func_003C7EA0__001B9444(0xB0), owner);
+    begin_001B9444(state, owner);
+    func_001C07A4__001B9444(state, hit, way, D_006312B8__k);
+    func_00146B94__001B9444(*(void **)self, state);
+}
+/* leaps to the point that was hit */
+static inline void leap_001B9444(u8 *self, Hit_001B9444 *hit) {
+    void *owner = *(void **)self;
+    u8 *state = func_001BE558__001B9444(func_003C7EA0__001B9444(0xC0), owner);
+    begin_001B9444(state, owner);
+    func_001BE70C__001B9444(state, hit->at, D_006312CC__k);
+    func_00146B94__001B9444(*(void **)self, state);
+}
+static inline void walk_001B9444(u8 *self, void *to, void *way) {
+    u8 *vt = *(u8 **)(self + 0x14);
+    ((void (*)(void *, void *, void *, s32, s32, s32, f32))*(u32 *)(vt + 0x10C))(self + *(s16 *)(vt + 0x108), to, way, 1, 1, 0,
+                                                                                D_006312B8__k);
+}
+extern "C" void func_001B9444(u8 *self, u8 *from, f32 *to, void *way, Hit_001B9444 *known) {
+    struct {
+        Hit_001B9444 first;
+        s32 pad1;
+        f32 goal[4];
+        f32 slide[4];
+        f32 v[4];
+        Hit_001B9444 next;
+        s32 pad2;
+        struct {
+            f32 from[3], to[3], hit[3], normal[3], hit2[3], normal2[3];
+            s32 a, b, c, d, e, g;
+            s8 flags[4];
+        } ray;
+        f32 off[4];
+    } f __attribute__((aligned(16)));
+    f32 *up = (f32 *)(from + 0x20);
+    f32 *pos;
+    f32 n, floor;
+    volatile f32 px, py, pz;
+
+    func_001B364C__001B9444(&f.first);
+    if (known != 0) {
+        f.first.found = known->found;
+        put_001B9444(f.first.at, known->at);
+        f.first.depth = known->depth;
+        put_001B9444(f.first.point, known->point);
+        put_001B9444(f.first.normal, known->normal);
+    } else {
+        func_001B36E4__001B9444(&f.first, to, D_006312B0__001B9444);
+    }
+    if (D_006312B4__001B9444 < up[1] && D_006312B4__001B9444 < f.first.normal[1]) {
+        add_001B9444(f.goal, f.first.point, f.first.normal);
+        walk_001B9444(self, f.goal, way);
+        func_001B36C0__001B9444(&f.first, 2);
+        return;
+    }
+    if (D_006312BC__001B9444 < dot_001B9444(up, f.first.normal)) {
+        crawl_001B9444(self, &f.first, way);
+        func_001B36C0__001B9444(&f.first, 2);
+        return;
+    }
+    put_001B9444(f.goal, to);
+    /* the way there along the surface it stands on */
+    pos = place_001B9444(func_0013E0E4__001B9444(*(void **)self));
+    f.slide[0] = to[0] - pos[0];
+    f.slide[1] = to[1] - pos[1];
+    f.slide[2] = to[2] - pos[2];
+    n = dot_001B9444(f.slide, up);
+    px = n * up[0];
+    py = n * up[1];
+    pz = n * up[2];
+    f.v[0] = px;
+    f.v[1] = py;
+    f.v[2] = pz;
+    f.slide[0] = f.slide[0] - px;
+    f.slide[1] = f.slide[1] - py;
+    f.slide[2] = f.slide[2] - pz;
+    func_001B364C__001B9444(&f.next);
+    add_001B9444(f.v, place_001B9444(func_0013E0E4__001B9444(*(void **)self)), f.slide);
+    func_001B36E4__001B9444(&f.next, f.v, D_006312B0__001B9444);
+    if (f.next.found == 0) {
+        leap_001B9444(self, &f.first);
+        func_001B36C0__001B9444(&f.next, 2);
+        func_001B36C0__001B9444(&f.first, 2);
+        return;
+    }
+    if (D_006312B4__001B9444 < up[1]) {
+        add_001B9444(f.v, f.next.point, f.next.normal);
+        walk_001B9444(self, f.v, way);
+    } else {
+        crawl_001B9444(self, &f.next, way);
+    }
+    if (D_006312B4__001B9444 < f.first.normal[1]) {
+        /* down from above the wall to the floor beyond it */
+        put_001B9444(f.ray.from, D_00681F60__001B9444);
+        put_001B9444(f.ray.to, D_00681F60__001B9444);
+        put_001B9444(f.ray.hit, D_00681F60__001B9444);
+        put_001B9444(f.ray.normal, D_00681F50__001B9444);
+        put_001B9444(f.ray.hit2, D_00681F60__001B9444);
+        put_001B9444(f.ray.normal2, D_00681F50__001B9444);
+        f.ray.flags[0] = 0;
+        f.ray.flags[1] = 0;
+        f.ray.flags[2] = 0;
+        f.ray.flags[3] = 0;
+        f.ray.a = 0;
+        f.ray.b = 0;
+        f.ray.c = 0;
+        f.ray.e = 0;
+        f.ray.g = 0;
+        px = f.next.normal[0] * D_006312C0__001B9444;
+        py = f.next.normal[1] * D_006312C0__001B9444;
+        pz = f.next.normal[2] * D_006312C0__001B9444;
+        floor = D_006312C4__001B9444;
+        f.off[0] = px;
+        f.off[1] = py;
+        f.off[2] = pz;
+        add_001B9444(f.v, f.next.point, f.off);
+        put_001B9444(f.ray.from, f.v);
+        put_001B9444(f.ray.to, f.v);
+        f.ray.to[1] = f.first.point[1] - floor;
+        if (func_003FC2C8__001B9444(&f.ray, 0x4003, 0, 0) != 0) {
+            px = f.ray.normal[0] * D_006312C8__001B9444;
+            py = f.ray.normal[1] * D_006312C8__001B9444;
+            pz = f.ray.normal[2] * D_006312C8__001B9444;
+            f.v[0] = px;
+            f.v[1] = py;
+            f.v[2] = pz;
+            add_001B9444(f.off, f.ray.hit, f.v);
+            func_001B36E4__001B9444(&f.next, f.off, D_006312B8__k);
+        } else {
+            f.v[0] = 0.0f;
+            f.v[1] = floor;
+            f.v[2] = 0.0f;
+            f.off[0] = f.ray.to[0] + f.v[0];
+            f.off[1] = f.ray.to[1] + f.v[1];
+            f.off[2] = f.ray.to[2];
+            func_001B36E4__001B9444(&f.next, f.off, D_006312B0__001B9444);
+        }
+        if (f.next.found != 0) crawl_001B9444(self, &f.next, way);
+        walk_001B9444(self, to, way);
+        func_003FC198__001B9444(&f.ray);
+    } else if (D_006312BC__001B9444 < dot_001B9444(f.next.normal, f.first.normal)) {
+        crawl_001B9444(self, &f.first, way);
+    } else {
+        leap_001B9444(self, &f.first);
+    }
+    func_001B36C0__001B9444(&f.next, 2);
+    func_001B36C0__001B9444(&f.first, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B3B0C", func_001B9444);
+#endif
 
 extern "C" void func_001B36C0__001B9DDC(void *, s32) __asm__("func_001B36C0");
 struct T_001B9DDC {
