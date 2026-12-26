@@ -324,7 +324,165 @@ INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C2828);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001C22D8", D_00631698);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 func_00104244__001C2C44(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104808__001C2C44(void *, s32, f32) __asm__("func_00104808");
+extern "C" s32 func_00106CC4__001C2C44(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" f32 *func_00159BD0__001C2C44(void *) __asm__("func_00159BD0");
+extern "C" void func_001C0AB0__001C2C44(void *) __asm__("func_001C0AB0");
+extern "C" void func_002FCA18__001C2C44(void *, s32) __asm__("func_002FCA18");
+extern "C" void func_0030245C__001C2C44(void *, s32) __asm__("func_0030245C");
+extern "C" s32 func_00302E54__001C2C44(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__001C2C44(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__001C2C44(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__001C2C44(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__001C2C44(void *) __asm__("func_0030B3C0");
+extern "C" void func_0030CCD8__001C2C44(void *, void *) __asm__("func_0030CCD8");
+extern "C" void func_00314594__001C2C44(void *, f32) __asm__("func_00314594");
+extern "C" void func_003B2608__001C2C44(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_00419D04__001C2C44(void *) __asm__("func_00419D04");
+extern "C" u8 D_00631698__001C2C44[] __asm__("D_00631698");
+extern "C" f32 D_006316A0__001C2C44 __asm__("D_006316A0");
+extern "C" f32 D_006316A4__001C2C44 __asm__("D_006316A4");
+extern "C" f32 D_006316A8__001C2C44 __asm__("D_006316A8");
+extern "C" f32 D_006316AC__001C2C44 __asm__("D_006316AC");
+extern "C" f32 D_006316B0__001C2C44 __asm__("D_006316B0");
+
+static inline u8 *call_001C2C44(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001C2C44(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001C2C44(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void add_001C2C44(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_001C2C44(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001C2C44(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001C2C44(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001C2C44(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline void copy_001C2C44(s32 *to, s32 *from) {
+    s32 i;
+    for (i = 0; i < 16; i++) to[i] = from[i];
+}
+/* runs a clip almost to its end, leaving the body where it stood */
+static inline void skip_001C2C44(u8 *clip, u8 *body, s32 *keep, u8 *self) {
+    u8 *vt;
+    f32 len;
+    if (body[0x5A] & 1) func_0030B3C0__001C2C44(body);
+    copy_001C2C44(keep, *(s32 **)(body + 0xC));
+    vt = *(u8 **)(clip + 0x70);
+    len = ((f32 (*)(void *))*(u32 *)(vt + 0x34))(clip + *(s16 *)(vt + 0x30));
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x1C))(clip + *(s16 *)(vt + 0x18), len - D_006316AC__001C2C44);
+    func_00314594__001C2C44(self != 0 ? mine_001C2C44(self, 0x68) : body, D_006316B0__001C2C44);
+}
+static inline void back_001C2C44(u8 *body, s32 *keep) {
+    copy_001C2C44(*(s32 **)(body + 0xC), keep);
+    func_0030B168__001C2C44(body, 0);
+    func_0030B1E4__001C2C44(body);
+    call_001C2C44(body, 0x58);
+}
+/* a two-person move starts: places the other one and plays both clips */
+extern "C" void func_001C2C44(u8 *self) {
+    struct {
+        f32 way[4];
+        f32 v[24];
+        s32 clip[2];
+    } f __attribute__((aligned(16)));
+    f32 *step = f.v + 4, *m, *p, x;
+    u8 *it, *o, *info, *clip;
+    s32 r;
+
+    func_001C0AB0__001C2C44(self);
+    it = *(u8 **)(*(u8 **)(self + 0x2C) + 4);
+    o = mine_001C2C44(self, 0x60);
+    info = (u8 *)with_001C2C44(o, 0x298, (s32)call_001C2C44(*(u8 **)(self + 0x2C), 0x290));
+    m = place_001C2C44(it);
+    p = func_00159BD0__001C2C44(self);
+    f.way[0] = m[12] - p[0];
+    f.way[2] = m[14] - p[2];
+    f.way[1] = 0.0f;
+    x = dot_001C2C44(f.way, f.way);
+    if (D_006316A0__001C2C44 < x) times_001C2C44(f.way, f.way, EE_RSQRT(D_006316A4__001C2C44, x));
+    if (call_001C2C44(it, 0x228) != 0 && (*(s32 *)(call_001C2C44(it, 0x230) + 0xC) & 0x80000)) {
+        func_0030245C__001C2C44(call_001C2C44(it, 0x230), 0);
+        o = call_001C2C44(it, 0x210);
+        func_003B2608__001C2C44(f.v, D_00631698__001C2C44, 1);
+        func_00106CC4__001C2C44(o, f.v, 0, 4, 0, 0, 0, 0, 1);
+        func_00314594__001C2C44(it, D_006316A8__001C2C44);
+    }
+    p = func_00159BD0__001C2C44(self);
+    times_001C2C44(step, f.way, *(f32 *)(info + 0x178));
+    add_001C2C44(f.v, p, step);
+    func_0030CCD8__001C2C44(it, f.v);
+    if (call_001C2C44(it, 0x228) != 0 && call_001C2C44(mine_001C2C44(self, 0x68), 0x228) != 0
+        && func_00302E54__001C2C44(call_001C2C44(mine_001C2C44(self, 0x68), 0x230)) != 0) {
+        o = call_001C2C44(it, 0x230);
+        r = func_00302E54__001C2C44(call_001C2C44(it, 0x230));
+        func_002FCA18__001C2C44(o, r);
+    }
+    p = func_00159BD0__001C2C44(self);
+    x = func_00104244__001C2C44(*(void **)(self + 0x2C), p, 0);
+    func_00104808__001C2C44(*(void **)(self + 0x2C), 0, x);
+    o = mine_001C2C44(self, 0x60);
+    clip = mine_001C2C44(self, 0x60);
+    x = func_00104244__001C2C44(clip, place_001C2C44(it) + 12, 0);
+    func_00104808__001C2C44(o, 0, x);
+    o = mine_001C2C44(self, 0x60);
+    clip = *(u8 **)o;
+    ((void (*)(void *, void *, s32, s32))*(u32 *)(clip + 0x2AC))(o + *(s16 *)(clip + 0x2A8), *(void **)(self + 0x2C), 0, self[0x31] != 0);
+    if (func_00106CC4__001C2C44(mine_001C2C44(self, 0x60), info + 0x40, 0xD, 0x201, 0, 0, 0, 0, 1) != 0) {
+        f.clip[0] = with_001C2C44(mine_001C2C44(self, 0x68), 0x488, 0xD);
+        clip = func_00419D04__001C2C44(&f.clip[0]);
+        if (self[0x31] != 0) {
+            skip_001C2C44(clip, mine_001C2C44(self, 0x68), (s32 *)f.v + 8, self);
+            back_001C2C44(mine_001C2C44(self, 0x68), (s32 *)f.v + 8);
+        } else {
+            func_00314594__001C2C44(mine_001C2C44(self, 0x68), D_006316A8__001C2C44);
+        }
+    }
+    if (func_00106CC4__001C2C44(*(void **)(self + 0x2C), info + 0xE0, 0xD, 0x201, 0, 0, 0, 0, 1) != 0) {
+        f.clip[1] = with_001C2C44(*(u8 **)(*(u8 **)(self + 0x2C) + 4), 0x488, 0xD);
+        clip = func_00419D04__001C2C44(&f.clip[1]);
+        if (self[0x31] != 0) {
+            skip_001C2C44(clip, *(u8 **)(*(u8 **)(self + 0x2C) + 4), (s32 *)f.v, 0);
+            back_001C2C44(*(u8 **)(*(u8 **)(self + 0x2C) + 4), (s32 *)f.v);
+        } else {
+            func_00314594__001C2C44(*(u8 **)(*(u8 **)(self + 0x2C) + 4), D_006316A8__001C2C44);
+        }
+    }
+    if (*(s32 *)(mine_001C2C44(self, 0x60) + 0x44) != 0 && *(s32 *)(*(u8 **)(mine_001C2C44(self, 0x60) + 0x44) + 0xC) == 3) (*(u8 **)(mine_001C2C44(self, 0x60) + 0x44))[0x1EE7] = 1;
+    self[0x32] = (*(s32 *)(mine_001C2C44(self, 0x60) + 0x18) & 0x200) != 0;
+    *(s32 *)(mine_001C2C44(self, 0x60) + 0x18) &= ~0x200;
+    self[0x33] = (*(s32 *)(mine_001C2C44(self, 0x60) + 0x18) & 0x2000000) != 0;
+    *(s32 *)(mine_001C2C44(self, 0x60) + 0x18) &= ~0x2000000;
+    self[0x34] = (*(s32 *)(mine_001C2C44(self, 0x68) + 8) & 0x4000) != 0;
+    *(s32 *)(mine_001C2C44(self, 0x68) + 8) |= 0x4000;
+    with_001C2C44(*(u8 **)(*(u8 **)(self + 0x2C) + 4), 0x2A8, 0x1A);
+    self[0x30] = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C2C44);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C36E8);
 
