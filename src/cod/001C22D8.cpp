@@ -484,7 +484,145 @@ extern "C" void func_001C2C44(u8 *self) {
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C2C44);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 func_00104244__001C36E8(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104808__001C36E8(void *, s32, f32) __asm__("func_00104808");
+extern "C" void func_00104D80__001C36E8(void *, s32) __asm__("func_00104D80");
+extern "C" void func_001596C4__001C36E8(void *, f32) __asm__("func_001596C4");
+extern "C" void *func_00159BD0__001C36E8(void *) __asm__("func_00159BD0");
+extern "C" void func_002FCA18__001C36E8(void *, s32) __asm__("func_002FCA18");
+extern "C" void func_002FE224__001C36E8(void *, s32) __asm__("func_002FE224");
+extern "C" s32 func_00302E54__001C36E8(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__001C36E8(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__001C36E8(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__001C36E8(void *) __asm__("func_0030B1E4");
+extern "C" u8 *func_0030B618__001C36E8(void *) __asm__("func_0030B618");
+extern "C" void func_0030C0D0__001C36E8(void *, void *) __asm__("func_0030C0D0");
+extern "C" u8 *func_003244C0__001C36E8(void *, void *, s32) __asm__("func_003244C0");
+extern "C" void func_003B239C__001C36E8(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001C36E8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_00449180__001C36E8(void *, void *, void *) __asm__("func_00449180");
+extern "C" void func_0044A650__001C36E8(void *, void *, void *, f32) __asm__("func_0044A650");
+extern "C" f32 D_006316B4__001C36E8 __asm__("D_006316B4");
+
+static inline u8 *call_001C36E8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001C36E8(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001C36E8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001C36E8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001C36E8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_001C36E8(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001C36E8(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline void size_001C36E8(f32 *v, u8 *o) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(f32 *, void *))*(u32 *)(vt + 0x3AC))(v, o + *(s16 *)(vt + 0x3A8));
+}
+struct Work_001C36E8 {
+    union {
+        f32 at[4];
+        s32 name[4];
+    } u;
+    f32 v[4], d[4], m[16];
+};
+#define TARGET_001C36E8 call_001C36E8(mine_001C36E8(self, 0x60), 0x280)
+/* picking up its target: into the hand it goes, or if it cannot, over to where it is */
+extern "C" s32 func_001C36E8(u8 *self, f32 dt) {
+    Work_001C36E8 f __attribute__((aligned(16)));
+    u8 *a, *b, *w, *info, *thing, *hand, *up;
+    f32 *m, x, y, z;
+    s32 got, i;
+
+    func_001596C4__001C36E8(self, dt);
+    if (TARGET_001C36E8 != *(u8 **)(self + 0x2C)) return 1;
+    got = with_001C36E8(mine_001C36E8(self, 0x68), 0x468, 0xD);
+    if (got != 0) {
+        a = mine_001C36E8(self, 0x60);
+        w = *(u8 **)a + 0x298;
+        a += *(s16 *)w;
+        info = ((u8 *(*)(void *, void *))*(u32 *)(w + 4))(a, call_001C36E8(TARGET_001C36E8, 0x290));
+        thing = *(u8 **)(TARGET_001C36E8 + 4);
+        if (call_001C36E8(thing, 0x228) != 0) func_002FE224__001C36E8(call_001C36E8(thing, 0x230), 0);
+        if (*(s32 *)(mine_001C36E8(self, 0x68) + 4) & 4) {
+            a = mine_001C36E8(self, 0x68);
+            func_003B239C__001C36E8(&f);
+            func_003B2608__001C36E8(&f, info + 0x20, 0x2C);
+            hand = func_003244C0__001C36E8(a, &f, 1);
+        } else {
+            hand = mine_001C36E8(self, 0x68);
+        }
+        if (hand == 0) hand = mine_001C36E8(self, 0x68);
+        put_001C36E8(f.u.at, place_001C36E8(hand) + 12);
+        up = func_0030B618__001C36E8(hand);
+        if (up != 0) {                                       /* there and back, but without its scale */
+            m = place_001C36E8(up);
+            sub_001C36E8(f.d, f.u.at, m + 12);
+            x = m[0] * f.d[0] + m[1] * f.d[1] + m[2] * f.d[2];
+            y = m[4] * f.d[0] + m[5] * f.d[1] + m[6] * f.d[2];
+            z = m[8] * f.d[0] + m[9] * f.d[1] + m[10] * f.d[2];
+            f.v[0] = x;
+            f.v[1] = y;
+            f.v[2] = z;
+            put_001C36E8(f.u.at, f.v);
+            size_001C36E8(f.v, up);
+            f.u.at[0] = f.u.at[0] * f.v[0];
+            size_001C36E8(f.v, up);
+            f.u.at[1] = f.u.at[1] * f.v[1];
+            size_001C36E8(f.v, up);
+            f.u.at[2] = f.u.at[2] * f.v[2];
+            func_00449180__001C36E8(f.v, place_001C36E8(up), f.u.at);
+            put_001C36E8(f.u.at, f.v);
+        }
+        func_0030C0D0__001C36E8(thing, hand);
+        func_0044A650__001C36E8(f.m, info + 0x160, info + 0x16C, D_006316B4__001C36E8);
+        m = *(f32 **)(thing + 0xC);
+        for (i = 0; i < 16; i++) m[i] = f.m[i];
+        func_0030B168__001C36E8(thing, 0);
+        func_0030B1E4__001C36E8(thing);
+        call_001C36E8(thing, 0x58);
+        self[0x30] = 1;
+    } else {
+        thing = *(u8 **)(TARGET_001C36E8 + 4);
+        if (call_001C36E8(thing, 0x228) != 0) {
+            a = call_001C36E8(thing, 0x230);
+            func_002FCA18__001C36E8(a, func_00302E54__001C36E8(call_001C36E8(thing, 0x230)));
+        }
+        func_00104D80__001C36E8(mine_001C36E8(self, 0x60), 1);
+        func_00104D80__001C36E8(TARGET_001C36E8, 1);
+        a = TARGET_001C36E8;
+        b = TARGET_001C36E8;
+        func_00104808__001C36E8(a, 0, func_00104244__001C36E8(b, func_00159BD0__001C36E8(self), 0));
+        a = mine_001C36E8(self, 0x60);
+        b = mine_001C36E8(self, 0x60);
+        func_00104808__001C36E8(a, 0, func_00104244__001C36E8(b, place_001C36E8(thing) + 12, 0));
+    }
+    return got;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001C22D8", func_001C36E8);
+#endif
 
 /* ghidra */
 typedef void code(...);

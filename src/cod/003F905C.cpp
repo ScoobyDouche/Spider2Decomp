@@ -546,7 +546,93 @@ extern "C" void func_003F9D58(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9D58);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.78; arm 24/24 states, cover 0.78 (structured inputs) */
+extern "C" void func_001395AC__003F9DB4(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003F9DB4(u32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__003F9DB4(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003F9DB4(void *) __asm__("func_003C7EF0");
+extern "C" void func_003D6FE8__003F9DB4(void *, void *, s32, void *, void *, void *) __asm__("func_003D6FE8");
+extern "C" void func_003DE03C__003F9DB4(void *, void *, void *) __asm__("func_003DE03C");
+extern "C" u8 *func_003F9CF8__003F9DB4(void) __asm__("func_003F9CF8");
+extern "C" u8 *func_0058BAD8__003F9DB4(void *, void *, u32) __asm__("func_0058BAD8");
+
+struct Sizes_003F9DB4 {
+    s32 *first, *last;
+    s32 unset;
+    s32 *room;
+};
+static inline void drop_003F9DB4(Sizes_003F9DB4 *v) {
+    s32 size;
+    if (v->first == 0) return;
+    size = (v->room - v->first) * 4;
+    if ((u32)size > 0x80) func_003C7EF0__003F9DB4(v->first);
+    else func_001395AC__003F9DB4(v->first, size);
+}
+/* one more at the end: the list doubles when it is full */
+static inline void push_003F9DB4(Sizes_003F9DB4 *v, s32 x) {
+    s32 *fresh = 0, *to;
+    s32 n, size = 0, used;
+    if (v->last != v->room) {
+        if (v->last != 0) *v->last = x;
+        v->last++;
+        return;
+    }
+    n = v->last - v->first;
+    n += n != 0 ? n : 1;
+    if (n != 0) {
+        size = n * 4;
+        fresh = (s32 *)((u32)size > 0x80 ? func_003C7EA0__003F9DB4(size) : func_00139810__003F9DB4(size));
+    }
+    to = fresh;
+    if (v->last != v->first) {
+        used = (u8 *)v->last - (u8 *)v->first;
+        to = (s32 *)(func_0058BAD8__003F9DB4(fresh, v->first, used) + used);
+    }
+    *to++ = x;
+    drop_003F9DB4(v);
+    v->first = fresh;
+    v->last = to;
+    v->room = (s32 *)((u8 *)fresh + size);
+}
+/* a table of 256 empty places */
+static inline s32 *table_003F9DB4(u8 *pool) {
+    u8 *vt = *(u8 **)(pool + 4);
+    s32 *t = ((s32 *(*)(void *, s32))*(u32 *)(vt + 0xC))(pool + *(s16 *)(vt + 8), 0x41C), i;
+    if (t != 0) for (i = 255; i >= 0; i--) t[i] = 0;
+    return t;
+}
+struct Work_003F9DB4 {
+    s32 low[4], high[4];
+    Sizes_003F9DB4 wide, fine;
+};
+/* builds its two look-up tables over its bounds: one in steps of 4 and 32, one in steps of 4 and 16 */
+extern "C" void func_003F9DB4(void **self) {
+    Work_003F9DB4 f __attribute__((aligned(16)));
+
+    func_003DE03C__003F9DB4(self[0x70 / 4], f.low, f.high);
+    self[4] = func_003F9CF8__003F9DB4();
+    self[0] = table_003F9DB4((u8 *)self[4]);
+    self[1] = table_003F9DB4((u8 *)self[4]);
+    f.wide.last = 0;
+    f.wide.first = 0;
+    f.wide.room = 0;
+    push_003F9DB4(&f.wide, 4);
+    push_003F9DB4(&f.wide, 0x20);
+    func_003D6FE8__003F9DB4(self[0], self[4], 1, f.low, f.high, &f.wide);
+    f.fine.last = 0;
+    f.fine.first = 0;
+    f.fine.room = 0;
+    push_003F9DB4(&f.fine, 4);
+    push_003F9DB4(&f.fine, 0x10);
+    func_003D6FE8__003F9DB4(self[1], self[4], 0, f.low, f.high, &f.fine);
+    self[0xA8 / 4] = 0;
+    drop_003F9DB4(&f.fine);
+    drop_003F9DB4(&f.wide);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F9DB4);
+#endif
 
 /* m2c --context */
 extern "C" void func_003D70F8__003FA484(void *) __asm__("func_003D70F8");

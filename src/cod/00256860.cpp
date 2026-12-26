@@ -1436,7 +1436,148 @@ block_53:
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00257ADC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0010B3AC__002584F8(void *, void *, s32) __asm__("func_0010B3AC");
+extern "C" void func_0010BEF0__002584F8(void *, void *, s32) __asm__("func_0010BEF0");
+extern "C" void *func_0013E174__002584F8(void *) __asm__("func_0013E174");
+extern "C" void func_0030AD58__002584F8(void *) __asm__("func_0030AD58");
+extern "C" void func_0030CCD8__002584F8(void *, void *) __asm__("func_0030CCD8");
+extern "C" void func_004584C4__002584F8(void *) __asm__("func_004584C4");
+extern "C" u8 *D_005E2710__002584F8 __asm__("D_005E2710");
+extern "C" f32 D_00640FF8__002584F8 __asm__("D_00640FF8");
+extern "C" f32 D_00640FFC__002584F8 __asm__("D_00640FFC");
+
+static inline u8 *call_002584F8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_002584F8(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_002584F8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_002584F8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_002584F8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_002584F8(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_002584F8(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_002584F8(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__002584F8(o);
+    return *(f32 **)(o + 0x30);
+}
+/* a place as the line itself sees it */
+static inline void inside_002584F8(f32 *to, f32 *d, u8 *line, f32 *at) {
+    f32 *m = place_002584F8(line), x, y, z;
+    sub_002584F8(d, at, m + 12);
+    x = m[0] * d[0] + m[1] * d[1] + m[2] * d[2];
+    y = m[4] * d[0] + m[5] * d[1] + m[6] * d[2];
+    z = m[8] * d[0] + m[9] * d[1] + m[10] * d[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+struct Spot_002584F8 {
+    f32 v[3];
+};
+static inline s32 count_002584F8(u8 *line) { return *(Spot_002584F8 **)(line + 0xB0) - *(Spot_002584F8 **)(line + 0xAC); }
+static inline void point_002584F8(u8 *line, s32 i, f32 *v) {
+    if (i < 0 || i >= count_002584F8(line)) return;
+    put_002584F8((*(Spot_002584F8 **)(line + 0xAC))[i].v, v);
+    line[0xEA] = 1;
+    line[0xE9] = 1;
+}
+struct Work_002584F8 {
+    f32 from[4], v[4], a[4], b[4], c[4], d[4];
+    u8 colour[4];
+};
+#define LINE_002584F8 (*(u8 **)(self + 0x34))
+/* starts a line from its owner's hand to a place, or to whoever holds it, for so many seconds */
+extern "C" void func_002584F8(u8 *self, u8 *owner, f32 *at, f32 *way, s32 kind, s32 held, s32 side, f32 time) {
+    Work_002584F8 f __attribute__((aligned(16)));
+    u8 *line, *vt;
+    f32 far_off, k, x, y, z, *to = (f32 *)(self + 0x20);
+    s32 i, last;
+
+    *(s32 *)(self + 0x1C) = owner != 0 ? *(s32 *)(owner + 0x38) : 0;
+    put_002584F8((f32 *)(self + 0x10), way);
+    *(s32 *)(self + 0xC) = kind;
+    self[0x3C] = held != 0;
+    self[0x3F] = side != 0;
+    *(f32 *)(self + 4) = time;
+    *(f32 *)(self + 8) = time;
+    *(f32 *)self = EE_DIV(D_00640FF8__002584F8, time);
+    *(u32 *)f.colour = 0xFFFFFFFF;
+    with_002584F8(LINE_002584F8, 0x380, *(s32 *)f.colour);
+    *(f32 *)(LINE_002584F8 + 0x10C) = D_00640FFC__002584F8;
+    if (held != 0) {
+        if (call_002584F8(owner, 0xA8) != 0 && call_002584F8(owner, 0x208) != 0) func_0010B3AC__002584F8(f.from, owner, 1);
+        else put_002584F8(f.from, place_002584F8(owner) + 12);
+        put_002584F8(to, f.from);
+    } else {
+        put_002584F8(to, at);
+    }
+    func_0010BEF0__002584F8(f.from, *(void **)(*(u8 **)(self + 0x38) + 0x20), self[0x3F] != 0);
+    func_0030CCD8__002584F8(LINE_002584F8, func_0013E174__002584F8(*(void **)(self + 0x38)));
+    line = LINE_002584F8;
+    inside_002584F8(f.v, f.a, line, to);
+    point_002584F8(line, 0, f.v);
+    line = LINE_002584F8;
+    last = count_002584F8(line) - 1;
+    inside_002584F8(f.v, f.a, line, f.from);
+    point_002584F8(line, last, f.v);
+    x = f.from[0] - to[0];
+    y = f.from[1] - to[1];
+    z = f.from[2] - to[2];
+    far_off = EE_SQRT(x * x + y * y + z * z);
+    k = EE_DIV(D_00640FF8__002584F8, far_off);
+    *(f32 *)(self + 0x30) = far_off;
+    f.v[0] = x * k;
+    f.v[1] = y * k;
+    f.v[2] = z * k;
+    for (i = 1; i < count_002584F8(LINE_002584F8) - 1; i++) {
+        k = *(f32 *)(self + 0x2C) * (f32)i;
+        k = k * *(f32 *)(self + 0x30);
+        line = LINE_002584F8;
+        times_002584F8(f.b, f.v, k);
+        add_002584F8(f.a, to, f.b);
+        inside_002584F8(f.c, f.d, line, f.a);
+        point_002584F8(line, i, f.c);
+    }
+    line = LINE_002584F8;
+    if (line[0xE9] != 0) func_004584C4__002584F8(line + 0xAC);
+    line = LINE_002584F8;
+    vt = *(u8 **)line;
+    ((void (*)(void *, s32, s32, s32))*(u32 *)(vt + 0x2D4))(line + *(s16 *)(vt + 0x2D0), *(s32 *)(D_005E2710__002584F8 + 0x1C4), 0, 0);
+    line = LINE_002584F8;
+    vt = *(u8 **)line;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x7C))(line + *(s16 *)(vt + 0x78), 1, 0);
+    self[0x3E] = 0;
+    self[0x3D] = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_002584F8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00256860", func_00258BAC);
 
