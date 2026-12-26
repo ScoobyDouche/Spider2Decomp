@@ -3003,7 +3003,129 @@ extern "C" void func_00391A74(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xA8) = (s32) *arg1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_0030B168__00391A80(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__00391A80(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__00391A80(void *) __asm__("func_0030B3C0");
+extern "C" void func_003919FC__00391A80(void *, f32) __asm__("func_003919FC");
+extern "C" void func_00391A1C__00391A80(void *, f32) __asm__("func_00391A1C");
+extern "C" void func_003D89B8__00391A80(s32) __asm__("func_003D89B8");
+extern "C" void func_004496C0__00391A80(void *, void *, f32) __asm__("func_004496C0");
+extern "C" f32 *D_00605CB0__00391A80 __asm__("D_00605CB0");
+extern "C" f32 D_00659C58__00391A80 __asm__("D_00659C58");
+extern "C" f32 D_00659C5C__00391A80 __asm__("D_00659C5C");
+extern "C" f32 D_00659C60__00391A80 __asm__("D_00659C60");
+extern "C" f32 D_00659C64__00391A80 __asm__("D_00659C64");
+extern "C" f32 D_00659C68__00391A80 __asm__("D_00659C68");
+extern "C" f32 D_00685C10__00391A80[] __asm__("D_00685C10");
+extern "C" f32 D_00685C20__00391A80[] __asm__("D_00685C20");
+extern "C" f32 D_00685CC0__00391A80[] __asm__("D_00685CC0");
+
+static inline f32 *place_00391A80(u8 *o) {
+    if (o[0x5A] & 1) func_0030B3C0__00391A80(o);
+    return *(f32 **)(o + 0xC);
+}
+static inline void moved_00391A80(u8 *o) {
+    u8 *vt;
+    func_0030B168__00391A80(o, 0);
+    func_0030B1E4__00391A80(o);
+    vt = *(u8 **)o;
+    ((void (*)(void *))*(u32 *)(vt + 0x5C))(o + *(s16 *)(vt + 0x58));
+}
+static inline void put_00391A80(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void copy_00391A80(f32 *to, f32 *from) {
+    s32 i;
+    for (i = 0; i < 16; i++) to[i] = from[i];
+}
+static inline void unit_00391A80(f32 *m, f32 one) {
+    s32 i;
+    for (i = 0; i < 16; i++) m[i] = i % 5 == 0 ? one : 0.0f;
+}
+/* stretches a beam from one point to another */
+extern "C" void func_00391A80(u8 *self, f32 *from, f32 *to) {
+    struct {
+        f32 was[4], dir[4], old[4], m[16], axis[4], axis2[4];
+    } f __attribute__((aligned(16)));
+    f32 *turn = f.old;                                       /* the second turn starts 16 bytes earlier */
+    f32 *up = D_00685C20__00391A80;
+    f32 *m;
+    f32 length, n, dot, angle, x, y, z;
+    s32 i;
+
+    m = place_00391A80(self);
+    x = to[0] - from[0];
+    y = to[1] - from[1];
+    z = to[2] - from[2];
+    n = x * x + y * y + z * z;
+    put_00391A80(f.was, m + 12);
+    f.dir[0] = x;
+    f.dir[1] = y;
+    f.dir[2] = z;
+    length = EE_SQRT(n);
+    func_003919FC__00391A80(self, length);
+    func_00391A1C__00391A80(self, 0.0f);
+    if (0.0f < length) {
+        if (f.dir[0] == 0.0f && f.dir[1] == 0.0f) {
+            if (0.0f < f.dir[2]) {
+                m = place_00391A80(self);
+                put_00391A80(f.old, m + 12);
+                copy_00391A80(m, D_00685CC0__00391A80);
+                moved_00391A80(self);
+                put_00391A80(place_00391A80(self) + 12, f.old);
+                moved_00391A80(self);
+            } else if (f.dir[2] < 0.0f) {
+                unit_00391A80(f.m, D_00659C58__00391A80);
+                func_004496C0__00391A80(f.m, D_00685C10__00391A80, D_00659C5C__00391A80);
+                m = place_00391A80(self);
+                put_00391A80(f.m + 12, m + 12);
+                copy_00391A80(m, f.m);
+                moved_00391A80(self);
+            }
+        } else {
+            n = EE_DIV(D_00659C58__00391A80, length);
+            x = f.dir[0] * n;
+            y = f.dir[1] * n;
+            z = f.dir[2] * n;
+            unit_00391A80(turn, D_00659C58__00391A80);
+            f.dir[0] = x;
+            f.dir[1] = y;
+            f.dir[2] = z;
+            dot = x * up[0] + y * up[1] + z * up[2];
+            f.axis[0] = y * up[2] - z * up[1];
+            f.axis[1] = z * up[0] - x * up[2];
+            f.axis[2] = x * up[1] - y * up[0];
+            put_00391A80(f.axis2, f.axis);
+            if (dot < D_00659C60__00391A80) dot = D_00659C60__00391A80;
+            if (D_00659C58__00391A80 < dot) dot = D_00659C58__00391A80;
+            if (D_00659C58__00391A80 < dot) {
+                angle = 0.0f;
+            } else if (dot < D_00659C60__00391A80) {
+                angle = D_00659C5C__00391A80;
+            } else {
+                i = (s32)(dot * D_00659C64__00391A80);
+                angle = dot < 0.0f ? -D_00605CB0__00391A80[-i] : D_00605CB0__00391A80[i];
+                angle = angle - D_00659C68__00391A80;
+                if (angle < 0.0f) angle = -angle;
+            }
+            func_004496C0__00391A80(turn, f.axis, angle);
+            copy_00391A80(*(f32 **)(self + 0xC), turn);
+            moved_00391A80(self);
+        }
+        put_00391A80(place_00391A80(self) + 12, from);
+        moved_00391A80(self);
+    }
+    *(s32 *)(self + 0xBC) &= ~1;
+    func_003D89B8__00391A80(*(s32 *)(self + 0x38));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00391A80);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

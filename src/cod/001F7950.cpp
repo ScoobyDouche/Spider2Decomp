@@ -3,7 +3,149 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F7950);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00104D80__001F874C(void *, s32) __asm__("func_00104D80");
+extern "C" void func_0012AAD0__001F874C(s32, s32, f32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AAD0");
+extern "C" u8 *func_00171B74__001F874C(void *, void *) __asm__("func_00171B74");
+extern "C" u8 *func_001732BC__001F874C(void *, void *) __asm__("func_001732BC");
+extern "C" void func_00173F70__001F874C(void *, s32, s32, s32, f32) __asm__("func_00173F70");
+extern "C" s32 func_001EF30C__001F874C(void *, s32) __asm__("func_001EF30C");
+extern "C" u8 *func_001FD8BC__001F874C(void *, void *) __asm__("func_001FD8BC");
+extern "C" void func_001FDA88__001F874C(void *) __asm__("func_001FDA88");
+extern "C" void func_001FF8D8__001F874C(void *, void *, void *, s32, s32, void *, void *, void *, f32, f32, f32) __asm__("func_001FF8D8");
+extern "C" u8 *func_00202480__001F874C(void *, void *) __asm__("func_00202480");
+extern "C" void func_002024F8__001F874C(void *, void *, s32) __asm__("func_002024F8");
+extern "C" void func_0020260C__001F874C(void *, void *, void *, s32) __asm__("func_0020260C");
+extern "C" void func_002026B0__001F874C(void *, void *, void *, s32) __asm__("func_002026B0");
+extern "C" s32 func_003226F0__001F874C(void *, s32, s32, s32) __asm__("func_003226F0");
+extern "C" void *func_003C7EA0__001F874C(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001F874C(void *) __asm__("func_0040FD8C");
+extern "C" void *func_0040FFA8__001F874C(void *) __asm__("func_0040FFA8");
+extern "C" void func_00457AB0__001F874C(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001F874C(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__001F874C(void) __asm__("func_0058E6C8");
+extern "C" u8 D_00632D18__k[] __asm__("D_00632D18");
+extern "C" u8 D_00632D28__k[] __asm__("D_00632D28");
+extern "C" f32 D_00632D34__k __asm__("D_00632D34");
+extern "C" f32 D_00632D38__k __asm__("D_00632D38");
+extern "C" f32 D_00632D3C__k __asm__("D_00632D3C");
+extern "C" f32 D_00632D40__k __asm__("D_00632D40");
+extern "C" f32 D_00632D44__k __asm__("D_00632D44");
+extern "C" f32 D_00632D48__k __asm__("D_00632D48");
+extern "C" f32 D_00681F60__k[] __asm__("D_00681F60");
+
+static inline u8 *call_001F874C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *start_001F874C(u8 *self, u8 *act) {
+    u8 *vt = *(u8 **)(act + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(act + *(s16 *)(vt + 0x90), self);
+    call_001F874C(act, 0xB0);
+    return act;
+}
+static inline u8 *enemy_001F874C(u8 *self) { return func_0040FD8C__001F874C(*(u8 **)(self + 0x100) + 0x5C); }
+static inline void halt_001F874C(u8 *self) {
+    f32 none = D_00632D3C__k;
+    func_0012AAD0__001F874C(*(s32 *)(call_001F874C(self, 0x60) + 0x38), 13, D_00632D40__k, none, none, none, none, none, none);
+}
+static inline s32 toss_001F874C(void) { return (f32)func_0058E6C8__001F874C() * D_00632D34__k < D_00632D38__k; }
+
+struct Leap_001F874C {
+    s8 on[16], off[16];
+    f32 at[4];
+    s32 s1[4], s2[4];
+};
+/* a named two-part attack */
+static inline u8 *leap_001F874C(u8 *self, u8 *name, s8 *flags, f32 *at, s32 *s1, s32 *s2) {
+    u8 *me = call_001F874C(self, 0x60), *vt = *(u8 **)me, *act;
+    f32 x, y, z;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x254))(me + *(s16 *)(vt + 0x250), *(s32 *)(enemy_001F874C(self) + 0x38));
+    halt_001F874C(self);
+    func_00104D80__001F874C(call_001F874C(self, 0x60), 1);
+    act = start_001F874C(self, func_001FD8BC__001F874C(func_003C7EA0__001F874C(0xD8), self));
+    x = D_00681F60__k[0];
+    y = D_00681F60__k[1];
+    z = D_00681F60__k[2];
+    flags[0] = 1;
+    at[0] = x;
+    at[1] = y;
+    at[2] = z;
+    flags[16] = 0;
+    func_00457AB0__001F874C(s1, name, -1);
+    func_00457AB0__001F874C(s2, name, -1);
+    func_001FF8D8__001F874C(act, s1, s2, 7, 3, flags, flags + 16, at, *(f32 *)(self + 0x13C), 0.0f, D_00632D40__k);
+    func_00457DD0__001F874C(s2, 2);
+    func_00457DD0__001F874C(s1, 2);
+    func_001FDA88__001F874C(act);
+    return act;
+}
+/* starts the state with the given number */
+extern "C" s32 func_001F874C(u8 *self, s32 kind) {
+    struct {
+        s8 flags[32];
+        f32 at1[4];
+        s32 a1[4], b1[4];
+        f32 at2[4];
+        s32 a2[4], b2[4];
+    } f __attribute__((aligned(16)));
+    u8 *act, *vt, *st;
+    void *way;
+    s32 id, first, second;
+
+    switch (kind) {
+    case 2:
+    case 4:
+    case 9:
+    case 12:
+    case 13:
+        return 0;
+    case 11:
+        halt_001F874C(self);
+        act = start_001F874C(self, func_001732BC__001F874C(func_003C7EA0__001F874C(0xE4), self));
+        id = *(s32 *)(enemy_001F874C(self) + 0x38);
+        first = toss_001F874C();
+        second = toss_001F874C();
+        func_00173F70__001F874C(act, id, first, second, D_00632D44__k);
+        break;
+    case 10:
+        halt_001F874C(self);
+        func_00104D80__001F874C(call_001F874C(self, 0x60), 1);
+        act = start_001F874C(self, func_00171B74__001F874C(func_003C7EA0__001F874C(0x78), self));
+        vt = *(u8 **)(act + 0x10);
+        id = *(s32 *)(enemy_001F874C(self) + 0x38);
+        ((void (*)(void *, s32, s32, s32, f32, f32))*(u32 *)(vt + 0x10C))(act + *(s16 *)(vt + 0x108), id, 3, 0, D_00632D38__k, D_00632D48__k);
+        break;
+    case 5:
+        act = leap_001F874C(self, D_00632D18__k, f.flags, f.at1, f.a1, f.b1);
+        break;
+    case 8:
+        act = leap_001F874C(self, D_00632D28__k, f.flags, f.at2, f.a2, f.b2);
+        break;
+    case 6:
+        if (*(s32 *)(self + 0x168) == 0) return 0;
+        act = start_001F874C(self, func_00202480__001F874C(func_003C7EA0__001F874C(0x68), self));
+        if (enemy_001F874C(self) == 0) {
+            func_002024F8__001F874C(act, func_0040FFA8__001F874C(*(u8 **)(self + 0x168) + 12), 0);
+        } else if (func_003226F0__001F874C(*(u8 **)(self + 0x100) + 0x54, 0x21, 0, 0) != 0) {
+            way = func_0040FFA8__001F874C(*(u8 **)(self + 0x168) + 12);
+            func_0020260C__001F874C(act, way, enemy_001F874C(self), 0);
+        } else {
+            way = func_0040FFA8__001F874C(*(u8 **)(self + 0x168) + 12);
+            st = *(u8 **)(self + 0x100);
+            func_002026B0__001F874C(act, way, st + 0x288, 0);
+        }
+        break;
+    default:
+        return func_001EF30C__001F874C(self, kind);
+    }
+    vt = *(u8 **)(self + 0x10);
+    return ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), act);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F874C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 281/281 seeds, cover 1.00; arm 24/24 states, cover 0.23 */
