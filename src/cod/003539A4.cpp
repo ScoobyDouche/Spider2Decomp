@@ -488,7 +488,81 @@ extern "C" void func_0035436C(void *arg0, s32 arg1) {
     func_003556AC(M2C_FIELD(arg0, s32 *, 0x50));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 174/174 seeds, cover 1.00; arm 24/24 states, cover 0.95 (drafted by LLM) */
+extern "C" u8 D_00657198__0035439C[] __asm__("D_00657198");
+extern "C" s32 D_005E244C__0035439C __asm__("D_005E244C");
+extern "C" f32 D_0065238C__0035439C __asm__("D_0065238C");
+extern "C" f32 D_00652390__0035439C __asm__("D_00652390");
+extern "C" f32 D_00652394__0035439C __asm__("D_00652394");
+
+extern "C" s32 func_00457A7C__0035439C(u8 *) __asm__("func_00457A7C");
+extern "C" s32 func_003C7F50__0035439C(s32, s32) __asm__("func_003C7F50");
+extern "C" u8 *func_0034DF14__0035439C(s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034DF14");
+
+extern "C" s32 *func_0035439C(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    s32 handle;
+    s16 delta;
+    u32 fn;
+    f32 scale = 1.0f;
+    f32 factor = 1.0f;
+    union {
+        s32 words[2];
+        u8 bytes[8];
+    } colors;
+
+    *(u8 **)(self + 0x14) = D_00657198__0035439C;
+    func_00457A7C__0035439C(self + 4);
+
+    if ((u32)D_005E244C__0035439C - 2U < 3U) {
+        scale = 0.8f;
+        factor = D_0065238C__0035439C;
+    }
+
+    handle = func_003C7F50__0035439C(0x10, 0xF0);
+
+    colors.bytes[2] = 0xB4;
+    colors.bytes[0] = 0xB4;
+    colors.bytes[1] = 0xB4;
+    colors.bytes[3] = 0x7F;
+
+    obj = func_0034DF14__0035439C(handle, 1, 1, 0x20, 0x200, colors.words[0],
+                        D_00652394__0035439C, D_00652390__0035439C, factor);
+    *(u8 *volatile *)(self + 0x00) = obj;
+
+    vt = *(u8 *volatile *)(obj + 0x4C);
+    delta = *(volatile s16 *)(vt + 0x238);
+
+    colors.bytes[4] = 0xFF;
+    colors.bytes[7] = 0xFF;
+    colors.bytes[5] = 0xFF;
+    colors.bytes[6] = 0xFF;
+
+    fn = *(volatile u32 *)(vt + 0x23C);
+    ((void (*)(void *, s32, u8 *))fn)(obj + delta, colors.words[1], vt);
+
+    obj = *(u8 *volatile *)(self + 0x00);
+    vt = *(u8 *volatile *)(obj + 0x4C);
+    fn = *(volatile u32 *)(vt + 0x234);
+    delta = *(volatile s16 *)(vt + 0x230);
+    ((void (*)(void *, u8 *, f32))fn)(obj + delta, obj, scale);
+
+    obj = *(u8 *volatile *)(self + 0x00);
+    vt = *(u8 *volatile *)(obj + 0x4C);
+    fn = *(volatile u32 *)(vt + 0x284);
+    delta = *(volatile s16 *)(vt + 0x280);
+    ((void (*)(void *, s32, u8 *))fn)(obj + delta, 1, obj);
+
+    *(s32 *)(self + 0x10) = 0;
+    return (s32 *)self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003539A4", func_0035439C);
+#endif
 
 struct func_003544E0_V1B { char pad[76]; };
 struct func_003544E0_V1 : func_003544E0_V1B { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f(); };

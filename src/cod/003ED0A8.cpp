@@ -189,7 +189,61 @@ extern "C" float func_003ED964(void) {
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED964);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 166/166 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_00661BE8__003EDA20[] __asm__("D_00661BE8");
+
+extern "C" void func_003B2608__003EDA20(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_0058B900__003EDA20(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003EDA20(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003EDA20(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003EDA20(void *) __asm__("func_0058F980");
+extern "C" s32 func_004F9108__003EDA20(void *) __asm__("func_004F9108");
+extern "C" void *func_003C7EA0__003EDA20(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_0033E188__003EDA20(void *, void *, s32) __asm__("func_0033E188");
+
+extern "C" void func_003EDA20(void *arg0)
+{
+    u64 frame[8];
+    u8 *base = (u8 *)frame;
+    u8 *p;
+    s32 i;
+    u32 hash;
+    u32 rotated;
+    s32 c;
+    s32 handle;
+    void *obj;
+
+    func_003B2608__003EDA20(base, D_00661BE8__003EDA20, 2);
+
+    for (i = 3; i >= 0; --i)
+        *(u64 *)(base + 0x20 + i * 8) = 0;
+
+    *(s32 *)(base + 0x20) = 0;
+    p = base;
+
+    while (*(s8 *)p != 0) {
+        hash = (u32)*(s32 *)(base + 0x20);
+        rotated = (hash << 5) | (hash >> 27);
+
+        if (func_0058B900__003EDA20(*(s8 *)p))
+            c = func_0058B948__003EDA20(*(s8 *)p);
+        else
+            c = *(s8 *)p;
+
+        *(s32 *)(base + 0x20) = (s32)(rotated ^ (u32)c);
+        ++p;
+    }
+
+    func_0058C688__003EDA20(base + 0x24, base, 0x1B);
+    func_0058F980__003EDA20(base + 0x24);
+    handle = func_004F9108__003EDA20(base + 0x20);
+    obj = func_003C7EA0__003EDA20(0x1AC);
+    *(s32 *)((u8 *)arg0 + 0xA0) = func_0033E188__003EDA20(obj, arg0, handle);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003EDA20);
+#endif
 
 /* m2c --context */
 struct func_003EDB38_V1B { char pad[8]; };

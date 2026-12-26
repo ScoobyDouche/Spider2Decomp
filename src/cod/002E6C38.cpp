@@ -1,7 +1,71 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 272/272 seeds, cover 0.95; arm 24/24 states, cover 0.23 (drafted by LLM) */
+extern "C" u8 D_00645350__002E6C38[] __asm__("D_00645350");
+extern "C" f32 D_00645378__002E6C38 __asm__("D_00645378");
+extern "C" f32 D_0064537C__002E6C38 __asm__("D_0064537C");
+
+extern "C" s32 func_00286E78__002E6C38(void *) __asm__("func_00286E78");
+extern "C" void func_002E1338__002E6C38(void *, ...) __asm__("func_002E1338");
+extern "C" void func_002ED7FC__002E6C38(void *, s32) __asm__("func_002ED7FC");
+extern "C" void func_0030AD58__002E6C38(void *) __asm__("func_0030AD58");
+extern "C" u64 func_0059FDF0__002E6C38(f32) __asm__("func_0059FDF0");
+
+extern "C" void func_002E6C38(u8 *self)
+{
+    f32 frame[8];
+    u8 *vt;
+    u8 *obj;
+    u8 *mat;
+    u8 *sub;
+    u8 *result;
+    f32 dot;
+    f32 diff;
+
+    if (*(f32 *)(self + 0x100) <= *(f32 *)(self + 0xFC)) {
+        vt = *(u8 **)(self + 0x8);
+        ((void (*)(f32 *, void *))*(u32 *)(vt + 0x94))(
+            frame, self + *(s16 *)(vt + 0x90));
+
+        obj = *(u8 **)(self + 0x0);
+        if (*(s32 *)(obj + 0x8) & 0x10000000) {
+            func_0030AD58__002E6C38(obj);
+        }
+
+        mat = *(u8 **)(obj + 0x30);
+        frame[4] = *(f32 *)(mat + 0x20);
+        frame[5] = *(f32 *)(mat + 0x24);
+        frame[6] = *(f32 *)(mat + 0x28);
+
+        dot = frame[0] * frame[4] + frame[1] * frame[5]
+            + frame[2] * frame[6];
+        diff = dot - D_00645378__002E6C38;
+        if (diff < 0.0f) {
+            diff = -diff;
+        }
+
+        if (!(diff < D_0064537C__002E6C38)) {
+            func_002E1338__002E6C38(D_00645350__002E6C38, func_0059FDF0__002E6C38(dot));
+        }
+
+        obj = *(u8 **)(self + 0x0);
+        sub = *(u8 **)(obj + 0x16C);
+        vt = *(u8 **)(sub + 0x0);
+        result = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+            sub + *(s16 *)(vt + 0x210));
+
+        if (func_00286E78__002E6C38(*(void **)(result + 0x44))) {
+            func_002ED7FC__002E6C38(*(void **)(self + 0x0), 4);
+        } else {
+            func_002ED7FC__002E6C38(*(void **)(self + 0x0), 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E6C38", func_002E6C38);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002E6C38", D_00645380);
 

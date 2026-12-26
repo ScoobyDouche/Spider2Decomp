@@ -815,7 +815,83 @@ extern "C" void func_00410F04__def(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410F04);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004103E4__00411090(void *) __asm__("func_004103E4");
+
+extern "C" void func_00411090(void *arg0) {
+    u8 *av = (u8 *)arg0;
+    u32 max_fast = *(u32 *)(av + 0x0);
+
+    if (max_fast == 0) {
+        func_004103E4__00411090(av);
+        return;
+    }
+
+    u8 *unsorted_bin = av + 0x34;
+    u8 *fb = av + 0x4;
+    max_fast &= 0xFFFFFFFDu;
+    *(u32 *)(av + 0x0) = max_fast;
+    u8 *maxfb = av + (s32)((max_fast >> 3) << 2) - 4;
+
+    for (;;) {
+        u8 *p = *(u8 **)fb;
+        if (p != 0) {
+            *(u8 **)fb = 0;
+            do {
+                u32 p_head = *(u32 *)(p + 0x4);
+                u8 *nextp = *(u8 **)(p + 0x8);
+                u32 size = p_head & 0xFFFFFFFEu;
+                u8 *nextchunk = p + size;
+                u32 nextsize = *(u32 *)(nextchunk + 0x4) & 0xFFFFFFFCu;
+
+                if ((p_head & 1u) == 0) {
+                    u32 prevsize = *(u32 *)(p + 0x0);
+                    p -= prevsize;
+                    size += prevsize;
+                    u8 *bk = *(u8 **)(p + 0xC);
+                    u8 *fd = *(u8 **)(p + 0x8);
+                    *(u8 **)(fd + 0xC) = bk;
+                    *(u8 **)(bk + 0x8) = fd;
+                }
+
+                if (nextchunk != *(u8 **)(av + 0x2C)) {
+                    u32 nextinuse = *(u32 *)(nextchunk + nextsize + 0x4) & 1u;
+                    *(u32 *)(nextchunk + 0x4) = nextsize;
+                    if (nextinuse == 0) {
+                        u8 *bk = *(u8 **)(nextchunk + 0xC);
+                        size += nextsize;
+                        u8 *fd = *(u8 **)(nextchunk + 0x8);
+                        *(u8 **)(fd + 0xC) = bk;
+                        *(u8 **)(bk + 0x8) = fd;
+                    }
+
+                    u8 *first_unsorted = *(u8 **)(unsorted_bin + 0x8);
+                    *(u8 **)(unsorted_bin + 0x8) = p;
+                    *(u8 **)(first_unsorted + 0xC) = p;
+                    *(u32 *)(p + 0x4) = size | 1u;
+                    *(u8 **)(p + 0x8) = first_unsorted;
+                    *(u8 **)(p + 0xC) = unsorted_bin;
+                    *(u32 *)(p + size) = size;
+                } else {
+                    size += nextsize;
+                    *(u32 *)(p + 0x4) = size | 1u;
+                    *(u8 **)(av + 0x2C) = p;
+                }
+
+                p = nextp;
+            } while (p != 0);
+        }
+
+        if (fb == maxfb) {
+            break;
+        }
+        fb += 0x4;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411090);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.14 */

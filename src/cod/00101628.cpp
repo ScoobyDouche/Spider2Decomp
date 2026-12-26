@@ -678,4 +678,72 @@ extern "C" void func_00103428(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103428);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 372/372 seeds, cover 1.00; arm 24/24 states, cover 0.51 (drafted by LLM) */
+extern "C" void func_0030AD58__00103540(void *) __asm__("func_0030AD58");
+
+extern "C" s32 func_00103540(void *arg0, void *arg1)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *vt = *(u8 **)(obj + 0x0);
+    u8 *child;
+    u8 *data;
+    u8 *first;
+    u8 *second;
+    u8 *entry;
+    u8 *self;
+    u8 *p1;
+    u8 *p2;
+    f32 vec[3];
+
+    child = ((u8 *(*)(void *))*(u32 *)(vt + 0x2DC))(
+        obj + *(s16 *)(vt + 0x2D8));
+
+    if (child != 0) {
+        vt = *(u8 **)(obj + 0x0);
+        child = ((u8 *(*)(void *))*(u32 *)(vt + 0x2DC))(
+            obj + *(s16 *)(vt + 0x2D8));
+        return func_00103540(child, arg1);
+    }
+
+    if (*(s32 *)(obj + 0x18) & 0x40) {
+        if (arg1 != 0) {
+            data = *(u8 **)(obj + 0x44);
+            first = *(u8 **)(obj + 0x4);
+
+            vec[0] = *(f32 *)(data + 0xC4);
+            vec[1] = *(f32 *)(data + 0xC8);
+            vec[2] = *(f32 *)(data + 0xCC);
+
+            entry = *(u8 **)(data + 0x150) + 0x1E0;
+            self = data + *(s16 *)(entry + 0x0);
+
+            if (*(s32 *)(first + 0x8) & 0x10000000)
+                func_0030AD58__00103540(first);
+
+            second = *(u8 **)(obj + 0x4);
+            p1 = *(u8 **)(first + 0x30) + 0x30;
+
+            if (*(s32 *)(second + 0x8) & 0x10000000)
+                func_0030AD58__00103540(second);
+
+            data = *(u8 **)(obj + 0x44);
+            p2 = *(u8 **)(second + 0x30) + 0x30;
+
+            *(s32 *)arg1 = ((s32 (*)(void *, f32 *, void *, void *, s32, f32))
+                *(u32 *)(entry + 0x4))(
+                    self, vec, p1, p2,
+                    *(s8 *)(data + 0x142) != 0,
+                    *(f32 *)(data + 0x48));
+        }
+        return 1;
+    }
+
+    if (arg1 != 0)
+        *(s32 *)arg1 = 0;
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00103540);
+#endif

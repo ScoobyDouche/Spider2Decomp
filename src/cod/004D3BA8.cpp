@@ -1,7 +1,59 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_006774E0__004D3BA8[] __asm__("D_006774E0");
+extern "C" u8 D_0060A598__004D3BA8[] __asm__("D_0060A598");
+extern "C" u8 D_006774F0__004D3BA8[] __asm__("D_006774F0");
+
+extern "C" void func_003FCFB8__004D3BA8(u8 *, s32, u8 *, ...) __asm__("func_003FCFB8");
+extern "C" s32 func_004D3358__004D3BA8(u8 *, void *, s32, s32) __asm__("func_004D3358");
+extern "C" void func_004D3480__004D3BA8(void *) __asm__("func_004D3480");
+extern "C" s32 func_004D39B4__004D3BA8(u8 *) __asm__("func_004D39B4");
+
+extern "C" s32 *func_004D3BA8(u8 *arg0, u8 *arg1)
+{
+    struct {
+        u8 buffer[0x100];
+        s32 data[3];
+    } frame;
+    u8 *obj;
+    u8 *vt;
+    s32 result;
+    s32 i;
+
+    func_003FCFB8__004D3BA8(frame.buffer, 0x100, D_006774E0__004D3BA8,
+                  D_0060A598__004D3BA8, arg1 + 0x4, D_006774F0__004D3BA8);
+
+    result = func_004D3358__004D3BA8(frame.buffer, frame.data, 0x10, 0);
+    obj = (u8 *)frame.data[0];
+
+    if (result) {
+        for (i = 0; i < 4; i++) {
+            *(s64 *)(obj + 0x10 + i * 8) = *(s64 *)(arg1 + i * 8);
+        }
+
+        *(s32 *)(obj + 0x40) = frame.data[0];
+        *(s32 *)(obj + 0x44) = frame.data[1];
+        *(s32 *)(obj + 0x48) = frame.data[2];
+        *(s32 *)(obj + 0x4) &= ~4;
+
+        if (func_004D39B4__004D3BA8(obj)) {
+            vt = *(u8 **)arg0;
+            ((void (*)(void *, void *))*(u32 *)(vt + 0x24))(
+                arg0 + *(s16 *)(vt + 0x20), obj);
+            return (s32 *)obj;
+        }
+
+        func_004D3480__004D3BA8(frame.data);
+    }
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D3BA8", func_004D3BA8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

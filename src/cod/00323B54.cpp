@@ -814,7 +814,65 @@ extern "C" void func_00324A88(u8 *p, s64 v, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324A88);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 230/230 seeds, cover 1.00; arm 24/24 states, cover 0.70 (drafted by LLM) */
+extern "C" void *func_003C7EA0__00324BF8(s32) __asm__("func_003C7EA0");
+
+extern "C" void func_00324BF8(void *arg0, f32 arg1) {
+    u8 *self = (u8 *)arg0;
+
+    if (*(u32 *)(self + 0xA4) == 0) {
+        u8 *mem = (u8 *)func_003C7EA0__00324BF8(0x14);
+        *(u8 **)(self + 0xA4) = mem;
+        *(u32 *)(self + 0x8) |= 0x02000000U;
+        *(u32 *)(mem + 0x0) = 0;
+        *(u32 *)(mem + 0x4) = 0;
+        *(u32 *)(mem + 0x8) = 0;
+        *(u32 *)(mem + 0xC) = 0;
+        *(u32 *)(mem + 0x10) = 0;
+    }
+
+    u8 *extra = *(u8 **)(self + 0xA4);
+    if (*(u32 *)(extra + 0x8) == 0) {
+        u8 *sub = (u8 *)func_003C7EA0__00324BF8(0x18);
+        *(u8 *)(sub + 0x0) = 0xFF;
+        *(u8 *)(sub + 0x1) = 0xFF;
+        *(u8 *)(sub + 0x2) = 0xFF;
+        *(u8 *)(sub + 0x3) = 0xFF;
+        *(f32 *)(sub + 0x4) = 1.0f;
+        *(f32 *)(sub + 0x8) = 1.0f;
+        *(f32 *)(sub + 0xC) = 1.0f;
+        *(f32 *)(sub + 0x10) = 1.0f;
+        *(f32 *)(sub + 0x14) = 1.0f;
+        *(u8 **)(extra + 0x8) = sub;
+    }
+
+    *(f32 *)(*(u8 **)(*(u8 **)(self + 0xA4) + 0x8) + 0x14) = arg1;
+
+    u8 *list = self + 0xD0;
+    u8 **it = *(u8 ***)(list + 0x0);
+    u8 **end;
+    if (it != 0) {
+        end = it + *(u16 *)(list + 0x4);
+    } else {
+        end = 0;
+    }
+
+    while (it != end) {
+        u8 *child = *it;
+        u8 *vt = *(u8 **)(child + 0x0);
+        if (((s32 (*)(void *, void *))*(u32 *)(vt + 0xA4))(child + *(s16 *)(vt + 0xA0), list) != 0) {
+            if (*(u8 *)(child + 0x5C) == 0xFF) {
+                u8 *vt2 = *(u8 **)(child + 0x0);
+                ((void (*)(void *, void *, f32))*(u32 *)(vt2 + 0x394))(child + *(s16 *)(vt2 + 0x390), list, arg1);
+            }
+        }
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00324BF8);
+#endif
 
 extern "C" int func_00324D68(void) {
     return 0;

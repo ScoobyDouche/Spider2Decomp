@@ -237,7 +237,52 @@ extern "C" void func_002345E0(void *arg0, void *arg1) {
     M2C_FIELD(temp_2, f32 *, 8) = (f32) (M2C_FIELD(temp_2, f32 *, 8) + M2C_FIELD(arg1, f32 *, 8));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00682970__00234618[] __asm__("D_00682970");
+extern "C" u8 D_00682980__00234618[] __asm__("D_00682980");
+extern "C" u8 D_00682990__00234618[] __asm__("D_00682990");
+extern "C" s32 func_0058E6C8__00234618(void) __asm__("func_0058E6C8");
+
+extern "C" void *func_00234618(void *a0) {
+    u8 *p = (u8 *)a0;
+    *(s32 *)(p + 0x18) = 0;
+    *(s32 *)(p + 0x1C) = 0;
+    *(s32 *)(p + 0x20) = 0;
+
+    f32 x = ((f32)func_0058E6C8__00234618() * 9.313225746e-10f - 1.0f) * 100.0f;
+    f32 y = ((f32)func_0058E6C8__00234618() * 9.313225746e-10f - 1.0f) * 100.0f;
+    f32 z = ((f32)func_0058E6C8__00234618() * 9.313225746e-10f - 1.0f) * 100.0f;
+
+    f32 lenSq = x * x + y * y + z * z;
+    *(f32 *)(p + 0x0) = x;
+    *(f32 *)(p + 0x4) = y;
+    *(f32 *)(p + 0x8) = z;
+
+    if (9.999999747e-05f <= lenSq) {
+        f32 invLen = EE_DIV(1.0f, EE_SQRT(lenSq));
+        *(f32 *)(p + 0x8) = z * invLen;
+        *(f32 *)(p + 0x0) = x * invLen;
+        *(f32 *)(p + 0x4) = y * invLen;
+    } else {
+        u8 *src;
+        if (0.0f <= (f32)func_0058E6C8__00234618() * 9.313225746e-10f - 1.0f) {
+            src = D_00682970__00234618;
+        } else if (0.0f <= (f32)func_0058E6C8__00234618() * 9.313225746e-10f - 1.0f) {
+            src = D_00682980__00234618;
+        } else {
+            src = D_00682990__00234618;
+        }
+        *(f32 *)(p + 0x0) = *(f32 *)(src + 0x0);
+        *(f32 *)(p + 0x4) = *(f32 *)(src + 0x4);
+        *(f32 *)(p + 0x8) = *(f32 *)(src + 0x8);
+    }
+
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002341A8", func_00234618);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -276,7 +276,81 @@ extern "C" void func_003635B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003635B8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 221/221 seeds, cover 1.00; arm 24/24 states, cover 0.86 (drafted by LLM) */
+extern "C" u8 *D_005E20C4__00363614 __asm__("D_005E20C4");
+extern "C" f32 D_00653CB4__00363614 __asm__("D_00653CB4");
+
+extern "C" s32 func_00457AB0__00363614(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" void *func_00457D84__00363614(void *, void *) __asm__("func_00457D84");
+extern "C" s32 func_00363C70__00363614(void *, void *, s32) __asm__("func_00363C70");
+
+extern "C" void func_00363614(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 frame[8];
+    u8 *sp = (u8 *)frame;
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *color;
+    s16 delta;
+    u32 fn;
+
+    obj = D_005E20C4__00363614;
+    vt = *(u8 **)(obj + 0x3C);
+    ((void (*)(void *, s32, s32, s32, s32, s32))*(u32 *)(vt + 0x9C))(
+        obj + *(s16 *)(vt + 0x98), 0, 10, 0, 0, 0);
+
+    func_00457AB0__00363614(sp, arg4, -1);
+
+    obj = *(u8 **)(self + 0x108);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *, s32, f32))*(u32 *)(vt + 0x294))(
+        obj + *(s16 *)(vt + 0x290), sp, 0x1E0, D_00653CB4__00363614);
+
+    func_00457D84__00363614(sp, (void *)arg2);
+
+    obj = *(u8 **)(self + 0x104);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(
+        obj + *(s16 *)(vt + 0xF0), sp);
+
+    func_00363C70__00363614(sp, self, arg1);
+
+    obj = *(u8 **)(self + 0x110);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(
+        obj + *(s16 *)(vt + 0xF0), sp);
+
+    if (arg3) {
+        obj = *(u8 **)(self + 0x104);
+        color = sp + 0x10;
+        vt = *(u8 **)(obj + 0x4C);
+        delta = *(s16 *)(vt + 0x120);
+        color[0] = 0x26;
+        color[3] = 0xFF;
+        color[1] = 0x26;
+        color[2] = 0xBF;
+        fn = *(u32 *)(vt + 0x124);
+        ((void (*)(void *, s32, void *, s32))fn)(
+            obj + delta, *(s32 *)color, vt, 0x26);
+    } else {
+        obj = *(u8 **)(self + 0x104);
+        color = sp + 0x14;
+        vt = *(u8 **)(obj + 0x4C);
+        delta = *(s16 *)(vt + 0x120);
+        color[0] = 0xFF;
+        color[3] = 0xFF;
+        color[1] = 0xFF;
+        color[2] = 0xFF;
+        fn = *(u32 *)(vt + 0x124);
+        ((void (*)(void *, s32, u32, void *))fn)(
+            obj + delta, *(s32 *)color, fn, vt);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00363614);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003637A0);
 

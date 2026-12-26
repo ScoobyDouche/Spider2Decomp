@@ -306,7 +306,61 @@ extern "C" void func_0051C0A4(void *arg0, s32 arg1)
   *((f32 *) (((u8 *) arg0) + 0xC)) = *((f32 *) (((u8 *) sp) + 0xC));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 215/215 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_00611FFC__0051C0EC[] __asm__("D_00611FFC");
+extern "C" u8 D_0067A930__0051C0EC[] __asm__("D_0067A930");
+extern "C" u8 D_0067A934__0051C0EC[] __asm__("D_0067A934");
+
+extern "C" void func_0051A720__0051C0EC(s32, f32, f32, f32, f32) __asm__("func_0051A720");
+extern "C" void func_00579568__0051C0EC(void *, void *, void *) __asm__("func_00579568");
+
+extern "C" void *func_0051C0EC(void *a0, void *a1, f32 f0, f32 f1, f32 f2, f32 f3) {
+    u8 *out = (u8 *)a0;
+    u8 *in = (u8 *)a1;
+    f32 v1[4];
+    f32 v2[4];
+    f32 v3[4];
+    f32 v4[4];
+
+    f32 c0 = *(f32 *)D_0067A930__0051C0EC;
+    func_0051A720__0051C0EC(0, f0, f1, f2, f3);
+
+    v1[0] = *(f32 *)(in + 0x0);
+    v1[1] = *(f32 *)(in + 0x4);
+    v1[2] = *(f32 *)(in + 0x8);
+    v1[3] = c0;
+
+    u8 *p = *(u8 **)D_00611FFC__0051C0EC;
+    func_00579568__0051C0EC(v2, p + 0xC0, v1);
+
+    f32 w = v2[3];
+    f32 out_w = EE_DIV(w, w);
+    f32 nx = EE_DIV(v2[0], w);
+    f32 scale = *(f32 *)D_0067A934__0051C0EC;
+    p = *(u8 **)D_00611FFC__0051C0EC;
+    f32 ny = EE_DIV(v2[1], w);
+
+    f32 out_x = EE_DIV(nx * scale - *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3A0));
+    f32 out_y = EE_DIV(ny * scale - *(f32 *)(p + 0x3AC), *(f32 *)(p + 0x3A4));
+
+    v3[0] = *(f32 *)(in + 0x0);
+    v3[1] = *(f32 *)(in + 0x4);
+    v3[2] = *(f32 *)(in + 0x8);
+    v3[3] = c0;
+
+    func_00579568__0051C0EC(v4, p + 0x80, v3);
+
+    *(f32 *)(out + 0x0) = out_x;
+    *(f32 *)(out + 0x4) = out_y;
+    *(f32 *)(out + 0x8) = v4[2];
+    *(f32 *)(out + 0xC) = out_w;
+
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C0EC);
+#endif
 
 struct P_51C2AC { s32 a, b; };
 struct G_51C2AC { char pad[0x1D0]; P_51C2AC p[3]; };

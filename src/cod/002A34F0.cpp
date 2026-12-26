@@ -507,7 +507,62 @@ extern "C" s32 *func_002A3B90(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/002A34F0", func_002A3B90);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 D_00646C58__002A3ED8[] __asm__("D_00646C58");
+extern "C" u8 *D_005E2710__002A3ED8 __asm__("D_005E2710");
+
+extern "C" void func_001395AC__002A3ED8(void *, u32) __asm__("func_001395AC");
+extern "C" void func_001C0A44__002A3ED8(void *, s32) __asm__("func_001C0A44");
+extern "C" void func_003C7EF0__002A3ED8(void *, u32) __asm__("func_003C7EF0");
+extern "C" void *func_00410110__002A3ED8(void *) __asm__("func_00410110");
+extern "C" void func_00430ACC__002A3ED8(void *, void *) __asm__("func_00430ACC");
+
+extern "C" void func_002A3ED8(void *arg0, s32 arg1) {
+    u8 *self = (u8 *)arg0;
+    *(u32 *)(self + 0x10) = (u32)D_00646C58__002A3ED8;
+
+    u8 *p = self + 0x124;
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        *(u32 *)(p - 0xF8) = 0;
+        *(u32 *)(p - 0x88) = 0;
+        *(u32 *)(p - 0x68) = 0;
+        *(u32 *)(p - 0x78) = 0;
+        void *res = func_00410110__002A3ED8(p);
+        if (res != 0) {
+            func_00430ACC__002A3ED8(D_005E2710__002A3ED8 + 0xA8, res);
+        }
+        *(u32 *)p = 0;
+        p += 4;
+    }
+
+    u8 *end = self + 0xE4;
+    if (end != 0) {
+        u8 *vec = self + 0x114;
+        for (;;) {
+            u32 start = *(u32 *)(vec + 0x0);
+            if (start != 0) {
+                u32 cap_end = *(u32 *)(vec + 0xC);
+                u32 size = ((u32)(cap_end - start) >> 2) << 2;
+                if (size < 0x81) {
+                    func_001395AC__002A3ED8((void *)start, size);
+                } else {
+                    func_003C7EF0__002A3ED8((void *)start, size);
+                }
+            }
+            if (vec == end) {
+                break;
+            }
+            vec -= 0x10;
+        }
+    }
+
+    func_001C0A44__002A3ED8(self, arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002A34F0", func_002A3ED8);
+#endif
 
 /* m2c --context */
 extern "C" void func_002A400C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

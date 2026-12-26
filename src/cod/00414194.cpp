@@ -242,7 +242,70 @@ INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_004144D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00414804);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" f32 D_00666F48__00414AC8 __asm__("D_00666F48");
+
+extern "C" u8 *func_00414AC8(u8 *out, u8 *in, s32 axis)
+{
+    f32 v[4];
+    u8 *base = (u8 *)v;
+    u32 i = 0;
+    u32 j = 0;
+    u32 offset;
+    f32 a, b, sum, scale;
+    f32 x, y, z;
+
+    switch (axis) {
+    case 0:
+        i = 4;
+        j = 8;
+        break;
+    case 1:
+        j = 8;
+        break;
+    case 2:
+        j = 4;
+        break;
+    }
+
+    z = *(f32 *)(in + 8);
+    a = *(f32 *)(in + i);
+    b = *(f32 *)(in + j);
+    sum = a * a + b * b;
+
+    v[0] = *(f32 *)(in + 0);
+    v[1] = *(f32 *)(in + 4);
+    v[2] = z;
+
+    offset = (u32)axis << 2;
+
+    if (1e-4f < sum) {
+        a = *(f32 *)(in + offset);
+        scale = EE_DIV(1.0f - a * a, sum);
+    } else {
+        scale = 0.0f;
+        a = *(f32 *)(base + offset);
+        *(f32 *)(base + offset) = a < 0.0f ? D_00666F48__00414AC8 : 1.0f;
+    }
+
+    scale = EE_SQRT(scale);
+    *(f32 *)(base + i) *= scale;
+    *(f32 *)(base + j) *= scale;
+
+    x = v[0];
+    y = v[1];
+    z = v[2];
+
+    *(f32 *)(out + 0) = x;
+    *(f32 *)(out + 4) = y;
+    *(f32 *)(out + 8) = z;
+
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00414AC8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

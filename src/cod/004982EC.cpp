@@ -21,7 +21,76 @@ extern "C" void func_004993B4(Obj_004993B4 *o) { reg__004993B4(&D_00612050__0049
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004982EC", D_00672568);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 215/215 seeds, cover 0.90; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" s32 D_00611F78__00499420 __asm__("D_00611F78");
+extern "C" u8 *D_00611FFC__00499420 __asm__("D_00611FFC");
+extern "C" void func_00579568__00499420(void *, void *, void *) __asm__("func_00579568");
+
+extern "C" void func_00499420(u8 *a0, u8 *a1) {
+    s32 idx = D_00611F78__00499420;
+    u8 *p = *(u8 **)(*(u8 **)(a0 + 0x8) + 0x50);
+    u64 mask = (u64)(s64)(s32)((u32)1 << (idx & 31));
+    s32 flag = 0;
+
+    if ((*(u64 *)p & mask) == mask) {
+        u8 *entry = *(u8 **)(p + (s32)((u32)idx << 2) + 0x8);
+        if (*(f32 *)(entry + 0xC) != 1.0f) {
+            flag = 1;
+        }
+    }
+
+    if (flag == 0) {
+        u8 *p10 = *(u8 **)(a0 + 0x10);
+        if (*(s32 *)(p10 + 0x20) != 2) {
+            *(s32 *)(a1 + 0x0) = 0;
+            *(u32 *)(a1 + 0x4) = *(u32 *)(a0 + 0x10);
+            return;
+        }
+    }
+
+    u8 raw_frame[0x80];
+    u8 *sp = (u8 *)(((u32)raw_frame + 15U) & ~15U);
+
+    *(s32 *)(a1 + 0x0) = 1;
+
+    u8 *mat = *(u8 **)(a0 + 0x8);
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        *(s32 *)(sp + 0x10 + i * 4) = *(s32 *)(mat + i * 4);
+    }
+
+    u8 *pC = *(u8 **)(a0 + 0xC);
+    *(f32 *)(sp + 0x50) = *(f32 *)(pC + 0x20);
+    *(f32 *)(sp + 0x54) = *(f32 *)(pC + 0x24);
+    *(f32 *)(sp + 0x58) = *(f32 *)(pC + 0x28);
+    *(f32 *)(sp + 0x5C) = 1.0f;
+
+    func_00579568__00499420(sp + 0x60, sp + 0x10, sp + 0x50);
+
+    f32 x = *(f32 *)(sp + 0x60);
+    f32 y = *(f32 *)(sp + 0x64);
+    f32 z = *(f32 *)(sp + 0x68);
+    f32 w = *(f32 *)(sp + 0x6C);
+
+    *(f32 *)(sp + 0x20) = x;
+    *(f32 *)(sp + 0x24) = y;
+    *(f32 *)(sp + 0x28) = z;
+    *(f32 *)(sp + 0x2C) = 1.0f;
+
+    *(f32 *)(sp + 0x00) = x;
+    *(f32 *)(sp + 0x04) = y;
+    *(f32 *)(sp + 0x08) = z;
+    *(f32 *)(sp + 0x0C) = w;
+
+    func_00579568__00499420(sp + 0x30, D_00611FFC__00499420 + 0x80, sp + 0x20);
+
+    u8 *pC2 = *(u8 **)(a0 + 0xC);
+    *(f32 *)(a1 + 0x4) = *(f32 *)(pC2 + 0x30) + *(f32 *)(sp + 0x38);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004982EC", func_00499420);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004982EC", func_004995EC);
 

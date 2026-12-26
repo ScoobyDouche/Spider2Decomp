@@ -4903,7 +4903,53 @@ block_19:
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00396EEC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 D_00608940__0039706C __asm__("D_00608940");
+extern "C" void *D_00608D28__0039706C __asm__("D_00608D28");
+
+extern "C" s32 func_004326F8__0039706C(s32, s32) __asm__("func_004326F8");
+extern "C" f32 func_004484EC__0039706C(void *, s32, s32) __asm__("func_004484EC");
+extern "C" f32 func_004487C4__0039706C(void *, s32, s32) __asm__("func_004487C4");
+extern "C" void func_003971A8__0039706C(void *, f32, f32, f32) __asm__("func_003971A8");
+extern "C" void func_00397200__0039706C(void *, f32) __asm__("func_00397200");
+
+extern "C" void func_0039706C(u8 *obj, f32 arg)
+{
+    s32 mode = func_004326F8__0039706C(D_00608940__0039706C, 12);
+    s32 id = *(s32 *)(obj + 0x04);
+
+    if (mode == 3 && (u32)id - 0xC8U < 2U) {
+        f32 value = func_004484EC__0039706C(D_00608D28__0039706C, id, *(s32 *)(obj + 0x00));
+
+        if (0.5f < value) {
+            value = 1.0f;
+        } else if (value < -0.5f) {
+            value = -1.0f;
+        } else {
+            value = 0.0f;
+        }
+
+        f32 delta = value - *(f32 *)(obj + 0x10);
+        *(f32 *)(obj + 0x0C) = delta;
+        if (__builtin_fabsf(delta) != 1.0f) {
+            *(s32 *)(obj + 0x0C) = 0;
+        }
+        *(f32 *)(obj + 0x10) = value;
+    } else {
+        *(f32 *)(obj + 0x10) =
+            func_004484EC__0039706C(D_00608D28__0039706C, id, *(s32 *)(obj + 0x00));
+        *(f32 *)(obj + 0x0C) =
+            func_004487C4__0039706C(D_00608D28__0039706C, *(s32 *)(obj + 0x04),
+                          *(s32 *)(obj + 0x00));
+    }
+
+    func_003971A8__0039706C(obj, arg, *(f32 *)(obj + 0x10), *(f32 *)(obj + 0x0C));
+    func_00397200__0039706C(obj, arg);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_0039706C);
+#endif
 
 extern "C" void func_003971A8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f0;

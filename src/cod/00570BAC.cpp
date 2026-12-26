@@ -3376,7 +3376,69 @@ extern "C" s32 func_005766F8(int param_1,u32 *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005766F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 187/187 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_00596650__0057678C(s32, s32, void *, s32, s32, s32, s32, s32) __asm__("func_00596650");
+extern "C" void func_005753E4__0057678C(s32, void *, s32) __asm__("func_005753E4");
+
+extern "C" s32 func_0057678C(void *arg0, void *arg1)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *src = (u8 *)arg1;
+    u8 frame[0xD0];
+    u8 *slot = self + 0x104 + ((u32)*(u8 *)(src + 0x04) << 4);
+
+    *(u8 *)(frame + 0x21) = 0;
+    *(u8 *)(frame + 0x20) = 0;
+
+    s32 id = (s32)(((u32)*(s32 *)slot + 0x100U) & 0x7FFFFFFFU);
+    *(s32 *)slot = id;
+    *(s32 *)(frame + 0x00) = id;
+
+    s32 start = *(s32 *)(src + 0x18);
+    s32 size = *(s32 *)(src + 0x1C);
+    s32 field20 = *(s32 *)(src + 0x20);
+    s32 field00 = *(s32 *)(src + 0x00);
+    s32 end = (s32)((u32)start + (u32)size - 1U);
+    s32 field14 = *(s32 *)(src + 0x14);
+    s32 field08 = *(s32 *)(src + 0x08);
+    s32 field24 = *(s32 *)(src + 0x24);
+    u8 field10 = *(u8 *)(src + 0x10);
+
+    *(s32 *)(frame + 0xC0) = id;
+    *(s32 *)(frame + 0x04) = field00;
+    *(s32 *)(frame + 0x10) = field14;
+    *(s32 *)(frame + 0x18) = field08;
+    *(s32 *)(frame + 0x1C) = field24;
+    *(u8 *)(frame + 0x22) = field10;
+    *(s32 *)(frame + 0x14) = field20;
+    *(s32 *)(frame + 0x08) = start;
+    *(s32 *)(frame + 0x0C) = size;
+
+    func_00596650__0057678C(start, end, src, field24, field10,
+                  field08, field14, field00);
+    func_005753E4__0057678C(0x1028, frame, 0);
+
+    u8 *queue = self + 0x242C;
+    if (*(s32 *)(queue + 0x04) != 0x10) {
+        s32 count = *(s32 *)(self + 0x2430);
+        s32 head = *(s32 *)(self + 0x242C);
+        u32 index = (u32)head + (u32)count;
+
+        *(s32 *)(self + 0x2430) = (s32)((u32)count + 1U);
+
+        if (index >= 0x10U)
+            index -= 0x10U;
+
+        *(s32 *)(queue + (index << 2) + 0x08) =
+            *(s32 *)(frame + 0xC0);
+    }
+
+    return *(s32 *)(frame + 0xC0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057678C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

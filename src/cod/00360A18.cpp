@@ -957,7 +957,67 @@ block_14:
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361C34);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 48/48 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+typedef void (*VirtualMethod)(void *, s32);
+typedef void (*VirtualColorMethod)(void *, s32, s32);
+
+extern "C" void func_00361ED8(void *arg0, s32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        obj = *(u8 **)(self + 0x69FC + i * 4);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0x9C))(
+            obj + *(s16 *)(vt + 0x98), arg1);
+    }
+
+    for (i = 0; i < 3; i++) {
+        obj = *(u8 **)(self + 0x6A74 + i * 4);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), arg1);
+    }
+
+    if (arg1 != 0) {
+        obj = *(u8 **)(self + 0x6A74);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0xEC))(
+            obj + *(s16 *)(vt + 0xE8), 0x3C);
+
+        obj = *(u8 **)(self + 0x6A78);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0xEC))(
+            obj + *(s16 *)(vt + 0xE8), 0x24);
+
+        obj = *(u8 **)(self + 0x6A7C);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0xEC))(
+            obj + *(s16 *)(vt + 0xE8), 0x25);
+
+        obj = *(u8 **)(self + 0x6A78);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualMethod)*(u32 *)(vt + 0x124))(
+            obj + *(s16 *)(vt + 0x120), (s32)0xFFE6D03F);
+
+        obj = *(u8 **)(self + 0x6A7C);
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualColorMethod)*(u32 *)(vt + 0x124))(
+            obj + *(s16 *)(vt + 0x120), 0x7FE6D03F, 0x7F);
+
+        *(u8 *)(self + 0x6AC2) = 1;
+        *(u8 *)(self + 0x6AC1) = 1;
+    } else {
+        *(u8 *)(self + 0x6AC1) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00360A18", func_00361ED8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 17/17 seeds, cover 1.00 */

@@ -3658,7 +3658,77 @@ extern "C" void func_003B3FB0(void *arg0, s32 arg1) {
 extern "C" void func_003B3FE4(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 171/171 seeds, cover 1.00; arm 24/24 states, cover 0.72 (drafted by LLM) */
+extern "C" void *func_00139810__003B3FEC(s32) __asm__("func_00139810");
+extern "C" void func_003B239C__003B3FEC(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__003B3FEC(void *, void *) __asm__("func_003B23C4");
+
+extern "C" void func_003B3FEC(void *arg0, void *arg1, s32 arg2, void *arg3)
+{
+    u8 frame[0x50] __attribute__((aligned(16)));
+    u8 *self = (u8 *)arg0;
+    u8 *src = (u8 *)arg1;
+    u8 *extra = (u8 *)arg3;
+    u8 *vec = *(u8 **)(self + 0x08);
+    u8 *begin = *(u8 **)(vec + 0x00);
+    u32 count = (s32)(*(u32 *)(vec + 0x04) - (u32)begin) >> 2;
+    u32 i;
+    u32 j;
+    u8 *entry;
+    u8 *node;
+    u8 *dst;
+    u8 *head;
+    u8 *prev;
+
+    for (i = 0; i < count; ++i) {
+        entry = *(u8 **)(begin + i * 4);
+        if (entry && *(s32 *)(entry + 0x20)) {
+            for (j = 0; j < 4; ++j) {
+                if (*(volatile s64 *)(entry + j * 8) !=
+                    *(volatile s64 *)(src + j * 8))
+                    break;
+            }
+        }
+    }
+
+    func_003B239C__003B3FEC(frame);
+    *(s32 *)(frame + 0x24) = 0;
+    *(s32 *)(frame + 0x28) = 0;
+
+    if (src != frame)
+        func_003B23C4__003B3FEC(frame, src);
+
+    *(s32 *)(frame + 0x20) = arg2;
+    if (extra) {
+        s32 a = *(s32 *)(extra + 0x00);
+        s32 b = *(s32 *)(extra + 0x04);
+        *(s32 *)(frame + 0x24) = a;
+        *(s32 *)(frame + 0x28) = b;
+    }
+
+    *(u8 **)(frame + 0x40) = *(u8 **)(self + 0x44);
+    node = (u8 *)func_00139810__003B3FEC(0x38);
+    dst = (u8 *)((u32)node + 8);
+
+    if (dst) {
+        func_003B23C4__003B3FEC(dst, frame);
+        *(s32 *)(dst + 0x20) = *(s32 *)(frame + 0x20);
+        *(s32 *)(node + 0x2C) = *(s32 *)(frame + 0x24);
+        *(s32 *)(node + 0x30) = *(s32 *)(frame + 0x28);
+    }
+
+    head = *(u8 **)(frame + 0x40);
+    prev = *(u8 **)(head + 0x04);
+    *(u8 **)(node + 0x00) = head;
+    *(u8 **)(node + 0x04) = prev;
+    *(u8 **)(prev + 0x00) = node;
+    *(u8 **)(head + 0x04) = node;
+    *(u8 **)(frame + 0x30) = node;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3FEC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4150);
 

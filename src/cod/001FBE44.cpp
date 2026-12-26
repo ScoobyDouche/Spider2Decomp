@@ -28,7 +28,70 @@ extern "C" int func_001FBEE0(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001395AC__001FBEE8(void *, s32) __asm__("func_001395AC");
+extern "C" void func_00159650__001FBEE8(void *, s32) __asm__("func_00159650");
+extern "C" void func_003C7EF0__001FBEE8(s32) __asm__("func_003C7EF0");
+extern "C" u8 D_0062F6C8__001FBEE8[] __asm__("D_0062F6C8");
+
+extern "C" void func_001FBEE8(void *arg0, s32 arg1)
+{
+    u8 *p = (u8 *)arg0;
+    u8 *v = p + 0x48;
+    u32 it;
+    u32 end;
+    u32 base;
+    u32 size;
+
+    it = *(u32 *)(p + 0x68);
+    end = *(u32 *)(p + 0x6C);
+    while (it != end) {
+        it += 0xC;
+    }
+
+    base = *(u32 *)(p + 0x68);
+    if (base != 0) {
+        size = (u32)((s32)((*(u32 *)(p + 0x74) - base) * 0xAAAAAAABU) >> 2) * 12U;
+        if (size < 0x81U) {
+            func_001395AC__001FBEE8((void *)base, (s32)size);
+        } else {
+            func_003C7EF0__001FBEE8((s32)base);
+        }
+    }
+
+    base = *(u32 *)(v + 0x10);
+    if (base != 0) {
+        size = (u32)((s32)(*(u32 *)(v + 0x1C) - base) >> 2) << 2;
+        if (size < 0x81U) {
+            func_001395AC__001FBEE8((void *)base, (s32)size);
+        } else {
+            func_003C7EF0__001FBEE8((s32)base);
+        }
+    }
+
+    base = *(u32 *)(v + 0x0);
+    end = *(u32 *)(v + 0x4);
+    it = base;
+    while (it != end) {
+        it += 0xC;
+    }
+
+    if (base != 0) {
+        size = (u32)((s32)((*(u32 *)(v + 0xC) - base) * 0xAAAAAAABU) >> 2) * 12U;
+        if (size < 0x81U) {
+            func_001395AC__001FBEE8((void *)base, (s32)size);
+        } else {
+            func_003C7EF0__001FBEE8((s32)base);
+        }
+    }
+
+    *(u32 *)(p + 0x10) = (u32)D_0062F6C8__001FBEE8;
+    func_00159650__001FBEE8(p, arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001FBE44", func_001FBEE8);
+#endif
 
 /* m2c --context */
 extern "C" void func_001FC06C(void *arg0) {

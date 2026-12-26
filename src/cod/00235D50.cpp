@@ -1,7 +1,73 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 176/176 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" f32 D_0063A898__00235D50 __asm__("D_0063A898");
+extern "C" u8 D_006829A0__00235D50[] __asm__("D_006829A0");
+extern "C" u8 D_00638638__00235D50[] __asm__("D_00638638");
+
+extern "C" void func_00235900__00235D50(void *, void *, s32, s32, f32) __asm__("func_00235900");
+extern "C" s32 func_00231520__00235D50(void *) __asm__("func_00231520");
+extern "C" void func_0058C8E0__00235D50(void *, u8 *, s32) __asm__("func_0058C8E0");
+extern "C" s32 func_0058C9E8__00235D50(void *, u8 *, s32) __asm__("func_0058C9E8");
+
+extern "C" void func_00235D50(void *arg0, void *arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *src = (u8 *)arg1;
+    u8 *obj;
+    u8 *vec;
+    u8 *base;
+    void *handle;
+    s32 index;
+    s32 count;
+    s32 stride;
+    union {
+        f32 f;
+        u32 u;
+    } value;
+
+    func_00235900__00235D50(self, D_006829A0__00235D50, arg3, 1, D_0063A898__00235D50);
+
+    *(f32 *)(self + 0x2C) = arg4;
+    if (arg4 < 0.0f)
+        *(f32 *)(self + 0x2C) = 0.0f;
+
+    value.f = arg5;
+    value.u &= 0x7FFFFFFFu;
+    handle = *(void **)(self + 0x10);
+    *(f32 *)(self + 0x28) = value.f;
+
+    index = (s32)((u32)func_00231520__00235D50(handle) + 1u);
+    obj = *(u8 **)(self + 0x1C);
+    vec = *(u8 **)(obj + 0x00);
+    base = *(u8 **)(vec + 0x00);
+    count = (s32)((*(u32 *)(vec + 0x04) - (u32)base) * 0xB6DB6DB7u) >> 3;
+
+    if ((u32)index < (u32)count) {
+        stride = 0x38;
+    } else {
+        func_0058C8E0__00235D50(D_00638638__00235D50, base, index);
+        stride = func_0058C9E8__00235D50(D_00638638__00235D50, base, index);
+    }
+
+    *(u8 *)(base + (u32)index * (u32)stride + 0x34) = 1;
+
+    obj = *(u8 **)(self + 0x1C);
+    *(f32 *)(obj + 0x10) = *(f32 *)(src + 0x00);
+    *(f32 *)(obj + 0x14) = *(f32 *)(src + 0x04);
+    *(f32 *)(obj + 0x18) = *(f32 *)(src + 0x08);
+
+    obj = *(u8 **)(self + 0x1C);
+    *(u8 *)(obj + 0x20) = arg2 != 0;
+
+    obj = *(u8 **)(self + 0x1C);
+    *(f32 *)(obj + 0x08) = *(f32 *)(self + 0x28);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00235D50", func_00235D50);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -387,7 +387,68 @@ block_20:
 INCLUDE_ASM("asm/nonmatchings/cod/002926B8", func_002926B8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 223/223 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_003ED63C__00292FF4(void *, void *, void *) __asm__("func_003ED63C");
+extern "C" f32 D_00642998__00292FF4[] __asm__("D_00642998");
+
+extern "C" s32 func_00292FF4(void *arg0, void *arg1)
+{
+    f32 frame[20];
+    u8 *out = (u8 *)arg0;
+    u8 *obj = (u8 *)arg1;
+
+    func_003ED63C__00292FF4(*(void **)(obj + 0x1CD8), frame, frame + 4);
+
+    f32 a = *(f32 *)(obj + 0x148C);
+    f32 b = *(f32 *)(obj + 0x14BC);
+    f32 length = EE_SQRT(a * a + b * b);
+
+    f32 x = frame[5] * frame[2] - frame[6] * frame[1];
+    f32 y = frame[6] * frame[0] - frame[4] * frame[2];
+    f32 z = frame[4] * frame[1] - frame[5] * frame[0];
+
+    frame[16] = x;
+    frame[12] = x;
+    frame[17] = y;
+    frame[13] = y;
+    frame[18] = z;
+    frame[14] = z;
+    frame[8] = x;
+    frame[9] = y;
+    frame[10] = z;
+
+    if (D_00642998__00292FF4[0] < length) {
+        b = EE_DIV(b, length);
+        a = EE_DIV(a, length);
+    }
+
+    f32 negB = -b;
+    f32 sz = z * a;
+    f32 sx = x * a;
+    f32 sy = y * a;
+    f32 vz = frame[2] * negB;
+    f32 vx = frame[0] * negB;
+
+    frame[10] = sz;
+    frame[8] = sx;
+    frame[9] = sy;
+
+    f32 vy = frame[1] * negB;
+
+    frame[2] = vz;
+    frame[0] = vx;
+    frame[1] = vy;
+
+    *(f32 *)(out + 0x8) = sz + vz;
+    *(f32 *)(out + 0x0) = sx + vx;
+    *(f32 *)(out + 0x4) = sy + vy;
+
+    return (s32)arg0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002926B8", func_00292FF4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 100/100 seeds, cover 0.97 */

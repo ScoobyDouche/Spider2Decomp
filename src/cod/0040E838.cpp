@@ -251,7 +251,73 @@ extern "C" void func_0040EC74(void) {
 extern "C" void func_0040EC7C(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003B2608__0040EC84(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void *func_003B2A8C__0040EC84(void *, void *, s32) __asm__("func_003B2A8C");
+extern "C" void *func_0051473C__0040EC84(void *) __asm__("func_0051473C");
+extern "C" s32 func_0058B900__0040EC84(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__0040EC84(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__0040EC84(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__0040EC84(void *) __asm__("func_0058F980");
+
+extern "C" void *func_0040EC84(s32 arg0, s32 type, void *name)
+{
+    u64 frame[10];
+    u8 *base = (u8 *)frame;
+    s32 mode;
+    s8 *p;
+    s32 i;
+    u32 hash;
+    s32 c;
+
+    switch (type) {
+    case 0x41504650:
+        mode = 0x1B;
+        break;
+    case 0x52544650:
+        mode = 0x1C;
+        break;
+    case 0x58455450:
+        mode = 4;
+        break;
+    default:
+        mode = 0;
+        break;
+    }
+
+    func_003B2608__0040EC84(base, name, mode);
+
+    if (type == 0x58455450) {
+        for (i = 3; i >= 0; --i)
+            *(u64 *)(base + 0x20 + i * 8) = 0;
+
+        *(u32 *)(base + 0x20) = 0;
+        p = (s8 *)name;
+
+        while (*p != 0) {
+            hash = *(u32 *)(base + 0x20);
+            hash = (hash << 5) | (hash >> 27);
+
+            if (func_0058B900__0040EC84(*p))
+                c = func_0058B948__0040EC84(*p);
+            else
+                c = *p;
+
+            *(u32 *)(base + 0x20) = hash ^ (u32)c;
+            ++p;
+        }
+
+        func_0058C688__0040EC84(base + 0x24, name, 0x1B);
+        func_0058F980__0040EC84(base + 0x24);
+        return func_0051473C__0040EC84(base + 0x20);
+    }
+
+    return func_003B2A8C__0040EC84(base, base + 0x40, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040E838", func_0040EC84);
+#endif
 
 extern "C" M2C_UNK func_005148CC(s32);
 

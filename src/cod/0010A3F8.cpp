@@ -306,7 +306,36 @@ extern "C" void func_0010B9A4(void) {
 extern "C" void func_0010B9AC(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_005DECD8__0010B9B4[] __asm__("D_005DECD8");
+extern "C" u8 D_005DECE8__0010B9B4[] __asm__("D_005DECE8");
+extern "C" u8 D_005DECF8__0010B9B4[] __asm__("D_005DECF8");
+
+extern "C" void func_00312930__0010B9B4(void *) __asm__("func_00312930");
+
+extern "C" void func_0010B9B4()
+{
+    u8 *node;
+
+    while (*(s32 *)(D_005DECD8__0010B9B4 + 0x8)) {
+        node = *(u8 **)D_005DECD8__0010B9B4;
+        func_00312930__0010B9B4(*(void **)(node + 0x4));
+    }
+
+    while (*(s32 *)(D_005DECE8__0010B9B4 + 0x8)) {
+        node = *(u8 **)D_005DECE8__0010B9B4;
+        func_00312930__0010B9B4(*(void **)(node + 0x4));
+    }
+
+    while (*(s32 *)(D_005DECF8__0010B9B4 + 0x8)) {
+        node = *(u8 **)D_005DECF8__0010B9B4;
+        func_00312930__0010B9B4(*(void **)(node + 0x4));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010B9B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 66/66 seeds, cover 1.00 */

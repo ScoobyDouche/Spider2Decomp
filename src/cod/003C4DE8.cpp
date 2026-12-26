@@ -225,7 +225,86 @@ extern "C" void func_003C6A78(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 159/159 seeds, cover 1.00; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" {
+s32 func_003BAB1C(void *);
+u8 *func_003BAB24(void *, s32);
+void func_005146B8(void *);
+void *func_0051473C(void *);
+s32 func_0058B900(s32);
+s32 func_0058B948(s32);
+void func_0058C688(void *, void *, s32);
+void func_0058F980(void *);
+}
+
+union StackBuf_003C6AD8 {
+    struct {
+        u32 hash;
+        u8 name[0x1C];
+    } f;
+    u64 raw[4];
+};
+
+extern "C" void func_003C6AD8__def(void *a0, void *a1) __asm__("func_003C6AD8");
+extern "C" void func_003C6AD8__def(void *a0, void *a1) {
+    u8 *base = (u8 *)a0;
+    s32 i;
+
+    func_005146B8(*(void **)(base + 0x0));
+
+    for (i = 0; i < func_003BAB1C(a1); i++) {
+        u8 *entry = func_003BAB24(a1, i);
+        u32 idx = *(u16 *)(entry + 0x22);
+        StackBuf_003C6AD8 buf;
+        s8 *p;
+        void *res;
+        u8 *obj;
+        u8 *table;
+        u8 *counts;
+
+        if (*(s8 *)(entry + 0x21) != 0) {
+            idx += 0x100;
+        }
+
+        buf.raw[3] = 0;
+        buf.raw[2] = 0;
+        buf.raw[1] = 0;
+        buf.raw[0] = 0;
+        buf.f.hash = 0;
+
+        p = (s8 *)entry;
+        if (*p != 0) {
+            do {
+                u32 h = buf.f.hash;
+                u32 rot = (h << 5) | (h >> 27);
+                s32 ch;
+
+                if (func_0058B900((s32)*p) != 0) {
+                    ch = func_0058B948((s32)*p);
+                } else {
+                    ch = (s32)*p;
+                }
+                buf.f.hash = rot ^ (u32)ch;
+                p++;
+            } while (*p != 0);
+        }
+
+        func_0058C688(buf.f.name, entry, 0x1B);
+        func_0058F980(buf.f.name);
+        res = func_0051473C(&buf);
+
+        obj = *(u8 **)(base + 0x0);
+        table = *(u8 **)(obj + 0x6C);
+        *(void **)(table + (idx << 2)) = res;
+
+        counts = *(u8 **)(base + 0x8);
+        counts[idx] = (u8)(counts[idx] + 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C4DE8", func_003C6AD8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

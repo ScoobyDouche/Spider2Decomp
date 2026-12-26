@@ -79,7 +79,75 @@ extern "C" s32 *func_002E5DB4(void *arg0, void *arg1, void *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E4B7C", func_002E5DB4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_003D0500__002E5F9C(void *, void *, s32) __asm__("func_003D0500");
+extern "C" void func_003D1DC0__002E5F9C(void *, void *, void *, void *, void *) __asm__("func_003D1DC0");
+extern "C" void func_003D0DE4__002E5F9C(void *) __asm__("func_003D0DE4");
+
+struct Ray_002E5F9C {
+    f32 start_x;
+    f32 start_y;
+    f32 start_z;
+    f32 end_x;
+    f32 end_y;
+    f32 end_z;
+    f32 hit_x;
+    f32 hit_y;
+    f32 hit_z;
+    f32 norm_x;
+    f32 norm_y;
+    f32 norm_z;
+    s32 unk_30;
+    s32 hit;
+    u8 pad_38[8];
+};
+
+extern "C" void *func_002E5F9C(void *a0, void *a1, void *a2) {
+    u8 *p0 = (u8 *)a0;
+    u8 *p1 = (u8 *)a1;
+    u8 *p2 = (u8 *)a2;
+
+    f32 res_x = *(f32 *)(p2 + 0x0);
+    f32 res_y = *(f32 *)(p2 + 0x4);
+    f32 res_z = *(f32 *)(p2 + 0x8);
+
+    f32 origin[4];
+    u8 *vt = *(u8 **)(p1 + 0x8);
+    ((void (*)(void *, void *, void *))*(u32 *)(vt + 0x8C))(origin, p1 + *(s16 *)(vt + 0x88), p2);
+
+    Ray_002E5F9C ray;
+    ray.start_x = origin[0];
+    ray.start_y = origin[1];
+    ray.start_z = origin[2];
+    ray.end_x = res_x;
+    ray.end_y = res_y;
+    ray.end_z = res_z;
+    ray.unk_30 = 0;
+    ray.hit = 0;
+
+    u8 *world = *(u8 **)(p1 + 0x0);
+    void *query = func_003D0500__002E5F9C(&ray.start_x, &ray.end_x, *(s32 *)(world + 0xA88));
+    func_003D1DC0__002E5F9C(query, &ray, (void *)0, (void *)0, (void *)0);
+    func_003D0DE4__002E5F9C(&query);
+
+    if (ray.hit != 0) {
+        f32 ox = ray.norm_x * 0.25f;
+        f32 oy = ray.norm_y * 0.25f;
+        f32 oz = ray.norm_z * 0.25f;
+        res_x = ray.hit_x + ox;
+        res_y = ray.hit_y + oy;
+        res_z = ray.hit_z + oz;
+    }
+
+    *(f32 *)(p0 + 0x0) = res_x;
+    *(f32 *)(p0 + 0x4) = res_y;
+    *(f32 *)(p0 + 0x8) = res_z;
+    return a0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E4B7C", func_002E5F9C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -220,7 +220,101 @@ extern "C" void func_003ECD8C(s32 arg0) {
     func_00310098(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 331/331 seeds, cover 0.98; arm 24/24 states, cover 0.98 (drafted by LLM) */
+extern "C" void func_00311230__003ECDC0(void *, s32, s32, void *) __asm__("func_00311230");
+extern "C" s32 func_00457A7C__003ECDC0(s32) __asm__("func_00457A7C");
+extern "C" s32 func_00457E60__003ECDC0(s32, s32) __asm__("func_00457E60");
+extern "C" void func_003B239C__003ECDC0(void *) __asm__("func_003B239C");
+extern "C" s32 func_0058B900__003ECDC0(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003ECDC0(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003ECDC0(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003ECDC0(void *) __asm__("func_0058F980");
+extern "C" void *func_0051473C__003ECDC0(s32) __asm__("func_0051473C");
+
+extern "C" void func_003ECDC0(void *arg0, s32 arg1, s32 arg2, void *arg3)
+{
+    struct Frame {
+        s32 name[8];
+        u64 key[4];
+        s32 size;
+    } frame;
+
+    u8 *obj = (u8 *)arg0;
+    u8 *stream = (u8 *)arg3;
+    u8 *member = obj + 0x90;
+    u8 *sp = (u8 *)&frame;
+    u8 *src;
+    volatile u8 *bytes;
+    s8 *p;
+    u32 addr;
+    u32 align;
+    u32 hash;
+    s32 c;
+    s32 i;
+
+    func_00311230__003ECDC0(arg0, arg1, arg2, arg3);
+
+    if (member != 0)
+        func_00457A7C__003ECDC0((s32)member);
+
+    addr = *(u32 *)(stream + 0x04);
+    align = 4 - (addr & 3);
+    if (align < 4)
+        *(u32 *)(stream + 0x04) = addr + align;
+
+    src = *(u8 **)(stream + 0x04);
+    frame.size = *(s32 *)src;
+    src += 4;
+    *(u8 **)(stream + 0x04) = src;
+
+    func_00457E60__003ECDC0((s32)member, (s32)src);
+
+    *(u32 *)(stream + 0x04) += (u32)frame.size;
+
+    func_003B239C__003ECDC0(sp);
+
+    src = *(u8 **)(stream + 0x04);
+    bytes = src;
+    for (i = 0; i < 8; ++i) {
+        frame.name[i] = (s32)((u32)bytes[0]
+                      | ((u32)bytes[1] << 8)
+                      | ((u32)bytes[2] << 16)
+                      | ((u32)bytes[3] << 24));
+        bytes += 4;
+    }
+    *(u8 **)(stream + 0x04) = src + 0x20;
+
+    if (*(s8 *)sp != 0) {
+        for (i = 3; i >= 0; --i)
+            frame.key[i] = 0;
+
+        *(u32 *)(sp + 0x20) = 0;
+        p = (s8 *)sp;
+
+        while (*p != 0) {
+            hash = *(u32 *)(sp + 0x20);
+            hash = (hash << 5) | (hash >> 27);
+
+            if (func_0058B900__003ECDC0(*p))
+                c = func_0058B948__003ECDC0(*p);
+            else
+                c = *p;
+
+            *(u32 *)(sp + 0x20) = hash ^ (u32)c;
+            ++p;
+        }
+
+        func_0058C688__003ECDC0(sp + 0x24, sp, 0x1B);
+        func_0058F980__003ECDC0(sp + 0x24);
+        *(void **)(obj + 0xD8) = func_0051473C__003ECDC0((s32)(sp + 0x20));
+    } else {
+        *(u32 *)(obj + 0xD8) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EC94C", func_003ECDC0);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003EC94C", D_00661A70);
 

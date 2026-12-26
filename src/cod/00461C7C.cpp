@@ -1,7 +1,71 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 254/254 seeds, cover 1.00; arm 24/24 states, cover 0.62 (drafted by LLM) */
+extern "C" f32 D_0066B458__00461C7C __asm__("D_0066B458");
+extern "C" u8 D_0066AE98__00461C7C[] __asm__("D_0066AE98");
+
+extern "C" s32 func_003BD4BC__00461C7C(s32, s32, s32) __asm__("func_003BD4BC");
+extern "C" s32 func_003BD7D4__00461C7C(s32, s32) __asm__("func_003BD7D4");
+extern "C" s32 func_003BD80C__00461C7C(s32) __asm__("func_003BD80C");
+extern "C" void func_003BE074__00461C7C(u8 *, u8 *, s32) __asm__("func_003BE074");
+extern "C" s32 func_00457E60__00461C7C(u8 *, u8 *) __asm__("func_00457E60");
+
+extern "C" void func_00461C7C(u8 *obj, u8 *arg, s32 mode)
+{
+    union {
+        f32 f[8];
+        s32 i[8];
+    } temp;
+    f32 one;
+
+    temp.i[4] = 0;
+    one = D_0066B458__00461C7C;
+    temp.f[2] = one;
+    *(s32 *)(obj + 0x04) = 0;
+    temp.f[0] = one;
+    temp.f[1] = one;
+    temp.i[7] = 0;
+
+    *(s32 *)(obj + 0x08) = temp.i[0];
+    *(s32 *)(obj + 0x0C) = temp.i[1];
+    *(s32 *)(obj + 0x10) = temp.i[2];
+    *(s32 *)(obj + 0x14) = temp.i[3];
+    *(s32 *)(obj + 0x18) = temp.i[4];
+    *(s32 *)(obj + 0x1C) = temp.i[5];
+    *(s32 *)(obj + 0x20) = temp.i[6];
+    *(s32 *)(obj + 0x24) = temp.i[7];
+    *(s32 *)(obj + 0x28) = mode;
+    *(s32 *)(obj + 0x2C) = 0;
+    *(u8 *)(obj + 0x3C) = 0;
+
+    if (arg != 0) {
+        func_00457E60__00461C7C(obj + 0x30, arg);
+
+        switch (*(s32 *)(obj + 0x28)) {
+        case 0:
+            *(s32 *)(obj + 0x00) =
+                func_003BD7D4__00461C7C(0x10, *(s32 *)(obj + 0x30));
+            break;
+        case 1:
+            *(s32 *)(obj + 0x00) =
+                func_003BD4BC__00461C7C(0x11, *(s32 *)(obj + 0x30), 1);
+            break;
+        case 2:
+            func_003BE074__00461C7C(obj + 0x30, arg, mode);
+            *(s32 *)(obj + 0x00) =
+                func_003BD4BC__00461C7C(0x12, *(s32 *)(obj + 0x30), 0);
+            break;
+        }
+    } else {
+        *(s32 *)(obj + 0x00) = func_003BD80C__00461C7C(0x13);
+        func_00457E60__00461C7C(obj + 0x30, D_0066AE98__00461C7C);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461C7C);
+#endif
 
 extern "C" s32 func_003BABC0__00461DB0(void *) __asm__("func_003BABC0");
 extern "C" M2C_UNK func_003BC34C__00461DB0(s32) __asm__("func_003BC34C");
@@ -138,7 +202,134 @@ extern "C" void func_00461EFC(void *param_1,s32 param_2,float param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461EFC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 244/244 seeds, cover 1.00; arm 24/24 states, cover 0.75 (drafted by LLM) */
+extern "C" s32 func_00457E60__00461FF8(void *, s32) __asm__("func_00457E60");
+extern "C" u8 *func_0040FCB8__00461FF8(void *) __asm__("func_0040FCB8");
+extern "C" void func_003B2608__00461FF8(void *, s32, s32) __asm__("func_003B2608");
+extern "C" void *func_00399968__00461FF8(void *, void *, u32, void *) __asm__("func_00399968");
+extern "C" void func_002F67B8__00461FF8(void *, s32, void *, f32, f32, f32, f32, f32) __asm__("func_002F67B8");
+extern "C" f32 D_0066B45C__00461FF8 __asm__("D_0066B45C");
+
+extern "C" void func_00461FF8(void *arg0, s32 arg1, s32 arg2, void *arg3)
+{
+    struct Frame {
+        u64 key[4];
+        u8 *found;
+        u8 pad24[0xC];
+        u8 *end;
+        u8 pad34[0xC];
+    } frame;
+
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *owner;
+    u8 *tree;
+    u8 *container;
+    u8 *candidate;
+    u8 *node;
+    u8 *sentinel;
+    u8 *cursor;
+    u8 *other;
+    void *result;
+    u32 count;
+    u64 a;
+    u64 b;
+    s32 less;
+    f32 value;
+
+    func_00457E60__00461FF8(self + 0x30, arg1);
+    obj = func_0040FCB8__00461FF8(self + 0x4);
+
+    vt = *(u8 **)obj;
+    owner = ((u8 *(*)(void *))*(u32 *)(vt + 0x24))
+        (obj + *(s16 *)(vt + 0x20));
+
+    cursor = *(u8 **)(self + 0x30);
+    count = 0x18;
+    sentinel = (u8 *)arg3;
+    func_003B2608__00461FF8(&frame, (s32)cursor, count);
+
+    tree = *(u8 **)(owner + 0x3C);
+    result = 0;
+
+    if (tree != 0) {
+        container = *(u8 **)(tree + 0x10);
+        candidate = *(u8 **)(container + 0x4);
+        node = *(u8 **)(candidate + 0x4);
+
+        while (node != 0) {
+            cursor = (u8 *)&frame;
+            other = node + 0x10;
+            count = 0;
+            less = 0;
+
+            do {
+                a = *(u64 *)other;
+                b = *(u64 *)cursor;
+                count++;
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+                cursor += 8;
+                other += 8;
+            } while (count < 4);
+
+            if (less) {
+                node = *(u8 **)(node + 0xC);
+            } else {
+                candidate = node;
+                node = *(u8 **)(candidate + 0x8);
+            }
+        }
+
+        sentinel = *(u8 **)(container + 0x4);
+        cursor = (u8 *)&frame;
+        count = 0;
+
+        if (candidate != sentinel) {
+            other = candidate + 0x10;
+            less = 0;
+
+            do {
+                a = *(u64 *)cursor;
+                b = *(u64 *)other;
+                count++;
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+                other += 8;
+                cursor += 8;
+            } while (count < 4);
+
+            if (less)
+                candidate = sentinel;
+        }
+
+        frame.found = candidate;
+        container = *(u8 **)(tree + 0x10);
+        frame.end = *(u8 **)(container + 0x4);
+
+        if (candidate != frame.end)
+            result = func_00399968__00461FF8(*(void **)(candidate + 0x30),
+                                   cursor, count, sentinel);
+    }
+
+    vt = *(u8 **)obj;
+    owner = ((u8 *(*)(void *, void *, u32, void *))*(u32 *)(vt + 0x24))
+        (obj + *(s16 *)(vt + 0x20), cursor, count, sentinel);
+
+    value = D_0066B45C__00461FF8;
+    func_002F67B8__00461FF8(owner, *(s32 *)self, result,
+                  value, value, value, value, value);
+    *(s32 *)(self + 0x2C) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00461C7C", func_00461FF8);
+#endif
 
 extern "C" M2C_UNK func_003BBF60(s32, s32);
 extern "C" M2C_UNK func_00457E60(s32);

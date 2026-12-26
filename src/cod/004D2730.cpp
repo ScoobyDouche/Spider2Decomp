@@ -838,7 +838,55 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004D2730", D_006774C8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004D2730", D_006774E0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_006774E0__004D3744[] __asm__("D_006774E0");
+extern "C" u8 D_0060A598__004D3744[] __asm__("D_0060A598");
+extern "C" u8 D_006774E8__004D3744[] __asm__("D_006774E8");
+extern "C" void func_003FCFB8__004D3744(void *, s32, void *, ...) __asm__("func_003FCFB8");
+extern "C" s32 func_004D3358__004D3744(void *, void *, s32, s32) __asm__("func_004D3358");
+extern "C" void func_004D3480__004D3744(void *) __asm__("func_004D3480");
+extern "C" s32 func_004D35C8__004D3744(void *) __asm__("func_004D35C8");
+
+extern "C" void *func_004D3744(void *a0, void *a1) {
+    u8 buf[0x100];
+    union {
+        s32 w[4];
+        u64 align;
+    } info;
+    u8 *obj = (u8 *)a0;
+    u8 *src = (u8 *)a1;
+    u8 *p;
+    s32 i;
+
+    func_003FCFB8__004D3744(buf, 0x100, D_006774E0__004D3744, D_0060A598__004D3744, src + 4, D_006774E8__004D3744);
+    if (func_004D3358__004D3744(buf, info.w, 0x10, 0) == 0) {
+        return 0;
+    }
+
+    p = (u8 *)(u32)info.w[0];
+    *(s32 *)(p + 0x38) = info.w[0];
+    *(s32 *)(p + 0x3C) = info.w[1];
+    *(s32 *)(p + 0x40) = info.w[2];
+    *(s32 *)(p + 0x44) = 1;
+
+    for (i = 0; i < 4; i++) {
+        *(s64 *)(p + 0x10 + i * 8) = *(s64 *)(src + i * 8);
+    }
+
+    *(u32 *)(p + 0x4) &= 0xFFFFFFFBu;
+    if (func_004D35C8__004D3744(p) != 0) {
+        u8 *vt = *(u8 **)obj;
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x24))(obj + *(s16 *)(vt + 0x20), p);
+        return p;
+    }
+
+    func_004D3480__004D3744(info.w);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D2730", func_004D3744);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.97 */

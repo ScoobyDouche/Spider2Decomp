@@ -326,7 +326,74 @@ extern "C" u8 *func_003E635C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E635C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00662FC0__003E63E4[] __asm__("D_00662FC0");
+extern "C" s32 D_005E54B0__003E63E4 __asm__("D_005E54B0");
+
+extern "C" void func_0058BBD4__003E63E4(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" void func_003E2380__003E63E4(void) __asm__("func_003E2380");
+extern "C" s32 func_003D6BF8__003E63E4(void *, void *, void *) __asm__("func_003D6BF8");
+extern "C" void func_003E23F0__003E63E4(void) __asm__("func_003E23F0");
+extern "C" void func_003D8F14__003E63E4(void *, s32) __asm__("func_003D8F14");
+
+struct StackObj_003E63E4 {
+    s32 f00;
+    void *f04;
+    f32 f08;
+    f32 f0C;
+    f32 f10;
+    s32 f14;
+    u8 *f18[4];
+    s32 f28;
+};
+
+extern "C" void *func_003E63E4(void *a0, void *a1) {
+    StackObj_003E63E4 obj;
+    u8 *p0 = (u8 *)a0;
+    u8 *p1 = (u8 *)a1;
+    s32 count;
+    s32 i;
+    u8 *res;
+
+    obj.f00 = 0;
+    obj.f04 = D_00662FC0__003E63E4;
+    obj.f08 = *(f32 *)(p1 + 0x0);
+    obj.f0C = *(f32 *)(p1 + 0x4);
+    obj.f10 = *(f32 *)(p1 + 0x8);
+    obj.f14 = 0;
+    func_0058BBD4__003E63E4(obj.f18, 0, 0x10);
+
+    obj.f28 = 1;
+    D_005E54B0__003E63E4 += 1;
+    func_003E2380__003E63E4();
+
+    func_003D6BF8__003E63E4(*(void **)(p0 + 0x4), a1, &obj);
+    func_003E23F0__003E63E4();
+
+    count = obj.f14;
+    if (count == 0) {
+        func_003D8F14__003E63E4(&obj, 2);
+        return 0;
+    }
+
+    if (count != 1) {
+        for (i = 0; i < count; i++) {
+            res = obj.f18[i];
+            if (res != 0 && ((*(u16 *)(res + 0x60) >> 7) & 1) == 0) {
+                func_003D8F14__003E63E4(&obj, 2);
+                return res;
+            }
+        }
+    }
+
+    res = obj.f18[0];
+    func_003D8F14__003E63E4(&obj, 2);
+    return res;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E63E4);
+#endif
 
 extern "C" void func_003D8F14__003E650C(void *, s32) __asm__("func_003D8F14");
 struct Q_003E650C {
