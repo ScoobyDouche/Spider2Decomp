@@ -144,7 +144,160 @@ extern "C" void func_00379E1C(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00379B5C", func_00379E1C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *D_005E2710__00379EF8 __asm__("D_005E2710");
+
+extern "C" void func_0030AD58__00379EF8(void *) __asm__("func_0030AD58");
+extern "C" f32 func_0037DABC__00379EF8(void) __asm__("func_0037DABC");
+extern "C" u8 *func_003A9CB8__00379EF8(void *) __asm__("func_003A9CB8");
+
+extern "C" void func_00379EF8(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *transform;
+    u8 *list;
+    u8 *iter;
+    u8 *base;
+    u8 *arr;
+    u8 *entry;
+    u8 *item;
+    f32 pos[3];
+    f32 limit;
+    f32 distance;
+    f32 dx;
+    f32 dz;
+    f32 d;
+    f32 target;
+    f32 current;
+    f32 step;
+    u32 i;
+    s32 found;
+
+    obj = func_003A9CB8__00379EF8(D_005E2710__00379EF8);
+    if (*(s32 *)(obj + 0x8) & 0x10000000)
+        func_0030AD58__00379EF8(obj);
+
+    transform = *(u8 **)(obj + 0x30);
+    pos[0] = *(f32 *)(transform + 0x30);
+    pos[1] = *(f32 *)(transform + 0x34);
+    pos[2] = *(f32 *)(transform + 0x38);
+
+    if (obj != 0) {
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x20C))(
+                obj + *(s16 *)(vt + 0x208))) {
+            vt = *(u8 **)obj;
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+                obj + *(s16 *)(vt + 0x210));
+        } else {
+            obj = 0;
+        }
+    }
+
+    if (obj != 0) {
+        vt = *(u8 **)obj;
+        list = ((u8 *(*)(void *))*(u32 *)(vt + 0x27C))(
+            obj + *(s16 *)(vt + 0x278));
+
+        if (*(u8 **)list != *(u8 **)(list + 0x4)) {
+            limit = 40.0f;
+            distance = 20.0f;
+            vt = *(u8 **)obj;
+            list = ((u8 *(*)(void *))*(u32 *)(vt + 0x27C))(
+                obj + *(s16 *)(vt + 0x278));
+
+            iter = *(u8 **)list;
+            while (iter != *(u8 **)(list + 0x4)) {
+                entry = *(u8 **)iter;
+                obj = *(u8 **)(entry + 0x4);
+
+                if (*(s32 *)(obj + 0x8) & 0x10000000)
+                    func_0030AD58__00379EF8(obj);
+
+                transform = *(u8 **)(obj + 0x30);
+                dx = pos[0] - *(f32 *)(transform + 0x30);
+                dz = pos[2] - *(f32 *)(transform + 0x38);
+                d = EE_SQRT(dx * dx + dz * dz);
+
+                if (distance < d)
+                    distance = d;
+
+                iter += 4;
+                if (limit <= distance) {
+                    distance = 40.0f;
+                    break;
+                }
+            }
+
+            target = EE_DIV(1.0f, distance);
+            goto update;
+        }
+    }
+
+    base = *(u8 **)(self + 0x8);
+    limit = 40.0f;
+    distance = 20.0f;
+    i = 0;
+    found = 0;
+    arr = base;
+
+    if (((s32)((u32)*(u8 **)(self + 0xC) - (u32)base) >> 2) != 0) {
+        do {
+            entry = arr + (i << 2);
+            item = *(u8 **)entry;
+
+            if (*(s8 *)(item + 0x20) != 0 &&
+                *(s32 *)(item + 0x1C) == 4) {
+                found = 1;
+                dx = pos[0] - *(f32 *)(item + 0x10);
+                dz = pos[2] - *(f32 *)(*(u8 **)entry + 0x18);
+                d = EE_SQRT(dx * dx + dz * dz);
+
+                if (distance < d)
+                    distance = d;
+
+                if (limit <= distance) {
+                    found = 0;
+                    distance = 40.0f;
+                    break;
+                }
+            }
+
+            ++i;
+            arr = *(u8 **)(self + 0x8);
+        } while (i < (u32)((s32)((u32)*(u8 **)(self + 0xC) -
+                                  (u32)base) >> 2));
+    }
+
+    if (found) {
+        target = EE_DIV(1.0f, distance);
+    } else {
+        target = pos[1] - func_0037DABC__00379EF8();
+        target = target * 0.0025f;
+        target = target * -0.005999999586f;
+        target = target + 0.01f;
+
+        if (target <= 0.004f)
+            target = 0.004f;
+    }
+
+update:
+    current = *(f32 *)(self + 0xBC);
+    step = 0.0005f;
+
+    if (step < target - current)
+        *(f32 *)(self + 0xBC) = current + step;
+    else if (step < current - target)
+        *(f32 *)(self + 0xBC) = current - step;
+    else
+        *(f32 *)(self + 0xBC) = target;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00379B5C", func_00379EF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

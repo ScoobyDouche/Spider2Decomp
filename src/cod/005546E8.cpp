@@ -1517,7 +1517,212 @@ extern "C" int func_0055665C(Unk0055665C_0* a4) {
     return a4->f4;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+static inline u64 addsh_00556664(u64 a, u64 b)
+{
+    const u64 high = 0x8000800080008000ULL;
+    const u64 low = 0x7FFF7FFF7FFF7FFFULL;
+    u64 sum = ((a & low) + (b & low)) ^ ((a ^ b) & high);
+    u64 overflow = (a ^ sum) & (b ^ sum) & high;
+    u64 mask = (overflow << 1) - (overflow >> 15);
+    u64 limit = low + ((a & high) >> 15);
+    return (sum & ~mask) | (limit & mask);
+}
+
+static inline u64 subsh_00556664(u64 a, u64 b)
+{
+    const u64 high = 0x8000800080008000ULL;
+    const u64 low = 0x7FFF7FFF7FFF7FFFULL;
+    u64 diff = ((a | high) - (b & low)) ^ (~(a ^ b) & high);
+    u64 overflow = (a ^ b) & (a ^ diff) & high;
+    u64 mask = (overflow << 1) - (overflow >> 15);
+    u64 limit = low + ((a & high) >> 15);
+    return (diff & ~mask) | (limit & mask);
+}
+
+static inline void copy_00556664(u8 *dst, u8 *src)
+{
+    u64 lo = *(u64 *)(src + 0x00);
+    u64 hi = *(u64 *)(src + 0x08);
+    *(u64 *)(dst + 0x00) = lo;
+    *(u64 *)(dst + 0x08) = hi;
+}
+
+extern "C" void func_00556664(u8 *self, s32 arg, f32 dt)
+{
+    u64 frame[14] __attribute__((aligned(16)));
+    u8 *sp = (u8 *)frame;
+    u8 *sys = *(u8 **)(self + 0x04);
+    u32 time = *(u32 *)(self + 0x14);
+    u32 rate = *(u8 *)(sys + 0x224);
+    u32 current = *(u8 *)(self + 0x24);
+    u8 *buffers = self + 0x0C;
+    u32 i;
+    u32 j;
+
+    *(u64 *)(sp + 0x40) = 0;
+    *(u64 *)(sp + 0x48) = 0;
+    *(u64 *)(sp + 0x00) = 0;
+    *(u64 *)(sp + 0x08) = 0;
+    *(s32 *)(sp + 0x50) = arg;
+    *(u32 *)(sp + 0x54) = current ^ 1;
+
+    *(u32 *)(self + 0x14) = time + (u32)(s32)(dt * (f32)rate);
+
+    i = 0;
+    if (*(u32 *)(sys + 0x2C) != 0) {
+        do {
+            sys = *(u8 **)(self + 0x04);
+            u8 *list = *(u8 **)(sys + 0x30);
+            u8 *obj = *(u8 **)(list + (i << 2));
+            u8 *vt = *(u8 **)obj;
+            ++i;
+            ((void (*)(void *, void *))*(u32 *)(vt + 0x1C))(
+                obj + *(s16 *)(vt + 0x18), sp + 0x40);
+            sys = *(u8 **)(self + 0x04);
+        } while (i < *(u32 *)(sys + 0x2C));
+    }
+
+    i = 0;
+    if (*(u16 *)(self + 0x20) != 0) {
+        u8 *currentPtr = buffers + (current << 2);
+        u8 *otherPtr = buffers + (*(u32 *)(sp + 0x54) << 2);
+
+        *(u8 **)(sp + 0x58) = currentPtr;
+        *(u8 **)(sp + 0x5C) = buffers;
+        *(u8 **)(sp + 0x60) = otherPtr;
+
+        do {
+            u8 *base = *(u8 **)(*(u8 **)(sp + 0x58));
+            u32 index = (u16)i;
+            u32 offset = (u32)(u16)(index + (index >> 7) + 1) << 4;
+            u8 *src = base + offset;
+
+            if (*(s16 *)(src + 0x08) < 0x7FFF) {
+                u8 *dst = *(u8 **)(*(u8 **)(sp + 0x60)) + offset;
+                u8 *prev = *(u8 **)otherPtr + offset;
+                u64 x0 = *(u64 *)(src + 0x00);
+                u64 x1 = *(u64 *)(src + 0x08);
+                u64 y0 = *(u64 *)(prev + 0x00);
+                u64 y1 = *(u64 *)(prev + 0x08);
+                u64 z0 = *(u64 *)(sp + 0x40);
+                u64 z1 = *(u64 *)(sp + 0x48);
+                u64 r0;
+                u64 r1;
+
+                if (x0 == y0 && x1 == y1) {
+                    r0 = x0;
+                    r1 = x1;
+                } else {
+                    r0 = subsh_00556664(x0, y0);
+                    r1 = subsh_00556664(x1, y1);
+                    r0 = addsh_00556664(r0, x0);
+                    r1 = addsh_00556664(r1, x1);
+                }
+
+                if ((z0 | z1) != 0) {
+                    r0 = addsh_00556664(r0, z0);
+                    r1 = addsh_00556664(r1, z1);
+                }
+
+                *(u64 *)(dst + 0x00) = r0;
+                *(u64 *)(dst + 0x08) = r1;
+            } else if (*(u32 *)(self + 0x14) >= *(u32 *)(self + 0x18)) {
+                u32 active;
+                u32 inactive;
+                u8 *dst;
+
+                *(s32 *)(sp + 0x10) = *(s32 *)(sp + 0x50);
+                sys = *(u8 **)(self + 0x04);
+                active = *(u8 *)(self + 0x24);
+                inactive = active ^ 1;
+
+                j = 0;
+                if (*(u32 *)(sys + 0x24) != 0) {
+                    do {
+                        sys = *(u8 **)(self + 0x04);
+                        u8 *list = *(u8 **)(sys + 0x28);
+                        u8 *obj = *(u8 **)(list + (j << 2));
+                        u8 *vt = *(u8 **)obj;
+                        ++j;
+                        ((void (*)(void *, void *))*(u32 *)(vt + 0x1C))(
+                            obj + *(s16 *)(vt + 0x18), sp + 0x10);
+                        sys = *(u8 **)(self + 0x04);
+                    } while (j < *(u32 *)(sys + 0x24));
+                }
+
+                dst = *(u8 **)(*(u8 **)(sp + 0x5C) + (inactive << 2));
+                copy_00556664(dst + offset, sp + 0x20);
+                dst = *(u8 **)(buffers + (active << 2));
+                copy_00556664(dst + offset, sp + 0x30);
+
+                sys = *(u8 **)(self + 0x04);
+                *(u32 *)(self + 0x18) += *(u16 *)(sys + 0x21A);
+            } else if (i == (u32)*(u16 *)(self + 0x20) - 1) {
+                *(u16 *)(self + 0x20) = (u16)i;
+            }
+
+            ++i;
+        } while (i < *(u16 *)(self + 0x20));
+    }
+
+    if (*(u32 *)(self + 0x14) >= *(u32 *)(self + 0x18)) {
+        sys = *(u8 **)(self + 0x04);
+        u32 count = *(u16 *)(self + 0x20);
+
+        while (count < *(u16 *)(sys + 0x218)) {
+            u32 index = (u16)count;
+            u32 active;
+            u32 inactive;
+            u32 offset;
+            u8 *dst;
+            u32 nextTime;
+            u32 now;
+
+            *(s32 *)(sp + 0x00) = *(s32 *)(sp + 0x50);
+            *(u16 *)(self + 0x20) = (u16)(count + 1);
+            sys = *(u8 **)(self + 0x04);
+            active = *(u8 *)(self + 0x24);
+            inactive = active ^ 1;
+
+            j = 0;
+            if (*(u32 *)(sys + 0x24) != 0) {
+                do {
+                    sys = *(u8 **)(self + 0x04);
+                    u8 *list = *(u8 **)(sys + 0x28);
+                    u8 *obj = *(u8 **)(list + (j << 2));
+                    u8 *vt = *(u8 **)obj;
+                    ++j;
+                    ((void (*)(void *, void *))*(u32 *)(vt + 0x1C))(
+                        obj + *(s16 *)(vt + 0x18), sp);
+                    sys = *(u8 **)(self + 0x04);
+                } while (j < *(u32 *)(sys + 0x24));
+            }
+
+            offset = (u32)(u16)(index + (index >> 7) + 1) << 4;
+            dst = *(u8 **)(buffers + (inactive << 2));
+            copy_00556664(dst + offset, sp + 0x10);
+            dst = *(u8 **)(buffers + (active << 2));
+            copy_00556664(dst + offset, sp + 0x20);
+
+            sys = *(u8 **)(self + 0x04);
+            nextTime = *(u32 *)(self + 0x18) + *(u16 *)(sys + 0x21A);
+            now = *(u32 *)(self + 0x14);
+            *(u32 *)(self + 0x18) = nextTime;
+
+            if (now < nextTime)
+                break;
+
+            count = *(u16 *)(self + 0x20);
+        }
+    }
+
+    *(u8 *)(self + 0x24) = (u8)*(u32 *)(sp + 0x54);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00556664);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00556A6C);
 

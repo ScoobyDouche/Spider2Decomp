@@ -2363,7 +2363,130 @@ extern "C" void *func_0045B678(void *arg0, void *arg1)
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045B678);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_001395AC__0045BA34(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0045BA34(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0045BA34(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0045BA34(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" void *func_0045BA34(void *arg0, void *arg1)
+{
+    u8 *dst = (u8 *)arg0;
+    u8 *src = (u8 *)arg1;
+    u8 *first;
+    u8 *last;
+    u8 *base;
+    u8 *buf;
+    u8 *p;
+    u8 *q;
+    s32 count;
+    s32 capacity;
+    s32 size;
+    s32 bytes;
+    s32 n;
+    s32 i;
+
+    if (src == dst)
+        return dst;
+
+    first = *(u8 **)(src + 0x00);
+    base = *(u8 **)(dst + 0x00);
+    last = *(u8 **)(src + 0x04);
+    count = (s32)(((u32)last - (u32)first) * 0xAAAAAAABU) >> 4;
+    capacity = (s32)(((u32)*(u8 **)(dst + 0x0C) - (u32)base) * 0xAAAAAAABU) >> 4;
+
+    if ((u32)capacity < (u32)count) {
+        if (count != 0) {
+            bytes = (s32)((u32)count * 0x30);
+            if ((u32)bytes > 0x80)
+                buf = (u8 *)func_003C7EA0__0045BA34(bytes);
+            else
+                buf = (u8 *)func_00139810__0045BA34(bytes);
+        } else {
+            buf = 0;
+        }
+
+        p = first;
+        q = buf;
+        while (p != last) {
+            if (q != 0) {
+                for (i = 0; i < 0x30; i += 4)
+                    *(f32 *)(q + i) = *(f32 *)(p + i);
+            }
+            p += 0x30;
+            q += 0x30;
+        }
+
+        last = *(u8 **)(dst + 0x04);
+        p = *(u8 **)(dst + 0x00);
+        q = *(u8 **)(dst + 0x0C);
+        while (p != last)
+            p += 0x30;
+
+        base = *(u8 **)(dst + 0x00);
+        capacity = (s32)(((u32)q - (u32)base) * 0xAAAAAAABU) >> 4;
+        if (base != 0) {
+            bytes = (s32)((u32)capacity * 0x30);
+            if ((u32)bytes > 0x80)
+                func_003C7EF0__0045BA34(base, bytes);
+            else
+                func_001395AC__0045BA34(base, bytes);
+        }
+
+        *(u8 **)(dst + 0x00) = buf;
+        *(u8 **)(dst + 0x0C) = buf + (u32)count * 0x30;
+    } else {
+        size = (s32)(((u32)*(u8 **)(dst + 0x04) - (u32)base) * 0xAAAAAAABU) >> 4;
+
+        if ((u32)size >= (u32)count) {
+            p = first;
+            q = base;
+            for (n = count; n > 0; --n) {
+                for (i = 0; i < 0x30; i += 4)
+                    *(f32 *)(q + i) = *(f32 *)(p + i);
+                p += 0x30;
+                q += 0x30;
+            }
+
+            last = *(u8 **)(dst + 0x04);
+            while (q != last)
+                q += 0x30;
+        } else {
+            n = (s32)((u32)size * 0x30 * 0xAAAAAAABU) >> 4;
+            p = first;
+            q = base;
+            for (; n > 0; --n) {
+                for (i = 0; i < 0x30; i += 4)
+                    *(f32 *)(q + i) = *(f32 *)(p + i);
+                p += 0x30;
+                q += 0x30;
+            }
+
+            q = *(u8 **)(dst + 0x04);
+            base = *(u8 **)(dst + 0x00);
+            last = *(u8 **)(src + 0x04);
+            size = (s32)(((u32)q - (u32)base) * 0xAAAAAAABU) >> 4;
+            first = *(u8 **)(src + 0x00);
+            p = first + (u32)size * 0x30;
+
+            while (p != last) {
+                if (q != 0) {
+                    for (i = 0; i < 0x30; i += 4)
+                        *(f32 *)(q + i) = *(f32 *)(p + i);
+                }
+                p += 0x30;
+                q += 0x30;
+            }
+        }
+    }
+
+    *(u8 **)(dst + 0x04) = *(u8 **)(dst + 0x00) + (u32)count * 0x30;
+    return dst;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045BA34);
+#endif
 
 extern "C" M2C_UNK func_0013A3D0(void *);
 

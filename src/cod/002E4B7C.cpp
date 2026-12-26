@@ -345,7 +345,233 @@ extern "C" s32 func_002E6248(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E4B7C", func_002E6248);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__002E62C4(void *) __asm__("func_0030AD58");
+extern "C" void func_003FC198__002E62C4(void *) __asm__("func_003FC198");
+extern "C" f32 D_005E1010__002E62C4 __asm__("D_005E1010");
+extern "C" f32 D_005E1014__002E62C4 __asm__("D_005E1014");
+extern "C" f32 D_005E101C__002E62C4 __asm__("D_005E101C");
+extern "C" f32 D_005E1020__002E62C4 __asm__("D_005E1020");
+extern "C" f32 D_00683F00__002E62C4[] __asm__("D_00683F00");
+extern "C" f32 D_00683F10__002E62C4[] __asm__("D_00683F10");
+
+extern "C" void func_002E62C4(u8 *p)
+{
+    struct Frame {
+        f32 direction[4];
+        f32 axis[4];
+        f32 temp[4];
+        f32 position[4];
+        f32 scaled[4];
+        f32 vector[4];
+        f32 points[6][3];
+        s32 fieldA8;
+        s32 fieldAC;
+        s32 fieldB0;
+        s32 fieldB4;
+        s32 fieldB8;
+        s32 fieldBC;
+        s8 flags[4];
+        u8 pad[12];
+    } frame;
+
+    u8 *obj;
+    u8 *vt;
+    u8 *v;
+    u8 *state;
+    u8 *dst;
+    s32 negative;
+    s32 mode;
+    s32 action;
+    s32 valid;
+    s32 enabled;
+    s32 kind;
+    f32 x, y, z;
+    f32 a, b, c;
+    f32 scale;
+
+    obj = *(u8 **)(p + 0x00);
+    if (*(s8 *)(obj + 0x92E))
+        *(s8 *)(p + 0xF0) = 1;
+    else
+        *(s8 *)(p + 0xF0) = 0;
+
+    obj = *(u8 **)(p + 0x00);
+    *(s8 *)(obj + 0x92E) = 0;
+
+    vt = *(u8 **)(p + 0x08);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(
+        frame.direction, p + *(s16 *)(vt + 0x90));
+
+    obj = *(u8 **)(p + 0x00);
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__002E62C4(obj);
+
+    v = *(u8 **)(obj + 0x30) + 0x20;
+    frame.axis[0] = *(f32 *)(v + 0x00);
+    frame.axis[1] = *(f32 *)(v + 0x04);
+    frame.axis[2] = *(f32 *)(v + 0x08);
+
+    negative = 1;
+    if (!(frame.direction[0] * frame.axis[0] +
+          frame.direction[1] * frame.axis[1] +
+          frame.direction[2] * frame.axis[2] < 0.0f))
+        negative = 0;
+
+    obj = *(u8 **)(p + 0x00);
+    v = *(u8 **)(obj + 0x16C);
+    vt = *(u8 **)(v + 0x00);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+        v + *(s16 *)(vt + 0x210));
+
+    state = *(u8 **)(obj + 0x44);
+    mode = *(s32 *)(state + 0x18C0);
+    action = *(s32 *)(state + 0x18C4);
+
+    valid = 0;
+    if (mode == 3 || mode == 5 || mode == 7 || mode == 4)
+        valid = 1;
+
+    *(s8 *)(p + 0x100) = negative && valid;
+
+    obj = *(u8 **)(p + 0x00);
+    enabled = *(s8 *)(state + 0x1ED1);
+    kind = *(s32 *)(obj + 0xA9C);
+
+    valid = 0;
+    if (enabled && action == 2 && kind == 1)
+        valid = *(s8 *)(state + 0x1EDF) == 0;
+
+    *(s8 *)(p + 0x101) = valid != 0;
+    *(s8 *)(p + 0xAD) = *(s8 *)(p + 0x100) ||
+                         *(s8 *)(p + 0x101);
+
+    if (!*(s8 *)(p + 0xAD))
+        return;
+
+    if (*(s8 *)(p + 0x100))
+        *(f32 *)(p + 0xB0) = D_005E101C__002E62C4;
+    else
+        *(f32 *)(p + 0xB0) = D_005E1020__002E62C4;
+
+    *(s32 *)(p + 0xB4) = 0;
+
+    if (*(s8 *)(p + 0x100)) {
+        vt = *(u8 **)(p + 0x08);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x7C))(
+            frame.temp, p + *(s16 *)(vt + 0x78));
+
+        dst = p + 0xB8;
+        x = frame.temp[0];
+        y = frame.temp[1];
+        *(f32 *)(dst + 0x00) = x;
+        *(f32 *)(dst + 0x04) = y;
+        *(f32 *)(dst + 0x08) = frame.temp[2];
+    } else {
+        dst = p + 0xB8;
+        vt = *(u8 **)(p + 0x08);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x8C))(
+            frame.position, p + *(s16 *)(vt + 0x88));
+
+        vt = *(u8 **)(p + 0x08);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(
+            frame.vector, p + *(s16 *)(vt + 0x90));
+
+        scale = D_005E1010__002E62C4;
+        x = scale * frame.vector[0];
+        y = scale * frame.vector[1];
+        z = scale * frame.vector[2];
+
+        a = frame.position[0] - x;
+        frame.scaled[0] = x;
+        frame.scaled[1] = y;
+        frame.scaled[2] = z;
+        b = frame.position[1] - y;
+        c = frame.position[2] - z;
+
+        *(f32 *)(dst + 0x00) = a;
+        frame.temp[0] = a;
+        frame.temp[2] = c;
+        frame.temp[1] = b;
+        *(f32 *)(dst + 0x04) = b;
+        *(f32 *)(dst + 0x08) = frame.temp[2];
+
+        vt = *(u8 **)(p + 0x08);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x9C))(
+            frame.position, p + *(s16 *)(vt + 0x98));
+
+        scale = D_005E1014__002E62C4;
+        x = scale * frame.position[0];
+        y = scale * frame.position[1];
+        z = scale * frame.position[2];
+
+        a = *(f32 *)(dst + 0x00) - x;
+        frame.temp[0] = x;
+        frame.temp[1] = y;
+        frame.temp[2] = z;
+        *(f32 *)(dst + 0x00) = a;
+        b = *(f32 *)(dst + 0x04);
+        c = *(f32 *)(dst + 0x08);
+        *(f32 *)(dst + 0x04) = b - y;
+        *(f32 *)(dst + 0x08) = c - frame.temp[2];
+    }
+
+    x = D_00683F10__002E62C4[0];
+    a = D_00683F00__002E62C4[0];
+    z = D_00683F10__002E62C4[2];
+    y = D_00683F10__002E62C4[1];
+    b = D_00683F00__002E62C4[1];
+    c = D_00683F00__002E62C4[2];
+
+    frame.points[4][0] = x;
+    frame.points[4][1] = y;
+    frame.points[4][2] = z;
+    frame.points[5][1] = b;
+    frame.points[0][0] = x;
+    frame.points[0][1] = y;
+    frame.points[0][2] = z;
+    frame.points[1][0] = x;
+    frame.points[1][1] = y;
+    frame.points[1][2] = z;
+    frame.points[3][1] = b;
+    frame.points[2][0] = x;
+    frame.points[2][1] = y;
+    frame.points[2][2] = z;
+    frame.points[5][0] = a;
+    frame.points[5][2] = c;
+    frame.flags[2] = 0;
+    frame.flags[3] = 0;
+    frame.flags[0] = 0;
+    frame.flags[1] = 0;
+    frame.fieldB8 = 0;
+    frame.fieldBC = 0;
+    frame.fieldAC = 0;
+    frame.points[3][0] = a;
+    frame.points[3][2] = c;
+    frame.fieldA8 = 0;
+    frame.fieldB0 = 0;
+
+    vt = *(u8 **)(p + 0x08);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x8C))(
+        frame.temp, p + *(s16 *)(vt + 0x88));
+
+    a = *(f32 *)(p + 0xB8);
+    x = frame.temp[0];
+    y = frame.temp[1];
+    z = frame.temp[2];
+    frame.points[0][0] = x;
+    frame.points[0][1] = y;
+    frame.points[0][2] = z;
+    frame.points[1][0] = a;
+    frame.points[1][1] = *(f32 *)(dst + 0x04);
+    frame.points[1][2] = *(f32 *)(dst + 0x08);
+
+    func_003FC198__002E62C4(frame.points);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E4B7C", func_002E62C4);
+#endif
 
 /* m2c --context */
 extern "C" f32 func_002E3DBC__002E6714(void *, f32) __asm__("func_002E3DBC");

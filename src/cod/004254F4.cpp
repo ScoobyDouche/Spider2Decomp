@@ -259,7 +259,71 @@ extern "C" void *func_004257C0(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_004257C0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0042A3BC__004258E4(s32) __asm__("func_0042A3BC");
+extern "C" void func_0042E080__004258E4(void *, s32) __asm__("func_0042E080");
+extern "C" void func_0055D22C__004258E4(s32) __asm__("func_0055D22C");
+extern "C" void func_0056AFE8__004258E4(void *) __asm__("func_0056AFE8");
+extern "C" u8 D_00687220__004258E4[] __asm__("D_00687220");
+
+extern "C" void func_004258E4(s32 arg)
+{
+    u8 *obj;
+    u8 *base;
+    s32 index;
+    s32 slot;
+
+    func_0042A3BC__004258E4(arg);
+
+    obj = (u8 *)arg;
+    base = D_00687220__004258E4;
+    index = (s32)((u32)(arg - *(s32 *)(base + 0x10770)) * 0xFA86FE2Du) >> 4;
+    slot = *(s32 *)(base + 0x10748 + index * 4);
+
+    if (*(s32 *)(base + 0x10774) == 1) {
+        s32 i = 0;
+        do {
+            u8 *cur = *(u8 **)(base + 0x10720 + i * 4);
+            func_0056AFE8__004258E4(cur);
+            *(s32 *)(cur + 0x1A4C) = 0;
+            func_0055D22C__004258E4(*(s32 *)(cur + 0x440));
+            func_0042E080__004258E4(cur, 2);
+            i++;
+        } while (i < *(s32 *)(base + 0x10774));
+
+        for (i = 0; i < 10; i++) {
+            *(s32 *)(base + 0x10748 + i * 4) = i;
+            *(s32 *)(base + 0x10720 + i * 4) = *(s32 *)(base + 0x10770) + i * 0x1A50;
+        }
+        *(s32 *)(base + 0x10774) = 0;
+    } else {
+        s32 count;
+        s32 start;
+        s32 removed;
+        s32 last;
+        s32 lastIndex;
+
+        func_0056AFE8__004258E4(obj);
+        *(s32 *)(obj + 0x1A4C) = 0;
+        func_0055D22C__004258E4(*(s32 *)(obj + 0x440));
+        func_0042E080__004258E4(obj, 2);
+
+        count = *(s32 *)(base + 0x10774) - 1;
+        start = *(s32 *)(base + 0x10770);
+        *(s32 *)(base + 0x10774) = count;
+        removed = *(s32 *)(base + 0x10720 + slot * 4);
+        last = *(s32 *)(base + 0x10720 + count * 4);
+        *(s32 *)(base + 0x10720 + slot * 4) = last;
+        lastIndex = (s32)((u32)(last - start) * 0xFA86FE2Du) >> 4;
+        *(s32 *)(base + 0x10720 + *(s32 *)(base + 0x10774) * 4) = removed;
+        *(s32 *)(base + 0x10748 + index * 4) = *(s32 *)(base + 0x10774);
+        *(s32 *)(base + 0x10748 + lastIndex * 4) = slot;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_004258E4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 130/130 seeds, cover 0.91 */

@@ -1057,7 +1057,154 @@ extern "C" s32 func_00438F04(void *arg0, void *arg1, void *arg2, void *arg3, voi
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_00438F04);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00698488__00439218[] __asm__("D_00698488");
+extern "C" void func_00433304__00439218(void *, void *, void *, void *) __asm__("func_00433304");
+extern "C" s32 func_004386D8__00439218(void *, void *, void *, void *, f32) __asm__("func_004386D8");
+extern "C" s32 func_00438964__00439218(void *, void *, void *, void *, void *, f32, f32) __asm__("func_00438964");
+
+extern "C" s32 func_00439218(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, f32 radius)
+{
+    u8 frame[0x100] __attribute__((aligned(16)));
+    u8 *start = (u8 *)a0;
+    u8 *end = (u8 *)a1;
+    u8 *base = (u8 *)a2;
+    u8 *tip = (u8 *)a3;
+    u8 *normal = (u8 *)a5;
+    u8 *points = frame + 0x10;
+    f32 x = *(f32 *)(tip + 0x00) - *(f32 *)(base + 0x00);
+    f32 y = *(f32 *)(tip + 0x04) - *(f32 *)(base + 0x04);
+    *(u8 **)(frame + 0x94) = (u8 *)a4;
+    f32 z = *(f32 *)(tip + 0x08) - *(f32 *)(base + 0x08);
+    f32 length = EE_SQRT(x * x + y * y + z * z);
+
+    *(f32 *)(frame + 0x00) = x;
+    *(f32 *)(frame + 0x04) = y;
+    *(f32 *)(frame + 0x08) = z;
+
+    if (length < 9.999999747e-05f) {
+        *(f32 *)(frame + 0x00) = *(f32 *)(D_00698488__00439218 + 0x00);
+        *(f32 *)(frame + 0x04) = *(f32 *)(D_00698488__00439218 + 0x04);
+        *(f32 *)(frame + 0x08) = *(f32 *)(D_00698488__00439218 + 0x08);
+    } else {
+        f32 scale = EE_DIV(1.0f, length);
+        *(f32 *)(frame + 0x08) = z * scale;
+        *(f32 *)(frame + 0x00) = x * scale;
+        *(f32 *)(frame + 0x04) = y * scale;
+    }
+
+    *(f32 *)(frame + 0x60) = *(f32 *)(end + 0x00) - *(f32 *)(start + 0x00);
+    *(f32 *)(frame + 0x64) = *(f32 *)(end + 0x04) - *(f32 *)(start + 0x04);
+    *(f32 *)(frame + 0x68) = *(f32 *)(end + 0x08) - *(f32 *)(start + 0x08);
+
+    f32 radiusSq = radius * radius;
+    s32 count = func_00438964__00439218(start, frame + 0x60, base, frame, points, radius, length) != 0;
+    *(s32 *)(frame + 0x98) = 0;
+
+    count += func_004386D8__00439218(start, end, base, points + count * 12, radius);
+    count += func_004386D8__00439218(start, end, tip, points + count * 12, radius);
+
+    s32 i;
+    for (i = 0; i < count; ++i) {
+        u8 *point = points + i * 12;
+        func_00433304__00439218(base, tip, point, frame + 0x90);
+
+        f32 bx = *(f32 *)(base + 0x00);
+        f32 by = *(f32 *)(base + 0x04);
+        f32 bz = *(f32 *)(base + 0x08);
+        f32 dx = *(f32 *)(tip + 0x00) - bx;
+        f32 dy = *(f32 *)(tip + 0x04) - by;
+        f32 dz = *(f32 *)(tip + 0x08) - bz;
+        f32 t = *(f32 *)(frame + 0x90);
+        f32 tx = t * dx;
+        f32 ty = t * dy;
+
+        *(f32 *)(frame + 0x80) = dx;
+        *(f32 *)(frame + 0x84) = dy;
+
+        f32 cx = bx + tx;
+        f32 tz = t * dz;
+        f32 cy = by + ty;
+
+        *(f32 *)(frame + 0x70) = tx;
+        *(f32 *)(frame + 0x74) = ty;
+
+        f32 cz = bz + tz;
+
+        *(f32 *)(frame + 0x78) = tz;
+        *(f32 *)(frame + 0x88) = dz;
+        *(f32 *)(frame + 0x60) = cx;
+        *(f32 *)(frame + 0x64) = cy;
+        *(f32 *)(frame + 0x68) = cz;
+
+        f32 vz = cz - *(f32 *)(point + 0x08);
+        f32 vx = cx - *(f32 *)(point + 0x00);
+        f32 vy = cy - *(f32 *)(point + 0x04);
+
+        *(f32 *)(frame + 0x78) = vz;
+        f32 distanceSq = vx * vx + vy * vy + vz * vz;
+        *(f32 *)(frame + 0x70) = vx;
+        f32 error = distanceSq - radiusSq;
+        if (error < 0.0f)
+            error = -error;
+        *(f32 *)(frame + 0x74) = vy;
+
+        if (error < 0.009999999776f) {
+            f32 sx = *(f32 *)(start + 0x00) - *(f32 *)(point + 0x00);
+            f32 sy = *(f32 *)(start + 0x04) - *(f32 *)(point + 0x04);
+            f32 sz = *(f32 *)(start + 0x08) - *(f32 *)(point + 0x08);
+
+            *(f32 *)(frame + 0x70) = sx;
+            f32 startSq = sx * sx + sy * sy + sz * sz;
+            *(f32 *)(frame + 0x74) = sy;
+            *(f32 *)(frame + 0x78) = sz;
+
+            if (startSq < 3.402823466e+38f) {
+                f32 px = *(f32 *)(point + 0x00);
+                f32 nz = *(f32 *)(point + 0x08) - cz;
+                f32 nx = px - cx;
+                *(s32 *)(frame + 0x98) = 1;
+
+                f32 py = *(f32 *)(point + 0x04);
+                f32 pz = *(f32 *)(point + 0x08);
+                u8 *out = *(u8 **)(frame + 0x94);
+
+                *(f32 *)(out + 0x08) = pz;
+                *(f32 *)(out + 0x04) = py;
+                *(f32 *)(out + 0x00) = px;
+
+                f32 ny = py - cy;
+                *(f32 *)(frame + 0x70) = nx;
+                *(f32 *)(normal + 0x00) = nx;
+                *(f32 *)(normal + 0x04) = ny;
+                *(f32 *)(normal + 0x08) = nz;
+                *(f32 *)(frame + 0x74) = ny;
+                *(f32 *)(frame + 0x78) = nz;
+            }
+        }
+    }
+
+    if (*(s32 *)(frame + 0x98) == 0)
+        return 0;
+
+    f32 nx = *(f32 *)(normal + 0x00);
+    f32 ny = *(f32 *)(normal + 0x04);
+    f32 nz = *(f32 *)(normal + 0x08);
+    f32 normalSq = nx * nx + ny * ny + nz * nz;
+
+    if (9.99999944e-11f < normalSq) {
+        f32 scale = EE_DIV(1.0f, EE_SQRT(normalSq));
+        *(f32 *)(normal + 0x08) = nz * scale;
+        *(f32 *)(normal + 0x00) = nx * scale;
+        *(f32 *)(normal + 0x04) = ny * scale;
+    }
+
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_00439218);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -2698,7 +2698,115 @@ extern "C" s32 *func_00409798(void *arg0, void *arg1)
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00409798);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void func_00409398__00409BA4(void *, void *) __asm__("func_00409398");
+extern "C" void func_004095D4__00409BA4(void *, void *, void *) __asm__("func_004095D4");
+extern "C" u8 *func_00409798__00409BA4(void *, void *) __asm__("func_00409798");
+extern "C" u8 D_005F23B0__00409BA4[] __asm__("D_005F23B0");
+extern "C" u8 D_005F2388__00409BA4[] __asm__("D_005F2388");
+
+struct Locals_00409BA4 {
+    f32 v[4];
+    u8 *head;
+    u8 *result;
+};
+
+extern "C" s32 func_00409BA4(s32 a0, s32 a1) {
+    Locals_00409BA4 s;
+    u8 **list = (u8 **)a0;
+    u8 *node;
+    u8 *obj;
+    u8 *n;
+
+    s.result = 0;
+    node = *list;
+    while (node != 0) {
+        s.head = 0;
+        obj = *(u8 **)node;
+        while (obj != 0) {
+            if (*(s32 *)(obj + 0x164) != 0) {
+                func_00409398__00409BA4(&s, obj);
+                u8 *pool = D_005F23B0__00409BA4;
+                n = *(u8 **)(pool + 4);
+                if (n != 0) {
+                    *(u8 **)(pool + 4) = *(u8 **)n;
+                } else if (*(s32 *)(pool + 0x18) != 0 || *(s32 *)(pool + 0x14) <= 0) {
+                    s32 per = *(s32 *)(pool + 0x10);
+                    s32 esize = *(s32 *)(pool + 8);
+                    u8 *alloc = *(u8 **)(pool + 0x1C);
+                    s32 al = *(s32 *)(pool + 0xC);
+                    u8 *vt = *(u8 **)(alloc + 4);
+                    u8 *mem = ((u8 *(*)(void *, s32, s32))*(u32 *)(vt + 0xC))(alloc + *(s16 *)(vt + 8), esize * per + al + 4, al);
+                    u8 *data = mem + 4;
+                    *(u8 **)mem = *(u8 **)pool;
+                    *(u8 **)pool = mem;
+                    s32 align = *(s32 *)(pool + 0xC);
+                    s32 count = *(s32 *)(pool + 0x10);
+                    s32 stride = *(s32 *)(pool + 8);
+                    u8 *oldFree = *(u8 **)(pool + 4);
+                    u8 *first = (u8 *)(((u32)data & -align) + align);
+                    u8 *p = first;
+                    s32 i;
+                    for (i = count - 1; i > 0; i--) {
+                        u8 *next = p + stride;
+                        *(u8 **)p = next;
+                        p = next;
+                    }
+                    *(u8 **)p = oldFree;
+                    s32 blocks = *(s32 *)(pool + 0x14);
+                    *(u8 **)(pool + 4) = first;
+                    *(s32 *)(pool + 0x14) = blocks + 1;
+                    n = *(u8 **)(pool + 4);
+                    *(u8 **)(pool + 4) = *(u8 **)n;
+                } else {
+                    n = 0;
+                }
+                *(u8 **)(n + 0x10) = s.head;
+                *(f32 *)(n + 0x0) = s.v[0];
+                *(f32 *)(n + 0x4) = s.v[1];
+                *(f32 *)(n + 0xC) = s.v[3];
+                *(f32 *)(n + 0x8) = s.v[2];
+                *(u8 **)(n + 0x14) = obj;
+                s.head = n;
+            }
+            obj = *(u8 **)(obj + 0x15C);
+        }
+        func_004095D4__00409BA4(node, &s.head, (void *)a1);
+        if (*(s32 *)node != 0) {
+            u8 *r = func_00409798__00409BA4(node, &s.head);
+            u8 **pp = &s.result;
+            while (*pp != 0) {
+                pp = (u8 **)(*pp + 4);
+            }
+            *pp = r;
+        } else {
+            u8 *cur = s.head;
+            while (cur != 0) {
+                u8 *next = *(u8 **)(cur + 0x10);
+                *(u8 **)cur = *(u8 **)(D_005F23B0__00409BA4 + 4);
+                *(u8 **)(D_005F23B0__00409BA4 + 4) = cur;
+                cur = next;
+            }
+            s.head = 0;
+        }
+        node = *(u8 **)(node + 4);
+    }
+    {
+        u8 *cur = *list;
+        while (cur != 0) {
+            u8 *next = *(u8 **)(cur + 4);
+            *(u8 **)cur = *(u8 **)(D_005F2388__00409BA4 + 4);
+            *(u8 **)(D_005F2388__00409BA4 + 4) = cur;
+            cur = next;
+        }
+    }
+    *list = 0;
+    return (s32)s.result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00409BA4);
+#endif
 
 extern "C" void func_00409E10(void) {
 }
@@ -2941,7 +3049,192 @@ extern "C" void func_0040A1A8(int *param_1,int *param_2) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" u8 D_005F2388__0040A1F4[] __asm__("D_005F2388");
+extern "C" void func_00408EE8__0040A1F4(void *) __asm__("func_00408EE8");
+extern "C" void func_004090C0__0040A1F4(void *, s32, f32, f32) __asm__("func_004090C0");
+extern "C" void func_00409284__0040A1F4(void *, void *) __asm__("func_00409284");
+extern "C" u8 *func_00409BA4__0040A1F4(u8 **, u8 **) __asm__("func_00409BA4");
+extern "C" void func_00409E18__0040A1F4(void *, f32) __asm__("func_00409E18");
+extern "C" void func_00409F28__0040A1F4(void *) __asm__("func_00409F28");
+extern "C" void func_0040A024__0040A1F4(void *) __asm__("func_0040A024");
+extern "C" void func_0040A1A8__0040A1F4(void *, void *) __asm__("func_0040A1A8");
+
+struct LocalLists {
+    u8 *s0;
+    u8 *s1;
+    u8 *s2;
+};
+
+extern "C" void func_0040A1F4(void *arg0, f32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    LocalLists lists;
+    u8 *pool = D_005F2388__0040A1F4;
+    u8 *node;
+    u8 *p;
+    u8 *q;
+    u8 *tail;
+    s32 iter;
+
+    lists.s0 = 0;
+    func_0040A1A8__0040A1F4(self, &lists.s0);
+    lists.s2 = 0;
+
+    node = *(u8 **)(pool + 0x04);
+    if (node != 0) {
+        *(u8 **)(pool + 0x04) = *(u8 **)(node + 0x00);
+    } else if (*(s32 *)(pool + 0x18) != 0 || *(s32 *)(pool + 0x14) <= 0) {
+        u32 count = *(u32 *)(pool + 0x10);
+        u32 stride = *(u32 *)(pool + 0x08);
+        u8 *allocator = *(u8 **)(pool + 0x1C);
+        u32 alignment = *(u32 *)(pool + 0x0C);
+        u8 *vt = *(u8 **)(allocator + 0x04);
+        u8 *block = ((u8 *(*)(void *, u32))*(u32 *)(vt + 0x0C))(
+            allocator + *(s16 *)(vt + 0x08),
+            stride * count + alignment + 4U);
+        u8 *first;
+        u8 *oldHead;
+        s32 remaining;
+
+        *(u8 **)(block + 0x00) = *(u8 **)(pool + 0x00);
+        *(u8 **)(pool + 0x00) = block;
+
+        alignment = *(u32 *)(pool + 0x0C);
+        count = *(u32 *)(pool + 0x10);
+        stride = *(u32 *)(pool + 0x08);
+        oldHead = *(u8 **)(pool + 0x04);
+        first = (u8 *)(((u32)(block + 4) & (0U - alignment)) + alignment);
+        p = first;
+        remaining = (s32)(count - 1U);
+        if (remaining > 0) {
+            do {
+                q = p + stride;
+                remaining--;
+                *(u8 **)(p + 0x00) = q;
+                p = q;
+            } while (remaining != 0);
+        }
+        *(u8 **)(p + 0x00) = oldHead;
+        *(u8 **)(pool + 0x04) = first;
+        *(s32 *)(pool + 0x14) = *(s32 *)(pool + 0x14) + 1;
+        node = *(u8 **)(pool + 0x04);
+        *(u8 **)(pool + 0x04) = *(u8 **)(node + 0x00);
+    } else {
+        node = 0;
+    }
+
+    p = *(u8 **)(self + 0x00);
+    iter = 0;
+    *(s32 *)(node + 0x48) = 0;
+    *(s32 *)(node + 0x4C) = 0;
+    *(u8 **)(node + 0x00) = p;
+    *(s32 *)(node + 0x10) = 0;
+    *(s32 *)(node + 0x50) = 0;
+    *(u8 **)(node + 0x04) = 0;
+    *(f32 *)(node + 0x08) = arg1;
+    *(f32 *)(node + 0x0C) = arg1;
+    *(s32 *)(node + 0x54) = 0;
+    *(s32 *)(node + 0x58) = 0;
+    lists.s1 = node;
+
+    do {
+        s32 nextIter = iter + 1;
+
+        func_0040A024__0040A1F4(lists.s1);
+
+        p = lists.s1;
+        if (p != 0) {
+            f32 eps = 0.00025f;
+            do {
+                f32 val;
+                f32 minVal = 0.01f;
+
+                if (*(f32 *)(p + 0x08) < 0.0f) {
+                    *(f32 *)(p + 0x08) = 0.0f;
+                }
+                if (*(s32 *)(p + 0x10) == 0) {
+                    *(f32 *)(p + 0x08) = *(f32 *)(p + 0x0C);
+                }
+                val = *(f32 *)(p + 0x08) + eps;
+                *(f32 *)(p + 0x08) = val;
+                if (val < minVal && *(s32 *)(p + 0x50) == 0) {
+                    *(f32 *)(p + 0x08) = minVal;
+                }
+                if (*(f32 *)(p + 0x0C) < *(f32 *)(p + 0x08)) {
+                    *(f32 *)(p + 0x08) = *(f32 *)(p + 0x0C);
+                }
+                *(f32 *)(p + 0x0C) = *(f32 *)(p + 0x0C) - *(f32 *)(p + 0x08);
+                p = *(u8 **)(p + 0x04);
+            } while (p != 0);
+        }
+
+        p = func_00409BA4__0040A1F4(&lists.s1, &lists.s2);
+        iter = nextIter;
+        lists.s1 = p;
+
+        while (p != 0) {
+            func_004090C0__0040A1F4(*(u8 **)(p + 0x00), nextIter, *(f32 *)(p + 0x08), *(f32 *)(p + 0x0C));
+            q = *(u8 **)(p + 0x00);
+            while (q != 0) {
+                func_00409284__0040A1F4(q, *(u8 **)(p + 0x00));
+                q = *(u8 **)(q + 0x15C);
+            }
+            *(s32 *)(p + 0x54) = *(s32 *)(p + 0x54) + 1;
+            p = *(u8 **)(p + 0x04);
+        }
+    } while (lists.s1 != 0 && iter < 4);
+
+    p = lists.s1;
+    *(u8 **)(self + 0x00) = 0;
+    while (p != 0) {
+        func_00409F28__0040A1F4(*(u8 **)(p + 0x00));
+        tail = self;
+        if (*(u8 **)(self + 0x00) != 0) {
+            do {
+                u8 *cur = *(u8 **)(tail + 0x00);
+                tail = cur + 0x15C;
+            } while (*(u8 **)(tail + 0x00) != 0);
+        }
+        *(u8 **)(tail + 0x00) = *(u8 **)(p + 0x00);
+        p = *(u8 **)(p + 0x04);
+    }
+
+    func_00408EE8__0040A1F4(lists.s2);
+
+    tail = self;
+    if (*(u8 **)(self + 0x00) != 0) {
+        do {
+            u8 *cur = *(u8 **)(tail + 0x00);
+            tail = cur + 0x15C;
+        } while (*(u8 **)(tail + 0x00) != 0);
+    }
+    *(u8 **)(tail + 0x00) = lists.s2;
+
+    p = lists.s1;
+    while (p != 0) {
+        q = *(u8 **)(p + 0x04);
+        *(u8 **)(p + 0x00) = *(u8 **)(pool + 0x04);
+        *(u8 **)(pool + 0x04) = p;
+        p = q;
+    }
+
+    lists.s1 = 0;
+    tail = self;
+    if (*(u8 **)(self + 0x00) != 0) {
+        do {
+            u8 *cur = *(u8 **)(tail + 0x00);
+            tail = cur + 0x15C;
+        } while (*(u8 **)(tail + 0x00) != 0);
+    }
+    *(u8 **)(tail + 0x00) = lists.s0;
+
+    func_00409E18__0040A1F4(*(u8 **)(self + 0x00), arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A1F4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A5A8);
 
