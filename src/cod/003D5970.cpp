@@ -1800,7 +1800,95 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D9280);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D92B0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.92 (structured inputs) */
+extern "C" void func_001395AC__003D9864(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003D9864(u32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__003D9864(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003D9864(void *) __asm__("func_003C7EF0");
+extern "C" f32 D_006611E8__003D9864 __asm__("D_006611E8");
+
+/* a thing's box, seen from above */
+struct Box_003D9864 {
+    s32 id;
+    f32 low[3], high[3];
+};
+struct Boxes_003D9864 {
+    Box_003D9864 *first, *last;
+    s32 pad8;
+    Box_003D9864 *room;
+};
+struct Grid_003D9864 {
+    s32 pad0[3];
+    f32 corner[3];
+    s32 pad18[9];
+    f32 scale[3], size[3];
+    s32 side;
+};
+static inline void free_003D9864(Boxes_003D9864 *v) {
+    s32 size;
+    if (v->first == 0) return;
+    size = (v->room - v->first) * sizeof(Box_003D9864);
+    if ((u32)size > 0x80) func_003C7EF0__003D9864(v->first);
+    else func_001395AC__003D9864(v->first, size);
+}
+/* one more box in a cell, whose list doubles when full */
+static inline void push_003D9864(Boxes_003D9864 *v, Box_003D9864 *box) {
+    Box_003D9864 *old, *fresh, *to, *from;
+    s32 n;
+    if (v->last != v->room) {
+        if (v->last != 0) *v->last = *box;
+        v->last++;
+        return;
+    }
+    old = v->last;
+    n = old - v->first;
+    n += n != 0 ? n : 1;
+    fresh = 0;
+    if (n != 0) fresh = (Box_003D9864 *)((u32)(n * 0x1C) > 0x80 ? func_003C7EA0__003D9864(n * 0x1C) : func_00139810__003D9864(n * 0x1C));
+    to = fresh;
+    for (from = v->first; from != old; from++) {
+        if (to != 0) *to = *from;
+        to++;
+    }
+    if (to != 0) *to = *box;
+    to++;
+    free_003D9864(v);
+    v->first = fresh;
+    v->last = to;
+    v->room = fresh + n;
+}
+/* the column or row a place falls in, kept inside the grid */
+static inline s16 cell_003D9864(Grid_003D9864 *g, f32 *at, s32 axis) {
+    f32 x = at[axis] - g->corner[axis];
+    if (x < 0.0f) x = D_006611E8__003D9864;
+    else if (g->size[axis] <= x) x = g->size[axis];
+    return (s16)(s32)((f32)g->side * x * g->scale[axis]);
+}
+/* sorts boxes into the cells they touch; says how many cells a box took, and how full the cells are */
+extern "C" void func_003D9864(Grid_003D9864 *grid, Boxes_003D9864 *boxes, Boxes_003D9864 *cells, f32 *full, f32 *spread) {
+    s32 count = boxes->last - boxes->first, total = 0, x, z, x0, x1, z0, z1;
+    u32 i;
+
+    for (i = 0; i < (u32)(boxes->last - boxes->first); i++) {
+        x0 = cell_003D9864(grid, boxes->first[i].low, 0);
+        z0 = cell_003D9864(grid, boxes->first[i].low, 2);
+        x1 = cell_003D9864(grid, boxes->first[i].high, 0);
+        z1 = cell_003D9864(grid, boxes->first[i].high, 2);
+        for (z = z0; z <= z1; z++) {
+            for (x = x0; x <= x1; x++) {
+                push_003D9864(cells + (grid->side * z + x), boxes->first + i);
+                total++;
+            }
+        }
+    }
+    if (spread != 0) *spread = EE_DIV((f32)total, (f32)count);
+    if (full != 0) *full = EE_DIV((f32)total, (f32)(grid->side * grid->side));
+    free_003D9864(boxes);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D9864);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

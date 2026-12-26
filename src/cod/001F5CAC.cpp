@@ -1,7 +1,201 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 124/124 seeds, cover 0.94; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" f32 func_00104244__001F5CAC(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104D80__001F5CAC(void *, s32) __asm__("func_00104D80");
+extern "C" s32 func_00123D8C__001F5CAC(s32, s32) __asm__("func_00123D8C");
+extern "C" u8 *func_00123F10__001F5CAC(s32, s32) __asm__("func_00123F10");
+extern "C" s32 func_00124310__001F5CAC(s32, void *, void *) __asm__("func_00124310");
+extern "C" s32 func_001244B4__001F5CAC(s32, void *) __asm__("func_001244B4");
+extern "C" f32 *func_00159C28__001F5CAC(void *) __asm__("func_00159C28");
+extern "C" f32 *func_00159C7C__001F5CAC(void *) __asm__("func_00159C7C");
+extern "C" s32 func_001E6398__001F5CAC(void *, s32) __asm__("func_001E6398");
+extern "C" void func_001E63E8__001F5CAC(void *, s32, void *, s32, void *, f32, f32) __asm__("func_001E63E8");
+extern "C" void func_001E6994__001F5CAC(void *, s32) __asm__("func_001E6994");
+extern "C" s32 func_001E6A5C__001F5CAC(void *, void *) __asm__("func_001E6A5C");
+extern "C" s32 func_001EAC0C__001F5CAC(void *, s32) __asm__("func_001EAC0C");
+extern "C" u8 *func_001FD8BC__001F5CAC(void *, void *) __asm__("func_001FD8BC");
+extern "C" void func_001FF8D8__001F5CAC(void *, void *, void *, s32, s32, void *, void *, void *, f32, f32, f32) __asm__("func_001FF8D8");
+extern "C" f32 func_003225EC__001F5CAC(void *, s32) __asm__("func_003225EC");
+extern "C" void *func_003C7EA0__001F5CAC(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001F5CAC(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FFA8__001F5CAC(void *) __asm__("func_0040FFA8");
+extern "C" void func_00457AB0__001F5CAC(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001F5CAC(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__001F5CAC(void) __asm__("func_0058E6C8");
+extern "C" f32 D_005E05AC__001F5CAC __asm__("D_005E05AC");
+extern "C" f32 D_005E0604__001F5CAC __asm__("D_005E0604");
+extern "C" u8 D_006307B8__001F5CAC[] __asm__("D_006307B8");
+extern "C" u8 D_006321B8__001F5CAC[] __asm__("D_006321B8");
+extern "C" f32 D_00632B38__001F5CAC __asm__("D_00632B38");
+extern "C" f32 D_00632B3C__001F5CAC __asm__("D_00632B3C");
+extern "C" f32 D_00632B40__001F5CAC __asm__("D_00632B40");
+extern "C" f32 D_00632B44__001F5CAC __asm__("D_00632B44");
+extern "C" f32 D_00681F40__001F5CAC[] __asm__("D_00681F40");
+extern "C" f32 D_00681F60__001F5CAC[] __asm__("D_00681F60");
+
+static inline void put_001F5CAC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_001F5CAC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_001F5CAC(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline s32 with_001F5CAC(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001F5CAC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_mine_001F5CAC(u8 *o, s32 slot, void *x) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((s32 (*)(void *, void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+struct Work_001F5CAC {
+    union {
+        f32 sum[4];
+        s8 yes;
+    } a;
+    union {
+        f32 part[4];
+        s8 no;
+    } b;
+    f32 zero[4];
+    s32 one[4], two[4];
+    f32 side[4], up[4];
+};
+#define ALL_001F5CAC (*(u8 **)(self + 0x100))
+#define SEEN_001F5CAC (*(s32 *)(ALL_001F5CAC + 0x32C))
+#define HAND_001F5CAC(i) (*(u8 **)(ALL_001F5CAC + (i) * 0x38 + 0x2D4))
+/* starts over: lets go of both hands, and goes on to the next state */
+static inline s32 begin_001F5CAC(u8 *self, Work_001F5CAC *f) {
+    u8 *o, *next;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        if (func_001E6398__001F5CAC(ALL_001F5CAC, i) != 0) func_001E6994__001F5CAC(ALL_001F5CAC, i);
+        self[0x125 + i] = 0;
+        ALL_001F5CAC[i * 0x38 + 0x2F0] = 0;
+    }
+    *(s32 *)(self + 0x114) = 0;
+    o = mine_001F5CAC(self, 0x60);
+    with_001F5CAC(o, 0x250, *(s32 *)(func_0040FD8C__001F5CAC(ALL_001F5CAC + 0x5C) + 0x38));
+    func_00104D80__001F5CAC(mine_001F5CAC(self, 0x60), 1);
+    next = func_001FD8BC__001F5CAC(func_003C7EA0__001F5CAC(0xD8), self);
+    with_mine_001F5CAC(next, 0x90, self);
+    mine_001F5CAC(next, 0xB0);
+    f->a.yes = 1;
+    put_001F5CAC(f->zero, D_00681F60__001F5CAC);
+    f->b.no = 0;
+    func_00457AB0__001F5CAC(f->one, D_006321B8__001F5CAC, -1);
+    func_00457AB0__001F5CAC(f->two, D_006307B8__001F5CAC, -1);
+    func_001FF8D8__001F5CAC(next, f->one, f->two, 7, 3, &f->a.yes, &f->b.no, f->zero, D_00632B38__001F5CAC, 0.0f, D_00632B38__001F5CAC);
+    func_00457DD0__001F5CAC(f->two, 2);
+    func_00457DD0__001F5CAC(f->one, 2);
+    return with_mine_001F5CAC(self, 0x38, next);
+}
+/* may this hand shoot at what it sees? */
+static inline s32 clear_001F5CAC(u8 *self, s32 i, u8 *e) {
+    u8 *h;
+    h = HAND_001F5CAC(i);
+    if (h == 0 || func_0040FD8C__001F5CAC(h + 8) == 0) return 0;
+    if (*(s32 *)(e + 0x10) != 0) return D_005E0604__001F5CAC <= *(f32 *)(*(u8 **)(e + 0x10) + 0x78);
+    h = HAND_001F5CAC(i);
+    if (h != 0 && func_003225EC__001F5CAC(h, 0) <= D_005E05AC__001F5CAC) return 1;
+    if (*(s32 *)(e + 0x10) != 0 || HAND_001F5CAC(i) != 0) return 0;
+    h = mine_001F5CAC(self, 0x60);
+    return func_00104244__001F5CAC(h, ALL_001F5CAC + i * 0x38 + 0x2D8, 0) <= D_005E05AC__001F5CAC;
+}
+static inline u8 *mark_001F5CAC(u8 *self, s32 i) {
+    u8 *h = HAND_001F5CAC(i), *b = 0;
+    if (h != 0) b = func_0040FD8C__001F5CAC(h + 8);
+    if (b == 0) b = func_0040FD8C__001F5CAC(ALL_001F5CAC + 0x5C);
+    if (b == 0) b = func_0040FD8C__001F5CAC(ALL_001F5CAC + 0x118);
+    return b;
+}
+/* a shooter's messages: 0 starts it over, 3 to 5 fire what each hand has ready */
+extern "C" s32 func_001F5CAC(u8 *self, s32 what) {
+    Work_001F5CAC f __attribute__((aligned(16)));
+    u8 *e, *gun, *b, *last = 0;
+    f32 out = 0.0f, up = 0.0f, wait, turn;
+    s32 i, shots = -1;
+
+    if (what == 0) return begin_001F5CAC(self, &f);
+    if (what < 0 || what >= 6) return func_001EAC0C__001F5CAC(self, what);
+    for (i = 0; i < 2; i++) {
+        if (self[0x125 + i] == 0) continue;
+        gun = 0;
+        if (func_00123D8C__001F5CAC(SEEN_001F5CAC, i) == 1) {
+            e = func_00123F10__001F5CAC(SEEN_001F5CAC, i);
+            if (e != 0 && *(s32 *)(e + 0xC) != 0 && func_0040FFA8__001F5CAC(e + 0xC) != 0) gun = e;
+        }
+        if (gun == 0 || *(s32 *)(e + 0x18) != 0) {
+            self[0x125 + i] = 0;
+            continue;
+        }
+        gun = func_0040FFA8__001F5CAC(e + 0xC);
+        if (gun[0x3B0] != 0 || !clear_001F5CAC(self, i, e) || func_001E6398__001F5CAC(ALL_001F5CAC, i) != 0 || func_001E6A5C__001F5CAC(ALL_001F5CAC, e) == 0) {
+            self[0x125 + i] = 0;
+            continue;
+        }
+        b = mark_001F5CAC(self, i);
+        wait = 0.0f;
+        if (last != 0) wait = *(f32 *)(last + 0x144) * D_00632B40__001F5CAC;
+        if (last == 0 || func_00124310__001F5CAC(SEEN_001F5CAC, gun, last) == 0) shots = func_001244B4__001F5CAC(SEEN_001F5CAC, e);
+        switch (what) {
+        case 4:
+            func_001E63E8__001F5CAC(ALL_001F5CAC, i, b, *(s32 *)(gun + 0x134) + 1, D_00681F40__001F5CAC, wait, 0.0f);
+            break;
+        case 5:
+            func_001E63E8__001F5CAC(ALL_001F5CAC, i, b, 1, D_00681F40__001F5CAC, wait, 0.0f);
+            break;
+        case 3:                                              /* at random, outwards and up */
+            if (last == 0) {
+                out = (f32)func_0058E6C8__001F5CAC() * D_00632B3C__001F5CAC;
+                up = (f32)func_0058E6C8__001F5CAC() * D_00632B3C__001F5CAC + D_00632B44__001F5CAC;
+            }
+            e = (u8 *)func_00159C28__001F5CAC(self);
+            if (i == 0) {
+                turn = -((f32 *)e)[2];
+                f.side[0] = -((f32 *)e)[0];
+                f.side[1] = -((f32 *)e)[1];
+                f.side[2] = turn;
+            } else {
+                put_001F5CAC(f.side, (f32 *)e);
+            }
+            times_001F5CAC(f.b.part, f.side, out);
+            times_001F5CAC(f.up, func_00159C7C__001F5CAC(self), up);
+            add_001F5CAC(f.a.sum, f.b.part, f.up);
+            turn = i == 0 ? 1.39626348f : -1.39626348f;
+            func_001E63E8__001F5CAC(ALL_001F5CAC, i, b, shots * 2 - 1, f.a.sum, D_00632B40__001F5CAC, turn);
+            break;
+        default:
+            func_001E63E8__001F5CAC(ALL_001F5CAC, i, b, shots, D_00681F40__001F5CAC, wait, 0.0f);
+            break;
+        }
+        last = gun;
+        self[0x125 + i] = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F5CAC", func_001F5CAC);
+#endif
 
 #ifdef NON_MATCHING
 extern "C" s32 func_0040FD8C__001F63A4(s32) __asm__("func_0040FD8C");

@@ -2547,7 +2547,171 @@ extern "C" void func_00574BA8() {
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00574BA8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 372/372 seeds, cover 0.98; arm 24/24 states, cover 0.73 (drafted by LLM) */
+extern "C" u8 *func_00571BDC__00574EA0(u8 *) __asm__("func_00571BDC");
+extern "C" u8 D_0061C5E0__00574EA0[] __asm__("D_0061C5E0");
+extern "C" u8 D_00619840__00574EA0[] __asm__("D_00619840");
+extern "C" f32 D_0067D544__00574EA0 __asm__("D_0067D544");
+extern "C" f32 D_0067D548__00574EA0 __asm__("D_0067D548");
+extern "C" f32 D_0067D54C__00574EA0 __asm__("D_0067D54C");
+extern "C" f32 D_0067D550__00574EA0 __asm__("D_0067D550");
+extern "C" f32 D_0067D554__00574EA0 __asm__("D_0067D554");
+extern "C" f32 D_0067D558__00574EA0 __asm__("D_0067D558");
+extern "C" f32 D_0067D55C__00574EA0 __asm__("D_0067D55C");
+extern "C" f32 D_0067D560__00574EA0 __asm__("D_0067D560");
+extern "C" f32 D_0067D564__00574EA0 __asm__("D_0067D564");
+extern "C" f32 D_0067D568__00574EA0 __asm__("D_0067D568");
+extern "C" f32 D_0067D56C__00574EA0 __asm__("D_0067D56C");
+extern "C" f32 D_0067D570__00574EA0 __asm__("D_0067D570");
+extern "C" f32 D_0067D574__00574EA0 __asm__("D_0067D574");
+
+extern "C" void func_00574EA0(u8 *obj)
+{
+    u8 *other = func_00571BDC__00574EA0(obj);
+    f32 x = *(f32 *)(obj + 0x54) - *(f32 *)(other + 0x54);
+    f32 y = *(f32 *)(obj + 0x58) - *(f32 *)(other + 0x58);
+    f32 z = *(f32 *)(obj + 0x5C) - *(f32 *)(other + 0x5C);
+    f32 distance = EE_SQRT((x * x + y * y) + z * z);
+    f32 inv;
+    f32 tx;
+    f32 ty;
+    f32 tz;
+    f32 a;
+    f32 b;
+    f32 angle;
+    f32 minimum;
+    f32 maximum;
+    f32 attenuation;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 speed;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 gain;
+    u8 *entry;
+    u8 *out;
+    s32 i;
+
+    if (distance <= D_0067D544__00574EA0) {
+        x = 0.0f;
+        y = 0.0f;
+        z = 0.0f;
+    } else {
+        inv = EE_DIV(D_0067D548__00574EA0, distance);
+        z = z * inv;
+        x = x * inv;
+        y = y * inv;
+    }
+
+    tz = (*(f32 *)(D_0061C5E0__00574EA0 + 0x08) * x +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x14) * y) +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x20) * z;
+    tx = (*(f32 *)(D_0061C5E0__00574EA0 + 0x00) * x +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x0C) * y) +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x18) * z;
+    ty = (*(f32 *)(D_0061C5E0__00574EA0 + 0x04) * x +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x10) * y) +
+          *(f32 *)(D_0061C5E0__00574EA0 + 0x1C) * z;
+
+    a = tx;
+    b = -tz;
+
+    if (b == 0.0f && a == 0.0f) {
+        angle = 0.0f;
+    } else if (0.0f < a) {
+        if (0.0f < b) {
+            if (a < b)
+                angle = EE_DIV(a, b);
+            else
+                angle = D_0067D54C__00574EA0 - EE_DIV(b, a);
+        } else {
+            if (-b < a)
+                angle = D_0067D54C__00574EA0 - EE_DIV(b, a);
+            else
+                angle = EE_DIV(a, b) + D_0067D550__00574EA0;
+        }
+    } else if (b < 0.0f) {
+        if (-a < -b)
+            angle = EE_DIV(a, b) + D_0067D554__00574EA0;
+        else
+            angle = D_0067D558__00574EA0 - EE_DIV(b, a);
+    } else {
+        if (b < -a) {
+            if (a == 0.0f)
+                angle = 0.0f;
+            else
+                angle = D_0067D558__00574EA0 - EE_DIV(b, a);
+        } else {
+            if (b == 0.0f)
+                angle = 0.0f;
+            else
+                angle = EE_DIV(a, b);
+        }
+    }
+
+    *(f32 *)(obj + 0x98) = angle * D_0067D55C__00574EA0;
+
+    minimum = *(f32 *)(obj + 0x6C);
+    maximum = *(f32 *)(obj + 0x70);
+
+    if (minimum < D_0067D560__00574EA0)
+        minimum = D_0067D560__00574EA0;
+    if (maximum <= minimum)
+        maximum = minimum + D_0067D560__00574EA0;
+    if (distance < minimum)
+        distance = minimum;
+    if (maximum < distance)
+        distance = maximum;
+
+    attenuation = D_0067D548__00574EA0 - EE_DIV(distance - minimum, maximum - minimum);
+
+    vx = *(f32 *)(obj + 0x60) - *(f32 *)(other + 0x60);
+    vy = *(f32 *)(obj + 0x64) - *(f32 *)(other + 0x64);
+    vz = *(f32 *)(obj + 0x68) - *(f32 *)(other + 0x68);
+
+    speed = ((vx * x + vy * y) + vz * z) * *(f32 *)(obj + 0x74);
+
+    if (D_0067D564__00574EA0 <= speed)
+        speed = D_0067D564__00574EA0;
+    if (speed <= D_0067D568__00574EA0)
+        speed = D_0067D568__00574EA0;
+
+    *(f32 *)(obj + 0x94) = D_0067D548__00574EA0 - speed * D_0067D56C__00574EA0;
+
+    entry = D_00619840__00574EA0;
+    out = obj + 0x9C;
+
+    for (i = 1; i >= 0; --i) {
+        dx = x - *(f32 *)(entry + 0x00);
+        dy = y - *(f32 *)(entry + 0x04);
+        dz = z - *(f32 *)(entry + 0x08);
+        entry += 0x20;
+
+        gain = EE_DIV(attenuation, ((dx * dx + dy * dy) + dz * dz) + D_0067D560__00574EA0);
+        *(f32 *)out = gain;
+
+        if (D_0067D548__00574EA0 < gain)
+            *(f32 *)out = D_0067D548__00574EA0;
+
+        if (*(f32 *)out < 0.0f)
+            *(u32 *)out = 0;
+
+        gain = *(f32 *)out;
+        if (gain < D_0067D574__00574EA0)
+            gain = gain * D_0067D570__00574EA0;
+        else
+            gain = (gain + D_0067D548__00574EA0) * D_0067D574__00574EA0;
+
+        *(f32 *)out = gain;
+        out += 4;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00574EA0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

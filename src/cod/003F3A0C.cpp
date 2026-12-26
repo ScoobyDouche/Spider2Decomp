@@ -1,7 +1,127 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.82; arm 24/24 states, cover 0.82 (structured inputs) */
+extern "C" s32 func_0050D788__003F3A0C(s32, void *, s32, s32, s32, s32) __asm__("func_0050D788");
+extern "C" void func_0050DB88__003F3A0C(s32, s32, s32, s32) __asm__("func_0050DB88");
+extern "C" s32 func_0050DD40__003F3A0C(void) __asm__("func_0050DD40");
+extern "C" void func_0051F324__003F3A0C(s32, void *, s32, s32) __asm__("func_0051F324");
+extern "C" s32 D_005E5410__003F3A0C __asm__("D_005E5410");
+extern "C" u8 *(*D_0060AB0C__003F3A0C)(s32, s32, s32) __asm__("D_0060AB0C");
+extern "C" u8 D_0064A1D0__003F3A0C[] __asm__("D_0064A1D0");
+extern "C" f32 D_00661D5C__003F3A0C __asm__("D_00661D5C");
+extern "C" s32 D_00680630__003F3A0C __asm__("D_00680630");
+
+struct Spot_003F3A0C {
+    f32 x, y, z;
+    s32 flag;
+};
+/* a run of points: how many, and their arrays */
+struct Run_003F3A0C {
+    u32 n;
+    f32 (*uv)[2];
+    u32 *colour;
+    Spot_003F3A0C *spot;
+};
+struct Runs_003F3A0C {
+    s32 pad0[2];
+    u32 n;
+    Run_003F3A0C *run;
+};
+struct At_003F3A0C {
+    Runs_003F3A0C *all;
+    u32 which;
+    Run_003F3A0C run;
+    u32 at;
+};
+/* on to the next point: each new run repeats the last two of the one before */
+static inline void step_003F3A0C(At_003F3A0C *p) {
+    u32 at = p->at + 1;
+    if (p->which < p->all->n && at >= p->run.n) {
+        at = at + 2 - p->run.n;
+        p->which++;
+        while (p->which < p->all->n && at >= p->all->run[p->which].n) {
+            at = at + 2 - p->all->run[p->which].n;
+            p->which++;
+        }
+        p->run = p->all->run[p->which];
+    }
+    p->at = at;
+}
+static inline void corner_003F3A0C(At_003F3A0C *p, f32 *v, u8 *c) {
+    Spot_003F3A0C *s = p->run.spot + p->at;
+    f32 x = v[0], y = v[1], z = v[2];
+    s->x = x;
+    s->y = y;
+    s->z = z;
+    p->run.colour[p->at] = (c[2] + 1) >> 1 | ((c[1] + 1) >> 1) << 8 | ((c[0] + 1) >> 1) << 16 | ((c[3] + 1) >> 1) << 24;
+    p->run.uv[p->at][1] = 0.0f;
+    p->run.uv[p->at][0] = 0.0f;
+    step_003F3A0C(p);
+}
+static inline void copy_003F3A0C(Run_003F3A0C *to, u32 i, Run_003F3A0C *from, u32 j) {
+    f32 u = from->uv[j][0], v = from->uv[j][1];
+    u32 colour = from->colour[j];
+    Spot_003F3A0C *s = from->spot + j, *d;
+    f32 x = s->x, y = s->y, z = s->z;
+    s32 flag = s->flag | 0xFFFFFF80;
+    to->uv[i][0] = u;
+    to->uv[i][1] = v;
+    to->colour[i] = colour;
+    d = to->spot + i;
+    d->flag = flag;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+/* draws a plain four-cornered patch of one colour */
+extern "C" void func_003F3A0C(f32 *a, f32 *b, f32 *c, f32 *d, u32 colour) {
+    f32 turn[16] __attribute__((aligned(16)));
+    At_003F3A0C p;
+    Runs_003F3A0C *all;
+    Spot_003F3A0C *spot;
+    u32 n, at, which, i;
+    s32 to;
+
+    func_0050DB88__003F3A0C(0x40000, 1, 0, 0);
+    to = D_005E5410__003F3A0C;
+    all = (Runs_003F3A0C *)D_0060AB0C__003F3A0C(0x10, 4, 0);
+    if (all != 0) *(u8 **)all = D_0064A1D0__003F3A0C;
+    func_0050D788__003F3A0C(D_00680630__003F3A0C, all, to, 4, 1, 0);
+    p.all = all;
+    p.which = 0;
+    p.run = all->run[0];
+    p.at = 0;
+    at = 0;
+    which = 0;
+    n = p.run.n;
+    spot = p.run.spot;
+    for (i = 0; i < 4; i++) {
+        spot[at].flag = i < 2 ? 0xFFFFFF90 : i & 1 ? 2 : 0;
+        at++;
+        if (at >= n && which < all->n - 1) {
+            which++;
+            at = 2;
+            spot = all->run[which].spot;
+            n = all->run[which].n;
+        }
+    }
+    corner_003F3A0C(&p, a, (u8 *)&colour);
+    corner_003F3A0C(&p, b, (u8 *)&colour);
+    corner_003F3A0C(&p, d, (u8 *)&colour);
+    corner_003F3A0C(&p, c, (u8 *)&colour);
+    for (i = 0; i < all->n - 1; i++) {
+        copy_003F3A0C(&all->run[i + 1], 0, &all->run[i], all->run[i].n - 2);
+        copy_003F3A0C(&all->run[i + 1], 1, &all->run[i], all->run[i].n - 1);
+    }
+    to = func_0050DD40__003F3A0C();
+    for (i = 0; i < 16; i++) turn[i] = i % 5 == 0 ? D_00661D5C__003F3A0C : 0.0f;
+    func_0051F324__003F3A0C(to, turn, 0, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F3A0C", func_003F3A0C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003F3A0C", D_00661D5C);
 

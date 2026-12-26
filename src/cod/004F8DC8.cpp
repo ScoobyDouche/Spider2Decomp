@@ -8237,7 +8237,182 @@ extern "C" s32 func_0050B8BC(void) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B8BC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 367/367 seeds, cover 0.78; arm 24/24 states, cover 0.52 (drafted by LLM) */
+extern "C" u64 D_0060AA08__0050B8FC __asm__("D_0060AA08");
+extern "C" u64 D_0060AA10__0050B8FC __asm__("D_0060AA10");
+extern "C" u64 D_0060AA18__0050B8FC __asm__("D_0060AA18");
+extern "C" u8 *D_0060AA34__0050B8FC __asm__("D_0060AA34");
+extern "C" s32 D_0060AA98__0050B8FC __asm__("D_0060AA98");
+extern "C" s32 D_0060AA9C__0050B8FC __asm__("D_0060AA9C");
+extern "C" s32 D_0060AAB0__0050B8FC __asm__("D_0060AAB0");
+extern "C" u8 D_00611EA8__0050B8FC[] __asm__("D_00611EA8");
+extern "C" void func_0050A570__0050B8FC(s32, void *, void *, s32, s32, u64, u64) __asm__("func_0050A570");
+extern "C" void func_0050B69C__0050B8FC(void *, s32, s32, s64, s32, s32, s32) __asm__("func_0050B69C");
+
+extern "C" s32 func_0050B8FC(s32 arg0, u8 *arg1, u32 arg2, s32 arg3, s32 arg4)
+{
+    struct Stack {
+        s32 value;
+        s32 arg;
+    } stack;
+    u64 upper;
+    u64 threshold;
+    u64 cursor;
+    u64 limit;
+    u64 position;
+    u32 start;
+    u32 alignedStart;
+    u32 end;
+    u32 size;
+    u32 i;
+    u8 *obj;
+    u8 *stats;
+    u8 type;
+    u16 width;
+    u16 height;
+    u64 bits;
+    s32 total;
+    s32 callArg4;
+    u64 callArg5;
+    u64 callArg6;
+
+    stack.arg = arg0;
+    upper = D_0060AA10__0050B8FC;
+
+    if (arg3) {
+        threshold = D_0060AA18__0050B8FC - ((u64)1 << 32);
+    } else {
+        limit = D_0060AA08__0050B8FC;
+        threshold = upper < limit ? upper : limit;
+    }
+
+    cursor = D_0060AA18__0050B8FC - ((u64)1 << 32);
+    callArg4 = arg4;
+    callArg5 = 0;
+    callArg6 = 0;
+
+    if (arg2 != 0) {
+        end = (u32)D_0060AA9C__0050B8FC;
+        start = (u32)D_0060AA98__0050B8FC;
+        limit = D_0060AA08__0050B8FC;
+        alignedStart = (start + 31U) & ~31U;
+        callArg5 = (u64)alignedStart;
+        callArg6 = (u64)start;
+
+        for (i = 0; i < arg2; i++) {
+            obj = *(u8 **)(arg1 + i * 4);
+            position = *(u64 *)(obj + 0x08);
+
+            if (position >= threshold) {
+                if (position < upper)
+                    upper = position;
+                continue;
+            }
+
+            if (!arg4)
+                return 0;
+
+            if (*(s32 *)(obj + 0x00) & 0x1000) {
+                size = (u32)*(s32 *)(obj + 0x18);
+                cursor = (cursor + 31) & ~(u64)31;
+                if (end < (u32)cursor + size)
+                    cursor = (((cursor >> 32) + 1) << 32) | (u64)alignedStart;
+            } else {
+                size = (u32)*(s32 *)(obj + 0x18);
+                if (end < (u32)cursor + size)
+                    cursor = (((cursor >> 32) + 1) << 32) | (u64)start;
+            }
+
+            cursor += (u64)size;
+            if ((u32)cursor >= end)
+                cursor = (((cursor >> 32) + 1) << 32) | (u64)start;
+
+            if (upper < cursor)
+                return 0;
+            if (limit < cursor)
+                return 0;
+            if (threshold < cursor)
+                threshold = cursor;
+        }
+    }
+
+    cursor = D_0060AA18__0050B8FC;
+
+    for (i = 0; i < arg2; i++) {
+        obj = *(u8 **)(arg1 + i * 4);
+
+        if (*(u64 *)(obj + 0x08) >= threshold)
+            continue;
+
+        if (*(s32 *)(obj + 0x00) & 0x1000) {
+            size = (u32)*(s32 *)(obj + 0x18);
+            end = (u32)D_0060AA9C__0050B8FC;
+            cursor = (cursor + 31) & ~(u64)31;
+            if (end < (u32)cursor + size) {
+                alignedStart = ((u32)D_0060AA98__0050B8FC + 31U) & ~31U;
+                cursor = (((cursor >> 32) + 1) << 32) | (u64)alignedStart;
+            }
+        } else {
+            size = (u32)*(s32 *)(obj + 0x18);
+            end = (u32)D_0060AA9C__0050B8FC;
+            if (end < (u32)cursor + size)
+                cursor = (((cursor >> 32) + 1) << 32) | (u64)(u32)D_0060AA98__0050B8FC;
+        }
+
+        *(u64 *)(obj + 0x08) = cursor;
+        size = (u32)*(s32 *)(obj + 0x18);
+        *(s32 *)(D_00611EA8__0050B8FC + 0x38) =
+            (s32)((u32)*(s32 *)(D_00611EA8__0050B8FC + 0x38) + (size << 8));
+
+        type = *(u8 *)(obj + 0x00);
+
+        if (type == 0x0B || type == 0x0C) {
+            s32 isTypeB = (type == 0x0B) ? 1 : 0;
+
+            bits = *(u64 *)(obj + 0x20);
+            width = *(u16 *)(obj + 0x5E);
+            *(s32 *)(obj + 0x14) = (s32)cursor;
+            height = *(u16 *)(obj + 0x60);
+            bits = (bits & ~(u64)0x3FFF) | ((u64)(*(u32 *)(obj + 0x14) & 0x3FFF));
+            *(u64 *)(obj + 0x20) = bits;
+
+            callArg4 = (s32)width;
+            callArg5 = (u64)height;
+            callArg6 = (u64)(u32)isTypeB;
+
+            func_0050B69C__0050B8FC(&D_0060AAB0__0050B8FC,
+                          (s32)*(u16 *)(obj + 0x14),
+                          (s32)(((u32)width + 63U) >> 6),
+                          (s64)*(s32 *)(obj + 0xA0),
+                          (s32)width,
+                          (s32)height,
+                          isTypeB);
+        } else {
+            stack.value = D_0060AAB0__0050B8FC;
+            func_0050A570__0050B8FC(stack.arg, &stack.value, obj, (s32)cursor,
+                          callArg4, callArg5, callArg6);
+            D_0060AAB0__0050B8FC = stack.value;
+        }
+
+        cursor += (u64)*(u32 *)(obj + 0x18);
+        if ((u32)cursor >= (u32)D_0060AA9C__0050B8FC)
+            cursor = (((cursor >> 32) + 1) << 32) | (u64)(u32)D_0060AA98__0050B8FC;
+
+        stats = D_0060AA34__0050B8FC;
+        total = *(s32 *)(stats + 0x04);
+        *(s32 *)(stats + 0x08) = (s32)((u32)*(s32 *)(stats + 0x08) + 1);
+        *(s32 *)(stats + 0x04) =
+            (s32)((u32)total + (u32)*(s32 *)(obj + 0x18));
+    }
+
+    D_0060AA10__0050B8FC = upper;
+    D_0060AA18__0050B8FC = cursor;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B8FC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

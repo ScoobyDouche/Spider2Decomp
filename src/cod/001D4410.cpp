@@ -1,7 +1,188 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 897/897 seeds, cover 0.98; arm 24/24 states, cover 0.94 (drafted by LLM) */
+extern "C" u8 D_00631DD8__001D4410[] __asm__("D_00631DD8");
+extern "C" u8 D_00631DE8__001D4410[] __asm__("D_00631DE8");
+extern "C" f32 D_00631DF4__001D4410 __asm__("D_00631DF4");
+extern "C" u8 D_006307B8__001D4410[] __asm__("D_006307B8");
+
+extern "C" void *func_001C0B54__001D4410(void *, s32) __asm__("func_001C0B54");
+extern "C" void func_001C12CC__001D4410(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" void func_002FB0C8__001D4410(void *) __asm__("func_002FB0C8");
+extern "C" void func_002FCA18__001D4410(void *, s32) __asm__("func_002FCA18");
+extern "C" void func_0030245C__001D4410(void *, s32) __asm__("func_0030245C");
+extern "C" void func_0030AD58__001D4410(void *) __asm__("func_0030AD58");
+extern "C" void func_00314594__001D4410(void *, f32) __asm__("func_00314594");
+extern "C" void *func_003C7EA0__001D4410(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_00457AB0__001D4410(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001D4410(void *, s32) __asm__("func_00457DD0");
+
+typedef u8 *(*GetObjectFn)(void *);
+typedef s32 (*CheckObjectFn)(void *);
+typedef void (*ObjectIntFn)(void *, s32);
+typedef s32 (*CheckIntFn)(void *, s32);
+typedef void (*ObjectFn)(void *);
+typedef void (*ObjectPtrFn)(void *, void *);
+typedef void (*TransformFn)(void *, void *, void *);
+
+extern "C" void func_001D4410(void *arg0, s32 arg1)
+{
+    u8 frame[0x60] __attribute__((aligned(16)));
+    u8 *self = (u8 *)arg0;
+    u8 *vt;
+    u8 *obj;
+    u8 *mat;
+    u8 *state;
+    u8 *action;
+    u8 *name;
+    u8 *component;
+    f32 scale;
+    f32 dx, dy, dz;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__001D4410(obj);
+
+    mat = *(u8 **)(obj + 0x30);
+    *(f32 *)(frame + 0x00) = *(f32 *)(mat + 0x30);
+    *(f32 *)(frame + 0x04) = *(f32 *)(mat + 0x34);
+    *(f32 *)(frame + 0x08) = *(f32 *)(mat + 0x38);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+
+    if (((CheckObjectFn)*(u32 *)(vt + 0x22C))(obj + *(s16 *)(vt + 0x228))) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        vt = *(u8 **)(obj + 0x00);
+        state = ((GetObjectFn)*(u32 *)(vt + 0x234))(obj + *(s16 *)(vt + 0x230));
+
+        if (*(s32 *)(state + 0x0C) & 0x80000)
+            func_0030245C__001D4410(state, 0);
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+
+    if (*(s32 *)(obj + 0x18) & 0x4000)
+        name = D_00631DD8__001D4410;
+    else
+        name = D_00631DE8__001D4410;
+
+    scale = D_00631DF4__001D4410;
+    func_00457AB0__001D4410(frame + 0x10, name, -1);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+    ((ObjectIntFn)*(u32 *)(vt + 0x474))(obj + *(s16 *)(vt + 0x470), 9);
+
+    action = (u8 *)func_001C0B54__001D4410(func_003C7EA0__001D4410(0x74), arg1);
+
+    vt = *(u8 **)(action + 0x10);
+    ((ObjectIntFn)*(u32 *)(vt + 0x94))(action + *(s16 *)(vt + 0x90), arg1);
+
+    vt = *(u8 **)(action + 0x10);
+    ((ObjectFn)*(u32 *)(vt + 0xB4))(action + *(s16 *)(vt + 0xB0));
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+    ((ObjectIntFn)*(u32 *)(vt + 0x474))(obj + *(s16 *)(vt + 0x470), 9);
+
+    func_00457AB0__001D4410(frame + 0x20, D_006307B8__001D4410, -1);
+    func_001C12CC__001D4410(action, frame + 0x10, 9, frame + 0x20, 0, 0, 1, scale, 1, 0);
+    func_00457DD0__001D4410(frame + 0x20, 2);
+
+    vt = *(u8 **)(self + 0x10);
+    ((ObjectPtrFn)*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), action);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+
+    if (!((CheckIntFn)*(u32 *)(vt + 0x46C))(obj + *(s16 *)(vt + 0x468), 9)) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        func_00314594__001D4410(obj, 0.0f);
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+
+    if (((CheckObjectFn)*(u32 *)(vt + 0x22C))(obj + *(s16 *)(vt + 0x228))) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        vt = *(u8 **)(obj + 0x00);
+        state = ((GetObjectFn)*(u32 *)(vt + 0x234))(obj + *(s16 *)(vt + 0x230));
+
+        func_002FCA18__001D4410(state, 1);
+
+        vt = *(u8 **)(self + 0x10);
+        obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+
+        if (*(u8 **)(obj + 0xA0)) {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+
+            if (*(s32 *)(obj + 0x08) & 0x10000000)
+                func_0030AD58__001D4410(obj);
+
+            mat = *(u8 **)(obj + 0x30);
+            dz = *(f32 *)(frame + 0x08) - *(f32 *)(mat + 0x38);
+            dy = *(f32 *)(frame + 0x04) - *(f32 *)(mat + 0x34);
+            dx = *(f32 *)(frame + 0x00) - *(f32 *)(mat + 0x30);
+
+            *(f32 *)(frame + 0x40) = scale;
+            *(f32 *)(frame + 0x28) = dz;
+            *(f32 *)(frame + 0x24) = dy;
+            *(f32 *)(frame + 0x20) = dx;
+            *(s32 *)(frame + 0x4C) = 0;
+            *(s32 *)(frame + 0x48) = 0;
+            *(s32 *)(frame + 0x44) = 0;
+
+            vt = *(u8 **)(self + 0x10);
+            obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+            component = *(u8 **)(obj + 0xA0);
+            vt = *(u8 **)(component + 0x08);
+            ((TransformFn)*(u32 *)(vt + 0x9C))(
+                component + *(s16 *)(vt + 0x98), frame + 0x30, frame + 0x40);
+
+            vt = *(u8 **)(self + 0x10);
+            obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+            component = *(u8 **)(obj + 0xA0);
+
+            dx = *(f32 *)(frame + 0x30) + *(f32 *)(frame + 0x20);
+            dy = *(f32 *)(frame + 0x34) + *(f32 *)(frame + 0x24);
+            dz = *(f32 *)(frame + 0x38) + *(f32 *)(frame + 0x28);
+
+            vt = *(u8 **)(component + 0x08);
+            *(f32 *)(frame + 0x50) = dx;
+            *(f32 *)(frame + 0x54) = dy;
+            *(f32 *)(frame + 0x58) = dz;
+
+            ((TransformFn)*(u32 *)(vt + 0xA4))(
+                component + *(s16 *)(vt + 0xA0), frame + 0x50, frame + 0x40);
+        }
+
+        func_002FB0C8__001D4410(state);
+
+        vt = *(u8 **)(self + 0x10);
+        obj = ((GetObjectFn)*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        func_00314594__001D4410(obj, 0.0f);
+    }
+
+    func_00457DD0__001D4410(frame + 0x10, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001D4410", func_001D4410);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */
