@@ -9901,7 +9901,154 @@ extern "C" void func_0050E420(s32 arg0, void *arg1, void *arg2, f32 fparg0, f32 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050E420);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 517/517 seeds, cover 0.99; arm 24/24 states, cover 0.43 (drafted by LLM) */
+extern "C" s32 D_00611F90__0050E6C0 __asm__("D_00611F90");
+extern "C" u8 *D_00611FFC__0050E6C0 __asm__("D_00611FFC");
+extern "C" u8 *D_0060AB14__0050E6C0 __asm__("D_0060AB14");
+extern "C" f32 D_0067A0D4__0050E6C0 __asm__("D_0067A0D4");
+extern "C" void func_00579568__0050E6C0(void *, void *, void *) __asm__("func_00579568");
+
+extern "C" void func_0050E6C0(void *arg0, s32 arg1, void *arg2)
+{
+    struct Frame {
+        f32 center[4];
+        union {
+            s32 matrix[16];
+            f32 temp[16];
+        } data;
+        f32 input[4];
+        f32 output[4];
+    } frame __attribute__((aligned(16)));
+
+    u8 *obj = (u8 *)arg0;
+    u8 *results = (u8 *)arg1;
+    s32 *count = (s32 *)arg2;
+    u8 *table = *(u8 **)(obj + 0x50);
+    s32 index = D_00611F90__0050E6C0;
+    s64 mask = (s64)(s32)(1U << (index & 31));
+    u8 *bounds;
+    u8 *head;
+    u8 *node;
+    s32 offset;
+    s32 i;
+
+    if ((*(s64 *)(table + 0x00) & mask) == mask)
+        D_0060AB14__0050E6C0 = *(u8 **)(table + 0x08 + ((u32)index << 2));
+    else
+        D_0060AB14__0050E6C0 = *(u8 **)(D_00611FFC__0050E6C0 + 0x300);
+
+    *(u8 **)(D_0060AB14__0050E6C0 + 0x54) = D_0060AB14__0050E6C0 + 0x34;
+    bounds = *(u8 **)(obj + 0x4C);
+    index = *(u8 *)(bounds + 0x07) - 1;
+    if (index < 0)
+        return;
+
+    for (i = 0; i < 16; i += 4) {
+        frame.data.matrix[i] = *(s32 *)(obj + i * 4);
+        frame.data.matrix[i + 1] = *(s32 *)(obj + i * 4 + 0x04);
+        frame.data.matrix[i + 2] = *(s32 *)(obj + i * 4 + 0x08);
+        frame.data.matrix[i + 3] = *(s32 *)(obj + i * 4 + 0x0C);
+    }
+
+    frame.input[0] = *(f32 *)(bounds + 0x20);
+    f32 w = D_0067A0D4__0050E6C0;
+    frame.input[1] = *(f32 *)(bounds + 0x24);
+    frame.input[2] = *(f32 *)(bounds + 0x28);
+    frame.input[3] = *(f32 *)(bounds + 0x2C);
+    frame.input[3] = w;
+
+    func_00579568__0050E6C0(frame.output, frame.data.matrix, frame.input);
+
+    frame.center[0] = frame.output[0];
+    frame.center[1] = frame.output[1];
+    frame.center[2] = frame.output[2];
+    frame.center[3] = frame.output[3];
+
+    offset = index << 2;
+    head = D_0060AB14__0050E6C0 + 0x34;
+    node = *(u8 **)(head + offset);
+
+    while (node != head) {
+        s32 type = *(s32 *)(node + 0x28);
+        s32 hit = 0;
+        s32 value;
+        s32 n;
+
+        if (type == 4) {
+            u8 *sphere = *(u8 **)(node + 0x30);
+            f32 radius = *(f32 *)(sphere + 0x30) + *(f32 *)(bounds + 0x30);
+            f32 dx = *(f32 *)(sphere + 0x10) - frame.center[0];
+            f32 dy = *(f32 *)(sphere + 0x14) - frame.center[1];
+            f32 dz = *(f32 *)(sphere + 0x18) - frame.center[2];
+            f32 dw = *(f32 *)(sphere + 0x1C) - frame.center[3];
+            f32 radiusSq = radius * radius;
+            f32 distSq = dx * dx + dy * dy + dz * dz;
+
+            frame.data.temp[4] = dx;
+            frame.data.temp[5] = dy;
+            frame.data.temp[6] = dz;
+            frame.data.temp[0] = dx;
+            frame.data.temp[1] = dy;
+            frame.data.temp[2] = dz;
+            frame.data.temp[3] = dw;
+            frame.data.temp[7] = dw;
+
+            if (distSq <= radiusSq) {
+                n = *count;
+                hit = 1;
+                value = *(s32 *)(sphere + 0x00);
+            }
+        } else if (type == 2) {
+            u8 *volume = *(u8 **)(node + 0x30);
+            f32 x = frame.center[0];
+            f32 y = frame.center[1];
+            f32 z = frame.center[2];
+            f32 limit = -*(f32 *)(bounds + 0x30);
+            u8 *plane = volume + 0x100;
+
+            for (i = 0; i < 6; ++i) {
+                f32 distance = *(f32 *)(plane + 0x00) * x
+                             + *(f32 *)(plane + 0x04) * y
+                             + *(f32 *)(plane + 0x08) * z
+                             + *(f32 *)(plane + 0x0C);
+
+                if (distance < limit)
+                    break;
+
+                if (i == 2)
+                    plane = volume + 0xE0;
+                else if (i == 4)
+                    plane = volume + 0x130;
+                else
+                    plane += 0x10;
+            }
+
+            if (i == 6) {
+                value = *(s32 *)(volume + 0x88);
+                hit = 1;
+                n = *count;
+            }
+        }
+
+        if (hit) {
+            *(s32 *)(results + ((u32)n << 2)) = value;
+            *count = (s32)((u32)n + 1);
+            u8 *list = D_0060AB14__0050E6C0;
+            *(u8 **)(node + 0x20) = *(u8 **)(list + 0x54);
+            *(u8 **)(list + 0x54) = node;
+        }
+
+        if (*count == 12)
+            break;
+
+        head = D_0060AB14__0050E6C0 + 0x34;
+        node = *(u8 **)(node + offset);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050E6C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 67/67 seeds, cover 1.00 */

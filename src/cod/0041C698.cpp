@@ -2761,7 +2761,145 @@ extern "C" void func_0041F69C(void) {
     func_0041F6B8();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 584/584 seeds, cover 0.98; arm 24/24 states, cover 0.11 (drafted by LLM) */
+extern "C" void func_0041EC04__0041F6B8(void *, s32, void *, void *, u8 **) __asm__("func_0041EC04");
+extern "C" void func_0041F0E8__0041F6B8(void *, s32, void *, void *, u8 **) __asm__("func_0041F0E8");
+extern "C" void func_0041FA98__0041F6B8(void *) __asm__("func_0041FA98");
+extern "C" void func_0041FF74__0041F6B8(void *) __asm__("func_0041FF74");
+
+extern "C" void func_0041F6B8__def(u8 *obj, s32 arg1, s32 arg2, u8 **cursor) __asm__("func_0041F6B8");
+extern "C" void func_0041F6B8__def(u8 *obj, s32 arg1, s32 arg2, u8 **cursor)
+{
+    s32 i;
+    u32 j;
+    u32 pad;
+    s32 size;
+    u8 *entry;
+    u8 *src;
+    s32 w0, w1, w2, w3, w4, w5, w6, w7;
+
+    if (*(s32 *)(obj + 0x4C) & 4) {
+        func_0041FA98__0041F6B8(obj);
+        return;
+    }
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    size = *(s32 *)(obj + 0x24);
+    *(u8 **)(obj + 0x20) = *cursor;
+    *cursor += size;
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    size = *(s32 *)(obj + 0x30);
+    *(u8 **)(obj + 0x28) = *cursor;
+    *cursor += (u32)size << 2;
+
+    for (i = 0; i < *(s32 *)(obj + 0x30); i++) {
+        pad = 8 - ((u32)*cursor & 7);
+        if (pad < 8)
+            *cursor += pad;
+
+        pad = 4 - ((u32)*cursor & 3);
+        if (pad < 4)
+            *cursor += pad;
+
+        *(u8 **)(*(u8 **)(obj + 0x28) + i * 4) = *cursor;
+        *cursor += 0x60;
+        entry = *(u8 **)(*(u8 **)(obj + 0x28) + i * 4);
+        func_0041EC04__0041F6B8(entry, arg1, obj, entry, cursor);
+    }
+
+    *(s32 *)(obj + 0x34) = *(s32 *)*(u8 **)(obj + 0x28);
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    size = *(s32 *)(obj + 0x30);
+    *(u8 **)(obj + 0x2C) = *cursor;
+    *cursor += (u32)size << 2;
+
+    for (i = 0; i < *(s32 *)(obj + 0x30); i++) {
+        entry = *(u8 **)(obj + 0x2C) + i * 4;
+        *(s32 *)entry = *(s32 *)(*(u8 **)(obj + 0x28) +
+                                 ((u32)*(s32 *)entry << 2));
+    }
+
+    src = *cursor;
+    w0 = *(s32 *)(src + 0x00);
+    w1 = *(s32 *)(src + 0x04);
+    w2 = *(s32 *)(src + 0x08);
+    w3 = *(s32 *)(src + 0x0C);
+    w4 = *(s32 *)(src + 0x10);
+    w5 = *(s32 *)(src + 0x14);
+    w6 = *(s32 *)(src + 0x18);
+    w7 = *(s32 *)(src + 0x1C);
+
+    *(s32 *)(obj + 0x00) = w0;
+    *(s32 *)(obj + 0x04) = w1;
+    *(s32 *)(obj + 0x08) = w2;
+    *(s32 *)(obj + 0x0C) = w3;
+    *(s32 *)(obj + 0x10) = w4;
+    *(s32 *)(obj + 0x14) = w5;
+    *(s32 *)(obj + 0x18) = w6;
+    *(s32 *)(obj + 0x1C) = w7;
+
+    *cursor += 0x20;
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    size = *(s32 *)(obj + 0x3C);
+    *(u8 **)(obj + 0x38) = *cursor;
+    *cursor += (u32)size << 2;
+
+    for (j = 0; j < (u32)*(s32 *)(obj + 0x3C); j++) {
+        pad = 4 - ((u32)*cursor & 3);
+        if (pad < 4)
+            *cursor += pad;
+
+        size = *(s32 *)*cursor;
+        *cursor += 4;
+        *(u8 **)(*(u8 **)(obj + 0x38) + j * 4) = *cursor;
+        *cursor += size;
+    }
+
+    *(s32 *)(obj + 0x40) = 0;
+    *(s32 *)(obj + 0x44) = 0;
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    size = *(s32 *)(obj + 0x54);
+    *(u8 **)(obj + 0x50) = *cursor;
+    *cursor += (u32)size * 0x1C;
+
+    pad = 4 - ((u32)*cursor & 3);
+    if (pad < 4)
+        *cursor += pad;
+
+    for (i = 0; i < *(s32 *)(obj + 0x54); i++) {
+        entry = *(u8 **)(obj + 0x50) + (u32)i * 0x1C;
+        func_0041F0E8__0041F6B8(entry, arg1, obj, entry, cursor);
+    }
+
+    func_0041FF74__0041F6B8(obj);
+    *(s32 *)(obj + 0x4C) |= 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0041C698", func_0041F6B8);
+#endif
 
 /* m2c --context */
 extern "C" void func_0041EDE8__0041FA98(void *) __asm__("func_0041EDE8");
