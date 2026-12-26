@@ -1481,7 +1481,85 @@ extern "C" void func_00302F3C(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302F3C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 269/269 seeds, cover 0.99; arm 24/24 states, cover 0.44 (drafted by LLM) */
+extern "C" {
+extern "C" void *D_005E1144__00303118 __asm__("D_005E1144");
+extern u8 *D_005E1148;
+extern u8 *D_005E114C;
+
+void func_001395AC(void *, s32);
+void func_003C7EF0(void *);
+void func_0055D22C(void *, s32, s32, s32, s32, s32, s32, s32);
+void func_0058BAD8(void *, void *, u32);
+}
+
+extern "C" void func_00303118(s32 a0, s32, s32, s32, s32 a4, s32 a5, s32 a6, s32 a7) {
+    s32 r5 = a0;
+    u8 *vec = D_005E1148;
+    u8 *end = *(u8 **)(vec + 0x4);
+    u8 *it = *(u8 **)(vec + 0x0);
+    while (it != end) {
+        if (*(s32 *)it == a0) {
+            u8 *v = D_005E1148;
+            u8 *next = it + 4;
+            r5 = (s32)(u32)next;
+            u8 *v_end = *(u8 **)(v + 0x4);
+            if (next != v_end) {
+                func_0058BAD8(it, next, (u32)v_end - (u32)next);
+            }
+            *(u8 **)(v + 0x4) = *(u8 **)(v + 0x4) - 4;
+            break;
+        }
+        it += 4;
+        end = *(u8 **)(D_005E1148 + 0x4);
+    }
+    s32 r7 = (s32)(u32)it;
+
+    u8 *v1 = D_005E1148;
+    u8 *buf1 = *(u8 **)(v1 + 0x0);
+    s32 r6 = (s32)(u32)buf1;
+    if (buf1 != *(u8 **)(v1 + 0x4)) {
+        return;
+    }
+
+    if (v1 != 0) {
+        if (buf1 != 0) {
+            u32 size1 = (*(u32 *)(v1 + 0xC) - (u32)buf1) & 0xFFFFFFFCU;
+            r5 = (s32)size1;
+            if (size1 < 0x81U) {
+                func_001395AC(buf1, (s32)size1);
+            } else {
+                func_003C7EF0(buf1);
+            }
+        }
+        func_003C7EF0(v1);
+    }
+
+    D_005E1148 = 0;
+
+    u8 *v2 = D_005E114C;
+    if (v2 != 0) {
+        u8 *buf2 = *(u8 **)(v2 + 0x0);
+        if (buf2 != 0) {
+            u32 size2 = (*(u32 *)(v2 + 0xC) - (u32)buf2) & 0xFFFFFFFCU;
+            r5 = (s32)size2;
+            if (size2 < 0x81U) {
+                func_001395AC(buf2, (s32)size2);
+            } else {
+                func_003C7EF0(buf2);
+            }
+        }
+        func_003C7EF0(v2);
+    }
+
+    D_005E114C = 0;
+    func_0055D22C(D_005E1144__00303118, r5, r6, r7, a4, a5, a6, a7);
+    D_005E1144__00303118 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303118);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 146/146 seeds, cover 0.87 */

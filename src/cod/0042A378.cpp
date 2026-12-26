@@ -25,7 +25,211 @@ extern "C" void func_0042A3BC(s32 arg0) {
     func_00426244(temp_16);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *D_005E2710__0042A3F0 __asm__("D_005E2710");
+extern "C" f32 D_00607470__0042A3F0 __asm__("D_00607470");
+extern "C" f32 D_00667E40__0042A3F0 __asm__("D_00667E40");
+extern "C" void func_0056B380__0042A3F0(void *) __asm__("func_0056B380");
+extern "C" void func_0055D94C__0042A3F0(void *, f32) __asm__("func_0055D94C");
+extern "C" u8 *func_0040FCB8__0042A3F0(void *) __asm__("func_0040FCB8");
+extern "C" u8 *func_0030B618__0042A3F0(void *) __asm__("func_0030B618");
+extern "C" void func_00301C50__0042A3F0(void *, void *) __asm__("func_00301C50");
+
+extern "C" void func_0042A3F0(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *entry;
+    u8 *data;
+    u8 *target;
+    u8 *settings;
+    u8 *global;
+    u8 *context;
+    u8 *cursor;
+    u8 *item;
+    u8 *result;
+    u8 *component;
+    u8 *list;
+    f32 position[3];
+    f32 value;
+    f32 scale;
+    f32 factor;
+    s32 mode;
+    s32 flag;
+    s32 active;
+    s32 i;
+
+    func_0056B380__0042A3F0(self);
+    obj = *(u8 **)(self + 0xFC0);
+
+    i = 0;
+    do {
+        vt = *(u8 **)obj;
+        list = *(u8 **)(self + 0x28);
+        entry = *(u8 **)(list + i * 4);
+        data = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+            (obj + *(s16 *)(vt + 0x230));
+
+        position[0] = *(f32 *)(data + 0x68);
+        position[1] = *(f32 *)(data + 0x6C);
+        position[2] = *(f32 *)(data + 0x70);
+        *(f32 *)(entry + 0x98) = position[0];
+        *(f32 *)(entry + 0x9C) = position[1];
+        *(f32 *)(entry + 0xA0) = position[2];
+
+        vt = *(u8 **)obj;
+        data = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+            (obj + *(s16 *)(vt + 0x230));
+
+        value = 0.0f;
+        if ((*(s32 *)(data + 0x0C) & 4) != 0) {
+            vt = *(u8 **)obj;
+            data = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                (obj + *(s16 *)(vt + 0x230));
+
+            if (*(f32 *)(data + 0x98) <= 0.0f) {
+                vt = *(u8 **)obj;
+                data = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                    (obj + *(s16 *)(vt + 0x230));
+
+                if (0.0f < *(f32 *)(data + 0xCC))
+                    value = *(f32 *)(data + 0xC8);
+                else
+                    value = *(f32 *)(data + 0xC4);
+            }
+        }
+
+        ++i;
+        *(f32 *)(entry + 0xF4) = value;
+    } while (i < 10);
+
+    vt = *(u8 **)obj;
+    target = *(u8 **)(self + 0x440);
+
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))
+            (obj + *(s16 *)(vt + 0x1F8)) != 0) {
+        vt = *(u8 **)obj;
+        settings = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))
+            (obj + *(s16 *)(vt + 0x200));
+
+        mode = *(s32 *)(settings + 0x2C);
+        switch (mode) {
+        case 0:
+            flag = *(s32 *)(settings + 0x30);
+            global = D_005E2710__0042A3F0;
+            scale = *(f32 *)(global + 0x1A4) *
+                    *(f32 *)(global + 0x1A8);
+            scale = scale * *(f32 *)(global + 0x1AC);
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(settings + 0x10);
+            break;
+
+        case 1:
+            scale = *(f32 *)(settings + 0x0C);
+            flag = *(s32 *)(settings + 0x30);
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(settings + 0x10);
+            break;
+
+        case 2:
+            factor = *(f32 *)(settings + 0x0C);
+            global = D_005E2710__0042A3F0;
+            flag = *(s32 *)(settings + 0x30);
+            scale = *(f32 *)(global + 0x1A4) *
+                    *(f32 *)(global + 0x1A8);
+            scale = scale * *(f32 *)(global + 0x1AC);
+            scale = scale * factor;
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(settings + 0x10);
+            break;
+
+        default:
+            flag = *(s32 *)(settings + 0x30);
+            scale = D_00667E40__0042A3F0;
+            if (flag != 0 && flag != 2)
+                scale = *(f32 *)(settings + 0x10);
+            break;
+        }
+    } else {
+        global = D_005E2710__0042A3F0;
+        scale = *(f32 *)(global + 0x1A4) *
+                *(f32 *)(global + 0x1A8);
+        scale = scale * *(f32 *)(global + 0x1AC);
+    }
+
+    list = self + 0x30;
+    func_0055D94C__0042A3F0(target, scale);
+
+    active = 0;
+    vt = *(u8 **)obj;
+    context = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+        (obj + *(s16 *)(vt + 0x230));
+
+    cursor = context + 0xEC;
+    i = 4;
+    do {
+        item = *(u8 *volatile *)cursor;
+        if (item != 0) {
+            component = *(u8 *volatile *)(item + 0x20);
+            active = 1;
+            if (component != 0) {
+                result = func_0040FCB8__0042A3F0(item);
+                if (result == 0) {
+                    component = *(u8 *volatile *)(item + 0x20);
+                    goto clear_component;
+                }
+
+                if ((*(volatile s32 *)(result + 0x08) & 0x200) != 0) {
+                    component = *(u8 *volatile *)(item + 0x20);
+                    goto clear_component;
+                }
+
+                if ((*(volatile s32 *)(result + 0x04) & 0x8000) == 0) {
+                    component = *(u8 *volatile *)(item + 0x20);
+                    goto set_component;
+                }
+
+                result = func_0030B618__0042A3F0(result);
+                flag = *(volatile s32 *)(result + 0x08) & 0x200;
+                component = *(u8 *volatile *)(item + 0x20);
+                if (flag != 0)
+                    goto clear_component;
+
+            set_component:
+                *(f32 *)(component + 0x34) = D_00607470__0042A3F0;
+                goto process_item;
+
+            clear_component:
+                *(s32 *)(component + 0x34) = 0;
+            }
+
+        process_item:
+            func_00301C50__0042A3F0(item, context);
+        }
+        --i;
+        cursor += 4;
+    } while (i >= 0);
+
+    i = 0;
+    do {
+        cursor = *(u8 *volatile *)(list + 0x28);
+        entry = *(u8 **)(cursor + i * 4);
+        ++i;
+        if (entry != 0) {
+            flag = *(s32 *)(entry + 0x24);
+            if (active != 0)
+                flag |= 0x200;
+            else
+                flag &= -0x201;
+            *(s32 *)(entry + 0x24) = flag;
+        }
+    } while (i < 10);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042A3F0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */

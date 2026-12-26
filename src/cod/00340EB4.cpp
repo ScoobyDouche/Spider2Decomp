@@ -126,7 +126,153 @@ extern "C" void func_00340FA0(void *param_1,float param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00340EB4", func_00340FA0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.87; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" u8 *func_00419D04__00341168(void *) __asm__("func_00419D04");
+extern "C" s32 func_00419D28__00341168(void *) __asm__("func_00419D28");
+extern "C" void func_004F99C4__00341168(void *, void *) __asm__("func_004F99C4");
+extern "C" f32 D_0064B344__00341168 __asm__("D_0064B344");
+
+extern "C" void func_00341168(u8 *self, s32 handle)
+{
+    s32 temp[12];
+    u8 *slots;
+    u8 *pending;
+    u8 *entry;
+    u8 *obj;
+    u8 *vt;
+    u8 *p;
+    s32 index;
+    s32 i;
+
+    temp[11] = handle;
+    slots = self + 0xEC;
+    pending = self + 0x12C;
+
+    for (index = 0; index < 16; index++) {
+        if (*(s32 *)(slots + index * 4) == handle)
+            break;
+    }
+    if (index == 16)
+        index = -1;
+
+    if (index != -1) {
+        for (i = 15; i >= 0; i--) {
+            temp[0] = *(s32 *)(slots + i * 4);
+            if (func_00419D28__00341168(&temp[0]))
+                break;
+        }
+
+        if (i == index) {
+            for (i = index - 1; i >= 0; i--) {
+                temp[1] = *(s32 *)(slots + i * 4);
+                if (func_00419D28__00341168(&temp[1]))
+                    break;
+            }
+
+            if (i != -1) {
+                entry = slots + i * 4;
+                temp[2] = *(s32 *)entry;
+                obj = func_00419D04__00341168(&temp[2]);
+                if (*(s32 *)(obj + 0x10) & 0x800) {
+                    func_004F99C4__00341168(self + 0x180, self + 0x174);
+                }
+
+                temp[3] = *(s32 *)entry;
+                obj = func_00419D04__00341168(&temp[3]);
+                if (*(s32 *)(obj + 0x10) & 0x800) {
+                    temp[4] = *(s32 *)entry;
+                    obj = func_00419D04__00341168(&temp[4]);
+                    vt = *(u8 **)(obj + 0x70);
+                    ((void (*)(void *, f32))*(u32 *)(vt + 0xA4))(
+                        obj + *(s16 *)(vt + 0xA0), D_0064B344__00341168);
+
+                    temp[5] = *(s32 *)entry;
+                    obj = func_00419D04__00341168(&temp[5]);
+                    *(s32 *)(obj + 0x90) = 0;
+                }
+
+                temp[6] = *(s32 *)entry;
+                obj = func_00419D04__00341168(&temp[6]);
+                if (*(s32 *)(obj + 0x10) & 0x10000) {
+                    temp[7] = *(s32 *)entry;
+                    obj = func_00419D04__00341168(&temp[7]);
+                    vt = *(u8 **)(obj + 0x70);
+                    ((void (*)(void *, f32))*(u32 *)(vt + 0x1C))(
+                        obj + *(s16 *)(vt + 0x18), 0.0f);
+                }
+            }
+        }
+
+        *(s32 *)(slots + index * 4) = 0;
+
+        if (index == *(s32 *)(slots + 0x80)) {
+            *(s32 *)(slots + 0x80) = -1;
+
+            for (i = index - 1; i >= 0; i--) {
+                temp[8] = *(s32 *)(slots + i * 4);
+                if (func_00419D28__00341168(&temp[8])) {
+                    obj = func_00419D04__00341168(&temp[8]);
+                    p = *(u8 **)(obj + 0x7C);
+                    p = *(u8 **)(p + 0xC);
+                    if (!(*(s32 *)(p + 0x34) & 0x1000000)) {
+                        *(s32 *)(slots + 0x80) = i;
+                        goto finish;
+                    }
+                }
+            }
+
+            if (*(s32 *)(slots + 0x84) >= 0 &&
+                *(s32 *)(slots + 0x84) < *(s32 *)(slots + 0x80)) {
+                i = *(s32 *)(slots + 0x80) + 1;
+                *(s32 *)(slots + 0x84) = -1;
+
+                for (; i < 16; i++) {
+                    temp[9] = *(s32 *)(slots + i * 4);
+                    if (func_00419D28__00341168(&temp[9])) {
+                        obj = func_00419D04__00341168(&temp[9]);
+                        p = *(u8 **)(obj + 0x7C);
+                        p = *(u8 **)(p + 0xC);
+                        if (*(s32 *)(p + 0x34) & 0x1000000) {
+                            *(s32 *)(slots + 0x84) = i;
+                            goto finish;
+                        }
+                    }
+                }
+            }
+        } else if (index == *(s32 *)(slots + 0x84)) {
+            *(s32 *)(slots + 0x84) = -1;
+
+            for (i = index + 1; i < 16; i++) {
+                temp[10] = *(s32 *)(slots + i * 4);
+                if (func_00419D28__00341168(&temp[10])) {
+                    obj = func_00419D04__00341168(&temp[10]);
+                    p = *(u8 **)(obj + 0x7C);
+                    p = *(u8 **)(p + 0xC);
+                    if (*(s32 *)(p + 0x34) & 0x1000000) {
+                        *(s32 *)(slots + 0x84) = i;
+                        goto finish;
+                    }
+                }
+            }
+        }
+    }
+
+finish:
+    obj = func_00419D04__00341168(&temp[11]);
+
+    for (i = 0; i < 16; i++) {
+        if (*(s32 *)(pending + i * 4) == 0)
+            break;
+    }
+    if (i == 16)
+        i = -1;
+
+    *(u8 **)(pending + i * 4) = obj;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00340EB4", func_00341168);
+#endif
 
 /* m2c --context */
 extern "C" void func_00419DE0__00341528(void *, s32) __asm__("func_00419DE0");

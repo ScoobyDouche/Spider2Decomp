@@ -1609,7 +1609,166 @@ INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_00439F20);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004378FC", D_0066980C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__0043A21C(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_0031B8A0__0043A21C(void *) __asm__("func_0031B8A0");
+extern "C" u8 *func_0031B94C__0043A21C(void *, void *) __asm__("func_0031B94C");
+extern "C" u8 *func_0040FE40__0043A21C(void *) __asm__("func_0040FE40");
+extern "C" f32 func_004333DC__0043A21C(void *, void *, void *) __asm__("func_004333DC");
+extern "C" s32 func_00439F20__0043A21C(void *, void *, void *) __asm__("func_00439F20");
+extern "C" f32 D_0066981C__0043A21C __asm__("D_0066981C");
+extern "C" f32 D_00669820__0043A21C __asm__("D_00669820");
+
+extern "C" s32 func_0043A21C(u8 *obj, u8 *arg, u8 *transform)
+{
+    struct Frame {
+        f32 matrix[16];
+        f32 a[4];
+        f32 b[4];
+        s32 handle;
+        u8 *sentinel;
+        s32 result;
+        u8 *matrixPtr;
+        u8 *point;
+    } frame;
+    u8 *vt;
+    u8 *owner;
+    u8 *container;
+    u8 *list;
+    u8 *head;
+    u8 *node;
+    u8 *src;
+    u8 *point;
+    s32 count;
+    s32 i;
+    f32 radius;
+    f32 one;
+    f32 threshold;
+    f32 dot;
+
+    frame.result = 0;
+    if (*(s32 *)(obj + 0x4) & 0x4000) {
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x3DC))
+                (obj + *(s16 *)(vt + 0x3D8))) {
+            frame.result = func_00439F20__0043A21C(obj, arg, transform) != 0;
+        }
+    }
+
+    if (*(s32 *)(arg + 0x38) == 0 && frame.result != 0)
+        return frame.result;
+
+    owner = 0;
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0xBC))
+            (obj + *(s16 *)(vt + 0xB8)))
+        owner = obj;
+
+    if (owner != 0) {
+        frame.handle = *(s32 *)(*(u8 **)(owner + 0xD0) + 0x24);
+        container = func_0040FE40__0043A21C(&frame.handle);
+    } else {
+        container = 0;
+        if (*(s32 *)(obj + 0x4) & 4)
+            container = obj;
+    }
+
+    if (container == 0)
+        return frame.result;
+
+    list = *(u8 **)(container + 0x10C);
+    if (list == 0)
+        return frame.result;
+
+    head = *(u8 **)(list + 0x4);
+    count = 0;
+    node = *(u8 **)head;
+    frame.sentinel = head;
+    while (node != head) {
+        node = *(u8 **)node;
+        count++;
+    }
+
+    if (count == 0)
+        return frame.result;
+
+    vt = *(u8 **)obj;
+    radius = ((f32 (*)(void *))*(u32 *)(vt + 0x4CC))
+        (obj + *(s16 *)(vt + 0x4C8));
+
+    if (*(s32 *)(obj + 0x8) & 0x10000000)
+        func_0030AD58__0043A21C(obj);
+
+    point = arg + 0xC;
+    if (!(func_004333DC__0043A21C(*(u8 **)(obj + 0x30) + 0x30, arg, point)
+          <= radius * radius))
+        return frame.result;
+
+    frame.matrix[1] = 0.0f;
+    frame.matrix[2] = 0.0f;
+    one = D_0066981C__0043A21C;
+    frame.matrix[3] = 0.0f;
+    frame.matrix[15] = one;
+    frame.matrix[0] = one;
+    frame.matrix[4] = 0.0f;
+    frame.matrix[5] = one;
+    frame.matrix[6] = 0.0f;
+    frame.matrix[7] = 0.0f;
+    frame.matrix[8] = 0.0f;
+    frame.matrix[9] = 0.0f;
+    frame.matrix[10] = one;
+    frame.matrix[11] = 0.0f;
+    frame.matrix[12] = 0.0f;
+    frame.matrix[13] = 0.0f;
+    frame.matrix[14] = 0.0f;
+
+    if (owner != 0)
+        list = func_0031B8A0__0043A21C(owner);
+    else
+        list = *(u8 **)(container + 0x10C);
+
+    head = *(u8 **)(list + 0x4);
+    node = *(u8 **)head;
+    if (node == head)
+        return frame.result;
+
+    frame.point = point;
+    frame.matrixPtr = owner != 0 ? (u8 *)frame.matrix : (u8 *)0;
+    threshold = D_00669820__0043A21C;
+
+    do {
+        if (owner != 0) {
+            src = func_0031B94C__0043A21C(owner, *(u8 **)(node + 0x8));
+            for (i = 0; i < 16; i++)
+                frame.matrix[i] = *(f32 *)(src + i * 4);
+        }
+
+        if (func_0043A21C(*(u8 **)(node + 0x8), arg, frame.matrixPtr))
+            frame.result = 1;
+
+        frame.a[1] = *(f32 *)(frame.point + 0x4) - *(f32 *)(arg + 0x40);
+        frame.a[0] = *(f32 *)(arg + 0xC) - *(f32 *)(arg + 0x3C);
+        frame.a[2] = *(f32 *)(frame.point + 0x8) - *(f32 *)(arg + 0x44);
+        frame.b[0] = *(f32 *)(arg + 0x18) - *(f32 *)(arg + 0x3C);
+        frame.b[1] = *(f32 *)(arg + 0x1C) - *(f32 *)(arg + 0x40);
+        frame.b[2] = *(f32 *)(arg + 0x20) - *(f32 *)(arg + 0x44);
+
+        dot = frame.a[0] * frame.b[0]
+            + frame.a[1] * frame.b[1]
+            + frame.a[2] * frame.b[2];
+
+        if (dot <= threshold)
+            node = head;
+        else
+            node = *(u8 **)node;
+    } while (node != head);
+
+    return frame.result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043A21C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
