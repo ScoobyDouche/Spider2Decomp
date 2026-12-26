@@ -497,7 +497,7 @@ def gather():
         try:
             left, eq = counts()
             codex_files, codex_plan = codex_usage.collect()
-            agy_files, agy_plan = agy_usage.collect()
+            agy_files, agy_plan = agy_usage.collect()[0], agy_usage.quota()
             m2c = cached(str(ROOT / "build/survey.json"), survey_best) or {}
             gh = cached(str(ROOT / "build/ghidra_survey.json"), survey_best) or {}
             status = []
@@ -595,10 +595,10 @@ table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px s
   <div class="leg"><span><i style="background:var(--b)"></i>m2c</span><span><i style="background:#bc8cff"></i>Ghidra</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Placed, last 36 h</h2><canvas id="gains" data-h="136" style="height:136px;"></canvas></div>
  <div class="p" style="grid-column:span 2"><h2>CPU / memory</h2><canvas id="cpu" data-h="62" style="height:62px;"></canvas><canvas id="cpuh" data-h="50" style="height:50px;margin-top:4px"></canvas><div class="dim" id="memt"></div><div id="sens" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div></div>
- <div class="p" style="grid-column:span 4"><h2><select aria-label="Token provider" id="provider" style="background:var(--bg);color:inherit;font:inherit"><option>Codex</option><option>Claude</option><option>Antigravity</option></select> tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
+ <div class="p" style="grid-column:span 4"><h2><select aria-label="Token provider" id="provider" style="background:var(--bg);color:inherit;font:inherit"><option value="All">All</option><option value="Codex">Codex (Astra)</option><option value="Claude">Claude</option><option value="Antigravity">Antigravity (Neon)</option></select> tokens <span class="tag tb" data-k="days">days</span><span class="tag tb" data-k="weeks">weeks</span><span class="tag tb" data-k="months">months</span></h2>
   <div id="plan" style="flex:none;margin-bottom:8px"></div>
   <div class="tokg" style="display:grid;grid-template-columns:3fr 2fr;gap:8px"><canvas id="tok" data-h="96" style="height:96px;"></canvas><div class="sc"><table id="toksum"></table><table id="tokmod" style="margin-top:4px"></table></div></div>
-  <div class="leg"><span><i style="background:#3fb950"></i>out</span><span><i style="background:#58a6ff"></i>in</span><span><i style="background:#d29922"></i>cache w</span><span class="dim">excludes cache reads</span></div></div>
+  <div class="leg"><span id="tokleg" style="display:contents"></span><span class="dim">excludes cache reads</span></div></div>
  <div class="p" style="grid-column:span 3"><h2>Jobs <span class="dim" style="text-transform:none;letter-spacing:0">(scroll; click a job for more of its log)</span></h2><div id="tracked" style="margin-bottom:8px;max-height:460px;overflow-y:auto;padding-right:4px"></div><h2>Processes</h2><table id="jobs" style="flex:none;margin-bottom:6px"></table><h2>Logs</h2><div id="logs" class="sc"></div></div>
  <div class="p" style="grid-column:span 3"><h2>Recent commits</h2><div class="sc"><table id="commits"></table></div></div>
  <div class="p" style="grid-column:span 3"><h2>Newest C++ <span class="tag" id="codesrc"></span></h2><div class="dim" id="codenames" style="margin-bottom:4px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><pre id="code" class="sc"></pre></div>
@@ -637,26 +637,32 @@ function gains(){const cs=S.commits.filter(c=>c.gain+(c.eq||0)!=0).map(c=>({t:c.
  x.fillText(new Date(t0*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}),2,h-4);x.textAlign='right';x.fillText('now',w-2,h-4);x.textAlign='left'}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(n)}
 const provider=$('provider');
-provider.value=['Claude','Antigravity'].includes(localStorage.provider)?localStorage.provider:'Codex';
-provider.onchange=()=>{localStorage.provider=provider.value;tokens()};
+const PROV={Codex:['Codex (Astra)','#3fb950',()=>S.codex],Claude:['Claude','#d29922',()=>S],Antigravity:['Antigravity (Neon)','#58a6ff',()=>S.agy]};
+provider.value=PROV[localStorage.tokprov]?localStorage.tokprov:'All';
+provider.onchange=()=>{localStorage.tokprov=provider.value;tokens()};
 let TOKV=localStorage.tokv||'days';document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){TOKV=localStorage.tokv=k;tokens()}});
 function left(t){const s=Math.max(0,Math.round(t-Date.now()/1000));return s>=86400?Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h':Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
-function tokenSource(){return provider.value==='Codex'?S.codex:provider.value==='Antigravity'?S.agy:S}
 const limitsByProvider=new Map();
 function plan(){
- const el=$('plan'), name=provider.value, snapshot=tokenSource()?.plan;
+ const el=$('plan'), names=provider.value==='All'?Object.keys(PROV):[provider.value];
+ if(el.dataset.view!==provider.value){el.replaceChildren(...names.map(()=>document.createElement('div')));el.dataset.view=provider.value}
+ names.forEach((n,i)=>planRows(el.children[i],n,names.length>1));
+}
+function planRows(el,name,many){
+ const snapshot=PROV[name][2]()?.plan;
  if(!limitsByProvider.has(name))limitsByProvider.set(name,new Map());
  const limits=limitsByProvider.get(name);
  for(const l of snapshot?.limits||[]){
   const at=l.at||snapshot.at||S.time;
   if(Number.isFinite(l.pct)&&at>=(limits.get(l.k)?.at||0))limits.set(l.k,{...l,at});
  }
- if(!limits.size){delete el.dataset.rows;el.textContent=name==='Antigravity'?'No local quota limits recorded for Antigravity':'Waiting for '+name+' usage data';return}
- const labels={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet'};
- const ordered=[...limits.values()].sort((a,b)=>(a.k==='five_hour'?-1:b.k==='five_hour'?1:0));
+ if(!limits.size){delete el.dataset.rows;el.textContent='Waiting for '+PROV[name][0]+' limits';return}
+ const labels={five_hour:'5-hour limit',seven_day:'Weekly limit',seven_day_opus:'Weekly Opus',seven_day_sonnet:'Weekly Sonnet',other_five_hour:'5-hour (Claude/GPT)',other_seven_day:'Weekly (Claude/GPT)'};
+ const ordered=[...limits.values()].filter(l=>!many||l.k==='five_hour'||l.k==='seven_day').sort((a,b)=>(a.k==='five_hour'?-1:b.k==='five_hour'?1:0));
  const key=JSON.stringify([name,...ordered.map(l=>l.k)]);
  if(el.dataset.rows!==key){
   el.replaceChildren();
+  if(many){const t=document.createElement('div');t.style.cssText='font-weight:600;margin-top:5px;color:'+PROV[name][1];t.textContent=PROV[name][0];el.append(t)}
   for(const l of ordered){
    const row=document.createElement('div');
    row.className='quota';
@@ -668,12 +674,12 @@ function plan(){
  }
  const now=Date.now()/1000;
  ordered.forEach((l,i)=>{
-  const row=el.children[i], bar=row.querySelector('i');
+  const row=el.children[i+(many?1:0)], bar=row.querySelector('i');
   bar.style.width=Math.max(0,Math.min(100,l.pct))+'%';
   bar.style.background=l.pct>=90?'var(--r)':l.pct>=70?'var(--o)':l.pct>=50?'var(--y)':'var(--acc)';
   row.querySelector('b').textContent=l.pct.toFixed(0)+'%';
   const age=dur(Math.max(0,Math.round(now-l.at)));
-  row.title=name+' usage last seen '+age+' ago';
+  row.title=PROV[name][0]+' usage last seen '+age+' ago';
   let reset='last seen '+age+' ago';
   if(l.reset>now){
    const date=new Date(l.reset*1000);
@@ -683,10 +689,17 @@ function plan(){
   row.querySelector('.reset').textContent=reset;
  });
 }
-function tokens(){if(!S)return;plan();const U=tokenSource()?.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=['out','in','cw'],col=['#3fb950','#58a6ff','#d29922'];
+function allUsage(src){const out={};for(const v of ['days','weeks','months']){const us=src.map(n=>PROV[n][2]().usage[v]);out[v]=(us[0]||[]).map((d,i)=>{const o={day:d.day};src.forEach((n,j)=>{const x=us[j][i];o[n]=x.in+x.out+x.cw});return o})}return out}
+function tokens(){if(!S)return;plan();const all=provider.value==='All',src=all?Object.keys(PROV).filter(n=>PROV[n][2]()?.usage):[],U=all?allUsage(src):PROV[provider.value][2]()?.usage;if(!U)return;document.querySelectorAll('.tb').forEach(b=>b.style.opacity=b.dataset.k==TOKV?1:.45);const[x,w,h]=ctx($('tok'));x.clearRect(0,0,w,h);const D=U[TOKV]||U.days,L=D.length-1,K=all?src:['out','in','cw'],col=all?src.map(n=>PROV[n][1]):['#3fb950','#58a6ff','#d29922'];
+ $('tokleg').innerHTML=K.map((k,i)=>'<span><i style="background:'+col[i]+'"></i>'+(all?PROV[k][0]:{out:'out',in:'in',cw:'cache w'}[k])+'</span>').join('');
  const tot=d=>K.reduce((a,k)=>a+d[k],0),m=Math.max(1,...D.map(tot)),g=w/D.length;x.font='11px system-ui';x.textAlign='center';
  D.forEach((d,i)=>{let y=h-20;K.forEach((k,j)=>{const bh=(h-36)*d[k]/m;x.fillStyle=col[j];x.fillRect(i*g+8,y-bh,g-16,bh);y-=bh});
   const cur={days:'today',weeks:'this wk',months:'this mo'}[TOKV]||'now',lb=i==L?cur:d.day,sl=x.measureText(lb).width>g-2?(i==L?'now':d.day.split(' ').pop()):lb,v=fmt(tot(d));x.fillStyle='#d6dde6';const vw=x.measureText(v).width;if(vw<=g-2||i%2==0)x.fillText(v,Math.min(w-vw/2,Math.max(vw/2,i*g+g/2)),y-4);x.fillStyle=i==L?'#d6dde6':'#7d8590';x.fillText(sl,i*g+g/2,h-6)});
+ if(all){const th=(s,l)=>'<td class="dim" style="text-align:'+(l?'left':'right')+'">'+s+'</td>',R=(n,c,o)=>'<tr><td style="white-space:nowrap;color:'+c+'">'+n+'</td>'+['today','week','month'].map(k=>'<td style="text-align:right"><b>'+fmt(o[k])+'</b></td>').join('')+'</tr>';
+  const T=n=>{const u=PROV[n][2]().usage,s=o=>o.in+o.out+o.cw;return{today:s(u.days[u.days.length-1]),week:s(u.week),month:s(u.month)}},Z=src.map(T),sum=k=>Z.reduce((a,z)=>a+z[k],0);
+  $('toksum').innerHTML='<tr>'+th('',1)+th('Today')+th('Week')+th('Month')+'</tr>'+src.map((n,i)=>R(PROV[n][0].replace(/.*\((.*)\)/,'$1'),PROV[n][1],Z[i])).join('')+R('Total','var(--fg)',{today:sum('today'),week:sum('week'),month:sum('month')});
+  $('toksum').title='input + output + cache writes; cache reads not counted. Week since Monday, month since the 1st';
+  $('tokmod').innerHTML='';return}
  const row=(n,o)=>o?'<tr><td style="white-space:nowrap">'+n+'</td><td style="text-align:right"><b>'+fmt(tot(o))+'</b></td><td class="dim o" style="white-space:nowrap">out '+fmt(o.out)+'</td></tr>':'';
  $('toksum').innerHTML=row('Session',U.sess)+row('Today',U.days[U.days.length-1])+row('Week',U.week)+row('Month',U.month);$('toksum').title='week since Monday, month since the 1st; transcripts kept from '+(U.since||'?');
  $('tokmod').innerHTML=U.models.slice(0,5).map(([n,v])=>'<tr><td class="dim">'+esc(n)+'</td><td>'+fmt(v[0])+'</td><td class="dim o">out '+fmt(v[1])+'</td></tr>').join('')}

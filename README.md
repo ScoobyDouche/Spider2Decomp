@@ -34,7 +34,8 @@ game's assembly for them and stays byte-identical. Most code still has placehold
 ### Local status page
 
 Run `.venv/bin/python3 tools/dashboard.py` and open [localhost:8765](http://localhost:8765).
-The token panel switches between Codex and Claude and remembers your selection.
+The token panel shows Codex (Astra), Claude and Antigravity (Neon) together, or one at a
+time, and remembers your selection. Antigravity limits come from `agy usage --json`.
 It shows the last reported percentage **used** and reset times. Token charts
 exclude cache reads. The session row uses the most recently active transcript.
 Usage covers local projects for the selected tool. Codex records come from

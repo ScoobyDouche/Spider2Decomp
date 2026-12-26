@@ -49,3 +49,14 @@ class AntigravityUsage(unittest.TestCase):
             ("gemini-helium-medium", 300, 40, 0, 1200),
             ("claude-opus-4-6", 500, 80, 400, 2000),
         ])
+
+    def test_quota_is_percent_used(self):
+        data = {"command": {"data": {"groups": [
+            {"name": "Gemini Models", "buckets": [
+                {"name": "Weekly", "window": "weekly", "remaining_fraction": 0.75, "reset_time": "2026-12-28T01:20:02Z"},
+                {"name": "Five Hour", "window": "5h", "remaining_fraction": 1}]},
+            {"name": "Claude and GPT models", "buckets": [
+                {"name": "Weekly", "window": "weekly", "remaining_fraction": 0.5}]}]}}}
+        plan = agy_usage.parse_quota(json.dumps(data), 5)
+        self.assertEqual([(l["k"], l["pct"], l["reset"]) for l in plan["limits"]], [
+            ("seven_day", 25, 1798420802), ("five_hour", 0, 0), ("other_seven_day", 50, 0)])
