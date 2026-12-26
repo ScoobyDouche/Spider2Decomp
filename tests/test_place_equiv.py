@@ -1,4 +1,6 @@
+import os
 import re
+import signal
 import tempfile
 import unittest
 
@@ -24,10 +26,16 @@ class PlaceEquivalent(unittest.TestCase):
         self.path = ROOT / f"src/cod/{UNIT}.cpp"
         self.orig = self.path.read_text()
         self.exact = function_cpp(NAME, UNIT)
+        old = signal.signal(signal.SIGTERM, self.stopped)       # (a stopped job must not leave the edited file behind)
+        self.addCleanup(signal.signal, signal.SIGTERM, old)
         self.path.write_text(unplace(self.orig, NAME))
 
     def tearDown(self):
         self.path.write_text(self.orig)
+
+    def stopped(self, *_):
+        self.path.write_text(self.orig)
+        os._exit(143)
 
     def matches(self):
         with tempfile.TemporaryDirectory() as wd:
