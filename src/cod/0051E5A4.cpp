@@ -5,7 +5,186 @@ extern "C" M2C_UNK func_0051F2E8__ext() __asm__("func_0051F2E8");
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0051E5A4", D_0067AAD8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 88/88 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_004D31FC__0051E5A4(void *, s32) __asm__("func_004D31FC");
+extern "C" void func_0051676C__0051E5A4(void *, void *, s32) __asm__("func_0051676C");
+extern "C" s32 func_0051E4C4__0051E5A4(s32, void *) __asm__("func_0051E4C4");
+extern "C" u8 *func_0051E540__0051E5A4(s32, void *) __asm__("func_0051E540");
+extern "C" void func_00579600__0051E5A4(void *, void *) __asm__("func_00579600");
+extern "C" u8 D_00612050__0051E5A4[] __asm__("D_00612050");
+extern "C" u8 D_00612068__0051E5A4[] __asm__("D_00612068");
+extern "C" u8 D_00612080__0051E5A4[] __asm__("D_00612080");
+extern "C" f32 D_0067AAE4__0051E5A4 __asm__("D_0067AAE4");
+extern "C" f32 D_0067AAE8__0051E5A4 __asm__("D_0067AAE8");
+extern "C" f32 D_0067AAEC__0051E5A4 __asm__("D_0067AAEC");
+extern "C" f32 D_0067AAF0__0051E5A4 __asm__("D_0067AAF0");
+
+#define AT_0051E5A4(o, k) (*(s32 *)((o) + (k)))
+#define PTR_0051E5A4(o, k) (*(u8 **)((o) + (k)))
+static inline void move_0051E5A4(u8 *at, s32 by) {
+    if (*(s32 *)at != 0) *(s32 *)at += by;
+}
+static inline u32 code_0051E5A4(u8 *vt, s32 slot) { return *(u32 *)(vt + slot + 4); }
+/* turns the file's offsets into addresses, hooks the pieces up and bounds the whole */
+extern "C" s32 func_0051E5A4(void *, u8 *self) {
+    struct {
+        f32 low[4], high[4];
+        f32 m[4][4], made[4][4];
+    } f __attribute__((aligned(16)));
+    u8 *file = PTR_0051E5A4(self, 0x24);
+    u8 *mesh = 0, *skin = 0, *e, *p, *q, *o, *vt;
+    f32 *to;
+    f32 r;
+    s32 by, any;
+    u32 i, j, k;
+
+    AT_0051E5A4(self, 0x44) = -1;
+    PTR_0051E5A4(self, 0x34) = file;
+    by = (s32)file - AT_0051E5A4(file, 0x10);
+    AT_0051E5A4(file, 0xC) += by;
+    AT_0051E5A4(self, 0x38) = 0;
+    AT_0051E5A4(self, 0x3C) = 0;
+    AT_0051E5A4(self, 0x40) = 0;
+    for (i = 0; i < *(u32 *)(file + 8); i++) {
+        e = PTR_0051E5A4(file, 0xC) + i * 12;
+        AT_0051E5A4(e, 4) += by;
+        AT_0051E5A4(e, 8) += by;
+        p = PTR_0051E5A4(e, 4);
+        if (e[3] == 1) {
+            AT_0051E5A4(p, 0) += by;
+            AT_0051E5A4(p, 4) += by;
+            PTR_0051E5A4(p, 8) = self;
+            if (AT_0051E5A4(self, 0x3C) == 0) PTR_0051E5A4(self, 0x3C) = p;
+            if (skin != 0) PTR_0051E5A4(skin, 0xC) = p;
+            skin = p;
+            if (AT_0051E5A4(file, 0x10) == 0) {
+                q = D_00612080__0051E5A4;
+                e = func_004D31FC__0051E5A4(D_00612050__0051E5A4, AT_0051E5A4(p, 4));
+                if (e != 0) {
+                    o = PTR_0051E5A4(e, 0x20);
+                    vt = PTR_0051E5A4(o, 4);
+                    if (((s32 (*)(void *, void *))code_0051E5A4(vt, 0x40))(o + *(s16 *)(vt + 0x40), p) != 0) q = PTR_0051E5A4(e, 0x20);
+                }
+                PTR_0051E5A4(p, 4) = q;
+            }
+            o = PTR_0051E5A4(p, 4);
+            vt = PTR_0051E5A4(o, 4);
+            ((void (*)(void *, void *, s32))code_0051E5A4(vt, 0x38))(o + *(s16 *)(vt + 0x38), p, by);
+            o = PTR_0051E5A4(p, 4);
+            vt = PTR_0051E5A4(o, 4);
+            ((void (*)(void *, void *))code_0051E5A4(vt, 0x28))(o + *(s16 *)(vt + 0x28), p);
+        } else if (e[3] == 2) {
+            PTR_0051E5A4(p, 0x34) = self;
+            AT_0051E5A4(p, 0) += by;
+            if (AT_0051E5A4(self, 0x38) == 0) PTR_0051E5A4(self, 0x38) = p;
+            if (mesh != 0) PTR_0051E5A4(mesh, 0x38) = p;
+            mesh = p;
+            if (!(AT_0051E5A4(p, 4) & 0x10000)) {
+                move_0051E5A4(p + 0x14, by);
+                move_0051E5A4(p + 0x1C, by);
+                AT_0051E5A4(p, 0xC) += by;
+                for (j = 0; j < *(u32 *)(p + 0x18); j++) AT_0051E5A4(PTR_0051E5A4(p, 0x1C) + j * 8, 0) += by;
+                for (j = 0; j < *(u32 *)(p + 8); j++) {
+                    AT_0051E5A4(PTR_0051E5A4(p, 0xC) + j * 8, 4) += by;
+                    q = PTR_0051E5A4(PTR_0051E5A4(p, 0xC) + j * 8, 4);
+                    AT_0051E5A4(q, 0) += by;
+                    move_0051E5A4(q + 0x3C, by);
+                    AT_0051E5A4(q, 0x38) += by;
+                    if (AT_0051E5A4(q, 0x3C) != 0) move_0051E5A4(PTR_0051E5A4(q, 0x3C), by);
+                    move_0051E5A4(q + 0xC, by);
+                }
+            }
+            for (j = 0; j < *(u32 *)(p + 8); j++) {
+                AT_0051E5A4(PTR_0051E5A4(p, 0xC) + j * 8, 0) = 1;
+                q = PTR_0051E5A4(PTR_0051E5A4(p, 0xC) + j * 8, 4);
+                AT_0051E5A4(q, 0x34) += by;
+                PTR_0051E5A4(q, 0x38) = func_0051E540__0051E5A4(AT_0051E5A4(q, 0x34), self);
+                if (AT_0051E5A4(q, 0x3C) != 0) {
+                    e = func_004D31FC__0051E5A4(D_00612068__0051E5A4, AT_0051E5A4(PTR_0051E5A4(q, 0x3C), 0));
+                    if (e != 0) {
+                        (*(void (**)(void *))(e + 0x20))(PTR_0051E5A4(q, 0x3C));
+                        o = PTR_0051E5A4(q, 0x3C);
+                        vt = PTR_0051E5A4(o, 0);
+                        ((void (*)(void *, s32))code_0051E5A4(vt, 8))(o + *(s16 *)(vt + 8), by);
+                    } else {
+                        AT_0051E5A4(q, 0x3C) = 0;
+                    }
+                }
+                o = PTR_0051E5A4(q, 0x38);
+                if (o != 0 && AT_0051E5A4(o, 4) != 0) {
+                    o = PTR_0051E5A4(o, 4);
+                    vt = PTR_0051E5A4(o, 4);
+                    ((void (*)(void *, void *))code_0051E5A4(vt, 0x50))(o + *(s16 *)(vt + 0x50), q);
+                }
+            }
+        } else if (e[3] == 3) {
+            func_0051676C__0051E5A4(self, e, by);
+        }
+    }
+    if (mesh != 0) AT_0051E5A4(mesh, 0x38) = 0;
+    if (skin != 0) AT_0051E5A4(skin, 0xC) = 0;
+
+    any = 0;
+    for (k = 0; k < 3; k++) {
+        f.low[k] = D_0067AAE4__0051E5A4;
+        f.high[k] = D_0067AAE8__0051E5A4;
+    }
+    f.low[3] = D_0067AAEC__0051E5A4;
+    f.high[3] = D_0067AAEC__0051E5A4;
+    for (p = PTR_0051E5A4(self, 0x38); p != 0; p = PTR_0051E5A4(p, 0x38)) {
+        if (AT_0051E5A4(p, 4) & 0x10000) continue;
+        if (AT_0051E5A4(p, 0x10) != 0) {
+            for (j = 0; j < *(u32 *)(p + 0x10); j++) {
+                func_00579600__0051E5A4(f.made, PTR_0051E5A4(p, 0x14) + j * 64);
+                for (k = 0; k < 16; k++) f.m[0][k] = f.made[0][k];
+                to = (f32 *)(PTR_0051E5A4(p, 0x14) + j * 64);
+                for (k = 0; k < 16; k++) to[k] = f.m[0][k];
+            }
+            to = (f32 *)(p + 0x20);
+            for (k = 0; k < 3; k++) {
+                r = to[k] - to[4];
+                if (r < f.low[k]) f.low[k] = r;
+            }
+            for (k = 0; k < 3; k++) {
+                r = to[k] + to[4];
+                if (f.high[k] < r) f.high[k] = r;
+            }
+            any = 1;
+        } else {
+            AT_0051E5A4(p, 4) |= 0x10000;
+        }
+        for (j = 0; j < *(u32 *)(p + 0x18); j++)
+            AT_0051E5A4(PTR_0051E5A4(p, 0x1C) + j * 8, 0) = func_0051E4C4__0051E5A4(AT_0051E5A4(PTR_0051E5A4(p, 0x1C) + j * 8, 0), self);
+    }
+    if (any) {
+        volatile f32 half;                                   /* rounds before the sum */
+        f32 x, y, z;
+        for (k = 0; k < 3; k++) {
+            half = (f.high[k] - f.low[k]) * D_0067AAF0__0051E5A4;
+            f.m[0][k] = f.low[k] + half;
+        }
+        f.m[0][3] = D_0067AAEC__0051E5A4;
+        x = f.m[0][0] - f.low[0];
+        y = f.m[0][1] - f.low[1];
+        z = f.m[0][2] - f.low[2];
+        r = x * x + y * y;
+        r = r + z;                                           /* sic: the depth is not squared */
+        r = EE_SQRT(r);
+        for (p = PTR_0051E5A4(self, 0x38); p != 0; p = PTR_0051E5A4(p, 0x38)) {
+            if (AT_0051E5A4(p, 4) & 0x10000) continue;
+            to = (f32 *)(p + 0x20);
+            for (k = 0; k < 4; k++) to[k] = f.m[0][k];
+            to[4] = r;
+            AT_0051E5A4(p, 4) |= 0x10000;
+        }
+    }
+    AT_0051E5A4(file, 0x10) = AT_0051E5A4(self, 0x24);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051E5A4);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own arg5, arg6, arg7 on to func_003FCFB8 explicitly (tools/passthrough_fix.py) */

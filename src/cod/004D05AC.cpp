@@ -999,4 +999,93 @@ extern "C" void func_004D1E9C(void *arg0, u32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004D05AC", func_004D1E9C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.97 (structured inputs) */
+struct Node_004D2004 {
+    Node_004D2004 *left, *right, *parent;
+    u64 *key;
+    s8 height;
+};
+static inline s32 order_004D2004(u64 *a, u64 *b) {
+    s32 i;
+    if (a == 0) return -1;
+    for (i = 0; i < 4; i++) {
+        if (a[i] < b[i]) return -1;
+        if (b[i] < a[i]) return 1;
+    }
+    return 0;
+}
+static inline s32 tall_004D2004(Node_004D2004 *n) { return n != 0 ? n->height : -1; }
+static inline void measure_004D2004(Node_004D2004 *n) {
+    s32 a = tall_004D2004(n->left), b = tall_004D2004(n->right);
+    n->height = (a < b ? b : a) + 1;
+}
+static inline void own_004D2004(Node_004D2004 *n) {
+    if (n->left != 0) n->left->parent = n;
+    if (n->right != 0) n->right->parent = n;
+}
+/* the left child takes its parent's place */
+static inline void right_004D2004(Node_004D2004 **at) {
+    Node_004D2004 *n = *at, *up = n->left, *over = n->parent;
+    n->left = up->right;
+    up->right = n;
+    measure_004D2004(n);
+    measure_004D2004(up);
+    *at = up;
+    up->parent = over;
+}
+static inline void left_004D2004(Node_004D2004 **at) {
+    Node_004D2004 *n = *at, *up = n->right, *over = n->parent;
+    n->right = up->left;
+    up->left = n;
+    measure_004D2004(n);
+    measure_004D2004(up);
+    *at = up;
+    up->parent = over;
+}
+/* balanced tree insert; returns how the new key compares, or 0 for a new leaf */
+extern "C" s32 func_004D2004(s32 *tree, Node_004D2004 *item, Node_004D2004 **at, Node_004D2004 *parent) {
+    Node_004D2004 *n = *at;
+    s32 side;
+
+    if (n == 0) {
+        item->parent = parent;
+        *at = item;
+        tree[1] = tree[1] + 1;
+        return 0;
+    }
+    side = order_004D2004(item->key, n->key);
+    if (side == 0) return 0;
+    if (side < 0) {
+        n = *at;
+        func_004D2004(tree, item, &n->left, n);
+        n = *at;
+        if (tall_004D2004(n->right) != tall_004D2004(n->left) - 2) {
+            measure_004D2004(n);
+            return side;
+        }
+        if (order_004D2004(item->key, n->left->key) >= 0) {
+            left_004D2004(&n->left);
+            own_004D2004(n->left);
+        }
+        right_004D2004(at);
+    } else {
+        n = *at;
+        func_004D2004(tree, item, &n->right, n);
+        n = *at;
+        if (tall_004D2004(n->left) != tall_004D2004(n->right) - 2) {
+            measure_004D2004(n);
+            return side;
+        }
+        if (order_004D2004(item->key, n->right->key) <= 0) {
+            right_004D2004(&n->right);
+            own_004D2004(n->right);
+        }
+        left_004D2004(at);
+    }
+    own_004D2004(*at);
+    return side;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004D05AC", func_004D2004);
+#endif
