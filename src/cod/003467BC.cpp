@@ -1531,7 +1531,122 @@ extern "C" void func_00349D08(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00349D08);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0034706C__00349D94(s32, void *, void *) __asm__("func_0034706C");
+extern "C" s32 func_0034A4B0__00349D94(void *, void *) __asm__("func_0034A4B0");
+extern "C" s32 func_0034A5A0__00349D94(void *, void *) __asm__("func_0034A5A0");
+extern "C" f32 D_00651E78__00349D94 __asm__("D_00651E78");
+
+struct Frame_00349D94 {
+    f32 upper[4];
+    f32 lower[4];
+    f32 srcUpper[4];
+    f32 srcLower[4];
+    f32 x[4];
+    f32 y[4];
+    u8 unused[0x60];
+};
+
+extern "C" void func_00349D94(void *self, void *argX, void *argY)
+{
+    u8 *obj = (u8 *)self;
+    u8 *px = (u8 *)argX;
+    u8 *py = (u8 *)argY;
+    Frame_00349D94 frame;
+
+    f32 x0 = *(f32 *)(px + 0x00);
+    f32 x1 = *(f32 *)(px + 0x04);
+    f32 x2 = *(f32 *)(px + 0x08);
+    f32 x3 = *(f32 *)(px + 0x0C);
+    f32 xmin01 = EE_MINS(x1, x0);
+    f32 xmin23 = EE_MINS(x3, x2);
+    f32 y0 = *(f32 *)(py + 0x00);
+    f32 y1 = *(f32 *)(py + 0x04);
+    f32 xmax01 = EE_MAXS(x1, x0);
+    f32 xmax23 = EE_MAXS(x3, x2);
+    f32 y2 = *(f32 *)(py + 0x08);
+    f32 ymin01 = EE_MINS(y1, y0);
+    f32 y3 = *(f32 *)(py + 0x0C);
+    f32 xmax = EE_MAXS(xmax23, xmax01);
+    f32 ymin23 = EE_MINS(y3, y2);
+    f32 ymax01 = EE_MAXS(y1, y0);
+    f32 xmin = EE_MINS(xmin23, xmin01);
+
+    frame.upper[0] = xmax;
+    f32 ymax23 = EE_MAXS(y3, y2);
+    f32 ymin = EE_MINS(ymin23, ymin01);
+    frame.lower[0] = xmin;
+    f32 ymax = EE_MAXS(ymax23, ymax01);
+    frame.lower[1] = ymin;
+    frame.upper[1] = ymax;
+
+    if (*(u16 *)(obj + 0x60) == 1) {
+        func_0034706C__00349D94(*(s32 *)(obj + 0x5C), argX, argY);
+    } else {
+        func_0034A4B0__00349D94(frame.srcUpper, obj);
+        func_0034A5A0__00349D94(frame.srcLower, obj);
+
+        f32 srcWidth = frame.srcUpper[0] - frame.srcLower[0];
+        f32 dstWidth = frame.upper[0] - frame.lower[0];
+        f32 srcHeight = frame.srcUpper[1] - frame.srcLower[1];
+        f32 dstHeight = frame.upper[1] - frame.lower[1];
+        u32 i = 0;
+
+        while (i < *(u16 *)(obj + 0x60)) {
+            u32 offset = (i & 0xFFFF) * 0xA8;
+            u8 *vertex = (u8 *)*(s32 *)(obj + 0x5C) + offset + 0x44;
+            f32 *outX = frame.x;
+            f32 *outY = frame.y;
+            s32 j = 3;
+
+            do {
+                f32 dx = *(f32 *)(vertex - 0x04) - frame.srcLower[0];
+                f32 nx = EE_DIV(dx, srcWidth);
+                volatile f32 sx = nx * dstWidth;
+                *outX = sx + frame.lower[0];
+
+                f32 dy = *(f32 *)(vertex + 0x00) - frame.srcLower[1];
+                f32 ny = EE_DIV(dy, srcHeight);
+                volatile f32 sy = ny * dstHeight;
+                *outY = sy + frame.lower[1];
+
+                outX++;
+                outY++;
+                vertex += 0x14;
+                j--;
+            } while (j >= 0);
+
+            func_0034706C__00349D94((s32)(*(s32 *)(obj + 0x5C) + offset),
+                          frame.x, frame.y);
+            i++;
+        }
+    }
+
+    f32 left = frame.lower[0];
+    f32 width = frame.upper[0] - left;
+    f32 top = frame.lower[1];
+    f32 height = frame.upper[1] - top;
+    f32 half = D_00651E78__00349D94;
+    volatile f32 halfWidth = width * half;
+
+    frame.x[0] = width;
+    frame.x[1] = height;
+
+    volatile f32 halfHeight = height * half;
+    f32 centerX = halfWidth + left;
+    frame.srcLower[0] = halfWidth;
+    f32 centerY = halfHeight + top;
+    frame.srcLower[1] = halfHeight;
+
+    *(f32 *)(obj + 0x54) = centerX;
+    frame.srcUpper[0] = centerX;
+    frame.srcUpper[1] = centerY;
+    *(f32 *)(obj + 0x58) = centerY;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00349D94);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -790,7 +790,153 @@ block_5:
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 507/507 seeds, cover 1.00; arm 24/24 states, cover 0.77 (drafted by LLM) */
+extern "C" u8 *D_005E2710__003C0B98 __asm__("D_005E2710");
+extern "C" u8 *D_005E20C0__003C0B98 __asm__("D_005E20C0");
+extern "C" f32 D_005E3A20__003C0B98 __asm__("D_005E3A20");
+extern "C" f32 D_005E3A24__003C0B98 __asm__("D_005E3A24");
+extern "C" f32 D_005E3A28__003C0B98 __asm__("D_005E3A28");
+extern "C" f32 D_005E3A2C__003C0B98 __asm__("D_005E3A2C");
+extern "C" f32 D_005E3A30__003C0B98 __asm__("D_005E3A30");
+extern "C" f32 D_005E3A34__003C0B98 __asm__("D_005E3A34");
+extern "C" f32 D_005E3A38__003C0B98 __asm__("D_005E3A38");
+extern "C" u8 D_0065C410__003C0B98[] __asm__("D_0065C410");
+extern "C" f32 D_0065C41C__003C0B98 __asm__("D_0065C41C");
+extern "C" u8 D_00685C30__003C0B98[] __asm__("D_00685C30");
+extern "C" s32 D_00686388__003C0B98 __asm__("D_00686388");
+
+extern "C" s32 *func_00302924__003C0B98(void *, void *) __asm__("func_00302924");
+extern "C" void *func_003BABC0__003C0B98(void *) __asm__("func_003BABC0");
+extern "C" void func_003BC164__003C0B98(void *, f32) __asm__("func_003BC164");
+extern "C" void func_003BC37C__003C0B98(void *, f32) __asm__("func_003BC37C");
+extern "C" f32 func_003BC4E4__003C0B98(void *) __asm__("func_003BC4E4");
+extern "C" void func_003BC4EC__003C0B98(void *, f32) __asm__("func_003BC4EC");
+extern "C" s32 func_003BD7D4__003C0B98(s32, void *) __asm__("func_003BD7D4");
+
+extern "C" void func_003C0B98(f32 arg0)
+{
+    f32 vec[3];
+    u8 *obj;
+    u8 *vt;
+    u8 *state;
+    u8 *data;
+    u8 *base;
+    void *ptr;
+    f32 magnitude;
+    f32 target;
+    f32 current;
+    f32 factor;
+    f32 value;
+    f32 scale;
+    s32 mode;
+
+    obj = *(u8 **)(D_005E2710__003C0B98 + 0x1C8);
+    if (!obj)
+        return;
+
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+            obj + *(s16 *)(vt + 0x228))) {
+        obj = *(u8 **)(D_005E2710__003C0B98 + 0x1C8);
+        vt = *(u8 **)obj;
+        ptr = ((void *(*)(void *))*(u32 *)(vt + 0x234))(
+            obj + *(s16 *)(vt + 0x230));
+        func_00302924__003C0B98(vec, ptr);
+    } else {
+        vec[0] = *(f32 *)(D_00685C30__003C0B98 + 0x0);
+        vec[1] = *(f32 *)(D_00685C30__003C0B98 + 0x4);
+        vec[2] = *(f32 *)(D_00685C30__003C0B98 + 0x8);
+    }
+
+    magnitude = EE_SQRT(vec[0] * vec[0] + vec[1] * vec[1] +
+                        vec[2] * vec[2]);
+
+    if (!func_003BABC0__003C0B98(&D_00686388__003C0B98)) {
+        D_00686388__003C0B98 = func_003BD7D4__003C0B98(2, D_0065C410__003C0B98);
+        if (!func_003BABC0__003C0B98(&D_00686388__003C0B98))
+            return;
+
+        func_003BC164__003C0B98(func_003BABC0__003C0B98(&D_00686388__003C0B98), arg0);
+        func_003BC4EC__003C0B98(func_003BABC0__003C0B98(&D_00686388__003C0B98), 0.0f);
+    }
+
+    target = EE_DIV(magnitude - D_005E3A20__003C0B98,
+                    D_005E3A24__003C0B98 - D_005E3A20__003C0B98);
+
+    current = func_003BC4E4__003C0B98(func_003BABC0__003C0B98(&D_00686388__003C0B98));
+    current = EE_DIV(current - D_005E3A28__003C0B98,
+                     D_005E3A2C__003C0B98 - D_005E3A28__003C0B98);
+
+    if (current < target) {
+        current += D_005E3A38__003C0B98;
+        if (D_0065C41C__003C0B98 < current)
+            current = D_0065C41C__003C0B98;
+    } else if (target < current) {
+        current -= D_005E3A38__003C0B98;
+        if (current < 0.0f)
+            current = 0.0f;
+    }
+
+    factor = D_0065C41C__003C0B98;
+    state = *(u8 **)(D_005E20C0__003C0B98 + 0x50);
+    if (*(s8 *)(state + 0x4FF9) || *(s8 *)(state + 0x4FF8))
+        factor = 0.0f;
+
+    value = D_005E3A28__003C0B98 + (D_005E3A2C__003C0B98 - D_005E3A28__003C0B98) * current;
+    ptr = func_003BABC0__003C0B98(&D_00686388__003C0B98);
+    value *= factor;
+    func_003BC4EC__003C0B98(ptr, value);
+
+    scale = D_0065C41C__003C0B98;
+    if (D_005E2710__003C0B98) {
+        obj = *(u8 **)(D_005E2710__003C0B98 + 0x1C8);
+        if (obj) {
+            vt = *(u8 **)obj;
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))(
+                    obj + *(s16 *)(vt + 0x1F8))) {
+                vt = *(u8 **)obj;
+                data = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))(
+                    obj + *(s16 *)(vt + 0x200));
+                mode = *(s32 *)(data + 0x2C);
+
+                switch (mode) {
+                case 0:
+                    base = D_005E2710__003C0B98;
+                    scale = *(f32 *)(base + 0x1A4) *
+                            *(f32 *)(base + 0x1A8) *
+                            *(f32 *)(base + 0x1AC);
+                    break;
+                case 1:
+                    scale = *(f32 *)(data + 0xC);
+                    break;
+                case 2:
+                    base = D_005E2710__003C0B98;
+                    scale = *(f32 *)(base + 0x1A4) *
+                            *(f32 *)(base + 0x1A8) *
+                            *(f32 *)(base + 0x1AC) *
+                            *(f32 *)(data + 0xC);
+                    break;
+                default:
+                    scale = D_0065C41C__003C0B98;
+                    break;
+                }
+            } else {
+                base = D_005E2710__003C0B98;
+                scale = *(f32 *)(base + 0x1A4) *
+                        *(f32 *)(base + 0x1A8) *
+                        *(f32 *)(base + 0x1AC);
+            }
+        }
+    }
+
+    value = D_005E3A30__003C0B98 + (D_005E3A34__003C0B98 - D_005E3A30__003C0B98) * current;
+    value *= scale;
+    func_003BC37C__003C0B98(func_003BABC0__003C0B98(&D_00686388__003C0B98), value);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0B98);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0F14);
 

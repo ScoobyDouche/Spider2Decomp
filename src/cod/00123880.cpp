@@ -615,4 +615,76 @@ extern "C" void func_0012464C(s32 arg0) {
     func_00159E50(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00159EA8__00124678(void *, s32, s32) __asm__("func_00159EA8");
+extern "C" void func_0011FCC4__00124678(void *) __asm__("func_0011FCC4");
+extern "C" void func_0011F750__00124678(void *, s32, s32, void *) __asm__("func_0011F750");
+
+extern "C" void func_00124678(u8 *obj, s32 arg1, s32 arg2, s32 arg3, u8 *stream)
+{
+    s32 i, j;
+    u16 k;
+    u16 count;
+    u8 *list;
+    u8 *src;
+    u8 *node;
+    u8 *prev;
+    u32 align;
+    s8 lo, hi;
+
+    func_00159EA8__00124678(obj, arg1, arg2);
+    *(u8 *)(obj + 0x145) = 0;
+    func_0011FCC4__00124678(obj);
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 4; j++) {
+            list = obj + i * 0x30 + j * 0xC + 0x14;
+            src = *(u8 **)(stream + 0x4);
+            count = 0;
+            lo = *(s8 *)(src + 0x0);
+            hi = *(s8 *)(src + 0x1);
+            ((s8 *)&count)[0] = lo;
+            ((s8 *)&count)[1] = hi;
+            *(u8 **)(stream + 0x4) = src + 2;
+
+            for (k = 0; k < count; k++) {
+                node = *(u8 **)(stream + 0x0);
+                align = 4 - ((u32)node & 3);
+                if (align < 4) {
+                    *(u8 **)(stream + 0x0) = node + align;
+                }
+
+                node = *(u8 **)(stream + 0x0);
+                *(u8 **)(stream + 0x0) = node + 0x30;
+                func_0011F750__00124678(node, arg1, (s32)node, stream);
+
+                prev = *(u8 **)(list + 0x4);
+                if (prev == 0) {
+                    prev = *(u8 **)(list + 0x0);
+                    *(u8 **)(node + 0x4) = 0;
+                    *(u8 **)(node + 0x0) = prev;
+                    prev = *(u8 **)(list + 0x0);
+                    if (prev != 0) {
+                        *(u8 **)(prev + 0x4) = node;
+                    }
+                    *(u8 **)(list + 0x0) = node;
+                    if (*(u8 **)(node + 0x0) == 0) {
+                        *(u8 **)(list + 0x4) = node;
+                    }
+                } else {
+                    *(u8 **)(prev + 0x0) = node;
+                    prev = *(u8 **)(list + 0x4);
+                    *(u8 **)(node + 0x0) = 0;
+                    *(u8 **)(node + 0x4) = prev;
+                    *(u8 **)(list + 0x4) = node;
+                }
+                *(u8 **)(node + 0x8) = list;
+                *(s32 *)(list + 0x8) += 1;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00123880", func_00124678);
+#endif

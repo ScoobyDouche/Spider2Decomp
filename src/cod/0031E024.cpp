@@ -558,7 +558,91 @@ extern "C" void func_0031E8F0(int param_1)
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005E1C00__0031E954 __asm__("D_005E1C00");
+extern "C" u8 *D_005E1BFC__0031E954 __asm__("D_005E1BFC");
+extern "C" u8 *D_005E2710__0031E954 __asm__("D_005E2710");
+extern "C" f32 D_0064917C__0031E954 __asm__("D_0064917C");
+extern "C" void func_004584C4__0031E954(u8 *) __asm__("func_004584C4");
+extern "C" void func_00310BC0__0031E954(u8 *, s32) __asm__("func_00310BC0");
+
+extern "C" void func_0031E954(f32 arg0)
+{
+    u8 *cur;
+    u8 *next;
+
+    for (cur = D_005E1C00__0031E954; cur != 0; cur = next) {
+        u8 *vt = *(u8 **)cur;
+        next = *(u8 **)(cur + 0x90);
+        s32 delta = *(s16 *)(vt + 0x330);
+        u8 *entry = vt + 0x330;
+        u8 *self = cur + delta;
+        f32 scale;
+
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))(cur + *(s16 *)(vt + 0x1F8))) {
+            vt = *(u8 **)cur;
+            u8 *a = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))(
+                cur + *(s16 *)(vt + 0x200));
+            s32 type = *(s32 *)(a + 0x2C);
+            s32 mode;
+            u8 *g;
+
+            switch (type) {
+            case 0:
+                g = D_005E2710__0031E954 + 0x1A4;
+                scale = *(f32 *)(g + 0x00) * *(f32 *)(g + 0x04);
+                scale = scale * *(f32 *)(g + 0x08);
+                mode = *(s32 *)(a + 0x30);
+                if (mode != 0 && mode != 2)
+                    scale = scale * *(f32 *)(a + 0x10);
+                break;
+            case 1:
+                scale = *(f32 *)(a + 0x0C);
+                mode = *(s32 *)(a + 0x30);
+                if (mode != 0 && mode != 2)
+                    scale = scale * *(f32 *)(a + 0x10);
+                break;
+
+            case 2:
+                g = D_005E2710__0031E954 + 0x1A4;
+                scale = *(f32 *)(g + 0x00) * *(f32 *)(g + 0x04);
+                scale = scale * *(f32 *)(g + 0x08);
+                scale = scale * *(f32 *)(a + 0x0C);
+                mode = *(s32 *)(a + 0x30);
+                if (mode != 0 && mode != 2)
+                    scale = scale * *(f32 *)(a + 0x10);
+                break;
+
+            default:
+                mode = *(s32 *)(a + 0x30);
+                scale = D_0064917C__0031E954;
+                if (mode != 0 && mode != 2)
+                    scale = *(f32 *)(a + 0x10);
+                break;
+            }
+        } else {
+            u8 *g = D_005E2710__0031E954 + 0x1A4;
+            scale = *(f32 *)(g + 0x00) * *(f32 *)(g + 0x04);
+            scale = scale * *(f32 *)(g + 0x08);
+        }
+
+        ((void (*)(void *, f32))*(u32 *)(entry + 4))(self, arg0 * scale);
+        if (*(s8 *)(cur + 0xE9) != 0)
+            func_004584C4__0031E954(cur + 0xAC);
+        func_00310BC0__0031E954(cur, 0);
+    }
+
+    for (cur = D_005E1BFC__0031E954; cur != 0; cur = next) {
+        next = *(u8 **)(cur + 0x90);
+        if (*(s8 *)(cur + 0xE9) != 0)
+            func_004584C4__0031E954(cur + 0xAC);
+        func_00310BC0__0031E954(cur, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031E024", func_0031E954);
+#endif
 
 extern "C" M2C_UNK func_00310D24();
 extern "C" M2C_UNK func_0031E848(s32);

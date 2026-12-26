@@ -2841,7 +2841,47 @@ extern "C" s32 func_00575BA0(s32 arg0) {
     return func_00576A1C__00575BA0((s32) &D_0061EBB8__00575BA0, arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00575B10__00575BC4(void) __asm__("func_00575B10");
+extern "C" s32 func_00575CB4__00575BC4(s32 *) __asm__("func_00575CB4");
+extern "C" s32 func_00575CFC__00575BC4(s32) __asm__("func_00575CFC");
+extern "C" s32 func_00575D20__00575BC4(s32, s32 *) __asm__("func_00575D20");
+
+extern "C" s32 func_00575BC4(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    s32 frame[16];
+    s32 result = a3;
+    s32 handle;
+    s32 status;
+
+    frame[0] = a0;
+    frame[5] = a1;
+    frame[6] = a2;
+    frame[4] = 2;
+    frame[1] = 0;
+    frame[2] = 0;
+    frame[8] = 0;
+    frame[9] = 0;
+    frame[3] = 0;
+    frame[7] = a3;
+
+    handle = func_00575CB4__00575BC4(frame);
+    if (func_00575CFC__00575BC4(handle) != -1) {
+        do {
+            func_00575B10__00575BC4();
+            status = func_00575CFC__00575BC4(handle);
+            if (status == 3) {
+                result = func_00575D20__00575BC4(handle, &frame[12]) ? frame[12] : 0;
+            }
+        } while (status != -1);
+    }
+
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575BC4);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_005766F8__00575C90(s32, void *) __asm__("func_005766F8");

@@ -1,7 +1,143 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_0055A6F4__0055B388(void *, ...) __asm__("func_0055A6F4");
+extern "C" s32 func_0055A720__0055B388(s32, void *, void *) __asm__("func_0055A720");
+extern "C" s32 func_0055AA04__0055B388(s32) __asm__("func_0055AA04");
+extern "C" s32 func_0055AA50__0055B388(void) __asm__("func_0055AA50");
+extern "C" s32 func_0055AAA4__0055B388(void) __asm__("func_0055AAA4");
+extern "C" s32 func_0055C238__0055B388(s64) __asm__("func_0055C238");
+extern "C" void func_0055C2AC__0055B388(s32) __asm__("func_0055C2AC");
+extern "C" void *func_0055C2DC__0055B388(void) __asm__("func_0055C2DC");
+extern "C" s32 func_00577DB8__0055B388(s32, void *, void *) __asm__("func_00577DB8");
+extern "C" s32 func_00578058__0055B388(s32, s32, void *, s32, s32, void *) __asm__("func_00578058");
+extern "C" void *func_0058BC8C__0055B388(void *, void *) __asm__("func_0058BC8C");
+extern "C" void *func_0058C0A8__0055B388(void *, void *) __asm__("func_0058C0A8");
+extern "C" s32 func_0058C1C0__0055B388(void *) __asm__("func_0058C1C0");
+extern "C" s32 D_00619520__0055B388 __asm__("D_00619520");
+extern "C" u8 D_0067C788__0055B388[] __asm__("D_0067C788");
+extern "C" u8 D_0067C7B8__0055B388[] __asm__("D_0067C7B8");
+extern "C" u8 D_0067C7C0__0055B388[] __asm__("D_0067C7C0");
+
+extern "C" s32 func_0055B388(u8 *saves, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7)
+{
+    struct {
+        u8 path[0x40];
+        u8 directories[0x1900];
+        u8 files[0x1900];
+        s32 port;
+        s32 slot;
+        s32 command;
+        s32 result;
+    } frame;
+    s32 status;
+    s32 count;
+    s32 i;
+
+    func_0055A6F4__0055B388(D_0067C788__0055B388, D_00619520__0055B388, a2, a3, a4, a5, a6, a7);
+
+    if (!func_0055AAA4__0055B388())
+        return -1;
+
+    func_0058C0A8__0055B388(frame.path, func_0055C2DC__0055B388());
+    func_0058BC8C__0055B388(frame.path, D_0067C7B8__0055B388);
+
+    if (!func_0055A720__0055B388(D_00619520__0055B388, &frame.port, &frame.slot))
+        return -1;
+
+    func_00577DB8__0055B388(0, &frame.command, &frame.result);
+    status = func_00578058__0055B388(frame.port, frame.slot, frame.path, 0, 0x64, frame.directories);
+    if (status != 0)
+        goto error;
+
+    count = func_0055AA50__0055B388();
+    if (count <= 0)
+        return count;
+
+    for (i = 0; i < count; ++i) {
+        u8 *directory = frame.directories + (i << 6);
+        u8 *save = saves + i * 0x4C;
+        s32 length;
+        s32 remaining;
+        s64 total;
+        u8 *file;
+
+        length = func_0058C1C0__0055B388(func_0055C2DC__0055B388());
+        func_0058C0A8__0055B388(save, directory + 0x20 + length);
+        func_0058C0A8__0055B388(frame.path, directory + 0x20);
+        func_0058BC8C__0055B388(frame.path, D_0067C7C0__0055B388);
+
+        status = func_00578058__0055B388(frame.port, frame.slot, frame.path, 0, 0x64, frame.files);
+        if (status != 0)
+            goto error;
+
+        remaining = func_0055AA50__0055B388();
+        *(u16 *)(save + 0x4A) = 0;
+        *(u8 *)(save + 0x44) = 0;
+        total = 0;
+        *(u8 *)(save + 0x45) = 0;
+        *(u8 *)(save + 0x46) = 0;
+        *(u8 *)(save + 0x47) = 0;
+        *(u8 *)(save + 0x48) = 0;
+
+        file = frame.files;
+        for (; remaining > 0; --remaining, file += 0x40) {
+            u32 size = *(u32 *)(file + 0x10);
+            u16 year = *(u16 *)(file + 0x0E);
+            u8 month;
+            u8 day;
+            u8 hour;
+            u8 minute;
+            u8 second;
+
+            total += (s64)size;
+            total += 0x400;
+
+            if (year < *(u16 *)(save + 0x4A))
+                continue;
+
+            month = *(u8 *)(file + 0x0D);
+            if (month < *(u8 *)(save + 0x48))
+                continue;
+
+            day = *(u8 *)(file + 0x0C);
+            if (day < *(u8 *)(save + 0x47))
+                continue;
+
+            hour = *(u8 *)(file + 0x0B);
+            if (hour < *(u8 *)(save + 0x46))
+                continue;
+
+            minute = *(u8 *)(file + 0x0A);
+            if (minute < *(u8 *)(save + 0x45))
+                continue;
+
+            second = *(u8 *)(file + 0x09);
+            if (second < *(u8 *)(save + 0x44))
+                continue;
+
+            *(u8 *)(save + 0x44) = second;
+            *(u8 *)(save + 0x45) = minute;
+            *(u8 *)(save + 0x46) = hour;
+            *(u8 *)(save + 0x47) = day;
+            *(u8 *)(save + 0x48) = month;
+            *(u16 *)(save + 0x4A) = year;
+        }
+
+        *(s32 *)(save + 0x40) = func_0055C238__0055B388(total);
+    }
+
+    return count;
+
+error:
+    func_0055C2AC__0055B388(func_0055AA04__0055B388(status));
+    return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055B388", func_0055B388);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_0055A6F4__0055B630(s32, ...) __asm__("func_0055A6F4");

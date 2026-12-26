@@ -1070,7 +1070,98 @@ extern "C" void func_0043EE20(s32 arg0) {
     func_0043EDCC(-arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0043EDCC__0043EE3C(void *, s32) __asm__("func_0043EDCC");
+extern "C" void *func_00457D84__0043EE3C(void *, void *) __asm__("func_00457D84");
+extern "C" void *func_003C7F50__0043EE3C(s32, s32) __asm__("func_003C7F50");
+extern "C" void *func_0034C2A8__0043EE3C(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034C2A8");
+extern "C" s32 func_00457AB0__0043EE3C(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" void *func_00139810__0043EE3C(s32) __asm__("func_00139810");
+extern "C" void func_00457DD0__0043EE3C(void *, s32) __asm__("func_00457DD0");
+extern "C" f32 D_00669CF0__0043EE3C __asm__("D_00669CF0");
+extern "C" f32 D_00669CF4__0043EE3C __asm__("D_00669CF4");
+extern "C" u8 *D_00698864__0043EE3C __asm__("D_00698864");
+
+extern "C" void func_0043EE3C(void *arg0, void *arg1)
+{
+    s64 frame[14];
+    u8 *sp = (u8 *)frame;
+    u8 *pos = (u8 *)arg1;
+    u8 *obj;
+    u8 *vt;
+    u8 *node;
+    u8 *head;
+    u8 *prev;
+    void *mem;
+    f32 one;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 three;
+
+    func_0043EDCC__0043EE3C(arg0, 0);
+    one = D_00669CF0__0043EE3C;
+    func_00457D84__0043EE3C(sp, arg0);
+
+    *(s32 *)(sp + 0x14) = 0;
+    *(s32 *)(sp + 0x24) = 0;
+
+    mem = func_003C7F50__0043EE3C(0x10, 0xB0);
+    *(u8 *)(sp + 0x60) = 0;
+    *(u8 *)(sp + 0x63) = 0;
+    *(u8 *)(sp + 0x61) = 0;
+    *(u8 *)(sp + 0x62) = 0;
+
+    *(void **)(sp + 0x10) = func_0034C2A8__0043EE3C(
+        mem, 0, 0, 0, 0x20, 0x200, *(s32 *)(sp + 0x60),
+        0.0f, 0.0f, one);
+
+    func_00457AB0__0043EE3C(sp + 0x30, *(s32 *)(sp + 0x00), -1);
+
+    obj = *(u8 **)(sp + 0x10);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(
+        obj + *(s16 *)(vt + 0xF0), sp + 0x30);
+
+    z = *(f32 *)(pos + 0x08);
+    head = D_00698864__0043EE3C;
+    x = *(f32 *)(pos + 0x00);
+    y = *(f32 *)(pos + 0x04);
+    three = D_00669CF4__0043EE3C;
+
+    *(f32 *)(sp + 0x18) = x;
+    *(f32 *)(sp + 0x1C) = y;
+    *(f32 *)(sp + 0x20) = z;
+    *(f32 *)(sp + 0x14) = three;
+    *(f32 *)(sp + 0x24) = one;
+    *(u8 **)(sp + 0x50) = head;
+
+    node = (u8 *)func_00139810__0043EE3C(0x20);
+    obj = *(u8 **)(sp + 0x10);
+
+    if ((u32)node + 8 != 0) {
+        *(u8 **)(node + 0x08) = obj;
+        *(f32 *)(node + 0x0C) = *(f32 *)(sp + 0x14);
+        *(f32 *)(node + 0x10) = *(f32 *)(sp + 0x18);
+        *(f32 *)(node + 0x14) = *(f32 *)(sp + 0x1C);
+        *(f32 *)(node + 0x18) = *(f32 *)(sp + 0x20);
+        *(f32 *)(node + 0x1C) = *(f32 *)(sp + 0x24);
+    }
+
+    head = *(u8 **)(sp + 0x50);
+    prev = *(u8 **)(head + 0x04);
+    *(u8 **)(node + 0x00) = head;
+    *(u8 **)(node + 0x04) = prev;
+    *(u8 **)(prev + 0x00) = node;
+    *(u8 **)(head + 0x04) = node;
+    *(u8 **)(sp + 0x40) = node;
+
+    func_00457DD0__0043EE3C(sp, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EE3C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 106/106 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */

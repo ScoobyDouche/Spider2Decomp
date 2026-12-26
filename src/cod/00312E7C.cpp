@@ -356,7 +356,142 @@ extern "C" int func_00313A7C(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 124/124 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+typedef void (*FlagSetter)(void *, s32, s32);
+typedef u8 *(*ObjectGetter)(void *);
+typedef s32 (*TypeGetter)(void *);
+
+extern "C" void func_00313A84(void *arg0, s32 flags)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *vt;
+    u8 *other;
+    u32 fn;
+    s32 value;
+    s32 indirect = ((flags >> 29) ^ 1) & 1;
+
+    if (flags & 0x200) {
+        value = *(s32 *)(obj + 0x4);
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x64))
+                (obj + *(s16 *)(vt + 0x60), 0x80000, 1);
+        } else if (!(value & 0x80000)) {
+            *(s32 *)(obj + 0x4) = value | 0x80000;
+        }
+    } else if (flags & 0x400) {
+        value = *(s32 *)(obj + 0x4);
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x64))
+                (obj + *(s16 *)(vt + 0x60), 0x80000, 0);
+        } else if (value & 0x80000) {
+            *(s32 *)(obj + 0x4) = value & ~0x80000;
+        }
+    }
+
+    vt = *(u8 **)(obj + 0x0);
+    if (!indirect) {
+        if (!((ObjectGetter)*(u32 *)(vt + 0x3DC))
+                (obj + *(s16 *)(vt + 0x3D8))) {
+            return;
+        }
+
+        vt = *(u8 **)(obj + 0x0);
+        other = ((ObjectGetter)*(u32 *)(vt + 0x3DC))
+            (obj + *(s16 *)(vt + 0x3D8));
+
+        vt = *(u8 **)(other + 0xC);
+        fn = *(u32 *)(vt + 0x64);
+        if (((TypeGetter)fn)(other + *(s16 *)(vt + 0x60)) != 2) {
+            return;
+        }
+
+        vt = *(u8 **)(obj + 0x0);
+    }
+
+    other = ((ObjectGetter)*(u32 *)(vt + 0x3DC))
+        (obj + *(s16 *)(vt + 0x3D8));
+
+    if (flags & 0x10) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x4A4))
+                (obj + *(s16 *)(vt + 0x4A0), 0x10, 1);
+        } else if (other) {
+            *(s32 *)(other + 0x8) |= 0x10;
+        }
+    } else if (flags & 0x4000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x4A4))
+                (obj + *(s16 *)(vt + 0x4A0), 0x10, 0);
+        } else {
+            value = *(s32 *)(other + 0x8);
+            if (((value >> 4) & 1) && other) {
+                *(s32 *)(other + 0x8) = value & ~0x10;
+            }
+        }
+    }
+
+    if (flags & 0x8000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x4A4))
+                (obj + *(s16 *)(vt + 0x4A0), 2, 1);
+        } else if (other) {
+            *(s32 *)(other + 0x8) |= 2;
+        }
+    } else if (flags & 0x10000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x4A4))
+                (obj + *(s16 *)(vt + 0x4A0), 2, 0);
+        } else if (other) {
+            *(s32 *)(other + 0x8) &= ~2;
+        }
+    }
+
+    if (flags & 0x2000000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x6C))
+                (obj + *(s16 *)(vt + 0x68), 0x80000, 1);
+        } else if (other) {
+            *(s32 *)(obj + 0x8) |= 0x80000;
+        }
+    } else if (flags & 0x4000000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x6C))
+                (obj + *(s16 *)(vt + 0x68), 0x80000, 0);
+        } else if (other) {
+            *(s32 *)(obj + 0x8) &= ~0x80000;
+        }
+    }
+
+    if (flags & 0x8000000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x6C))
+                (obj + *(s16 *)(vt + 0x68), 0x8000, 1);
+        } else if (other) {
+            *(s32 *)(obj + 0x8) |= 0x8000;
+        }
+    } else if (flags & 0x10000000) {
+        if (indirect) {
+            vt = *(u8 **)(obj + 0x0);
+            ((FlagSetter)*(u32 *)(vt + 0x6C))
+                (obj + *(s16 *)(vt + 0x68), 0x8000, 0);
+        } else if (other) {
+            *(s32 *)(obj + 0x8) &= ~0x8000;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00312E7C", func_00313A84);
+#endif
 
 extern "C" int func_00313DF0(void) {
     return 0;

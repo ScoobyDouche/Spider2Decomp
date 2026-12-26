@@ -281,7 +281,62 @@ extern "C" void func_00359B74(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_00359C2C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+static inline void call_1E0(u8 *obj, s32 arg)
+{
+    u8 *vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(obj + *(s16 *)(vt + 0x1E0), arg);
+}
+
+static inline void call_98(u8 *obj, s32 arg)
+{
+    u8 *vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), arg);
+}
+
+extern "C" void func_0035A0A8(void *self, s32 arg)
+{
+    u8 *p = (u8 *)self;
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        call_1E0(*(u8 **)(p + 0x64 + i * 4), arg);
+    }
+
+    call_1E0(*(u8 **)(p + 0x8C), arg);
+    call_1E0(*(u8 **)(p + 0x90), arg);
+    call_1E0(*(u8 **)(p + 0x94), arg);
+    call_1E0(*(u8 **)(p + 0x98), arg);
+    call_1E0(*(u8 **)(p + 0xA8), arg);
+    call_1E0(*(u8 **)(p + 0xAC), arg);
+    call_1E0(*(u8 **)(p + 0xB0), arg);
+    call_1E0(*(u8 **)(p + 0xB4), arg);
+    call_1E0(*(u8 **)(p + 0xB8), arg);
+    call_98(*(u8 **)(p + 0x1C4), arg);
+
+    for (i = 0; i < 3; i++) {
+        call_1E0(*(u8 **)(p + 0x9C + i * 4), arg);
+    }
+
+    for (i = 0; i < 10; i++) {
+        call_98(*(u8 **)(p + 0xBC + i * 8), arg);
+        call_98(*(u8 **)(p + 0xC0 + i * 8), arg);
+        call_98(*(u8 **)(p + 0x10C + i * 8), arg);
+        call_98(*(u8 **)(p + 0x110 + i * 8), arg);
+    }
+
+    for (i = 0; i < 22; i++) {
+        call_98(*(u8 **)(p + 0x15C + i * 4), arg);
+    }
+
+    for (i = 0; i < 4; i++) {
+        call_98(*(u8 **)(p + 0x1B4 + i * 4), arg);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00358AB8", func_0035A0A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 155/155 seeds, cover 0.84 */

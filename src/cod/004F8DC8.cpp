@@ -7998,7 +7998,85 @@ extern "C" void func_0050B5F8(void) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B5F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0050B69C(void *dst, s32 base, s32 format, s64 src, s32 width, s32 height, s32 vertical)
+{
+    u8 *p = *(u8 **)dst;
+    s32 outer;
+    s32 inner;
+    s32 i;
+    s32 j;
+    u32 addr = (u32)src;
+    u64 tag = ((u64)1 << 60) | 2;
+    u64 image = ((u64)1 << 59) | 0x40;
+
+    if (vertical != 0) {
+        outer = width >> 4;
+        inner = height >> 4;
+    } else {
+        outer = height >> 4;
+        inner = width >> 4;
+    }
+
+    *(u64 *)(p + 0x00) = 0x10000003;
+    *(u64 *)(p + 0x08) = 0;
+    *(u64 *)(p + 0x10) = tag;
+    *(u64 *)(p + 0x18) = 0x0E;
+    *(u64 *)(p + 0x20) = ((u64)(u16)base << 32) | ((u64)(u16)format << 48);
+    *(u64 *)(p + 0x28) = 0x50;
+    *(u64 *)(p + 0x30) = ((u64)1 << 36) | 0x10;
+    *(u64 *)(p + 0x38) = 0x52;
+    p += 0x40;
+
+    i = 0;
+    if (outer > 0) {
+        do {
+            j = 0;
+            if (inner > 0) {
+                u32 row = (u32)i << 4;
+                u64 rowX = (u64)row << 32;
+                u64 rowY = (u64)row << 48;
+                s32 lastRow = i == outer - 1;
+
+                do {
+                    u32 col = (u32)j << 4;
+                    u64 pos;
+                    u64 last = lastRow && j == inner - 1;
+
+                    *(u64 *)(p + 0x00) = 0x10000004;
+                    *(u64 *)(p + 0x08) = 0;
+                    *(u64 *)(p + 0x10) = tag;
+                    *(u64 *)(p + 0x18) = 0x0E;
+
+                    if (vertical != 0)
+                        pos = rowX | ((u64)col << 48);
+                    else
+                        pos = ((u64)col << 32) | rowY;
+
+                    *(u64 *)(p + 0x20) = pos;
+                    *(u64 *)(p + 0x28) = 0x51;
+                    *(u64 *)(p + 0x30) = 0;
+                    *(u64 *)(p + 0x38) = 0x53;
+                    *(u64 *)(p + 0x40) = image | (last << 15);
+                    *(u64 *)(p + 0x48) = 0;
+                    *(u64 *)(p + 0x50) = ((u64)addr << 32) | 0x30000040;
+                    *(u64 *)(p + 0x58) = 0;
+
+                    p += 0x60;
+                    addr += 0x400;
+                    ++j;
+                } while (j < inner);
+            }
+            ++i;
+        } while (i < outer);
+    }
+
+    *(u8 **)dst = p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050B69C);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-15: returns its value (was void; tools/voidret.py) */

@@ -3,7 +3,146 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F4F40);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_004141F0__003F54DC(f32 *, f32 *, f32) __asm__("func_004141F0");
+extern "C" void func_00449180__003F54DC(void *, void *, void *) __asm__("func_00449180");
+extern "C" f32 D_005E5444__003F54DC __asm__("D_005E5444");
+extern "C" u8 *D_005E5440__003F54DC __asm__("D_005E5440");
+extern "C" f32 D_00661DE8__003F54DC __asm__("D_00661DE8");
+extern "C" f32 D_00661DEC__003F54DC __asm__("D_00661DEC");
+extern "C" f32 D_00661DF0__003F54DC __asm__("D_00661DF0");
+extern "C" f32 D_00661DF4__003F54DC __asm__("D_00661DF4");
+extern "C" f32 D_00686500__003F54DC[] __asm__("D_00686500");
+
+extern "C" void func_003F54DC(u8 *self)
+{
+    struct {
+        f32 v[3];
+        f32 pad;
+        f32 m[16];
+        f32 a;
+        f32 b;
+        f32 c;
+        f32 d;
+    } s;
+    s32 i = 0;
+    f32 scale = D_00661DE8__003F54DC;
+
+    func_004141F0__003F54DC(&s.a, &s.b, D_005E5444__003F54DC * scale);
+    f32 angle = D_005E5444__003F54DC;
+    f32 h = __builtin_fabsf(s.b);
+    func_004141F0__003F54DC(&s.c, &s.d, angle * scale);
+
+    *(s32 *)(self + 0x178) = 0;
+    *(f32 *)(self + 0x17C) = D_00686500__003F54DC[0];
+    f32 w = __builtin_fabsf(s.c);
+    *(f32 *)(self + 0x180) = D_00686500__003F54DC[1];
+    f32 ratio = D_00661DEC__003F54DC;
+    *(f32 *)(self + 0x184) = D_00686500__003F54DC[2];
+
+    f32 top = w * ratio;
+    f32 neg = -w;
+    f32 bottom = neg * ratio;
+    s32 n;
+    f32 *dst;
+
+    s.v[1] = top;
+    s.v[2] = h;
+    n = *(s32 *)(self + 0x178) + 1;
+    *(s32 *)(self + 0x178) = n;
+    s.v[0] = neg;
+    dst = (f32 *)(self + n * 0xC + 0x178 + 4);
+    dst[0] = s.v[0];
+    dst[1] = s.v[1];
+    dst[2] = s.v[2];
+
+    n = *(s32 *)(self + 0x178) + 1;
+    s.v[1] = top;
+    s.v[2] = h;
+    *(s32 *)(self + 0x178) = n;
+    s.v[0] = w;
+    dst = (f32 *)(self + n * 0xC + 0x178 + 4);
+    dst[0] = s.v[0];
+    dst[1] = s.v[1];
+    dst[2] = s.v[2];
+
+    n = *(s32 *)(self + 0x178) + 1;
+    s.v[0] = w;
+    s.v[1] = bottom;
+    *(s32 *)(self + 0x178) = n;
+    s.v[2] = h;
+    dst = (f32 *)(self + n * 0xC + 0x178 + 4);
+    dst[0] = s.v[0];
+    dst[1] = s.v[1];
+    dst[2] = s.v[2];
+
+    n = *(s32 *)(self + 0x178) + 1;
+    s.v[1] = bottom;
+    s.v[2] = h;
+    *(s32 *)(self + 0x178) = n;
+    s.v[0] = neg;
+    dst = (f32 *)(self + n * 0xC + 0x178 + 4);
+    dst[0] = s.v[0];
+    dst[1] = s.v[1];
+    dst[2] = s.v[2];
+
+    n = *(s32 *)(self + 0x178) + 1;
+    *(s32 *)(self + 0x178) = n;
+
+    f32 *mat = (f32 *)(*(u8 **)(D_005E5440__003F54DC + 4) + 0x80);
+    s.m[0] = mat[0];
+    s.m[1] = mat[1];
+    s.m[2] = mat[2];
+    s.m[3] = mat[3];
+    s.m[4] = mat[4];
+    s.m[5] = mat[5];
+    s.m[6] = mat[6];
+    s.m[7] = mat[7];
+    s.m[8] = mat[8];
+    s.m[9] = mat[9];
+    s.m[10] = mat[10];
+    s.m[11] = mat[11];
+    s.m[12] = mat[12];
+    s.m[13] = mat[13];
+    s.m[14] = mat[14];
+    s.m[15] = mat[15];
+
+    if (n != 0) {
+        f32 *p = (f32 *)(self + 0x17C);
+        s32 off = 4;
+        f32 eps = D_00661DF0__003F54DC;
+        f32 one = D_00661DF4__003F54DC;
+        do {
+            if (i > 0) {
+                f32 x = p[0];
+                f32 y = p[1];
+                f32 z = p[2];
+                f32 len = x * x + y * y + z * z;
+                if (eps < len) {
+                    f32 inv = EE_DIV(one, EE_SQRT(len));
+                    z = z * inv;
+                    x = x * inv;
+                    p[2] = z;
+                    y = y * inv;
+                    p[0] = x;
+                    p[1] = y;
+                }
+            }
+            f32 *cur = (f32 *)(self + 0x178 + off);
+            func_00449180__003F54DC(s.v, s.m, cur);
+            i++;
+            off += 0xC;
+            cur[0] = s.v[0];
+            cur[1] = s.v[1];
+            cur[2] = s.v[2];
+            p += 3;
+        } while ((u32)i < *(u32 *)(self + 0x178));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F54DC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003F4F40", D_00661DF4);
 

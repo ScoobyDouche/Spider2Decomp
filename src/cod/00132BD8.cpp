@@ -1,7 +1,82 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_00132BCC__00132BD8(void *) __asm__("func_00132BCC");
+extern "C" void func_001351B8__00132BD8(void *, s32, void *, void *) __asm__("func_001351B8");
+extern "C" s32 func_0058E6C8__00132BD8() __asm__("func_0058E6C8");
+extern "C" f32 D_006273F4__00132BD8 __asm__("D_006273F4");
+extern "C" f32 D_006273F8__00132BD8 __asm__("D_006273F8");
+extern "C" f32 D_006273FC__00132BD8 __asm__("D_006273FC");
+
+extern "C" void func_00132BD8(u8 *obj, f32 a, f32 b, f32 c)
+{
+    struct Frame {
+        u8 *cur;
+        u8 pad04[0x0C];
+        u8 *end;
+        u8 pad14[0x0C];
+        f32 first[4];
+        f32 second[4];
+    } frame;
+    u8 *p;
+    u8 *base;
+    f32 one;
+    f32 inverse;
+    f32 scale1;
+    f32 scale2;
+    f32 x, y, z;
+
+    if (c < 0.0f)
+        c = 0.0f;
+
+    one = D_006273F4__00132BD8;
+    if (one < c)
+        c = one;
+
+    inverse = one - c;
+
+    p = func_00132BCC__00132BD8(obj);
+    frame.cur = *(u8 **)(p + 0xD8);
+
+    p = func_00132BCC__00132BD8(obj);
+    base = *(u8 **)(p + 0xD8);
+    if (base != 0)
+        frame.end = base + (*(u16 *)(p + 0xDC) << 2);
+    else
+        frame.end = 0;
+
+    if (frame.cur != frame.end) {
+        scale1 = D_006273F8__00132BD8;
+        one = D_006273F4__00132BD8;
+        scale2 = D_006273FC__00132BD8;
+
+        do {
+            x = ((f32)func_0058E6C8__00132BD8() * scale1 - one) * a;
+            y = ((f32)func_0058E6C8__00132BD8() * scale1 - one) * a;
+            z = ((f32)func_0058E6C8__00132BD8() * scale1 - one) * a;
+
+            frame.first[0] = x;
+            frame.first[1] = y;
+            frame.first[2] = z;
+
+            x = ((f32)func_0058E6C8__00132BD8() * scale2 * inverse + c) * b;
+            y = ((f32)func_0058E6C8__00132BD8() * scale2 * inverse + c) * b;
+            z = ((f32)func_0058E6C8__00132BD8() * scale2 * inverse + c) * b;
+
+            frame.second[0] = x;
+            frame.second[1] = y;
+            frame.second[2] = z;
+
+            func_001351B8__00132BD8(obj, *(s32 *)frame.cur, frame.first, frame.second);
+            frame.cur += 4;
+        } while (frame.cur != frame.end);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00132BD8", func_00132BD8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 118/118 seeds, cover 0.82 */

@@ -1,9 +1,265 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_004484EC);
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+struct Frame_004484EC {
+    s32 key;
+    u8 *value;
+    u8 *list;
+    s32 done;
+};
 
+extern "C" void *func_00447DC4__004484EC(void *, s32) __asm__("func_00447DC4");
+extern "C" u8 D_00608D28__004484EC[] __asm__("D_00608D28");
+extern "C" f32 D_0066A194__004484EC[] __asm__("D_0066A194");
+extern "C" f32 D_0066A198__004484EC[] __asm__("D_0066A198");
+extern "C" f32 D_0066A19C__004484EC[] __asm__("D_0066A19C");
+extern "C" f32 D_0066A1A0__004484EC[] __asm__("D_0066A1A0");
+
+extern "C" f32 func_004484EC(void *self, s32 key, s32 index)
+{
+    Frame_004484EC frame;
+    u8 *obj = (u8 *)self;
+    frame.key = key;
+    f32 (*callback)(s32, s32, s32) = (f32 (*)(s32, s32, s32))*(u32 *)(obj + 0x30);
+    if (callback) {
+        return callback(key, key, index);
+    }
+
+    u8 *map = obj + 0x18;
+    u8 *node = *(u8 **)(map + 4);
+    u8 *x = *(u8 **)(node + 4);
+    while (x) {
+        if (*(s32 *)(x + 0x10) < key) {
+            x = *(u8 **)(x + 0xC);
+        } else {
+            node = x;
+            x = *(u8 **)(x + 8);
+        }
+    }
+    u8 *header = *(u8 **)(map + 4);
+    if (node == header || frame.key < *(s32 *)(node + 0x10)) {
+        node = header;
+    }
+
+    u8 *value = node + 0x14;
+    u8 *list = node + 0x1C;
+    frame.list = list;
+    frame.value = value;
+
+    u8 *sentinel = *(u8 **)(list + 4);
+    u8 *it = *(u8 **)sentinel;
+    f32 sum = 0.0f;
+    if (it == sentinel) {
+        return 0.0f;
+    }
+
+    frame.done = 0;
+    do {
+        s32 type = *(s32 *)(it + 8);
+        s32 last = type;
+        if (type < 9) {
+            s32 sel = *(s32 *)(*(u8 **)D_00608D28__004484EC + 0x60);
+            if (sel >= 0) {
+                type = sel;
+                frame.done = 1;
+                last = sel;
+                index = sel;
+            } else {
+                type = 1;
+                last = 4;
+                index = -1;
+            }
+        }
+
+        while (!(last < type)) {
+            u8 *mgr = *(u8 **)D_00608D28__004484EC;
+            u8 *p;
+            if (type == 9) {
+                p = *(u8 **)(mgr + 0x58);
+            } else if (type == 10) {
+                p = *(u8 **)(mgr + 0x5C);
+            } else if (type < 10 && type > 0) {
+                p = *(u8 **)(mgr + (type * 4 - 4) + 0x38);
+            } else {
+                p = (u8 *)func_00447DC4__004484EC(mgr, type);
+            }
+
+            if (p) {
+                u8 *vt = *(u8 **)(p + 4);
+                if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(p + *(s16 *)(vt + 0x60))) {
+                    if (index == -1 || index == type) {
+                        u8 *vt2 = *(u8 **)(p + 4);
+                        f32 v = ((f32 (*)(void *, s32, s32))*(u32 *)(vt2 + 0x34))(
+                            p + *(s16 *)(vt2 + 0x30),
+                            *(s32 *)(it + 0xC),
+                            *(s32 *)(it + 0x10));
+                        if (*(s32 *)(frame.value + 4) == 0) {
+                            if (v < D_0066A194__004484EC[0]) {
+                                v = D_0066A19C__004484EC[0];
+                            } else if (D_0066A198__004484EC[0] < v) {
+                                v = D_0066A1A0__004484EC[0];
+                            } else {
+                                v = 0.0f;
+                            }
+                        }
+                        sum += v;
+                    }
+                }
+            }
+            type++;
+        }
+
+        it = *(u8 **)it;
+        if (frame.done) {
+            break;
+        }
+    } while (it != *(u8 **)(frame.list + 4));
+
+    return sum;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_004484EC);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" void *func_00447DC4__004487C4(void *, s32) __asm__("func_00447DC4");
+extern "C" u8 D_00608D28__004487C4[] __asm__("D_00608D28");
+extern "C" f32 D_0066A1A4__004487C4 __asm__("D_0066A1A4");
+extern "C" f32 D_0066A1A8__004487C4 __asm__("D_0066A1A8");
+extern "C" f32 D_0066A1AC__004487C4 __asm__("D_0066A1AC");
+extern "C" f32 D_0066A1B0__004487C4 __asm__("D_0066A1B0");
+
+static inline u8 *find_004487C4(u8 *map, const s32 &key)
+{
+    u8 *y = *(u8 **)(map + 4);
+    u8 *x = *(u8 **)(y + 4);
+    while (x != 0) {
+        if (!(*(s32 *)(x + 0x10) < key)) {
+            y = x;
+            x = *(u8 **)(x + 8);
+        } else {
+            x = *(u8 **)(x + 0xC);
+        }
+    }
+
+    u8 *header = *(u8 **)(map + 4);
+    if (y == header || key < *(s32 *)(y + 0x10)) {
+        return header;
+    }
+    return y;
+}
+
+extern "C" f32 func_004487C4(void *self, s32 key, s32 filter)
+{
+    u8 *thisp = (u8 *)self;
+
+    if (*(u32 *)(thisp + 0x34) != 0) {
+        return ((f32 (*)(s32))*(u32 *)(thisp + 0x34))(key);
+    }
+
+    u8 *y = find_004487C4(thisp + 0x18, key);
+    u8 *list = y + 0x1C;
+    u8 *flags = y + 0x14;
+    u8 *it = *(u8 **)*(u8 **)(list + 4);
+    if (it == *(u8 **)(list + 4)) {
+        return 0.0f;
+    }
+
+    f32 sum = 0.0f;
+    do {
+        s32 i = *(s32 *)(it + 8);
+        s32 last = i;
+        if (i < 9) {
+            s32 sel = *(s32 *)(*(u8 **)D_00608D28__004487C4 + 0x60);
+            last = sel;
+            if (sel >= 0) {
+                i = sel;
+                filter = sel;
+            } else {
+                i = 1;
+                last = 4;
+            }
+        }
+
+        u8 *data = it + 8;
+        for (; !(last < i); i++) {
+            u8 *mgr = *(u8 **)D_00608D28__004487C4;
+            u8 *obj;
+            if (i == 9) {
+                obj = *(u8 **)(mgr + 0x58);
+            } else if (i < 10) {
+                if (i > 0) {
+                    obj = *(u8 **)(mgr + (i * 4 - 4) + 0x38);
+                } else {
+                    obj = (u8 *)func_00447DC4__004487C4(mgr, i);
+                }
+            } else if (i == 10) {
+                obj = *(u8 **)(mgr + 0x5C);
+            } else {
+                obj = (u8 *)func_00447DC4__004487C4(mgr, i);
+            }
+
+            if (obj == 0) {
+                continue;
+            }
+
+            u8 *vt = *(u8 **)(obj + 4);
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60)) == 0) {
+                continue;
+            }
+            if (filter != -1 && filter != i) {
+                continue;
+            }
+
+            f32 value;
+            if (*(s32 *)(flags + 4) != 0) {
+                vt = *(u8 **)(obj + 4);
+                value = ((f32 (*)(void *, s32, s32))*(u32 *)(vt + 0x44))(
+                    obj + *(s16 *)(vt + 0x40), *(s32 *)(data + 4), *(s32 *)(data + 8));
+            } else {
+                vt = *(u8 **)(obj + 4);
+                f32 prev = ((f32 (*)(void *, s32, s32))*(u32 *)(vt + 0x3C))(
+                    obj + *(s16 *)(vt + 0x38), *(s32 *)(data + 4), *(s32 *)(data + 8));
+                if (prev < D_0066A1A4__004487C4) {
+                    prev = D_0066A1AC__004487C4;
+                } else if (D_0066A1A8__004487C4 < prev) {
+                    prev = D_0066A1B0__004487C4;
+                } else {
+                    prev = 0.0f;
+                }
+
+                vt = *(u8 **)(obj + 4);
+                value = ((f32 (*)(void *, s32, s32))*(u32 *)(vt + 0x34))(
+                    obj + *(s16 *)(vt + 0x30), *(s32 *)(data + 4), *(s32 *)(data + 8));
+                if (value < D_0066A1A4__004487C4) {
+                    value = D_0066A1AC__004487C4;
+                } else if (D_0066A1A8__004487C4 < value) {
+                    value = D_0066A1B0__004487C4;
+                } else {
+                    value = 0.0f;
+                }
+
+                value = value - prev;
+                if (value < 0.0f) {
+                    value = D_0066A1AC__004487C4;
+                } else if (0.0f < value) {
+                    value = D_0066A1B0__004487C4;
+                }
+            }
+            sum += value;
+        }
+
+        it = *(u8 **)it;
+    } while (it != *(u8 **)(list + 4));
+
+    return sum;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004484EC", func_004487C4);
+#endif
 
 struct V4_00448B18 { f32 x, y, z, w; };
 struct L_00448B18 { s32 n; V4_00448B18 v[1]; };

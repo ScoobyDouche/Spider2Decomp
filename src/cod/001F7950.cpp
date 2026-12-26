@@ -67,7 +67,86 @@ extern "C" f32 func_001F8E54(u8 *a0, s32 a1) {
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F8E54);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_001EB6A4__001F905C(s32) __asm__("func_001EB6A4");
+extern "C" s32 func_001F1890__001F905C(void *, s32) __asm__("func_001F1890");
+extern "C" f32 func_0032205C__001F905C(void *, s32) __asm__("func_0032205C");
+extern "C" f32 func_003225EC__001F905C(void *, s32) __asm__("func_003225EC");
+extern "C" s32 func_003226F0__001F905C(void *, s32, s32, s32) __asm__("func_003226F0");
+extern "C" s32 D_005E0580__001F905C __asm__("D_005E0580");
+extern "C" f32 D_00632DD0__001F905C __asm__("D_00632DD0");
+extern "C" f32 D_00632DD4__001F905C __asm__("D_00632DD4");
+
+extern "C" s32 func_001F905C(void *self, s32 arg)
+{
+    u8 *p = (u8 *)self;
+    u8 *vt;
+    s32 count;
+    f32 value;
+    f32 limit;
+    f32 angle;
+
+    if (D_005E0580__001F905C >= 0) {
+        count = func_001EB6A4__001F905C(*(s32 *)(p + 0x100));
+        if (count >= D_005E0580__001F905C)
+            return 0;
+    }
+
+    vt = *(u8 **)(p + 0x10);
+    if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x0C))(
+            p + *(s16 *)(vt + 0x08), *(s32 *)(p + 0x178)) != 0)
+        return 0;
+
+    switch (arg) {
+    case 2:
+    case 4:
+    case 9:
+    case 12:
+    case 13:
+        return 0;
+
+    case 5:
+    case 8:
+    case 10:
+    case 11:
+        value = func_0032205C__001F905C(*(u8 **)(p + 0x100) + 0x54, 0);
+        vt = *(u8 **)(p + 0x10);
+        limit = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+            p + *(s16 *)(vt + 0x218), arg);
+        if (!(value <= limit * D_00632DD0__001F905C))
+            return 0;
+        break;
+
+    case 6:
+        value = func_0032205C__001F905C(*(u8 **)(p + 0x100) + 0x54, 0);
+        vt = *(u8 **)(p + 0x10);
+        limit = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+            p + *(s16 *)(vt + 0x218), arg);
+        if (!(value <= limit))
+            return 0;
+
+        value = func_0032205C__001F905C(*(u8 **)(p + 0x100) + 0x54, 0);
+        vt = *(u8 **)(p + 0x10);
+        limit = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x214))(
+            p + *(s16 *)(vt + 0x210), arg);
+        if (!(limit <= value))
+            return 0;
+        break;
+
+    default:
+        return func_001F1890__001F905C(self, arg);
+    }
+
+    angle = func_003225EC__001F905C(*(u8 **)(p + 0x100) + 0x54, 0);
+    if (!(__builtin_fabsf(angle) < D_00632DD4__001F905C))
+        return 0;
+
+    return func_003226F0__001F905C(*(u8 **)(p + 0x100) + 0x54, 0x21, 0, 0) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F905C);
+#endif
 
 extern "C" void func_001F9318(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x110) = 3000.0f;
