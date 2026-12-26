@@ -754,7 +754,214 @@ extern "C" void * func_003475AC(void *param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_003475AC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 522/522 seeds, cover 0.86; arm 24/24 states, cover 0.29 (drafted by LLM) */
+extern "C" void func_00346168__00347648(void *, void *) __asm__("func_00346168");
+extern "C" void *func_0034675C__00347648(void *) __asm__("func_0034675C");
+extern "C" void *func_003C7EA0__00347648(s32) __asm__("func_003C7EA0");
+extern "C" void *func_003C7EC8__00347648(s32) __asm__("func_003C7EC8");
+extern "C" void func_003C7F0C__00347648(void *) __asm__("func_003C7F0C");
+
+extern "C" void func_00347648(void *arg0, void *arg1)
+{
+    u8 *dst = (u8 *)arg0;
+    u8 *src = (u8 *)arg1;
+    u8 *p;
+    u8 *q;
+    u8 *item;
+    u8 *block;
+    u8 *data;
+    u8 *old;
+    u8 *from;
+    u8 *to;
+    u8 flag;
+    u8 prev;
+    u16 count;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 offset;
+    f32 x;
+    f32 y;
+
+    func_00346168__00347648(dst, src);
+
+    n = *(s32 *)(src + 0x7C);
+    prev = *(u8 *)(dst + 0x78);
+    *(s32 *)(dst + 0x7C) = n;
+    flag = *(u8 *)(src + 0x78);
+    if (flag != prev)
+        *(u8 *)(dst + 0x78) = flag;
+
+    *(s32 *)(dst + 0x50) = *(s32 *)(src + 0x50);
+    *(f32 *)(dst + 0x70) = *(f32 *)(src + 0x70);
+    *(f32 *)(dst + 0x74) = *(f32 *)(src + 0x74);
+
+    if (*(u8 **)(src + 0x64) != 0) {
+        p = (u8 *)func_003C7EA0__00347648(0x34);
+        q = *(u8 **)(src + 0x64);
+
+        *(f32 *)(p + 0x00) = *(f32 *)(q + 0x00);
+        *(f32 *)(p + 0x04) = *(f32 *)(q + 0x04);
+        *(f32 *)(p + 0x08) = *(f32 *)(q + 0x08);
+        *(f32 *)(p + 0x0C) = *(f32 *)(q + 0x0C);
+        *(f32 *)(p + 0x10) = *(f32 *)(q + 0x10);
+        *(f32 *)(p + 0x14) = *(f32 *)(q + 0x14);
+        *(f32 *)(p + 0x18) = *(f32 *)(q + 0x18);
+        *(f32 *)(p + 0x1C) = *(f32 *)(q + 0x1C);
+        *(f32 *)(p + 0x20) = *(f32 *)(q + 0x20);
+        *(f32 *)(p + 0x24) = *(f32 *)(q + 0x24);
+        *(f32 *)(p + 0x28) = *(f32 *)(q + 0x28);
+        *(s32 *)(p + 0x2C) = *(s32 *)(q + 0x2C);
+        *(u8 *)(p + 0x30) = *(u8 *)(q + 0x30);
+        flag = *(u8 *)(q + 0x31);
+        *(u8 **)(dst + 0x64) = p;
+        *(u8 *)(p + 0x31) = flag;
+    } else {
+        *(u8 **)(dst + 0x64) = 0;
+    }
+
+    for (i = 0; i < *(u16 *)(src + 0x60); i++) {
+        count = *(u16 *)(dst + 0x60);
+        item = *(u8 **)(src + 0x5C) + (i & 0xFFFF) * 0xA8;
+        n = (s32)count + 1;
+        block = (u8 *)func_003C7EC8__00347648(n * 0xA8 + 0x10);
+        *(s32 *)block = n;
+        data = block + 0x10;
+
+        p = data;
+        for (j = count; j != -1; j--) {
+            func_0034675C__00347648(p);
+            p += 0xA8;
+        }
+
+        old = *(u8 **)(dst + 0x5C);
+        if (old != 0) {
+            for (j = 0; j < *(u16 *)(dst + 0x60); j++) {
+                offset = j * 0xA8;
+                from = *(u8 **)(dst + 0x5C) + offset;
+                to = data + offset;
+
+                for (k = 0; k < 0x30; k += 0x0C) {
+                    *(f32 *)(to + k) = *(f32 *)(from + k);
+                    *(f32 *)(to + k + 4) = *(f32 *)(from + k + 4);
+                    *(f32 *)(to + k + 8) = *(f32 *)(from + k + 8);
+                }
+
+                for (k = 0x30; k < 0x40; k += 4)
+                    *(f32 *)(to + k) = *(f32 *)(from + k);
+
+                if (((u32)(from + 0x40) | (u32)(to + 0x40)) & 7) {
+                    for (k = 0x40; k < 0xA0; k += 0x20) {
+                        s32 a = *(s32 *)(from + k);
+                        s32 b = *(s32 *)(from + k + 4);
+                        s32 c = *(s32 *)(from + k + 8);
+                        s32 d = *(s32 *)(from + k + 0x0C);
+                        s32 e = *(s32 *)(from + k + 0x10);
+                        s32 f = *(s32 *)(from + k + 0x14);
+                        s32 g = *(s32 *)(from + k + 0x18);
+                        s32 h = *(s32 *)(from + k + 0x1C);
+                        *(s32 *)(to + k) = a;
+                        *(s32 *)(to + k + 4) = b;
+                        *(s32 *)(to + k + 8) = c;
+                        *(s32 *)(to + k + 0x0C) = d;
+                        *(s32 *)(to + k + 0x10) = e;
+                        *(s32 *)(to + k + 0x14) = f;
+                        *(s32 *)(to + k + 0x18) = g;
+                        *(s32 *)(to + k + 0x1C) = h;
+                    }
+                } else {
+                    for (k = 0x40; k < 0xA0; k += 0x20) {
+                        s64 a = *(s64 *)(from + k);
+                        s64 b = *(s64 *)(from + k + 8);
+                        s64 c = *(s64 *)(from + k + 0x10);
+                        s64 d = *(s64 *)(from + k + 0x18);
+                        *(s64 *)(to + k) = a;
+                        *(s64 *)(to + k + 8) = b;
+                        *(s64 *)(to + k + 0x10) = c;
+                        *(s64 *)(to + k + 0x18) = d;
+                    }
+                }
+
+                *(s32 *)(to + 0xA0) = *(s32 *)(from + 0xA0);
+                flag = *(u8 *)(from + 0xA4);
+                if (flag != *(u8 *)(to + 0xA4))
+                    *(u8 *)(to + 0xA4) = flag;
+            }
+
+            old = *(u8 **)(dst + 0x5C);
+            if (old != 0) {
+                p = old + (u32)*(s32 *)(old - 0x10) * 0xA8;
+                while (p != old)
+                    p -= 0xA8;
+                func_003C7F0C__00347648(old - 0x10);
+            }
+        }
+
+        count = *(u16 *)(dst + 0x60);
+        *(u8 **)(dst + 0x5C) = data;
+        count = (u16)(count + 1);
+        *(u16 *)(dst + 0x60) = count;
+
+        from = item;
+        to = data + (s32)count * 0xA8 - 0xA8;
+
+        for (k = 0; k < 0x30; k += 0x0C) {
+            *(f32 *)(to + k) = *(f32 *)(from + k);
+            *(f32 *)(to + k + 4) = *(f32 *)(from + k + 4);
+            *(f32 *)(to + k + 8) = *(f32 *)(from + k + 8);
+        }
+
+        for (k = 0x30; k < 0x40; k += 4)
+            *(f32 *)(to + k) = *(f32 *)(from + k);
+
+        if (((u32)(from + 0x40) | (u32)(to + 0x40)) & 7) {
+            for (k = 0x40; k < 0xA0; k += 0x20) {
+                s32 a = *(s32 *)(from + k);
+                s32 b = *(s32 *)(from + k + 4);
+                s32 c = *(s32 *)(from + k + 8);
+                s32 d = *(s32 *)(from + k + 0x0C);
+                s32 e = *(s32 *)(from + k + 0x10);
+                s32 f = *(s32 *)(from + k + 0x14);
+                s32 g = *(s32 *)(from + k + 0x18);
+                s32 h = *(s32 *)(from + k + 0x1C);
+                *(s32 *)(to + k) = a;
+                *(s32 *)(to + k + 4) = b;
+                *(s32 *)(to + k + 8) = c;
+                *(s32 *)(to + k + 0x0C) = d;
+                *(s32 *)(to + k + 0x10) = e;
+                *(s32 *)(to + k + 0x14) = f;
+                *(s32 *)(to + k + 0x18) = g;
+                *(s32 *)(to + k + 0x1C) = h;
+            }
+        } else {
+            for (k = 0x40; k < 0xA0; k += 0x20) {
+                s64 a = *(s64 *)(from + k);
+                s64 b = *(s64 *)(from + k + 8);
+                s64 c = *(s64 *)(from + k + 0x10);
+                s64 d = *(s64 *)(from + k + 0x18);
+                *(s64 *)(to + k) = a;
+                *(s64 *)(to + k + 8) = b;
+                *(s64 *)(to + k + 0x10) = c;
+                *(s64 *)(to + k + 0x18) = d;
+            }
+        }
+
+        *(s32 *)(to + 0xA0) = *(s32 *)(from + 0xA0);
+        flag = *(u8 *)(from + 0xA4);
+        if (flag != *(u8 *)(to + 0xA4))
+            *(u8 *)(to + 0xA4) = flag;
+    }
+
+    y = *(f32 *)(src + 0x58);
+    x = *(f32 *)(src + 0x54);
+    *(f32 *)(dst + 0x54) = x;
+    *(f32 *)(dst + 0x58) = y;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00347648);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 100/100 seeds, cover 1.00 */
