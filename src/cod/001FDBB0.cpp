@@ -146,7 +146,110 @@ extern "C" void func_001FEE54(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FEE54);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_00108C30__001FF0C8(void *, s32) __asm__("func_00108C30");
+extern "C" void func_0012AAD0__001FF0C8(s32, s32, f32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AAD0");
+extern "C" void func_001C0E4C__001FF0C8(void *) __asm__("func_001C0E4C");
+extern "C" void func_001FD9F8__001FF0C8(void *) __asm__("func_001FD9F8");
+extern "C" void func_002FCA18__001FF0C8(void *, s32) __asm__("func_002FCA18");
+extern "C" f32 func_003043BC__001FF0C8(void *, s32) __asm__("func_003043BC");
+extern "C" void func_00314594__001FF0C8(void *, f32) __asm__("func_00314594");
+extern "C" void func_0037F440__001FF0C8(void *, void *, void *, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32) __asm__("func_0037F440");
+extern "C" void func_003B239C__001FF0C8(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001FF0C8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_0040FD8C__001FF0C8(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_00419D04__001FF0C8(void *) __asm__("func_00419D04");
+extern "C" u8 D_005E20A8__001FF0C8[] __asm__("D_005E20A8");
+extern "C" u8 *D_005E2710__001FF0C8 __asm__("D_005E2710");
+extern "C" u8 D_006385A0__001FF0C8[] __asm__("D_006385A0");
+extern "C" f32 D_00638B4C__001FF0C8 __asm__("D_00638B4C");
+extern "C" f32 D_00638B50__001FF0C8 __asm__("D_00638B50");
+
+static inline u8 *call_001FF0C8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001FF0C8(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001FF0C8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define ME_001FF0C8 mine_001FF0C8(self, 0x68)
+#define TYPE_001FF0C8 (*(s32 *)(self + 0x48))
+/* when a clip has this event, or -1 */
+static inline f32 event_001FF0C8(u8 *self, s32 *key, s32 what) {
+    u8 *o, *vt;
+    if (with_001FF0C8(ME_001FF0C8, 0x468, TYPE_001FF0C8) != 0) return D_00638B4C__001FF0C8;
+    *key = with_001FF0C8(ME_001FF0C8, 0x488, TYPE_001FF0C8);
+    o = func_00419D04__001FF0C8(key);
+    vt = *(u8 **)(o + 0x70);
+    return ((f32 (*)(void *, s32, s32, s32))*(u32 *)(vt + 0xB4))(o + *(s16 *)(vt + 0xB0), what, 0, 1);
+}
+struct Work_001FF0C8 {
+    s32 name[8];
+    s32 key, a, b;
+};
+static inline void show_001FF0C8(u8 *self, Work_001FF0C8 *f, void *which, f32 dist, f32 when) {
+    u8 *me = ME_001FF0C8;
+    func_003B239C__001FF0C8(f->name);
+    func_003B2608__001FF0C8(f->name, D_006385A0__001FF0C8, 0x2F);
+    func_0037F440__001FF0C8(*(void **)(*(u8 **)(D_005E20A8__001FF0C8 + 0x18) + 0x14), which, me, 0, 0, TYPE_001FF0C8, f->name, 0, dist, when, D_00638B50__001FF0C8, 0, -1);
+}
+/* a blow begins: clears what the last one left, and warns the one it is meant for */
+extern "C" void func_001FF0C8(u8 *self) {
+    Work_001FF0C8 f __attribute__((aligned(16)));
+    u8 *mark, *w;
+    void *which;
+    f32 dist, a, b;
+    s32 i;
+
+    func_001C0E4C__001FF0C8(self);
+    if (call_001FF0C8(ME_001FF0C8, 0x228) != 0 && (*(s32 *)(call_001FF0C8(ME_001FF0C8, 0x230) + 0xC) & 0x1000) && with_001FF0C8(ME_001FF0C8, 0x468, TYPE_001FF0C8) == 0) {
+        func_00314594__001FF0C8(ME_001FF0C8, 0.0f);
+        func_002FCA18__001FF0C8(call_001FF0C8(ME_001FF0C8, 0x230), 0);
+    }
+    self[0xC8] = 0;
+    self[0xCB] = 1;
+    self[0xC9] = 0;
+    func_001FD9F8__001FF0C8(self);
+    *(u32 *)(ME_001FF0C8 + 0x68) &= 0xFF7FFFFF;
+    *(u32 *)(ME_001FF0C8 + 0x68) &= 0xFDFFFFFF;
+    *(u32 *)(ME_001FF0C8 + 0x68) &= 0xFEFFFFFF;
+    *(u32 *)(mine_001FF0C8(self, 0x60) + 0x18) |= 0x40000;
+    with_001FF0C8(mine_001FF0C8(self, 0x60), 0x188, 1);
+    f.key = (s32)call_001FF0C8(mine_001FF0C8(self, 0x60), 0x248);
+    mark = func_0040FD8C__001FF0C8(&f.key);
+    if (call_001FF0C8(ME_001FF0C8, 0x18) != 0) {
+        a = D_00638B4C__001FF0C8;
+        func_0012AAD0__001FF0C8(*(s32 *)(mine_001FF0C8(self, 0x60) + 0x38), 0x10, D_00638B50__001FF0C8, a, a, a, a, a, a);
+    }
+    if (self[0xCC] != 0) {
+        dist = func_003043BC__001FF0C8(ME_001FF0C8, *(s32 *)(self + 0x2C));
+        for (i = 0; i < *(s32 *)(D_005E2710__001FF0C8 + 0x1E8); i++) { /* is it one of the players? */
+            if (mark != *(u8 **)(D_005E2710__001FF0C8 + 0x1C8 + i * 4)) continue;
+            which = func_00108C30__001FF0C8(call_001FF0C8(mark, 0x210), 0x39);
+            a = event_001FF0C8(self, &f.a, 8);
+            b = event_001FF0C8(self, &f.b, 6);
+            if (0.0f <= a && 0.0f <= b) show_001FF0C8(self, &f, which, dist, a < b ? a : b);
+            else if (0.0f <= a) show_001FF0C8(self, &f, which, dist, a);
+            else if (0.0f <= b) show_001FF0C8(self, &f, which, dist, b);
+        }
+    }
+    if (mark != 0 && call_001FF0C8(mark, 0x208) != 0) {
+        w = *(u8 **)(self + 0x10) + 0xC0;
+        ((void (*)(void *, void *))*(u32 *)(w + 4))(self + *(s16 *)w, call_001FF0C8(mark, 0x210));
+    }
+    self[0xD6] = 0;
+    self[0xD5] = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001FDBB0", func_001FF0C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 17/17 seeds, cover 0.92 */

@@ -1427,7 +1427,134 @@ __asm__(".section .rodata\n"
         "    .float 1.56079638\n"
         ".section .text");
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00347010__00348FB8(void *, void *) __asm__("func_00347010");
+extern "C" void func_003470D8__00348FB8(void *, void *) __asm__("func_003470D8");
+extern "C" f32 func_00584310__00348FB8(f32) __asm__("func_00584310");
+extern "C" f32 D_00651E60__00348FB8 __asm__("D_00651E60");
+extern "C" f32 D_00651E64__00348FB8 __asm__("D_00651E64");
+extern "C" f32 D_00651E68__00348FB8 __asm__("D_00651E68");
+extern "C" f32 D_00651E6C__00348FB8 __asm__("D_00651E6C");
+
+struct Point_00348FB8 {
+    f32 x, y;
+};
+/* a dial: its middle on the sheet and on the screen, how far it can go, its sizes there, where it starts and which way it turns */
+struct Dial_00348FB8 {
+    Point_00348FB8 sheet, middle;
+    f32 most;
+    s32 pad14;
+    f32 su, sv, w, h, start;
+    s32 first;
+    s8 forward, plain;
+};
+static inline Point_00348FB8 at_00348FB8(f32 x, f32 y) {
+    Point_00348FB8 p;
+    p.x = x;
+    p.y = y;
+    return p;
+}
+struct Work_00348FB8 {
+    Point_00348FB8 side[4], sheet[4], t[2], one[4], two[4];
+};
+/* sets the quarters of a dial up to this angle: whole ones, and the last one cut short */
+extern "C" void func_00348FB8(u8 *self, f32 angle) {
+    Work_00348FB8 f __attribute__((aligned(16)));
+    Dial_00348FB8 *p;
+    Point_00348FB8 *a, *b, *sa, *sb;
+    f32 x, y, k, part = 0.0f, t;
+    u8 *quads;
+    u32 i, n = 0;
+    s32 c, j;
+
+    while (angle < 0.0f) angle += D_00651E60__00348FB8;
+    p = *(Dial_00348FB8 **)(self + 0x64);
+    while (p->most < angle) angle -= D_00651E60__00348FB8;
+    x = angle;
+    if (p->plain == 0) x += p->start;
+    if (0.0f < angle && 0.0f < x) {
+        do {
+            n++;
+            if (x <= D_00651E64__00348FB8) part = x;
+            x -= D_00651E64__00348FB8;
+        } while (0.0f < x && n < 4);
+    }
+    f.side[0] = at_00348FB8(0.0f, -p->h);
+    f.side[1] = at_00348FB8(p->w, 0.0f);
+    f.side[2] = at_00348FB8(0.0f, p->h);
+    f.side[3] = at_00348FB8(-p->w, 0.0f);
+    f.sheet[0] = at_00348FB8(0.0f, -p->sv);
+    f.sheet[1] = at_00348FB8(p->su, 0.0f);
+    f.sheet[2] = at_00348FB8(0.0f, p->sv);
+    f.sheet[3] = at_00348FB8(-p->su, 0.0f);
+    if (p->forward == 0) {
+        for (j = 0; j < 3; j++) {
+            f.side[j] = f.side[j + 1];
+            f.sheet[j] = f.sheet[j + 1];
+        }
+        p = *(Dial_00348FB8 **)(self + 0x64);
+        f.side[3] = at_00348FB8(0.0f, -p->h);
+        f.sheet[3] = at_00348FB8(0.0f, -p->sv);
+    }
+    for (i = 0; i < *(u16 *)(self + 0x60); i++) {
+        p = *(Dial_00348FB8 **)(self + 0x64);
+        c = (p->forward != 0 ? p->first + (s32)i : p->first - (s32)i) & 3;
+        j = (p->forward != 0 ? c + 1 : c + 3) & 3;
+        if (i >= n) {
+            (*(u8 **)(self + 0x5C) + (i & 0xFFFF) * 0xA8)[0xA4] = 0;
+            continue;
+        }
+        a = f.side + c;
+        b = f.side + j;
+        sa = f.sheet + c;
+        sb = f.sheet + j;
+        f.one[0] = p->middle;
+        f.one[1] = at_00348FB8(a->x + p->middle.x, a->y + p->middle.y);
+        f.two[0] = p->sheet;
+        f.two[1] = at_00348FB8(sa->x + p->sheet.x, sa->y + p->sheet.y);
+        if (i != n - 1) {
+            x = a->x + b->x;
+            y = a->y + b->y;
+            f.one[3] = at_00348FB8(x + p->middle.x, y + p->middle.y);
+            f.one[2] = at_00348FB8(b->x + p->middle.x, b->y + p->middle.y);
+            x = sa->x + sb->x;
+            y = sa->y + sb->y;
+            f.two[3] = at_00348FB8(x + p->sheet.x, y + p->sheet.y);
+            f.two[2] = at_00348FB8(sb->x + p->sheet.x, sb->y + p->sheet.y);
+        } else if (part <= D_00651E68__00348FB8) {
+            t = func_00584310__00348FB8(part);
+            f.t[0] = at_00348FB8(t * b->x, t * b->y);
+            f.one[2] = at_00348FB8(f.one[1].x + f.t[0].x, f.one[1].y + f.t[0].y);
+            f.one[3] = f.one[2];
+            f.t[0] = at_00348FB8(t * sb->x, t * sb->y);
+            f.two[2] = at_00348FB8(f.two[1].x + f.t[0].x, f.two[1].y + f.t[0].y);
+            f.two[3] = f.two[2];
+        } else {
+            t = func_00584310__00348FB8(D_00651E64__00348FB8 - part);
+            k = D_00651E6C__00348FB8 - t;
+            p = *(Dial_00348FB8 **)(self + 0x64);
+            x = a->x + b->x;
+            y = a->y + b->y;
+            f.one[3] = at_00348FB8(x + f.one[0].x, y + f.one[0].y);
+            f.t[0] = at_00348FB8(k * a->x, k * a->y);
+            f.one[2] = at_00348FB8(f.one[3].x - f.t[0].x, f.one[3].y - f.t[0].y);
+            x = sa->x + sb->x;
+            y = sa->y + sb->y;
+            f.two[3] = at_00348FB8(x + p->sheet.x, y + p->sheet.y);
+            f.t[0] = at_00348FB8(k * sa->x, k * sa->y);
+            f.two[2] = at_00348FB8(f.two[3].x - f.t[0].x, f.two[3].y - f.t[0].y);
+        }
+        c = (i & 0xFFFF) * 0xA8;
+        func_00347010__00348FB8(*(u8 **)(self + 0x5C) + c, f.one);
+        func_003470D8__00348FB8(*(u8 **)(self + 0x5C) + c, f.two);
+        quads = *(u8 **)(self + 0x5C);
+        quads[c + 0xA4] = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348FB8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 71/71 seeds, cover 1.00 */

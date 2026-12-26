@@ -1337,7 +1337,156 @@ extern "C" void func_00315ED4(void *param_1,float param_2,float param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315ED4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" s32 func_00302E54__00315F7C(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__00315F7C(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__00315F7C(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__00315F7C(void *) __asm__("func_0030B1E4");
+extern "C" s32 func_003108AC__00315F7C(void *) __asm__("func_003108AC");
+extern "C" s32 func_003E3A60__00315F7C(void *, void *, s32, void *, void *, s32, s32, f32) __asm__("func_003E3A60");
+extern "C" u8 *func_0040FDC8__00315F7C(void *) __asm__("func_0040FDC8");
+extern "C" void func_00448F88__00315F7C(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__00315F7C(void *, void *, f32) __asm__("func_0044A548");
+extern "C" s32 D_005DED10__00315F7C __asm__("D_005DED10");
+extern "C" u8 *D_005E2710__00315F7C __asm__("D_005E2710");
+extern "C" f32 D_00648F68__00315F7C __asm__("D_00648F68");
+extern "C" f32 D_00648F6C__00315F7C __asm__("D_00648F6C");
+extern "C" f32 D_00648F70__00315F7C __asm__("D_00648F70");
+extern "C" f32 D_00648F74__00315F7C __asm__("D_00648F74");
+extern "C" f32 D_00648F78__00315F7C __asm__("D_00648F78");
+extern "C" f32 D_00648F7C__00315F7C __asm__("D_00648F7C");
+extern "C" f32 D_00648F80__00315F7C __asm__("D_00648F80");
+extern "C" f32 D_00648F84__00315F7C __asm__("D_00648F84");
+
+static inline u8 *call_00315F7C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_00315F7C(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_00315F7C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00315F7C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00315F7C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_00315F7C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00315F7C(o);
+    return *(f32 **)(o + 0x30);
+}
+/* a part whose table lies `at` bytes in */
+static inline s32 part_00315F7C(u8 *o, s32 at, s32 slot) {
+    u8 *vt = *(u8 **)(o + at);
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline f32 span_00315F7C(u8 *o) {
+    u8 *vt = *(u8 **)(o + 0xC);
+    return ((f32 (*)(void *))*(u32 *)(vt + 0x44))(o + *(s16 *)(vt + 0x40));
+}
+struct Work_00315F7C {
+    f32 at[4], up[4], off[4], way[4], a[4], b[4], m[16];
+    s32 key;
+    u8 mine[4], its[4];
+};
+/* lays a round shadow under a body, fainter the farther it is */
+extern "C" void func_00315F7C(u8 *self, f32 dist, f32 alpha) {
+    Work_00315F7C f __attribute__((aligned(16)));
+    u8 *shade, *vt;
+    f32 *m, y, k;
+    s32 has, upright, swims = 0, held = 0, hid, i;
+
+    if (!(dist < D_00648F68__00315F7C)) return;
+    call_00315F7C(self, 0x210);
+    f.key = D_005DED10__00315F7C;
+    shade = func_0040FDC8__00315F7C(&f.key);
+    if (shade == 0) return;
+    has = call_00315F7C(self, 0x3D8) != 0;
+    upright = (s32)call_00315F7C(call_00315F7C(self, 0x210), 0xA0) ^ 1;
+    if (has) swims = part_00315F7C(call_00315F7C(self, 0x3D8), 0xC, 0x60) == 1;
+    y = place_00315F7C(self)[13];
+    if (!swims && (upright == 0 || has || !(y < D_00648F6C__00315F7C))) return;
+    *(u32 *)f.mine = (u32)call_00315F7C(self, 0x388);
+    put_00315F7C(f.at, place_00315F7C(self) + 12);
+    f.up[0] = 0.0f;
+    f.up[1] = D_00648F70__00315F7C;
+    f.up[2] = 0.0f;
+    if (f.mine[3] == 0) return;
+    if (call_00315F7C(self, 0x228) != 0) held = func_00302E54__00315F7C(call_00315F7C(self, 0x230)) != 0;
+    hid = 1;
+    if (D_00648F74__00315F7C < place_00315F7C(self)[5] && (held || upright != 0)) {
+        hid = 0;
+        if (*(u8 **)(self + 0xA0) != 0) hid = part_00315F7C(*(u8 **)(self + 0xA0), 8, 0x60) != 0;
+    }
+    if (!hid) {
+        if (held) {
+            f.at[1] = *(f32 *)(call_00315F7C(self, 0x230) + 0xD4) + D_00648F78__00315F7C;
+        } else {
+            y = y - D_00648F7C__00315F7C;
+            f.at[1] = y + D_00648F78__00315F7C;
+        }
+    } else {                                                 /* look for the ground */
+        u8 *way = *(u8 **)(D_005E2710__00315F7C + 0x1C4);
+        m = place_00315F7C(self) + 12;
+        i = func_003108AC__00315F7C(self);
+        if (func_003E3A60__00315F7C(way, m, i, f.at, f.up, 1, 0, D_00648F6C__00315F7C) == 0) return;
+        times_00315F7C(f.off, f.up, D_00648F78__00315F7C);
+        add_00315F7C(f.at, f.at, f.off);
+    }
+    *(u32 *)f.its = (u32)call_00315F7C(shade, 0x388);
+    f.its[3] = f.mine[3];
+    with_00315F7C(shade, 0x380, *(s32 *)f.its);
+    put_00315F7C(f.off, place_00315F7C(shade) + 12);
+    put_00315F7C(f.way, place_00315F7C(self) + 8);
+    put_00315F7C(f.a, f.way);
+    put_00315F7C(f.b, f.up);
+    if (func_0044A548__00315F7C(f.a, f.b, D_00648F78__00315F7C) != 0) put_00315F7C(f.way, place_00315F7C(self));
+    func_00448F88__00315F7C(f.m, f.way, f.up, f.at);
+    m = *(f32 **)(shade + 0xC);
+    for (i = 0; i < 16; i++) m[i] = f.m[i];
+    func_0030B168__00315F7C(shade, 0);
+    func_0030B1E4__00315F7C(shade);
+    call_00315F7C(shade, 0x58);
+    if (swims) {
+        k = span_00315F7C(call_00315F7C(self, 0x3D8));
+        k = k + k;
+    } else {
+        k = D_00648F80__00315F7C;
+    }
+    f.a[2] = k;
+    f.a[0] = k;
+    f.a[1] = k;
+    with_00315F7C(shade, 0x3A0, (s32)f.a);
+    k = D_00648F70__00315F7C;
+    if (D_00648F6C__00315F7C <= dist) {
+        y = dist - D_00648F6C__00315F7C;
+        y = y * D_00648F84__00315F7C;
+        k = k - y;
+    }
+    k = alpha * k;
+    *(s32 *)(shade + 4) |= 0x200;
+    vt = *(u8 **)shade;
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0x34C))(shade + *(s16 *)(vt + 0x348), dist, k);
+    *(s32 *)(shade + 4) &= ~0x200;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315F7C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

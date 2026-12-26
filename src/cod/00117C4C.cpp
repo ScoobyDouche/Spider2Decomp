@@ -652,7 +652,151 @@ extern "C" s32 func_001199A0(void *arg0, s32 mask, s32 flags, f32 radius)
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_001199A0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__00119BAC(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003108AC__00119BAC(void *) __asm__("func_003108AC");
+extern "C" s32 func_00317EE8__00119BAC(void *, s32) __asm__("func_00317EE8");
+extern "C" void func_003376BC__00119BAC(void *, void *) __asm__("func_003376BC");
+extern "C" s32 func_003E6000__00119BAC(void *, void *, void *) __asm__("func_003E6000");
+extern "C" u8 *func_0040FF30__00119BAC(void *) __asm__("func_0040FF30");
+extern "C" s32 func_00439C14__00119BAC(f32 *, f32 *, s32, s32, f32 *, f32 *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" void func_00449214__00119BAC(void *, void *, void *) __asm__("func_00449214");
+extern "C" void func_004494F0__00119BAC(void *, f32) __asm__("func_004494F0");
+extern "C" void func_004496C0__00119BAC(void *, void *, f32) __asm__("func_004496C0");
+extern "C" s32 func_0058E6C8__00119BAC(void) __asm__("func_0058E6C8");
+extern "C" u8 *D_005E2710__00119BAC __asm__("D_005E2710");
+extern "C" f32 D_00626C64__00119BAC __asm__("D_00626C64");
+extern "C" f32 D_00626C68__00119BAC __asm__("D_00626C68");
+extern "C" f32 D_00626C6C__00119BAC __asm__("D_00626C6C");
+extern "C" f32 D_00626C70__00119BAC __asm__("D_00626C70");
+extern "C" f32 D_00626C74__00119BAC __asm__("D_00626C74");
+extern "C" f32 D_00680E20__00119BAC[] __asm__("D_00680E20");
+
+static inline u8 *call_00119BAC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_00119BAC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00119BAC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00119BAC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00119BAC(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00119BAC(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_00119BAC(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00119BAC(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline void unit_00119BAC(f32 *v) {
+    f32 n = dot_00119BAC(v, v);
+    if (D_00626C64__00119BAC < n) times_00119BAC(v, v, EE_RSQRT(D_00626C68__00119BAC, n));
+}
+static inline void solid_00119BAC(u8 *o, s32 on) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3E4))(o + *(s16 *)(vt + 0x3E0), on, 0);
+}
+/* a small angle, by chance to either side */
+static inline f32 stray_00119BAC(f32 much) {
+    f32 a = (f32)func_0058E6C8__00119BAC() * D_00626C6C__00119BAC;
+    a = a - D_00626C68__00119BAC;
+    a = a * D_00626C70__00119BAC;
+    return much * a;
+}
+struct Work_00119BAC {
+    s32 pad0[4];
+    f32 normal[4], pad20[4], hit[4], from[4], way[4];
+    union {
+        f32 m[16];
+        struct { f32 end[4], off[4]; } p;
+    } u;
+    f32 v[4];
+    s32 mark, who;
+};
+#define BODY_00119BAC (*(u8 **)(self + 4))
+/* a shot from this one towards a place, the worse its aim the wider: what it hits, where, and which way that faces */
+extern "C" s32 func_00119BAC(u8 *self, f32 *to, s32 *out, f32 *hit, f32 *normal, s32 mark, f32 aim) {
+    Work_00119BAC f __attribute__((aligned(16)));
+    u8 *o;
+    s32 **list, room, n = 0, i, was;
+    f32 much, *m;
+
+    *out = 0;
+    f.mark = mark;
+    f.who = 0;
+    put_00119BAC(f.from, place_00119BAC(BODY_00119BAC) + 12);
+    room = func_003108AC__00119BAC(BODY_00119BAC);
+    if (f.mark == 0) {                                       /* whichever it holds can shoot */
+        list = *(s32 ***)(BODY_00119BAC + 0xA4);
+        if (list != 0 && list[0] != 0) n = (list[0][1] - list[0][0]) >> 2;
+        for (i = 0; i < n; i++) {
+            f.mark = func_00317EE8__00119BAC(BODY_00119BAC, i);
+            if (f.mark == 0) continue;
+            o = func_0040FF30__00119BAC(&f.mark);
+            if (o != 0 && call_00119BAC(o, 0x5A8) != 0) break;
+            f.mark = 0;
+        }
+    }
+    if (f.mark != 0) {
+        o = func_0040FF30__00119BAC(&f.mark);
+        if (o != 0 && call_00119BAC(o, 0x1A0) != 0) {        /* from the end of its barrel */
+            func_003376BC__00119BAC(f.way, o);
+            put_00119BAC(f.from, f.way);
+            room = func_003E6000__00119BAC(*(void **)(D_005E2710__00119BAC + 0x1C4), f.from, 0);
+            if (room == 0) return 0;
+        }
+    }
+    sub_00119BAC(f.way, to, f.from);
+    unit_00119BAC(f.way);
+    if (aim < D_00626C68__00119BAC) {
+        for (i = 0; i < 16; i++) f.u.m[i] = D_00680E20__00119BAC[i];
+        much = D_00626C68__00119BAC - aim;
+        m = place_00119BAC(BODY_00119BAC);
+        func_004496C0__00119BAC(f.u.m, m, stray_00119BAC(much));
+        func_00449214__00119BAC(f.v, f.u.m, f.way);
+        put_00119BAC(f.way, f.v);
+        for (i = 0; i < 16; i++) f.u.m[i] = D_00680E20__00119BAC[i];
+        func_004494F0__00119BAC(f.u.m, stray_00119BAC(much));
+        func_00449214__00119BAC(f.v, f.u.m, f.way);
+        put_00119BAC(f.way, f.v);
+    }
+    times_00119BAC(f.u.p.off, f.way, D_00626C74__00119BAC);
+    add_00119BAC(f.u.p.end, f.from, f.u.p.off);
+    was = (*(s32 *)(BODY_00119BAC + 4) & 0x4000) != 0;
+    solid_00119BAC(BODY_00119BAC, 0);
+    if (func_00439C14__00119BAC(f.from, f.u.p.end, room, 0x10045, f.hit, f.normal, 0, &f.who, 0) == 0) {
+        solid_00119BAC(BODY_00119BAC, was);
+        return 0;
+    }
+    solid_00119BAC(BODY_00119BAC, was);
+    put_00119BAC(hit, f.hit);
+    unit_00119BAC(f.normal);
+    put_00119BAC(normal, f.normal);
+    *out = f.who;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_00119BAC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00117C4C", D_00626C74);
 
