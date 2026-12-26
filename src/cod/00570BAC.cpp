@@ -1513,7 +1513,166 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D500);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00570BAC", D_0067D508);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 43/43 seeds, cover 0.87; arm 24/24 states, cover 0.86 (structured inputs) */
+extern "C" u8 *func_00570EE8__005729DC(s32) __asm__("func_00570EE8");
+extern "C" u8 *func_00571BDC__005729DC(void) __asm__("func_00571BDC");
+extern "C" void func_00571BE8__005729DC(void) __asm__("func_00571BE8");
+extern "C" void func_00572188__005729DC(s32) __asm__("func_00572188");
+extern "C" void func_00572204__005729DC(s32) __asm__("func_00572204");
+extern "C" s32 func_00574A0C__005729DC(s32, s32) __asm__("func_00574A0C");
+extern "C" s32 func_00576E28__005729DC(void *, s32) __asm__("func_00576E28");
+extern "C" s32 func_00576FE8__005729DC(void *) __asm__("func_00576FE8");
+extern "C" s32 func_00577000__005729DC(void *, s32) __asm__("func_00577000");
+extern "C" u8 D_0061AF90__005729DC[] __asm__("D_0061AF90");
+extern "C" u8 *D_0061AFBC__k __asm__("D_0061AFBC");
+extern "C" u8 D_0061AFC0__k[] __asm__("D_0061AFC0");
+extern "C" u8 *D_0061AFEC__k __asm__("D_0061AFEC");
+extern "C" f32 D_0061AFF0__k __asm__("D_0061AFF0");
+extern "C" u8 D_0061C708__k[] __asm__("D_0061C708");
+extern "C" f32 D_0067D510__k __asm__("D_0067D510");
+extern "C" f32 D_0067D514__k __asm__("D_0067D514");
+
+/* the settings named in the mask */
+static inline void copy_005729DC(f32 *to, f32 *from, u64 mask) {
+    s32 i;
+    for (i = 0; i < 31; i++) {
+        if ((mask >> i) & 1) to[i] = from[i];
+    }
+}
+/* a table holds only the settings its mask names, packed */
+static inline f32 factor_005729DC(u8 *table, s32 bit) {
+    u64 mask = *(u64 *)table;
+    s32 i, n = 0;
+    if (!((mask >> bit) & 1)) return D_0067D514__k;
+    for (i = 0; i < bit; i++) n += (s32)(mask >> i) & 1;
+    return *(f32 *)(table + 8 + n * 4);
+}
+/* one voice; false when it has to be dropped */
+static inline s32 voice_005729DC(s32 id, u8 *v, u8 *sound, f32 *ear) {
+    f32 *want = (f32 *)(v + 0x10), *out, *scale;
+    u8 *link, *chan, *table;
+    u64 mask, m;
+    f32 x, y, z, r2, d2, a, b, c;
+    s32 n, near;
+
+    if (v[0x98] == 1) {
+        if (!(v[0x9A] & 1)) return 1;
+        v[0x98] = 2;
+    }
+    mask = *(u64 *)(v + 8);
+    *(u64 *)(v + 8) = 0;
+    n = func_00576E28__005729DC(D_0061AFC0__k, *(s32 *)(v + 0x90));
+    link = n != -1 ? D_0061AFEC__k + n * 0x90 : 0;
+    if (link != 0) {
+        m = *(u64 *)(link + 8);
+        mask |= m;
+        copy_005729DC(want, (f32 *)(link + 0x10), m);
+    } else if (*(s32 *)(v + 0x90) != -1) {
+        *(s32 *)(v + 0x90) = -1;
+        if (v[0x9A] & 8) return 0;
+    }
+    *(u64 *)v |= mask;
+    x = want[19] - ear[19];
+    y = want[20] - ear[20];
+    z = want[21] - ear[21];
+    r2 = want[26] * want[26];
+    d2 = x * x + y * y + z * z;
+    near = !(sound[5] & 1) || !(r2 <= d2);
+    n = *(s16 *)(v + 0x94);
+    if (!near) {
+        if (!(sound[5] & 8)) return 0;
+        if (n != -1 && r2 * D_0067D510__k <= d2) {
+            v[0x9A] |= 0x20;
+            func_00572188__005729DC(id);
+            return 1;
+        }
+    }
+    if (n == -1) {
+        if (!near) return 1;
+        n = func_00574A0C__005729DC(*(s32 *)(v + 0x8C), id);
+        *(s16 *)(v + 0x94) = n;
+        n = *(s16 *)(v + 0x94);
+        if (n == -1) {
+            *(s32 *)(v + 0x9C) = *(s32 *)(v + 0x9C) + 1;
+            return *(u32 *)(v + 0x9C) < 11 || (sound[5] & 8);
+        }
+        if (v[0x9A] & 0x20) {
+            v[0x9A] &= 0xDF;
+            v[0x98] = 1;
+        }
+        *(s32 *)(v + 0x9C) = 0;
+        mask |= *(u64 *)v;
+    }
+    chan = D_0061C708__k + n * 0xA8;
+    if (chan[0x84] == 6) {
+        if (!(sound[5] & 8)) return 0;
+        chan[0x84] = 1;
+        return 1;
+    }
+    if (v[0x9B] & 2) {
+        v[0x9B] &= 0xFD;
+        if (v[0x98] == 4) chan[0x85] |= 2;
+        v[0x99] = v[0x98];
+        v[0x98] = 5;
+    }
+    if (v[0x9B] & 4) {
+        v[0x9B] &= 0xFB;
+        n = v[0x99];
+        v[0x98] = n;
+        if (n == 4) chan[0x85] |= 4;
+    }
+    if (v[0x98] == 2 && chan[0x84] == 3) v[0x98] = 3;
+    if (v[0x98] == 3 && (v[0x9A] & 2)) {
+        v[0x98] = 4;
+        chan[0x85] |= 1;
+    }
+    if (v[0x9B] & 8) {
+        v[0x9B] &= 0xF7;
+        chan[0x85] |= v[0x9A] & 0x10 ? 0x20 : 0x40;
+    }
+    out = (f32 *)(chan + 8);
+    copy_005729DC(out, want, mask);
+    a = want[0];
+    b = want[1];
+    c = want[27];
+    table = *(u8 **)(sound + 0x14);
+    if (table != 0) {
+        a = a * factor_005729DC(table, 0);
+        b = b * factor_005729DC(table, 1);
+        c = c * factor_005729DC(table, 27);
+    }
+    scale = *(f32 **)(sound + 0x10);
+    if (scale != 0) {
+        b = b * scale[3];
+        a = a * scale[2];
+    }
+    if (*(s32 *)(v + 0xB8) > 0) a = a * D_0061AFF0__k;
+    out[27] = c;
+    out[0] = a;
+    out[1] = b;
+    *(u64 *)chan |= mask | 1 | 0x8000002;
+    return 1;
+}
+/* passes every playing sound's settings on to its hardware channel */
+extern "C" void func_005729DC(void) {
+    u8 *ear, *v, *sound;
+    s32 id, next, n;
+
+    func_00571BDC__005729DC();
+    func_00571BE8__005729DC();
+    ear = func_00571BDC__005729DC() + 8;
+    for (id = func_00576FE8__005729DC(D_0061AF90__005729DC); id != -1; id = next) {
+        next = func_00577000__005729DC(D_0061AF90__005729DC, id);
+        n = func_00576E28__005729DC(D_0061AF90__005729DC, id);
+        v = n != -1 ? D_0061AFBC__k + n * 0xC0 : 0;
+        sound = func_00570EE8__005729DC(*(s32 *)(v + 0x8C));
+        if (sound != 0 && !voice_005729DC(id, v, sound, (f32 *)ear)) func_00572204__005729DC(id);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_005729DC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 262/262 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */

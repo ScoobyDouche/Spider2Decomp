@@ -21,9 +21,9 @@ As of 2026-12-25, of 13,409 game functions (Sony's library code not counted):
 | | Functions | |
 |---|---|---|
 | Byte-identical C++ | 7,687 | 57.3% |
-| Equivalent C++ | 5,044 | 37.6% |
-| **Any C++** | **12,731** | **94.9%** |
-| Still assembly | 678 | 5.1% |
+| Equivalent C++ | 5,045 | 37.6% |
+| **Any C++** | **12,732** | **95.0%** |
+| Still assembly | 677 | 5.0% |
 
 *Equivalent* functions behave like the original in testing but don't compile to the
 same bytes. They sit in `#ifdef NON_MATCHING` blocks, so the ROM build still uses the
