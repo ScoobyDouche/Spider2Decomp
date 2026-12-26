@@ -1,7 +1,109 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00419EBC__0033E188(void *, s32, void *) __asm__("func_00419EBC");
+extern "C" void func_004F95B0__0033E188(void *, void *) __asm__("func_004F95B0");
+extern "C" void func_004F99C4__0033E188(void *, void *) __asm__("func_004F99C4");
+extern "C" s32 func_0058B900__0033E188(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__0033E188(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__0033E188(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__0033E188(void *) __asm__("func_0058F980");
+extern "C" void func_0033D620__0033E188(void *, void *, void *, void *) __asm__("func_0033D620");
+extern "C" void func_0033D9C0__0033E188(void *, void *, void *, void *) __asm__("func_0033D9C0");
+extern "C" void func_0033DBD4__0033E188(void *, void *, void *, void *) __asm__("func_0033DBD4");
+extern "C" void func_0033DDE8__0033E188(void *, void *, void *, void *) __asm__("func_0033DDE8");
+extern "C" u8 D_0064B370__0033E188[] __asm__("D_0064B370");
+extern "C" u8 D_0064B450__0033E188[] __asm__("D_0064B450");
+extern "C" s8 D_0064A100__0033E188[] __asm__("D_0064A100");
+extern "C" s8 D_0064A110__0033E188[] __asm__("D_0064A110");
+extern "C" s8 D_0064A118__0033E188[] __asm__("D_0064A118");
+extern "C" s8 D_0064A128__0033E188[] __asm__("D_0064A128");
+extern "C" s8 D_0064A138__0033E188[] __asm__("D_0064A138");
+extern "C" s8 D_0064A148__0033E188[] __asm__("D_0064A148");
+extern "C" s8 D_0064A158__0033E188[] __asm__("D_0064A158");
+struct Name_0033E188 {
+    s8 *text;
+    s32 pad;
+};
+extern "C" Name_0033E188 D_00651A94__0033E188[] __asm__("D_00651A94");
+
+/* a 32-byte key: the name's hash, then the name in lower case */
+static inline void name_0033E188(u64 *key, s8 *text) {
+    s8 *c;
+    key[3] = 0;
+    key[2] = 0;
+    key[1] = 0;
+    key[0] = 0;
+    for (c = text; *c != 0; c++) {
+        u32 h = *(u32 *)key;
+        s32 ch = *c;
+        h = (h >> 27) | (h << 5);
+        if (func_0058B900__0033E188(ch) != 0) ch = func_0058B948__0033E188(*c);
+        *(u32 *)key = h ^ ch;
+    }
+    func_0058C688__0033E188((u8 *)key + 4, text, 0x1B);
+    func_0058F980__0033E188((u8 *)key + 4);
+}
+extern "C" u8 *func_0033E188(u8 *self, s32 a, u8 *files) {
+    struct {
+        u64 keys[10];
+        u64 *name;
+    } f __attribute__((aligned(16)));
+    u64 *one = f.keys, *two = f.keys + 4, *kind = f.keys + 6;
+    s32 i;
+
+    func_00419EBC__0033E188(self, a, files);
+    *(u8 **)(self + 8) = D_0064B370__0033E188;
+    for (i = 0; i < 10; i++) *(s32 *)(self + 0xC + i * 16) = 0;
+    *(s32 *)(self + 0xAC) = 0;
+    *(s32 *)(self + 0xBC) = 0;
+    *(s32 *)(self + 0xCC) = 0;
+    *(s32 *)(self + 0xDC) = 0;
+    for (i = 0; i < 16; i++) *(s32 *)(self + 0xEC + i * 4) = 0;
+    *(s32 *)(self + 0x170) = -1;
+    *(s32 *)(self + 0x16C) = -1;
+    for (i = 15; i >= 0; i--) *(s32 *)(self + 0x12C + i * 4) = 0;
+    func_004F95B0__0033E188(self + 0x174, files);
+    func_004F95B0__0033E188(self + 0x180, files);
+    f.name = f.keys + 2;
+    *(s32 *)(self + 0x19C) = 0;
+    *(s32 *)(self + 0x1A0) = 0;
+    *(s32 *)(self + 0x1A8) = 0;
+    *(u8 **)(self + 0x18C) = D_0064B450__0033E188;
+    *(u8 **)(self + 0x190) = self;
+    *(s32 *)(self + 0x194) = 0;
+    *(s32 *)(self + 0x198) = 0;
+    func_004F99C4__0033E188(self + 0x174, files + 0xCC);
+    func_004F99C4__0033E188(self + 0x180, files + 0xCC);
+    for (i = 0; i < 10; i++) {
+        u8 *slot = self + 0xC + i * 16;
+        name_0033E188(f.name, D_00651A94__0033E188[i].text);
+        name_0033E188(kind, D_0064A100__0033E188);
+        func_0033D620__0033E188(files, slot, kind, f.name);
+        if (*(s32 *)slot == 0) {
+            name_0033E188(kind, D_0064A110__0033E188);
+            func_0033D620__0033E188(files, slot, kind, f.name);
+        }
+    }
+    name_0033E188(one, D_0064A100__0033E188);
+    name_0033E188(two, D_0064A118__0033E188);
+    func_0033D9C0__0033E188(files, self + 0xAC, one, two);
+    name_0033E188(one, D_0064A100__0033E188);
+    name_0033E188(two, D_0064A128__0033E188);
+    func_0033DBD4__0033E188(files, self + 0xBC, one, two);
+    name_0033E188(one, D_0064A138__0033E188);
+    name_0033E188(two, D_0064A148__0033E188);
+    func_0033DBD4__0033E188(files, self + 0xCC, one, two);
+    name_0033E188(one, D_0064A158__0033E188);
+    func_0033DDE8__0033E188(files, self + 0xDC, files + 8, one);
+    *(s32 *)(self + 0x1A4) = 1;
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033E188);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.92; arm 24/24 states, cover 0.92 (structured inputs) */

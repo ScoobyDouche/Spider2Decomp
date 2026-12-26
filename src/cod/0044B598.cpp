@@ -1013,7 +1013,138 @@ extern "C" u8 *func_0044C558(u8 *out, u8 *obj, u8 *point, u8 *cache)
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C558);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.90; arm 24/24 states, cover 0.90 (structured inputs) */
+extern "C" s32 func_004386D8__0044C75C(void *, void *, void *, void *, f32) __asm__("func_004386D8");
+extern "C" void *func_003C7EA0__0044C75C(u32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__0044C75C(u32) __asm__("func_00139810");
+extern "C" void func_003C7EF0__0044C75C(void *) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__0044C75C(void *, s32) __asm__("func_001395AC");
+extern "C" f32 D_0066A440__0044C75C __asm__("D_0066A440");
+
+struct Vec_0044C75C {
+    f32 x, y, z;
+};
+struct Edge_0044C75C {
+    u8 pad[0xC];
+    u16 from, to;
+    u8 pad2[4];
+};
+struct Found_0044C75C {
+    Vec_0044C75C *first, *last;
+    s32 pad;
+    Vec_0044C75C *room;
+};
+static inline void set_0044C75C(Vec_0044C75C *to, Vec_0044C75C *from) {
+    f32 x, y, z;
+    if (to == 0) return;
+    x = from->x;
+    y = from->y;
+    z = from->z;
+    to->x = x;
+    to->y = y;
+    to->z = z;
+}
+static inline void add_0044C75C(Found_0044C75C *v, Vec_0044C75C *e) {
+    Vec_0044C75C *old = v->last, *from, *to, *all;
+    s32 n, room;
+    if (old != v->room) {
+        set_0044C75C(old, e);
+        v->last++;
+        return;
+    }
+    n = old - v->first;
+    room = n + (n == 0 ? 1 : n);
+    all = 0;
+    if (room != 0) {
+        u32 size = room * 0xC;
+        all = (Vec_0044C75C *)(size < 0x81 ? func_00139810__0044C75C(size) : func_003C7EA0__0044C75C(size));
+    }
+    to = all;
+    for (from = v->first; from != old; from++, to++) set_0044C75C(to, from);
+    set_0044C75C(to, e);
+    to++;
+    if (v->first != 0) {
+        u32 size = (v->room - v->first) * 0xC;
+        if (size < 0x81) func_001395AC__0044C75C(v->first, size);
+        else func_003C7EF0__0044C75C(v->first);
+    }
+    v->first = all;
+    v->last = to;
+    v->room = all + room;
+}
+/* the next edge, round the loop */
+static inline Edge_0044C75C *next_0044C75C(u8 *self, Edge_0044C75C *e) {
+    Edge_0044C75C *all = *(Edge_0044C75C **)(self + 0x28);
+    e++;
+    if (e == (all != 0 ? all + *(u16 *)(self + 0x2C) : 0)) e = *(Edge_0044C75C **)(self + 0x28);
+    return e;
+}
+static inline s32 cut_0044C75C(u8 *self, Edge_0044C75C *e, f32 *centre, Vec_0044C75C *hit, f32 radius) {
+    u8 *points = *(u8 **)(self + 0x20);
+    return func_004386D8__0044C75C(points + e->from * 0x2C, points + e->to * 0x2C, centre, hit, radius);
+}
+/* where a circle crosses the outline: up to two points, and how many */
+extern "C" s32 func_0044C75C(u8 *self, f32 *centre, Found_0044C75C *found, u8 *resume, f32 radius) {
+    Vec_0044C75C hit[2];
+    Edge_0044C75C *start, *e;
+    Vec_0044C75C *v, *last;
+    f32 *p;
+    f32 x, y, z;
+    s32 going, n, i, twin;
+
+    going = resume != 0 && *(s32 *)(resume + 0x14) != 0;
+    start = going ? *(Edge_0044C75C **)(resume + 0xC) : *(Edge_0044C75C **)(self + 0x28);
+    e = start;
+    do {
+        if (!going) {
+            p = (f32 *)(*(u8 **)(self + 0x20) + e->to * 0x2C);
+            z = p[2] - centre[2];
+            x = p[0] - centre[0];
+            y = p[1] - centre[1];
+            if (radius * radius < x * x + y * y + z * z) {
+                start = e;
+                going = 1;
+            }
+        }
+        if (going && (n = cut_0044C75C(self, e, centre, hit, radius)) > 0) {
+            if (resume != 0) {
+                *(s32 *)(resume + 0x14) = 1;
+                *(Edge_0044C75C **)(resume + 0xC) = e;
+            }
+            add_0044C75C(found, &hit[0]);
+            if (n >= 2) {
+                add_0044C75C(found, &hit[1]);
+                return 2;
+            }
+            start = e;
+            for (;;) {
+                e = next_0044C75C(self, e);
+                if (e == start) return 1;
+                n = cut_0044C75C(self, e, centre, hit, radius);
+                for (i = 0; i < n; i++) {
+                    twin = 0;
+                    last = found->last;
+                    for (v = found->first; v != last; v++) {
+                        x = v->x - hit[i].x;
+                        y = v->y - hit[i].y;
+                        z = v->z - hit[i].z;
+                        if (x * x + y * y + z * z <= D_0066A440__0044C75C) twin = 1;
+                    }
+                    if (!twin) {
+                        add_0044C75C(found, &hit[i]);
+                        return 2;
+                    }
+                }
+            }
+        }
+        e = next_0044C75C(self, e);
+    } while (e != start);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044C75C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044D074);
 

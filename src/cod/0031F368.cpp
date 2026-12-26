@@ -547,7 +547,126 @@ extern "C" void func_0031FE68(int param_1,u32 param_2,s32 param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031FE68);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 406/406 seeds, cover 0.87; arm 24/24 states, cover 0.16 (drafted by LLM) */
+extern "C" void func_001395AC__0031FFC4(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0031FFC4(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0031FFC4(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0031FFC4(void *, s32) __asm__("func_003C7EF0");
+extern "C" u8 D_006852C8__0031FFC4[] __asm__("D_006852C8");
+
+extern "C" void func_0031FFC4(void *arg0, s32 arg1)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *vec = obj + 0x11C;
+    u8 *begin = *(u8 **)(vec + 0x00);
+    u8 *end = *(u8 **)(vec + 0x04);
+    s32 count;
+    s32 limit;
+    s32 temp[11];
+
+    if (begin == end && arg1 == 0)
+        return;
+
+    count = (s32)(((u32)end - (u32)begin) * 0xBA2E8BA3U) >> 2;
+    limit = (s32)((*(u32 *)(obj + 0xB0) - *(u32 *)(obj + 0xAC)) * 0xAAAAAAABU) >> 2;
+
+    while (count < limit) {
+        u8 *item = (u8 *)temp;
+        u8 *dst;
+        u8 *src;
+        u8 *newBegin;
+        u8 *oldEnd;
+        u8 *oldCapacity;
+        s32 size;
+        s32 capacity;
+        u32 bytes;
+        s32 i;
+        f32 x;
+        f32 y;
+        f32 z;
+
+        *(s32 *)(item + 0x00) = 0;
+        x = *(f32 *)(D_006852C8__0031FFC4 + 0x00);
+        *(f32 *)(item + 0x04) = x;
+        y = *(f32 *)(D_006852C8__0031FFC4 + 0x04);
+        z = *(f32 *)(D_006852C8__0031FFC4 + 0x08);
+        *(f32 *)(item + 0x08) = y;
+        *(f32 *)(item + 0x0C) = z;
+        *(f32 *)(item + 0x10) = x;
+        *(f32 *)(item + 0x14) = y;
+        *(f32 *)(item + 0x18) = z;
+        *(s32 *)(item + 0x1C) = 0;
+        *(s32 *)(item + 0x20) = 0;
+        *(s32 *)(item + 0x24) = 0;
+        *(s32 *)(item + 0x28) = 0;
+
+        end = *(u8 **)(vec + 0x04);
+        if (end != *(u8 **)(vec + 0x0C)) {
+            if (end != 0) {
+                *(s32 *)(end + 0x00) = *(s32 *)(item + 0x00);
+                for (i = 4; i < 0x2C; i += 4)
+                    *(f32 *)(end + i) = *(f32 *)(item + i);
+            }
+            *(u8 **)(vec + 0x04) = *(u8 **)(vec + 0x04) + 0x2C;
+        } else {
+            oldEnd = end;
+            begin = *(u8 **)(vec + 0x00);
+            size = (s32)(((u32)oldEnd - (u32)begin) * 0xBA2E8BA3U) >> 2;
+            capacity = size + (size != 0 ? size : 1);
+
+            if (capacity != 0) {
+                bytes = (u32)capacity * 0x2C;
+                if (bytes > 0x80)
+                    newBegin = (u8 *)func_003C7EA0__0031FFC4((s32)bytes);
+                else
+                    newBegin = (u8 *)func_00139810__0031FFC4((s32)bytes);
+            } else {
+                newBegin = 0;
+            }
+
+            src = *(u8 **)(vec + 0x00);
+            dst = newBegin;
+            while (src != oldEnd) {
+                if (dst != 0) {
+                    *(s32 *)(dst + 0x00) = *(s32 *)(src + 0x00);
+                    for (i = 4; i < 0x2C; i += 4)
+                        *(f32 *)(dst + i) = *(f32 *)(src + i);
+                }
+                src += 0x2C;
+                dst += 0x2C;
+            }
+
+            if (dst != 0) {
+                *(s32 *)(dst + 0x00) = *(s32 *)(item + 0x00);
+                for (i = 4; i < 0x2C; i += 4)
+                    *(f32 *)(dst + i) = *(f32 *)(item + i);
+            }
+            dst += 0x2C;
+
+            begin = *(u8 **)(vec + 0x00);
+            oldCapacity = *(u8 **)(vec + 0x0C);
+            size = (s32)(((u32)oldCapacity - (u32)begin) * 0xBA2E8BA3U) >> 2;
+
+            if (begin != 0) {
+                bytes = (u32)size * 0x2C;
+                if (bytes > 0x80)
+                    func_003C7EF0__0031FFC4(begin, (s32)bytes);
+                else
+                    func_001395AC__0031FFC4(begin, (s32)bytes);
+            }
+
+            *(u8 **)(vec + 0x00) = newBegin;
+            *(u8 **)(vec + 0x04) = dst;
+            *(u8 **)(vec + 0x0C) = newBegin + (u32)capacity * 0x2C;
+        }
+
+        ++count;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031FFC4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0031F368", D_00649198);
 
