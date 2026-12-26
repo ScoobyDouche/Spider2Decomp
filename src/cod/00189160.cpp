@@ -378,7 +378,129 @@ block_84:
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_00189160);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 565/565 seeds, cover 1.00; arm 24/24 states, cover 0.16 (drafted by LLM) */
+extern "C" s32 func_0012A874__00189810(s32) __asm__("func_0012A874");
+extern "C" void func_0012CC84__00189810(void *, s32) __asm__("func_0012CC84");
+extern "C" void func_0031D3D0__00189810(void *, void *, void *, void *, f32, f32) __asm__("func_0031D3D0");
+extern "C" u8 *D_005DFA34__00189810 __asm__("D_005DFA34");
+extern "C" f32 D_006817A8__00189810[] __asm__("D_006817A8");
+extern "C" f32 D_0062B5D4__00189810 __asm__("D_0062B5D4");
+extern "C" f32 D_0062B5D8__00189810 __asm__("D_0062B5D8");
+extern "C" f32 D_0062B5DC__00189810 __asm__("D_0062B5DC");
+extern "C" f32 D_0062B5E0__00189810 __asm__("D_0062B5E0");
+extern "C" f32 D_0062B5E4__00189810 __asm__("D_0062B5E4");
+
+extern "C" void func_00189810(u8 *self, u8 *arg)
+{
+    f32 vec[3];
+    s32 blocked = 0;
+    u8 *vt;
+    u8 *obj;
+    u8 *target;
+    u8 *pos;
+    s32 state;
+    f32 x, y, z;
+    f32 sx, sy, sz;
+    f32 scale;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        self + *(s16 *)(vt + 0x60));
+
+    if (*(s32 *)(obj + 0x38) != 0) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            self + *(s16 *)(vt + 0x60));
+        blocked = func_0012A874__00189810(*(s32 *)(obj + 0x38)) != 0;
+    }
+
+    target = *(u8 **)(self + 0xD4);
+    if (target != 0) {
+        if (blocked) {
+            func_0012CC84__00189810(*(u8 **)(self + 0xD4), 0);
+            return;
+        }
+
+        pos = *(u8 **)(self + 0xCC);
+        if (pos != 0 && *(s32 *)(self + 0xD0) == 0x11) {
+            scale = D_0062B5D4__00189810;
+            sx = D_006817A8__00189810[0] * scale;
+            sz = D_006817A8__00189810[2] * scale;
+            sy = D_006817A8__00189810[1] * scale;
+
+            *(f32 *)(target + 0x38) = *(f32 *)(pos + 0x00) + sx;
+            *(f32 *)(target + 0x3C) = *(f32 *)(pos + 0x04) + sy;
+            *(f32 *)(target + 0x40) = *(f32 *)(pos + 0x08) + sz;
+        } else {
+            state = *(s32 *)(self + 0xD0);
+            if (state == 0x20001 || state == 0x201) {
+                func_0012CC84__00189810(*(u8 **)(self + 0xD4), 0);
+                return;
+            }
+
+            scale = D_0062B5D8__00189810;
+            sx = D_006817A8__00189810[0] * scale;
+            sz = D_006817A8__00189810[2] * scale;
+            sy = D_006817A8__00189810[1] * scale;
+
+            pos = D_005DFA34__00189810;
+            target = *(u8 **)(self + 0xD4);
+
+            *(f32 *)(target + 0x38) = *(f32 *)(pos + 0x00) + sx;
+            *(f32 *)(target + 0x3C) = *(f32 *)(pos + 0x04) + sy;
+            *(f32 *)(target + 0x40) = *(f32 *)(pos + 0x08) + sz;
+        }
+
+        func_0012CC84__00189810(*(u8 **)(self + 0xD4), 1);
+        return;
+    }
+
+    if (*(s32 *)(arg + 0x20) != 0)
+        return;
+
+    obj = *(u8 **)(arg + 0x04);
+    vt = *(u8 **)(obj + 0x00);
+    if (((s32 (*)(void *, void *, s32))*(u32 *)(vt + 0xC4))(
+            obj + *(s16 *)(vt + 0xC0), obj, 0) == 0)
+        return;
+
+    if (blocked)
+        return;
+
+    pos = *(u8 **)(self + 0xCC);
+    if (pos != 0 && *(s32 *)(self + 0xD0) == 0x11) {
+        z = *(f32 *)(pos + 0x08) - *(f32 *)(arg + 0x10);
+        y = *(f32 *)(pos + 0x04) - *(f32 *)(arg + 0x0C);
+        x = *(f32 *)(pos + 0x00) - *(f32 *)(arg + 0x08);
+
+        if (x * x + y * y + z * z < D_0062B5DC__00189810) {
+            vec[0] = *(f32 *)(pos + 0x00) + 0.0f;
+            vec[1] = *(f32 *)(pos + 0x04) + D_0062B5D4__00189810;
+            vec[2] = *(f32 *)(pos + 0x08);
+
+            func_0031D3D0__00189810(*(u8 **)(arg + 0x04), vec,
+                          self + 0xD8, self + 0xDC,
+                          D_0062B5E0__00189810, *(f32 *)(arg + 0x1C));
+        }
+    } else if (*(f32 *)(arg + 0x18) < D_0062B5E4__00189810) {
+        state = *(s32 *)(self + 0xD0);
+        if (state == 0x20001 || state == 0x201)
+            return;
+
+        pos = D_005DFA34__00189810;
+        vec[0] = *(f32 *)(pos + 0x00) + 0.0f;
+        vec[1] = *(f32 *)(pos + 0x04) + D_0062B5D8__00189810;
+        vec[2] = *(f32 *)(pos + 0x08);
+
+        func_0031D3D0__00189810(*(u8 **)(arg + 0x04), vec,
+                      self + 0xD8, self + 0xDC,
+                      D_0062B5E0__00189810, *(f32 *)(arg + 0x1C));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00189160", func_00189810);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

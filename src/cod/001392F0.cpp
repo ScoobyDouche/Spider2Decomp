@@ -73,7 +73,76 @@ extern "C" s32 func_00139414(void *arg0, void *arg1, s32 arg2) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 D_006B2050__00139474[] __asm__("D_006B2050");
+
+struct PackedWord_00139474 {
+    s32 value;
+} __attribute__((packed));
+
+extern "C" void func_00139474(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *stream = (u8 *)arg4;
+    u8 *src;
+    u8 *obj;
+    u8 *vt;
+    volatile s32 type;
+    u32 pos;
+    u32 skip;
+    s32 size;
+    s16 delta;
+    u32 fn;
+
+    src = (u8 *)*(volatile u32 *)(stream + 0x04);
+    type = 11;
+    type = ((volatile PackedWord_00139474 *)src)->value;
+    *(volatile u32 *)(stream + 0x04) = (u32)src + 4;
+
+    if (type != 11) {
+        pos = *(volatile u32 *)(stream + 0x00);
+        skip = 8 - (pos & 7);
+        if (skip < 8) {
+            *(volatile u32 *)(stream + 0x00) = pos + skip;
+            pos = *(volatile u32 *)(stream + 0x00);
+        }
+
+        skip = 4 - (pos & 3);
+        if (skip < 4)
+            *(volatile u32 *)(stream + 0x00) = pos + skip;
+
+        obj = (u8 *)*(volatile u32 *)(stream + 0x00);
+        pos = (u32)type;
+        *(volatile u32 *)(self + 0x08) = (u32)obj;
+        ((volatile PackedWord_00139474 *)(obj + 0x04))->value =
+            ((volatile PackedWord_00139474 *)(D_006B2050__00139474 + (pos << 2)))->value;
+
+        obj = (u8 *)*(volatile u32 *)(self + 0x08);
+        vt = (u8 *)*(volatile u32 *)(obj + 0x04);
+        delta = *(volatile s16 *)(vt + 0x30);
+        fn = *(volatile u32 *)(vt + 0x34);
+        size = ((s32 (*)(void *, void *, s32, s32, void *))fn)(
+            obj + delta, obj, arg2, 11, stream);
+
+        pos = *(volatile u32 *)(stream + 0x00);
+        *(volatile u32 *)(stream + 0x00) = pos + (u32)size;
+
+        obj = (u8 *)*(volatile u32 *)(self + 0x08);
+        vt = (u8 *)*(volatile u32 *)(obj + 0x04);
+        delta = *(volatile s16 *)(vt + 0x40);
+        fn = *(volatile u32 *)(vt + 0x44);
+        ((void (*)(void *, s32, s32, void *, void *))fn)(
+            obj + delta, arg1, arg2, obj, stream);
+    } else {
+        *(volatile s32 *)(self + 0x08) = 0;
+    }
+
+    *(volatile s32 *)(self + 0x04) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_00139474);
+#endif
 
 extern "C" M2C_UNK D_005DF738__001395AC __asm__("D_005DF738");
 
@@ -297,7 +366,137 @@ extern "C" void func_00139960(void *arg0) {
     M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+struct Elem_001399C8 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct Vec_001399C8 {
+    Elem_001399C8 *start;
+    Elem_001399C8 *finish;
+    s32 unk8;
+    Elem_001399C8 *end_of_storage;
+};
+
+extern "C" void func_001395AC__001399C8(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__001399C8(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__001399C8(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__001399C8(void *) __asm__("func_003C7EF0");
+
+extern "C" s32 *func_001399C8(void *self, void *other) {
+    Vec_001399C8 *dst = (Vec_001399C8 *)self;
+    Vec_001399C8 *src = (Vec_001399C8 *)other;
+
+    if (src != dst) {
+        Elem_001399C8 *first = src->start;
+        Elem_001399C8 *old = dst->start;
+        Elem_001399C8 *last = src->finish;
+        u32 n = last - first;
+
+        if ((u32)(dst->end_of_storage - old) < n) {
+            Elem_001399C8 *mem;
+            Elem_001399C8 *s;
+            Elem_001399C8 *d;
+            Elem_001399C8 *p;
+            Elem_001399C8 *q;
+            Elem_001399C8 *buf;
+            s32 cap;
+
+            if (n != 0) {
+                u32 bytes = n * 12;
+                if (bytes > 0x80) {
+                    mem = (Elem_001399C8 *)func_003C7EA0__001399C8(bytes);
+                } else {
+                    mem = (Elem_001399C8 *)func_00139810__001399C8(bytes);
+                }
+            } else {
+                mem = 0;
+            }
+
+            d = mem;
+            for (s = first; s != last; s++, d++) {
+                if (d != 0) {
+                    d->x = s->x;
+                    d->y = s->y;
+                    d->z = s->z;
+                }
+            }
+
+            q = dst->finish;
+            for (p = dst->start; p != q; p++) {
+            }
+
+            buf = dst->start;
+            cap = dst->end_of_storage - buf;
+            if (buf != 0) {
+                u32 bytes = cap * 12;
+                if (bytes > 0x80) {
+                    func_003C7EF0__001399C8(buf);
+                } else {
+                    func_001395AC__001399C8(buf, bytes);
+                }
+            }
+
+            dst->start = mem;
+            dst->end_of_storage = mem + n;
+        } else {
+            u32 size = dst->finish - old;
+
+            if (size >= n) {
+                Elem_001399C8 *s = first;
+                Elem_001399C8 *d = old;
+                Elem_001399C8 *q;
+                s32 i;
+
+                for (i = n; i > 0; i--) {
+                    d->x = s->x;
+                    d->y = s->y;
+                    d->z = s->z;
+                    s++;
+                    d++;
+                }
+
+                q = dst->finish;
+                for (; d != q; d++) {
+                }
+            } else {
+                Elem_001399C8 *s = first;
+                Elem_001399C8 *d = old;
+                Elem_001399C8 *e;
+                s32 i;
+
+                for (i = (old + size) - old; i > 0; i--) {
+                    d->x = s->x;
+                    d->y = s->y;
+                    d->z = s->z;
+                    s++;
+                    d++;
+                }
+
+                d = dst->finish;
+                e = src->finish;
+                s = src->start + (d - dst->start);
+                for (; s != e; s++, d++) {
+                    if (d != 0) {
+                        d->x = s->x;
+                        d->y = s->y;
+                        d->z = s->z;
+                    }
+                }
+            }
+        }
+
+        dst->finish = dst->start + n;
+    }
+
+    return (s32 *)dst;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_001399C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */

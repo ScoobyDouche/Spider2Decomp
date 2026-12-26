@@ -2764,7 +2764,117 @@ LAB_003d52b8:
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D5194);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 103/103 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_0058BBD4__003D52E0(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_003D5E08__003D52E0(s32, u8 *, u8 *, void *, s32) __asm__("func_003D5E08");
+extern "C" u8 D_005E4508__003D52E0[] __asm__("D_005E4508");
+extern "C" u8 D_006663D0__003D52E0[] __asm__("D_006663D0");
+extern "C" u8 D_005E4FB8__003D52E0[] __asm__("D_005E4FB8");
+
+struct Frame_003D52E0 {
+    u32 bits[32];
+    s32 obj;
+    s32 pad[3];
+    s16 x;
+    s16 y;
+};
+
+extern "C" void func_003D52E0(s32 self, void *list, s32 arg2) {
+    Frame_003D52E0 frame;
+    u8 *p = (u8 *)list;
+    u32 i;
+    s32 j;
+    s32 k;
+
+    func_0058BBD4__003D52E0(&frame, 0, 0x80);
+    frame.obj = self;
+
+    i = 0;
+    if (*(u32 *)p != 0) {
+        u8 *cur = p + 4;
+        do {
+            u32 next = i + 1;
+            u8 *a = cur;
+            i = next;
+            if (!(next < *(u32 *)p)) {
+                next = 0;
+            }
+            cur += 8;
+            func_003D5E08__003D52E0(self, a, p + (next * 8 + 4), &frame, 0);
+        } while (i < *(u32 *)p);
+    }
+
+    {
+        u32 *bp = frame.bits;
+        for (j = 31; j >= 0; j--) {
+            u32 v = *bp;
+            u32 low = v & -v;
+            v |= v >> 1;
+            if (low != 0) {
+                v |= v >> 2;
+                v |= v >> 4;
+                v |= v >> 8;
+                v |= v >> 16;
+                v &= -low;
+                *bp = v;
+            }
+            bp++;
+        }
+    }
+
+    for (k = 0; k < 32; k++) {
+        u64 word = frame.bits[k];
+        u64 bit = word & (0 - word);
+        u64 mask = (u64)0xFF << 24;
+        u32 val = (u32)bit;
+        s32 x;
+        s32 n = 0;
+        s32 *shifts = (s32 *)D_005E4508__003D52E0;
+
+        for (;;) {
+            u64 hit = (u64)val & mask;
+            n++;
+            if (hit != 0) {
+                s32 shift = *shifts;
+                x = *(s8 *)(D_006663D0__003D52E0 + (val >> shift)) + shift;
+                break;
+            }
+            mask >>= 8;
+            if (!(n < 4)) {
+                x = 0;
+                break;
+            }
+            shifts++;
+        }
+
+        if ((bit & word) != 0) {
+            s32 y = (s16)k;
+            do {
+                s32 sx;
+                u8 *obj;
+                s32 entry;
+
+                frame.x = x;
+                frame.y = y;
+                sx = (s16)x;
+                obj = (u8 *)frame.obj;
+                bit <<= 1;
+                x++;
+                entry = *(s16 *)(obj + (((y << *(s32 *)(obj + 0x58)) + sx) * 2 + *(s16 *)(obj + 8) * 4));
+                if (entry != 0) {
+                    u8 *e = obj + entry * 4;
+                    u8 *handler = (u8 *)*(u32 *)(D_005E4FB8__003D52E0 + (*e & ~0x80) * 4);
+                    u8 *vt = (u8 *)*(u32 *)handler;
+                    ((void (*)(void *, void *, s32, s32))*(u32 *)(vt + 0x24))(handler + *(s16 *)(vt + 0x20), e, arg2, 0);
+                }
+            } while ((bit & word) != 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D52E0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 25/25 seeds, cover 0.93 */

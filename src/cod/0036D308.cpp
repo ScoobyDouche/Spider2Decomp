@@ -275,7 +275,114 @@ extern "C" void func_0036D94C(void *arg0) {
     } while (var_3 >= 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 712/712 seeds, cover 0.90; arm 24/24 states, cover 0.45 (drafted by LLM) */
+extern "C" void func_00348FB8__0036D9A0(void *, f32) __asm__("func_00348FB8");
+extern "C" void func_00376220__0036D9A0(void *, s32) __asm__("func_00376220");
+extern "C" s32 func_003762C0__0036D9A0(s32) __asm__("func_003762C0");
+extern "C" u8 *func_0040FD50__0036D9A0(void *) __asm__("func_0040FD50");
+
+extern "C" void func_0036D9A0__def(u8 *arg0) __asm__("func_0036D9A0");
+extern "C" void func_0036D9A0__def(u8 *arg0) {
+    if (*(s32 *)(arg0 + 0x64) > 0) {
+        s32 res = func_003762C0__0036D9A0(*(s32 *)(arg0 + 0x5C));
+        *(s32 *)(arg0 + 0x5C) = res;
+        if (res == 2) {
+            *(s32 *)(arg0 + 0x64) -= 1;
+        }
+        u8 *obj = (*(s32 *)(arg0 + 0x58) == 2) ? *(u8 **)(arg0 + 0x48) : *(u8 **)(arg0 + 0x44);
+        if (*(s32 *)(arg0 + 0x64) > 0) {
+            func_00376220__0036D9A0(obj, *(s32 *)(arg0 + 0x5C));
+        } else {
+            u8 *vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), 0);
+        }
+    }
+
+    if (*(s32 *)(arg0 + 0x68) > 0) {
+        s32 res = func_003762C0__0036D9A0(*(s32 *)(arg0 + 0x60));
+        *(s32 *)(arg0 + 0x60) = res;
+        if (res == 2) {
+            *(s32 *)(arg0 + 0x68) -= 1;
+        }
+        if (*(s32 *)(arg0 + 0x64) > 0) {
+            func_00376220__0036D9A0(*(u8 **)(arg0 + 0x4C), *(s32 *)(arg0 + 0x60));
+        } else {
+            u8 *obj = *(u8 **)(arg0 + 0x4C);
+            u8 *vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), 0);
+        }
+    }
+
+    u8 *p = func_0040FD50__0036D9A0(arg0 + 0x50);
+    if (p != 0) {
+        u8 *vt = *(u8 **)p;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x21C))(p + *(s16 *)(vt + 0x218)) != 0) {
+            u8 *vt2 = *(u8 **)p;
+            u8 *data = ((u8 *(*)(void *))*(u32 *)(vt2 + 0x224))(p + *(s16 *)(vt2 + 0x220));
+            u32 start = *(u32 *)(data + 0x17C);
+            f32 denom = (f32)(s32)(*(u32 *)(data + 0x180) - start);
+            f32 ratio = 0.0f;
+            if (0.0f < denom) {
+                ratio = EE_DIV((f32)(s32)(*(u32 *)(data + 0x178) - start), denom);
+            }
+            if (*(s32 *)(arg0 + 0x58) == 2) {
+                func_00348FB8__0036D9A0(*(u8 **)(arg0 + 0x1C), ratio * 3.141592741f);
+            } else {
+                f32 half = ratio * 3.141592741f;
+                func_00348FB8__0036D9A0(*(u8 **)(arg0 + 0x18), half + half);
+            }
+            if (*(s32 *)(arg0 + 0x64) <= 0) {
+                if (ratio < *(f32 *)(arg0 + 0x6C)) {
+                    u8 *obj = (*(s32 *)(arg0 + 0x58) == 2) ? *(u8 **)(arg0 + 0x48) : *(u8 **)(arg0 + 0x44);
+                    u8 *vt3 = *(u8 **)(obj + 0x4C);
+                    ((void (*)(void *, s32))*(u32 *)(vt3 + 0x9C))(obj + *(s16 *)(vt3 + 0x98), 1);
+                    f32 prev = *(f32 *)(arg0 + 0x6C);
+                    *(s32 *)(arg0 + 0x5C) = 2;
+                    *(s32 *)(arg0 + 0x64) = 2;
+                    f32 scale = (*(s32 *)(arg0 + 0x58) == 2) ? 3.141592741f : 6.283185482f;
+                    func_00348FB8__0036D9A0(obj, prev * scale);
+                    func_00376220__0036D9A0(obj, *(s32 *)(arg0 + 0x5C));
+                }
+                *(f32 *)(arg0 + 0x6C) = ratio;
+            }
+        }
+    }
+
+    if (*(s32 *)(arg0 + 0x58) == 2) {
+        u8 *p2 = func_0040FD50__0036D9A0(arg0 + 0x54);
+        if (p2 != 0) {
+            u8 *vt = *(u8 **)p2;
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x21C))(p2 + *(s16 *)(vt + 0x218)) != 0) {
+                u8 *vt2 = *(u8 **)p2;
+                u8 *data = ((u8 *(*)(void *))*(u32 *)(vt2 + 0x224))(p2 + *(s16 *)(vt2 + 0x220));
+                u32 start = *(u32 *)(data + 0x17C);
+                f32 denom = (f32)(s32)(*(u32 *)(data + 0x180) - start);
+                f32 ratio = 0.0f;
+                if (0.0f < denom) {
+                    ratio = EE_DIV((f32)(s32)(*(u32 *)(data + 0x178) - start), denom);
+                }
+                func_00348FB8__0036D9A0(*(u8 **)(arg0 + 0x20), ratio * 3.141592741f);
+                if (*(s32 *)(arg0 + 0x68) <= 0) {
+                    if (ratio < *(f32 *)(arg0 + 0x70)) {
+                        u8 *obj = *(u8 **)(arg0 + 0x4C);
+                        u8 *vt3 = *(u8 **)(obj + 0x4C);
+                        ((void (*)(void *, s32))*(u32 *)(vt3 + 0x9C))(obj + *(s16 *)(vt3 + 0x98), 1);
+                        f32 prev = *(f32 *)(arg0 + 0x70);
+                        *(s32 *)(arg0 + 0x68) = 2;
+                        *(s32 *)(arg0 + 0x60) = 2;
+                        func_00348FB8__0036D9A0(*(u8 **)(arg0 + 0x4C), prev * 3.141592741f);
+                        func_00376220__0036D9A0(*(u8 **)(arg0 + 0x4C), *(s32 *)(arg0 + 0x60));
+                    }
+                    *(f32 *)(arg0 + 0x70) = ratio;
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036D308", func_0036D9A0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

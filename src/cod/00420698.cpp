@@ -424,7 +424,177 @@ extern "C" bool func_00420C10(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420C10);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 203/203 seeds, cover 0.96; arm 24/24 states, cover 0.60 (drafted by LLM) */
+extern "C" void *func_00139810__00420D00(s32) __asm__("func_00139810");
+extern "C" void func_003B239C__00420D00(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__00420D00(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_003B2A8C__00420D00(void *, s32, s32) __asm__("func_003B2A8C");
+extern "C" s32 func_0042CDA4__00420D00(void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0042CDA4");
+extern "C" s32 *func_0042D054__00420D00(void *, void *, void *) __asm__("func_0042D054");
+extern "C" u8 *D_00607230__00420D00 __asm__("D_00607230");
+extern "C" s32 D_00607234__00420D00 __asm__("D_00607234");
+extern "C" u8 *D_00607240__00420D00 __asm__("D_00607240");
+
+extern "C" void func_00420D00(void *arg0, s32 arg1, s32 arg2, void *arg3)
+{
+    u64 storage[0x1C] __attribute__((aligned(16)));
+    u8 *sp = (u8 *)storage;
+    u8 *tree;
+    u8 *header;
+    u8 *candidate;
+    u8 *node;
+    u8 *key;
+    u8 *head;
+    u8 *prev;
+    u64 a;
+    u64 b;
+    s32 i;
+    s32 less;
+    s32 value;
+
+    func_003B239C__00420D00(sp);
+    func_003B239C__00420D00(sp + 0x20);
+
+    if (arg0 != sp)
+        func_003B23C4__00420D00(sp, arg0);
+    if (arg3 != sp + 0x20)
+        func_003B23C4__00420D00(sp + 0x20, arg3);
+
+    tree = D_00607230__00420D00;
+    candidate = *(u8 **)(tree + 0x04);
+    node = *(u8 **)(candidate + 0x04);
+
+    while (node != 0) {
+        key = node + 0x10;
+
+        for (i = 0; i < 4; i++) {
+            a = *(volatile u64 *)(key + i * 8);
+            b = *(volatile u64 *)(sp + i * 8);
+            if (a != b)
+                break;
+        }
+
+        less = 0;
+        if (i == 4) {
+            for (i = 0; i < 4; i++) {
+                a = *(volatile u64 *)(key + 0x20 + i * 8);
+                b = *(volatile u64 *)(sp + 0x20 + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (!less) {
+            for (i = 0; i < 4; i++) {
+                a = *(volatile u64 *)(key + i * 8);
+                b = *(volatile u64 *)(sp + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (less) {
+            node = *(u8 **)(node + 0x0C);
+        } else {
+            candidate = node;
+            node = *(u8 **)(candidate + 0x08);
+        }
+    }
+
+    header = *(u8 * volatile *)(tree + 0x04);
+    if (candidate != header) {
+        key = candidate + 0x10;
+
+        for (i = 0; i < 4; i++) {
+            a = *(volatile u64 *)(sp + i * 8);
+            b = *(volatile u64 *)(key + i * 8);
+            if (a != b)
+                break;
+        }
+
+        less = 0;
+        if (i == 4) {
+            for (i = 0; i < 4; i++) {
+                a = *(volatile u64 *)(sp + 0x20 + i * 8);
+                b = *(volatile u64 *)(key + 0x20 + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (!less) {
+            for (i = 0; i < 4; i++) {
+                a = *(volatile u64 *)(sp + i * 8);
+                b = *(volatile u64 *)(key + i * 8);
+                if (a != b) {
+                    less = a < b;
+                    break;
+                }
+            }
+        }
+
+        if (less)
+            candidate = header;
+    }
+
+    *(u8 * volatile *)(sp + 0x40) = candidate;
+    tree = *(u8 * volatile *)&D_00607230__00420D00;
+    header = *(u8 * volatile *)(tree + 0x04);
+    *(u8 * volatile *)(sp + 0x50) = header;
+
+    if (candidate != header) {
+        *(s32 *)(candidate + 0x54) =
+            (s32)((u32)*(s32 *)(candidate + 0x54) + 1);
+        return;
+    }
+
+    value = func_003B2A8C__00420D00(arg0, 0, 0);
+    *(s32 *)(sp + 0x68) = arg2;
+    *(s32 *)(sp + 0x64) = 1;
+    *(s32 *)(sp + 0x60) = value;
+
+    func_0042CDA4__00420D00(sp + 0x60, value, 0, 0, 0, 0, 0, 0);
+
+    value = *(s32 *)(sp + 0x60);
+    if (arg1 & 1)
+        D_00607234__00420D00 = value;
+
+    *(u8 * volatile *)(sp + 0x80) = *(u8 **)(D_00607240__00420D00 + 0x04);
+    node = (u8 *)func_00139810__00420D00(0x0C);
+
+    value = *(s32 *)(sp + 0x60);
+    if ((u32)node + 8 != 0)
+        *(s32 *)(node + 0x08) = value;
+
+    head = *(u8 * volatile *)(sp + 0x80);
+    tree = *(u8 * volatile *)&D_00607230__00420D00;
+    prev = *(u8 **)(head + 0x04);
+
+    *(u8 **)(node + 0x00) = head;
+    *(u8 **)(node + 0x04) = prev;
+    *(u8 **)(prev + 0x00) = node;
+    *(u8 **)(head + 0x04) = node;
+    *(u8 **)(sp + 0x70) = node;
+
+    func_003B23C4__00420D00(sp + 0x90, sp);
+    func_003B23C4__00420D00(sp + 0xB0, sp + 0x20);
+
+    *(s32 *)(sp + 0xD0) = *(s32 *)(sp + 0x60);
+    *(s32 *)(sp + 0xD4) = *(s32 *)(sp + 0x64);
+    *(s32 *)(sp + 0xD8) = *(s32 *)(sp + 0x68);
+
+    func_0042D054__00420D00(sp + 0x70, tree, sp + 0x90);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00420D00);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421084);
 
@@ -604,7 +774,114 @@ extern "C" void func_004216FC(s32 param_1,float param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_004216FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003B239C__00421818(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__00421818(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_0041FDA8__00421818(void *, s32, f32) __asm__("func_0041FDA8");
+extern "C" void func_0041FE9C__00421818(void *, s32, f32) __asm__("func_0041FE9C");
+extern "C" void func_00421D1C__00421818(s32, void *, s32) __asm__("func_00421D1C");
+extern "C" void func_0042CA34__00421818(void *) __asm__("func_0042CA34");
+extern "C" u8 *D_00607230__00421818 __asm__("D_00607230");
+extern "C" u8 *D_00607244__00421818 __asm__("D_00607244");
+extern "C" f32 D_00697D60__00421818 __asm__("D_00697D60");
+
+static inline s32 eq4_00421818(const u64 *x, const u64 *y)
+{
+    u32 i;
+    for (i = 0; i < 4; i++) {
+        if (x[i] != y[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static inline s32 lt4_00421818(const u64 *x, const u64 *y)
+{
+    u32 i;
+    for (i = 0; i < 4; i++) {
+        if (x[i] != y[i]) {
+            return x[i] < y[i];
+        }
+    }
+    return 0;
+}
+
+struct Key_00421818 {
+    u64 a[4];
+    u64 b[4];
+};
+
+extern "C" void func_00421818(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3)
+{
+    Key_00421818 key;
+    u8 *list = D_00607244__00421818;
+    u8 *head = *(u8 **)(list + 4);
+    D_00697D60__00421818 = arg3;
+
+    u8 *it = *(u8 **)head;
+    if (it != head) {
+        u8 *last = *(u8 **)(list + 4);
+        while (it != last) {
+            func_0041FDA8__00421818(*(void **)(it + 8), arg2, arg3);
+            it = *(u8 **)it;
+        }
+        func_0042CA34__00421818(D_00607244__00421818);
+    }
+
+    func_003B239C__00421818(key.a);
+    func_003B239C__00421818(key.b);
+    if (arg0 != (u8 *)key.a) {
+        func_003B23C4__00421818(key.a, arg0);
+    }
+    if (arg1 != (u8 *)key.b) {
+        func_003B23C4__00421818(key.b, arg1);
+    }
+
+    u8 *tree = D_00607230__00421818;
+    u8 *y = *(u8 **)(tree + 4);
+    u8 *x = *(u8 **)(y + 4);
+    while (x != 0) {
+        u64 *k = (u64 *)(x + 0x10);
+        s32 less;
+        if (eq4_00421818(k, key.a) && lt4_00421818(k + 4, key.b)) {
+            less = 1;
+        } else {
+            less = lt4_00421818(k, key.a) ? 1 : 0;
+        }
+        if (less) {
+            x = *(u8 **)(x + 0xC);
+        } else {
+            y = x;
+            x = *(u8 **)(y + 8);
+        }
+    }
+
+    u8 *end = *(u8 **)(tree + 4);
+    if (y != end) {
+        u64 *k = (u64 *)(y + 0x10);
+        s32 less;
+        if (eq4_00421818(key.a, k) && lt4_00421818(key.b, k + 4)) {
+            less = 1;
+        } else {
+            less = lt4_00421818(key.a, k);
+        }
+        if (less) {
+            y = end;
+        }
+    }
+
+    if (y != *(u8 **)(D_00607230__00421818 + 4)) {
+        u8 *obj = *(u8 **)(y + 0x50);
+        func_00421D1C__00421818(6, obj, *(s32 *)(y + 0x58));
+        func_0041FE9C__00421818(obj, arg2, arg3);
+        func_00421D1C__00421818(7, obj, *(s32 *)(y + 0x58));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00420698", func_00421818);
+#endif
 
 struct RN_00421B54 { s32 color; RN_00421B54 *parent; RN_00421B54 *left; RN_00421B54 *right; };
 extern "C" RN_00421B54 *func_0033D2E8__00421B54(RN_00421B54 *) __asm__("func_0033D2E8");

@@ -1972,7 +1972,113 @@ extern "C" s32 func_0045ADBC(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045ADBC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+struct Elem_0045B04C {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct Vec_0045B04C {
+    Elem_0045B04C *start;
+    Elem_0045B04C *finish;
+    s32 unk8;
+    Elem_0045B04C *end;
+};
+
+extern "C" void func_001395AC__0045B04C(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0045B04C(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0045B04C(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0045B04C(void *) __asm__("func_003C7EF0");
+
+extern "C" Vec_0045B04C *func_0045B04C(Vec_0045B04C *self, Vec_0045B04C *other)
+{
+    if (other != self) {
+        Elem_0045B04C *ofirst = other->start;
+        Elem_0045B04C *olast = other->finish;
+        Elem_0045B04C *first = self->start;
+        u32 n = olast - ofirst;
+
+        if ((u32)(self->end - first) < n) {
+            Elem_0045B04C *mem;
+            if (n != 0) {
+                s32 bytes = n * 12;
+                if ((u32)bytes > 0x80) {
+                    mem = (Elem_0045B04C *)func_003C7EA0__0045B04C(bytes);
+                } else {
+                    mem = (Elem_0045B04C *)func_00139810__0045B04C(bytes);
+                }
+            } else {
+                mem = 0;
+            }
+
+            Elem_0045B04C *src = ofirst;
+            Elem_0045B04C *dst = mem;
+            for (; src != olast; ++src, ++dst) {
+                if (dst) {
+                    dst->x = src->x;
+                    dst->y = src->y;
+                    dst->z = src->z;
+                }
+            }
+
+            Elem_0045B04C *old = self->start;
+            Elem_0045B04C *oldEnd = self->end;
+            if (old) {
+                s32 bytes = (s32)(oldEnd - old) * 12;
+                if ((u32)bytes > 0x80) {
+                    func_003C7EF0__0045B04C(old);
+                } else {
+                    func_001395AC__0045B04C(old, bytes);
+                }
+            }
+            self->start = mem;
+            self->end = mem + n;
+        } else {
+            u32 size = self->finish - first;
+            if (size >= n) {
+                Elem_0045B04C *src = ofirst;
+                Elem_0045B04C *dst = first;
+                s32 i;
+                for (i = n; i > 0; --i) {
+                    dst->x = src->x;
+                    dst->y = src->y;
+                    dst->z = src->z;
+                    ++src;
+                    ++dst;
+                }
+            } else {
+                Elem_0045B04C *src = ofirst;
+                Elem_0045B04C *dst = first;
+                s32 i;
+                for (i = (ofirst + size) - ofirst; i > 0; --i) {
+                    dst->x = src->x;
+                    dst->y = src->y;
+                    dst->z = src->z;
+                    ++src;
+                    ++dst;
+                }
+
+                Elem_0045B04C *out = self->finish;
+                Elem_0045B04C *cur = other->start + (out - self->start);
+                Elem_0045B04C *last = other->finish;
+                for (; cur != last; ++cur, ++out) {
+                    if (out) {
+                        out->x = cur->x;
+                        out->y = cur->y;
+                        out->z = cur->z;
+                    }
+                }
+            }
+        }
+        self->finish = self->start + n;
+    }
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045B04C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00457A7C", func_0045B31C);
 

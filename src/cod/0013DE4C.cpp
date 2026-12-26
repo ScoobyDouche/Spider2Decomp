@@ -324,7 +324,92 @@ extern "C" void func_0013E3C4(void *arg0, void *arg1) {
 void ai_locomotion::vfunc_82() {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.93; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" u8 *func_0013E174__0013E454(void *) __asm__("func_0013E174");
+extern "C" u8 *func_003C7EA0__0013E454(s32) __asm__("func_003C7EA0");
+extern "C" void func_001399C8__0013E454(void *, void *) __asm__("func_001399C8");
+extern "C" void func_00459D08__0013E454(void *, s32, s32) __asm__("func_00459D08");
+
+extern "C" void func_0013E454(u8 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, f32 f0) {
+    u8 *p0 = *(u8 **)(a1 + 0x0);
+    u8 *pos0 = func_0013E174__0013E454(a0);
+    f32 dz0 = *(f32 *)(p0 + 0x8) - *(f32 *)(pos0 + 0x8);
+    f32 dx0 = *(f32 *)(p0 + 0x0) - *(f32 *)(pos0 + 0x0);
+    f32 dy0 = *(f32 *)(p0 + 0x4) - *(f32 *)(pos0 + 0x4);
+    f32 distSq0 = dx0 * dx0 + dy0 * dy0 + dz0 * dz0;
+
+    u8 *begin = *(u8 **)(a1 + 0x0);
+    u8 *end = *(u8 **)(a1 + 0x4);
+    s32 lastIdx = ((s32)((u32)(end - begin) * 0xAAAAAAABu) >> 2) - 1;
+    u8 *pLast = begin + lastIdx * 0xC;
+    u8 *pos1 = func_0013E174__0013E454(a0);
+    f32 dz1 = *(f32 *)(pLast + 0x8) - *(f32 *)(pos1 + 0x8);
+    f32 dx1 = *(f32 *)(pLast + 0x0) - *(f32 *)(pos1 + 0x0);
+    f32 dy1 = *(f32 *)(pLast + 0x4) - *(f32 *)(pos1 + 0x4);
+    f32 distSq1 = dx1 * dx1 + dy1 * dy1 + dz1 * dz1;
+
+    if (distSq1 < distSq0) {
+        u8 *vt = *(u8 **)(a0 + 0x150);
+        u8 *pt = *(u8 **)(a1 + 0x0);
+        ((void (*)(void *, u8 *, s32, s32, s32, s32, f32))*(u32 *)(vt + 0x94))(
+            a0 + *(s16 *)(vt + 0x90), pt, a2, 0, a3, a4, f0);
+    } else {
+        u8 *begin2 = *(u8 **)(a1 + 0x0);
+        u8 *end2 = *(u8 **)(a1 + 0x4);
+        u8 *vt = *(u8 **)(a0 + 0x150);
+        s32 lastIdx2 = ((s32)((u32)(end2 - begin2) * 0xAAAAAAABu) >> 2) - 1;
+        u8 *pt = begin2 + lastIdx2 * 0xC;
+        ((void (*)(void *, u8 *, s32, s32, s32, s32, f32))*(u32 *)(vt + 0x94))(
+            a0 + *(s16 *)(vt + 0x90), pt, a2, 0, a3, a4, f0);
+    }
+
+    if (*(u8 **)(a0 + 0x12C) == 0) {
+        u8 *obj = func_003C7EA0__0013E454(0x50);
+        *(u8 **)(a0 + 0x12C) = obj;
+        *(s8 *)(obj + 0x3E) = 1;
+        *(s32 *)(obj + 0x30) = 5;
+        *(s32 *)(obj + 0x38) = 3;
+        *(s32 *)(obj + 0x0) = 0;
+        *(s32 *)(obj + 0x4) = 0;
+        *(s32 *)(obj + 0xC) = 0;
+        *(s32 *)(obj + 0x10) = 0;
+        *(s32 *)(obj + 0x14) = 0;
+        *(s32 *)(obj + 0x1C) = 0;
+        *(s32 *)(obj + 0x20) = 0;
+        *(s32 *)(obj + 0x24) = 0;
+        *(s32 *)(obj + 0x2C) = 0;
+        *(s8 *)(obj + 0x3C) = 1;
+        *(s8 *)(obj + 0x3D) = 1;
+    }
+
+    u8 *s = *(u8 **)(a0 + 0x12C);
+    *(u8 **)(s + 0x4) = *(u8 **)(s + 0x0);
+    *(u8 **)(s + 0x24) = *(u8 **)(s + 0x20);
+    *(s8 *)(s + 0x3D) = 1;
+
+    func_001399C8__0013E454(s, a1);
+    func_00459D08__0013E454(s, 0x14, 0);
+
+    s = *(u8 **)(a0 + 0x12C);
+    if (*(s8 *)(s + 0x3C) != 0) {
+        *(s8 *)(s + 0x3D) = 0;
+    } else {
+        *(s8 *)(s + 0x3D) = 1;
+    }
+    *(s8 *)(s + 0x3C) = 1;
+    *(s8 *)(a0 + 0x146) = 1;
+    *(s32 *)(a0 + 0x130) = 1;
+
+    u8 *vt2 = *(u8 **)(a0 + 0x150);
+    u8 *res = ((u8 *(*)(void *))*(u32 *)(vt2 + 0x2CC))(a0 + *(s16 *)(vt2 + 0x2C8));
+    if (*(s8 *)(res + 0x8E) != 0) {
+        *(s8 *)(res + 0x8E) = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E454);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E7C4);
 

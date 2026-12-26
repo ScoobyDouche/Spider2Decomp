@@ -1196,7 +1196,111 @@ extern "C" void * func_00302924(void *param_1,void *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302924);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 493/493 seeds, cover 0.89; arm 24/24 states, cover 0.19 (drafted by LLM) */
+extern "C" s32 func_00302130__00302A60(void *) __asm__("func_00302130");
+extern "C" u8 *func_00302900__00302A60(void *) __asm__("func_00302900");
+extern "C" void func_0056B458__00302A60(void *, s32, void *) __asm__("func_0056B458");
+extern "C" f32 D_006480A0__00302A60 __asm__("D_006480A0");
+extern "C" f32 D_006480A4__00302A60 __asm__("D_006480A4");
+extern "C" u8 D_006852C8__00302A60[] __asm__("D_006852C8");
+
+extern "C" void func_00302A60(void *arg0, void *arg1, s32 arg2)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *vec = (u8 *)arg1;
+    u8 *group;
+    u8 *entry;
+    u8 *dst;
+    u8 *out;
+    s32 i;
+    s32 count;
+    f32 x, y, z;
+    f32 scale, inv, one;
+    f32 dx, dy, dz;
+    f32 stack[16];
+
+    if (*(s32 *)(obj + 0xC) & 0x80000) {
+        group = func_00302900__00302A60(obj);
+        x = *(f32 *)(vec + 0x0);
+        y = *(f32 *)(vec + 0x4);
+        z = *(f32 *)(vec + 0x8);
+
+        count = arg2 ? 1 : 10;
+
+        if (EE_SQRT((x * x + y * y) + z * z) < D_006480A0__00302A60) {
+            for (i = 0; i < count; i++) {
+                entry = *(u8 **)(*(u8 **)(group + 0x28) + i * 4);
+                *(f32 *)(entry + 0xA4) = *(f32 *)(D_006852C8__00302A60 + 0x0);
+                *(f32 *)(entry + 0xA8) = *(f32 *)(D_006852C8__00302A60 + 0x4);
+                *(f32 *)(entry + 0xAC) = *(f32 *)(D_006852C8__00302A60 + 0x8);
+                *(f32 *)(entry + 0xD4) = *(f32 *)(D_006852C8__00302A60 + 0x0);
+                *(f32 *)(entry + 0xD8) = *(f32 *)(D_006852C8__00302A60 + 0x4);
+                *(f32 *)(entry + 0xDC) = *(f32 *)(D_006852C8__00302A60 + 0x8);
+            }
+            return;
+        }
+
+        one = D_006480A4__00302A60;
+        out = (u8 *)stack + (arg2 ? 0x30 : 0x20);
+
+        for (i = 0; i < count; i++) {
+            if (!arg2) {
+                x = *(f32 *)(vec + 0x0);
+                y = *(f32 *)(vec + 0x4);
+                z = *(f32 *)(vec + 0x8);
+            }
+
+            entry = *(u8 **)(*(u8 **)(group + 0x28) + i * 4);
+            scale = *(f32 *)(entry + 0xF0);
+
+            *(s32 *)&stack[8] = *(s32 *)(entry + 0xD4);
+            *(s32 *)&stack[9] = *(s32 *)(entry + 0xD8);
+            *(s32 *)&stack[10] = *(s32 *)(entry + 0xDC);
+
+            stack[5] = scale * stack[9];
+            stack[6] = scale * stack[10];
+            stack[4] = scale * stack[8];
+
+            stack[0] = *(f32 *)(entry + 0xA4) + stack[4];
+            stack[2] = *(f32 *)(entry + 0xAC) + stack[6];
+            stack[1] = *(f32 *)(entry + 0xA8) + stack[5];
+
+            dx = x - stack[0];
+            dz = z - stack[2];
+            dy = y - stack[1];
+
+            stack[4] = dx;
+            stack[6] = dz;
+            stack[5] = dy;
+
+            entry = *(u8 **)(*(u8 **)(group + 0x28) + i * 4);
+            inv = EE_DIV(one, *(f32 *)(entry + 0xF0));
+
+            *(f32 *)(out + 0x8) = inv * dz;
+            *(f32 *)(out + 0x0) = inv * dx;
+            *(f32 *)(out + 0x4) = inv * dy;
+
+            func_0056B458__00302A60(group, i, out);
+        }
+    } else {
+        if (func_00302130__00302A60(obj)) {
+            dst = *(u8 **)(obj + 0x14C);
+            dst = *(u8 **)dst;
+            dst = *(u8 **)dst;
+            dst += 0xA4;
+        } else {
+            dst = obj + 0x20;
+        }
+
+        *(f32 *)(dst + 0x0) = *(f32 *)(vec + 0x0);
+        *(f32 *)(dst + 0x4) = *(f32 *)(vec + 0x4);
+        *(f32 *)(dst + 0x8) = *(f32 *)(vec + 0x8);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00302A60);
+#endif
 
 extern "C" void func_00302DFC(void *arg0, void *arg1) {
     void *temp_2;

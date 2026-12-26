@@ -1348,7 +1348,63 @@ extern "C" s32 func_00525808(s32 a0) {
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525808);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.95; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" u8 *D_00612358__00525AEC __asm__("D_00612358");
+extern "C" s32 D_00612360__00525AEC __asm__("D_00612360");
+
+extern "C" void func_00525AEC(u32 src, u64 *p, u32 dbp)
+{
+    s32 count = *(s32 *)D_00612358__00525AEC >> 4;
+    s32 i;
+
+    while (*(volatile u32 *)0x1000A000 & 0x100) {
+    }
+
+    *(volatile u32 *)0x1000B010 = src & 0x0FFFFFFF;
+    *(volatile u32 *)0x1000B020 = *(s32 *)D_00612358__00525AEC << 2;
+    *(volatile u32 *)0x1000A020 = 0;
+    *(volatile u32 *)0x1000A010 = 0;
+    *(volatile u32 *)0x1000A030 = (u32)p & 0x0FFFFFFF;
+
+    *p++ = 0x10000003;
+    *p++ = 0;
+    *p++ = ((u64)1 << 60) | 2;
+    *p++ = 0xE;
+    *p++ = ((u64)dbp << 32) | ((u64)(count >> 2) << 48);
+    *p++ = 0x50;
+    *p++ = ((u64)1 << 36) | 0x10;
+    *p++ = 0x52;
+
+    for (i = 0; i < count; i++) {
+        *p++ = 0x10000004;
+        *p++ = 0;
+        *p++ = ((u64)1 << 60) | 2;
+        *p++ = 0xE;
+        *p++ = ((u64)(u32)(i << 4) << 32) | ((u64)D_00612360__00525AEC << 48);
+        *p++ = 0x51;
+        *p++ = 0;
+        *p++ = 0x53;
+        *p++ = ((u64)(i == count - 1) << 15) | (((u64)1 << 59) | 0x40);
+        *p++ = 0;
+        *p++ = ((u64)src << 32) | 0x40000040;
+        *p++ = 0;
+        src += 0x400;
+    }
+
+    p[1] = 0;
+    p[0] = 0x70000000;
+
+    u8 *obj = D_00612358__00525AEC;
+    D_00612360__00525AEC = D_00612360__00525AEC + 0x10;
+    *(s32 *)(obj + 0x88) = *(s32 *)(obj + 0x88) - count;
+    *(volatile u32 *)0x1000E060 = src;
+    *(volatile u32 *)0x1000A000 = 0x105;
+    *(volatile u32 *)0x1000B000 = 0x100;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525AEC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 289/289 seeds, cover 1.00; arm 24/24 states, cover 0.18 (drafted by LLM) */

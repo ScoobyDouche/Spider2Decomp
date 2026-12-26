@@ -5701,7 +5701,87 @@ extern "C" void func_0056C858(void) {
     func_0056C7E0(1, 0xFFFF);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 878/878 seeds, cover 0.99; arm 24/24 states, cover 0.83 (drafted by LLM) */
+extern "C" f32 func_0056C878(void *arg)
+{
+    u8 *p = (u8 *)arg;
+    s32 mode = *(s32 *)(p + 0x6C) & 7;
+    f32 v[2][3];
+    f32 value[2];
+    s32 i;
+
+    if (mode == 0) {
+        for (i = 0; i < 2; i++) {
+            u8 *obj = *(u8 **)(p + 0x74 + i * 4);
+            if (obj) {
+                u8 *body = *(u8 **)(obj + 0x20);
+                u8 *r = p + 0x10 + i * 12;
+                f32 rx = *(f32 *)(r + 0x00);
+                f32 ry = *(f32 *)(r + 0x04);
+                f32 rz = *(f32 *)(r + 0x08);
+                f32 wx = *(f32 *)(body + 0xB0);
+                f32 wy = *(f32 *)(body + 0xB4);
+                f32 wz = *(f32 *)(body + 0xB8);
+                f32 x = wy * rz - wz * ry;
+                f32 z = wx * ry - wy * rx;
+                f32 y = wz * rx - wx * rz;
+                v[i][0] = *(f32 *)(body + 0xA4) + x;
+                v[i][2] = *(f32 *)(body + 0xAC) + z;
+                v[i][1] = *(f32 *)(body + 0xA8) + y;
+            } else {
+                *(s32 *)&v[i][0] = *(s32 *)(p + 0x34);
+                *(s32 *)&v[i][1] = *(s32 *)(p + 0x38);
+                *(s32 *)&v[i][2] = *(s32 *)(p + 0x3C);
+            }
+        }
+    } else if (mode <= 3) {
+        for (i = 0; i < 2; i++) {
+            u8 *obj = *(u8 **)(p + 0x74 + i * 4);
+            if (obj) {
+                u8 *body = *(u8 **)(obj + 0x20);
+                u8 *r = p + 0x10 + i * 12;
+                if (mode == 1) {
+                    value[i] = *(f32 *)(body + 0xA4)
+                        + (*(f32 *)(body + 0xB4) * *(f32 *)(r + 0x08)
+                        - *(f32 *)(r + 0x04) * *(f32 *)(body + 0xB8));
+                } else if (mode == 2) {
+                    value[i] = *(f32 *)(body + 0xA8)
+                        + (-*(f32 *)(body + 0xB0) * *(f32 *)(r + 0x08)
+                        + *(f32 *)(r + 0x00) * *(f32 *)(body + 0xB8));
+                } else {
+                    value[i] = *(f32 *)(body + 0xAC)
+                        + (*(f32 *)(body + 0xB0) * *(f32 *)(r + 0x04)
+                        - *(f32 *)(r + 0x00) * *(f32 *)(body + 0xB4));
+                }
+            } else {
+                value[i] = *(f32 *)(p + 0x30 + mode * 4);
+            }
+        }
+        return value[0] - value[1];
+    } else {
+        u8 *a = *(u8 **)(p + 0x74);
+        u8 *b = *(u8 **)(p + 0x78);
+        u8 *va = a ? *(u8 **)(a + 0x20) + 0xB0 : p + 0x34;
+        u8 *vb = b ? *(u8 **)(b + 0x20) + 0xB0 : p + 0x34;
+        f32 z = *(f32 *)(va + 0x08) - *(f32 *)(vb + 0x08);
+        f32 x = *(f32 *)(va + 0x00) - *(f32 *)(vb + 0x00);
+        f32 y = *(f32 *)(va + 0x04) - *(f32 *)(vb + 0x04);
+        return x * *(f32 *)(p + 0x04)
+             + y * *(f32 *)(p + 0x08)
+             + z * *(f32 *)(p + 0x0C);
+    }
+
+    f32 x = v[0][0] - v[1][0];
+    f32 y = v[0][1] - v[1][1];
+    f32 z = v[0][2] - v[1][2];
+    return x * *(f32 *)(p + 0x04)
+         + y * *(f32 *)(p + 0x08)
+         + z * *(f32 *)(p + 0x0C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056C878);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 657/657 seeds, cover 0.97; arm 24/24 states, cover 0.67 (drafted by LLM) */

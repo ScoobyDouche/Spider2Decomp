@@ -1491,7 +1491,124 @@ extern "C" u16 * func_003D9F68(s32 param_1,int param_2,int *param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D9F68);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+struct Result_003DA044 {
+    f32 value;
+    s32 axis;
+    s32 left;
+    s32 right;
+    s32 found;
+};
+
+struct Node_003DA044 {
+    f32 pos;
+    s32 isStart;
+    s32 before;
+    s32 after;
+    Node_003DA044 *next;
+};
+
+extern "C" void *func_003C7EC8__003DA044(s32) __asm__("func_003C7EC8");
+extern "C" void func_003C7F0C__003DA044(void *) __asm__("func_003C7F0C");
+extern "C" void func_0040E608__003DA044() __asm__("func_0040E608");
+extern "C" void func_0040E640__003DA044() __asm__("func_0040E640");
+extern "C" void func_0058DCD8__003DA044(void *, s32, s32, void *) __asm__("func_0058DCD8");
+extern "C" u8 D_006611EC__003DA044[] __asm__("D_006611EC");
+
+extern "C" void *func_003DA044(void *out, void *vec)
+{
+    Result_003DA044 r;
+    u8 *v = (u8 *)vec;
+    s32 i;
+    u32 best = 0xFFFFFFFF;
+    Node_003DA044 *nodes;
+
+    r.found = 0;
+    nodes = (Node_003DA044 *)func_003C7EC8__003DA044((((s32)((u32)(*(s32 *)(v + 4) - *(s32 *)(v + 0)) * 0xB6DB6DB7u) >> 2) << 1) * 0x14);
+
+    for (i = 0; i < 2; i++) {
+        u32 j;
+        u8 *begin = *(u8 **)(v + 0);
+        u32 n = (s32)((u32)(*(s32 *)(v + 4) - (s32)begin) * 0xB6DB6DB7u) >> 2;
+
+        if (n != 0) {
+            u8 *src = begin + (i * 4 + 0x10);
+            Node_003DA044 *dst = nodes;
+            for (j = 0; j < n; j++) {
+                dst[0].pos = *(f32 *)(src - 0xC);
+                dst[0].isStart = 1;
+                dst[0].before = 0;
+                dst[0].after = 0;
+                dst[0].next = 0;
+                f32 hi = *(f32 *)src;
+                dst[1].isStart = 0;
+                dst[1].pos = hi;
+                dst[1].before = 0;
+                dst[1].after = 0;
+                dst[1].next = 0;
+                src += 0x1C;
+                dst += 2;
+            }
+        }
+
+        func_0058DCD8__003DA044(nodes, ((s32)((u32)(*(s32 *)(v + 4) - *(s32 *)(v + 0)) * 0xB6DB6DB7u) >> 2) << 1, 0x14, (void *)func_0040E608__003DA044);
+
+        s32 count = 0;
+        u32 total = ((s32)((u32)(*(s32 *)(v + 4) - *(s32 *)(v + 0)) * 0xB6DB6DB7u) >> 2) << 1;
+        u32 k;
+        for (k = 0; k < total; k++) {
+            if (k < total - 1) {
+                nodes[k].next = &nodes[k + 1];
+            }
+            nodes[k].before = count;
+            if (nodes[k].isStart == 0) {
+                count++;
+            }
+        }
+
+        {
+            s32 m = (((s32)((u32)(*(s32 *)(v + 4) - *(s32 *)(v + 0)) * 0xB6DB6DB7u) >> 2) << 1) - 1;
+            s32 starts = 0;
+            for (; m >= 0; m--) {
+                nodes[m].after = starts;
+                if (nodes[m].isStart != 0) {
+                    starts++;
+                }
+            }
+        }
+
+        func_0058DCD8__003DA044(nodes, ((s32)((u32)(*(s32 *)(v + 4) - *(s32 *)(v + 0)) * 0xB6DB6DB7u) >> 2) << 1, 0x14, (void *)func_0040E640__003DA044);
+
+        {
+            s32 a = nodes->before;
+            s32 b = nodes->after;
+            s32 diff = a - b;
+            if (diff < 0) {
+                diff = -diff;
+            }
+            if ((u32)diff < best) {
+                f32 sum = nodes->pos + nodes->next->pos;
+                best = diff;
+                r.axis = i;
+                r.left = a;
+                r.right = b;
+                r.found = 1;
+                r.value = sum * *(f32 *)D_006611EC__003DA044;
+            }
+        }
+    }
+
+    if (nodes != 0) {
+        func_003C7F0C__003DA044(nodes);
+    }
+
+    *(Result_003DA044 *)out = r;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003DA044);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003DA318);
 
