@@ -2879,7 +2879,189 @@ extern "C" s32 func_0031909C(s32 param_1,s32 param_2,s32 param_3,s32 param_4) {
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_0031909C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00311230__00319248(void *, void *, s32, void *) __asm__("func_00311230");
+extern "C" void func_003138F8__00319248(void *) __asm__("func_003138F8");
+extern "C" void func_00327638__00319248(void *) __asm__("func_00327638");
+extern "C" void func_00312E7C__00319248(void *, void *, void *, void *, void *) __asm__("func_00312E7C");
+extern "C" void func_003B239C__00319248(void *) __asm__("func_003B239C");
+extern "C" s32 func_0058B900__00319248(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00319248(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__00319248(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00319248(void *) __asm__("func_0058F980");
+extern "C" s32 func_003B5B9C__00319248(void *, void *, s32) __asm__("func_003B5B9C");
+extern "C" void *func_0051E42C__00319248(void *, s32) __asm__("func_0051E42C");
+extern "C" void func_00313470__00319248(void *, void *) __asm__("func_00313470");
+extern "C" s32 func_003B2D8C__00319248(s32) __asm__("func_003B2D8C");
+extern "C" void func_003B2AD8__00319248(s32) __asm__("func_003B2AD8");
+extern "C" void func_003B2C6C__00319248(void) __asm__("func_003B2C6C");
+extern "C" void func_003286AC__00319248(void *, s32) __asm__("func_003286AC");
+extern "C" u8 **D_005E37F8__00319248[] __asm__("D_005E37F8");
+extern "C" u32 D_005E2070__00319248 __asm__("D_005E2070");
+extern "C" u32 D_005E2074__00319248 __asm__("D_005E2074");
+extern "C" u32 D_005DECC4__00319248 __asm__("D_005DECC4");
+extern "C" u32 D_005DECC8__00319248 __asm__("D_005DECC8");
+
+struct Word_00319248 { u32 v; } __attribute__((packed));
+struct Long_00319248 { u64 v; } __attribute__((packed));
+
+/* the stream: [0] objects in place, [1] their names */
+static inline u8 *take_00319248(u32 *at, u32 to, u32 size) {
+    u8 *o;
+    u32 gap = to - (*at & (to - 1));
+    if (gap < to) *at += gap;
+    o = (u8 *)*at;
+    *at = (u32)o + size;
+    return o;
+}
+static inline void name_00319248(u64 *to, u32 *at) {
+    Long_00319248 *from = (Long_00319248 *)*at;
+    u64 a = from[0].v, b = from[1].v, c = from[2].v, d = from[3].v;
+    to[0] = a;
+    to[1] = b;
+    to[2] = c;
+    to[3] = d;
+    *at += 0x20;
+}
+static inline u8 *top_00319248(u8 ***list) {
+    return list[0] != list[1] ? list[1][-1] : 0;
+}
+static inline void unpack_00319248(u8 *o, void *head, void *self, void *stream) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, void *, void *, void *, void *))*(u32 *)(vt + 0x44))(o + *(s16 *)(vt + 0x40), head, self, o, stream);
+}
+static inline void part_00319248(u8 **to, u32 size, s32 kind, void *head, void *self, u32 *stream) {
+    *to = take_00319248(stream, 4, size);
+    func_003286AC__00319248(*to, kind);
+    unpack_00319248(*to, head, self, stream);
+}
+static inline u8 *look_00319248(u32 *stream, u32 size, u32 *table, u8 *head) {
+    u8 *o = take_00319248(stream, 4, size);
+    u8 *vt;
+    ((Word_00319248 *)(o + 0xC))->v = ((Word_00319248 *)table)->v;
+    vt = *(u8 **)(o + 0xC);
+    ((void (*)(void *, void *, void *, void *))*(u32 *)(vt + 0x74))(o + *(s16 *)(vt + 0x70), head, o, stream);
+    return o;
+}
+extern "C" void func_00319248(u8 *self, u8 *head, s32 how, u32 *stream) {
+    struct {
+        u64 name[4];
+        u64 key[4];
+    } f __attribute__((aligned(16)));
+    u8 *o;
+    u8 *vt;
+    s8 *c;
+    s32 flags;
+
+    *(u8 **)(self + 0xCC) = top_00319248(D_005E37F8__00319248);
+    func_00311230__00319248(self, head, how, stream);
+    func_003138F8__00319248(self);
+    if (*(s32 *)(self + 4) & 4) func_00327638__00319248(self);
+    if (*(s32 *)(head + 4) & 1) {
+        *(u32 *)(self + 0xA4) = stream[0];
+        stream[0] += 0x14;
+        func_00312E7C__00319248(*(void **)(self + 0xA4), head, self, *(void **)(self + 0xA4), stream);
+    } else {
+        *(s32 *)(self + 0xA4) = 0;
+    }
+    *(s32 *)(self + 0xB0) = 0;
+    *(s32 *)(self + 8) = *(s32 *)(self + 8) & 0xFDFFFFFF & 0xFF7FFFFF;
+    take_00319248(&stream[1], 8, 0);
+    func_003B239C__00319248(f.name);
+    name_00319248(f.name, &stream[1]);
+    if (*(s8 *)f.name != 0) {
+        void *table = *(void **)(top_00319248(D_005E37F8__00319248) + 0x30);
+        f.key[0] = 0;
+        f.key[1] = 0;
+        f.key[2] = 0;
+        f.key[3] = 0;
+        for (c = (s8 *)f.name; *c != 0; c++) {
+            u32 h = *(u32 *)f.key;
+            s32 ch = *c;
+            h = (h >> 27) | (h << 5);
+            if (func_0058B900__00319248(ch) != 0) ch = func_0058B948__00319248(*c);
+            *(u32 *)f.key = h ^ ch;
+        }
+        func_0058C688__00319248((u8 *)f.key + 4, f.name, 0x1B);
+        func_0058F980__00319248((u8 *)f.key + 4);
+        *(s32 *)(self + 0x9C) = func_003B5B9C__00319248(table, f.key, 8);
+    } else {
+        *(s32 *)(self + 0x9C) = 0;
+    }
+    if (*(s32 *)(head + 4) & 2) {
+        o = look_00319248(stream, 0x2C, &D_005E2070__00319248, head);
+        *(u8 **)(self + 0xBC) = o;
+        if (o != 0) *(s32 *)(self + 4) |= 2;
+        else *(s32 *)(self + 4) &= ~2;
+        *(s32 *)(self + 4) &= 0xDFFFFFFF;
+    } else if (*(s32 *)(head + 4) & 4) {
+        o = look_00319248(stream, 0x14, &D_005E2074__00319248, head);
+        *(u8 **)(self + 0xBC) = o;
+        if (o != 0) *(s32 *)(self + 4) |= 2;
+        else *(s32 *)(self + 4) &= ~2;
+        *(s32 *)(self + 4) |= 0x20000000;
+    } else {
+        *(s32 *)(self + 0xBC) = 0;
+        *(s32 *)(self + 4) &= ~2;
+    }
+    if (*(u8 ***)(self + 0xBC) != 0) **(u8 ***)(self + 0xBC) = self;
+    if (*(s32 *)(head + 4) & 8) {
+        u8 *skin;
+        f.key[0] = 0;
+        f.key[1] = 0;
+        f.key[2] = 0;
+        f.key[3] = 0;
+        take_00319248(&stream[1], 8, 0);
+        name_00319248(f.key, &stream[1]);
+        func_00313470__00319248(self + 0xA8, func_0051E42C__00319248(f.key, 0));
+        if (self[0xAD] < 2) skin = *(u8 **)(self + 0xA8);
+        else skin = *(u8 **)(*(u8 **)(self + 0xA8) + self[0xAC] * 4);
+        if (skin == 0) {
+            func_003B2AD8__00319248(func_003B2D8C__00319248(1));
+            func_00313470__00319248(self + 0xA8, func_0051E42C__00319248(f.key, 0));
+            func_003B2C6C__00319248();
+        }
+    } else {
+        func_00313470__00319248(self + 0xA8, 0);
+    }
+    flags = *(u16 *)(head + 0xE);
+    if (flags & 0x3F) {
+        if (flags & 4) part_00319248((u8 **)(self + 0xB4), 0x18, 0, head, self, stream);
+        else *(s32 *)(self + 0xB4) = 0;
+        if (*(u16 *)(head + 0xE) & 0x20) part_00319248((u8 **)(self + 0xB8), 0x7C, 3, head, self, stream);
+        else *(s32 *)(self + 0xB8) = 0;
+        if (*(u16 *)(head + 0xE) & 0x10) part_00319248((u8 **)(self + 0x98), 0x15C, 2, head, self, stream);
+        else *(s32 *)(self + 0x98) = 0;
+        flags = *(u16 *)(head + 0xE);
+        if (flags & 1) {
+            o = take_00319248(stream, 8, 0x1C0);
+            *(u8 **)(self + 0x90) = o;
+            ((Word_00319248 *)o)->v = ((Word_00319248 *)&D_005DECC4__00319248)->v;
+            unpack_00319248(*(u8 **)(self + 0x90), head, self, stream);
+        } else if (flags & 2) {
+            o = take_00319248(stream, 8, 0x2B8);
+            *(u8 **)(self + 0x90) = o;
+            ((Word_00319248 *)o)->v = ((Word_00319248 *)&D_005DECC8__00319248)->v;
+            unpack_00319248(*(u8 **)(self + 0x90), head, self, stream);
+        } else {
+            *(s32 *)(self + 0x90) = 0;
+        }
+        take_00319248(stream, 8, 0);
+        if (*(u16 *)(head + 0xE) & 8) part_00319248((u8 **)(self + 0x94), 0x1B0, 1, head, self, stream);
+        else *(s32 *)(self + 0x94) = 0;
+    }
+    vt = *(u8 **)self;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(self + *(s16 *)(vt + 0x228)) != 0) *(s32 *)(self + 4) |= 0x40;
+    vt = *(u8 **)self;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x3DC))(self + *(s16 *)(vt + 0x3D8)) != 0) {
+        vt = *(u8 **)self;
+        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3E4))(self + *(s16 *)(vt + 0x3E0), 1, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00319248);
+#endif
 
 extern "C" int func_00319AD8(void) {
     return 0;

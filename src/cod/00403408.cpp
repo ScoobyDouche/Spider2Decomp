@@ -1816,7 +1816,219 @@ INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00408414);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00403408", D_0066234C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 94/94 seeds, cover 0.98; arm 24/24 states, cover 0.90 (structured inputs) */
+extern "C" u8 *func_003D2310__00408664(s32, void *, f32) __asm__("func_003D2310");
+extern "C" f32 *func_00405F28__00408664(void *) __asm__("func_00405F28");
+extern "C" s32 func_00433940__00408664(void *, void *, void *, f32, f32, f32, f32) __asm__("func_00433940");
+extern "C" s32 func_00406708__00408664(void *, void *, void *, s32, s32, void *, void *, void *, f32, f32, s32) __asm__("func_00406708");
+extern "C" u8 D_005F2360__00408664[] __asm__("D_005F2360");
+extern "C" u8 D_005E3C80__00408664[] __asm__("D_005E3C80");
+extern "C" u8 D_005E3CA8__00408664[] __asm__("D_005E3CA8");
+extern "C" f32 D_00686500__00408664[] __asm__("D_00686500");
+extern "C" f32 D_0066236C__00408664 __asm__("D_0066236C");
+extern "C" f32 D_00662370__00408664 __asm__("D_00662370");
+extern "C" f32 D_00662374__00408664 __asm__("D_00662374");
+
+struct Pool_00408664 {
+    u8 *blocks;
+    u8 *free;
+    s32 size;
+    s32 align;
+    s32 per;
+    s32 made;
+    s32 grows;
+    u8 *source;
+};
+static inline u8 *take_00408664(Pool_00408664 *pool) {
+    u8 *node;
+    if (pool->free == 0) {
+        u8 *src;
+        u8 *vt;
+        u8 *mem;
+        u8 *first;
+        u8 *p;
+        u8 *was;
+        s32 n;
+        if (pool->grows == 0 && pool->made > 0) return 0;
+        src = pool->source;
+        vt = *(u8 **)(src + 4);
+        mem = ((u8 *(*)(void *, s32))*(u32 *)(vt + 0xC))(src + *(s16 *)(vt + 8), pool->size * pool->per + pool->align + 4);
+        *(u8 **)mem = pool->blocks;
+        pool->blocks = mem;
+        was = pool->free;
+        first = (u8 *)(((u32)mem + 4 & -pool->align) + pool->align);
+        p = first;
+        for (n = pool->per - 1; n > 0; n--) {
+            u8 *next = p + pool->size;
+            *(u8 **)p = next;
+            p = next;
+        }
+        *(u8 **)p = was;
+        pool->free = first;
+        pool->made += 1;
+    }
+    node = pool->free;
+    pool->free = *(u8 **)node;
+    return node;
+}
+/* remembers that this body was tested against `other` */
+static inline void touch_00408664(u8 *body, u8 *thing, Pool_00408664 *pool) {
+    s32 *node = (s32 *)take_00408664(pool);
+    s32 other = *(s32 *)(thing + 0x14);
+    node[1] = *(s32 *)(body + 0x16C);
+    *(s32 **)(body + 0x16C) = node;
+    node[0] = other;
+}
+static inline void give_00408664(Pool_00408664 *pool, u8 *node) {
+    *(u8 **)node = pool->free;
+    pool->free = node;
+}
+static inline void put_00408664(f32 *to, f32 *from) {
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+}
+static inline void copy_00408664(s32 *to, s32 *from) {
+    s32 i;
+    for (i = 0; i < 15; i++) to[i] = from[i];
+}
+extern "C" u8 *func_00408664(u8 *query, u8 *shapes) {
+    struct {
+        u8 *body;                   /* 0x10 */
+        s32 best[15];               /* 0x14 */
+        s32 extra[4];               /* 0x50 */
+        f32 v[4];                   /* 0x60: also the contact found below, 15 words */
+        f32 w[4];
+        f32 n[4];
+        f32 a[4];
+        f32 hit[4];
+        f32 b[4];
+        f32 grow[4];
+        f32 back[4];
+        f32 e[4];
+        f32 shift[4];
+        f32 gap[4];
+        f32 when;                   /* 0x110 */
+        void *keep[7];
+    } f __attribute__((aligned(16)));
+    f32 first = *(f32 *)(query + 0xC);
+    f32 t;
+    u8 *body;
+    s32 *found = (s32 *)f.v;
+
+    f.keep[0] = f.best + 3;
+    f.keep[1] = f.best + 6;
+    f.keep[2] = f.best + 9;
+    f.best[14] = 0;
+    f.best[13] = 0;
+    f.body = 0;
+    f.extra[0] = 0;
+    for (body = *(u8 **)query; body != 0; body = *(u8 **)(body + 0x15C)) {
+        u8 *list;
+        u8 *c;
+        u8 *next;
+        *(s32 *)(body + 0x164) = 0;
+        if (*(s32 *)(body + 0x134) == 0) {
+            shapes += 0x3C;
+            continue;
+        }
+        f.keep[3] = f.extra;
+        f.keep[4] = f.v;
+        f.keep[5] = shapes + 0x1C;
+        f.keep[6] = shapes + 0x3C;
+        list = func_003D2310__00408664(*(s32 *)(shapes + 0x38), shapes + 0x1C, *(f32 *)(body + 0x14C));
+        for (c = list; c != 0; c = *(u8 **)(c + 0x34)) {
+            f32 *p = (f32 *)c;
+            f32 len;
+            *(s32 *)(body + 0x164) = 1;
+            *(s32 *)(body + 0x168) = 1;
+            put_00408664(f.v, func_00405F28__00408664(body));
+            put_00408664(f.w, D_00686500__00408664);
+            if (*(u8 **)(c + 0x38) != 0 && *(u8 **)(*(u8 **)(c + 0x38) + 0x14) != 0) {
+                put_00408664(f.w, func_00405F28__00408664(*(u8 **)(*(u8 **)(c + 0x38) + 0x14)));
+                f.v[0] = f.v[0] - f.w[0];
+                f.v[1] = f.v[1] - f.w[1];
+                f.v[2] = f.v[2] - f.w[2];
+                touch_00408664(body, *(u8 **)(c + 0x38), (Pool_00408664 *)D_005F2360__00408664);
+            }
+            len = EE_SQRT(f.v[0] * f.v[0] + f.v[1] * f.v[1] + f.v[2] * f.v[2]);
+            if (D_00662370__00408664 < len) {
+                f32 k = EE_DIV(D_00662374__00408664, len);
+                f32 r = *(f32 *)(body + 0x14C);
+                f32 wide = *(f32 *)(shapes + 0x34);
+                s32 i;
+                t = D_0066236C__00408664;
+                for (i = 0; i < 3; i++) {
+                    f.n[i] = f.v[i] * k;
+                    f.hit[i] = r * f.v[i];
+                    f.a[i] = p[i] - f.hit[i];
+                    f.grow[i] = wide * f.n[i];
+                    f.b[i] = p[i] + f.grow[i];
+                    f.back[i] = -f.n[i];
+                    f.shift[i] = r * f.w[i];
+                    f.e[i] = p[6 + i] - f.shift[i];
+                }
+                if (func_00433940__00408664(f.a, f.b, f.hit, f.back[0], f.back[1], f.back[2], f.back[0] * f.e[0] + f.back[1] * f.e[1] + f.back[2] * f.e[2]) != 0) {
+                    f32 d2;
+                    f.gap[0] = f.hit[0] - f.a[0];
+                    f.gap[1] = f.hit[1] - f.a[1];
+                    f.gap[2] = f.hit[2] - f.a[2];
+                    d2 = f.gap[0] * f.gap[0] + f.gap[1] * f.gap[1] + f.gap[2] * f.gap[2];
+                    wide = *(f32 *)(shapes + 0x34);
+                    if (d2 < wide * wide) {
+                        t = 0.0f;
+                    } else {
+                        f32 far = EE_SQRT(d2) - wide;
+                        f.gap[0] = f.a[0] - p[0];
+                        f.gap[1] = f.a[1] - p[1];
+                        f.gap[2] = f.a[2] - p[2];
+                        t = EE_RSQRT(far, f.gap[0] * f.gap[0] + f.gap[1] * f.gap[1] + f.gap[2] * f.gap[2]);
+                        t = t * *(f32 *)(body + 0x14C);
+                    }
+                }
+            } else {
+                t = 0.0f;
+            }
+            if (t < first) {
+                f.body = body;
+                first = t;
+                copy_00408664(f.best, (s32 *)c);
+            }
+        }
+        found[14] = 0;
+        found[13] = 0;
+        f.when = D_0066236C__00408664;
+        if (func_00406708__00408664(body, shapes, shapes + 0x1C, *(s32 *)(shapes + 0x38), *(s32 *)(query + 0x54), &f.when, f.v, f.extra, *(f32 *)(query + 0xC), *(f32 *)(shapes + 0x18), 0) != 0) {
+            *(s32 *)(body + 0x168) = 1;
+            *(s32 *)(body + 0x164) = 1;
+            if (f.when < first) {
+                if (found[14] != 0 && *(s32 *)((u8 *)found[14] + 0x14) != 0) touch_00408664(body, (u8 *)found[14], (Pool_00408664 *)D_005F2360__00408664);
+                copy_00408664(f.best, found);
+                f.body = body;
+                first = f.when;
+            }
+        }
+        for (c = *(u8 **)(shapes + 0x38); c != 0; c = next) {
+            next = *(u8 **)c;
+            give_00408664((Pool_00408664 *)D_005E3CA8__00408664, c);
+        }
+        *(s32 *)(shapes + 0x38) = 0;
+        for (c = list; c != 0; c = next) {
+            next = *(u8 **)(c + 0x34);
+            give_00408664((Pool_00408664 *)D_005E3C80__00408664, c);
+        }
+        shapes += 0x3C;
+    }
+    *(f32 *)(query + 8) = first;
+    *(u8 **)(query + 0x10) = f.body;
+    copy_00408664((s32 *)(query + 0x14), f.best);
+    *(s32 *)(query + 0x50) = f.extra[0];
+    return shapes;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00408664);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 34/34 seeds, cover 1.00 */
