@@ -154,7 +154,129 @@ extern "C" void func_0038636C(void *arg0, s32 arg1) {
     func_00388E88__0038636C(*M2C_FIELD(D_005E20C0__0038636C, void ***, 0x50), &t, M2C_FIELD(arg0, s32 *, 0x1C), arg1, M2C_FIELD(arg0, s32 *, 0x20));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0034FD54__003863B4(void *, s32, s32, s32, s32, s32) __asm__("func_0034FD54");
+extern "C" void func_003861E0__003863B4(void *) __asm__("func_003861E0");
+extern "C" s32 func_00388830__003863B4(void *) __asm__("func_00388830");
+extern "C" void func_0039734C__003863B4(void *, s32) __asm__("func_0039734C");
+extern "C" void func_003973B8__003863B4(void *, s32) __asm__("func_003973B8");
+extern "C" void func_003975B0__003863B4(void *, void *) __asm__("func_003975B0");
+extern "C" void *func_003C7EA0__003863B4(s32) __asm__("func_003C7EA0");
+extern "C" void *func_003C7F50__003863B4(s32, s32) __asm__("func_003C7F50");
+extern "C" void func_00457AB0__003863B4(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void *D_005E2128__003863B4[] __asm__("D_005E2128");
+extern "C" f32 D_005E21A0__003863B4[][2] __asm__("D_005E21A0");
+extern "C" f32 D_0065601C__003863B4 __asm__("D_0065601C");
+extern "C" f32 D_00656020__003863B4 __asm__("D_00656020");
+extern "C" f32 D_00659EC4__003863B4 __asm__("D_00659EC4");
+
+/* a choice of buttons */
+struct Keys_003863B4 {
+    s32 how, pad, n8, nC, n10, n14, n18, n1C, n20;
+    f32 f24;
+    s16 h28, h2A;
+};
+static inline void fill_003863B4(Keys_003863B4 *k, s32 key) {
+    k->pad = 1;
+    k->how = 4;
+    k->nC = 0;
+    k->n10 = 0;
+    k->h2A = 0;
+    func_003973B8__003863B4(k, key);
+    k->n18 = 0;
+    k->n14 = 0;
+    k->n1C = 0;
+    k->h28 = 0;
+    k->f24 = D_00659EC4__003863B4;
+    k->n20 = 0;
+}
+static inline void bind_003863B4(Keys_003863B4 *to, Keys_003863B4 *k, s32 key) {
+    fill_003863B4(k, key);
+    func_003975B0__003863B4(to, k);
+    func_0039734C__003863B4(k, 2);
+}
+/* a line of text: its table sits behind its data */
+static inline void tell_003863B4(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+struct Work_003863B4 {
+    union {
+        Keys_003863B4 k;
+        f32 at[4];
+        s32 text[4];
+    } a;
+    s32 fill;
+    union {
+        u8 c[4];
+        s32 all;
+    } clear, grey;
+};
+/* sets up the cheat or credits screen: 500 empty places, six buttons and 29 lines of text */
+extern "C" void *func_003863B4(u8 *self) {
+    Work_003863B4 f __attribute__((aligned(16)));
+    Keys_003863B4 *keys = (Keys_003863B4 *)(self + 0x4EF0);
+    u8 **line = (u8 **)(self + 0x4E24), *p, *vt;
+    f32 one;
+    s32 i;
+
+    for (i = 0; i < 500; i++) {
+        p = self + 4 + i * 0x28;
+        *(s32 *)p = 0;
+        p[0x24] = 0;
+        func_003861E0__003863B4(p);
+    }
+    one = D_0065601C__003863B4;
+    for (i = 0; i < 6; i++) fill_003863B4(&keys[i], 0);
+    self[0x4FFA] = 0;
+    self[0x4FFB] = 0;
+    self[0x4FFC] = 0;
+    self[0x4FF8] = 0;
+    self[0x4FF9] = 0;
+    *(s32 *)(self + 0x4EDC) = 0;
+    *(s32 *)(self + 0x4EE0) = 0;
+    *(s32 *)(self + 0x4EE8) = 0;
+    *(s32 *)self = func_00388830__003863B4(func_003C7EA0__003863B4(0x100));
+    *(s32 *)(self + 0x4EE4) = -1;
+    self[0x4FFA] = 1;
+    *(s32 *)(self + 0x4EEC) = 0;
+    self[0x4FFB] = 0;
+    bind_003863B4(&keys[0], &f.a.k, 0xCD);
+    bind_003863B4(&keys[1], &f.a.k, 0xC1);
+    bind_003863B4(&keys[2], &f.a.k, 0xBE);
+    bind_003863B4(&keys[3], &f.a.k, 0xBD);
+    bind_003863B4(&keys[4], &f.a.k, 0xBC);
+    bind_003863B4(&keys[5], &f.a.k, 0xBA);
+    for (i = 0; i < 29; i++) {
+        p = (u8 *)func_003C7F50__003863B4(0x10, 0x110);
+        f.clear.c[0] = 0;
+        f.clear.c[1] = 0;
+        f.clear.c[2] = 0;
+        f.clear.c[3] = 0;
+        line[i] = func_0034FD54__003863B4(p, 1, 0, 0x20, 0x200, f.clear.all);
+        tell_003863B4(line[i], 0xD0, 1000);
+        f.grey.c[0] = 0xB4;
+        f.grey.c[1] = 0xB4;
+        f.grey.c[2] = 0xB4;
+        f.grey.c[3] = 0xFF;
+        tell_003863B4(line[i], 0x120, f.grey.all);
+        p = line[i];
+        vt = *(u8 **)(p + 0x4C);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0xBC))(p + *(s16 *)(vt + 0xB8), D_00656020__003863B4);
+        f.a.at[0] = D_005E21A0__003863B4[i][0];
+        f.a.at[2] = D_005E21A0__003863B4[i][1];
+        f.a.at[1] = one;
+        tell_003863B4(line[i], 0x1C0, (s32)f.a.at);
+        tell_003863B4(line[i], 0x280, 1);
+        func_00457AB0__003863B4(f.a.text, D_005E2128__003863B4[i], -1);
+        tell_003863B4(line[i], 0xF0, (s32)f.a.text);
+    }
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038600C", func_003863B4);
+#endif
 
 extern "C" M2C_UNK func_0038893C__00386A30(s32, M2C_UNK) __asm__("func_0038893C");
 extern "C" M2C_UNK func_0039734C__00386A30(void *, M2C_UNK) __asm__("func_0039734C");

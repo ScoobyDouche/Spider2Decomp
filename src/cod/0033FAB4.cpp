@@ -46,7 +46,195 @@ extern "C" void *func_0033FAB4(void *arg0, void *arg1, void *arg2, s32 arg3, s32
 INCLUDE_ASM("asm/nonmatchings/cod/0033FAB4", func_0033FAB4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 418/418 seeds, cover 0.92; arm 24/24 states, cover 0.54 (drafted by LLM) */
+extern "C" u8 *func_0033F9CC__0033FBD4(void *) __asm__("func_0033F9CC");
+extern "C" void *func_0033FAB4__0033FBD4(void *, void *, void *, void *, s32, s32) __asm__("func_0033FAB4");
+extern "C" void func_003B2608__0033FBD4(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_00419D04__0033FBD4(void *) __asm__("func_00419D04");
+extern "C" s32 func_00419D28__0033FBD4(void *) __asm__("func_00419D28");
+extern "C" void func_004F99C4__0033FBD4(void *, void *) __asm__("func_004F99C4");
+
+struct Frame_0033FBD4 {
+    u64 first[4];
+    u64 second[4];
+    s32 oldHandle;
+    s32 scan44;
+    s32 scan48;
+    s32 scan4C;
+    s32 newHandle;
+    s32 scan54;
+    u8 *node;
+    s32 flag800;
+};
+
+extern "C" s32 func_0033FBD4(void *self, void *arg, s32 index, s32 unused, s32 flags, f32 value)
+{
+    Frame_0033FBD4 frame;
+    u8 *base = (u8 *)self;
+    u8 *slots = base + 0xEC;
+    u8 *slot = slots + ((u32)index << 2);
+    u8 *obj;
+    u8 *newObj;
+    u8 *vt;
+    u8 *p;
+    u8 *q;
+    void *v5;
+    s32 i;
+    s32 reuse;
+    s32 upper;
+    s32 lower;
+
+    if (func_00419D28__0033FBD4(slot)) {
+        frame.oldHandle = *(s32 *)slot;
+        reuse = 0;
+        obj = func_00419D04__0033FBD4(&frame.oldHandle);
+        vt = *(u8 **)(obj + 0x70);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x54))(
+            frame.first, obj + *(s16 *)(vt + 0x50));
+        func_003B2608__0033FBD4(frame.second, (u8 *)arg + 0xC, 1);
+
+        for (i = 0; i < 4; ++i) {
+            if (frame.first[i] != frame.second[i])
+                break;
+        }
+
+        if (i == 4 && ((flags >> 1) & 1) == ((*(s32 *)(obj + 0x10) & 2) != 0)) {
+            vt = *(u8 **)(obj + 0x70);
+            reuse = ((s32 (*)(void *, void *, s32))*(u32 *)(vt + 0x6C))(
+                obj + *(s16 *)(vt + 0x68), &frame.oldHandle, 4) == 0;
+        }
+
+        if (reuse) {
+            if (flags & 8)
+                *(s32 *)(obj + 0x10) |= 8;
+            else
+                *(s32 *)(obj + 0x10) &= -9;
+
+            if (flags & 4)
+                *(s32 *)(obj + 0x10) |= 4;
+            else
+                *(s32 *)(obj + 0x10) &= -5;
+
+            return frame.oldHandle;
+        }
+
+        func_00419D04__0033FBD4(&frame.oldHandle);
+        obj = func_00419D04__0033FBD4(&frame.oldHandle);
+        vt = *(u8 **)(obj + 0x70);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0xBC))(
+            obj + *(s16 *)(vt + 0xB8), (void *)*(u32 *)(vt + 0xBC));
+    }
+
+    frame.node = func_0033F9CC__0033FBD4(base);
+    if (frame.node) {
+        func_0033FAB4__0033FBD4(frame.node, arg, 0, base, *(s32 *)(base + 4), flags);
+    }
+
+    frame.newHandle = *(s32 *)(frame.node + 0xC);
+    *(s32 *)slot = frame.newHandle;
+
+    lower = *(s32 *)(slots + 0x80);
+    if (index == lower) {
+        frame.flag800 = flags & 0x800;
+        *(s32 *)(slots + 0x80) = -1;
+
+        for (i = index - 1; i >= 0; --i) {
+            frame.scan44 = *(s32 *)(slots + ((u32)i << 2));
+            if (func_00419D28__0033FBD4(&frame.scan44)) {
+                obj = func_00419D04__0033FBD4(&frame.scan44);
+                p = *(u8 **)(obj + 0x7C);
+                q = *(u8 **)(p + 0xC);
+                if ((*(s32 *)(q + 0x34) & 0x1000000) == 0) {
+                    *(s32 *)(slots + 0x80) = i;
+                    goto updateNew;
+                }
+            }
+        }
+
+        upper = *(s32 *)(slots + 0x84);
+        if (upper >= 0) {
+            lower = *(s32 *)(slots + 0x80);
+            if (upper < lower) {
+                *(s32 *)(slots + 0x84) = -1;
+                for (i = lower + 1; i < 16; ++i) {
+                    frame.scan48 = *(s32 *)(slots + ((u32)i << 2));
+                    if (func_00419D28__0033FBD4(&frame.scan48)) {
+                        obj = func_00419D04__0033FBD4(&frame.scan48);
+                        p = *(u8 **)(obj + 0x7C);
+                        q = *(u8 **)(p + 0xC);
+                        if (*(s32 *)(q + 0x34) & 0x1000000) {
+                            *(s32 *)(slots + 0x84) = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        upper = *(s32 *)(slots + 0x84);
+        frame.flag800 = flags & 0x800;
+        if (index == upper) {
+            *(s32 *)(slots + 0x84) = -1;
+            for (i = index + 1; i < 16; ++i) {
+                frame.scan4C = *(s32 *)(slots + ((u32)i << 2));
+                if (func_00419D28__0033FBD4(&frame.scan4C)) {
+                    obj = func_00419D04__0033FBD4(&frame.scan4C);
+                    p = *(u8 **)(obj + 0x7C);
+                    q = *(u8 **)(p + 0xC);
+                    if (*(s32 *)(q + 0x34) & 0x1000000) {
+                        *(s32 *)(slots + 0x84) = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+updateNew:
+    newObj = func_00419D04__0033FBD4(&frame.newHandle);
+    v5 = (void *)0x01000000;
+
+    if ((*(s32 *)(*(u8 **)(*(u8 **)(newObj + 0x7C) + 0xC) + 0x34) & 0x1000000) == 0 &&
+        *(s32 *)(slots + 0x80) < index) {
+        upper = *(s32 *)(slots + 0x84);
+        *(s32 *)(slots + 0x80) = index;
+        if (upper < index) {
+            *(s32 *)(slots + 0x84) = -1;
+            for (i = index + 1; i < 16; ++i) {
+                frame.scan54 = *(s32 *)(slots + ((u32)i << 2));
+                if (func_00419D28__0033FBD4(&frame.scan54)) {
+                    obj = func_00419D04__0033FBD4(&frame.scan54);
+                    p = *(u8 **)(obj + 0x7C);
+                    v5 = p;
+                    q = *(u8 **)(p + 0xC);
+                    if (*(s32 *)(q + 0x34) & 0x1000000) {
+                        *(s32 *)(slots + 0x84) = i;
+                        break;
+                    }
+                }
+            }
+        }
+    } else if (*(s32 *)(*(u8 **)(*(u8 **)(newObj + 0x7C) + 0xC) + 0x34) & 0x1000000) {
+        upper = *(s32 *)(slots + 0x84);
+        if ((index < upper || upper == -1) &&
+            *(s32 *)(slots + 0x80) < index) {
+            *(s32 *)(slots + 0x84) = index;
+        }
+    }
+
+    vt = *(u8 **)(frame.node + 0x70);
+    ((void (*)(void *, void *, void *, f32))*(u32 *)(vt + 0xA4))(
+        frame.node + *(s16 *)(vt + 0xA0), v5, newObj, value);
+
+    if (frame.flag800)
+        func_004F99C4__0033FBD4(base + 0x180, base + 0x174);
+
+    return *(s32 *)(frame.node + 0xC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033FAB4", func_0033FBD4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 393/393 seeds, cover 0.95; arm 24/24 states, cover 0.43 (drafted by LLM) */

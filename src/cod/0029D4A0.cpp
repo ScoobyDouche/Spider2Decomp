@@ -193,7 +193,7 @@ extern "C" M2C_UNK func_003FD0FC__0029D7CC(void *, f32) __asm__("func_003FD0FC")
 extern "C" M2C_UNK func_00448F88__0029D7CC(M2C_UNK *, f32 *, s32, void *) __asm__("func_00448F88");
 
 extern "C" void func_0029D7CC(void *arg0, f32 fparg0) {
-    u8 _sm2f[0x70] __attribute__((aligned(16)));
+    u8 _sm2f[0x90] __attribute__((aligned(16)));
     f32 &sp0 = *(f32 *)(_sm2f + 0x0);
     s32 (&sp)[1] = *(s32 (*)[1])(_sm2f + 0x0);
     f32 &sp4 = *(f32 *)(_sm2f + 0x4);

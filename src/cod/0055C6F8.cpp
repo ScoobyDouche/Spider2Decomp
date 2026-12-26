@@ -5426,7 +5426,82 @@ extern "C" void func_00567288(u8 *self, f32 *axis, f32 *hinge, f32 *aim, f32 *re
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00567288);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0056C720__00567A6C(void *, void *, f32, f32) __asm__("func_0056C720");
+extern "C" f32 func_00584030__00567A6C(f32) __asm__("func_00584030");
+extern "C" f32 func_00584220__00567A6C(f32) __asm__("func_00584220");
+extern "C" f32 D_0067D31C__00567A6C __asm__("D_0067D31C");
+extern "C" f32 D_0067D320__00567A6C __asm__("D_0067D320");
+extern "C" f32 D_0067D324__00567A6C __asm__("D_0067D324");
+
+static inline void put_00567A6C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00567A6C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00567A6C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00567A6C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+struct Work_00567A6C {
+    f32 v[4], m[16], way[4], sum[4], x[4], y[4], z[4];
+};
+static inline void unit_00567A6C(f32 *to, f32 *tmp, f32 *v) {
+    f32 n = dot_00567A6C(v, v);
+    if (D_0067D31C__00567A6C < n) {
+        n = EE_RSQRT(D_0067D320__00567A6C, n);
+        times_00567A6C(tmp, v, n);
+    } else {
+        put_00567A6C(tmp, v);
+    }
+    put_00567A6C(to, tmp);
+}
+/* a direction, turned about an axis by its own length times so much */
+static inline void turned_00567A6C(f32 *to, Work_00567A6C *f, f32 *axis, f32 *v, f32 by) {
+    f32 n = EE_SQRT(dot_00567A6C(axis, axis)), k;
+    s32 i;
+    if (n < D_0067D324__00567A6C) {
+        for (i = 0; i < 16; i++) f->m[i] = i % 5 == 0 ? D_0067D320__00567A6C : 0.0f;
+    } else {
+        k = EE_DIV(D_0067D320__00567A6C, n);
+        times_00567A6C(f->way, axis, k);
+        n = n * by;
+        k = func_00584030__00567A6C(n);
+        func_0056C720__00567A6C(f->m, f->way, k, func_00584220__00567A6C(n));
+    }
+    times_00567A6C(f->x, f->m, v[0]);
+    times_00567A6C(f->y, f->m + 4, v[1]);
+    add_00567A6C(f->sum, f->x, f->y);
+    times_00567A6C(f->z, f->m + 8, v[2]);
+    add_00567A6C(f->way, f->sum, f->z);
+    unit_00567A6C(to, f->v, f->way);
+}
+/* sets a joint's limits: where it points, what it turns about, and how far each way */
+extern "C" void func_00567A6C(u8 *self, f32 *ahead, f32 *axis, f32 *up, f32 *v, f32 low, f32 high) {
+    Work_00567A6C f __attribute__((aligned(16)));
+    f32 *about = (f32 *)(self + 0xC4);
+    unit_00567A6C((f32 *)(self + 0xB8), f.v, ahead);
+    unit_00567A6C(about, f.v, axis);
+    unit_00567A6C((f32 *)(self + 0xE8), f.v, up);
+    *(s32 *)(self + 0x24) |= 0x20;
+    turned_00567A6C((f32 *)(self + 0xF4), &f, about, v, low);
+    turned_00567A6C((f32 *)(self + 0x100), &f, about, v, high);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00567A6C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

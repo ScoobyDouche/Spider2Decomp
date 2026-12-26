@@ -14,8 +14,9 @@ extern "C" M2C_UNK D_0066AE98__0047EEC0 __asm__("D_0066AE98");
 
 extern "C" s32 func_0047EEC0(s32 arg0, void *arg1) {
     s64 sp[4];
-    M2C_UNK sp20;
-    s8 sp3F;
+    s32 sp20_[8];                                            /* the copy fills 32 bytes */
+    M2C_UNK &sp20 = sp20_[0];
+    s8 &sp3F = ((s8 *)sp20_)[0x1F];
     s32 temp_2;
     void *temp_17;
     void *temp_3;

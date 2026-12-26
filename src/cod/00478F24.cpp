@@ -1447,7 +1447,7 @@ extern "C" s32 D_00608ED0__0047AE30 __asm__("D_00608ED0");
 
 extern "C" s32 func_0047AE30(s32, void *arg1) {
     f32 sp0;
-    s32 sp[1];
+    s32 sp[8];                                               /* a name: 32 bytes */
     f32 sp4;
     f32 sp8;
     M2C_UNK sp20[4];

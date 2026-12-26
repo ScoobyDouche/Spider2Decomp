@@ -201,15 +201,13 @@ extern "C" void **func_0041005C__001FC278(s32 *) __asm__("func_0041005C");
 extern "C" M2C_UNK D_005E26A8__001FC278 __asm__("D_005E26A8");
 
 extern "C" s32 func_001FC278(s32 arg0, s32 *arg1) {
-    f32 sp0;
-    f32 sp4;
-    f32 sp8;
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
+    struct {
+        f32 way[4], fall[4];                                 /* the callee fills the second vector */
+        s32 id[4];
+    } f __attribute__((aligned(16)));
+    f32 &sp0 = f.way[0], &sp4 = f.way[1], &sp8 = f.way[2];
+    f32 &sp10 = f.fall[0], &sp14 = f.fall[1], &sp18 = f.fall[2];
+    s32 &sp20 = f.id[0], &sp24 = f.id[1], &sp28 = f.id[2];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f20;

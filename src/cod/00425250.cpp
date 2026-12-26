@@ -17,14 +17,20 @@ extern "C" M2C_UNK D_00667080__00425250 __asm__("D_00667080");
 extern "C" M2C_UNK D_00667D88__00425250 __asm__("D_00667D88");
 
 extern "C" void func_00425250(void **arg0) {
-    M2C_UNK sp10;
-    struct { f32 x, y, z; } spv30;
-    struct { f32 x, y, z; } spv3C;
-    struct { f32 x, y, z; } spv48;
-    struct { f32 x, y, z; } spv54;
-    struct { f32 x, y, z; } spv60;
-    f32 sp6C;
-    s32 sp70;
+    struct {
+        s32 pad0[4], name[8];                                /* the name copy fills 32 bytes */
+        struct { f32 x, y, z; } v[5];
+        f32 sp6C;
+        s32 sp70, pad74[3];
+    } f __attribute__((aligned(16)));
+    M2C_UNK &sp10 = f.name[0];
+#define spv30 f.v[0]
+#define spv3C f.v[1]
+#define spv48 f.v[2]
+#define spv54 f.v[3]
+#define spv60 f.v[4]
+    f32 &sp6C = f.sp6C;
+    s32 &sp70 = f.sp70;
     M2C_UNK (*temp_5_2)(void *, M2C_UNK);
     s32 temp_16;
     void *temp_2;
@@ -109,6 +115,11 @@ extern "C" void func_00425250(void **arg0) {
     temp_3_5 = M2C_FIELD(temp_2, void **, 0);
     M2C_FIELD(temp_3_5, M2C_UNK (**)(void *), 0x5C)((void *)temp_2 + M2C_FIELD(temp_3_5, s16 *, 0x58));
 }
+#undef spv30
+#undef spv3C
+#undef spv48
+#undef spv54
+#undef spv60
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/00425250", func_00425250);
 #endif

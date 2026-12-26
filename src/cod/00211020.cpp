@@ -1,7 +1,151 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 623/623 seeds, cover 0.98; arm 24/24 states, cover 0.30 (drafted by LLM) */
+extern "C" u8 D_006385A0__00211020[] __asm__("D_006385A0");
+extern "C" u8 D_00638FB0__00211020[] __asm__("D_00638FB0");
+extern "C" u8 D_00638FC8__00211020[] __asm__("D_00638FC8");
+extern "C" u8 D_00638FE0__00211020[] __asm__("D_00638FE0");
+extern "C" u8 D_00638FF8__00211020[] __asm__("D_00638FF8");
+extern "C" u8 D_00639008__00211020[] __asm__("D_00639008");
+extern "C" f32 D_0063901C__00211020 __asm__("D_0063901C");
+extern "C" f32 D_00639020__00211020 __asm__("D_00639020");
+extern "C" void func_001C12CC__00211020(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" s32 func_00286BD8__00211020(void *) __asm__("func_00286BD8");
+extern "C" s32 func_00286E78__00211020(void *) __asm__("func_00286E78");
+extern "C" void func_0029B0CC__00211020(void *, s32) __asm__("func_0029B0CC");
+extern "C" s32 func_0029B1D0__00211020(void *) __asm__("func_0029B1D0");
+extern "C" s32 func_00302E54__00211020(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__00211020(void *) __asm__("func_0030AD58");
+extern "C" s32 func_00457AB0__00211020(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00211020(void *, s32) __asm__("func_00457DD0");
+
+extern "C" void func_00211020(void *arg0, s32 arg1, s32 arg2)
+{
+    u8 frame[0x30];
+    u8 *self = (u8 *)arg0;
+    u8 *vt;
+    u8 *obj;
+    u8 *actor;
+    u8 *name;
+    u8 *temp = frame + 0x10;
+    s32 checkSlope = 0;
+    s8 right;
+    s8 left;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+
+    if (!(*(s32 *)(obj + 0x08) & 0x200))
+        goto checkAir;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+
+    if (!*(u8 **)(obj + 0x44))
+        goto checkAir;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    actor = *(u8 **)(obj + 0x44);
+
+    if (*(s32 *)(actor + 0x0C) != 3)
+        goto checkAir;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    actor = *(u8 **)(obj + 0x44);
+
+    if (func_00286E78__00211020(actor))
+    {
+        name = D_00638FB0__00211020;
+        goto play;
+    }
+
+    if (!func_00286BD8__00211020(actor))
+        goto checkAir;
+
+    right = *(s8 *)(actor + 0x61C);
+    left = *(s8 *)(actor + 0x674);
+
+    if (right)
+    {
+        if (left && !func_0029B1D0__00211020(actor))
+        {
+            func_0029B0CC__00211020(actor, 1);
+            func_0029B0CC__00211020(actor, 0);
+        }
+
+        name = D_00638FC8__00211020;
+        temp = frame + 0x20;
+        goto play;
+    }
+
+    if (left)
+    {
+        name = D_00638FE0__00211020;
+        goto play;
+    }
+
+    vt = *(u8 **)(actor + 0x150);
+    if (!((s32 (*)(void *, s32, s32))*(u32 *)(vt + 0x244))(
+            actor + *(s16 *)(vt + 0x240), arg1, -1))
+    {
+        name = D_00639008__00211020;
+        goto play;
+    }
+
+    checkSlope = 1;
+
+checkAir:
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)(obj + 0x00);
+
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(obj + *(s16 *)(vt + 0x228)))
+    {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        vt = *(u8 **)(obj + 0x00);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(obj + *(s16 *)(vt + 0x230));
+
+        if (!func_00302E54__00211020(obj))
+        {
+            name = D_00639008__00211020;
+            goto play;
+        }
+    }
+
+    if (checkSlope)
+    {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+
+        if (*(s32 *)(obj + 0x08) & 0x10000000)
+            func_0030AD58__00211020(obj);
+
+        if (!(D_00639020__00211020 < *(f32 *)(*(u8 **)(obj + 0x30) + 0x14)))
+        {
+            name = D_00638FB0__00211020;
+            goto play;
+        }
+    }
+
+    name = D_00638FF8__00211020;
+
+play:
+    func_00457AB0__00211020(frame, name, -1);
+    func_00457AB0__00211020(temp, D_006385A0__00211020, -1);
+    func_001C12CC__00211020(self, frame, 7, temp, 0, 0, 0, D_0063901C__00211020, 1, 0);
+    func_00457DD0__00211020(temp, 2);
+    func_00457DD0__00211020(frame, 2);
+    *(s32 *)(self + 0x78) = arg2;
+    *(s32 *)(self + 0x74) = arg1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00211020", func_00211020);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: hand-fixed draft; eq PS2 cover 1.00, ARM pass (2026-12-18) */

@@ -1,7 +1,158 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 func_0029B270__0029C7BC(void *, void *, s32, s32) __asm__("func_0029B270");
+extern "C" void func_00305208__0029C7BC(void *, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00305208");
+extern "C" void func_003B2608__0029C7BC(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_00419D04__0029C7BC(void *) __asm__("func_00419D04");
+extern "C" void func_00457AB0__0029C7BC(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0029C7BC(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058C4C0__0029C7BC(void *, void *, s32) __asm__("func_0058C4C0");
+extern "C" void *D_005E0C78__0029C7BC[] __asm__("D_005E0C78");
+extern "C" void *D_005E0CA8__0029C7BC[] __asm__("D_005E0CA8");
+extern "C" u8 D_0063FC18__0029C7BC[] __asm__("D_0063FC18");
+extern "C" f32 D_00642EAC__0029C7BC __asm__("D_00642EAC");
+extern "C" f32 D_00642EB0__0029C7BC __asm__("D_00642EB0");
+extern "C" f32 D_00642EB4__0029C7BC __asm__("D_00642EB4");
+extern "C" f32 D_00642EB8__0029C7BC __asm__("D_00642EB8");
+extern "C" f32 D_00642EBC__0029C7BC __asm__("D_00642EBC");
+extern "C" f32 D_00642EC0__0029C7BC __asm__("D_00642EC0");
+extern "C" f32 D_00642EC4__0029C7BC __asm__("D_00642EC4");
+extern "C" f32 D_00642EC8__0029C7BC __asm__("D_00642EC8");
+extern "C" f32 D_00642ECC__0029C7BC __asm__("D_00642ECC");
+extern "C" f32 D_00642ED0__0029C7BC __asm__("D_00642ED0");
+extern "C" f32 D_00683080__0029C7BC[] __asm__("D_00683080");
+
+static inline u8 *call_0029C7BC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_0029C7BC(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline f32 dot_0029C7BC(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+/* a playing animation: its table sits behind its data */
+static inline f32 real_0029C7BC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x70);
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void set_0029C7BC(u8 *o, s32 slot, f32 x) {
+    u8 *vt = *(u8 **)(o + 0x70);
+    ((void (*)(void *, f32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline s32 over_0029C7BC(u8 *o) {
+    u8 *vt = *(u8 **)(o + 0x70);
+    return ((s32 (*)(void *))*(u32 *)(vt + 0x6C))(o + *(s16 *)(vt + 0x68));
+}
+/* the name an animation goes by on this body */
+static inline void called_0029C7BC(void **out, u8 *body, void *name) {
+    if (call_0029C7BC(body, 0x248) != 0) func_00305208__0029C7BC(out, call_0029C7BC(body, 0x250), name, 0, 0, 0, 0, 0, 0, 0, 0);
+    else func_00457AB0__0029C7BC(out, D_0063FC18__0029C7BC, -1);
+}
+struct Lean_0029C7BC {
+    s32 head, state;
+    f32 angle;
+    s32 part;
+    f32 goal;
+    s32 now, next;
+};
+struct Work_0029C7BC {
+    s32 pad0[8];
+    s32 one[8], two[8];
+    void *first[4], *second[4];
+    s32 id, id2;
+};
+#define LEFT_0029C7BC(top) k = (top) - deg; k = k * D_00642EBC__0029C7BC; blend = D_00642EC0__0029C7BC - k
+/* picks the two animations that lie either side of the way it leans, and moves along them */
+extern "C" void func_0029C7BC(Lean_0029C7BC *self, u8 *body, s32 part, f32 *push, f32 dt) {
+    Work_0029C7BC f __attribute__((aligned(16)));
+    void **names;
+    u8 *clip, *vt;
+    f32 x = dot_0029C7BC(push, D_00683080__0029C7BC), t = 0.0f, blend = 0.0f, deg, goal, k;
+    s32 up = D_00642EAC__0029C7BC < (x < 0.0f ? -x : x), fresh, was;
+
+    f.id = with_0029C7BC(body, 0x488, part);
+    clip = func_00419D04__0029C7BC(&f.id);
+    if (clip != 0) t = real_0029C7BC(clip, 0x10);
+    fresh = clip == 0 || over_0029C7BC(clip) != 0;
+    x = func_0029B270__0029C7BC(self, body, 0, 0);
+    self->part = 0;
+    self->angle = x;
+    deg = x * D_00642EB0__0029C7BC;
+    if (self->state != 1) return;
+    was = self->now;
+    if (up) {
+        self->next = 1;
+        self->now = 7;
+        self->part = 0;
+    } else if (D_00642EB4__0029C7BC <= deg) {
+        self->next = 1;
+        self->part = 0;
+        self->now = 7;
+        LEFT_0029C7BC(D_00642EB8__0029C7BC);
+    } else if (D_00642EC4__0029C7BC <= deg) {
+        self->now = 5;
+        self->part = 3;
+        self->next = 7;
+        LEFT_0029C7BC(D_00642EB4__0029C7BC);
+    } else if (D_00642EC8__0029C7BC <= deg) {
+        self->now = 3;
+        self->part = 2;
+        self->next = 5;
+        LEFT_0029C7BC(D_00642EC4__0029C7BC);
+    } else {
+        if (deg < 0.0f) deg = 0.0f;
+        self->part = 1;
+        self->next = 3;
+        self->now = 1;
+        LEFT_0029C7BC(D_00642EC8__0029C7BC);
+    }
+    if (was != self->now) fresh = 1;
+    if (fresh) {
+        names = up ? D_005E0CA8__0029C7BC : D_005E0C78__0029C7BC;
+        func_003B2608__0029C7BC(f.one, names[self->now], 1);
+        func_003B2608__0029C7BC(f.two, names[self->next], 1);
+        called_0029C7BC(f.first, body, f.one);
+        called_0029C7BC(f.second, body, f.two);
+        if (func_0058C4C0__0029C7BC(f.first[0], D_0063FC18__0029C7BC, 0x400) != 0 && func_0058C4C0__0029C7BC(f.second[0], D_0063FC18__0029C7BC, 0x400) != 0) {
+            vt = *(u8 **)body;
+            f.id2 = ((s32 (*)(void *, s32, void *, void *, s32, s32, f32, f32, f32))*(u32 *)(vt + 0x454))(
+                body + *(s16 *)(vt + 0x450), part, f.first, f.second, 0x205, -1, blend, t, D_00642ECC__0029C7BC);
+            clip = func_00419D04__0029C7BC(&f.id2);
+            if (clip != 0) set_0029C7BC(clip, 0x40, 0.0f);
+        } else {
+            with_0029C7BC(body, 0x470, part);
+            clip = 0;
+        }
+        func_00457DD0__0029C7BC(f.second, 2);
+        func_00457DD0__0029C7BC(f.first, 2);
+    } else {
+        if (clip == 0) return;
+        set_0029C7BC(clip, 0x80, blend);
+    }
+    if (clip == 0) return;
+    goal = self->goal;
+    x = real_0029C7BC(clip, 0x10);
+    x = EE_DIV(x, real_0029C7BC(clip, 0x30));
+    k = dt * D_00642ED0__0029C7BC;
+    if (goal < x) {
+        x = x - k;
+        if (x < goal) x = goal;
+    } else {
+        x = x + k;
+        if (goal < x) x = goal;
+    }
+    if (D_00642EC0__0029C7BC < x) x = D_00642EC0__0029C7BC;
+    if (x < 0.0f) x = 0.0f;
+    set_0029C7BC(clip, 0x18, real_0029C7BC(clip, 0x30) * x);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0029C7BC", func_0029C7BC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 39/39 seeds, cover 0.97; arm 24/24 states, cover 0.97 */

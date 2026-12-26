@@ -3,7 +3,133 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/00289CB4", func_00289CB4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0013E0E4__0028A21C(void *) __asm__("func_0013E0E4");
+extern "C" void *func_0013E174__0028A21C(void *) __asm__("func_0013E174");
+extern "C" void func_00236558__0028A21C(void *) __asm__("func_00236558");
+extern "C" void func_0025ADC0__0028A21C(void *, f32) __asm__("func_0025ADC0");
+extern "C" void func_0025FD94__0028A21C(void *) __asm__("func_0025FD94");
+extern "C" void func_0025FF20__0028A21C(void *) __asm__("func_0025FF20");
+extern "C" void func_0028B180__0028A21C(void *) __asm__("func_0028B180");
+extern "C" void func_002FB0C8__0028A21C(void *) __asm__("func_002FB0C8");
+extern "C" void func_002FE224__0028A21C(void *, s32) __asm__("func_002FE224");
+extern "C" void func_0030245C__0028A21C(void *, s32) __asm__("func_0030245C");
+extern "C" void func_0030368C__0028A21C(void *, void *) __asm__("func_0030368C");
+extern "C" void func_0030AD58__0028A21C(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__0028A21C(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_0030CE74__0028A21C(void *, s32) __asm__("func_0030CE74");
+extern "C" void func_003FCC74__0028A21C(void *) __asm__("func_003FCC74");
+extern "C" void func_00448F88__0028A21C(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__0028A21C(void *, void *, f32) __asm__("func_0044A548");
+extern "C" f32 D_00642190__0028A21C __asm__("D_00642190");
+extern "C" f32 D_00683080__0028A21C[] __asm__("D_00683080");
+extern "C" f32 D_00683090__0028A21C[] __asm__("D_00683090");
+extern "C" f32 D_006830A0__0028A21C[] __asm__("D_006830A0");
+
+static inline u8 *call_0028A21C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_0028A21C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_0028A21C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0028A21C(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Ray_0028A21C {
+    f32 from[3], to[3], hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, d, e, f;
+    s8 g[4];
+    s32 pad[3];
+};
+/* stops one of its sounds, trails or webs */
+static inline void stop_0028A21C(u8 *o) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x7C))(o + *(s16 *)(vt + 0x78), 0, 0);
+}
+static inline void clear_0028A21C(Ray_0028A21C *r) {
+    r->g[0] = 0;
+    r->g[1] = 0;
+    r->e = 0;
+    r->f = 0;
+    r->b = 0;
+    put_0028A21C(r->normal, D_00683090__0028A21C);
+    put_0028A21C(r->hit, D_006830A0__0028A21C);
+    put_0028A21C(r->hit2, D_006830A0__0028A21C);
+    put_0028A21C(r->normal2, D_00683090__0028A21C);
+    r->a = 0;
+    r->c = 0;
+    if (r->g[2] != 0) func_003FCC74__0028A21C(r);
+}
+#define BODY_0028A21C func_0013E0E4__0028A21C(self)
+#define POSE_0028A21C call_0028A21C(BODY_0028A21C, 0x230)
+/* puts the hero back to standing still: nothing playing, nothing held, facing the way they stand */
+extern "C" void func_0028A21C(u8 *self) {
+    f32 v[7][4] __attribute__((aligned(16)));                /* the last four are a matrix */
+    u8 *o;
+    f32 *m;
+    s32 i;
+
+    for (i = 0; i < 3; i++) stop_0028A21C(*(u8 **)(self + 0x1D4 + i * 0x10));
+    for (i = 0; i < 8; i++) stop_0028A21C(*(u8 **)(self + 0x240 + i * 0x40));
+    for (i = 0; i < 8; i++) {
+        func_0025ADC0__0028A21C(self + 0x40C + i * 0x3C, 0.0f);
+        stop_0028A21C(*(u8 **)(self + 0x43C + i * 0x3C));
+    }
+    for (i = 0; i < 2; i++) {
+        self[0x61C + i * 0x58] = 0;
+        stop_0028A21C(*(u8 **)(self + 0x638 + i * 0x58));
+        func_00236558__0028A21C(*(void **)(self + 0x640 + i * 0x58));
+    }
+    func_0028B180__0028A21C(self);
+    clear_0028A21C((Ray_0028A21C *)(self + 0x18CC));
+    clear_0028A21C((Ray_0028A21C *)(self + 0x1930));
+    put_0028A21C((f32 *)(self + 0x19A0), D_00683080__0028A21C);
+    put_0028A21C((f32 *)(self + 0x19AC), D_00683090__0028A21C);
+    *(s32 *)(self + 0x1A4C) = 0;
+    *(s32 *)(self + 0x1A48) = 0;
+    for (i = 0x1EC2; i <= 0x1EC6; i++) self[i] = 0;
+    self[0x1EC8] = 0;
+    self[0x1ED1] = 0;
+    for (i = 0x1EE2; i <= 0x1EEC; i++) self[i] = 0;
+    if (call_0028A21C(BODY_0028A21C, 0x228) != 0) {
+        if (*(s32 *)(POSE_0028A21C + 0xC) & 0x80000) func_0030245C__0028A21C(POSE_0028A21C, 0);
+        func_002FB0C8__0028A21C(POSE_0028A21C);
+        o = POSE_0028A21C;
+        v[0][0] = -D_00683080__0028A21C[0];
+        v[0][1] = -D_00683080__0028A21C[1];
+        v[0][2] = -D_00683080__0028A21C[2];
+        func_0030368C__0028A21C(o, v[0]);
+        *(s32 *)(POSE_0028A21C + 0xCC) = 0;
+        func_002FE224__0028A21C(POSE_0028A21C, 0);
+        o = POSE_0028A21C;
+        *(s32 *)(o + 0x148) = 0;
+        o[0x157] = 0;
+        o[0x156] = 0;
+    }
+    func_0025FF20__0028A21C(self);
+    func_0025FD94__0028A21C(self);
+    func_0030CE74__0028A21C(BODY_0028A21C, 0);
+    m = place_0028A21C(BODY_0028A21C);
+    put_0028A21C(v[0], m + 8);
+    put_0028A21C(v[1], v[0]);
+    put_0028A21C(v[2], D_00683080__0028A21C);
+    if (func_0044A548__0028A21C(v[1], v[2], D_00642190__0028A21C) != 0) {        /* lying down: up is ahead */
+        m = place_0028A21C(BODY_0028A21C);
+        put_0028A21C(v[0], m + 4);
+    }
+    func_00448F88__0028A21C(v[3], v[0], D_00683080__0028A21C, func_0013E174__0028A21C(self));
+    func_0030C9E8__0028A21C(BODY_0028A21C, v[3]);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00289CB4", func_0028A21C);
+#endif
 
 struct Unk0028A898_0;
 struct Unk0028A898_1;
