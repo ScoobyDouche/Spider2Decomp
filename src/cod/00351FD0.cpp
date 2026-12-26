@@ -1,7 +1,98 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00351FD0(s32 arg0, s32 arg1, s32 arg2)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+
+    if (*(s32 *)(self + 0x14) < 0) {
+        return;
+    }
+
+    obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+    vt = *(u8 **)(obj + 0x5C);
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0xE4))(obj + *(s16 *)(vt + 0xE0), arg2, arg1);
+
+    switch (arg1) {
+    case 0:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x74))(obj + *(s16 *)(vt + 0x70), arg2);
+        break;
+    case 1:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x7C))(obj + *(s16 *)(vt + 0x78), arg2);
+        break;
+    case 2:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x84))(obj + *(s16 *)(vt + 0x80), arg2);
+        break;
+    case 3:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x8C))(obj + *(s16 *)(vt + 0x88), arg2);
+        break;
+    case 4:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x94))(obj + *(s16 *)(vt + 0x90), arg2);
+        break;
+    case 5:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), arg2);
+        break;
+    case 6:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0), arg2);
+        break;
+    case 7:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xAC))(obj + *(s16 *)(vt + 0xA8), arg2);
+        break;
+    case 8:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xB4))(obj + *(s16 *)(vt + 0xB0), arg2);
+        break;
+    case 9:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xBC))(obj + *(s16 *)(vt + 0xB8), arg2);
+        break;
+    case 10:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xC4))(obj + *(s16 *)(vt + 0xC0), arg2);
+        break;
+    case 11:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xCC))(obj + *(s16 *)(vt + 0xC8), arg2);
+        break;
+    case 12:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xD4))(obj + *(s16 *)(vt + 0xD0), arg2);
+        break;
+    case 13:
+        obj = (u8 *)(*(u32 **)(self + 0xC))[*(s32 *)(self + 0x14)];
+        vt = *(u8 **)(obj + 0x5C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xDC))(obj + *(s16 *)(vt + 0xD8), arg2);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00351FD0", func_00351FD0);
+#endif
 
 extern "C" M2C_UNK func_003522BC__003522A0(void *, M2C_UNK) __asm__("func_003522BC");
 

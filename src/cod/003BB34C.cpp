@@ -380,7 +380,110 @@ extern "C" void func_003BB8FC(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB8FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001395AC__003BB9F8(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003BB9F8(s32) __asm__("func_00139810");
+extern "C" void *func_003BAB84__003BB9F8(void *) __asm__("func_003BAB84");
+extern "C" void *func_003BABC0__003BB9F8(void *) __asm__("func_003BABC0");
+extern "C" void func_003BC34C__003BB9F8(void *) __asm__("func_003BC34C");
+extern "C" void func_005728CC__003BB9F8(s32, s32) __asm__("func_005728CC");
+
+extern "C" void func_003BB9F8(void *self, s32 arg)
+{
+    u8 *obj = (u8 *)self;
+    s32 key = arg;
+    u8 *entry = (u8 *)func_003BABC0__003BB9F8(&key);
+
+    if (entry == 0) {
+        return;
+    }
+    if (*(s32 *)(entry + 0xC) == *(s32 *)obj) {
+        return;
+    }
+
+    u8 *old = (u8 *)func_003BAB84__003BB9F8(entry + 0xC);
+    u8 *list = obj + 0x20;
+
+    if (old != 0) {
+        u8 *oldList = old + 0x20;
+        u8 *it = (u8 *)*(u32 *)*(u32 *)(oldList + 4);
+        u8 *end = (u8 *)*(u32 *)(oldList + 4);
+        while (it != end) {
+            u8 *next = (u8 *)*(u32 *)it;
+            if (key == *(s32 *)(it + 8)) {
+                u8 *after = (u8 *)*(u32 *)it;
+                u8 *before = (u8 *)*(u32 *)(it + 4);
+                *(u32 *)before = (u32)after;
+                *(u32 *)(after + 4) = (u32)before;
+                if (it != 0) {
+                    func_001395AC__003BB9F8(it, 0xC);
+                }
+            }
+            it = next;
+        }
+    }
+
+    s32 count = 0;
+    u8 *head = (u8 *)*(u32 *)(list + 4);
+    u8 *p = (u8 *)*(u32 *)head;
+    while (p != head) {
+        p = (u8 *)*(u32 *)p;
+        count++;
+    }
+
+    if ((u32)count >= 0x10) {
+        u8 *end2 = (u8 *)*(u32 *)(list + 4);
+        u8 *cur = (u8 *)*(u32 *)end2;
+        while (cur != end2) {
+            if (func_003BABC0__003BB9F8(cur + 8) != 0) {
+                cur = (u8 *)*(u32 *)cur;
+            } else {
+                u8 *after = (u8 *)*(u32 *)cur;
+                u8 *before = (u8 *)*(u32 *)(cur + 4);
+                *(u32 *)before = (u32)after;
+                *(u32 *)(after + 4) = (u32)before;
+                if (cur != 0) {
+                    func_001395AC__003BB9F8(cur, 0xC);
+                }
+                cur = after;
+            }
+        }
+    }
+
+    s32 count2 = 0;
+    u8 *head2 = (u8 *)*(u32 *)(list + 4);
+    u8 *q = (u8 *)*(u32 *)head2;
+    while (q != head2) {
+        q = (u8 *)*(u32 *)q;
+        count2++;
+    }
+
+    if ((u32)count2 < 0x10) {
+        u8 *pos = (u8 *)*(u32 *)(list + 4);
+        u8 *node = (u8 *)func_00139810__003BB9F8(0xC);
+        if (node + 8 != 0) {
+            *(s32 *)(node + 8) = key;
+        }
+        u8 *prev = (u8 *)*(u32 *)(pos + 4);
+        *(u32 *)node = (u32)pos;
+        *(u32 *)(node + 4) = (u32)prev;
+        *(u32 *)prev = (u32)node;
+        *(u32 *)(pos + 4) = (u32)node;
+
+        s32 value = *(s32 *)obj;
+        s32 handle = *(s32 *)(entry + 4);
+        *(s32 *)(entry + 0xC) = value;
+        if (handle != -1) {
+            func_005728CC__003BB9F8(handle, *(s32 *)(obj + 4));
+        }
+    } else {
+        func_003BC34C__003BB9F8(entry);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BB34C", func_003BB9F8);
+#endif
 
 extern "C" M2C_UNK func_005727BC(s32, void *);
 

@@ -1045,7 +1045,95 @@ extern "C" void func_004DD434(void *arg0, s32 arg1, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD434);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_004D34D4__004DD4C8(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" u8 D_00677D40__004DD4C8[] __asm__("D_00677D40");
+extern "C" u8 D_00677E58__004DD4C8[] __asm__("D_00677E58");
+
+extern "C" void func_004DD4C8(s32 unused, s32 count, void *dstArg, void *srcAArg, void *srcBArg, f32 t)
+{
+    u8 *dst = (u8 *)dstArg;
+    u8 *srcA = (u8 *)srcAArg;
+    u8 *srcB = (u8 *)srcBArg;
+    f32 weightB = t;
+    f32 weightA = *(f32 *)D_00677D40__004DD4C8 - weightB;
+
+    while (count != 0) {
+        u8 *old = *(u8 **)dst;
+        if (old != 0) {
+            if (--*(s32 *)old == 0) {
+                u8 *vt = *(u8 **)(old + 4);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0xC))(old + *(s16 *)(vt + 8), 3);
+            }
+        }
+
+        u8 *a = *(u8 **)srcA;
+        u8 *b = *(u8 **)srcB;
+        s32 numA;
+        s32 numB;
+
+        if (a != 0) {
+            u8 *vt = *(u8 **)(a + 4);
+            numA = ((s32 (*)(void *))*(u32 *)(vt + 0x24))(a + *(s16 *)(vt + 0x20));
+        } else {
+            weightA = 0.0f;
+            numA = 0;
+            weightB = *(f32 *)D_00677D40__004DD4C8;
+        }
+
+        if (b != 0) {
+            u8 *vt = *(u8 **)(b + 4);
+            numB = ((s32 (*)(void *))*(u32 *)(vt + 0x24))(b + *(s16 *)(vt + 0x20));
+        } else {
+            weightB = 0.0f;
+            numB = 0;
+            weightA = *(f32 *)D_00677D40__004DD4C8;
+        }
+
+        count--;
+        s32 total = numA + numB;
+        srcA += 4;
+        u8 *result = (u8 *)func_004D34D4__004DD4C8(total * 8 + 0xC, 4, 0);
+        srcB += 4;
+        *(s32 *)(result + 8) = total;
+        *(s32 *)(result + 0) = 1;
+        *(u8 **)(result + 4) = D_00677E58__004DD4C8;
+
+        s32 i;
+        s32 n = 0;
+        u8 *out = result;
+        for (i = 0; i < numA; i++) {
+            u8 *vt = *(u8 **)(a + 4);
+            n++;
+            s32 *item = ((s32 *(*)(void *, s32))*(u32 *)(vt + 0x2C))(a + *(s16 *)(vt + 0x28), i);
+            *item = *item + 1;
+            *(s32 **)(out + 0x10) = item;
+            vt = *(u8 **)(a + 4);
+            f32 w = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x34))(a + *(s16 *)(vt + 0x30), i);
+            *(f32 *)(out + 0xC) = w * weightA;
+            out += 8;
+        }
+
+        out = result + n * 8;
+        for (i = 0; i < numB; i++) {
+            u8 *vt = *(u8 **)(b + 4);
+            s32 *item = ((s32 *(*)(void *, s32))*(u32 *)(vt + 0x2C))(b + *(s16 *)(vt + 0x28), i);
+            *item = *item + 1;
+            *(s32 **)(out + 0x10) = item;
+            vt = *(u8 **)(b + 4);
+            f32 w = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x34))(b + *(s16 *)(vt + 0x30), i);
+            *(f32 *)(out + 0xC) = w * weightB;
+            out += 8;
+        }
+
+        *(u8 **)dst = result;
+        dst += 4;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004DAD0C", func_004DD4C8);
+#endif
 
 extern "C" void func_004DD740(void) {
 }

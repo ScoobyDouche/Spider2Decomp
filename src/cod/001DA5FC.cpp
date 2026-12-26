@@ -109,7 +109,114 @@ extern "C" f32 func_001DA5FC(u8 *self, f32 arg1)
 INCLUDE_ASM("asm/nonmatchings/cod/001DA5FC", func_001DA5FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 *func_00159BD0__001DA8E8(void *) __asm__("func_00159BD0");
+extern "C" s32 func_00302E54__001DA8E8(void *) __asm__("func_00302E54");
+extern "C" u8 *func_00419D04__001DA8E8(void *) __asm__("func_00419D04");
+
+extern "C" void func_001DA8E8(void *self, f32 dt)
+{
+    u8 *obj = (u8 *)self;
+    u8 *vt;
+    u8 *p;
+    u8 *pvt;
+    u8 *r;
+    u8 *s;
+    u8 *svt;
+    u8 *evt;
+    s32 flags;
+    s32 found;
+    s32 i;
+    s32 handle;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68));
+    pvt = *(u8 **)p;
+    if (((s32 (*)(void *))*(u32 *)(pvt + 0x22C))(p + *(s16 *)(pvt + 0x228)) == 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68));
+    pvt = *(u8 **)p;
+    r = ((u8 *(*)(void *))*(u32 *)(pvt + 0x234))(p + *(s16 *)(pvt + 0x230));
+    if (func_00302E54__001DA8E8(r) != 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60));
+    flags = *(s32 *)(p + 0x18);
+    found = 0;
+    if ((flags & 0x8000) || (flags & 0x4000))
+        found = 1;
+    if (found != 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68));
+    pvt = *(u8 **)p;
+    r = ((u8 *(*)(void *))*(u32 *)(pvt + 0x234))(p + *(s16 *)(pvt + 0x230));
+    if ((*(s32 *)(r + 0xC) & 0x4) == 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60));
+    pvt = *(u8 **)p;
+    if (((s32 (*)(void *))*(u32 *)(pvt + 0x4A4))(p + *(s16 *)(pvt + 0x4A0)) != 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60));
+    pvt = *(u8 **)p;
+    if (((s32 (*)(void *))*(u32 *)(pvt + 0x2DC))(p + *(s16 *)(pvt + 0x2D8)) != 0)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60));
+    if (*(s32 *)(p + 0x1C) & 0x200000)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    p = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(obj + *(s16 *)(vt + 0x60));
+    if (*(s32 *)(p + 0x1C) & 0x2000000)
+        goto reset;
+
+    vt = *(u8 **)(obj + 0x10);
+    i = 15;
+    s = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68));
+    do {
+        svt = *(u8 **)s;
+        handle = ((s32 (*)(void *, s32))*(u32 *)(svt + 0x48C))(s + *(s16 *)(svt + 0x488), i);
+        r = func_00419D04__001DA8E8(&handle);
+        if (r != 0) {
+            evt = *(u8 **)(r + 0x70);
+            ((void (*)(void *))*(u32 *)(evt + 0x6C))(r + *(s16 *)(evt + 0x68));
+        }
+        i--;
+    } while (i >= 0);
+
+    *(f32 *)(obj + 0x58) = *(f32 *)(obj + 0x58) + dt;
+    if ((*(s32 *)(obj + 0x18) >> 3) & 1) {
+        r = func_00159BD0__001DA8E8(obj);
+        if (*(f32 *)(obj + 0x5C) < *(f32 *)(r + 0x4))
+            goto update;
+        return;
+    }
+    goto update;
+
+reset:
+    flags = *(s32 *)(obj + 0x18);
+    *(s32 *)(obj + 0x58) = 0;
+    if ((flags >> 3) & 1)
+        return;
+
+update:
+    r = func_00159BD0__001DA8E8(obj);
+    *(f32 *)(obj + 0x5C) = *(f32 *)(r + 0x4);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001DA5FC", func_001DA8E8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 20/20 seeds, cover 0.79 */

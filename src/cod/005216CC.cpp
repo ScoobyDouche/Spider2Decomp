@@ -1238,7 +1238,115 @@ extern "C" s32 func_005257E4(s32 arg0) {
     return ~M2C_FIELD(b + arg0 * 0xC0, s32 *, 0xB8) != 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00526270__00525808(void *) __asm__("func_00526270");
+extern "C" s32 func_00526374__00525808(void) __asm__("func_00526374");
+extern "C" s32 func_0057CA58__00525808(void *, s32, s32) __asm__("func_0057CA58");
+extern "C" void func_0057CAA8__00525808(void *) __asm__("func_0057CAA8");
+extern "C" s32 func_0057CB28__00525808(void *) __asm__("func_0057CB28");
+extern "C" void func_00583580__00525808(s32, s32) __asm__("func_00583580");
+extern "C" u8 D_006121D8__00525808[] __asm__("D_006121D8");
+extern "C" u8 *D_00612358__00525808 __asm__("D_00612358");
+extern "C" s32 D_00612364__00525808 __asm__("D_00612364");
+extern "C" s32 D_0060A4E4__00525808 __asm__("D_0060A4E4");
+extern "C" s32 D_0061235C__00525808 __asm__("D_0061235C");
+
+extern "C" s32 func_00525808(s32 a0) {
+    u8 *p = D_006121D8__00525808 + a0 * 0xC0;
+    s32 state = *(s32 *)(p + 0xB0);
+
+    if (state != 1 && state != 3) {
+        return 4;
+    }
+
+    if (*(s32 *)(p + 0x98) == *(s32 *)(p + 0x94) && *(s32 *)(p + 0xA4) == 0) {
+        func_00526270__00525808(p);
+        return 1;
+    }
+
+    D_00612358__00525808 = p;
+    s32 count = *(s32 *)(p + 0xA8) + 1;
+    s32 mode = *(s32 *)(p + 0x38);
+    *(s32 *)(p + 0xA8) = count;
+
+    if (mode != 0) {
+        s32 r;
+        u8 *obj;
+        D_0060A4E4__00525808 = 1;
+        if (*(s32 *)(p + 0x3C) != 0) {
+            obj = p + 0x40;
+            r = func_0057CA58__00525808(obj, *(s32 *)(p + 0x10), *(s32 *)(p + 0x88));
+            D_00612364__00525808 = 1;
+        } else {
+            obj = p + 0x40;
+            r = func_0057CA58__00525808(obj, *(s32 *)(*(u8 **)(p + 0x24) + 0xA0), *(s32 *)(p + 0x88));
+        }
+        D_0060A4E4__00525808 = 0;
+        if (r < 0) {
+            *(s32 *)(p + 0xB0) = -1;
+            return -1;
+        }
+        func_00526270__00525808(p);
+        if (func_0057CB28__00525808(obj) == 0) {
+            return 0;
+        }
+        func_0057CAA8__00525808(obj);
+        *(s32 *)(p + 0xA8) = 0;
+    } else {
+        if (count == 1) {
+            *(volatile u32 *)0x1000B000 = 0;
+            *(volatile u32 *)0x1000B400 = 0;
+            *(volatile u32 *)0x10002010 = 0x40000000;
+            func_00583580__00525808(0, 0);
+            *(volatile u32 *)0x10002000 = 0;
+            func_00583580__00525808(0, 0);
+            s32 idx = *(s32 *)(p + 0x98);
+            *(volatile u32 *)0x1000B410 = (*(u32 *)(p + idx * 4 + 0x14) & 0x0FFFFFFF) + 0x10;
+            *(volatile u32 *)0x1000B420 = 0x3FFF;
+            *(volatile u32 *)0x1000B400 = 0x101;
+            s32 next = *(s32 *)(p + 0x98);
+            *(s32 *)(p + 0xA4) = 0;
+            *(s32 *)(p + 0x98) = (next + 1) & 3;
+        }
+
+        s32 size = (*(s32 *)(p + 0x0) * *(s32 *)(p + 0x4)) >> 8;
+        s32 flag = *(s32 *)(p + 0x3C);
+        *(s32 *)(p + 0x88) = size;
+
+        if (flag != 0) {
+            D_00612364__00525808 = 1;
+        } else {
+            s32 n = 0x380;
+            if (size < 0x381) {
+                n = size;
+            }
+            *(s32 *)(p + 0x88) = size - n;
+            s32 r = func_00526374__00525808();
+            *(volatile u32 *)0x10002010 = (r & -5) << 16;
+            *(volatile u32 *)0x10002000 = (((r >> 2) & 1) << 24) | 0x10010000;
+            u32 addr = *(u32 *)(*(u8 **)(p + 0x24) + 0xA0);
+            *(volatile u32 *)0x1000B010 = addr & 0x0FFFFFFF;
+            *(volatile u32 *)0x1000B020 = n << 6;
+            *(volatile u32 *)0x1000B000 = 0x100;
+            D_0061235C__00525808 = addr + (n << 10);
+        }
+
+        func_00526270__00525808(p);
+        if (*(s32 *)(p + 0xA8) != *(s32 *)(p + 0xAC)) {
+            return 0;
+        }
+        *(s32 *)(p + 0xA8) = 0;
+    }
+
+    if (*(s32 *)(p + 0xB0) == 1) {
+        *(s32 *)(p + 0xB0) = 0;
+    }
+    return 3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525808);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525AEC);
 

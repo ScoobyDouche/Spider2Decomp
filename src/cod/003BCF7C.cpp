@@ -904,7 +904,88 @@ extern "C" void func_003BE638(Unk003BE638_0* a4) {
 extern "C" void func_003BE65C(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003BE638__003BE664(void *) __asm__("func_003BE638");
+extern "C" u8 *func_003D8D30__003BE664(u8 *) __asm__("func_003D8D30");
+extern "C" void func_003D8D44__003BE664(u8 *, u8 *, u8 *, s32) __asm__("func_003D8D44");
+
+struct UnalignedWord_003BE664 {
+    s32 value;
+} __attribute__((packed));
+
+extern "C" void func_003BE664(u8 *obj, u8 *base, u8 *offset, s32 arg)
+{
+    u8 *p;
+    u8 *entry;
+    u8 *item;
+    s32 count;
+    s32 size;
+    s32 i;
+    u32 j;
+    s32 pos;
+
+    func_003BE638__003BE664(obj);
+    *(s32 *)(obj + 0x00) = arg;
+    *(u8 **)(obj + 0x04) = base;
+    func_003D8D44__003BE664(base, base, offset, arg);
+
+    p = *(u8 **)(obj + 0x04);
+    if (((UnalignedWord_003BE664 *)p)->value == 0)
+        *(u8 **)(obj + 0x04) = 0;
+
+    p = base + *(s32 *)offset;
+    count = *(s32 *)p;
+    p += 4;
+    *(s32 *)(obj + 0x08) = count;
+    *(u8 **)(obj + 0x0C) = p;
+    size = (u32)count << 5;
+    p += size;
+    *(s32 *)offset += 4 + size;
+
+    count = *(s32 *)p;
+    p += 4;
+    *(u8 **)(obj + 0x14) = p;
+    size = (u32)count * 0x44;
+    *(s32 *)(obj + 0x10) = count;
+    p += size;
+    *(s32 *)offset += 4 + size;
+
+    count = *(s32 *)p;
+    p += 4;
+    *(u8 **)(obj + 0x1C) = p;
+    size = (u32)count << 6;
+    *(s32 *)(obj + 0x18) = count;
+    *(s32 *)offset += 4 + size;
+
+    for (i = 0; i < *(s32 *)(obj + 0x18); i++) {
+        pos = (u32)i << 6;
+        entry = *(u8 **)(obj + 0x1C) + pos;
+        *(u8 **)(entry + 0x30) = *(u8 **)(obj + 0x14)
+            + (u32)*(s32 *)(entry + 0x30) * 0x44;
+
+        entry = *(u8 **)(obj + 0x1C) + pos;
+        for (j = 0; j < (u32)*(s32 *)(entry + 0x24); j++) {
+            item = *(u8 **)(entry + 0x30) + j * 0x44;
+            *(u8 **)(item + 0x10) = *(u8 **)(obj + 0x0C)
+                + ((u32)*(s32 *)(item + 0x10) << 5);
+            entry = *(u8 **)(obj + 0x1C) + pos;
+        }
+    }
+
+    pos = 0;
+    for (i = 0; i < *(s32 *)(obj + 0x18); i++) {
+        p = func_003D8D30__003BE664(*(u8 **)(obj + 0x04)) + pos;
+        entry = *(u8 **)(obj + 0x1C) + ((u32)i << 6);
+        ((UnalignedWord_003BE664 *)(p + 0x48))->value = (s32)entry;
+        entry = *(u8 **)(obj + 0x1C) + ((u32)i << 6);
+        *(u8 **)(entry + 0x28) = p;
+        pos += 0x4C;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BCF7C", func_003BE664);
+#endif
 
 struct Unk003BE84C_0;
 struct Unk003BE84C_0 {

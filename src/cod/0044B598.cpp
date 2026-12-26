@@ -1110,7 +1110,86 @@ block_10:
     return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_0044D92C__0044D9C4(void *) __asm__("func_0044D92C");
+extern "C" s32 func_0044F0CC__0044D9C4(void *, s32) __asm__("func_0044F0CC");
+
+extern "C" void func_0044D9C4(u8 *self, u8 *buf, s32 *size, u8 *ctx)
+{
+    if (buf != 0) {
+        u8 *data = buf + 0x18;
+        *(u8 **)(buf + 0x0) = data;
+        s32 n1 = *(s32 *)(self + 0x4);
+        s32 base1 = *(s32 *)(self + 0x0);
+        *(s32 *)(buf + 0x8) = base1 + (n1 << 2);
+        s32 n2 = *(s32 *)(self + 0xC);
+        s32 base2 = *(s32 *)(self + 0x8);
+        *(s32 *)(buf + 0x10) = base2 + (n2 << 2);
+        s32 c = *(s32 *)(self + 0xC);
+        s32 b = *(s32 *)(self + 0x4);
+        *size = (s32)(data + ((b + c) << 3)) - (s32)buf;
+        return;
+    }
+
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < *(s32 *)(self + 0x4); i++) {
+        s32 v = *(s32 *)(*(u8 **)(self + 0x0) + i * 4);
+        u8 *p = **(u8 ***)(ctx + 0x8);
+        if (v < 0) {
+            v = -v;
+            p = **(u8 ***)(ctx + 0x0);
+        }
+        for (j = v - 1; j > 0; j--) {
+            p += func_0044D92C__0044D9C4(p);
+        }
+        *(u8 **)(*(u8 **)(self + 0x0) + i * 4) = p;
+        u8 **r = (u8 **)func_0044F0CC__0044D9C4(*(u8 **)(*(u8 **)(self + 0x0) + i * 4), 1);
+        s32 k = 0;
+        if (r[0] != self) {
+            for (k = 1; k < 4; k++) {
+                if (r[k] == self) {
+                    break;
+                }
+            }
+        }
+        if (k < 4) {
+            *(u8 **)(*(u8 **)(*(u8 **)(self + 0x0) + i * 4) + 0x68) = self;
+        }
+    }
+
+    for (i = 0; i < *(s32 *)(self + 0xC); i++) {
+        s32 v = *(s32 *)(*(u8 **)(self + 0x8) + i * 4);
+        u8 *p = **(u8 ***)(ctx + 0x8);
+        if (v < 0) {
+            v = -v;
+            p = **(u8 ***)(ctx + 0x0);
+        }
+        for (j = v - 1; j > 0; j--) {
+            p += func_0044D92C__0044D9C4(p);
+        }
+        *(u8 **)(*(u8 **)(self + 0x8) + i * 4) = p;
+    }
+
+    s32 total = *(s32 *)(self + 0x4) + *(s32 *)(self + 0xC);
+    for (i = 0; i < total; i++) {
+        s32 v = *(s32 *)(*(u8 **)(self + 0x10) + i * 4);
+        u8 *p = **(u8 ***)(ctx + 0x8);
+        if (v < 0) {
+            v = -v;
+            p = **(u8 ***)(ctx + 0x0);
+        }
+        for (j = v - 1; j > 0; j--) {
+            p += func_0044D92C__0044D9C4(p);
+        }
+        *(u8 **)(*(u8 **)(self + 0x10) + i * 4) = p;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044B598", func_0044D9C4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.81 */

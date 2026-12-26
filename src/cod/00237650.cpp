@@ -244,7 +244,108 @@ block_6:
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_00103228__00238610(void *) __asm__("func_00103228");
+extern "C" s32 func_002F7358__00238610(s32, s32, f32, f32, f32, f32, f32) __asm__("func_002F7358");
+extern "C" s32 func_00399968__00238610(void *) __asm__("func_00399968");
+extern "C" s32 func_003AA328__00238610(s32) __asm__("func_003AA328");
+extern "C" void *func_003BABC0__00238610(void *) __asm__("func_003BABC0");
+extern "C" s32 D_005E2710__00238610 __asm__("D_005E2710");
+
+extern "C" s32 func_00238610(void *self, void *arg1, void *arg2, void *arg3)
+{
+    u8 *p = (u8 *)self;
+    u8 *q = (u8 *)arg1;
+    u64 *key = (u64 *)arg2;
+    s32 *out = (s32 *)arg3;
+    s32 handle = 0;
+    u8 *obj;
+    u8 *vt;
+
+    obj = *(u8 **)(p + 0x14);
+    if (obj != 0) {
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x2D4))(obj + *(s16 *)(vt + 0x2D0)) != 0) {
+            obj = *(u8 **)(p + 0x14);
+            vt = *(u8 **)obj;
+            if (func_00103228__00238610((void *)((s32 (*)(void *))*(u32 *)(vt + 0x2D4))(obj + *(s16 *)(vt + 0x2D0))) == 0
+                && func_003AA328__00238610(D_005E2710__00238610) == 0) {
+                obj = *(u8 **)(q + 0x6C);
+                vt = *(u8 **)obj;
+                if (((s32 (*)(void *))*(u32 *)(vt + 0x1C))(obj + *(s16 *)(vt + 0x18)) != 0) {
+                    obj = *(u8 **)(*(u8 **)(p + 0x14) + 4);
+                    vt = *(u8 **)obj;
+                    if (((s32 (*)(void *))*(u32 *)(vt + 0x1C))(obj + *(s16 *)(vt + 0x18)) != 0) {
+                        obj = *(u8 **)(q + 0x6C);
+                        vt = *(u8 **)obj;
+                        s32 first = ((s32 (*)(void *))*(u32 *)(vt + 0x24))(obj + *(s16 *)(vt + 0x20));
+
+                        obj = *(u8 **)(*(u8 **)(p + 0x14) + 4);
+                        vt = *(u8 **)obj;
+                        u8 *info = (u8 *)((s32 (*)(void *))*(u32 *)(vt + 0x24))(obj + *(s16 *)(vt + 0x20));
+
+                        u8 *table = *(u8 **)(info + 0x3C);
+                        s32 second = 0;
+                        if (table != 0) {
+                            u8 *map = *(u8 **)(table + 0x10);
+                            u8 *y = *(u8 **)(map + 4);
+                            u8 *x = *(u8 **)(y + 4);
+                            u32 i;
+                            s32 less;
+
+                            while (x != 0) {
+                                u64 *nodeKey = (u64 *)(x + 0x10);
+                                less = 0;
+                                for (i = 0; i < 4; i++) {
+                                    if (nodeKey[i] != key[i]) {
+                                        less = nodeKey[i] < key[i];
+                                        break;
+                                    }
+                                }
+                                if (!less) {
+                                    y = x;
+                                    x = *(u8 **)(x + 8);
+                                } else {
+                                    x = *(u8 **)(x + 0xC);
+                                }
+                            }
+
+                            u8 *end = *(u8 **)(map + 4);
+                            if (y != end) {
+                                u64 *nodeKey = (u64 *)(y + 0x10);
+                                less = 0;
+                                for (i = 0; i < 4; i++) {
+                                    if (key[i] != nodeKey[i]) {
+                                        less = key[i] < nodeKey[i];
+                                        break;
+                                    }
+                                }
+                                if (less) {
+                                    y = end;
+                                }
+                            }
+
+                            if (y != *(u8 **)(*(u8 **)(table + 0x10) + 4)) {
+                                second = func_00399968__00238610(*(void **)(y + 0x30));
+                            }
+                        }
+
+                        handle = func_002F7358__00238610(first, second, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f);
+                    }
+                }
+            }
+        }
+    }
+
+    if (out != 0) {
+        *out = handle;
+    }
+    return func_003BABC0__00238610(&handle) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238610);
+#endif
 
 struct E_00238870 { char d[0xF0]; };
 struct AIB_00238870 {

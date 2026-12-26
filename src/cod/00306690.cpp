@@ -330,7 +330,168 @@ extern "C" void func_00306C20(int param_1)
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 624/624 seeds, cover 0.97; arm 24/24 states, cover 0.12 (drafted by LLM) */
+extern "C" u8 *D_005E197C__00306C84 __asm__("D_005E197C");
+extern "C" u8 *D_005E1978__00306C84 __asm__("D_005E1978");
+extern "C" u8 *D_005E2710__00306C84 __asm__("D_005E2710");
+extern "C" f32 D_0064831C__00306C84 __asm__("D_0064831C");
+extern "C" void func_00338EBC__00306C84(void *, f32) __asm__("func_00338EBC");
+
+extern "C" void func_00306C84(f32 dt)
+{
+    u8 *obj;
+    u8 *next;
+    u8 *vt;
+    u8 *entry;
+    u8 *target;
+    u8 *data;
+    u8 *global;
+    s32 delta;
+    s32 mode;
+    s32 flag;
+    s32 apply;
+    f32 scale;
+
+    next = D_005E197C__00306C84;
+    while (next != 0) {
+        obj = next;
+        vt = *(u8 **)obj;
+        next = *(u8 **)(obj + 0xD0);
+        delta = *(s16 *)(vt + 0x330);
+        entry = vt + 0x330;
+        target = obj + delta;
+
+        if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x1FC))
+                (obj + *(s16 *)(vt + 0x1F8), delta)) {
+            vt = *(u8 **)obj;
+            data = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))
+                (obj + *(s16 *)(vt + 0x200));
+            mode = *(s32 *)(data + 0x2C);
+
+            switch (mode) {
+            case 0:
+                global = D_005E2710__00306C84;
+                flag = *(s32 *)(data + 0x30);
+                scale = *(f32 *)(global + 0x1A4) *
+                        *(f32 *)(global + 0x1A8) *
+                        *(f32 *)(global + 0x1AC);
+                apply = flag != 0 && flag != 2;
+                delta = apply;
+                if (apply) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            case 1:
+                scale = *(f32 *)(data + 0x0C);
+                flag = *(s32 *)(data + 0x30);
+                if (flag != 0 && flag != 2) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            case 2:
+                global = D_005E2710__00306C84;
+                scale = *(f32 *)(global + 0x1A4) *
+                        *(f32 *)(global + 0x1A8) *
+                        *(f32 *)(global + 0x1AC) *
+                        *(f32 *)(data + 0x0C);
+                flag = *(s32 *)(data + 0x30);
+                if (flag != 0 && flag != 2) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            default:
+                flag = *(s32 *)(data + 0x30);
+                scale = D_0064831C__00306C84;
+                if (flag != 0 && flag != 2) {
+                    scale = *(f32 *)(data + 0x10);
+                }
+                break;
+            }
+
+            ((void (*)(void *, s32, s32, f32))*(u32 *)(entry + 0x04))
+                (target, delta, 1, dt * scale);
+        } else {
+            global = D_005E2710__00306C84;
+            scale = *(f32 *)(global + 0x1A4) *
+                    *(f32 *)(global + 0x1A8) *
+                    *(f32 *)(global + 0x1AC);
+
+            ((void (*)(void *, f32))*(u32 *)(entry + 0x04))
+                (target, dt * scale);
+        }
+    }
+
+    next = D_005E1978__00306C84;
+    while (next != 0) {
+        obj = next;
+        vt = *(u8 **)obj;
+        target = obj + 0x120;
+        next = *(u8 **)(obj + 0xD0);
+
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))
+                (obj + *(s16 *)(vt + 0x1F8))) {
+            vt = *(u8 **)obj;
+            data = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))
+                (obj + *(s16 *)(vt + 0x200));
+            mode = *(s32 *)(data + 0x2C);
+
+            switch (mode) {
+            case 0:
+                global = D_005E2710__00306C84;
+                flag = *(s32 *)(data + 0x30);
+                scale = *(f32 *)(global + 0x1A4) *
+                        *(f32 *)(global + 0x1A8) *
+                        *(f32 *)(global + 0x1AC);
+                if (flag != 0 && flag != 2) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            case 1:
+                scale = *(f32 *)(data + 0x0C);
+                flag = *(s32 *)(data + 0x30);
+                if (flag != 0 && flag != 2) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            case 2:
+                global = D_005E2710__00306C84;
+                scale = *(f32 *)(global + 0x1A4) *
+                        *(f32 *)(global + 0x1A8) *
+                        *(f32 *)(global + 0x1AC) *
+                        *(f32 *)(data + 0x0C);
+                flag = *(s32 *)(data + 0x30);
+                if (flag != 0 && flag != 2) {
+                    scale *= *(f32 *)(data + 0x10);
+                }
+                break;
+
+            default:
+                flag = *(s32 *)(data + 0x30);
+                scale = D_0064831C__00306C84;
+                if (flag != 0 && flag != 2) {
+                    scale = *(f32 *)(data + 0x10);
+                }
+                break;
+            }
+        } else {
+            global = D_005E2710__00306C84;
+            scale = *(f32 *)(global + 0x1A4) *
+                    *(f32 *)(global + 0x1A8) *
+                    *(f32 *)(global + 0x1AC);
+        }
+
+        func_00338EBC__00306C84(target, dt * scale);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00306690", func_00306C84);
+#endif
 
 #ifdef NON_MATCHING
 /* 2026-12-14: passes its own p, p2, p3 on to func_00310D24 explicitly (tools/passthrough_fix.py) */

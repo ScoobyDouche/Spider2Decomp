@@ -1049,7 +1049,108 @@ INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_00433DA0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00432848", D_0066974C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 D_00669758__00434048 __asm__("D_00669758");
+extern "C" f32 D_0066975C__00434048 __asm__("D_0066975C");
+extern "C" f32 D_00669760__00434048 __asm__("D_00669760");
+extern "C" s32 func_0043388C__00434048(void *, void *, void *, void *, void *) __asm__("func_0043388C");
+extern "C" s32 func_00433DA0__00434048(void *, void *, void *) __asm__("func_00433DA0");
+
+extern "C" s32 func_00434048(void *arg0, void *arg1, void *arg2)
+{
+    f32 frame[28];
+    u8 *tri = (u8 *)arg0;
+    u8 *line = (u8 *)arg1;
+    u8 *out = (u8 *)arg2;
+    u8 *a = *(u8 **)(tri + 0x00);
+    u8 *b = *(u8 **)(tri + 0x04);
+    u8 *c = *(u8 **)(tri + 0x08);
+    f32 epsilon = D_0066975C__00434048;
+
+    f32 ax = *(f32 *)(b + 0x00) - *(f32 *)(a + 0x00);
+    f32 ay = *(f32 *)(b + 0x04) - *(f32 *)(a + 0x04);
+    f32 az = *(f32 *)(b + 0x08) - *(f32 *)(a + 0x08);
+
+    frame[0] = ax;
+    frame[1] = ay;
+    frame[2] = az;
+
+    f32 bx = *(f32 *)(c + 0x00) - *(f32 *)(a + 0x00);
+    f32 by = *(f32 *)(c + 0x04) - *(f32 *)(a + 0x04);
+    f32 bz = *(f32 *)(c + 0x08) - *(f32 *)(a + 0x08);
+
+    frame[4] = bx;
+
+    f32 ny = az * bx - ax * bz;
+    f32 nz = ax * by - ay * bx;
+    f32 nx = ay * bz - az * by;
+
+    frame[5] = by;
+    frame[14] = nz;
+    frame[10] = nz;
+
+    f32 lengthSq = nx * nx + ny * ny + nz * nz;
+
+    frame[6] = bz;
+    frame[13] = ny;
+    frame[9] = ny;
+    frame[12] = nx;
+    frame[8] = nx;
+
+    if (lengthSq < epsilon)
+        return 0;
+
+    u8 *end = line + 0x0C;
+    frame[24] = D_00669758__00434048;
+
+    if (!func_0043388C__00434048(line, end, a, &frame[8], &frame[24]))
+        return 0;
+
+    f32 t = frame[24];
+
+    if (t < 0.0f)
+        return 0;
+    if (D_00669760__00434048 < t)
+        return 0;
+
+    f32 z = *(f32 *)(line + 0x08);
+    f32 x = *(f32 *)(line + 0x00);
+    f32 y = *(f32 *)(line + 0x04);
+    f32 dz = *(f32 *)(end + 0x08) - z;
+    f32 dx = *(f32 *)(end + 0x00) - x;
+    f32 dy = *(f32 *)(end + 0x04) - y;
+
+    frame[22] = dz;
+
+    f32 sz = t * dz;
+    f32 sx = t * dx;
+
+    frame[20] = dx;
+    frame[21] = dy;
+
+    z = z + sz;
+    f32 sy = t * dy;
+
+    frame[18] = sz;
+    frame[16] = sx;
+
+    x = x + sx;
+    frame[17] = sy;
+    y = y + sy;
+
+    *(f32 *)(out + 0x08) = z;
+    frame[14] = z;
+    *(f32 *)(out + 0x00) = x;
+    *(f32 *)(out + 0x04) = y;
+    frame[12] = x;
+    frame[13] = y;
+
+    return func_00433DA0__00434048(tri, &frame[8], out);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_00434048);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 67/67 seeds, cover 1.00 */

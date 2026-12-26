@@ -84,7 +84,87 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003AB80C", D_0065A880);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003ABE8C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005E5440__003AC2D0 __asm__("D_005E5440");
+extern "C" s32 D_005E2800__003AC2D0 __asm__("D_005E2800");
+extern "C" f32 D_0065A8A8__003AC2D0 __asm__("D_0065A8A8");
+extern "C" f32 D_0065A8AC__003AC2D0 __asm__("D_0065A8AC");
+
+extern "C" void func_0030AD58__003AC2D0(void *) __asm__("func_0030AD58");
+extern "C" void func_003AC8E0__003AC2D0(void *, void *, f32) __asm__("func_003AC8E0");
+extern "C" void func_003D3250__003AC2D0(void *, void *) __asm__("func_003D3250");
+extern "C" s32 func_003D326C__003AC2D0(void *, void *) __asm__("func_003D326C");
+
+extern "C" void func_003AC2D0(void *arg0, void *arg1)
+{
+    f32 temp[8];
+    u8 *self = (u8 *)arg0;
+    u8 *obj = (u8 *)arg1;
+    u8 *context = D_005E5440__003AC2D0 + 0x104;
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000) {
+        func_0030AD58__003AC2D0(obj);
+    }
+
+    u8 *pos = *(u8 **)(obj + 0x30) + 0x30;
+    u8 *end = *(u8 **)(self + 0x34);
+    u8 *it = *(u8 **)(self + 0x30);
+
+    while (it != end) {
+        u8 *group = *(u8 **)it;
+        u8 *next = it + 0x14;
+        s32 i = ((s32)(*(u32 *)(group + 0x20) -
+                        *(u32 *)(group + 0x1C)) >> 2) - 1;
+
+        if (i >= 0) {
+            f32 limit = D_0065A8A8__003AC2D0;
+
+            for (; i >= 0; --i) {
+                s32 offset = i << 2;
+                u8 *entry = *(u8 **)(*(u8 **)(group + 0x1C) + offset);
+
+                if (entry == 0) {
+                    continue;
+                }
+
+                u8 *center = entry + 0x20;
+                f32 dx = *(f32 *)(center + 0x00) - *(f32 *)(pos + 0x00);
+                f32 dz = *(f32 *)(center + 0x08) - *(f32 *)(pos + 0x08);
+                f32 dy = *(f32 *)(center + 0x04) - *(f32 *)(pos + 0x04);
+                f32 radius = *(f32 *)(entry + 0x30);
+
+                temp[0] = dx;
+                temp[2] = dz;
+                f32 dist = EE_SQRT(dx * dx + dz * dz) - radius;
+                temp[1] = dy;
+
+                if (dist * dist < limit) {
+                    if (!(D_005E2800__003AC2D0 & 2)) {
+                        temp[4] = *(f32 *)(center + 0x00);
+                        temp[5] = *(f32 *)(center + 0x04);
+                        temp[6] = *(f32 *)(center + 0x08);
+                        temp[7] = radius;
+                        func_003D3250__003AC2D0(temp + 4, center);
+
+                        if (func_003D326C__003AC2D0(context, temp + 4) != 1) {
+                            continue;
+                        }
+                    }
+
+                    func_003AC8E0__003AC2D0(self,
+                        *(u8 **)(*(u8 **)(group + 0x1C) + offset),
+                        D_0065A8AC__003AC2D0);
+                }
+            }
+        }
+
+        it = next;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC2D0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AC4AC);
 
