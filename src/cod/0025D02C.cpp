@@ -1283,7 +1283,200 @@ block_121:
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025D3A8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" s32 func_00286CA0__0025E848(void *) __asm__("func_00286CA0");
+extern "C" s32 func_0028A8C0__0025E848(void *) __asm__("func_0028A8C0");
+extern "C" void func_00299EFC__0025E848(void *, f32, f32) __asm__("func_00299EFC");
+extern "C" void func_0029A158__0025E848(void *, void *) __asm__("func_0029A158");
+extern "C" void func_0029A4C4__0025E848(void *) __asm__("func_0029A4C4");
+extern "C" s32 func_002C8C1C__0025E848(s32, s32) __asm__("func_002C8C1C");
+extern "C" void func_0039695C__0025E848(void *, f32) __asm__("func_0039695C");
+extern "C" f32 func_00584E48__0025E848(f32, f32) __asm__("func_00584E48");
+extern "C" f32 D_005E0A84__0025E848 __asm__("D_005E0A84");
+extern "C" f32 D_005E0B28__0025E848 __asm__("D_005E0B28");
+extern "C" u8 *D_005E1094__0025E848 __asm__("D_005E1094");
+extern "C" f32 D_005E20D4__0025E848 __asm__("D_005E20D4");
+extern "C" u8 *D_005E2710__0025E848 __asm__("D_005E2710");
+extern "C" f32 *D_00605CB0__0025E848 __asm__("D_00605CB0");
+extern "C" u8 *D_00608314__0025E848 __asm__("D_00608314");
+extern "C" f32 D_00641118__0025E848 __asm__("D_00641118");
+extern "C" f32 D_0064111C__0025E848 __asm__("D_0064111C");
+extern "C" f32 D_00641120__0025E848 __asm__("D_00641120");
+extern "C" f32 D_00641124__0025E848 __asm__("D_00641124");
+extern "C" f32 D_00641128__0025E848 __asm__("D_00641128");
+extern "C" f32 D_0064112C__0025E848 __asm__("D_0064112C");
+extern "C" f32 D_00641130__0025E848 __asm__("D_00641130");
+extern "C" f32 D_00641134__0025E848 __asm__("D_00641134");
+extern "C" f32 D_00641138__0025E848 __asm__("D_00641138");
+extern "C" f32 D_0064113C__0025E848 __asm__("D_0064113C");
+
+/* a reading, with the one before it */
+struct Pair_0025E848 {
+    f32 was, now;
+};
+struct Key_0025E848 {
+    s32 pad0[7], held;
+    s32 pad20[2];
+    s16 pad28;
+    u16 bits;                                                /* 1 down, 2 up, 4 just down, 0x10 ignored */
+};
+static inline void next_0025E848(Pair_0025E848 *p, f32 x) {
+    p->was = p->now;
+    p->now = x;
+}
+static inline void block_0025E848(Key_0025E848 *k, s32 on) {
+    if (on) k->bits |= 0x10;
+    else k->bits &= 0xFFEF;
+}
+static inline s32 bit_0025E848(Key_0025E848 *k, s32 n) { return (k->bits & 0x10) ? 0 : k->bits >> n & 1; }
+static inline void down_0025E848(f32 *t, f32 dt) {
+    f32 x = *t - dt;
+    if (x < 0.0f) x = 0.0f;
+    *t = x;
+}
+/* the angle of a stick, from up, by table */
+static inline f32 angle_0025E848(f32 x, f32 y) {
+    f32 c;
+    s32 i;
+    if (y == 0.0f && x == 0.0f) return 0.0f;
+    c = EE_RSQRT(x, y * y + x * x);
+    if (D_00641118__0025E848 < c) {
+        c = 0.0f;
+    } else if (c < D_0064111C__0025E848) {
+        c = D_00641120__0025E848;
+    } else {
+        i = (s32)(c * D_00641124__0025E848);
+        c = c < 0.0f ? -D_00605CB0__0025E848[-i] - D_00641128__0025E848 : D_00605CB0__0025E848[i] - D_00641128__0025E848;
+        c = __builtin_fabsf(c);
+    }
+    return y < 0.0f ? -c : c;
+}
+/* is the stick wide enough out? once it is, half as wide will do */
+static inline s32 out_0025E848(u8 *self, s32 was, s32 at) {
+    f32 wide = *(f32 *)(self + 0x1CD4), reach = *(f32 *)(*(u8 **)(D_00608314__0025E848 + 0x138) + 0x7B4);
+    if (self[was] != 0) wide = wide * D_00641130__0025E848;
+    return reach * wide <= *(f32 *)(self + at);
+}
+/* reads the player's sticks and keys for this frame */
+extern "C" void func_0025E848(u8 *self, f32 dt) {
+    f32 high, real = *(f32 *)(D_005E2710__0025E848 + 0x1BC), k;
+    Pair_0025E848 *up = (Pair_0025E848 *)(self + 0x1888), *side = (Pair_0025E848 *)(self + 0x1890);
+    Pair_0025E848 *push = (Pair_0025E848 *)(self + 0x18A0), *turn = (Pair_0025E848 *)(self + 0x18B0);
+    Key_0025E848 *k0 = (Key_0025E848 *)(self + 0x159C), *k1 = (Key_0025E848 *)(self + 0x15C8), *k2 = (Key_0025E848 *)(self + 0x15F4);
+    Key_0025E848 *k3 = (Key_0025E848 *)(self + 0x1620), *k4 = (Key_0025E848 *)(self + 0x164C), *k5 = (Key_0025E848 *)(self + 0x1678);
+    Key_0025E848 *k6 = (Key_0025E848 *)(self + 0x16A4), *k7 = (Key_0025E848 *)(self + 0x16D0);
+    s32 lock, on;
+
+    next_0025E848(up, self[0x14D9] != 0 ? 0.0f : *(f32 *)(self + 0x14BC));
+    next_0025E848(side, self[0x14A9] != 0 ? 0.0f : *(f32 *)(self + 0x148C));
+    if (D_005E1094__0025E848[0x92F] != 0) {
+        next_0025E848(side, -side->now);
+        next_0025E848(up, -up->now);
+    }
+    if (func_00286CA0__0025E848(self) != 0) next_0025E848(side, -side->now);
+    if (up->now != 0.0f || side->now != 0.0f) {
+        k = D_00641128__0025E848 - angle_0025E848(side->now, -up->now);
+        if (0.0f <= k) k = func_00584E48__0025E848(k, D_0064112C__0025E848);
+        else k = D_0064112C__0025E848 - func_00584E48__0025E848(-k, D_0064112C__0025E848);
+        next_0025E848(turn, k);
+        k = side->now * side->now + up->now * up->now;
+        if (0.0f < k) k = EE_SQRT(k);
+        if (D_00641118__0025E848 < k) k = D_00641118__0025E848;
+        next_0025E848(push, k);
+    } else {
+        next_0025E848(turn, 0.0f);
+        next_0025E848(push, 0.0f);
+    }
+    *(Pair_0025E848 *)(self + 0x18A8) = *push;
+    on = out_0025E848(self, 0x18CB, 0x18AC);
+    self[0x18CA] = self[0x18CB];
+    self[0x18CB] = on;
+    down_0025E848(&D_005E0B28__0025E848, dt);
+    func_0039695C__0025E848(k1, real);
+    func_0039695C__0025E848(k6, real);
+    func_0039695C__0025E848(k0, real);
+    func_0039695C__0025E848(k4, real);
+    func_0039695C__0025E848(k5, real);
+    func_0039695C__0025E848(k3, real);
+    func_0039695C__0025E848(k7, real);
+    func_0039695C__0025E848(k2, real);
+    down_0025E848((f32 *)(self + 0x69C), dt);
+    if (*(f32 *)(self + 0x69C) <= 0.0f) down_0025E848((f32 *)(self + 0x6A0), dt);
+    high = D_00641134__0025E848;
+    if (bit_0025E848(k3, 0)) {
+        D_005E0A84__0025E848 = D_00641138__0025E848;
+        func_0029A158__0025E848(self, &high);
+        if (self[0x6CC] == 0) func_0029A4C4__0025E848(self);
+        func_00299EFC__0025E848(self, dt, high);
+    } else if (D_005E0A84__0025E848 <= 0.0f) {
+        func_0029A4C4__0025E848(self);
+        func_00299EFC__0025E848(self, dt, high);
+    }
+    down_0025E848(&D_005E0A84__0025E848, dt);
+    if (bit_0025E848(k7, 0)) down_0025E848((f32 *)(self + 0x1E74), real);
+    else *(f32 *)(self + 0x1E74) = 0.0f;
+    if (0.0f < *(f32 *)(self + 0x1A48)) {
+        self[0x1F11] = 0;
+        self[0x1F12] = 0;
+    } else {
+        self[0x1F11] = bit_0025E848(k0, 2);
+        self[0x1F12] = bit_0025E848(k1, 1);
+    }
+    lock = self[0x1EE5] != 0 || self[0x1EF6] != 0 || self[0x1EE6] != 0 || 0.0f < *(f32 *)(self + 0x1A48);
+    if (lock) {
+        if (self[0x1EE6] != 0) {
+            up->now = up->was = 0.0f;
+            side->now = side->was = 0.0f;
+            push->now = push->was = 0.0f;
+            turn->now = turn->was = 0.0f;
+        } else {
+            next_0025E848(push, 0.0f);
+        }
+        block_0025E848(k1, 1);
+        block_0025E848(k6, 1);
+        block_0025E848(k3, 1);
+        block_0025E848(k2, 1);
+        block_0025E848(k4, 1);
+        block_0025E848(k5, 1);
+    } else {
+        block_0025E848(k3, 0);
+        block_0025E848(k2, func_002C8C1C__0025E848(*(s32 *)(self + 0x1CDC), 2) != 1);
+        block_0025E848(k4, 0);
+        block_0025E848(k5, func_002C8C1C__0025E848(*(s32 *)(self + 0x1CDC), 2) != 1);
+        block_0025E848(k6, 0);
+    }
+    if (self[0x1EE7] != 0 || self[0x1EE6] != 0 || 0.0f < *(f32 *)(self + 0x1A48) || 0.0f < *(f32 *)(self + 0x1A4C) || 0.0f < D_005E20D4__0025E848) {
+        k0->held = 0;
+        block_0025E848(k0, 1);
+    } else {
+        block_0025E848(k0, func_002C8C1C__0025E848(*(s32 *)(self + 0x1CDC), 3) != 1);
+    }
+    block_0025E848(k3, self[0x1EEC] != 0 || lock);
+    block_0025E848(k7, 0);
+    block_0025E848(k1, self[0x1EE8] != 0 || lock);
+    block_0025E848(k6, func_0028A8C0__0025E848(self) != 0 || lock);
+    block_0025E848(k2, 1);
+    on = out_0025E848(self, 0x18C9, 0x18A4);
+    self[0x18C8] = self[0x18C9];
+    self[0x18C9] = on;
+    if (on) {
+        *(f32 *)(self + 0x1A78) = 0.0f;
+    } else {
+        *(f32 *)(self + 0x1A78) += dt;
+        if (*(f32 *)(self + 0x1A78) < D_0064113C__0025E848) {          /* let go only just now: as before */
+            self[0x18C9] = 1;
+            push->now = push->was;
+            turn->now = turn->was;
+        }
+    }
+    *(f32 *)(self + 0x1A70) = 0.0f < push->now ? *(f32 *)(self + 0x1A70) + dt : 0.0f;
+    *(f32 *)(self + 0x1A74) = self[0x18C9] != 0 ? *(f32 *)(self + 0x1A74) + dt : 0.0f;
+    *(f32 *)(self + 0x1A7C) = self[0x18CB] != 0 ? *(f32 *)(self + 0x1A7C) + dt : 0.0f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0025E848);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0025D02C", D_0064113C);
 

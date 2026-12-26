@@ -32,7 +32,228 @@ extern "C" void func_0011C2F0(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0011C2F0", func_0011C2F0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 110/110 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void func_00104D80__0011C378(void *, s32) __asm__("func_00104D80");
+extern "C" s32 func_00106CC4__0011C378(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_002FE224__0011C378(void *, s32) __asm__("func_002FE224");
+extern "C" void func_00303644__0011C378(void *, s32) __asm__("func_00303644");
+extern "C" void func_0030B168__0011C378(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0011C378(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030C0D0__0011C378(void *, void *) __asm__("func_0030C0D0");
+extern "C" void func_00314594__0011C378(void *, f32) __asm__("func_00314594");
+extern "C" u8 *func_003244C0__0011C378(void *, void *, s32) __asm__("func_003244C0");
+extern "C" void func_003B239C__0011C378(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0011C378(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__0011C378(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_00419D04__0011C378(void *) __asm__("func_00419D04");
+extern "C" void func_0044A650__0011C378(void *, void *, void *, f32) __asm__("func_0044A650");
+extern "C" void func_00457AB0__0011C378(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0011C378(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E14__0011C378(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00458338__0011C378(void *, void *, void *) __asm__("func_00458338");
+extern "C" void func_004583F4__0011C378(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_005DF018__0011C378[] __asm__("D_005DF018");
+extern "C" u8 D_006259C8__0011C378[] __asm__("D_006259C8");
+extern "C" u8 D_006269B8__0011C378[] __asm__("D_006269B8");
+extern "C" u8 D_00626CC0__0011C378[] __asm__("D_00626CC0");
+extern "C" u8 D_00626CD0__0011C378[] __asm__("D_00626CD0");
+extern "C" u8 D_00626CE0__0011C378[] __asm__("D_00626CE0");
+extern "C" u8 D_00626CE8__0011C378[] __asm__("D_00626CE8");
+extern "C" f32 D_00626CF8__0011C378 __asm__("D_00626CF8");
+
+static inline u8 *call_0011C378(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_0011C378(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+struct Frame_0011C378 {
+    s32 a[8], b[8], key[4], s6[4], s7[4], s8[4], s9[4], sa[4], it[8], id[6], named[2];
+};
+static inline void name_0011C378(u8 *o, void *to) {          /* returned by value */
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x2E4))(to, o + *(s16 *)(vt + 0x2E0));
+}
+static inline u8 *seat_0011C378(u8 *self) { return *(u8 **)(*(u8 **)(self + 0x2A0) + 0x24); }
+static inline u8 *car_0011C378(u8 *self) { return *(u8 **)(seat_0011C378(self) + 4); }
+static inline void free_0011C378(s32 *s) { func_00457DD0__0011C378(s, 2); }
+/* the two names, joined */
+static inline void both_0011C378(Frame_0011C378 *f) {
+    func_00457AB0__0011C378(f->s9, f->a, -1);
+    func_004583F4__0011C378(f->s8, f->s9, D_006269B8__0011C378);
+    func_00457AB0__0011C378(f->sa, f->b, -1);
+    func_00458338__0011C378(f->s7, f->s8, f->sa);
+}
+static inline s32 play_0011C378(void *who, Frame_0011C378 *f, s32 word, s32 slot, s32 how) {
+    func_003B2608__0011C378(f->s6, (void *)word, 1);
+    return func_00106CC4__0011C378(who, f->s6, slot, how, 0, 0, 0, 0, 1);
+}
+static inline u8 *clip_0011C378(u8 *body, s32 slot, s32 *id) {
+    *id = with_0011C378(body, 0x488, slot);
+    return func_00419D04__0011C378(id);
+}
+/* puts a clip at the same point as the car's */
+static inline void match_0011C378(u8 *self, u8 *body, s32 slot, s32 *id) {
+    u8 *clip = clip_0011C378(body, slot, id), *vt = *(u8 **)(clip + 0x70), *other, *ot;
+    other = clip_0011C378(car_0011C378(self), slot, id + 1);
+    ot = *(u8 **)(other + 0x70);
+    f32 t = ((f32 (*)(void *))*(u32 *)(ot + 0x14))(other + *(s16 *)(ot + 0x10));
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x1C))(clip + *(s16 *)(vt + 0x18), t);
+}
+static inline s32 done_0011C378(u8 *clip) {
+    u8 *vt = *(u8 **)(clip + 0x70);
+    return ((s32 (*)(void *))*(u32 *)(vt + 0x6C))(clip + *(s16 *)(vt + 0x68));
+}
+/* where someone sits in this kind of car, by name */
+static inline u8 *spot_0011C378(u8 *self, s32 *key) {
+    u8 *list = *(u8 **)(*(u8 **)(self + 0x2A0) + 0x28), *e, *end;
+    s32 i;
+    if (list == 0) return D_005DF018__0011C378;
+    e = *(u8 **)(list + 4);
+    end = e != 0 ? e + *(u16 *)(list + 8) * 0x60 : 0;
+    for (; e != end; e += 0x60) {
+        for (i = 0; i < 8 && ((s32 *)e)[i] == key[i]; i++) {
+        }
+        if (i == 8) return e;
+    }
+    return D_005DF018__0011C378;
+}
+/* gets into a vehicle; zero when it cannot */
+extern "C" s32 func_0011C378(u8 *self, u8 *car) {
+    Frame_0011C378 f __attribute__((aligned(16)));
+    u8 *rider, *o, *bone, *clip, *vt;
+    s32 slot, began, entered, i, on;
+
+    if (car == 0) return 0;
+    if (call_0011C378(car, 0x308) == 0) return 0;
+    call_0011C378(self, 0x310);
+    if (seat_0011C378(self) != 0) return 0;
+    func_00104D80__0011C378(self, 1);
+    if (call_0011C378(self, 0x2D0) != 0) call_0011C378(call_0011C378(self, 0x2D0), 0x300);
+    *(u8 **)(*(u8 **)(self + 0x2A0) + 0x24) = car;
+    func_00104D80__0011C378(seat_0011C378(self), 1);
+    *(u8 **)(call_0011C378(seat_0011C378(self), 0x318) + 0x20) = self;
+    rider = call_0011C378(seat_0011C378(self), 0x2D8);
+    o = *(u8 **)(self + 4);
+    with_0011C378(o, 0x400, 0);
+    with_0011C378(o, 0x408, 0);
+    if (call_0011C378(o, 0x228) != 0) {
+        func_00303644__0011C378(call_0011C378(o, 0x230), 0);
+        func_002FE224__0011C378(call_0011C378(o, 0x230), 0);
+        o = call_0011C378(o, 0x230);
+        *(s32 *)(o + 0x148) = 0;
+        o[0x157] = 0;
+        o[0x156] = 0;
+    }
+    name_0011C378(seat_0011C378(self), f.a);
+    f.named[0] = rider != 0;
+    f.named[1] = 0;
+    if (rider != 0) {
+        name_0011C378(rider, f.b);
+        both_0011C378(&f);
+        i = f.s7[0];
+        func_003B239C__0011C378(f.key);
+        func_003B2608__0011C378(f.key, (void *)i, 0x2F);
+    } else {
+        func_003B239C__0011C378(f.b);
+        func_003B2608__0011C378(f.b, D_006259C8__0011C378, 0x2F);
+        func_003B239C__0011C378(f.key);
+        func_003B23C4__0011C378(f.key, f.a);
+    }
+    *(u8 **)(self + 0x2AC) = spot_0011C378(self, f.key);
+    if (rider != 0) {
+        free_0011C378(f.s7);
+        free_0011C378(f.sa);
+        free_0011C378(f.s8);
+        free_0011C378(f.s9);
+        func_00457AB0__0011C378(f.s6, f.b, -1);
+        func_00457AB0__0011C378(f.s7, D_00626CD0__0011C378, -1);
+        func_00458338__0011C378(f.key, f.s6, f.s7);
+        free_0011C378(f.s7);
+        free_0011C378(f.s6);
+    } else {
+        func_00457AB0__0011C378(f.key, D_00626CC0__0011C378, -1);
+    }
+    slot = rider != 0 ? 8 : 1;
+    began = play_0011C378(seat_0011C378(self), &f, f.key[0], slot, 0xA05);
+    if (began != 0 && rider != 0) {
+        func_00457AB0__0011C378(f.s7, f.a, -1);
+        func_004583F4__0011C378(f.s6, f.s7, D_00626CD0__0011C378);
+        func_00457E14__0011C378(f.key, f.s6);
+        free_0011C378(f.s6);
+        free_0011C378(f.s7);
+        if (play_0011C378(rider, &f, f.key[0], 8, 0xA05) != 0) match_0011C378(self, *(u8 **)(rider + 4), 8, &f.id[0]);
+    }
+    if (*(u8 *)f.a != 0) {
+        if (*(u8 *)f.b != 0) {
+            both_0011C378(&f);
+            func_004583F4__0011C378(f.s6, f.s7, D_00626CE0__0011C378);
+            func_00457E14__0011C378(f.key, f.s6);
+            free_0011C378(f.s6);
+            free_0011C378(f.s7);
+            free_0011C378(f.sa);
+            free_0011C378(f.s8);
+            free_0011C378(f.s9);
+        } else {
+            func_00457AB0__0011C378(f.s7, f.a, -1);
+            func_004583F4__0011C378(f.s6, f.s7, D_00626CE0__0011C378);
+            func_00457E14__0011C378(f.key, f.s6);
+            free_0011C378(f.s6);
+            free_0011C378(f.s7);
+        }
+    }
+    if (play_0011C378(self, &f, f.key[0], slot, 0xA05) != 0 && began != 0) match_0011C378(self, *(u8 **)(self + 4), slot, &f.id[2]);
+    entered = play_0011C378(seat_0011C378(self), &f, (s32)D_00626CE8__0011C378, 0xE, 0x205);
+    if (entered != 0) func_00314594__0011C378(car_0011C378(self), 0.0f);
+    bone = 0;
+    o = *(u8 **)(self + 0x2AC) + 0x20;
+    if (*o != 0 && (*(s32 *)(car_0011C378(self) + 4) & 4)) {
+        clip = car_0011C378(self);
+        func_003B239C__0011C378(f.s6);
+        func_003B2608__0011C378(f.s6, o, 0x2C);
+        bone = func_003244C0__0011C378(clip, f.s6, 1);
+    }
+    if (bone == 0) bone = car_0011C378(self);
+    func_0030C0D0__0011C378(*(void **)(self + 4), bone);
+    o = *(u8 **)(self + 0x2AC);
+    func_0044A650__0011C378(f.s6, o + 0x40, o + 0x4C, D_00626CF8__0011C378);
+    o = *(u8 **)(self + 4);
+    for (i = 0; i < 16; i++) (*(s32 **)(o + 0xC))[i] = f.s6[i];
+    func_0030B168__0011C378(o, 0);
+    func_0030B1E4__0011C378(o);
+    call_0011C378(o, 0x58);
+    if (entered != 0) {
+        on = 0;
+        clip = clip_0011C378(car_0011C378(self), slot, &f.id[4]);
+        if (clip != 0 && done_0011C378(clip) == 0) {
+            on = *(s32 *)(clip + 0x10) & 0x800;
+            *(s32 *)(clip + 0x10) &= ~0x800;
+        }
+        with_0011C378(car_0011C378(self), 0x470, 0xE);
+        if (clip != 0 && done_0011C378(clip) == 0) {
+            *(s32 *)(clip + 0x10) = (*(s32 *)(clip + 0x10) & ~0x800) | on;
+            func_00314594__0011C378(car_0011C378(self), 0.0f);
+        }
+    }
+    o = *(u8 **)(seat_0011C378(self) + 0x44);
+    if (o != 0) {
+        vt = *(u8 **)(o + 0x150);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x18C))(o + *(s16 *)(vt + 0x188), 1);
+    }
+    o = *(u8 **)(self + 0x44);
+    if (o != 0) {
+        vt = *(u8 **)(o + 0x150);
+        ((void (*)(void *))*(u32 *)(vt + 0x1AC))(o + *(s16 *)(vt + 0x1A8));
+    }
+    func_00457DD0__0011C378(f.key, 2);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0011C2F0", func_0011C378);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.82; ARM 24/24 states, cover 0.07 */
