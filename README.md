@@ -229,33 +229,12 @@ python3 tools/cc_probe/probe.py --diff 004672F4 ee-gcc2.9-991111-sm2
 function at ADDR in the ELF, masking relocations. It needs `compilers/wibo` and
 decomp.me's compiler packages only for comparing against other compilers.
 
-## Asset tools (`tools/`)
+## Disassembly helpers
 
-Python tools that turn the disc's data into modern formats. They need `numpy`,
-`Pillow` and `scipy`; the Blender scripts need Blender 4.x. Nothing they produce is
-committed: output goes to `extracted/`, which is git-ignored.
-
-| Script | What it does |
-|--------|--------------|
-| `unpack_amalga.py`, `extract_assets.py` | Unpack `AMALGA.PAK` into `extracted/assets/<pack>/` and convert every texture (TIM2, VQ types 6-9) to PNG |
-| `tim2.py`, `vqtex.py`, `vu.py`, `gs.py` | Texture decoders (VQ textures run the game's VU1 microcode, rebuilt from the ELF by `vqtex.load_microcode`) |
-| `ps2m.py` | `.ps2m` models → `.obj` + `.mtl` (`python3 tools/ps2m.py extracted/assets extracted/models`) |
-| `skel.py` | `.t02` skeletons (3ds Max Biped hierarchies, rest pose) |
-| `rig.py` | Skinned characters → rigged `.glb` with weights, textures, facial morph shape keys and every animation for their skeleton (`python3 tools/rig.py extracted/assets extracted/rigged`) |
-| `lipsync.py` | `.t29` lip-sync tracks (per character, per cutscene conversation, 5 languages); `rig.py` adds the English ones to each speaking character as shape-key animations named `TALK_<conversation>` |
-| `nal.py`, `ee.py` | `.t01` animations: runs the game's own NAL codec code from the ELF in a small EE (R5900) interpreter, then poses the skeleton (incl. Spider-Man's IK limbs) |
-| `blender_import.py` | Open models or rigs in Blender on a grid (`blender --python tools/blender_import.py -- extracted/rigged/SPIDERMAN/SPIDERMAN.glb --anim SMWALK`; `--demo-pose` for arms down, `--root-motion` to move along the path, `--talk SA01_PETERBDAY` for lip-sync) |
-| `scene.py` | `.t14` cutscenes → one `.glb` per scene: every actor rigged and animated at its place in the city, props, the animated game camera, and (after `sounds.py`) the shot's dialog plus lip-sync on the speakers' faces (`python3 tools/scene.py extracted/assets extracted/cutscenes`) |
-| `cutscene_audio.py` | Which dialog track and lip-sync files go with each cutscene shot, and where in them it starts (shots play back to back; the level scripts link renamed tracks) |
-| `blender_cutscene.py` | Play a converted cutscene through its camera, with its dialog (`blender --python tools/blender_cutscene.py -- extracted/cutscenes/PK_STORY_13/AC72_CATTHIEF_01.glb`; `--free` to look around) |
-| `sounds.py` | `SOUNDS.PAK` (copy it off the disc next to `AMALGA.PAK`) → `.wav`: 9,553 sounds in 105 banks (sound effects, 7,278 voice lines, cutscene dialog, music, ambience), one folder per bank with an `index.json` of category, rate, channels and loop flag (`python3 tools/sounds.py extracted/SOUNDS.PAK extracted/audio`) |
-| `blender_render.py` | Render a model to PNG (for checking conversions) |
-| `vif.py`, `vudis.py`, `eedis.py` | VIF/VU1 helpers; VU and EE (MIPS) disassemblers (`eedis.py` needs `capstone`) |
-| `patch_game_ini.py`, `gen_cheats.py` | Debug settings and PCSX2 cheat generation |
-
-Status: models, textures, skeletons, skinning, facial morphs, animations, cutscenes
-and audio convert (cutscenes without the city around them yet).
-Animations need `extracted/SLUS_207.76` (the game's code does the decoding).
+`tools/eedis.py` (EE/MIPS, needs `capstone`) and `tools/vudis.py` (VU microcode) print
+disassembly from the game's code. The asset converters that used to live in `tools/`
+(models, animation, audio, cutscenes, cheats) are not part of the decomp and were moved
+out; they remain in git history before this change.
 
 ## Decomp tools
 
