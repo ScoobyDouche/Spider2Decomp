@@ -1492,7 +1492,99 @@ loop_3:
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_0038381C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_003475AC__00383930(void *, void *) __asm__("func_003475AC");
+extern "C" void *func_0034C2A8__00383930(void *, s32, s32, s32, s32, s32, u32, f32, f32, f32) __asm__("func_0034C2A8");
+extern "C" void func_003846E8__00383930(void *, u32) __asm__("func_003846E8");
+extern "C" void *func_003C7F50__00383930(s32, s32) __asm__("func_003C7F50");
+extern "C" u8 D_005E20A8__00383930[] __asm__("D_005E20A8");
+extern "C" s32 D_005E2288__00383930 __asm__("D_005E2288");
+extern "C" u8 D_00651D58__00383930[] __asm__("D_00651D58");
+extern "C" f32 D_00655D38__00383930 __asm__("D_00655D38");
+extern "C" f32 D_00655D3C__00383930 __asm__("D_00655D3C");
+extern "C" f32 D_00655D40__00383930 __asm__("D_00655D40");
+
+/* a picture's own methods: its table is at 0x4C */
+static inline u8 *way_00383930(u8 *o, s32 slot) { return *(u8 **)(o + 0x4C) + slot; }
+static inline void sheet_00383930(u8 *o, s32 at) {
+    u8 *w = way_00383930(o, 0x70);
+    ((void (*)(void *, void *))*(u32 *)(w + 4))(o + *(s16 *)w, *(void **)(*(u8 **)(D_005E20A8__00383930 + 0x18) + at));
+}
+static inline void tint_00383930(u8 *o, u32 colour) {
+    u8 *w = way_00383930(o, 0xF0);
+    ((void (*)(void *, u32))*(u32 *)(w + 4))(o + *(s16 *)w, colour);
+}
+static inline void depth_00383930(u8 *o, f32 z) {
+    u8 *w = way_00383930(o, 0x110);
+    ((void (*)(void *, f32))*(u32 *)(w + 4))(o + *(s16 *)w, z);
+}
+static inline u8 *picture_00383930(void) { return (u8 *)func_003475AC__00383930(func_003C7F50__00383930(0x10, 0x80), D_00651D58__00383930); }
+#define PIC_00383930(at) (*(u8 **)(self + (at)))
+/* a speech box: its five pictures, two more for the second kind, its text, and the kind's colour */
+extern "C" u8 *func_00383930(u8 *self, s32 kind) {
+    u32 colour;
+
+    *(f32 *)(self + 0x34) = D_00655D38__00383930;
+    *(f32 *)(self + 0x38) = D_00655D3C__00383930;
+    *(s32 *)(self + 0x20) = kind;
+    self[0x3E] = 1;
+    self[0x3C] = 0;
+    self[0x3D] = 0;
+    *(s32 *)(self + 0x30) = 0;
+    self[0x3F] = 1;
+    self[0x40] = 0;
+    PIC_00383930(0xC) = picture_00383930();
+    sheet_00383930(PIC_00383930(0xC), 0xA0 + kind * 4);
+    PIC_00383930(4) = picture_00383930();
+    sheet_00383930(PIC_00383930(4), 0xD0);
+    PIC_00383930(8) = picture_00383930();
+    sheet_00383930(PIC_00383930(8), 0xD4);
+    PIC_00383930(0x10) = picture_00383930();
+    sheet_00383930(PIC_00383930(0x10), 0xD8);
+    PIC_00383930(0x14) = picture_00383930();
+    sheet_00383930(PIC_00383930(0x14), 0xDC);
+    if (*(s32 *)(self + 0x20) == 2) {
+        PIC_00383930(0x18) = picture_00383930();
+        sheet_00383930(PIC_00383930(0x18), 0xD0);
+        tint_00383930(PIC_00383930(0x18), 0xFFCCAA00);
+        PIC_00383930(0x1C) = picture_00383930();
+        sheet_00383930(PIC_00383930(0x1C), 0xD4);
+        tint_00383930(PIC_00383930(0x1C), 0xFFCCAA00);
+    } else {
+        PIC_00383930(0x18) = 0;
+        PIC_00383930(0x1C) = 0;
+    }
+    PIC_00383930(0) = (u8 *)func_0034C2A8__00383930(func_003C7F50__00383930(0x10, 0xB0), 1, 0, 0, 0x20, 0x200, 0, 0.0f, 0.0f, D_00655D3C__00383930);
+    colour = 0xFFFFFFFF;
+    switch (*(u32 *)(self + 0x20)) {
+    case 0: colour = 0xFF3CB43C; break;
+    case 2: case 10: colour = 0xFFA03030; break;
+    case 1: case 3: case 5: case 8: case 11: colour = 0xFFE6D03F; break;
+    case 4: colour = 0xFF468CDC; break;
+    case 6: colour = 0xFF8B6EAC; break;
+    case 7: case 9: colour = 0xFFBEBEBE; break;
+    }
+    func_003846E8__00383930(self, colour);
+    self[0x3D] = 0;
+    depth_00383930(PIC_00383930(0xC), (f32)(D_005E2288__00383930 * 2 + 1000));
+    depth_00383930(PIC_00383930(4), (f32)(D_005E2288__00383930 * 2 + 1001));
+    depth_00383930(PIC_00383930(8), (f32)(D_005E2288__00383930 * 2 + 1001));
+    depth_00383930(PIC_00383930(0x10), (f32)(D_005E2288__00383930 * 2 + 1001));
+    depth_00383930(PIC_00383930(0x14), (f32)(D_005E2288__00383930 * 2 + 1001));
+    if (PIC_00383930(0x18) != 0) depth_00383930(PIC_00383930(0x18), (f32)(D_005E2288__00383930 * 2 + 1000) + D_00655D40__00383930);
+    if (PIC_00383930(0x1C) != 0) depth_00383930(PIC_00383930(0x1C), (f32)(D_005E2288__00383930 * 2 + 1000) + D_00655D40__00383930);
+    D_005E2288__00383930++;
+    if (D_005E2288__00383930 >= 101) D_005E2288__00383930 = 0;
+    *(s32 *)(self + 0x24) = 0;
+    self[0x3C] = 0;
+    *(f32 *)(self + 0x2C) = D_00655D3C__00383930;
+    *(f32 *)(self + 0x28) = D_00655D3C__00383930;
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_00383930);
+#endif
 
 /* m2c --context */
 extern "C" void func_003C7EF0__00384014(s32) __asm__("func_003C7EF0");

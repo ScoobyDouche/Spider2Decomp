@@ -143,7 +143,7 @@ extern "C" int D_00611F74__00399020 __asm__("D_00611F74");
 extern "C" u32 * D_00612008__00399020 __asm__("D_00612008");
 extern "C" u32 D_005E2578__00399020 __asm__("D_005E2578");
 extern "C" u32 D_006093E0__00399020 __asm__("D_006093E0");
-extern "C" s32 func_00316624__00399020(s32, s32, f32, f32) __asm__("func_00316624");
+extern "C" void func_00316624__00399020(s32, s32, f32, f32) __asm__("func_00316624");
 
 extern "C" void func_00399020(s64 param_1, f32 fparg0, f32 fparg1) {
   u32 uVar1;

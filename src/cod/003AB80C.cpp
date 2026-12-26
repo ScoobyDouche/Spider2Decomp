@@ -1411,7 +1411,234 @@ extern "C" void func_003AE24C() {
     for (i = 0; i < *D_005E2930__003AE24C; i++) { }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_0030AD58__003AE28C(void *) __asm__("func_0030AD58");
+extern "C" void func_0030EDD4__003AE28C(void) __asm__("func_0030EDD4");
+extern "C" s32 func_003108AC__003AE28C(void *) __asm__("func_003108AC");
+extern "C" void func_00315F7C__003AE28C(void *, f32, f32) __asm__("func_00315F7C");
+extern "C" s32 func_003AA328__003AE28C(void *) __asm__("func_003AA328");
+extern "C" void func_003ABE8C__003AE28C(void *, void *, f32, f32) __asm__("func_003ABE8C");
+extern "C" void func_003AE24C__003AE28C(void) __asm__("func_003AE24C");
+extern "C" void func_003AEAB8__003AE28C(void *, s32) __asm__("func_003AEAB8");
+extern "C" void func_003AEC74__003AE28C(void *, void *, void *, void *, void *, s32, s32, s32) __asm__("func_003AEC74");
+extern "C" void *func_003C7EA0__003AE28C(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C9A3C__003AE28C(void *, void *) __asm__("func_003C9A3C");
+extern "C" void func_003D733C__003AE28C(void *, void *, void *) __asm__("func_003D733C");
+extern "C" void func_003D8F14__003AE28C(void *, s32) __asm__("func_003D8F14");
+extern "C" s32 func_003E9898__003AE28C(void *) __asm__("func_003E9898");
+extern "C" f32 func_003FBF60__003AE28C(void *) __asm__("func_003FBF60");
+extern "C" u8 *func_0040FD8C__003AE28C(void *) __asm__("func_0040FD8C");
+extern "C" s32 D_005E1AC8__003AE28C __asm__("D_005E1AC8");
+extern "C" u8 D_005E20A8__003AE28C[] __asm__("D_005E20A8");
+extern "C" void *D_005E2710__003AE28C __asm__("D_005E2710");
+extern "C" f32 D_005E28F0__003AE28C __asm__("D_005E28F0");
+extern "C" s32 *D_005E2908__003AE28C[] __asm__("D_005E2908");
+extern "C" struct Cache_003AE28C *D_005E292C__003AE28C __asm__("D_005E292C");
+extern "C" struct Cache_003AE28C *D_005E2930__003AE28C __asm__("D_005E2930");
+extern "C" u8 D_005E2934__003AE28C __asm__("D_005E2934");
+extern "C" s32 D_005E2958__003AE28C __asm__("D_005E2958");
+extern "C" u8 *D_005E5440__003AE28C __asm__("D_005E5440");
+extern "C" void *D_00608314__003AE28C __asm__("D_00608314");
+extern "C" f32 D_0065A92C__003AE28C __asm__("D_0065A92C");
+extern "C" f32 D_0065A930__003AE28C __asm__("D_0065A930");
+extern "C" f32 D_0065A934__003AE28C __asm__("D_0065A934");
+extern "C" u8 D_0065C5F8__003AE28C[] __asm__("D_0065C5F8");
+
+struct Pair_003AE28C {
+    u8 *body;
+    s32 part;
+};
+/* the bodies in view this time, and those of the time before */
+struct Cache_003AE28C {
+    u32 n;
+    Pair_003AE28C e[750];
+};
+/* a wait in line: next, before, the line itself, what waits */
+struct Wait_003AE28C {
+    Wait_003AE28C *next, *before;
+    struct Line_003AE28C *line;
+    u8 *body;
+    s32 pad10;
+    f32 far_off;
+};
+struct Line_003AE28C {
+    Wait_003AE28C *first, *last;
+    s32 n;
+};
+static inline void put_003AE28C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_003AE28C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_003AE28C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__003AE28C(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline Cache_003AE28C *cache_003AE28C(void) {
+    Cache_003AE28C *c = (Cache_003AE28C *)func_003C7EA0__003AE28C(sizeof(Cache_003AE28C));
+    s32 i;
+    for (i = 0; i < 750; i++) {
+        c->e[i].body = 0;
+        c->e[i].part = 0;
+    }
+    return c;
+}
+static inline f32 clamp_003AE28C(f32 x, f32 top) {
+    if (x < 0.0f) return 0.0f;
+    if (top < x) return top;
+    return x;
+}
+/* was this one there last time too? both lists are in order */
+static inline s32 known_003AE28C(Pair_003AE28C *p, Pair_003AE28C *old, u32 *at) {
+    s32 tries = 0;
+    old->body = 0;
+    old->part = 0;
+    while (*at < D_005E292C__003AE28C->n) {
+        *old = D_005E292C__003AE28C->e[*at];
+        if (p->body == old->body && (p->part == old->part || old->part == 0 || p->part == 0)) {
+            ++*at;
+            return 1;
+        }
+        if ((u32)p->body < (u32)old->body) return 0;
+        ++*at;
+        if (++tries >= 750) return 0;
+        old->body = 0;
+        old->part = 0;
+    }
+    return 0;
+}
+static inline void leave_003AE28C(Wait_003AE28C *w) {
+    *(w->before != 0 ? &w->before->next : &w->line->first) = w->next;
+    if (w->next != 0) w->next->before = w->before;
+    else w->line->last = w->before;
+    w->line->n--;
+    w->next = 0;
+    w->before = 0;
+    w->line = 0;
+}
+struct Work_003AE28C {
+    s32 seen[32];
+    union {
+        struct { s32 zero; void *way; u8 *who; } ask;
+        Pair_003AE28C pair;
+        f32 v[4];
+    } u;
+    Pair_003AE28C old;
+    s32 pad98[2];
+};
+/* finds what can be seen from here: gathers it, puts it in order, and tells what is new from what was there */
+extern "C" void func_003AE28C(u8 *self, u8 **rooms, u8 *eye) {
+    Work_003AE28C f __attribute__((aligned(16)));
+    Line_003AE28C *line = (Line_003AE28C *)(self + 0x9C);
+    Wait_003AE28C *w;
+    Cache_003AE28C *c;
+    u8 *room, *end, *o, *b, *view, *p;
+    f32 *m, *to, d;
+    s32 **link, *e, a0, a4, got;
+    u32 i, at;
+
+    if (D_005E292C__003AE28C == 0) {
+        D_005E292C__003AE28C = cache_003AE28C();
+        D_005E292C__003AE28C->n = 0;
+    }
+    if (D_005E2930__003AE28C == 0) {
+        D_005E2930__003AE28C = cache_003AE28C();
+        D_005E2930__003AE28C->n = 0;
+    }
+    m = place_003AE28C(eye);
+    put_003AE28C((f32 *)(rooms + 8), m + 12);
+    a0 = func_003E9898__003AE28C(D_00608314__003AE28C);
+    a4 = func_003AA328__003AE28C(D_005E2710__003AE28C);
+    D_005E1AC8__003AE28C++;
+    func_0030EDD4__003AE28C();
+    view = D_005E5440__003AE28C + 0x104;
+    end = rooms[1];
+    f.seen[0] = 0;
+    p = *(u8 **)(*(u8 **)(D_005E20A8__003AE28C + 0x18) + 0x50);
+    D_005E2934__003AE28C = (s32)clamp_003AE28C(p[0x4FF9] != 0 || p[0x4FF8] != 0 ? D_0065A92C__003AE28C : D_0065A930__003AE28C, D_0065A934__003AE28C);
+    for (room = rooms[0]; room != end; room += 0x14) {
+        o = *(u8 **)room;
+        if (o == 0 || !(*(u16 *)(o + 0x60) >> 3 & 1)) continue;
+        f.seen[0] = 0;
+        d = func_003FBF60__003AE28C(o);
+        to = place_003AE28C(eye);
+        func_003ABE8C__003AE28C(f.seen, to + 8, d, D_005E28F0__003AE28C);
+        f.u.ask.zero = 0;
+        f.u.ask.who = o;
+        f.u.ask.way = D_0065C5F8__003AE28C;
+        func_003D733C__003AE28C(*(void **)(o + 4), f.seen, &f.u.ask);
+        func_003D8F14__003AE28C(&f.u.ask, 2);
+    }
+    if (f.seen[0] != 0 && rooms[0] != rooms[1]) {
+        link = (s32 **)(self + 0x98);
+        while (*link != 0) {
+            b = func_0040FD8C__003AE28C(*link + 1);
+            if (b == 0 || (*(s32 *)(b + 8) & 0x200000)) {    /* gone: its link goes back to the free ones */
+                e = *link;
+                *link = (s32 *)e[0];
+                e[0] = (s32)D_005E2908__003AE28C[1];
+                D_005E2908__003AE28C[1] = e;
+                continue;
+            }
+            if (*(s32 *)(b + 0x84) != D_005E1AC8__003AE28C) {
+                *(s32 *)(b + 0x84) = D_005E1AC8__003AE28C;
+                if (D_005E2930__003AE28C->n == 750) func_003AE24C__003AE28C();
+                got = func_003108AC__003AE28C(b);
+                f.u.pair.body = b;
+                f.u.pair.part = got;
+                D_005E2930__003AE28C->e[D_005E2930__003AE28C->n] = f.u.pair;
+                D_005E2930__003AE28C->n++;
+            }
+            link = (s32 **)*link;
+        }
+    }
+    at = 0;
+    func_003C9A3C__003AE28C(D_005E2930__003AE28C->e, D_005E2930__003AE28C->e + D_005E2930__003AE28C->n);
+    for (i = 0; i < D_005E2930__003AE28C->n; i++) {
+        f.u.pair = D_005E2930__003AE28C->e[i];
+        got = known_003AE28C(&f.u.pair, &f.old, &at);
+        if (f.u.pair.body[0x4B] != 0) {
+            f.u.pair.body[0x4B] = 0;
+            got = 1;
+        }
+        func_003AEC74__003AE28C(self, f.u.pair.body, m, view, f.seen, got, a0, a4);
+    }
+    c = D_005E292C__003AE28C;
+    D_005E292C__003AE28C = D_005E2930__003AE28C;
+    D_005E2930__003AE28C = c;
+    c->n = 0;
+    while (line->n != 0) {                                   /* and those that wait to be drawn by how far they are */
+        w = line->first;
+        f.u.pair.body = (u8 *)w;
+        if (w != 0 && w->line == line) leave_003AE28C(w);
+        d = 0.0f;
+        p = *(u8 **)(w->body + 0xA0);
+        got = 0;
+        if (p != 0) {
+            b = *(u8 **)(p + 8);
+            got = ((s32 (*)(void *))*(u32 *)(b + 0x64))(p + *(s16 *)(b + 0x60));
+        }
+        if (got == 0) {
+            sub_003AE28C(f.u.v, m + 12, place_003AE28C(w->body) + 12);
+            d = EE_SQRT(f.u.v[0] * f.u.v[0] + f.u.v[1] * f.u.v[1] + f.u.v[2] * f.u.v[2]);
+        }
+        func_00315F7C__003AE28C(w->body, d, w->far_off);
+        if (w != 0) func_003AEAB8__003AE28C(w, 3);
+    }
+    D_005E2958__003AE28C = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003AE28C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

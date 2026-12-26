@@ -133,7 +133,7 @@ struct code__0033C1EC {
 extern "C" int D_00611F74__0033C1EC __asm__("D_00611F74");
 extern "C" int D_00612008__0033C1EC __asm__("D_00612008");
 extern "C" u32 D_006093C8__0033C1EC __asm__("D_006093C8");
-extern "C" s32 func_00316624__0033C1EC(s32, s32, f32, f32) __asm__("func_00316624");
+extern "C" void func_00316624__0033C1EC(s32, s32, f32, f32) __asm__("func_00316624");
 
 extern "C" void func_0033C1EC(int param_1, f32 fparg0, f32 fparg1) {
   int iVar1;

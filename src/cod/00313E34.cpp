@@ -1339,7 +1339,139 @@ INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315ED4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00315F7C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__00316624(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0030FE14__00316624(void *) __asm__("func_0030FE14");
+extern "C" s32 func_0030FEA0__00316624(void *) __asm__("func_0030FEA0");
+extern "C" s32 func_0030FEEC__00316624(void *) __asm__("func_0030FEEC");
+extern "C" f32 func_0030FF38__00316624(void *) __asm__("func_0030FF38");
+extern "C" f32 func_0030FF80__00316624(void *) __asm__("func_0030FF80");
+extern "C" void func_0051F324__00316624(void *, void *, void *, void *) __asm__("func_0051F324");
+extern "C" s32 D_00611F78__00316624 __asm__("D_00611F78");
+extern "C" s32 D_00611F80__00316624 __asm__("D_00611F80");
+extern "C" u32 D_00612008__00316624 __asm__("D_00612008");
+extern "C" f32 D_00648F88__00316624 __asm__("D_00648F88");
+extern "C" f32 D_00648F8C__00316624 __asm__("D_00648F8C");
+extern "C" f32 D_00648F90__00316624 __asm__("D_00648F90");
+extern "C" f32 D_00648F94__00316624 __asm__("D_00648F94");
+
+static inline u8 *call_00316624(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_00316624(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00316624(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline f32 size_00316624(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* one more setting for the shader: a bit says that it is there */
+static inline void set_00316624(u8 **list, s32 which, u32 value) {
+    *(s64 *)*list |= (s32)(1 << which);
+    *(u32 *)(*list + which * 4 + 8) = value;
+}
+static inline f32 row_00316624(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2], w = from[3];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+    to[3] = w;
+    return x * x + y * y + z * z + w * w;
+}
+static inline void shrink_00316624(f32 *v, f32 k) {
+    f32 x = v[0] * k, y = v[1] * k, z = v[2] * k;
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+struct Work_00316624 {
+    s32 how, pad4[3];
+    f32 scale[4], pad20[4], v[4], one[4], m[16], away[16];
+    u8 colour[4], white[4];
+};
+/* draws one body: its colour and see-through, its scale taken out of its matrix */
+extern "C" void func_00316624(u8 *self, u8 **list, f32 unused, f32 alpha) {
+    Work_00316624 f __attribute__((aligned(16)));
+    u8 *mesh = call_00316624(self, 0x350), *vt;
+    f32 *place, *q, k, n0, n1, n2, z;
+    s32 i;
+
+    if (!(*(s32 *)(self + 4) & 0x100) || !(*(s32 *)(self + 4) & 0x200)) return;
+    if (*(void **)(self + 0x7C) != 0 && func_0030FE14__00316624(*(void **)(self + 0x7C)) == 0) return;
+    if (mesh == 0) return;
+    f.how = 0;
+    if (*(s16 *)(self + 0xAE) != -1) set_00316624(list, D_00611F80__00316624, *(s16 *)(self + 0xAE));
+    *(u32 *)f.colour = (u32)call_00316624(self, 0x388);
+    i = f.colour[3];
+    f.colour[3] = (s32)((f32)i * size_00316624(self, 0x398));
+    *(u32 *)f.white = 0xFFFFFFFF;
+    if (*(u32 *)f.colour != *(u32 *)f.white || alpha < D_00648F88__00316624 || (*(s32 *)(self + 8) & 0x1000000) || (*(s32 *)(self + 8) & 0x20)) {
+        k = D_00648F8C__00316624;
+        f.v[0] = (f32)f.colour[2] * k;
+        f.v[1] = (f32)f.colour[1] * k;
+        f.v[2] = (f32)f.colour[0] * k;
+        if ((*(s32 *)(self + 8) & 0x20) && func_0030FEA0__00316624(*(void **)(self + 0x7C)) != 0) {
+            z = func_0030FF38__00316624(*(void **)(self + 0x7C));
+            f.v[3] = (f32)f.colour[3] * k * alpha * z;
+        } else if ((*(s32 *)(self + 8) & 0x20) && func_0030FEEC__00316624(*(void **)(self + 0x7C)) != 0) {
+            z = func_0030FF80__00316624(*(void **)(self + 0x7C));
+            f.v[3] = (f32)f.colour[3] * k * alpha * z;
+        } else {
+            f.v[3] = (f32)f.colour[3] * k * alpha;
+        }
+        if (D_00648F90__00316624 < f.v[3]) f.v[3] = D_00648F88__00316624;
+        q = (f32 *)((D_00612008__00316624 + 15) & -16);
+        D_00612008__00316624 = (u32)q + 16;
+        if (q != 0) for (i = 0; i < 4; i++) q[i] = f.v[i];
+        set_00316624(list, D_00611F78__00316624, (u32)q);
+    }
+    f.how |= 0x40;
+    place = place_00316624(self);
+    vt = *(u8 **)self;
+    ((void (*)(f32 *, void *))*(u32 *)(vt + 0x3AC))(f.v, self + *(s16 *)(vt + 0x3A8));
+    f.one[2] = f.one[1] = f.one[0] = D_00648F88__00316624;
+    if (f.v[0] != f.one[0] || f.v[1] != f.one[1] || f.v[2] != f.one[2]) {
+        f.how |= 2;
+        for (i = 0; i < 3; i++) f.scale[i] = f.v[i];
+        f.scale[3] = D_00648F88__00316624;
+    } else {
+        for (i = 0; i < 4; i++) f.scale[i] = D_00648F88__00316624;
+    }
+    q = place_00316624(self);
+    n0 = row_00316624(f.m, q);
+    n1 = row_00316624(f.m + 4, q + 4);
+    n2 = row_00316624(f.m + 8, q + 8);
+    row_00316624(f.m + 12, q + 12);
+    k = D_00648F88__00316624;
+    if (D_00648F94__00316624 <= (n0 - k) + (n1 - k) + (n2 - k)) {
+        n0 = EE_SQRT(n0);
+        n1 = EE_SQRT(n1);
+        n2 = EE_SQRT(n2);
+        f.how |= 2;
+        f.scale[0] *= n0;
+        f.scale[1] *= n1;
+        f.scale[2] *= n2;
+        shrink_00316624(f.m, EE_DIV(k, n0));
+        shrink_00316624(f.m + 4, EE_DIV(k, n1));
+        shrink_00316624(f.m + 8, EE_DIV(k, n2));
+        place = f.m;
+    }
+    z = size_00316624(self, 0x3B8);
+    if (z != k) {
+        for (i = 0; i < 16; i++) f.away[i] = place[i];
+        place = f.away;
+        f.away[14] = f.away[14] * z;
+    }
+    *(s32 *)(mesh + 4) = (*(s32 *)(mesh + 4) & 0xFFFFFF) | 0x2000000;
+    func_0051F324__00316624(mesh, place, &f, list);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00316624);
+#endif
 
 /* m2c --context */
 extern "C" void func_00316CFC(void *arg0) {

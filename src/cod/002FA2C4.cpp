@@ -1214,7 +1214,142 @@ extern "C" void func_002FB414(f32 dt) {
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB414);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void *func_002FB37C__002FBDC0(void *) __asm__("func_002FB37C");
+extern "C" void func_002FF6A4__002FBDC0(void *, void *, void *, void *, void *, void *, void *, void *) __asm__("func_002FF6A4");
+extern "C" void func_002FFD00__002FBDC0(void *, s32) __asm__("func_002FFD00");
+extern "C" void func_0030AD58__002FBDC0(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C0D0__002FBDC0(void *, void *) __asm__("func_0030C0D0");
+extern "C" s32 func_003E6000__002FBDC0(void *, void *, void *) __asm__("func_003E6000");
+extern "C" s32 func_00439C14__002FBDC0(f32 *, f32 *, s32, s32, f32 *, f32 *, void *, void *, void *) __asm__("func_00439C14");
+extern "C" u8 *D_005E2710__002FBDC0 __asm__("D_005E2710");
+extern "C" f32 D_00647D34__002FBDC0 __asm__("D_00647D34");
+extern "C" f32 D_00647D38__002FBDC0 __asm__("D_00647D38");
+extern "C" f32 D_00647D3C__002FBDC0 __asm__("D_00647D3C");
+extern "C" f32 D_00647D40__002FBDC0 __asm__("D_00647D40");
+extern "C" f32 D_00647D44__002FBDC0 __asm__("D_00647D44");
+extern "C" f32 D_006852C8__002FBDC0[] __asm__("D_006852C8");
+
+static inline u8 *call_002FBDC0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_002FBDC0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_002FBDC0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_002FBDC0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_002FBDC0(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_002FBDC0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_002FBDC0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__002FBDC0(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline f32 size_002FBDC0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void solid_002FBDC0(u8 *o, s32 on) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3E0 + 4))(o + *(s16 *)(vt + 0x3E0), on, 0);
+}
+static inline void unit_002FBDC0(f32 *v) {
+    f32 n = dot_002FBDC0(v, v), k;
+    if (D_00647D34__002FBDC0 < n) {
+        k = EE_RSQRT(D_00647D38__002FBDC0, n);
+        times_002FBDC0(v, v, k);
+    }
+}
+struct Work_002FBDC0 {
+    f32 way[4], hit[4], normal[4], from[4], to[4], more[4], v[4];
+    void *who;
+    f32 *want;
+    s32 was;
+};
+#define BODY_002FBDC0 (*(u8 **)(self + 4))
+#define CRAWL_002FBDC0 (call_002FBDC0(BODY_002FBDC0, 0x3D8) != 0 && (*(s32 *)(self + 0xC) & 0x60))
+/* a mover's step from one place to the next: what it would run into, and where it ends up instead */
+extern "C" void func_002FBDC0(u8 *self, f32 *was, f32 *want, f32 *next, f32 *speed, f32 *out, f32 *left) {
+    Work_002FBDC0 f __attribute__((aligned(16)));
+    u8 *o;
+    f32 r;
+    s32 i, ok;
+
+    for (i = 0; i < 16; i++) ((s32 *)out)[i] = ((s32 *)next)[i];
+    for (i = 0; i < 3; i++) ((s32 *)left)[i] = ((s32 *)speed)[i];
+    if (*(s32 *)(self + 0xC) < 0) {                          /* not to be moved: wait for its owner */
+        o = *(u8 **)(BODY_002FBDC0 + 0x3C);
+        if (o != 0 && call_002FBDC0(o, 0xA0) != 0 && call_002FBDC0(*(u8 **)(BODY_002FBDC0 + 0x3C), 0x80) == 0 && self[0x154] != 0) {
+            func_0030C0D0__002FBDC0(BODY_002FBDC0, 0);
+            put_002FBDC0(left, D_006852C8__002FBDC0);
+            func_002FFD00__002FBDC0(self, 1);
+            put_002FBDC0((f32 *)(self + 0x2C), D_006852C8__002FBDC0);
+            *(s32 *)(self + 0xC) &= 0x7FFFFFFF;
+        }
+        ok = 1;
+        o = *(u8 **)(BODY_002FBDC0 + 0x3C);
+        if (o != 0 && call_002FBDC0(o, 0xA0) != 0) ok = (s32)call_002FBDC0(*(u8 **)(BODY_002FBDC0 + 0x3C), 0x80);
+        self[0x154] = ok != 0;
+        return;
+    }
+    sub_002FBDC0(f.way, next + 12, was + 12);
+    unit_002FBDC0(f.way);
+    for (i = 0; i < 3; i++) f.hit[i] = 0.0f;
+    for (i = 0; i < 3; i++) f.normal[i] = 0.0f;
+    f.who = 0;
+    f.want = want;
+    f.was = (*(s32 *)(BODY_002FBDC0 + 4) & 0x4000) != 0;
+    solid_002FBDC0(BODY_002FBDC0, 0);
+    times_002FBDC0(f.to, f.way, D_00647D3C__002FBDC0);
+    sub_002FBDC0(f.from, was + 12, f.to);
+    r = size_002FBDC0(BODY_002FBDC0, 0x360);
+    if (r < D_00647D40__002FBDC0) {
+        o = *(u8 **)(BODY_002FBDC0 + 0x40);
+        if (o != 0 && call_002FBDC0(o, 0xA8) != 0) r = size_002FBDC0(o, 0x360);
+    }
+    r = r * D_00647D44__002FBDC0;
+    if (r < D_00647D3C__002FBDC0) r = D_00647D3C__002FBDC0;
+    if (!CRAWL_002FBDC0) {
+        times_002FBDC0(f.more, f.way, r);
+        add_002FBDC0(f.to, next + 12, f.more);
+        if (func_00439C14__002FBDC0(f.from, f.to, func_003E6000__002FBDC0(*(void **)(D_005E2710__002FBDC0 + 0x1C4), f.from, 0), 5, f.hit, f.normal, 0, &f.who, 0) == 0) goto done;
+    }
+    if (CRAWL_002FBDC0) {                                    /* on a wall: it knows what it stands on */
+        o = BODY_002FBDC0;
+        put_002FBDC0(f.normal, (f32 *)(self + 0x5C));
+        put_002FBDC0(f.hit, place_002FBDC0(o) + 12);
+        f.who = func_002FB37C__002FBDC0(self);
+    }
+    unit_002FBDC0(f.normal);
+    put_002FBDC0(f.v, f.want);
+    if (dot_002FBDC0(f.want, f.way) < D_00647D40__002FBDC0) put_002FBDC0(f.v, D_006852C8__002FBDC0);
+    func_002FF6A4__002FBDC0(self, f.hit, f.normal, f.who, was, f.v, out, left);
+done:
+    solid_002FBDC0(BODY_002FBDC0, f.was);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FBDC0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 461/461 seeds, cover 0.98; arm 24/24 states, cover 0.35 (drafted by LLM) */

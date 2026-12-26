@@ -45,7 +45,7 @@ extern "C" void func_0033C36C(void) {
 typedef void code(...);
 extern "C" int D_00611F74;
 extern "C" int D_00612008;
-extern "C" s32 func_00316624__0033C388(s32, s32, f32, f32) __asm__("func_00316624");
+extern "C" void func_00316624__0033C388(s32, s32, f32, f32) __asm__("func_00316624");
 
 extern "C" void func_0033C388(s64 param_1, f32 fparg0, f32 fparg1) {
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
