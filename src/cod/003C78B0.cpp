@@ -3,7 +3,197 @@
 
 extern "C" M2C_UNK func_003C7DF8__ext() __asm__("func_003C7DF8");
 
+#ifdef NON_MATCHING
+/* equivalent: eq 608/608 seeds, cover 1.00; arm 24/24 states, cover 0.10 (drafted by LLM) */
+extern "C" u8 *D_005E2710__003C78B0 __asm__("D_005E2710");
+extern "C" u8 D_00659BD8__003C78B0[] __asm__("D_00659BD8");
+extern "C" f32 D_0065C4D0__003C78B0 __asm__("D_0065C4D0");
+
+extern "C" u8 *func_003A67D0__003C78B0(void *, void *) __asm__("func_003A67D0");
+extern "C" void func_003B2514__003C78B0(void *, void *) __asm__("func_003B2514");
+extern "C" void func_003B2608__003C78B0(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_003B2D8C__003C78B0(s32) __asm__("func_003B2D8C");
+extern "C" void func_003E3EE4__003C78B0(void *, s32) __asm__("func_003E3EE4");
+extern "C" s32 func_003E3F34__003C78B0(void *, void *) __asm__("func_003E3F34");
+extern "C" void func_003E518C__003C78B0(void *, void *, void *, s32, s32) __asm__("func_003E518C");
+extern "C" s32 func_003E65A0__003C78B0(void *, void *) __asm__("func_003E65A0");
+extern "C" void func_003FBD94__003C78B0(void *, s32, s32, s32) __asm__("func_003FBD94");
+extern "C" void func_004202FC__003C78B0(void) __asm__("func_004202FC");
+extern "C" void func_00420D00__003C78B0(void *, s32, s32, void *) __asm__("func_00420D00");
+extern "C" s32 func_00457AB0__003C78B0(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__003C78B0(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457E14__003C78B0(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00467560__003C78B0(void) __asm__("func_00467560");
+extern "C" void *func_0058BA2C__003C78B0(void *, const void *, u32) __asm__("func_0058BA2C");
+extern "C" u32 func_0058C1C0__003C78B0(const void *) __asm__("func_0058C1C0");
+
+extern "C" void func_003C78B0(u8 *arg)
+{
+    u64 storage[18];
+    u8 *frame = (u8 *)storage;
+    u8 *manager;
+    u8 *selected;
+    u8 *group;
+    u8 *entry;
+    u8 *obj;
+    u8 *name;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 groupOffset;
+    s32 entryOffset;
+    s32 index;
+    s32 value;
+    u32 length;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 scale;
+
+    if (*(s32 *)(D_005E2710__003C78B0 + 0x1C4) != 0)
+        return;
+
+    func_00457AB0__003C78B0(frame, *(s32 *)(arg + 0x04), -1);
+    i = 0;
+    *(u8 **)(frame + 0x84) = arg + 0x24;
+    *(u8 **)(frame + 0x70) = 0;
+    selected = 0;
+    manager = func_003A67D0__003C78B0(D_005E2710__003C78B0, frame);
+    func_00457DD0__003C78B0(frame, 2);
+    func_003E3EE4__003C78B0(manager, *(u16 *)(arg + 0x28));
+
+    *(u8 **)(frame + 0x80) = frame + 0x20;
+    *(u8 **)(frame + 0x8C) = frame + 0x50;
+
+    while (i < *(u16 *)(arg + 0x28)) {
+        groupOffset = (i & 0xFFFF) << 4;
+        group = *(u8 **)(arg + 0x24) + groupOffset;
+        *(s32 *)(frame + 0x78) = i & 0xFFFF;
+        *(s32 *)(frame + 0x7C) = i + 1;
+
+        func_00457AB0__003C78B0(frame + 0x20, *(s32 *)(group + 0x00), -1);
+        j = 0;
+        *(s32 *)(frame + 0x74) = func_003E3F34__003C78B0(manager, frame + 0x20);
+        func_00457DD0__003C78B0(frame + 0x20, 2);
+
+        while (j < *(u16 *)(*(u8 **)(arg + 0x24) + groupOffset + 0x08)) {
+            entryOffset = (j & 0xFFFF) << 5;
+            *(s32 *)(frame + 0x88) = j + 1;
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            name = *(u8 **)(entry + 0x00);
+            length = func_0058C1C0__003C78B0(name);
+
+            for (k = 3; k >= 0; --k)
+                *(u64 *)(frame + 0x30 + k * 8) = 0;
+
+            func_0058BA2C__003C78B0(frame + 0x30, name, length);
+            index = func_003E65A0__003C78B0(manager, frame + 0x30);
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            obj = *(u8 **)(*(u8 **)(manager + 0x00) + index * 4);
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+
+            if (*(s32 *)(entry + 0x08) >= 0) {
+                func_003FBD94__003C78B0(obj, *(u8 *)(entry + 0x08),
+                             *(u8 *)(entry + 0x0C),
+                             *(u8 *)(entry + 0x10));
+            }
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            scale = *(f32 *)(entry + 0x14);
+            if (scale != D_0065C4D0__003C78B0)
+                *(f32 *)(obj + 0xCC) = scale;
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            if (*(s32 *)(entry + 0x1C) & 0x02)
+                *(u16 *)(obj + 0x60) |= 0x80;
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            if (*(s32 *)(entry + 0x1C) & 0x08)
+                *(u16 *)(obj + 0x60) |= 0x8001;
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            if (*(s32 *)(entry + 0x1C) & 0x10)
+                *(u16 *)(obj + 0x60) |= 0x4000;
+
+            *(u16 *)(obj + 0x60) |= 0x2000;
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            if (*(s32 *)(entry + 0x1C) & 0x04) {
+                if (*(u16 *)(obj + 0x60) & 0x2000) {
+                    selected = obj;
+                    *(u16 *)(obj + 0x60) |= 0x10;
+                    x = *(f32 *)(selected + 0xB4);
+                    *(f32 *)(frame + 0x20) = x;
+                    y = *(f32 *)(selected + 0xB8);
+                    *(f32 *)(frame + 0x24) = y;
+                    z = *(f32 *)(selected + 0xBC);
+                    *(f32 *)(frame + 0x00) = x;
+                    *(f32 *)(frame + 0x04) = y;
+                    *(f32 *)(frame + 0x08) = z;
+                    *(f32 *)(frame + 0x28) = z;
+                }
+            }
+
+            if (*(u16 *)(obj + 0x60) & 0x2000) {
+                *(u8 **)(frame + 0x70) = obj;
+                x = *(f32 *)(obj + 0xB4);
+                *(f32 *)(frame + 0x20) = x;
+                y = *(f32 *)(obj + 0xB8);
+                *(f32 *)(frame + 0x24) = y;
+                z = *(f32 *)(obj + 0xBC);
+                *(f32 *)(frame + 0x10) = x;
+                *(f32 *)(frame + 0x14) = y;
+                *(f32 *)(frame + 0x18) = z;
+                *(f32 *)(frame + 0x28) = z;
+            }
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            j = *(s32 *)(frame + 0x88);
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            *(s32 *)(obj + 0xD8) = *(s32 *)(entry + 0x18);
+
+            group = *(u8 **)(arg + 0x24) + groupOffset;
+            entry = *(u8 **)(group + 0x04) + entryOffset;
+            value = *(s32 *)(entry + 0x04);
+            *(s32 *)(obj + 0xD4) = *(s32 *)(frame + 0x74);
+            *(s32 *)(obj + 0xD0) = value;
+        }
+
+        i = *(s32 *)(frame + 0x7C);
+    }
+
+    if (selected == 0) {
+        x = *(f32 *)(frame + 0x10);
+        y = *(f32 *)(frame + 0x14);
+        z = *(f32 *)(frame + 0x18);
+        selected = *(u8 **)(frame + 0x70);
+        *(f32 *)(frame + 0x00) = x;
+        *(f32 *)(frame + 0x04) = y;
+        *(f32 *)(frame + 0x08) = z;
+    }
+
+    func_003E518C__003C78B0(manager, frame, selected, 0, 0);
+    func_004202FC__003C78B0();
+    func_00467560__003C78B0();
+    func_003B2608__003C78B0(frame + 0x20, *(s32 *)(arg + 0x00), 12);
+    value = func_003B2D8C__003C78B0(6);
+    func_003B2514__003C78B0(frame + 0x50, D_00659BD8__003C78B0);
+    func_00420D00__003C78B0(*(u8 **)(frame + 0x80), 1, value,
+                  *(u8 **)(frame + 0x8C));
+    func_00457AB0__003C78B0(*(u8 **)(frame + 0x80), *(s32 *)(arg + 0x00), -1);
+    func_00457E14__003C78B0(D_005E2710__003C78B0 + 0x198, *(u8 **)(frame + 0x80));
+    func_00457DD0__003C78B0(*(u8 **)(frame + 0x80), 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003C78B0);
+#endif
 
 extern "C" void func_003C7D20(void) {
 }

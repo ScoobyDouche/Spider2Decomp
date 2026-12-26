@@ -434,7 +434,232 @@ extern "C" void func_00165838(Unk00165838_0* a4, int a5, int a6, int a7, float f
     a4->f44 = a7;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.92 (structured inputs) */
+extern "C" s32 func_00106CC4__0016584C(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_00130390__0016584C(void *, f32, f32) __asm__("func_00130390");
+extern "C" f32 func_001303FC__0016584C(void *) __asm__("func_001303FC");
+extern "C" void func_0013040C__0016584C(void *, void *, void *, s32, s32, f32) __asm__("func_0013040C");
+extern "C" void func_0013091C__0016584C(void *) __asm__("func_0013091C");
+extern "C" void func_00130E88__0016584C(void *, void *) __asm__("func_00130E88");
+extern "C" void func_0013102C__0016584C(void *, s32) __asm__("func_0013102C");
+extern "C" void func_001596C4__0016584C(void *, f32) __asm__("func_001596C4");
+extern "C" f32 *func_00159BD0__0016584C(void *) __asm__("func_00159BD0");
+extern "C" void func_00230E00__0016584C(void *, s32) __asm__("func_00230E00");
+extern "C" void func_002F8A14__0016584C(void *, void *, s32, s32, void *, void *, s32, void *, void *) __asm__("func_002F8A14");
+extern "C" void func_00302150__0016584C(void *) __asm__("func_00302150");
+extern "C" void func_0030AD58__0016584C(void *) __asm__("func_0030AD58");
+extern "C" void func_003B2608__0016584C(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_003FC198__0016584C(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__0016584C(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_0040FD8C__0016584C(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_00419D04__0016584C(void *) __asm__("func_00419D04");
+extern "C" u8 D_00628E68__0016584C[] __asm__("D_00628E68");
+extern "C" u8 D_0062A818__0016584C[] __asm__("D_0062A818");
+extern "C" f32 D_0062A824__0016584C __asm__("D_0062A824");
+extern "C" f32 D_0062A828__0016584C __asm__("D_0062A828");
+extern "C" f32 D_0062A82C__0016584C __asm__("D_0062A82C");
+extern "C" f32 D_0062A830__0016584C __asm__("D_0062A830");
+extern "C" f32 D_0062A834__0016584C __asm__("D_0062A834");
+extern "C" f32 D_0062A838__0016584C __asm__("D_0062A838");
+extern "C" f32 D_0062A83C__0016584C __asm__("D_0062A83C");
+extern "C" f32 D_0062A840__0016584C __asm__("D_0062A840");
+extern "C" f32 D_006817B8__0016584C[] __asm__("D_006817B8");
+extern "C" f32 D_006817C8__0016584C[] __asm__("D_006817C8");
+extern "C" f32 D_00681AF8__0016584C[] __asm__("D_00681AF8");
+
+static inline void put_0016584C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_0016584C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0016584C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0016584C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0016584C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_0016584C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0016584C(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Ray_0016584C {
+    f32 from[3], to[3], hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, d, e, f;
+    s8 g[4];
+    s32 pad[3];
+};
+static inline void aim_0016584C(Ray_0016584C *r, f32 *hit, f32 *normal) {
+    r->g[0] = 0;
+    r->g[1] = 0;
+    r->g[2] = 0;
+    r->g[3] = 0;
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    r->e = 0;
+    r->f = 0;
+    put_0016584C(r->hit, hit);
+    put_0016584C(r->normal, normal);
+    put_0016584C(r->hit2, hit);
+    put_0016584C(r->normal2, normal);
+}
+static inline u8 *call_0016584C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_0016584C(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_0016584C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void unit_0016584C(f32 *v) {
+    f32 l = dot_0016584C(v, v);
+    if (D_0062A824__0016584C < l) times_0016584C(v, v, EE_RSQRT(D_0062A828__0016584C, l));
+}
+/* the way from this one's hand to the hooked body */
+static inline void span_0016584C(u8 *self, u8 *t, f32 *way) {
+    f32 *m = place_0016584C(t);
+    sub_0016584C(way, m + 12, func_00159BD0__0016584C(self));
+}
+static inline u8 *body_0016584C(u8 *self) { return mine_0016584C(self, 0x68); }
+/* hooks a body with a line and yanks it over; zero while it lasts */
+extern "C" s32 func_0016584C(u8 *self, f32 dt) {
+    struct {
+        f32 at[4], ahead[4], way[4];
+        Ray_0016584C ray;
+        s32 id[4];
+    } f __attribute__((aligned(16)));
+    u8 *web, *t, *o, *g, *b, *clip, *vt;
+    f32 *m, *spot, *push, k;
+    s32 kind;
+
+    func_001596C4__0016584C(self, dt);
+    web = call_0016584C(mine_0016584C(self, 0x60), 0x430);
+    t = func_0040FD8C__0016584C(self + 0x30);
+    if (t == 0) return 1;
+    switch (*(u32 *)(self + 0x2C)) {
+    case 0:
+        if (!(*(s32 *)(body_0016584C(self) + 0x68) & 0x4000000) && with_0016584C(body_0016584C(self), 0x468, 1) == 0) break;
+        *(s32 *)(body_0016584C(self) + 0x68) &= 0xFBFFFFFF;
+        if (*(s32 *)(self + 0x44) != 0) func_0013102C__0016584C(web, *(s32 *)(self + 0x44));
+        spot = place_0016584C(t) + 12;
+        span_0016584C(self, t, f.way);
+        unit_0016584C(f.way);
+        times_0016584C(f.ahead, f.way, D_0062A82C__0016584C);
+        add_0016584C(f.at, spot, f.ahead);
+        put_0016584C(f.ray.from, func_00159BD0__0016584C(self));
+        put_0016584C(f.ray.to, f.at);
+        aim_0016584C(&f.ray, D_006817C8__0016584C, D_006817B8__0016584C);
+        if (func_003FC2C8__0016584C(&f.ray, 0x4003, 0, 0) != 0) put_0016584C(f.at, f.ray.hit);
+        k = *(f32 *)(self + 0x34);
+        func_0013040C__0016584C(web, 0, f.at, 1, 1, D_0062A828__0016584C);
+        *(f32 *)(web + 0x5C) = k;
+        *(s32 *)(web + 0x58) = 0;
+        func_0013091C__0016584C(web);
+        web[0x7C] = 0;
+        web[0x7B] = 0;
+        *(s32 *)(self + 0x2C) = 1;
+        func_003FC198__0016584C(&f.ray);
+        break;
+    case 1:
+        func_00230E00__0016584C(f.at, *(s32 *)(web + 0x10));
+        sub_0016584C(f.ahead, place_0016584C(t) + 12, f.at);
+        if (!(EE_SQRT(dot_0016584C(f.ahead, f.ahead)) < D_0062A830__0016584C)) {
+            if ((s8)web[0x7A] != 0) *(s32 *)(self + 0x2C) = 3;
+            break;
+        }
+        *(s32 *)(self + 0x2C) = 2;
+        if (call_0016584C(t, 0x208) != 0 && *(s32 *)(call_0016584C(t, 0x210) + 0x44) != 0) {
+            o = *(u8 **)(call_0016584C(t, 0x210) + 0x44);
+            vt = *(u8 **)(o + 0x150);
+            ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x2A4))(o + *(s16 *)(vt + 0x2A0), 0, 1);
+        }
+        if (call_0016584C(t, 0x218) != 0) {
+            m = func_00159BD0__0016584C(self);
+            sub_0016584C(f.way, m, place_0016584C(t) + 12);
+            m = place_0016584C(t);
+            if (!(m[5] < D_0062A834__0016584C)) {                      /* still upright: pull up as well */
+                f.way[1] = 0.0f;
+                unit_0016584C(f.way);
+                f.way[1] = D_0062A830__0016584C;
+            }
+            unit_0016584C(f.way);
+            times_0016584C(f.way, f.way, D_0062A838__0016584C);
+            if (call_0016584C(t, 0x228) != 0) {
+                if (!(*(s32 *)(call_0016584C(t, 0x230) + 0xC) & 0x80000)) func_00302150__0016584C(call_0016584C(t, 0x230));
+                o = call_0016584C(t, 0x230);
+                vt = *(u8 **)o;
+                ((void (*)(void *, void *, s32, void *, s32))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60), f.way, 1, D_00681AF8__0016584C, 0);
+                kind = 3;
+                push = D_006817C8__0016584C;
+            } else {
+                kind = 6;
+                push = f.way;
+            }
+            g = call_0016584C(t, 0x220);
+            b = body_0016584C(self);
+            spot = place_0016584C(t) + 12;
+            span_0016584C(self, t, f.ray.from);
+            func_003B2608__0016584C((u8 *)&f.ray + 0x10, D_00628E68__0016584C, 1);
+            func_002F8A14__0016584C(g, b, *(s32 *)(self + 0x3C), kind, spot, f.ray.from, 0, (u8 *)&f.ray + 0x10, push);
+        }
+        func_0013040C__0016584C(web, 0, place_0016584C(t) + 12, 0, 0, 0.0f);
+        func_00130E88__0016584C(web, t);
+        o = mine_0016584C(self, 0x60);
+        func_003B2608__0016584C(f.way, D_0062A818__0016584C, 1);
+        if (func_00106CC4__0016584C(o, f.way, 1, 0x809, 0, 0, 0, 0, 1) != 0) {
+            k = func_001303FC__0016584C(web) + D_0062A83C__0016584C;
+            f.id[0] = with_0016584C(body_0016584C(self), 0x488, 1);
+            clip = func_00419D04__0016584C(f.id);
+            vt = *(u8 **)(clip + 0x70);
+            func_00130390__0016584C(web, k, ((f32 (*)(void *))*(u32 *)(vt + 0x34))(clip + *(s16 *)(vt + 0x30)));
+        }
+        break;
+    case 2:
+        if (with_0016584C(body_0016584C(self), 0x468, 1) != 0) {
+            *(s32 *)(self + 0x2C) = 4;
+            break;
+        }
+        span_0016584C(self, t, f.at);
+        k = EE_SQRT(dot_0016584C(f.at, f.at));
+        if (func_001303FC__0016584C(web) < k + D_0062A840__0016584C) {
+            func_00130390__0016584C(web, k + D_0062A840__0016584C, 0.0f);
+            func_00130390__0016584C(web, func_001303FC__0016584C(web) + D_0062A82C__0016584C, D_0062A828__0016584C);
+        }
+        break;
+    case 3:
+        k = *(f32 *)(self + 0x38) - dt;
+        if (k < 0.0f) k = 0.0f;
+        *(f32 *)(self + 0x38) = k;
+        if (k <= 0.0f) *(s32 *)(self + 0x2C) = 4;
+        break;
+    }
+    if (*(s32 *)(self + 0x2C) != 4) return 0;
+    return with_0016584C(body_0016584C(self), 0x468, 1) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_0016584C);
+#endif
 
 /* m2c --context */
 extern "C" void func_001C0A84__001663FC(void *) __asm__("func_001C0A84");

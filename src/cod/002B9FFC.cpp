@@ -45,7 +45,204 @@ extern "C" f32 func_002BA070(void *arg0, f32 fparg0) {
     return M2C_FIELD(arg0, f32 *, 0x590);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 535/535 seeds, cover 0.84; arm 24/24 states, cover 0.48 (drafted by LLM) */
+extern "C" f32 D_00644718__002BA0E4 __asm__("D_00644718");
+extern "C" f32 D_0064471C__002BA0E4 __asm__("D_0064471C");
+extern "C" f32 D_00644720__002BA0E4 __asm__("D_00644720");
+extern "C" f32 D_00644724__002BA0E4 __asm__("D_00644724");
+extern "C" s32 func_0025FA18__002BA0E4(void *, f32) __asm__("func_0025FA18");
+extern "C" s32 func_00286BD8__002BA0E4(void *) __asm__("func_00286BD8");
+extern "C" s32 func_00286E78__002BA0E4(void *) __asm__("func_00286E78");
+extern "C" f32 func_002F9E14__002BA0E4(void *) __asm__("func_002F9E14");
+extern "C" void func_0030AD58__002BA0E4(void *) __asm__("func_0030AD58");
+
+extern "C" f32 func_002BA0E4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *target = (u8 *)arg1;
+    u8 *vt;
+    u8 *obj;
+    u8 *mat;
+    u8 *targetMat;
+    u8 *sub;
+    f32 dir[4];
+    f32 diff[4];
+    f32 weight;
+    f32 length;
+    f32 invLength;
+    f32 result;
+    f32 dot;
+    f32 one;
+    s32 mode;
+    s32 useSub = 0;
+
+    if (target == 0)
+        return D_00644718__002BA0E4;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+        self + *(s16 *)(vt + 0x68));
+
+    if (target == obj)
+        return D_00644718__002BA0E4;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+        self + *(s16 *)(vt + 0x68));
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__002BA0E4(obj);
+
+    mat = *(u8 **)(obj + 0x30);
+    dir[0] = *(f32 *)(mat + 0x20);
+    dir[1] = *(f32 *)(mat + 0x24);
+    dir[2] = *(f32 *)(mat + 0x28);
+
+    if (*(u8 **)(self + 0x5B0) != 0 &&
+        !func_00286E78__002BA0E4(*(u8 **)(self + 0x5B0)) &&
+        !func_00286BD8__002BA0E4(*(u8 **)(self + 0x5B0)) &&
+        arg2 != 0)
+    {
+        mode = func_0025FA18__002BA0E4(*(u8 **)(self + 0x5B0), D_0064471C__002BA0E4);
+
+        if (mode == 2 || mode == 1)
+        {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+                self + *(s16 *)(vt + 0x68));
+
+            if (*(s32 *)(obj + 0x08) & 0x10000000)
+                func_0030AD58__002BA0E4(obj);
+
+            mat = *(u8 **)(obj + 0x30);
+
+            if (mode == 2)
+            {
+                dir[0] = *(f32 *)(mat + 0x00);
+                dir[1] = *(f32 *)(mat + 0x04);
+                dir[2] = *(f32 *)(mat + 0x08);
+            }
+            else
+            {
+                dir[2] = -*(f32 *)(mat + 0x08);
+                dir[0] = -*(f32 *)(mat + 0x00);
+                dir[1] = -*(f32 *)(mat + 0x04);
+                diff[0] = dir[0];
+                diff[1] = dir[1];
+                diff[2] = dir[2];
+            }
+        }
+        else if (mode == 4)
+        {
+            dir[0] = -dir[0];
+            dir[1] = -dir[1];
+            dir[2] = -dir[2];
+            diff[0] = dir[0];
+            diff[1] = dir[1];
+            diff[2] = dir[2];
+        }
+    }
+
+    vt = *(u8 **)(target + 0x00);
+    weight = D_00644720__002BA0E4;
+
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x20C))(
+            target + *(s16 *)(vt + 0x208)))
+    {
+        vt = *(u8 **)(target + 0x00);
+        sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+            target + *(s16 *)(vt + 0x210));
+
+        vt = *(u8 **)(sub + 0x00);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0xA4))(
+                sub + *(s16 *)(vt + 0xA0)))
+        {
+            vt = *(u8 **)(target + 0x00);
+            sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+                target + *(s16 *)(vt + 0x210));
+
+            vt = *(u8 **)(sub + 0x00);
+            weight = ((f32 (*)(void *))*(u32 *)(vt + 0x56C))(
+                sub + *(s16 *)(vt + 0x568));
+            useSub = 1;
+        }
+    }
+
+    if (!useSub)
+    {
+        vt = *(u8 **)(target + 0x00);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                target + *(s16 *)(vt + 0x218)))
+        {
+            vt = *(u8 **)(target + 0x00);
+            sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x224))(
+                target + *(s16 *)(vt + 0x220));
+            weight = func_002F9E14__002BA0E4(sub);
+        }
+    }
+
+    if (!(0.0f < weight))
+        return D_00644718__002BA0E4;
+
+    if (*(s32 *)(target + 0x08) & 0x10000000)
+        func_0030AD58__002BA0E4(target);
+
+    vt = *(u8 **)(self + 0x10);
+    targetMat = *(u8 **)(target + 0x30);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+        self + *(s16 *)(vt + 0x68));
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__002BA0E4(obj);
+
+    mat = *(u8 **)(obj + 0x30);
+
+    diff[0] = *(f32 *)(targetMat + 0x30) - *(f32 *)(mat + 0x30);
+    diff[2] = *(f32 *)(targetMat + 0x38) - *(f32 *)(mat + 0x38);
+    diff[1] = *(f32 *)(targetMat + 0x34) - *(f32 *)(mat + 0x34);
+
+    length = EE_SQRT(diff[0] * diff[0] +
+                     diff[1] * diff[1] +
+                     diff[2] * diff[2]);
+
+    if (!(D_00644724__002BA0E4 < length))
+        return D_00644718__002BA0E4;
+
+    one = D_00644720__002BA0E4;
+    invLength = EE_DIV(one, length);
+    result = D_00644718__002BA0E4;
+
+    diff[0] = diff[0] * invLength;
+    diff[1] = diff[1] * invLength;
+    diff[2] = diff[2] * invLength;
+
+    if (0.0f < arg3)
+    {
+        dot = dir[0] * diff[0] +
+              dir[1] * diff[1] +
+              dir[2] * diff[2];
+
+        result = (dot * arg3) * weight;
+
+        if (0.0f < arg4)
+        {
+            if (0.0f < result)
+                result = result * ((invLength * arg4) * weight);
+            else
+                result = result * ((length * arg4) * EE_DIV(one, weight));
+        }
+    }
+    else if (0.0f < arg4)
+    {
+        result = (invLength * arg4) * weight;
+    }
+
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B9FFC", func_002BA0E4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.96 */
