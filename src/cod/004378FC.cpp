@@ -2435,7 +2435,174 @@ extern "C" void func_0043C370(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 767/767 seeds, cover 1.00; arm 24/24 states, cover 0.20 (drafted by LLM) */
+extern "C" u8 *D_00608D28__0043C3E4 __asm__("D_00608D28");
+extern "C" s32 func_0043C2C8__0043C3E4(void *) __asm__("func_0043C2C8");
+extern "C" void func_0043C9B4__0043C3E4(void *, void *) __asm__("func_0043C9B4");
+
+extern "C" void func_0043C3E4(void *arg0, f32 dt)
+{
+    u8 *p = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *src;
+    u8 *dst;
+    s32 temp[10];
+    u8 *buf = (u8 *)temp;
+    f32 t;
+    f32 duration;
+    f32 start;
+    f32 value;
+    f32 base;
+
+    if (*(s32 *)(D_00608D28__0043C3E4 + 0x28) & 2)
+        return;
+
+    t = *(f32 *)(p + 0x5C) - dt;
+    *(f32 *)(p + 0x5C) = t;
+    if (t < 0.0f)
+        *(f32 *)(p + 0x5C) = 0.0f;
+
+    if (*(s32 *)(p + 0x78) != 0) {
+        *(s32 *)(p + 0x78) = 0;
+
+        if (*(s32 *)(p + 0x14) > 0) {
+            *(s32 *)(p + 0x60) = 1;
+            *(f32 *)(p + 0x54) = *(f32 *)(p + 0x08);
+            *(f32 *)(p + 0x28) = 0.0f;
+            value = *(f32 *)(p + 0x04);
+            obj = *(u8 **)(p + 0x00);
+            *(f32 *)(p + 0x1C) = value;
+            vt = *(u8 **)(obj + 0x04);
+            ((void (*)(void *, f32))*(u32 *)(vt + 0x74))(
+                obj + *(s16 *)(vt + 0x70), value);
+            return;
+        }
+
+        if (*(s32 *)(p + 0x74) != 0) {
+            src = p + 0x2C;
+            dst = p + 0x04;
+
+            *(f32 *)(dst + 0x00) = *(f32 *)(src + 0x00);
+            *(f32 *)(dst + 0x04) = *(f32 *)(src + 0x04);
+            *(f32 *)(dst + 0x08) = *(f32 *)(src + 0x08);
+            *(f32 *)(dst + 0x0C) = *(f32 *)(src + 0x0C);
+            *(s32 *)(dst + 0x10) = *(s32 *)(src + 0x10);
+            *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+            *(f32 *)(dst + 0x18) = *(f32 *)(src + 0x18);
+            *(s32 *)(dst + 0x1C) = *(s32 *)(src + 0x1C);
+            *(s32 *)(dst + 0x20) = *(s32 *)(src + 0x20);
+            t = *(f32 *)(p + 0x50);
+            *(f32 *)(p + 0x28) = t;
+
+            *(f32 *)(buf + 0x00) = *(f32 *)(dst + 0x00);
+            *(f32 *)(buf + 0x04) = *(f32 *)(dst + 0x04);
+            *(f32 *)(buf + 0x08) = *(f32 *)(dst + 0x08);
+            *(f32 *)(buf + 0x0C) = *(f32 *)(dst + 0x0C);
+            *(s32 *)(buf + 0x10) = *(s32 *)(dst + 0x10);
+            *(f32 *)(buf + 0x14) = *(f32 *)(dst + 0x14);
+            *(f32 *)(buf + 0x18) = *(f32 *)(dst + 0x18);
+            *(s32 *)(buf + 0x1C) = *(s32 *)(dst + 0x1C);
+            *(f32 *)(buf + 0x24) = t;
+            *(s32 *)(buf + 0x20) = *(s32 *)(dst + 0x20);
+
+            func_0043C9B4__0043C3E4(p, buf);
+            *(s32 *)(p + 0x74) = 0;
+        }
+        return;
+    }
+
+    if (*(s32 *)(p + 0x20) != 0 &&
+        !(*(f32 *)(p + 0x5C) <= 0.0f))
+        return;
+
+    t = *(f32 *)(p + 0x54) - dt;
+    *(f32 *)(p + 0x54) = t;
+    if (t < 0.0f)
+        *(f32 *)(p + 0x54) = 0.0f;
+
+    t = *(f32 *)(p + 0x58) - dt;
+    *(f32 *)(p + 0x58) = t;
+    if (t < 0.0f)
+        *(f32 *)(p + 0x58) = 0.0f;
+
+    *(f32 *)(p + 0x28) = *(f32 *)(p + 0x28) + dt;
+
+    if (*(f32 *)(p + 0x5C) <= 0.0f &&
+        *(s32 *)(p + 0x60) != 0) {
+        *(f32 *)(p + 0x54) = 0.0f;
+        *(s32 *)(p + 0x14) = 0;
+    }
+
+    if (0.0f < *(f32 *)(p + 0x54)) {
+        if (0.0f < *(f32 *)(p + 0x0C)) {
+            duration = *(f32 *)(p + 0x08) * *(f32 *)(p + 0x0C);
+            t = *(f32 *)(p + 0x28);
+
+            if (t <= duration) {
+                base = *(f32 *)(p + 0x04);
+                value = base * EE_DIV(t, duration);
+                *(f32 *)(p + 0x1C) = value;
+                if (base < value)
+                    *(f32 *)(p + 0x1C) = base;
+
+                obj = *(u8 **)(p + 0x00);
+                vt = *(u8 **)(obj + 0x04);
+                ((void (*)(void *, f32))*(u32 *)(vt + 0x74))(
+                    obj + *(s16 *)(vt + 0x70),
+                    *(f32 *)(p + 0x1C));
+            }
+        }
+
+        if (0.0f < *(f32 *)(p + 0x10)) {
+            duration = *(f32 *)(p + 0x08);
+            t = *(f32 *)(p + 0x28);
+            start = duration - duration * *(f32 *)(p + 0x10);
+
+            if (start <= t) {
+                base = *(f32 *)(p + 0x04);
+                value = base - base * EE_DIV(t - start, start);
+                *(f32 *)(p + 0x1C) = value;
+                if (value < 0.0f)
+                    *(f32 *)(p + 0x1C) = 0.0f;
+
+                obj = *(u8 **)(p + 0x00);
+                vt = *(u8 **)(obj + 0x04);
+                ((void (*)(void *, f32))*(u32 *)(vt + 0x74))(
+                    obj + *(s16 *)(vt + 0x70),
+                    *(f32 *)(p + 0x1C));
+            }
+        }
+    }
+
+    if (*(f32 *)(p + 0x54) != 0.0f)
+        return;
+
+    if (*(s32 *)(p + 0x60) != 0) {
+        obj = *(u8 **)(p + 0x00);
+        vt = *(u8 **)(obj + 0x04);
+        ((void (*)(void *))*(u32 *)(vt + 0x84))(
+            obj + *(s16 *)(vt + 0x80));
+
+        *(f32 *)(p + 0x58) = *(f32 *)(p + 0x18);
+        *(s32 *)(p + 0x14) = *(s32 *)(p + 0x14) - 1;
+    }
+
+    if (*(s32 *)(p + 0x14) > 0) {
+        if (*(f32 *)(p + 0x58) == 0.0f)
+            *(s32 *)(p + 0x78) = 1;
+    } else if (*(s32 *)(p + 0x74) == 0) {
+        *(s32 *)(p + 0x60) = 0;
+        *(s32 *)(p + 0x64) = 1;
+        func_0043C2C8__0043C3E4(p);
+    } else {
+        *(s32 *)(p + 0x78) = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043C3E4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

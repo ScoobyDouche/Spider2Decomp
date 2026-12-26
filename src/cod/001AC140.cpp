@@ -1061,7 +1061,127 @@ extern "C" void func_001AD06C(int param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD06C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0013E0E4__001AD120(void *) __asm__("func_0013E0E4");
+extern "C" u8 D_00682288__001AD120[] __asm__("D_00682288");
+extern "C" f32 D_00630B18__001AD120[] __asm__("D_00630B18");
+
+extern "C" void func_001AD120(void *self, f32 dt)
+{
+    u8 *p = (u8 *)self;
+    f32 v[7];
+
+    if (*(s8 *)(p + 0x1E0) == 0)
+        return;
+
+    u8 *it = *(u8 **)*(u8 **)(p + 0x1E4);
+    f32 *vel = (f32 *)(p + 0x1A4);
+
+    while (it != *(u8 **)(*(u8 **)(p + 0x1E4) + 4)) {
+        f32 timer = *(f32 *)(it + 0x14);
+        f32 s;
+        if (timer < dt)
+            s = timer * *(f32 *)(it + 0x10);
+        else
+            s = dt * *(f32 *)(it + 0x10);
+
+        f32 dx = s * *(f32 *)(it + 4);
+        f32 dz = s * *(f32 *)(it + 0xC);
+        f32 dy = s * *(f32 *)(it + 8);
+        v[2] = dz;
+        v[0] = dx;
+        v[1] = dy;
+        *(f32 *)(p + 0x1A4) += dx;
+        vel[1] += dy;
+        vel[2] += v[2];
+
+        u8 *obj = func_0013E0E4__001AD120(p);
+        u8 *vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(obj + *(s16 *)(vt + 0x228)) != 0) {
+            obj = func_0013E0E4__001AD120(p);
+            vt = *(u8 **)obj;
+            u8 *info = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(obj + *(s16 *)(vt + 0x230));
+            if (*(s32 *)(info + 0xC) & 4) {
+                f32 y = *(f32 *)(it + 8);
+                if (0.0f < __builtin_fabsf(y)) {
+                    v[4] = 0.0f;
+                    v[5] = y;
+                    v[6] = 0.0f;
+                    f32 k = dt * *(f32 *)(it + 0x10);
+                    v[2] = 0.0f;
+                    v[0] = 0.0f;
+                    v[1] = k * y;
+                    obj = func_0013E0E4__001AD120(p);
+                    vt = *(u8 **)obj;
+                    u8 *target = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(obj + *(s16 *)(vt + 0x230));
+                    u8 *tvt = *(u8 **)target;
+                    ((void (*)(void *, void *, s32, void *, s32))*(u32 *)(tvt + 0x64))(target + *(s16 *)(tvt + 0x60), v, 0, D_00682288__001AD120, 0);
+                }
+            }
+        }
+
+        f32 left = *(f32 *)(it + 0x14) - dt;
+        *(f32 *)(it + 0x14) = left;
+        if (left < 0.0f)
+            *(f32 *)(it + 0x14) = 0.0f;
+
+        if (*(f32 *)(it + 0x14) <= 0.0f) {
+            u8 *next = it + 0x18;
+            u8 *list = *(u8 **)(p + 0x1E4);
+            u8 *end = *(u8 **)(list + 4);
+            if (next != end) {
+                s32 n = (s32)(end - next) / 0x18;
+                u8 *dst = it;
+                u8 *src = next;
+                while (n > 0) {
+                    n--;
+                    *(s32 *)dst = *(s32 *)src;
+                    *(f32 *)(dst + 4) = *(f32 *)(src + 4);
+                    *(f32 *)(dst + 8) = *(f32 *)(src + 8);
+                    *(f32 *)(dst + 0xC) = *(f32 *)(src + 0xC);
+                    *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+                    *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+                    src += 0x18;
+                    dst += 0x18;
+                }
+            }
+            *(u8 **)(list + 4) -= 0x18;
+        } else {
+            it += 0x18;
+        }
+    }
+
+    f32 vy = vel[1];
+    f32 vz = vel[2];
+    f32 vx = *(f32 *)(p + 0x1A4);
+    f32 drag = *(f32 *)(p + 0x1BC);
+    f32 len = EE_SQRT(vx * vx + vy * vy + vz * vz);
+    *(f32 *)(p + 0x1C4) = len;
+
+    if (0.0f < drag) {
+        if (0.0f < len) {
+            f32 reduced = len - drag * dt;
+            *(f32 *)(p + 0x1C4) = reduced;
+            if (reduced < 0.0f)
+                *(f32 *)(p + 0x1C4) = 0.0f;
+            f32 ratio = EE_DIV(*(f32 *)(p + 0x1C4), len);
+            *(f32 *)(p + 0x1A4) *= ratio;
+            f32 ny = vel[1] * ratio;
+            f32 nz = vel[2] * ratio;
+            vel[1] = ny;
+            vel[2] = nz;
+        }
+        if (*(f32 *)(p + 0x1C4) <= 0.0f)
+            *(f32 *)(p + 0x1BC) = D_00630B18__001AD120[0];
+    }
+
+    u8 *vt = *(u8 **)(p + 0x150);
+    ((void (*)(void *))*(u32 *)(vt + 0x17C))(p + *(s16 *)(vt + 0x178));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD120);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

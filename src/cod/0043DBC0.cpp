@@ -1269,7 +1269,104 @@ extern "C" void func_0043EFC0(f32 dt) {
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043EFC0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 50/50 seeds, cover 1.00; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" u8 D_00698860__0043F2A8[] __asm__("D_00698860");
+extern "C" u8 *D_005E5440__0043F2A8 __asm__("D_005E5440");
+
+extern "C" void func_0043F2A8(void)
+{
+    u8 *end = *(u8 **)(D_00698860__0043F2A8 + 0x04);
+    u8 *node = *(u8 **)(end + 0x00);
+
+    while (node != end) {
+        u8 *manager = D_005E5440__0043F2A8;
+        u8 *obj = *(u8 **)(node + 0x08);
+        f32 alpha = *(f32 *)(node + 0x0C);
+        f32 x = *(f32 *)(node + 0x10);
+        f32 y = *(f32 *)(node + 0x14);
+        f32 z = *(f32 *)(node + 0x18);
+        f32 factor = *(f32 *)(node + 0x1C);
+        u8 *m = *(u8 **)(manager + 0x04) + 0x140;
+
+        f32 tx = *(f32 *)(m + 0x00) * x
+               + *(f32 *)(m + 0x10) * y
+               + *(f32 *)(m + 0x20) * z
+               + *(f32 *)(m + 0x30);
+        f32 ty = *(f32 *)(m + 0x04) * x
+               + *(f32 *)(m + 0x14) * y
+               + *(f32 *)(m + 0x24) * z
+               + *(f32 *)(m + 0x34);
+        f32 tz = *(f32 *)(m + 0x08) * x
+               + *(f32 *)(m + 0x18) * y
+               + *(f32 *)(m + 0x28) * z
+               + *(f32 *)(m + 0x38);
+
+        m = *(u8 **)(manager + 0x04) + 0x180;
+
+        f32 w = *(f32 *)(m + 0x0C) * tx
+              + *(f32 *)(m + 0x1C) * ty
+              + *(f32 *)(m + 0x2C) * tz
+              + *(f32 *)(m + 0x3C);
+
+        if (w != 0.0f)
+            w = EE_DIV(1.0f, w);
+
+        f32 sx = (*(f32 *)(m + 0x00) * tx
+                + *(f32 *)(m + 0x10) * ty
+                + *(f32 *)(m + 0x20) * tz
+                + *(f32 *)(m + 0x30)) * w;
+        f32 sy = (*(f32 *)(m + 0x04) * tx
+                + *(f32 *)(m + 0x14) * ty
+                + *(f32 *)(m + 0x24) * tz
+                + *(f32 *)(m + 0x34)) * w;
+        f32 sz = (*(f32 *)(m + 0x08) * tx
+                + *(f32 *)(m + 0x18) * ty
+                + *(f32 *)(m + 0x28) * tz
+                + *(f32 *)(m + 0x38)) * w;
+
+        u8 *vt;
+
+        if (-640.0f <= sx && sx <= 1280.0f &&
+            -480.0f <= sy && sy <= 960.0f && 0.0f < tz) {
+            f32 scale = (1.0f - factor) * EE_DIV(1.0f, tz) * 10.0f;
+
+            vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, f32, f32))*(u32 *)(vt + 0xFC))(
+                obj + *(s16 *)(vt + 0xF8), sx, sy);
+
+            vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, f32, f32))*(u32 *)(vt + 0xC4))(
+                obj + *(s16 *)(vt + 0xC0), scale, scale);
+
+            u32 color;
+            u8 *rgba = (u8 *)&color;
+            rgba[0] = 0xB4;
+            rgba[3] = 0xFF;
+            rgba[1] = 0xB4;
+            rgba[2] = 0xB4;
+            rgba[3] = (u8)((s32)(alpha * 85.0f) & 0xFF);
+
+            vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, u32))*(u32 *)(vt + 0x124))(
+                obj + *(s16 *)(vt + 0x120), color);
+
+            vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(
+                obj + *(s16 *)(vt + 0x1E0), 1);
+        } else {
+            vt = *(u8 **)(obj + 0x4C);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(
+                obj + *(s16 *)(vt + 0x1E0), 0);
+        }
+
+        end = *(u8 **)(D_00698860__0043F2A8 + 0x04);
+        node = *(u8 **)(node + 0x00);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0043DBC0", func_0043F2A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -388,7 +388,149 @@ extern "C" void func_0038CB00(void *arg0, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 335/335 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" s32 *func_00350984__0038CB48(void *, void *, s32, s32, s32, s32) __asm__("func_00350984");
+extern "C" void *func_003C7F50__0038CB48(s32, s32) __asm__("func_003C7F50");
+extern "C" void *func_0034DF14__0038CB48(void *, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034DF14");
+extern "C" void *func_003C7EA0__0038CB48(s32) __asm__("func_003C7EA0");
+extern "C" void *func_003502C0__0038CB48(void *, s32, void *, s32, s32, s32) __asm__("func_003502C0");
+extern "C" void func_00350C34__0038CB48(void *, void *) __asm__("func_00350C34");
+extern "C" u8 D_00656A30__0038CB48[] __asm__("D_00656A30");
+extern "C" f32 D_00656518__0038CB48 __asm__("D_00656518");
+extern "C" f32 D_0065651C__0038CB48 __asm__("D_0065651C");
+extern "C" f32 D_00656520__0038CB48 __asm__("D_00656520");
+extern "C" f32 D_00656524__0038CB48 __asm__("D_00656524");
+extern "C" f32 D_00656528__0038CB48 __asm__("D_00656528");
+extern "C" f32 D_0065652C__0038CB48 __asm__("D_0065652C");
+extern "C" f32 D_00656530__0038CB48 __asm__("D_00656530");
+extern "C" f32 D_00656534__0038CB48 __asm__("D_00656534");
+extern "C" f32 D_00656538__0038CB48 __asm__("D_00656538");
+
+extern "C" s32 *func_0038CB48(void *self, void *arg)
+{
+    u8 *p = (u8 *)self;
+    s32 colors[5];
+    u8 *c = (u8 *)colors;
+    u8 *obj;
+    u8 *vt;
+    void *mem;
+    void *item;
+    f32 x;
+    f32 scale;
+    f32 value;
+
+    func_00350984__0038CB48(p, arg, 0, 0, 8, 0);
+
+    c[3] = 0x7F;
+    c[2] = 0xE6;
+    c[1] = 0xD0;
+    c[4] = 0x3F;
+    c[0] = 0x3F;
+    *(u8 **)(p + 0x5C) = D_00656A30__0038CB48;
+    c[7] = 0xFF;
+    c[5] = 0xD0;
+    c[6] = 0xE6;
+
+    vt = D_00656A30__0038CB48;
+    x = D_00656518__0038CB48;
+    scale = D_0065651C__0038CB48;
+    ((void (*)(void *, s32, s32, s32))*(u32 *)(vt + 0x124))(
+        p + *(s16 *)(vt + 0x120), colors[0], colors[1], colors[1]);
+
+    *(s32 *)(p + 0x48) &= ~0x10;
+    value = D_00656520__0038CB48;
+
+    mem = func_003C7F50__0038CB48(0x10, 0xF0);
+    c[8] = 0xB4;
+    c[11] = 0xFF;
+    c[9] = 0xB4;
+    c[10] = 0xB4;
+    *(void **)(p + 0x60) = func_0034DF14__0038CB48(
+        mem, 1, 0, 0x10, 0x100, colors[2], x, D_00656524__0038CB48, scale);
+
+    mem = func_003C7F50__0038CB48(0x10, 0xF0);
+    c[12] = 0xB4;
+    c[15] = 0xFF;
+    c[13] = 0xB4;
+    c[14] = 0xB4;
+    *(void **)(p + 0x64) = func_0034DF14__0038CB48(
+        mem, 1, 0, 0x10, 0x100, colors[3], x, D_00656528__0038CB48, scale);
+
+    mem = func_003C7F50__0038CB48(0x10, 0xF0);
+    c[16] = 0xB4;
+    c[19] = 0x7F;
+    c[18] = 0xB4;
+    c[17] = 0xB4;
+    item = func_0034DF14__0038CB48(
+        mem, 1, 0, 0x10, 0x200, colors[4], D_00656530__0038CB48, D_0065652C__0038CB48, scale);
+
+    obj = *(u8 **)(p + 0x60);
+    *(void **)(p + 0x68) = item;
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x284))(
+        obj + *(s16 *)(vt + 0x280), 3);
+
+    obj = *(u8 **)(p + 0x64);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x284))(
+        obj + *(s16 *)(vt + 0x280), 3);
+
+    obj = *(u8 **)(p + 0x68);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x284))(
+        obj + *(s16 *)(vt + 0x280), 2);
+
+    obj = *(u8 **)(p + 0x60);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32, s32, f32))*(u32 *)(vt + 0x28C))(
+        obj + *(s16 *)(vt + 0x288), 0x76, 0x12C, value);
+
+    obj = *(u8 **)(p + 0x64);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32, s32, f32))*(u32 *)(vt + 0x28C))(
+        obj + *(s16 *)(vt + 0x288), 0x77, 0x12C, value);
+
+    obj = *(u8 **)(p + 0x68);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32, s32, f32))*(u32 *)(vt + 0x28C))(
+        obj + *(s16 *)(vt + 0x288), 0x78, 0x19A, value);
+
+    mem = func_003C7EA0__0038CB48(0x44);
+    item = func_003502C0__0038CB48(mem, 0x74, p, 0, 7, 1);
+    func_00350C34__0038CB48(p, item);
+
+    mem = func_003C7EA0__0038CB48(0x44);
+    item = func_003502C0__0038CB48(mem, 0x75, p, 0, 7, 1);
+    func_00350C34__0038CB48(p, item);
+
+    obj = *(u8 **)(p + 0x00);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0x64))(
+        obj + *(s16 *)(vt + 0x60), x, D_00656534__0038CB48);
+
+    obj = *(u8 **)(p + 0x00);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x8C))(
+        obj + *(s16 *)(vt + 0x88), 0x10);
+
+    obj = *(u8 **)(p + 0x00);
+    obj = *(u8 **)(obj + 0x00);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0x64))(
+        obj + *(s16 *)(vt + 0x60), x, D_00656538__0038CB48);
+
+    obj = *(u8 **)(p + 0x00);
+    obj = *(u8 **)(obj + 0x00);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x8C))(
+        obj + *(s16 *)(vt + 0x88), 0x10);
+
+    return (s32 *)p;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038BDA4", func_0038CB48);
+#endif
 
 /* m2c --context */
 extern "C" void func_00350B24__0038CEFC(void *, s32) __asm__("func_00350B24");

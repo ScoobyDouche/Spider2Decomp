@@ -910,7 +910,84 @@ block_4:
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250EC4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_00214F8C__00250FB4(void *, void *) __asm__("func_00214F8C");
+extern "C" void func_00250EC4__00250FB4(void *, void *, s32) __asm__("func_00250EC4");
+
+extern "C" void func_00250FB4(u8 *first, u8 *last, s32 arg)
+{
+    u8 frame[0x60];
+    u8 *cur;
+    u8 *src;
+    u8 *dst;
+    s32 count;
+
+    if (first == last)
+        return;
+
+    cur = first + 0x24;
+    while (cur != last) {
+        *(f32 *)(frame + 0x00) = *(f32 *)(cur + 0x00);
+        *(f32 *)(frame + 0x04) = *(f32 *)(cur + 0x04);
+        *(f32 *)(frame + 0x08) = *(f32 *)(cur + 0x08);
+        *(f32 *)(frame + 0x0C) = *(f32 *)(cur + 0x0C);
+        *(f32 *)(frame + 0x10) = *(f32 *)(cur + 0x10);
+        *(f32 *)(frame + 0x14) = *(f32 *)(cur + 0x14);
+        *(f32 *)(frame + 0x18) = *(f32 *)(cur + 0x18);
+        *(s32 *)(frame + 0x1C) = *(s32 *)(cur + 0x1C);
+        *(s32 *)(frame + 0x20) = *(s32 *)(cur + 0x20);
+
+        if (func_00214F8C__00250FB4(frame, first)) {
+            count = (s32)((u32)(cur - first) * 0x38E38E39U) >> 2;
+            src = cur;
+            dst = cur + 0x24;
+
+            while (count > 0) {
+                src -= 0x24;
+                dst -= 0x24;
+                --count;
+
+                *(f32 *)(dst + 0x00) = *(f32 *)(src + 0x00);
+                *(f32 *)(dst + 0x04) = *(f32 *)(src + 0x04);
+                *(f32 *)(dst + 0x08) = *(f32 *)(src + 0x08);
+                *(f32 *)(dst + 0x0C) = *(f32 *)(src + 0x0C);
+                *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+                *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+                *(f32 *)(dst + 0x18) = *(f32 *)(src + 0x18);
+                *(s32 *)(dst + 0x1C) = *(s32 *)(src + 0x1C);
+                *(s32 *)(dst + 0x20) = *(s32 *)(src + 0x20);
+            }
+
+            *(f32 *)(first + 0x00) = *(f32 *)(frame + 0x00);
+            *(f32 *)(first + 0x04) = *(f32 *)(frame + 0x04);
+            *(f32 *)(first + 0x08) = *(f32 *)(frame + 0x08);
+            *(f32 *)(first + 0x0C) = *(f32 *)(frame + 0x0C);
+            *(f32 *)(first + 0x10) = *(f32 *)(frame + 0x10);
+            *(f32 *)(first + 0x14) = *(f32 *)(frame + 0x14);
+            *(f32 *)(first + 0x18) = *(f32 *)(frame + 0x18);
+            *(s32 *)(first + 0x1C) = *(s32 *)(frame + 0x1C);
+            *(s32 *)(first + 0x20) = *(s32 *)(frame + 0x20);
+        } else {
+            *(f32 *)(frame + 0x38) = *(f32 *)(frame + 0x08);
+            *(f32 *)(frame + 0x3C) = *(f32 *)(frame + 0x0C);
+            *(f32 *)(frame + 0x30) = *(f32 *)(frame + 0x00);
+            *(f32 *)(frame + 0x34) = *(f32 *)(frame + 0x04);
+            *(f32 *)(frame + 0x40) = *(f32 *)(frame + 0x10);
+            *(f32 *)(frame + 0x44) = *(f32 *)(frame + 0x14);
+            *(f32 *)(frame + 0x48) = *(f32 *)(frame + 0x18);
+            *(s32 *)(frame + 0x4C) = *(s32 *)(frame + 0x1C);
+            *(s32 *)(frame + 0x50) = *(s32 *)(frame + 0x20);
+
+            func_00250EC4__00250FB4(cur, frame + 0x30, arg);
+        }
+
+        cur += 0x24;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0024EE44", func_00250FB4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 63/63 seeds, cover 1.00 */

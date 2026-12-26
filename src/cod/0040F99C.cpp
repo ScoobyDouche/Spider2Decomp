@@ -1008,7 +1008,81 @@ extern "C" int * func_004111C4__def(u32 param_1,u32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004111C4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_006979A0__004113E8[] __asm__("D_006979A0");
+extern "C" void func_00411090__004113E8(void *) __asm__("func_00411090");
+
+extern "C" u8 *func_004113E8__def(u8 *out) __asm__("func_004113E8");
+extern "C" u8 *func_004113E8__def(u8 *out)
+{
+    u8 *base = D_006979A0__004113E8;
+    u8 *top = *(u8 **)(base + 0x2C);
+    u8 *node;
+    u8 *head;
+    u32 freeSize;
+    u32 fastSize = 0;
+    u32 fastCount = 0;
+    u32 freeCount = 1;
+    s32 stats[10];
+    s32 i;
+
+    if (!top) {
+        func_00411090__004113E8(base);
+        top = *(u8 **)(base + 0x2C);
+    }
+
+    freeSize = *(s32 *)(top + 0x04) & 0xFFFFFFFCU;
+
+    for (i = 0; i < 10; i++) {
+        node = *(u8 **)(base + 0x04 + i * 4);
+        while (node) {
+            fastCount++;
+            fastSize += *(s32 *)(node + 0x04) & 0xFFFFFFFCU;
+            node = *(u8 **)(node + 0x08);
+        }
+    }
+
+    freeSize += fastSize;
+
+    for (i = 1; i < 0x60; i++) {
+        head = base + 0x2C + i * 8;
+        node = *(u8 **)(head + 0x0C);
+        while (node != head) {
+            freeCount++;
+            freeSize += *(s32 *)(node + 0x04) & 0xFFFFFFFCU;
+            node = *(u8 **)(node + 0x0C);
+        }
+    }
+
+    stats[0] = *(s32 *)(base + 0x370);
+    stats[1] = freeCount;
+    stats[2] = fastCount;
+    stats[3] = *(s32 *)(base + 0x358);
+    stats[4] = *(s32 *)(base + 0x36C);
+    stats[6] = fastSize;
+    stats[7] = (u32)stats[0] - freeSize;
+    stats[8] = freeSize;
+    top = *(u8 **)(base + 0x2C);
+    stats[5] = *(s32 *)(base + 0x37C);
+    stats[9] = *(s32 *)(top + 0x04) & 0xFFFFFFFCU;
+
+    *(s32 *)(out + 0x00) = stats[0];
+    *(s32 *)(out + 0x04) = stats[1];
+    *(s32 *)(out + 0x08) = stats[2];
+    *(s32 *)(out + 0x0C) = stats[3];
+    *(s32 *)(out + 0x10) = stats[4];
+    *(s32 *)(out + 0x14) = stats[5];
+    *(s32 *)(out + 0x18) = stats[6];
+    *(s32 *)(out + 0x1C) = stats[7];
+    *(s32 *)(out + 0x20) = stats[8];
+    *(s32 *)(out + 0x24) = stats[9];
+
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004113E8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 230/230 seeds, cover 0.83 */

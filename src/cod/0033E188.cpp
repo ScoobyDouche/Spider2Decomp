@@ -3,7 +3,134 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033E188);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.92; arm 24/24 states, cover 0.92 (structured inputs) */
+extern "C" void func_001395AC__0033EA98(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0033EA98(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0033EA98(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0033EA98(void *) __asm__("func_003C7EF0");
+
+extern "C" void func_0033EA98(void *vec, s32 *pos, u32 n, s32 *x)
+{
+    u8 *self = (u8 *)vec;
+
+    if (n == 0)
+        return;
+
+    if ((u32)((*(s32 *)(self + 0xC) - *(s32 *)(self + 0x4)) >> 2) >= n) {
+        s32 value = *x;
+        s32 *oldFinish = *(s32 **)(self + 0x4);
+        u32 elemsAfter = (s32)((u8 *)oldFinish - (u8 *)pos) >> 2;
+
+        if (n < elemsAfter) {
+            s32 *src = oldFinish - n;
+            s32 *dst = oldFinish;
+            while (src != oldFinish) {
+                if (dst)
+                    *dst = *src;
+                src++;
+                dst++;
+            }
+            *(s32 **)(self + 0x4) = *(s32 **)(self + 0x4) + n;
+
+            s32 *from = oldFinish - n;
+            s32 *to = oldFinish;
+            s32 count = (s32)((u8 *)from - (u8 *)pos) >> 2;
+            while (count > 0) {
+                --from;
+                --to;
+                *to = *from;
+                count--;
+            }
+
+            s32 *end = pos + n;
+            for (s32 *p = pos; p != end; p++)
+                *p = value;
+        } else {
+            u32 rest = n - elemsAfter;
+            s32 *dst = oldFinish;
+            u32 i = rest;
+            while (i != 0) {
+                if (dst)
+                    *dst = value;
+                i--;
+                dst++;
+            }
+            *(s32 **)(self + 0x4) = *(s32 **)(self + 0x4) + rest;
+
+            s32 *to = *(s32 **)(self + 0x4);
+            s32 *from = pos;
+            while (from != oldFinish) {
+                if (to)
+                    *to = *from;
+                from++;
+                to++;
+            }
+            *(s32 **)(self + 0x4) = *(s32 **)(self + 0x4) + elemsAfter;
+
+            for (s32 *p = pos; p != oldFinish; p++)
+                *p = value;
+        }
+    } else {
+        u32 oldSize = (*(s32 *)(self + 0x4) - *(s32 *)(self + 0x0)) >> 2;
+        u32 len = oldSize + (oldSize < n ? n : oldSize);
+        s32 *newStart;
+        s32 bytes;
+
+        if (len != 0) {
+            bytes = len * 4;
+            if ((u32)bytes > 0x80)
+                newStart = (s32 *)func_003C7EA0__0033EA98(bytes);
+            else
+                newStart = (s32 *)func_00139810__0033EA98(bytes);
+        } else {
+            newStart = 0;
+            bytes = 0;
+        }
+
+        s32 *cur = newStart;
+        s32 *from = *(s32 **)(self + 0x0);
+        while (from != pos) {
+            if (cur)
+                *cur = *from;
+            from++;
+            cur++;
+        }
+
+        u32 i = n;
+        while (i != 0) {
+            if (cur)
+                *cur = *x;
+            i--;
+            cur++;
+        }
+
+        s32 *finish = *(s32 **)(self + 0x4);
+        s32 *src = pos;
+        while (src != finish) {
+            if (cur)
+                *cur = *src;
+            src++;
+            cur++;
+        }
+
+        s32 *start = *(s32 **)(self + 0x0);
+        if (start) {
+            s32 capBytes = ((*(s32 *)(self + 0xC) - (s32)start) >> 2) * 4;
+            if ((u32)capBytes > 0x80)
+                func_003C7EF0__0033EA98(start);
+            else
+                func_001395AC__0033EA98(start, capBytes);
+        }
+
+        *(s32 **)(self + 0x0) = newStart;
+        *(s32 *)(self + 0xC) = bytes + (s32)newStart;
+        *(s32 **)(self + 0x4) = cur;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033E188", func_0033EA98);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__0033EDF4(void *, s32) __asm__("func_001395AC");

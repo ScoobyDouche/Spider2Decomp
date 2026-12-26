@@ -309,7 +309,83 @@ extern "C" void func_00358330(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00357DC4", func_00358330);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00354B60__003584B4(void *, s32, s32) __asm__("func_00354B60");
+extern "C" void func_00358710__003584B4(void *) __asm__("func_00358710");
+
+extern "C" void func_003584B4(void *thisp)
+{
+    u8 *self = (u8 *)thisp;
+    u8 *obj = *(u8 **)(self + 0x60);
+    s32 mode = *(s32 *)(*(u8 **)(self + 0xC) + 0x1C);
+    u8 *vt = *(u8 **)(obj + 0x3C);
+    void *res = ((void *(*)(void *))*(u32 *)(vt + 0xAC))(obj + *(s16 *)(vt + 0xA8));
+    s32 i;
+    u8 *o;
+    u8 *e;
+    s32 flag;
+
+    func_00354B60__003584B4(res, mode, -1);
+    if (mode == 0) {
+        func_00358710__003584B4(self);
+    }
+
+    for (i = 0; i < 8; i++) {
+        if (mode != 0 || i >= *(s32 *)(self + 0x258)) {
+            o = *(u8 **)(self + 0x114 + i * 4);
+            e = *(u8 **)(o + 0x4C) + 0x98;
+            ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, 0);
+        }
+
+        o = *(u8 **)(self + 0xD4 + i * 4);
+        e = *(u8 **)(o + 0x4C) + 0x98;
+        flag = 0;
+        if (mode == 0) {
+            flag = i < *(s32 *)(self + 0x258);
+        }
+        ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, flag);
+
+        o = *(u8 **)(self + 0xF4 + i * 4);
+        e = *(u8 **)(o + 0x4C) + 0x98;
+        flag = 0;
+        if (mode == 0) {
+            flag = i < *(s32 *)(self + 0x258);
+        }
+        ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, flag);
+
+        o = *(u8 **)(self + 0xB4 + i * 4);
+        e = *(u8 **)(o + 0x4C) + 0x98;
+        flag = 0;
+        if (mode == 0) {
+            flag = i < *(s32 *)(self + 0x258);
+        }
+        ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, flag);
+
+        o = *(u8 **)(self + 0x68 + i * 4);
+        e = *(u8 **)(o + 0x4C) + 0x1E0;
+        flag = 0;
+        if (mode == 0) {
+            flag = i < *(s32 *)(self + 0x258);
+        }
+        ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, flag);
+
+        o = *(u8 **)(self + 0x88 + i * 4);
+        e = *(u8 **)(o + 0x4C) + 0x1E0;
+        flag = 0;
+        if (mode == 0) {
+            flag = i < *(s32 *)(self + 0x258);
+        }
+        ((void (*)(void *, s32))*(u32 *)(e + 4))(o + *(s16 *)e, flag);
+    }
+
+    o = *(u8 **)(self + 0xAC);
+    e = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(e + 0x1E4))(o + *(s16 *)(e + 0x1E0), mode == 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00357DC4", func_003584B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 265/265 seeds, cover 1.00 */

@@ -1226,7 +1226,187 @@ extern "C" void func_00407504(void *param_1,void *param_2,void *param_3,void *pa
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00407504);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 525/525 seeds, cover 0.91; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" u8 *func_00405F28__00407684(void *) __asm__("func_00405F28");
+extern "C" void func_00405F30__00407684(void *, void *) __asm__("func_00405F30");
+extern "C" void func_00407504__00407684(void *, void *, void *, void *, void *, f32, f32, f32) __asm__("func_00407504");
+extern "C" f32 D_00662338__00407684 __asm__("D_00662338");
+extern "C" f32 D_0066233C__00407684 __asm__("D_0066233C");
+extern "C" f32 D_00662340__00407684 __asm__("D_00662340");
+extern "C" u8 D_00686500__00407684[] __asm__("D_00686500");
+
+extern "C" void func_00407684(u8 *a, u8 *b, u8 *out)
+{
+    f32 frame[20];
+    u8 *otherObj = 0;
+    u8 *other = 0;
+    u8 *entry = *(u8 **)(b + 0x38);
+    u8 *p;
+    u8 *obj;
+    u8 *vt;
+    u8 *info;
+    s32 first = 0;
+    s32 second = 0;
+    f32 weight1;
+    f32 weight2;
+
+    if (entry) {
+        s32 flag = *(s32 *)(entry + 0x10);
+        other = *(u8 **)(entry + 0x14);
+        if (flag) {
+            otherObj = *(u8 **)(entry + 0x04);
+        } else if (other) {
+            otherObj = *(u8 **)(other + 0x138);
+        }
+    }
+
+    p = func_00405F28__00407684(a);
+    frame[0] = *(f32 *)(p + 0x00);
+    frame[1] = *(f32 *)(p + 0x04);
+    frame[2] = *(f32 *)(p + 0x08);
+
+    if (other)
+        p = func_00405F28__00407684(other);
+    else
+        p = D_00686500__00407684;
+
+    frame[4] = *(f32 *)(p + 0x00);
+    weight2 = D_0066233C__00407684;
+    weight1 = weight2;
+    frame[5] = *(f32 *)(p + 0x04);
+    frame[6] = *(f32 *)(p + 0x08);
+
+    if (!*(s32 *)(a + 0x134)) {
+        first = 1;
+    } else {
+        obj = *(u8 **)(a + 0x138);
+        if (!(*(s32 *)(obj + 0x04) & 0x40)) {
+            first = 1;
+        } else {
+            vt = *(u8 **)(obj + 0x00);
+            if (!((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+                    obj + *(s16 *)(vt + 0x228))) {
+                first = 1;
+            } else {
+                obj = *(u8 **)(a + 0x138);
+                vt = *(u8 **)(obj + 0x00);
+                info = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                    obj + *(s16 *)(vt + 0x230));
+                if (*(u8 *)(info + 0x0D) & 1) {
+                    first = 1;
+                } else {
+                    obj = *(u8 **)(a + 0x138);
+                    vt = *(u8 **)(obj + 0x00);
+                    info = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                        obj + *(s16 *)(vt + 0x230));
+                    if (*(s32 *)(info + 0x0C) & 0x80000)
+                        first = 1;
+                }
+            }
+        }
+    }
+
+    if ((other && !*(s32 *)(other + 0x134)) ||
+        !otherObj || !(*(s32 *)(otherObj + 0x04) & 0x40)) {
+        second = 1;
+    } else {
+        vt = *(u8 **)(otherObj + 0x00);
+        if (!((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+                otherObj + *(s16 *)(vt + 0x228))) {
+            second = 1;
+        } else {
+            vt = *(u8 **)(otherObj + 0x00);
+            info = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                otherObj + *(s16 *)(vt + 0x230));
+            if (*(u8 *)(info + 0x0D) & 1) {
+                second = 1;
+            } else {
+                vt = *(u8 **)(otherObj + 0x00);
+                info = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                    otherObj + *(s16 *)(vt + 0x230));
+                if (*(s32 *)(info + 0x0C) & 0x80000)
+                    second = 1;
+            }
+        }
+    }
+
+    if (first && second) {
+        obj = *(u8 **)(a + 0x138);
+        if (obj && (*(s32 *)(obj + 0x08) & 0x200)) {
+            first = 0;
+            goto resolved;
+        }
+
+        if (otherObj && (*(s32 *)(otherObj + 0x08) & 0x200)) {
+            second = 0;
+            goto resolved;
+        }
+
+        if (obj) {
+            p = *(u8 **)(obj + 0xBC);
+            if (p) {
+                vt = *(u8 **)(p + 0x0C);
+                if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(
+                        p + *(s16 *)(vt + 0x60)) == 2) {
+                    second = 0;
+                    goto resolved;
+                }
+            }
+        }
+
+        if (otherObj) {
+            p = *(u8 **)(otherObj + 0xBC);
+            if (p) {
+                vt = *(u8 **)(p + 0x0C);
+                if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(
+                        p + *(s16 *)(vt + 0x60)) == 2) {
+                    first = 0;
+                    goto resolved;
+                }
+            }
+        }
+
+        if (other) {
+            f32 x1 = *(f32 *)(a + 0x140);
+            f32 z1 = *(f32 *)(a + 0x148);
+            f32 z2 = *(f32 *)(other + 0x148);
+            f32 y1 = *(f32 *)(a + 0x144);
+            f32 x2 = *(f32 *)(other + 0x140);
+            f32 y2 = *(f32 *)(other + 0x144);
+            f32 len1 = (x1 * x1 + y1 * y1) + z1 * z1;
+            f32 len2 = (x2 * x2 + y2 * y2) + z2 * z2;
+
+            if (len1 < len2)
+                second = 0;
+            else
+                first = 0;
+        } else {
+            first = 0;
+        }
+    }
+
+resolved:
+    *(s32 *)(out + 0x00) = first;
+
+    if (first)
+        weight1 = D_00662338__00407684;
+    if (second)
+        weight2 = D_00662338__00407684;
+
+    frame[16] = *(f32 *)(b + 0x24);
+    frame[17] = *(f32 *)(b + 0x28);
+    frame[18] = *(f32 *)(b + 0x2C);
+
+    func_00407504__00407684(frame, frame + 4, frame + 16, frame + 8, frame + 12,
+                  weight1, weight2, D_00662340__00407684);
+    func_00405F30__00407684(a, frame + 8);
+    if (other)
+        func_00405F30__00407684(other, frame + 12);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00407684);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00407A30);
 

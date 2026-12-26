@@ -415,7 +415,105 @@ extern "C" s32 func_003AB3DC(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB3DC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 103/103 seeds, cover 0.89; arm 24/24 states, cover 0.89 (structured inputs) */
+extern "C" void func_001395AC__003AB50C(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003AF7C8__003AB50C(void *, s32) __asm__("func_003AF7C8");
+extern "C" void func_003C7EF0__003AB50C(void *) __asm__("func_003C7EF0");
+extern "C" void func_003FFBB0__003AB50C(void *, s32) __asm__("func_003FFBB0");
+extern "C" s32 func_0051EF74__003AB50C(void *) __asm__("func_0051EF74");
+extern "C" s32 func_0058B900__003AB50C(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003AB50C(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003AB50C(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003AB50C(void *) __asm__("func_0058F980");
+extern "C" u8 D_005E292C__003AB50C[] __asm__("D_005E292C");
+extern "C" u8 D_005E2930__003AB50C[] __asm__("D_005E2930");
+extern "C" u8 D_0065A830__003AB50C[] __asm__("D_0065A830");
+
+extern "C" void func_003AB50C(void *arg0, s32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+
+    if (*(void **)(self + 0x94) != 0) {
+        func_003FFBB0__003AB50C(*(void **)(self + 0x94), 3);
+    }
+    if (*(void **)(self + 0x0) != 0) {
+        func_003AF7C8__003AB50C(*(void **)(self + 0x0), 3);
+    }
+    if (*(void **)D_005E292C__003AB50C != 0) {
+        func_003C7EF0__003AB50C(*(void **)D_005E292C__003AB50C);
+        *(s32 *)D_005E292C__003AB50C = 0;
+    }
+    if (*(void **)D_005E2930__003AB50C != 0) {
+        func_003C7EF0__003AB50C(*(void **)D_005E2930__003AB50C);
+        *(s32 *)D_005E2930__003AB50C = 0;
+    }
+
+    if (*(s32 *)(self + 0x5C) != 0) {
+        s64 buf[4];
+        s32 i;
+        for (i = 3; i >= 0; i--) {
+            buf[i] = 0;
+        }
+        *(u32 *)buf = 0;
+
+        s8 *str = (s8 *)D_0065A830__003AB50C;
+        while (*str != 0) {
+            u32 hash = *(u32 *)buf;
+            hash = (hash >> 27) | (hash << 5);
+            if (func_0058B900__003AB50C(*str) != 0) {
+                hash ^= func_0058B948__003AB50C(*str);
+            } else {
+                hash ^= *str;
+            }
+            *(u32 *)buf = hash;
+            str++;
+        }
+
+        func_0058C688__003AB50C((u8 *)buf + 4, D_0065A830__003AB50C, 0x1B);
+        func_0058F980__003AB50C((u8 *)buf + 4);
+        func_0051EF74__003AB50C(buf);
+        *(s32 *)(self + 0x5C) = 0;
+    }
+
+    *(s32 *)(self + 0x9C) = 0;
+    *(s32 *)(self + 0xA4) = 0;
+    *(s32 *)(self + 0xA0) = 0;
+
+    *(s32 *)(self + 0x34) = *(s32 *)(self + 0x30);
+    *(s32 *)(self + 0x44) = *(s32 *)(self + 0x40);
+
+    u8 *second = *(u8 **)(self + 0x40);
+    if (second != 0) {
+        s32 diff = *(s32 *)(self + 0x4C) - (s32)second;
+        s32 count = (s32)((u32)diff * 0xAAAAAAABu) >> 2;
+        s32 size = count * 0xC;
+        if ((u32)size >= 0x81) {
+            func_003C7EF0__003AB50C(second);
+        } else {
+            func_001395AC__003AB50C(second, size);
+        }
+    }
+
+    u8 *first = *(u8 **)(self + 0x30);
+    if (first != 0) {
+        s32 diff = *(s32 *)(self + 0x3C) - (s32)first;
+        s32 count = (s32)((u32)diff * 0xCCCCCCCDu) >> 2;
+        s32 size = count * 0x14;
+        if ((u32)size >= 0x81) {
+            func_003C7EF0__003AB50C(first);
+        } else {
+            func_001395AC__003AB50C(first, size);
+        }
+    }
+
+    if (arg1 & 1) {
+        func_003C7EF0__003AB50C(self);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AA4C8", func_003AB50C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003AA4C8", D_0065A830);
 

@@ -771,7 +771,71 @@ extern "C" void func_0055E650__def(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055E650);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003C7EF0__0055E6C8(void *) __asm__("func_003C7EF0");
+
+static inline void clearList(u8 *list) {
+    s32 n = *(s32 *)(list + 0x10);
+    s32 i;
+    for (i = 0; i < n; i++) {
+    }
+    *(s32 *)(list + 0x10) = 0;
+    *(s32 *)(list + 0x8) = 0;
+    *(s32 *)(list + 0x0) = 0;
+    *(s32 *)(list + 0xC) = 0;
+    *(s32 *)(list + 0x4) = 0;
+}
+
+static inline void clearSmall(u8 *list) {
+    s32 n = *(s32 *)(list + 0x8);
+    s32 i;
+    for (i = 0; i < n; i++) {
+    }
+    *(s32 *)(list + 0x8) = 0;
+    *(s32 *)(list + 0x0) = 0;
+    *(s32 *)(list + 0x4) = 0;
+}
+
+extern "C" void func_0055E6C8(void *self, s32 flags) {
+    u8 *p = (u8 *)self;
+    u8 *list;
+    s32 count;
+    s32 i;
+
+    clearList(p + 0xF4);
+    clearList(p + 0xE0);
+
+    list = p + 0xCC;
+    count = *(s32 *)(list + 0x10);
+    for (i = 0; i < count; i++) {
+        u8 *obj = (u8 *)((u32 *)*(u32 *)(list + 0x4))[i];
+        s32 n = *(s32 *)(obj + 0x164);
+        s32 j;
+        for (j = 0; j < n; j++) {
+        }
+    }
+    *(s32 *)(list + 0x10) = 0;
+    *(s32 *)(list + 0x8) = 0;
+    *(s32 *)(list + 0x0) = 0;
+    *(s32 *)(list + 0xC) = 0;
+    *(s32 *)(list + 0x4) = 0;
+
+    clearList(p + 0xB8);
+    clearList(p + 0xA4);
+    clearList(p + 0x90);
+    clearList(p + 0x7C);
+    clearList(p + 0x68);
+    clearSmall(p + 0x50);
+    clearSmall(p + 0x44);
+
+    if (flags & 1) {
+        func_003C7EF0__0055E6C8(self);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055E6C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
