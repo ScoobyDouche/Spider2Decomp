@@ -1,7 +1,172 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void func_001395AC__003348DC(void *, s32) __asm__("func_001395AC");
+extern "C" u8 **func_00139810__003348DC(s32) __asm__("func_00139810");
+extern "C" void func_002F8A14__003348DC(void *, void *, s32, s32, void *, void *, s32, void *, void *) __asm__("func_002F8A14");
+extern "C" s32 func_002F97D4__003348DC(void *, s32, s32, f32) __asm__("func_002F97D4");
+extern "C" void func_002FFD34__003348DC(void *, f32) __asm__("func_002FFD34");
+extern "C" void func_0030AD58__003348DC(void *) __asm__("func_0030AD58");
+extern "C" void func_0033472C__003348DC(void *, void *, void *, void *) __asm__("func_0033472C");
+extern "C" void func_0033822C__003348DC(void *, s32, void *, void *, void *, void *, void *, void *, s32, s32) __asm__("func_0033822C");
+extern "C" void func_0033A688__003348DC(void *, void *, void *, f32) __asm__("func_0033A688");
+extern "C" void func_0033D5B8__003348DC(void *) __asm__("func_0033D5B8");
+extern "C" void func_003B2608__003348DC(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 D_00647668__003348DC[] __asm__("D_00647668");
+extern "C" f32 D_00649DB0__003348DC __asm__("D_00649DB0");
+extern "C" f32 D_00649DB4__003348DC __asm__("D_00649DB4");
+extern "C" f32 D_00649DB8__003348DC __asm__("D_00649DB8");
+extern "C" u8 *D_00680600__003348DC[] __asm__("D_00680600");
+extern "C" f32 D_006852A8__003348DC[] __asm__("D_006852A8");
+extern "C" f32 D_006852C8__k[] __asm__("D_006852C8");
+
+static inline u8 *call_003348DC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline f32 *place_003348DC(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__003348DC(o);
+    return *(f32 **)(o + 0x30) + 12;
+}
+static inline void put_003348DC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void mul_003348DC(f32 *to, f32 *from, f32 k) {
+    f32 x = from[0] * k, y = from[1] * k, z = from[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a blast with sides set leaves its owner's friends alone */
+static inline s32 spares_003348DC(u8 *self, u8 *o) {
+    u8 *a, *b;
+    if (!(*(u8 *)(self + 0x11D) >> 7)) return 0;
+    if (call_003348DC(self, 0x5F0) == 0) return 0;
+    if (call_003348DC(call_003348DC(self, 0x5F0), 0x208) == 0) return 0;
+    if (call_003348DC(o, 0x208) == 0) return 0;
+    a = call_003348DC(call_003348DC(self, 0x5F0), 0x210);
+    b = call_003348DC(o, 0x210);
+    if (*(u8 *)(a + 0x24) == (*(u32 *)(b + 0x24) & 0xFF) && *(u8 *)(a + 0x24) != 0) return 1;
+    return (*(u32 *)(a + 0x28) & 0xFFFFFF00 & *(u32 *)(b + 0x24)) == 0;
+}
+static inline void effect_003348DC(u8 *self, s32 which, void *at, void *dir, u8 *target, u8 *on, s32 how) {
+    func_0033822C__003348DC(self + which, 0, at, dir, self, target, on, D_006852C8__k, how, 1);
+}
+static inline s32 loud_003348DC(u8 *self) { return *(s8 *)(self + 0x3B2) != 0 || (*(s32 *)(self + 0x11C) & 0x800); }
+
+/* a shot has struck something: hurt it, or everything around when it explodes */
+extern "C" void func_003348DC(u8 *self, u8 *shot, u8 *target, f32 *at, void *way) {
+    struct {
+        union {
+            f32 v[4];
+            u8 **list[4];
+        } a;
+        f32 dir[4];
+        f32 push[12];
+        f32 key[8];
+    } f __attribute__((aligned(16)));
+    u8 **n, **m, **end, *o, *hit;
+    f32 *p, *q;
+    f32 n2;
+    s32 flags, heavy, was, rough, hurt;
+
+    if (shot != 0) {
+        if (*(f32 *)(self + 0x338) <= 0.0f) {
+            if (target != 0 && call_003348DC(target, 0x218) != 0) {
+                p = place_003348DC(target);
+                q = place_003348DC(shot);
+                f.a.v[0] = p[0] - q[0];
+                f.a.v[1] = p[1] - q[1];
+                f.a.v[2] = p[2] - q[2];
+                n2 = f.a.v[0] * f.a.v[0] + f.a.v[1] * f.a.v[1] + f.a.v[2] * f.a.v[2];
+                if (D_00649DB0__003348DC < n2) mul_003348DC(f.a.v, f.a.v, EE_RSQRT(D_00649DB4__003348DC, n2));
+                was = heavy = (*(s32 *)(target + 8) & 0x4000) != 0;
+                flags = *(s32 *)(self + 0x11C);
+                rough = 0;
+                if (!(flags & 0x800)) {
+                    if (!(flags & 0x1000) && *(s32 *)(self + 0x158) != 1) rough = 1;
+                    else if (*(s32 *)(self + 0x3B8) >= 2 && !(0.0f < *(f32 *)(self + 0x338))) rough = 1;
+                }
+                if (rough) {
+                    func_0033472C__003348DC(self, target, at, f.a.v);
+                } else if ((call_003348DC(self, 0x5F0) == 0 || call_003348DC(self, 0x5F0) != target) &&
+                           !spares_003348DC(self, target)) {
+                    if (call_003348DC(target, 0x218) != 0) {
+                        hit = call_003348DC(target, 0x220);
+                        func_003B2608__003348DC(f.dir, D_00647668__003348DC, 1);
+                        func_002F8A14__003348DC(hit, self, *(s32 *)(self + 0x12C), 5, at, f.a.v, 0, f.dir, D_006852C8__k);
+                        heavy = *(s8 *)(call_003348DC(target, 0x220) + 0xAA) != 0 ? 1 : was;
+                    }
+                    func_0033A688__003348DC(target, at, f.a.v, *(f32 *)(self + 0x140));
+                }
+                effect_003348DC(self, heavy ? 0x200 : 0x2D0, at, way, target, 0, 1);
+            } else if (loud_003348DC(self)) {
+                effect_003348DC(self, 0x200, at, way, target, 0, 1);
+                effect_003348DC(self, 0x268, at, way, target, target, 0);
+            }
+        } else {
+            effect_003348DC(self, 0x200, at, way, target, 0, 1);
+            if (loud_003348DC(self)) effect_003348DC(self, 0x268, at, way, target, target, 0);
+            f.a.list[1] = 0;
+            n = func_00139810__003348DC(12);
+            n[0] = (u8 *)n;
+            n[1] = (u8 *)n;
+            f.a.list[1] = n;
+            func_0033D5B8__003348DC(&f);
+            if (func_002F97D4__003348DC(at, 3, 1, *(f32 *)(self + 0x338)) > 0) {
+                end = *(u8 ***)(D_00680600__003348DC[1] + 4);
+                for (n = (u8 **)end[0]; n != end; n = (u8 **)n[0]) {
+                    o = *(u8 **)(n[2] + 4);
+                    if (o == 0 || !(*(s32 *)(o + 4) & 0x200) || (*(s32 *)(o + 4) & 0x20000)) continue;
+                    if (call_003348DC(o, 0x218) == 0 || call_003348DC(o, 0x80) == 0) continue;
+                    u8 **tail = f.a.list[1];
+                    m = func_00139810__003348DC(12);
+                    m[2] = o;
+                    m[0] = (u8 *)tail;
+                    m[1] = tail[1];
+                    *(u8 ***)tail[1] = m;
+                    tail[1] = (u8 *)m;
+                    *(u8 ***)f.key = m;                      /* the original leaves it in this slot */
+                }
+            }
+            for (n = (u8 **)f.a.list[1][0]; n != f.a.list[1]; n = (u8 **)n[0]) {
+                o = n[2];
+                p = place_003348DC(o);
+                f.dir[0] = p[0] - at[0];
+                f.dir[1] = p[1] - at[1];
+                f.dir[2] = p[2] - at[2];
+                n2 = f.dir[0] * f.dir[0] + f.dir[1] * f.dir[1] + f.dir[2] * f.dir[2];
+                if (D_00649DB8__003348DC < n2) mul_003348DC(f.dir, f.dir, EE_RSQRT(D_00649DB4__003348DC, n2));
+                else put_003348DC(f.dir, D_006852A8__003348DC);
+                if (o == call_003348DC(self, 0x5F0) || spares_003348DC(self, o)) continue;
+                put_003348DC(f.push, D_006852C8__k);
+                if (0.0f < *(f32 *)(self + 0x140)) {
+                    mul_003348DC(f.push, f.dir, *(f32 *)(self + 0x140));
+                    put_003348DC(f.key, f.push);
+                    if (call_003348DC(o, 0x228) != 0) func_002FFD34__003348DC(call_003348DC(o, 0x230), D_00649DB4__003348DC);
+                }
+                hit = call_003348DC(o, 0x220);
+                p = place_003348DC(o);
+                func_003B2608__003348DC(f.key, D_00647668__003348DC, 1);
+                n2 = (f32)*(s32 *)(self + 0x12C);
+                if (o == target) n2 = n2 * *(f32 *)(self + 0x33C);
+                hurt = (s32)n2;
+                func_002F8A14__003348DC(hit, self, hurt, 6, p, f.dir, 0, f.key, f.push);
+            }
+            func_0033D5B8__003348DC(&f);
+            if (f.a.list[1] != 0) func_001395AC__003348DC(f.a.list[1], 12);
+        }
+    }
+    *(u8 *)(self + 0x3B2) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_003348DC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003348DC", func_003352B8);
 
