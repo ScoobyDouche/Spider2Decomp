@@ -1353,7 +1353,152 @@ extern "C" void func_001E5CF8(s32 arg0, s32 arg1, void *arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E5CF8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 119/119 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0010B3AC__001E5D2C(void *, void *, s32) __asm__("func_0010B3AC");
+extern "C" void func_00123B60__001E5D2C(void *, s32, s32) __asm__("func_00123B60");
+extern "C" s32 func_00123D8C__001E5D2C(void *, s32) __asm__("func_00123D8C");
+extern "C" s32 func_00123E08__001E5D2C(void *, s32) __asm__("func_00123E08");
+extern "C" u8 *func_00123E98__001E5D2C(void *, s32) __asm__("func_00123E98");
+extern "C" u8 *func_00123F10__001E5D2C(void *, s32) __asm__("func_00123F10");
+extern "C" void func_0030AD58__001E5D2C(void *) __asm__("func_0030AD58");
+extern "C" f32 func_0032205C__001E5D2C(void *, s32) __asm__("func_0032205C");
+extern "C" u8 *func_0040FD8C__001E5D2C(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FFA8__001E5D2C(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_0058E6C8__001E5D2C(void) __asm__("func_0058E6C8");
+extern "C" f32 D_00632530__001E5D2C __asm__("D_00632530");
+extern "C" f32 D_00632534__001E5D2C __asm__("D_00632534");
+extern "C" f32 D_00632538__001E5D2C __asm__("D_00632538");
+extern "C" f32 D_0063253C__001E5D2C __asm__("D_0063253C");
+extern "C" f32 D_00632540__001E5D2C __asm__("D_00632540");
+extern "C" f32 D_00632544__001E5D2C __asm__("D_00632544");
+extern "C" f32 D_00632548__001E5D2C __asm__("D_00632548");
+extern "C" f32 D_0063254C__001E5D2C __asm__("D_0063254C");
+extern "C" f32 D_00681F60__001E5D2C[] __asm__("D_00681F60");
+
+static inline u8 *call_001E5D2C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001E5D2C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_001E5D2C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001E5D2C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_001E5D2C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001E5D2C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001E5D2C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001E5D2C(o);
+    return *(f32 **)(o + 0x30);
+}
+/* one of its two sights */
+struct Sight_001E5D2C {
+    s32 locked;
+    f32 wait, shake[3], skill;
+    u8 *mark;
+    f32 at[3], small, large, scale;
+    s8 on, pad[3];
+};
+static inline f32 chance_001E5D2C(f32 k) {
+    f32 r = (f32)func_0058E6C8__001E5D2C() * D_00632534__001E5D2C;
+    r = r - D_00632530__001E5D2C;
+    return r * k;
+}
+static inline s32 shown_001E5D2C(Sight_001E5D2C *p, u8 *gun) {
+    if (*(s32 *)(gun + 0xC) == 0 || func_0040FFA8__001E5D2C(gun + 0xC) == 0) return 0;
+    if (*(s32 *)(gun + 0x18) != 0 && !((*(s32 *)(*(u8 **)(func_0040FFA8__001E5D2C(gun + 0xC) + 0x110) + 0x88) >> 11) & 1)) return 0;
+    if (p->on == 0) return 0;
+    return p->mark == 0 || func_0040FD8C__001E5D2C(p->mark + 8) != 0;
+}
+#define DOTS_001E5D2C (*(void **)(self + 0x32C))
+#define HOLDER_001E5D2C (*(u8 **)(*(u8 **)(self + 0x1C) + 4))
+/* moves the dots its two guns' sights throw, shaking more the worse it aims */
+extern "C" void func_001E5D2C(u8 *self, f32 dt) {
+    struct {
+        f32 v[4], d[4];
+    } f __attribute__((aligned(16)));
+    Sight_001E5D2C *p = (Sight_001E5D2C *)(self + 0x2BC);
+    u8 *gun, *o;
+    f32 k;
+    s32 i, held;
+
+    for (i = 0; i < 2; i++, p++) {
+        gun = func_00123F10__001E5D2C(DOTS_001E5D2C, i);
+        held = func_00123D8C__001E5D2C(DOTS_001E5D2C, i) == 1;
+        if (!held) {
+            p->wait = 0.0f;
+        } else {
+            p->wait -= dt;
+            if (p->wait < 0.0f) p->wait = 0.0f;
+            if (p->wait <= 0.0f) {
+                put_001E5D2C(p->shake, D_00681F60__001E5D2C);
+                k = (D_00632530__001E5D2C - p->skill) * D_0063253C__001E5D2C;
+                f.v[0] = chance_001E5D2C(k);
+                f.v[1] = chance_001E5D2C(k);
+                f.v[2] = chance_001E5D2C(k);
+                put_001E5D2C(p->shake, f.v);
+                k = (p->skill < 0.0f ? -p->skill : p->skill) * D_00632540__001E5D2C;
+                p->wait = k + D_00632544__001E5D2C;
+            }
+        }
+        if (held && gun != 0 && shown_001E5D2C(p, gun)) {
+            if (func_00123E08__001E5D2C(DOTS_001E5D2C, i) == 0) func_00123B60__001E5D2C(DOTS_001E5D2C, i, 1);
+        } else {
+            if (func_00123E08__001E5D2C(DOTS_001E5D2C, i) != 0) func_00123B60__001E5D2C(DOTS_001E5D2C, i, 0);
+        }
+        if (func_00123E08__001E5D2C(DOTS_001E5D2C, i) == 0) continue;
+        gun = func_00123E98__001E5D2C(DOTS_001E5D2C, i);
+        put_001E5D2C(f.v, p->mark != 0 ? place_001E5D2C(func_0040FD8C__001E5D2C(p->mark + 8)) + 12 : p->at);
+        if (p->mark != 0 && call_001E5D2C(func_0040FD8C__001E5D2C(p->mark + 8), 0x208) != 0) {
+            func_0010B3AC__001E5D2C(f.d, func_0040FD8C__001E5D2C(p->mark + 8), 1);
+            put_001E5D2C(f.v, f.d);
+        }
+        if (p->mark != 0) {
+            k = func_0032205C__001E5D2C(p->mark, 0);
+        } else {
+            sub_001E5D2C(f.d, p->at, place_001E5D2C(HOLDER_001E5D2C) + 12);
+            k = EE_SQRT(dot_001E5D2C(f.d, f.d));
+        }
+        if (D_00632548__001E5D2C < k) {
+            add_001E5D2C(f.v, f.v, p->shake);
+        } else {
+            k = k * D_0063254C__001E5D2C;
+            times_001E5D2C(f.d, p->shake, k);
+            add_001E5D2C(f.v, f.v, f.d);
+        }
+        if (i == 0) {
+            times_001E5D2C(f.d, place_001E5D2C(HOLDER_001E5D2C), D_00632538__001E5D2C);
+            add_001E5D2C(f.v, f.v, f.d);
+        } else {
+            times_001E5D2C(f.d, place_001E5D2C(HOLDER_001E5D2C), D_00632538__001E5D2C);
+            sub_001E5D2C(f.v, f.v, f.d);
+        }
+        put_001E5D2C((f32 *)(gun + 0x38), f.v);
+        *(f32 *)(gun + 0x64) = (p->locked != 0 ? p->large : p->small) * p->scale;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001E4008", func_001E5D2C);
+#endif
 
 /* m2c --context */
 struct func_001E6398_V1B { char pad[16]; };

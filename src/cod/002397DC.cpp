@@ -1043,7 +1043,58 @@ LAB_0023dff8:
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023DF00);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.40 (structured inputs) */
+extern "C" s32 func_001EB6A4__0023E01C(s32) __asm__("func_001EB6A4");
+extern "C" s32 func_001F1890__0023E01C(void *, s32) __asm__("func_001F1890");
+extern "C" s32 func_00238230__0023E01C(s32) __asm__("func_00238230");
+extern "C" s32 func_0023E684__0023E01C(void *, void *) __asm__("func_0023E684");
+extern "C" f32 func_0032205C__0023E01C(void *, s32) __asm__("func_0032205C");
+extern "C" f32 func_003225EC__0023E01C(void *, s32) __asm__("func_003225EC");
+extern "C" s32 func_003226F0__0023E01C(void *, s32, s32, s32) __asm__("func_003226F0");
+extern "C" void *func_0040FD8C__0023E01C(void *) __asm__("func_0040FD8C");
+extern "C" s32 D_005E0580__0023E01C __asm__("D_005E0580");
+extern "C" f32 D_0063AB5C__0023E01C __asm__("D_0063AB5C");
+
+#define WHO_0023E01C (*(u8 **)(self + 0x100))
+static inline s32 left_0023E01C(u8 *self) { return func_00238230__0023E01C(*(s32 *)(self + 0x170)); }
+static inline s32 fits_0023E01C(u8 *self) { return func_0023E684__0023E01C(self, func_0040FD8C__0023E01C(WHO_0023E01C + 0x5C)) != 0; }
+/* near enough for it, in front, and nothing between */
+static inline s32 reach_0023E01C(u8 *self, s32 kind, s32 at) {
+    f32 far_off = func_0032205C__0023E01C(WHO_0023E01C + at, 0), turn;
+    u8 *vt = *(u8 **)(self + 0x10);
+    if (!(far_off <= ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(self + *(s16 *)(vt + 0x218), kind))) return 0;
+    turn = func_003225EC__0023E01C(WHO_0023E01C + at, 0);
+    if (!((turn < 0.0f ? -turn : turn) < D_0063AB5C__0023E01C)) return 0;
+    return func_003226F0__0023E01C(WHO_0023E01C + at, 0x21, 0, 0) != 0;
+}
+/* whether it can do one of its attacks now */
+extern "C" s32 func_0023E01C(u8 *self, s32 kind) {
+    if (!(D_005E0580__0023E01C < 0 || func_001EB6A4__0023E01C((s32)WHO_0023E01C) < D_005E0580__0023E01C)) return 0;
+    switch (kind) {
+    case 0:
+    case 11:
+        return left_0023E01C(self) > 0 && reach_0023E01C(self, kind, 0x54);
+    case 1:
+    case 8:
+    case 12:
+        return left_0023E01C(self) >= 2 && reach_0023E01C(self, kind, 0x54);
+    case 9:
+        return fits_0023E01C(self) && left_0023E01C(self) > 0 && reach_0023E01C(self, kind, 0x54);
+    case 6:
+    case 10:
+        return fits_0023E01C(self) && left_0023E01C(self) >= 2 && reach_0023E01C(self, kind, 0x54);
+    case 3:
+    case 14:
+        return fits_0023E01C(self) && left_0023E01C(self) > 0;
+    case 13:
+        return left_0023E01C(self) > 0 && reach_0023E01C(self, kind, 0x110);
+    }
+    return func_001F1890__0023E01C(self, kind);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002397DC", func_0023E01C);
+#endif
 
 struct P_0023E684 { char pad[0x20]; u32 f : 1; };
 struct V_0023E684 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63(); virtual s32 a(); virtual P_0023E684 *b(); };

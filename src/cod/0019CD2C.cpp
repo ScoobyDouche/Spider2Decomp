@@ -675,4 +675,181 @@ extern "C" bool func_001A2010(s32 param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A2010);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.91 (structured inputs) */
+extern "C" f32 func_00104244__001A202C(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104808__001A202C(void *, s32, f32) __asm__("func_00104808");
+extern "C" void *func_00108C30__001A202C(void *, s32) __asm__("func_00108C30");
+extern "C" f32 *func_00159BD0__001A202C(void *) __asm__("func_00159BD0");
+extern "C" f32 *func_00159CD4__001A202C(void *) __asm__("func_00159CD4");
+extern "C" void func_001A08B0__001A202C(void *, s32, f32) __asm__("func_001A08B0");
+extern "C" u8 *func_00204678__001A202C(void *, s32) __asm__("func_00204678");
+extern "C" void func_00204704__001A202C(void *, s32) __asm__("func_00204704");
+extern "C" f32 func_00304470__001A202C(void *, void *) __asm__("func_00304470");
+extern "C" void func_0030AD58__001A202C(void *) __asm__("func_0030AD58");
+extern "C" void func_0030CCD8__001A202C(void *, void *) __asm__("func_0030CCD8");
+extern "C" void func_0037F440__001A202C(void *, void *, void *, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32) __asm__("func_0037F440");
+extern "C" void func_003B239C__001A202C(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001A202C(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_0040FD8C__001A202C(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0058E6C8__001A202C(void) __asm__("func_0058E6C8");
+extern "C" u8 *D_005E20C0__001A202C __asm__("D_005E20C0");
+extern "C" u8 D_0062C198__001A202C[] __asm__("D_0062C198");
+extern "C" f32 D_0062C1A4__001A202C __asm__("D_0062C1A4");
+extern "C" f32 D_0062C1A8__001A202C __asm__("D_0062C1A8");
+extern "C" f32 D_0062C1AC__001A202C __asm__("D_0062C1AC");
+extern "C" f32 D_0062C1B0__001A202C __asm__("D_0062C1B0");
+extern "C" f32 D_0062C1B4__001A202C __asm__("D_0062C1B4");
+extern "C" f32 D_0062C1B8__001A202C __asm__("D_0062C1B8");
+extern "C" f32 D_0062C1BC__001A202C __asm__("D_0062C1BC");
+
+static inline u8 *call_001A202C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001A202C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001A202C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_001A202C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001A202C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_001A202C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001A202C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001A202C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001A202C(o);
+    return *(f32 **)(o + 0x30);
+}
+typedef s32 (*Next_001A202C)(void *, void *, void *, void *, s32, void *, s32, s32, f32, s32, s32);
+static inline f32 real_001A202C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x70);
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* -1 to 1 */
+static inline f32 chance_001A202C(void) {
+    f32 r = (f32)func_0058E6C8__001A202C() * D_0062C1A8__001A202C;
+    return r - D_0062C1A4__001A202C;
+}
+struct Work_001A202C {
+    s32 pad0[4];
+    union {
+        f32 d[4];
+        s32 name[8];
+    } a;
+    f32 sum[4];
+    s32 id;
+};
+#define STEP_001A202C (f.a.d + 4)
+#define KIND_001A202C (*(s32 *)(e + 0x74))
+/* what a spinning attack does when its animation says something: hits, or keeps its distance while turning */
+extern "C" s32 func_001A202C(u8 *self, void *list, u8 *e, u8 *by, s32 id, u8 *how, s32 a6, s32 ends, f32 dt, s32 done, s32 a10) {
+    Work_001A202C f __attribute__((aligned(16)));
+    u8 *o, *me, *vt, *mind;
+    void *sound;
+    f32 *p, *q, power, len, k;
+    s32 n, more;
+
+    f.id = id;
+    o = func_0040FD8C__001A202C(&f.id);
+    n = KIND_001A202C;
+    if (!(n < 4 && n > 0)) {
+        vt = *(u8 **)(self + 0x10);
+        return ((Next_001A202C)*(u32 *)(vt + 0x144))(self + *(s16 *)(vt + 0x140), list, e, by, f.id, how, a6, ends, dt, done, a10);
+    }
+    if (ends != 0) {
+        if (n < 3 && by != 0 && *(s32 *)(by + 0x74) < 3) {
+            power = func_00304470__001A202C(mine_001A202C(self, 0x68), e);
+            o = func_0040FD8C__001A202C(&f.id);
+            if (o != 0 && (*(s32 *)(o + 8) & 0x200) && how != 0) {
+                sound = func_00108C30__001A202C(call_001A202C(o, 0x210), 0x39);
+                len = real_001A202C(how, 0x30);
+                len = len - real_001A202C(how, 0x10);
+                me = mine_001A202C(self, 0x68);
+                func_003B239C__001A202C(f.a.name);
+                func_003B2608__001A202C(f.a.name, D_0062C198__001A202C, 0x2F);
+                func_0037F440__001A202C(*(void **)(D_005E20C0__001A202C + 0x14), sound, me, 0, 0, -1, f.a.name, 0, power, len, D_0062C1A4__001A202C, 0, -1);
+            }
+            n = KIND_001A202C;
+        }
+        if (n != 3) return 0;
+        mind = *(u8 **)(self + 0x100);
+        if (mind[0x2B8] != 0) return 0;
+        k = *(f32 *)(self + 0x12C) * chance_001A202C();
+        k = *(f32 *)(self + 0x128) + k;
+        len = (f32)*(s32 *)(self + 0x134) * chance_001A202C();
+        len = (f32)*(s32 *)(self + 0x130) + len;
+        func_001A08B0__001A202C(self, (s32)len, k);
+        return 0;
+    }
+    if (done != 0 || o == 0) return 0;
+    if (n != 3) {
+        me = mine_001A202C(self, 0x60);
+        vt = mine_001A202C(self, 0x60);
+        func_00104808__001A202C(me, 0, func_00104244__001A202C(vt, place_001A202C(o) + 12, 0));
+        n = KIND_001A202C;
+    }
+    if (n != 2) return 0;
+    p = place_001A202C(o) + 12;
+    q = func_00159BD0__001A202C(self);
+    f.a.d[0] = p[0] - q[0];
+    f.a.d[2] = p[2] - q[2];
+    *(s32 *)&f.a.d[1] = 0;
+    len = EE_SQRT(dot_001A202C(f.a.d, f.a.d));
+    if (len < D_0062C1AC__001A202C) {
+        put_001A202C(f.a.d, func_00159CD4__001A202C(self));
+    } else {
+        k = EE_DIV(D_0062C1A4__001A202C, len);
+        times_001A202C(f.a.d, f.a.d, k);
+    }
+    *(s32 *)&STEP_001A202C[0] = 0;
+    *(s32 *)&STEP_001A202C[1] = 0;
+    *(s32 *)&STEP_001A202C[2] = 0;
+    more = 1;
+    if (D_0062C1B0__001A202C < len) k = D_0062C1B4__001A202C;                    /* too far */
+    else if (len < D_0062C1B8__001A202C) k = D_0062C1BC__001A202C;               /* too near */
+    else more = 0;
+    if (more) {
+        k = dt * k;
+        times_001A202C(STEP_001A202C, f.a.d, k);
+        put_001A202C(f.sum, STEP_001A202C);
+    }
+    if (D_0062C1AC__001A202C < dot_001A202C(STEP_001A202C, STEP_001A202C)) {
+        me = mine_001A202C(self, 0x68);
+        p = place_001A202C(mine_001A202C(self, 0x68)) + 12;
+        add_001A202C(f.sum, p, STEP_001A202C);
+        func_0030CCD8__001A202C(me, f.sum);
+        me = mine_001A202C(self, 0x68);
+        vt = *(u8 **)me;
+        ((void (*)(void *, void *, f32))*(u32 *)(vt + 0x51C))(me + *(s16 *)(vt + 0x518), STEP_001A202C, dt);
+    }
+    mind = *(u8 **)(self + 0x100);
+    if (mind[0x2B8] != 0) {
+        while ((e = func_00204678__001A202C(list, 0)) != 0 && KIND_001A202C == 2) func_00204704__001A202C(list, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A202C);
+#endif

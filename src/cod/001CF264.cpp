@@ -33,7 +33,128 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001CF264", D_00631D24);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001CF264", D_00631D28);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" f32 *func_00159BD0__001D0DFC(void *) __asm__("func_00159BD0");
+extern "C" void func_003B239C__001D0DFC(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__001D0DFC(void *, void *) __asm__("func_003B23C4");
+extern "C" f32 D_00631D2C__001D0DFC __asm__("D_00631D2C");
+extern "C" f32 D_00631D30__001D0DFC __asm__("D_00631D30");
+extern "C" f32 D_00631D34__001D0DFC __asm__("D_00631D34");
+extern "C" f32 D_00631D38__001D0DFC __asm__("D_00631D38");
+extern "C" f32 D_00631D3C__001D0DFC __asm__("D_00631D3C");
+extern "C" f32 D_00631D40__001D0DFC __asm__("D_00631D40");
+extern "C" f32 D_00631D44__001D0DFC __asm__("D_00631D44");
+
+static inline u8 *call_001D0DFC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001D0DFC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001D0DFC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001D0DFC(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+/* what holds a body up, and how it lies */
+struct Hold_001D0DFC {
+    s32 head[8];
+    f32 a[3], b[3], push[3];
+    s32 kind, n48, n4C, n50, n54;
+    u8 b58, b59, b5A, b5B;
+};
+#define ME_001D0DFC mine_001D0DFC(self, 0x60)
+#define BODY_001D0DFC mine_001D0DFC(self, 0x68)
+#define HOLD_001D0DFC ((Hold_001D0DFC *)call_001D0DFC(ME_001D0DFC, 0x3A0))
+#define F_001D0DFC(at) (*(f32 *)(self + (at)))
+/* whether it may start: 0 when it may not */
+static inline f32 ready_001D0DFC(u8 *self) {
+    Hold_001D0DFC f __attribute__((aligned(16)));
+    Hold_001D0DFC *c;
+    f32 *way = (f32 *)(self + 0x58);
+    f32 n, k;
+    volatile f32 xx, yy;                                     /* rounded before they are added */
+    s32 go = 0;
+
+    if (*(s32 *)(ME_001D0DFC + 0x1C) & 0x40) return 0.0f;
+    if (call_001D0DFC(BODY_001D0DFC, 0x80) != 0 && self[0xA3] == 0 && self[0x9C] != 0) {
+        if (D_00631D2C__001D0DFC < F_001D0DFC(0x88) - func_00159BD0__001D0DFC(self)[1]) go = 1;
+        else if (F_001D0DFC(0x78) <= F_001D0DFC(0x80)) go = 1;
+    }
+    self[0xA0] = go;
+    if (call_001D0DFC(ME_001D0DFC, 0x288) != 0) return 0.0f;
+    if (!(*(s32 *)(ME_001D0DFC + 0x18) & 0x2000000)) return 0.0f;
+    if (call_001D0DFC(BODY_001D0DFC, 0x228) == 0) return 0.0f;
+    if (self[0x9C] == 0 || self[0xA0] != 0) {
+        if (!(*(s32 *)(ME_001D0DFC + 0x18) & 0x800)) return 0.0f;
+        if (HOLD_001D0DFC->b5A != 0) return 0.0f;
+        if (HOLD_001D0DFC->kind != 6 && HOLD_001D0DFC->kind != 7) return 0.0f;
+    }
+    if (self[0x9C] == 0 || ((*(s32 *)(ME_001D0DFC + 0x18) & 0x800) && (HOLD_001D0DFC->kind == 6 || HOLD_001D0DFC->kind == 7))) {
+        c = HOLD_001D0DFC;
+        func_003B239C__001D0DFC(&f);
+        f.n4C = c->n4C;
+        put_001D0DFC(f.a, c->a);
+        put_001D0DFC(f.b, c->b);
+        put_001D0DFC(f.push, c->push);
+        f.kind = c->kind;
+        f.n48 = c->n48;
+        f.n50 = c->n50;
+        f.n54 = c->n54;
+        f.b58 = c->b58;
+        f.b59 = c->b59;
+        f.b5A = c->b5A;
+        f.b5B = c->b5B;
+        func_003B23C4__001D0DFC(&f, c);
+        yy = f.push[1] * f.push[1];
+        xx = f.push[0] * f.push[0];
+        k = D_00631D34__001D0DFC;                            /* 1 */
+        n = xx * k + yy * k + f.push[2] * f.push[2];
+        if (D_00631D30__001D0DFC < n) {                                /* pushed: that way, that hard */
+            put_001D0DFC(way, f.push);
+            n = EE_SQRT(n);
+            k = EE_DIV(D_00631D34__001D0DFC, n);
+            F_001D0DFC(0x64) = n;
+            way[0] *= k;
+            way[1] *= k;
+            way[2] *= k;
+            self[0xA4] = 1;
+        } else {                                             /* along the ground */
+            put_001D0DFC(way, f.b);
+            *(s32 *)&way[1] = 0;
+            n = dot_001D0DFC(way, way);
+            if (D_00631D38__001D0DFC < n) {
+                k = EE_RSQRT(D_00631D34__001D0DFC, n);
+                way[0] *= k;
+                way[1] *= k;
+                way[2] *= k;
+            }
+            if (call_001D0DFC(BODY_001D0DFC, 0x228) != 0) k = *(f32 *)(call_001D0DFC(BODY_001D0DFC, 0x230) + 0x10) * D_00631D3C__001D0DFC;
+            else k = D_00631D3C__001D0DFC;
+            self[0xA4] = 0;
+            F_001D0DFC(0x64) = k * F_001D0DFC(0x74);
+        }
+    }
+    if (self[0x9C] == 0 && !(D_00631D40__001D0DFC < F_001D0DFC(0x64))) return 0.0f;
+    if (!(F_001D0DFC(0x80) <= D_00631D3C__001D0DFC)) return 0.0f;
+    if ((*(s32 *)(BODY_001D0DFC + 8) & 0x200) && self[0x9C] != 0 && F_001D0DFC(0xB0) <= 0.0f) return 0.0f;
+    return D_00631D44__001D0DFC;
+}
+/* works out how much it wants its turn, and which way it would go */
+extern "C" void func_001D0DFC(u8 *self) {
+    F_001D0DFC(0x4C) = ready_001D0DFC(self);
+    if (!((*(s32 *)(self + 0x18) >> 3) & 1)) self[0x9C] = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001CF264", func_001D0DFC);
+#endif
 
 /* m2c --context */
 struct func_001D148C_V1B { char pad[16]; };
