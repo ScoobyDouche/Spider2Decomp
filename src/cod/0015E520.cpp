@@ -1686,7 +1686,195 @@ extern "C" void func_001606D0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f3
 extern "C" void func_00160708(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001596C4__00160710(void *, f32) __asm__("func_001596C4");
+extern "C" void func_003F2A30__00160710(void *) __asm__("func_003F2A30");
+extern "C" void func_00457AB0__00160710(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00160710(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00466C58__00160710(void *, s32, s32) __asm__("func_00466C58");
+extern "C" s32 func_00466C90__00160710(s32, void *) __asm__("func_00466C90");
+extern "C" void func_00466E78__00160710(void *) __asm__("func_00466E78");
+extern "C" void func_00466E1C__00160710(f32) __asm__("func_00466E1C");
+extern "C" void func_00466ED0__00160710(s32) __asm__("func_00466ED0");
+extern "C" void func_0030AD58__00160710(void *) __asm__("func_0030AD58");
+extern "C" void func_002FFD34__00160710(void *, f32) __asm__("func_002FFD34");
+extern "C" void func_001A6634__00160710(void *, void *, void *, void *) __asm__("func_001A6634");
+extern "C" void func_003B2608__00160710(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_002F8A14__00160710(void *, void *, s32, s32, void *, void *, s32, void *, void *) __asm__("func_002F8A14");
+extern "C" void *func_00139810__00160710(s32) __asm__("func_00139810");
+extern "C" u8 *D_006090E0__00160710 __asm__("D_006090E0");
+extern "C" f32 D_006817A8__00160710[] __asm__("D_006817A8");
+extern "C" u8 D_0062A5E8__00160710[] __asm__("D_0062A5E8");
+extern "C" u8 D_0062A620__00160710[] __asm__("D_0062A620");
+extern "C" f32 D_0062A65C__00160710 __asm__("D_0062A65C");
+extern "C" f32 D_0062A660__00160710 __asm__("D_0062A660");
+extern "C" u8 D_00628E68__00160710[] __asm__("D_00628E68");
+extern "C" f32 D_00681AF8__00160710[] __asm__("D_00681AF8");
+
+static inline s32 ask_00160710(u8 *o, u8 *vt, s32 slot) {
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *hero_00160710(u8 *self) { return (u8 *)ask_00160710(self, *(u8 **)(self + 0x10), 0x68); }
+static inline u8 *foe_00160710(u8 *self) {
+    u8 *a = (u8 *)ask_00160710(self, *(u8 **)(self + 0x10), 0x60);
+    return (u8 *)ask_00160710(a, *(u8 **)a, 0x218);
+}
+static inline f32 *matrix_00160710(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00160710(o);
+    return *(f32 **)(o + 0x30);
+}
+/* the script function: the hero's own first, then the shared one */
+static inline s32 script_00160710(u8 *who, s32 *key, u8 *name) {
+    s32 at = -1;
+    s32 r = 0;
+    u8 *from;
+    func_00457AB0__00160710(key, name, -1);
+    if (who != 0) {
+        u8 *p = *(u8 **)(who + 0xA4);
+        from = p != 0 ? *(u8 **)(p + 0x10) : 0;
+        if (from != 0) at = func_00466C58__00160710(key, *(s32 *)(from + 0x20), 1);
+    }
+    if (at < 0) {
+        from = D_006090E0__00160710;
+        if (from != 0) at = func_00466C58__00160710(key, *(s32 *)(from + 0x20), 0);
+    }
+    if (at >= 0) r = func_00466C90__00160710(at, from);
+    func_00457DD0__00160710(key, 2);
+    return r;
+}
+extern "C" s32 func_00160710(u8 *self, f32 dt) {
+    struct {
+        s32 key[4];
+        f32 d[4];
+        f32 p[4];
+        f32 up[4];
+        s32 it[4];
+        s32 last[4];
+        s32 name[4];
+        s32 spot[4];
+        f32 to[4];
+        f32 push[4];
+        f32 lift[4];
+        s32 who[4];
+    } f;
+    f32 *a;
+    f32 *b;
+    u8 *q;
+    f32 t, len;
+
+    func_001596C4__00160710(self, dt);
+    func_003F2A30__00160710(self + 0x2C);
+    t = *(f32 *)(self + 0x44) - dt;
+    *(f32 *)(self + 0x44) = t;
+    if (t < 0.0f) *(f32 *)(self + 0x44) = 0.0f;
+    if (!(*(f32 *)(self + 0x44) <= 0.0f)) {
+        if (script_00160710(hero_00160710(self), f.key, D_0062A5E8__00160710) != 0) {
+            func_00466E78__00160710(matrix_00160710(hero_00160710(self)) + 12);
+            func_00466E1C__00160710(*(f32 *)(self + 0x44));
+            func_00466ED0__00160710(1);
+        }
+        return 0;
+    }
+    t = *(f32 *)(self + 0x40) - dt;
+    *(f32 *)(self + 0x40) = t;
+    if (t < 0.0f) *(f32 *)(self + 0x40) = 0.0f;
+    *(f32 *)(self + 0x48) = *(f32 *)(self + 0x48) + *(f32 *)(self + 0x4C) * dt;
+    if (script_00160710(hero_00160710(self), f.key, D_0062A620__00160710) != 0) {
+        func_00466E78__00160710(matrix_00160710(hero_00160710(self)) + 12);
+        func_00466E1C__00160710(*(f32 *)(self + 0x48));
+        func_00466E1C__00160710(*(f32 *)(self + 0x40));
+        func_00466ED0__00160710(1);
+    }
+    q = (u8 *)ask_00160710(self, *(u8 **)(self + 0x10), 0x60);
+    a = matrix_00160710(*(u8 **)(q + 4)) + 12;
+    b = matrix_00160710(foe_00160710(self)) + 12;
+    ((f32 *)f.key)[0] = b[0];
+    ((f32 *)f.key)[1] = b[1];
+    ((f32 *)f.key)[2] = b[2];
+    f.up[0] = D_006817A8__00160710[0] + D_006817A8__00160710[0];
+    f.up[1] = D_006817A8__00160710[1] + D_006817A8__00160710[1];
+    f.up[2] = D_006817A8__00160710[2] + D_006817A8__00160710[2];
+    f.p[0] = a[0] - f.up[0];
+    f.p[1] = a[1] - f.up[1];
+    f.p[2] = a[2] - f.up[2];
+    f.d[0] = ((f32 *)f.key)[0] - f.p[0];
+    f.d[1] = ((f32 *)f.key)[1] - f.p[1];
+    f.d[2] = ((f32 *)f.key)[2] - f.p[2];
+    len = EE_SQRT(f.d[0] * f.d[0] + f.d[1] * f.d[1] + f.d[2] * f.d[2]);
+    if (0.0f < len) {
+        f32 k = EE_DIV(D_0062A65C__00160710, len);
+        f.d[0] *= k;
+        f.d[1] *= k;
+        f.d[2] *= k;
+    }
+    if (len <= *(f32 *)(self + 0x48)) {
+        q = foe_00160710(self);
+        if (ask_00160710(q, *(u8 **)q, 0x218) != 0) {
+            q = hero_00160710(self);
+            if (ask_00160710(q, *(u8 **)q, 0x228) != 0) {
+                q = hero_00160710(self);
+                func_002FFD34__00160710((void *)ask_00160710(q, *(u8 **)q, 0x230), D_0062A660__00160710);
+            }
+            f.it[0] = **(s32 **)(self + 0x3C);
+            f.last[0] = *(s32 *)(self + 0x3C);
+            f.who[0] = (s32)foe_00160710(self);
+            func_001A6634__00160710(f.p, f.it, f.last, f.who);
+            f.it[0] = *(s32 *)(self + 0x3C);
+            if (*(s32 *)f.p == f.it[0]) {
+                u8 *mind;
+                u8 *me;
+                s32 *node;
+                s32 *prev;
+                s32 *spot;
+                f32 k;
+                q = foe_00160710(self);
+                mind = (u8 *)ask_00160710(q, *(u8 **)q, 0x220);
+                me = hero_00160710(self);
+                b = matrix_00160710(foe_00160710(self)) + 12;
+                func_003B2608__00160710(f.name, D_00628E68__00160710, 1);
+                k = *(f32 *)(self + 0x54);
+                f.push[0] = k * f.d[0];
+                f.push[1] = k * f.d[1];
+                f.push[2] = k * f.d[2];
+                f.lift[0] = D_006817A8__00160710[0] + D_006817A8__00160710[0];
+                f.lift[1] = D_006817A8__00160710[1] + D_006817A8__00160710[1];
+                f.lift[2] = D_006817A8__00160710[2] + D_006817A8__00160710[2];
+                f.to[0] = f.push[0] + f.lift[0];
+                f.to[1] = f.push[1] + f.lift[1];
+                f.to[2] = f.push[2] + f.lift[2];
+                func_002F8A14__00160710(mind, me, (s32)*(f32 *)(self + 0x50), 6, b, f.d, 0, f.name, f.to);
+                q = foe_00160710(self);
+                spot = *(s32 **)(self + 0x3C);
+                f.spot[0] = (s32)spot;
+                node = (s32 *)func_00139810__00160710(0xC);
+                if (node + 2 != 0) node[2] = (s32)q;
+                spot = (s32 *)f.spot[0];
+                prev = (s32 *)spot[1];
+                node[0] = (s32)spot;
+                node[1] = (s32)prev;
+                prev[0] = (s32)node;
+                spot[1] = (s32)node;
+                f.name[0] = (s32)node;
+            }
+        } else {
+            u8 *vt;
+            f32 k;
+            q = foe_00160710(self);
+            q = (u8 *)ask_00160710(q, *(u8 **)q, 0x230);
+            k = *(f32 *)(self + 0x54);
+            f.p[0] = k * f.d[0];
+            f.p[1] = k * f.d[1];
+            f.p[2] = k * f.d[2];
+            vt = *(u8 **)q;
+            ((void (*)(void *, void *, s32, void *, s32))*(u32 *)(vt + 0x64))(q + *(s16 *)(vt + 0x60), f.p, 1, D_00681AF8__00160710, 0);
+        }
+    }
+    return *(f32 *)(self + 0x40) <= 0.0f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_00160710);
+#endif
 
 extern "C" M2C_UNK func_001C0A84();
 extern "C" M2C_UNK func_003F2A38(s32);

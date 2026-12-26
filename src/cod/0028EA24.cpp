@@ -1,7 +1,146 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 431/431 seeds, cover 0.98; arm 24/24 states, cover 0.81 (drafted by LLM) */
+extern "C" u8 D_00642360__0028EA24[] __asm__("D_00642360");
+extern "C" u8 D_00642378__0028EA24[] __asm__("D_00642378");
+extern "C" u8 D_00683080__0028EA24[] __asm__("D_00683080");
+extern "C" void *func_0013E0E4__0028EA24(void *) __asm__("func_0013E0E4");
+extern "C" void func_00260378__0028EA24(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" void func_0028BC40__0028EA24(void *, void *, f32) __asm__("func_0028BC40");
+extern "C" void func_0028EE40__0028EA24(void *, s32) __asm__("func_0028EE40");
+extern "C" void func_00302A60__0028EA24(void *, void *, s32) __asm__("func_00302A60");
+extern "C" void func_0030AD58__0028EA24(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__0028EA24(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00314594__0028EA24(void *, f32) __asm__("func_00314594");
+extern "C" void func_003153C4__0028EA24(void *, void *) __asm__("func_003153C4");
+extern "C" void func_00448F88__0028EA24(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__0028EA24(void *, void *, f32) __asm__("func_0044A548");
+extern "C" void func_00457AB0__0028EA24(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0028EA24(void *, s32) __asm__("func_00457DD0");
+
+extern "C" void func_0028EA24(void *a0_arg, s32 a1) {
+    u64 frame[0x12];
+    u8 *sp = (u8 *)frame;
+    u8 *a0 = (u8 *)a0_arg;
+    u8 *s1 = (u8 *)func_0013E0E4__0028EA24(a0);
+    func_0028EE40__0028EA24(a0, 4);
+    *(f32 *)(a0 + 0x1E48) = 0.7f;
+
+    if (a1 != 0) {
+        func_003153C4__0028EA24(s1, sp + 0x10);
+        f32 scale = *(f32 *)(a0 + 0x6FC);
+        f32 vx = scale * *(f32 *)(sp + 0x10);
+        f32 vy = scale * *(f32 *)(sp + 0x14);
+        f32 vz = scale * *(f32 *)(sp + 0x18);
+        *(f32 *)(sp + 0x30) = vx;
+        *(f32 *)(sp + 0x34) = vy;
+        *(f32 *)(sp + 0x38) = vz;
+
+        f32 wx = vx * 0.4f;
+        f32 wy = vy * 0.4f;
+        f32 wz = vz * 0.4f;
+        *(f32 *)(sp + 0x20) = wx;
+        *(f32 *)(sp + 0x24) = wy;
+        *(f32 *)(sp + 0x28) = wz;
+        *(f32 *)(a0 + 0x1D1C) = wx;
+        *(f32 *)(a0 + 0x1D20) = wy;
+        *(f32 *)(a0 + 0x1D24) = wz;
+
+        f32 len_sq = wx * wx + wy * wy + wz * wz;
+        f32 len = EE_SQRT(len_sq);
+        if (8.0f < len) {
+            if (1.0e-10f < len_sq) {
+                f32 inv = EE_DIV(1.0f, len) * 8.0f;
+                *(f32 *)(a0 + 0x1D1C) = wx * inv;
+                *(f32 *)(a0 + 0x1D20) = *(f32 *)(a0 + 0x1D20) * inv;
+                *(f32 *)(a0 + 0x1D24) = *(f32 *)(a0 + 0x1D24) * inv;
+            }
+        }
+
+        *(s8 *)(a0 + 0x1EC3) = 1;
+        func_0028BC40__0028EA24(sp + 0x20, a0 + 0x1DB4, *(f32 *)(a0 + 0x1DD0));
+        u8 *vt = *(u8 **)s1;
+        void *vret = ((void *(*)(void *))*(u32 *)(vt + 0x234))(s1 + *(s16 *)(vt + 0x230));
+        func_00302A60__0028EA24(vret, sp + 0x20, 0);
+    }
+
+    if ((*(u32 *)(s1 + 8) & 0x10000000) != 0) {
+        func_0030AD58__0028EA24(s1);
+    }
+    u8 *mat = *(u8 **)(s1 + 0x30);
+    *(f32 *)(sp + 0x10) = *(f32 *)(mat + 0x20);
+    *(f32 *)(sp + 0x14) = *(f32 *)(mat + 0x24);
+    *(f32 *)(sp + 0x18) = *(f32 *)(mat + 0x28);
+    *(f32 *)(sp + 0x20) = *(f32 *)(sp + 0x10);
+    *(f32 *)(sp + 0x24) = *(f32 *)(sp + 0x14);
+    *(f32 *)(sp + 0x28) = *(f32 *)(sp + 0x18);
+    *(f32 *)(sp + 0x40) = *(f32 *)(D_00683080__0028EA24 + 0);
+    *(f32 *)(sp + 0x44) = *(f32 *)(D_00683080__0028EA24 + 4);
+    *(f32 *)(sp + 0x48) = *(f32 *)(D_00683080__0028EA24 + 8);
+
+    if (func_0044A548__0028EA24(sp + 0x20, sp + 0x40, 0.01f) != 0) {
+        if ((*(u32 *)(s1 + 8) & 0x10000000) != 0) {
+            func_0030AD58__0028EA24(s1);
+        }
+        mat = *(u8 **)(s1 + 0x30);
+        *(f32 *)(sp + 0x10) = *(f32 *)(mat + 0x10);
+        *(f32 *)(sp + 0x14) = *(f32 *)(mat + 0x14);
+        *(f32 *)(sp + 0x18) = *(f32 *)(mat + 0x18);
+    }
+
+    if ((*(u32 *)(s1 + 8) & 0x10000000) != 0) {
+        func_0030AD58__0028EA24(s1);
+    }
+    mat = *(u8 **)(s1 + 0x30);
+    func_00448F88__0028EA24(sp + 0x50, sp + 0x10, D_00683080__0028EA24, mat + 0x30);
+    func_0030C9E8__0028EA24(s1, sp + 0x50);
+
+    u8 *obj = (u8 *)func_0013E0E4__0028EA24(a0);
+    u8 *vt2 = *(u8 **)obj;
+    ((void (*)(void *, s32))*(u32 *)(vt2 + 0x474))(obj + *(s16 *)(vt2 + 0x470), 2);
+
+    if ((*(u32 *)(s1 + 8) & 0x10000000) != 0) {
+        func_0030AD58__0028EA24(s1);
+    }
+    mat = *(u8 **)(s1 + 0x30);
+
+    f32 ax = *(f32 *)(a0 + 0x1D58);
+    f32 ay = *(f32 *)(a0 + 0x1D5C);
+    f32 az = *(f32 *)(a0 + 0x1D60);
+    f32 bx = *(f32 *)(mat + 0x20);
+    f32 by = *(f32 *)(mat + 0x24);
+    f32 bz = *(f32 *)(mat + 0x28);
+
+    f32 cy = az * bx - ax * bz;
+    f32 cz = ax * by - ay * bx;
+    f32 cx = ay * bz - az * by;
+    *(f32 *)(sp + 0x20) = cx;
+    *(f32 *)(sp + 0x24) = cy;
+    *(f32 *)(sp + 0x28) = cz;
+    *(f32 *)(sp + 0x30) = cx;
+    *(f32 *)(sp + 0x34) = cy;
+    *(f32 *)(sp + 0x38) = cz;
+
+    if (cy < 0.0f) {
+        func_00457AB0__0028EA24(sp + 0x30, D_00642360__0028EA24, -1);
+        func_00260378__0028EA24(a0, sp + 0x30, 3, 0x201, 0, 0, 0, 0, 1);
+        func_00457DD0__0028EA24(sp + 0x30, 2);
+    } else {
+        func_00457AB0__0028EA24(sp + 0x30, D_00642378__0028EA24, -1);
+        func_00260378__0028EA24(a0, sp + 0x30, 3, 0x201, 0, 0, 0, 0, 1);
+        func_00457DD0__0028EA24(sp + 0x30, 2);
+    }
+
+    func_00314594__0028EA24(s1, 0.0f);
+    if (a1 != 0) {
+        *(s8 *)(a0 + 0x1F1E) = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028EA24);
+#endif
 
 struct V_0028EE40 { virtual void _v1_0();virtual void _v1_1();virtual void _v1_2();virtual void _v1_3();virtual void _v1_4();virtual void _v1_5();virtual void _v1_6();virtual void _v1_7();virtual void _v1_8();virtual void _v1_9();virtual void _v1_10();virtual void _v1_11();virtual void _v1_12();virtual void _v1_13();virtual void _v1_14();virtual void _v1_15();virtual void _v1_16();virtual void _v1_17();virtual void _v1_18();virtual void _v1_19();virtual void _v1_20();virtual void _v1_21();virtual void _v1_22();virtual void _v1_23();virtual void _v1_24();virtual void _v1_25();virtual void _v1_26();virtual void _v1_27();virtual void _v1_28();virtual void _v1_29();virtual void _v1_30();virtual void _v1_31();virtual void _v1_32();virtual void _v1_33();virtual void _v1_34();virtual void _v1_35();virtual void _v1_36();virtual void _v1_37();virtual void _v1_38();virtual void _v1_39();virtual void _v1_40();virtual void _v1_41();virtual void _v1_42();virtual void _v1_43();virtual void _v1_44();virtual void _v1_45();virtual void _v1_46();virtual void _v1_47();virtual void _v1_48();virtual void _v1_49();virtual void _v1_50();virtual void _v1_51();virtual void _v1_52();virtual void _v1_53();virtual void _v1_54();virtual void _v1_55();virtual void _v1_56();virtual void _v1_57();virtual void _v1_58();virtual void _v1_59();virtual void _v1_60();virtual void _v1_61();virtual void _v1_62();virtual void _v1_63();virtual void _v1_64();virtual void _v1_65();virtual void _v1_66();virtual void _v1_67();virtual void _v1_68(); virtual void *f(); };
 extern "C" V_0028EE40 *func_0013E0E4__0028EE40(void *) __asm__("func_0013E0E4");
