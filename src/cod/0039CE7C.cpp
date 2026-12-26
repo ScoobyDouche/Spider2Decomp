@@ -276,7 +276,119 @@ LAB_0039d3d0:
 INCLUDE_ASM("asm/nonmatchings/cod/0039CE7C", func_0039D0E0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00449214__0039D4B8(void *, void *, void *) __asm__("func_00449214");
+extern "C" void func_004496C0__0039D4B8(void *, void *, f32) __asm__("func_004496C0");
+extern "C" void func_0044A024__0039D4B8(void *, void *) __asm__("func_0044A024");
+extern "C" s32 func_0058E6C8__0039D4B8(void) __asm__("func_0058E6C8");
+extern "C" s32 D_005E26BC__0039D4B8 __asm__("D_005E26BC");
+extern "C" s32 D_005E26C0__0039D4B8 __asm__("D_005E26C0");
+extern "C" f32 D_005E26C8__0039D4B8[] __asm__("D_005E26C8");
+extern "C" f32 D_005E26D8__0039D4B8[] __asm__("D_005E26D8");
+extern "C" f32 D_00685CC0__0039D4B8[] __asm__("D_00685CC0");
+extern "C" f32 D_0065A370__0039D4B8 __asm__("D_0065A370");
+extern "C" f32 D_0065A374__0039D4B8 __asm__("D_0065A374");
+extern "C" f32 D_0065A378__0039D4B8 __asm__("D_0065A378");
+extern "C" f32 D_0065A37C__0039D4B8 __asm__("D_0065A37C");
+extern "C" f32 D_0065A380__0039D4B8 __asm__("D_0065A380");
+extern "C" f32 D_0065A384__0039D4B8 __asm__("D_0065A384");
+extern "C" f32 D_0065A388__0039D4B8 __asm__("D_0065A388");
+extern "C" f32 D_0065A38C__0039D4B8 __asm__("D_0065A38C");
+
+static inline void put_0039D4B8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_0039D4B8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0039D4B8(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0039D4B8(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+struct Matrix_0039D4B8 { f32 m[16]; };
+struct Work_0039D4B8 {
+    Matrix_0039D4B8 turn;
+    f32 across[4], up[4], way[4], v[4], side[4];
+    Matrix_0039D4B8 frame, spin;
+};
+#define F_0039D4B8(o, at) (*(f32 *)((o) + (at)))
+static inline void set_0039D4B8(f32 *v, f32 x, f32 y, f32 z) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+static inline void unit_0039D4B8(f32 *v) {
+    f32 len = dot_0039D4B8(v, v);
+    if (D_0065A374__0039D4B8 < len) times_0039D4B8(v, v, EE_RSQRT(D_0065A370__0039D4B8, len));
+}
+/* turns a direction */
+static inline void turn_0039D4B8(Work_0039D4B8 *f, Matrix_0039D4B8 *by) {
+    func_00449214__0039D4B8(f->v, by, f->way);
+    put_0039D4B8(f->way, f->v);
+}
+/* a little off, by chance */
+static inline void stray_0039D4B8(Work_0039D4B8 *f, f32 most) {
+    s32 i;
+    f32 by;
+    f->frame = *(Matrix_0039D4B8 *)D_00685CC0__0039D4B8;
+    func_0044A024__0039D4B8(&f->frame, f->way);
+    for (i = 0; i < 16; i++) f->spin.m[i] = i % 5 == 0 ? D_0065A370__0039D4B8 : 0.0f;
+    by = (f32)func_0058E6C8__0039D4B8() * D_0065A380__0039D4B8;
+    by = by - D_0065A370__0039D4B8;
+    func_004496C0__0039D4B8(&f->spin, f->frame.m + 4, by * most * D_0065A384__0039D4B8);
+    turn_0039D4B8(f, &f->spin);
+    func_004496C0__0039D4B8(&f->spin, f->frame.m + 8, (f32)func_0058E6C8__0039D4B8() * D_0065A388__0039D4B8 * D_0065A38C__0039D4B8);
+    turn_0039D4B8(f, &f->spin);
+    unit_0039D4B8(f->way);
+}
+/* fires a round of shots in a ring */
+extern "C" void func_0039D4B8(u8 *self, s32 how, s32 who, f32 *ahead, s32 at, f32 *spot, f32 *normal) {
+    Work_0039D4B8 f __attribute__((aligned(16)));
+    s32 i;
+    u8 *gun, *vt;
+
+    if (*(u8 **)(self + 0x400) == 0 || *(s32 *)(self + 0x404) <= 0) return;
+    if (how != 0 && (how < 2 || how >= 5)) return;
+    f.turn = *(Matrix_0039D4B8 *)D_00685CC0__0039D4B8;
+    set_0039D4B8(f.across, D_0065A370__0039D4B8, 0.0f, 0.0f);
+    set_0039D4B8(f.up, 0.0f, D_0065A370__0039D4B8, 0.0f);
+    if (self[0x11D] & 1) {
+        func_0044A024__0039D4B8(&f.turn, ahead);
+        put_0039D4B8(f.across, f.turn.m);
+        put_0039D4B8(f.up, f.turn.m + 8);
+    }
+    times_0039D4B8(f.v, f.up, F_0039D4B8(self, 0x40C));
+    times_0039D4B8(f.side, f.across, F_0039D4B8(self, 0x408));
+    add_0039D4B8(f.way, f.v, f.side);
+    unit_0039D4B8(f.way);
+    func_004496C0__0039D4B8(&f.turn, f.up, EE_DIV(D_0065A378__0039D4B8, (f32)*(s32 *)(self + 0x404)) * D_0065A37C__0039D4B8);
+    for (i = 0; i < *(s32 *)(self + 0x404); i++) {
+        D_005E26C0__0039D4B8 = at;
+        put_0039D4B8(D_005E26C8__0039D4B8, spot);
+        put_0039D4B8(D_005E26D8__0039D4B8, normal);
+        D_005E26BC__0039D4B8 = 1;
+        gun = *(u8 **)(self + 0x400);
+        if (0.0f < F_0039D4B8(gun, 0x414)) stray_0039D4B8(&f, F_0039D4B8(gun, 0x414));
+        put_0039D4B8(f.v, f.way);
+        gun = *(u8 **)(self + 0x400);
+        vt = *(u8 **)gun;
+        ((void (*)(void *, void *, s32, s32, f32))*(u32 *)(vt + 0x624))(gun + *(s16 *)(vt + 0x620), f.v, 1, who, F_0039D4B8(gun, 0x384));
+        turn_0039D4B8(&f, &f.turn);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039CE7C", func_0039D4B8);
+#endif
 
 /* m2c --context */
 extern "C" M2C_UNK func_003394BC__0039DAA8(void *, s32) __asm__("func_003394BC");

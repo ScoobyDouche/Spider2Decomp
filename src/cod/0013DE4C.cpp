@@ -411,7 +411,124 @@ extern "C" void func_0013E454(u8 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, f32 f0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E454);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 45/45 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" void func_001395AC__0013E7C4(void *, s32) __asm__("func_001395AC");
+extern "C" void func_001399C8__0013E7C4(void *, void *) __asm__("func_001399C8");
+extern "C" void func_00139C98__0013E7C4(void *, void *) __asm__("func_00139C98");
+extern "C" f32 * func_0013E174__0013E7C4(void *) __asm__("func_0013E174");
+extern "C" void * func_003C7EA0__0013E7C4(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0013E7C4(void *) __asm__("func_003C7EF0");
+extern "C" void func_004584C4__0013E7C4(void *) __asm__("func_004584C4");
+
+static inline void put_0013E7C4(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0013E7C4(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0013E7C4(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+struct Point_0013E7C4 { f32 v[3]; };
+struct Points_0013E7C4 { Point_0013E7C4 *begin, *end; s32 pad8; Point_0013E7C4 *top; };
+struct Times_0013E7C4 { f32 *begin, *end; s32 pad8; f32 *top; };
+struct Spline_0013E7C4 {
+    Points_0013E7C4 knots;
+    Times_0013E7C4 times;
+    Points_0013E7C4 points;                                        /* 0x20 */
+    s32 steps, w34, kind;
+    u8 b3C, stale, b3E;
+};
+struct Work_0013E7C4 { f32 first[4], last[4], d[4]; Spline_0013E7C4 kept; };
+#define SPLINE_0013E7C4 (*(Spline_0013E7C4 **)(self + 0x12C))
+static inline void free_0013E7C4(void *at, s32 bytes) {
+    if ((u32)bytes > 128) func_003C7EF0__0013E7C4(at);
+    else func_001395AC__0013E7C4(at, bytes);
+}
+static inline void empty_0013E7C4(Spline_0013E7C4 *s) {
+    if (s->points.begin != 0) free_0013E7C4(s->points.begin, (s->points.top - s->points.begin) * 12);
+    if (s->times.begin != 0) free_0013E7C4(s->times.begin, (s->times.top - s->times.begin) * 4);
+    if (s->knots.begin != 0) free_0013E7C4(s->knots.begin, (s->knots.top - s->knots.begin) * 12);
+}
+static inline void none_0013E7C4(Spline_0013E7C4 *s) {
+    s->knots.begin = 0;
+    s->knots.end = 0;
+    s->knots.top = 0;
+    s->times.begin = 0;
+    s->times.end = 0;
+    s->times.top = 0;
+    s->points.begin = 0;
+    s->points.end = 0;
+    s->points.top = 0;
+}
+static inline void copy_0013E7C4(Spline_0013E7C4 *to, Spline_0013E7C4 *s) {
+    func_001399C8__0013E7C4(&to->knots, &s->knots);
+    func_001399C8__0013E7C4(&to->points, &s->points);
+    to->steps = s->steps;
+    to->w34 = s->w34;
+    to->kind = s->kind;
+    to->b3C = s->b3C;
+    to->stale = s->stale;
+    to->b3E = s->b3E;
+    func_00139C98__0013E7C4(&to->times, &s->times);
+}
+/* its points, worked out again if a knot has moved */
+static inline Point_0013E7C4 *points_0013E7C4(Spline_0013E7C4 *s) {
+    if (*(s8 *)&s->stale != 0) func_004584C4__0013E7C4(s);
+    return s->points.begin;
+}
+/* sends it to the nearer end of its path, which it keeps */
+extern "C" void func_0013E7C4(u8 *self, s32 a, s32 b, s32 how, f32 speed) {
+    Work_0013E7C4 f __attribute__((aligned(16)));
+    Spline_0013E7C4 *s;
+    Point_0013E7C4 *p;
+    s32 n;
+    f32 near, far;
+    u8 *vt;
+
+    put_0013E7C4(f.first, points_0013E7C4(SPLINE_0013E7C4)->v);
+    s = SPLINE_0013E7C4;
+    p = points_0013E7C4(s);
+    n = s->points.end - p;
+    put_0013E7C4(f.last, points_0013E7C4(SPLINE_0013E7C4)[n - 1].v);
+    sub_0013E7C4(f.d, f.first, func_0013E174__0013E7C4(self));
+    far = dot_0013E7C4(f.d, f.d);
+    sub_0013E7C4(f.d, f.last, func_0013E174__0013E7C4(self));
+    near = dot_0013E7C4(f.d, f.d);
+    s = SPLINE_0013E7C4;
+    none_0013E7C4(&f.kept);
+    f.kept.b3C = 0;
+    f.kept.stale = 0;
+    f.kept.b3E = 0;
+    copy_0013E7C4(&f.kept, s);
+    vt = *(u8 **)(self + 0x150);
+    ((void (*)(void *, void *, s32, s32, s32, s32, f32))*(u32 *)(vt + 0x94))(self + *(s16 *)(vt + 0x90), near < far ? f.first : f.last, a, 0, b, how, speed);
+    s = SPLINE_0013E7C4;
+    if (s != 0) {
+        empty_0013E7C4(s);
+        func_003C7EF0__0013E7C4(s);
+    }
+    s = (Spline_0013E7C4 *)func_003C7EA0__0013E7C4(0x50);
+    none_0013E7C4(s);
+    s->kind = 3;
+    s->steps = 5;
+    s->b3E = 1;
+    s->b3C = 1;
+    s->stale = 1;
+    SPLINE_0013E7C4 = s;
+    copy_0013E7C4(s, &f.kept);
+    vt = *(u8 **)(self + 0x150);
+    *(((u8 *(*)(void *))*(u32 *)(vt + 0x2CC))(self + *(s16 *)(vt + 0x2C8)) + 0x8E) = 0;
+    empty_0013E7C4(&f.kept);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013DE4C", func_0013E7C4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

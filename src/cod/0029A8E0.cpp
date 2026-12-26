@@ -1,7 +1,152 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" s32 func_0012A874__0029A8E0(void *) __asm__("func_0012A874");
+extern "C" void func_0012AD2C__0029A8E0(void *, void *, s32, s32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
+extern "C" u8 * func_0013E0E4__0029A8E0(void *) __asm__("func_0013E0E4");
+extern "C" void * func_002571E4__0029A8E0(void *) __asm__("func_002571E4");
+extern "C" void func_0026033C__0029A8E0(void *, s32) __asm__("func_0026033C");
+extern "C" void func_00260378__0029A8E0(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" void func_0029187C__0029A8E0(void *) __asm__("func_0029187C");
+extern "C" void func_002921D4__0029A8E0(void *, void *, s32) __asm__("func_002921D4");
+extern "C" void func_002E0894__0029A8E0(void *) __asm__("func_002E0894");
+extern "C" void func_0030AD58__0029A8E0(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__0029A8E0(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00317544__0029A8E0(void *, void *, f32) __asm__("func_00317544");
+extern "C" void func_003B2608__0029A8E0(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 * func_0040FCB8__0029A8E0(void *) __asm__("func_0040FCB8");
+extern "C" void func_00448F88__0029A8E0(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__0029A8E0(void *, void *, f32) __asm__("func_0044A548");
+extern "C" void func_00457AB0__0029A8E0(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0029A8E0(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__0029A8E0(void) __asm__("func_0058E6C8");
+extern "C" u8 D_00640150__0029A8E0[] __asm__("D_00640150");
+extern "C" u8 D_006412B0__0029A8E0[] __asm__("D_006412B0");
+extern "C" u8 D_00683048__0029A8E0[] __asm__("D_00683048");
+extern "C" f32 D_00642C40__0029A8E0 __asm__("D_00642C40");
+extern "C" f32 D_00642C44__0029A8E0 __asm__("D_00642C44");
+extern "C" f32 D_00642C48__0029A8E0 __asm__("D_00642C48");
+extern "C" f32 D_00642C4C__0029A8E0 __asm__("D_00642C4C");
+extern "C" f32 D_00642C50__0029A8E0 __asm__("D_00642C50");
+extern "C" f32 D_00642C54__0029A8E0 __asm__("D_00642C54");
+extern "C" f32 D_00642C58__0029A8E0 __asm__("D_00642C58");
+extern "C" s32 D_005E0C40__0029A8E0 __asm__("D_005E0C40");
+extern "C" f32 D_00683080__0029A8E0[] __asm__("D_00683080");
+extern "C" f32 D_006830A0__0029A8E0[] __asm__("D_006830A0");
+
+static inline void put_0029A8E0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0029A8E0(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0029A8E0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_0029A8E0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0029A8E0(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Work_0029A8E0 {
+    f32 way[4], a[4], b[4], m[16];
+};
+#define P_0029A8E0(o, at) (*(u8 **)((o) + (at)))
+#define W_0029A8E0(o, at) (*(s32 *)((o) + (at)))
+#define F_0029A8E0(o, at) (*(f32 *)((o) + (at)))
+#define HOLDS_0029A8E0(hand) (*(s8 *)(self + (hand) * 0x58 + 0x61C))
+/* lets go of what a hand holds */
+static inline void drop_0029A8E0(u8 *self, s32 hand) {
+    u8 *held = self + hand * 0x58 + 0x5EC, *o, *vt;
+    func_002921D4__0029A8E0(self, held, W_0029A8E0(func_0040FCB8__0029A8E0(held), 0x3C));
+    o = P_0029A8E0(self + 0x638, hand * 0x58);
+    vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x7C))(o + *(s16 *)(vt + 0x78), 0, 0);
+    HOLDS_0029A8E0(hand) = 0;
+}
+/* upright, facing where the web pulled it */
+static inline void right_0029A8E0(u8 *self, Work_0029A8E0 *f) {
+    f32 len;
+    put_0029A8E0(f->way, place_0029A8E0(func_0013E0E4__0029A8E0(self)) + 8);
+    len = dot_0029A8E0(f->way, f->way);
+    if (D_00642C40__0029A8E0 < len) times_0029A8E0(f->way, f->way, EE_RSQRT(D_00642C44__0029A8E0, len));
+    put_0029A8E0(f->a, f->way);
+    put_0029A8E0(f->b, D_00683080__0029A8E0);
+    if (func_0044A548__0029A8E0(f->a, f->b, D_00642C48__0029A8E0) != 0) put_0029A8E0(f->way, place_0029A8E0(func_0013E0E4__0029A8E0(self)) + 4);
+    func_00448F88__0029A8E0(f->m, f->way, D_00683080__0029A8E0, place_0029A8E0(func_0013E0E4__0029A8E0(self)) + 12);
+    func_0030C9E8__0029A8E0(func_0013E0E4__0029A8E0(self), f->m);
+}
+static inline void state_0029A8E0(u8 *self, s32 now) {
+    W_0029A8E0(self, 0x18C0) = W_0029A8E0(self, 0x18C4);
+    W_0029A8E0(self, 0x18C4) = now;
+}
+/* the falling animation, called name */
+static inline void play_0029A8E0(u8 *self, Work_0029A8E0 *f, void *name) {
+    func_00457AB0__0029A8E0(f->a, name, -1);
+    func_00260378__0029A8E0(self, f->a, 3, 0xA01, 0, 0, 0, 0, 1);
+    func_00457DD0__0029A8E0(f->a, 2);
+}
+/* one time in three, a word about it */
+static inline void speak_0029A8E0(u8 *self) {
+    f32 any;
+    if (func_0012A874__0029A8E0(P_0029A8E0(P_0029A8E0(self, 0x20), 0x38)) != 0) return;
+    if (!((f32)func_0058E6C8__0029A8E0() * D_00642C4C__0029A8E0 <= D_00642C50__0029A8E0)) return;
+    if (D_005E0C40__0029A8E0 == 0) {
+        func_003B2608__0029A8E0(D_00683048__0029A8E0, D_006412B0__0029A8E0, 0x18);
+        D_005E0C40__0029A8E0 = 1;
+    }
+    any = D_00642C54__0029A8E0;
+    func_0012AD2C__0029A8E0(P_0029A8E0(P_0029A8E0(self, 0x20), 0x38), D_00683048__0029A8E0, -1, 0, D_00642C58__0029A8E0, any, any, any, any, any);
+}
+/* lets go of a web with one hand, or both; when none is left it falls */
+extern "C" s32 func_0029A8E0(u8 *self, s32 hand, s32 jump, s32 both) {
+    Work_0029A8E0 f __attribute__((aligned(16)));
+    u8 *pad;
+    f32 push;
+
+    if (W_0029A8E0(self, 0x18C4) != 3) return 0;
+    drop_0029A8E0(self, hand);
+    if (both != 0 && HOLDS_0029A8E0(hand == 0) != 0) drop_0029A8E0(self, hand == 0);
+    func_0029187C__0029A8E0(self);
+    if (HOLDS_0029A8E0(0) != 0 || HOLDS_0029A8E0(1) != 0) return 0;
+    right_0029A8E0(self, &f);
+    func_0026033C__0029A8E0(self, 2);
+    func_0026033C__0029A8E0(self, 3);
+    func_0026033C__0029A8E0(self, 10);
+    func_0026033C__0029A8E0(self, 7);
+    func_0026033C__0029A8E0(self, 4);
+    func_002E0894__0029A8E0(P_0029A8E0(self, 0x1CDC));
+    state_0029A8E0(self, 5);
+    if (jump == 0) {
+        play_0029A8E0(self, &f, D_00640150__0029A8E0);
+        return 1;
+    }
+    W_0029A8E0(self, 0x1DE8) = 7;
+    speak_0029A8E0(self);
+    pad = self + 0x159C;
+    push = 0.0f;
+    if (!(*(s16 *)(pad + 0x2A) & 0x10) && *(u16 *)(pad + 0x2A) >> 2 & 1) push = F_0029A8E0(pad, 0x1C);
+    F_0029A8E0(self, 0x1ADC) = push;
+    self[0x1EC5] = (W_0029A8E0(self, 0x18C4) == 5 || W_0029A8E0(self, 0x18C0) == 5) && F_0029A8E0(self, 0x754) < push;
+    self[0x1EED] = 1;
+    put_0029A8E0((f32 *)(self + 0x1994), D_006830A0__0029A8E0);
+    play_0029A8E0(self, &f, func_002571E4__0029A8E0(self));
+    self[0x1EEE] = 0;
+    self[0x1EEF] = 0;
+    self[0x1F02] = 0;
+    func_00317544__0029A8E0(func_0013E0E4__0029A8E0(self), D_006830A0__0029A8E0, 0.0f);
+    F_0029A8E0(self, 0x1C38) = D_00642C54__0029A8E0;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0029A8E0", func_0029A8E0);
+#endif
 
 extern "C" M2C_UNK func_0029E95C();
 

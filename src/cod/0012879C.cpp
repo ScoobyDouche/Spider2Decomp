@@ -153,7 +153,128 @@ extern "C" u32 func_00129E34(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_00129E34);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.88 (structured inputs) */
+extern "C" s32 func_00129E34__00129EB8(void *) __asm__("func_00129E34");
+extern "C" s32 func_0012A4A8__00129EB8(void *, s32) __asm__("func_0012A4A8");
+extern "C" s32 func_00399968__00129EB8(void *) __asm__("func_00399968");
+extern "C" void * func_003BABC0__00129EB8(void *) __asm__("func_003BABC0");
+extern "C" u32 func_003BC774__00129EB8(void *) __asm__("func_003BC774");
+extern "C" s32 func_0058E6C8__00129EB8(void) __asm__("func_0058E6C8");
+extern "C" u8 *D_005DECD8__00129EB8[] __asm__("D_005DECD8");
+extern "C" u8 *D_005DECE8__00129EB8 __asm__("D_005DECE8");
+extern "C" s32 D_005DECF0__00129EB8 __asm__("D_005DECF0");
+extern "C" u8 D_005DF168__00129EB8[] __asm__("D_005DF168");
+extern "C" f32 D_00626F6C__00129EB8 __asm__("D_00626F6C");
+extern "C" f32 D_00626F70__00129EB8 __asm__("D_00626F70");
+extern "C" f32 D_00626F74__00129EB8 __asm__("D_00626F74");
+
+static inline u8 *call_00129EB8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_00129EB8(o, at) (*(u8 **)((o) + (at)))
+#define W_00129EB8(o, at) (*(s32 *)((o) + (at)))
+#define F_00129EB8(o, at) (*(f32 *)((o) + (at)))
+#define CHANCE_00129EB8 ((f32)func_0058E6C8__00129EB8() * D_00626F6C__00129EB8)
+/* names are compared eight letters at a time */
+static inline s32 less_00129EB8(u64 *a, u64 *b) {
+    s32 i;
+    for (i = 0; i < 4; i++) if (a[i] != b[i]) return a[i] < b[i];
+    return 0;
+}
+/* the sound of that name in a tree of them */
+static inline s32 sound_00129EB8(u8 *bank, u8 *name) {
+    u8 *top, *at, *best;
+    if (bank == 0) return 0;
+    best = P_00129EB8(P_00129EB8(bank, 0x10), 4);
+    for (at = P_00129EB8(best, 4); at != 0;) {
+        if (less_00129EB8((u64 *)(at + 0x10), (u64 *)name)) at = P_00129EB8(at, 0xC);
+        else {
+            best = at;
+            at = P_00129EB8(at, 8);
+        }
+    }
+    top = P_00129EB8(P_00129EB8(bank, 0x10), 4);
+    if (best == top || less_00129EB8((u64 *)name, (u64 *)(best + 0x10))) best = top;
+    if (best == P_00129EB8(P_00129EB8(bank, 0x10), 4)) return 0;
+    return func_00399968__00129EB8(P_00129EB8(best, 0x30));
+}
+/* of one kind: the same first part, or any other part in both */
+static inline s32 alike_00129EB8(u32 a, u32 b) {
+    return ((a & 0xFF) == (b & 0xFF) && (a & 0xFF) != 0) || (a & 0xFF00 && b & 0xFF00) || (a & 0xFF0000 && b & 0xFF0000) || (a & 0xFF000000 && b & 0xFF000000);
+}
+/* the other is still speaking */
+static inline s32 busy_00129EB8(u8 *line, u8 *says, s32 *id) {
+    void *it;
+    if (call_00129EB8(P_00129EB8(line, 4), 0x18) == 0) return 0;
+    call_00129EB8(P_00129EB8(line, 4), 0x20);
+    *id = W_00129EB8(says, 0x2C);
+    it = func_003BABC0__00129EB8(id);
+    return it != 0 && func_003BC774__00129EB8(it) <= 3;
+}
+/* whether this one may speak now, among all who do */
+extern "C" s32 func_00129EB8(u8 *self) {
+    s32 ids[4];                                              /* the last: whether to be heard only alone */
+    s32 enough = 0, room = 1, was;
+    u8 *line, *next, *says;
+
+    ids[2] = 0;
+    if (func_00129E34__00129EB8(self) != 0) return 0;
+    if (CHANCE_00129EB8 < F_00129EB8(self, 0x44)) {
+        if (W_00129EB8(self, 0x20) - 1U >= 3) goto quiet;
+        ids[2] = 1;
+    }
+    if (D_005DECD8__00129EB8[2] == 0 && D_005DECF0__00129EB8 == 0) goto speak;
+    next = call_00129EB8(P_00129EB8(self, 0x6C), 0xA0) != 0 ? D_005DECE8__00129EB8 : D_005DECD8__00129EB8[0];
+    call_00129EB8(P_00129EB8(self, 0x6C), 0xA0);
+    while (next != 0) {
+        line = next;
+        next = P_00129EB8(line, 0xC);
+        says = P_00129EB8(line, 0x38);
+        if (P_00129EB8(line, 4) != P_00129EB8(P_00129EB8(self, 0x6C), 4)) {
+            if (ids[2]) {
+                if (W_00129EB8(says, 0x20) - 1U <= 2) enough = 1;
+            } else if (W_00129EB8(self, 0x20) == 4 && W_00129EB8(says, 0x24) - 1U <= 2) room = 0;
+        }
+        if ((enough || !room) && CHANCE_00129EB8 < D_00626F70__00129EB8) goto quiet;
+        if (call_00129EB8(P_00129EB8(line, 4), 0x80) == 0) continue;
+        if ((W_00129EB8(says, 0x20) == W_00129EB8(self, 0x20) || W_00129EB8(says, 0x20) == func_0012A4A8__00129EB8(self, W_00129EB8(self, 0x20))) && P_00129EB8(line, 4) != P_00129EB8(P_00129EB8(self, 0x6C), 4)
+            && alike_00129EB8(W_00129EB8(line, 0x24), W_00129EB8(P_00129EB8(self, 0x6C), 0x24))) {
+            if (*(s8 *)(says + 0x3E) != 0) {
+                self[0x3C] = 0;
+                return 0;
+            }
+            if (CHANCE_00129EB8 < F_00129EB8(self, 0x40)) {
+                was = W_00129EB8(self, 0x20);
+                if (was < 26 && was != 13 && was != 14 && W_00129EB8(says, 0x24) < 26 && W_00129EB8(says, 0x24) > 0) {
+                    W_00129EB8(self, 0x20) = func_0012A4A8__00129EB8(self, was);
+                    if (sound_00129EB8(P_00129EB8(call_00129EB8(P_00129EB8(P_00129EB8(self, 0x6C), 4), 0x20), 0x3C), D_005DF168__00129EB8 + W_00129EB8(self, 0x20) * 32) == 0) W_00129EB8(self, 0x20) = was;
+                    says[0x3E] = 1;
+                    W_00129EB8(self, 0x28) = W_00129EB8(P_00129EB8(line, 4), 0x38);
+                    return 0;
+                }
+            }
+            if (busy_00129EB8(line, says, &ids[0]) && F_00129EB8(self, 0x30) <= F_00129EB8(says, 0x30) && W_00129EB8(says, 0x20) == W_00129EB8(self, 0x20)) {
+                self[0x3C] = 0;
+                return 0;
+            }
+        }
+        if (busy_00129EB8(line, says, &ids[1])) return 0;
+    }
+    if (enough || !room) goto quiet;
+speak:
+    F_00129EB8(self, 0x78) = D_00626F74__00129EB8;
+    return 1;
+quiet:
+    self[0x3C] = 0;
+    W_00129EB8(self, 0x20) = 0;
+    W_00129EB8(self, 0x24) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012879C", func_00129EB8);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_0012A4A8(s32 arg0, s32 arg1) {

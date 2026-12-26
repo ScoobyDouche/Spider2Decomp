@@ -1,7 +1,147 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" s32 func_00106CC4__0016F168(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_001596C4__0016F168(void *, f32) __asm__("func_001596C4");
+extern "C" f32 * func_00159BD0__0016F168(void *) __asm__("func_00159BD0");
+extern "C" void func_0016EFDC__0016F168(void *) __asm__("func_0016EFDC");
+extern "C" void func_002F6DF4__0016F168(void *, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" void func_00302924__0016F168(void *, void *) __asm__("func_00302924");
+extern "C" s32 func_00302E54__0016F168(void *) __asm__("func_00302E54");
+extern "C" void * func_003108AC__0016F168(void *) __asm__("func_003108AC");
+extern "C" void func_003B2608__0016F168(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00439C14__0016F168(void *, void *, void *, s32, void *, void *, s32, s32, s32) __asm__("func_00439C14");
+extern "C" void func_00457DD0__0016F168(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E14__0016F168(void *, void *) __asm__("func_00457E14");
+extern "C" u8 D_0062AA30__0016F168[] __asm__("D_0062AA30");
+extern "C" u8 D_0062AA58__0016F168[] __asm__("D_0062AA58");
+extern "C" u8 D_00681520__0016F168[] __asm__("D_00681520");
+extern "C" u8 D_00681540__0016F168[] __asm__("D_00681540");
+extern "C" f32 D_0062AA68__0016F168 __asm__("D_0062AA68");
+extern "C" s32 D_005DF934__0016F168 __asm__("D_005DF934");
+extern "C" s32 D_005DF938__0016F168 __asm__("D_005DF938");
+extern "C" f32 D_006817A8__0016F168[] __asm__("D_006817A8");
+
+static inline u8 *call_0016F168(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_0016F168(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_0016F168(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_0016F168(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0016F168(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+struct Work_0016F168 {
+    f32 hit[4], normal[8];
+    union {
+        s32 name[8];
+        struct { f32 v[4], from[4]; } a;
+    } u;
+    f32 to[4], up[4];
+};
+#define ME_0016F168 mine_0016F168(self, 0x60)
+#define BODY_0016F168 mine_0016F168(self, 0x68)
+#define W_0016F168(o, at) (*(s32 *)((o) + (at)))
+#define PHASE_0016F168 W_0016F168(self, 0x140)
+/* plays a sound where the body is, its name made the first time */
+static inline void sound_0016F168(u8 *self, void *name, void *text, s32 *made) {
+    f32 any;
+    void *at;
+    if (call_0016F168(BODY_0016F168, 0x18) == 0) return;
+    if (*made == 0) {
+        func_003B2608__0016F168(name, text, 0x18);
+        *made = 1;
+    }
+    at = call_0016F168(BODY_0016F168, 0x20);
+    any = D_0062AA68__0016F168;
+    func_002F6DF4__0016F168(at, name, any, any, any, any, any);
+}
+/* the animation for a part of the jump */
+static inline void play_0016F168(u8 *self, void *text, void *name, s32 part, s32 how, s32 last) {
+    u8 *vt = *(u8 **)(self + 0x10), *me;
+    ((void (*)(void *, void *, s32))*(u32 *)(vt + 0xC4))(text, self + *(s16 *)(vt + 0xC0), part);
+    func_00457E14__0016F168(self + 0x16C, text);
+    func_00457DD0__0016F168(text, 2);
+    me = ME_0016F168;
+    func_003B2608__0016F168(name, *(void **)(self + 0x16C), 1);
+    func_00106CC4__0016F168(me, name, 4, how, 0, 0, 0, 0, last);
+}
+/* near enough to the ground to land, or no longer able to fall */
+static inline s32 lands_0016F168(u8 *self, Work_0016F168 *f) {
+    u8 *body = BODY_0016F168;
+    if (W_0016F168(body, 0x68) & 1 || W_0016F168(body, 0x64) < 0 || func_003108AC__0016F168(body) == 0) return 1;
+    if (call_0016F168(BODY_0016F168, 0x228) == 0) return 1;
+    if (func_00302E54__0016F168(call_0016F168(BODY_0016F168, 0x230)) != 0) return 1;
+    if (call_0016F168(BODY_0016F168, 0x228) != 0) {
+        func_00302924__0016F168(f->u.a.v, call_0016F168(BODY_0016F168, 0x230));
+        if (!(f->u.a.v[1] < 0.0f)) return 0;
+    }
+    put_0016F168(f->u.a.from, func_00159BD0__0016F168(self));
+    put_0016F168(f->up, D_006817A8__0016F168);
+    sub_0016F168(f->to, f->u.a.from, f->up);
+    return func_00439C14__0016F168(f->u.a.from, f->to, func_003108AC__0016F168(BODY_0016F168), 0x4003, f->hit, f->normal, 0, 0, 0);
+}
+/* a jump: crouches, leaps, comes down and gets up; true when it is over */
+extern "C" s32 func_0016F168(u8 *self, f32 dt) {
+    Work_0016F168 f __attribute__((aligned(16)));
+    u8 *o;
+
+    func_001596C4__0016F168(self, dt);
+    self[0x16B] = 0;
+    switch (PHASE_0016F168) {
+    case 0:
+        if (W_0016F168(BODY_0016F168, 0x68) & 0x4000000 || with_0016F168(BODY_0016F168, 0x468, 4) != 0) {
+            o = BODY_0016F168;
+            W_0016F168(o, 0x68) &= ~0x4000000;
+            sound_0016F168(self, D_00681520__0016F168, D_0062AA58__0016F168, &D_005DF934__0016F168);
+            func_0016EFDC__0016F168(self);
+            self[0x16B] = 1;
+            PHASE_0016F168 = 1;
+        } else {
+            o = call_0016F168(BODY_0016F168, 0x230);
+            W_0016F168(o, 0xC) |= 0x8000;
+        }
+        break;
+    case 1:
+        if (with_0016F168(BODY_0016F168, 0x468, 4) != 0) {
+            play_0016F168(self, f.hit, f.normal, 1, 0x205, 0);
+            PHASE_0016F168 = 2;
+        }
+    case 2:
+        if (lands_0016F168(self, &f) != 0) {
+            mine_0016F168(self, 0x18);
+            sound_0016F168(self, D_00681540__0016F168, D_0062AA30__0016F168, &D_005DF938__0016F168);
+            play_0016F168(self, f.u.name, f.u.name, 2, 0xA09, 1);
+            PHASE_0016F168 = 3;
+        }
+        break;
+    case 3:
+        if (with_0016F168(BODY_0016F168, 0x468, 4) != 0) PHASE_0016F168 = 4;
+        break;
+    }
+    return PHASE_0016F168 >= 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0016F168", func_0016F168);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 83/83 seeds, cover 0.95 */

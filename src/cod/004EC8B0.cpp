@@ -3448,7 +3448,174 @@ extern "C" void func_004F746C(s32 param_1,int *param_2,u32 *param_3,int *param_4
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F746C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.96 (structured inputs) */
+/* a channel of packed sound */
+struct Channel_004F757C {
+    u32 *at;
+    u8 bit, how;                                             /* how it is packed; 0x80: a sample is left over, 0xFF: a new block */
+    u16 silent;
+    s32 last, now;
+};
+struct Bits_004F757C {
+    u32 *at, now, next;
+    s32 left;
+};
+extern "C" s32 (*D_0060A850__004F757C[])(Channel_004F757C *, f32 *, s32, s32) __asm__("D_0060A850");
+
+static inline s32 bits_004F757C(Bits_004F757C *b, s32 n) {
+    u32 v;
+    if (b->left >= n) {
+        v = b->now & ((1 << n) - 1);
+        b->now >>= n;
+        b->left -= n;
+    } else {
+        v = (b->now | b->next << b->left) & ((1 << n) - 1);
+        b->now = b->next >> (n - b->left);
+        b->next = *b->at++;
+        b->left += 32 - n;
+    }
+    return v;
+}
+/* a whole number, or 16 bits of one */
+static inline s32 number_004F757C(Bits_004F757C *b) {
+    u32 v;
+    if (bits_004F757C(b, 1) == 0) return bits_004F757C(b, 16) - 0x8000;
+    if (b->left == 32) {
+        v = b->now;
+        b->now = 0;
+        b->left = 0;
+    } else {
+        v = b->now | b->next << b->left;
+        b->now = b->next >> 1 >> (31 - b->left);
+        b->next = *b->at++;
+    }
+    return v;
+}
+static inline void skip_004F757C(Bits_004F757C *b, s32 n) {
+    if (b->left >= n) b->left -= n;
+    else {
+        b->at++;
+        b->left += 32 - n;
+    }
+}
+/* a small step, in 5, 8 or 12 bits */
+static inline s32 step_004F757C(Bits_004F757C *b) {
+    s32 v = (b->left >= 12 ? b->now : b->now | b->next << b->left) & 0xFFF, by;
+    if ((v & 31) == 0) {
+        by = (v >> 5 & 15) + 17;
+        v >>= 9;
+        skip_004F757C(b, 12);
+    } else if (v & 1) {
+        by = (v >> 1 & 15) + 1;
+        v = v >> 5 & 7;
+        skip_004F757C(b, 8);
+    } else {
+        skip_004F757C(b, 5);
+        return (v >> 1 & 15) - 8;
+    }
+    return (v & 4 ? v : v - 7) << by;
+}
+/* the head of a block: how it is packed and its first two samples */
+static inline f32 head_004F757C(Channel_004F757C *c, f32 scale) {
+    Bits_004F757C b;
+    s32 at = c->bit + ((u32)c->at & 3) * 8, how, step;
+    b.at = (u32 *)((u32)c->at & ~3);
+    b.now = *b.at++ >> at;
+    b.next = *b.at++;
+    b.left = 32 - at;
+    how = bits_004F757C(&b, 5);
+    c->how = how;
+    if (scale < 0.0f) {
+        scale = -scale;
+        c->how = how + 32;
+    }
+    c->last = number_004F757C(&b);
+    step = c->how & 0x20 ? number_004F757C(&b) : step_004F757C(&b);
+    at = 32 - b.left;
+    c->bit = at & 7;
+    c->at = (u32 *)((u8 *)b.at + (at >> 3) - 8);
+    c->now = step + c->last;
+    return scale;
+}
+/* n samples of a channel, stride bytes apart */
+static inline void channel_004F757C(Channel_004F757C *c, u8 *to, s32 n, s32 stride, f32 scale) {
+    s32 v, last, now;
+    if (n == 0) return;
+    if (c->how == 0xFF) {
+        scale = head_004F757C(c, scale);
+        *(f32 *)to = (f32)c->last * scale;
+        if (n == 1) {
+            c->how |= 0x80;
+            return;
+        }
+        to += stride;
+        *(f32 *)to = (f32)c->now * scale;
+        to += stride;
+        n -= 2;
+        if (n == 0) return;
+    } else {
+        if (scale < 0.0f) scale = -scale;
+        if (c->how & 0x80) {
+            *(f32 *)to = (f32)c->now * scale;
+            to += stride;
+            c->how &= 0x7F;
+            if (--n == 0) return;
+        }
+    }
+    {
+        s32 more = n;
+        u8 *q = to;
+        if (c->silent != 0) {
+            u32 quiet = c->silent;
+            if ((u32)n < quiet) {
+                c->silent = quiet - n;
+                quiet = (u16)n;
+                more = 0;
+            } else {
+                c->silent = 0;
+                more = n - quiet;
+            }
+            for (; quiet != 0; quiet--, q += stride) *(s32 *)q = 0;
+        }
+        if (more != 0) c->silent = D_0060A850__004F757C[c->how](c, (f32 *)q, stride, more);
+    }
+    last = c->last;
+    now = c->now;
+    do {
+        v = *(s32 *)to + now + now - last;
+        last = now;
+        now = v;
+        *(f32 *)to = (f32)now * scale;
+        to += stride;
+    } while (--n != 0);
+    c->now = now;
+    c->last = last;
+}
+#define ALIGN_004F757C(p) ((p) = ((p) + 3) & ~3)
+/* unpacks the channels that are on, each as loud as told */
+extern "C" void func_004F757C(s32, u32 **what, u32 *out, u32 *channels, s32, s32, s32 count, s32 stride) {
+    u32 *volumes = what[2], *all = what[3];
+    f32 *loud;
+    s32 i, on;
+    ALIGN_004F757C(*channels);
+    ALIGN_004F757C(*out);
+    loud = (f32 *)((*all + 3) & ~3);
+    *all = (u32)(loud + 1);
+    ALIGN_004F757C(*volumes);
+    for (i = 0; i < (s32)what[1][10]; i++) {
+        on = i + (s32)what[1][9];
+        if (((u32 *)what[0][24])[on / 32] & 1 << (on & 31)) {
+            channel_004F757C((Channel_004F757C *)*channels, (u8 *)*out, count, stride, *loud * *(f32 *)*volumes);
+            *channels += 16;
+            *out += 4;
+        }
+        *volumes += 4;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004EC8B0", func_004F757C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 42/42 seeds, cover 1.00 */

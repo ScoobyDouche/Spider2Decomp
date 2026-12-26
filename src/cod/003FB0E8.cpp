@@ -248,7 +248,142 @@ extern "C" void func_003FB4FC(s64 param_1,s64 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB4FC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_001395AC__003FB78C(void *, s32) __asm__("func_001395AC");
+extern "C" void * func_00139810__003FB78C(s32) __asm__("func_00139810");
+extern "C" s32 func_003B5B7C__003FB78C(void *, void *, s32) __asm__("func_003B5B7C");
+extern "C" void * func_003C7EA0__003FB78C(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003FB78C(void *) __asm__("func_003C7EF0");
+extern "C" void func_003FA710__003FB78C(void *) __asm__("func_003FA710");
+extern "C" void func_003FADB4__003FB78C(void *) __asm__("func_003FADB4");
+extern "C" void func_003FAF48__003FB78C(void *) __asm__("func_003FAF48");
+extern "C" void func_003FB1B8__003FB78C(void *) __asm__("func_003FB1B8");
+extern "C" void func_003FB228__003FB78C(void *) __asm__("func_003FB228");
+extern "C" void func_0044E3E0__003FB78C(void *) __asm__("func_0044E3E0");
+extern "C" void func_00457AB0__003FB78C(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__003FB78C(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00458338__003FB78C(void *, void *, void *) __asm__("func_00458338");
+extern "C" void * func_0051E474__003FB78C(void *) __asm__("func_0051E474");
+extern "C" void * func_0051E4B0__003FB78C(void *) __asm__("func_0051E4B0");
+extern "C" s32 func_0058B900__003FB78C(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003FB78C(s32) __asm__("func_0058B948");
+extern "C" u8 * func_0058BAD8__003FB78C(void *, void *, s32) __asm__("func_0058BAD8");
+extern "C" void func_0058C688__003FB78C(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003FB78C(void *) __asm__("func_0058F980");
+extern "C" s32 func_0058FA00__003FB78C(void *, u32, s32) __asm__("func_0058FA00");
+extern "C" u8 D_00662000__003FB78C[] __asm__("D_00662000");
+
+struct Text_003FB78C { u32 s, length, pad[2]; };
+/* a name to look things up by, in small letters */
+struct Key_003FB78C {
+    u32 hash;
+    u8 name[28];
+};
+struct List_003FB78C { void **begin, **end; s32 pad8; void **top; };
+#define W_003FB78C(o, at) (*(s32 *)((o) + (at)))
+#define P_003FB78C(o, at) (*(u8 **)((o) + (at)))
+static inline void push_003FB78C(List_003FB78C *v, void *x) {
+    void **it = v->end, **mem, **to;
+    s32 n, room;
+    if (it != v->top) {
+        if (it != 0) *it = x;
+        v->end++;
+        return;
+    }
+    n = it - v->begin;
+    room = n + ((u32)n < 1 ? 1 : n);
+    if (room != 0) mem = (void **)((u32)(room * 4) > 128 ? func_003C7EA0__003FB78C(room * 4) : func_00139810__003FB78C(room * 4));
+    else mem = 0;
+    to = mem;
+    if (it != v->begin) {
+        n = (u8 *)it - (u8 *)v->begin;
+        to = (void **)(func_0058BAD8__003FB78C(mem, v->begin, n) + n);
+    }
+    *to++ = x;
+    it = v->begin;
+    if (it != 0) {
+        n = (v->top - it) * 4;
+        if ((u32)n > 128) func_003C7EF0__003FB78C(it);
+        else func_001395AC__003FB78C(it, n);
+    }
+    v->begin = mem;
+    v->end = to;
+    v->top = mem + room;
+}
+/* all the sounds of that name */
+static inline void add_003FB78C(u8 *self, Key_003FB78C *key, u8 *name) {
+    s32 i;
+    s8 *c;
+    void *it;
+    for (i = 3; i >= 0; i--) ((s64 *)key)[i] = 0;
+    key->hash = 0;
+    for (c = (s8 *)name; *c != 0; c++) {
+        u32 h = key->hash >> 27 | key->hash << 5;
+        key->hash = h ^ (func_0058B900__003FB78C(*c) != 0 ? func_0058B948__003FB78C(*c) : *c);
+    }
+    func_0058C688__003FB78C(key->name, name, 27);
+    func_0058F980__003FB78C(key->name);
+    for (it = func_0051E474__003FB78C(key); it != 0; it = func_0051E4B0__003FB78C(it)) push_003FB78C((List_003FB78C *)(self + 0x1C), it);
+}
+#define ENTRY_003FB78C(i) (P_003FB78C(P_003FB78C(set, 0x30), 8) + (u16)(i) * 0x28)
+/* turns a thing's own sound on or off, found by its name and an R the first time */
+extern "C" void func_003FB78C(u8 *self, s32 on, u8 *set) {
+    struct {
+        union {
+            struct { Text_003FB78C all, mine, r; } text;
+            Key_003FB78C key;
+        } u;
+        Key_003FB78C key;
+    } f __attribute__((aligned(16)));
+    u8 *e;
+    s32 i, end;
+
+    if (on != 0) {
+        if (W_003FB78C(self, 0xDC) == -1) {
+            func_00457AB0__003FB78C(&f.u.text.mine, self + 0x84, -1);
+            func_00457AB0__003FB78C(&f.u.text.r, D_00662000__003FB78C, -1);
+            func_00458338__003FB78C(&f.u.text.all, &f.u.text.mine, &f.u.text.r);
+            func_00457DD0__003FB78C(&f.u.text.r, 2);
+            func_00457DD0__003FB78C(&f.u.text.mine, 2);
+            i = W_003FB78C(P_003FB78C(set, 0x30), 0xA8);
+            end = i + W_003FB78C(P_003FB78C(set, 0x30), 0x17C);
+            for (; i < end; i++) {
+                e = ENTRY_003FB78C(i);
+                if (func_003B5B7C__003FB78C(P_003FB78C(set, 0x30), e, 0) == 0) continue;
+                if (func_0058FA00__003FB78C(e, f.u.text.all.s, f.u.text.all.length) != 0) continue;
+                W_003FB78C(self, 0xDC) = i;
+                add_003FB78C(self, &f.key, e);
+                break;
+            }
+            func_00457DD0__003FB78C(&f.u.text.all, 2);
+        } else {
+            e = ENTRY_003FB78C(W_003FB78C(self, 0xDC));
+            func_003B5B7C__003FB78C(P_003FB78C(set, 0x30), e, 0);
+            add_003FB78C(self, &f.u.key, e);
+        }
+        if (!(*(u16 *)(self + 0x60) >> 3 & 1)) func_003FADB4__003FB78C(self);
+        *(u16 *)(self + 0x60) |= 8;
+        func_003FB1B8__003FB78C(self);
+    } else {
+        func_003FAF48__003FB78C(self);
+        W_003FB78C(self, 0x20) = W_003FB78C(self, 0x1C);
+        func_003FA710__003FB78C(self);
+        W_003FB78C(self, 0xA4) = 0;
+        W_003FB78C(self, 0xE0) = 0;
+        W_003FB78C(self, 0xE4) = 0;
+        if (P_003FB78C(self, 0x108) != 0) {
+            func_0044E3E0__003FB78C(P_003FB78C(self, 0x108));
+            W_003FB78C(self, 0x108) = 0;
+        }
+        W_003FB78C(self, 0x10C) = 0;
+        *(u16 *)(self + 0x60) &= ~8;
+        func_003FB228__003FB78C(self);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB78C);
+#endif
 
 struct Unk003FBD80_0;
 struct Unk003FBD80_0 {
