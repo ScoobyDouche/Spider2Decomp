@@ -707,4 +707,109 @@ extern "C" int func_00307524(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__0030752C(void *) __asm__("func_0030AD58");
+extern "C" u8 * func_0030B684__0030752C(void *) __asm__("func_0030B684");
+extern "C" void func_0030C9E8__0030752C(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00449180__0030752C(void *, void *, void *) __asm__("func_00449180");
+extern "C" void func_0044A024__0030752C(void *, void *) __asm__("func_0044A024");
+extern "C" f32 D_006853B0__0030752C[] __asm__("D_006853B0");
+
+static inline u8 *call_0030752C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_0030752C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_0030752C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0030752C(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0030752C(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0030752C(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_0030752C(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0030752C(o);
+    return *(f32 **)(o + 0x30);
+}
+/* a point brought into a body's own space */
+static inline void into_0030752C(f32 *to, f32 *m, f32 *d) {
+    f32 x = dot_0030752C(m, d), y = dot_0030752C(m + 4, d), z = dot_0030752C(m + 8, d);
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+struct Matrix_0030752C { f32 m[16]; };
+struct Work_0030752C {
+    Matrix_0030752C m;
+    f32 at[4], v[4], w[10][4];
+};
+/* o's scale, a vector it returns through a pointer */
+static inline f32 *scale_0030752C(u8 *o, f32 *to) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x3AC))(to, o + *(s16 *)(vt + 0x3A8));
+    return to;
+}
+/* puts a thing where what it is fixed to has it, or remembers which way it faces */
+extern "C" void func_0030752C(u8 *self) {
+    Work_0030752C f __attribute__((aligned(16)));
+    f32 *off = (f32 *)(self + 0xF8), *m;
+    u8 *base;
+    if (*(u8 **)(self + 0x3C) == 0) {
+        if (!(*(s32 *)(call_0030752C(self, 0x230) + 0xC) & 1)) put_0030752C((f32 *)(self + 0xD8), place_0030752C(self) + 8);
+        return;
+    }
+    base = func_0030B684__0030752C(*(u8 **)(self + 0x3C));
+    f.m = *(Matrix_0030752C *)D_006853B0__0030752C;
+    if (*(s8 *)(self + 0xF0) != 0) func_0044A024__0030752C(&f.m, self + 0xD8);
+    put_0030752C(f.at, place_0030752C(*(u8 **)(self + 0x3C)) + 12);
+    if (base != 0 && call_0030752C(base, 0xA8) != 0) {
+        m = place_0030752C(base);
+        sub_0030752C(f.w[0], f.at, m + 12);
+        into_0030752C(f.at, m, f.w[0]);
+        put_0030752C(f.v, f.at);
+        f.at[0] *= scale_0030752C(base, f.v)[0];
+        f.at[1] *= scale_0030752C(base, f.v)[1];
+        f.at[2] *= scale_0030752C(base, f.v)[2];
+        func_00449180__0030752C(f.v, place_0030752C(base), f.at);
+        put_0030752C(f.at, f.v);
+        times_0030752C(f.w[4], place_0030752C(base), off[0]);
+        times_0030752C(f.w[3], f.w[4], scale_0030752C(base, f.w[5])[0]);
+        add_0030752C(f.w[2], f.at, f.w[3]);
+        times_0030752C(f.w[6], place_0030752C(base) + 4, off[1]);
+        add_0030752C(f.w[1], f.w[2], f.w[6]);
+        times_0030752C(f.w[8], place_0030752C(base) + 8, off[2]);
+        times_0030752C(f.w[7], f.w[8], scale_0030752C(base, f.w[9])[2]);
+        add_0030752C(f.v, f.w[1], f.w[7]);
+    } else {
+        times_0030752C(f.w[2], place_0030752C(base), off[0]);
+        add_0030752C(f.w[1], f.at, f.w[2]);
+        times_0030752C(f.w[3], place_0030752C(base) + 4, off[1]);
+        add_0030752C(f.w[0], f.w[1], f.w[3]);
+        times_0030752C(f.w[4], place_0030752C(base) + 8, off[2]);
+        add_0030752C(f.v, f.w[0], f.w[4]);
+    }
+    put_0030752C(f.m.m + 12, f.v);
+    func_0030C9E8__0030752C(self, &f.m);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00306690", func_0030752C);
+#endif

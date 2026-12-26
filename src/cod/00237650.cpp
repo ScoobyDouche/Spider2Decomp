@@ -435,7 +435,153 @@ extern "C" void func_00238978(u8 *p, s32 parg1, s32 parg2, s32 parg3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238978);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00230EA0__00238A78(void *, f32, f32) __asm__("func_00230EA0");
+extern "C" s32 func_00238174__00238A78(void *, s32) __asm__("func_00238174");
+extern "C" void func_00238434__00238A78(void *, s32) __asm__("func_00238434");
+extern "C" void func_00239200__00238A78(void *, s32, f32, f32) __asm__("func_00239200");
+extern "C" void func_00239298__00238A78(void *, s32, f32, f32) __asm__("func_00239298");
+extern "C" void func_00301E0C__00238A78(void *, s32, void *) __asm__("func_00301E0C");
+extern "C" void func_0030AD58__00238A78(void *) __asm__("func_0030AD58");
+extern "C" u8 * func_0040FCB8__00238A78(void *) __asm__("func_0040FCB8");
+extern "C" u8 * func_0040FD8C__00238A78(void *) __asm__("func_0040FD8C");
+extern "C" void func_00449180__00238A78(void *, void *, void *) __asm__("func_00449180");
+extern "C" f32 D_0063A910__00238A78 __asm__("D_0063A910");
+extern "C" f32 D_0063A914__00238A78 __asm__("D_0063A914");
+
+static inline u8 *call_00238A78(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_00238A78(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00238A78(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00238A78(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00238A78(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00238A78(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_00238A78(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00238A78(o);
+    return *(f32 **)(o + 0x30);
+}
+/* a point brought into a body's own space */
+static inline void into_00238A78(f32 *to, f32 *m, f32 *d) {
+    f32 x = dot_00238A78(m, d), y = dot_00238A78(m + 4, d), z = dot_00238A78(m + 8, d);
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* what a line is fastened to */
+struct Tie_00238A78 {
+    f32 from[3], at[3], start[3], speed[3], v30[3], v3C[3];
+    s32 a, thing, b, pad54, c, pad5C;
+    s8 loose, more, pad62[2];
+};
+/* its end: on a thing, or in the open */
+struct End_00238A78 {
+    s32 thing;
+    f32 own[3], at[3], length;                               /* own: in the thing's space */
+    s32 pad20[4];
+    s8 set, pad31[3];
+};
+struct Work_00238A78 { f32 at[4], push[4], spot[4], d[4], out[4]; };
+
+/* follows the thing it is on */
+static inline void follow_00238A78(End_00238A78 *end, f32 *spot) {
+    u8 *thing = func_0040FCB8__00238A78(end);
+    if (thing != 0) {
+        func_00449180__00238A78(spot, place_00238A78(thing), end->own);
+        put_00238A78(end->at, spot);
+    }
+}
+/* fastens line i as told, how long ago and how long it is to be (0: as far as it is) */
+extern "C" void func_00238A78(u8 *self, s32 i, Tie_00238A78 *how, f32 ago, f32 length, f32 pull) {
+    Work_00238A78 f __attribute__((aligned(16)));
+    Tie_00238A78 *tie;
+    End_00238A78 *end;
+    u8 *thing, *line;
+    f32 one;
+
+    if (func_00238174__00238A78(self, i) == 0) func_00238434__00238A78(self, i);
+    tie = (Tie_00238A78 *)(self + 0xF8) + i;
+    end = (End_00238A78 *)(self + 0x28) + i;
+    put_00238A78(tie->from, how->from);
+    put_00238A78(tie->at, how->at);
+    tie->a = how->a;
+    tie->b = how->b;
+    tie->thing = how->thing;
+    tie->loose = how->loose;
+    put_00238A78(tie->start, how->start);
+    put_00238A78(tie->speed, how->speed);
+    tie->c = how->c;
+    put_00238A78(tie->v30, how->v30);
+    put_00238A78(tie->v3C, how->v3C);
+    tie->more = how->more;
+    ((f32 *)(self + 0x288))[i] = ago;
+    if (tie->loose == 0) {
+        end->thing = 0;
+        put_00238A78(end->at, tie->at);
+        put_00238A78(end->own, tie->at);
+    } else {
+        times_00238A78(f.push, tie->speed, ago);
+        add_00238A78(f.at, tie->start, f.push);
+        if (func_0040FD8C__00238A78(&tie->thing) != 0) {
+            thing = func_0040FD8C__00238A78(&tie->thing);
+            end->thing = thing != 0 ? *(s32 *)(thing + 0x38) : 0;
+            put_00238A78(end->at, f.at);
+            if (thing != 0) {
+                f32 *m = place_00238A78(thing);
+                sub_00238A78(f.d, end->at, m + 12);
+                into_00238A78(f.spot, m, f.d);
+                put_00238A78(end->own, f.spot);
+            } else put_00238A78(end->own, end->at);
+            follow_00238A78(end, f.out);
+            put_00238A78(f.spot, end->at);
+        } else {
+            end->thing = 0;
+            put_00238A78(end->at, f.at);
+            put_00238A78(end->own, f.at);
+        }
+    }
+    if (length <= D_0063A910__00238A78) {
+        follow_00238A78(end, f.spot);
+        put_00238A78(f.push, end->at);
+        sub_00238A78(f.at, f.push, place_00238A78(*(u8 **)(*(u8 **)(self + 0x14) + 4)) + 12);
+        length = EE_SQRT(dot_00238A78(f.at, f.at));
+    }
+    end->length = length;
+    end->set = 1;
+    one = D_0063A914__00238A78;
+    func_00301E0C__00238A78(call_00238A78(*(u8 **)(*(u8 **)(self + 0x14) + 4), 0x230), i, end);
+    func_00230EA0__00238A78(*(u8 **)(self + 0x18 + i * 4), one, pull);
+    line = *(u8 **)(self + 0x18 + i * 4);
+    *(s32 *)(line + 0xC0) |= 1;
+    func_00239200__00238A78(self, i, one, 0.0f);
+    func_00239298__00238A78(self, i, one, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00237650", func_00238A78);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 26/26 seeds, cover 1.00 */

@@ -23,7 +23,190 @@ extern "C" void func_00514110(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00514110", func_00514110);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 295/295 seeds, cover 0.98; arm 24/24 states, cover 0.91 (drafted by LLM) */
+extern "C" u8 *func_004D34D4__00514190(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" void func_004D3514__00514190(void *) __asm__("func_004D3514");
+extern "C" u8 *func_0051473C__00514190(void *) __asm__("func_0051473C");
+extern "C" void *func_0058BA2C__00514190(void *, const void *, s32) __asm__("func_0058BA2C");
+extern "C" u8 *func_0058BDBC__00514190(const void *, s32) __asm__("func_0058BDBC");
+extern "C" void *func_0058C688__00514190(void *, const void *, s32) __asm__("func_0058C688");
+extern "C" s32 func_0058CA98__00514190(const void *) __asm__("func_0058CA98");
+extern "C" void func_0058F980__00514190(void *) __asm__("func_0058F980");
+extern "C" s32 D_00611D6C__00514190 __asm__("D_00611D6C");
+extern "C" u8 D_0067F1D9__00514190[] __asm__("D_0067F1D9");
+
+extern "C" s32 func_00514190(void *arg0, void *arg1, s32 arg2)
+{
+    struct Frame {
+        s64 key[4];
+        u8 number[32];
+        u8 *cur;
+        u8 *base;
+        s32 size;
+        u8 pad[4];
+        u8 name[32];
+        s64 temp[4];
+        u8 *buffer;
+    } frame;
+
+    u8 *obj = (u8 *)arg0;
+    u8 *start;
+    u8 *p;
+    u8 *entry;
+    u8 *dest;
+    u8 *list;
+    s32 count = 0;
+    s32 len;
+    s32 repeat;
+    s32 i;
+    s32 ch;
+    u32 hash;
+    u8 flags;
+
+    for (i = 3; i >= 0; --i)
+        frame.key[i] = 0;
+
+    frame.buffer = func_004D34D4__00514190(0x1000, 4, 0);
+
+    if (D_00611D6C__00514190 != 0)
+        return 0;
+
+    frame.cur = (u8 *)arg1;
+    frame.base = (u8 *)arg1;
+    D_00611D6C__00514190 = 1;
+    frame.size = arg2;
+
+    while ((s32)(frame.cur - frame.base) < frame.size) {
+        while ((s32)(frame.cur - frame.base) < frame.size &&
+               (D_0067F1D9__00514190[*(s8 *)frame.cur] & 8) != 0 &&
+               *(s8 *)frame.cur != 10) {
+            ++frame.cur;
+        }
+
+        start = frame.cur;
+
+        while ((s32)(frame.cur - frame.base) < frame.size &&
+               (D_0067F1D9__00514190[*(s8 *)frame.cur] & 8) == 0) {
+            ++frame.cur;
+        }
+
+        len = (s32)(frame.cur - start);
+        if (len > 30)
+            len = 30;
+
+        func_0058C688__00514190(frame.name, start, len);
+        frame.name[len] = 0;
+
+        if (len != 0) {
+            p = func_0058BDBC__00514190(frame.name, 0x2E);
+            if (p != 0)
+                *p = 0;
+
+            for (i = 3; i >= 0; --i)
+                frame.temp[i] = 0;
+
+            *(u32 *)frame.temp = 0;
+            p = frame.name;
+
+            while (*(s8 *)p != 0) {
+                ch = *(s8 *)p;
+                flags = D_0067F1D9__00514190[ch];
+                hash = *(u32 *)frame.temp;
+                hash = (hash << 5) | (hash >> 27);
+
+                if ((flags & 3) != 0) {
+                    if ((flags & 1) != 0)
+                        ch += 0x20;
+                }
+
+                *(u32 *)frame.temp = hash ^ (u32)ch;
+                ++p;
+            }
+
+            func_0058C688__00514190((u8 *)frame.temp + 4, frame.name, 0x1B);
+            func_0058F980__00514190((u8 *)frame.temp + 4);
+
+            for (i = 0; i < 4; ++i)
+                frame.key[i] = frame.temp[i];
+
+            repeat = 1;
+
+            while ((s32)(frame.cur - frame.base) < frame.size &&
+                   (D_0067F1D9__00514190[*(s8 *)frame.cur] & 8) != 0 &&
+                   *(s8 *)frame.cur != 10) {
+                ++frame.cur;
+            }
+
+            start = frame.cur;
+
+            while ((s32)(frame.cur - frame.base) < frame.size &&
+                   (D_0067F1D9__00514190[*(s8 *)frame.cur] & 8) == 0) {
+                ++frame.cur;
+            }
+
+            len = (s32)(frame.cur - start);
+            if (len > 31)
+                len = 31;
+
+            func_0058C688__00514190(frame.number, start, len);
+            frame.number[len] = 0;
+
+            if (len != 0) {
+                repeat = func_0058CA98__00514190(frame.number);
+                if (repeat <= 0)
+                    repeat = 0;
+            }
+
+            if ((s32)((u32)count + (u32)repeat) >= 0x401)
+                break;
+
+            entry = func_0051473C__00514190(frame.key);
+
+            if (repeat > 0) {
+                dest = frame.buffer + ((u32)count << 2);
+                do {
+                    *(u8 **)dest = entry;
+                    ++count;
+                    --repeat;
+                    dest += 4;
+                } while (repeat != 0);
+            }
+        }
+
+        while ((s32)(frame.cur - frame.base) < frame.size &&
+               *(s8 *)frame.cur != 10) {
+            ++frame.cur;
+        }
+
+        ++frame.cur;
+    }
+
+    if (count != 0) {
+        *(s32 *)(obj + 0x68) = count;
+        *(s32 *)(obj + 0x00) = 0xD;
+
+        len = (s32)((u32)count << 2);
+        dest = func_004D34D4__00514190(len, 4, 0);
+        *(u8 **)(obj + 0x6C) = dest;
+
+        func_0058BA2C__00514190(dest, frame.buffer, len);
+
+        list = *(u8 **)(obj + 0x6C);
+        entry = *(u8 **)list;
+        *(u16 *)(obj + 0x5E) = *(u16 *)(entry + 0x5E);
+        entry = *(u8 **)list;
+        *(u16 *)(obj + 0x60) = *(u16 *)(entry + 0x60);
+    }
+
+    D_00611D6C__00514190 = 0;
+    func_004D3514__00514190(frame.buffer);
+
+    return count != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00514110", func_00514190);
+#endif
 
 extern "C" void func_005146B8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (M2C_FIELD(arg0, s32 *, 0xB4) + 1);

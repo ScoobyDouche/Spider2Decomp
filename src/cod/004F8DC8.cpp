@@ -7009,7 +7009,215 @@ extern "C" int func_00508B94(int param_1) {
   return param_1 + (char)(&D_00679B20)[*(u8 *)(param_1 + 0x11)];
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void *func_004D34D4__00508BC8(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" s32 func_0050817C__00508BC8(s32, s32) __asm__("func_0050817C");
+extern "C" s32 func_00508B30__00508BC8(void *) __asm__("func_00508B30");
+extern "C" u8 *func_00508B5C__00508BC8(void *, s32) __asm__("func_00508B5C");
+extern "C" u8 *func_00508B94__00508BC8(void *, s32) __asm__("func_00508B94");
+extern "C" s32 func_005093E8__00508BC8(s32) __asm__("func_005093E8");
+extern "C" void func_005098BC__00508BC8(void *, s32) __asm__("func_005098BC");
+extern "C" void func_00509CF8__00508BC8(void *, s32, s32, s32) __asm__("func_00509CF8");
+extern "C" void func_0050A9E8__00508BC8(void *, void *) __asm__("func_0050A9E8");
+extern "C" void func_0050ABF0__00508BC8(void *, void *) __asm__("func_0050ABF0");
+extern "C" void func_0050ADF0__00508BC8(void *, void *) __asm__("func_0050ADF0");
+extern "C" void func_0050AFF8__00508BC8(void *, void *) __asm__("func_0050AFF8");
+extern "C" void func_0058BBD4__00508BC8(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 D_00679F50__00508BC8[] __asm__("D_00679F50");
+extern "C" u32 D_0060AA44__00508BC8 __asm__("D_0060AA44");
+extern "C" u32 D_0060AA48__00508BC8 __asm__("D_0060AA48");
+extern "C" u32 D_0060AA4C__00508BC8 __asm__("D_0060AA4C");
+extern "C" u8 *D_00611D70__00508BC8 __asm__("D_00611D70");
+
+/* one picture: a mip level or a palette */
+struct Pic_00508BC8 {
+    u8 format[2], size[2];
+    s32 pad[2];
+    u32 data;
+};
+struct Tex_00508BC8 {
+    s32 kind, pad04[13];
+    u32 levels;                                              /* 0x38 */
+    Pic_00508BC8 *level;
+    u32 palettes;                                            /* 0x40 */
+    s32 colours;
+    Pic_00508BC8 *palette;
+    s32 pad4C[3];
+    void (*unpack)(void *, void *);                          /* 0x58 */
+    u16 pad5C, wide, high, pad62;
+    s32 pad64;
+    void *of;                                                /* 0x68: a frame's texture; the texture's own frame count */
+    void *frame;
+    s32 pad70[4], name[8];                                   /* 0x80 */
+    void *file;
+    s32 padA4[5];
+};
+struct Head_00508BC8 {
+    s32 pad00[2], bytes;
+    u16 head, colours;
+    u8 pad10, levels, colour, format;
+    u16 wide, high;
+    s32 pad18[10];
+    s32 size[1];                                             /* 0x40 */
+};
+struct Block_00508BC8 { s64 v[23]; };
+#define COUNT_00508BC8 (*(u32 *)&self->of)
+
+static inline void levels_00508BC8(Tex_00508BC8 *self, Head_00508BC8 *h, s32 format) {
+    s32 kind, log, wide, *size;
+    u32 i;
+    u8 *at;
+    self->levels = h->levels;
+    self->level = (Pic_00508BC8 *)func_004D34D4__00508BC8(self->levels * 16, 4, 0);
+    func_0058BBD4__00508BC8(self->level, 0, self->levels * 16);
+    kind = D_00679F50__00508BC8[format - 1];
+    self->level->format[1] = kind;
+    self->level->format[0] = kind;
+    log = func_0050817C__00508BC8(kind, self->wide);
+    self->level->size[1] = log;
+    self->level->size[0] = log;
+    at = (u8 *)h + h->head;
+    self->level->data = (u32)at;
+    wide = self->wide;
+    size = h->size;
+    for (i = 1; i < self->levels; i++) {
+        wide >>= 1;
+        self->level[i].format[1] = kind;
+        self->level[i].format[0] = kind;
+        log = func_0050817C__00508BC8(kind, wide);
+        self->level[i].size[1] = log;
+        self->level[i].size[0] = log;
+        at += *size++;
+        self->level[i].data = (u32)at;
+    }
+}
+/* formats 10 to 12 have a palette of the game's own */
+static inline void fixed_00508BC8(Tex_00508BC8 *self, s32 format) {
+    Pic_00508BC8 *p;
+    self->palettes = 1;
+    p = (Pic_00508BC8 *)func_004D34D4__00508BC8(16, 4, 0);
+    self->palette = p;
+    func_0058BBD4__00508BC8(p, 0, 16);
+    p = self->palette;
+    self->colours = 0x100;
+    p->size[1] = 1;
+    p->size[0] = 1;
+    p = self->palette;
+    if (format == 10) {
+        p->format[1] = 0;
+        p->format[0] = 0;
+        p->data = D_0060AA44__00508BC8;
+    } else if (format == 11) {
+        p->format[1] = 1;
+        p->format[0] = 1;
+        p->data = D_0060AA48__00508BC8;
+    } else {
+        p->format[1] = 0;
+        p->format[0] = 0;
+        p->data = D_0060AA4C__00508BC8;
+    }
+}
+static inline void palettes_00508BC8(Tex_00508BC8 *self, Head_00508BC8 *h, s32 count, s32 packed) {
+    s32 kind, bytes, gap = packed ? 0x60 : 0;
+    u32 i;
+    self->colours = h->colours;
+    kind = h->colour & 0x3F;
+    kind = kind == 1 ? 2 : kind == 2 ? 1 : 0;
+    bytes = func_005093E8__00508BC8(kind) / 8;
+    self->palettes = count != 0 ? count : 1;
+    self->palette = (Pic_00508BC8 *)func_004D34D4__00508BC8(self->palettes * 16, 4, 0);
+    func_0058BBD4__00508BC8(self->palette, 0, self->palettes * 16);
+    for (i = 0; i < self->palettes; i++) {
+        self->palette[i].format[0] = kind;
+        self->palette[i].format[1] = kind;
+        self->palette[i].size[0] = 1;
+        self->palette[i].size[1] = 1;
+        self->palette[i].data = (u32)((u8 *)h + h->head + h->bytes + i * (h->colours * bytes + gap));
+    }
+}
+/* one texture per frame, alike but for the palette and the name */
+static inline void frames_00508BC8(Tex_00508BC8 *self, s32 count, u8 *names) {
+    u32 i;
+    COUNT_00508BC8 = count;
+    self->frame = func_004D34D4__00508BC8(count * 0xB8, 8, 0);
+    for (i = 0; i < COUNT_00508BC8; i++) {
+        u8 *to = (u8 *)self->frame + i * 0xB8, *all, *vt;
+        s64 *name = (s64 *)(names + i * 32);
+        s32 n;
+        *(Block_00508BC8 *)to = *(Block_00508BC8 *)self;
+        *(s32 *)to = 14;
+        for (n = 0; n < 4; n++) *(s64 *)(to + 0x80 + n * 8) = name[n];
+        *(u32 *)(to + 0x6C) = i;
+        *(Tex_00508BC8 **)(to + 0x68) = self;
+        all = D_00611D70__00508BC8;
+        *(Pic_00508BC8 **)(to + 0x48) = self->palette + i;
+        vt = *(u8 **)all;
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x24))(all + *(s16 *)(vt + 0x20), to);
+    }
+}
+/* sets a texture up from its file, false if the file is no good */
+extern "C" s32 func_00508BC8(Tex_00508BC8 *self, void *file) {
+    Head_00508BC8 *h;
+    u8 *extra, *at, *names = 0;
+    s32 format, resized = 0, count = 0, flags;
+
+    if (func_00508B30__00508BC8(file) == 0) return 0;
+    h = (Head_00508BC8 *)func_00508B5C__00508BC8(file, 0);
+    self->file = file;
+    self->wide = h->wide;
+    self->high = h->high;
+    if (h->wide < 8 || h->high < 8) return 0;
+    format = h->format;
+    extra = func_00508B94__00508BC8(h, 0);
+    if (extra != 0 && *(s32 *)extra == 0x745865 && *(s32 *)(extra + 8) != 0) {   /* "ext" */
+        flags = *(s32 *)(extra + 0x10);
+        at = extra + 0x14;
+        if (flags & 1) {
+            resized = 1;
+            self->wide = *(u16 *)(extra + 0x12);
+            self->high = *(u16 *)(extra + 0x14);
+            format = extra[0x10];
+            at = extra + 0x1A;
+        }
+        if (flags & 2) {
+            at = (u8 *)(((u32)at + 7) & ~7);
+            count = *(u16 *)at;
+            names = at + 8;
+        }
+    }
+    if ((u32)(format - 6) < 4 && self->wide < self->high) return 0;
+    levels_00508BC8(self, h, format);
+    if ((u32)(format - 10) < 3) fixed_00508BC8(self, format);
+    else if (h->colours != 0) palettes_00508BC8(self, h, count, (u32)(format - 6) < 4);
+    self->unpack = 0;
+    switch (format) {
+    case 6:
+        self->unpack = func_0050A9E8__00508BC8;
+        func_00509CF8__00508BC8(self, 6, 6, 8);
+        break;
+    case 7:
+        self->unpack = func_0050ABF0__00508BC8;
+        func_00509CF8__00508BC8(self, 7, 6, 12);
+        break;
+    case 8:
+        self->unpack = func_0050ADF0__00508BC8;
+        func_00509CF8__00508BC8(self, 6, 6, 6);
+        break;
+    case 9:
+        self->unpack = func_0050AFF8__00508BC8;
+        func_00509CF8__00508BC8(self, 7, 6, 8);
+        break;
+    default:
+        func_005098BC__00508BC8(self, resized);
+        break;
+    }
+    if (count != 0) frames_00508BC8(self, count, names);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00508BC8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679B20);
 
