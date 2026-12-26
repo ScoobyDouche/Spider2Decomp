@@ -343,7 +343,127 @@ LAB_00311c60:
 INCLUDE_ASM("asm/nonmatchings/cod/00311600", func_00311BC8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u32 * func_00139810__00311DF0(s32) __asm__("func_00139810");
+extern "C" void func_0030AD58__00311DF0(void *) __asm__("func_0030AD58");
+extern "C" s32 func_00311BC8__00311DF0(void *, s32) __asm__("func_00311BC8");
+extern "C" void func_0033D5B8__00311DF0(void *) __asm__("func_0033D5B8");
+extern "C" void func_003A7654__00311DF0(void *, void *, void *, f32, s32) __asm__("func_003A7654");
+extern "C" u32 * func_003C7EA0__00311DF0(s32) __asm__("func_003C7EA0");
+extern "C" void * func_003E6000__00311DF0(void *, void *, s32) __asm__("func_003E6000");
+extern "C" s32 func_00439C14__00311DF0(void *, void *, void *, s32, void *, void *, s32, void *, s32) __asm__("func_00439C14");
+extern "C" u32 *D_005E1AC4__00311DF0 __asm__("D_005E1AC4");
+extern "C" s32 D_005E1ACC__00311DF0 __asm__("D_005E1ACC");
+extern "C" u8 *D_005E2710__00311DF0 __asm__("D_005E2710");
+
+static inline u8 *call_00311DF0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void sub_00311DF0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00311DF0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_00311DF0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00311DF0(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Work_00311DF0 {
+    f32 d[4], pad20[4];
+    u8 *area[30];
+    s32 areas, padAC;
+    f32 hit[4], d2[4], hit2[4];                              /* 0xB0 */
+    u32 *head, padE4[3];
+    f32 normal2[4];                                          /* 0xF0 */
+    u32 *node2, pad104[3], *head2, pad114[3];
+    void *first, *first2, *list, *region;                    /* 0x120 */
+};
+/* close enough, and in sight if that was asked for */
+static inline s32 seen_00311DF0(Work_00311DF0 *f, s32 flags, s32 mask, f32 *pos, u8 *o, f32 *hit, f32 *normal, void **first) {
+    *first = 0;
+    if (!(flags & 0xF00000)) return 1;
+    if (func_00439C14__00311DF0(pos, place_00311DF0(o) + 12, f->region, mask, hit, normal, 0, first, 0) == 0 || *first == o) return 1;
+    if (!(flags & 0x1000000)) return 0;
+    return func_00439C14__00311DF0(place_00311DF0(o) + 12, pos, f->region, mask, hit, normal, 0, first, 0) == 0 || *first == o;
+}
+/* links a new node in at the end */
+static inline void add_00311DF0(u32 **keep, u32 **node, u8 *o) {
+    u32 *head = (u32 *)D_005E1AC4__00311DF0[1], *n;
+    *keep = head;
+    n = func_00139810__00311DF0(12);
+    if (n + 2 != 0) n[2] = (u32)o;
+    head = *keep;
+    n[0] = (u32)head;
+    n[1] = head[1];
+    *(u32 **)head[1] = n;
+    head[1] = (u32)n;
+    *node = n;
+}
+/* lists the things of some kinds within reach of a point; how many */
+extern "C" s32 func_00311DF0(s32 flags, f32 *pos, void *region, f32 reach) {
+    Work_00311DF0 f __attribute__((aligned(16)));
+    u32 *n, *head;
+    s32 i, count, mask;
+
+    f.region = region;
+    if (D_005E1AC4__00311DF0 == 0) {
+        u32 *list = func_003C7EA0__00311DF0(8);
+        list[1] = 0;
+        n = func_00139810__00311DF0(12);
+        n[0] = (u32)n;
+        n[1] = (u32)n;
+        list[1] = (u32)n;
+        D_005E1AC4__00311DF0 = list;
+    }
+    func_0033D5B8__00311DF0(D_005E1AC4__00311DF0);
+    if (f.region == 0) f.region = func_003E6000__00311DF0(*(void **)(D_005E2710__00311DF0 + 0x1C4), pos, 0);
+    if (f.region != 0) {
+        f.areas = 0;
+        func_003A7654__00311DF0(f.area, f.region, pos, reach, 1);
+        reach = reach * reach;
+        D_005E1ACC__00311DF0++;
+        mask = flags >> 20 & 1;
+        if (flags & 0x200000) mask |= 2;
+        if (flags & 0x400000) mask |= 4;
+        if (flags & 0x800000) mask |= 0x20;
+        if (flags & 0x80000) mask |= 0x4000;
+        for (i = 0; i < f.areas; i++) {
+            u8 **it = *(u8 ***)(f.area[i] + 0x30), **end = *(u8 ***)(f.area[i] + 0x34);
+            for (; it != end; it++) {
+                u8 *o = *it, **part, **last;
+                if (o == 0 || *(s32 *)(o + 0x88) == D_005E1ACC__00311DF0) continue;
+                *(s32 *)(o + 0x88) = D_005E1ACC__00311DF0;
+                if (func_00311BC8__00311DF0(o, flags) != 0) {
+                    sub_00311DF0(f.d, place_00311DF0(o) + 12, pos);
+                    if (dot_00311DF0(f.d, f.d) <= reach && seen_00311DF0(&f, flags, mask, pos, o, f.hit, f.d2, &f.first)) add_00311DF0(&f.head, (u32 **)f.hit2, o);
+                }
+                if (!(*(s32 *)(o + 4) & 4)) continue;
+                part = *(u8 ***)(o + 0xD0);
+                last = part != 0 ? part + *(u16 *)(o + 0xD4) : 0;
+                *(u8 ***)f.hit = last;
+                for (; part != last; part++) {
+                    if (call_00311DF0(*part, 0xA0) == 0) continue;
+                    o = *part;
+                    if (func_00311BC8__00311DF0(o, flags) == 0) continue;
+                    sub_00311DF0(f.d2, place_00311DF0(o) + 12, pos);
+                    if (dot_00311DF0(f.d2, f.d2) <= reach && seen_00311DF0(&f, flags, mask, pos, o, f.hit2, f.normal2, &f.first2)) add_00311DF0(&f.head2, &f.node2, o);
+                }
+            }
+        }
+    }
+    count = 0;
+    head = (u32 *)D_005E1AC4__00311DF0[1];
+    for (n = (u32 *)head[0]; n != head; n = (u32 *)n[0]) count++;
+    return count;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00311600", func_00311DF0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 124/124 seeds, cover 0.87; arm 24/24 states, cover 0.87 (drafted by LLM) */

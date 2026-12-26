@@ -308,7 +308,147 @@ extern "C" void func_003E8BC4(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E8C7C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 127/127 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__003E8DDC(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__003E8DDC(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__003E8DDC(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__003E8DDC(void *) __asm__("func_0030B3C0");
+extern "C" u8 * func_00328DC0__003E8DDC(void *, s32, s32) __asm__("func_00328DC0");
+extern "C" u8 * func_003A7590__003E8DDC(void *, s32) __asm__("func_003A7590");
+extern "C" void func_003B239C__003E8DDC(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__003E8DDC(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_003E9A34__003E8DDC(void *, void *, s32) __asm__("func_003E9A34");
+extern "C" void func_004326C8__003E8DDC(void *, s32, s32) __asm__("func_004326C8");
+extern "C" s32 func_004326D8__003E8DDC(void *, s32) __asm__("func_004326D8");
+extern "C" f32 func_004484EC__003E8DDC(void *, s32, s32) __asm__("func_004484EC");
+extern "C" f32 func_004487C4__003E8DDC(void *, s32, s32) __asm__("func_004487C4");
+extern "C" u8 D_006617D0__003E8DDC[] __asm__("D_006617D0");
+extern "C" u8 D_006617E0__003E8DDC[] __asm__("D_006617E0");
+extern "C" u8 D_006617F0__003E8DDC[] __asm__("D_006617F0");
+extern "C" u8 D_00661808__003E8DDC[] __asm__("D_00661808");
+extern "C" f32 D_00661814__003E8DDC __asm__("D_00661814");
+extern "C" u8 *D_005E2710__003E8DDC __asm__("D_005E2710");
+extern "C" u8 *D_005E5440__003E8DDC __asm__("D_005E5440");
+extern "C" u8 *D_00608940__003E8DDC __asm__("D_00608940");
+
+static inline u8 *call_003E8DDC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_003E8DDC(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_003E8DDC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_003E8DDC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_003E8DDC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_003E8DDC(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__003E8DDC(o);
+    return *(f32 **)(o + 0x30);
+}
+union Work_003E8DDC {
+    s32 name[8];
+    f32 v[2][4];
+};
+#define P_003E8DDC(o, at) (*(u8 **)((o) + (at)))
+#define W_003E8DDC(o, at) (*(s32 *)((o) + (at)))
+#define PRESSED_003E8DDC(key) (func_004487C4__003E8DDC(pad, key, -1) == D_00661814__003E8DDC)
+/* the thing of that name */
+static inline u8 *find_003E8DDC(Work_003E8DDC *f, void *name, s32 kind) {
+    func_003B239C__003E8DDC(f->name);
+    func_003B2608__003E8DDC(f->name, name, 0x2C);
+    return func_00328DC0__003E8DDC(f->name, kind, 0);
+}
+static inline void move_003E8DDC(u8 *o, f32 *to) {
+    if (o[0x5A] & 1) func_0030B3C0__003E8DDC(o);
+    put_003E8DDC((f32 *)(P_003E8DDC(o, 0xC) + 0x30), to);
+    func_0030B168__003E8DDC(o, 0);
+    func_0030B1E4__003E8DDC(o);
+    call_003E8DDC(o, 0x58);
+}
+/* a camera's own step */
+static inline void step_003E8DDC(u8 *o, f32 *dt) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x334))(o + *(s16 *)(vt + 0x330), *dt);
+}
+static inline void flip_003E8DDC(s32 which) {
+    u8 *g = D_00608940__003E8DDC;
+    func_004326C8__003E8DDC(g, which, func_004326D8__003E8DDC(g, which) ^ 1);
+}
+/* the cameras of the frame: picks the one to look through and moves them on */
+static inline void cameras_003E8DDC(u8 *self, f32 *dt) {
+    u8 *list = P_003E8DDC(self, 0x60) + 0x58, *o;
+    s32 i;
+    if (W_003E8DDC(list, 0x4C) != 0) {
+        o = P_003E8DDC(list, 0x48);
+        P_003E8DDC(self, 0x70) = o;
+        func_003E9A34__003E8DDC(self, o, 1);
+        step_003E8DDC(P_003E8DDC(self, 0x6C), dt);
+        return;
+    }
+    o = func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0);
+    if (P_003E8DDC(self, 0x6C) != o) step_003E8DDC(P_003E8DDC(self, 0x6C), dt);
+    if (!(W_003E8DDC(P_003E8DDC(self, 0x6C), 4) & 0x400000)) {
+        o = func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0);
+        if (P_003E8DDC(self, 0x70) != o) {
+            if (P_003E8DDC(self, 0x6C) == P_003E8DDC(self, 0x70)) func_003E9A34__003E8DDC(self, func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0), 0);
+            P_003E8DDC(self, 0x70) = func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0);
+        }
+    }
+    if (W_003E8DDC(D_005E2710__003E8DDC, 0x1E8) == 0 && func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0) != 0) step_003E8DDC(func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), 0), dt);
+    for (i = 0; i < W_003E8DDC(D_005E2710__003E8DDC, 0x1E8); i++) {
+        o = func_003A7590__003E8DDC(P_003E8DDC(self, 0x60), i);
+        if (o != 0) step_003E8DDC(o, dt);
+    }
+}
+/* the camera's part of a frame, with the keys for trying things out */
+extern "C" void func_003E8DDC(u8 *self, void *pad, f32 *dt) {
+    Work_003E8DDC f __attribute__((aligned(16)));
+    u8 *user, *o;
+
+    if (W_003E8DDC(self, 0x220) == 0) return;
+    func_004487C4__003E8DDC(pad, 0x84, -1);
+    if (PRESSED_003E8DDC(0x40)) W_003E8DDC(self, 0x228) ^= 1;
+    if (PRESSED_003E8DDC(0x41) && func_004484EC__003E8DDC(pad, 0x74, -1) == 0.0f) W_003E8DDC(self, 0x224) = 1;
+    if (PRESSED_003E8DDC(0x42)) flip_003E8DDC(0x12);
+    if (PRESSED_003E8DDC(0x46)) flip_003E8DDC(0x14);
+    if (PRESSED_003E8DDC(0x59)) {
+        user = find_003E8DDC(&f, D_006617D0__003E8DDC, 0x1F);
+        move_003E8DDC(user, place_003E8DDC(find_003E8DDC(&f, D_006617E0__003E8DDC, 0x1F)) + 12);
+    }
+    if (*dt != 0.0f && (W_003E8DDC(self, 0x228) == 0 || W_003E8DDC(self, 0x224) != 0)) cameras_003E8DDC(self, dt);
+    else if (P_003E8DDC(self, 0x6C) == P_003E8DDC(D_005E2710__003E8DDC, 0x78)) step_003E8DDC(P_003E8DDC(self, 0x6C), dt);
+    with_003E8DDC(P_003E8DDC(self, 0x6C), 0x548, 0);
+    if (W_003E8DDC(D_005E5440__003E8DDC, 0x70) != 0) with_003E8DDC(find_003E8DDC(&f, D_006617F0__003E8DDC, 2), 0x548, 1);
+    if (P_003E8DDC(self, 0x68) != 0) {
+        f32 *was = (f32 *)(self + 0x248);
+        o = find_003E8DDC(&f, D_00661808__003E8DDC, 2);
+        sub_003E8DDC(f.v[0], place_003E8DDC(P_003E8DDC(self, 0x68)) + 12, was);
+        add_003E8DDC(was, was, f.v[0]);
+        add_003E8DDC(f.v[1], place_003E8DDC(o) + 12, f.v[0]);
+        move_003E8DDC(o, f.v[1]);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E8DDC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E8688", D_006617F0);
 

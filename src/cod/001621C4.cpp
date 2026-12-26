@@ -5,7 +5,124 @@ INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001621C4);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_0016317C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 func_00104244__001636FC(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104808__001636FC(void *, s32, f32) __asm__("func_00104808");
+extern "C" s32 func_00106CC4__001636FC(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_001C0AB0__001636FC(void *) __asm__("func_001C0AB0");
+extern "C" s32 func_00302E54__001636FC(void *) __asm__("func_00302E54");
+extern "C" void func_0030AD58__001636FC(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__001636FC(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__001636FC(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__001636FC(void *) __asm__("func_0030B3C0");
+extern "C" void func_00314594__001636FC(void *, f32) __asm__("func_00314594");
+extern "C" void func_00314A98__001636FC(void *, s32) __asm__("func_00314A98");
+extern "C" void func_003B2608__001636FC(void *, u32, s32) __asm__("func_003B2608");
+extern "C" u8 * func_0040FDC8__001636FC(void *) __asm__("func_0040FDC8");
+extern "C" u8 * func_00419D04__001636FC(void *) __asm__("func_00419D04");
+extern "C" void func_00457DD0__001636FC(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_004583F4__001636FC(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_0062A760__001636FC[] __asm__("D_0062A760");
+extern "C" f32 D_0062A770__001636FC __asm__("D_0062A770");
+extern "C" f32 D_0062A774__001636FC __asm__("D_0062A774");
+
+static inline u8 *call_001636FC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001636FC(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001636FC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_001636FC(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001636FC(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Matrix_001636FC { f32 m[16]; };
+struct Work_001636FC {
+    u32 text[4];
+    s32 name[8];
+    Matrix_001636FC m;
+    s32 id[4];
+};
+#define ME_001636FC mine_001636FC(self, 0x60)
+#define BODY_001636FC mine_001636FC(self, 0x68)
+#define P_001636FC(o, at) (*(u8 **)((o) + (at)))
+#define W_001636FC(o, at) (*(s32 *)((o) + (at)))
+/* the grapple's name and what it does it to */
+static inline s32 play_001636FC(u8 *self, Work_001636FC *f, void *what) {
+    u8 *me = ME_001636FC;
+    s32 ok;
+    func_004583F4__001636FC(f->text, self + 0x4C, what);
+    func_003B2608__001636FC(f->name, f->text[0], 1);
+    ok = func_00106CC4__001636FC(me, f->name, 13, 0xA01, 0, 0, 0, 0, 1);
+    func_00457DD0__001636FC(f->text, 2);
+    return ok;
+}
+/* steps into the pose at once, where the body stands */
+static inline void pose_001636FC(u8 *self, Work_001636FC *f) {
+    u8 *body = BODY_001636FC, *o, *vt;
+    f32 end;
+    if (body[0x5A] & 1) func_0030B3C0__001636FC(body);
+    f->m = *(Matrix_001636FC *)P_001636FC(body, 0xC);
+    f->id[0] = with_001636FC(BODY_001636FC, 0x488, 13);
+    o = func_00419D04__001636FC(f->id);
+    vt = P_001636FC(o, 0x70);
+    end = ((f32 (*)(void *))*(u32 *)(vt + 0x34))(o + *(s16 *)(vt + 0x30));
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x1C))(o + *(s16 *)(vt + 0x18), end - D_0062A770__001636FC);
+    func_00314594__001636FC(BODY_001636FC, D_0062A774__001636FC);
+    body = BODY_001636FC;
+    *(Matrix_001636FC *)P_001636FC(body, 0xC) = f->m;
+    func_0030B168__001636FC(body, 0);
+    func_0030B1E4__001636FC(body);
+    call_001636FC(body, 0x58);
+}
+/* starts picking up what it holds on to */
+extern "C" void func_001636FC(u8 *self) {
+    Work_001636FC f __attribute__((aligned(16)));
+    u8 *it, *me, *vt, *other;
+
+    func_001C0AB0__001636FC(self);
+    self[0x58] = 0;
+    self[0x5A] = 0;
+    self[0x5B] = 0;
+    it = func_0040FDC8__001636FC(self + 0x30);
+    if (it != 0) {
+        me = ME_001636FC;
+        vt = *(u8 **)me;
+        other = call_001636FC(call_001636FC(it, 0x210), 0x290);
+        P_001636FC(self, 0x60) = ((u8 *(*)(void *, void *))*(u32 *)(vt + 0x29C))(me + *(s16 *)(vt + 0x298), other);
+        if (play_001636FC(self, &f, P_001636FC(self, 0x60) + 0x40) != 0 && *(s8 *)(self + 0x5C) != 0) pose_001636FC(self, &f);
+        if (call_001636FC(BODY_001636FC, 0x228) != 0 && func_00302E54__001636FC(call_001636FC(BODY_001636FC, 0x230)) != 0) {
+            me = ME_001636FC;
+            other = ME_001636FC;
+            func_00104808__001636FC(me, 1, func_00104244__001636FC(other, place_001636FC(it) + 12, 0));
+        }
+        func_00314A98__001636FC(BODY_001636FC, W_001636FC(it, 0x38));
+    } else {
+        W_001636FC(self, 0x60) = 0;
+        play_001636FC(self, &f, D_0062A760__001636FC);
+    }
+    if (P_001636FC(ME_001636FC, 0x44) != 0 && W_001636FC(P_001636FC(ME_001636FC, 0x44), 0xC) == 3) P_001636FC(ME_001636FC, 0x44)[0x1EE7] = 1;
+    me = BODY_001636FC;
+    W_001636FC(me, 0x68) &= ~0x4000000;
+    self[0x5E] = (W_001636FC(ME_001636FC, 0x18) & 0x200) != 0;
+    me = ME_001636FC;
+    W_001636FC(me, 0x18) &= ~0x200;
+    self[0x5F] = (W_001636FC(ME_001636FC, 0x18) & 0x2000000) != 0;
+    me = ME_001636FC;
+    W_001636FC(me, 0x18) &= ~0x2000000;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001621C4", func_001636FC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

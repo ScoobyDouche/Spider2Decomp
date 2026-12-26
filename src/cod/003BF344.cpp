@@ -1420,7 +1420,119 @@ extern "C" void func_003C13F0(M2C_UNK *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C13F0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.89; arm 24/24 states, cover 0.89 (structured inputs) */
+extern "C" void func_001395AC__003C14C0(void *, s32) __asm__("func_001395AC");
+extern "C" void * func_00139810__003C14C0(s32) __asm__("func_00139810");
+extern "C" void * func_003C7EA0__003C14C0(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003C14C0(void *) __asm__("func_003C7EF0");
+extern "C" void func_003CAAB8__003C14C0(void *, s32) __asm__("func_003CAAB8");
+extern "C" f32 D_0065C42C__003C14C0 __asm__("D_0065C42C");
+extern "C" f32 D_00685C30__003C14C0[] __asm__("D_00685C30");
+
+static inline void put_003C14C0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_003C14C0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_003C14C0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_003C14C0(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_003C14C0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a bead on the line */
+struct Bead_003C14C0 {
+    s32 tied;
+    f32 at[3], was[3], push[3], v28[3];
+    u8 fixed, b35, pad36[2];
+};
+struct Beads_003C14C0 { Bead_003C14C0 *begin, *end; s32 pad8; Bead_003C14C0 *top; };
+struct Line_003C14C0 {
+    Beads_003C14C0 *beads;
+    s32 count, w8;
+    f32 step;
+};
+/* (all but the two bytes nothing uses) */
+static inline void copy_003C14C0(Bead_003C14C0 *to, Bead_003C14C0 *x) {
+    if (to == 0) return;
+    to->tied = x->tied;
+    put_003C14C0(to->at, x->at);
+    put_003C14C0(to->was, x->was);
+    put_003C14C0(to->push, x->push);
+    put_003C14C0(to->v28, x->v28);
+    to->fixed = x->fixed;
+    to->b35 = x->b35;
+}
+static inline void push_003C14C0(Beads_003C14C0 *v, Bead_003C14C0 *x) {
+    Bead_003C14C0 *it = v->end, *mem, *to;
+    s32 n, room;
+    if (it != v->top) {
+        copy_003C14C0(it, x);
+        v->end++;
+        return;
+    }
+    n = it - v->begin;
+    room = n + ((u32)n < 1 ? 1 : n);                         /* twice the room */
+    if (room != 0) mem = (Bead_003C14C0 *)((u32)(room * 56) > 128 ? func_003C7EA0__003C14C0(room * 56) : func_00139810__003C14C0(room * 56));
+    else mem = 0;
+    to = mem;
+    for (it = v->begin; it != v->end; it++, to++) copy_003C14C0(to, it);
+    copy_003C14C0(to, x);
+    to++;
+    it = v->begin;
+    if (it != 0) {
+        n = (v->top - it) * 56;
+        if ((u32)n > 128) func_003C7EF0__003C14C0(it);
+        else func_001395AC__003C14C0(it, n);
+    }
+    v->begin = mem;
+    v->end = to;
+    v->top = mem + room;
+}
+/* strings n beads and one more from one place to another, each pushed more than the last */
+extern "C" void func_003C14C0(Line_003C14C0 *self, f32 *from, f32 *to, s32 n, f32 *push, s32 tied) {
+    f32 d[4], a[4], b[4], t;
+    Bead_003C14C0 bead;
+    s32 i;
+
+    self->count = n + 1;
+    sub_003C14C0(d, to, from);
+    self->step = EE_DIV(EE_SQRT(dot_003C14C0(d, d)), (f32)n);
+    self->beads->end = self->beads->begin;
+    func_003CAAB8__003C14C0(self->beads, self->count);
+    for (i = 0; i < self->count; i++) {
+        t = EE_DIV((f32)i, (f32)(self->count - 1));
+        bead.tied = i == 0 ? tied : 0;
+        times_003C14C0(a, from, D_0065C42C__003C14C0 - t);
+        times_003C14C0(b, to, t);
+        add_003C14C0(bead.at, a, b);
+        put_003C14C0(bead.was, bead.at);
+        times_003C14C0(bead.push, push, t);
+        put_003C14C0(bead.v28, D_00685C30__003C14C0);
+        bead.fixed = i == 0;
+        bead.b35 = 0;
+        push_003C14C0(self->beads, &bead);
+    }
+    self->w8 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C14C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.91; arm 24/24 states, cover 0.91 (structured inputs) */
