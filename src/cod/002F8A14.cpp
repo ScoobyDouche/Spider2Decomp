@@ -1,7 +1,215 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 115/115 seeds, cover 0.99; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" u8 *func_00108C30__002F8A14(void *, s32) __asm__("func_00108C30");
+extern "C" void func_0012AAD0__002F8A14(s32, s32, f32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AAD0");
+extern "C" void func_0012B4E4__002F8A14(s32, s32) __asm__("func_0012B4E4");
+extern "C" void func_002B0C00__002F8A14(void *, s32, f32) __asm__("func_002B0C00");
+extern "C" void func_002F9410__002F8A14(void *) __asm__("func_002F9410");
+extern "C" void func_002FA2C4__002F8A14(void *, s32, s32) __asm__("func_002FA2C4");
+extern "C" void func_003B23C4__002F8A14(void *, void *) __asm__("func_003B23C4");
+extern "C" u8 *func_0040FD8C__002F8A14(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0040FEF4__002F8A14(void *) __asm__("func_0040FEF4");
+extern "C" f32 *func_00421BDC__002F8A14(void *, s32, s32) __asm__("func_00421BDC");
+extern "C" void func_0043CB74__002F8A14(void *, s32, f32, f32, f32, f32, f32) __asm__("func_0043CB74");
+extern "C" void func_00457AB0__002F8A14(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__002F8A14(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 D_005E1100__002F8A14 __asm__("D_005E1100");
+extern "C" s32 D_005E1104__002F8A14 __asm__("D_005E1104");
+extern "C" s32 D_005E1108__002F8A14 __asm__("D_005E1108");
+extern "C" s32 D_005E110C__002F8A14 __asm__("D_005E110C");
+extern "C" f32 *D_005E1130__002F8A14 __asm__("D_005E1130");
+extern "C" f32 *D_005E1134__002F8A14 __asm__("D_005E1134");
+extern "C" f32 *D_005E1138__002F8A14 __asm__("D_005E1138");
+extern "C" u8 *D_005E2710__k __asm__("D_005E2710");
+extern "C" u8 *D_00608D28__002F8A14 __asm__("D_00608D28");
+extern "C" u8 D_00647B78__002F8A14[] __asm__("D_00647B78");
+extern "C" u8 D_00647B98__002F8A14[] __asm__("D_00647B98");
+extern "C" u8 D_00647BC8__002F8A14[] __asm__("D_00647BC8");
+extern "C" f32 D_00647BEC__002F8A14 __asm__("D_00647BEC");
+extern "C" f32 D_00647BF0__002F8A14 __asm__("D_00647BF0");
+extern "C" f32 D_00647BF4__002F8A14 __asm__("D_00647BF4");
+extern "C" f32 D_00647BF8__002F8A14 __asm__("D_00647BF8");
+extern "C" f32 D_00647BFC__002F8A14 __asm__("D_00647BFC");
+extern "C" f32 D_00647C00__002F8A14 __asm__("D_00647C00");
+extern "C" f32 D_00647C04__002F8A14 __asm__("D_00647C04");
+
+static inline u8 *call_002F8A14(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void tell_002F8A14(u8 *o, s32 what) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x2AC))(o + *(s16 *)(vt + 0x2A8), what);
+}
+static inline f32 *var_002F8A14(f32 **keep, void *name) {
+    s32 s[4] __attribute__((aligned(16)));
+    if (*keep == 0) {
+        func_00457AB0__002F8A14(s, name, -1);
+        *keep = func_00421BDC__002F8A14(s, 0, 0);
+        func_00457DD0__002F8A14(s, 2);
+    }
+    return *keep;
+}
+static inline void put_002F8A14(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void byte_002F8A14(u8 *to, u8 b) { if (b != *to) *to = b; }
+
+/* an enemy died: counts it for the player */
+static inline void count_002F8A14(u8 *self, u8 *src) {
+    u8 *me, *you;
+    f32 *v;
+    s32 team;
+    if (*(s32 *)(*(u8 **)(self + 4) + 8) & 0x200) return;
+    me = call_002F8A14(*(u8 **)(D_005E2710__k + 0x1C8), 0x210);
+    you = call_002F8A14(*(u8 **)(self + 4), 0x210);
+    team = me[0x24];
+    if (team == you[0x24] && team != 0) return;
+    if ((*(u32 *)(me + 0x28) & 0xFFFFFF00 & *(u32 *)(you + 0x24)) == 0) return;
+    if (src != 0 && !(*(s32 *)(src + 8) & 0x200)) return;
+    v = var_002F8A14(&D_005E1130__002F8A14, D_00647B78__002F8A14);
+    if (v != 0) *v = *v + D_00647BF0__002F8A14;
+    D_005E110C__002F8A14++;
+    v = var_002F8A14(&D_005E1134__002F8A14, D_00647B98__002F8A14);
+    if (v != 0 && *v < (f32)D_005E110C__002F8A14) *v = (f32)D_005E110C__002F8A14;
+}
+/* the player was hit: score, rumble and the hit flash */
+static inline void player_002F8A14(u8 *self, u8 *src) {
+    u8 *pad, *o;
+    f32 *v, a, b, none = 0.0f;
+    if (src != 0 && call_002F8A14(src, 0x208) != 0 && !(*(s32 *)(src + 8) & 0x200)) {
+        v = var_002F8A14(&D_005E1138__002F8A14, D_00647BC8__002F8A14);
+        if (v != 0) *v = *v + D_00647BF0__002F8A14;
+        D_005E110C__002F8A14 = 0;
+    }
+    pad = *(u8 **)(D_00608D28__002F8A14 + 4);
+    if (pad != 0) {
+        a = EE_DIV((f32)*(s32 *)(self + 0x9C), (f32)*(s32 *)(self + 0x180));
+        if (a < D_00647BEC__002F8A14) a = D_00647BEC__002F8A14;
+        else if (D_00647BF0__002F8A14 < a) a = D_00647BF0__002F8A14;
+        b = D_00647BFC__002F8A14 <= a ? D_00647BF0__002F8A14 : D_00647C00__002F8A14;
+        if ((u32)(*(s32 *)(self + 0x94) - 6) < 2) b = b + D_00647BFC__002F8A14;
+        if (*(s32 *)(pad + 0x60) == 0 || *(f32 *)(pad + 0x1C) < a) func_0043CB74__002F8A14(pad, 1, a, b, none, none, D_00647C04__002F8A14);
+    }
+    o = func_00108C30__002F8A14(call_002F8A14(*(u8 **)(self + 4), 0x210), 0x39);
+    if (o != 0) func_002B0C00__002F8A14(o + 0x528, 0, (f32)*(s32 *)(o + 0x558));
+}
+/* takes damage; returns how much */
+extern "C" s32 func_002F8A14(u8 *self, u8 *who, s32 hurt, s32 kind, f32 *dir, f32 *at, s32 part, u8 *msg, f32 *hit) {
+    s32 life = *(s32 *)(self + 0x178), armor = *(s32 *)(self + 0x184), state;
+    u8 *body, *src, *o, *to;
+    f32 rate, n;
+
+    if (hurt == 0 && kind != 7) return 0;
+    body = *(u8 **)(self + 4);
+    if ((*(s32 *)(body + 8) & 0x200) && hurt > 0 && D_005E1100__002F8A14 != 0) return 0;
+    if (*(s32 *)(body + 8) & 0x4000) return 0;
+    if (who == 0) {
+        *(s32 *)(self + 0xA0) = 0;
+        *(s32 *)(self + 0xA4) = 0;
+    } else if (call_002F8A14(who, 0x198) != 0) {
+        *(s32 *)(self + 0xA0) = call_002F8A14(who, 0x5F0) != 0 ? *(s32 *)(call_002F8A14(who, 0x5F0) + 0x38) : 0;
+        *(s32 *)(self + 0xA4) = *(s32 *)(who + 0x38);
+    } else {
+        *(s32 *)(self + 0xA4) = 0;
+        *(s32 *)(self + 0xA0) = *(s32 *)(who + 0x38);
+    }
+    src = func_0040FD8C__002F8A14(self + 0xA0);
+    if (D_005E1104__002F8A14 != 0) {
+        if (src != 0 && (*(s32 *)(src + 8) & 0x200)) {
+            hurt = 100000;
+            kind = 6;
+        }
+        *(s32 *)(self + 0xA0) = 0;
+        *(s32 *)(self + 0xA4) = 0;
+    } else if (D_005E1108__002F8A14 != 0) {
+        *(s32 *)(self + 0xA0) = 0;
+        *(s32 *)(self + 0xA4) = 0;
+    }
+    func_0040FD8C__002F8A14(self + 0xA0);
+    *(s32 *)(self + 0x9C) = hurt;
+    put_002F8A14((f32 *)(self + 0x7C), at);
+    put_002F8A14((f32 *)(self + 0x88), hit);
+    put_002F8A14((f32 *)(self + 0x70), dir);
+    *(s32 *)(self + 0x94) = kind;
+    self[0xA8] = kind != 1;
+    *(s32 *)(self + 0x98) = part;
+    self[0xA9] = 1;
+    self[0xAA] = 0;
+    if (msg != self + 0x50) func_003B23C4__002F8A14(self + 0x50, msg);
+    tell_002F8A14(*(u8 **)(self + 4), 1);
+    src = func_0040FD8C__002F8A14(self + 0xA0);
+    hurt = *(s32 *)(self + 0x9C);
+    rate = *(f32 *)(self + 0x1A4);
+    n = (f32)hurt * rate + D_00647BEC__002F8A14;
+    hurt = hurt > 0 && n <= D_00647BF0__002F8A14 && 0.0f < rate ? 1 : (s32)n;
+    *(s32 *)(self + 0x9C) = hurt < 0 ? 0 : hurt;
+    if (*(s32 *)(self + 0x9C) <= 0 && *(s32 *)(self + 0x94) != 7 && self[0xAA] == 0) return *(s32 *)(self + 0x9C);
+    state = *(s16 *)(self + 0x1AE);
+    if (state & 0x4000) {
+        life -= *(s32 *)(self + 0x9C);
+    } else {
+        armor -= *(s32 *)(self + 0x9C);
+        if (armor < 0) {
+            if (!(state & 0x8000)) life += armor;
+            armor = 0;
+        }
+    }
+    if (life <= 0) life = 0;
+    if (life == 0 && *(s32 *)(self + 0x178) > 0) {
+        tell_002F8A14(*(u8 **)(self + 4), 2);
+        func_002F9410__002F8A14(self);
+        if (call_002F8A14(*(u8 **)(self + 4), 0x208) != 0) {
+            func_0012B4E4__002F8A14(*(s32 *)(call_002F8A14(*(u8 **)(self + 4), 0x210) + 0x38), 1);
+            func_0012AAD0__002F8A14(*(s32 *)(call_002F8A14(*(u8 **)(self + 4), 0x210) + 0x38), 18, D_00647BF4__002F8A14, D_00647BF0__002F8A14, D_00647BF0__002F8A14, D_00647BF0__002F8A14, D_00647BF8__002F8A14, D_00647BF8__002F8A14, 0.0f);
+            count_002F8A14(self, src);
+        }
+    }
+    func_002FA2C4__002F8A14(self, life, 0);
+    *(s32 *)(self + 0x184) = armor;
+    if (*(s32 *)(self + 0x18C) < armor) *(s32 *)(self + 0x184) = *(s32 *)(self + 0x18C);
+    if (*(s32 *)(self + 0x184) < *(s32 *)(self + 0x188)) *(s32 *)(self + 0x184) = *(s32 *)(self + 0x188);
+    body = *(u8 **)(self + 4);
+    if (*(s32 *)(body + 8) & 0x200) {
+        player_002F8A14(self, src);
+    } else if (call_002F8A14(body, 0x208) != 0 && *(s32 *)(call_002F8A14(*(u8 **)(self + 4), 0x210) + 0x44) != 0) {
+        if ((u32)(*(s32 *)(self + 0x94) - 6) < 2 || func_0040FEF4__002F8A14(self + 0xA4) != 0) {
+            if (src != 0 && (*(s32 *)(src + 8) & 0x200) && call_002F8A14(src, 0x208) != 0) {
+                call_002F8A14(src, 0x210);
+                call_002F8A14(*(u8 **)(self + 4), 0x210);
+            }
+        }
+    }
+    if (call_002F8A14(*(u8 **)(self + 4), 0x208) != 0 && self[0xA8] != 0) {
+        o = call_002F8A14(*(u8 **)(self + 4), 0x210);
+        *(u32 *)(o + 0x18) |= 0x100000;
+        to = o + 0xF0;
+        *(s32 *)(to + 0x4C) = *(s32 *)(self + 0x9C);
+        put_002F8A14((f32 *)(to + 0x20), (f32 *)(self + 0x70));
+        put_002F8A14((f32 *)(to + 0x2C), (f32 *)(self + 0x7C));
+        put_002F8A14((f32 *)(to + 0x38), (f32 *)(self + 0x88));
+        *(s32 *)(to + 0x44) = *(s32 *)(self + 0x94);
+        *(s32 *)(to + 0x48) = *(s32 *)(self + 0x98);
+        *(s32 *)(to + 0x50) = *(s32 *)(self + 0xA0);
+        *(s32 *)(to + 0x54) = *(s32 *)(self + 0xA4);
+        byte_002F8A14(to + 0x58, self[0xA8]);
+        byte_002F8A14(to + 0x59, self[0xA9]);
+        byte_002F8A14(to + 0x5A, self[0xAA]);
+        byte_002F8A14(to + 0x5B, self[0xAB]);
+        if (self + 0x50 != to) func_003B23C4__002F8A14(to, self + 0x50);
+    }
+    *(u16 *)(self + 0x1AE) |= 0x2000;
+    return *(s32 *)(self + 0x9C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F8A14", func_002F8A14);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 619/619 seeds, cover 0.99; arm 24/24 states, cover 0.75 (drafted by LLM) */

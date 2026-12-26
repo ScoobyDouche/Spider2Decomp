@@ -68,7 +68,171 @@ block_19:
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003626B4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *func_0034A930__00362824(s32, s32) __asm__("func_0034A930");
+extern "C" u8 *func_0034A9DC__00362824(s32, s32) __asm__("func_0034A9DC");
+extern "C" void func_00457D84__00362824(void *, s32) __asm__("func_00457D84");
+extern "C" void func_00457DD0__00362824(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00458394__00362824(void *, void *, void *) __asm__("func_00458394");
+extern "C" s32 func_005146C8__00362824(void *) __asm__("func_005146C8");
+extern "C" s32 func_0058B900__00362824(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00362824(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__00362824(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00362824(void *) __asm__("func_0058F980");
+extern "C" s32 D_005E244C__k __asm__("D_005E244C");
+extern "C" u8 D_00653A80__00362824[] __asm__("D_00653A80");
+extern "C" u8 D_00653A90__00362824[] __asm__("D_00653A90");
+extern "C" u8 D_00653AA0__00362824[] __asm__("D_00653AA0");
+extern "C" u8 D_00653AB0__00362824[] __asm__("D_00653AB0");
+extern "C" u8 D_00653AC0__00362824[] __asm__("D_00653AC0");
+extern "C" u8 D_00653AD0__00362824[] __asm__("D_00653AD0");
+extern "C" u8 D_00653AE0__00362824[] __asm__("D_00653AE0");
+extern "C" u8 D_00653AF8__00362824[] __asm__("D_00653AF8");
+extern "C" u8 D_00653B08__00362824[] __asm__("D_00653B08");
+extern "C" u8 D_00653B18__00362824[] __asm__("D_00653B18");
+extern "C" u8 D_00653B28__00362824[] __asm__("D_00653B28");
+extern "C" u8 D_00653B38__00362824[] __asm__("D_00653B38");
+extern "C" u8 D_00653B58__00362824[] __asm__("D_00653B58");
+extern "C" u8 D_00653B70__00362824[] __asm__("D_00653B70");
+extern "C" u8 D_00653B88__00362824[] __asm__("D_00653B88");
+extern "C" u8 D_00653BA0__00362824[] __asm__("D_00653BA0");
+extern "C" u8 D_00653BC0__00362824[] __asm__("D_00653BC0");
+extern "C" u8 D_00653BE0__00362824[] __asm__("D_00653BE0");
+extern "C" u8 D_00653C00__00362824[] __asm__("D_00653C00");
+extern "C" u8 D_00653C20__00362824[] __asm__("D_00653C20");
+extern "C" u8 D_00653C40__00362824[] __asm__("D_00653C40");
+extern "C" u8 D_00653C60__00362824[] __asm__("D_00653C60");
+extern "C" f32 D_00653C74__00362824 __asm__("D_00653C74");
+extern "C" f32 D_00653C78__00362824 __asm__("D_00653C78");
+extern "C" f32 D_00653C7C__00362824 __asm__("D_00653C7C");
+extern "C" f32 D_00653C80__00362824 __asm__("D_00653C80");
+extern "C" f32 D_00653C84__00362824 __asm__("D_00653C84");
+extern "C" f32 D_00653C88__00362824 __asm__("D_00653C88");
+extern "C" f32 D_00653C8C__00362824 __asm__("D_00653C8C");
+extern "C" f32 D_00653C90__00362824 __asm__("D_00653C90");
+extern "C" f32 D_00653C94__00362824 __asm__("D_00653C94");
+extern "C" f32 D_00653C98__00362824 __asm__("D_00653C98");
+
+static inline void with_00362824(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void scale_00362824(u8 *o, f32 x) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, f32))*(u32 *)(vt + 0xBC))(o + *(s16 *)(vt + 0xB8), x);
+}
+/* moves a widget up or down */
+static inline void shift_00362824(u8 *o, f32 by) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    f32 y = ((f32 (*)(void *))*(u32 *)(vt + 0x194))(o + *(s16 *)(vt + 0x190));
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x10C))(o + *(s16 *)(vt + 0x108), y + by);
+}
+/* a widget whose name ends in a number */
+static inline u8 *numbered_00362824(u8 *self, s32 *s, s32 *num, u8 *name, s32 n, s32 text) {
+    u8 *o;
+    func_00457D84__00362824(num, n);
+    func_00458394__00362824(s, name, num);
+    o = text ? func_0034A9DC__00362824(*(s32 *)(self + 0x69E8), s[0]) : func_0034A930__00362824(*(s32 *)(self + 0x69E8), s[0]);
+    return o;
+}
+static inline void done_00362824(s32 *s, s32 *num) {
+    func_00457DD0__00362824(s, 2);
+    func_00457DD0__00362824(num, 2);
+}
+static inline s32 find_00362824(s32 *key, s8 *name) {
+    s8 *c;
+    s32 i;
+    u32 h;
+    for (i = 7; i >= 0; i--) key[i] = 0;
+    for (c = name; *c != 0; c++) {
+        h = (u32)key[0] << 5 | (u32)key[0] >> 27;
+        key[0] = h ^ (func_0058B900__00362824(*c) ? func_0058B948__00362824(*c) : *c);
+    }
+    func_0058C688__00362824(key + 1, name, 27);
+    func_0058F980__00362824(key + 1);
+    return func_005146C8__00362824(key);
+}
+/* finds the widgets of the upgrade store */
+extern "C" void func_00362824(u8 *self) {
+    struct { s32 s[4], a[4], b[4]; } f __attribute__((aligned(16)));
+    u8 **frame = (u8 **)(self + 0x69FC), **small = (u8 **)(self + 0x6A48), **line = (u8 **)(self + 0x6A74);
+    u8 **w = (u8 **)(self + 0x6A80);
+    s32 *count = (s32 *)(self + 0x6780);
+    s32 i, j;
+
+#define ART(name) func_0034A930__00362824(*(s32 *)(self + 0x69E8), (s32)name)
+#define TEXT(name) func_0034A9DC__00362824(*(s32 *)(self + 0x69E8), (s32)name)
+    for (i = 0; i < 5; i++) {
+        frame[i] = numbered_00362824(self, f.s, f.a, D_00653A80__00362824, i + 1, 0);
+        done_00362824(f.s, f.a);
+        frame[i + 5] = numbered_00362824(self, f.s, f.b, D_00653A90__00362824, i + 1, 0);
+        done_00362824(f.s, f.b);
+        if (i != 4) {
+            frame[i + 10] = numbered_00362824(self, f.s, f.a, D_00653AA0__00362824, i + 1, 0);
+            done_00362824(f.s, f.a);
+        }
+        if (i < 3) {
+            line[i] = numbered_00362824(self, f.s, f.a, D_00653AB0__00362824, i + 1, 1);
+            done_00362824(f.s, f.a);
+        }
+    }
+    *(u8 **)(self + 0x6A34) = ART(D_00653AC0__00362824);
+    *(u8 **)(self + 0x6A38) = ART(D_00653AD0__00362824);
+    for (i = 0; i < 16; i++) with_00362824(frame[i], 0x98, 0);
+    for (i = 0; i < 3; i++) with_00362824(line[i], 0x1E0, 0);
+    if (D_005E244C__k == 5) scale_00362824(line[0], D_00653C74__00362824);
+    *(u8 **)(self + 0x6A3C) = ART(D_00653AE0__00362824);
+    *(u8 **)(self + 0x6A40) = ART(D_00653AF8__00362824);
+    *(u8 **)(self + 0x6A44) = ART(D_00653B08__00362824);
+    for (i = 0; i < 11; i++) {
+        small[i] = numbered_00362824(self, f.s, f.a, i < 9 ? D_00653B18__00362824 : D_00653B28__00362824, i + 1, 0);
+        done_00362824(f.s, f.a);
+    }
+    w[0] = TEXT(D_00653B38__00362824);
+    w[1] = TEXT(D_00653B58__00362824);
+    w[2] = TEXT(D_00653B70__00362824);
+    w[3] = TEXT(D_00653B88__00362824);
+    w[4] = TEXT(D_00653BA0__00362824);
+    w[5] = TEXT(D_00653BC0__00362824);
+    w[6] = TEXT(D_00653BE0__00362824);
+    w[7] = TEXT(D_00653C00__00362824);
+    w[8] = TEXT(D_00653C20__00362824);
+    w[9] = TEXT(D_00653C40__00362824);
+    with_00362824(w[7], 0xA8, 0);
+    scale_00362824(w[7], D_00653C78__00362824);
+    with_00362824(w[8], 0xA8, 0);
+    scale_00362824(w[8], D_00653C78__00362824);
+    scale_00362824(w[6], D_00653C80__00362824);
+    with_00362824(w[6], 0xA0, 0x100);
+    with_00362824(w[9], 0xA0, 0x100);
+    shift_00362824(w[6], -D_00653C7C__00362824);
+    shift_00362824(w[9], -D_00653C7C__00362824);
+    if (D_005E244C__k == 4) scale_00362824(w[2], D_00653C84__00362824);
+    if (D_005E244C__k == 3) scale_00362824(w[2], D_00653C74__00362824);
+    if (D_005E244C__k == 2) scale_00362824(w[2], D_00653C88__00362824);
+    shift_00362824(w[2], D_00653C8C__00362824);
+    shift_00362824(line[0], D_00653C8C__00362824);
+    shift_00362824(line[1], D_00653C90__00362824);
+    shift_00362824(line[2], D_00653C94__00362824);
+    *(s32 *)(self + 0x69F8) = find_00362824(f.s, (s8 *)D_00653C60__00362824);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < count[i]; j++) {
+            u8 *item = self + 0x68 + i * 0x19C8 + j * 0x2C;
+            s8 *name = *(s8 **)item;
+            *(s32 *)(item + 0x20) = name != 0 ? find_00362824(f.s, name) : *(s32 *)(self + 0x69F8);
+        }
+    }
+    with_00362824(w[0], 0xE8, 0x3B);
+    with_00362824(w[7], 0xE8, 0x45);
+    {
+        u8 *o = w[9], *vt = *(u8 **)(o + 0x4C);
+        ((void (*)(void *, s32, s32, f32))*(u32 *)(vt + 0x28C))(o + *(s16 *)(vt + 0x288), 0x46, 0x1E0, D_00653C98__00362824);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00362824);
+#endif
 
 extern "C" M2C_UNK func_00350984__00363200(void *, s32, s32, s32, s32, s32) __asm__("func_00350984");
 extern "C" s32 func_00364E4C__00363200(s32) __asm__("func_00364E4C");

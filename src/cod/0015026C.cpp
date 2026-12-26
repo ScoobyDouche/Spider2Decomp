@@ -105,7 +105,172 @@ extern "C" void func_00150438(void) {
     func_0014BD54();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" s32 func_0010B8E4__00150454(void *, s32) __asm__("func_0010B8E4");
+extern "C" void func_0030AD58__00150454(void *) __asm__("func_0030AD58");
+extern "C" void func_003FC198__00150454(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__00150454(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_0040FD8C__00150454(void *) __asm__("func_0040FD8C");
+extern "C" f32 func_00584030__00150454(f32) __asm__("func_00584030");
+extern "C" s32 D_005DF898__00150454 __asm__("D_005DF898");
+extern "C" f32 D_00629CA0__00150454 __asm__("D_00629CA0");
+extern "C" f32 D_00629CA4__00150454 __asm__("D_00629CA4");
+extern "C" f32 D_00629CA8__00150454 __asm__("D_00629CA8");
+extern "C" f32 D_00629CAC__00150454 __asm__("D_00629CAC");
+extern "C" f32 D_00629CB0__00150454 __asm__("D_00629CB0");
+extern "C" f32 D_006812E8__00150454 __asm__("D_006812E8");
+extern "C" f32 D_006817B8__00150454[] __asm__("D_006817B8");
+extern "C" f32 D_006817C8__00150454[] __asm__("D_006817C8");
+
+struct Ray_00150454 {
+    f32 from[3], to[3], hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, d, e, f;
+    s8 g[4];
+    s32 pad[3];
+};
+static inline u8 *mine_00150454(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_00150454(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00150454(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline void put_00150454(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00150454(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00150454(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00150454(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00150454(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+static inline void unit_00150454(f32 *v) {
+    f32 n = dot_00150454(v, v);
+    if (D_00629CAC__00150454 < n) times_00150454(v, v, EE_RSQRT(D_00629CA0__00150454, n));
+}
+static inline void aim_00150454(Ray_00150454 *r, f32 *from, f32 *to) {
+    put_00150454(r->from, from);
+    put_00150454(r->to, to);
+    r->g[0] = 0;
+    r->g[1] = 0;
+    r->g[2] = 0;
+    r->g[3] = 0;
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    r->e = 0;
+    r->f = 0;
+    put_00150454(r->normal, D_006817B8__00150454);
+    put_00150454(r->hit, D_006817C8__00150454);
+    put_00150454(r->hit2, D_006817C8__00150454);
+    put_00150454(r->normal2, D_006817B8__00150454);
+}
+/* picks a camera spot beside whoever is near, on one side or the other */
+extern "C" void func_00150454(u8 *self) {
+    struct {
+        f32 way[4], ahead[4], off[4], face[4], back[4], spot[4], v[4], side[4];
+        Ray_00150454 one, two;
+        s32 id;
+        f32 *old;
+        s32 pad[2];
+    } f __attribute__((aligned(16)));
+    f32 *aim = (f32 *)(self + 0x54);
+    u8 *link, *me, *it;
+    f32 a, b, *m;
+
+    f.old = (f32 *)(self + 0x90);
+    if (func_0010B8E4__00150454(mine_00150454(self, 0x60), 0x16) == 0) {
+        if ((s8)self[0x8C] != 0) {
+            put_00150454(aim, f.old);
+            self[0x8C] = 0;
+            if (*(u8 **)(self + 0x88) != 0) *(f32 *)(*(u8 **)(self + 0x88) + 0x14) = D_00629CA0__00150454;
+        }
+        return;
+    }
+    link = *(u8 **)(*(u8 **)(mine_00150454(self, 0x60) + 0x34) + 0x10C);
+    mine_00150454(self, 0x60);
+    while (link != 0) {
+        if (D_005DF898__00150454 == 0) {
+            D_006812E8__00150454 = func_00584030__00150454(D_00629CA8__00150454);
+            D_005DF898__00150454 = 1;
+        }
+        m = place_00150454(mine_00150454(self, 0x68));
+        sub_00150454(f.way, m + 12, (f32 *)(link + 0x10));
+        unit_00150454(f.way);
+        f.id = *(s32 *)(link + 0x38);
+        it = func_0040FD8C__00150454(&f.id);
+        put_00150454(f.ahead, place_00150454(it) + 8);
+        unit_00150454(f.ahead);
+        put_00150454(f.face, (f32 *)(link + 0x10));
+        m = place_00150454(mine_00150454(self, 0x68));
+        sub_00150454(f.off, f.face, m + 12);
+        unit_00150454(f.off);
+        put_00150454(f.face, place_00150454(mine_00150454(self, 0x68)) + 8);
+        unit_00150454(f.face);
+        f.back[0] = -f.face[0];
+        f.back[1] = -f.face[1];
+        f.back[2] = -f.face[2];
+        a = dot_00150454(f.face, f.off);
+        b = dot_00150454(f.back, f.off);
+        if ((s8)self[0x8C] == 0) {
+            if (D_006812E8__00150454 < a) self[0x8D] = 1;
+            else if (D_006812E8__00150454 < b) self[0x8E] = 1;
+        } else if ((s8)self[0x8E] != 0) {
+            self[0x8E] = 0.0f < b;
+        } else if ((s8)self[0x8D] != 0) {
+            self[0x8D] = 0.0f < a;
+        }
+        if ((self[0x8E] != 0 || self[0x8D] != 0) && 0.0f < dot_00150454(f.ahead, f.way)) {
+            me = mine_00150454(self, 0x68);
+            m = place_00150454(me);
+            times_00150454(f.v, f.ahead, *(f32 *)(link + 0x34));
+            if (self[0x8D] != 0) {
+                sub_00150454(f.spot, m + 12, f.v);
+                times_00150454(f.side, place_00150454(it), D_00629CA4__00150454);
+                sub_00150454(f.spot, f.spot, f.side);
+            } else {
+                add_00150454(f.spot, m + 12, f.v);
+                times_00150454(f.side, place_00150454(it), D_00629CA4__00150454);
+                add_00150454(f.spot, f.spot, f.side);
+            }
+            aim_00150454(&f.one, place_00150454(it) + 12, f.spot);
+            if (func_003FC2C8__00150454(&f.one, 1, 0, 0) != 0) {
+                add_00150454(f.v, f.one.normal, f.one.normal);
+                add_00150454(f.spot, f.one.hit, f.v);
+            }
+            put_00150454(f.old, aim);
+            put_00150454(aim, f.spot);
+            aim_00150454(&f.two, place_00150454(mine_00150454(self, 0x68)) + 12, f.spot);
+            self[0x8C] = 1;
+            if (*(u8 **)(self + 0x88) != 0) *(f32 *)(*(u8 **)(self + 0x88) + 0x14) = D_00629CB0__00150454;
+            func_003FC198__00150454(&f.two);
+            func_003FC198__00150454(&f.one);
+        }
+        link = *(u8 **)link;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0015026C", func_00150454);
+#endif
 
 extern "C" f32 func_00150E54(void *arg0) { f32 b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x50); f32 a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), f32 *, 0xC); return a * b; }
 
