@@ -3297,7 +3297,151 @@ extern "C" void func_0019A1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     M2C_FIELD(arg0, s8 *, 0x14C) = 1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void func_003B239C__0019A268(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0019A268(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_00457AB0__0019A268(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0019A268(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_003B2608__0019A268(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__0019A268(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_002FA2C4__0019A268(void *, s32, s32) __asm__("func_002FA2C4");
+extern "C" s32 func_0012A874__0019A268(s32) __asm__("func_0012A874");
+extern "C" s32 func_0058E6C8__0019A268(void) __asm__("func_0058E6C8");
+extern "C" void func_0012AD2C__0019A268(s32, void *, s32, void *, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
+extern "C" void *func_0040FD50__0019A268(void *) __asm__("func_0040FD50");
+extern "C" u8 *func_004100D4__0019A268(void *) __asm__("func_004100D4");
+extern "C" void func_002FB0C8__0019A268(void *) __asm__("func_002FB0C8");
+extern "C" void func_00303644__0019A268(void *, s32) __asm__("func_00303644");
+extern "C" void *func_00324558__0019A268(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_0030C0D0__0019A268(void *, void *) __asm__("func_0030C0D0");
+extern "C" void func_0044A650__0019A268(void *, void *, void *, f32) __asm__("func_0044A650");
+extern "C" void func_0030B168__0019A268(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0019A268(void *) __asm__("func_0030B1E4");
+extern "C" void func_001A08B0__0019A268(void *, s32, f32) __asm__("func_001A08B0");
+extern "C" s32 func_001A2C20__0019A268(void *) __asm__("func_001A2C20");
+extern "C" u8 D_0062BE50__0019A268[] __asm__("D_0062BE50");
+extern "C" u8 D_0062BE60__0019A268[] __asm__("D_0062BE60");
+extern "C" u8 D_0062BE68__0019A268[] __asm__("D_0062BE68");
+extern "C" u8 D_0062BE78__0019A268[] __asm__("D_0062BE78");
+extern "C" u8 D_0062BE88__0019A268[] __asm__("D_0062BE88");
+extern "C" f32 D_0062BE94__0019A268 __asm__("D_0062BE94");
+extern "C" f32 D_0062BE98__0019A268 __asm__("D_0062BE98");
+extern "C" f32 D_0062BE9C__0019A268 __asm__("D_0062BE9C");
+extern "C" f32 D_0062BEA0__0019A268 __asm__("D_0062BEA0");
+extern "C" f32 D_0062BEA4__0019A268 __asm__("D_0062BEA4");
+extern "C" f32 D_0062BEA8__0019A268 __asm__("D_0062BEA8");
+extern "C" f32 D_0062BEAC__0019A268 __asm__("D_0062BEAC");
+extern "C" f32 D_0062BEB0__0019A268 __asm__("D_0062BEB0");
+extern "C" f32 D_0062BEB4__0019A268 __asm__("D_0062BEB4");
+extern "C" f32 D_0062BEB8__0019A268 __asm__("D_0062BEB8");
+extern "C" s32 D_005DFAE4__0019A268 __asm__("D_005DFAE4");
+extern "C" s32 D_005DFAE8__0019A268 __asm__("D_005DFAE8");
+extern "C" s32 D_005DFAEC__0019A268 __asm__("D_005DFAEC");
+extern "C" u64 D_006815F8__0019A268[] __asm__("D_006815F8");
+extern "C" u64 D_00681618__0019A268[] __asm__("D_00681618");
+extern "C" u64 D_00681638__0019A268[] __asm__("D_00681638");
+extern "C" f32 D_006817C8__0019A268[] __asm__("D_006817C8");
+
+static inline u8 *ask_0019A268(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 voice_0019A268(u8 *o) { return *(s32 *)(ask_0019A268(o, 0x210) + 0x38); }
+static inline void say_0019A268(u8 *o, s32 *made, u64 *key, u8 *name, f32 *loud, f32 *rest) {
+    if (*made == 0) {
+        func_003B2608__0019A268(key, name, 0x18);
+        *made = 1;
+    }
+    func_0012AD2C__0019A268(voice_0019A268(o), key, -1, 0, *loud, *rest, *rest, *rest, *rest, *rest);
+}
+/* now and then, once the wait at 0x188 is over */
+static inline void murmur_0019A268(u8 *o, u8 *v, s32 *made, u64 *key, u8 *name, f32 *step, f32 *under, f32 *rest, f32 *loud) {
+    if (func_0012A874__0019A268(voice_0019A268(o)) != 0) return;
+    if (!(*(f32 *)(v + 0x188) <= 0.0f)) return;
+    if ((f32)func_0058E6C8__0019A268() * *step < *under) say_0019A268(o, made, key, name, loud, rest);
+}
+extern "C" void func_0019A268(u8 *self, u8 *v) {
+    struct {
+        s32 heard[24];              /* a copy of the mind's record at 0x50; the target handle sits at its 0x50 */
+        f32 a[4];
+        f32 b[8];
+        f32 m[16];
+    } f __attribute__((aligned(16)));
+    u8 *mind = ask_0019A268(self, 0x220);
+    s32 *from;
+    u8 *t;
+    u8 *p;
+    f32 *to;
+    f32 x;
+    s32 i, n;
+
+    func_003B239C__0019A268(f.heard);
+    from = (s32 *)(mind + 0x50);
+    for (i = 8; i < 22; i++) f.heard[i] = from[i];
+    for (i = 0; i < 4; i++) ((u8 *)f.heard)[0x58 + i] = ((u8 *)from)[0x58 + i];
+    if (from != f.heard) func_003B23C4__0019A268(f.heard, from);
+    if (*(s8 *)(v + 0x1E8) != 0) {
+        func_00457AB0__0019A268(f.a, D_0062BE50__0019A268, -1);
+        t = ask_0019A268(self, 0x210);
+        func_003B2608__0019A268(f.b, *(void **)f.a, 1);
+        func_00106CC4__0019A268(t, f.b, 0xE, 0x809, 0, 0, 0, 0, 1);
+        *(s32 *)(ask_0019A268(self, 0x220) + 0x9C) = 1;
+        if (*(s32 *)(ask_0019A268(self, 0x220) + 0x178) < 0x32) func_002FA2C4__0019A268(ask_0019A268(self, 0x220), 0x3E8, 0);
+        murmur_0019A268(self, v, &D_005DFAE4__0019A268, D_006815F8__0019A268, D_0062BE60__0019A268, &D_0062BE94__0019A268, &D_0062BE98__0019A268, &D_0062BE9C__0019A268, &D_0062BEA0__0019A268);
+        func_00457DD0__0019A268(f.a, 2);
+        return;
+    }
+    if (func_0040FD50__0019A268(f.heard + 20) == 0) {
+        murmur_0019A268(self, v, &D_005DFAEC__0019A268, D_00681638__0019A268, D_0062BE88__0019A268, &D_0062BE94__0019A268, &D_0062BE98__0019A268, &D_0062BE9C__0019A268, &D_0062BEA0__0019A268);
+        return;
+    }
+    t = func_004100D4__0019A268(v + 0x16C);
+    if ((u8 *)func_0040FD50__0019A268(f.heard + 20) == t) {
+        *(s32 *)(ask_0019A268(self, 0x220) + 0x9C) = 0;
+        func_002FB0C8__0019A268(ask_0019A268(t, 0x230));
+        to = (f32 *)(ask_0019A268(t, 0x230) + 0x2C);
+        to[0] = D_006817C8__0019A268[0];
+        to[1] = D_006817C8__0019A268[1];
+        to[2] = D_006817C8__0019A268[2];
+        func_00303644__0019A268(ask_0019A268(t, 0x230), 0);
+        func_003B239C__0019A268(f.a);
+        func_003B2608__0019A268(f.a, D_0062BE68__0019A268, 0x2C);
+        func_0030C0D0__0019A268(t, func_00324558__0019A268(self, f.a, 1));
+        f.a[0] = D_0062BEA8__0019A268;
+        f.a[1] = D_0062BEAC__0019A268;
+        f.a[2] = D_0062BEB0__0019A268;
+        f.b[0] = D_0062BEB4__0019A268;
+        f.b[1] = 0.0f;
+        f.b[2] = D_0062BEB8__0019A268;
+        func_0044A650__0019A268(f.m, f.a, f.b, D_0062BEA0__0019A268);
+        to = *(f32 **)(t + 0xC);
+        for (i = 0; i < 16; i++) to[i] = f.m[i];
+        func_0030B168__0019A268(t, 0);
+        func_0030B1E4__0019A268(t);
+        ask_0019A268(t, 0x58);
+        *(u8 *)(v + 0x1E9) = 1;
+        x = (f32)func_0058E6C8__0019A268() * D_0062BEA4__0019A268 - D_0062BEA0__0019A268;
+        x = *(f32 *)(v + 0x128) + *(f32 *)(v + 0x12C) * x;
+        n = func_0058E6C8__0019A268();
+        n = (s32)((f32)*(s32 *)(v + 0x130) + (f32)*(s32 *)(v + 0x134) * ((f32)n * D_0062BEA4__0019A268 - D_0062BEA0__0019A268));
+        func_001A08B0__0019A268(v, n, x);
+        return;
+    }
+    if (func_001A2C20__0019A268(v) != 0) return;
+    *(s32 *)(ask_0019A268(self, 0x220) + 0x9C) = 0;
+    p = ask_0019A268(self, 0x220);
+    p[0xAB] = 1;
+    p[0xAA] = 1;
+    ask_0019A268(self, 0x220)[0xA8] = 0;
+    if (func_0012A874__0019A268(voice_0019A268(self)) != 0) return;
+    say_0019A268(self, &D_005DFAE8__0019A268, D_00681618__0019A268, D_0062BE78__0019A268, &D_0062BEA0__0019A268, &D_0062BE9C__0019A268);
+    x = (f32)func_0058E6C8__0019A268() * D_0062BEA4__0019A268 - D_0062BEA0__0019A268;
+    *(f32 *)(v + 0x15C) = *(f32 *)(v + 0x160) + *(f32 *)(v + 0x164) * x;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_0019A268);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001937C8", D_0062BE68);
 

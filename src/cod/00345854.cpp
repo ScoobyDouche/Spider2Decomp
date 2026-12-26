@@ -1,7 +1,180 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 306/306 seeds, cover 0.79; arm 24/24 states, cover 0.20 (drafted by LLM) */
+extern "C" u8 D_00651A90__00345854[] __asm__("D_00651A90");
+extern "C" u8 D_0064A100__00345854[] __asm__("D_0064A100");
+extern "C" f32 D_00651BC0__00345854 __asm__("D_00651BC0");
+extern "C" f32 D_00651BC4__00345854 __asm__("D_00651BC4");
+extern "C" s32 func_0058B900__00345854(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00345854(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__00345854(u8 *, u8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00345854(u8 *) __asm__("func_0058F980");
+extern "C" void func_003426D4__00345854(u8 *, u8 *, u8 *, u8 *) __asm__("func_003426D4");
+
+extern "C" f32 func_00345854(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s64 frame[14];
+    u8 *sp = (u8 *)frame;
+    u8 *self = (u8 *)arg0;
+    u8 *state;
+    u8 *entry;
+    u8 *str;
+    u8 *p;
+    u8 *manager;
+    u8 *item;
+    u8 *obj;
+    u8 *vt;
+    u8 *data;
+    u8 *bits;
+    u32 hash;
+    u32 rotated;
+    u32 count;
+    u32 n;
+    s32 i;
+    s32 j;
+    s32 index;
+    s32 ch;
+    f32 duration;
+    f32 threshold;
+    f32 fallback;
+    f32 value;
+    f32 diff;
+
+    *(s32 *)(sp + 0x64) = arg2;
+    *(s32 *)(sp + 0x68) = arg3;
+    state = *(u8 **)(*(u8 **)(self + 0x7C) + 0x0C);
+
+    for (i = 3; i >= 0; --i)
+        *(s64 *)(sp + i * 8) = 0;
+
+    entry = D_00651A90__00345854;
+    for (i = 0; i < 10; ++i, entry += 8) {
+        if (*(s32 *)(entry + 0x00) != (arg1 & 0xFFFF))
+            continue;
+
+        str = *(u8 **)(entry + 0x04);
+        for (j = 3; j >= 0; --j)
+            *(s64 *)(sp + 0x20 + j * 8) = 0;
+
+        *(u32 *)(sp + 0x20) = 0;
+        p = str;
+        while (*(s8 *)p != 0) {
+            hash = *(u32 *)(sp + 0x20);
+            rotated = (hash << 5) | (hash >> 27);
+            if (func_0058B900__00345854(*(s8 *)p))
+                ch = func_0058B948__00345854(*(s8 *)p);
+            else
+                ch = *(s8 *)p;
+            *(u32 *)(sp + 0x20) = rotated ^ (u32)ch;
+            ++p;
+        }
+
+        func_0058C688__00345854(sp + 0x24, str, 0x1B);
+        func_0058F980__00345854(sp + 0x24);
+
+        for (j = 0; j < 4; ++j)
+            *(s64 *)(sp + j * 8) = *(s64 *)(sp + 0x20 + j * 8);
+        break;
+    }
+
+    if (i == 10)
+        return D_00651BC0__00345854;
+
+    *(s32 *)(sp + 0x20) = 0;
+    manager = *(u8 **)(state + 0x30);
+    str = D_0064A100__00345854;
+
+    for (i = 3; i >= 0; --i)
+        *(s64 *)(sp + 0x40 + i * 8) = 0;
+
+    *(u32 *)(sp + 0x40) = 0;
+    p = str;
+    while (*(s8 *)p != 0) {
+        hash = *(u32 *)(sp + 0x40);
+        rotated = (hash << 5) | (hash >> 27);
+        if (func_0058B900__00345854(*(s8 *)p))
+            ch = func_0058B948__00345854(*(s8 *)p);
+        else
+            ch = *(s8 *)p;
+        *(u32 *)(sp + 0x40) = rotated ^ (u32)ch;
+        ++p;
+    }
+
+    func_0058C688__00345854(sp + 0x44, str, 0x1B);
+    func_0058F980__00345854(sp + 0x44);
+    func_003426D4__00345854(manager, sp + 0x20, sp + 0x40, sp);
+
+    if (*(s32 *)(sp + 0x20) == 0)
+        return D_00651BC0__00345854;
+
+    manager = *(u8 **)(state + 0x30);
+    item = *(u8 **)(manager + 0x8C);
+    *(u8 **)(sp + 0x60) = *(u8 **)(state + 0x5C);
+
+    for (i = 0; i < *(s32 *)(manager + 0x88); ++i, item += 0x30) {
+        obj = *(u8 **)(item + 0x20);
+        vt = *(u8 **)obj;
+        ((void (*)(void *, u8 *))*(u32 *)(vt + 0x94))(
+            obj + *(s16 *)(vt + 0x90), sp + 0x60);
+
+        for (j = 0; j < *(s32 *)(item + 0x28); ++j) {
+            bits = *(u8 **)(state + 0x60);
+            index = (s32)((u32)*(s32 *)(item + 0x24) + (u32)j);
+
+            if (*(s32 *)(bits + (index / 32) * 4) &
+                (1U << (index & 0x1F))) {
+                if (*(u8 **)(sp + 0x24) == item &&
+                    *(s32 *)(sp + 0x28) == j) {
+                    data = *(u8 **)(sp + 0x60);
+                    goto found;
+                }
+
+                obj = *(u8 **)(item + 0x20);
+                vt = *(u8 **)obj;
+                ((void (*)(void *, u8 *))*(u32 *)(vt + 0x9C))(
+                    obj + *(s16 *)(vt + 0x98), sp + 0x60);
+            }
+        }
+    }
+
+    data = 0;
+
+found:
+    if (data == 0)
+        return D_00651BC0__00345854;
+
+    count = (u32)*(s32 *)(data + 0x00);
+    if (count == 0)
+        return D_00651BC0__00345854;
+
+    if (*(s32 *)(sp + 0x68) != 0)
+        return *(f32 *)(data + 0x04);
+
+    duration = *(f32 *)(state + 0x38);
+    threshold = *(f32 *)(self + 0x84) * duration + D_00651BC4__00345854;
+    fallback = 0.0f;
+    p = data + 0x04;
+
+    for (n = 0; n < count; ++n, p += 4) {
+        value = *(f32 *)p;
+        diff = value - threshold;
+        if (!(diff < 0.0f))
+            return diff;
+
+        if (*(s32 *)(sp + 0x64) != 0 && fallback == 0.0f)
+            fallback = value + (duration - threshold);
+    }
+
+    if (fallback != 0.0f)
+        return fallback;
+
+    return D_00651BC0__00345854;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00345854", func_00345854);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0__00345C74(void *, s32) __asm__("func_003C7EF0");
 extern "C" M2C_UNK D_00651C90__00345C74 __asm__("D_00651C90");

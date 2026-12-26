@@ -295,7 +295,126 @@ INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A7790);
 extern "C" void func_003A78B8(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.89 (structured inputs) */
+extern "C" u8 *func_0040FEB8__003A78C0(void *) __asm__("func_0040FEB8");
+extern "C" void func_0030B168__003A78C0(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__003A78C0(void *) __asm__("func_0030B1E4");
+extern "C" void func_00314594__003A78C0(void *, f32) __asm__("func_00314594");
+extern "C" void func_003D89B8__003A78C0(s32) __asm__("func_003D89B8");
+extern "C" s32 func_003108AC__003A78C0(void *) __asm__("func_003108AC");
+extern "C" void func_0031DE24__003A78C0(void *) __asm__("func_0031DE24");
+extern "C" s32 func_003A8EE4__003A78C0(void *, void *) __asm__("func_003A8EE4");
+extern "C" s32 D_005E2728__003A78C0 __asm__("D_005E2728");
+extern "C" u8 ***D_005E195C__003A78C0 __asm__("D_005E195C");
+extern "C" u8 *D_005E2710__003A78C0 __asm__("D_005E2710");
+extern "C" f32 D_00685CC0__003A78C0[] __asm__("D_00685CC0");
+extern "C" u8 D_005DECF8__003A78C0[] __asm__("D_005DECF8");
+extern "C" f32 D_0065A7A4__003A78C0 __asm__("D_0065A7A4");
+extern "C" f32 D_0065A7A8__003A78C0 __asm__("D_0065A7A8");
+
+static inline u8 *ask_003A78C0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline f32 world_003A78C0(void) {
+    f32 *w = (f32 *)(D_005E2710__003A78C0 + 0x1A4);
+    return w[0] * w[1] * w[2];
+}
+/* how fast time runs for o: the world's rate, unless its own clock overrides or scales it */
+static inline f32 rate_003A78C0(u8 *o, f32 *one) {
+    u8 *c;
+    s32 kind, own;
+    f32 r;
+    if (ask_003A78C0(o, 0x1F8) == 0) return world_003A78C0();
+    c = ask_003A78C0(o, 0x200);
+    kind = *(s32 *)(c + 0x2C);
+    own = *(s32 *)(c + 0x30);
+    own = own != 0 && own != 2;
+    if (kind == 1) r = *(f32 *)(c + 0xC);
+    else if (kind == 0) r = world_003A78C0();
+    else if (kind == 2) r = world_003A78C0() * *(f32 *)(c + 0xC);
+    else return own ? *(f32 *)(c + 0x10) : *one;
+    return own ? r * *(f32 *)(c + 0x10) : r;
+}
+extern "C" void func_003A78C0(u8 *self, f32 dt) {
+    s32 many;
+    u8 *late[203];
+    u8 **p;
+    u8 **end;
+    u8 *vt;
+    s32 i;
+
+    D_005E2728__003A78C0 = 0;
+    many = 0;
+    {
+        u8 **q = *(u8 ***)(self + 0x28);
+        u8 **last = *(u8 ***)(self + 0x2C);
+        if (D_005E195C__003A78C0 != 0) {
+            end = D_005E195C__003A78C0[1];
+            for (p = D_005E195C__003A78C0[0]; p != end; p++) {
+                u8 *e = *p;
+                u8 *o;
+                f32 *to;
+                if (*(s32 *)(e + 4) <= 0) continue;
+                o = func_0040FEB8__003A78C0(e + 8);
+                if (o == 0) continue;
+                to = *(f32 **)(o + 0xC);
+                for (i = 0; i < 16; i++) to[i] = D_00685CC0__003A78C0[i];
+                func_0030B168__003A78C0(o, 0);
+                func_0030B1E4__003A78C0(o);
+                ask_003A78C0(o, 0x58);
+                ask_003A78C0(o, 0x520);
+                vt = *(u8 **)o;
+                if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x46C))(o + *(s16 *)(vt + 0x468), 0) != 0) {
+                    vt = *(u8 **)o;
+                    ((void (*)(void *, s32, s32, s32, s32, f32, f32))*(u32 *)(vt + 0x44C))(o + *(s16 *)(vt + 0x448), 0, *(s32 *)e, 0x205, -1, 0.0f, D_0065A7A4__003A78C0);
+                }
+                func_00314594__003A78C0(o, dt * rate_003A78C0(o, &D_0065A7A8__003A78C0));
+            }
+        }
+        for (; q != last; q++) {
+            u8 *h = *q;
+            u8 *o;
+            s32 on;
+            f32 r;
+            if (h == 0) continue;
+            func_003D89B8__003A78C0(*(s32 *)(*(u8 **)h + 0x38));
+            o = *(u8 **)h;
+            if ((*(s32 *)(o + 0x68) & 1) || *(s32 *)(o + 0x64) < 0 || func_003108AC__003A78C0(o) == 0) continue;
+            o = *(u8 **)h;
+            if (*(s32 *)(o + 4) & 1) continue;
+            if (ask_003A78C0(o, 0x208) != 0) {
+                u8 *c = ask_003A78C0(*(u8 **)h, 0x210);
+                if (c != 0 && *(u8 **)(c + 0x14) == D_005DECF8__003A78C0) continue;
+            }
+            if (ask_003A78C0(*(u8 **)h, 0xC0) != 0 && *(s32 *)(*(u8 **)h + 0xE4) != 0) {
+                func_0031DE24__003A78C0(*(u8 **)h);
+                continue;
+            }
+            on = func_003A8EE4__003A78C0(self, *(u8 **)h);
+            if (on == 0 && ask_003A78C0(*(u8 **)h, 0x208) == 0) continue;
+            if (ask_003A78C0(*(u8 **)h, 0x228) != 0 && (*(s32 *)(ask_003A78C0(*(u8 **)h, 0x230) + 0xC) & 0x80000)) continue;
+            vt = *(u8 **)(h + 8);
+            o = h + *(s16 *)(vt + 0x48);
+            r = dt * rate_003A78C0(*(u8 **)h, &D_0065A7A8__003A78C0);
+            ((void (*)(void *, s32, s32, f32))*(u32 *)(vt + 0x4C))(o, on ^ 1, 0, r);
+            if (on == 0) late[many++] = h;
+        }
+    }
+    for (i = 0; i < many; i++) {
+        u8 *h = late[i];
+        u8 *o;
+        f32 r;
+        vt = *(u8 **)(h + 8);
+        o = h + *(s16 *)(vt + 0x40);
+        r = dt * rate_003A78C0(*(u8 **)h, &D_0065A7A8__003A78C0);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0x44))(o, r);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003A5B04", func_003A78C0);
+#endif
 
 extern "C" M2C_UNK func_00306C84(f32);
 extern "C" M2C_UNK func_0031E954(f32);

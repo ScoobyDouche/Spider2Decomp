@@ -109,7 +109,162 @@ LAB_003cfc38:
 INCLUDE_ASM("asm/nonmatchings/cod/003CFA94", func_003CFB0C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_0030AD58__003CFCA8(void *) __asm__("func_0030AD58");
+extern "C" f32 *func_0031B94C__003CFCA8(void *, void *) __asm__("func_0031B94C");
+extern "C" s32 func_003DCEF8__003CFCA8(void *, void *, void *, f32) __asm__("func_003DCEF8");
+extern "C" s32 func_003DC914__003CFCA8(void *, void *, void *, void *) __asm__("func_003DC914");
+extern "C" s32 func_00433304__003CFCA8(void *, void *, void *, void *) __asm__("func_00433304");
+extern "C" s32 func_00314ECC__003CFCA8(void *, s32) __asm__("func_00314ECC");
+extern "C" s32 func_003CFB0C__003CFCA8(void *, s32) __asm__("func_003CFB0C");
+
+static inline s32 ask_003CFCA8(u8 *o, u8 *vt, s32 slot) {
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline f32 askf_003CFCA8(u8 *o, u8 *vt, s32 slot) {
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void askv_003CFCA8(f32 *to, u8 *o, u8 *vt, s32 slot) {
+    ((void (*)(void *, void *))*(u32 *)(vt + slot + 4))(to, o + *(s16 *)(vt + slot));
+}
+static inline u8 *form_003CFCA8(u8 *self) { return (u8 *)ask_003CFCA8(self, *(u8 **)self, 0x3D8); }
+static inline s32 kind_003CFCA8(u8 *form) { return ask_003CFCA8(form, *(u8 **)(form + 0xC), 0x60); }
+static inline f32 *matrix_003CFCA8(u8 *self, void *when) {
+    if (when != 0) return func_0031B94C__003CFCA8(when, self);
+    if (*(s32 *)(self + 8) & 0x10000000) func_0030AD58__003CFCA8(self);
+    return *(f32 **)(self + 0x30);
+}
+/* p in m's own space; gap keeps the offset from its origin */
+static inline void local_003CFCA8(f32 *to, f32 *gap, f32 *p, f32 *m) {
+    f32 x, y, z;
+    gap[0] = p[0] - m[12];
+    gap[1] = p[1] - m[13];
+    gap[2] = p[2] - m[14];
+    x = m[0] * gap[0] + m[1] * gap[1] + m[2] * gap[2];
+    y = m[4] * gap[0] + m[5] * gap[1] + m[6] * gap[2];
+    z = m[8] * gap[0] + m[9] * gap[1] + m[10] * gap[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 apart_003CFCA8(f32 *to, f32 *a, f32 *b) {
+    to[0] = a[0] - b[0];
+    to[1] = a[1] - b[1];
+    to[2] = a[2] - b[2];
+    return to[0] * to[0] + to[1] * to[1] + to[2] * to[2];
+}
+static inline void along_003CFCA8(f32 *to, f32 *step, f32 *dir, f32 *a, f32 *b, f32 t) {
+    dir[0] = b[0] - a[0];
+    dir[1] = b[1] - a[1];
+    dir[2] = b[2] - a[2];
+    step[0] = t * dir[0];
+    step[1] = t * dir[1];
+    step[2] = t * dir[2];
+    to[0] = a[0] + step[0];
+    to[1] = a[1] + step[1];
+    to[2] = a[2] + step[2];
+}
+extern "C" s32 func_003CFCA8(u8 *self, void *when, s32 mask, u8 *who, u8 *shape) {
+    struct {
+        f32 a[4];
+        f32 b[4];
+        f32 c[4];
+        f32 d[4];
+        f32 e[4];
+        f32 dir[4];
+        f32 step2[4];
+        f32 dir2[4];
+        f32 t;
+        f32 t2;
+    } f __attribute__((aligned(16)));
+    u8 *form = form_003CFCA8(self);
+    u8 *o;
+    u8 *vt;
+
+    if (form == 0) return 0;
+    if ((mask & 0x4000) && kind_003CFCA8(form) == 1) return 0;
+    if ((who == 0 || *(s32 *)(who + 0x1C) != 0) && shape != 0) {
+        f32 *p = (f32 *)(shape + 4);
+        f32 *q = (f32 *)(shape + 0x10);
+        f32 *m;
+        f32 d2, r;
+        s32 hit;
+        if (*(s32 *)shape == 1) {
+            if (*(s32 *)(self + 4) & 4) {
+                askv_003CFCA8(f.b, self, *(u8 **)self, 0x4D0);
+                d2 = apart_003CFCA8(f.a, f.b, p);
+                r = q[0] + askf_003CFCA8(self, *(u8 **)self, 0x4C8);
+                hit = d2 < r * r;
+            } else {
+                m = matrix_003CFCA8(self, when);
+                local_003CFCA8(f.a, f.c, p, m);
+                if (kind_003CFCA8(form_003CFCA8(self)) == 2) {
+                    o = *(u8 **)(form_003CFCA8(self) + 0x10);
+                    hit = func_003DCEF8__003CFCA8(o + 0x20, o + 0x10, f.a, q[0]);
+                } else {
+                    o = form_003CFCA8(self);
+                    r = askf_003CFCA8(o, *(u8 **)(o + 0xC), 0x40);
+                    o = form_003CFCA8(self);
+                    askv_003CFCA8(f.c, o, *(u8 **)(o + 0xC), 0x38);
+                    d2 = apart_003CFCA8(f.d, f.a, f.c);
+                    r = q[0] + r;
+                    hit = d2 < r * r;
+                }
+            }
+        } else if (*(s32 *)(self + 4) & 4) {
+            askv_003CFCA8(f.a, self, *(u8 **)self, 0x4D0);
+            func_00433304__003CFCA8(p, q, f.a, &f.t);
+            along_003CFCA8(f.c, f.e, f.dir, p, q, f.t);
+            d2 = apart_003CFCA8(f.b, f.c, f.a);
+            r = askf_003CFCA8(self, *(u8 **)self, 0x4C8);
+            hit = d2 < r * r;
+        } else {
+            m = matrix_003CFCA8(self, when);
+            local_003CFCA8(f.a, f.b, p, m);
+            local_003CFCA8(f.b, f.c, q, m);
+            if (kind_003CFCA8(form_003CFCA8(self)) == 2) {
+                o = *(u8 **)(form_003CFCA8(self) + 0x10);
+                hit = func_003DC914__003CFCA8(f.a, f.b, o + 0x10, o + 0x20);
+            } else {
+                o = form_003CFCA8(self);
+                r = askf_003CFCA8(o, *(u8 **)(o + 0xC), 0x40);
+                o = form_003CFCA8(self);
+                askv_003CFCA8(f.c, o, *(u8 **)(o + 0xC), 0x38);
+                func_00433304__003CFCA8(f.a, f.b, f.c, &f.t2);
+                along_003CFCA8(f.e, f.step2, f.dir2, p, q, f.t2);
+                d2 = apart_003CFCA8(f.d, f.e, f.c);
+                hit = d2 < r * r;
+            }
+        }
+        if (hit == 0) return 0;
+    }
+    if (who != 0) {
+        u8 *other;
+        if (*(u8 **)(who + 4) == self) return 0;
+        o = *(u8 **)(who + 0x20);
+        if (o != 0) {
+            vt = *(u8 **)o;
+            if (((s32 (*)(void *, void *, void *))*(u32 *)(vt + 0x14))(o + *(s16 *)(vt + 0x10), self, when) == 0) return 0;
+        }
+        other = *(u8 **)who;
+        if (other != 0) {
+            if (!(*(s32 *)(other + 4) & 0x4000)) return 0;
+            if (kind_003CFCA8(form) == 1 && kind_003CFCA8(form_003CFCA8(*(u8 **)who)) == 1) {
+                if (ask_003CFCA8(self, *(u8 **)self, 0x3E8) == 0) return 0;
+                other = *(u8 **)who;
+                if (ask_003CFCA8(other, *(u8 **)other, 0x3E8) == 0) return 0;
+            }
+            if (func_00314ECC__003CFCA8(self, *(s32 *)(*(u8 **)who + 0x38)) != 1) return 0;
+            if (func_00314ECC__003CFCA8(*(u8 **)who, *(s32 *)(self + 0x38)) != 1) return 0;
+        }
+    }
+    if (!(*(s32 *)(form + 8) & mask) && func_003CFB0C__003CFCA8(self, mask) == 0) return 0;
+    return (*(s32 *)(self + 4) & 0x4000) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003CFA94", func_003CFCA8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 186/186 seeds, cover 1.00; arm 24/24 states, cover 0.70 (drafted by LLM) */

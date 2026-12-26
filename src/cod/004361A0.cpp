@@ -61,7 +61,158 @@ INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_00436298);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_00436A30);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 122/122 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_00438F04__00436CA8(void *, void *, void *, void *, void *, void *, void *, f32, f32) __asm__("func_00438F04");
+extern "C" f32 *func_00449A54__00436CA8(void *) __asm__("func_00449A54");
+extern "C" f32 *func_004361A0__00436CA8(void *, void *) __asm__("func_004361A0");
+extern "C" u8 D_005E3C80__00436CA8[] __asm__("D_005E3C80");
+
+struct Pool_00436CA8 {
+    u8 *blocks;
+    u8 *free;
+    s32 size;
+    s32 align;
+    s32 per;
+    s32 made;
+    s32 grows;
+    u8 *source;
+};
+static inline u8 *take_00436CA8(Pool_00436CA8 *pool) {
+    u8 *node;
+    if (pool->free == 0) {
+        u8 *src;
+        u8 *vt;
+        u8 *mem;
+        u8 *first;
+        u8 *p;
+        u8 *was;
+        s32 n;
+        if (pool->grows == 0 && pool->made > 0) return 0;
+        src = pool->source;
+        vt = *(u8 **)(src + 4);
+        mem = ((u8 *(*)(void *, s32))*(u32 *)(vt + 0xC))(src + *(s16 *)(vt + 8), pool->size * pool->per + pool->align + 4);
+        *(u8 **)mem = pool->blocks;
+        pool->blocks = mem;
+        was = pool->free;
+        first = (u8 *)(((u32)mem + 4 & -pool->align) + pool->align);
+        p = first;
+        for (n = pool->per - 1; n > 0; n--) {
+            u8 *next = p + pool->size;
+            *(u8 **)p = next;
+            p = next;
+        }
+        *(u8 **)p = was;
+        pool->free = first;
+        pool->made += 1;
+    }
+    node = pool->free;
+    pool->free = *(u8 **)node;
+    return node;
+}
+static inline void turn_00436CA8(f32 *to, f32 *v, f32 *m) {
+    f32 x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2];
+    f32 y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2];
+    f32 z = m[2] * v[0] + m[6] * v[1] + m[10] * v[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void move_00436CA8(f32 *to, f32 *v, f32 *m) {
+    f32 x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+    f32 y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+    f32 z = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* where the capsule `seg` touches `shape`: a list of contacts in m's space */
+extern "C" f32 *func_00436CA8(f32 *seg, u8 *shape, f32 *m) {
+    u8 *vt = *(u8 **)(shape + 0xC);
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(shape + *(s16 *)(vt + 0x60)) == 1) {
+        struct {
+            f32 a[3];
+            f32 b[3];
+            f32 r;
+            s32 pad;
+            f32 copy[12];
+            f32 at[3];
+            f32 n[3];
+            f32 far[3];
+            f32 back[3];
+            f32 d2;
+            s32 next;
+            s32 more;
+        } f;
+        f32 *line = (f32 *)(shape + 0x10);
+        f32 *node;
+        f32 k, x, y, z;
+        s32 i;
+        move_00436CA8(f.a, line, m);
+        move_00436CA8(f.b, line + 3, m);
+        f.r = line[6];
+        f.copy[0] = f.b[0];
+        f.copy[1] = f.b[1];
+        f.copy[2] = f.b[2];
+        f.next = 0;
+        f.more = 0;
+        if (func_00438F04__00436CA8(seg, seg + 3, f.a, f.b, f.at, f.far, f.n, seg[6], f.r) == 0) return 0;
+        node = (f32 *)take_00436CA8((Pool_00436CA8 *)D_005E3C80__00436CA8);
+        k = seg[6];
+        f.at[0] -= k * f.n[0];
+        f.at[1] -= k * f.n[1];
+        f.at[2] -= k * f.n[2];
+        x = f.at[0] - f.far[0];
+        y = f.at[1] - f.far[1];
+        z = f.at[2] - f.far[2];
+        f.d2 = x * x + y * y + z * z;
+        f.back[0] = -f.n[0];
+        f.back[1] = -f.n[1];
+        f.back[2] = -f.n[2];
+        for (i = 0; i < 3; i++) {
+            node[i] = f.at[i];
+            node[3 + i] = f.n[i];
+            node[6 + i] = f.far[i];
+            node[9 + i] = f.back[i];
+        }
+        node[12] = f.d2;
+        ((s32 *)node)[13] = f.next;
+        ((s32 *)node)[14] = f.more;
+        return node;
+    } else {
+        struct {
+            f32 inv[16];
+            f32 a[3];
+            f32 b[3];
+            f32 r;
+            s32 pad[9];
+        } f;
+        f32 *from = func_00449A54__00436CA8(m);
+        f32 *all;
+        f32 *node;
+        f32 x, y, z;
+        s32 i;
+        for (i = 0; i < 16; i++) f.inv[i] = from[i];
+        move_00436CA8(f.a, seg, f.inv);
+        move_00436CA8(f.b, seg + 3, f.inv);
+        f.r = seg[6];
+        all = func_004361A0__00436CA8(f.a, shape);
+        for (node = all; node != 0; node = *(f32 **)(node + 13)) {
+            move_00436CA8(node, node, m);
+            move_00436CA8(node + 6, node + 6, m);
+            turn_00436CA8(node + 3, node + 3, m);
+            turn_00436CA8(node + 9, node + 9, m);
+            x = node[6] - node[0];
+            y = node[7] - node[1];
+            z = node[8] - node[2];
+            node[12] = x * x + y * y + z * z;
+        }
+        return all;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_00436CA8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 832/832 seeds, cover 1.00; arm 24/24 states, cover 0.16 (drafted by LLM) */

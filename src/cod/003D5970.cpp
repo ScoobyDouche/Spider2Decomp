@@ -184,7 +184,149 @@ extern "C" s32 func_003D5B8C(u8 *self, u8 *a, u8 *b, s32 arg)
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D5B8C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 126/126 seeds, cover 1.00; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" u8 *D_005E4FB8__003D5E08[] __asm__("D_005E4FB8");
+extern "C" f32 D_00661114__003D5E08 __asm__("D_00661114");
+extern "C" f32 D_00661118__003D5E08 __asm__("D_00661118");
+extern "C" f32 D_0066111C__003D5E08 __asm__("D_0066111C");
+extern "C" f32 D_00661120__003D5E08 __asm__("D_00661120");
+
+struct Cell_003D5E08 { s16 x, z; };
+
+/* v clamped to the grid, as a cell number */
+static inline s16 cell_003D5E08(f32 v, f32 most, f32 many, f32 scale, f32 *least) {
+    if (v < 0.0f) v = *least;
+    else if (most <= v) v = most;
+    return (s16)(s32)(many * v * scale);
+}
+static inline s16 sign_003D5E08(f32 v) { return 0.0f <= v ? (0.0f < v ? 1 : 0) : -1; }
+/* the island listed for a cell, or none */
+static inline u8 *entry_003D5E08(u8 *grid, Cell_003D5E08 *at) {
+    u8 *base = grid + *(s16 *)(grid + 8) * 4;
+    s32 which = *(s16 *)(base + ((at->z << (*(s32 *)(grid + 0x58) & 31)) + at->x) * 2);
+    return which != 0 ? grid + which * 4 : 0;
+}
+static inline void mark_003D5E08(s32 *bits, Cell_003D5E08 *at) { bits[at->z] |= 1 << (at->x & 31); }
+static inline void flat_003D5E08(f32 *to, f32 *p) {
+    to[0] = p[0];
+    to[1] = 0.0f;
+    to[2] = p[1];
+}
+static inline s32 line_003D5E08(u8 **kinds, u8 *ent, f32 *a, f32 *b, void *visitor) {
+    u8 *o = kinds[*ent & 0x7F];
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, void *, void *, void *, void *))*(u32 *)(vt + 0xC))(o + *(s16 *)(vt + 8), ent, a, b, visitor);
+}
+extern "C" s32 func_003D5E08(u8 *grid, f32 *from, f32 *to, s32 *bits, void *visitor) {
+    struct {
+        f32 p[4];
+        f32 q[4];
+        f32 r[4];
+    } f __attribute__((aligned(16)));
+    Cell_003D5E08 at, goal, step;
+    f32 *origin = (f32 *)(grid + 0xC);
+    f32 *size = (f32 *)(grid + 0x30);
+    f32 *scale = (f32 *)(grid + 0x3C);
+    f32 *most = (f32 *)(grid + 0x48);
+    s32 many = *(s32 *)(grid + 0x54);
+    f32 dx = to[0] - from[0];
+    f32 dz = to[1] - from[1];
+    f32 ax, az, tx, tz, gx, gz;
+    s32 fixx, fixz, i, r;
+    u8 *ent;
+
+    at.x = cell_003D5E08(from[0] - origin[0], most[0], (f32)many, scale[0], &D_00661118__003D5E08);
+    at.z = cell_003D5E08(from[1] - origin[2], most[2], (f32)many, scale[2], &D_00661118__003D5E08);
+    goal.x = cell_003D5E08(to[0] - origin[0], most[0], (f32)many, scale[0], &D_00661118__003D5E08);
+    goal.z = cell_003D5E08(to[1] - origin[2], most[2], (f32)many, scale[2], &D_00661118__003D5E08);
+    step.x = sign_003D5E08(dx);
+    step.z = sign_003D5E08(dz);
+    ax = dx < 0.0f ? -dx : dx;
+    az = dz < 0.0f ? -dz : dz;
+    if (ax <= D_0066111C__003D5E08 && az <= D_0066111C__003D5E08) {
+        u8 *o;
+        u8 *vt;
+        if (visitor == 0) {
+            mark_003D5E08(bits, &at);
+            return 0;
+        }
+        flat_003D5E08(f.p, from);
+        ent = entry_003D5E08(grid, &at);
+        if (ent == 0) return 0;
+        o = D_005E4FB8__003D5E08[*ent & 0x7F];
+        vt = *(u8 **)o;
+        return ((s32 (*)(void *, void *, void *, void *))*(u32 *)(vt + 0x1C))(o + *(s16 *)(vt + 0x18), ent, f.p, visitor);
+    }
+    tx = tz = D_00661114__003D5E08;
+    fixx = fixz = 0;
+    if (D_00661118__003D5E08 < ax) {
+        f32 k = EE_DIV(D_00661120__003D5E08, dx);
+        gx = size[0] * k;
+        if (gx < 0.0f) gx = -gx;
+        tx = (origin[0] + (f32)(0.0f < dx ? at.x + 1 : at.x) * size[0] - from[0]) * k;
+    } else {
+        gx = 0.0f;
+        fixx = 1;
+    }
+    if (D_00661118__003D5E08 < az) {
+        f32 k = EE_DIV(D_00661120__003D5E08, dz);
+        gz = size[2] * k;
+        if (gz < 0.0f) gz = -gz;
+        tz = (origin[2] + (f32)(0.0f < dz ? at.z + 1 : at.z) * size[2] - from[1]) * k;
+    } else {
+        gz = 0.0f;
+        fixz = 1;
+    }
+    for (i = 0; i < 0xC9; i++) {
+        if (visitor != 0) {
+            flat_003D5E08(f.p, from);
+            flat_003D5E08(f.q, to);
+            ent = entry_003D5E08(grid, &at);
+            if (ent != 0) {
+                r = line_003D5E08(D_005E4FB8__003D5E08, ent, f.p, f.q, visitor);
+                if (r != 0) return r;
+            }
+        } else {
+            mark_003D5E08(bits, &at);
+        }
+        if ((tx < tz || fixz != 0) && fixx == 0) {
+            at.x += step.x;
+            tx += gx;
+            if (at.x < 0) {
+                at.x = 0;
+                fixx = 1;
+            } else if (at.x >= *(s32 *)(grid + 0x54)) {
+                fixx = 1;
+                at.x = *(u16 *)(grid + 0x54) - 1;
+            }
+        } else if (fixz == 0) {
+            at.z += step.z;
+            tz += gz;
+            if (at.z < 0) {
+                at.z = 0;
+                fixz = 1;
+            } else if (at.z >= *(s32 *)(grid + 0x54)) {
+                fixz = 1;
+                at.z = *(u16 *)(grid + 0x54) - 1;
+            }
+        }
+        if (((step.x > 0 ? at.x >= goal.x : at.x <= goal.x) && (step.z > 0 ? at.z >= goal.z : at.z <= goal.z)) || (fixz != 0 && fixx != 0)) {
+            if (visitor == 0) {
+                mark_003D5E08(bits, &at);
+                return 0;
+            }
+            flat_003D5E08(f.p, from);
+            flat_003D5E08(f.r, to);
+            ent = entry_003D5E08(grid, &at);
+            return ent != 0 ? line_003D5E08(D_005E4FB8__003D5E08, ent, f.p, f.r, visitor) : 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D5E08);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

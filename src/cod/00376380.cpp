@@ -743,7 +743,75 @@ block_37:
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_00376988);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__0037773C(void *) __asm__("func_0030AD58");
+extern "C" u8 *D_005E5440__0037773C __asm__("D_005E5440");
+extern "C" f32 D_00655384__0037773C __asm__("D_00655384");
+
+static inline void move_0037773C(f32 *to, f32 *v, f32 *m) {
+    f32 x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+    f32 y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+    f32 z = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a world point on the screen: through the view, then the projection and its divide */
+static inline void screen_0037773C(f32 *to, f32 x, f32 y, f32 z, u8 *view, f32 *one) {
+    f32 p[3];
+    f32 *m = (f32 *)(view + 0x180);
+    f32 w;
+    p[0] = x;
+    p[1] = y;
+    p[2] = z;
+    move_0037773C(p, p, (f32 *)(view + 0x140));
+    w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+    if (w != 0.0f) w = EE_DIV(*one, w);
+    move_0037773C(p, p, m);
+    to[0] = p[0] * w;
+    to[1] = p[1] * w;
+    to[2] = p[2] * w;
+}
+extern "C" s32 func_0037773C(u8 *self, u8 *o, f32 *left, f32 *right, f32 *top, f32 *bottom) {
+    f32 at[4] __attribute__((aligned(16)));
+    f32 *m;
+    u8 *vt;
+    u8 *view;
+    f32 r, ax, ay, az, bx, by, bz, ex, ey, ez;
+
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0037773C(o);
+    m = *(f32 **)(o + 0x30);
+    move_0037773C(at, m + 12, (f32 *)(*(u8 **)(D_005E5440__0037773C + 4) + 0x140));
+    *(u8 *)(self + 0xA8) = 0.0f < at[2] ? 1 : 0;
+    if (*(s8 *)(self + 0xA8) == 0) return 0;
+    vt = *(u8 **)o;
+    r = ((f32 (*)(void *))*(u32 *)(vt + 0x364))(o + *(s16 *)(vt + 0x360));
+    vt = *(u8 **)o;
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x36C))(at, o + *(s16 *)(vt + 0x368));
+    view = D_005E5440__0037773C;
+    ax = *(f32 *)(view + 0x14);
+    ay = *(f32 *)(view + 0x18);
+    az = *(f32 *)(view + 0x1C);
+    bx = *(f32 *)(view + 0x20);
+    by = *(f32 *)(view + 0x24);
+    bz = *(f32 *)(view + 0x28);
+    ex = r * (ay * bz - az * by);
+    ey = r * (az * bx - ax * bz);
+    ez = r * (ax * by - ay * bx);
+    ax = r * ax;
+    ay = r * ay;
+    az = r * az;
+    view = *(u8 **)(view + 4);
+    screen_0037773C(left, at[0] - ex, at[1] - ey, at[2] - ez, view, &D_00655384__0037773C);
+    screen_0037773C(right, at[0] + ex, at[1] + ey, at[2] + ez, view, &D_00655384__0037773C);
+    screen_0037773C(top, at[0] + ax, at[1] + ay, at[2] + az, view, &D_00655384__0037773C);
+    screen_0037773C(bottom, at[0] - ax, at[1] - ay, at[2] - az, view, &D_00655384__0037773C);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00376380", func_0037773C);
+#endif
 
 /* m2c --context */
 extern "C" M2C_UNK D_00656D60__00377FC0 __asm__("D_00656D60");
