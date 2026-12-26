@@ -248,7 +248,169 @@ extern "C" void func_003F6F68(void *arg0, void *arg1, s32 arg2, s32 arg3, f32 fp
 INCLUDE_ASM("asm/nonmatchings/cod/003F6D04", func_003F6F68);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00401250__003F7224(s32, void *, f32) __asm__("func_00401250");
+extern "C" void func_00579568__003F7224(void *, void *, void *) __asm__("func_00579568");
+extern "C" void func_00579600__003F7224(void *, void *) __asm__("func_00579600");
+extern "C" s32 D_005E5460__003F7224 __asm__("D_005E5460");
+extern "C" s32 D_005E5464__003F7224 __asm__("D_005E5464");
+extern "C" f32 D_005E5B20__003F7224[] __asm__("D_005E5B20");
+extern "C" s32 D_005E5BA0__003F7224 __asm__("D_005E5BA0");
+extern "C" s32 D_00612008__003F7224 __asm__("D_00612008");
+extern "C" f32 D_00661E68__003F7224 __asm__("D_00661E68");
+extern "C" f32 D_00661E6C__003F7224 __asm__("D_00661E6C");
+extern "C" f32 D_00661E70__003F7224 __asm__("D_00661E70");
+extern "C" f32 D_00661E74__003F7224 __asm__("D_00661E74");
+extern "C" f32 D_00661E78__003F7224 __asm__("D_00661E78");
+extern "C" f32 D_00661E7C__003F7224 __asm__("D_00661E7C");
+extern "C" f32 D_00661E80__003F7224 __asm__("D_00661E80");
+extern "C" f32 D_00661E84__003F7224 __asm__("D_00661E84");
+extern "C" f32 D_00661E88__003F7224 __asm__("D_00661E88");
+extern "C" f32 D_00661E8C__003F7224 __asm__("D_00661E8C");
+extern "C" f32 D_00661E90__003F7224 __asm__("D_00661E90");
+extern "C" f32 D_00661E94__003F7224 __asm__("D_00661E94");
+extern "C" f32 D_00661E98__003F7224 __asm__("D_00661E98");
+extern "C" f32 D_00661E9C__003F7224 __asm__("D_00661E9C");
+extern "C" f32 D_00661EA0__003F7224 __asm__("D_00661EA0");
+extern "C" f32 D_00661EA4__003F7224 __asm__("D_00661EA4");
+extern "C" f32 D_00661EA8__003F7224 __asm__("D_00661EA8");
+extern "C" f32 D_00661EAC__003F7224 __asm__("D_00661EAC");
+extern "C" f32 D_00661EB0__003F7224 __asm__("D_00661EB0");
+extern "C" f32 D_00661EB4__003F7224 __asm__("D_00661EB4");
+extern "C" f32 D_00661EB8__003F7224 __asm__("D_00661EB8");
+extern "C" f32 D_00661EBC__003F7224 __asm__("D_00661EBC");
+extern "C" f32 D_00686430__003F7224[] __asm__("D_00686430");
+extern "C" f32 D_00686470__003F7224[] __asm__("D_00686470");
+
+static inline void set_003F7224(f32 *to, f32 x, f32 y, f32 z, f32 w) {
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+    to[3] = w;
+}
+static inline void copy_003F7224(void *to, void *from) {
+    s32 i;
+    for (i = 0; i < 16; i++) ((s32 *)to)[i] = ((s32 *)from)[i];
+}
+/* the lights of one object: its own and up to four of the scene's */
+extern "C" void func_003F7224(f32 *scene, f32 *dirs, f32 *cols, u8 *obj) {
+    struct {
+        f32 v[4], out[4], m[16];
+        f32 pad[4];
+        f32 t[4], r[12];
+        f32 a[16], inv[16];
+    } f __attribute__((aligned(16)));
+    f32 *sky = D_005E5B20__003F7224, *own = (f32 *)obj, *q, *mem;
+    f32 k, sx, sy, sz, sum, low;
+    s32 i, j, n, best, pick;
+
+    if (D_005E5460__003F7224 == 0) {
+        set_003F7224(D_00686430__003F7224, D_00661E68__003F7224, D_00661E6C__003F7224, D_00661E70__003F7224, D_00661E68__003F7224);
+        set_003F7224(D_00686430__003F7224 + 4, D_00661E74__003F7224, D_00661E74__003F7224, D_00661E78__003F7224, D_00661E68__003F7224);
+        set_003F7224(D_00686430__003F7224 + 8, D_00661E68__003F7224, D_00661E7C__003F7224, D_00661E80__003F7224, D_00661E68__003F7224);
+        set_003F7224(D_00686430__003F7224 + 12, D_00661E84__003F7224, D_00661E84__003F7224, D_00661E88__003F7224, D_00661E68__003F7224);
+        D_005E5460__003F7224 = 1;
+    }
+    if (D_005E5464__003F7224 == 0) {
+        set_003F7224(D_00686470__003F7224, D_00661E8C__003F7224, D_00661E90__003F7224, D_00661E94__003F7224, 0.0f);
+        set_003F7224(D_00686470__003F7224 + 4, D_00661E98__003F7224, D_00661E9C__003F7224, D_00661EA0__003F7224, 0.0f);
+        set_003F7224(D_00686470__003F7224 + 8, D_00661EA4__003F7224, D_00661EA8__003F7224, D_00661EAC__003F7224, 0.0f);
+        set_003F7224(D_00686470__003F7224 + 12, D_00661EB0__003F7224, D_00661EB4__003F7224, D_00661EB8__003F7224, 0.0f);
+        D_005E5464__003F7224 = 1;
+    }
+    if (scene[12] != D_00661E68__003F7224) {
+        for (i = 0; i < 4; i++) {
+            set_003F7224(f.v, sky[i], sky[i + 4], sky[i + 8], D_00661E68__003F7224);
+            if (*(f32 **)(obj + 0x40) == 0) {
+                q = *(f32 **)(obj + 0x54);
+                mem = (f32 *)((D_00612008__003F7224 + 0x3F) & ~0x3F);
+                D_00612008__003F7224 = (s32)mem + 0x40;
+                *(f32 **)(obj + 0x40) = mem;
+                if ((*(s32 *)q >> 1) & 1) {
+                    sx = EE_DIV(D_00661E68__003F7224, q[4]);
+                    sy = EE_DIV(D_00661E68__003F7224, q[5]);
+                    sz = EE_DIV(D_00661E68__003F7224, q[6]);
+                    set_003F7224(f.inv, sx, sy, sz, 0.0f);
+                    for (j = 0; j < 4; j++) {
+                        f.a[j] = own[j] * sx;
+                        f.a[j + 4] = own[j + 4] * sy;
+                        f.a[j + 8] = own[j + 8] * sz;
+                        f.a[j + 12] = own[j + 12];
+                        f.inv[j + 4] = f.a[j];
+                        f.inv[j + 8] = f.a[j + 4];
+                        f.inv[j + 12] = f.a[j + 8];
+                    }
+                } else {
+                    copy_003F7224(f.a, own);
+                }
+                func_00579600__003F7224(f.inv, f.a);
+                copy_003F7224(f.t, f.inv);
+                copy_003F7224(*(f32 **)(obj + 0x40), f.t);
+            }
+            copy_003F7224(f.m, *(f32 **)(obj + 0x40));
+            set_003F7224(f.t, f.v[0], f.v[1], f.v[2], 0.0f);
+            func_00579568__003F7224(f.r, f.m, f.t);
+            dirs[i] = f.r[0];
+            dirs[i + 4] = f.r[1];
+            dirs[i + 8] = f.r[2];
+            set_003F7224(f.out, f.r[0], f.r[1], f.r[2], f.r[3]);
+        }
+    }
+    if (scene[12] == 0.0f) {
+        copy_003F7224(cols, sky + 16);
+    } else {
+        n = 0;
+        if (scene[12] < D_00661E68__003F7224) {
+            k = D_00661E68__003F7224 - scene[12];
+            for (i = 0; i < 16; i++) cols[i] = sky[16 + i] * k;
+            n = 4;
+        }
+        for (i = 0; i < 4; i++) {
+            k = scene[12];
+            q = D_00686430__003F7224 + i * 4;
+            set_003F7224(f.v, q[0] * k, q[1] * k, q[2] * k, q[3] * k);
+            if (n == 4) {                                    /* all taken: replaces the darkest */
+                best = -1;
+                low = D_00661E68__003F7224;
+                for (j = 0; j < 4; j++) {
+                    sum = cols[j * 4] + cols[j * 4 + 1] + cols[j * 4 + 2];
+                    if (sum < low) {
+                        low = sum;
+                        best = j;
+                    }
+                }
+                sum = f.v[0] + f.v[1] + f.v[2];
+                pick = low < sum ? best : -1;
+            } else {
+                pick = n++;
+            }
+            if (pick != -1) {
+                dirs[pick] = D_00686470__003F7224[i * 4];
+                dirs[pick + 4] = D_00686470__003F7224[i * 4 + 1];
+                dirs[pick + 8] = D_00686470__003F7224[i * 4 + 2];
+                set_003F7224(cols + pick * 4, f.v[0], f.v[1], f.v[2], f.v[3]);
+            }
+        }
+        for (; n < 4; n++) {
+            set_003F7224(f.v, 0.0f, 0.0f, 0.0f, 0.0f);
+            set_003F7224(cols + n * 4, 0.0f, 0.0f, 0.0f, 0.0f);
+        }
+    }
+    func_00401250__003F7224(D_005E5BA0__003F7224, f.v, *(f32 *)(obj + 0x34));
+    k = D_00661E68__003F7224 - scene[12];
+    f.out[0] = (D_00661EBC__003F7224 + f.v[0]) * k;
+    f.out[1] = (D_00661EBC__003F7224 + f.v[1]) * k;
+    f.out[2] = (D_00661EBC__003F7224 + f.v[2]) * k;
+    f.out[3] = f.v[3] * k;
+    dirs[12] = scene[4] + f.out[0];
+    dirs[13] = scene[5] + f.out[1];
+    dirs[14] = scene[6] + f.out[2];
+    dirs[15] = D_00661E68__003F7224 + f.out[3];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F6D04", func_003F7224);
+#endif
 
 /* m2c --context */
 extern "C" s32 *func_003F7C40(void *arg0) {

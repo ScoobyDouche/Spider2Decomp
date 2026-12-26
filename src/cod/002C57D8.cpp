@@ -450,7 +450,196 @@ extern "C" void func_002C64BC(void *arg0, void *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 105/105 seeds, cover 1.00; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" s32 func_001599C8__002C65C8(void *, s32) __asm__("func_001599C8");
+extern "C" u8 *func_00203FB4__002C65C8(void *, void *) __asm__("func_00203FB4");
+extern "C" void func_00204184__002C65C8(void *, void *, s32, void *, s32, s32) __asm__("func_00204184");
+extern "C" void func_00204278__002C65C8(void *, void *) __asm__("func_00204278");
+extern "C" void func_002042E0__002C65C8(void *, void *) __asm__("func_002042E0");
+extern "C" s32 func_002046D8__002C65C8(s32) __asm__("func_002046D8");
+extern "C" u8 *func_00254484__002C65C8(void *, void *, s32, s32, void *, s32, s32, s32, s32, s32) __asm__("func_00254484");
+extern "C" s32 func_002551C0__002C65C8(void *, void *, s32) __asm__("func_002551C0");
+extern "C" s32 func_00255574__002C65C8(s32, s32, f32, f32) __asm__("func_00255574");
+extern "C" s32 *func_002BA624__002C65C8(void *) __asm__("func_002BA624");
+extern "C" s32 func_002BA8E4__002C65C8(void *, s32, s32) __asm__("func_002BA8E4");
+extern "C" void func_002C5098__002C65C8(void *) __asm__("func_002C5098");
+extern "C" void *func_003C7EA0__002C65C8(s32) __asm__("func_003C7EA0");
+extern "C" void func_003F7C5C__002C65C8(s32, void *, s32, f32) __asm__("func_003F7C5C");
+extern "C" u8 *func_0040FD8C__002C65C8(void *) __asm__("func_0040FD8C");
+extern "C" void func_00457AB0__002C65C8(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457CF8__002C65C8(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__002C65C8(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_0045801C__002C65C8(void *, s32) __asm__("func_0045801C");
+extern "C" s32 D_005E0E10__002C65C8 __asm__("D_005E0E10");
+extern "C" u8 *D_00608314__002C65C8 __asm__("D_00608314");
+extern "C" u8 D_00644B70__002C65C8[] __asm__("D_00644B70");
+extern "C" u8 D_00644B90__002C65C8[] __asm__("D_00644B90");
+extern "C" f32 D_00644BB4__002C65C8 __asm__("D_00644BB4");
+
+static inline u8 *call_002C65C8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *mine_002C65C8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_002C65C8(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* was the button just pressed? */
+static inline s32 hit_002C65C8(u8 *self, s32 at) {
+    u8 *b = self + at;
+    if (*(s16 *)(b + 0x2A) & 0x10) return 0;
+    return (*(u16 *)(b + 0x2A) >> 1) & 1;
+}
+static inline u8 *near_002C65C8(u8 *self) { return call_002C65C8(mine_002C65C8(self, 0x60), 0x280); }
+/* is the one it holds on an opposing side? */
+static inline s32 foe_002C65C8(u8 *self) {
+    u8 *me, *you;
+    s32 team;
+    if (near_002C65C8(self) == 0) return -1;
+    me = mine_002C65C8(self, 0x60);
+    you = near_002C65C8(self);
+    team = me[0x24];
+    if (team == you[0x24] && team != 0) return 0;
+    return (*(u32 *)(me + 0x28) & 0xFFFFFF00 & *(u32 *)(you + 0x24)) != 0;
+}
+static inline void drop_002C65C8(u8 *self, s32 *s, s32 at) {
+    u8 *vt = *(u8 **)(self + 0x10);
+    ((void (*)(void *, void *, s32))*(u32 *)(vt + 0x24))(s, self + *(s16 *)(vt + 0x20), *(s32 *)(self + at));
+}
+static inline u8 *pick_002C65C8(u8 *self, void *fight, s32 kind, s32 hold, s32 given) {
+    u8 *me = mine_002C65C8(self, 0x68);
+    u8 *it = func_0040FD8C__002C65C8(self + 0x5B4);
+    s32 move = func_001599C8__002C65C8(self, *(s32 *)(self + 0x5BC)), x = 0;
+    if (func_001599C8__002C65C8(self, *(s32 *)(self + 0x5BC)) != 0 && D_005E0E10__002C65C8 != 0) x = func_002046D8__002C65C8(func_001599C8__002C65C8(self, *(s32 *)(self + 0x5BC)));
+    return func_00254484__002C65C8(fight, me, kind, hold, it, move, given, D_005E0E10__002C65C8 ^ 1, D_005E0E10__002C65C8 ^ 1, x);
+}
+/* chooses and starts an attack: on the given target, or on what the pressed button is for */
+extern "C" void func_002C65C8(u8 *self, s32 target) {
+    struct {
+        s32 s[4], a[4], b[4];
+        s32 target, white, white2, given;
+    } f __attribute__((aligned(16)));
+    u8 *fight, *button, *act, *vt, *o;
+    s32 fire = 0, kind, hold, go, r;
+
+    f.given = 0;
+    f.target = target;
+    if (target != 0) f.given = func_0040FD8C__002C65C8(&f.target) != 0;
+    fight = call_002C65C8(mine_002C65C8(self, 0x60), 0x570);
+    if (f.target != 0 || hit_002C65C8(self, 0x334) || hit_002C65C8(self, 0x410) || hit_002C65C8(self, 0x360) || hit_002C65C8(self, 0x3E4) ||
+        (hit_002C65C8(self, 0x308) && foe_002C65C8(self) != 0)) {
+        if (*(f32 *)(self + 0x5E4) <= 0.0f) fire = self[0x7C5] != 0;
+    }
+    if (fire) {
+        if (fight == 0 || self[0x7B2] != 0) {
+            *(s32 *)(self + 0x5B8) = 0;
+        } else {
+            if (f.given != 0) r = f.target;
+            else if (foe_002C65C8(self) > 0) r = *(s32 *)(*(u8 **)(near_002C65C8(self) + 4) + 0x38);
+            else if (self[0x7CF] != 0) r = *(s32 *)(self + 0x6F4);
+            else r = func_002BA8E4__002C65C8(self, 4, 0);
+            *(s32 *)(self + 0x5B4) = r;
+            o = mine_002C65C8(self, 0x68);
+            hold = func_00255574__002C65C8(*(s32 *)(o + 0x38), *(s32 *)(self + 0x5B4), *(f32 *)(self + 0x5DC), *(f32 *)(self + 0x5E0));
+            if (f.given != 0) kind = 2;
+            else if (hit_002C65C8(self, 0x334)) kind = 0;
+            else if (hit_002C65C8(self, 0x360)) kind = 1;
+            else if (hit_002C65C8(self, 0x3E4)) kind = 2;
+            else if (hit_002C65C8(self, 0x308)) kind = 3;
+            else kind = hit_002C65C8(self, 0x410) << 2;
+            *(u8 **)(self + 0x5B8) = pick_002C65C8(self, fight, kind, hold, f.given);
+            if (*(s32 *)(self + 0x5B8) == 0 && hold != 0) *(u8 **)(self + 0x5B8) = pick_002C65C8(self, fight, kind, 0, f.given);
+        }
+    }
+    if (*(s32 *)(self + 0x5B8) == 0) {
+        if (f.given == 0 && hit_002C65C8(self, 0x410) && near_002C65C8(self) == 0 && with_002C65C8(self, 8, *(s32 *)(self + 0x5D8)) == 0)
+            func_002C5098__002C65C8(self);
+        return;
+    }
+    o = mine_002C65C8(self, 0x68);
+    r = func_002551C0__002C65C8(o, *(void **)(self + 0x5B8), -1);
+    if (r == 0) return;
+    if (r != 1) {
+        *(s32 *)(self + 0x5B8) = 0;
+        return;
+    }
+    if (with_002C65C8(self, 8, *(s32 *)(self + 0x5C4)) != 0) {
+        if (*(s32 *)(self + 0x5C4) != 0 && self[0x7D5] != 0) {
+            o = *(u8 **)(self + 0x5B0);
+            vt = *(u8 **)(o + 0x150);
+            ((void (*)(void *))*(u32 *)(vt + 0x44))(o + *(s16 *)(vt + 0x40));
+        }
+        self[0x7D5] = 0;
+        drop_002C65C8(self, f.s, 0x5C4);
+        *(s32 *)(self + 0x5C4) = 0;
+    }
+    if (with_002C65C8(self, 8, *(s32 *)(self + 0x5D8)) != 0) {
+        drop_002C65C8(self, f.s, 0x5D8);
+        *(s32 *)(self + 0x5D8) = 0;
+    }
+    button = 0;
+    go = 1;
+    o = mine_002C65C8(self, 0x60);
+    vt = *(u8 **)o;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x254))(o + *(s16 *)(vt + 0x250), *(s32 *)(self + 0x5B4));
+    switch (*(u32 *)(*(u8 **)(self + 0x5B8) + 0x68)) {
+    case 0:
+        if (self[0x7CF] != 0 && func_002BA624__002C65C8(self)[3] < 0) go = 0;
+        button = self + 0x334;
+        break;
+    case 1:
+        if (self[0x7CF] != 0 && func_002BA624__002C65C8(self)[1] <= 0) go = 0;
+        button = self + 0x360;
+        break;
+    case 2:
+        button = self + 0x3E4;
+        break;
+    case 3:
+        button = self + 0x308;
+        break;
+    case 4:
+        button = self + 0x410;
+        break;
+    }
+    vt = *(u8 **)(self + 0x10);
+    r = ((s32 (*)(void *, s32, s32, s32, s32, s32, s32))*(u32 *)(vt + 0x14C))(self + *(s16 *)(vt + 0x148), 0, *(s32 *)(self + 0x5B8), *(s32 *)(self + 0x5B4), 0, 0, 7);
+    if (r != 1) {
+        *(s32 *)(self + 0x5B8) = 0;
+        go = 0;
+    }
+    if (go == 0) return;
+    act = func_00203FB4__002C65C8(func_003C7EA0__002C65C8(0x1E0), self);
+    with_002C65C8(act, 0x90, (s32)self);
+    mine_002C65C8(act, 0xB0);
+    func_00204184__002C65C8(act, *(void **)(self + 0x5B8), *(s32 *)(self + 0x5B4), button, 0, 1);
+    func_00204278__002C65C8(act, self + 0x780);
+    func_002042E0__002C65C8(act, self + 0x794);
+    r = with_002C65C8(self, 0x38, (s32)act);
+    *(s32 *)(self + 0x5B8) = 0;
+    *(s32 *)(self + 0x5BC) = r;
+    if (func_0040FD8C__002C65C8(self + 0x5B4) != 0) {
+        func_00457AB0__002C65C8(f.a, D_00644B70__002C65C8, -1);
+        func_00457AB0__002C65C8(f.b, func_0040FD8C__002C65C8(self + 0x5B4) + 0x10, -1);
+        func_0045801C__002C65C8(f.a, f.b[0]);
+        func_00457DD0__002C65C8(f.b, 2);
+        func_00457CF8__002C65C8(f.b, f.a);
+        f.white = -1;
+        func_003F7C5C__002C65C8(*(s32 *)(D_00608314__002C65C8 + 0x78), f.b, f.white, D_00644BB4__002C65C8);
+        func_00457DD0__002C65C8(f.a, 2);
+    } else {
+        func_00457AB0__002C65C8(f.s, D_00644B90__002C65C8, -1);
+        f.white2 = -1;
+        func_003F7C5C__002C65C8(*(s32 *)(D_00608314__002C65C8 + 0x78), f.s, f.white2, D_00644BB4__002C65C8);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002C57D8", func_002C65C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

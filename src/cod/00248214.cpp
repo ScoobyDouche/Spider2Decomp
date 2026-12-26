@@ -1,7 +1,223 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.90 (structured inputs) */
+extern "C" void func_001596C4__00248214(void *, f32) __asm__("func_001596C4");
+extern "C" f32 *func_00231530__00248214(void *) __asm__("func_00231530");
+extern "C" void func_002315E8__00248214(void *, void *) __asm__("func_002315E8");
+extern "C" f32 *func_0023167C__00248214(void *) __asm__("func_0023167C");
+extern "C" s32 func_002380B4__00248214(void *, void *) __asm__("func_002380B4");
+extern "C" s32 func_00238174__00248214(void *, s32) __asm__("func_00238174");
+extern "C" void func_00238434__00248214(void *, s32) __asm__("func_00238434");
+extern "C" void func_00238610__00248214(void *, void *, void *, s32) __asm__("func_00238610");
+extern "C" void func_00239200__00248214(void *, s32, f32, f32) __asm__("func_00239200");
+extern "C" void func_00239298__00248214(void *, s32, f32, f32) __asm__("func_00239298");
+extern "C" void func_002FB0C8__00248214(void *) __asm__("func_002FB0C8");
+extern "C" void func_00301F4C__00248214(void *, void *, void *, f32, f32) __asm__("func_00301F4C");
+extern "C" void func_00302150__00248214(void *) __asm__("func_00302150");
+extern "C" u8 *func_00302900__00248214(void *) __asm__("func_00302900");
+extern "C" void func_0030AD58__00248214(void *) __asm__("func_0030AD58");
+extern "C" void func_003B2608__00248214(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_003FC198__00248214(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__00248214(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_0040FCB8__00248214(void *) __asm__("func_0040FCB8");
+extern "C" void func_0056AFE8__00248214(void *) __asm__("func_0056AFE8");
+extern "C" u8 D_0063AF60__00248214[] __asm__("D_0063AF60");
+extern "C" f32 D_0063B0C0__00248214 __asm__("D_0063B0C0");
+extern "C" f32 D_0063B0C4__00248214 __asm__("D_0063B0C4");
+extern "C" f32 D_0063B0C8__00248214 __asm__("D_0063B0C8");
+extern "C" f32 D_0063B0CC__00248214 __asm__("D_0063B0CC");
+extern "C" f32 D_0063B0D0__00248214 __asm__("D_0063B0D0");
+extern "C" f32 D_0063B0D4__00248214 __asm__("D_0063B0D4");
+extern "C" f32 D_00682990__00248214[] __asm__("D_00682990");
+extern "C" f32 D_006829A0__00248214[] __asm__("D_006829A0");
+extern "C" u8 D_00682CC8__00248214[] __asm__("D_00682CC8");
+
+static inline u8 *call_00248214(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_00248214(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_00248214(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00248214(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00248214(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00248214(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_00248214(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00248214(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Ray_00248214 {
+    f32 from[3], to[3], hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, d, e, f;
+    s8 g[4];
+    s32 pad[3];
+};
+static inline void aim_00248214(Ray_00248214 *r, f32 *hit, f32 *normal) {
+    r->g[0] = 0;
+    r->g[1] = 0;
+    r->g[2] = 0;
+    r->g[3] = 0;
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    r->e = 0;
+    r->f = 0;
+    put_00248214(r->hit, hit);
+    put_00248214(r->normal, normal);
+    put_00248214(r->hit2, hit);
+    put_00248214(r->normal2, normal);
+}
+/* the caught body wakes up again */
+static inline void free_00248214(u8 *self, u8 *it) {
+    u8 *w;
+    s32 id;
+    *(s32 *)(call_00248214(it, 0x210) + 0x20) &= ~1;
+    w = *(u8 **)(self + 0x70);
+    id = func_002380B4__00248214(w, *(void **)(self + 0x2C));
+    func_00239200__00248214(w, id, 0.0f, D_0063B0C0__00248214);
+    func_00239298__00248214(w, id, 0.0f, D_0063B0C0__00248214);
+}
+static inline void push_00248214(u8 *body, f32 *v) {
+    u8 *vt = *(u8 **)body;
+    ((void (*)(void *, void *, s32, void *, s32))*(u32 *)(vt + 0x64))(body + *(s16 *)(vt + 0x60), v, 1, D_00682CC8__00248214, 0);
+}
+/* a thrown web flies to its catch, reels it in and throws it on; nonzero when done */
+extern "C" s32 func_00248214(u8 *self, f32 dt) {
+    struct {
+        f32 pos[4], way[4], v[4], w[4], x[4];
+        Ray_00248214 ray;
+        s32 pad[4];
+        f32 low[4];
+    } f __attribute__((aligned(16)));
+    Ray_00248214 *up = (Ray_00248214 *)f.w;
+    f32 *aim = (f32 *)(self + 0x34), *p, len, step, top, y;
+    u8 *web = *(u8 **)(self + 0x70), *it, *body, *o;
+    s32 mode;
+
+    if (func_00238174__00248214(web, func_002380B4__00248214(web, *(void **)(self + 0x2C))) != 0) return 1;
+    func_001596C4__00248214(self, dt);
+    it = func_0040FCB8__00248214(self + 0x30);
+    if (it == 0) return 1;
+    if (call_00248214(it, 0x208) != 0 && call_00248214(it, 0x228) != 0 && !(*(s32 *)(call_00248214(it, 0x230) + 0xC) & 0x80000)) free_00248214(self, it);
+    if (call_00248214(it, 0x208) != 0 && !(*(s32 *)(call_00248214(it, 0x210) + 0x20) & 1)) return 1;
+    put_00248214(f.pos, func_0023167C__00248214(*(void **)(self + 0x2C)));
+    sub_00248214(f.way, aim, f.pos);
+    len = EE_SQRT(dot_00248214(f.way, f.way));
+    if (D_0063B0C4__00248214 < len) times_00248214(f.way, f.way, EE_DIV(D_0063B0C8__00248214, len));
+    step = *(f32 *)(self + 0x40) * dt;
+    if (*(u32 *)(self + 0x68) < 2) {
+        if (!(len < step)) {
+            times_00248214(f.w, f.way, step);
+            add_00248214(f.v, f.pos, f.w);
+            func_002315E8__00248214(*(void **)(self + 0x2C), f.v);
+        } else if (*(s32 *)(self + 0x68) == 0) {
+            func_002315E8__00248214(*(void **)(self + 0x2C), aim);
+            mode = *(s32 *)(self + 0x64);
+            if (mode == 0) {
+                p = func_0023167C__00248214(*(void **)(self + 0x2C));
+                times_00248214(f.w, (f32 *)(self + 0x50), D_0063B0CC__00248214);
+                add_00248214(f.v, p, f.w);
+                put_00248214(aim, f.v);
+                *(f32 *)(self + 0x40) = *(f32 *)(self + 0x60) < D_0063B0D0__00248214 ? D_0063B0D0__00248214 : *(f32 *)(self + 0x60);
+            } else if (mode == 1) {
+                p = func_00231530__00248214(*(void **)(self + 0x2C));
+                sub_00248214(f.v, (f32 *)(self + 0x44), p);
+                put_00248214(aim, f.v);
+                p = func_0023167C__00248214(*(void **)(self + 0x2C));
+                times_00248214(f.x, aim, D_0063B0CC__00248214);
+                add_00248214(f.v, p, f.x);
+                put_00248214(aim, f.v);
+                *(f32 *)(self + 0x40) = D_0063B0D0__00248214;
+            }
+            put_00248214(f.ray.from, func_0023167C__00248214(*(void **)(self + 0x2C)));
+            put_00248214(f.ray.to, aim);
+            aim_00248214(&f.ray, D_006829A0__00248214, D_00682990__00248214);
+            if (func_003FC2C8__00248214(&f.ray, 0x4003, 0, 0) != 0) {
+                times_00248214(f.w, f.ray.normal, D_0063B0C0__00248214);
+                add_00248214(f.v, f.ray.hit, f.w);
+                put_00248214(aim, f.v);
+            }
+            *(s32 *)(self + 0x68) = 1;
+            web = *(u8 **)(self + 0x70);
+            o = *(u8 **)(self + 0x2C);
+            func_003B2608__00248214(f.v, D_0063AF60__00248214, 0x18);
+            func_00238610__00248214(web, o, f.v, 0);
+            func_003FC198__00248214(&f.ray);
+        } else {
+            func_002315E8__00248214(*(void **)(self + 0x2C), aim);
+            if (call_00248214(it, 0x228) != 0) {
+                body = call_00248214(it, 0x230);
+                if (*(s32 *)(body + 0xC) & 0x80000) {
+                    o = func_00302900__00248214(body);
+                    func_0056AFE8__00248214(o);
+                    *(s32 *)(o + 0x1A4C) = 0;
+                } else {
+                    func_00302150__00248214(body);
+                }
+                func_002FB0C8__00248214(body);
+                if (call_00248214(it, 0x208) != 0) free_00248214(self, it);
+                mode = *(s32 *)(self + 0x64);
+                if (mode == 0) {
+                    times_00248214(f.v, (f32 *)(self + 0x50), *(f32 *)(self + 0x60));
+                    push_00248214(body, f.v);
+                } else if (mode == 1) {
+                    top = place_00248214(it)[13];
+                    if (!(*(f32 *)(self + 0x48) < top)) top = *(f32 *)(self + 0x48);
+                    if (*(f32 *)(self + 0x5C) < top) {       /* room above both ends? */
+                        *(f32 *)(self + 0x5C) = top + D_0063B0D4__00248214;
+                        p = place_00248214(it) + 12;
+                        add_00248214(f.v, (f32 *)(self + 0x44), p);
+                        times_00248214(f.v, f.v, D_0063B0C0__00248214);
+                        put_00248214(up->from, f.v);
+                        up->to[0] = f.v[0];
+                        up->to[1] = *(f32 *)(self + 0x5C);
+                        up->to[2] = f.v[2];
+                        aim_00248214(up, D_006829A0__00248214, D_00682990__00248214);
+                        if (func_003FC2C8__00248214(up, 0x4003, 0, 0) != 0) {
+                            y = up->hit[1] + up->normal[1];
+                            if (top < y) *(f32 *)(self + 0x5C) = y;
+                        }
+                        func_003FC198__00248214(up);
+                    }
+                    put_00248214(f.v, D_006829A0__00248214);
+                    func_00301F4C__00248214(f.w, place_00248214(it) + 12, self + 0x44, *(f32 *)(self + 0x5C), *(f32 *)(body + 0xC4));
+                    put_00248214(f.v, f.w);
+                    push_00248214(body, f.v);
+                }
+            }
+            *(s32 *)(self + 0x68) = 2;
+        }
+    }
+    web = *(u8 **)(self + 0x70);
+    func_00238434__00248214(web, func_002380B4__00248214(web, *(void **)(self + 0x2C)));
+    *(s32 *)(*(u8 **)(self + 0x2C) + 0xC0) |= 1;
+    return *(s32 *)(self + 0x68) == 2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00248214", func_00248214);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
