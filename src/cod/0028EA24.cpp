@@ -206,7 +206,169 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_00642408);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_00642420);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 470/470 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" u8 *func_0013E0E4__0028F7F0(void *) __asm__("func_0013E0E4");
+extern "C" void func_0026033C__0028F7F0(void *, s32) __asm__("func_0026033C");
+extern "C" s32 func_00260378__0028F7F0(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" void func_002FB0C8__0028F7F0(void *) __asm__("func_002FB0C8");
+extern "C" s32 *func_00302924__0028F7F0(void *, void *) __asm__("func_00302924");
+extern "C" void func_00302A60__0028F7F0(void *, void *, s32) __asm__("func_00302A60");
+extern "C" void func_00302DFC__0028F7F0(void *, void *) __asm__("func_00302DFC");
+extern "C" void func_0030368C__0028F7F0(void *, void *) __asm__("func_0030368C");
+extern "C" u8 *func_00419D04__0028F7F0(void *) __asm__("func_00419D04");
+extern "C" s32 func_00457AB0__0028F7F0(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0028F7F0(void *, s32) __asm__("func_00457DD0");
+extern "C" u8 D_00642438__0028F7F0[] __asm__("D_00642438");
+extern "C" f32 D_00642454__0028F7F0 __asm__("D_00642454");
+extern "C" f32 D_00642458__0028F7F0 __asm__("D_00642458");
+extern "C" u8 D_00683080__0028F7F0[] __asm__("D_00683080");
+extern "C" u8 D_006830A0__0028F7F0[] __asm__("D_006830A0");
+extern "C" u8 D_006833B8__0028F7F0[] __asm__("D_006833B8");
+extern "C" u8 D_00683488__0028F7F0[] __asm__("D_00683488");
+
+extern "C" void func_0028F7F0(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *motion;
+    u8 *state;
+    u8 *src;
+    u8 *dst;
+    s32 falling = 1;
+    s32 result;
+    s32 index;
+    s32 i;
+    struct {
+        f32 vec[4];
+        s32 handle;
+        u8 unused[12];
+    } frame;
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+
+    frame.vec[0] = -*(f32 *)(D_00683080__0028F7F0 + 0x00);
+    frame.vec[2] = -*(f32 *)(D_00683080__0028F7F0 + 0x08);
+    frame.vec[1] = -*(f32 *)(D_00683080__0028F7F0 + 0x04);
+    func_0030368C__0028F7F0(motion, frame.vec);
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_00302924__0028F7F0(frame.vec, motion);
+    frame.vec[1] = 0.0f;
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_002FB0C8__0028F7F0(motion);
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_00302A60__0028F7F0(motion, frame.vec, 0);
+
+    *(s32 *)(self + 0x18C0) = *(s32 *)(self + 0x18C4);
+    *(s32 *)(self + 0x18C4) = 3;
+    func_0026033C__0028F7F0(self, 2);
+    func_0026033C__0028F7F0(self, 3);
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_00302924__0028F7F0(frame.vec, motion);
+
+    if (!(frame.vec[1] < 0.0f))
+        falling = 0;
+
+    func_00457AB0__0028F7F0(frame.vec, D_00642438__0028F7F0, -1);
+    index = falling ? 7 : 10;
+    result = func_00260378__0028F7F0(self, frame.vec, index,
+                           falling ? 0xA09 : 0xA01,
+                           0, 0, 0, 0, 1);
+    func_00457DD0__0028F7F0(frame.vec, 2);
+
+    if (result != 0) {
+        obj = func_0013E0E4__0028F7F0(self);
+        vt = *(u8 **)obj;
+        frame.handle = ((s32 (*)(void *, s32))*(u32 *)(vt + 0x48C))(
+            obj + *(s16 *)(vt + 0x488), index);
+
+        state = func_00419D04__0028F7F0(&frame.handle);
+        dst = state + 0x20;
+        src = D_00683488__0028F7F0;
+        i = 0;
+
+        if (dst != src) {
+            do {
+                s64 value = *(s64 *)src;
+                ++i;
+                *(s64 *)dst = value;
+                src += 8;
+                dst += 8;
+            } while ((u32)i < 4);
+        }
+
+        vt = *(u8 **)(state + 0x70);
+        ((void (*)(void *, s32, void *, void *, f32))*(u32 *)(vt + 0x44))(
+            state + *(s16 *)(vt + 0x40), i, src, state, D_00642454__0028F7F0);
+    }
+
+    *(u8 *)(self + 0x1EDA) = 0;
+    *(u8 *)(self + 0x1ED1) = 1;
+    *(u8 *)(self + 0x1EDD) = 0;
+    *(u8 *)(self + 0x1EDE) = 0;
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_00302924__0028F7F0(frame.vec, motion);
+
+    if (frame.vec[1] < 0.0f)
+        func_0026033C__0028F7F0(self, 10);
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+
+    func_00302A60__0028F7F0(motion, D_006830A0__0028F7F0, 0);
+    func_00302DFC__0028F7F0(motion, D_006830A0__0028F7F0);
+
+    *(f32 *)(motion + 0x44) = *(f32 *)(D_006830A0__0028F7F0 + 0x00);
+    *(f32 *)(motion + 0x48) = *(f32 *)(D_006830A0__0028F7F0 + 0x04);
+    *(f32 *)(motion + 0x4C) = *(f32 *)(D_006830A0__0028F7F0 + 0x08);
+    *(f32 *)(motion + 0x50) = *(f32 *)(D_006830A0__0028F7F0 + 0x00);
+    *(f32 *)(motion + 0x54) = *(f32 *)(D_006830A0__0028F7F0 + 0x04);
+    *(f32 *)(motion + 0x58) = *(f32 *)(D_006830A0__0028F7F0 + 0x08);
+
+    vt = *(u8 **)obj;
+    ((void (*)(void *))*(u32 *)(vt + 0x524))(
+        obj + *(s16 *)(vt + 0x520));
+
+    obj = func_0013E0E4__0028F7F0(self);
+    vt = *(u8 **)obj;
+    motion = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+
+    vt = *(u8 **)motion;
+    ((void (*)(void *, void *, s32, void *, s32))*(u32 *)(vt + 0x64))(
+        motion + *(s16 *)(vt + 0x60), frame.vec, 1, D_006833B8__0028F7F0, 0);
+
+    *(f32 *)(self + 0x69C) = D_00642458__0028F7F0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F7F0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028FBAC);
 

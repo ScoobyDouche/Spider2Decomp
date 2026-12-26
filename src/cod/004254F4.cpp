@@ -391,7 +391,125 @@ extern "C" void func_00425E4C(void *arg0) {
     func_00425C1C__00425E4C(arg0, 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 425/425 seeds, cover 0.82; arm 24/24 states, cover 0.61 (drafted by LLM) */
+extern "C" s32 D_00607478__00425E68 __asm__("D_00607478");
+extern "C" f32 D_00667D98__00425E68 __asm__("D_00667D98");
+extern "C" void func_0030B168__00425E68(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B3C0__00425E68(void *) __asm__("func_0030B3C0");
+extern "C" s32 func_00411AAC__00425E68(void *, void *) __asm__("func_00411AAC");
+extern "C" void func_00411CD4__00425E68(void *, void *) __asm__("func_00411CD4");
+extern "C" s32 func_00411D94__00425E68(void *, void *, void *, f32) __asm__("func_00411D94");
+extern "C" void func_004244F0__00425E68(void *, void *, void *) __asm__("func_004244F0");
+extern "C" void func_00424574__00425E68(void *, void *, void *, s32) __asm__("func_00424574");
+
+extern "C" void func_00425E68(u8 *self, u8 *parent, f32 t)
+{
+    union Block {
+        s32 i[4];
+        f32 f[4];
+    };
+    Block frame[3];
+    u8 *node;
+    u8 *entry;
+    u8 *matrix;
+    u8 *childTransform;
+    u8 *parentTransform;
+    s32 index;
+    s32 mode;
+
+    if (parent == 0) {
+        node = *(u8 **)(self + 0xB40);
+        D_00607478__00425E68 = -1;
+        *(s32 *)(node + 0x08) &= 0xEFFFFFFF;
+        func_00425E68(self, *(u8 **)(self + 0xB40), t);
+        return;
+    }
+
+    node = *(u8 **)(parent + 0x40);
+    while (node != 0) {
+        if (*(u8 *)(node + 0x5C) == 0xFF) {
+            func_0030B168__00425E68(node, 0);
+        } else {
+            frame[0].i[3] = 0;
+            frame[0].i[2] = 0;
+            frame[0].i[1] = 0;
+            frame[0].f[0] = D_00667D98__00425E68;
+
+            index = D_00607478__00425E68 + 1;
+            entry = *(u8 **)(self + 0xB2C) + index * 0x2C;
+            D_00607478__00425E68 = index;
+            mode = *(s32 *)(entry + 0x24);
+
+            if (mode == -1 || index != 0) {
+                if (mode == -1) {
+                    func_00411D94__00425E68(&frame[1], entry, entry + 0x10, t);
+                } else {
+                    if (*(u8 *)(node + 0x5A) & 1)
+                        func_0030B3C0__00425E68(node);
+
+                    func_00424574__00425E68(*(u8 **)(node + 0x0C),
+                                  *(u8 **)(parent + 0x30),
+                                  *(u8 **)(node + 0x30),
+                                  -1);
+
+                    entry = *(u8 **)(self + 0xB2C) + D_00607478__00425E68 * 0x2C;
+
+                    if (*(u8 *)(node + 0x5A) & 1)
+                        func_0030B3C0__00425E68(node);
+
+                    func_00411AAC__00425E68(&frame[2], *(u8 **)(node + 0x0C));
+                    func_00411D94__00425E68(&frame[1], entry, &frame[2], t);
+                }
+
+                frame[0].i[0] = frame[1].i[0];
+                frame[0].i[1] = frame[1].i[1];
+                frame[0].i[2] = frame[1].i[2];
+                frame[0].i[3] = frame[1].i[3];
+
+                if (*(u8 *)(node + 0x5A) & 1)
+                    func_0030B3C0__00425E68(node);
+
+                matrix = *(u8 **)(node + 0x0C);
+                frame[1].f[0] = *(f32 *)(matrix + 0x30);
+                frame[1].f[1] = *(f32 *)(matrix + 0x34);
+                frame[1].f[2] = *(f32 *)(matrix + 0x38);
+                frame[1].f[3] = *(f32 *)(matrix + 0x3C);
+
+                if (*(u8 *)(node + 0x5A) & 1)
+                    func_0030B3C0__00425E68(node);
+
+                func_00411CD4__00425E68(&frame[0], *(u8 **)(node + 0x0C));
+
+                if (*(u8 *)(node + 0x5A) & 1)
+                    func_0030B3C0__00425E68(node);
+
+                matrix = *(u8 **)(node + 0x0C);
+                *(f32 *)(matrix + 0x30) = frame[1].f[0];
+                *(f32 *)(matrix + 0x34) = frame[1].f[1];
+                *(f32 *)(matrix + 0x38) = frame[1].f[2];
+                *(f32 *)(matrix + 0x3C) = frame[1].f[3];
+
+                childTransform = *(u8 **)(node + 0x30);
+                parentTransform = *(u8 **)(parent + 0x30);
+
+                if (*(u8 *)(node + 0x5A) & 1)
+                    func_0030B3C0__00425E68(node);
+
+                func_004244F0__00425E68(childTransform, parentTransform,
+                              *(u8 **)(node + 0x0C));
+            }
+
+            *(s32 *)(node + 0x08) &= 0xEFFFFFFF;
+            func_00425E68(self, node, t);
+        }
+
+        node = *(u8 **)(node + 0x44);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004254F4", func_00425E68);
+#endif
 
 extern "C" M2C_UNK func_00425E68__00426228(void *, M2C_UNK, f32) __asm__("func_00425E68");
 

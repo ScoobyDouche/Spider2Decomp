@@ -1852,7 +1852,155 @@ extern "C" void func_0032324C(void *arg0, s32 arg1, s32 arg2, s32 *arg3, f32 fpa
     M2C_FIELD(arg0, f32 *, 0x4C) = fparg1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 D_00611F80__003232B8 __asm__("D_00611F80");
+extern "C" s32 D_00611F78__003232B8 __asm__("D_00611F78");
+extern "C" u32 D_00612008__003232B8 __asm__("D_00612008");
+extern "C" u8 *D_00611FFC__003232B8 __asm__("D_00611FFC");
+extern "C" u8 D_00611EA8__003232B8[] __asm__("D_00611EA8");
+extern "C" s32 D_006110CC__003232B8 __asm__("D_006110CC");
+extern "C" void func_00579568__003232B8(void *, void *, void *) __asm__("func_00579568");
+extern "C" void func_0051A720__003232B8(s32) __asm__("func_0051A720");
+extern "C" void func_0051F2A4__003232B8(void *, f32) __asm__("func_0051F2A4");
+extern "C" s32 func_0051F308__003232B8(void *, s32, f32) __asm__("func_0051F308");
+
+struct Frame_003232B8 {
+    f32 position[4];
+    f32 input[4];
+    f32 output[4];
+};
+
+extern "C" void func_003232B8(void *arg0)
+{
+    u8 *p = (u8 *)arg0;
+    Frame_003232B8 frame;
+    s32 value = *(s32 *)(p + 0x44);
+
+    if (value != -1) {
+        u8 *state = *(u8 **)(p + 0x08);
+        s32 index = D_00611F80__003232B8;
+        s32 mask = (s32)(1U << ((u32)index & 31));
+        *(u64 *)(state + 0x00) |= (u64)(s64)mask;
+        state = *(u8 **)(p + 0x08);
+        *(s32 *)(state + ((u32)index << 2) + 0x08) = value;
+    }
+
+    if (*(s32 *)(p + 0x40) != -1 || *(f32 *)(p + 0x4C) < 1.0f) {
+        f32 scale = 0.003921568859f;
+        f32 alpha = *(f32 *)(p + 0x4C);
+        u32 address = (D_00612008__003232B8 + 0x0FU) & 0xFFFFFFF0U;
+        u8 *color = (u8 *)address;
+
+        frame.position[0] = (f32)*(u8 *)(p + 0x42) * scale;
+        frame.position[2] = (f32)*(u8 *)(p + 0x40) * scale;
+        frame.position[1] = (f32)*(u8 *)(p + 0x41) * scale;
+        u8 a = *(u8 *)(p + 0x43);
+        D_00612008__003232B8 = address + 0x10;
+        frame.position[3] = ((f32)a * scale) * alpha;
+
+        if (color != 0) {
+            *(f32 *)(color + 0x00) = frame.position[0];
+            *(f32 *)(color + 0x04) = frame.position[1];
+            *(f32 *)(color + 0x08) = frame.position[2];
+            *(f32 *)(color + 0x0C) = frame.position[3];
+        }
+
+        u8 *state = *(u8 **)(p + 0x08);
+        s32 index = D_00611F78__003232B8;
+        s32 mask = (s32)(1U << ((u32)index & 31));
+        *(u64 *)(state + 0x00) |= (u64)(s64)mask;
+        state = *(u8 **)(p + 0x08);
+        *(u8 **)(state + ((u32)index << 2) + 0x08) = color;
+    }
+
+    u8 *matrix = *(u8 **)(p + 0x00);
+    f32 z = *(f32 *)(matrix + 0x38) * *(f32 *)(p + 0x48);
+    u32 saved = D_00612008__003232B8;
+    u32 address = (saved + 0x3FU) & 0xFFFFFFC0U;
+    u8 *packet = (u8 *)address;
+
+    *(f32 *)(matrix + 0x38) = z;
+    D_00612008__003232B8 = address + 0x60;
+
+    matrix = *(u8 **)(p + 0x00);
+    s32 offset;
+    for (offset = 0; offset < 0x40; offset += 0x10) {
+        s64 lo = *(s64 *)(matrix + offset);
+        s64 hi = *(s64 *)(matrix + offset + 0x08);
+        *(s64 *)(packet + offset) = lo;
+        *(s64 *)(packet + offset + 0x08) = hi;
+    }
+
+    u8 *model = *(u8 **)(p + 0x04);
+    frame.input[0] = *(f32 *)(model + 0x20);
+    frame.input[1] = *(f32 *)(model + 0x24);
+    frame.input[2] = *(f32 *)(model + 0x28);
+    frame.input[3] = *(f32 *)(model + 0x2C);
+    frame.input[3] = 1.0f;
+
+    func_00579568__003232B8(frame.output, packet, frame.input);
+
+    frame.position[0] = frame.output[0];
+    frame.position[1] = frame.output[1];
+    frame.position[2] = frame.output[2];
+    frame.position[3] = frame.output[3];
+
+    if (*(s32 *)(D_00611FFC__003232B8 + 0x358) != 0) {
+        func_0051A720__003232B8(0);
+    }
+
+    model = *(u8 **)(p + 0x04);
+    func_0051F2A4__003232B8(frame.position, *(f32 *)(model + 0x30));
+
+    *(f32 *)(packet + 0x58) = 1.0f;
+    *(s32 *)(packet + 0x44) = 0;
+    *(u8 **)(packet + 0x54) = p + 0x10;
+    *(s32 *)(packet + 0x40) = 0;
+    *(u8 **)(packet + 0x50) = *(u8 **)(p + 0x08);
+    *(u8 **)(packet + 0x4C) = *(u8 **)(p + 0x04);
+
+    model = *(u8 **)(p + 0x04);
+    s32 result = func_0051F308__003232B8(frame.position, 0x40, *(f32 *)(model + 0x30));
+
+    if (result == -1) {
+        D_00612008__003232B8 = saved;
+        return;
+    }
+
+    *(s32 *)(packet + 0x48) = result;
+
+    u32 i = 0;
+    model = *(u8 **)(p + 0x04);
+    while (i < *(u32 *)(model + 0x08)) {
+        u8 *entries = *(u8 **)(model + 0x0C);
+        u8 *item = *(u8 **)(entries + (i << 3) + 0x04);
+        i++;
+
+        *(u32 *)(D_00611EA8__003232B8 + 0x34) += *(u32 *)(item + 0x40);
+
+        u8 *resource = *(u8 **)(item + 0x38);
+        u8 *obj = *(u8 **)(resource + 0x04);
+        u8 *vt = *(u8 **)(obj + 0x04);
+
+        ((void (*)(void *, void *, void *, void *))*(u32 *)(vt + 0x24))(
+            obj + *(s16 *)(vt + 0x20), packet, item, resource);
+
+        model = *(u8 **)(p + 0x04);
+    }
+
+    model = *(u8 **)(p + 0x04);
+    *(u32 *)(D_00611EA8__003232B8 + 0x30) += *(u32 *)(model + 0x3C);
+
+    model = *(u8 **)(p + 0x04);
+    u8 *sub = *(u8 **)(model + 0x34);
+    if (sub != 0) {
+        *(s32 *)(sub + 0x44) = D_006110CC__003232B8;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_003232B8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

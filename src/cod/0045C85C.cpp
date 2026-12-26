@@ -147,7 +147,89 @@ extern "C" int func_0045D6E4(void) {
     return 1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00457DD0__0045D6EC(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_003C7EF0__0045D6EC(void *) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__0045D6EC(void *, s32) __asm__("func_001395AC");
+
+extern "C" void func_0045D6EC(void *obj, s32 flags)
+{
+    u8 *p = (u8 *)obj;
+    u8 *v;
+    u32 cur;
+    u32 end;
+    u32 base;
+    u32 diff;
+    u32 size;
+    u32 stride;
+    u32 factor;
+    s32 shift;
+    s32 offset;
+
+    func_00457DD0__0045D6EC(p + 0x94, 2);
+
+    for (offset = 0x84; offset >= 0x24; offset -= 0x10) {
+        v = p + offset;
+        factor = 0xAAAAAAABU;
+        shift = 2;
+        stride = 0xC;
+
+        switch (offset) {
+        case 0x84:
+            stride = 0x30;
+            shift = 4;
+            break;
+        case 0x74:
+            stride = 0x24;
+            factor = 0x38E38E39U;
+            break;
+        case 0x64:
+            stride = 0x18;
+            shift = 3;
+            break;
+        case 0x44:
+            stride = 4;
+            factor = 1;
+            break;
+        }
+
+        if (offset != 0x44) {
+            cur = (u32)*(s32 *)(v + 0x0);
+            end = (u32)*(s32 *)(v + 0x4);
+
+            if (offset == 0x34) {
+                while (cur != end) {
+                    func_00457DD0__0045D6EC((void *)cur, 2);
+                    cur += 0xC;
+                }
+            } else {
+                while (cur != end) {
+                    cur += stride;
+                }
+            }
+        }
+
+        base = (u32)*(s32 *)(v + 0x0);
+        if (base != 0) {
+            diff = (u32)*(s32 *)(v + 0xC) - base;
+            size = (u32)((s32)(diff * factor) >> shift) * stride;
+
+            if (size < 0x81U) {
+                func_001395AC__0045D6EC((void *)base, (s32)size);
+            } else {
+                func_003C7EF0__0045D6EC((void *)base);
+            }
+        }
+    }
+
+    if (flags & 1) {
+        func_003C7EF0__0045D6EC(p);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045D6EC);
+#endif
 
 /* m2c --context */
 extern "C" void func_003B239C__0045DA98(void *) __asm__("func_003B239C");

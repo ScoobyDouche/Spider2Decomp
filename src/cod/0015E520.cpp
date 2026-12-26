@@ -1475,7 +1475,155 @@ extern "C" void func_0015FD58(void *param_1,void *param_2,void *param_3,void *pa
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_0015FD58);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001596C4__00160268(void *, f32) __asm__("func_001596C4");
+extern "C" void func_0015FD58__00160268(void *, void *, void *, void *, f32) __asm__("func_0015FD58");
+extern "C" void func_0030AD58__00160268(void *) __asm__("func_0030AD58");
+extern "C" void func_003F2A30__00160268(void *) __asm__("func_003F2A30");
+extern "C" s32 func_0043A7A4__00160268(void *, void *, void *) __asm__("func_0043A7A4");
+extern "C" f32 D_0062A5D8__00160268 __asm__("D_0062A5D8");
+extern "C" f32 D_0062A5DC__00160268 __asm__("D_0062A5DC");
+extern "C" f32 D_0062A5E0__00160268 __asm__("D_0062A5E0");
+extern "C" f32 D_006817A8__00160268[] __asm__("D_006817A8");
+extern "C" u8 *D_005E1148__00160268 __asm__("D_005E1148");
+
+extern "C" s32 func_00160268(u8 *self, f32 arg)
+{
+    union {
+        f32 f[48];
+        s32 i[48];
+        u8 b[192];
+    } frame;
+    f32 one = D_0062A5D8__00160268;
+    u8 *p;
+    u8 *vt;
+    u8 *obj;
+    u8 *vec;
+    u8 *it;
+    u8 *end;
+    u8 *entry;
+    f32 x, y, z;
+    f32 len;
+    f32 scale;
+    f32 epsilon;
+    s32 i;
+
+    func_001596C4__00160268(self, arg);
+
+    p = *(u8 **)(self + 0x2C);
+    frame.f[0] = one;
+    frame.i[1] = 0;
+    frame.i[2] = 0;
+    frame.i[3] = 0;
+    frame.i[4] = 0;
+    frame.f[5] = one;
+    frame.i[6] = 0;
+    frame.i[7] = 0;
+    frame.i[8] = 0;
+    frame.i[9] = 0;
+    frame.f[10] = one;
+    frame.i[11] = 0;
+    frame.i[12] = 0;
+    frame.i[13] = 0;
+    frame.i[14] = 0;
+    frame.f[15] = one;
+
+    x = *(f32 *)(p + 0x24);
+    y = *(f32 *)(p + 0x28);
+    z = *(f32 *)(p + 0x2C);
+    len = x * x + y * y + z * z;
+
+    if (len < D_0062A5DC__00160268) {
+        frame.i[28] = 0;
+        x = D_006817A8__00160268[0];
+        y = D_006817A8__00160268[1];
+        z = D_006817A8__00160268[2];
+
+        frame.f[16] = x;
+        frame.f[17] = y;
+        frame.f[19] = x;
+        frame.f[20] = y;
+        frame.f[22] = x;
+        frame.f[23] = y;
+        frame.f[18] = z;
+        frame.f[24] = z;
+        frame.i[29] = 0;
+        frame.i[30] = 0;
+        frame.i[32] = 0;
+        frame.i[35] = 0;
+        frame.f[21] = z;
+
+        frame.f[40] = one;
+        frame.f[42] = one;
+        frame.f[41] = one;
+        frame.i[44] = 0;
+        frame.i[47] = 0;
+
+        for (i = 0; i < 8; i++)
+            frame.i[28 + i] = frame.i[40 + i];
+
+        for (i = 0; i < 12; i++)
+            *(f32 *)(p + 0x0C + i * 4) = frame.f[16 + i];
+
+        for (i = 0; i < 8; i++)
+            *(s32 *)(p + 0x3C + i * 4) = frame.i[28 + i];
+
+        *(f32 *)(p + 0x5C) = frame.f[36];
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    vec = *(u8 **)(self + 0x2C) + 0x24;
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        self + *(s16 *)(vt + 0x60));
+    obj = *(u8 **)(obj + 0x04);
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__00160268(obj);
+
+    func_0043A7A4__00160268(vec, *(u8 **)(obj + 0x30) + 0x30, frame.b);
+
+    p = *(u8 **)(self + 0x2C);
+    end = *(u8 **)(D_005E1148__00160268 + 0x04);
+    it = *(u8 **)(D_005E1148__00160268 + 0x00);
+    arg = *(f32 *)(p + 0xA8) * arg;
+
+    if (it != end) {
+        epsilon = D_0062A5E0__00160268;
+        do {
+            p = *(u8 **)(self + 0x2C);
+            x = *(f32 *)(p + 0x24);
+            frame.f[16] = x;
+            y = *(f32 *)(p + 0x28);
+            frame.f[17] = y;
+            z = *(f32 *)(p + 0x2C);
+            len = x * x + y * y + z * z;
+            frame.f[18] = z;
+
+            if (epsilon < len) {
+                scale = EE_DIV(one, EE_SQRT(len));
+                frame.f[18] = z * scale;
+                frame.f[16] = x * scale;
+                frame.f[17] = y * scale;
+            }
+
+            entry = *(u8 **)it;
+            if ((*(s32 *)(entry + 0x0C) & 3) == 1)
+                func_0015FD58__00160268(self, entry, frame.b + 0x40, frame.b, arg);
+
+            it += 4;
+        } while (it != end);
+    }
+
+    func_003F2A30__00160268(self + 0x30);
+
+    p = *(u8 **)(self + 0x2C);
+    x = *(f32 *)(p + 0xC0);
+    return 0.0f <= x && x <= 0.0f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0015E520", func_00160268);
+#endif
 
 extern "C" M2C_UNK func_001C0A84();
 extern "C" M2C_UNK func_003F2A38(s32);

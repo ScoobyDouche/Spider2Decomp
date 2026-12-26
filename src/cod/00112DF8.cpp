@@ -791,7 +791,170 @@ extern "C" u8 * func_001148E0(u8 *param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_001148E0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 588/588 seeds, cover 0.98; arm 24/24 states, cover 0.92 (drafted by LLM) */
+extern "C" void func_0030AD58__00114990(void *) __asm__("func_0030AD58");
+extern "C" f32 D_00626AAC__00114990 __asm__("D_00626AAC");
+extern "C" f32 D_00626AB0__00114990 __asm__("D_00626AB0");
+extern "C" f32 D_00626AB4__00114990 __asm__("D_00626AB4");
+extern "C" f32 D_00626AB8__00114990 __asm__("D_00626AB8");
+extern "C" f32 D_00626ABC__00114990 __asm__("D_00626ABC");
+extern "C" f32 D_00626AC0__00114990 __asm__("D_00626AC0");
+extern "C" f32 D_00626AC4__00114990 __asm__("D_00626AC4");
+extern "C" f32 D_00626AC8__00114990 __asm__("D_00626AC8");
+extern "C" f32 D_00626ACC__00114990 __asm__("D_00626ACC");
+extern "C" f32 D_00626AD0__00114990 __asm__("D_00626AD0");
+extern "C" f32 D_00626AD4__00114990 __asm__("D_00626AD4");
+
+extern "C" void func_00114990(u8 *obj, f32 dt)
+{
+    u8 *vt;
+    u8 *other;
+    u8 *node;
+    u8 *vec;
+    u8 *axis;
+    s32 result;
+    u32 color;
+    u32 sum;
+    u32 diff;
+    f32 value;
+    f32 scale;
+    f32 rate;
+    f32 inv;
+    f32 delta;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 lengthSq;
+    f32 dot;
+
+    value = *(f32 *)(obj + 0x288);
+    if (0.0f < value) {
+        *(f32 *)(obj + 0x288) = value - dt * *(f32 *)(obj + 0x290);
+    }
+    if (*(f32 *)(obj + 0x288) < 0.0f) {
+        *(f32 *)(obj + 0x288) = 0.0f;
+    }
+
+    value = *(f32 *)(obj + 0x284);
+    if (0.0f < value) {
+        *(f32 *)(obj + 0x284) = value - dt * *(f32 *)(obj + 0x290);
+    }
+    if (*(f32 *)(obj + 0x284) < 0.0f) {
+        *(f32 *)(obj + 0x284) = 0.0f;
+    }
+
+    value = *(f32 *)(obj + 0x280) - dt;
+    *(f32 *)(obj + 0x280) = value;
+    if (value <= 0.0f) {
+        rate = *(f32 *)(obj + 0x28C);
+        *(f32 *)(obj + 0x284) = 0.0f;
+        *(f32 *)(obj + 0x280) = D_00626AAC__00114990;
+
+        if (0.0f < rate) {
+            vt = *(u8 **)(obj + 0x0);
+            scale = D_00626AB0__00114990;
+            result = ((s32 (*)(void *))*(u32 *)(vt + 0x26C))(
+                obj + *(s16 *)(vt + 0x268));
+
+            rate = *(f32 *)(obj + 0x28C);
+            other = *(u8 **)(obj + 0x1C8);
+            value = *(f32 *)(obj + 0x284) + (f32)result * (rate * scale);
+            *(f32 *)(obj + 0x284) = value;
+
+            if (other != 0) {
+                vt = *(u8 **)(other + 0x0);
+                result = ((s32 (*)(void *))*(u32 *)(vt + 0x26C))(
+                    other + *(s16 *)(vt + 0x268));
+
+                rate = *(f32 *)(obj + 0x28C);
+                value = *(f32 *)(obj + 0x284);
+                inv = EE_DIV(D_00626AB4__00114990, rate);
+                other = *(u8 **)(obj + 0x1C8);
+
+                color = *(u32 *)(obj + 0x24);
+                sum = *(u8 *)(obj + 0x25)
+                    + ((color & 0xFF0000) >> 16)
+                    + (color >> 24);
+
+                value = value - (f32)(s32)((u32)result - 1)
+                    * (inv * D_00626AB8__00114990);
+                *(f32 *)(obj + 0x284) = value;
+
+                color = *(u32 *)(other + 0x24);
+                diff = *(u8 *)(other + 0x25)
+                    + ((color & 0xFF0000) >> 16)
+                    + (color >> 24) - sum;
+
+                delta = (f32)(s32)diff;
+                if ((s32)diff < 0) {
+                    delta = delta + D_00626ABC__00114990;
+                }
+                delta = delta * D_00626AC0__00114990;
+
+                if (0.0f < delta) {
+                    value = value + delta * (rate * scale);
+                } else {
+                    value = value + delta * (inv * scale);
+                }
+                *(f32 *)(obj + 0x284) = value;
+            }
+        }
+    }
+
+    if (*(s32 *)(obj + 0x18) & 0x800) {
+        scale = D_00626AB4__00114990;
+        switch (*(s32 *)(obj + 0x194)) {
+        case 5:
+            scale = D_00626AC4__00114990;
+            break;
+        case 3:
+            scale = D_00626AC8__00114990;
+            break;
+        case 6:
+            scale = D_00626ACC__00114990;
+            break;
+        }
+
+        vec = obj + 0x17C;
+        x = *(f32 *)(vec + 0x0);
+        y = *(f32 *)(vec + 0x4);
+        z = *(f32 *)(vec + 0x8);
+        lengthSq = (x * x + y * y) + z * z;
+
+        if (D_00626AD0__00114990 < lengthSq) {
+            inv = EE_DIV(D_00626AB4__00114990, EE_SQRT(lengthSq));
+            *(f32 *)(vec + 0x0) = x * inv;
+            *(f32 *)(vec + 0x4) = *(f32 *)(vec + 0x4) * inv;
+            *(f32 *)(vec + 0x8) = *(f32 *)(vec + 0x8) * inv;
+        }
+
+        node = *(u8 **)(obj + 0x4);
+        if (*(s32 *)(node + 0x8) & 0x10000000) {
+            func_0030AD58__00114990(node);
+        }
+
+        axis = *(u8 **)(node + 0x30) + 0x20;
+        dot = (*(f32 *)(vec + 0x0) * *(f32 *)(axis + 0x0)
+             + *(f32 *)(vec + 0x4) * *(f32 *)(axis + 0x4))
+             + *(f32 *)(vec + 0x8) * *(f32 *)(axis + 0x8);
+
+        dot = dot - D_00626AB4__00114990;
+        scale = scale * ((dot * dot) * D_00626AD4__00114990 + D_00626AB4__00114990);
+
+        vt = *(u8 **)(obj + 0x0);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0x354))(
+            obj + *(s16 *)(vt + 0x350), scale * D_00626AB8__00114990);
+    }
+
+    value = -*(f32 *)(obj + 0x288);
+    if (*(f32 *)(obj + 0x284) < value) {
+        *(f32 *)(obj + 0x284) = value;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114990);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114D54);
 

@@ -1026,7 +1026,77 @@ extern "C" void func_0033D5B8(void *arg0) {
     M2C_FIELD(temp_3, M2C_UNK **, 4) = temp_3;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00680634__0033D620[] __asm__("D_00680634");
+
+extern "C" void func_0033D620(u8 *self, u8 *out, u8 *key1, u8 *key2)
+{
+    volatile s32 result[4];
+    s32 index = 0;
+    s32 pass;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    result[0] = 0;
+    *(s32 *)(out + 0x0) = result[0];
+    *(s32 *)(out + 0x4) = result[1];
+    *(s32 *)(out + 0x8) = result[2];
+    *(s32 *)(out + 0xC) = result[3];
+
+    for (pass = 0; pass < 2; pass++) {
+        s32 offset = pass * 0x1C;
+
+        for (i = 0; i < *(s32 *)(self + 0x88 + offset); i++) {
+            s32 groupOffset = i * 0x30;
+
+            for (j = 0; j < *(s32 *)(*(u8 **)(self + 0x8C + offset) + groupOffset + 0x28); j++, index++) {
+                u8 *entry = *(u8 **)(self + 0x84) + index * 0x28;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key2 + k * 8) != *(s64 *)(entry + k * 8))
+                        break;
+                }
+
+                if (k != 4)
+                    continue;
+
+                u8 *record = *(u8 **)(self + 0x78) + *(s32 *)(entry + 0x20) * 0x30;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key1 + k * 8) != *(s64 *)(record + k * 8))
+                        break;
+                }
+
+                if (k != 4)
+                    continue;
+
+                u8 *group = *(u8 **)(self + 0x8C + offset) + groupOffset;
+                u8 *obj = *(u8 **)(group + 0x20);
+                u8 *vt = *(u8 **)(obj + 0x0);
+
+                if (((u8 *(*)(void *))*(u32 *)(vt + 0xC))(obj + *(s16 *)(vt + 0x8)) != D_00680634__0033D620)
+                    continue;
+
+                group = *(u8 **)(self + 0x8C + offset) + groupOffset;
+                result[0] = (s32)self;
+                result[2] = j;
+                result[1] = (s32)group;
+                result[3] = pass;
+
+                *(s32 *)(out + 0x0) = result[0];
+                *(s32 *)(out + 0x4) = result[1];
+                *(s32 *)(out + 0x8) = result[2];
+                *(s32 *)(out + 0xC) = result[3];
+                return;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033D620);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
@@ -1161,4 +1231,69 @@ extern "C" void func_0033DBD4(u8 *self, u8 *out, u8 *key1, u8 *key2)
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033DBD4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00680634__0033DDE8[] __asm__("D_00680634");
+
+extern "C" void func_0033DDE8(u8 *self, u8 *out, u8 *key1, u8 *key2)
+{
+    s32 result[4];
+    s32 index = 0;
+    s32 pass;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    result[0] = 0;
+    ((s32 *)out)[0] = result[0];
+    ((s32 *)out)[1] = result[1];
+    ((s32 *)out)[2] = result[2];
+    ((s32 *)out)[3] = result[3];
+
+    for (pass = 0; pass < 2; pass++) {
+        s32 offset = pass * 0x1C;
+
+        for (i = 0; i < *(s32 *)(self + 0x88 + offset); i++) {
+            for (j = 0; j < *(s32 *)(*(u8 **)(self + 0x8C + offset) + i * 0x30 + 0x28); j++, index++) {
+                u8 *entry = *(u8 **)(self + 0x84) + index * 0x28;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key2 + k * 8) != *(s64 *)(entry + k * 8))
+                        break;
+                }
+                if (k != 4)
+                    continue;
+
+                u8 *record = *(u8 **)(self + 0x78) + *(s32 *)(entry + 0x20) * 0x30;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key1 + k * 8) != *(s64 *)(record + k * 8))
+                        break;
+                }
+                if (k != 4)
+                    continue;
+
+                u8 *group = *(u8 **)(self + 0x8C + offset) + i * 0x30;
+                u8 *obj = *(u8 **)(group + 0x20);
+                u8 *vt = *(u8 **)obj;
+
+                if (((u8 *(*)(void *))*(u32 *)(vt + 0xC))(obj + *(s16 *)(vt + 0x8)) != D_00680634__0033DDE8 + 3)
+                    continue;
+
+                result[0] = (s32)self;
+                result[1] = (s32)(*(u8 **)(self + 0x8C + offset) + i * 0x30);
+                result[2] = j;
+                result[3] = pass;
+
+                ((s32 *)out)[0] = result[0];
+                ((s32 *)out)[1] = result[1];
+                ((s32 *)out)[2] = result[2];
+                ((s32 *)out)[3] = result[3];
+                return;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0033C2E4", func_0033DDE8);
+#endif

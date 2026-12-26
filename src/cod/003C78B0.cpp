@@ -2014,7 +2014,125 @@ block_8:
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA2E8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+struct List_003CA3B4 {
+    s32 unk0;
+    u8 *node;
+};
+
+struct Frame_003CA3B4 {
+    List_003CA3B4 carry;
+    s32 pad8[2];
+    List_003CA3B4 tmp;
+    s32 pad18[6];
+    List_003CA3B4 counter[64];
+    u8 *position;
+    s32 pad234[3];
+    u8 *iter;
+    s32 pad244[3];
+};
+
+extern "C" void func_001395AC__003CA3B4(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003CA3B4(s32) __asm__("func_00139810");
+extern "C" void func_003CA23C__003CA3B4(void *) __asm__("func_003CA23C");
+extern "C" void func_003CA2A4__003CA3B4(void *, void *, void *) __asm__("func_003CA2A4");
+extern "C" void func_003CA2E8__003CA3B4(void *, void *, s32) __asm__("func_003CA2E8");
+
+extern "C" void func_003CA3B4(u8 *self, s32 comp) {
+    u8 *head = *(u8 **)(self + 4);
+    u8 *begin = *(u8 **)head;
+    if (begin == head) {
+        return;
+    }
+    if (*(u8 **)begin == head) {
+        return;
+    }
+
+    Frame_003CA3B4 f;
+    u8 *node;
+    s32 n;
+    s32 i;
+    s32 fill;
+
+    f.carry.node = 0;
+    node = (u8 *)func_00139810__003CA3B4(0xC);
+    *(u8 **)node = node;
+    *(u8 **)(node + 4) = node;
+    f.carry.node = node;
+
+    for (n = 0; n < 64; n++) {
+        f.counter[n].node = 0;
+        node = (u8 *)func_00139810__003CA3B4(0xC);
+        *(u8 **)node = node;
+        *(u8 **)(node + 4) = node;
+        f.counter[n].node = node;
+    }
+
+    fill = 0;
+    head = *(u8 **)(self + 4);
+    if (*(u8 **)head != head) {
+        do {
+            u8 *position = *(u8 **)f.carry.node;
+            u8 *first;
+            u8 *last;
+
+            head = *(u8 **)(self + 4);
+            f.position = position;
+            first = *(u8 **)head;
+            f.iter = first;
+            f.tmp.unk0 = (s32)first;
+            last = *(u8 **)first;
+            f.iter = last;
+            if (position != first && position != last) {
+                func_003CA2A4__003CA3B4(position, first, last);
+            }
+
+            i = 0;
+            while (i < fill && *(u8 **)f.counter[i].node != f.counter[i].node) {
+                func_003CA2E8__003CA3B4(&f.counter[i], &f.carry, comp);
+                f.tmp.node = f.carry.node;
+                f.carry = f.counter[i];
+                f.counter[i] = f.tmp;
+                i++;
+            }
+
+            f.tmp.node = f.carry.node;
+            f.carry = f.counter[i];
+            f.counter[i] = f.tmp;
+            if (i == fill) {
+                fill = fill + 1;
+            }
+
+            head = *(u8 **)(self + 4);
+        } while (*(u8 **)head != head);
+    }
+
+    for (n = 1; n < fill; n++) {
+        func_003CA2E8__003CA3B4(&f.counter[n], &f.counter[n - 1], comp);
+    }
+
+    f.tmp.node = *(u8 **)(self + 4);
+    *(List_003CA3B4 *)self = *(List_003CA3B4 *)((u8 *)f.counter - 8 + fill * 8);
+    *(List_003CA3B4 *)((u8 *)f.counter - 8 + fill * 8) = f.tmp;
+
+    List_003CA3B4 *p = f.counter + 64;
+    while (p != f.counter) {
+        p--;
+        func_003CA23C__003CA3B4(p);
+        if (p->node != 0) {
+            func_001395AC__003CA3B4(p->node, 0xC);
+        }
+    }
+
+    func_003CA23C__003CA3B4(&f.carry);
+    if (f.carry.node != 0) {
+        func_001395AC__003CA3B4(f.carry.node, 0xC);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA3B4);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__003CA660(void *, s32) __asm__("func_001395AC");
@@ -2098,7 +2216,148 @@ block_10:
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA6C8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001395AC__003CA78C(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003CA78C(s32) __asm__("func_00139810");
+extern "C" void func_003CA2A4__003CA78C(void *, void *, void *) __asm__("func_003CA2A4");
+extern "C" void func_003CA660__003CA78C(void *) __asm__("func_003CA660");
+extern "C" void func_003CA6C8__003CA78C(void *, void *, s32) __asm__("func_003CA6C8");
+
+struct List_003CA78C {
+    s32 w0;
+    u32 *node;
+};
+
+struct Frame_003CA78C {
+    List_003CA78C carry;
+    s32 pad0[2];
+    List_003CA78C tmp;
+    s32 pad1[6];
+    List_003CA78C counter[64];
+};
+
+extern "C" void func_003CA78C(u8 *self, s32 comp) {
+    Frame_003CA78C f;
+    u32 *head;
+    u32 *node;
+    u32 *first;
+    u32 *next;
+    u32 *pos;
+    List_003CA78C *p;
+    List_003CA78C *end;
+    s32 fill;
+    s32 i;
+    s32 n;
+
+    head = *(u32 **)(self + 4);
+    if ((u32 *)*head == head) {
+        return;
+    }
+    if ((u32 *)*(u32 *)*head == head) {
+        return;
+    }
+
+    f.carry.node = 0;
+    node = (u32 *)func_00139810__003CA78C(0x10);
+    node[0] = (u32)node;
+    node[1] = (u32)node;
+    f.carry.node = node;
+
+    p = f.counter;
+    for (n = 63; n != -1; n--) {
+        p->node = 0;
+        node = (u32 *)func_00139810__003CA78C(0x10);
+        node[0] = (u32)node;
+        node[1] = (u32)node;
+        p->node = node;
+        p++;
+    }
+
+    fill = 0;
+    head = *(u32 **)(self + 4);
+    if ((u32 *)*head != head) {
+        do {
+            pos = (u32 *)*f.carry.node;
+            first = (u32 *)**(u32 **)(self + 4);
+            f.tmp.w0 = (s32)first;
+            next = (u32 *)*first;
+            if (pos != first && pos != next) {
+                func_003CA2A4__003CA78C(pos, first, next);
+            }
+
+            i = 0;
+            if (fill > 0) {
+                node = f.counter[0].node;
+                if ((u32 *)*node != node) {
+                    p = f.counter;
+                    for (;;) {
+                        func_003CA6C8__003CA78C(p, &f.carry, comp);
+                        i++;
+                        f.tmp.node = f.carry.node;
+                        f.carry.w0 = p->w0;
+                        f.carry.node = p->node;
+                        p->w0 = f.tmp.w0;
+                        p->node = f.tmp.node;
+                        p++;
+                        if (i >= fill) {
+                            break;
+                        }
+                        node = p->node;
+                        if ((u32 *)*node == node) {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            head = *(u32 **)(self + 4);
+            p = &f.counter[i];
+            f.tmp.node = f.carry.node;
+            f.carry.w0 = p->w0;
+            f.carry.node = p->node;
+            if (i == fill) {
+                fill = fill + 1;
+            }
+            p->w0 = f.tmp.w0;
+            p->node = f.tmp.node;
+        } while ((u32 *)*head != head);
+    }
+
+    if (1 < fill) {
+        p = f.counter;
+        for (i = fill - 1; i != 0; i--) {
+            func_003CA6C8__003CA78C(p + 1, p, comp);
+            p++;
+        }
+    }
+
+    p = &f.counter[fill - 1];
+    f.tmp.node = *(u32 **)(self + 4);
+    *(s32 *)(self + 0) = p->w0;
+    *(u32 **)(self + 4) = p->node;
+    p->w0 = f.tmp.w0;
+    p->node = f.tmp.node;
+
+    end = f.counter + 64;
+    if (f.counter != end) {
+        do {
+            end--;
+            func_003CA660__003CA78C(end);
+            if (end->node != 0) {
+                func_001395AC__003CA78C(end->node, 0x10);
+            }
+        } while (f.counter != end);
+    }
+
+    func_003CA660__003CA78C(&f.carry);
+    if (f.carry.node != 0) {
+        func_001395AC__003CA78C(f.carry.node, 0x10);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003C78B0", func_003CA78C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 63/63 seeds, cover 1.00 */

@@ -412,7 +412,76 @@ extern "C" void func_00341EAC(u8 *a0, s32 a1, s32 a2, f32 f12) {
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_00341EAC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00680634__0034209C[] __asm__("D_00680634");
+
+extern "C" void func_0034209C(u8 *self, u8 *out, u8 *key1, u8 *key2)
+{
+    volatile s32 result[4];
+    s32 index = 0;
+    s32 group;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 offset;
+    u8 *entry;
+    u8 *record;
+    u8 *obj;
+    u8 *vt;
+
+    result[0] = 0;
+    *(s32 *)(out + 0x0) = result[0];
+    *(s32 *)(out + 0x4) = result[1];
+    *(s32 *)(out + 0x8) = result[2];
+    *(s32 *)(out + 0xC) = result[3];
+
+    for (group = 0; group < 2; group++) {
+        offset = group * 0x1C;
+
+        for (i = 0; i < *(s32 *)(self + 0x88 + offset); i++) {
+            for (j = 0; j < *(s32 *)(*(u8 **)(self + 0x8C + offset) + i * 0x30 + 0x28); j++, index++) {
+                entry = *(u8 **)(self + 0x84) + index * 0x28;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key2 + k * 8) != *(s64 *)(entry + k * 8))
+                        break;
+                }
+                if (k != 4)
+                    continue;
+
+                record = *(u8 **)(self + 0x78) + *(s32 *)(entry + 0x20) * 0x30;
+
+                for (k = 0; k < 4; k++) {
+                    if (*(s64 *)(key1 + k * 8) != *(s64 *)(record + k * 8))
+                        break;
+                }
+                if (k != 4)
+                    continue;
+
+                obj = *(u8 **)(*(u8 **)(self + 0x8C + offset) + i * 0x30 + 0x20);
+                vt = *(u8 **)obj;
+
+                if (((u8 *(*)(void *))*(u32 *)(vt + 0xC))(obj + *(s16 *)(vt + 0x8)) != D_00680634__0034209C + 1)
+                    continue;
+
+                result[0] = (s32)self;
+                result[2] = j;
+                result[1] = (s32)(*(u8 **)(self + 0x8C + offset) + i * 0x30);
+                result[3] = group;
+
+                *(s32 *)(out + 0x0) = result[0];
+                *(s32 *)(out + 0x4) = result[1];
+                *(s32 *)(out + 0x8) = result[2];
+                *(s32 *)(out + 0xC) = result[3];
+                return;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034174C", func_0034209C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

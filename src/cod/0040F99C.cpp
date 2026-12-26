@@ -2458,7 +2458,124 @@ extern "C" void func_004135B0(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004135B0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 370/370 seeds, cover 1.00; arm 24/24 states, cover 0.21 (drafted by LLM) */
+extern "C" f32 D_00666D4C__0041360C __asm__("D_00666D4C");
+extern "C" f32 D_00666D50__0041360C __asm__("D_00666D50");
+extern "C" f32 D_00666D54__0041360C __asm__("D_00666D54");
+extern "C" f32 D_00666D58__0041360C __asm__("D_00666D58");
+extern "C" f32 D_00666D5C__0041360C __asm__("D_00666D5C");
+extern "C" f32 D_00666D60__0041360C __asm__("D_00666D60");
+
+extern "C" f32 func_0041360C(u8 *obj, s32 index, u8 *data)
+{
+    f32 a;
+    f32 b;
+    s32 mode;
+    u32 bits;
+
+    switch (index) {
+    case 0:
+        bits = *(u8 *)(data + 0x2);
+        if (!(bits & 0x80))
+            return D_00666D4C__0041360C;
+        return (bits & 0x20) ? 0.0f : D_00666D50__0041360C;
+
+    case 1:
+        bits = *(u8 *)(data + 0x2);
+        if (!(bits & 0x40))
+            return D_00666D50__0041360C;
+        return (bits & 0x10) ? 0.0f : D_00666D4C__0041360C;
+
+    case 2:
+        a = func_0041360C(obj, 0, data);
+        b = func_0041360C(obj, 4, data);
+        return (a < 0.0f ? -a : a) < (b < 0.0f ? -b : b) ? b : a;
+
+    case 3:
+        a = func_0041360C(obj, 1, data);
+        b = func_0041360C(obj, 5, data);
+        return (a < 0.0f ? -a : a) < (b < 0.0f ? -b : b) ? b : a;
+
+    case 4:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        a = (f32)*(u8 *)(data + 0x6) - D_00666D54__0041360C;
+        if (a < D_00666D58__0041360C || D_00666D5C__0041360C < a)
+            return a * D_00666D60__0041360C;
+        return 0.0f;
+
+    case 5:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        a = (f32)*(u8 *)(data + 0x7) - D_00666D54__0041360C;
+        if (a < D_00666D58__0041360C || D_00666D5C__0041360C < a)
+            return a * D_00666D60__0041360C;
+        return 0.0f;
+
+    case 6:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        return (*(u8 *)(data + 0x2) & 0x02) ? 0.0f : D_00666D50__0041360C;
+
+    case 7:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        return ((f32)*(u8 *)(data + 0x4) - D_00666D54__0041360C) * D_00666D60__0041360C;
+
+    case 8:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        return ((f32)*(u8 *)(data + 0x5) - D_00666D54__0041360C) * D_00666D60__0041360C;
+
+    case 9:
+        mode = *(s8 *)(obj + 0x66);
+        if (mode != 0x73 && mode != 0x79)
+            return 0.0f;
+        return (*(u8 *)(data + 0x2) & 0x04) ? 0.0f : D_00666D50__0041360C;
+
+    case 10:
+        return (*(u8 *)(data + 0x3) & 0x40) ? 0.0f : D_00666D50__0041360C;
+
+    case 11:
+        return (*(u8 *)(data + 0x3) & 0x20) ? 0.0f : D_00666D50__0041360C;
+
+    case 13:
+        return (*(u8 *)(data + 0x3) & 0x80) ? 0.0f : D_00666D50__0041360C;
+
+    case 14:
+        return (*(u8 *)(data + 0x3) & 0x10) ? 0.0f : D_00666D50__0041360C;
+
+    case 16:
+        return (*(u8 *)(data + 0x3) & 0x04) ? 0.0f : D_00666D50__0041360C;
+
+    case 17:
+        return (*(u8 *)(data + 0x3) & 0x08) ? 0.0f : D_00666D50__0041360C;
+
+    case 18:
+        return (*(u8 *)(data + 0x3) & 0x01) ? 0.0f : D_00666D50__0041360C;
+
+    case 19:
+        return (*(u8 *)(data + 0x3) & 0x02) ? 0.0f : D_00666D50__0041360C;
+
+    case 20:
+        return (*(u8 *)(data + 0x2) & 0x08) ? 0.0f : D_00666D50__0041360C;
+
+    case 21:
+        return (*(u8 *)(data + 0x2) & 0x01) ? 0.0f : D_00666D50__0041360C;
+
+    default:
+        return 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0041360C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0040F99C", D_00666DC8);
 
