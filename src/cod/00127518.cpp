@@ -226,7 +226,116 @@ extern "C" s32 func_00127778(void *param_1,void *param_2,s32 param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00127518", func_00127778);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_00126728__001277F4(void *, void *) __asm__("func_00126728");
+extern "C" void func_0012676C__001277F4(void *, s32) __asm__("func_0012676C");
+extern "C" u8 *func_00126804__001277F4(void *) __asm__("func_00126804");
+extern "C" void func_00126E8C__001277F4(void *, void *) __asm__("func_00126E8C");
+extern "C" s32 func_00128470__001277F4(void *, s32) __asm__("func_00128470");
+extern "C" void func_0030AD58__001277F4(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003108AC__001277F4(void *) __asm__("func_003108AC");
+extern "C" s32 D_005DECD8__001277F4[] __asm__("D_005DECD8");
+extern "C" u8 *D_005DECE8__001277F4 __asm__("D_005DECE8");
+extern "C" s32 D_005DECF0__001277F4 __asm__("D_005DECF0");
+extern "C" u8 ***D_005DF0F8__k[] __asm__("D_005DF0F8");
+extern "C" f32 D_00626E7C__001277F4 __asm__("D_00626E7C");
+
+static inline f32 *place_001277F4(u8 *body) {
+    if (*(s32 *)(body + 8) & 0x10000000) func_0030AD58__001277F4(body);
+    return *(f32 **)(body + 0x30) + 12;
+}
+static inline s32 near_001277F4(u8 *body, f32 *from, f32 r2) {
+    f32 *p = place_001277F4(body);
+    f32 x = from[0] - p[0], y = from[1] - p[1], z = from[2] - p[2];
+    return x * x + y * y + z * z <= r2;
+}
+/* tells everybody on one list who is close enough */
+static inline s32 list_001277F4(u8 *self, s32 which, f32 *from, f32 r2, void *msg) {
+    u8 **it, **end;
+    s32 n = 0;
+    if (which < 0) return 0;
+    it = D_005DF0F8__k[which][0];
+    end = D_005DF0F8__k[which][1];
+    for (; it != end; it++) {
+        if (*it == self) continue;
+        if (near_001277F4(*(u8 **)(*(u8 **)*it + 4), from, r2)) {
+            func_00126E8C__001277F4(*it, msg);
+            n++;
+        }
+    }
+    return n;
+}
+static inline s32 wanted_001277F4(u8 *me, u8 *o, u32 bit) {
+    u32 a = *(u32 *)(me + 0x24), b = *(u32 *)(o + 0x24);
+    s32 same = (a & 0xFF) == (b & 0xFF) && (a & 0xFF) != 0;
+    switch (bit) {
+    case 1: return same;
+    case 2:
+        return same || ((a & 0xFF00) && (b & 0xFF00)) || ((a & 0xFF0000) && (b & 0xFF0000)) ||
+               ((a & 0xFF000000) && (b & 0xFF000000));
+    case 4: return !same && (*(u32 *)(me + 0x28) & 0xFFFFFF00 & b) != 0;
+    case 8: return (b & 0xFF00) != 0;
+    case 16: return (b & 0xFF0000) != 0;
+    }
+    return (b & 0xFF000000) != 0;
+}
+/* sends a message to every group named in the mask; returns how many heard it */
+extern "C" s32 func_001277F4(u8 *self, u32 mask, void *msg) {
+    struct {
+        s32 head[11];
+        s32 who;
+        s32 pad;
+        f32 radius;
+        s32 rest[6];
+    } f __attribute__((aligned(16)));
+    u8 *body, *o, *next;
+    f32 *from;
+    f32 r2;
+    u32 bit;
+    s32 n, which;
+
+    if (!(*(s32 *)(self + 0x2BC) & 1)) return 0;
+    if (D_005DECD8__001277F4[2] == 0 && D_005DECF0__001277F4 == 0) return 0;
+    if (func_00126804__001277F4(msg) != 0) {
+        o = func_00126804__001277F4(msg);
+        if ((*(s32 *)(o + 0x68) & 1) || *(s32 *)(o + 0x64) < 0 || func_003108AC__001277F4(o) == 0) return 0;
+    }
+    func_00126728__001277F4(&f, msg);
+    f.who = *(s32 *)(*(u8 **)(*(u8 **)self + 4) + 0x38);
+    if (f.radius < 0.0f) f.radius = D_00626E7C__001277F4;
+    body = *(u8 **)(*(u8 **)self + 4);
+    from = place_001277F4(body);
+    r2 = f.radius * f.radius;
+    n = 0;
+    which = func_00128470__001277F4(self, mask);
+    if (which >= 0) {
+        n = list_001277F4(self, which, from, r2, msg);
+    } else {
+        u8 *first = D_005DECE8__001277F4;
+        while (mask != 0) {
+            bit = mask & -mask;
+            mask &= ~bit;
+            if (bit != 1 && bit != 2 && bit != 4 && bit != 8 && bit != 16 && bit != 32) {
+                n += list_001277F4(self, func_00128470__001277F4(self, bit), from, r2, msg);
+                continue;
+            }
+            for (o = first; o != 0; o = next) {
+                next = *(u8 **)(o + 0xC);
+                if (o == *(u8 **)self || !wanted_001277F4(*(u8 **)self, o, bit)) continue;
+                if (near_001277F4(*(u8 **)(o + 4), from, r2)) {
+                    func_00126E8C__001277F4(*(u8 **)(o + 0x34), msg);
+                    n++;
+                }
+            }
+        }
+    }
+    func_0012676C__001277F4(&f, 2);
+    return n;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00127518", func_001277F4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 223/223 seeds, cover 0.79 */

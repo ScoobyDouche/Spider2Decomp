@@ -922,7 +922,185 @@ extern "C" s32 func_0040651C(s32 param_1,void *param_2,void *param_3,s32 param_4
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040651C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_003D1960__00406708(void *, void *, void *, void *, void *, f32, f32) __asm__("func_003D1960");
+extern "C" s32 func_003D1DC0__00406708(void *, void *, void *, void *, s32) __asm__("func_003D1DC0");
+extern "C" f32 D_00686500__00406708[] __asm__("D_00686500");
+extern "C" f32 D_00662318__00406708 __asm__("D_00662318");
+extern "C" f32 D_0066231C__k __asm__("D_0066231C");
+extern "C" f32 D_00662320__k __asm__("D_00662320");
+extern "C" f32 D_00662324__00406708 __asm__("D_00662324");
+extern "C" f32 D_00662328__00406708 __asm__("D_00662328");
+
+struct Path_00406708 {
+    f32 from[3], to[3], normal[3], point[3];
+    s32 a, b;
+};
+struct Touch_00406708 {
+    f32 dist2;
+    f32 t;
+    f32 from[3], to[3], normal[3], point[3];
+    s32 a, hit;
+};
+static inline void put_00406708(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00406708(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 size2_00406708(f32 *v) { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+static inline void scale_00406708(f32 *v, f32 k) {
+    v[0] = v[0] * k;
+    v[1] = v[1] * k;
+    v[2] = v[2] * k;
+}
+static inline void unit_00406708(f32 *v) {
+    f32 n = size2_00406708(v);
+    if (D_0066231C__k < n) scale_00406708(v, EE_RSQRT(D_00662320__k, n));
+}
+static inline void keep_00406708(Touch_00406708 *r, Path_00406708 *p) {
+    put_00406708(r->from, p->from);
+    put_00406708(r->to, p->to);
+    put_00406708(r->normal, p->normal);
+    put_00406708(r->point, p->point);
+    r->a = p->a;
+    r->hit = p->b;
+}
+static inline void when_00406708(Touch_00406708 *r, f32 radius, f32 length) {
+    r->t = EE_DIV(EE_SQRT(r->dist2) - radius, length);
+    if (r->t < 0.0f) r->t = 0.0f;
+    r->hit = 1;
+}
+/* sweeps the two ends of an edge, given by where it was and where it goes, and keeps the first touch */
+extern "C" s32 func_00406708(s32, f32 *was, f32 *next, void *world, s32, f32 *when, f32 *out, s32 *inside, s32 second, f32 dt, f32 radius) {
+    struct {
+        f32 way0[4];
+        f32 way1[4];
+        Path_00406708 path[2] __attribute__((aligned(8)));
+        s32 pad[4];
+        Touch_00406708 r[4];
+        Path_00406708 *use[2] __attribute__((aligned(16)));
+        s32 pad2[2];
+        Path_00406708 *all[2];
+        s32 pad3[2];
+        f32 off[2][3];
+        s32 pad4[2];
+        f32 a[4], b[4], c[4], d[4], e[4], g[4], h[4];
+        f32 zero;
+        void *world;                                         /* the original keeps these beside it */
+        f32 *when;
+        Touch_00406708 *first;
+        s32 *hit;
+        s32 at;
+    } f __attribute__((aligned(16)));
+    Touch_00406708 *r;
+    Path_00406708 *p0, *p1, *p;
+    f32 length, best;
+    s32 i, j;
+
+    f.world = world;
+    f.when = when;
+    f.first = f.r;
+    f.hit = &f.r[0].hit;
+    sub_00406708(f.way0, next, was);
+    unit_00406708(f.way0);
+    scale_00406708(f.way0, radius);
+    sub_00406708(f.way1, next + 3, was + 3);
+    unit_00406708(f.way1);
+    scale_00406708(f.way1, radius);
+    p0 = (Path_00406708 *)((u8 *)&f + 0x20);
+    p1 = (Path_00406708 *)((u8 *)p0 + 0x40);
+    put_00406708(p0->from, was);
+    put_00406708(p0->to, next);
+    p0->a = 0;
+    p0->b = 0;
+    put_00406708(p1->from, was + 3);
+    put_00406708(p1->to, next + 3);
+    p1->a = 0;
+    p1->b = 0;
+    r = f.r;
+    for (i = 0; i < 4; i++) {
+        put_00406708(f.r[i].from, D_00686500__00406708);
+        put_00406708(f.r[i].to, D_00686500__00406708);
+        f.r[i].hit = 0;
+        f.r[i].a = 0;
+        f.r[i].dist2 = 0.0f;
+        f.r[i].t = 0.0f;
+    }
+    f.use[0] = p0;
+    f.use[1] = p1;
+    put_00406708(f.off[0], f.way0);
+    put_00406708(f.off[1], f.way1);
+    for (j = 0; j < 2; j++) {
+        f.at = j * 4;
+        if (second != 0 && j == 0) continue;
+        p = f.use[j];
+        p->to[0] = p->to[0] + f.off[j][0];
+        p->to[1] = p->to[1] + f.off[j][1];
+        p->to[2] = p->to[2] + f.off[j][2];
+        f.zero = 0.0f;
+        if (func_003D1DC0__00406708(world, p, r, radius == 0.0f ? &f.zero : 0, 0) != 0) {
+            keep_00406708(r, p);
+            sub_00406708(f.a, p->to, p->from);
+            length = EE_SQRT(size2_00406708(f.a)) - radius;
+            sub_00406708(f.b, r->to, f.off[j]);
+            sub_00406708(f.a, f.b, r->from);
+            if (r->dist2 - D_00662324__00406708 <= size2_00406708(f.a)) *inside = 1;
+            if (D_00662328__00406708 < (length < 0.0f ? -length : length)) when_00406708(r, radius, length);
+            else r->hit = 0;
+        }
+        r++;
+        p = f.use[j];
+        p->to[0] = p->to[0] - f.off[j][0];
+        p->to[1] = p->to[1] - f.off[j][1];
+        p->to[2] = p->to[2] - f.off[j][2];
+        if (0.0f < radius && func_003D1960__00406708(world, p, f.a, f.c, f.d, dt, radius) != 0) {
+            keep_00406708(r, p);
+            sub_00406708(f.e, f.a, f.d);
+            r->dist2 = size2_00406708(f.e);
+            sub_00406708(f.e, f.c, f.a);
+            unit_00406708(f.e);
+            sub_00406708(f.h, f.c, f.a);
+            scale_00406708(f.e, radius);
+            sub_00406708(f.g, f.h, f.e);
+            if (r->dist2 - D_00662324__00406708 <= size2_00406708(f.g)) *inside = 1;
+            sub_00406708(f.g, f.c, f.a);
+            length = EE_SQRT(size2_00406708(f.g)) - radius;
+            if (D_00662328__00406708 < length) when_00406708(r, radius, length);
+            else r->hit = 0;
+        } else {
+            r->hit = 0;
+        }
+        r++;
+    }
+    best = D_00662318__00406708;
+    j = -1;
+    for (i = 0; i < 4; i++) {
+        if (f.r[i].hit != 0 && 0.0f <= f.r[i].t && f.r[i].t < best) {
+            best = f.r[i].t;
+            j = i;
+        }
+    }
+    if (j == -1) return 0;
+    r = &f.r[j];
+    *when = dt * r->t;
+    put_00406708(out + 6, r->normal);
+    put_00406708(out, out + 6);
+    put_00406708(out + 9, r->point);
+    put_00406708(out + 3, out + 9);
+    out[12] = r->dist2;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00406708);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 377/377 seeds, cover 0.96; arm 24/24 states, cover 0.53 */

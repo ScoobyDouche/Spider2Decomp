@@ -1051,7 +1051,168 @@ extern "C" s32 func_002FB3D4(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002FA2C4", D_00647D1C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_0010BB94__002FB414(void *) __asm__("func_0010BB94");
+extern "C" void func_002FB3C0__002FB414(void *, s32) __asm__("func_002FB3C0");
+extern "C" void func_002FF56C__002FB414(void *, void *) __asm__("func_002FF56C");
+extern "C" s32 func_00302130__002FB414(void *) __asm__("func_00302130");
+extern "C" u8 *func_00302900__002FB414(void *) __asm__("func_00302900");
+extern "C" void func_00302924__002FB414(void *, void *) __asm__("func_00302924");
+extern "C" void func_00303914__002FB414(f32) __asm__("func_00303914");
+extern "C" void func_0030B168__002FB414(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__002FB414(void *) __asm__("func_0030B1E4");
+extern "C" u8 *D_005E1148__002FB414 __asm__("D_005E1148");
+extern "C" u8 *D_005E2710__k __asm__("D_005E2710");
+extern "C" s32 D_005F2A40__002FB414[] __asm__("D_005F2A40");
+extern "C" s32 D_0060A4E4__k __asm__("D_0060A4E4");
+extern "C" f32 D_00647D24__k __asm__("D_00647D24");
+extern "C" f32 D_00647D28__002FB414 __asm__("D_00647D28");
+extern "C" f32 D_00647D2C__002FB414 __asm__("D_00647D2C");
+extern "C" f32 D_00647D30__002FB414 __asm__("D_00647D30");
+
+static inline u8 *call_002FB414(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 count_002FB414(u8 *v) { return (*(s32 *)(v + 4) - *(s32 *)v) >> 2; }
+/* scratch memory comes from a stack, and goes back in the reverse order */
+static inline u32 take_002FB414(s32 *pool, s32 size) {
+    if (pool[3] == pool[2]) D_0060A4E4__k = 1;
+    size = (size + pool[1] - 1) & -pool[1];
+    pool[3] = pool[3] + size;
+    return pool[3] - size;
+}
+static inline void give_002FB414(s32 *pool, s32 size) {
+    size = (size + pool[1] - 1) & -pool[1];
+    pool[3] = pool[3] - size;
+    if (pool[3] == pool[2]) D_0060A4E4__k = 0;
+}
+static inline f32 world_002FB414(void) {
+    f32 *v = (f32 *)(D_005E2710__k + 0x1A4);
+    return v[0] * v[1] * v[2];
+}
+/* how fast time runs for a body */
+static inline f32 rate_002FB414(u8 *body) {
+    u8 *info;
+    s32 kind, how;
+    f32 k;
+    if (call_002FB414(body, 0x1F8) == 0) return world_002FB414();
+    info = call_002FB414(body, 0x200);
+    kind = *(s32 *)(info + 0x2C);
+    how = *(s32 *)(info + 0x30);
+    how = how != 0 && how != 2;
+    if (kind == 0) k = world_002FB414();
+    else if (kind == 1) k = *(f32 *)(info + 0xC);
+    else if (kind == 2) k = world_002FB414() * *(f32 *)(info + 0xC);
+    else return how ? *(f32 *)(info + 0x10) : D_00647D24__k;
+    return how ? k * *(f32 *)(info + 0x10) : k;
+}
+static inline void matrix_002FB414(f32 *to, f32 *from) {
+    f32 t[16];
+    s32 i;
+    for (i = 0; i < 16; i++) t[i] = from[i];
+    for (i = 0; i < 16; i++) to[i] = t[i];
+}
+extern "C" void func_002FB414(f32 dt) {
+    f32 v[4] __attribute__((aligned(16)));
+    u8 *list, *o, *b, *part;
+    u8 **objs, **bodies, **it, **end;
+    f32 ***from;
+    f32 *steps;
+    f32 t;
+    s32 i, n;
+
+    func_00303914__002FB414(dt);
+    list = D_005E1148__002FB414;
+    if (list == 0 || *(u8 ***)list == *(u8 ***)(list + 4)) return;
+    objs = (u8 **)take_002FB414(D_005F2A40__002FB414, count_002FB414(list) * 4);
+    bodies = (u8 **)take_002FB414(D_005F2A40__002FB414, count_002FB414(list) * 4);
+    steps = (f32 *)take_002FB414(D_005F2A40__002FB414, count_002FB414(list) * 4);
+    end = *(u8 ***)(list + 4);
+    n = 0;
+    for (it = *(u8 ***)list; it != end; it++) {
+        objs[n] = *it;
+        b = *(u8 **)(*it + 4);
+        bodies[n] = b;
+        steps[n] = dt * rate_002FB414(b);
+        n++;
+    }
+    for (i = 0; i < n; i++) {
+        o = objs[i];
+        b = bodies[i];
+        *(s32 *)(o + 0xC) = *(s32 *)(o + 0xC) & ~0x20 & ~0x40;
+        func_002FB3C0__002FB414(o, 0);
+        call_002FB414(b, 0x4B0);
+    }
+    for (i = 0; i < n; i++) {
+        o = objs[i];
+        if (o == 0) continue;
+        *(f32 *)(o + 0xCC) = *(f32 *)(o + 0xCC) - steps[i];
+        if (*(f32 *)(o + 0xCC) < 0.0f) *(f32 *)(o + 0xCC) = 0.0f;
+        *(f32 *)(o + 0x98) = *(f32 *)(o + 0x98) - dt;
+        if (*(f32 *)(o + 0x98) < 0.0f) *(f32 *)(o + 0x98) = 0.0f;
+        if (*(f32 *)(o + 0x98) <= 0.0f && D_00647D28__002FB414 <= *(f32 *)(o + 0x148)) {
+            *(f32 *)(o + 0x90) = D_00647D2C__002FB414;
+            *(f32 *)(o + 0x94) = D_00647D24__k;
+        }
+        t = 0.0f;
+        if (*(s32 *)(o + 0xC) & 0x80000) {
+            func_00302924__002FB414(v, o);
+            if (v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < D_00647D30__002FB414) t = *(f32 *)(o + 0x148) + dt;
+        }
+        *(f32 *)(o + 0x148) = t;
+    }
+    for (i = 0; i < n; i++) {
+        t = steps[i];
+        o = objs[i];
+        b = bodies[i];
+        if (o == 0 || !(*(s32 *)(o + 0xC) & 1) || (*(s32 *)(o + 0xC) & 2)) continue;
+        if (func_00302130__002FB414(o) == 0) {
+            part = *(u8 **)o;
+            ((void (*)(void *, f32))*(u32 *)(part + 0x5C))(o + *(s16 *)(part + 0x58), t);
+        } else if (*(s32 *)(b + 4) & 4) {
+            it = *(u8 ***)(b + 0xD0);
+            end = 0;
+            if (it != 0) end = it + *(u16 *)(b + 0xD4);
+            from = *(f32 ****)(o + 0x14C);
+            for (f32 **m = (f32 **)*from; it != end; it++, m++) {
+                part = *it;
+                matrix_002FB414(*(f32 **)(part + 0x30), *m);
+                *(s32 *)(part + 8) |= 0x40;
+            }
+            *(s32 *)(b + 8) |= 0x40;
+            *(s32 *)(b + 0x11C) |= 1;
+        } else {
+            from = *(f32 ****)(o + 0x14C);
+            matrix_002FB414(*(f32 **)(b + 0xC), **from);
+            func_0030B168__002FB414(b, 0);
+            func_0030B1E4__002FB414(b);
+            call_002FB414(b, 0x58);
+        }
+    }
+    for (i = 0; i < n; i++) {
+        o = objs[i];
+        b = bodies[i];
+        if (*(s32 *)(o + 0xC) & 0x80000) {
+            if (call_002FB414(b, 0x208) != 0) func_0010BB94__002FB414(call_002FB414(b, 0x210));
+            b = func_00302900__002FB414(o);
+            if (*(s32 *)(b + 0x1A20) != 0) {
+                *(s32 *)(o + 0xC) |= 0x60;
+                func_002FB3C0__002FB414(o, 0);
+                func_002FF56C__002FB414(o, b + 0x1A24);
+            }
+        }
+        *(u32 *)(o + 0xC) &= 0xFFFF7FFF;
+    }
+    list = D_005E1148__002FB414;
+    give_002FB414(D_005F2A40__002FB414, count_002FB414(list) * 4);
+    give_002FB414(D_005F2A40__002FB414, count_002FB414(list) * 4);
+    give_002FB414(D_005F2A40__002FB414, n * 4);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FB414);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FBDC0);
 

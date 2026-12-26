@@ -127,7 +127,100 @@ extern "C" void func_0055C83C(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D0E8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 36/36 seeds, cover 0.96; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" void func_0055D944__0055C858(void *, f32) __asm__("func_0055D944");
+extern "C" void func_0055D94C__0055C858(void *, f32) __asm__("func_0055D94C");
+extern "C" void func_0055D954__0055C858(void *, s32, s32, f32) __asm__("func_0055D954");
+extern "C" void func_0055D964__0055C858(void *, s32, s32, f32) __asm__("func_0055D964");
+extern "C" void func_0055D974__0055C858(void *, s32, s32, f32) __asm__("func_0055D974");
+extern "C" s32 *func_0055E9B4__0055C858(void *) __asm__("func_0055E9B4");
+extern "C" u8 *D_0061980C__0055C858 __asm__("D_0061980C");
+extern "C" f32 D_0067D0F4__0055C858 __asm__("D_0067D0F4");
+extern "C" f32 D_0067D0F8__0055C858 __asm__("D_0067D0F8");
+extern "C" f32 D_0067D0FC__0055C858 __asm__("D_0067D0FC");
+extern "C" f32 D_0067D100__0055C858 __asm__("D_0067D100");
+extern "C" f32 D_0067D104__0055C858 __asm__("D_0067D104");
+
+struct Arena_0055C858 {
+    u32 start, end, cur;
+};
+struct Pool_0055C858 {
+    u32 items;
+    u32 *slots;
+    s32 *order;
+    s32 cap, count;
+};
+static inline u32 take_0055C858(Arena_0055C858 *a, s32 size, s32 align) {
+    u32 at = (a->cur + align - 1) & -align;
+    if (a->end < at + size) return 0;
+    a->cur = at + size;
+    return at;
+}
+static inline void array_0055C858(Arena_0055C858 *a, s32 *v, s32 n, s32 size) {
+    if (n <= 0) return;
+    v[1] = n;
+    v[0] = take_0055C858(a, n * size, 4);
+    v[2] = 0;
+}
+/* the items, then a pointer to each, then the order they are handed out in */
+static inline void pool_0055C858(Arena_0055C858 *a, Pool_0055C858 *p, s32 n, s32 size, s32 align) {
+    s32 i;
+    if (n <= 0) return;
+    p->cap = n;
+    p->items = take_0055C858(a, n * (size + 8), align);
+    p->slots = (u32 *)(p->items + n * size);
+    p->order = (s32 *)(p->slots + n);
+    for (i = 0; i < p->cap; i++) {
+        p->order[i] = i;
+        p->slots[i] = p->items + i * size;
+    }
+    p->count = 0;
+}
+/* builds one physics world inside the next free block of its kind */
+extern "C" s32 *func_0055C858(s32 kind) {
+    Arena_0055C858 a;
+    s32 *type = (s32 *)(*(u8 **)(D_0061980C__0055C858 + 0x16C) + kind * 0x48);
+    s32 *want = type + 7, *w;
+    s32 **list;
+
+    a.start = 0;
+    if (type[6] < type[5]) a.start = ((u32 *)type[3])[type[6]++];
+    a.end = a.start + type[0];
+    a.cur = a.start;
+    w = (s32 *)take_0055C858(&a, 0x108, 4);
+    if (w != 0) w = func_0055E9B4__0055C858(w);
+    array_0055C858(&a, w + 0x44 / 4, want[1], 0x48);
+    array_0055C858(&a, w + 0x50 / 4, want[2], 0x18);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0x68 / 4), want[3], 0x130, 16);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0x7C / 4), want[4], 0x130, 16);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0x90 / 4), want[5], 0x4C, 4);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0xA4 / 4), want[6], 0xE0, 4);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0xB8 / 4), want[7], 0x58, 4);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0xCC / 4), want[8], 0x180, 16);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0xE0 / 4), want[9], 0xC0, 4);
+    pool_0055C858(&a, (Pool_0055C858 *)(w + 0xF4 / 4), want[10], 0x90, 16);
+    list = (s32 **)(D_0061980C__0055C858 + 0x130);
+    list[2] = (s32 *)((s32)list[2] + 1);
+    if (list[1] != 0) *(s32 **)list[1] = w;
+    else list[0] = w;
+    list[1] = w;
+    w[0x10] = kind;
+    w[0] = 0;
+    w[1] = 1000;
+    w[2] = 0;
+    w[3] = 0;
+    w[4] = 0;
+    func_0055D944__0055C858(w, D_0067D0F4__0055C858);
+    func_0055D94C__0055C858(w, D_0067D0F8__0055C858);
+    func_0055D954__0055C858(w, 20, 4, D_0067D0FC__0055C858);
+    func_0055D964__0055C858(w, 8, 4, D_0067D100__0055C858);
+    func_0055D974__0055C858(w, 8, 4, D_0067D104__0055C858);
+    return w;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055C858);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 219/219 seeds, cover 0.95 */

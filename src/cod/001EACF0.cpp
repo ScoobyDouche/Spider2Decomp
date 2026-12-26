@@ -1,7 +1,128 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" void func_00104D80__001EACF0(void *, s32) __asm__("func_00104D80");
+extern "C" void func_00138A58__001EACF0(void *, void *, s32, s32) __asm__("func_00138A58");
+extern "C" u8 *func_0020C4D0__001EACF0(void *, void *) __asm__("func_0020C4D0");
+extern "C" void func_0020CC60__001EACF0(void *, void *, s32, s32, s32, void *, s32, s32) __asm__("func_0020CC60");
+extern "C" void func_0020D210__001EACF0(void *, s32, s32, s32, s32, void *, s32, s32) __asm__("func_0020D210");
+extern "C" u8 *func_0020DA48__001EACF0(void *, void *) __asm__("func_0020DA48");
+extern "C" void func_0020E060__001EACF0(void *, s32, s32, void *, f32, f32) __asm__("func_0020E060");
+extern "C" u8 *func_0020E744__001EACF0(void *, void *) __asm__("func_0020E744");
+extern "C" void func_0020F3A8__001EACF0(void *, s32, s32, s32, void *, s32, s32) __asm__("func_0020F3A8");
+extern "C" void func_0030AD58__001EACF0(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__001EACF0(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001EACF0(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0041005C__001EACF0(void *) __asm__("func_0041005C");
+extern "C" void func_00457AB0__001EACF0(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001EACF0(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__001EACF0(void) __asm__("func_0058E6C8");
+extern "C" u8 D_006307B8__001EACF0[] __asm__("D_006307B8");
+extern "C" f32 D_006326A4__k __asm__("D_006326A4");
+extern "C" f32 D_006326A8__001EACF0 __asm__("D_006326A8");
+extern "C" f32 D_006326AC__001EACF0 __asm__("D_006326AC");
+extern "C" f32 D_006326B0__001EACF0 __asm__("D_006326B0");
+extern "C" f32 D_006326B4__001EACF0 __asm__("D_006326B4");
+extern "C" f32 D_006326B8__001EACF0 __asm__("D_006326B8");
+extern "C" f32 D_006326BC__001EACF0 __asm__("D_006326BC");
+
+static inline u8 *call_001EACF0(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void call2_001EACF0(u8 *o, s32 slot, u8 *arg) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), arg);
+}
+static inline f32 roll_001EACF0(void) { return (f32)func_0058E6C8__001EACF0() * D_006326A4__k; }
+static inline f32 *place_001EACF0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001EACF0(o);
+    return *(f32 **)(o + 0x30) + 12;
+}
+/* starts one attack of the given kind and returns its id, or 0 when there is none */
+extern "C" s32 func_001EACF0(u8 *self, u8 *info, s32 kind, u8 *target) {
+    struct {
+        s32 name[4];
+        s32 who;
+        u8 *info;                                            /* the original keeps it beside the name */
+    } f __attribute__((aligned(16)));
+    u8 *foe = 0, *act, *st, *t;
+    f32 *at;
+    s32 real, hit, low, high, id;
+
+    f.info = info;
+    real = call_001EACF0(target, *(u8 **)target, 0x1C0) != 0;
+    if (real) {
+        f.who = *(s32 *)(target + 0xE0);
+        foe = func_0041005C__001EACF0(&f.who);
+    }
+    if (kind != 1 && kind != 2 && (real || (kind != 3 && kind != 4))) return 0;
+
+    t = call_001EACF0(self, *(u8 **)(self + 0x10), 0x60);
+    func_00104D80__001EACF0(t, 0);
+    call_001EACF0(self, *(u8 **)(self + 0x10), 0x18);
+    if (kind == 1) act = func_0020C4D0__001EACF0(func_003C7EA0__001EACF0(0xB8), self);
+    else if (kind == 2) act = func_0020DA48__001EACF0(func_003C7EA0__001EACF0(0x94), self);
+    else act = func_0020E744__001EACF0(func_003C7EA0__001EACF0(0x80), self);
+    call2_001EACF0(act, 0x90, self);
+    call_001EACF0(act, *(u8 **)(act + 0x10), 0xB0);
+
+    if (kind == 1) {
+        hit = low = high = 0;
+        if (real) {
+            f32 r = roll_001EACF0();
+            t = call_001EACF0(foe, *(u8 **)foe, 0x5F0);
+            hit = r < (t == func_0040FD8C__001EACF0(*(u8 **)(self + 0x100) + 0x5C) ? D_006326A8__001EACF0 : D_006326AC__001EACF0);
+            if (hit) low = roll_001EACF0() < D_006326B0__001EACF0;
+            if (hit) high = roll_001EACF0() < D_006326B4__001EACF0;
+        }
+        if (target != 0) {
+            at = place_001EACF0(target);
+            func_00457AB0__001EACF0(f.name, info + 0x60, -1);
+            func_0020CC60__001EACF0(act, at, hit, low, high, f.name, 1, 0);
+        } else {
+            func_00457AB0__001EACF0(f.name, info + 0x60, -1);
+            func_0020D210__001EACF0(act, 8, hit, low, high, f.name, 1, 0);
+        }
+        func_00457DD0__001EACF0(f.name, 2);
+    } else if (kind == 2) {
+        volatile f32 more;                                   /* rounds before the sum */
+        f32 from, length;
+        s32 r = func_0058E6C8__001EACF0();
+        st = *(u8 **)(self + 0x100);
+        more = *(f32 *)(st + 0x358) * ((f32)r * D_006326B8__001EACF0 - D_006326BC__001EACF0);
+        from = *(f32 *)(st + 0x354) + more;
+        length = *(f32 *)(info + 0x8C);
+        hit = (*(s32 *)(st + 0x50) & 0x20000) != 0;
+        func_00457AB0__001EACF0(f.name, D_006307B8__001EACF0, -1);
+        func_0020E060__001EACF0(act, 1, hit, f.name, from, length);
+        func_00457DD0__001EACF0(f.name, 2);
+    } else {
+        st = *(u8 **)(self + 0x100);
+        func_0020F3A8__001EACF0(act, *(s32 *)(st + 0x34C), kind == 4, 3, info + (kind == 4 ? 0x40 : 0x20), 10, 0);
+    }
+
+    call2_001EACF0(self, 0x38, act);
+    st = *(u8 **)(self + 0x100);
+    *(s32 *)(st + 0x330) = act != 0 ? *(s32 *)(act + 0x24) : 0;
+    *(s32 *)(st + 0x350) = kind;
+    t = *(u8 **)(*(u8 **)(self + 0x100) + 0x28);
+    if (t != 0) {
+        id = 0;
+        if (real) {
+            if (call_001EACF0(foe, *(u8 **)foe, 0x5F0) != 0)
+                id = *(s32 *)(call_001EACF0(foe, *(u8 **)foe, 0x5F0) + 0x38);
+        } else if (target != 0) {
+            id = *(s32 *)(target + 0x38);
+        }
+        func_00138A58__001EACF0(t, *(u8 **)(self + 0x100), id, kind);
+    }
+    return *(s32 *)(act + 0x24);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EACF0", func_001EACF0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 285/285 seeds, cover 0.79 */

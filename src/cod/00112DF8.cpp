@@ -483,7 +483,180 @@ extern "C" void func_0011390C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0x7FFFFFFF);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.95; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" void func_001395AC__00113924(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__00113924(s32) __asm__("func_00139810");
+extern "C" void func_0013AE14__00113924(void *, s32) __asm__("func_0013AE14");
+extern "C" s32 func_0013C458__00113924(void *, void *) __asm__("func_0013C458");
+extern "C" void func_0030AD58__00113924(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__00113924(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__00113924(void *) __asm__("func_003C7EF0");
+extern "C" u8 *func_0040FD8C__00113924(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0040FEF4__00113924(void *) __asm__("func_0040FEF4");
+extern "C" u8 *func_0040FF30__00113924(void *) __asm__("func_0040FF30");
+extern "C" void func_0058DCD8__00113924(void *, s32, s32, void *) __asm__("func_0058DCD8");
+extern "C" s32 D_005DECE8__00113924[] __asm__("D_005DECE8");
+extern "C" f32 D_00626A84__00113924 __asm__("D_00626A84");
+extern "C" f32 D_00626A88__00113924 __asm__("D_00626A88");
+extern "C" f32 D_00626A8C__00113924 __asm__("D_00626A8C");
+extern "C" f32 D_00626A90__00113924 __asm__("D_00626A90");
+extern "C" f32 D_00626A94__00113924 __asm__("D_00626A94");
+extern "C" f32 D_00626A98__00113924 __asm__("D_00626A98");
+
+struct Seen_00113924 {
+    u8 *who;
+    u8 *body;
+    f32 dist2;
+    f32 worth;
+    s32 score;
+};
+static inline s32 call_00113924(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 sees_00113924(u8 *eye, u8 *body, f32 r) {
+    u8 *vt = *(u8 **)(eye + 0x7C);
+    return ((s32 (*)(void *, void *, f32))*(u32 *)(vt + 0x64))(eye + *(s16 *)(vt + 0x60), body, r);
+}
+static inline f32 *place_00113924(u8 *body) {
+    if (*(s32 *)(body + 8) & 0x10000000) func_0030AD58__00113924(body);
+    return *(f32 **)(body + 0x30) + 12;
+}
+static inline f32 dist2_00113924(u8 *a, u8 *b) {
+    f32 *p = place_00113924(a), *q = place_00113924(b);
+    f32 x = p[0] - q[0], y = p[1] - q[1], z = p[2] - q[2];
+    return x * x + y * y + z * z;
+}
+/* the one it was told to go after */
+static inline s32 marked_00113924(u8 *self, u8 *o) {
+    if (!(*(f32 *)(self + 0x270) <= 0.0f) || !(*(s32 *)(self + 0x18) & 0x800)) return 0;
+    return func_0040FD8C__00113924(self + 0x1A0) == *(u8 **)(o + 4);
+}
+static inline void add_00113924(Seen_00113924 **v, Seen_00113924 *item) {
+    Seen_00113924 *old = v[1], *mem, *to, *from;
+    s32 n, room, size;
+    if (old != v[3]) {
+        if (old != 0) *old = *item;
+        v[1] = v[1] + 1;
+        return;
+    }
+    n = old - v[0];
+    room = n + (n == 0 ? 1 : n);
+    size = room * 20;
+    mem = (Seen_00113924 *)((u32)size > 0x80 ? func_003C7EA0__00113924(size) : func_00139810__00113924(size));
+    to = mem;
+    for (from = v[0]; from != old; from++, to++) {
+        if (to != 0) *to = *from;
+    }
+    if (to != 0) *to = *item;
+    to++;
+    from = v[0];
+    if (from != 0) {
+        size = (v[3] - from) * 20;
+        if ((u32)size > 0x80) func_003C7EF0__00113924(from);
+        else func_001395AC__00113924(from, size);
+    }
+    v[0] = mem;
+    v[1] = to;
+    v[3] = mem + room;
+}
+/* lists everybody this one may go after, best first; returns how many */
+extern "C" s32 func_00113924(u8 *self, u8 **prey, s32 weigh, s32 look) {
+    Seen_00113924 item;
+    Seen_00113924 **v;
+    u8 *o, *next, *who, *eye;
+    s32 count = 0, flags, want, near, asked, seen, score, k;
+    u32 a, b;
+    f32 r, d2, worth;
+
+    func_0013AE14__00113924(*(void **)(self + 0x1C4), D_005DECE8__00113924[2]);
+    v = *(Seen_00113924 ***)(self + 0x1C4);
+    v[1] = v[0];
+    for (o = *(u8 **)D_005DECE8__00113924; o != 0; o = next) {
+        next = *(u8 **)(o + 0xC);
+        if (o == self) continue;
+        flags = *(s32 *)(self + 0x18);
+        if ((flags & 0x400000) && prey != 0 && *prey != o) continue;
+        r = 0.0f;
+        want = (flags & 0x80400000) != 0 && prey != 0 && *prey == o;
+        if (!want) {
+            if (prey != 0 && *prey == o) {
+                r = *(f32 *)(*(u8 **)(self + 0x244) + 0x58);
+            } else if (marked_00113924(self, o)) {
+                r = *(f32 *)(*(u8 **)(self + 0x244) + 0x54);
+                r = r + r;
+                if (r < D_00626A84__00113924) r = D_00626A84__00113924;
+                if (D_00626A88__00113924 < r) r = D_00626A88__00113924;
+                r = r * r;
+                who = *(s32 *)(self + 0x1A4) != 0 ? func_0040FF30__00113924(self + 0x1A4) : 0;
+                near = 0;
+                if (dist2_00113924(*(u8 **)(self + 4), *(u8 **)(o + 4)) <= r) {
+                    k = *(s32 *)(self + 0x194);
+                    if ((k >= 1 && k <= 4) || k == 8) near = who == 0 || call_00113924(who, 0x1B0) != 0;
+                }
+                if (near) want = 1;
+                r = *(f32 *)(*(u8 **)(self + 0x244) + 0x58) * D_00626A8C__00113924;
+            }
+        }
+        a = *(u8 *)(self + 0x24);
+        b = *(u32 *)(o + 0x24);
+        if (a == (b & 0xFF) && a != 0) continue;
+        if ((*(u32 *)(self + 0x28) & 0xFFFFFF00 & b) == 0) continue;
+        if (!(*(s32 *)(o + 0x18) & 1) || *(u8 **)(o + 4) == 0) continue;
+        if (call_00113924(*(u8 **)(o + 4), 0x80) == 0) continue;
+        who = *(u8 **)(o + 4);
+        if (!(*(s32 *)(who + 4) & 0x200) && !(*(s32 *)(who + 8) & 0x200)) continue;
+        asked = 0;
+        seen = look == 0 || want;
+        if (!seen) {
+            asked = 1;
+            seen = sees_00113924(*(u8 **)(self + 0x244), *(u8 **)(o + 4), r);
+        }
+        if (seen == 0) continue;
+        if (look == 0) {
+            d2 = dist2_00113924(*(u8 **)(o + 4), *(u8 **)(self + 4));
+            r = *(f32 *)(*(u8 **)(self + 0x244) + 0x58);
+            if (!(d2 <= r * r)) continue;
+        }
+        who = *(u8 **)self;
+        score = ((s32 (*)(void *, void *))*(u32 *)(who + 0x22C))(self + *(s16 *)(who + 0x228), o);
+        if (score == 0) continue;
+        d2 = dist2_00113924(*(u8 **)(self + 4), *(u8 **)(o + 4));
+        if (d2 < D_00626A90__00113924) d2 = D_00626A90__00113924;
+        worth = D_00626A90__00113924;
+        if (weigh != 0) {
+            worth = (f32)score;
+            if (score < 0) worth = worth + D_00626A94__00113924;
+            if (prey != 0 && *prey == o) worth = worth + worth;
+            k = call_00113924(o, 0x268);
+            if (k > 0) worth = EE_DIV(worth, (f32)(1 << (k & 31)));
+            if (marked_00113924(self, o)) worth = worth * (func_0040FEF4__00113924(self + 0x1A4) != 0 ? D_00626A88__00113924 : D_00626A84__00113924);
+            if (*(s32 *)(self + 0x18) < 0 && prey != 0 && *prey == o) {
+                if (!asked) {
+                    eye = *(u8 **)(self + 0x244);
+                    seen = sees_00113924(eye, *(u8 **)(o + 4), *(f32 *)(eye + 0x58));
+                }
+                if (seen == 0) worth = worth * D_00626A98__00113924;
+            }
+        }
+        item.who = o;
+        item.body = *(u8 **)(o + 4);
+        item.dist2 = d2;
+        item.worth = worth;
+        item.score = score;
+        add_00113924(*(Seen_00113924 ***)(self + 0x1C4), &item);
+        count++;
+    }
+    if (count >= 2) {
+        v = *(Seen_00113924 ***)(self + 0x1C4);
+        func_0058DCD8__00113924(v[0], v[1] - v[0], 0x14, (void *)func_0013C458__00113924);
+    }
+    return count;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00113924);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 39/39 seeds, cover 0.83 */
