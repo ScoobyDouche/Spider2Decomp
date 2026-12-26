@@ -1,7 +1,171 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0015E348__00220BD0(void *, f32) __asm__("func_0015E348");
+extern "C" void func_0015FB84__00220BD0(void *, f32) __asm__("func_0015FB84");
+extern "C" f32 func_001C88E0__00220BD0(void *, f32) __asm__("func_001C88E0");
+extern "C" void func_0030AD58__00220BD0(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__00220BD0(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__00220BD0(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__00220BD0(void *) __asm__("func_0030B3C0");
+extern "C" u8 * func_003244C0__00220BD0(void *, void *, s32) __asm__("func_003244C0");
+extern "C" void func_003B239C__00220BD0(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00220BD0(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_0043A5DC__00220BD0(void *, void *, void *, f32, f32) __asm__("func_0043A5DC");
+extern "C" s32 func_0043A688__00220BD0(void *, void *, void *, f32, f32) __asm__("func_0043A688");
+extern "C" void func_00457AB0__00220BD0(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00220BD0(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00466C58__00220BD0(void *, void *, s32) __asm__("func_00466C58");
+extern "C" s32 func_00466C90__00220BD0(s32, void *) __asm__("func_00466C90");
+extern "C" void func_00466E1C__00220BD0(f32) __asm__("func_00466E1C");
+extern "C" void func_00466E78__00220BD0(void *) __asm__("func_00466E78");
+extern "C" void func_00466ED0__00220BD0(s32) __asm__("func_00466ED0");
+extern "C" u8 D_00639A40__00220BD0[] __asm__("D_00639A40");
+extern "C" u8 D_00639A78__00220BD0[] __asm__("D_00639A78");
+extern "C" u8 D_00639AB8__00220BD0[] __asm__("D_00639AB8");
+extern "C" f32 D_00639AEC__00220BD0 __asm__("D_00639AEC");
+extern "C" f32 D_00639AF0__00220BD0 __asm__("D_00639AF0");
+extern "C" f32 D_00639AF4__00220BD0 __asm__("D_00639AF4");
+extern "C" u8 *D_005E2710__00220BD0 __asm__("D_005E2710");
+extern "C" u8 *D_006090E0__00220BD0 __asm__("D_006090E0");
+
+static inline u8 *call_00220BD0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_00220BD0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_00220BD0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_00220BD0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_00220BD0(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_00220BD0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_00220BD0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__00220BD0(o);
+    return *(f32 **)(o + 0x30);
+}
+struct Work_00220BD0 {
+    union {
+        s32 name[8];
+        struct { f32 v[4], old[4]; } to;
+    } a;
+    f32 d[4];
+};
+#define BODY_00220BD0 mine_00220BD0(self, 0x68)
+#define F_00220BD0(o, at) (*(f32 *)((o) + (at)))
+#define P_00220BD0(o, at) (*(u8 **)((o) + (at)))
+/* the script of that name, the body's own or one for all, ready to take its arguments */
+static inline s32 script_00220BD0(Work_00220BD0 *f, u8 *body, void *name) {
+    s32 at = -1, it = 0;
+    u8 *from = 0;
+    func_00457AB0__00220BD0(&f->a, name, -1);
+    if (body != 0) {
+        from = P_00220BD0(body, 0xA4);
+        if (from != 0) from = P_00220BD0(from, 0x10);
+        if (from != 0) at = func_00466C58__00220BD0(&f->a, P_00220BD0(from, 0x20), 1);
+    }
+    if (at < 0) {
+        from = D_006090E0__00220BD0;
+        if (from != 0) at = func_00466C58__00220BD0(&f->a, P_00220BD0(from, 0x20), 0);
+    }
+    if (at >= 0) it = func_00466C90__00220BD0(at, from);
+    func_00457DD0__00220BD0(&f->a, 2);
+    return it;
+}
+/* the part that shows the wave goes to its front */
+static inline void carry_00220BD0(u8 *self, Work_00220BD0 *f, f32 dt) {
+    u8 *body, *part, *wave, *vt;
+    f32 len, k;
+    s32 i;
+    body = BODY_00220BD0;
+    func_003B239C__00220BD0(f->a.name);
+    func_003B2608__00220BD0(f->a.name, D_00639A40__00220BD0, 0x2C);
+    part = func_003244C0__00220BD0(body, f->a.name, 1);
+    if (part == 0) return;
+    put_00220BD0(f->a.to.v, (f32 *)(P_00220BD0(self, 0x58) + 0x24));
+    len = dot_00220BD0(f->a.to.v, f->a.to.v);
+    if (D_00639AEC__00220BD0 < len) times_00220BD0(f->a.to.v, f->a.to.v, EE_RSQRT(D_00639AF0__00220BD0, len));
+    wave = P_00220BD0(self, 0x58);
+    k = F_00220BD0(wave, 0x68) + F_00220BD0(wave, 0xD0);
+    times_00220BD0(f->a.to.v, f->a.to.v, k);
+    if (part[0x5A] & 1) func_0030B3C0__00220BD0(part);
+    put_00220BD0(f->a.to.old, (f32 *)(P_00220BD0(part, 0xC) + 0x30));
+    if (part[0x5A] & 1) func_0030B3C0__00220BD0(part);
+    put_00220BD0((f32 *)(P_00220BD0(part, 0xC) + 0x30), f->a.to.v);
+    func_0030B168__00220BD0(part, 0);
+    func_0030B1E4__00220BD0(part);
+    call_00220BD0(part, 0x58);
+    for (i = 1; i < 3; i++) {
+        body = BODY_00220BD0;
+        *(s32 *)(body + 0x11C) |= i;
+    }
+    body = BODY_00220BD0;
+    sub_00220BD0(f->d, f->a.to.v, f->a.to.old);
+    vt = *(u8 **)body;
+    ((void (*)(void *, void *, f32))*(u32 *)(vt + 0x51C))(body + *(s16 *)(vt + 0x518), f->d, dt);
+}
+/* a shock's waves, a cylinder and a cone: moves them on and tells their scripts, and whether they reach the hero */
+extern "C" f32 func_00220BD0(u8 *self, f32 dt) {
+    Work_00220BD0 f __attribute__((aligned(16)));
+    f32 left = func_001C88E0__00220BD0(self, dt), *pos = place_00220BD0(BODY_00220BD0) + 12;
+    u8 *wave;
+    f32 *hero;
+
+    if (P_00220BD0(self, 0x58) != 0) {
+        func_0015FB84__00220BD0(P_00220BD0(self, 0x58), dt);
+        if (*(s32 *)(BODY_00220BD0 + 4) & 4) carry_00220BD0(self, &f, dt);
+        if (script_00220BD0(&f, BODY_00220BD0, D_00639A78__00220BD0) != 0) {
+            func_00466E78__00220BD0(pos);
+            wave = P_00220BD0(self, 0x58);
+            times_00220BD0(f.a.to.old, (f32 *)(wave + 0x24), F_00220BD0(wave, 0x68));
+            func_00466E78__00220BD0(f.a.to.old);
+            func_00466E1C__00220BD0(F_00220BD0(P_00220BD0(self, 0x58), 0x88));
+            hero = place_00220BD0(P_00220BD0(D_005E2710__00220BD0, 0x1C8));
+            wave = P_00220BD0(self, 0x58);
+            func_00466E1C__00220BD0(func_0043A5DC__00220BD0(hero + 12, pos, wave + 0x24, F_00220BD0(wave, 0x68) + D_00639AF4__00220BD0, F_00220BD0(wave, 0x88)) != 0 ? D_00639AF0__00220BD0 : 0.0f);
+            func_00466E1C__00220BD0(*(s32 *)(self + 0x68) & 4 ? D_00639AF0__00220BD0 : 0.0f);
+            func_00466ED0__00220BD0(1);
+        }
+    }
+    if (P_00220BD0(self, 0x5C) != 0) {
+        func_0015E348__00220BD0(P_00220BD0(self, 0x5C), dt);
+        if (script_00220BD0(&f, BODY_00220BD0, D_00639AB8__00220BD0) != 0) {
+            func_00466E78__00220BD0(pos);
+            wave = P_00220BD0(self, 0x5C);
+            times_00220BD0(f.a.to.old, (f32 *)(wave + 0x80), F_00220BD0(wave, 0x14));
+            func_00466E78__00220BD0(f.a.to.old);
+            func_00466E1C__00220BD0(F_00220BD0(P_00220BD0(self, 0x5C), 0x34));
+            hero = place_00220BD0(P_00220BD0(D_005E2710__00220BD0, 0x1C8));
+            wave = P_00220BD0(self, 0x5C);
+            func_00466E1C__00220BD0(func_0043A688__00220BD0(hero + 12, pos, wave + 0x80, F_00220BD0(wave, 0x34), F_00220BD0(wave, 0x14)) != 0 ? D_00639AF0__00220BD0 : 0.0f);
+            func_00466ED0__00220BD0(1);
+        }
+    }
+    return left;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00220BD0", func_00220BD0);
+#endif
 
 extern "C" void func_0022120C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;

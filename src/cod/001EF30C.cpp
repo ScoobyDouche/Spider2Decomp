@@ -101,7 +101,157 @@ block_11:
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1770);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 623/623 seeds, cover 0.84; arm 24/24 states, cover 0.51 (drafted by LLM) */
+extern "C" s32 D_005E0580__001F1890 __asm__("D_005E0580");
+extern "C" f32 D_0063292C__001F1890 __asm__("D_0063292C");
+extern "C" f32 D_00632930__001F1890 __asm__("D_00632930");
+extern "C" f32 D_00632934__001F1890 __asm__("D_00632934");
+extern "C" s32 func_001EAB38__001F1890(void *, s32) __asm__("func_001EAB38");
+extern "C" s32 func_001EB6A4__001F1890(s32) __asm__("func_001EB6A4");
+extern "C" s32 func_00302E54__001F1890(void *) __asm__("func_00302E54");
+extern "C" f32 func_0032205C__001F1890(void *, s32) __asm__("func_0032205C");
+extern "C" f32 func_00322188__001F1890(void *, s32) __asm__("func_00322188");
+extern "C" f32 func_003222CC__001F1890(void *, s32) __asm__("func_003222CC");
+extern "C" f32 func_003225EC__001F1890(void *, s32) __asm__("func_003225EC");
+extern "C" s32 func_003226F0__001F1890(void *, s32, s32, s32) __asm__("func_003226F0");
+extern "C" u8 *func_0040FD8C__001F1890(void *) __asm__("func_0040FD8C");
+
+extern "C" s32 func_001F1890(void *arg0, s32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *vt;
+    u8 *obj;
+    f32 limit;
+    f32 extra;
+    f32 upper;
+    f32 value;
+    f32 angle;
+    s32 count;
+    union {
+        f32 f;
+        u32 u;
+    } magnitude;
+
+    if (D_005E0580__001F1890 >= 0) {
+        count = func_001EB6A4__001F1890(*(s32 *)(self + 0x100));
+        if (count >= D_005E0580__001F1890)
+            return 0;
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+        self + *(s16 *)(vt + 0x68));
+
+    vt = *(u8 **)obj;
+    limit = ((f32 (*)(void *))*(u32 *)(vt + 0x4CC))(
+        obj + *(s16 *)(vt + 0x4C8));
+
+    extra = 0.0f;
+    if (func_0040FD8C__001F1890(*(u8 **)(self + 0x100) + 0x5C)) {
+        obj = func_0040FD8C__001F1890(*(u8 **)(self + 0x100) + 0x5C);
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0xAC))(
+                obj + *(s16 *)(vt + 0xA8))) {
+            obj = func_0040FD8C__001F1890(*(u8 **)(self + 0x100) + 0x5C);
+            vt = *(u8 **)obj;
+            extra = ((f32 (*)(void *))*(u32 *)(vt + 0x4CC))(
+                obj + *(s16 *)(vt + 0x4C8));
+        }
+    }
+
+    limit = limit + extra;
+
+    vt = *(u8 **)(self + 0x10);
+    upper = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+        self + *(s16 *)(vt + 0x218), arg1);
+    upper = upper * D_0063292C__001F1890;
+    if (limit < upper)
+        limit = upper;
+
+    magnitude.f = func_003222CC__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+    magnitude.u &= 0x7FFFFFFF;
+    angle = magnitude.f;
+
+    switch (arg1) {
+    case -1:
+    case 10:
+    case 11:
+    case 12:
+        return 0;
+
+    case 5:
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+            self + *(s16 *)(vt + 0x68));
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+                obj + *(s16 *)(vt + 0x228))) {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+                self + *(s16 *)(vt + 0x68));
+            vt = *(u8 **)obj;
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                obj + *(s16 *)(vt + 0x230));
+            if (!func_00302E54__001F1890(obj))
+                return 0;
+        }
+    case 2:
+    case 3:
+    case 6:
+        value = func_0032205C__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+        vt = *(u8 **)(self + 0x10);
+        upper = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+            self + *(s16 *)(vt + 0x218), arg1);
+        if (arg1 != 6)
+            upper = upper * D_0063292C__001F1890;
+        if (!(value <= upper))
+            return 0;
+
+        value = func_0032205C__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+        vt = *(u8 **)(self + 0x10);
+        if (!(((f32 (*)(void *, s32))*(u32 *)(vt + 0x214))(
+                self + *(s16 *)(vt + 0x210), arg1) <= value))
+            return 0;
+        break;
+
+    case 7:
+        value = func_00322188__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+        vt = *(u8 **)(self + 0x10);
+        upper = ((f32 (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+            self + *(s16 *)(vt + 0x218), arg1);
+        if (!(value <= upper * D_0063292C__001F1890))
+            return 0;
+        if (!(angle <= D_00632930__001F1890))
+            return 0;
+        break;
+
+    case 0:
+    case 1:
+    case 4:
+    case 8:
+    case 9:
+        value = func_00322188__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+        if (!(value <= limit))
+            return 0;
+        if (!(angle <= D_00632930__001F1890))
+            return 0;
+        break;
+
+    default:
+        return func_001EAB38__001F1890(self, arg1);
+    }
+
+    magnitude.f = func_003225EC__001F1890(*(u8 **)(self + 0x100) + 0x54, 0);
+    magnitude.u &= 0x7FFFFFFF;
+    if (!(magnitude.f < D_00632934__001F1890))
+        return 0;
+
+    return func_003226F0__001F1890(*(u8 **)(self + 0x100) + 0x54, 0x21, 0, 0) != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1890);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F1DE4);
 

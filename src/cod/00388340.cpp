@@ -596,7 +596,116 @@ extern "C" void func_003897A4(void *arg0) {
     ((func_003897A4_V1 *)temp_6)->f(1);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 * func_0034A930__003897D4(void *, u32) __asm__("func_0034A930");
+extern "C" u8 * func_0034A9DC__003897D4(void *, void *) __asm__("func_0034A9DC");
+extern "C" void func_00457A7C__003897D4(void *) __asm__("func_00457A7C");
+extern "C" void func_00457DD0__003897D4(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E60__003897D4(void *, void *) __asm__("func_00457E60");
+extern "C" void func_004583F4__003897D4(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_00656120__003897D4[] __asm__("D_00656120");
+extern "C" u8 D_00656130__003897D4[] __asm__("D_00656130");
+extern "C" u8 D_00656140__003897D4[] __asm__("D_00656140");
+extern "C" u8 D_00656150__003897D4[] __asm__("D_00656150");
+extern "C" u8 D_00656158__003897D4[] __asm__("D_00656158");
+extern "C" u8 D_00656160__003897D4[] __asm__("D_00656160");
+extern "C" u8 D_00656168__003897D4[] __asm__("D_00656168");
+extern "C" u8 D_00656178__003897D4[] __asm__("D_00656178");
+extern "C" u8 D_00656188__003897D4[] __asm__("D_00656188");
+extern "C" u8 D_00656198__003897D4[] __asm__("D_00656198");
+extern "C" u8 D_006561A8__003897D4[] __asm__("D_006561A8");
+extern "C" u8 D_006561C0__003897D4[] __asm__("D_006561C0");
+extern "C" u8 D_006561D0__003897D4[] __asm__("D_006561D0");
+extern "C" u8 D_006561E0__003897D4[] __asm__("D_006561E0");
+extern "C" u8 D_006561F0__003897D4[] __asm__("D_006561F0");
+extern "C" u8 D_00656200__003897D4[] __asm__("D_00656200");
+extern "C" u8 D_00656210__003897D4[] __asm__("D_00656210");
+extern "C" u8 D_00656220__003897D4[] __asm__("D_00656220");
+extern "C" u8 D_00656230__003897D4[] __asm__("D_00656230");
+extern "C" u8 D_00656240__003897D4[] __asm__("D_00656240");
+extern "C" u8 D_00656250__003897D4[] __asm__("D_00656250");
+extern "C" u8 D_00656260__003897D4[] __asm__("D_00656260");
+extern "C" u8 D_00656270__003897D4[] __asm__("D_00656270");
+extern "C" u8 D_00656280__003897D4[] __asm__("D_00656280");
+extern "C" u8 D_006562A0__003897D4[] __asm__("D_006562A0");
+extern "C" u8 D_006562B0__003897D4[] __asm__("D_006562B0");
+extern "C" u8 D_006562C8__003897D4[] __asm__("D_006562C8");
+extern "C" u8 D_006562E0__003897D4[] __asm__("D_006562E0");
+extern "C" u8 D_006562F8__003897D4[] __asm__("D_006562F8");
+extern "C" u8 D_00656320__003897D4[] __asm__("D_00656320");
+extern "C" u8 D_00656340__003897D4[] __asm__("D_00656340");
+extern "C" u8 D_00656360__003897D4[] __asm__("D_00656360");
+extern "C" f32 D_00656370__003897D4 __asm__("D_00656370");
+
+struct Text_003897D4 { u32 s, pad[3]; };
+/* an element's own methods: its table is at 0x4C */
+static inline void show_003897D4(u8 *o, s32 on) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(o + *(s16 *)(vt + 0x98), on);
+}
+static inline void size_003897D4(u8 *o, f32 size) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x114))(o + *(s16 *)(vt + 0x110), size);
+}
+#define ICON_003897D4(at) (*(u8 **)(self + (at)))
+#define PAGE_003897D4 (*(void **)self)
+/* finds the map's icons, one set for each of the three zooms, and its texts */
+extern "C" void func_003897D4(u8 *self) {
+    struct { Text_003897D4 level, name; } f;
+    f32 size = D_00656370__003897D4;
+    s32 zoom;
+    func_00457A7C__003897D4(&f.level);
+    for (zoom = 0; zoom < 3; zoom++) {
+        u8 *set = self + zoom * 4;
+        if (zoom == 0) func_00457E60__003897D4(&f.level, D_00656120__003897D4);
+        else if (zoom == 1) func_00457E60__003897D4(&f.level, D_00656130__003897D4);
+        else if (zoom == 2) func_00457E60__003897D4(&f.level, D_00656140__003897D4);
+#define FIND_003897D4(at, what) \
+    func_004583F4__003897D4(&f.name, &f.level, what); \
+    *(u8 **)(set + (at)) = func_0034A930__003897D4(PAGE_003897D4, f.name.s); \
+    func_00457DD0__003897D4(&f.name, 2)
+        FIND_003897D4(0x10, D_00656150__003897D4);
+        FIND_003897D4(0x1C, D_00656158__003897D4);
+        FIND_003897D4(0x28, D_00656160__003897D4);
+        FIND_003897D4(0x34, D_00656168__003897D4);
+        FIND_003897D4(0x40, D_00656178__003897D4);
+        FIND_003897D4(0x4C, D_00656188__003897D4);
+        FIND_003897D4(0x58, D_00656198__003897D4);
+        FIND_003897D4(0x64, D_006561A8__003897D4);
+        FIND_003897D4(0x70, D_006561C0__003897D4);
+        FIND_003897D4(0x7C, D_006561D0__003897D4);
+        FIND_003897D4(0x88, D_006561E0__003897D4);
+        FIND_003897D4(0xD0, D_006561F0__003897D4);
+        FIND_003897D4(0x94, D_00656200__003897D4);
+        FIND_003897D4(0xA0, D_00656210__003897D4);
+        FIND_003897D4(0xAC, D_00656220__003897D4);
+        FIND_003897D4(0xB8, D_00656230__003897D4);
+        size_003897D4(*(u8 **)(set + 0x94), size);
+        size_003897D4(*(u8 **)(set + 0xA0), size);
+        size_003897D4(*(u8 **)(set + 0xAC), size);
+        size_003897D4(*(u8 **)(set + 0xB8), size);
+        FIND_003897D4(0xC4, D_00656240__003897D4);
+#undef FIND_003897D4
+    }
+    show_003897D4(func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656250__003897D4), 0);
+    show_003897D4(func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656260__003897D4), 0);
+    show_003897D4(func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656270__003897D4), 0);
+    show_003897D4(func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656280__003897D4), 0);
+    ICON_003897D4(0xE0) = func_0034A9DC__003897D4(PAGE_003897D4, D_006562A0__003897D4);
+    ICON_003897D4(0xE4) = func_0034A9DC__003897D4(PAGE_003897D4, D_006562B0__003897D4);
+    ICON_003897D4(0xE8) = func_0034A9DC__003897D4(PAGE_003897D4, D_006562C8__003897D4);
+    ICON_003897D4(0xEC) = func_0034A9DC__003897D4(PAGE_003897D4, D_006562E0__003897D4);
+    size_003897D4(ICON_003897D4(0xE0), 0.0f);
+    ICON_003897D4(0xF0) = func_0034A9DC__003897D4(PAGE_003897D4, D_006562F8__003897D4);
+    ICON_003897D4(0x8) = func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656320__003897D4);
+    ICON_003897D4(0xC) = func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656340__003897D4);
+    ICON_003897D4(0xDC) = func_0034A930__003897D4(PAGE_003897D4, (u32)D_00656360__003897D4);
+    func_00457DD0__003897D4(&f.level, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_003897D4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1,7 +1,193 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" s32 func_00108BBC__00374F88(void *, void *) __asm__("func_00108BBC");
+extern "C" void func_00348FB8__00374F88(void *, f32) __asm__("func_00348FB8");
+extern "C" void func_00375D88__00374F88(void *, f32) __asm__("func_00375D88");
+extern "C" void func_00375F1C__00374F88(void *, void *) __asm__("func_00375F1C");
+extern "C" void func_00376220__00374F88(void *, s32) __asm__("func_00376220");
+extern "C" s32 func_003762C0__00374F88(s32) __asm__("func_003762C0");
+extern "C" void func_003B239C__00374F88(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00374F88(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *D_005E2710__00374F88 __asm__("D_005E2710");
+extern "C" u8 D_005E20A8__00374F88[] __asm__("D_005E20A8");
+extern "C" u8 D_00652B20__00374F88[] __asm__("D_00652B20");
+extern "C" f32 D_0065517C__00374F88 __asm__("D_0065517C");
+extern "C" f32 D_00655180__00374F88 __asm__("D_00655180");
+extern "C" f32 D_00655184__00374F88 __asm__("D_00655184");
+extern "C" f32 D_00655188__00374F88 __asm__("D_00655188");
+extern "C" f32 D_0065518C__00374F88 __asm__("D_0065518C");
+extern "C" f32 D_00655190__00374F88 __asm__("D_00655190");
+extern "C" f32 D_00655194__00374F88 __asm__("D_00655194");
+
+static inline u8 *call_00374F88(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+struct Hud_00374F88 {
+    s8 on, pad1[15];
+    u8 *health, *healthglow, *speed, *web[4];                /* 0x10 */
+    s32 pad2C;
+    f32 was;                                                 /* 0x30 */
+    s32 pad34, which, flashes, glows, healthstep, webstep, speedstep;
+    f32 at[2], from[2], to[2], sizefrom, sizeto, moving;     /* 0x50 */
+    s32 show;                                                /* 0x74: 1 speed, 2 health, 3 web */
+    f32 shown;
+    s32 times, pad80[8];
+    s8 up, flash, haveweb;                                   /* 0xA0 */
+};
+struct Web_00374F88 {
+    s32 pad0[2];
+    f32 spare;
+    s32 padC[4];
+    f32 most[3];                                             /* 0x1C */
+    s32 kind, pad2C[2];
+    f32 left;                                                /* 0x34 */
+};
+struct Work_00374F88 { f32 at[4], a[4], b[4]; s32 name[8]; };
+#define NONE_00374F88 (*(u8 **)(D_005E20A8__00374F88 + 0x28))
+static inline void show_00374F88(u8 *o, s32 on) {
+    u8 *vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(o + *(s16 *)(vt + 0x98), on);
+}
+/* slides to its new place and size */
+static inline void slide_00374F88(Hud_00374F88 *self, Work_00374F88 *f, f32 dt) {
+    f32 t, u, x, y;
+    t = self->moving - dt;
+    self->moving = t;
+    if (t < 0.0f) self->moving = 0.0f;
+    t = self->moving;
+    u = D_0065517C__00374F88 - t;
+    f->a[0] = t * self->from[0];
+    f->a[1] = t * self->from[1];
+    f->b[0] = u * self->to[0];
+    f->b[1] = u * self->to[1];
+    x = f->a[0] + f->b[0];
+    y = f->a[1] + f->b[1];
+    f->at[0] = x;
+    f->at[1] = y;
+    f->a[0] = x - self->at[0];
+    f->a[1] = y - self->at[1];
+    func_00375F1C__00374F88(self, f->a);
+    self->at[0] = f->at[0];
+    self->at[1] = f->at[1];
+    func_00375D88__00374F88(self, t * self->sizefrom + u * self->sizeto);
+}
+/* one meter fills and empties six times, to point it out */
+static inline void point_00374F88(Hud_00374F88 *self, f32 dt) {
+    f32 by;
+    if (self->times >= 6) {
+        self->show = 0;
+        return;
+    }
+    by = dt * D_00655180__00374F88;
+    if (self->up != 0) {
+        self->shown = self->shown + by;
+        if (D_0065517C__00374F88 <= self->shown) {
+            self->shown = D_0065517C__00374F88;
+            self->up = 0;
+        }
+    } else {
+        self->shown = self->shown - by;
+        if (self->shown <= 0.0f) {
+            self->times++;
+            self->shown = 0.0f;
+            self->up = 1;
+        }
+    }
+}
+static inline void health_00374F88(Hud_00374F88 *self, u8 *hero) {
+    s32 *life;
+    f32 most, part = 0.0f;
+    life = (s32 *)(call_00374F88(hero, 0x220) + 0x178);
+    most = (f32)(life[2] - life[1]);
+    if (0.0f < most) part = EE_DIV((f32)(life[0] - life[1]), most);
+    func_00348FB8__00374F88(self->health, part * D_00655184__00374F88);
+    if (self->glows > 0) {
+        self->healthstep = func_003762C0__00374F88(self->healthstep);
+        if (self->healthstep == 2) self->glows--;
+        if (self->glows > 0) func_00376220__00374F88(self->healthglow, self->healthstep);
+        else show_00374F88(self->healthglow, 0);
+    } else {
+        if (part < self->was) {
+            show_00374F88(self->healthglow, 1);
+            self->glows = 2;
+            self->healthstep = 2;
+            func_00348FB8__00374F88(self->healthglow, self->was * D_00655184__00374F88);
+            func_00376220__00374F88(self->healthglow, self->healthstep);
+        }
+        self->was = part;
+    }
+}
+static inline f32 speed_00374F88(Hud_00374F88 *self, Work_00374F88 *f, u8 *hero) {
+    u8 *data = *(u8 **)(call_00374F88(hero, 0x210) + 0x44), *now = data + 0x159C;
+    f32 low, v = 0.0f;
+    f->at[0] = 0.0f;
+    f->at[1] = 0.0f;
+    f->at[2] = D_0065517C__00374F88;
+    if (!(*(s16 *)(now + 0x2A) & 0x10)) v = *(f32 *)(now + 0x1C);
+    low = *(f32 *)(data + 0x754);
+    v = EE_DIV(v - low, *(f32 *)(data + 0x758) - low);
+    if (f->at[2] < v) v = f->at[2];
+    if (v < f->at[1]) v = f->at[1];
+    f->at[0] = v;
+    if (v < D_00655188__00374F88) self->speedstep = 5;
+    else if (self->speedstep == 5) self->speedstep = 0;
+    self->speedstep = func_003762C0__00374F88(self->speedstep);
+    func_00376220__00374F88(self->speed, self->speedstep);
+    return f->at[0];
+}
+static inline void web_00374F88(Hud_00374F88 *self, Work_00374F88 *f, u8 *hero) {
+    s32 it = 0;
+    Web_00374F88 *web;
+    if (call_00374F88(hero, 0x208) != 0) {
+        u8 *who = call_00374F88(hero, 0x210);
+        func_003B239C__00374F88(f->name);
+        func_003B2608__00374F88(f->name, D_00652B20__00374F88, 0x2F);
+        it = func_00108BBC__00374F88(who, f->name);
+    }
+    if (it == 0) return;
+    web = (Web_00374F88 *)(it + 0x528);
+    self->webstep = func_003762C0__00374F88(self->webstep);
+    if (self->flash != 0) {
+        func_00376220__00374F88(self->web[self->which], self->webstep);
+        if (self->webstep == 0 && --self->flashes <= 0) {
+            self->flash = 0;
+            self->webstep = 5;
+        }
+    } else if (self->webstep != 5) func_00376220__00374F88(self->web[3], self->webstep);
+    func_00348FB8__00374F88(self->web[self->which], EE_DIV(web->left, web->most[web->kind]) * D_00655184__00374F88);
+    func_00348FB8__00374F88(self->web[3], EE_DIV(web->spare, web->most[web->kind]) * D_00655184__00374F88);
+}
+/* the meters round the hero's face: health, speed and web */
+extern "C" void func_00374F88(Hud_00374F88 *self, f32 dt) {
+    Work_00374F88 f __attribute__((aligned(16)));
+    u8 *hero;
+    f32 v;
+    if (self->on == 0) return;
+    hero = *(u8 **)(D_005E2710__00374F88 + 0x1C8);
+    if (hero == 0) return;
+    if (0.0f < self->moving) slide_00374F88(self, &f, dt);
+    if (self->show != 0) point_00374F88(self, dt);
+    if (self->health != NONE_00374F88) {
+        if (self->show == 2) func_00348FB8__00374F88(self->health, self->shown * D_00655184__00374F88);
+        else health_00374F88(self, hero);
+    }
+    if (self->speed != NONE_00374F88) {
+        v = self->show == 1 ? self->shown : speed_00374F88(self, &f, hero);
+        v = v * D_0065518C__00374F88;
+        func_00348FB8__00374F88(self->speed, D_00655194__00374F88 * D_00655190__00374F88 + v * D_00655190__00374F88);
+    }
+    if (self->haveweb != 0) {
+        if (self->show == 3) func_00348FB8__00374F88(self->web[0], self->shown * D_00655184__00374F88);
+        else web_00374F88(self, &f, hero);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00374F88", func_00374F88);
+#endif
 
 /* m2c --context */
 struct func_003755C4_V1B { char pad[76]; };

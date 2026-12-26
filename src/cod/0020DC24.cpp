@@ -178,7 +178,97 @@ extern "C" void func_0020E060(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fpar
     func_00457E14(arg0 + 0x7C, arg3);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.95 (structured inputs) */
+extern "C" s32 func_00106CC4__0020E0B0(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_0010B8E4__0020E0B0(void *, s32) __asm__("func_0010B8E4");
+extern "C" void func_001596C4__0020E0B0(void *, f32) __asm__("func_001596C4");
+extern "C" s32 func_001C0BC4__0020E0B0(void *, f32) __asm__("func_001C0BC4");
+extern "C" void func_001C0DE8__0020E0B0(void *) __asm__("func_001C0DE8");
+extern "C" void func_001C0E4C__0020E0B0(void *) __asm__("func_001C0E4C");
+extern "C" s32 func_00302E54__0020E0B0(void *) __asm__("func_00302E54");
+extern "C" void func_003B2608__0020E0B0(void *, u32, s32) __asm__("func_003B2608");
+extern "C" void func_00457DD0__0020E0B0(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_004583F4__0020E0B0(void *, void *, void *) __asm__("func_004583F4");
+extern "C" u8 D_00638E50__0020E0B0[] __asm__("D_00638E50");
+extern "C" u8 D_00638E70__0020E0B0[] __asm__("D_00638E70");
+extern "C" u8 D_00638E88__0020E0B0[] __asm__("D_00638E88");
+extern "C" u8 D_00638EA0__0020E0B0[] __asm__("D_00638EA0");
+extern "C" u8 D_00638EB0__0020E0B0[] __asm__("D_00638EB0");
+extern "C" u8 D_00638ED0__0020E0B0[] __asm__("D_00638ED0");
+extern "C" u8 D_00638EE8__0020E0B0[] __asm__("D_00638EE8");
+extern "C" u8 D_00638F00__0020E0B0[] __asm__("D_00638F00");
+extern "C" u8 D_00638F10__0020E0B0[] __asm__("D_00638F10");
+extern "C" u8 D_00638F28__0020E0B0[] __asm__("D_00638F28");
+extern "C" f32 D_00638F38__0020E0B0 __asm__("D_00638F38");
+
+static inline u8 *call_0020E0B0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_0020E0B0(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_0020E0B0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+struct Text_0020E0B0 { u32 s, pad[3]; };
+struct Work_0020E0B0 { Text_0020E0B0 a, b, c, d, pad; };
+#define ME_0020E0B0 mine_0020E0B0(self, 0x60)
+#define BODY_0020E0B0 mine_0020E0B0(self, 0x68)
+#define WAIT_0020E0B0 (*(f32 *)(self + 0x74))
+#define IS_0020E0B0(at) (*(s8 *)(self + (at)) != 0)
+/* the attacker's name and what the block does, crouched or standing */
+static inline s32 play_0020E0B0(u8 *self, Text_0020E0B0 *text, Text_0020E0B0 *name, void *crouched, void *standing) {
+    u8 *me = ME_0020E0B0;
+    s32 ok;
+    func_004583F4__0020E0B0(text, self + 0x7C, *(s32 *)(ME_0020E0B0 + 0x18) & 0x1000000 ? crouched : standing);
+    func_003B2608__0020E0B0(name, text->s, 1);
+    ok = func_00106CC4__0020E0B0(me, name, 11, 9, 0, 0, 0, 0, 1);
+    func_00457DD0__0020E0B0(text, 2);
+    return ok;
+}
+/* keeps blocking, and shows each blow it takes; false when it is over */
+extern "C" s32 func_0020E0B0(u8 *self, f32 dt) {
+    Work_0020E0B0 f __attribute__((aligned(16)));
+    s32 air = 0, going;
+    f32 left;
+
+    func_001596C4__0020E0B0(self, dt);
+    if (call_0020E0B0(BODY_0020E0B0, 0x228) != 0) air = func_00302E54__0020E0B0(call_0020E0B0(BODY_0020E0B0, 0x230)) != 0;
+    if (IS_0020E0B0(0x93) != air) WAIT_0020E0B0 = 0.0f;
+    if (!(*(s32 *)(BODY_0020E0B0 + 8) & 0x200) && func_0010B8E4__0020E0B0(ME_0020E0B0, 10) != 0) WAIT_0020E0B0 = 0.0f;
+    left = WAIT_0020E0B0;
+    if (0.0f <= left) {
+        left = left - dt;
+        WAIT_0020E0B0 = left;
+        if (left <= 0.0f) {
+            WAIT_0020E0B0 = D_00638F38__0020E0B0;
+            with_0020E0B0(BODY_0020E0B0, 0x470, *(s32 *)(self + 0x48));
+        } else if (with_0020E0B0(BODY_0020E0B0, 0x468, *(s32 *)(self + 0x48)) != 0) {
+            func_001C0DE8__0020E0B0(self);
+            func_001C0E4C__0020E0B0(self);
+        }
+    }
+    if (IS_0020E0B0(0x91)) {
+        if (IS_0020E0B0(0x8F)) play_0020E0B0(self, &f.a, &f.b, D_00638E50__0020E0B0, D_00638E70__0020E0B0);
+        else if (!IS_0020E0B0(0x92) || play_0020E0B0(self, &f.a, &f.d, D_00638E88__0020E0B0, D_00638EA0__0020E0B0) != 1) play_0020E0B0(self, &f.b, &f.c, D_00638EB0__0020E0B0, D_00638ED0__0020E0B0);
+    } else if (IS_0020E0B0(0x90)) {
+        if (IS_0020E0B0(0x8F)) play_0020E0B0(self, &f.a, &f.b, D_00638EE8__0020E0B0, D_00638F00__0020E0B0);
+        else if (!IS_0020E0B0(0x92) || play_0020E0B0(self, &f.a, &f.b, D_00638E88__0020E0B0, D_00638EA0__0020E0B0) != 1) play_0020E0B0(self, &f.b, &f.c, D_00638F10__0020E0B0, D_00638F28__0020E0B0);
+    }
+    self[0x90] = 0;
+    self[0x91] = 0;
+    going = func_001C0BC4__0020E0B0(self, dt);
+    air = with_0020E0B0(BODY_0020E0B0, 0x468, 11);
+    return going != 0 && air != 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0020DC24", func_0020E0B0);
+#endif
 
 /* ghidra */
 typedef s32 code(...);
