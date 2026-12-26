@@ -100,4 +100,175 @@ extern "C" void func_001EC314(void *arg0, f32 fparg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 439/439 seeds, cover 0.95; arm 24/24 states, cover 0.33 (drafted by LLM) */
+extern "C" s32 func_001E7E88__001EC420(u8 *, s32) __asm__("func_001E7E88");
+extern "C" f32 func_003222CC__001EC420(u8 *, s32) __asm__("func_003222CC");
+extern "C" u8 *func_0040FD8C__001EC420(void *) __asm__("func_0040FD8C");
+extern "C" f32 D_00632730__001EC420 __asm__("D_00632730");
+extern "C" f32 D_00632734__001EC420 __asm__("D_00632734");
+extern "C" f32 D_00632738__001EC420 __asm__("D_00632738");
+extern "C" f32 D_0063273C__001EC420 __asm__("D_0063273C");
+extern "C" f32 D_00632740__001EC420 __asm__("D_00632740");
+extern "C" f32 D_00632744__001EC420 __asm__("D_00632744");
+extern "C" f32 D_00632748__001EC420 __asm__("D_00632748");
+extern "C" f32 D_0063274C__001EC420 __asm__("D_0063274C");
+extern "C" f32 D_00632750__001EC420 __asm__("D_00632750");
+extern "C" f32 D_00632754__001EC420 __asm__("D_00632754");
+
+extern "C" void func_001EC420(u8 *p)
+{
+    u8 *vt;
+    u8 *owner;
+    u8 *obj;
+    s32 active = 0;
+    s32 state;
+    s32 same;
+    f32 value;
+    f32 total;
+    f32 ratio;
+    f32 offset;
+
+    vt = *(u8 **)(p + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0xBC))(p + *(s16 *)(vt + 0xB8));
+
+    owner = *(u8 **)(p + 0x100);
+    if ((*(s32 *)(owner + 0x50) & 8) && *(u8 **)(owner + 0x20) == p) {
+        active = 1;
+    } else {
+        vt = *(u8 **)(p + 0x10);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x264))(p + *(s16 *)(vt + 0x260)))
+            active = 1;
+    }
+
+    owner = *(u8 **)(p + 0x100);
+    state = *(s32 *)(owner + 0x40);
+    same = state == *(s32 *)(p + 0x160);
+
+    if (same || state != 1) {
+        *(s32 *)(p + 0x10C) = 0;
+        *(s32 *)(p + 0x104) = 0;
+
+        if (same && active) {
+            *(f32 *)(p + 0x4C) = D_00632730__001EC420;
+            goto finish;
+        }
+
+        if (func_0040FD8C__001EC420(owner + 0x5C)) {
+            owner = *(u8 **)(p + 0x100);
+            obj = func_0040FD8C__001EC420(owner + 0x5C);
+            vt = *(u8 **)obj;
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x84))(obj + *(s16 *)(vt + 0x80))) {
+                if (*(s32 *)(p + 0x0C)) {
+                    *(f32 *)(p + 0x4C) = D_00632734__001EC420;
+                    goto finish;
+                }
+                if (same) {
+                    *(f32 *)(p + 0x4C) = D_00632738__001EC420;
+                    goto finish;
+                }
+            }
+        }
+
+        *(s32 *)(p + 0x4C) = 0;
+        goto finish;
+    }
+
+    if (active) {
+        *(f32 *)(p + 0x4C) = D_00632730__001EC420;
+        *(s32 *)(p + 0x10C) = 0;
+        *(s32 *)(p + 0x104) = 0;
+        goto finish;
+    }
+
+    if (func_0040FD8C__001EC420(owner + 0x5C)) {
+        owner = *(u8 **)(p + 0x100);
+        obj = func_0040FD8C__001EC420(owner + 0x5C);
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x84))(obj + *(s16 *)(vt + 0x80))) {
+            *(s32 *)(p + 0x10C) = 0;
+            *(f32 *)(p + 0x4C) = D_00632738__001EC420;
+            goto check_value;
+        }
+    }
+
+    *(s32 *)(p + 0x4C) = 0;
+    *(f32 *)(p + 0x10C) = D_0063273C__001EC420;
+
+check_value:
+    value = *(f32 *)(p + 0x4C);
+    if (0.0f < value && *(s32 *)(p + 0x0C)) {
+        *(f32 *)(p + 0x104) = 0.0f;
+        *(f32 *)(p + 0x10C) = D_00632734__001EC420;
+        goto finish;
+    }
+
+    if (!(0.0f < value))
+        goto finish;
+    if (!(*(f32 *)(p + 0x104) <= 0.0f))
+        goto finish;
+
+    *(s32 *)(p + 0x104) = (*(s32 *)(p + 0x18) & 8) ? 0x40400000 : 0x3F800000;
+    owner = *(u8 **)(p + 0x100);
+
+    if (*(s32 *)(owner + 0x50) & 8) {
+        *(f32 *)(p + 0x104) = 0.0f;
+        *(f32 *)(p + 0x10C) = 0.0f;
+        goto finish;
+    }
+
+    if (!func_0040FD8C__001EC420(owner + 0x5C)) {
+        *(f32 *)(p + 0x10C) = D_0063273C__001EC420;
+        goto finish;
+    }
+
+    owner = *(u8 **)(p + 0x100);
+    value = func_003222CC__001EC420(owner + 0x54, 0);
+    if (value < 0.0f)
+        value = -value;
+
+    if (D_00632740__001EC420 < value) {
+        *(f32 *)(p + 0x10C) = 0.0f;
+        goto finish;
+    }
+
+    owner = *(u8 **)(p + 0x100);
+    ratio = 0.0f;
+    total = (f32)func_001E7E88__001EC420(owner, 0x3E);
+    if (D_00632738__001EC420 < total) {
+        owner = *(u8 **)(p + 0x100);
+        value = (f32)func_001E7E88__001EC420(owner, *(s32 *)(p + 0x14));
+        ratio = EE_DIV(value, total);
+    }
+
+    if (*(s32 *)(p + 0x18) & 8) {
+        if (D_00632744__001EC420 < ratio) {
+            *(f32 *)(p + 0x10C) = 0.0f;
+            *(f32 *)(p + 0x4C) = D_00632748__001EC420;
+        } else if (ratio < D_0063274C__001EC420) {
+            *(f32 *)(p + 0x10C) = D_00632750__001EC420;
+        } else {
+            *(f32 *)(p + 0x10C) = D_00632750__001EC420;
+        }
+    } else {
+        value = D_00632754__001EC420;
+        *(f32 *)(p + 0x10C) = value - ratio * value;
+    }
+
+    *(s32 *)(p + 0x104) = 0;
+
+finish:
+    offset = *(f32 *)(p + 0x10C);
+    if (offset < 0.0f) {
+        *(f32 *)(p + 0x4C) = 0.0f;
+    } else {
+        value = *(f32 *)(p + 0x4C);
+        if (value <= 0.0f)
+            *(f32 *)(p + 0x4C) = 0.0f;
+        else
+            *(f32 *)(p + 0x4C) = value + offset;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EBDB4", func_001EC420);
+#endif

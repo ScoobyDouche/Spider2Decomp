@@ -1729,7 +1729,169 @@ extern "C" void func_00561884(void **arg0, s32 arg1, void *arg2, void *arg3, f32
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00561884);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 253/253 seeds, cover 1.00; arm 24/24 states, cover 0.95 (drafted by LLM) */
+extern "C" void func_00561884__005619D8(void *, s32, void *, void *, void *) __asm__("func_00561884");
+extern "C" void func_005629A4__005619D8(void *, void *, s32) __asm__("func_005629A4");
+extern "C" f32 D_0067D158__005619D8 __asm__("D_0067D158");
+extern "C" f32 D_0067D15C__005619D8 __asm__("D_0067D15C");
+extern "C" f32 D_0067D160__005619D8 __asm__("D_0067D160");
+extern "C" f32 D_0067D164__005619D8 __asm__("D_0067D164");
+extern "C" f32 D_0067D168__005619D8 __asm__("D_0067D168");
+
+extern "C" void func_005619D8(void *arg0, s32 count, void *arg2, void *arg3)
+{
+    f32 frame[44];
+    u8 *objects = (u8 *)arg0;
+    u8 *target = (u8 *)arg2;
+    u8 *result = (u8 *)arg3;
+    u8 *obj;
+    f32 dx, dy, dz;
+    f32 xx, yy, zz;
+    f32 one, epsilon, inverse;
+    f32 vx, vy, vz;
+    f32 distance, invDistance;
+    f32 gravity, slope, curvature;
+    f32 dirX, dirZ, horizontal;
+    f32 speed, next, square, cube;
+    f32 vertical, derivative, second;
+    f32 errorX, errorY, step, magnitude;
+    f32 sum, scale, weight, value;
+    s32 i;
+
+    func_00561884__005619D8(objects, count, frame, frame + 4, frame + 40);
+
+    dx = *(f32 *)(target + 0x00) - frame[0];
+    dz = *(f32 *)(target + 0x08) - frame[2];
+    dy = *(f32 *)(target + 0x04) - frame[1];
+    one = D_0067D158__005619D8;
+    zz = dz * dz;
+    xx = dx * dx;
+    yy = dy * dy;
+    inverse = EE_DIV(one, frame[40]);
+    epsilon = D_0067D15C__005619D8;
+
+    frame[12] = dx;
+    frame[13] = dy;
+    vz = frame[6] * inverse;
+    vx = frame[4] * inverse;
+    distance = EE_SQRT(xx + zz);
+    vy = frame[5] * inverse;
+    frame[14] = dz;
+    frame[10] = vz;
+    frame[8] = vx;
+    frame[9] = vy;
+
+    *(f32 *)(result + 0x00) = (xx + yy) + zz;
+    if (distance < epsilon)
+        return;
+
+    invDistance = EE_DIV(one, distance);
+    frame[17] = 0.0f;
+    gravity = distance * D_0067D160__005619D8;
+    frame[21] = vy;
+    slope = EE_DIV(dy, distance);
+    frame[22] = frame[17];
+    curvature = gravity * D_0067D164__005619D8;
+    dirZ = dz * invDistance;
+    dirX = dx * invDistance;
+    frame[18] = dirZ;
+    horizontal = vx * dirX + vz * dirZ;
+    frame[16] = dirX;
+    frame[20] = horizontal;
+
+    speed = one;
+    i = 0;
+    do {
+        square = speed * speed;
+        cube = square * speed;
+        errorX = speed - horizontal;
+        frame[24] = speed;
+        frame[26] = 0.0f;
+        frame[36] = errorX;
+
+        vertical = slope * speed - EE_DIV(gravity, speed);
+        frame[28] = one;
+        frame[30] = 0.0f;
+        frame[32] = 0.0f;
+        frame[25] = vertical;
+
+        second = EE_DIV(curvature, cube);
+        errorY = vertical - vy;
+        derivative = slope + EE_DIV(gravity, square);
+        frame[34] = 0.0f;
+        frame[38] = -frame[17];
+        frame[37] = errorY;
+        frame[29] = derivative;
+
+        step = EE_DIV(errorX + derivative * errorY,
+                      second * errorY + (derivative * derivative + one));
+        next = speed - step;
+        magnitude = __builtin_fabsf(next - speed);
+        frame[33] = second;
+        speed = next;
+        ++i;
+        if (magnitude < epsilon)
+            break;
+    } while (i < 11);
+
+    magnitude = __builtin_fabsf(speed);
+    if (magnitude < D_0067D158__005619D8 && D_0067D15C__005619D8 < magnitude) {
+        if (frame[26] <= speed)
+            speed = D_0067D158__005619D8;
+        else
+            speed = D_0067D168__005619D8;
+    }
+
+    vertical = slope * speed - EE_DIV(gravity, speed);
+    frame[32] = 0.0f;
+    frame[29] = speed * frame[17];
+    sum = frame[32];
+    frame[34] = 0.0f;
+    frame[24] = speed * frame[16];
+    frame[26] = speed * frame[18];
+    frame[28] = frame[24];
+    frame[30] = frame[26];
+    frame[33] = vertical;
+    frame[25] = frame[29] + vertical;
+
+    if (count > 0) {
+        one = D_0067D158__005619D8;
+        for (i = 0; i < count; ++i) {
+            obj = *(u8 **)(objects + i * 4);
+            if (obj != 0) {
+                value = *(f32 *)(obj + 0xF0);
+                sum = sum + EE_DIV(one, value * value);
+            }
+        }
+    }
+
+    scale = EE_DIV(frame[40], sum);
+    frame[32] = frame[24] - frame[8];
+    frame[33] = frame[25] - frame[9];
+    frame[34] = frame[26] - frame[10];
+    frame[28] = scale * frame[32];
+    frame[29] = scale * frame[33];
+    frame[30] = scale * frame[34];
+
+    if (count > 0) {
+        one = D_0067D158__005619D8;
+        for (i = 0; i < count; ++i) {
+            obj = *(u8 **)(objects + i * 4);
+            if (obj != 0) {
+                value = *(f32 *)(obj + 0xF0);
+                weight = EE_DIV(one, value * value);
+                frame[34] = frame[30] * weight;
+                frame[32] = frame[28] * weight;
+                frame[33] = frame[29] * weight;
+                func_005629A4__005619D8(obj, frame + 32, 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_005619D8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00561DE8);
 
