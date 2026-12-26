@@ -3267,7 +3267,238 @@ extern "C" s32 func_003923C0(u8 *obj, u8 *node, s32 arg2, f32 *vec, s32 arg4)
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_003923C0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__003926C4(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003E3C94__003926C4(s32, void *, void *, void *, void *, s32, s32) __asm__("func_003E3C94");
+extern "C" void func_003D6EB8__003926C4(s32, void *, void *, void *) __asm__("func_003D6EB8");
+extern "C" void func_003D8F14__003926C4(void *, s32) __asm__("func_003D8F14");
+extern "C" void func_003FC198__003926C4(void *) __asm__("func_003FC198");
+extern "C" s32 func_00438104__003926C4(void *, void *, void *, void *, void *, void *) __asm__("func_00438104");
+extern "C" void func_0058BAD8__003926C4(void *, void *, s32) __asm__("func_0058BAD8");
+extern "C" u8 *D_005E2710__003926C4 __asm__("D_005E2710");
+extern "C" s32 D_005E1AC8__003926C4 __asm__("D_005E1AC8");
+extern "C" u8 D_0065DF90__003926C4[] __asm__("D_0065DF90");
+extern "C" f32 D_00685C20__003926C4[] __asm__("D_00685C20");
+extern "C" f32 D_00685C30__003926C4[] __asm__("D_00685C30");
+extern "C" f32 D_00659C80__003926C4 __asm__("D_00659C80");
+extern "C" f32 D_00659C84__003926C4 __asm__("D_00659C84");
+extern "C" f32 D_00659C88__003926C4 __asm__("D_00659C88");
+
+struct Ray_003926C4 {
+    f32 from[3], to[3];
+    f32 hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, pad, d, e;
+    s8 flags[4];
+};
+static inline void put_003926C4(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 *matrix_003926C4(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__003926C4(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline void tell_003926C4(u8 *o, s32 what) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x2AC))(o + *(s16 *)(vt + 0x2A8), what);
+}
+/* keep *a in (lo, hi), moving *b with it */
+static inline void wrap_003926C4(f32 *a, f32 *b, f32 *hi, f32 *lo) {
+    f32 x = *a, y = *b;
+    if (*hi <= x) {
+        do {
+            x -= *hi;
+            y -= *hi;
+        } while (*hi <= x);
+        *b = y;
+        *a = x;
+    }
+    x = *a;
+    y = *b;
+    if (x <= *lo) {
+        do {
+            x += *hi;
+            y += *hi;
+        } while (x <= *lo);
+        *b = y;
+        *a = x;
+    }
+}
+extern "C" void func_003926C4(u8 *self, f32 dt) {
+    struct {
+        f32 to[4];
+        f32 d[4];
+        Ray_003926C4 ray;
+        s32 pad[3];
+        s32 count;
+        u8 *type;
+        s32 zero;
+        u8 *owner;
+        f32 at[3];
+        f32 *end;
+        s32 hit;
+        f32 *ahead;
+        f32 *spot;
+        f32 *stop;
+        f32 *next;
+    } f __attribute__((aligned(16)));
+    f32 *pos, *m;
+    f32 far;
+    u8 *o, *vt, **it, **last;
+    s32 *tree;
+    s32 *more;
+    s32 i, flags;
+
+    f.hit = 0;
+    matrix_003926C4(self);
+    m = matrix_003926C4(self);
+    far = *(f32 *)(self + 0x9C);
+    f.ahead = m + 8;
+    f.next = (f32 *)(self + 0xD4);
+    f.stop = (f32 *)(self + 0xC0);
+    *(f32 *)(self + 0xCC) = far;
+    pos = *(f32 **)(self + 0x30) + 12;
+    f.d[0] = far * f.ahead[0];
+    f.d[1] = far * f.ahead[1];
+    f.d[2] = far * f.ahead[2];
+    f.to[0] = pos[0] + f.d[0];
+    f.to[1] = pos[1] + f.d[1];
+    f.to[2] = pos[2] + f.d[2];
+    put_003926C4(f.next, f.to);
+    put_003926C4(f.stop, f.next);
+    flags = *(s32 *)(self + 0xBC);
+    *(s32 *)(self + 0xBC) = flags & ~2;
+    if (!(flags & 1) || (flags & 0x200) || ((flags & 4) && !(flags & 8))) {
+        if (!(self[0xBC] & 0x80) &&
+            func_003E3C94__003926C4(*(s32 *)(D_005E2710__003926C4 + 0x1C4), pos, f.to, f.next, self + 0xE0, 0, 0) != 0) {
+            put_003926C4(f.stop, f.next);
+            put_003926C4(f.to, f.stop);
+            *(s32 *)(self + 0xBC) |= 2;
+        }
+        if (!(*(s32 *)(self + 0xBC) & 0x40)) {
+            tree = *(s32 **)(self + 0x70);
+            D_005E1AC8__003926C4++;
+            for (i = 0; tree != 0;) {
+                put_003926C4(f.ray.from, pos);
+                put_003926C4(f.ray.to, f.to);
+                put_003926C4(f.ray.hit, D_00685C30__003926C4);
+                put_003926C4(f.ray.normal, D_00685C20__003926C4);
+                put_003926C4(f.ray.hit2, D_00685C30__003926C4);
+                put_003926C4(f.ray.normal2, D_00685C20__003926C4);
+                f.ray.flags[2] = 0;
+                f.ray.flags[3] = 0;
+                f.ray.flags[0] = 0;
+                f.ray.flags[1] = 0;
+                f.ray.d = 0;
+                f.ray.e = 0;
+                f.ray.b = 0;
+                f.ray.c = 0;
+                f.ray.a = 0;
+                f.count = 0;
+                f.type = D_0065DF90__003926C4;
+                f.owner = self;
+                f.zero = 0;
+                put_003926C4(f.at, pos);
+                f.end = f.to;
+                func_003D6EB8__003926C4(*tree, f.ray.from, f.ray.to, &f.count);
+                func_003D8F14__003926C4(&f.count, 2);
+                func_003FC198__003926C4(&f.ray);
+                i++;
+                if (i < 2) {
+                    tree = *(s32 **)(self + 0x70 + i * 4);
+                } else {
+                    more = *(s32 **)(self + 0x78);
+                    tree = more != 0 && (u32)(i - 2) < *(u32 *)more ? (s32 *)more[i - 1] : 0;
+                }
+            }
+        }
+        *(s32 *)(self + 0xBC) |= 1;
+    }
+    if (D_00659C80__003926C4 < *(f32 *)(self + 0xD0) && *(s32 *)(D_005E2710__003926C4 + 0x1E8) > 0) {
+        f.spot = f.next;
+        for (i = 0; i < *(s32 *)(D_005E2710__003926C4 + 0x1E8); i++) {
+            o = *(u8 **)(D_005E2710__003926C4 + 0x1C8 + i * 4);
+            if (o == 0) continue;
+            m = matrix_003926C4(o);
+            if (func_00438104__003926C4(pos, f.to, o, m, f.next, self + 0xE0) != 0) {
+                f.hit = 1;
+                if (!(*(s32 *)(self + 0xBC) & 8)) {
+                    put_003926C4(f.stop, f.next);
+                    put_003926C4(f.to, f.stop);
+                }
+            }
+            if (f.hit != 0) {
+                if (!(*(s32 *)(self + 0xBC) & 8)) {
+                    f32 *base = matrix_003926C4(self);
+                    far = *(f32 *)(self + 0xD0);
+                    m = matrix_003926C4(self);
+                    f.ray.from[0] = far * m[8];
+                    f.ray.from[2] = far * m[10];
+                    f.ray.from[1] = far * m[9];
+                    f.d[0] = base[12] + f.ray.from[0];
+                    f.d[2] = base[14] + f.ray.from[2];
+                    f.d[1] = base[13] + f.ray.from[1];
+                    put_003926C4(f.spot, f.d);
+                    m = matrix_003926C4(self);
+                    f.d[0] = -m[8];
+                    f.d[1] = -m[9];
+                    f.d[2] = -m[10];
+                    put_003926C4((f32 *)(self + 0xE0), f.d);
+                }
+                flags = *(s32 *)(self + 0xBC);
+                if (!(flags & 4)) {
+                    *(s32 *)(self + 0xBC) = flags | 4;
+                    tell_003926C4(self, 0x2B);
+                }
+            } else {
+                flags = *(s32 *)(self + 0xBC);
+                if (flags & 4) {
+                    *(s32 *)(self + 0xBC) = flags & ~4;
+                    tell_003926C4(self, 0x2C);
+                }
+            }
+        }
+    }
+    f.d[0] = f.to[0] - pos[0];
+    f.d[1] = f.to[1] - pos[1];
+    f.d[2] = f.to[2] - pos[2];
+    far = f.d[0] * f.ahead[0] + f.d[1] * f.ahead[1] + f.d[2] * f.ahead[2];
+    *(f32 *)(self + 0xD0) = far;
+    *(f32 *)(self + 0xCC) = far;
+    it = *(u8 ***)(self + 0xAC);
+    while (it != *(u8 ***)(self + 0xB0)) {
+        o = *it;
+        if (o == 0) continue;           /* never: the original would hang here too */
+        vt = *(u8 **)(o + 0x18);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0x54))(o + *(s16 *)(vt + 0x50), dt);
+        vt = *(u8 **)(o + 0x18);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60)) != 0) {
+            vt = *(u8 **)(o + 0x18);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x24))(o + *(s16 *)(vt + 0x20), 3);
+            last = *(u8 ***)(self + 0xB0);
+            if (it + 1 != last) func_0058BAD8__003926C4(it, it + 1, (u8 *)last - (u8 *)(it + 1));
+            *(u8 ***)(self + 0xB0) -= 1;
+        } else {
+            it++;
+        }
+    }
+    if (*(s8 *)(self + 0x10B) != 0) {
+        f.d[0] = *(f32 *)(self + 0xEC) * dt;
+        f.d[1] = *(f32 *)(self + 0xF0) * dt;
+        *(f32 *)(self + 0xF4) += f.d[0];
+        *(f32 *)(self + 0xF8) += f.d[1];
+        *(f32 *)(self + 0xFC) += f.d[0];
+        *(f32 *)(self + 0x100) += f.d[1];
+        wrap_003926C4((f32 *)(self + 0xF4), (f32 *)(self + 0xFC), &D_00659C84__003926C4, &D_00659C88__003926C4);
+        wrap_003926C4((f32 *)(self + 0xF8), (f32 *)(self + 0x100), &D_00659C84__003926C4, &D_00659C88__003926C4);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_003926C4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00392F68);
 

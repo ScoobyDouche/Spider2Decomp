@@ -305,7 +305,117 @@ extern "C" bool func_004411A0(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004411A0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.83; arm 24/24 states, cover 0.81 (structured inputs) */
+extern "C" void func_0045DA98__004412CC(void *) __asm__("func_0045DA98");
+extern "C" void func_0045D6EC__004412CC(void *, s32) __asm__("func_0045D6EC");
+extern "C" void func_0045DB1C__004412CC(void *, void *) __asm__("func_0045DB1C");
+extern "C" void func_00457DD0__004412CC(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00442D08__004412CC(s32) __asm__("func_00442D08");
+extern "C" s32 func_004411A0__004412CC(s32, s32) __asm__("func_004411A0");
+extern "C" s32 func_00445E1C__004412CC(void *, void *) __asm__("func_00445E1C");
+extern "C" void *func_003C7EA0__004412CC(u32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__004412CC(u32) __asm__("func_00139810");
+extern "C" void func_003C7EF0__004412CC(void *) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__004412CC(void *, s32) __asm__("func_001395AC");
+extern "C" s32 D_00608E9C__004412CC __asm__("D_00608E9C");
+
+struct Part_004412CC {
+    u8 *first, *last;
+    s32 pad[2];
+};
+struct Record_004412CC {
+    u8 head[0x20];
+    u32 rank;
+    Part_004412CC parts[6];             /* 12, 12 (owning), ?, 12, 24 and 36 bytes each */
+    u8 tail[0x2C];
+    s32 used;
+    s32 end;
+};
+struct Found_004412CC {
+    Record_004412CC *first, *last;
+    s32 pad;
+    Record_004412CC *room;
+};
+static inline void clear_004412CC(Found_004412CC *v) {
+    Record_004412CC *p, *first = v->first, *last = v->last;
+    for (p = first; p != last; p++) func_0045D6EC__004412CC(p, 2);
+    v->last = first;
+}
+static inline void add_004412CC(Found_004412CC *v, Record_004412CC *r) {
+    Record_004412CC *old = v->last, *to, *from, *all, *p, *last;
+    s32 n, room;
+    if (old != v->room) {
+        if (old != 0) func_0045DB1C__004412CC(old, r);
+        v->last++;
+        return;
+    }
+    n = old - v->first;
+    room = n + (n == 0 ? 1 : n);
+    all = 0;
+    if (room != 0) {
+        u32 size = room * 0xB8;
+        all = (Record_004412CC *)(size < 0x81 ? func_00139810__004412CC(size) : func_003C7EA0__004412CC(size));
+    }
+    to = all;
+    for (from = v->first; from != old; from++, to++)
+        if (to != 0) func_0045DB1C__004412CC(to, from);
+    if (to != 0) func_0045DB1C__004412CC(to, r);
+    to++;
+    last = v->last;
+    for (p = v->first; p != last; p++) func_0045D6EC__004412CC(p, 2);
+    if (v->first != 0) {
+        u32 size = (v->room - v->first) * 0xB8;
+        if (size < 0x81) func_001395AC__004412CC(v->first, size);
+        else func_003C7EF0__004412CC(v->first);
+    }
+    v->first = all;
+    v->last = to;
+    v->room = all + room;
+}
+extern "C" void func_004412CC(u8 *self, u32 *best, Found_004412CC *found, s32 any) {
+    Record_004412CC r;
+    u8 *entry, *p, *last;
+    s32 i, n;
+
+    if (D_00608E9C__004412CC != 0 && found->last - found->first != 0) return;
+    func_0045DA98__004412CC(&r);
+    n = *(u16 *)(self + 0x3C);
+    for (i = 0; i < n; i++) {
+        r.parts[0].last = r.parts[0].first;
+        last = r.parts[1].last;
+        for (p = r.parts[1].first; p != last; p += 0xC) func_00457DD0__004412CC(p, 2);
+        r.parts[1].last = r.parts[1].first;
+        r.parts[2].last = r.parts[2].first;
+        r.parts[3].last = r.parts[3].first;
+        r.parts[4].last = r.parts[4].first;
+        r.parts[5].last = r.parts[5].first;
+        r.used = 0;
+        entry = *(u8 **)(self + 0x38) + (i & 0xFFFF) * 0x28;
+        if (func_00442D08__004412CC(*(s32 *)(entry + 0x18)) >= 0) continue;
+        if (D_00608E9C__004412CC == 0 && any == 0 && (*(s32 *)(entry + 0x24) & 0x3000) &&
+            func_004411A0__004412CC(*(s32 *)(entry + 0x18), (*(s32 *)(entry + 0x24) & 0x1000) != 0) != 0)
+            continue;
+        if (func_00445E1C__004412CC(entry, &r) == 0) continue;
+        if (D_00608E9C__004412CC != 0) {
+            clear_004412CC(found);
+            add_004412CC(found, &r);
+            *best = 0;
+            break;
+        }
+        if (r.rank == *best) {
+            add_004412CC(found, &r);
+        } else if (r.rank < *best) {
+            clear_004412CC(found);
+            add_004412CC(found, &r);
+            *best = r.rank;
+        }
+    }
+    func_0045D6EC__004412CC(&r, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00440668", func_004412CC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00440668", D_00669FC0);
 

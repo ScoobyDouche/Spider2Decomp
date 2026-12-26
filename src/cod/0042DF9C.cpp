@@ -935,7 +935,147 @@ extern "C" s32 func_0042ED34(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042ED34);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 103/103 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" void func_0045A144__0042F18C(void *, void *) __asm__("func_0045A144");
+extern "C" void func_00430C3C__0042F18C(void *) __asm__("func_00430C3C");
+extern "C" s32 func_004310EC__0042F18C(void *, void *, void *) __asm__("func_004310EC");
+extern "C" void func_00430028__0042F18C(void *, void *) __asm__("func_00430028");
+extern "C" void func_0030A43C__0042F18C(void) __asm__("func_0030A43C");
+extern "C" void func_0045A090__0042F18C(void *) __asm__("func_0045A090");
+extern "C" void func_00459FDC__0042F18C(void *) __asm__("func_00459FDC");
+extern "C" void func_001395AC__0042F18C(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0042F18C(void *) __asm__("func_003C7EF0");
+extern "C" u8 *D_005E2710__0042F18C __asm__("D_005E2710");
+
+/* a list of small arrays of objects: node = next, previous, first, last */
+struct Node_0042F18C {
+    Node_0042F18C *next, *prev;
+    u8 **first, **last;
+};
+struct List_0042F18C {
+    s32 pad;
+    Node_0042F18C *head;
+};
+struct Walk_0042F18C {
+    List_0042F18C *list;
+    Node_0042F18C *node;
+    u8 **at;
+};
+static inline void begin_0042F18C(Walk_0042F18C *w, List_0042F18C *list) {
+    Node_0042F18C *n;
+    u8 **at = 0;
+    for (n = list->head->next; n != list->head; n = n->next) {
+        at = n->first;
+        if (at != n->last) break;
+    }
+    w->list = list;
+    w->node = n;
+    w->at = at;
+}
+static inline void end_0042F18C(Walk_0042F18C *w, List_0042F18C *list) {
+    w->list = list;
+    w->node = list->head;
+    w->at = list->head->next != list->head ? list->head->prev->last : 0;
+}
+static inline s32 same_0042F18C(Walk_0042F18C *a, Walk_0042F18C *b) {
+    if (a->list->head->next == a->list->head && b->list->head->next == b->list->head) return 1;
+    return a->node == b->node && a->at == b->at;
+}
+static inline void step_0042F18C(Walk_0042F18C *w) {
+    if (w->node == w->list->head) return;
+    if (w->at != w->node->last) w->at++;
+    while (w->at == w->node->last) {
+        if (w->node == w->list->head) return;
+        w->node = w->node->next;
+        if (w->node == w->list->head) return;
+        w->at = w->node->first;
+    }
+}
+static inline void empty_0042F18C(List_0042F18C *list) {
+    Node_0042F18C *n, *head = list->head;
+    for (n = head->next; n != head; n = n->next) n->last = n->first;
+}
+static inline s32 ask_0042F18C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void destroy_0042F18C(u8 *o) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0xC))(o + *(s16 *)(vt + 8), 3);
+}
+static inline void drop_0042F18C(u8 *o) {
+    if (*(u32 *)(o + 8) & 0x80000000) destroy_0042F18C(o);
+    else ask_0042F18C(o, 0x28);
+}
+static inline void prune_0042F18C(u8 *tree) {
+    u8 *head;
+    if (*(s32 *)(tree + 8) == 0) return;
+    func_0045A144__0042F18C(tree, *(void **)(*(u8 **)(tree + 4) + 4));
+    head = *(u8 **)(tree + 4);
+    *(u8 **)(head + 8) = head;
+    *(s32 *)(*(u8 **)(tree + 4) + 4) = 0;
+    head = *(u8 **)(tree + 4);
+    *(u8 **)(head + 0xC) = head;
+    *(s32 *)(tree + 8) = 0;
+}
+extern "C" void func_0042F18C(u8 *self, s32 how) {
+    Walk_0042F18C at, end, now;
+    List_0042F18C *mine = (List_0042F18C *)self;
+    List_0042F18C *other = (List_0042F18C *)(self + 8);
+    u8 *o;
+
+    if (*(u8 **)(self + 0x30) != 0) destroy_0042F18C(*(u8 **)(self + 0x30));
+    prune_0042F18C(self + 0x20);
+    func_00430C3C__0042F18C(self);
+    begin_0042F18C(&at, mine);
+    end_0042F18C(&end, mine);
+    for (; !same_0042F18C(&at, &end); step_0042F18C(&at)) {
+        o = *at.at;
+        if (o != 0 && (*(s32 *)(o + 4) & 4)) {
+            now = at;
+            if (func_004310EC__0042F18C(self, o, &now) != 0) drop_0042F18C(o);
+        }
+    }
+    begin_0042F18C(&at, mine);
+    end_0042F18C(&end, mine);
+    for (; !same_0042F18C(&at, &end); step_0042F18C(&at)) {
+        o = *at.at;
+        if (o == 0 || ask_0042F18C(o, 0x190) != 0 || (*(s32 *)(o + 4) & 0x8000)) continue;
+        if (ask_0042F18C(o, 0x110) != 0) {
+            func_00430028__0042F18C(D_005E2710__0042F18C + 0xA8, o);
+        } else {
+            now = at;
+            if (func_004310EC__0042F18C(self, o, &now) != 0) drop_0042F18C(o);
+        }
+    }
+    empty_0042F18C(mine);
+    begin_0042F18C(&at, other);
+    end_0042F18C(&end, other);
+    for (; !same_0042F18C(&at, &end); step_0042F18C(&at)) {
+        if (*at.at != 0) drop_0042F18C(*at.at);
+    }
+    empty_0042F18C(other);
+    func_0030A43C__0042F18C();
+    prune_0042F18C(self + 0x20);
+    if (*(void **)(self + 0x24) != 0) func_001395AC__0042F18C(*(void **)(self + 0x24), 0x20);
+    o = *(u8 **)(self + 0x10);
+    if (o != 0) {
+        u32 size = ((*(u8 **)(self + 0x1C) - o) >> 3) << 3;
+        if (size < 0x81) func_001395AC__0042F18C(o, size);
+        else func_003C7EF0__0042F18C(o);
+    }
+    empty_0042F18C(other);
+    func_0045A090__0042F18C(other);
+    if (other->head != 0) func_001395AC__0042F18C(other->head, 0x18);
+    empty_0042F18C(mine);
+    func_00459FDC__0042F18C(self);
+    if (mine->head != 0) func_001395AC__0042F18C(mine->head, 0x18);
+    if (how & 1) func_003C7EF0__0042F18C(self);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_0042F18C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0042DF9C", D_00668434);
 
@@ -2027,14 +2167,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/0042DF9C", func_00430BC0);
 /* equivalent: eq 323/323 seeds, cover 0.99; arm 24/24 states, cover 0.84 (drafted by LLM) */
 extern "C" void func_003108F0__00430C3C(void *) __asm__("func_003108F0");
 
-extern "C" void func_00430C3C(void *arg0, s32 arg1, void *arg2, s32 arg3)
+extern "C" void func_00430C3C(void *arg0)
 {
     u8 *obj = (u8 *)arg0;
     u8 *head = *(u8 **)(obj + 0x04);
     u8 *node = *(u8 **)(head + 0x00);
-    u8 *cur = (u8 *)arg2;
+    u8 *cur = 0;
     u8 *endNode;
-    u8 *endCur = (u8 *)arg3;
+    u8 *endCur = 0;
     u8 *p;
     u8 *value;
 

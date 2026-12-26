@@ -318,7 +318,197 @@ extern "C" void func_0014E82C(void *param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0014E390", func_0014E82C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *func_0040FDC8__0014EAC8(void *) __asm__("func_0040FDC8");
+extern "C" s32 func_003FC2C8__0014EAC8(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" void func_003FC198__0014EAC8(void *) __asm__("func_003FC198");
+extern "C" void func_0030AD58__0014EAC8(void *) __asm__("func_0030AD58");
+extern "C" void func_0013A86C__0014EAC8(void *) __asm__("func_0013A86C");
+extern "C" u8 *func_00139810__0014EAC8(s32) __asm__("func_00139810");
+extern "C" f32 D_006817B8__0014EAC8[] __asm__("D_006817B8");
+extern "C" f32 D_006817C8__0014EAC8[] __asm__("D_006817C8");
+extern "C" f32 D_00629C4C__0014EAC8 __asm__("D_00629C4C");
+extern "C" f32 D_00629C50__0014EAC8 __asm__("D_00629C50");
+extern "C" f32 D_00629C54__0014EAC8 __asm__("D_00629C54");
+extern "C" f32 D_00629C58__0014EAC8 __asm__("D_00629C58");
+extern "C" f32 D_00629C5C__0014EAC8 __asm__("D_00629C5C");
+
+struct Ray_0014EAC8 {
+    f32 from[3], to[3];
+    f32 hit[3], normal[3], hit2[3], normal2[3];
+    s32 a, b, c, pad, d, e;
+    s8 flags[4];
+};
+static inline void put_0014EAC8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void aim_0014EAC8(Ray_0014EAC8 *r, f32 *from, f32 *to, f32 *hit, f32 *normal) {
+    put_0014EAC8(r->from, from);
+    put_0014EAC8(r->to, to);
+    put_0014EAC8(r->hit, hit);
+    put_0014EAC8(r->normal, normal);
+    put_0014EAC8(r->hit2, hit);
+    put_0014EAC8(r->normal2, normal);
+    r->flags[2] = 0;
+    r->flags[3] = 0;
+    r->flags[0] = 0;
+    r->flags[1] = 0;
+    r->d = 0;
+    r->e = 0;
+    r->b = 0;
+    r->c = 0;
+    r->a = 0;
+}
+static inline void append_0014EAC8(u8 *list, f32 *point) {
+    u8 *end = *(u8 **)(list + 4);
+    u8 *n = func_00139810__0014EAC8(0x14);
+    u8 *before;
+    if (n + 8 != 0) put_0014EAC8((f32 *)(n + 8), point);
+    before = *(u8 **)(end + 4);
+    *(u8 **)n = end;
+    *(u8 **)(n + 4) = before;
+    *(u8 **)before = n;
+    *(u8 **)(end + 4) = n;
+}
+extern "C" s32 func_0014EAC8(u8 *self) {
+    Ray_0014EAC8 r;
+    f32 d[4], v[4], p[4];
+    f32 *start = (f32 *)(self + 0x200);
+    f32 *dir = (f32 *)(self + 0x218);
+    f32 *reach = (f32 *)(self + 0x26C);
+    f32 (*first)[3] = (f32(*)[3])(self + 0x224);        /* the two ways round, step one */
+    f32 (*second)[3] = (f32(*)[3])(self + 0x23C);       /* and step two */
+    s32 *tries = (s32 *)(self + 0x254);
+    s32 *seen = (s32 *)(self + 0x25C);
+    s32 *done = (s32 *)(self + 0x264);
+    u8 *o = 0;
+    u8 *vt;
+    f32 *m;
+    f32 len, k;
+    s32 i, pick;
+
+    if (*(s32 *)(self + 0x1E4) != 0) {
+        o = func_0040FDC8__0014EAC8(self + 0x1E4);
+        if (o == 0) {
+            *(s32 *)(self + 0x1E4) = 0;
+        } else {
+            vt = *(u8 **)o;
+            ((void (*)(void *))*(u32 *)(vt + 0x4CC))(o + *(s16 *)(vt + 0x4C8));
+        }
+    }
+    if (*(s32 *)(self + 0x1F8) == 0) {
+        i = *(s32 *)(self + 0x1FC);
+        reach[i] = reach[i] * D_00629C4C__0014EAC8;
+        v[0] = reach[i] * dir[0];
+        v[1] = reach[i] * dir[1];
+        v[2] = reach[i] * dir[2];
+        p[0] = start[0] + v[0];
+        p[1] = start[1] + v[1];
+        p[2] = start[2] + v[2];
+        aim_0014EAC8(&r, start, p, D_006817C8__0014EAC8, D_006817B8__0014EAC8);
+        if (tries[i] != 0 && func_003FC2C8__0014EAC8(&r, 0x4003, 0, 0) == 0) {
+            put_0014EAC8(first[*(s32 *)(self + 0x1FC)], p);
+            seen[*(s32 *)(self + 0x1FC)] = 1;
+        } else {
+            if (r.flags[0] != 0) {
+                d[0] = r.hit[0] - start[0];
+                d[1] = r.hit[1] - start[1];
+                d[2] = r.hit[2] - start[2];
+                len = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+                if (D_00629C50__0014EAC8 < len) {
+                    k = EE_RSQRT(D_00629C54__0014EAC8, len);
+                    k *= D_00629C58__0014EAC8;
+                    d[2] *= k;
+                    d[0] *= k;
+                    d[1] *= k;
+                }
+                v[0] = r.hit[0] - d[0];
+                v[1] = r.hit[1] - d[1];
+                v[2] = r.hit[2] - d[2];
+                put_0014EAC8(first[*(s32 *)(self + 0x1FC)], v);
+            } else {
+                put_0014EAC8(first[*(s32 *)(self + 0x1FC)], p);
+            }
+            seen[*(s32 *)(self + 0x1FC)] = 1;
+            tries[*(s32 *)(self + 0x1FC)] = 0;
+        }
+        *(s32 *)(self + 0x1F8) = 1;
+        func_003FC198__0014EAC8(&r);
+    } else {
+        f32 *way = (f32 *)(self + 0x20C);
+        i = *(s32 *)(self + 0x1FC);
+        k = EE_RSQRT(D_00629C54__0014EAC8, way[0] * way[0] + way[1] * way[1] + way[2] * way[2]);
+        d[0] = way[0] * k;
+        d[1] = way[1] * k;
+        d[2] = way[2] * k;
+        len = EE_SQRT(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]) * reach[i];
+        if (len < 0.0f) len = -len;
+        if (D_00629C5C__0014EAC8 < len) len = D_00629C5C__0014EAC8;
+        v[0] = len * d[0];
+        v[1] = len * d[1];
+        v[2] = len * d[2];
+        p[0] = first[i][0] + v[0];
+        p[1] = first[i][1] + v[1];
+        p[2] = first[i][2] + v[2];
+        aim_0014EAC8(&r, first[i], p, D_006817C8__0014EAC8, D_006817B8__0014EAC8);
+        if (func_003FC2C8__0014EAC8(&r, 0x4003, 0, 0) == 0) {
+            done[*(s32 *)(self + 0x1FC)] = 1;
+            tries[*(s32 *)(self + 0x1FC)] = 0;
+            put_0014EAC8(second[*(s32 *)(self + 0x1FC)], p);
+        } else {
+            i = *(s32 *)(self + 0x1FC);
+            if (tries[i] != 0) tries[i]--;
+            i = *(s32 *)(self + 0x1FC);
+            if (i == 1 && tries[0] != 0) *(s32 *)(self + 0x1FC) = 0;
+            else if (i == 0 && tries[1] != 0) *(s32 *)(self + 0x1FC) = 1;
+            *(s32 *)(self + 0x1F8) = 0;
+        }
+        func_003FC198__0014EAC8(&r);
+    }
+    if (done[*(s32 *)(self + 0x1FC)] == 0 && (tries[1] != 0 || tries[0] != 0)) return 0;
+    if (done[0] != 0 || done[1] != 0) {
+        if (done[1] == 0) {
+            pick = 0;
+        } else if (done[0] == 0) {
+            pick = 1;
+        } else if (o != 0) {
+            if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0014EAC8(o);
+            m = *(f32 **)(o + 0x30);
+            pick = dir[0] * m[8] + dir[1] * m[9] + dir[2] * m[10] < 0.0f ? 0 : 1;
+        } else {
+            pick = reach[0] < reach[1] ? 0 : 1;
+        }
+    } else if (seen[1] == 0) {
+        pick = seen[0] != 0 ? 0 : -1;
+    } else if (seen[0] == 0) {
+        pick = 0;
+    } else {
+        f32 a;
+        d[0] = first[1][0] - start[0];
+        d[1] = first[1][1] - start[1];
+        d[2] = first[1][2] - start[2];
+        v[0] = first[0][0] - start[0];
+        v[1] = first[0][1] - start[1];
+        v[2] = first[0][2] - start[2];
+        a = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+        pick = v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < a;
+    }
+    func_0013A86C__0014EAC8(self + 0x1EC);
+    if (done[pick] != 0) {
+        append_0014EAC8(self + 0x1EC, first[pick]);
+        append_0014EAC8(self + 0x1EC, second[pick]);
+    } else {
+        append_0014EAC8(self + 0x1EC, first[pick]);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0014E390", func_0014EAC8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

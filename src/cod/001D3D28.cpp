@@ -1,7 +1,159 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 794/794 seeds, cover 0.89; arm 24/24 states, cover 0.85 (drafted by LLM) */
+extern "C" f32 func_00104244__001D3D28(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104808__001D3D28(void *, s32, f32) __asm__("func_00104808");
+extern "C" void func_00104D80__001D3D28(void *, s32) __asm__("func_00104D80");
+extern "C" u8 *func_00159BD0__001D3D28(void *) __asm__("func_00159BD0");
+extern "C" u8 *func_00159D2C__001D3D28(void *) __asm__("func_00159D2C");
+extern "C" u8 *func_001C0B54__001D3D28(void *, void *) __asm__("func_001C0B54");
+extern "C" void func_001C12CC__001D3D28(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" void func_001C8910__001D3D28(void *, s32) __asm__("func_001C8910");
+extern "C" void *func_003C7EA0__001D3D28(s32) __asm__("func_003C7EA0");
+extern "C" void func_00457A7C__001D3D28(void *) __asm__("func_00457A7C");
+extern "C" void func_00457AB0__001D3D28(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001D3D28(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E60__001D3D28(void *, void *) __asm__("func_00457E60");
+extern "C" u8 D_006307B8__001D3D28[] __asm__("D_006307B8");
+extern "C" u8 D_00631D48__001D3D28[] __asm__("D_00631D48");
+extern "C" u8 D_00631D60__001D3D28[] __asm__("D_00631D60");
+extern "C" f32 D_00631DCC__001D3D28 __asm__("D_00631DCC");
+
+extern "C" void func_001D3D28(void *a0, s32 a1)
+{
+    u8 *self = (u8 *)a0;
+    u8 *vt;
+    u8 *obj;
+    u8 *sub;
+    u8 *vec;
+    u8 *pos;
+    u8 *dir;
+    u8 *receiver;
+    u8 *action;
+    f32 dot;
+    f32 angle;
+    f32 storage[16];
+    u8 *frame = (u8 *)storage;
+
+    func_001C8910__001D3D28(self, a1);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)(obj + 0x00);
+    if (((u8 *(*)(void *))*(u32 *)(vt + 0x284))(obj + *(s16 *)(vt + 0x280)) != 0) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+        sub = *(u8 **)(obj + 0x04);
+        vt = *(u8 **)(sub + 0x00);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x84))(sub + *(s16 *)(vt + 0x80)) == 0) {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            vt = *(u8 **)(obj + 0x00);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x284))(obj + *(s16 *)(vt + 0x280));
+            sub = *(u8 **)(obj + 0x04);
+            vt = *(u8 **)(sub + 0x00);
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x2AC))(sub + *(s16 *)(vt + 0x2A8), 0x1D);
+
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            vt = *(u8 **)(obj + 0x00);
+            ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x2B4))(obj + *(s16 *)(vt + 0x2B0), 1, 1);
+        }
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)(obj + 0x00);
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x2DC))(obj + *(s16 *)(vt + 0x2D8)) != 0) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+        sub = *(u8 **)(obj + 0x04);
+        vt = *(u8 **)(sub + 0x00);
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x84))(sub + *(s16 *)(vt + 0x80)) == 0) {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            vt = *(u8 **)(obj + 0x00);
+            ((void (*)(void *))*(u32 *)(vt + 0x304))(obj + *(s16 *)(vt + 0x300));
+        }
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    func_00104D80__001D3D28(obj, 1);
+
+    *(s8 *)(self + 0x64) = 1;
+    *(s8 *)(self + 0x66) = 0;
+
+    vec = func_00159D2C__001D3D28(self);
+    dot = *(f32 *)(self + 0x58) * *(f32 *)(vec + 0x00)
+        + *(f32 *)(self + 0x5C) * *(f32 *)(vec + 0x04)
+        + *(f32 *)(self + 0x60) * *(f32 *)(vec + 0x08);
+    *(s8 *)(self + 0x65) = (0.0f < dot) ? 1 : 0;
+
+    pos = func_00159BD0__001D3D28(self);
+    vt = *(u8 **)(self + 0x10);
+    dir = (*(s8 *)(self + 0x65) != 0) ? self + 0x58 : frame + 0x20;
+
+    *(volatile f32 *)(frame + 0x24) = -*(f32 *)(self + 0x5C);
+    *(volatile f32 *)(frame + 0x20) = -*(f32 *)(self + 0x58);
+    *(volatile f32 *)(frame + 0x28) = -*(f32 *)(self + 0x60);
+
+    *(f32 *)(frame + 0x10) = *(f32 *)(dir + 0x00);
+    *(f32 *)(frame + 0x14) = *(f32 *)(dir + 0x04);
+    *(f32 *)(frame + 0x18) = *(f32 *)(dir + 0x08);
+
+    *(f32 *)(frame + 0x08) = *(f32 *)(pos + 0x08) + *(f32 *)(frame + 0x18);
+    *(f32 *)(frame + 0x00) = *(f32 *)(pos + 0x00) + *(f32 *)(frame + 0x10);
+    *(f32 *)(frame + 0x04) = *(f32 *)(pos + 0x04) + *(f32 *)(frame + 0x14);
+
+    receiver = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    angle = func_00104244__001D3D28(obj, frame + 0x00, 0);
+    func_00104808__001D3D28(receiver, 0, angle);
+
+    func_00457A7C__001D3D28(frame + 0x10);
+    if (*(s8 *)(self + 0x65) != 0) {
+        func_00457E60__001D3D28(frame + 0x10, D_00631D48__001D3D28);
+    } else {
+        func_00457E60__001D3D28(frame + 0x10, D_00631D60__001D3D28);
+    }
+
+    action = func_001C0B54__001D3D28(func_003C7EA0__001D3D28(0x74), self);
+
+    vt = *(u8 **)(action + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(action + *(s16 *)(vt + 0x90), self);
+
+    vt = *(u8 **)(action + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0xB4))(action + *(s16 *)(vt + 0xB0));
+
+    func_00457AB0__001D3D28(frame + 0x30, D_006307B8__001D3D28, -1);
+    func_001C12CC__001D3D28(action, frame + 0x10, 9, frame + 0x30, 0, 0, 1, D_00631DCC__001D3D28, 1, 0);
+    func_00457DD0__001D3D28(frame + 0x30, 2);
+
+    vt = *(u8 **)(self + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), action);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    *(s32 *)(obj + 0x18) &= -0x1001;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    *(s32 *)(obj + 0x18) |= 0x40000;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)(obj + 0x00);
+    ((void (*)(void *))*(u32 *)(vt + 0x94))(obj + *(s16 *)(vt + 0x90));
+
+    func_00457DD0__001D3D28(frame + 0x10, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001D3D28", func_001D3D28);
+#endif
 
 /* m2c --context */
 extern "C" void func_001C895C__001D416C(void *, s32) __asm__("func_001C895C");

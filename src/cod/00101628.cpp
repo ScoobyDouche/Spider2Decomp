@@ -528,7 +528,97 @@ extern "C" s32 func_0010284C(void *param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_0010284C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 388/388 seeds, cover 0.79; arm 24/24 states, cover 0.11 (drafted by LLM) */
+extern "C" u8 D_005DECD8__00102918[] __asm__("D_005DECD8");
+extern "C" u8 D_005DECE8__00102918[] __asm__("D_005DECE8");
+extern "C" u8 D_005E2710__00102918[] __asm__("D_005E2710");
+
+extern "C" void func_00102918(f32 arg0) {
+    u8 *lists[2];
+    lists[0] = D_005DECD8__00102918;
+    lists[1] = D_005DECE8__00102918;
+
+    for (s32 pass = 0; pass < 2; pass++) {
+        u8 *mgr = lists[pass];
+        if (*(s32 *)(mgr + 0x8) == 0) {
+            continue;
+        }
+        u8 *node = *(u8 **)mgr;
+        while (node != 0) {
+            u8 *next = *(u8 **)(node + 0xC);
+            u8 *obj = *(u8 **)(node + 0x4);
+            u8 *vt = *(u8 **)obj;
+            s32 has_ctrl = ((s32 (*)(void *))*(u32 *)(vt + 0x1FC))(obj + *(s16 *)(vt + 0x1F8));
+            f32 scale;
+
+            if (has_ctrl == 0) {
+                u8 *g = *(u8 **)D_005E2710__00102918;
+                scale = (*(f32 *)(g + 0x1A4) * *(f32 *)(g + 0x1A8)) * *(f32 *)(g + 0x1AC);
+            } else {
+                obj = *(u8 **)(node + 0x4);
+                vt = *(u8 **)obj;
+                u8 *ctrl = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))(obj + *(s16 *)(vt + 0x200));
+                s32 mode = *(s32 *)(ctrl + 0x2C);
+                s32 flag = *(s32 *)(ctrl + 0x30);
+
+                switch (mode) {
+                    case 0: {
+                        u8 *g = *(u8 **)D_005E2710__00102918;
+                        scale = (*(f32 *)(g + 0x1A4) * *(f32 *)(g + 0x1A8)) * *(f32 *)(g + 0x1AC);
+                        if (flag != 0 && flag != 2) {
+                            scale = scale * *(f32 *)(ctrl + 0x10);
+                        }
+                        break;
+                    }
+                    case 1: {
+                        scale = *(f32 *)(ctrl + 0xC);
+                        if (flag != 0 && flag != 2) {
+                            scale = scale * *(f32 *)(ctrl + 0x10);
+                        }
+                        break;
+                    }
+                    case 2: {
+                        u8 *g = *(u8 **)D_005E2710__00102918;
+                        scale = ((*(f32 *)(g + 0x1A4) * *(f32 *)(g + 0x1A8)) * *(f32 *)(g + 0x1AC)) * *(f32 *)(ctrl + 0xC);
+                        if (flag != 0 && flag != 2) {
+                            scale = scale * *(f32 *)(ctrl + 0x10);
+                        }
+                        break;
+                    }
+                    default: {
+                        if (flag != 0 && flag != 2) {
+                            scale = *(f32 *)(ctrl + 0x10);
+                        } else {
+                            scale = 1.0f;
+                        }
+                        break;
+                    }
+                }
+            }
+
+            f32 dt = arg0 * scale;
+            u8 *sub = *(u8 **)(node + 0x2C);
+            if (sub != 0) {
+                u8 *end = *(u8 **)(sub + 0x4);
+                u8 *it = *(u8 **)end;
+                while (it != end) {
+                    u8 *item = *(u8 **)(it + 0x8);
+                    if (item != 0) {
+                        u8 *ivt = *(u8 **)(item + 0x8);
+                        ((void (*)(void *, f32))*(u32 *)(ivt + 0x24))(item + *(s16 *)(ivt + 0x20), dt);
+                    }
+                    it = *(u8 **)it;
+                }
+            }
+
+            node = next;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00102918);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00102D68);
 

@@ -925,7 +925,233 @@ extern "C" void func_00191030(void *arg0) {
     ((func_00191030_V7 *)arg0)->f();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 351/351 seeds, cover 0.95; arm 24/24 states, cover 0.90 (drafted by LLM) */
+extern "C" u8 *D_005E2710__00191108 __asm__("D_005E2710");
+extern "C" u8 *D_005E50F0__00191108 __asm__("D_005E50F0");
+extern "C" u8 D_006817C8__00191108[] __asm__("D_006817C8");
+extern "C" void func_001395AC__00191108(void *, s32) __asm__("func_001395AC");
+extern "C" u8 *func_00139810__00191108(s32) __asm__("func_00139810");
+extern "C" u8 *func_003C7EA0__00191108(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__00191108(void *) __asm__("func_003C7EF0");
+extern "C" s32 func_003FA4F4__00191108(void *, void *) __asm__("func_003FA4F4");
+extern "C" void func_0044F8B4__00191108(void *, void *, void *, s32 *) __asm__("func_0044F8B4");
+extern "C" u8 *func_00456F30__00191108(void *, void *, void *, void *, s32, s32) __asm__("func_00456F30");
+extern "C" u8 *func_0058BAD8__00191108(void *, void *, u32) __asm__("func_0058BAD8");
+
+extern "C" void func_00191108(u8 *arg0, u8 *arg1, s32 arg2)
+{
+    struct {
+        f32 pos[3];
+        u8 pad0C[0x14];
+        f32 first[3];
+        u8 pad2C[4];
+        f32 second[3];
+        u8 pad3C[4];
+        f32 direction[3];
+        u8 pad4C[4];
+        u8 *item;
+        s32 oldSize;
+        s32 one;
+        s32 index;
+        s32 mode;
+        u8 *list;
+        s32 *sizePtr;
+        s32 *onePtr;
+    } frame;
+
+    frame.mode = arg2;
+    frame.list = *(u8 **)(D_005E2710__00191108 + 0x1C4);
+    frame.pos[0] = *(f32 *)(arg0 + 0x0);
+    frame.pos[1] = *(f32 *)(arg0 + 0x4);
+    frame.pos[2] = *(f32 *)(arg0 + 0x8);
+
+    u8 *vec = D_005E50F0__00191108;
+    if (vec == 0) {
+        vec = func_003C7EA0__00191108(0x10);
+        D_005E50F0__00191108 = vec;
+        *(u8 **)(vec + 0x0) = 0;
+        *(u8 **)(vec + 0x4) = 0;
+        *(u8 **)(vec + 0xC) = 0;
+    } else {
+        *(u8 **)(vec + 0x4) = *(u8 **)(vec + 0x0);
+    }
+
+    s32 i = 0;
+    if (*(s32 *)(frame.list + 0xC) > 0) {
+        frame.sizePtr = &frame.oldSize;
+        frame.onePtr = &frame.one;
+
+        do {
+            u8 *array = *(u8 **)(frame.list + 0x0);
+            u8 *item = *(u8 **)(array + i * 4);
+            frame.item = item;
+
+            if (func_003FA4F4__00191108(item, frame.pos) != 0) {
+                vec = D_005E50F0__00191108;
+                u8 *finish = *(u8 **)(vec + 0x4);
+
+                if (finish != *(u8 **)(vec + 0xC)) {
+                    if (finish != 0) {
+                        *(u8 **)finish = frame.item;
+                    }
+                    *(u8 **)(vec + 0x4) = *(u8 **)(vec + 0x4) + 4;
+                } else {
+                    u8 *start = *(u8 **)(vec + 0x0);
+                    s32 size = (s32)((u32)finish - (u32)start) >> 2;
+                    s32 *increment = frame.onePtr;
+                    frame.one = 1;
+                    frame.oldSize = size;
+                    if (size != 0) {
+                        increment = frame.sizePtr;
+                    }
+
+                    u32 capacity = (u32)size + (u32)*increment;
+                    u32 bytes = capacity << 2;
+                    u8 *newStart;
+
+                    if (capacity == 0) {
+                        newStart = 0;
+                        bytes = 0;
+                    } else if (bytes < 0x81) {
+                        newStart = func_00139810__00191108((s32)bytes);
+                    } else {
+                        newStart = func_003C7EA0__00191108((s32)bytes);
+                    }
+
+                    start = *(u8 **)(vec + 0x0);
+                    u8 *newFinish;
+                    if (finish != start) {
+                        u32 copyBytes = (u32)finish - (u32)start;
+                        newFinish = func_0058BAD8__00191108(newStart, start, copyBytes) + copyBytes;
+                    } else {
+                        newFinish = newStart;
+                    }
+
+                    s32 count = frame.one;
+                    while (count != 0) {
+                        *(u8 **)newFinish = frame.item;
+                        count--;
+                        newFinish += 4;
+                    }
+
+                    u8 *oldEnd = *(u8 **)(vec + 0xC);
+                    u8 *oldStart = *(u8 **)(vec + 0x0);
+                    u32 oldBytes = ((u32)oldEnd - (u32)oldStart) & ~3U;
+                    if (oldStart != 0) {
+                        if (oldBytes < 0x81) {
+                            func_001395AC__00191108(oldStart, (s32)oldBytes);
+                        } else {
+                            func_003C7EF0__00191108(oldStart);
+                        }
+                    }
+
+                    *(u8 **)(vec + 0x0) = newStart;
+                    *(u8 **)(vec + 0xC) = newStart + bytes;
+                    *(u8 **)(vec + 0x4) = newFinish;
+                }
+            }
+
+            i++;
+        } while (i < *(s32 *)(frame.list + 0xC));
+    }
+
+    vec = D_005E50F0__00191108;
+    if (vec == 0) {
+        return;
+    }
+
+    u8 *end = *(u8 **)(vec + 0x4);
+    u8 *it = *(u8 **)(vec + 0x0);
+    if (it == end) {
+        return;
+    }
+
+    s32 flag = frame.mode == 0;
+    do {
+        u8 *obj = *(u8 **)it;
+        u16 flags = *(u16 *)(obj + 0x60);
+        u8 *sub = *(u8 **)(obj + 0x108);
+
+        if ((flags & 0x80) == 0 && sub != 0) {
+            *(f32 *)(arg1 + 0x0) = *(f32 *)(D_006817C8__00191108 + 0x0);
+            *(f32 *)(arg1 + 0x4) = *(f32 *)(D_006817C8__00191108 + 0x4);
+            *(f32 *)(arg1 + 0x8) = *(f32 *)(D_006817C8__00191108 + 0x8);
+
+            u8 *result = func_00456F30__00191108(sub, arg0, arg1, frame.pos, flag, 0);
+            if (result != 0) {
+                frame.index = 0;
+                func_0044F8B4__00191108(frame.first, result, frame.pos, &frame.index);
+
+                s32 index0 = frame.index;
+                if (index0 < 0) {
+                    index0 = 0;
+                } else {
+                    s32 length = *(s32 *)(result + 0x4);
+                    if (index0 >= length) {
+                        index0 = length - 1;
+                    }
+                }
+
+                u8 *point0 = *(u8 **)(result + 0x0) + index0 * 0xC;
+                s32 index1 = (s32)((u32)frame.index + 1U);
+                frame.first[0] = *(f32 *)(point0 + 0x0);
+                frame.first[1] = *(f32 *)(point0 + 0x4);
+                frame.first[2] = *(f32 *)(point0 + 0x8);
+
+                if (index1 < 0) {
+                    index1 = 0;
+                } else {
+                    s32 length = *(s32 *)(result + 0x4);
+                    if (index1 >= length) {
+                        index1 = length - 1;
+                    }
+                }
+
+                u8 *point1 = *(u8 **)(result + 0x0) + index1 * 0xC;
+                frame.second[0] = *(f32 *)(point1 + 0x0);
+                f32 dx = frame.second[0] - frame.first[0];
+                frame.second[1] = *(f32 *)(point1 + 0x4);
+                f32 dy = frame.second[1] - frame.first[1];
+                f32 z = *(f32 *)(point1 + 0x8);
+                f32 dz = z - frame.first[2];
+
+                frame.direction[0] = dx;
+                frame.second[2] = z;
+                frame.direction[1] = dy;
+                f32 lengthSquared = dx * dx + dy * dy + dz * dz;
+                frame.direction[2] = dz;
+
+                if (9.99999944e-11f < lengthSquared) {
+                    f32 scale = EE_DIV(1.0f, EE_SQRT(lengthSquared));
+                    frame.direction[2] = dz * scale;
+                    frame.direction[0] = dx * scale;
+                    frame.direction[1] = dy * scale;
+                }
+
+                f32 outZ = frame.direction[2];
+                f32 outX = frame.direction[0];
+                f32 outY = frame.direction[1];
+                *(f32 *)(arg1 + 0x8) = outZ;
+                *(f32 *)(arg1 + 0x0) = outX;
+                *(f32 *)(arg1 + 0x4) = outY;
+
+                f32 posY = frame.pos[1];
+                f32 posX = frame.pos[0];
+                f32 posZ = frame.pos[2];
+                *(f32 *)(arg0 + 0x0) = posX;
+                *(f32 *)(arg0 + 0x8) = posZ;
+                *(f32 *)(arg0 + 0x4) = posY;
+                return;
+            }
+        }
+
+        it += 4;
+    } while (it != end);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018F1D4", func_00191108);
+#endif
 
 extern "C" s32 func_0017ECF4__00191550(s32) __asm__("func_0017ECF4");
 extern "C" s8 D_005DFAC8__00191550 __asm__("D_005DFAC8");
