@@ -142,7 +142,162 @@ extern "C" s32 func_001A17FC(void *arg0) {
     return var_3;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void *func_003C7EA0__001A182C(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001A182C(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0058E6C8__001A182C(void) __asm__("func_0058E6C8");
+extern "C" u8 *func_00211EE8__001A182C(void *, void *) __asm__("func_00211EE8");
+extern "C" u8 *func_00203FB4__001A182C(void *, void *) __asm__("func_00203FB4");
+extern "C" u8 *func_001C0B54__001A182C(void *, void *) __asm__("func_001C0B54");
+extern "C" void func_0021206C__001A182C(void *, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32) __asm__("func_0021206C");
+extern "C" s32 func_00254484__001A182C(void *, void *, s32, s32, void *, s32, s32, s32, s32, s32) __asm__("func_00254484");
+extern "C" void func_00204184__001A182C(void *, s32, s32, s32, s32, s32) __asm__("func_00204184");
+extern "C" void func_00204278__001A182C(void *, void *) __asm__("func_00204278");
+extern "C" void func_002042E0__001A182C(void *, void *) __asm__("func_002042E0");
+extern "C" void func_001E5478__001A182C(void *) __asm__("func_001E5478");
+extern "C" void func_002045D8__001A182C(void *, s32, s32, s32) __asm__("func_002045D8");
+extern "C" s32 func_0012A874__001A182C(void *) __asm__("func_0012A874");
+extern "C" void func_003B2608__001A182C(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_0012AD2C__001A182C(void *, void *, s32, s32, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
+extern "C" void func_00457AB0__001A182C(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001A182C(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_001C12CC__001A182C(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" s32 func_001EAC0C__001A182C(void *, s32) __asm__("func_001EAC0C");
+extern "C" s32 D_005DFB08__001A182C __asm__("D_005DFB08");
+extern "C" u64 D_00681718__001A182C[] __asm__("D_00681718");
+extern "C" u8 D_00628E68__001A182C[] __asm__("D_00628E68");
+extern "C" u8 D_0062C138__001A182C[] __asm__("D_0062C138");
+extern "C" u8 D_0062C140__001A182C[] __asm__("D_0062C140");
+extern "C" u8 D_0062C158__001A182C[] __asm__("D_0062C158");
+extern "C" f32 D_0062C16C__001A182C __asm__("D_0062C16C");
+extern "C" f32 D_0062C170__001A182C __asm__("D_0062C170");
+extern "C" f32 D_0062C174__001A182C __asm__("D_0062C174");
+extern "C" f32 D_0062C178__001A182C __asm__("D_0062C178");
+
+static inline u8 *get_001A182C(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *part_001A182C(u8 *self, s32 slot) {
+    return get_001A182C(self, *(u8 **)(self + 0x10), slot);
+}
+static inline void start_001A182C(u8 *e, u8 *self) {
+    u8 *vt = *(u8 **)(e + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(e + *(s16 *)(vt + 0x90), self);
+    get_001A182C(e, *(u8 **)(e + 0x10), 0xB0);
+}
+static inline s32 run_001A182C(u8 *self, u8 *e) {
+    u8 *vt = *(u8 **)(self + 0x10);
+    return ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), e);
+}
+static inline u8 *foe_001A182C(u8 *self) {
+    return func_0040FD8C__001A182C(*(u8 **)(self + 0x100) + 0x5C);
+}
+static inline s32 throw_001A182C(u8 *self, s32 how, s32 *after, s32 first) {
+    u8 *o = part_001A182C(self, 0x60);
+    u8 *who = get_001A182C(o, *(u8 **)o, 0x570);
+    u8 *me = part_001A182C(self, 0x68);
+    u8 *foe = foe_001A182C(self);
+    return func_00254484__001A182C(who, me, how, 0, foe, 0, 0, 0, 0, *after != 0 ? *after : first);
+}
+static inline s32 end_001A182C(u8 *self, u8 *e) {
+    s32 r;
+    func_00204278__001A182C(e, *(u8 **)(self + 0x100) + 0x368);
+    func_002042E0__001A182C(e, *(u8 **)(self + 0x100) + 0x37C);
+    r = run_001A182C(self, e);
+    func_001E5478__001A182C(*(void **)(self + 0x100));
+    return r;
+}
+static inline u8 *made_001A182C(u8 *self) {
+    u8 *e = func_00203FB4__001A182C(func_003C7EA0__001A182C(0x1E0), self);
+    start_001A182C(e, self);
+    return e;
+}
+static inline s32 anim_001A182C(u8 *self, s32 state, u8 *name, u8 *none, void *a, void *b, f32 *one) {
+    u8 *e;
+    u8 *o;
+    s32 r;
+    *(s32 *)(self + 0x110) = state;
+    e = func_001C0B54__001A182C(func_003C7EA0__001A182C(0x74), self);
+    start_001A182C(e, self);
+    func_00457AB0__001A182C(a, name, -1);
+    func_00457AB0__001A182C(b, none, -1);
+    func_001C12CC__001A182C(e, a, 7, b, 0, 0, 0, *one, 1, 0);
+    func_00457DD0__001A182C(b, 2);
+    func_00457DD0__001A182C(a, 2);
+    r = run_001A182C(self, e);
+    o = part_001A182C(self, 0x68);
+    *(s32 *)(o + 0x68) &= 0xFBFFFFFF;
+    *(s8 *)(self + 0x1EA) = 0;
+    *(s32 *)(self + 0x1A8) = 0;
+    return r;
+}
+extern "C" s32 func_001A182C(u8 *self, u32 kind) {
+    struct {
+        s32 a[4];
+        s32 b[4];
+        s32 c[4];
+    } f;
+    u8 *e;
+    u8 *o;
+    s32 first, last, n;
+
+    switch (kind) {
+    case 0: {
+        s32 foe;
+        f32 spread;
+        e = func_00211EE8__001A182C(func_003C7EA0__001A182C(0x58), self);
+        start_001A182C(e, self);
+        foe = *(s32 *)(foe_001A182C(self) + 0x38);
+        spread = (f32)func_0058E6C8__001A182C() * D_0062C16C__001A182C - D_0062C170__001A182C;
+        func_0021206C__001A182C(e, foe, 1, 0, 6, 0, *(f32 *)(self + 0x120) + *(f32 *)(self + 0x124) * spread, D_0062C170__001A182C,
+                      *(f32 *)(self + 0x11C), D_0062C170__001A182C, D_0062C174__001A182C, 0.0f);
+        return run_001A182C(self, e);
+    }
+    case 1:
+        e = made_001A182C(self);
+        last = 0;
+        first = throw_001A182C(self, 4, &last, 0);
+        func_00204184__001A182C(e, first, *(s32 *)(foe_001A182C(self) + 0x38), 0, 0, 0);
+        return end_001A182C(self, e);
+    case 2:
+        o = part_001A182C(self, 0x68);
+        o = get_001A182C(o, *(u8 **)o, 0x210);
+        if (func_0012A874__001A182C(*(void **)(o + 0x38)) == 0) {
+            if (D_005DFB08__001A182C == 0) {
+                func_003B2608__001A182C(D_00681718__001A182C, D_0062C138__001A182C, 0x18);
+                D_005DFB08__001A182C = 1;
+            }
+            o = part_001A182C(self, 0x68);
+            o = get_001A182C(o, *(u8 **)o, 0x210);
+            func_0012AD2C__001A182C(*(void **)(o + 0x38), D_00681718__001A182C, -1, 0, D_0062C170__001A182C, D_0062C178__001A182C, D_0062C178__001A182C, D_0062C178__001A182C,
+                          D_0062C178__001A182C, D_0062C178__001A182C);
+        }
+        e = made_001A182C(self);
+        last = 0;
+        first = throw_001A182C(self, 0, &last, 0);
+        func_00204184__001A182C(e, first, *(s32 *)(foe_001A182C(self) + 0x38), 0, 0, 0);
+        n = (s32)((f32)*(s32 *)(self + 0x114) +
+                  (f32)*(s32 *)(self + 0x118) * ((f32)func_0058E6C8__001A182C() * D_0062C16C__001A182C - D_0062C170__001A182C));
+        if (n <= 0) n = 1;
+        while (n > 0) {
+            n--;
+            last = throw_001A182C(self, 0, &last, first);
+            func_002045D8__001A182C(e, last, *(s32 *)(foe_001A182C(self) + 0x38), 0);
+        }
+        last = throw_001A182C(self, 4, &last, 0);
+        func_002045D8__001A182C(e, last, *(s32 *)(foe_001A182C(self) + 0x38), 0);
+        return end_001A182C(self, e);
+    case 3:
+        return anim_001A182C(self, 4, D_0062C140__001A182C, D_00628E68__001A182C, f.a, f.b, &D_0062C170__001A182C);
+    case 4:
+        return anim_001A182C(self, 6, D_0062C158__001A182C, D_00628E68__001A182C, f.a, f.c, &D_0062C170__001A182C);
+    }
+    return func_001EAC0C__001A182C(self, kind);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0019CD2C", func_001A182C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

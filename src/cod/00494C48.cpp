@@ -1,6 +1,163 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 268/268 seeds, cover 0.83; arm 24/24 states, cover 0.83 (drafted by LLM) */
+extern "C" u8 D_00674380__00494C48[] __asm__("D_00674380");
+extern "C" s32 D_0060A954__00494C48 __asm__("D_0060A954");
+extern "C" s32 D_00609278__00494C48 __asm__("D_00609278");
+extern "C" s32 D_005E2990__00494C48 __asm__("D_005E2990");
+extern "C" f32 D_00672498__00494C48[] __asm__("D_00672498");
+extern "C" f32 D_00609284__00494C48 __asm__("D_00609284");
+extern "C" u8 D_005E5B10__00494C48[] __asm__("D_005E5B10");
+extern "C" s32 D_0060927C__00494C48 __asm__("D_0060927C");
+extern "C" s32 D_00609280__00494C48 __asm__("D_00609280");
+extern "C" void func_003DB640__00494C48(void *, void *) __asm__("func_003DB640");
+extern "C" void func_00519D08__00494C48(void *) __asm__("func_00519D08");
+
+extern "C" void func_00494C48(u8 *arg0, u8 *arg1)
+{
+    u8 *volatile *cursor = (u8 *volatile *)arg0;
+    s32 start = *(s32 *)(D_00674380__00494C48 + 0x00);
+    s32 end = *(s32 *)(D_00674380__00494C48 + 0x04);
+    u8 *packet;
+    u8 *header;
+    u8 *out;
+    u8 *list;
+    u8 *obj;
+    u8 *p;
+    s32 remaining;
+    s32 batch;
+    s32 count;
+    s32 index = 0;
+    s32 lower;
+    u32 size;
+    f32 vec[3];
+    f32 one;
+
+    if (start != D_0060A954__00494C48) {
+        D_0060A954__00494C48 = start;
+        *(u32 *)(*cursor + 0x00) = (((u32)end - (u32)start) >> 4) | 0x30000000;
+        *(s32 *)(*cursor + 0x04) = start;
+        *(s32 *)(*cursor + 0x08) = 0;
+        *(s32 *)(*cursor + 0x0C) = 0;
+        *cursor = *cursor + 0x10;
+    }
+
+    packet = *cursor;
+    *cursor = packet + 0x10;
+    *(s32 *)(packet + 0x10) = 0x01000101;
+    *cursor = packet + 0x14;
+    *(s32 *)(packet + 0x14) = 0x11000000;
+    *cursor = packet + 0x18;
+    one = D_00672498__00494C48[0];
+    *(s32 *)(packet + 0x18) = 0x6C02002A;
+    *cursor = packet + 0x1C;
+    *(s32 *)(packet + 0x1C) = D_00609278__00494C48;
+    *cursor = packet + 0x20;
+    *(s32 *)(packet + 0x20) = D_005E2990__00494C48;
+    *cursor = packet + 0x24;
+    *(f32 *)(packet + 0x24) = one - D_00609284__00494C48;
+    *cursor = packet + 0x28;
+    *(f32 *)(packet + 0x28) = D_00609284__00494C48;
+    *cursor = packet + 0x2C;
+
+    vec[2] = *(f32 *)(D_005E5B10__00494C48 + 0x08);
+    vec[1] = *(f32 *)(D_005E5B10__00494C48 + 0x04);
+    vec[0] = *(f32 *)(D_005E5B10__00494C48 + 0x00);
+    *(f32 *)(packet + 0x2C) = vec[0];
+    *cursor = packet + 0x30;
+    *(f32 *)(packet + 0x30) = vec[1];
+    *cursor = packet + 0x34;
+    *(f32 *)(packet + 0x34) = vec[2];
+    *cursor = packet + 0x38;
+    *(s32 *)(packet + 0x38) = 0;
+    *cursor = packet + 0x3C;
+
+    remaining = *(s32 *)(arg1 + 0x00);
+    list = *(u8 **)(arg1 + 0x04);
+
+    while (remaining != 0) {
+        header = *cursor;
+        batch = remaining < 10 ? remaining : 10;
+        out = header + 0x0C;
+        *cursor = out;
+        remaining = (s32)((u32)remaining - (u32)batch);
+        count = 0;
+
+        while (batch != 0) {
+            obj = *(u8 **)list;
+            batch = (s32)((u32)batch - 1);
+            lower = D_0060927C__00494C48;
+            index = (s32)((u32)index + 1);
+            list += 4;
+
+            if (lower == -1 || (index >= lower && index <= D_00609280__00494C48)) {
+                *(f32 *)(out + 0x00) = *(f32 *)(obj + 0x04);
+                *(f32 *)(out + 0x04) = *(f32 *)(obj + 0x08);
+                *(f32 *)(out + 0x08) = *(f32 *)(obj + 0x0C);
+                p = out + 0x0C;
+                out += 0x30;
+                count++;
+                func_003DB640__00494C48(obj, p);
+            }
+        }
+
+        if (count != 0) {
+            *(s32 *)(header + 0x04) = count;
+            *(s32 *)(header + 0x00) = 0x6001002C;
+            *(u32 *)(header + 0x08) = 0x6800002D | ((u32)count << 18);
+            *cursor = out;
+            *(u32 *)(out + 0x00) = 0x14000000 | ((u32)*(s32 *)(D_00674380__00494C48 + 0x08) >> 3);
+            *cursor = out + 0x04;
+            *(s32 *)(out + 0x04) = 0x11000000;
+            *cursor = out + 0x08;
+        } else {
+            *cursor = header;
+        }
+
+        p = *cursor;
+        if ((u32)p > 0x70002000) {
+            while (((u32)p & 0x0F) != 0) {
+                *(s32 *)p = 0;
+                p += 4;
+                *cursor = p;
+            }
+
+            size = (((u32)*cursor - (u32)packet) >> 4) - 1;
+            if (size != 0) {
+                *(u64 *)(packet + 0x08) = 0;
+                *(u64 *)(packet + 0x00) = (u64)size | 0x10000000;
+            } else {
+                *cursor = packet;
+            }
+
+            if ((u32)*cursor != 0x700008C0) {
+                func_00519D08__00494C48(arg0);
+            }
+
+            packet = *cursor;
+            *cursor = packet + 0x10;
+        }
+    }
+
+    p = *cursor;
+    while (((u32)p & 0x0F) != 0) {
+        *(s32 *)p = 0;
+        p += 4;
+        *cursor = p;
+    }
+
+    size = (((u32)*cursor - (u32)packet) >> 4) - 1;
+    if (size != 0) {
+        *(u64 *)(packet + 0x08) = 0;
+        *(u64 *)(packet + 0x00) = (u64)size | 0x10000000;
+    } else {
+        *cursor = packet;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00494C48", func_00494C48);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

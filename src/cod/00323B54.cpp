@@ -1794,7 +1794,194 @@ extern "C" void func_00326B44(void *arg0)
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00326B44);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003286AC__00326E48(void *, s32) __asm__("func_003286AC");
+extern "C" void func_002F1914__00326E48(void *, void *, void *, void *, s32) __asm__("func_002F1914");
+extern "C" void func_002EF634__00326E48(void *, void *, void *, void *, s32) __asm__("func_002EF634");
+extern "C" void func_002EF908__00326E48(void *, void *, void *, void *, s32) __asm__("func_002EF908");
+extern "C" void func_003286D0__00326E48(void *, s32) __asm__("func_003286D0");
+extern "C" void func_0030C708__00326E48(void *, u32) __asm__("func_0030C708");
+extern "C" void func_0030C710__00326E48(void *, void *, void *, void *, s32) __asm__("func_0030C710");
+extern "C" void *func_003C7EA0__00326E48(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__00326E48(s32) __asm__("func_00139810");
+extern "C" void func_00304314__00326E48(void *, void *, void *) __asm__("func_00304314");
+extern "C" void func_00319248__00326E48(void *, void *, s32, void *) __asm__("func_00319248");
+extern "C" s32 func_00315E64__00326E48(void *) __asm__("func_00315E64");
+extern "C" void func_003F6CB8__00326E48(void *) __asm__("func_003F6CB8");
+extern "C" void func_003C7EF0__00326E48(void *) __asm__("func_003C7EF0");
+extern "C" s32 func_00326688__00326E48(void *) __asm__("func_00326688");
+extern "C" s32 D_005E1FF8__00326E48[] __asm__("D_005E1FF8");
+extern "C" u8 *D_005E545C__00326E48 __asm__("D_005E545C");
+extern "C" f32 D_00649354__00326E48 __asm__("D_00649354");
+
+struct Reader_00326E48 {
+    u32 data;
+    u32 text;
+};
+struct Link_00326E48 {
+    Link_00326E48 *next;
+    Link_00326E48 *prev;
+    u8 *item;
+};
+static inline s32 ask_00326E48(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void align_00326E48(u32 *p, u32 n) {
+    u32 at = *p;
+    u32 more = n - (at & (n - 1));
+    if (more < n) *p = at + more;
+}
+/* the next child of an entity: read in place, or (tag 0x1E) the one before it again */
+static inline u8 *child_00326E48(u8 *self, Reader_00326E48 *in, u8 *last) {
+    u8 tag[2];
+    u32 at = in->text;
+    tag[0] = *(u8 *)at;
+    tag[1] = *(u8 *)(at + 1);
+    in->text = at + 2;
+    if ((tag[0] | tag[1] << 8) != 0x1E) {
+        u8 *desc;
+        align_00326E48(&in->text, 4);
+        desc = (u8 *)in->text;
+        in->text += 0x10;
+        align_00326E48(&in->data, 16);
+        last = (u8 *)in->data;
+        in->data = (u32)last + D_005E1FF8__00326E48[*(u16 *)(desc + 0xC)];
+        func_003286D0__00326E48(last, *(u16 *)(desc + 0xC));
+        *(u32 *)(last + 0xC) = *(u32 *)(self + 0xE8) + (*(u8 *)(last + 0x5E) << 6);
+        func_0030C708__00326E48(last, 0xDEADBEEF);
+        *(u8 **)(last + 0x50) = self;
+        func_0030C710__00326E48(last, desc, last, in, 0);
+        *(s8 *)(last + 0x5A) = 0;
+        *(s32 *)(last + 8) |= 0x10;
+    }
+    return last;
+}
+static inline void push_00326E48(u8 **list, u8 *item) {
+    Link_00326E48 *head;
+    Link_00326E48 *node;
+    if (*list == 0) {
+        u8 *made = (u8 *)func_003C7EA0__00326E48(8);
+        *(s32 *)(made + 4) = 0;
+        head = (Link_00326E48 *)func_00139810__00326E48(0xC);
+        head->next = head;
+        head->prev = head;
+        *(Link_00326E48 **)(made + 4) = head;
+        *list = made;
+    }
+    head = *(Link_00326E48 **)(*list + 4);
+    node = (Link_00326E48 *)func_00139810__00326E48(0xC);
+    if (&node->item != 0) node->item = item;
+    node->next = head;
+    node->prev = head->prev;
+    head->prev->next = node;
+    head->prev = node;
+}
+extern "C" void func_00326E48(u8 *self, u8 *desc, s32 how, Reader_00326E48 *in) {
+    u8 **it;
+    u8 **end;
+    u8 *last;
+    u8 *mat;
+    u8 *id;
+    s32 i;
+
+    id = (u8 *)in->text;
+    for (i = 0; i < 4; i++) *(self + 0x11C + i) = id[i];
+    in->text += 4;
+    if (self + 0x108 != 0) *(s32 *)(self + 0x108) = 0;
+    if (*(u16 *)(desc + 0xE) & 0x40) {
+        u8 *o;
+        u8 *vt;
+        align_00326E48(&in->data, 4);
+        *(u32 *)(self + 0x124) = in->data;
+        in->data += 0x14;
+        func_003286AC__00326E48(*(void **)(self + 0x124), 6);
+        o = *(u8 **)(self + 0x124);
+        vt = *(u8 **)o;
+        ((void (*)(void *, void *, void *, void *, void *))*(u32 *)(vt + 0x44))(o + *(s16 *)(vt + 0x40), desc, self, o, in);
+    } else {
+        *(s32 *)(self + 0x124) = 0;
+    }
+    func_002F1914__00326E48(self + 0xE0, desc, self + 0xE0, in, 0);
+    func_002F1914__00326E48(self + 0xE8, desc, self + 0xE8, in, 0);
+    func_002F1914__00326E48(self + 0xF0, desc, self + 0xF0, in, 0);
+    func_002EF634__00326E48(self + 0xF8, desc, self + 0xF8, in, 0);
+    func_002EF634__00326E48(self + 0x100, desc, self + 0x100, in, 0);
+    func_002EF908__00326E48(self + 0xD0, desc, self + 0xD0, in, 0);
+    it = *(u8 ***)(self + 0xD0);
+    end = it != 0 ? it + *(u16 *)(self + 0xD4) : 0;
+    *(s32 *)(self + 0x11C) &= ~0xC;
+    mat = *(u8 **)(self + 0xE0);
+    *(s32 *)(self + 4) = (*(s32 *)(self + 4) | 4) & ~2;
+    last = 0;
+    *(s32 *)(self + 0x10C) = 0;
+    *(s32 *)(self + 0x110) = 0;
+    *(u8 **)(self + 0x50) = self;
+    for (; it != end; it++, mat += 0x40) {
+        last = child_00326E48(self, in, last);
+        *(u8 **)(last + 0x30) = mat;
+        if (ask_00326E48(last, 0xA8) != 0) {
+            if (ask_00326E48(last, 0x3D8) != 0) {
+                *(s32 *)(self + 0x11C) |= 4;
+                *(s32 *)(self + 4) |= 2;
+                if (ask_00326E48(last, 0x310) != 0) push_00326E48((u8 **)(self + 0x10C), last);
+            }
+            if (ask_00326E48(last, 0x208) != 0) *(s32 *)(self + 0x11C) |= 8;
+        }
+        if (ask_00326E48(last, 0x110) != 0) push_00326E48((u8 **)(self + 0x110), last);
+        *it = last;
+    }
+    func_002EF908__00326E48(self + 0xD8, desc, self + 0xD8, in, 0);
+    it = *(u8 ***)(self + 0xD8);
+    end = it != 0 ? it + *(u16 *)(self + 0xDC) : 0;
+    for (; it != end; it++) {
+        s32 key;
+        void *map;
+        last = child_00326E48(self, in, last);
+        map = (void *)ask_00326E48(self, 0x240);
+        key = *(u8 *)(last + 0x5C);
+        if (key == 0xFF) key = -1;
+        func_00304314__00326E48(map, &key, last);
+        *it = last;
+    }
+    func_00319248__00326E48(self, desc, how, in);
+    if (ask_00326E48(self, 0x238) != 0) {
+        u8 *vt = *(u8 **)self;
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x4EC))(self + *(s16 *)(vt + 0x4E8), 0);
+    }
+    if (func_00315E64__00326E48(self) != 0) {
+        u8 *made = (u8 *)func_003C7EA0__00326E48(0x34);
+        u8 *old;
+        *(s32 *)made = 0;
+        for (i = 8; i < 0x34; i += 4) *(s32 *)(made + i) = 0;
+        *(u8 **)(made + 4) = D_005E545C__00326E48;
+        if (D_005E545C__00326E48 != 0) *(u8 **)(D_005E545C__00326E48 + 8) = made;
+        D_005E545C__00326E48 = made;
+        old = *(u8 **)(self + 0x108);
+        if (old != made) {
+            if (old != 0 && --*(s32 *)old == 0) {
+                old = *(u8 **)(self + 0x108);
+                if (old != 0) {
+                    func_003F6CB8__00326E48(old);
+                    func_003C7EF0__00326E48(old);
+                }
+            }
+            *(u8 **)(self + 0x108) = made;
+            if (made != 0) ++*(s32 *)made;
+        }
+        *(s32 *)(*(u8 **)(self + 0x108) + 0xC) = *(s32 *)(self + 0x38);
+        *(s32 *)(self + 4) |= 0x2000;
+    }
+    *(s32 *)(self + 0x11C) |= 3;
+    if (func_00326688__00326E48(self) != 0) *(s32 *)(self + 4) |= 2;
+    else *(s32 *)(self + 4) &= ~2;
+    *(f32 *)(self + 0x118) = D_00649354__00326E48;
+    *(f32 *)(self + 0x114) = D_00649354__00326E48;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00326E48);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

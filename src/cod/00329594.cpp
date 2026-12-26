@@ -1,7 +1,187 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 394/394 seeds, cover 0.95; arm 24/24 states, cover 0.81 (drafted by LLM) */
+extern "C" s32 D_00611F74__00329594 __asm__("D_00611F74");
+extern "C" s32 D_00611F78__00329594 __asm__("D_00611F78");
+extern "C" s32 D_00611F80__00329594 __asm__("D_00611F80");
+extern "C" u8 *D_00612008__00329594 __asm__("D_00612008");
+extern "C" u8 *D_00680610__00329594 __asm__("D_00680610");
+extern "C" u8 *D_00611FFC__00329594 __asm__("D_00611FFC");
+extern "C" s32 D_00609D40__00329594 __asm__("D_00609D40");
+extern "C" f32 D_00649BE0__00329594 __asm__("D_00649BE0");
+extern "C" f32 D_00649BE4__00329594 __asm__("D_00649BE4");
+extern "C" f32 D_00649BE8__00329594 __asm__("D_00649BE8");
+extern "C" s32 D_005E1DD0__00329594 __asm__("D_005E1DD0");
+extern "C" u8 D_006851E0__00329594[] __asm__("D_006851E0");
+extern "C" u8 D_00609318__00329594[] __asm__("D_00609318");
+extern "C" u8 D_00609308__00329594[] __asm__("D_00609308");
+extern "C" s32 D_00609300__00329594 __asm__("D_00609300");
+extern "C" s32 D_005E5014__00329594 __asm__("D_005E5014");
+
+extern "C" void func_00579568__00329594(void *, void *, void *, void *) __asm__("func_00579568");
+extern "C" void func_004A2D30__00329594(void *) __asm__("func_004A2D30");
+extern "C" void func_004A2CC4__00329594(void *, void *) __asm__("func_004A2CC4");
+extern "C" void func_00329578__00329594(u8 *, u8 *, s32, void *, f32) __asm__("func_00329578");
+
+extern "C" void func_00329594(u8 *obj, f32 alpha, f32 arg2)
+{
+    struct Frame {
+        u8 *params;
+        u8 pad04[0xC];
+        s32 flag;
+        f32 depth;
+        u8 pad18[8];
+        f32 copy[4];
+        f32 input[4];
+        f32 output[4];
+    } frame;
+
+    u8 *target = 0;
+    u8 *p;
+    u8 *src;
+    u8 *entry;
+    u8 *type;
+    s32 index;
+    s32 value;
+    s32 i;
+    u16 flags;
+    f32 scale;
+    f32 one;
+    f32 z;
+    f32 blue;
+
+    p = (u8 *)(((u32)D_00612008__00329594 + 7) & ~7U);
+    frame.params = p;
+    D_00612008__00329594 = p + (((u32)D_00611F74__00329594 + 2) << 2);
+    *(u64 *)p = 0;
+
+    if (*(u8 *)(obj + 0x22)) {
+        src = D_00680610__00329594;
+        entry = (u8 *)(((u32)D_00612008__00329594 + 15) & ~15U);
+        D_00612008__00329594 = entry + 0x60;
+
+        for (i = 0; i < 0x40; i += 0x10) {
+            s64 lo = *(s64 *)(src + i);
+            s64 hi = *(s64 *)(src + i + 8);
+            *(s64 *)(entry + i) = lo;
+            *(s64 *)(entry + i + 8) = hi;
+        }
+
+        scale = D_00649BE0__00329594;
+        one = D_00649BE4__00329594;
+        *(f32 *)(entry + 0x40) = (f32)*(u8 *)(obj + 0x18) * scale;
+        *(f32 *)(entry + 0x44) = (f32)*(u8 *)(obj + 0x19) * scale;
+        blue = (f32)*(u8 *)(obj + 0x1A);
+        *(f32 *)(entry + 0x4C) = alpha;
+        *(u8 **)(entry + 0x50) = obj;
+        *(f32 *)(entry + 0x48) = blue * scale;
+
+        if (alpha != one) {
+            frame.flag = 1;
+            frame.input[0] = *(f32 *)(entry + 0x30);
+            frame.input[1] = *(f32 *)(entry + 0x34);
+            frame.input[2] = *(f32 *)(entry + 0x38);
+            frame.input[3] = *(f32 *)(entry + 0x3C);
+            frame.input[3] = one;
+            func_00579568__00329594(frame.output, D_00611FFC__00329594 + 0x80,
+                          frame.input, frame.input);
+            frame.copy[0] = frame.output[0];
+            frame.copy[1] = frame.output[1];
+            frame.copy[3] = frame.output[3];
+            frame.depth = frame.output[2];
+            frame.copy[2] = frame.output[2];
+        } else {
+            frame.flag = 0;
+            frame.depth = 0.0f;
+        }
+
+        if (D_00609D40__00329594 == 0) {
+            func_004A2D30__00329594(obj);
+        }
+        func_004A2CC4__00329594(entry, &frame.flag);
+
+        src = D_00680610__00329594;
+        z = *(f32 *)(src + 0x34) + (f32)*(u16 *)(obj + 0x20);
+        *(f32 *)(src + 0x34) = z;
+        if (*(u16 *)(obj + 0x32) & 0x80) {
+            *(f32 *)(src + 0x34) = z + D_00649BE8__00329594;
+        }
+
+        if (*(f32 *)(D_00680610__00329594 + 0x34) <= *(f32 *)(D_00611FFC__00329594 + 0x204)) {
+            target = *(u8 **)(obj + 0x14);
+        }
+    } else {
+        target = *(u8 **)(obj + 0x10);
+    }
+
+    if (target) {
+        one = D_00649BE4__00329594;
+        if (alpha < one) {
+            if (D_005E1DD0__00329594 == 0) {
+                *(f32 *)(D_006851E0__00329594 + 0x00) = one;
+                *(f32 *)(D_006851E0__00329594 + 0x0C) = one;
+                D_005E1DD0__00329594 = 1;
+                *(f32 *)(D_006851E0__00329594 + 0x04) = one;
+                *(f32 *)(D_006851E0__00329594 + 0x08) = one;
+            }
+
+            p = D_00612008__00329594;
+            *(f32 *)(D_006851E0__00329594 + 0x0C) = alpha;
+            p = (u8 *)(((u32)p + 15) & ~15U);
+            D_00612008__00329594 = p + 0x10;
+
+            if (p) {
+                *(f32 *)(p + 0x00) = *(f32 *)(D_006851E0__00329594 + 0x00);
+                *(f32 *)(p + 0x04) = *(f32 *)(D_006851E0__00329594 + 0x04);
+                *(f32 *)(p + 0x08) = *(f32 *)(D_006851E0__00329594 + 0x08);
+                *(f32 *)(p + 0x0C) = *(f32 *)(D_006851E0__00329594 + 0x0C);
+            }
+
+            index = D_00611F78__00329594;
+            *(u64 *)frame.params |= (u64)(s64)(s32)(1U << (index & 31));
+            *(u8 **)(frame.params + 8 + ((u32)index << 2)) = p;
+        }
+
+        p = *(u8 **)(target + 0x0C);
+        p = *(u8 **)(p + 0x04);
+        p = *(u8 **)(p + 0x38);
+        type = *(u8 **)(p + 0x04);
+
+        if (type == D_00609318__00329594 || type == D_00609308__00329594) {
+            index = D_00609300__00329594;
+            *(u64 *)frame.params |= (u64)(s64)(s32)(1U << (index & 31));
+            *(u8 **)(frame.params + 8 + ((u32)index << 2)) = obj;
+        } else {
+            flags = *(u16 *)(obj + 0x32);
+            if (flags & 0x200) {
+                value = *(s16 *)(obj + 0x2C);
+            } else {
+                value = *(u8 *)(obj + 0x2C);
+                if (value == 0xFF) {
+                    value = -1;
+                }
+            }
+
+            if (value != -1) {
+                if (flags & 0x100) {
+                    value += 0x100;
+                }
+                if (value != -1) {
+                    index = D_00611F80__00329594;
+                    *(u64 *)frame.params |= (u64)(s64)(s32)(1U << (index & 31));
+                    *(s32 *)(frame.params + 8 + ((u32)index << 2)) = value;
+                }
+            }
+        }
+
+        func_00329578__00329594(target, D_00680610__00329594, D_005E5014__00329594, &frame, arg2);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329594);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_003299A0);
 

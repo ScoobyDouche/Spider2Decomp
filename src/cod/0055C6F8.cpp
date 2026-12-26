@@ -4719,7 +4719,104 @@ extern "C" void func_00567240(void *arg0, s32 arg1, s32 arg2, void *arg3, void *
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0055C6F8", D_0067D2E8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 func_00584030__00567288(f32) __asm__("func_00584030");
+extern "C" f32 func_00584220__00567288(f32) __asm__("func_00584220");
+extern "C" void func_0056C720__00567288(void *, void *, f32, f32) __asm__("func_0056C720");
+extern "C" f32 D_0067D30C__00567288 __asm__("D_0067D30C");
+extern "C" f32 D_0067D310__00567288 __asm__("D_0067D310");
+extern "C" f32 D_0067D314__00567288 __asm__("D_0067D314");
+extern "C" f32 D_0067D318__00567288 __asm__("D_0067D318");
+
+static inline void unit_00567288(f32 *to, f32 *v, f32 eps, f32 *one) {
+    f32 x = v[0];
+    f32 y = v[1];
+    f32 z = v[2];
+    f32 d2 = x * x + y * y + z * z;
+    if (eps < d2) {
+        f32 k = EE_RSQRT(*one, d2);
+        x *= k;
+        y *= k;
+        z *= k;
+    }
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void turn_00567288(f32 *to, f32 *axis, f32 *v, f32 angle, f32 tiny, f32 eps, f32 *one) {
+    f32 m[16];
+    f32 a[4];
+    f32 r[4];
+    f32 len = EE_SQRT(axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2]);
+    s32 i;
+    if (len < tiny) {
+        for (i = 0; i < 16; i++) m[i] = 0.0f;
+        m[0] = *one;
+        m[5] = *one;
+        m[10] = *one;
+        m[15] = *one;
+    } else {
+        f32 k = EE_DIV(*one, len);
+        f32 s;
+        a[2] = k * axis[2];
+        a[0] = k * axis[0];
+        a[1] = k * axis[1];
+        len *= angle;
+        s = func_00584030__00567288(len);
+        func_0056C720__00567288(m, a, s, func_00584220__00567288(len));
+    }
+    for (i = 0; i < 3; i++) {
+        volatile f32 p = v[0] * m[i];             /* each product and sum rounds on its own, as in the original */
+        volatile f32 q = v[1] * m[4 + i];
+        volatile f32 w = v[2] * m[8 + i];
+        volatile f32 sum = p + q;
+        r[i] = sum + w;
+    }
+    unit_00567288(to, r, eps, one);
+}
+extern "C" void func_00567288(u8 *self, f32 *axis, f32 *hinge, f32 *aim, f32 *rest, f32 low, f32 high) {
+    f32 *a = (f32 *)(self + 0xB8);
+    f32 *side = (f32 *)(self + 0xD0);
+    f32 *up = (f32 *)(self + 0xDC);
+    f32 x, y, z, len, k;
+
+    unit_00567288(a, axis, D_0067D30C__00567288, &D_0067D310__00567288);
+    unit_00567288((f32 *)(self + 0xC4), hinge, D_0067D30C__00567288, &D_0067D310__00567288);
+    unit_00567288((f32 *)(self + 0xE8), aim, D_0067D30C__00567288, &D_0067D310__00567288);
+    *(s32 *)(self + 0x24) |= 0x10;
+    x = 0.0f;
+    y = a[2];
+    z = -a[1];
+    len = EE_SQRT(y * y + z * z);
+    if (len < D_0067D314__00567288) {
+        x = -a[2];
+        y = 0.0f;
+        z = a[0];
+        len = EE_SQRT(x * x + z * z);
+        if (len < D_0067D314__00567288) {
+            x = a[1];
+            y = -a[0];
+            z = 0.0f;
+            len = EE_SQRT(x * x + y * y);
+        }
+    }
+    k = EE_DIV(D_0067D310__00567288, len);
+    side[0] = x * k;
+    side[1] = y * k;
+    side[2] = z * k;
+    x = a[1] * side[2] - a[2] * side[1];
+    y = a[2] * side[0] - a[0] * side[2];
+    z = a[0] * side[1] - a[1] * side[0];
+    up[0] = x;
+    up[1] = y;
+    up[2] = z;
+    turn_00567288((f32 *)(self + 0xF4), (f32 *)(self + 0xC4), rest, low, D_0067D318__00567288, D_0067D30C__00567288, &D_0067D310__00567288);
+    turn_00567288((f32 *)(self + 0x100), (f32 *)(self + 0xC4), rest, high, D_0067D318__00567288, D_0067D30C__00567288, &D_0067D310__00567288);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00567288);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_00567A6C);
 
@@ -5584,7 +5681,119 @@ extern "C" s32 func_0056B708(void *param_1,s32 param_2,s32 param_3,s32 param_4,s
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056B708);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *func_0056B558__0056BA10(void *) __asm__("func_0056B558");
+extern "C" void func_0055C75C__0056BA10(void *) __asm__("func_0055C75C");
+extern "C" s32 func_0056B6C8__0056BA10(s32, s32) __asm__("func_0056B6C8");
+extern "C" s32 func_0056B6C0__0056BA10(void) __asm__("func_0056B6C0");
+
+struct Arena_0056BA10 {
+    u32 base;
+    u32 end;
+    u32 at;
+};
+struct Pool_0056BA10 {
+    u8 *items;
+    s32 room;
+    s32 count;
+};
+static inline u32 up_0056BA10(u32 v, u32 n) {
+    return (v + n - 1) & -n;
+}
+static inline u8 *take_0056BA10(Arena_0056BA10 *arena, u32 align, s32 bytes) {
+    u32 p = up_0056BA10(arena->at, align);
+    u32 last = p + bytes;
+    if (arena->end < last) return 0;
+    arena->at = last;
+    return (u8 *)p;
+}
+static inline void pool_0056BA10(Pool_0056BA10 *pool, Arena_0056BA10 *arena, s32 room, u32 align, s32 size) {
+    if (room > 0) {
+        pool->room = room;
+        pool->items = take_0056BA10(arena, align, room * size);
+        pool->count = 0;
+    }
+}
+extern "C" u8 *func_0056BA10(s32 *spec, u8 *kinds, Arena_0056BA10 *arena) {
+    u8 *world = take_0056BA10(arena, 16, 0x1B0);
+    Pool_0056BA10 *sets;
+    s32 i, j, bytes, align;
+
+    if (world != 0) world = func_0056B558__0056BA10(world);
+    pool_0056BA10((Pool_0056BA10 *)(world + 0x13C), arena, spec[3], 16, 0x130);
+    pool_0056BA10((Pool_0056BA10 *)(world + 0x148), arena, spec[0], 4, 0x30);
+    pool_0056BA10((Pool_0056BA10 *)(world + 0x154), arena, spec[5], 4, 0x68);
+    pool_0056BA10((Pool_0056BA10 *)(world + 0x160), arena, spec[1], 4, 0x5C);
+    sets = (Pool_0056BA10 *)(world + 0x16C);
+    if (spec[2] > 0) {
+        sets->room = spec[2];
+        sets->items = take_0056BA10(arena, 4, spec[2] * 0x48);
+        for (i = 0; i < sets->count; i++) {
+            s32 *set = (s32 *)(sets->items + i * 0x48);
+            for (j = 0; j < 7; j++) set[j] = 0;
+        }
+        sets->count = 0;
+    }
+    for (i = 0; i < spec[2]; i++) {
+        s32 *n = (s32 *)(kinds + i * 0x2C);
+        s32 *set = 0;
+        u32 size;
+        s32 many;
+        if (sets->count < sets->room) {
+            set = (s32 *)(sets->items + sets->count * 0x48);
+            sets->count++;
+            if (set != 0) {
+                for (j = 0; j < 7; j++) set[j] = 0;
+                func_0055C75C__0056BA10(set + 7);
+            }
+        }
+        for (j = 0; j < 11; j++) set[7 + j] = n[j];
+        many = set[7];
+        /* one island: a header, then its lists */
+        size = up_0056BA10(0x108 + n[1] * 0x48, 4) + n[2] * 0x18;
+        size = up_0056BA10(size, 16) + n[3] * 0x138;
+        size = up_0056BA10(size, 16) + n[4] * 0x138;
+        size = up_0056BA10(size, 4) + n[5] * 0x54;
+        size = up_0056BA10(size, 4) + n[6] * 0xE8;
+        size = up_0056BA10(size, 4) + n[7] * 0x60;
+        size = up_0056BA10(size, 16) + n[8] * 0x188;
+        size = up_0056BA10(size, 4) + n[9] * 0xC8;
+        size = up_0056BA10(size, 16) + n[10] * 0x98;
+        size = up_0056BA10(size, 16);
+        if (many > 0) {
+            u8 *mem;
+            set[0] = size;
+            set[1] = 16;
+            set[5] = many;
+            mem = take_0056BA10(arena, 16, (size + 8) * many);
+            set[2] = (s32)mem;
+            set[3] = (s32)(mem + set[0] * many);
+            set[4] = set[3] + many * 4;
+            for (j = 0; j < set[5]; j++) {
+                ((s32 *)set[4])[j] = j;
+                ((s32 *)set[3])[j] = set[2] + set[0] * j;
+            }
+            set[6] = 0;
+        }
+    }
+    bytes = func_0056B6C8__0056BA10(spec[4], spec[0]);
+    align = func_0056B6C0__0056BA10();
+    *(s32 *)(world + 0x178) = 0x70000000;
+    *(s32 *)(world + 0x17C) = 0x70004000;
+    *(s32 *)(world + 0x180) = *(s32 *)(world + 0x178);
+    bytes -= 0x4000;
+    if (bytes > 0) {
+        u8 *mem = take_0056BA10(arena, align, bytes);
+        *(u8 **)(world + 0x18C) = mem;
+        *(u8 **)(world + 0x188) = mem + bytes;
+        *(u8 **)(world + 0x184) = mem;
+    }
+    return world;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056BA10);
+#endif
 
 extern "C" M2C_UNK func_0056C36C__0056C204(void *, M2C_UNK) __asm__("func_0056C36C");
 

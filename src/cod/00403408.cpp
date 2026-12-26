@@ -2323,7 +2323,168 @@ LAB_00409734:
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_004095D4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 683/683 seeds, cover 0.98; arm 24/24 states, cover 0.08 (drafted by LLM) */
+extern "C" u8 D_005F2388__00409798[] __asm__("D_005F2388");
+extern "C" u8 D_005F23B0__00409798[] __asm__("D_005F23B0");
+
+extern "C" s32 *func_00409798(void *arg0, void *arg1)
+{
+    u8 *src = (u8 *)arg0;
+    u8 *list = (u8 *)arg1;
+    u8 *pool = D_005F2388__00409798;
+    u8 *head = 0;
+    u8 *group;
+    u8 *item;
+    u8 *cur;
+    u8 *next;
+
+    if (*(u8 **)list == 0)
+        return 0;
+
+    do {
+        group = head;
+        while (group != 0) {
+            cur = *(u8 **)(group + 0x58);
+            item = *(u8 **)list;
+            while (cur != 0) {
+                f32 r = *(f32 *)(cur + 0xC) + *(f32 *)(item + 0xC);
+                f32 x = *(f32 *)(cur + 0x0) - *(f32 *)(item + 0x0);
+                f32 y = *(f32 *)(cur + 0x4) - *(f32 *)(item + 0x4);
+                f32 z = *(f32 *)(cur + 0x8) - *(f32 *)(item + 0x8);
+
+                if (x * x + y * y + z * z <= r * r)
+                    break;
+
+                cur = *(u8 **)(cur + 0x10);
+            }
+
+            if (cur != 0) {
+                item = *(u8 **)list;
+                next = *(u8 **)(item + 0x10);
+                *(u8 **)(item + 0x10) = *(u8 **)(group + 0x58);
+                *(u8 **)(group + 0x58) = *(u8 **)list;
+                *(u8 **)list = next;
+                break;
+            }
+
+            group = *(u8 **)(group + 0x4);
+        }
+
+        if (group == 0) {
+            u8 *node = *(u8 **)(pool + 0x4);
+
+            if (node == 0) {
+                if (*(s32 *)(pool + 0x18) != 0 ||
+                    *(s32 *)(pool + 0x14) <= 0) {
+                    u32 count = *(u32 *)(pool + 0x10);
+                    u32 stride = *(u32 *)(pool + 0x8);
+                    u8 *allocator = *(u8 **)(pool + 0x1C);
+                    u32 alignment = *(u32 *)(pool + 0xC);
+                    u8 *vt = *(u8 **)(allocator + 0x4);
+                    u32 size = stride * count + alignment + 4;
+                    u8 *block = ((u8 *(*)(void *, u32, u32, u8 *))
+                        *(u32 *)(vt + 0xC))(
+                            allocator + *(s16 *)(vt + 0x8),
+                            size, alignment, allocator);
+
+                    *(u8 **)block = *(u8 **)(pool + 0x0);
+                    *(u8 **)(pool + 0x0) = block;
+
+                    alignment = *(u32 *)(pool + 0xC);
+                    count = *(u32 *)(pool + 0x10);
+                    stride = *(u32 *)(pool + 0x8);
+                    u8 *oldFree = *(u8 **)(pool + 0x4);
+                    u8 *first = (u8 *)((((u32)block + 4) &
+                                        (0U - alignment)) + alignment);
+                    s32 remaining = (s32)(count - 1);
+                    cur = first;
+
+                    if (remaining > 0) {
+                        do {
+                            next = cur + stride;
+                            --remaining;
+                            *(u8 **)cur = next;
+                            cur = next;
+                        } while (remaining != 0);
+                    }
+
+                    *(u8 **)cur = oldFree;
+                    u32 blocks = *(u32 *)(pool + 0x14);
+                    *(u8 **)(pool + 0x4) = first;
+                    *(u32 *)(pool + 0x14) = blocks + 1;
+                    node = *(u8 **)(pool + 0x4);
+                    *(u8 **)(pool + 0x4) = *(u8 **)node;
+                }
+            } else {
+                *(u8 **)(pool + 0x4) = *(u8 **)node;
+            }
+
+            item = *(u8 **)list;
+            f32 valueC = *(f32 *)(src + 0xC);
+            u8 *obj = *(u8 **)(item + 0x14);
+            f32 value8 = *(f32 *)(src + 0x8);
+            s32 value54 = *(s32 *)(src + 0x54);
+
+            *(s32 *)(node + 0x48) = 0;
+            *(s32 *)(node + 0x4C) = 0;
+            if (head != 0)
+                *(u8 **)(node + 0x4) = head;
+            *(u8 **)(node + 0x0) = obj;
+            *(f32 *)(node + 0x8) = value8;
+            *(f32 *)(node + 0xC) = valueC;
+            *(s32 *)(node + 0x54) = value54;
+            *(s32 *)(node + 0x10) = 0;
+            *(s32 *)(node + 0x50) = 0;
+            if (head == 0)
+                *(u8 **)(node + 0x4) = 0;
+            head = node;
+            *(u8 **)(node + 0x58) = 0;
+
+            item = *(u8 **)list;
+            *(u8 **)(head + 0x58) = item;
+            *(u8 **)list = *(u8 **)(item + 0x10);
+            item = *(u8 **)(head + 0x58);
+            *(u8 **)(item + 0x10) = 0;
+        }
+    } while (*(u8 **)list != 0);
+
+    group = head;
+    while (group != 0) {
+        cur = *(u8 **)(group + 0x58);
+        *(u8 **)(group + 0x0) = *(u8 **)(cur + 0x14);
+
+        while (cur != 0) {
+            next = *(u8 **)(cur + 0x10);
+            if (next != 0) {
+                u8 *nextObj = *(u8 **)(next + 0x14);
+                u8 *obj = *(u8 **)(cur + 0x14);
+                *(u8 **)(obj + 0x15C) = nextObj;
+            } else {
+                u8 *obj = *(u8 **)(cur + 0x14);
+                *(u8 **)(obj + 0x15C) = 0;
+            }
+            cur = *(u8 **)(cur + 0x10);
+        }
+
+        cur = *(u8 **)(group + 0x58);
+        while (cur != 0) {
+            u8 *freeHead = *(u8 **)(D_005F23B0__00409798 + 0x4);
+            next = *(u8 **)(cur + 0x10);
+            *(u8 **)cur = freeHead;
+            *(u8 **)(D_005F23B0__00409798 + 0x4) = cur;
+            cur = next;
+        }
+
+        *(u8 **)(group + 0x58) = 0;
+        group = *(u8 **)(group + 0x4);
+    }
+
+    return (s32 *)head;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00409798);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00409BA4);
 
