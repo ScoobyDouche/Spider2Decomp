@@ -1742,7 +1742,134 @@ extern "C" int func_0021B098(int a4) {
 extern "C" void func_0021B0A0(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 443/443 seeds, cover 0.98; arm 24/24 states, cover 0.15 (drafted by LLM) */
+extern "C" s32 func_00218FBC__0021B0A8(void *, void *, void *, void *, void *, void *) __asm__("func_00218FBC");
+extern "C" s32 func_00219244__0021B0A8(void *, s32, s32, void *, void *, void *) __asm__("func_00219244");
+extern "C" s32 func_00219400__0021B0A8(void *, void *, void *) __asm__("func_00219400");
+extern "C" void func_0021A440__0021B0A8(void *, s32, void *, ...) __asm__("func_0021A440");
+extern "C" s32 func_0021AF90__0021B0A8(void *, void *) __asm__("func_0021AF90");
+extern "C" s32 func_0021B35C__0021B0A8(void *) __asm__("func_0021B35C");
+extern "C" s32 func_0021BC34__0021B0A8(s32, s32, void *) __asm__("func_0021BC34");
+extern "C" s32 func_003FBD80__0021B0A8(void *) __asm__("func_003FBD80");
+extern "C" u8 D_006394E0__0021B0A8[] __asm__("D_006394E0");
+extern "C" u8 D_00639508__0021B0A8[] __asm__("D_00639508");
+extern "C" u8 D_00639530__0021B0A8[] __asm__("D_00639530");
+extern "C" u8 D_00639558__0021B0A8[] __asm__("D_00639558");
+extern "C" u8 D_00639580__0021B0A8[] __asm__("D_00639580");
+extern "C" f32 D_006395B4__0021B0A8 __asm__("D_006395B4");
+
+struct Frame_0021B0A8 {
+    f32 pos[4];
+    s32 start;
+    u8 *path;
+    s32 alternate;
+    f32 distance;
+    s32 destination;
+    u8 *cell;
+    s32 unused[2];
+};
+
+extern "C" s32 func_0021B0A8(void *arg0)
+{
+    Frame_0021B0A8 f;
+    u8 *p = (u8 *)arg0;
+    u8 *list = p + 0x30;
+    u8 *end;
+    u8 *quad;
+    u8 *msg;
+    s32 name;
+
+    if (*(s32 *)(p + 0x84) != 0)
+        return 0;
+
+    if (*(s32 *)(p + 0x30) != *(s32 *)(p + 0x34))
+        return 1;
+
+    if (func_0021B35C__0021B0A8(p) == 0)
+        return 0;
+
+    end = *(u8 **)(p + 0x24);
+    if (*(u8 **)(p + 0x20) == end) {
+        func_0021A440__0021B0A8(p, 1, D_006394E0__0021B0A8);
+        return 0;
+    }
+
+    quad = *(u8 **)(end - 4);
+    *(u8 **)(p + 0x24) = end - 4;
+
+    f.start = 0;
+    f.alternate = 0;
+    f.distance = D_006395B4__0021B0A8;
+    f.path = 0;
+
+    func_00218FBC__0021B0A8(quad, p + 0x64, &f.start, &f.path,
+                  &f.alternate, &f.distance);
+
+    if (f.start == 0 && f.alternate != 0)
+        f.start = f.alternate;
+
+    if (f.start == 0 || (f.alternate != 0 && f.path != quad)) {
+        msg = D_00639508__0021B0A8;
+        goto fail;
+    }
+
+    end = *(u8 **)(p + 0x24);
+    f.destination = 0;
+
+    if (*(u8 **)(p + 0x20) != end) {
+        f.destination = func_00219400__0021B0A8(quad, *(u8 **)(end - 4), p + 0x70);
+    } else if (*(s32 *)(p + 0x00) == *(s32 *)(p + 0x04)) {
+        if (func_00218FBC__0021B0A8(quad, p + 0x4C, &f.destination, 0, 0, 0) == 0) {
+            func_0021A440__0021B0A8(p, 1, D_00639530__0021B0A8);
+            return 0;
+        }
+
+        *(f32 *)(p + 0x70) = *(f32 *)(p + 0x4C);
+        *(f32 *)(p + 0x74) = *(f32 *)(p + 0x50);
+        *(f32 *)(p + 0x78) = *(f32 *)(p + 0x54);
+    } else {
+        s32 index;
+        u8 *district;
+        s32 districtName;
+
+        func_0021AF90__0021B0A8(p + 0x4C, &f.cell);
+
+        index = -1;
+        if (f.cell != 0) {
+            if (*(u8 **)(f.cell + 0x18) ==
+                *(u8 **)(*(u8 **)(p + 0x04) - 4))
+                index = *(u16 *)(f.cell + 0x1E);
+        }
+
+        district = *(u8 **)(*(u8 **)(p + 0x04) - 4);
+        if (func_00219244__0021B0A8(quad, *(s32 *)(district + 0xD0), index,
+                          f.pos, &f.destination, p + 0x64) == 0) {
+            name = func_003FBD80__0021B0A8(*(u8 **)(quad + 0x18));
+            districtName = func_003FBD80__0021B0A8(*(u8 **)(*(u8 **)(p + 0x04) - 4));
+            func_0021A440__0021B0A8(p, 1, D_00639558__0021B0A8, name, districtName,
+                          *(u16 *)(quad + 0x1E));
+            return 0;
+        }
+
+        *(f32 *)(p + 0x70) = f.pos[0];
+        *(f32 *)(p + 0x74) = f.pos[1];
+        *(f32 *)(p + 0x78) = f.pos[2];
+    }
+
+    if (func_0021BC34__0021B0A8(f.start, f.destination, list) != 0)
+        return 1;
+
+    msg = D_00639580__0021B0A8;
+
+fail:
+    name = func_003FBD80__0021B0A8(*(u8 **)(quad + 0x18));
+    func_0021A440__0021B0A8(p, 1, msg, name, *(u16 *)(quad + 0x1E));
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021B0A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: hand-fixed draft; eq PS2 cover 0.90, ARM pass (2026-12-18) */

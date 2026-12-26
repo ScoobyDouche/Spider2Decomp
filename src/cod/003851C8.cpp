@@ -182,7 +182,116 @@ extern "C" void func_003859A4(void *arg0, s32 arg1) {
     M2C_FIELD(D_00608314, s32 *, 0x200) = arg1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 391/391 seeds, cover 0.97; arm 24/24 states, cover 0.95 (drafted by LLM) */
+extern "C" void func_00385D48__003859C8(void *, s32, void *, s32, s32, s32, void *) __asm__("func_00385D48");
+
+extern "C" void func_003859C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    typedef void (*VirtualFn)(void *, s32, void *, s32, s32, s32, void *);
+    u8 *p = (u8 *)arg0;
+    u8 *first = *(u8 **)(p + 0x04);
+    u8 *obj;
+    u8 *vt;
+    u8 *prev;
+    s32 enabled;
+
+    if (first) {
+        vt = *(u8 **)(first + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            first + *(s16 *)(vt + 0x1E0), arg1, (void *)arg2,
+            arg3, arg4, arg5, first);
+    }
+
+    prev = *(u8 **)(p + 0x08);
+    if (prev) {
+        vt = *(u8 **)(prev + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            prev + *(s16 *)(vt + 0x1E0), arg1, prev,
+            arg3, arg4, arg5, first);
+    }
+
+    enabled = (arg2 != 0 || arg3 != 0);
+
+    obj = *(u8 **)(p + 0x0C);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), enabled, prev,
+            arg3, arg4, arg5, first);
+
+        if (arg2) {
+            prev = *(u8 **)(p + 0x0C);
+            vt = *(u8 **)(prev + 0x4C);
+            ((VirtualFn)*(u32 *)(vt + 0xEC))(
+                prev + *(s16 *)(vt + 0xE8), 0x63, prev,
+                arg3, arg4, arg5, first);
+        }
+
+        if (arg3) {
+            prev = *(u8 **)(p + 0x0C);
+            vt = *(u8 **)(prev + 0x4C);
+            ((VirtualFn)*(u32 *)(vt + 0xEC))(
+                prev + *(s16 *)(vt + 0xE8), 0x64, prev,
+                arg3, arg4, arg5, first);
+        }
+    }
+
+    obj = *(u8 **)(p + 0x10);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), enabled, prev,
+            arg3, arg4, arg5, first);
+    }
+
+    obj = *(u8 **)(p + 0x14);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x9C))(
+            obj + *(s16 *)(vt + 0x98), enabled, prev,
+            arg3, arg4, arg5, first);
+    }
+
+    obj = *(u8 **)(p + 0x18);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), arg4, obj,
+            arg3, arg4, arg5, first);
+    }
+
+    obj = *(u8 **)(p + 0x1C);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), arg4, obj,
+            arg3, arg4, arg5, first);
+    }
+
+    obj = *(u8 **)(p + 0x20);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), arg5, obj,
+            arg3, arg4, arg5, first);
+    }
+
+    obj = *(u8 **)(p + 0x24);
+    if (obj) {
+        vt = *(u8 **)(obj + 0x4C);
+        ((VirtualFn)*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), arg5, obj,
+            arg3, arg4, arg5, first);
+    }
+
+    *(s32 *)(p + 0xC0) = 0;
+    func_00385D48__003859C8(p, arg5, obj, arg3, arg4, arg5, first);
+    *(u8 *)(p + 0xC5) = (arg4 != 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003851C8", func_003859C8);
+#endif
 
 /* ghidra */
 typedef void code(...);

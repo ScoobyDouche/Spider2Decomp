@@ -601,7 +601,125 @@ INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00136FEC);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00137158);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 310/310 seeds, cover 0.76; arm 24/24 states, cover 0.19 (drafted by LLM) */
+extern "C" s32 func_001375B4__00137360(void *, s32) __asm__("func_001375B4");
+extern "C" void func_001383EC__00137360(void *, s32, s32, s32) __asm__("func_001383EC");
+extern "C" void func_001395AC__00137360(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_00139810__00137360(u32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__00137360(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__00137360(void *) __asm__("func_003C7EF0");
+extern "C" void *func_0058BAD8__00137360(void *, void *, u32) __asm__("func_0058BAD8");
+extern "C" s32 func_0058E6C8__00137360() __asm__("func_0058E6C8");
+extern "C" f32 D_0062752C__00137360 __asm__("D_0062752C");
+extern "C" f32 D_00627530__00137360 __asm__("D_00627530");
+extern "C" u8 *D_005E2710__00137360 __asm__("D_005E2710");
+
+extern "C" void func_00137360(void *self, s32 value)
+{
+    u8 *obj = (u8 *)self;
+
+    if (value == 0) {
+        return;
+    }
+    if (func_001375B4__00137360(self, value) != 0) {
+        return;
+    }
+
+    if (*(u8 **)(obj + 0x24) == 0) {
+        f32 scale = D_0062752C__00137360;
+        u8 *vec = (u8 *)func_003C7EA0__00137360(0x10);
+        f32 one;
+        u8 **entry;
+        s32 i;
+
+        *(u8 **)(obj + 0x24) = vec;
+        one = D_00627530__00137360;
+        *(s32 *)(vec + 0x0) = 0;
+        *(s32 *)(vec + 0x4) = 0;
+        *(s32 *)(vec + 0xC) = 0;
+
+        entry = (u8 **)(obj + 0x30);
+        for (i = 13; i >= 0; i--) {
+            u8 *item = *entry;
+            s32 r = func_0058E6C8__00137360();
+            entry++;
+            *(f32 *)(item + 0x20) = *(f32 *)(item + 0x24) + *(f32 *)(item + 0x28) * ((f32)r * scale - one);
+        }
+
+        *(s32 *)(obj + 0x20) = *(s32 *)(D_005E2710__00137360 + 0x1B8) - 1;
+    }
+
+    {
+        u8 *vec = *(u8 **)(obj + 0x24);
+        s32 *finish = *(s32 **)(vec + 0x4);
+
+        if (finish != *(s32 **)(vec + 0xC)) {
+            if (finish != 0) {
+                *finish = value;
+            }
+            *(s32 *)(vec + 0x4) = *(s32 *)(vec + 0x4) + 4;
+        } else {
+            s32 *src = &value;
+            s32 n = 1;
+            s32 oldSize = ((s32)finish - *(s32 *)(vec + 0x0)) >> 2;
+            s32 len = oldSize + (oldSize != 0 ? oldSize : n);
+            u8 *newStart;
+            u32 bytes;
+            u8 *oldStart;
+            s32 *dst;
+            s32 count;
+            s32 cap;
+            u8 *old;
+
+            if (len != 0) {
+                bytes = len << 2;
+                if (bytes > 0x80) {
+                    newStart = (u8 *)func_003C7EA0__00137360(bytes);
+                } else {
+                    newStart = (u8 *)func_00139810__00137360(bytes);
+                }
+            } else {
+                newStart = 0;
+                bytes = 0;
+            }
+
+            oldStart = *(u8 **)(vec + 0x0);
+            if ((u8 *)finish != oldStart) {
+                u32 size = (u8 *)finish - oldStart;
+                dst = (s32 *)((u8 *)func_0058BAD8__00137360(newStart, oldStart, size) + size);
+            } else {
+                dst = (s32 *)newStart;
+            }
+
+            for (count = n; count != 0; count--) {
+                *dst = *src;
+                dst++;
+            }
+
+            old = *(u8 **)(vec + 0x0);
+            cap = (*(s32 *)(vec + 0xC) - (s32)old) >> 2;
+            if (old != 0) {
+                u32 oldBytes = cap << 2;
+                if (oldBytes > 0x80) {
+                    func_003C7EF0__00137360(old);
+                } else {
+                    func_001395AC__00137360(old, oldBytes);
+                }
+            }
+
+            *(u8 **)(vec + 0x0) = newStart;
+            *(u8 **)(vec + 0xC) = newStart + bytes;
+            *(s32 **)(vec + 0x4) = dst;
+        }
+    }
+
+    *(s32 *)((u8 *)value + 0x30) = 0xE;
+    func_001383EC__00137360(self, value, *(s32 *)((u8 *)value + 0x40), 5);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001366B4", func_00137360);
+#endif
 
 struct V_001375B4 { s32 *begin; s32 *end; };
 extern "C" s32 func_001375B4(char *a, s32 x) {

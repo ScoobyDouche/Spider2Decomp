@@ -92,7 +92,97 @@ block_15:
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D5970);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 495/495 seeds, cover 1.00; arm 24/24 states, cover 0.48 (drafted by LLM) */
+extern "C" void func_003D5970__003D5B8C(void *, void *, void *, void *, void *) __asm__("func_003D5970");
+extern "C" s32 func_003D5E08__003D5B8C(void *, void *, void *, s32, s32) __asm__("func_003D5E08");
+extern "C" u8 D_005E4FB8__003D5B8C[] __asm__("D_005E4FB8");
+
+extern "C" s32 func_003D5B8C(u8 *self, u8 *a, u8 *b, s32 arg)
+{
+    u8 frame[0x60];
+    s32 i;
+    s32 shift;
+    s32 base;
+    u32 index;
+    s32 offset;
+    u8 *entry;
+    u8 *obj;
+    u8 *vt;
+    s32 result;
+
+    *(f32 *)(frame + 0x20) = *(f32 *)(b + 0x00) - *(f32 *)(a + 0x00);
+    *(f32 *)(frame + 0x24) = *(f32 *)(b + 0x04) - *(f32 *)(a + 0x04);
+    *(f32 *)(frame + 0x28) = *(f32 *)(b + 0x08) - *(f32 *)(a + 0x08);
+
+    func_003D5970__003D5B8C(self, a, b, frame, frame + 0x10);
+
+    if (*(s16 *)(frame + 0x00) == *(s16 *)(frame + 0x10)) {
+        i = *(s16 *)(frame + 0x02);
+        while (i <= *(s16 *)(frame + 0x12)) {
+            *(s16 *)(frame + 0x32) = (s16)i;
+            *(s16 *)(frame + 0x30) = *(s16 *)(frame + 0x00);
+
+            shift = *(s32 *)(self + 0x58);
+            base = *(s16 *)(self + 0x08);
+            index = ((u32)(s32)(s16)i << (shift & 31))
+                  + (u32)(s32)*(s16 *)(frame + 0x30);
+            offset = *(s16 *)(self + base * 4 + (index << 1));
+
+            if (offset != 0) {
+                entry = self + offset * 4;
+                obj = *(u8 **)(D_005E4FB8__003D5B8C + ((entry[0] & 0x7F) << 2));
+                vt = *(u8 **)obj;
+                result = ((s32 (*)(void *, void *, void *, void *, s32))
+                          *(u32 *)(vt + 0x0C))(
+                              obj + *(s16 *)(vt + 0x08),
+                              entry, a, b, arg);
+                if (result != 0)
+                    return result;
+            }
+            ++i;
+        }
+        return 0;
+    }
+
+    if (*(u16 *)(frame + 0x02) == *(u16 *)(frame + 0x12)) {
+        i = *(s16 *)(frame + 0x00);
+        while (i <= *(s16 *)(frame + 0x10)) {
+            *(s16 *)(frame + 0x30) = (s16)i;
+            *(s16 *)(frame + 0x32) = *(s16 *)(frame + 0x02);
+
+            shift = *(s32 *)(self + 0x58);
+            base = *(s16 *)(self + 0x08);
+            index = ((u32)(s32)*(s16 *)(frame + 0x32) << (shift & 31))
+                  + (u32)(s32)(s16)i;
+            offset = *(s16 *)(self + base * 4 + (index << 1));
+
+            if (offset != 0) {
+                entry = self + offset * 4;
+                obj = *(u8 **)(D_005E4FB8__003D5B8C + ((entry[0] & 0x7F) << 2));
+                vt = *(u8 **)obj;
+                result = ((s32 (*)(void *, void *, void *, void *, s32))
+                          *(u32 *)(vt + 0x0C))(
+                              obj + *(s16 *)(vt + 0x08),
+                              entry, a, b, arg);
+                if (result != 0)
+                    return result;
+            }
+            ++i;
+        }
+        return 0;
+    }
+
+    *(f32 *)(frame + 0x40) = *(f32 *)(a + 0x00);
+    *(f32 *)(frame + 0x44) = *(f32 *)(a + 0x08);
+    *(f32 *)(frame + 0x50) = *(f32 *)(b + 0x00);
+    *(f32 *)(frame + 0x54) = *(f32 *)(b + 0x08);
+
+    return func_003D5E08__003D5B8C(self, frame + 0x40, frame + 0x50, 0, arg);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D5B8C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D5E08);
 

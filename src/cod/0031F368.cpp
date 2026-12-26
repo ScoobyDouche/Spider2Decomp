@@ -178,7 +178,102 @@ extern "C" void func_0031F6D4(u8 *self) {
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F6D4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 346/346 seeds, cover 0.91; arm 24/24 states, cover 0.31 (drafted by LLM) */
+extern "C" void *func_00139810__0031F788(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0031F788(s32) __asm__("func_003C7EA0");
+extern "C" void func_001395AC__0031F788(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0031F788(void *) __asm__("func_003C7EF0");
+extern "C" void func_0031FFC4__0031F788(void *, s32) __asm__("func_0031FFC4");
+extern "C" void func_00320F48__0031F788(void *) __asm__("func_00320F48");
+extern "C" void func_00320EF0__0031F788(void *) __asm__("func_00320EF0");
+
+extern "C" void func_0031F788(void *obj, void *elem)
+{
+    u8 *self = (u8 *)obj;
+    u8 *vec = self + 0xAC;
+    f32 *src = (f32 *)elem;
+    u8 *finish = *(u8 **)(vec + 0x4);
+
+    if (finish != *(u8 **)(vec + 0xC)) {
+        if (finish != 0) {
+            ((f32 *)finish)[0] = src[0];
+            ((f32 *)finish)[1] = src[1];
+            ((f32 *)finish)[2] = src[2];
+        }
+        *(u8 **)(vec + 0x4) = *(u8 **)(vec + 0x4) + 0xC;
+    } else {
+        u8 *position = finish;
+        u32 diff = (u32)position - (u32)*(u8 **)(self + 0xAC);
+        s32 oldSize = (s32)(diff * 0xAAAAAAABu) >> 2;
+        s32 len = oldSize + (oldSize != 0 ? oldSize : 1);
+        u8 *newStart = 0;
+        u8 *newFinish;
+        u8 *it;
+        u8 *start;
+        u8 *end;
+        u8 *eos;
+
+        if (len != 0) {
+            u32 size = (u32)len * 12;
+            if (size > 0x80) {
+                newStart = (u8 *)func_003C7EA0__0031F788(size);
+            } else {
+                newStart = (u8 *)func_00139810__0031F788(size);
+            }
+        }
+
+        newFinish = newStart;
+        for (it = *(u8 **)(vec + 0x0); it != position; it += 0xC) {
+            if (newFinish != 0) {
+                ((f32 *)newFinish)[0] = ((f32 *)it)[0];
+                ((f32 *)newFinish)[1] = ((f32 *)it)[1];
+                ((f32 *)newFinish)[2] = ((f32 *)it)[2];
+            }
+            newFinish += 0xC;
+        }
+
+        if (newFinish != 0) {
+            ((f32 *)newFinish)[0] = src[0];
+            ((f32 *)newFinish)[1] = src[1];
+            ((f32 *)newFinish)[2] = src[2];
+        }
+        newFinish += 0xC;
+
+        start = *(u8 **)(vec + 0x0);
+        end = *(u8 **)(vec + 0x4);
+        eos = *(u8 **)(vec + 0xC);
+        for (it = start; it != end; it += 0xC) {
+        }
+
+        if (start != 0) {
+            u32 capDiff = (u32)eos - (u32)start;
+            s32 capacity = (s32)(capDiff * 0xAAAAAAABu) >> 2;
+            u32 oldBytes = (u32)capacity * 12;
+            if (oldBytes > 0x80) {
+                func_003C7EF0__0031F788(start);
+            } else {
+                func_001395AC__0031F788(start, oldBytes);
+            }
+        }
+
+        *(u8 **)(vec + 0x0) = newStart;
+        *(u8 **)(vec + 0x4) = newFinish;
+        *(u8 **)(vec + 0xC) = newStart + (u32)len * 12;
+    }
+
+    *(u8 *)(vec + 0x3E) = 1;
+    *(u8 *)(vec + 0x3D) = 1;
+    func_0031FFC4__0031F788(self, 0);
+
+    if (*(s32 *)(self + 0x140) != 0) {
+        func_00320F48__0031F788(self);
+        func_00320EF0__0031F788(self);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_0031F788);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 156/156 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

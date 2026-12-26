@@ -2193,7 +2193,105 @@ INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043AF88);
 extern "C" void func_0043BEB8(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 448/448 seeds, cover 1.00; arm 24/24 states, cover 0.95 (drafted by LLM) */
+struct Block32 {
+    s8 b[32];
+};
+
+extern "C" s32 func_00324558__0043BEC0(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_003B239C__0043BEC0(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__0043BEC0(void *, void *) __asm__("func_003B23C4");
+
+extern "C" u8 D_00697D80__0043BEC0[] __asm__("D_00697D80");
+extern "C" u8 D_006985E0__0043BEC0[] __asm__("D_006985E0");
+extern "C" u8 D_00608B80__0043BEC0[] __asm__("D_00608B80");
+extern "C" s32 D_00608BA0__0043BEC0 __asm__("D_00608BA0");
+
+extern "C" void func_0043BEC0(void *self, s64 a1, void *obj, s64 a3, void *stream)
+{
+    u8 *s = (u8 *)self;
+    u8 *st = (u8 *)stream;
+    u8 *o;
+    u8 *vt;
+    u8 *p;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 eq;
+    volatile s8 c;
+
+    *(u8 *)(s + 0xA3) = 0;
+    *(void **)(s + 0x0) = obj;
+
+    o = (u8 *)obj;
+    vt = *(u8 **)o;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x3DC))(o + *(s16 *)(vt + 0x3D8)) != 0) {
+        u8 *r;
+        u8 *vt2;
+        o = *(u8 **)s;
+        vt = *(u8 **)o;
+        r = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))(o + *(s16 *)(vt + 0x3D8));
+        vt2 = *(u8 **)(r + 0xC);
+        ((void (*)(void *))*(u32 *)(vt2 + 0x64))(r + *(s16 *)(vt2 + 0x60));
+    }
+
+    o = *(u8 **)s;
+    vt = *(u8 **)o;
+    *(s32 *)(s + 0x8) = ((s32 (*)(void *))*(u32 *)(vt + 0x3DC))(o + *(s16 *)(vt + 0x3D8));
+
+    p = *(u8 **)(st + 0x4);
+    c = *p;
+    *(u8 **)(st + 0x4) = p + 1;
+    *(s32 *)(s + 0x4) = c;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 5; j++) {
+            if (D_00608BA0__0043BEC0 == 0) {
+                func_003B239C__0043BEC0(D_00697D80__0043BEC0);
+                if (D_006985E0__0043BEC0 != D_00697D80__0043BEC0) {
+                    func_003B23C4__0043BEC0(D_00697D80__0043BEC0, D_006985E0__0043BEC0);
+                }
+                D_00608BA0__0043BEC0 = 1;
+            }
+
+            *(Block32 *)D_00697D80__0043BEC0 = *(Block32 *)*(u8 **)(st + 0x4);
+            *(u8 **)(st + 0x4) = *(u8 **)(st + 0x4) + 0x20;
+
+            eq = 1;
+            for (k = 0; k < 4; k++) {
+                if (((u64 *)D_00697D80__0043BEC0)[k] != ((u64 *)D_006985E0__0043BEC0)[k]) {
+                    eq = 0;
+                    break;
+                }
+            }
+
+            if (eq) {
+                *(s32 *)(s + 0x44 + (j * 4 + i * 0x14)) = 0;
+            } else {
+                o = *(u8 **)s;
+                eq = 1;
+                if (*(u32 *)(o + 0x4) & 4) {
+                    for (k = 0; k < 4; k++) {
+                        if (((u64 *)D_00697D80__0043BEC0)[k] != ((u64 *)D_00608B80__0043BEC0)[k]) {
+                            eq = 0;
+                            break;
+                        }
+                    }
+                }
+                if (eq) {
+                    *(u8 **)(s + 0x44 + (j * 4 + i * 0x14)) = o;
+                } else {
+                    s32 res = func_00324558__0043BEC0(*(void **)s, D_00697D80__0043BEC0, 1);
+                    *(s32 *)(s + 0x44 + (j * 4 + i * 0x14)) = res;
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004378FC", func_0043BEC0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

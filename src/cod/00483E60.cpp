@@ -977,7 +977,129 @@ extern "C" void func_00485AA8(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 187/187 seeds, cover 0.86; arm 24/24 states, cover 0.27 (drafted by LLM) */
+extern "C" s32 func_0041023C__00485AC4(void *) __asm__("func_0041023C");
+extern "C" void *func_00464C90__00485AC4(void) __asm__("func_00464C90");
+extern "C" void *func_003C7EA0__00485AC4(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__00485AC4(s32) __asm__("func_00139810");
+extern "C" void func_003C7EF0__00485AC4(void *) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__00485AC4(void *, s32) __asm__("func_001395AC");
+extern "C" void func_0058BA2C__00485AC4(void *, void *, s32) __asm__("func_0058BA2C");
+
+extern "C" s32 func_00485AC4(s32 arg0, void *arg1)
+{
+    struct {
+        s32 unk0;
+        u32 size;
+        s32 count;
+        u8 *vec;
+        u32 *pSize;
+        u32 *pCount;
+    } f;
+    u8 *obj = (u8 *)arg1;
+    u8 *val;
+    s32 res;
+    void *src;
+
+    val = *(u8 **)(obj + 0x104) - 4;
+    *(u8 **)(obj + 0x104) = val;
+    res = func_0041023C__00485AC4(val);
+    if (res == 0) {
+        src = &f.unk0;
+    } else {
+        u8 *list = *(u8 **)((u8 *)res + 0x4C);
+        f.vec = (u8 *)func_00464C90__00485AC4();
+        if (list != 0) {
+            u8 *head = *(u8 **)(list + 4);
+            u8 *node = *(u8 **)head;
+            if (node != head) {
+                f.pSize = &f.size;
+                f.pCount = (u32 *)&f.count;
+                do {
+                    u8 *vec = f.vec;
+                    s32 *finish = *(s32 **)(vec + 4);
+                    s32 *end = *(s32 **)(vec + 0xC);
+                    s32 *data = (s32 *)(node + 8);
+                    if (finish != end) {
+                        if (finish != 0) {
+                            *finish = *data;
+                        }
+                        u8 *v = f.vec;
+                        *(u8 **)(v + 4) = *(u8 **)(v + 4) + 4;
+                    } else {
+                        s32 *position = finish;
+                        s32 bytes;
+                        s32 *newStart;
+                        u8 *first = *(u8 **)vec;
+                        f.count = 1;
+                        f.size = (s32)((u8 *)position - first) >> 2;
+                        u32 *grow = (f.size < 1) ? f.pCount : f.pSize;
+                        u32 len = f.size + *grow;
+                        if (len != 0) {
+                            bytes = len << 2;
+                            if ((u32)bytes < 0x81) {
+                                newStart = (s32 *)func_00139810__00485AC4(bytes);
+                            } else {
+                                newStart = (s32 *)func_003C7EA0__00485AC4(bytes);
+                            }
+                        } else {
+                            newStart = 0;
+                            bytes = 0;
+                        }
+                        s32 *s = *(s32 **)f.vec;
+                        s32 *d = newStart;
+                        while (s != position) {
+                            if (d != 0) {
+                                *d = *s;
+                            }
+                            s++;
+                            d++;
+                        }
+                        if (f.count == 1) {
+                            if (d != 0) {
+                                *d = *data;
+                            }
+                            d++;
+                        } else {
+                            s32 n = f.count;
+                            while (n != 0) {
+                                if (d != 0) {
+                                    *d = *data;
+                                }
+                                n--;
+                                d++;
+                            }
+                        }
+                        u8 *v = f.vec;
+                        u8 *start = *(u8 **)v;
+                        s32 cap = (s32)(*(u8 **)(v + 0xC) - start) >> 2;
+                        if (start != 0) {
+                            u32 size = cap << 2;
+                            if (size < 0x81) {
+                                func_001395AC__00485AC4(start, size);
+                            } else {
+                                func_003C7EF0__00485AC4(start);
+                            }
+                        }
+                        u8 *out = f.vec;
+                        *(s32 **)out = newStart;
+                        *(u8 **)(out + 0xC) = (u8 *)newStart + bytes;
+                        *(s32 **)(out + 4) = d;
+                    }
+                    node = *(u8 **)node;
+                } while (node != head);
+            }
+        }
+        src = &f.vec;
+    }
+    func_0058BA2C__00485AC4(*(u8 **)(obj + 0x104), src, 4);
+    *(u8 **)(obj + 0x104) = *(u8 **)(obj + 0x104) + 4;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00483E60", func_00485AC4);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

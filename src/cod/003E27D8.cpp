@@ -1,7 +1,71 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 253/253 seeds, cover 0.99; arm 24/24 states, cover 0.98 (drafted by LLM) */
+extern "C" u8 D_005E4FB8__003E27D8[] __asm__("D_005E4FB8");
+extern "C" f32 D_00661430__003E27D8 __asm__("D_00661430");
+
+struct PackedFloat_003E27D8 {
+    f32 value;
+} __attribute__((packed));
+
+extern "C" s32 func_003E27D8(s32 unused, u8 *p, u8 *a, u8 *b, s32 arg)
+{
+    s32 index = *(u8 *)(p + 1) * 4;
+    f32 high = *(f32 *)(b + index);
+    f32 low = *(f32 *)(a + index);
+    f32 temp;
+    f32 epsilon;
+    s32 first = 0;
+    s32 second = 0;
+    s32 third = 0;
+    s32 offset;
+    u8 *child;
+    u8 *obj;
+    u8 *vt;
+
+    if (high < low) {
+        temp = low;
+        low = high;
+        high = temp;
+    }
+
+    epsilon = D_00661430__003E27D8;
+
+    if (low < ((PackedFloat_003E27D8 *)(p + 8))->value + epsilon) {
+        child = p + 0xC;
+        obj = *(u8 **)(D_005E4FB8__003E27D8 + (*(u8 *)child & 0x7F) * 4);
+        vt = *(u8 **)obj;
+        first = ((s32 (*)(void *, u8 *, u8 *, u8 *, s32))*(u32 *)(vt + 0xC))(
+            obj + *(s16 *)(vt + 8), child, a, b, arg);
+    }
+
+    if (((PackedFloat_003E27D8 *)(p + 8))->value - epsilon < high) {
+        offset = (s16)(*(u8 *)(p + 2) | (*(u8 *)(p + 3) << 8));
+        if (offset != 0) {
+            child = p + offset * 4;
+            obj = *(u8 **)(D_005E4FB8__003E27D8 + (*(u8 *)child & 0x7F) * 4);
+            vt = *(u8 **)obj;
+            second = ((s32 (*)(void *, u8 *, u8 *, u8 *, s32))*(u32 *)(vt + 0xC))(
+                obj + *(s16 *)(vt + 8), child, a, b, arg);
+        }
+    }
+
+    offset = (s16)(*(u8 *)(p + 4) | (*(u8 *)(p + 5) << 8));
+    if (offset != 0) {
+        child = p + offset * 4;
+        obj = *(u8 **)(D_005E4FB8__003E27D8 + (*(u8 *)child & 0x7F) * 4);
+        vt = *(u8 **)obj;
+        third = ((s32 (*)(void *, u8 *, u8 *, u8 *, s32))*(u32 *)(vt + 0xC))(
+            obj + *(s16 *)(vt + 8), child, a, b, arg);
+    }
+
+    return first | second | third;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E27D8", func_003E27D8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 245/245 seeds, cover 1.00; arm 24/24 states, cover 1.00 */

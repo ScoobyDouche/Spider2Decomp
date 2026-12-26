@@ -476,7 +476,101 @@ INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE284);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EE8B8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 355/355 seeds, cover 0.98; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" f32 D_00661C68__003EF1F4 __asm__("D_00661C68");
+extern "C" f32 D_00661C6C__003EF1F4 __asm__("D_00661C6C");
+extern "C" f32 D_00661C70__003EF1F4 __asm__("D_00661C70");
+extern "C" f32 func_00584220__003EF1F4(f32) __asm__("func_00584220");
+extern "C" void func_003EF6A0__003EF1F4(void *, s32) __asm__("func_003EF6A0");
+
+extern "C" f32 *func_003EF1F4(f32 *out, u8 *obj, f32 *pos, f32 dt)
+{
+    f32 delta[4];
+    f32 dir[4];
+    u8 *e = obj + 0x184;
+    s32 i = 0;
+    f32 zero = 0.0f;
+    f32 eps = D_00661C68__003EF1F4;
+    f32 one = D_00661C6C__003EF1F4;
+
+    do {
+        if (*(s8 *)(e + 0x1A) != 0) {
+            f32 lim = D_00661C6C__003EF1F4;
+            f32 period = EE_DIV(lim, *(f32 *)(e + 0x4));
+            f32 angle = EE_DIV(*(f32 *)(e + 0xC), period) * D_00661C70__003EF1F4;
+            f32 wave = func_00584220__003EF1F4(angle + angle);
+            f32 amp = *(f32 *)(e + 0x0) * wave;
+            f32 fadeIn = *(f32 *)(e + 0x10);
+            f32 t;
+
+            if (eps < fadeIn && *(f32 *)(e + 0xC) < fadeIn) {
+                t = EE_DIV(*(f32 *)(e + 0xC), fadeIn);
+                if (lim < t) {
+                    t = lim;
+                }
+                if (t < zero) {
+                    t = 0.0f;
+                }
+                amp = amp * t;
+            } else {
+                f32 fadeOut = *(f32 *)(e + 0x14);
+                if (eps < fadeOut) {
+                    f32 start = *(f32 *)(e + 0x10) + *(f32 *)(e + 0x8);
+                    f32 cur = *(f32 *)(e + 0xC);
+                    if (start < cur) {
+                        t = one - EE_DIV(cur - start, fadeOut);
+                        if (one < t) {
+                            t = D_00661C6C__003EF1F4;
+                        }
+                        if (t < zero) {
+                            t = 0.0f;
+                        }
+                        amp = amp * t;
+                    }
+                }
+            }
+
+            dir[0] = 0.0f;
+            dir[1] = one;
+            dir[2] = 0.0f;
+
+            {
+                f32 x = pos[0];
+                f32 y = pos[1];
+                f32 z = pos[2];
+                delta[0] = dir[0] * amp;
+                delta[1] = dir[1] * amp;
+                delta[2] = zero;
+                x = x + delta[0];
+                pos[2] = z;
+                y = y + delta[1];
+                pos[0] = x;
+                pos[1] = y;
+            }
+
+            {
+                f32 end = *(f32 *)(e + 0x10) + *(f32 *)(e + 0x8);
+                f32 time = *(f32 *)(e + 0xC) + dt;
+                end = end + *(f32 *)(e + 0x14);
+                *(f32 *)(e + 0xC) = time;
+                if (end <= time) {
+                    func_003EF6A0__003EF1F4(e, *(u16 *)(e + 0x18));
+                }
+            }
+        }
+        i++;
+        e += 0x1C;
+    } while (i < 4);
+
+    out[0] = pos[0];
+    out[1] = pos[1];
+    out[2] = pos[2];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EDDF8", func_003EF1F4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 220/220 seeds, cover 0.69; arm 24/24 states, cover 0.69 */

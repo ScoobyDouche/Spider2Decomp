@@ -451,9 +451,158 @@ extern "C" void func_00139E28(u8 *p, u32 count)
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_00139E28);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013A000);
+#ifdef NON_MATCHING
+/* equivalent: eq 276/276 seeds, cover 0.98; arm 24/24 states, cover 0.40 (drafted by LLM) */
+extern "C" void func_001395AC__0013A000(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0013A000(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0013A000(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0013A000(void *, s32) __asm__("func_003C7EF0");
 
+extern "C" u32 func_0013A000(u8 *p, u32 count)
+{
+    u8 *begin = *(u8 **)(p + 0x0);
+    u32 limit = *(u32 *)(p + 0xC);
+    s32 capacity = (s32)((limit - (u32)begin) * 0xCCCCCCCDU) >> 2;
+
+    if ((u32)capacity >= count)
+        return 0;
+
+    u8 *end = *(u8 **)(p + 0x4);
+    s32 size = (s32)(((u32)end - (u32)begin) * 0xCCCCCCCDU) >> 2;
+    u32 bytes = count * 0x14U;
+    u8 *buffer;
+
+    if (begin != 0) {
+        if (count == 0)
+            buffer = 0;
+        else if (bytes < 0x81U)
+            buffer = (u8 *)func_00139810__0013A000((s32)bytes);
+        else
+            buffer = (u8 *)func_003C7EA0__0013A000((s32)bytes);
+
+        u8 *src = begin;
+        u8 *dst = buffer;
+
+        while (src != end) {
+            if (dst != 0) {
+                *(s32 *)(dst + 0x0) = *(s32 *)(src + 0x0);
+                *(f32 *)(dst + 0x4) = *(f32 *)(src + 0x4);
+                *(f32 *)(dst + 0x8) = *(f32 *)(src + 0x8);
+                *(f32 *)(dst + 0xC) = *(f32 *)(src + 0xC);
+                *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+            }
+            src = (u8 *)((u32)src + 0x14U);
+            dst = (u8 *)((u32)dst + 0x14U);
+        }
+
+        begin = *(u8 **)(p + 0x0);
+        end = *(u8 **)(p + 0x4);
+        limit = *(u32 *)(p + 0xC);
+
+        u8 *it = begin;
+        while (it != end)
+            it = (u8 *)((u32)it + 0x14U);
+
+        capacity = (s32)((limit - (u32)begin) * 0xCCCCCCCDU) >> 2;
+
+        if (begin != 0) {
+            u32 oldBytes = (u32)capacity * 0x14U;
+            if (oldBytes < 0x81U)
+                func_001395AC__0013A000(begin, (s32)oldBytes);
+            else
+                func_003C7EF0__0013A000(begin, (s32)oldBytes);
+        }
+    } else {
+        if (count == 0)
+            buffer = 0;
+        else if (bytes < 0x81U)
+            buffer = (u8 *)func_00139810__0013A000((s32)bytes);
+        else
+            buffer = (u8 *)func_003C7EA0__0013A000((s32)bytes);
+    }
+
+    *(u8 **)(p + 0x0) = buffer;
+    *(u32 *)(p + 0xC) = (u32)buffer + count * 0x14U;
+    u32 newEnd = (u32)buffer + (u32)size * 0x14U;
+    *(u32 *)(p + 0x4) = newEnd;
+    return newEnd;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013A000);
+#endif
+
+#ifdef NON_MATCHING
+/* equivalent: eq 226/226 seeds, cover 0.92; arm 24/24 states, cover 0.42 (drafted by LLM) */
+extern "C" void func_001395AC__0013A1F8(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0013A1F8(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__0013A1F8(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0013A1F8(void *, s32) __asm__("func_003C7EF0");
+
+extern "C" u8 *func_0013A1F8(u8 *p, u32 count)
+{
+    u8 *limit = *(u8 **)(p + 0x0C);
+    u8 *begin = *(u8 **)(p + 0x00);
+    s32 capacity = (s32)(((u32)limit - (u32)begin) * 0xAAAAAAABU) >> 2;
+
+    if ((u32)capacity >= count)
+        return 0;
+
+    u8 *end = *(u8 **)(p + 0x04);
+    s32 size = (s32)(((u32)end - (u32)begin) * 0xAAAAAAABU) >> 2;
+    u32 bytes = count * 12U;
+    u8 *data;
+
+    if (count == 0)
+        data = 0;
+    else if (bytes < 0x81U)
+        data = (u8 *)func_00139810__0013A1F8((s32)bytes);
+    else
+        data = (u8 *)func_003C7EA0__0013A1F8((s32)bytes);
+
+    if (begin != 0) {
+        u8 *src = begin;
+        u8 *dst = data;
+
+        while (src != end) {
+            if (dst != 0) {
+                s32 a = *(s32 *)(src + 0x00);
+                s32 b = *(s32 *)(src + 0x04);
+                s32 c = *(s32 *)(src + 0x08);
+                *(s32 *)(dst + 0x00) = a;
+                *(s32 *)(dst + 0x04) = b;
+                *(s32 *)(dst + 0x08) = c;
+            }
+            src = (u8 *)((u32)src + 12U);
+            dst = (u8 *)((u32)dst + 12U);
+        }
+
+        begin = *(u8 **)(p + 0x00);
+        end = *(u8 **)(p + 0x04);
+        limit = *(u8 **)(p + 0x0C);
+
+        for (src = begin; src != end; src = (u8 *)((u32)src + 12U)) {
+        }
+
+        capacity = (s32)(((u32)limit - (u32)begin) * 0xAAAAAAABU) >> 2;
+
+        if (begin != 0) {
+            u32 oldBytes = (u32)capacity * 12U;
+            if (oldBytes < 0x81U)
+                func_001395AC__0013A1F8(begin, (s32)oldBytes);
+            else
+                func_003C7EF0__0013A1F8(begin, (s32)oldBytes);
+        }
+    }
+
+    *(u8 **)(p + 0x00) = data;
+    *(u8 **)(p + 0x0C) = (u8 *)((u32)data + bytes);
+    u8 *newEnd = (u8 *)((u32)data + (u32)size * 12U);
+    *(u8 **)(p + 0x04) = newEnd;
+    return newEnd;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001392F0", func_0013A1F8);
+#endif
 
 /* m2c --context */
 extern "C" void func_001395AC__0013A3D0(void *, s32) __asm__("func_001395AC");

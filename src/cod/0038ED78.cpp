@@ -3842,7 +3842,118 @@ extern "C" void func_0039571C(Unk0039571C_0* a4) {
     a4->f8 = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 415/415 seeds, cover 0.86; arm 24/24 states, cover 0.28 (drafted by LLM) */
+struct Elem_00395724 {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    f32 e;
+    u8 f;
+};
+
+struct Vec_00395724 {
+    Elem_00395724 *start;
+    Elem_00395724 *finish;
+    s32 unk8;
+    Elem_00395724 *end;
+};
+
+extern "C" void func_001395AC__00395724(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__00395724(s32) __asm__("func_00139810");
+extern "C" void func_003956E8__00395724(void *, s32) __asm__("func_003956E8");
+extern "C" void func_0039571C__00395724(void *) __asm__("func_0039571C");
+extern "C" void *func_003C7EA0__00395724(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__00395724(void *) __asm__("func_003C7EF0");
+
+extern "C" void func_00395724(void *self, void *value)
+{
+    Vec_00395724 *vec = (Vec_00395724 *)((u8 *)self + 0xF0);
+    Elem_00395724 *x = (Elem_00395724 *)value;
+    Elem_00395724 *position = vec->finish;
+
+    if (position != vec->end) {
+        if (position) {
+            position->a = x->a;
+            position->b = x->b;
+            position->c = x->c;
+            position->d = x->d;
+            position->e = x->e;
+            position->f = x->f;
+        }
+        vec->finish = vec->finish + 1;
+    } else {
+        s32 oldSize = position - vec->start;
+        s32 len = oldSize + (oldSize != 0 ? oldSize : 1);
+        Elem_00395724 *newStart;
+        Elem_00395724 *src;
+        Elem_00395724 *dst;
+        Elem_00395724 *it;
+        Elem_00395724 *last;
+        Elem_00395724 *oldStart;
+        s32 capacity;
+
+        if (len != 0) {
+            u32 bytes = len * 0x18;
+            if (bytes > 0x80) {
+                newStart = (Elem_00395724 *)func_003C7EA0__00395724(bytes);
+            } else {
+                newStart = (Elem_00395724 *)func_00139810__00395724(bytes);
+            }
+        } else {
+            newStart = 0;
+        }
+
+        dst = newStart;
+        for (src = vec->start; src != position; src++, dst++) {
+            if (dst) {
+                dst->a = src->a;
+                dst->b = src->b;
+                dst->c = src->c;
+                dst->d = src->d;
+                dst->e = src->e;
+                dst->f = src->f;
+            }
+        }
+
+        if (dst) {
+            dst->a = x->a;
+            dst->b = x->b;
+            dst->c = x->c;
+            dst->d = x->d;
+            dst->e = x->e;
+            dst->f = x->f;
+        }
+        dst++;
+
+        last = vec->finish;
+        for (it = vec->start; it != last; it++) {
+            func_003956E8__00395724(it, 2);
+        }
+
+        oldStart = vec->start;
+        capacity = vec->end - oldStart;
+        if (oldStart) {
+            u32 bytes = capacity * 0x18;
+            if (bytes > 0x80) {
+                func_003C7EF0__00395724(oldStart);
+            } else {
+                func_001395AC__00395724(oldStart, bytes);
+            }
+        }
+
+        vec->start = newStart;
+        vec->finish = dst;
+        vec->end = newStart + len;
+    }
+
+    func_0039571C__00395724((u8 *)vec->finish - 0x18);
+    *(s32 *)((u8 *)vec->finish - 8) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ED78", func_00395724);
+#endif
 
 extern "C" M2C_UNK func_003956E8__ext(s32, M2C_UNK) __asm__("func_003956E8");
 

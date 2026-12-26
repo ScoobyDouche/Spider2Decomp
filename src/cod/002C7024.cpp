@@ -117,4 +117,100 @@ extern "C" void func_002C8E9C(void *arg0, f32 fparg0) {
     if (M2C_FIELD(arg0, s8 *, 0x7CD) != 0) M2C_FIELD(arg0, f32 *, 0x4C) = 4.506f; else M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 337/337 seeds, cover 1.00; arm 24/24 states, cover 0.46 (drafted by LLM) */
+extern "C" u8 *func_004100D4__002C8EE4(void *) __asm__("func_004100D4");
+extern "C" void func_0030CE74__002C8EE4(void *, void *) __asm__("func_0030CE74");
+extern "C" s32 func_00103228__002C8EE4(void *) __asm__("func_00103228");
+extern "C" void func_00308AFC__002C8EE4(void *, s32, s32, s32) __asm__("func_00308AFC");
+extern "C" void func_00303644__002C8EE4(void *, s32) __asm__("func_00303644");
+extern "C" s32 func_0058E6C8__002C8EE4() __asm__("func_0058E6C8");
+extern "C" f32 D_00644CA4__002C8EE4 __asm__("D_00644CA4");
+extern "C" f32 D_00644CA8__002C8EE4 __asm__("D_00644CA8");
+extern "C" f32 D_00644CAC__002C8EE4 __asm__("D_00644CAC");
+extern "C" f32 D_00644CB0__002C8EE4 __asm__("D_00644CB0");
+extern "C" u8 D_00684228__002C8EE4[] __asm__("D_00684228");
+
+extern "C" void func_002C8EE4(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *selfvt;
+    u8 *part;
+    f32 vec[3];
+    f32 scale;
+    f32 one;
+    f32 pi;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 result;
+
+    obj = func_004100D4__002C8EE4(self + 0x6A8);
+    if (obj == 0)
+        return;
+
+    func_0030CE74__002C8EE4(obj, 0);
+
+    vt = *(u8 **)obj;
+    result = ((s32 (*)(void *))*(u32 *)(vt + 0x84))
+        (obj + *(s16 *)(vt + 0x80));
+    selfvt = *(u8 **)(self + 0x10);
+
+    if (result && (*(s32 *)(obj + 0x4) & 0x200)) {
+        part = ((u8 *(*)(void *))*(u32 *)(selfvt + 0x64))
+            (self + *(s16 *)(selfvt + 0x60));
+        result = func_00103228__002C8EE4(part);
+        func_00308AFC__002C8EE4(obj, 0, 0, result ^ 1);
+
+        if (*(s8 *)(obj + 0xF6)) {
+            vt = *(u8 **)obj;
+            part = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                (obj + *(s16 *)(vt + 0x230));
+            func_00303644__002C8EE4(part, 1);
+
+            vt = *(u8 **)obj;
+            part = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                (obj + *(s16 *)(vt + 0x230));
+
+            vt = *(u8 **)part;
+            vec[1] = D_00644CA4__002C8EE4;
+            vec[0] = 0.0f;
+            vec[2] = 0.0f;
+            ((void (*)(void *, f32 *, s32, void *, s32))*(u32 *)(vt + 0x64))
+                (part + *(s16 *)(vt + 0x60), vec, 1, D_00684228__002C8EE4, 0);
+
+            if (*(s8 *)(obj + 0xF1)) {
+                vt = *(u8 **)obj;
+                scale = D_00644CA8__002C8EE4;
+                one = D_00644CAC__002C8EE4;
+                pi = D_00644CB0__002C8EE4;
+                part = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                    (obj + *(s16 *)(vt + 0x230));
+
+                x = ((f32)func_0058E6C8__002C8EE4() * scale - one) * pi;
+                y = ((f32)func_0058E6C8__002C8EE4() * scale - one) * pi;
+                z = ((f32)func_0058E6C8__002C8EE4() * scale - one) * pi;
+
+                vec[1] = y;
+                vec[0] = x;
+                vec[2] = z;
+                *(f32 *)(part + 0x2C) = x;
+                *(f32 *)(part + 0x30) = vec[1];
+                *(f32 *)(part + 0x34) = vec[2];
+            }
+        }
+        selfvt = *(u8 **)(self + 0x10);
+    }
+
+    *(s32 *)(self + 0x6A8) = 0;
+    part = ((u8 *(*)(void *))*(u32 *)(selfvt + 0x6C))
+        (self + *(s16 *)(selfvt + 0x68));
+    vt = *(u8 **)part;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x474))
+        (part + *(s16 *)(vt + 0x470), 0xC);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002C7024", func_002C8EE4);
+#endif

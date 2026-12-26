@@ -1,6 +1,132 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 220/220 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" u8 *D_0060A954__0049E484 __asm__("D_0060A954");
+extern "C" u8 D_005CB650__0049E484[] __asm__("D_005CB650");
+extern "C" u8 D_005CC3C0__0049E484[] __asm__("D_005CC3C0");
+extern "C" s32 D_006093E0__0049E484 __asm__("D_006093E0");
+extern "C" f32 D_00672660__0049E484[] __asm__("D_00672660");
+
+struct Pair_0049E484 {
+    s64 a;
+    s64 b;
+};
+
+union Vec_0049E484 {
+    f32 f[4];
+    s32 i[4];
+};
+
+extern "C" void func_0049E484(u8 *obj, u8 **pp) {
+    Vec_0049E484 v;
+    u8 *start;
+    u8 *p;
+    u8 *q;
+    u8 *dst;
+    Pair_0049E484 *src;
+    s32 i;
+    s32 idx;
+    u64 mask;
+    f32 val;
+    u32 n;
+    u32 count;
+    u32 addr;
+
+    if (D_0060A954__0049E484 != D_005CB650__0049E484) {
+        D_0060A954__0049E484 = D_005CB650__0049E484;
+        *(u32 *)(*pp) = ((u32)(D_005CC3C0__0049E484 - D_005CB650__0049E484) >> 4) | 0x30000000;
+        *(u8 **)(*pp + 4) = D_005CB650__0049E484;
+        *(s32 *)(*pp + 8) = 0;
+        *(s32 *)(*pp + 0xC) = 0;
+        *pp = *pp + 0x10;
+    }
+
+    start = *pp;
+    *pp = start + 0x10;
+    *(s32 *)(start + 0x10) = 0;
+    *pp = start + 0x14;
+    *(s32 *)(start + 0x14) = 0;
+    *pp = start + 0x18;
+    *(s32 *)(start + 0x18) = 0x1000101;
+    *pp = start + 0x1C;
+    *(s32 *)(start + 0x1C) = 0x11000000;
+    *pp = start + 0x20;
+
+    src = *(Pair_0049E484 **)(obj + 8);
+    *(s32 *)(start + 0x20) = 0;
+    *(s32 *)(start + 0x24) = 0;
+    *(s32 *)(start + 0x28) = 0;
+    *(s32 *)(start + 0x2C) = 0x6C04002A;
+
+    p = *pp;
+    *pp = p + 0x10;
+    *(Pair_0049E484 *)(p + 0x10) = src[0];
+    *(Pair_0049E484 *)(p + 0x20) = src[1];
+    *(Pair_0049E484 *)(p + 0x30) = src[2];
+    *(Pair_0049E484 *)(p + 0x40) = src[3];
+    *pp = p + 0x50;
+
+    q = *(u8 **)(*(u8 **)(obj + 8) + 0x50);
+    idx = D_006093E0__0049E484;
+    val = 0.0f;
+    mask = (u64)(s64)(s32)(1 << idx);
+    if ((*(u64 *)q & mask) == mask) {
+        val = *(f32 *)(*(u8 **)(q + idx * 4 + 8));
+    }
+
+    v.f[1] = val;
+    v.i[2] = 0;
+    v.i[3] = 0;
+    v.f[0] = D_00672660__0049E484[0] - val;
+
+    *(s32 *)(p + 0x50) = 0x6C01402E;
+    dst = p + 0x54;
+    for (i = 0; i < 4; i++) {
+        *(s32 *)dst = v.i[i];
+        dst += 4;
+    }
+    *pp = dst;
+    *(s32 *)dst = 0x14000000;
+    *pp = dst + 4;
+
+    while ((u32)*pp & 0xF) {
+        u8 *w = *pp;
+        *(s32 *)w = 0;
+        *pp = w + 4;
+    }
+
+    n = ((u32)(*pp - start) >> 4) - 1;
+    if (n != 0) {
+        *(u64 *)(start + 8) = 0;
+        *(u64 *)start = (u64)n | 0x10000000;
+    } else {
+        *pp = start;
+    }
+
+    q = *(u8 **)(obj + 0xC);
+    count = *(u32 *)(q + 4);
+    addr = *(u32 *)q;
+    while (count != 0) {
+        u8 *t = *pp;
+        u32 chunk = 0x7FFF;
+        if (!(0x7FFF < count)) {
+            chunk = count;
+        }
+        *(u32 *)t = chunk | 0x30000000;
+        count -= chunk;
+        *(u32 *)(*pp + 4) = addr;
+        addr += chunk << 4;
+        *(s32 *)(*pp + 8) = 0;
+        *(s32 *)(*pp + 0xC) = 0;
+        *pp = *pp + 0x10;
+    }
+
+    *(s32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049E484);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0049E484", D_00672668);
 

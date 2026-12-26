@@ -1242,7 +1242,87 @@ INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525808);
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525AEC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 289/289 seeds, cover 1.00; arm 24/24 states, cover 0.18 (drafted by LLM) */
+extern "C" s32 func_005081B0__00525D7C(void) __asm__("func_005081B0");
+extern "C" u8 *func_005044A4__00525D7C(u8 *) __asm__("func_005044A4");
+extern "C" void func_0050B69C__00525D7C(void *, s32, s32, s64, s32, s32, s32) __asm__("func_0050B69C");
+extern "C" s32 func_00526374__00525D7C(void) __asm__("func_00526374");
+extern "C" void func_00525AEC__00525D7C(s32, s32, s32) __asm__("func_00525AEC");
+extern "C" u8 *volatile D_00612358__00525D7C __asm__("D_00612358");
+extern "C" volatile s32 D_00612360__00525D7C __asm__("D_00612360");
+extern "C" volatile s32 D_00612364__00525D7C __asm__("D_00612364");
+
+extern "C" void func_00525D7C(void)
+{
+    s32 packet;
+    s32 count = 0;
+    u8 *obj;
+    u8 *data;
+    u8 *p;
+    u32 flags;
+    u16 width;
+
+    packet = func_005081B0__00525D7C();
+
+    if (D_00612364__00525D7C == 0)
+        return;
+
+    obj = D_00612358__00525D7C;
+    if (*(s32 *)(obj + 0x3C) == 0)
+        return;
+
+    data = func_005044A4__00525D7C(obj);
+    obj = D_00612358__00525D7C;
+
+    if (*(s32 *)(obj + 0x38) != 0) {
+        *(volatile u32 *)0x1000A020 = 0;
+        *(volatile u32 *)0x1000A010 = 0;
+        *(volatile u32 *)0x1000A030 = (u32)packet & 0x0FFFFFFF;
+
+        width = *(u16 *)(data + 0x5E);
+        func_0050B69C__00525D7C(&packet, *(u16 *)(data + 0x14), width >> 6,
+                      *(s32 *)(obj + 0x10), width,
+                      *(u16 *)(data + 0x60), 1);
+
+        p = (u8 *)packet;
+        *(s64 *)p = 0x70000000;
+        p += 8;
+        packet = (s32)p;
+        *(s64 *)p = 0;
+        packet = (s32)(p + 8);
+        *(volatile u32 *)0x1000A000 = 0x105;
+        return;
+    }
+
+    D_00612360__00525D7C = 0;
+    flags = (u32)func_00526374__00525D7C();
+    *(volatile u32 *)0x10002010 = (flags & 0xFFFFFFFB) << 16;
+    *(volatile u32 *)0x10002000 = 0x10010000 | (((flags >> 2) & 1) << 24);
+    D_00612364__00525D7C = 0;
+    *(volatile u32 *)0x1000E000 = 0xB1;
+
+    obj = D_00612358__00525D7C;
+    func_00525AEC__00525D7C(*(s32 *)(obj + 0x10), packet, *(s32 *)(data + 0x14));
+
+    for (;;) {
+        obj = D_00612358__00525D7C;
+        if (D_00612360__00525D7C == *(volatile s32 *)(obj + 0x04) &&
+            (*(volatile u32 *)0x1000A000 & 0x100) == 0)
+            break;
+        if (count > 0x1FFFF)
+            break;
+        ++count;
+    }
+
+    if (count == 0x20000)
+        *(s32 *)(D_00612358__00525D7C + 0xB0) = -1;
+
+    *(volatile u32 *)0x1000E000 = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525D7C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525F68);
 

@@ -3327,7 +3327,151 @@ extern "C" void func_005763FC(void *arg0) {
     D_00621040__005763FC = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 375/375 seeds, cover 0.99; arm 24/24 states, cover 0.26 (drafted by LLM) */
+extern "C" s32 func_00576248__0057644C(void *) __asm__("func_00576248");
+extern "C" void func_0058BA2C__0057644C(void *, void *, s32) __asm__("func_0058BA2C");
+extern "C" void func_005762C8__0057644C(void *) __asm__("func_005762C8");
+extern "C" s32 func_00576CB8__0057644C() __asm__("func_00576CB8");
+extern "C" void func_00576070__0057644C(void *, s32) __asm__("func_00576070");
+extern "C" s32 D_00621044__0057644C __asm__("D_00621044");
+
+extern "C" void func_0057644C__def(void *arg0, s32, s32, u32 arg3) __asm__("func_0057644C");
+extern "C" void func_0057644C__def(void *arg0, s32, s32, u32 arg3)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *sub = obj + 0x2408;
+    u8 *ring = obj + 0x242C;
+    u8 *data = obj + 0x2434;
+    s32 changed = 0;
+    s32 i;
+    s32 j;
+    u32 remaining = arg3;
+
+    if (func_00576248__0057644C(sub) == 3) {
+        u8 *dst = *(u8 **)(obj + 0x2404);
+        u8 *old = *(u8 **)(obj + 0x2400);
+        changed = 1;
+        *(u8 **)(obj + 0x2404) = old;
+        *(u8 **)(obj + 0x2400) = dst;
+        func_0058BA2C__0057644C(dst, *(u8 **)(sub + 0x18), 0x1100);
+        func_005762C8__0057644C(sub);
+    }
+
+    if (func_00576248__0057644C(sub) == 0) {
+        u32 now = (u32)func_00576CB8__0057644C();
+        if (now - (u32)D_00621044__0057644C >= 0x10U) {
+            D_00621044__0057644C = func_00576CB8__0057644C();
+            func_00576070__0057644C(sub, 0x1021);
+        }
+    }
+
+    if (!changed)
+        return;
+
+    for (i = 0; i < 16; i++) {
+        if (*(s32 *)(obj + 0x10C + i * 0x10) == 0)
+            continue;
+
+        for (j = 0; j < 4; j++) {
+            u8 *entry = *(u8 **)(obj + 0x2400) + i * 0x110 + j * 0x40 + 0x10;
+
+            if (*(u8 *)(entry + 0x34) != 0) {
+                u32 head = (u32)*(s32 *)(ring + 0);
+                s32 key;
+                u32 first;
+                u32 index;
+                u32 count;
+                u32 found;
+                u8 *cursor;
+
+                remaining = (u32)*(s32 *)(ring + 4);
+                key = *(s32 *)(entry + 0);
+                first = 0x10U - head;
+                if (first >= remaining)
+                    first = remaining;
+
+                index = 0;
+                cursor = data + (head << 2);
+                while (index < first) {
+                    if (*(s32 *)cursor == key) {
+                        count = (u32)*(s32 *)(ring + 4);
+                        found = index;
+                        goto search_done;
+                    }
+                    index++;
+                    cursor += 4;
+                }
+
+                count = (u32)*(s32 *)(ring + 4);
+                found = 0xFFFFFFFFU;
+                if (index < remaining) {
+                    cursor = data - (first << 2) + (index << 2);
+                    do {
+                        if (*(s32 *)cursor == key) {
+                            found = index;
+                            break;
+                        }
+                        index++;
+                        cursor += 4;
+                    } while (index < remaining);
+                }
+
+            search_done:
+                if (found < count) {
+                    u32 last = count - 1;
+                    *(s32 *)(ring + 4) = (s32)last;
+
+                    if (found != last) {
+                        u32 start = (u32)*(s32 *)(ring + 0);
+                        if (found == 0) {
+                            start++;
+                            *(s32 *)(ring + 0) = (s32)start;
+                            if (start == 0x10)
+                                *(s32 *)(ring + 0) = 0;
+                        } else {
+                            u32 pos = found + start;
+                            remaining = last - found;
+                            if (pos >= 0x10)
+                                pos -= 0x10;
+
+                            while (remaining != 0) {
+                                u8 *dst = data + (pos << 2);
+                                remaining--;
+                                pos++;
+                                if (pos == 0x10)
+                                    pos = 0;
+                                *(s32 *)dst = *(s32 *)(data + (pos << 2));
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (*(u8 *)(entry + 0x35) != 0) {
+                s32 key = *(s32 *)(entry + 0);
+                u32 fn = *(u32 *)(entry + 0x0C);
+
+                if (fn != 0 && key >= 0) {
+                    s32 type;
+                    if (*(u8 *)(entry + 0x38) != 0)
+                        type = 2;
+                    else if (*(u8 *)(entry + 0x39) != 0)
+                        type = 3;
+                    else
+                        type = *(u8 *)(entry + 0x37) != 0;
+
+                    ((void (*)(s32, s32, s32, u32))fn)(
+                        type, *(s32 *)(entry + 0),
+                        *(s32 *)(entry + 0x30), remaining);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057644C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 96/96 seeds, cover 1.00 */

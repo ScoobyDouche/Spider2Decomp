@@ -1773,7 +1773,101 @@ extern "C" void func_003846E8(void *arg0, s32 arg1) {
     ((func_003846E8_V6 *)temp_6_6)->f(arg1);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 331/331 seeds, cover 0.96; arm 24/24 states, cover 0.86 (drafted by LLM) */
+extern "C" void func_00384EA4__003847B8(void *, void *) __asm__("func_00384EA4");
+extern "C" void func_00384B68__003847B8(void *, f32) __asm__("func_00384B68");
+extern "C" f32 func_00374C28__003847B8(void) __asm__("func_00374C28");
+extern "C" f32 func_00374C38__003847B8(void) __asm__("func_00374C38");
+extern "C" f32 func_00374C48__003847B8(void) __asm__("func_00374C48");
+extern "C" u8 *D_00605CB0__003847B8 __asm__("D_00605CB0");
+
+extern "C" void func_003847B8(u8 *self, f32 x, f32 y)
+{
+    f32 pos[2];
+    u8 *obj;
+    u8 *vt;
+    f32 nx;
+    f32 ny;
+
+    pos[0] = x;
+    pos[1] = y;
+    func_00384EA4__003847B8(self, pos);
+
+    if ((u32)(*(s32 *)(self + 0x24) - 1) < 2) {
+        f32 dx = x - 320.0f;
+        f32 dy = 240.0f - y;
+        f32 angle = 0.0f;
+
+        if (!(dx == 0.0f && dy == 0.0f)) {
+            f32 c = EE_DIV(dy, EE_SQRT(dx * dx + dy * dy));
+
+            if (1.0f < c) {
+                angle = 0.0f;
+            } else if (c < -1.0f) {
+                angle = 3.141592741f;
+            } else {
+                s32 idx = (s32)(c * 3071.0f);
+                f32 v;
+
+                if (c < 0.0f) {
+                    v = -*(f32 *)(D_00605CB0__003847B8 - (idx << 2));
+                } else {
+                    v = *(f32 *)(D_00605CB0__003847B8 + (idx << 2));
+                }
+                angle = __builtin_fabsf(v - 1.570796371f);
+            }
+            if (dx < 0.0f) {
+                angle = -angle;
+            }
+        }
+        func_00384B68__003847B8(self, angle);
+    }
+
+    nx = x;
+    obj = *(u8 **)self;
+    ny = y - 16.0f;
+    vt = (u8 *)*(u32 *)(obj + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0), 0x400);
+
+    if (x - 16.0f < func_00374C28__003847B8()) {
+        obj = *(u8 **)self;
+        nx = x + 16.0f;
+        ny = y;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0), 0x200);
+        obj = *(u8 **)self;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), 0x10);
+    } else if (func_00374C38__003847B8() < x + 16.0f) {
+        obj = *(u8 **)self;
+        nx = x - 16.0f;
+        ny = y;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0), 0x200);
+        obj = *(u8 **)self;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), 0x40);
+    } else {
+        obj = *(u8 **)self;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98), 0x20);
+    }
+
+    if (y - 16.0f < func_00374C48__003847B8()) {
+        obj = *(u8 **)self;
+        ny = y + 16.0f;
+        vt = (u8 *)*(u32 *)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0), 0x100);
+    }
+
+    obj = *(u8 **)self;
+    vt = (u8 *)*(u32 *)(obj + 0x4C);
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0xFC))(obj + *(s16 *)(vt + 0xF8), nx, ny);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00380EBC", func_003847B8);
+#endif
 
 extern "C" s32 func_00384AA0(s32 arg0) {
     return arg0 != 0xA;

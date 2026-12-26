@@ -105,7 +105,121 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00492B94", D_0067235C);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00492B94", D_00672368);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 252/252 seeds, cover 0.94; arm 24/24 states, cover 0.94 (drafted by LLM) */
+extern "C" u8 D_005E5B20__00492E38[] __asm__("D_005E5B20");
+extern "C" u8 D_006091C0__00492E38[] __asm__("D_006091C0");
+extern "C" u8 D_006091D0__00492E38[] __asm__("D_006091D0");
+extern "C" u8 D_006091E0__00492E38[] __asm__("D_006091E0");
+extern "C" f32 D_006723E0__00492E38[] __asm__("D_006723E0");
+
+extern "C" void func_00492E38(void *arg0) {
+    u8 **pp = (u8 **)arg0;
+    u8 *start = *pp;
+    u8 *cur;
+    u8 *src;
+    u32 *dst;
+    s32 i;
+    s32 j;
+    u32 n;
+    f32 buf[4];
+
+    *pp = start + 0x10;
+    *(u64 *)(start + 0x10) = 0;
+    *(u64 *)(start + 0x18) = (u64)0x3602000F << 33;
+
+    cur = *pp;
+    *pp = cur + 0x10;
+    for (j = 0; j < 4; j++) {
+        u64 lo = *(u64 *)(D_005E5B20__00492E38 + j * 0x10);
+        u64 hi = *(u64 *)(D_005E5B20__00492E38 + j * 0x10 + 8);
+        *(u64 *)(cur + 0x10 + j * 0x10) = lo;
+        *(u64 *)(cur + 0x18 + j * 0x10) = hi;
+    }
+    *pp = cur + 0x50;
+    *(u64 *)(cur + 0x50) = 0;
+    *(u64 *)(cur + 0x58) = (u64)0x36020011 << 33;
+
+    cur = *pp;
+    *pp = cur + 0x10;
+    for (j = 0; j < 4; j++) {
+        u64 lo = *(u64 *)(D_005E5B20__00492E38 + 0x40 + j * 0x10);
+        u64 hi = *(u64 *)(D_005E5B20__00492E38 + 0x48 + j * 0x10);
+        *(u64 *)(cur + 0x10 + j * 0x10) = lo;
+        *(u64 *)(cur + 0x18 + j * 0x10) = hi;
+    }
+    *pp = cur + 0x50;
+
+    *(u32 *)(cur + 0x50) = 0x6C014026;
+    dst = (u32 *)(cur + 0x54);
+    src = D_006091C0__00492E38;
+    for (i = 0x10; i > 0; i -= 4) {
+        *dst = *(u32 *)src;
+        src += 4;
+        dst++;
+    }
+    *pp = (u8 *)dst;
+
+    *dst = 0x6C014027;
+    dst++;
+    src = D_006091D0__00492E38;
+    for (i = 0x10; i > 0; i -= 4) {
+        *dst = *(u32 *)src;
+        src += 4;
+        dst++;
+    }
+    *pp = (u8 *)dst;
+
+    *dst = 0x6C014028;
+    dst++;
+    src = D_006091E0__00492E38;
+    for (i = 0x10; i > 0; i -= 4) {
+        *dst = *(u32 *)src;
+        src += 4;
+        dst++;
+    }
+    *pp = (u8 *)dst;
+
+    f32 a = *(f32 *)(D_006091C0__00492E38 + 0x3C);
+    f32 one = D_006723E0__00492E38[0];
+    f32 b = *(f32 *)(D_006091C0__00492E38 + 0x4C);
+    f32 inv = EE_DIV(one, a);
+    b = b + a;
+    buf[0] = a;
+    buf[1] = b;
+    buf[2] = inv;
+    buf[3] = EE_DIV(one, b - a);
+
+    *dst = 0x6C014029;
+    dst++;
+    src = (u8 *)buf;
+    for (i = 0x10; i > 0; i -= 4) {
+        *dst = *(u32 *)src;
+        src += 4;
+        dst++;
+    }
+    *pp = (u8 *)dst;
+
+    if ((u32)dst & 0xF) {
+        do {
+            u32 *w = (u32 *)*pp;
+            *w = 0;
+            w++;
+            *pp = (u8 *)w;
+        } while ((u32)*pp & 0xF);
+    }
+
+    n = ((u32)(*pp - start) >> 4) - 1;
+    if (n != 0) {
+        *(u64 *)(start + 8) = 0;
+        *(u64 *)start = (u64)n | 0x10000000;
+    } else {
+        *pp = start;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00492B94", func_00492E38);
+#endif
 
 struct Name_00493088 { u32 hash; s8 str[28]; };
 struct ObjB_00493088 { s32 a; };

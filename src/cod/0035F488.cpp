@@ -128,7 +128,99 @@ extern "C" u32 func_0035F7F4(P_0035F7F4 *p, s32 i, u32 *out, s32 arg3, s32 arg4,
   return *(u32 *)(i * 0xc + (char *)p + 0x38f4);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 311/311 seeds, cover 0.84; arm 24/24 states, cover 0.17 (drafted by LLM) */
+extern "C" s32 func_00457AB0__0035F858(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" s32 func_0035FBA8__0035F858(void *, void *, s32) __asm__("func_0035FBA8");
+
+extern "C" void func_0035F858(void *self, s32 offset)
+{
+    u8 *p = (u8 *)self;
+    struct {
+        u8 buf[0x10];
+        union {
+            s32 w;
+            u8 b[4];
+        } color;
+        s32 offset;
+        u8 *listA;
+        u8 *listB;
+    } f;
+    u8 *node;
+
+    f.offset = offset;
+    node = (u8 *)*(u32 *)p;
+    *(s32 *)(p + 0x3968) = offset;
+
+    if (node != 0) {
+        f.listA = p + 0x38B4;
+        f.listB = p + 0x38D4;
+        do {
+            s32 index = *(s32 *)(p + 0x3964);
+            s32 n = *(s32 *)(node + 0x1C);
+            s32 k = n + f.offset;
+            u8 *obj;
+            u8 *vt;
+
+            if (k < *(s32 *)(p + index * 4 + 0x38A0)) {
+                s32 row = k * 0x18;
+                s32 result;
+
+                func_00457AB0__0035F858(f.buf, *(s32 *)(p + (row + index * 0xB40) + 0x60), -1);
+                obj = (u8 *)*(u32 *)(f.listA + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(obj + *(s16 *)(vt + 0xF0), f.buf);
+
+                result = func_0035FBA8__0035F858(p, p + (*(s32 *)(p + 0x3964) * 0xB40 + 0x60) + row, n);
+
+                obj = (u8 *)*(u32 *)(f.listB + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                if (result != 0) {
+                    f.color.b[0] = 0x0C;
+                    f.color.b[1] = 0xD9;
+                    f.color.b[2] = 0x14;
+                } else {
+                    f.color.b[0] = 0x3F;
+                    f.color.b[1] = 0xD0;
+                    f.color.b[2] = 0xE6;
+                }
+                f.color.b[3] = 0xFF;
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x124))(obj + *(s16 *)(vt + 0x120), f.color.w);
+
+                func_00457AB0__0035F858(f.buf, *(s32 *)(p + n * 0xC + 0x38F4), -1);
+                obj = (u8 *)*(u32 *)(p + 0x38D4 + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(obj + *(s16 *)(vt + 0xF0), f.buf);
+
+                obj = (u8 *)*(u32 *)(p + 0x38D4 + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(obj + *(s16 *)(vt + 0x1E0), 1);
+
+                obj = (u8 *)*(u32 *)(p + 0x38B4 + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(obj + *(s16 *)(vt + 0x1E0), 1);
+
+                vt = (u8 *)*(u32 *)(node + 0x40);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x4C))(node + *(s16 *)(vt + 0x48), 0);
+            } else {
+                obj = (u8 *)*(u32 *)(f.listB + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(obj + *(s16 *)(vt + 0x1E0), 0);
+
+                obj = (u8 *)*(u32 *)(f.listA + n * 4);
+                vt = (u8 *)*(u32 *)(obj + 0x4C);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(obj + *(s16 *)(vt + 0x1E0), 0);
+
+                vt = (u8 *)*(u32 *)(node + 0x40);
+                ((void (*)(void *, s32))*(u32 *)(vt + 0x4C))(node + *(s16 *)(vt + 0x48), 1);
+            }
+            node = (u8 *)*(u32 *)node;
+        } while (node != 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035F858);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 194/194 seeds, cover 1.00; arm 24/24 states, cover 1.00 */

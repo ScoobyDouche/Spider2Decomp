@@ -596,7 +596,135 @@ extern "C" int func_003C06BC(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C06BC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 302/302 seeds, cover 0.88; arm 24/24 states, cover 0.16 (drafted by LLM) */
+struct Elem_003C0740 {
+    u64 q[4];
+    f32 f;
+    s32 v;
+};
+
+struct Vec_003C0740 {
+    Elem_003C0740 *start;
+    Elem_003C0740 *finish;
+    s32 unk8;
+    Elem_003C0740 *end;
+};
+
+struct Frame_003C0740 {
+    Elem_003C0740 e;
+    u8 pad[8];
+    s32 oldSize;
+    s32 one;
+};
+
+extern "C" u32 func_0058C1C0__003C0740(void *) __asm__("func_0058C1C0");
+extern "C" void func_0058BA2C__003C0740(void *, void *, u32) __asm__("func_0058BA2C");
+extern "C" void *func_003C7EA0__003C0740(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00139810__003C0740(s32) __asm__("func_00139810");
+extern "C" void func_003C7EF0__003C0740(void *, s32) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__003C0740(void *, s32) __asm__("func_001395AC");
+extern "C" Vec_003C0740 *D_005E3A1C__003C0740 __asm__("D_005E3A1C");
+
+extern "C" void func_003C0740(void *str, s32 val, f32 f)
+{
+    Frame_003C0740 st;
+    Vec_003C0740 *v = D_005E3A1C__003C0740;
+
+    if ((u32)(v->finish - v->start) < 8) {
+        u32 len = func_0058C1C0__003C0740(str);
+        s32 i;
+        for (i = 3; i >= 0; i--) {
+            st.e.q[i] = 0;
+        }
+        func_0058BA2C__003C0740(&st.e, str, len);
+        st.e.v = val;
+        st.e.f = f;
+
+        v = D_005E3A1C__003C0740;
+        Elem_003C0740 *position = v->finish;
+        if (position != v->end) {
+            if (position != 0) {
+                for (i = 0; i < 4; i++) {
+                    position->q[i] = st.e.q[i];
+                }
+                position->f = st.e.f;
+                position->v = st.e.v;
+            }
+            v->finish = v->finish + 1;
+        } else {
+            st.one = 1;
+            st.oldSize = position - v->start;
+            s32 newLen = st.oldSize + *(st.oldSize != 0 ? &st.oldSize : &st.one);
+            Elem_003C0740 *newStart;
+            if (newLen != 0) {
+                u32 bytes = newLen * 0x28;
+                if (bytes > 0x80) {
+                    newStart = (Elem_003C0740 *)func_003C7EA0__003C0740(bytes);
+                } else {
+                    newStart = (Elem_003C0740 *)func_00139810__003C0740(bytes);
+                }
+            } else {
+                newStart = 0;
+            }
+
+            Elem_003C0740 *p = v->start;
+            Elem_003C0740 *cur = newStart;
+            while (p != position) {
+                if (cur != 0) {
+                    for (i = 0; i < 4; i++) {
+                        cur->q[i] = p->q[i];
+                    }
+                    cur->f = p->f;
+                    cur->v = p->v;
+                }
+                p++;
+                cur++;
+            }
+
+            s32 n = st.one;
+            if (n == 1) {
+                if (cur != 0) {
+                    for (i = 0; i < 4; i++) {
+                        cur->q[i] = st.e.q[i];
+                    }
+                    cur->f = st.e.f;
+                    cur->v = st.e.v;
+                }
+                cur++;
+            } else {
+                while (n != 0) {
+                    n--;
+                    if (cur != 0) {
+                        for (i = 0; i < 4; i++) {
+                            cur->q[i] = st.e.q[i];
+                        }
+                        cur->f = st.e.f;
+                        cur->v = st.e.v;
+                    }
+                    cur++;
+                }
+            }
+
+            Elem_003C0740 *oldStart = v->start;
+            Elem_003C0740 *oldEnd = v->end;
+            if (oldStart != 0) {
+                u32 bytes = (oldEnd - oldStart) * 0x28;
+                if (bytes > 0x80) {
+                    func_003C7EF0__003C0740(oldStart, bytes);
+                } else {
+                    func_001395AC__003C0740(oldStart, bytes);
+                }
+            }
+            v->start = newStart;
+            v->finish = cur;
+            v->end = newStart + newLen;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003C0740);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 80/80 seeds, cover 0.80 */

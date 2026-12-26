@@ -119,7 +119,113 @@ extern "C" void func_0040DC94(void) {
     func_003D8F14();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 378/378 seeds, cover 0.98; arm 24/24 states, cover 0.48 (drafted by LLM) */
+extern "C" s32 D_005E4FF0__0040DCB0 __asm__("D_005E4FF0");
+extern "C" u8 D_005E3CA8__0040DCB0[] __asm__("D_005E3CA8");
+extern "C" s32 func_003DC470__0040DCB0(u8 *, u8 *, u8 *) __asm__("func_003DC470");
+extern "C" s32 func_003DD78C__0040DCB0(u8 *, u8 *, f32) __asm__("func_003DD78C");
+
+struct Unaligned_0040DCB0 {
+    s32 value;
+} __attribute__((packed));
+
+extern "C" s32 func_0040DCB0(u8 *self, u8 *obj)
+{
+    s32 stamp = D_005E4FF0__0040DCB0;
+    if (((Unaligned_0040DCB0 *)(obj + 0x10))->value == stamp)
+        return 0;
+
+    ((Unaligned_0040DCB0 *)(obj + 0x10))->value = stamp;
+
+    u8 *filter = *(u8 **)(self + 0x10);
+    if (filter) {
+        u8 *test = *(u8 **)(filter + 0x20);
+        if (test) {
+            u8 *vt = *(u8 **)test;
+            if (!((s32 (*)(u8 *, u8 *))*(u32 *)(vt + 0x0C))(
+                    test + *(s16 *)(vt + 0x08), obj))
+                return 0;
+        }
+
+        filter = *(u8 **)(self + 0x10);
+        u16 flags = (u16)(obj[0x14] | (obj[0x15] << 8));
+        if (flags & *(s32 *)(filter + 0x08))
+            return 0;
+    }
+
+    if (!filter || *(s32 *)(filter + 0x1C)) {
+        s32 result;
+        if (*(s32 *)(self + 0x14) == 1)
+            result = func_003DD78C__0040DCB0(obj, self + 0x18, *(f32 *)(self + 0x24));
+        else
+            result = func_003DC470__0040DCB0(obj, self + 0x18, self + 0x24);
+
+        if (!result)
+            return 0;
+    }
+
+    u8 *pool = D_005E3CA8__0040DCB0;
+    u8 *node;
+
+    if (!*(u8 **)(pool + 0x04)) {
+        if (!*(s32 *)(pool + 0x18) && *(s32 *)(pool + 0x14) > 0) {
+            node = (u8 *)0;
+            goto initialize;
+        }
+
+        s32 size = *(s32 *)(pool + 0x08) * *(s32 *)(pool + 0x10);
+        u8 *allocator = *(u8 **)(pool + 0x1C);
+        u8 *vt = *(u8 **)(allocator + 0x04);
+        u8 *block = ((u8 *(*)(u8 *, s32))*(u32 *)(vt + 0x0C))(
+            allocator + *(s16 *)(vt + 0x08),
+            size + *(s32 *)(pool + 0x0C) + 4);
+
+        *(u8 **)block = *(u8 **)(pool + 0x00);
+        *(u8 **)(pool + 0x00) = block;
+
+        u32 alignment = *(u32 *)(pool + 0x0C);
+        s32 count = *(s32 *)(pool + 0x10) - 1;
+        s32 stride = *(s32 *)(pool + 0x08);
+        u8 *oldHead = *(u8 **)(pool + 0x04);
+        u8 *first = (u8 *)((((u32)block + 4) & (0U - alignment)) + alignment);
+        u8 *current = first;
+
+        while (count > 0) {
+            u8 *next = current + stride;
+            --count;
+            *(u8 **)current = next;
+            current = next;
+        }
+
+        *(u8 **)current = oldHead;
+        s32 blocks = *(s32 *)(pool + 0x14);
+        *(u8 **)(pool + 0x04) = first;
+        *(s32 *)(pool + 0x14) = blocks + 1;
+    }
+
+    node = *(u8 **)(pool + 0x04);
+    *(u8 **)(pool + 0x04) = *(u8 **)node;
+
+initialize:
+    s32 value = *(s32 *)(self + 0x0C);
+    *(s32 *)(node + 0x00) = 0;
+    *(u8 **)(node + 0x04) = obj;
+    *(s32 *)(node + 0x0C) = value;
+    *(s32 *)(node + 0x14) = 0;
+    *(s32 *)(node + 0x08) = 0;
+    *(s32 *)(node + 0x10) = 0;
+
+    u8 *list = *(u8 **)(self + 0x08);
+    *(u8 **)(node + 0x00) = *(u8 **)list;
+    list = *(u8 **)(self + 0x08);
+    *(u8 **)list = node;
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040DB10", func_0040DCB0);
+#endif
 
 extern "C" M2C_UNK func_003D8F14();
 

@@ -216,7 +216,113 @@ INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_00118894);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_00118AB4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 384/384 seeds, cover 0.87; arm 24/24 states, cover 0.25 (drafted by LLM) */
+extern "C" u8 D_005DECE8__00119388[] __asm__("D_005DECE8");
+extern "C" f32 D_00626C50__00119388 __asm__("D_00626C50");
+extern "C" f32 D_00626C54__00119388 __asm__("D_00626C54");
+extern "C" f32 D_00626C58__00119388 __asm__("D_00626C58");
+extern "C" void func_0030AD58__00119388(void *) __asm__("func_0030AD58");
+
+extern "C" s32 func_00119388(void *self, s32 mask, s32 mode, f32 range)
+{
+    u8 *obj = (u8 *)self;
+    u8 *cur;
+    u8 *node;
+    u8 *result;
+    f32 minDist;
+    f32 maxDist;
+    f32 diff[3];
+
+    if (*(s32 *)(D_005DECE8__00119388 + 8) == 0) {
+        return 0;
+    }
+
+    cur = *(u8 **)D_005DECE8__00119388;
+    range = range * range;
+    minDist = D_00626C50__00119388;
+    maxDist = D_00626C54__00119388;
+    result = 0;
+
+    while (cur != 0) {
+        node = cur;
+        cur = *(u8 **)(node + 0xC);
+
+        if ((*(s32 *)(node + 0x18) & 1) && *(u32 *)(node + 4) != 0) {
+            if (*(s32 *)(*(u8 **)(node + 4) + 4) & 0x200) {
+                if (*(s32 *)(node + 0x24) & 0xFFFFFF00 & mask) {
+                    u8 *a = *(u8 **)(obj + 4);
+                    u8 *b;
+                    u8 *posA;
+                    u8 *posB;
+                    f32 dist;
+                    s32 flag;
+
+                    if (*(s32 *)(a + 8) & 0x10000000) {
+                        func_0030AD58__00119388(a);
+                    }
+                    b = *(u8 **)(node + 4);
+                    a = *(u8 **)(a + 0x30);
+                    posA = a + 0x30;
+                    if (*(s32 *)(b + 8) & 0x10000000) {
+                        func_0030AD58__00119388(b);
+                    }
+                    posB = *(u8 **)(b + 0x30);
+                    diff[0] = *(f32 *)(a + 0x30) - *(f32 *)(posB + 0x30);
+                    posB += 0x30;
+                    diff[2] = *(f32 *)(posA + 8) - *(f32 *)(posB + 8);
+                    diff[1] = *(f32 *)(posA + 4) - *(f32 *)(posB + 4);
+                    dist = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
+                    flag = 1;
+                    if (!(dist <= range)) {
+                        flag = 0;
+                    }
+
+                    if (flag) {
+                        if (mode & 3) {
+                            if (mode & 1) {
+                                if (dist < minDist) {
+                                    minDist = dist;
+                                } else {
+                                    flag = 0;
+                                }
+                            }
+                            if (mode & 2) {
+                                if (maxDist < dist) {
+                                    maxDist = dist;
+                                } else {
+                                    flag = 0;
+                                }
+                            }
+                        }
+                        if (flag) {
+                            if (mode & 0xC) {
+                                u8 *p = *(u8 **)(obj + 0x244);
+                                if (p != 0) {
+                                    u8 *vt = *(u8 **)(p + 0x7C);
+                                    f32 arg = 0.0f;
+                                    u8 *thisPtr = p + *(s16 *)(vt + 0x60);
+                                    if (mode & 8) {
+                                        arg = D_00626C58__00119388;
+                                    }
+                                    flag = ((s32 (*)(void *, void *, f32))*(u32 *)(vt + 0x64))(thisPtr, *(void **)(node + 4), arg);
+                                }
+                            }
+                        }
+                    }
+                    if (flag) {
+                        result = node;
+                    }
+                }
+            }
+        }
+    }
+
+    return (s32)result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_00119388);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: hand-fixed draft; eq PS2 cover 0.87, ARM pass (2026-12-18) */
@@ -458,7 +564,93 @@ block_48:
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_001195E4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 431/431 seeds, cover 0.98; arm 24/24 states, cover 0.25 (drafted by LLM) */
+extern "C" u8 D_005DECE8__001199A0[] __asm__("D_005DECE8");
+extern "C" f32 D_00626C60__001199A0 __asm__("D_00626C60");
+extern "C" void func_0030AD58__001199A0(void *, s32, s32, u32) __asm__("func_0030AD58");
+
+extern "C" s32 func_001199A0(void *arg0, s32 mask, s32 flags, f32 radius)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *node;
+    u8 *next;
+    u8 *a;
+    u8 *b;
+    u8 *posA;
+    u8 *posB;
+    u8 *obj;
+    u8 *vt;
+    s32 count;
+    s32 accepted;
+    s32 arg1 = mask;
+    u32 arg3 = ((u32)D_005DECE8__001199A0 + 0x8000) & 0xFFFF0000;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 value;
+
+    if (*(s32 *)(D_005DECE8__001199A0 + 0x8) == 0)
+        return 0;
+
+    node = *(u8 **)D_005DECE8__001199A0;
+    radius *= radius;
+    count = 0;
+
+    while (node != 0) {
+        next = *(u8 **)(node + 0xC);
+
+        if ((*(s32 *)(node + 0x18) & 1) &&
+            *(u8 **)(node + 0x4) != 0 &&
+            (*(s32 *)(*(u8 **)(node + 0x4) + 0x4) & 0x200) &&
+            (*(s32 *)(node + 0x24) & 0xFFFFFF00 & mask)) {
+            a = *(u8 **)(self + 0x4);
+            if (*(s32 *)(a + 0x8) & 0x10000000)
+                func_0030AD58__001199A0(a, arg1, flags, arg3);
+
+            b = *(u8 **)(node + 0x4);
+            posA = *(u8 **)(a + 0x30) + 0x30;
+
+            if (*(s32 *)(b + 0x8) & 0x10000000)
+                func_0030AD58__001199A0(b, arg1, flags, arg3);
+
+            posB = *(u8 **)(b + 0x30) + 0x30;
+            dx = *(f32 *)(posA + 0x0) - *(f32 *)(posB + 0x0);
+            dz = *(f32 *)(posA + 0x8) - *(f32 *)(posB + 0x8);
+            dy = *(f32 *)(posA + 0x4) - *(f32 *)(posB + 0x4);
+
+            if (dx * dx + dy * dy + dz * dz <= radius) {
+                accepted = 1;
+
+                if (flags & 0xC) {
+                    obj = *(u8 **)(self + 0x244);
+                    if (obj != 0) {
+                        vt = *(u8 **)(obj + 0x7C);
+                        value = 0.0f;
+                        if (flags & 0x8)
+                            value = D_00626C60__001199A0;
+
+                        arg1 = *(s32 *)(node + 0x4);
+                        accepted = ((s32 (*)(void *, s32, s32, u32, f32))
+                            *(u32 *)(vt + 0x64))(
+                            obj + *(s16 *)(vt + 0x60),
+                            arg1, flags, arg3, value);
+                    }
+                }
+
+                if (accepted)
+                    count++;
+            }
+        }
+
+        node = next;
+    }
+
+    return count;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_001199A0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00117C4C", func_00119BAC);
 

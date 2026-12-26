@@ -1,7 +1,92 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 222/222 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_00350984__00357978(void *, s32, s32, s32, s32, s32) __asm__("func_00350984");
+extern "C" void func_00457A7C__00357978(void *) __asm__("func_00457A7C");
+extern "C" s32 func_003C7F50__00357978(s32, s32) __asm__("func_003C7F50");
+extern "C" u8 *func_0034DF14__00357978(s32, s32, s32, s32, s32, s32, f32, f32, f32) __asm__("func_0034DF14");
+extern "C" void func_00457E60__00357978(void *, void *) __asm__("func_00457E60");
+extern "C" u8 D_00658770__00357978[] __asm__("D_00658770");
+extern "C" u8 D_00651D58__00357978[] __asm__("D_00651D58");
+
+extern "C" s32 *func_00357978(void *self, s32 a1, s32 a2, s32 a3)
+{
+    u8 *obj = (u8 *)self;
+    union {
+        u8 b[8];
+        s32 w[2];
+    } color;
+    u8 *p;
+    u8 *vt;
+    u8 *child;
+    s32 handle;
+    s32 i;
+
+    func_00350984__00357978(obj, a1, a2, a3, 8, 0);
+    *(u8 **)(obj + 0x5C) = D_00658770__00357978;
+
+    p = obj + 0x13C;
+    for (i = 12; i != -1; i--) {
+        func_00457A7C__00357978(p);
+        *(s32 *)(p + 0xC) = 0;
+        *(s32 *)(p + 0x10) = 0;
+        p += 0x14;
+    }
+
+    func_00457A7C__00357978(obj + 0x240);
+    func_00457A7C__00357978(obj + 0x24C);
+
+    *(s32 *)(obj + 0x60) = a1;
+    vt = *(u8 **)(obj + 0x5C);
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0x13C))(obj + *(s16 *)(vt + 0x138), 0.8f, 0.8f);
+
+    for (i = 0; i < 8; i++) {
+        *(s32 *)(obj + 0xD4 + i * 4) = 0;
+        *(s32 *)(obj + 0xF4 + i * 4) = 0;
+        *(s32 *)(obj + 0x114 + i * 4) = 0;
+        *(s32 *)(obj + 0x68 + i * 4) = 0;
+        *(s32 *)(obj + 0x88 + i * 4) = 0;
+    }
+
+    handle = func_003C7F50__00357978(0x10, 0xF0);
+    color.b[0] = 0;
+    color.b[1] = 0;
+    color.b[2] = 0;
+    color.b[3] = 0;
+    child = func_0034DF14__00357978(handle, 1, 0, 0x20, 0x200, color.w[0], 80.0f, 228.0f, 1.0f);
+    *(u8 **)(obj + 0x64) = child;
+
+    vt = *(u8 **)(child + 0x4C);
+    color.b[4] = 0xB4;
+    color.b[7] = 0xFF;
+    color.b[6] = 0xB4;
+    color.b[5] = 0xB4;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x124))(child + *(s16 *)(vt + 0x120), color.w[1], 0xFF);
+
+    child = *(u8 **)(obj + 0x64);
+    vt = *(u8 **)(child + 0x4C);
+    ((void (*)(void *, s32, u8 *))*(u32 *)(vt + 0x284))(child + *(s16 *)(vt + 0x280), 5, child);
+
+    child = *(u8 **)(obj + 0x64);
+    vt = *(u8 **)(child + 0x4C);
+    ((void (*)(void *, s32, u8 *))*(u32 *)(vt + 0x1B4))(child + *(s16 *)(vt + 0x1B0), 0x14, child);
+
+    child = *(u8 **)(obj + 0x64);
+    vt = *(u8 **)(child + 0x4C);
+    ((void (*)(void *, s32, u8 *))*(u32 *)(vt + 0x9C))(child + *(s16 *)(vt + 0x98), 0x10, child);
+
+    child = *(u8 **)(obj + 0x64);
+    vt = *(u8 **)(child + 0x4C);
+    ((void (*)(void *, s32, u8 *))*(u32 *)(vt + 0xA4))(child + *(s16 *)(vt + 0xA0), 0x100, child);
+
+    func_00457E60__00357978(obj + 0x240, D_00651D58__00357978);
+    return (s32 *)obj;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00357978", func_00357978);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

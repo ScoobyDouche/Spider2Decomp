@@ -1,7 +1,95 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 185/185 seeds, cover 1.00; arm 24/24 states, cover 0.27 (drafted by LLM) */
+extern "C" void *func_004311D0__0044DCA4(u8 *, char *) __asm__("func_004311D0");
+extern "C" void func_0044D9C4__0044DCA4(u8 *, u8 *, s32 *, s32) __asm__("func_0044D9C4");
+extern "C" s32 func_00457AB0__0044DCA4(void *, u8 *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0044DCA4(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_0058BBD4__0044DCA4(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" void func_0058BC8C__0044DCA4(char *, const char *) __asm__("func_0058BC8C");
+extern "C" u8 D_0066A258__0044DCA4[] __asm__("D_0066A258");
+extern "C" char D_0066A458__0044DCA4[] __asm__("D_0066A458");
+extern "C" u8 D_005E2710__0044DCA4[] __asm__("D_005E2710");
+
+extern "C" void func_0044DCA4(u8 *self, u8 *data, s32 *outSize, s32 arg3, u8 *arg4)
+{
+    struct {
+        char name[0x100];
+        char tag[0x10];
+        char *str;
+        s32 pad[3];
+        s32 size;
+        s32 *outSize;
+        char **strPtr;
+        u8 *src;
+        s32 *sizePtr;
+        char *rest;
+    } s;
+    s32 i;
+    s32 j;
+    u8 *p;
+    u8 *cur;
+
+    s.outSize = outSize;
+    if (data == 0) {
+        for (i = 0; i < 4; i++) {
+            cur = *(u8 **)(self + i * 4);
+            if (cur != 0) {
+                func_0044D9C4__0044DCA4(cur, 0, 0, arg3);
+            }
+        }
+        return;
+    }
+
+    *s.outSize = 0;
+    s.rest = s.name + 1;
+    s.strPtr = &s.str;
+    s.src = arg4 + 0x84;
+    s.sizePtr = &s.size;
+    p = data + 0x3C;
+
+    for (i = 0; i < 4; i++) {
+        s.name[0] = D_0066A258__0044DCA4[0];
+        func_0058BBD4__0044DCA4(s.rest, 0, 0xFF);
+        for (j = 0; j < 4; j++) {
+            s.tag[j] = *p++;
+        }
+        s.tag[4] = 0;
+        func_00457AB0__0044DCA4(&s.str, s.src, -1);
+        func_0058BC8C__0044DCA4(s.name, s.str);
+        func_00457DD0__0044DCA4(s.strPtr, 2);
+        func_0058BC8C__0044DCA4(s.name, D_0066A458__0044DCA4);
+        func_0058BC8C__0044DCA4(s.name, s.tag);
+        u8 *obj = (u8 *)func_004311D0__0044DCA4(*(u8 **)D_005E2710__0044DCA4 + 0xA8, s.name);
+        if (obj != 0) {
+            *(u8 **)(self + 0x3C + i * 4) = obj;
+            u8 *vt = (u8 *)*(u32 *)obj;
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x4EC))(obj + *(s16 *)(vt + 0x4E8), 0);
+        } else {
+            *(u8 **)(self + 0x3C + i * 4) = 0;
+        }
+    }
+
+    *(s32 *)(self + 0x4C) = arg3;
+    p += 8;
+
+    for (i = 0; i < 4; i++) {
+        *(u8 **)(self + i * 4) = p;
+        func_0044D9C4__0044DCA4(p, p, s.sizePtr, arg3);
+        u8 *q = *(u8 **)(self + i * 4);
+        if (*(s32 *)(q + 4) + *(s32 *)(q + 0xC) == 0) {
+            *(u8 **)(self + i * 4) = 0;
+        }
+        p += s.size;
+    }
+
+    *s.outSize = p - data;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044DCA4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 75/75 seeds, cover 0.99 */

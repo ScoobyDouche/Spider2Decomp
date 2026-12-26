@@ -1,7 +1,119 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 352/352 seeds, cover 0.99; arm 24/24 states, cover 0.21 (drafted by LLM) */
+extern "C" u8 *func_0040FD8C__002DA0E8(void *) __asm__("func_0040FD8C");
+extern "C" void func_003B239C__002DA0E8(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__002DA0E8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00108BBC__002DA0E8(void *, void *) __asm__("func_00108BBC");
+extern "C" s32 func_00159BD0__002DA0E8(void *) __asm__("func_00159BD0");
+extern "C" u8 *func_003E635C__002DA0E8(s32, s32) __asm__("func_003E635C");
+extern "C" u8 *func_003108AC__002DA0E8(s32) __asm__("func_003108AC");
+extern "C" s32 func_00159CD4__002DA0E8(void *) __asm__("func_00159CD4");
+extern "C" void func_00216E70__002DA0E8(void *, s32, s32, f32, f32, f32, f32) __asm__("func_00216E70");
+extern "C" s32 func_00214818__002DA0E8(void *) __asm__("func_00214818");
+extern "C" u8 *func_0040FCB8__002DA0E8(void *) __asm__("func_0040FCB8");
+extern "C" s32 D_005E0F74__002DA0E8 __asm__("D_005E0F74");
+extern "C" u8 D_00683E68__002DA0E8[] __asm__("D_00683E68");
+extern "C" u8 D_00644E50__002DA0E8[] __asm__("D_00644E50");
+extern "C" u8 D_005E2710__002DA0E8[] __asm__("D_005E2710");
+extern "C" u8 D_00645000__002DA0E8[] __asm__("D_00645000");
+extern "C" u8 D_00645004__002DA0E8[] __asm__("D_00645004");
+
+extern "C" s32 func_002DA0E8(void *self, s32 a1, void *a2, s32 a3)
+{
+    u8 *obj = (u8 *)self;
+    s32 handle = a3;
+    u8 *target = func_0040FD8C__002DA0E8(&handle);
+
+    if (a2 == 0) {
+        return 1;
+    }
+
+    switch (*(s32 *)((u8 *)a2 + 0x74)) {
+    case 0x18: {
+        u8 *vt;
+        s32 match;
+        s32 list;
+        u8 *entry;
+
+        if (target == 0) {
+            return 0;
+        }
+        vt = (u8 *)*(u32 *)target;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(target + *(s16 *)(vt + 0x228)) == 0) {
+            return 0;
+        }
+        if (D_005E0F74__002DA0E8 == 0) {
+            func_003B239C__002DA0E8(D_00683E68__002DA0E8);
+            func_003B2608__002DA0E8(D_00683E68__002DA0E8, D_00644E50__002DA0E8, 0x2F);
+            D_005E0F74__002DA0E8 = 1;
+        }
+        vt = (u8 *)*(u32 *)target;
+        match = ((s32 (*)(void *))*(u32 *)(vt + 0x20C))(target + *(s16 *)(vt + 0x208));
+        if (match != 0) {
+            void *name;
+            vt = (u8 *)*(u32 *)target;
+            name = ((void *(*)(void *))*(u32 *)(vt + 0x214))(target + *(s16 *)(vt + 0x210));
+            match = func_00108BBC__002DA0E8(name, D_00683E68__002DA0E8);
+        }
+        if (match == 0) {
+            return 0;
+        }
+
+        list = *(s32 *)((u8 *)*(u32 *)D_005E2710__002DA0E8 + 0x1C4);
+        entry = func_003E635C__002DA0E8(list, func_00159BD0__002DA0E8(obj));
+        if (entry == 0) {
+            vt = (u8 *)*(u32 *)(obj + 0x10);
+            entry = func_003108AC__002DA0E8(((s32 (*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68)));
+            if (entry == 0) {
+                return 0;
+            }
+        }
+        if ((*(u16 *)(entry + 0x60) >> 7) & 1) {
+            return 0;
+        }
+
+        {
+            s32 buf[4];
+            s32 first;
+            s32 second;
+
+            vt = (u8 *)*(u32 *)(obj + 0x10);
+            first = ((s32 (*)(void *))*(u32 *)(vt + 0x6C))(obj + *(s16 *)(vt + 0x68));
+            second = func_00159CD4__002DA0E8(obj);
+            func_00216E70__002DA0E8(buf, first, second, *(f32 *)D_00645004__002DA0E8, *(f32 *)D_00645000__002DA0E8, *(f32 *)D_00645000__002DA0E8, 0.0f);
+            return func_00214818__002DA0E8(buf) != 0;
+        }
+    }
+    case 0x22: {
+        u8 *other = func_0040FCB8__002DA0E8(obj + 0x768);
+        u8 *vt;
+        s32 v;
+
+        if (other == 0) {
+            return 0;
+        }
+        vt = (u8 *)*(u32 *)other;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x20C))(other + *(s16 *)(vt + 0x208)) == 0) {
+            return 0;
+        }
+        v = *(s32 *)(obj + 0x764);
+        if (v < 0) {
+            return 0;
+        }
+        if (v >= 4) {
+            return 0;
+        }
+        return 1;
+    }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002DA0E8", func_002DA0E8);
+#endif
 
 extern "C" void func_002DA330(void);
 

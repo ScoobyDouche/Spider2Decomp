@@ -673,7 +673,107 @@ extern "C" void func_003A19F8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A1AFC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 508/508 seeds, cover 0.96; arm 24/24 states, cover 0.22 (drafted by LLM) */
+extern "C" u8 D_005E20A8__003A20AC[] __asm__("D_005E20A8");
+extern "C" u8 D_005E2710__003A20AC[] __asm__("D_005E2710");
+extern "C" u8 D_00659BD8__003A20AC[] __asm__("D_00659BD8");
+extern "C" u8 D_0065A42C__003A20AC[] __asm__("D_0065A42C");
+extern "C" u8 D_0065A430__003A20AC[] __asm__("D_0065A430");
+
+extern "C" void *func_00108C30__003A20AC(void *, s32) __asm__("func_00108C30");
+extern "C" s32 *func_00302924__003A20AC(void *, void *) __asm__("func_00302924");
+extern "C" void func_0030AD58__003A20AC(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0037F440__003A20AC(void *, void *, void *, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32) __asm__("func_0037F440");
+extern "C" void func_003B239C__003A20AC(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__003A20AC(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_0041005C__003A20AC(void *) __asm__("func_0041005C");
+
+struct Frame_003A20AC {
+    f32 vec[4];
+    u8 buf[0x20];
+};
+
+extern "C" void func_003A20AC(void *arg0, void *arg1, void *arg2)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *target = (u8 *)arg1;
+    u8 *other = (u8 *)arg2;
+    Frame_003A20AC frame;
+    u8 *info;
+    s32 i;
+
+    info = func_0041005C__003A20AC(self + 0xE0);
+    if (info == 0)
+        return;
+    if (*(u8 **)(D_005E20A8__003A20AC + 0x18) == 0)
+        return;
+    if (*(s32 *)(*(u8 **)(D_005E20A8__003A20AC + 0x18) + 0x14) == 0)
+        return;
+    if (*(s32 *)(*(u8 **)D_005E2710__003A20AC + 0x1E8) <= 0)
+        return;
+
+    i = 0;
+    do {
+        if (target == *(u8 **)(*(u8 **)D_005E2710__003A20AC + i * 4 + 0x1C8)) {
+            u8 *vt = *(u8 **)target;
+            void *res = ((void *(*)(void *))*(u32 *)(vt + 0x214))(target + *(s16 *)(vt + 0x210));
+            void *obj = func_00108C30__003A20AC(res, 0x39);
+            u8 *vt2 = *(u8 **)self;
+            void *res2 = ((void *(*)(void *))*(u32 *)(vt2 + 0x234))(self + *(s16 *)(vt2 + 0x230));
+            func_00302924__003A20AC(frame.vec, res2);
+
+            f32 len = EE_SQRT(frame.vec[0] * frame.vec[0] + frame.vec[1] * frame.vec[1] + frame.vec[2] * frame.vec[2]);
+            if (*(f32 *)D_0065A42C__003A20AC < len) {
+                u8 *mat;
+                u8 *pos;
+                u8 *mat2;
+                u8 *pos2;
+                u8 *who;
+                f32 dx;
+                f32 dy;
+                f32 dz;
+                f32 dist;
+                f32 value;
+                s32 id;
+
+                if (*(s32 *)(self + 8) & 0x10000000)
+                    func_0030AD58__003A20AC(self);
+                mat = *(u8 **)(self + 0x30);
+                pos = mat + 0x30;
+                if (*(s32 *)(target + 8) & 0x10000000)
+                    func_0030AD58__003A20AC(target);
+                mat2 = *(u8 **)(target + 0x30);
+                pos2 = mat2 + 0x30;
+
+                dz = *(f32 *)(pos + 8) - *(f32 *)(pos2 + 8);
+                dy = *(f32 *)(pos + 4) - *(f32 *)(pos2 + 4);
+                dx = *(f32 *)(mat + 0x30) - *(f32 *)(mat2 + 0x30);
+                frame.vec[2] = dz;
+                frame.vec[1] = dy;
+                dist = EE_SQRT(dx * dx + frame.vec[1] * frame.vec[1] + frame.vec[2] * frame.vec[2]);
+                frame.vec[0] = dx;
+
+                value = *(f32 *)(info + 0x134);
+                if (other != 0 &&
+                    ((s32 (*)(void *))*(u32 *)(*(u8 **)other + 0xA4))(other + *(s16 *)(*(u8 **)other + 0xA0)) != 0) {
+                    who = other;
+                } else {
+                    who = self;
+                }
+                id = *(s32 *)(self + 0x38);
+                func_003B239C__003A20AC(frame.buf);
+                func_003B2608__003A20AC(frame.buf, D_00659BD8__003A20AC, 0x2F);
+                func_0037F440__003A20AC(*(void **)(*(u8 **)(D_005E20A8__003A20AC + 0x18) + 0x14), obj, who, 0, id, -1,
+                              frame.buf, 0, value, dist, *(f32 *)D_0065A430__003A20AC, 1, -1);
+            }
+        }
+        i++;
+    } while (i < *(s32 *)(*(u8 **)D_005E2710__003A20AC + 0x1E8));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039E57C", func_003A20AC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 29/29 seeds, cover 1.00 */

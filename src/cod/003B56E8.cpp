@@ -81,7 +81,45 @@ extern "C" void func_003B5794(S3B5794 *p, s32 a) {
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B5794);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 112/112 seeds, cover 0.91; arm 24/24 states, cover 0.81 (drafted by LLM) */
+extern "C" void func_003B57E4(void *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+    u8 *obj = (u8 *)self;
+    u8 *list;
+    u8 *entry;
+    s32 i;
+    s32 offset;
+    s32 delta;
+    s32 value;
+
+    *(s32 *)(obj + 0x50) = a1;
+    *(s32 *)(obj + 0x58) = a3;
+    *(s32 *)(obj + 0x5C) = a4;
+    *(s32 *)(obj + 0x60) = a5;
+    *(s32 *)(obj + 0x54) = a2;
+
+    if (a2 == 0)
+        return;
+
+    for (list = obj + 0x10; list != obj + 0x50; list += 8) {
+        i = 0;
+        offset = 0;
+        if (*(volatile u16 *)(list + 4) != 0) {
+            do {
+                entry = (u8 *)*(volatile s32 *)list + offset;
+                delta = *(volatile s32 *)(obj + 0x54);
+                ++i;
+                offset += 0x28;
+                value = *(volatile s32 *)(entry + 0x24);
+                *(volatile s32 *)(entry + 0x24) = (s32)((u32)delta + (u32)value);
+            } while (i < *(volatile u16 *)(list + 4));
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B56E8", func_003B57E4);
+#endif
 
 struct A3B { s32 *data; u16 n; };
 extern "C" void func_003B5A68(A3B *a, s32 v) {

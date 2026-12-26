@@ -240,7 +240,135 @@ extern "C" void func_004144D0(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_004144D0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 411/411 seeds, cover 1.00; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" void func_0030AD58__00414804(void *) __asm__("func_0030AD58");
+extern "C" void func_004144D0__00414804(void *) __asm__("func_004144D0");
+extern "C" s32 func_00414C34__00414804(void *, void *) __asm__("func_00414C34");
+extern "C" void func_00416244__00414804(void *, void *, void *, s32) __asm__("func_00416244");
+extern "C" f32 D_00666F38__00414804[] __asm__("D_00666F38");
+extern "C" f32 D_00666F3C__00414804[] __asm__("D_00666F3C");
+
+extern "C" s32 func_00414804(void *arg0) {
+    u8 *self = (u8 *)arg0;
+    f32 s[28];
+    u8 *a;
+    u8 *b;
+    u8 *posA;
+    u8 *posB;
+    u8 *m0;
+    u8 *m1;
+    u8 *m2;
+    s32 result;
+
+    func_004144D0__00414804(self);
+
+    a = *(u8 **)(self + 0x58);
+    if (*(s32 *)(a + 0x8) & 0x10000000) {
+        func_0030AD58__00414804(a);
+    }
+    b = *(u8 **)(self + 0x54);
+    a = *(u8 **)(a + 0x30);
+    posA = a + 0x30;
+    if (*(s32 *)(b + 0x8) & 0x10000000) {
+        func_0030AD58__00414804(b);
+    }
+    posB = *(u8 **)(b + 0x30);
+
+    f32 dx = *(f32 *)(a + 0x30) - *(f32 *)(posB + 0x30);
+    posB += 0x30;
+    f32 dz = *(f32 *)(posA + 0x8) - *(f32 *)(posB + 0x8);
+    f32 dy = *(f32 *)(posA + 0x4) - *(f32 *)(posB + 0x4);
+
+    m0 = self + 0x18;
+    m1 = self + 0x24;
+    m2 = self + 0x30;
+
+    s[0] = dx;
+    s[4] = dx;
+    s[2] = dz;
+    s[6] = dz;
+    s[1] = dy;
+    s[5] = dy;
+
+    f32 px = dx * *(f32 *)(self + 0x18) + dy * *(f32 *)(m0 + 0x4) + dz * *(f32 *)(m0 + 0x8);
+    f32 py = dx * *(f32 *)(self + 0x24) + dy * *(f32 *)(m1 + 0x4) + dz * *(f32 *)(m1 + 0x8);
+    f32 pz = dx * *(f32 *)(self + 0x30) + dy * *(f32 *)(m2 + 0x4) + dz * *(f32 *)(m2 + 0x8);
+    f32 len = px * px + py * py + pz * pz;
+
+    s[8] = px;
+    s[0] = px;
+    s[9] = py;
+    s[1] = py;
+    s[10] = pz;
+    s[2] = pz;
+
+    if (D_00666F38__00414804[0] < len) {
+        f32 inv = EE_DIV(D_00666F3C__00414804[0], EE_SQRT(len));
+        s[2] = pz * inv;
+        s[0] = px * inv;
+        s[1] = py * inv;
+    }
+
+    result = func_00414C34__00414804(self + 0x3C, s);
+
+    f32 x = s[0];
+    f32 az = x * *(f32 *)(m0 + 0x8);
+    f32 ax = x * *(f32 *)(self + 0x18);
+    f32 y = s[1];
+    f32 ay = x * *(f32 *)(m0 + 0x4);
+    s[18] = az;
+    s[16] = ax;
+    f32 bx = y * *(f32 *)(self + 0x24);
+    s[17] = ay;
+    f32 z = s[2];
+    f32 bz = y * *(f32 *)(m1 + 0x8);
+    b = *(u8 **)(self + 0x54);
+    f32 rx = ax + bx;
+    s[20] = bx;
+    f32 cx = z * *(f32 *)(self + 0x30);
+    f32 by = y * *(f32 *)(m1 + 0x4);
+    f32 rz = az + bz;
+    s[12] = rx;
+    s[22] = bz;
+    f32 ry = ay + by;
+    s[14] = rz;
+    s[21] = by;
+    rx = rx + cx;
+    s[13] = ry;
+    f32 cz = z * *(f32 *)(m2 + 0x8);
+    s[0] = rx;
+    s[24] = cx;
+    s[8] = rx;
+    f32 cy = z * *(f32 *)(m2 + 0x4);
+    rz = rz + cz;
+    s[26] = cz;
+    ry = ry + cy;
+    s[25] = cy;
+    s[2] = rz;
+    s[10] = rz;
+    s[1] = ry;
+    s[9] = ry;
+
+    if (*(s32 *)(b + 0x8) & 0x10000000) {
+        func_0030AD58__00414804(b);
+    }
+    posB = *(u8 **)(b + 0x30);
+
+    f32 ox = *(f32 *)(posB + 0x30) + s[0];
+    posB += 0x30;
+    f32 oy = *(f32 *)(posB + 0x4) + s[1];
+    f32 oz = *(f32 *)(posB + 0x8) + s[2];
+    s[8] = ox;
+    s[9] = oy;
+    s[10] = oz;
+
+    func_00416244__00414804(*(void **)(self + 0x54), &s[4], &s[8], 0);
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00414804);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */

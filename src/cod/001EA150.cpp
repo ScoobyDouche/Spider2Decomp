@@ -296,7 +296,84 @@ extern "C" void func_001EA8B8(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xFC) = 3.0f;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 396/396 seeds, cover 1.00; arm 24/24 states, cover 0.30 (drafted by LLM) */
+extern "C" s32 func_001E7C84__001EA8CC(void *) __asm__("func_001E7C84");
+extern "C" s32 func_0058E6C8__001EA8CC(void) __asm__("func_0058E6C8");
+extern "C" f32 D_00632694__001EA8CC[] __asm__("D_00632694");
+extern "C" f32 D_00632698__001EA8CC[] __asm__("D_00632698");
+
+extern "C" s32 func_001EA8CC(void *self)
+{
+    u8 *p = (u8 *)self;
+    s32 flag = 0;
+    u8 *vt = *(u8 **)(p + 0x10);
+
+    if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x1BC))(p + *(s16 *)(vt + 0x1B8), *(s32 *)(*(u8 **)(p + 0x100) + 0x38))) {
+        flag = 1;
+        u8 *vt2 = *(u8 **)(p + 0x10);
+        s32 res = ((s32 (*)(void *, s32))*(u32 *)(vt2 + 0x1C4))(p + *(s16 *)(vt2 + 0x1C0), *(s32 *)(*(u8 **)(p + 0x100) + 0x38));
+        if (res != -1) {
+            return res;
+        }
+    }
+
+    if (func_001E7C84__001EA8CC(*(void **)(p + 0x100))) {
+        if (!flag) {
+            return -1;
+        }
+    }
+
+    f32 sum = 0.0f;
+    s32 i;
+
+    for (i = 0; i < *(s32 *)(p + 0xB8); i++) {
+        if (D_00632694__001EA8CC[0] < (*(f32 **)(p + 0xE8))[i]) {
+            u8 *vt3 = *(u8 **)(p + 0x10);
+            f32 scale = ((f32 (*)(void *, s32))*(u32 *)(vt3 + 0x1FC))(p + *(s16 *)(vt3 + 0x1F8), i);
+            (*(f32 **)(p + 0xEC))[i] = (*(f32 **)(p + 0xE8))[i] * scale;
+            f32 v = (*(f32 **)(p + 0xEC))[i];
+            if (0.0f < v) {
+                sum += v;
+            }
+        } else {
+            (*(f32 **)(p + 0xEC))[i] = 0.0f;
+        }
+    }
+
+    if (*(s32 *)(*(u8 **)(p + 0x100) + 0x50) & 0x400) {
+        f32 *entry = *(f32 **)(p + 0xEC) + *(s32 *)(p + 0xC4);
+        f32 v = *entry;
+        if (0.0f < v) {
+            f32 diff = sum - v;
+            if (!(__builtin_fabsf(diff) < D_00632694__001EA8CC[0])) {
+                sum = diff;
+                *entry = 0.0f;
+            }
+        }
+    }
+
+    if (0.0f < sum) {
+        s32 r = func_0058E6C8__001EA8CC();
+        f32 target = sum * ((f32)r * D_00632698__001EA8CC[0]);
+        sum = 0.0f;
+        s32 n = *(s32 *)(p + 0xB8);
+        f32 *weights = *(f32 **)(p + 0xEC);
+        for (i = 0; i < n; i++) {
+            if (0.0f < weights[i]) {
+                sum += weights[i];
+                if (target <= sum) {
+                    return i;
+                }
+            }
+        }
+    }
+
+    return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EA150", func_001EA8CC);
+#endif
 
 extern "C" f32 func_001EAB30(void) {
     return 0.0f;

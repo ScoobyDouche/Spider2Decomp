@@ -1,7 +1,89 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 468/468 seeds, cover 0.97; arm 24/24 states, cover 0.43 (drafted by LLM) */
+extern "C" void *func_001599C8__00223A94(void *, s32) __asm__("func_001599C8");
+extern "C" s32 func_00105170__00223A94(void *, f32, s32) __asm__("func_00105170");
+extern "C" void func_0030AD58__00223A94(void *) __asm__("func_0030AD58");
+extern "C" f32 func_003225EC__00223A94(void *, s32) __asm__("func_003225EC");
+extern "C" s32 func_0039C494__00223A94(void *, void *) __asm__("func_0039C494");
+extern "C" void *func_0040FFA8__00223A94(void *) __asm__("func_0040FFA8");
+extern "C" u8 D_00639DC8__00223A94[] __asm__("D_00639DC8");
+extern "C" u8 D_00639DCC__00223A94[] __asm__("D_00639DCC");
+extern "C" u8 D_00639DD0__00223A94[] __asm__("D_00639DD0");
+
+extern "C" void func_00223A94(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    s32 done = 0;
+
+    if (*(s8 *)(self + 0x2D4) != 0) {
+        s32 flag = 0;
+        u8 *obj = (u8 *)func_001599C8__00223A94(self, *(s32 *)(self + 0x17C));
+        if (obj != 0) {
+            u8 *vt = (u8 *)*(u32 *)(obj + 0x10);
+            if (((s32 (*)(void *))*(u32 *)(vt + 0xA4))(obj + *(s16 *)(vt + 0xA0)) == 0x38) {
+                flag = *(s32 *)(obj + 0xB4) == 3;
+            }
+        }
+
+        if (*(s32 *)(self + 0x1B8) == 3 || (*(s32 *)(self + 0x17C) != 0 && !flag)) {
+            u8 *vt = (u8 *)*(u32 *)(self + 0x10);
+            void *first = ((void *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            vt = (u8 *)*(u32 *)(self + 0x10);
+            u8 *second = (u8 *)((void *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            u8 *vt2 = (u8 *)*(u32 *)second;
+            u8 *res = (u8 *)((void *(*)(void *))*(u32 *)(vt2 + 0x21C))(second + *(s16 *)(vt2 + 0x218));
+            if (*(s32 *)(res + 8) & 0x10000000) {
+                func_0030AD58__00223A94(res);
+            }
+            func_00105170__00223A94(first, *(f32 *)D_00639DC8__00223A94, *(s32 *)(res + 0x30) + 0x30);
+        }
+
+        if ((u32)(*(s32 *)(self + 0x1B8) - 1) < 2) {
+            if (func_0039C494__00223A94(func_0040FFA8__00223A94(*(u8 **)(self + 0x2A8) + 0xC), 0) != 0) {
+                if (*(f32 *)D_00639DCC__00223A94 <= func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0)) {
+                    if (func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0) <= *(f32 *)D_00639DD0__00223A94) {
+                        u8 *vt = (u8 *)*(u32 *)(self + 0x10);
+                        done = 1;
+                        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3B4))(self + *(s16 *)(vt + 0x3B0), 1, 1);
+                        goto end;
+                    }
+                }
+            }
+
+            if (func_0039C494__00223A94(func_0040FFA8__00223A94(*(u8 **)(self + 0x2A0) + 0xC), 0) != 0) {
+                if (*(f32 *)D_00639DCC__00223A94 <= func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0)) {
+                    if (func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0) <= 0.0f) {
+                        u8 *vt = (u8 *)*(u32 *)(self + 0x10);
+                        done = 1;
+                        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3B4))(self + *(s16 *)(vt + 0x3B0), 1, 0);
+                    }
+                }
+            }
+
+            if (func_0039C494__00223A94(func_0040FFA8__00223A94(*(u8 **)(self + 0x2A4) + 0xC), 0) != 0) {
+                if (func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0) <= *(f32 *)D_00639DD0__00223A94) {
+                    if (0.0f <= func_003225EC__00223A94(*(u8 **)(self + 0x100) + 0x54, 0)) {
+                        u8 *vt = (u8 *)*(u32 *)(self + 0x10);
+                        done = 1;
+                        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3B4))(self + *(s16 *)(vt + 0x3B0), 0, 1);
+                    }
+                }
+            }
+        }
+    }
+
+end:
+    if (!done) {
+        u8 *vt = (u8 *)*(u32 *)(self + 0x10);
+        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3B4))(self + *(s16 *)(vt + 0x3B0), 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00223A94", func_00223A94);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.90 */

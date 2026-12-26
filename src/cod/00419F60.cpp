@@ -1,7 +1,82 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 208/208 seeds, cover 0.77; arm 24/24 states, cover 0.77 (drafted by LLM) */
+extern "C" s32 func_0058B900__00419F60(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__00419F60(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__00419F60(void *, const void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00419F60(void *) __asm__("func_0058F980");
+extern "C" u8 *func_0041A73C__00419F60(void *) __asm__("func_0041A73C");
+extern "C" u8 *func_00419D04__00419F60(void *) __asm__("func_00419D04");
+
+struct Frame_00419F60 {
+    u64 q[4];
+    s32 handle;
+};
+
+extern "C" s32 func_00419F60(u8 *obj, s8 *name, s32 a2, s32 flags, s32 a4, f32 f12, f32 f13, f32 f14)
+{
+    Frame_00419F60 frame;
+    s32 i;
+    for (i = 3; i >= 0; i--) {
+        frame.q[i] = 0;
+    }
+    u32 *hash = (u32 *)&frame;
+    u8 *buf = (u8 *)&frame + 4;
+    *hash = 0;
+
+    s8 *p = name;
+    while (*p != 0) {
+        u32 h = *hash;
+        s32 c = *p;
+        u32 rot = (h >> 27) | (h << 5);
+        if (func_0058B900__00419F60(c) != 0) {
+            *hash = rot ^ func_0058B948__00419F60(*p);
+        } else {
+            *hash = rot ^ *p;
+        }
+        p++;
+    }
+
+    func_0058C688__00419F60(buf, name, 0x1B);
+    func_0058F980__00419F60(buf);
+    u8 *entry = func_0041A73C__00419F60(&frame);
+    if (entry == 0) {
+        return 0;
+    }
+
+    if (f14 == -1.0f) {
+        if (flags & 0x800) {
+            f14 = 0.3f;
+            if (!(*(s32 *)(entry + 0x34) & 1)) {
+                f32 len = *(f32 *)(entry + 0x38);
+                if (len < 0.2f) {
+                    f14 = len;
+                } else if (len < 0.6f) {
+                    f14 = len * 0.5f;
+                } else if (len < 1.2f) {
+                    f14 = len * 0.25f;
+                }
+            }
+        } else {
+            f14 = 0.0f;
+        }
+    }
+
+    u8 *vt = *(u8 **)(obj + 8);
+    frame.handle = ((s32 (*)(void *, void *, s32, s32, s32, f32, f32, f32))*(u32 *)(vt + 0x14))(
+        obj + *(s16 *)(vt + 0x10), entry, a2, a4, flags, f14, 0.0f, f13);
+
+    u8 *target = func_00419D04__00419F60(&frame.handle);
+    u8 *vt2 = *(u8 **)(target + 0x70);
+    ((void (*)(void *, f32))*(u32 *)(vt2 + 0x1C))(target + *(s16 *)(vt2 + 0x18), f12);
+
+    return frame.handle;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_00419F60);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00419F60", func_0041A1A8);
 

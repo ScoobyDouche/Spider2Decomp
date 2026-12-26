@@ -1,7 +1,107 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 365/365 seeds, cover 1.00; arm 24/24 states, cover 0.47 (drafted by LLM) */
+extern "C" void func_003B2608__0010A3F8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_0058C4C0__0010A3F8(void *, void *, s32) __asm__("func_0058C4C0");
+extern "C" s32 D_005DED7C__0010A3F8 __asm__("D_005DED7C");
+extern "C" s32 D_005DED80__0010A3F8 __asm__("D_005DED80");
+extern "C" s32 D_005DED84__0010A3F8 __asm__("D_005DED84");
+extern "C" u8 D_006807D8__0010A3F8[] __asm__("D_006807D8");
+extern "C" u8 D_006807F8__0010A3F8[] __asm__("D_006807F8");
+extern "C" u8 D_00680818__0010A3F8[] __asm__("D_00680818");
+extern "C" u8 D_006263F0__0010A3F8[] __asm__("D_006263F0");
+extern "C" u8 D_00626420__0010A3F8[] __asm__("D_00626420");
+extern "C" u8 D_00626438__0010A3F8[] __asm__("D_00626438");
+extern "C" void *D_005DEC40__0010A3F8[] __asm__("D_005DEC40");
+extern "C" u32 D_00625FA8__0010A3F8[] __asm__("D_00625FA8");
+
+extern "C" s32 func_0010A3F8(void *a0, void *a1, void *a2)
+{
+    u8 *obj = (u8 *)a0;
+    u64 *name = (u64 *)a1;
+    void **str = (void **)a2;
+    u64 *key;
+    u32 n;
+    s32 match;
+    s32 i;
+
+    if (D_005DED7C__0010A3F8 == 0) {
+        func_003B2608__0010A3F8(D_006807D8__0010A3F8, D_006263F0__0010A3F8, 0x33);
+        D_005DED7C__0010A3F8 = 1;
+    }
+    key = (u64 *)D_006807D8__0010A3F8;
+    match = 1;
+    for (n = 0; n < 4; n++) {
+        if (name[n] != key[n]) {
+            match = 0;
+            break;
+        }
+    }
+    if (match) {
+        for (i = 0; i < 32; i++) {
+            if (i == 0 || i == 9 || i == 18) {
+                continue;
+            }
+            if (func_0058C4C0__0010A3F8(*str, D_005DEC40__0010A3F8[i], 0x400) == 0) {
+                u32 low = *(u8 *)(obj + 0x24);
+                *(volatile u32 *)(obj + 0x24) = low;
+                *(u32 *)(obj + 0x24) = low | (D_00625FA8__0010A3F8[i] & 0xFFFFFF00);
+                return 1;
+            }
+        }
+        return 1;
+    }
+
+    if (D_005DED80__0010A3F8 == 0) {
+        func_003B2608__0010A3F8(D_006807F8__0010A3F8, D_00626420__0010A3F8, 0x33);
+        D_005DED80__0010A3F8 = 1;
+    }
+    key = (u64 *)D_006807F8__0010A3F8;
+    match = 1;
+    for (n = 0; n < 4; n++) {
+        if (name[n] != key[n]) {
+            match = 0;
+            break;
+        }
+    }
+    if (match) {
+        for (i = 0; i < 32; i++) {
+            if (func_0058C4C0__0010A3F8(*str, D_005DEC40__0010A3F8[i], 0x400) == 0) {
+                *(u32 *)(obj + 0x28) = *(u32 *)(obj + 0x28) | (D_00625FA8__0010A3F8[i] & 0xFFFFFF00);
+                return 1;
+            }
+        }
+        return 1;
+    }
+
+    if (D_005DED84__0010A3F8 == 0) {
+        func_003B2608__0010A3F8(D_00680818__0010A3F8, D_00626438__0010A3F8, 0x33);
+        D_005DED84__0010A3F8 = 1;
+    }
+    key = (u64 *)D_00680818__0010A3F8;
+    match = 1;
+    for (n = 0; n < 4; n++) {
+        if (name[n] != key[n]) {
+            match = 0;
+            break;
+        }
+    }
+    if (match) {
+        for (i = 0; i < 32; i++) {
+            if (func_0058C4C0__0010A3F8(*str, D_005DEC40__0010A3F8[i], 0x400) == 0) {
+                *(u32 *)(obj + 0x28) = *(u32 *)(obj + 0x28) & (~D_00625FA8__0010A3F8[i] | 0xFF);
+                return 1;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010A3F8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

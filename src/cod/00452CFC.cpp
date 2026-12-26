@@ -500,7 +500,102 @@ block_23:
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_004538E0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 299/299 seeds, cover 0.82; arm 24/24 states, cover 0.35 (drafted by LLM) */
+extern "C" u8 *func_004508E4__00453A34(void *, s32, s32, s32) __asm__("func_004508E4");
+extern "C" u8 *func_00454298__00453A34(s32, void *, void *) __asm__("func_00454298");
+extern "C" u8 D_006984A8__00453A34[] __asm__("D_006984A8");
+
+extern "C" void *func_00453A34(void *out, void *obj)
+{
+    u8 *o = (u8 *)obj;
+    f32 *dst = (f32 *)out;
+    f32 *src;
+    u8 *list;
+    u8 *p;
+    u8 *r;
+    u8 *info;
+    s32 i;
+    s32 n;
+    s32 idx;
+
+    for (i = 0; i < 4; i++) {
+        p = *(u8 **)(o + i * 4);
+        if (p != 0 && *(s32 *)(p + 4) != 0) {
+            r = func_004508E4__00453A34(p, 0, 1, 3);
+            if (r != 0) {
+                src = (f32 *)(*(s32 *)(r + 4) * 12 + *(u8 **)r - 12);
+                goto copy;
+            }
+        }
+    }
+
+    if (*(u16 *)(o + 0x50) != 0) {
+        info = *(u8 **)(o + 0x4C);
+        list = func_00454298__00453A34(*(s32 *)(info + 0x18), o, info);
+        if (list != 0) {
+            for (i = 0; i < 4; i++) {
+                p = *(u8 **)(list + i * 4);
+                if (p != 0) {
+                    r = func_004508E4__00453A34(p, 0, 1, 0);
+                    if (r != 0) {
+                        src = (f32 *)(*(s32 *)(r + 4) * 12 + *(u8 **)r - 12);
+                        goto copy;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        p = *(u8 **)(o + i * 4);
+        if (p != 0 && *(s32 *)(p + 0xC) != 0) {
+            r = func_004508E4__00453A34(p, 0, 0, 3);
+            if (r != 0) {
+                n = *(s32 *)(r + 4);
+                idx = n - 1;
+                if (0 < n) {
+                    idx = 0;
+                }
+                src = (f32 *)(*(u8 **)r + idx * 12);
+                goto copy;
+            }
+        }
+    }
+
+    if (*(u16 *)(o + 0x50) != 0) {
+        info = *(u8 **)(o + 0x4C);
+        list = func_00454298__00453A34(*(s32 *)(info + 0x18), o, info);
+        if (list != 0) {
+            for (i = 0; i < 4; i++) {
+                p = *(u8 **)(list + i * 4);
+                if (p != 0) {
+                    r = func_004508E4__00453A34(p, 0, 0, 0);
+                    if (r != 0) {
+                        n = *(s32 *)(r + 4);
+                        idx = n - 1;
+                        if (0 < n) {
+                            idx = 0;
+                        }
+                        src = (f32 *)(*(u8 **)r + idx * 12);
+                        goto copy;
+                    }
+                }
+            }
+        }
+    }
+
+    src = (f32 *)D_006984A8__00453A34;
+
+copy:
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00453A34);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

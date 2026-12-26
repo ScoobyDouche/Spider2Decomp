@@ -206,7 +206,94 @@ extern "C" void func_001D30A0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x9C) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 462/462 seeds, cover 1.00; arm 24/24 states, cover 0.30 (drafted by LLM) */
+extern "C" f32 func_001C88E0__001D30C8(void *, f32) __asm__("func_001C88E0");
+extern "C" void func_003B2608__001D30C8(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_00106CC4__001D30C8(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_0058E6C8__001D30C8() __asm__("func_0058E6C8");
+extern "C" u8 D_00631D88__001D30C8[] __asm__("D_00631D88");
+extern "C" u8 D_00631D90__001D30C8[] __asm__("D_00631D90");
+extern "C" u8 D_00631DA0__001D30C8[] __asm__("D_00631DA0");
+
+extern "C" f32 func_001D30C8(void *arg0, f32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    f32 result = func_001C88E0__001D30C8(self, arg1);
+    u8 *vt;
+    u8 *obj;
+    u8 *ovt;
+    u8 *info;
+    void *target;
+    s32 state;
+    s32 buf[8];
+
+    vt = *(u8 **)(self + 0x10);
+    info = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    if (*(s32 *)(info + 0x18) & 0x800) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+        ovt = *(u8 **)obj;
+        info = ((u8 *(*)(void *))*(u32 *)(ovt + 0x3A4))(obj + *(s16 *)(ovt + 0x3A0));
+        if (*(s32 *)(info + 0x44) == 0xA) {
+            if (*(s32 *)(self + 0x58) != 0) {
+                vt = *(u8 **)(self + 0x10);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xDC))(self + *(s16 *)(vt + 0xD8), self);
+                vt = *(u8 **)(self + 0x10);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xD4))(self + *(s16 *)(vt + 0xD0), self);
+            }
+        }
+    }
+
+    state = *(s32 *)(self + 0x58);
+    switch (state) {
+    case 0:
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        ovt = *(u8 **)obj;
+        if (((s32 (*)(void *, s32))*(u32 *)(ovt + 0x46C))(obj + *(s16 *)(ovt + 0x468), 9)) {
+            f32 low;
+            f32 range;
+            s32 r;
+            *(s32 *)(self + 0x58) = 1;
+            vt = *(u8 **)(self + 0x10);
+            target = ((void *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            func_003B2608__001D30C8(buf, D_00631D88__001D30C8, 1);
+            func_00106CC4__001D30C8(target, buf, 9, 0x205, 0, 0, 0, 0, 1);
+            low = *(f32 *)(self + 0x5C);
+            range = *(f32 *)(self + 0x60);
+            r = func_0058E6C8__001D30C8();
+            range = range - low;
+            *(f32 *)(self + 0x64) = (f32)r * (range * *(f32 *)D_00631DA0__001D30C8) + low;
+        }
+        break;
+    case 1:
+        *(f32 *)(self + 0x64) = *(f32 *)(self + 0x64) - arg1;
+        if (*(f32 *)(self + 0x64) < 0.0f) {
+            *(f32 *)(self + 0x64) = 0.0f;
+        }
+        if (*(f32 *)(self + 0x64) <= 0.0f) {
+            *(s32 *)(self + 0x58) = 2;
+            vt = *(u8 **)(self + 0x10);
+            target = ((void *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            func_003B2608__001D30C8(buf, D_00631D90__001D30C8, 1);
+            func_00106CC4__001D30C8(target, buf, 9, 0x209, 0, 0, 0, 0, state);
+        }
+        break;
+    case 2:
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        ovt = *(u8 **)obj;
+        if (((s32 (*)(void *, s32))*(u32 *)(ovt + 0x46C))(obj + *(s16 *)(ovt + 0x468), 9)) {
+            *(s32 *)(self + 0x58) = 3;
+        }
+        break;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001D1530", func_001D30C8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.97; ARM 24/24 states, cover 0.24 */

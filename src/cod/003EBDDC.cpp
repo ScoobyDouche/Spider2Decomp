@@ -322,7 +322,82 @@ extern "C" void func_003EC3E8(s32 arg0) {
     func_00310098__003EC3E8(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 199/199 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_00311230__003EC448(void *, s32, s32, void *) __asm__("func_00311230");
+extern "C" void func_003B239C__003EC448(void *) __asm__("func_003B239C");
+extern "C" void *func_0051473C__003EC448(void *) __asm__("func_0051473C");
+extern "C" s32 func_0058B900__003EC448(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003EC448(s32) __asm__("func_0058B948");
+extern "C" void func_0058C688__003EC448(void *, void *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__003EC448(void *) __asm__("func_0058F980");
+
+extern "C" void func_003EC448(u8 *obj, s32 a1, s32 a2, u8 *stream)
+{
+    s64 frame[9];
+    u8 *sp = (u8 *)frame;
+    u8 *src;
+    u8 *p;
+    s32 i;
+    s32 j;
+    u32 hash;
+    u32 rotated;
+    s32 ch;
+    void *result;
+
+    func_00311230__003EC448(obj, a1, a2, stream);
+    *(u8 **)(sp + 0x40) = obj + 0xA8;
+
+    for (i = 0; i < 16; i++) {
+        func_003B239C__003EC448(sp);
+        src = *(u8 **)(stream + 0x04);
+
+        if (((u32)src & 3) == 0) {
+            for (j = 0; j < 0x20; j += 4) {
+                *(s32 *)(sp + j) = *(s32 *)(src + j);
+            }
+        } else {
+            for (j = 0; j < 0x20; j++) {
+                sp[j] = *(volatile u8 *)(src + j);
+            }
+        }
+
+        *(u8 **)(stream + 0x04) = src + 0x20;
+
+        if (*(s8 *)(sp + 0x00) == 0) {
+            *(s32 *)(*(u8 **)(sp + 0x40) + (i << 5)) = 0;
+        } else {
+            for (j = 0x38; j >= 0x20; j -= 8) {
+                *(s64 *)(sp + j) = 0;
+            }
+
+            *(s32 *)(sp + 0x20) = 0;
+            p = sp;
+
+            while (*(s8 *)p != 0) {
+                hash = (u32)*(s32 *)(sp + 0x20);
+                rotated = (hash << 5) | (hash >> 27);
+
+                if (func_0058B900__003EC448(*(s8 *)p) != 0) {
+                    ch = func_0058B948__003EC448(*(s8 *)p);
+                } else {
+                    ch = *(s8 *)p;
+                }
+
+                *(s32 *)(sp + 0x20) = (s32)(rotated ^ (u32)ch);
+                p++;
+            }
+
+            func_0058C688__003EC448(sp + 0x24, sp, 0x1B);
+            func_0058F980__003EC448(sp + 0x24);
+            result = func_0051473C__003EC448(sp + 0x20);
+            *(void **)(obj + 0xA8 + (i << 5)) = result;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003EBDDC", func_003EC448);
+#endif
 
 extern "C" void func_003EC614__003EC5F0(s32, s32) __asm__("func_003EC614");
 

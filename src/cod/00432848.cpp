@@ -1304,7 +1304,82 @@ LAB_00434604:
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_004344AC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 365/365 seeds, cover 1.00; arm 24/24 states, cover 0.91 (drafted by LLM) */
+extern "C" f32 D_00669768__004346D0 __asm__("D_00669768");
+extern "C" f32 D_0066976C__004346D0 __asm__("D_0066976C");
+extern "C" f32 D_00669770__004346D0 __asm__("D_00669770");
+
+extern "C" s32 func_004346D0(void *a0, void *a1, void *a2, void *a3, void *a4)
+{
+    f32 *pos = (f32 *)a0;
+    u8 *obj = (u8 *)a1;
+    u8 *node = (u8 *)a2;
+    f32 *outPos = (f32 *)a3;
+    f32 *outNormal = (f32 *)a4;
+    u8 *nearest = 0;
+    f32 best = D_00669768__004346D0;
+
+    while (node != 0) {
+        f32 dx = *(f32 *)(node + 0x0) - pos[0];
+        f32 dy = *(f32 *)(node + 0x4) - pos[1];
+        f32 dz = *(f32 *)(node + 0x8) - pos[2];
+        f32 dist = dx * dx + dy * dy + dz * dz;
+        if (dist < best) {
+            best = dist;
+            nearest = node;
+        }
+        node = *(u8 **)(node + 0x14);
+    }
+
+    if (nearest != 0) {
+        outPos[0] = *(f32 *)(nearest + 0x0);
+        f32 eps = D_0066976C__004346D0;
+        outPos[1] = *(f32 *)(nearest + 0x4);
+        outPos[2] = *(f32 *)(nearest + 0x8);
+
+        s32 part = *(s32 *)(nearest + 0x10);
+        s32 face = *(s32 *)(nearest + 0xC);
+        u8 *entry = *(u8 **)(obj + 0x10) + (part * 0x38 + 0x10);
+        u32 hi = *(u8 *)(entry + 0x35);
+        u32 lo = *(u16 *)(entry + 0x36);
+        u8 *mesh = entry + lo + (hi << 16);
+        u8 *tri = mesh + (*(u16 *)mesh * 0xC + 4) + face * 6;
+
+        f32 *p1 = (f32 *)(mesh + (*(u16 *)(tri + 2) * 0xC + 4));
+        f32 *p0 = (f32 *)(mesh + (*(u16 *)(tri + 0) * 0xC + 4));
+        f32 e1z = p1[2] - p0[2];
+        f32 e1x = p1[0] - p0[0];
+        f32 e1y = p1[1] - p0[1];
+
+        f32 *q0 = (f32 *)(mesh + (*(u16 *)(tri + 0) * 0xC + 4));
+        f32 *q2 = (f32 *)(mesh + (*(u16 *)(tri + 4) * 0xC + 4));
+        f32 e2z = q2[2] - q0[2];
+        f32 e2x = q2[0] - q0[0];
+        f32 e2y = q2[1] - q0[1];
+
+        f32 nx = e1y * e2z - e1z * e2y;
+        f32 nz = e1x * e2y - e1y * e2x;
+        f32 ny = e1z * e2x - e1x * e2z;
+        f32 len = nx * nx + ny * ny + nz * nz;
+
+        outNormal[0] = nx;
+        outNormal[1] = ny;
+        outNormal[2] = nz;
+
+        if (eps < len) {
+            f32 inv = EE_DIV(D_00669770__004346D0, EE_SQRT(len));
+            outNormal[2] = nz * inv;
+            outNormal[0] = nx * inv;
+            outNormal[1] = ny * inv;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_004346D0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.77 */

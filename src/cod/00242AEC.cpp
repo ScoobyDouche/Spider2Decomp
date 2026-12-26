@@ -231,7 +231,135 @@ extern "C" void func_00242FB0(u8 *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00242AEC", func_00242FB0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 309/309 seeds, cover 0.98; arm 24/24 states, cover 0.98 (drafted by LLM) */
+struct Vec3_00243084 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct Query_00243084 {
+    Vec3_00243084 v00;
+    Vec3_00243084 v0C;
+    Vec3_00243084 v18;
+    Vec3_00243084 v24;
+    Vec3_00243084 v30;
+    Vec3_00243084 v3C;
+    s32 x48;
+    s32 x4C;
+    s32 x50;
+    s32 x54;
+    s32 x58;
+    s32 x5C;
+    s8 b60;
+    s8 b61;
+    s8 b62;
+    s8 b63;
+    u8 pad64[0xC];
+};
+
+struct Color_00243084 {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+};
+
+extern "C" void func_001C0AB0__00243084(void *) __asm__("func_001C0AB0");
+extern "C" void func_0022E5C8__00243084(void *, void *) __asm__("func_0022E5C8");
+extern "C" void func_00230EA0__00243084(void *, f32, f32) __asm__("func_00230EA0");
+extern "C" void func_00231074__00243084(void *, void *) __asm__("func_00231074");
+extern "C" f32 *func_0023167C__00243084(s32) __asm__("func_0023167C");
+extern "C" s32 func_00232450__00243084(void *, void *) __asm__("func_00232450");
+extern "C" void *func_00235CF4__00243084(void *, s32) __asm__("func_00235CF4");
+extern "C" void func_00235D50__00243084(void *, void *, s32, s32, f32, f32) __asm__("func_00235D50");
+extern "C" s32 func_002380B4__00243084(s32, s32) __asm__("func_002380B4");
+extern "C" void func_00238434__00243084(s32, s32) __asm__("func_00238434");
+extern "C" void *func_003C7EA0__00243084(s32) __asm__("func_003C7EA0");
+extern "C" void func_003FC198__00243084(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__00243084(void *, s32, s32, void *) __asm__("func_003FC2C8");
+extern "C" void func_003FCC74__00243084(void *) __asm__("func_003FCC74");
+extern "C" u8 D_00682990__00243084[] __asm__("D_00682990");
+extern "C" u8 D_006829A0__00243084[] __asm__("D_006829A0");
+
+extern "C" void func_00243084(void *arg0) {
+    u8 *self = (u8 *)arg0;
+    Query_00243084 q;
+    Color_00243084 color;
+
+    func_001C0AB0__00243084(self);
+    s32 handle = *(s32 *)(self + 0x2C);
+    func_00238434__00243084(handle, func_002380B4__00243084(handle, *(s32 *)(self + 0x30)));
+
+    *(s32 *)(*(u8 **)(self + 0x30) + 0xC0) |= 1;
+    color.r = 0xFF;
+    color.b = 0xFF;
+    color.g = 0xFF;
+    color.a = 0;
+    func_0022E5C8__00243084(*(void **)(self + 0x30), &color);
+
+    void *obj = *(void **)(self + 0x30);
+    func_00231074__00243084(obj, (void *)1);
+    func_00230EA0__00243084(obj, 1.0f, 0.0f);
+
+    void *factory = func_003C7EA0__00243084(0x30);
+    void *p = func_00235CF4__00243084(factory, *(s32 *)(self + 0x30));
+    func_00235D50__00243084(p, D_006829A0__00243084, 1, 0, 0.1f, 1.0f);
+
+    s32 res = func_00232450__00243084(*(void **)(self + 0x30), p);
+    s32 target = *(s32 *)(self + 0x30);
+    *(s32 *)(self + 0x44) = res;
+    f32 *pos = func_0023167C__00243084(target);
+
+    q.v00.x = pos[0];
+    q.v00.y = pos[1];
+    q.v00.z = pos[2];
+    q.v0C.x = *(f32 *)(self + 0x34);
+    q.v0C.y = *(f32 *)(self + 0x38);
+    q.v0C.z = *(f32 *)(self + 0x3C);
+    q.b62 = 0;
+    q.b63 = 0;
+    q.b60 = 0;
+    q.b61 = 0;
+    q.x58 = 0;
+    q.x5C = 0;
+    q.x4C = 0;
+    q.v24.x = *(f32 *)(D_00682990__00243084 + 0);
+    q.v24.z = *(f32 *)(D_00682990__00243084 + 8);
+    q.v24.y = *(f32 *)(D_00682990__00243084 + 4);
+    q.v18.x = *(f32 *)(D_006829A0__00243084 + 0);
+    q.v18.z = *(f32 *)(D_006829A0__00243084 + 8);
+    q.v18.y = *(f32 *)(D_006829A0__00243084 + 4);
+    q.v30.x = *(f32 *)(D_006829A0__00243084 + 0);
+    q.v30.y = *(f32 *)(D_006829A0__00243084 + 4);
+    q.v30.z = *(f32 *)(D_006829A0__00243084 + 8);
+    q.v3C.x = *(f32 *)(D_00682990__00243084 + 0);
+    q.v3C.z = *(f32 *)(D_00682990__00243084 + 8);
+    q.v3C.y = *(f32 *)(D_00682990__00243084 + 4);
+    q.x48 = 0;
+    q.x50 = 0;
+    if (q.b62 != 0) {
+        func_003FCC74__00243084(&q);
+    }
+    q.x48 = 0;
+
+    if (func_003FC2C8__00243084(&q, 0x4003, 0, 0) != 0) {
+        f32 dx = q.v24.x * 0.5f;
+        f32 dy = q.v24.y * 0.5f;
+        f32 dz = q.v24.z * 0.5f;
+        f32 x = q.v18.x + dx;
+        f32 y = q.v18.y + dy;
+        f32 z = q.v18.z + dz;
+        *(f32 *)(self + 0x34) = x;
+        *(f32 *)(self + 0x38) = y;
+        *(f32 *)(self + 0x3C) = z;
+    }
+    func_003FC198__00243084(&q);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00242AEC", func_00243084);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00242AEC", D_0063AF88);
 

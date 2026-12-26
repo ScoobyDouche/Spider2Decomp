@@ -61,7 +61,144 @@ extern "C" s32 func_004A6CC0(s32 param_1,void *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CC0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 297/297 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" u8 D_005CEC90__004A6CDC[] __asm__("D_005CEC90");
+extern "C" u8 D_005CF2A0__004A6CDC[] __asm__("D_005CF2A0");
+extern "C" u8 *D_0060A954__004A6CDC __asm__("D_0060A954");
+extern "C" s32 D_00611D5C__004A6CDC __asm__("D_00611D5C");
+extern "C" s32 D_00611F78__004A6CDC __asm__("D_00611F78");
+extern "C" s32 D_00611F80__004A6CDC __asm__("D_00611F80");
+extern "C" u8 *D_00611FFC__004A6CDC __asm__("D_00611FFC");
+extern "C" f32 D_006729A4__004A6CDC[] __asm__("D_006729A4");
+extern "C" f32 D_006729A8__004A6CDC[] __asm__("D_006729A8");
+
+extern "C" void func_004A6CDC(void *self, u8 **pp)
+{
+    u8 *obj = (u8 *)self;
+
+    if (D_0060A954__004A6CDC != D_005CEC90__004A6CDC) {
+        D_0060A954__004A6CDC = D_005CEC90__004A6CDC;
+        *(u32 *)(*pp + 0x0) = ((u32)((u32)D_005CF2A0__004A6CDC - (u32)D_005CEC90__004A6CDC) >> 4) | 0x30000000;
+        *(u8 **)(*pp + 0x4) = D_005CEC90__004A6CDC;
+        *(s32 *)(*pp + 0x8) = 0;
+        *(s32 *)(*pp + 0xC) = 0;
+        *pp = *pp + 0x10;
+    }
+
+    u8 *start = *pp;
+    *pp = start + 0x10;
+
+    {
+        u8 *a = *(u8 **)(obj + 0x8);
+        u32 n = (u32)D_00611F80__004A6CDC;
+        u8 *t = *(u8 **)(a + 0x50);
+        u64 mask = (u64)(s64)(s32)((u32)1 << (n & 31));
+        if (((*(u64 *)t & mask) ^ mask) == 0) {
+            D_00611D5C__004A6CDC = *(s32 *)(t + n * 4 + 8);
+        } else {
+            D_00611D5C__004A6CDC = *(s32 *)(D_00611FFC__004A6CDC + 0x3C8);
+        }
+    }
+
+    u8 *p = *pp;
+    *(s32 *)(p + 0x0) = 0;
+    *pp = p + 0x4;
+    *(s32 *)(p + 0x4) = 0;
+    *pp = p + 0x8;
+    *(s32 *)(p + 0x8) = 0x01000101;
+    *pp = p + 0xC;
+    *(s32 *)(p + 0xC) = 0x11000000;
+    *pp = p + 0x10;
+    {
+        u8 *tag = (u8 *)((u32)(p + 0x10) & ~(u32)0xF);
+        *(s32 *)(tag + 0x0) = 0;
+        *(s32 *)(tag + 0x4) = 0;
+        *(s32 *)(tag + 0x8) = 0;
+        *(s32 *)(tag + 0xC) = 0x6C06002A;
+    }
+
+    u8 *q = *pp;
+    *pp = q + 0x70;
+    u8 *dst = q + 0x10;
+
+    {
+        u8 *src = *(u8 **)(obj + 0x8);
+        u8 *from = (u8 *)((u32)src & ~(u32)0xF);
+        u8 *to = (u8 *)((u32)dst & ~(u32)0xF);
+        s32 i;
+        for (i = 0; i < 0x40; i += 0x10) {
+            s64 lo = *(s64 *)(from + i);
+            s64 hi = *(s64 *)(from + i + 8);
+            *(s64 *)(to + i) = lo;
+            *(s64 *)(to + i + 8) = hi;
+        }
+    }
+
+    {
+        u8 *g = D_00611FFC__004A6CDC;
+        f32 x = *(f32 *)(g + 0x3C4);
+        f32 y = D_006729A4__004A6CDC[0];
+        x = x + x;
+        u32 n = (u32)D_00611F78__004A6CDC;
+        *(f32 *)(dst + 0x40) = x;
+        *(f32 *)(dst + 0x44) = y;
+        *(s32 *)(dst + 0x48) = 0;
+        *(s32 *)(dst + 0x4C) = 0;
+
+        u8 *t = *(u8 **)(*(u8 **)(obj + 0x8) + 0x50);
+        u64 mask = (u64)(s64)(s32)((u32)1 << (n & 31));
+        f32 w;
+        if (((*(u64 *)t & mask) ^ mask) == 0) {
+            w = *(f32 *)(*(u8 **)(t + n * 4 + 8) + 0xC);
+        } else {
+            w = D_006729A8__004A6CDC[0];
+        }
+        *(f32 *)(dst + 0x50) = w;
+    }
+
+    u8 *r = *pp;
+    *(s32 *)r = 0x14000000;
+    r += 4;
+    *pp = r;
+    while ((u32)r & 0xF) {
+        r = *pp;
+        *(s32 *)r = 0;
+        r += 4;
+        *pp = r;
+    }
+
+    u32 count = ((u32)((u32)*pp - (u32)start) >> 4) - 1;
+    if (count != 0) {
+        *(u64 *)(start + 0x8) = 0;
+        *(u64 *)(start + 0x0) = (u64)count | 0x10000000;
+    } else {
+        *pp = start;
+    }
+
+    u8 *info = *(u8 **)(obj + 0xC);
+    u32 remaining = *(u32 *)(info + 0x4);
+    u32 addr = *(u32 *)(info + 0x0);
+    while (remaining != 0) {
+        u8 *d = *pp;
+        u32 chunk = 0x7FFF;
+        if (!(chunk < remaining)) {
+            chunk = remaining;
+        }
+        remaining -= chunk;
+        *(u32 *)(d + 0x0) = chunk | 0x30000000;
+        *(u32 *)(*pp + 0x4) = addr;
+        addr += chunk << 4;
+        *(s32 *)(*pp + 0x8) = 0;
+        *(s32 *)(*pp + 0xC) = 0;
+        *pp = *pp + 0x10;
+    }
+
+    *(s32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A6B50", func_004A6CDC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 151/151 seeds, cover 1.00; arm 24/24 states, cover 1.00 */

@@ -1,7 +1,134 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 528/528 seeds, cover 0.90; arm 24/24 states, cover 0.12 (drafted by LLM) */
+extern "C" void func_001395AC__0014E390(void *, s32) __asm__("func_001395AC");
+extern "C" s32 func_0014BAA0__0014E390(void *) __asm__("func_0014BAA0");
+extern "C" u8 *func_0014BB68__0014E390(void *) __asm__("func_0014BB68");
+extern "C" void func_0014BD54__0014E390(void *, s32, s32) __asm__("func_0014BD54");
+extern "C" void func_0014C4E8__0014E390(void *, void *, s32) __asm__("func_0014C4E8");
+extern "C" s32 func_0014D5BC__0014E390(void *, void *) __asm__("func_0014D5BC");
+extern "C" s32 func_0014D77C__0014E390(void *, f32) __asm__("func_0014D77C");
+extern "C" void func_0014E82C__0014E390(void *) __asm__("func_0014E82C");
+extern "C" s32 func_0014EAC8__0014E390(void *) __asm__("func_0014EAC8");
+extern "C" u8 D_00629C28__0014E390[] __asm__("D_00629C28");
+extern "C" u8 D_00629C2C__0014E390[] __asm__("D_00629C2C");
+
+extern "C" s32 func_0014E390(u8 *self, f32 dt)
+{
+    s32 out;
+    s32 result = 0;
+    s32 state;
+
+    out = 0;
+    if (func_0014D5BC__0014E390(self, &out) != 0)
+        return out;
+
+    *(u8 *)(self + 0x69) = 0;
+    state = *(s32 *)(self + 0x1F4);
+
+    if (state == 1) {
+        if (func_0014EAC8__0014E390(self) != 0) {
+            func_0014BD54__0014E390(self, 0, func_0014BAA0__0014E390(self));
+            u8 *vt = *(u8 **)(self + 0x10);
+            u8 *p = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+            u8 *vt2 = *(u8 **)p;
+            ((void (*)(void *, s32))*(u32 *)(vt2 + 0x474))(p + *(s16 *)(vt2 + 0x470), 2);
+            func_0014C4E8__0014E390(self, 0, func_0014BAA0__0014E390(self));
+            *(f32 *)(self + 0x1E8) = *(f32 *)D_00629C28__0014E390;
+            *(s32 *)(self + 0x1F4) = 2;
+        }
+        return result;
+    } else if (state == 0) {
+        *(s32 *)(self + 0x1F4) = 1;
+        func_0014E82C__0014E390(self);
+        return result;
+    } else if (state != 2) {
+        return result;
+    }
+
+    {
+        u8 *list = self + 0x1EC;
+        u8 *head = *(u8 **)(list + 4);
+        u8 *first = *(u8 **)head;
+
+        if (first == head) {
+            *(u8 *)(self + 0x69) = 1;
+        } else {
+            u8 *dst = self + 0x54;
+            *(f32 *)(self + 0x54) = *(f32 *)(first + 8);
+            *(f32 *)(dst + 4) = *(f32 *)(first + 0xC);
+            *(f32 *)(dst + 8) = *(f32 *)(first + 0x10);
+
+            u8 *cur = func_0014BB68__0014E390(self);
+            f32 dz = *(f32 *)(first + 0x10) - *(f32 *)(cur + 8);
+            f32 dx = *(f32 *)(first + 8) - *(f32 *)(cur + 0);
+
+            if (dx * dx + dz * dz < *(f32 *)D_00629C2C__0014E390) {
+                u8 *h = *(u8 **)(list + 4);
+                u8 *node = *(u8 **)h;
+                u8 *next = *(u8 **)node;
+                u8 *prev = *(u8 **)(node + 4);
+                *(u8 **)prev = next;
+                *(u8 **)(next + 4) = prev;
+                if (node != 0)
+                    func_001395AC__0014E390(node, 0x14);
+            }
+
+            u8 *end = *(u8 **)(list + 4);
+            u8 *it = *(u8 **)end;
+            s32 count = 0;
+            while (it != end) {
+                it = *(u8 **)it;
+                count++;
+            }
+
+            if (count != 0) {
+                u8 *n = *(u8 **)*(u8 **)(list + 4);
+                *(f32 *)(self + 0x54) = *(f32 *)(n + 8);
+                *(f32 *)(dst + 4) = *(f32 *)(n + 0xC);
+                *(f32 *)(dst + 8) = *(f32 *)(n + 0x10);
+            } else {
+                *(u8 *)(self + 0x69) = 1;
+            }
+        }
+    }
+
+    {
+        f32 t = *(f32 *)(self + 0x1E8) - dt;
+        *(f32 *)(self + 0x1E8) = t;
+        if (t < 0.0f)
+            *(f32 *)(self + 0x1E8) = 0.0f;
+    }
+
+    {
+        u8 *vt = *(u8 **)(self + 0x10);
+        u8 *p = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(self + *(s16 *)(vt + 0x68));
+        u8 *vt2 = *(u8 **)p;
+        if (((s32 (*)(void *))*(u32 *)(vt2 + 0x22C))(p + *(s16 *)(vt2 + 0x228)) != 0) {
+            u8 *vt3 = *(u8 **)(self + 0x10);
+            u8 *p2 = ((u8 *(*)(void *))*(u32 *)(vt3 + 0x6C))(self + *(s16 *)(vt3 + 0x68));
+            u8 *vt4 = *(u8 **)p2;
+            u8 *r = ((u8 *(*)(void *))*(u32 *)(vt4 + 0x234))(p2 + *(s16 *)(vt4 + 0x230));
+            if (r != 0) {
+                s32 flags = *(s32 *)(r + 0xC);
+                if ((flags & 0x20) || (flags & 0x40)) {
+                    if (*(f32 *)(self + 0x1E8) <= 0.0f) {
+                        *(s32 *)(self + 0x1F4) = 0;
+                        return result;
+                    }
+                }
+            }
+        }
+    }
+
+    result = func_0014D77C__0014E390(self, dt);
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0014E390", func_0014E390);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 88/88 seeds, cover 1.00 */

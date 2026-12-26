@@ -162,7 +162,66 @@ extern "C" void func_003ED6F4(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED6F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 311/311 seeds, cover 1.00; arm 24/24 states, cover 0.22 (drafted by LLM) */
+extern "C" void func_0030AD58__003ED778(void *) __asm__("func_0030AD58");
+extern "C" void *func_003108AC__003ED778(void *) __asm__("func_003108AC");
+extern "C" f32 func_003FBF60__003ED778(void *) __asm__("func_003FBF60");
+extern "C" u8 *D_005E2710__003ED778 __asm__("D_005E2710");
+extern "C" f32 D_005E53EC__003ED778 __asm__("D_005E53EC");
+extern "C" s32 D_005E53F0__003ED778 __asm__("D_005E53F0");
+extern "C" f32 D_00661BC4__003ED778 __asm__("D_00661BC4");
+extern "C" f32 D_00661BC8__003ED778 __asm__("D_00661BC8");
+extern "C" f32 D_00661BCC__003ED778 __asm__("D_00661BCC");
+extern "C" f32 D_00661BD0__003ED778 __asm__("D_00661BD0");
+extern "C" f32 D_00661BD4__003ED778 __asm__("D_00661BD4");
+extern "C" f32 D_00661BD8__003ED778 __asm__("D_00661BD8");
+
+extern "C" f32 func_003ED778(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj = *(u8 **)(self + 0xA0);
+
+    if (obj != 0) {
+        u8 *vt = *(u8 **)(obj + 0x08);
+        return ((f32 (*)(void *))*(u32 *)(vt + 0x84))(
+            obj + *(s16 *)(vt + 0x80));
+    }
+
+    u8 *current = *(u8 **)(D_005E2710__003ED778 + 0x1C8);
+    if (*(u32 *)(current + 0x08) & 0x10000000)
+        func_0030AD58__003ED778(current);
+
+    f32 height = *(f32 *)(*(u8 **)(current + 0x30) + 0x34);
+    void *other = func_003108AC__003ED778(*(u8 **)(D_005E2710__003ED778 + 0x1C8));
+
+    if (D_005E53F0__003ED778 == 0 || other == 0 || !(D_00661BC4__003ED778 < height))
+        return D_00661BD8__003ED778;
+
+    f32 value = func_003FBF60__003ED778(other);
+    f32 t = EE_DIV((height - D_00661BC8__003ED778) - value, D_005E53EC__003ED778);
+
+    if (*(u32 *)(self + 0x08) & 0x10000000)
+        func_0030AD58__003ED778(self);
+
+    f32 weight = *(f32 *)(*(u8 **)(self + 0x30) + 0x24) * D_00661BCC__003ED778;
+
+    if (weight < 0.0f)
+        weight = 0.0f;
+    else if (D_00661BD0__003ED778 < weight)
+        weight = D_00661BD0__003ED778;
+
+    if (t < 0.0f)
+        t = 0.0f;
+    else if (D_00661BD0__003ED778 < t)
+        t = D_00661BD0__003ED778;
+
+    weight = weight * (D_00661BD0__003ED778 - t);
+    return weight * D_00661BD4__003ED778 + (D_00661BD0__003ED778 - weight) * D_00661BD8__003ED778;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED778);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 162/162 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */

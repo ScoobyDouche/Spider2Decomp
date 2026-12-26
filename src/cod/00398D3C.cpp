@@ -1,6 +1,92 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 457/457 seeds, cover 1.00; arm 24/24 states, cover 0.15 (drafted by LLM) */
+extern "C" u8 *D_005E2570__00398D3C __asm__("D_005E2570");
+extern "C" u8 *D_005E2710__00398D3C __asm__("D_005E2710");
+extern "C" f32 D_00659F48__00398D3C __asm__("D_00659F48");
+
+extern "C" void func_00398D3C(f32 value)
+{
+    u8 *obj = D_005E2570__00398D3C;
+    if (!obj)
+        return;
+
+    u8 *vt = *(u8 **)obj;
+    s32 delta = *(s16 *)(vt + 0x330);
+    u8 *entry = vt + 0x330;
+    u8 *self = obj + delta;
+    f32 scale;
+
+    s32 active = ((s32 (*)(void *, s32, void *))*(u32 *)(vt + 0x1FC))(
+        obj + *(s16 *)(vt + 0x1F8), delta, obj);
+
+    u8 *current = D_005E2570__00398D3C;
+    u32 arg5 = (u32)current;
+    u32 arg6 = (u32)obj;
+
+    if (active) {
+        vt = *(u8 **)current;
+        u8 *data = ((u8 *(*)(void *, void *, void *))*(u32 *)(vt + 0x204))(
+            current + *(s16 *)(vt + 0x200), current, obj);
+        s32 mode = *(s32 *)(data + 0x2C);
+        s32 flag;
+        u8 *base;
+        f32 factor;
+
+        arg6 = 1;
+
+        switch (mode) {
+        case 0:
+            flag = *(s32 *)(data + 0x30);
+            arg5 = (u32)flag;
+            base = D_005E2710__00398D3C;
+            scale = *(f32 *)(base + 0x1A4) *
+                    *(f32 *)(base + 0x1A8) *
+                    *(f32 *)(base + 0x1AC);
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(data + 0x10);
+            break;
+
+        case 1:
+            scale = *(f32 *)(data + 0x0C);
+            flag = *(s32 *)(data + 0x30);
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(data + 0x10);
+            break;
+
+        case 2:
+            factor = *(f32 *)(data + 0x0C);
+            base = D_005E2710__00398D3C;
+            flag = *(s32 *)(data + 0x30);
+            arg5 = (u32)flag;
+            scale = *(f32 *)(base + 0x1A4) *
+                    *(f32 *)(base + 0x1A8) *
+                    *(f32 *)(base + 0x1AC) * factor;
+            if (flag != 0 && flag != 2)
+                scale = scale * *(f32 *)(data + 0x10);
+            break;
+
+        default:
+            flag = *(s32 *)(data + 0x30);
+            scale = D_00659F48__00398D3C;
+            if (flag != 0 && flag != 2)
+                scale = *(f32 *)(data + 0x10);
+            break;
+        }
+    } else {
+        u8 *base = D_005E2710__00398D3C;
+        scale = *(f32 *)(base + 0x1A4) *
+                *(f32 *)(base + 0x1A8) *
+                *(f32 *)(base + 0x1AC);
+    }
+
+    ((void (*)(void *, u32, u32, f32))*(u32 *)(entry + 0x04))(
+        self, arg5, arg6, value * scale);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00398D3C", func_00398D3C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 218/218 seeds, cover 0.97; arm 24/24 states, cover 0.90 */

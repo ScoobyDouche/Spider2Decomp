@@ -1,6 +1,157 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 447/447 seeds, cover 0.98; arm 24/24 states, cover 0.98 (drafted by LLM) */
+struct Work {
+    f32 a[3];
+    f32 b[3];
+    f32 c[3];
+    f32 d[3];
+    f32 e[3];
+    f32 f[3];
+    s32 x48;
+    s32 x4C;
+    s32 x50;
+    s32 x54;
+    s32 x58;
+    s32 x5C;
+    s8 x60;
+    s8 x61;
+    s8 x62;
+    s8 x63;
+    u8 pad[0xC];
+};
+
+struct Vec {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct Buf {
+    u8 data[0x20];
+};
+
+extern "C" f32 D_00639F40__00225D54 __asm__("D_00639F40");
+extern "C" f32 D_00639F44__00225D54 __asm__("D_00639F44");
+extern "C" u8 D_00639F10__00225D54[] __asm__("D_00639F10");
+extern "C" u8 D_00682990__00225D54[] __asm__("D_00682990");
+extern "C" u8 D_006829A0__00225D54[] __asm__("D_006829A0");
+
+extern "C" s32 func_00105170__00225D54(void *, f32, void *) __asm__("func_00105170");
+extern "C" void *func_003C7EA0__00225D54(s32) __asm__("func_003C7EA0");
+extern "C" void *func_00170230__00225D54(void *, void *) __asm__("func_00170230");
+extern "C" void *func_00159BD0__00225D54(void *) __asm__("func_00159BD0");
+extern "C" void func_003FCC74__00225D54(void *) __asm__("func_003FCC74");
+extern "C" void func_003FCD40__00225D54(void *, void *, void *) __asm__("func_003FCD40");
+extern "C" void *func_0044B994__00225D54(s32, s32) __asm__("func_0044B994");
+extern "C" void func_00170494__00225D54(void *, s32, void *, void *, f32, f32) __asm__("func_00170494");
+extern "C" void func_003B2514__00225D54(void *, void *) __asm__("func_003B2514");
+extern "C" void func_001665BC__00225D54(void *, s32, void *) __asm__("func_001665BC");
+extern "C" void func_003FC198__00225D54(void *) __asm__("func_003FC198");
+
+extern "C" void func_00225D54(void *arg0, void *arg1)
+{
+    u8 *self = (u8 *)arg0;
+    f32 *pos = (f32 *)arg1;
+    u8 *vt;
+    u8 *obj;
+    f32 *src;
+    f32 *g90;
+    f32 *gA0;
+    Work work;
+    Vec v70;
+    Vec v80;
+    Buf buf;
+    f32 f20;
+    f32 f21;
+    u8 *p;
+
+    vt = *(u8 **)(self + 0x10);
+    func_00105170__00225D54(((void *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60)), D_00639F40__00225D54, pos);
+
+    obj = (u8 *)func_00170230__00225D54(func_003C7EA0__00225D54(0x840), self);
+
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(obj + *(s16 *)(vt + 0x90), self);
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0xB4))(obj + *(s16 *)(vt + 0xB0));
+
+    src = (f32 *)func_00159BD0__00225D54(self);
+    g90 = (f32 *)D_00682990__00225D54;
+    gA0 = (f32 *)D_006829A0__00225D54;
+
+    work.a[0] = src[0];
+    work.a[1] = src[1];
+    work.a[2] = src[2];
+    work.b[0] = pos[0];
+    work.b[1] = pos[1];
+    work.b[2] = pos[2];
+    work.x62 = 0;
+    work.x63 = 0;
+    work.x60 = 0;
+    work.x61 = 0;
+    work.x58 = 0;
+    work.x5C = 0;
+    work.x4C = 0;
+    work.d[0] = g90[0];
+    work.d[1] = g90[1];
+    work.d[2] = g90[2];
+    work.c[0] = gA0[0];
+    work.c[1] = gA0[1];
+    work.c[2] = gA0[2];
+    work.e[0] = gA0[0];
+    work.e[1] = gA0[1];
+    work.e[2] = gA0[2];
+    work.f[0] = g90[0];
+    work.f[1] = g90[1];
+    work.f[2] = g90[2];
+    work.x48 = 0;
+    work.x50 = 0;
+    if (work.x62 != 0) {
+        func_003FCC74__00225D54(&work);
+    }
+    work.x48 = 0;
+
+    func_003FCD40__00225D54(&work, work.b, D_006829A0__00225D54);
+
+    f20 = 0.0f;
+    v80.x = gA0[0];
+    v80.y = gA0[1];
+    v80.z = gA0[2];
+    f21 = D_00639F44__00225D54;
+
+    p = (u8 *)func_0044B994__00225D54(*(s32 *)(self + 0xB8), *(s32 *)(self + 0xCC));
+    if (*(u8 **)(p + 0x14) != 0) {
+        p = (u8 *)func_0044B994__00225D54(*(s32 *)(self + 0xB8), *(s32 *)(self + 0xCC));
+        p = *(u8 **)(p + 0x14);
+        v70.x = *(f32 *)(p + 0x10);
+        f21 = *(f32 *)(p + 0x8);
+        v70.y = *(f32 *)(p + 0x14);
+        v70.z = *(f32 *)(p + 0x18);
+        v80.x = *(f32 *)(p + 0x1C);
+        f20 = *(f32 *)(p + 0x2C);
+        v80.y = *(f32 *)(p + 0x20);
+        v80.z = *(f32 *)(p + 0x24);
+    }
+
+    func_00170494__00225D54(obj, *(s32 *)(self + 0xBC), &work, &v70, f20, f21);
+
+    *(f32 *)(obj + 0x820) = v80.x;
+    *(f32 *)(obj + 0x824) = v80.y;
+    *(f32 *)(obj + 0x828) = v80.z;
+
+    func_003B2514__00225D54(&buf, D_00639F10__00225D54);
+    func_001665BC__00225D54(obj, 3, &buf);
+
+    vt = *(u8 **)(self + 0x10);
+    *(s32 *)(self + 0xD0) = ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), obj);
+    *(s32 *)(self + 0xC0) = 7;
+    func_003FC198__00225D54(&work);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00225D54", func_00225D54);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */
