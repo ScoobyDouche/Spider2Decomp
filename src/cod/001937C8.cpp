@@ -2592,7 +2592,126 @@ extern "C" s32 func_00198670(char *p) {
     bool r = false; if (sub->st == 0 || (call_00198670(p) && sub->st == 1)) r = M2C_FIELD(M2C_FIELD(M2C_FIELD(p, void **, 0x100), void **, 0x32C), s32 *, 0xC) == 0; return r;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" s32 func_001244B4__001986F0(void *, s32) __asm__("func_001244B4");
+extern "C" void func_001E63E8__001986F0(void *, s32, void *, s32, void *, f32, f32) __asm__("func_001E63E8");
+extern "C" s32 func_001EAC0C__001986F0(void *, s32) __asm__("func_001EAC0C");
+extern "C" u8 *func_00202480__001986F0(void *, void *) __asm__("func_00202480");
+extern "C" void func_0020260C__001986F0(void *, void *, void *, s32) __asm__("func_0020260C");
+extern "C" u8 *func_00202EC0__001986F0(void *, void *) __asm__("func_00202EC0");
+extern "C" void func_00202F14__001986F0(void *, void *, void *, s32, void *, s32, f32, f32, f32) __asm__("func_00202F14");
+extern "C" void *func_003C7EA0__001986F0(s32) __asm__("func_003C7EA0");
+extern "C" void *func_0040FD8C__001986F0(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FFA8__001986F0(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_0058E6C8__001986F0(void) __asm__("func_0058E6C8");
+extern "C" f32 D_0062BC20__001986F0 __asm__("D_0062BC20");
+extern "C" f32 D_0062BC24__001986F0 __asm__("D_0062BC24");
+extern "C" f32 D_0062BC28__001986F0 __asm__("D_0062BC28");
+extern "C" f32 D_0062BC2C__001986F0 __asm__("D_0062BC2C");
+extern "C" u8 D_006817A8__001986F0[] __asm__("D_006817A8");
+
+static inline u8 *call_001986F0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001986F0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+enum { LEFT_001986F0 = 0x2D4, RIGHT_001986F0 = 0x30C };
+/* what the thing in a hand is aimed with */
+static inline void *hand_001986F0(u8 *self, s32 hand) { return func_0040FD8C__001986F0(*(u8 **)(*(u8 **)(self + 0x100) + hand) + 8); }
+static inline s32 armed_001986F0(u8 *self, s32 hand) {
+    return *(u8 **)(*(u8 **)(self + 0x100) + hand) != 0 && hand_001986F0(self, hand) != 0;
+}
+static inline s32 rounds_001986F0(u8 *self) { return func_001244B4__001986F0(call_001986F0(mine_001986F0(self, 0x60), 0x98), *(s32 *)(self + 0x110)); }
+static inline s32 coin_001986F0(void) { return (f32)func_0058E6C8__001986F0() * D_0062BC20__001986F0 < D_0062BC24__001986F0; }
+/* a new task, told whose it is and set going */
+static inline void begin_001986F0(u8 *task, u8 *self) {
+    u8 *vt = *(u8 **)(task + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(task + *(s16 *)(vt + 0x90), self);
+    mine_001986F0(task, 0xB0);
+}
+static inline s32 add_001986F0(u8 *self, s32 hand, u8 *task) {
+    u8 *vt = *(u8 **)(self + 0x10);
+    s32 r = ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(self + *(s16 *)(vt + 0x38), task);
+    *(s32 *)(*(u8 **)(self + 0x100) + hand - 0x18) = task != 0 ? *(s32 *)(task + 0x24) : 0;
+    return r;
+}
+static inline s32 once_001986F0(u8 *self, s32 hand, s32 clip) {
+    u8 *task = func_00202480__001986F0(func_003C7EA0__001986F0(0x68), self), *a;
+    begin_001986F0(task, self);
+    a = func_0040FFA8__001986F0(*(u8 **)(self + clip) + 0xC);
+    func_0020260C__001986F0(task, a, hand_001986F0(self, hand), 1);
+    return add_001986F0(self, hand, task);
+}
+static inline s32 burst_001986F0(u8 *self, s32 hand, s32 clip, s32 n, f32 *gap, s32 second) {
+    u8 *task = func_00202EC0__001986F0(func_003C7EA0__001986F0(0x94), self), *a;
+    void *at;
+    begin_001986F0(task, self);
+    a = func_0040FFA8__001986F0(*(u8 **)(self + clip) + 0xC);
+    at = hand_001986F0(self, hand);
+    func_00202F14__001986F0(task, a, at, n, D_006817A8__001986F0, 1, 0.0f, *gap, second ? *gap * D_0062BC24__001986F0 : 0.0f);
+    return add_001986F0(self, hand, task);
+}
+/* fires what is in the hands, one of eight ways */
+extern "C" s32 func_001986F0(u8 *self, u32 how) {
+    s32 left = armed_001986F0(self, LEFT_001986F0), right = armed_001986F0(self, RIGHT_001986F0), r = 0, n;
+    s32 lclip, rclip;
+    void *at;
+    f32 x, *gap;
+
+    if (how >= 8) return func_001EAC0C__001986F0(self, how);
+    if (how == 0) {
+        if (left && (!right || coin_001986F0())) {
+            n = rounds_001986F0(self);
+            at = hand_001986F0(self, LEFT_001986F0);
+            func_001E63E8__001986F0(*(void **)(self + 0x100), 0, at, n, D_006817A8__001986F0, 0.0f, 0.0f);
+        } else if (right) {
+            n = rounds_001986F0(self);
+            at = hand_001986F0(self, RIGHT_001986F0);
+            func_001E63E8__001986F0(*(void **)(self + 0x100), 1, at, n, D_006817A8__001986F0, 0.0f, 0.0f);
+        }
+        return 0;
+    }
+    if (how == 1) {
+        n = rounds_001986F0(self);
+        if (left) {
+            if (right) n = ((n & 1) ? n + 1 : n) >> 1;       /* shared between the two */
+            at = hand_001986F0(self, LEFT_001986F0);
+            func_001E63E8__001986F0(*(void **)(self + 0x100), 0, at, n, D_006817A8__001986F0, 0.0f, 0.0f);
+        }
+        if (right) {
+            at = hand_001986F0(self, RIGHT_001986F0);
+            x = left ? *(f32 *)(func_0040FFA8__001986F0(*(u8 **)(self + 0x110) + 0xC) + 0x144) * D_0062BC24__001986F0 : 0.0f;
+            func_001E63E8__001986F0(*(void **)(self + 0x100), 1, at, n, D_006817A8__001986F0, x, 0.0f);
+        }
+        return 0;
+    }
+    lclip = how < 5 ? 0x118 : 0x120;
+    rclip = how < 5 ? 0x11C : 0x124;
+    if (how == 2 || how == 5) {
+        if (left && (!right || coin_001986F0())) return once_001986F0(self, LEFT_001986F0, lclip);
+        return right ? once_001986F0(self, RIGHT_001986F0, rclip) : 0;
+    }
+    if (how == 3 || how == 6) {
+        if (left) r = once_001986F0(self, LEFT_001986F0, lclip);
+        if (right) r = once_001986F0(self, RIGHT_001986F0, rclip);
+        return r;
+    }
+    x = (f32)func_0058E6C8__001986F0() * D_0062BC28__001986F0 - D_0062BC2C__001986F0;
+    n = how == 4 ? 0x128 : 0x130;
+    n = (s32)((f32)*(s32 *)(self + n) + (f32)*(s32 *)(self + n + 4) * x);
+    gap = how == 4 ? &D_0062BC24__001986F0 : &D_0062BC2C__001986F0;
+    if (left) r = burst_001986F0(self, LEFT_001986F0, lclip, n, gap, 0);
+    if (right) r = burst_001986F0(self, RIGHT_001986F0, rclip, n, gap, left);
+    return r;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001937C8", func_001986F0);
+#endif
 
 #ifdef NON_MATCHING
 extern "C" s32 func_001E9FF4__001991F0(s32, s32) __asm__("func_001E9FF4");

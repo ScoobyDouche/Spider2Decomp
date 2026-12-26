@@ -1080,7 +1080,136 @@ extern "C" void func_0055EAC0(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x28) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_0055EAC0__0055EB18(void *, void *) __asm__("func_0055EAC0");
+extern "C" u8 *D_0061980C__0055EB18 __asm__("D_0061980C");
+
+struct Island_0055EB18;
+struct Body_0055EB18 {
+    u8 pad0[0xFC];
+    s32 flags, pad100;
+    Island_0055EB18 *island;
+    s32 joints, contacts;
+    u8 pad110[0x20];
+};
+struct Pair_0055EB18 {                                       /* a contact or a joint */
+    Pair_0055EB18 *next;
+    Body_0055EB18 *a, *b;
+    u8 padC[0x50];
+};
+struct Island_0055EB18 {
+    Pair_0055EB18 *list[7];
+    Body_0055EB18 *body;
+    s32 pad20;
+    Island_0055EB18 *last;
+    s32 count;
+    Island_0055EB18 *next;
+};
+struct List_0055EB18 {
+    s32 pad0;
+    void **at;
+    s32 pad8[2], count;
+};
+static inline void clear_0055EB18(Body_0055EB18 *b) {
+    b->island = 0;
+    b->joints = 0;
+    b->contacts = 0;
+}
+/* two bodies that touch share an island; the bigger one takes the other in */
+static inline void join_0055EB18(Pair_0055EB18 *p) {
+    Body_0055EB18 *a = p->a, *b = p->b;
+    Island_0055EB18 *x, *y;
+    if (a == 0 || b == 0 || (a->flags & 1) || (b->flags & 1)) return;
+    x = a->island;
+    y = b->island;
+    if (x == y) return;
+    if (x->count < y->count) func_0055EAC0__0055EB18(y, x);
+    else func_0055EAC0__0055EB18(x, y);
+}
+static inline Island_0055EB18 *home_0055EB18(Pair_0055EB18 *p) {
+    return p->a != 0 && !(p->a->flags & 1) ? p->a->island : p->b->island;
+}
+/* sorts the moving bodies into islands that can be solved apart from each other */
+extern "C" void func_0055EB18(u8 *self, Island_0055EB18 **out) {
+    List_0055EB18 *lists = (List_0055EB18 *)(self + 0x68), *l;
+    u8 *w = D_0061980C__0055EB18;
+    Body_0055EB18 *b, *bend;
+    Pair_0055EB18 *p, *pend;
+    Island_0055EB18 *is, *iend;
+    void **q, **qend;
+    s32 i;
+
+    *(s32 *)(w + 0x150) = 0;
+    b = *(Body_0055EB18 **)(w + 0x13C);
+    bend = b + *(s32 *)(w + 0x144);
+    clear_0055EB18((Body_0055EB18 *)w);
+    for (; b != bend; b++) clear_0055EB18(b);
+    q = lists[0].at;
+    for (qend = q + lists[0].count; q != qend; q++) clear_0055EB18((Body_0055EB18 *)*q);
+    q = lists[1].at;
+    for (qend = q + lists[1].count; q != qend; q++) {
+        b = (Body_0055EB18 *)*q;
+        b->joints = 0;
+        b->contacts = 0;
+        is = 0;
+        if (*(s32 *)(w + 0x150) < *(s32 *)(w + 0x14C)) {
+            is = *(Island_0055EB18 **)(w + 0x148) + *(s32 *)(w + 0x150);
+            *(s32 *)(w + 0x150) += 1;
+        }
+        is->body = b;
+        b->island = is;
+        is->count = 1;
+        is->last = is;
+        is->pad20 = 0;
+    }
+    p = *(Pair_0055EB18 **)(w + 0x160);
+    for (pend = p + *(s32 *)(w + 0x168); p != pend; p++) {
+        if (p->a != 0) p->a->contacts++;
+        if (p->b != 0) p->b->contacts++;
+        join_0055EB18(p);
+    }
+    for (i = 2; i < 8; i++) {
+        l = &lists[i];
+        q = l->at;
+        for (qend = q + l->count; q != qend; q++) {
+            p = (Pair_0055EB18 *)*q;
+            if (p->a != 0) p->a->joints++;
+            if (p->b != 0) p->b->joints++;
+            if (i == 6 && (*(s32 *)((u8 *)p + 0x8C) & 1)) {
+                if (p->a != 0) p->a->contacts++;
+                if (p->b != 0) p->b->contacts++;
+            }
+            join_0055EB18(p);
+        }
+    }
+    *out = 0;
+    is = *(Island_0055EB18 **)(w + 0x148);
+    for (iend = is + *(s32 *)(w + 0x150); is != iend; is++) {
+        if (is->count <= 0) continue;
+        is->next = *out;
+        *out = is;
+        for (i = 0; i < 7; i++) is->list[i] = 0;
+    }
+    p = *(Pair_0055EB18 **)(w + 0x160);
+    for (pend = p + *(s32 *)(w + 0x168); p != pend; p++) {
+        is = home_0055EB18(p);
+        p->next = is->list[0];
+        is->list[0] = p;
+    }
+    for (i = 2; i < 8; i++) {
+        q = lists[i].at;
+        for (qend = q + lists[i].count; q != qend; q++) {
+            p = (Pair_0055EB18 *)*q;
+            is = home_0055EB18(p);
+            p->next = is->list[i - 1];
+            is->list[i - 1] = p;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055EB18);
+#endif
 
 /* m2c --context */
 extern "C" s32 D_0061980C__0055F5E0 __asm__("D_0061980C");

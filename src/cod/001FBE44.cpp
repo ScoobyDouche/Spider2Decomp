@@ -736,7 +736,143 @@ INCLUDE_RODATA("asm/nonmatchings/cod/001FBE44", D_00638A50);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001FBE44", D_00638A60);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void func_0030AD58__001FCDD0(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_00324558__001FCDD0(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_003B239C__001FCDD0(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001FCDD0(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_004397A8__001FCDD0(void *, void *, void *, void *) __asm__("func_004397A8");
+extern "C" s32 D_005E060C__001FCDD0 __asm__("D_005E060C");
+extern "C" u8 D_00638A40__001FCDD0[] __asm__("D_00638A40");
+extern "C" u8 D_00638A50__001FCDD0[] __asm__("D_00638A50");
+extern "C" u8 D_00638A60__001FCDD0[] __asm__("D_00638A60");
+extern "C" u8 D_00638A70__001FCDD0[] __asm__("D_00638A70");
+extern "C" u8 D_00638A80__001FCDD0[] __asm__("D_00638A80");
+extern "C" u8 D_00638A90__001FCDD0[] __asm__("D_00638A90");
+extern "C" f32 D_00638A9C__001FCDD0 __asm__("D_00638A9C");
+extern "C" f32 D_00638AA0__001FCDD0 __asm__("D_00638AA0");
+extern "C" u8 D_006823E0__001FCDD0[] __asm__("D_006823E0");
+
+static inline u8 *call_001FCDD0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001FCDD0(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_001FCDD0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001FCDD0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001FCDD0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001FCDD0(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001FCDD0(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline f32 *spot_001FCDD0(u8 *o) { return place_001FCDD0(o) + 12; }
+static inline f32 size_001FCDD0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((f32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a collision shape keeps its table behind its data */
+static inline s32 kind_001FCDD0(u8 *o) {
+    u8 *vt = *(u8 **)(o + 0xC);
+    return ((s32 (*)(void *))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60));
+}
+static inline f32 round_001FCDD0(u8 *o) {
+    u8 *vt = *(u8 **)(o + 0xC);
+    return ((f32 (*)(void *))*(u32 *)(vt + 0x4C))(o + *(s16 *)(vt + 0x48));
+}
+static inline void centre_001FCDD0(u8 *o, f32 *at) {
+    u8 *bone;
+    put_001FCDD0(at, spot_001FCDD0(o));
+    if (*(s32 *)(o + 4) & 4) {
+        bone = func_00324558__001FCDD0(o, D_006823E0__001FCDD0, 1);
+        if (bone != 0) put_001FCDD0(at, spot_001FCDD0(bone));
+    }
+}
+/* takes a bone instead when it is nearer */
+static inline void nearer_001FCDD0(u8 *o, f32 *word, void *name, f32 *d, f32 *from, f32 *to, f32 *best, f32 *size, f32 reach) {
+    u8 *bone;
+    f32 x;
+    func_003B239C__001FCDD0(word);
+    func_003B2608__001FCDD0(word, name, 0x2C);
+    bone = func_00324558__001FCDD0(o, word, 1);
+    if (bone == 0) return;
+    sub_001FCDD0(d, to, spot_001FCDD0(bone));
+    x = dot_001FCDD0(d, d);
+    if (x < *best) {
+        *best = x;
+        put_001FCDD0(from, spot_001FCDD0(bone));
+        *size = reach;
+    }
+}
+static inline void out_001FCDD0(f32 *to, f32 *m, f32 *v) {
+    f32 x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+    f32 y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+    f32 z = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* the two nearest places on a pair of bodies, and how big each is there */
+extern "C" void func_001FCDD0(u8 *a, u8 *b, f32 *from, f32 *to, f32 *asize, f32 *bsize, f32 reach) {
+    f32 f[32] __attribute__((aligned(16)));
+    f32 best, *m;
+    u8 *o;
+    s32 i;
+
+    if (D_005E060C__001FCDD0 == 0) {
+        func_003B239C__001FCDD0(D_006823E0__001FCDD0);
+        func_003B2608__001FCDD0(D_006823E0__001FCDD0, D_00638A40__001FCDD0, 0x2C);
+        D_005E060C__001FCDD0 = 1;
+    }
+    centre_001FCDD0(a, from);
+    centre_001FCDD0(b, to);
+    with_001FCDD0(a, 0x4A8, 0);
+    with_001FCDD0(b, 0x4A8, 0);
+    *asize = size_001FCDD0(a, 0x4C8);
+    *bsize = size_001FCDD0(b, 0x4C8);
+    sub_001FCDD0(f, to, from);
+    best = dot_001FCDD0(f, f);
+    if (call_001FCDD0(a, 0x3D8) != 0 && kind_001FCDD0(call_001FCDD0(a, 0x3D8)) == 1) *asize = round_001FCDD0(call_001FCDD0(a, 0x3D8)) + D_00638A9C__001FCDD0;
+    if (*(s32 *)(a + 4) & 4) {
+        nearer_001FCDD0(a, f + 4, D_00638A50__001FCDD0, f, from, to, &best, asize, reach);
+        nearer_001FCDD0(a, f, D_00638A60__001FCDD0, f, from, to, &best, asize, reach);
+        nearer_001FCDD0(a, f, D_00638A70__001FCDD0, f, from, to, &best, asize, reach);
+        nearer_001FCDD0(a, f, D_00638A80__001FCDD0, f, from, to, &best, asize, reach);
+        nearer_001FCDD0(a, f, D_00638A90__001FCDD0, f, from, to, &best, asize, reach);
+        nearer_001FCDD0(a, f, D_00638A40__001FCDD0, f, from, to, &best, asize, reach);
+    }
+    if (call_001FCDD0(b, 0x3D8) == 0) return;
+    with_001FCDD0(b, 0x4A8, 0);
+    if (kind_001FCDD0(call_001FCDD0(b, 0x3D8)) == 1) {       /* a capsule: the nearest point along it */
+        o = call_001FCDD0(b, 0x3D8);
+        m = place_001FCDD0(b);
+        out_001FCDD0(f + 12, m, (f32 *)(o + 0x10));
+        out_001FCDD0(f + 15, m, (f32 *)(o + 0x1C));
+        f[18] = *(f32 *)(o + 0x28);
+        for (i = 0; i < 7; i++) f[i] = f[12 + i];
+        func_004397A8__001FCDD0(from, f, f + 3, to);
+        *bsize = round_001FCDD0(o) + D_00638A9C__001FCDD0;
+    } else {
+        *bsize = *bsize + D_00638AA0__001FCDD0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001FBE44", func_001FCDD0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
