@@ -1115,7 +1115,179 @@ extern "C" void func_00325938(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00323B54", D_0064933C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" s32 func_0030FE14__00325940(void *) __asm__("func_0030FE14");
+extern "C" s32 func_0030FEA0__00325940(void *) __asm__("func_0030FEA0");
+extern "C" f32 func_0030FF38__00325940(void *) __asm__("func_0030FF38");
+extern "C" s32 func_0030FEEC__00325940(void *) __asm__("func_0030FEEC");
+extern "C" f32 func_0030FF80__00325940(void *) __asm__("func_0030FF80");
+extern "C" void func_0030AD58__00325940(void *) __asm__("func_0030AD58");
+extern "C" void func_0030AA60__00325940(void *) __asm__("func_0030AA60");
+extern "C" void func_0051F324__00325940(void *, void *, void *, void *) __asm__("func_0051F324");
+extern "C" s32 func_00324E08__00325940(void *) __asm__("func_00324E08");
+extern "C" s32 func_0028B310__00325940(void *) __asm__("func_0028B310");
+extern "C" void func_003AEADC__00325940(void *, void *, f32, f32) __asm__("func_003AEADC");
+extern "C" u8 *D_00612008__00325940 __asm__("D_00612008");
+extern "C" s32 D_00611F74__00325940 __asm__("D_00611F74");
+extern "C" s32 D_00611F78__00325940 __asm__("D_00611F78");
+extern "C" s32 D_00611F80__00325940 __asm__("D_00611F80");
+extern "C" s32 D_006091A0__00325940 __asm__("D_006091A0");
+extern "C" u8 *D_005E2710__00325940 __asm__("D_005E2710");
+extern "C" f32 D_00649344__00325940 __asm__("D_00649344");
+extern "C" f32 D_00649348__00325940 __asm__("D_00649348");
+extern "C" f32 D_0064934C__00325940 __asm__("D_0064934C");
+extern "C" f32 D_00649350__00325940 __asm__("D_00649350");
+
+static inline u8 *call_00325940(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* one drawing parameter: a bit in the block's mask and its word */
+static inline void param_00325940(u8 *block, s32 bit, s32 value) {
+    *(u64 *)block |= (s64)(1 << bit);
+    *(s32 *)(block + 8 + bit * 4) = value;
+}
+static inline f32 fade_00325940(u8 *self, f32 a) {
+    if (*(s32 *)(self + 8) & 0x20) {
+        if (func_0030FEA0__00325940(*(void **)(self + 0x7C)) != 0) a = a * func_0030FF38__00325940(*(void **)(self + 0x7C));
+        else if (func_0030FEEC__00325940(*(void **)(self + 0x7C)) != 0) a = a * func_0030FF80__00325940(*(void **)(self + 0x7C));
+    }
+    return a;
+}
+extern "C" void func_00325940(u8 *self, s32 unused, f32 lod, f32 alpha) {
+    struct {
+        s32 flags;
+        s32 skin, bones;
+        s32 pad0;
+        f32 scale[4];
+        s32 pad1[4];
+        u8 *block;
+        s32 pad2[3];
+        f32 color[4];
+        f32 tint[4];
+        f32 one[4];
+        f32 m[4][4];
+        u8 packed[4], now[4], white[4];
+    } f __attribute__((aligned(16)));
+    u8 *mesh, *o, *vt, *p;
+    u8 **it, **end;
+    f32 *m;
+    f32 a, d0, d1, d2, one;
+    s32 i, own, done = 0;
+
+    if ((*(s32 *)(self + 4) & 0x200) && (*(void **)(self + 0x7C) == 0 || func_0030FE14__00325940(*(void **)(self + 0x7C)) != 0) &&
+        (mesh = call_00325940(self, 0x350)) != 0 && *(u16 *)(self + 0xDC) != 0) {
+        own = 0;
+        if (call_00325940(self, 0x3D8) != 0) {
+            o = call_00325940(self, 0x3D8);
+            vt = *(u8 **)(o + 0xC);
+            own = ((s32 (*)(void *))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60)) == 1;
+        }
+        *(u32 *)(mesh + 4) = (*(u32 *)(mesh + 4) & 0xFFFFFF) | (own ? 0x1000000 : 0x2000000);
+        f.flags = 0x40;
+        f.block = (u8 *)(((u32)D_00612008__00325940 + 7) & ~7);
+        D_00612008__00325940 = f.block + (D_00611F74__00325940 + 2) * 4;
+        *(u64 *)f.block = 0;
+        if (*(s16 *)(self + 0xAE) != -1) param_00325940(f.block, D_00611F80__00325940, *(s16 *)(self + 0xAE));
+        *(u32 *)f.packed = (u32)call_00325940(self, 0x388);
+        f.color[3] = (f32)(s32)f.packed[3] * D_00649344__00325940;
+        f.color[0] = (f32)(s32)f.packed[2] * D_00649344__00325940;
+        f.color[1] = (f32)(s32)f.packed[1] * D_00649344__00325940;
+        f.color[2] = (f32)(s32)f.packed[0] * D_00649344__00325940;
+        for (i = 0; i < 4; i++) f.tint[i] = f.color[i];
+        if (own != 0) {
+            m = (f32 *)(call_00325940(self, 0x3C0) + 0x10);
+            for (i = 0; i < 4; i++) {
+                f.color[i] = f.color[i] * m[i];
+                f.tint[i] = f.color[i];
+            }
+        }
+        f.color[3] = f.color[3] * alpha;
+        f.color[3] = fade_00325940(self, f.color[3]);
+        f.now[2] = (s32)(f.color[0] * D_00649348__00325940);
+        f.now[1] = (s32)(f.color[1] * D_00649348__00325940);
+        f.now[0] = (s32)(f.color[2] * D_00649348__00325940);
+        f.now[3] = (s32)(f.color[3] * D_00649348__00325940);
+        *(u32 *)f.white = 0xFFFFFFFF;
+        if (*(u32 *)f.now != *(u32 *)f.white) {
+            p = (u8 *)(((u32)D_00612008__00325940 + 15) & ~15);
+            D_00612008__00325940 = p + 0x10;
+            if (p != 0)
+                for (i = 0; i < 4; i++) ((f32 *)p)[i] = f.color[i];
+            param_00325940(f.block, D_00611F78__00325940, (s32)p);
+        }
+        vt = *(u8 **)self;
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x3AC))(f.tint, self + *(s16 *)(vt + 0x3A8));
+        one = D_0064934C__00325940;
+        f.one[0] = one;
+        f.one[2] = one;
+        f.one[1] = one;
+        if (f.tint[0] != f.one[0] || f.tint[1] != f.one[1] || f.tint[2] != f.one[2]) {
+            f.flags |= 2;
+            f.scale[0] = f.tint[0];
+            f.scale[1] = f.tint[1];
+            f.scale[2] = f.tint[2];
+            f.scale[3] = one;
+        } else {
+            f.scale[3] = one;
+            f.scale[0] = one;
+            f.scale[1] = one;
+            f.scale[2] = one;
+        }
+        if (*(s32 *)(self + 8) & 0x10000000) func_0030AD58__00325940(self);
+        m = *(f32 **)(self + 0x30);
+        for (i = 0; i < 16; i++) f.m[0][i] = m[i];
+        one = D_0064934C__00325940;
+        d0 = m[0] * m[0] + m[1] * m[1] + m[2] * m[2] + m[3] * m[3];
+        d1 = m[4] * m[4] + m[5] * m[5] + m[6] * m[6] + m[7] * m[7];
+        d2 = m[8] * m[8] + m[9] * m[9] + m[10] * m[10] + m[11] * m[11];
+        if (D_00649350__00325940 <= (d0 - one) + (d1 - one) + (d2 - one)) {
+            d0 = EE_SQRT(d0);
+            d1 = EE_SQRT(d1);
+            d2 = EE_SQRT(d2);
+            f.flags |= 2;
+            f.scale[0] *= d0;
+            f.scale[1] *= d1;
+            f.scale[2] *= d2;
+            d0 = EE_DIV(one, d0);
+            d1 = EE_DIV(one, d1);
+            d2 = EE_DIV(one, d2);
+            for (i = 0; i < 3; i++) {
+                f.m[0][i] *= d0;
+                f.m[1][i] *= d1;
+                f.m[2][i] *= d2;
+            }
+        }
+        if (call_00325940(self, 0x238) != 0) {
+            func_0030AA60__00325940(self);
+            f.flags |= 4;
+            f.skin = *(s32 *)(call_00325940(self, 0x240) + 0x10);
+            f.bones = *(s32 *)(call_00325940(self, 0x240) + 0xC);
+            if (*(s32 *)(self + 0x108) != 0) param_00325940(f.block, D_006091A0__00325940, *(s32 *)(self + 0x108));
+        }
+        func_0051F324__00325940(mesh, f.m, &f, &f.block);
+        if (own != 0 && call_00325940(self, 0x238) != 0) done = func_00324E08__00325940(self);
+    }
+    if (*(u16 *)(self + 0xD4) != 0) {
+        a = fade_00325940(self, alpha);
+        it = *(u8 ***)(self + 0xD0);
+        end = it != 0 ? it + *(u16 *)(self + 0xD4) : 0;
+        for (; it != end; it++) {
+            if (call_00325940(*it, 0xA0) == 0 || call_00325940(*it, 0x308) == 0) continue;
+            if (*(void **)(self + 0x7C) != 0 && func_0030FE14__00325940(*(void **)(self + 0x7C)) == 0) continue;
+            o = *it;
+            vt = *(u8 **)o;
+            ((void (*)(void *, f32, f32))*(u32 *)(vt + 0x34C))(o + *(s16 *)(vt + 0x348), lod, a);
+        }
+    }
+    if (done != 0 || call_00325940(self, 0x208) == 0) return;
+    if ((*(s32 *)(self + 8) & 0x200) && func_0028B310__00325940(*(void **)(call_00325940(self, 0x210) + 0x44)) == 0) return;
+    func_003AEADC__00325940(D_005E2710__00325940 + 0xE0, self, lod, alpha);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00323B54", func_00325940);
+#endif
 
 extern "C" void func_0032624C(void) {
 }

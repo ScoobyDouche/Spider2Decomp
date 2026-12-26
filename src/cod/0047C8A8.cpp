@@ -389,7 +389,209 @@ extern "C" void func_0047D03C(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 510/510 seeds, cover 0.87; arm 24/24 states, cover 0.79 (drafted by LLM) */
+extern "C" u8 *func_0040FCB8__0047D058(void *) __asm__("func_0040FCB8");
+extern "C" f32 func_00421BD0__0047D058(void) __asm__("func_00421BD0");
+extern "C" u8 *D_005E2710__0047D058 __asm__("D_005E2710");
+extern "C" f32 D_00672130__0047D058 __asm__("D_00672130");
+extern "C" f32 D_00672134__0047D058 __asm__("D_00672134");
+extern "C" f32 D_00672138__0047D058 __asm__("D_00672138");
+
+extern "C" s32 func_0047D058(s32 arg0, void *arg1, s32 arg2)
+{
+    struct Frame {
+        f32 rgb[3];
+        s32 pad0;
+        f32 diff[3];
+        s32 pad1;
+        s32 initial;
+        s32 color;
+        s32 packed;
+    } frame;
+
+    u8 *ctx = (u8 *)arg1;
+    u8 *state = *(u8 **)(ctx + 0x104);
+    u8 *params = state - 0x18;
+    u8 *obj;
+    u8 *vt;
+    u8 *settings;
+    u8 *global;
+    u8 *bytes;
+    s32 mode;
+    s32 flags;
+    s32 callArg1;
+    s32 callArg2;
+    f32 dt;
+    f32 elapsed;
+    f32 duration;
+    f32 factor;
+    f32 scale;
+    f32 alpha;
+    f32 t;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    *(u8 **)(ctx + 0x104) = params;
+    obj = func_0040FCB8__0047D058(params);
+    if (!obj)
+        return 1;
+
+    if (!arg2) {
+        *(s32 *)(state + 0x10) = 0;
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0xA4))
+            (obj + *(s16 *)(vt + 0xA0))) {
+            vt = *(u8 **)obj;
+            frame.initial = ((s32 (*)(void *))*(u32 *)(vt + 0x38C))
+                (obj + *(s16 *)(vt + 0x388));
+        } else {
+            bytes = (u8 *)&frame.initial;
+            bytes[0] = 255;
+            bytes[3] = 255;
+            bytes[1] = 255;
+            bytes[2] = 255;
+        }
+
+        frame.color = frame.initial;
+        scale = D_00672130__0047D058;
+        bytes = (u8 *)&frame.color;
+        frame.rgb[0] = (f32)bytes[2] * scale;
+        frame.rgb[1] = (f32)bytes[1] * scale;
+        frame.rgb[2] = (f32)bytes[0] * scale;
+        *(f32 *)(state + 0x00) = frame.rgb[0];
+        *(f32 *)(state + 0x04) = frame.rgb[1];
+        *(f32 *)(state + 0x08) = frame.rgb[2];
+        *(f32 *)(state + 0x0C) = (f32)bytes[3] * scale;
+        return 0;
+    }
+
+    dt = func_00421BD0__0047D058();
+    vt = *(u8 **)obj;
+    elapsed = *(f32 *)(state + 0x10);
+    callArg1 = (s32)ctx;
+    callArg2 = arg2;
+
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))
+        (obj + *(s16 *)(vt + 0x1F8))) {
+        vt = *(u8 **)obj;
+        settings = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))
+            (obj + *(s16 *)(vt + 0x200));
+        callArg2 = 1;
+        mode = *(s32 *)(settings + 0x2C);
+
+        switch (mode) {
+        case 0:
+            flags = *(s32 *)(settings + 0x30);
+            callArg1 = flags;
+            global = D_005E2710__0047D058;
+            factor = *(f32 *)(global + 0x1A4) *
+                     *(f32 *)(global + 0x1A8);
+            factor = factor * *(f32 *)(global + 0x1AC);
+            if (flags != 0 && flags != 2)
+                factor = factor * *(f32 *)(settings + 0x10);
+            break;
+
+        case 1:
+            factor = *(f32 *)(settings + 0x0C);
+            flags = *(s32 *)(settings + 0x30);
+            if (flags != 0 && flags != 2)
+                factor = factor * *(f32 *)(settings + 0x10);
+            break;
+
+        case 2:
+            scale = *(f32 *)(settings + 0x0C);
+            global = D_005E2710__0047D058;
+            flags = *(s32 *)(settings + 0x30);
+            callArg1 = flags;
+            factor = *(f32 *)(global + 0x1A4) *
+                     *(f32 *)(global + 0x1A8);
+            factor = factor * *(f32 *)(global + 0x1AC);
+            factor = factor * scale;
+            if (flags != 0 && flags != 2)
+                factor = factor * *(f32 *)(settings + 0x10);
+            break;
+
+        default:
+            flags = *(s32 *)(settings + 0x30);
+            factor = D_00672134__0047D058;
+            if (flags != 0 && flags != 2)
+                factor = *(f32 *)(settings + 0x10);
+            break;
+        }
+    } else {
+        global = D_005E2710__0047D058;
+        factor = *(f32 *)(global + 0x1A4) *
+                 *(f32 *)(global + 0x1A8);
+        factor = factor * *(f32 *)(global + 0x1AC);
+    }
+
+    elapsed = elapsed + dt * factor;
+    *(f32 *)(state + 0x10) = elapsed;
+    duration = *(f32 *)(params + 0x14);
+    if (duration < elapsed)
+        *(f32 *)(state + 0x10) = duration;
+
+    if (duration == 0.0f) {
+        frame.rgb[0] = *(f32 *)(params + 0x04);
+        frame.rgb[1] = *(f32 *)(params + 0x08);
+        frame.rgb[2] = *(f32 *)(params + 0x0C);
+        alpha = *(f32 *)(params + 0x10);
+    } else {
+        z = *(f32 *)(params + 0x0C) - *(f32 *)(state + 0x08);
+        x = *(f32 *)(params + 0x04) - *(f32 *)(state + 0x00);
+        y = *(f32 *)(params + 0x08) - *(f32 *)(state + 0x04);
+
+        frame.rgb[2] = z;
+        frame.rgb[0] = x;
+        frame.rgb[1] = y;
+        frame.diff[0] = x;
+        frame.diff[1] = y;
+        frame.diff[2] = z;
+
+        t = EE_DIV(*(f32 *)(state + 0x10), duration);
+        z = z * t;
+        x = x * t;
+        y = y * t;
+
+        frame.rgb[2] = z;
+        frame.rgb[0] = x;
+        frame.rgb[1] = y;
+        frame.rgb[0] = x + *(f32 *)(state + 0x00);
+        frame.rgb[1] = y + *(f32 *)(state + 0x04);
+        frame.rgb[2] = z + *(f32 *)(state + 0x08);
+
+        alpha = *(f32 *)(state + 0x0C);
+        t = EE_DIV(*(f32 *)(state + 0x10), duration);
+        alpha = (*(f32 *)(params + 0x10) - alpha) * t + alpha;
+    }
+
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *, s32, s32))*(u32 *)(vt + 0xA4))
+        (obj + *(s16 *)(vt + 0xA0), callArg1, callArg2)) {
+        frame.packed = 0;
+        scale = D_00672138__0047D058;
+        bytes = (u8 *)&frame.packed;
+        s32 red = (s32)(frame.rgb[0] * scale);
+        s32 a = (s32)(alpha * scale);
+        bytes[2] = (u8)red;
+        bytes[1] = (u8)(s32)(frame.rgb[1] * scale);
+        bytes[0] = (u8)(s32)(frame.rgb[2] * scale);
+        bytes[3] = (u8)a;
+
+        vt = *(u8 **)obj;
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x384))
+            (obj + *(s16 *)(vt + 0x380), frame.packed);
+    }
+
+    if (*(f32 *)(state + 0x10) < duration)
+        return 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0047C8A8", func_0047D058);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

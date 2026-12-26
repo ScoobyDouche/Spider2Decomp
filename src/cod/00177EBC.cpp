@@ -157,7 +157,189 @@ block_9:
 INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017884C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_00176BA4__0017895C(void *, s32) __asm__("func_00176BA4");
+extern "C" s32 func_00175230__0017895C(void *) __asm__("func_00175230");
+extern "C" u8 *func_001751BC__0017895C(void) __asm__("func_001751BC");
+extern "C" s32 func_0017E334__0017895C(void *, void *) __asm__("func_0017E334");
+extern "C" s32 func_0044EE30__0017895C(void *, s32) __asm__("func_0044EE30");
+extern "C" void func_0044EE78__0017895C(void *, s32) __asm__("func_0044EE78");
+extern "C" void *func_0044F0CC__0017895C(void *, s32) __asm__("func_0044F0CC");
+extern "C" void func_004538E0__0017895C(void *, s32) __asm__("func_004538E0");
+extern "C" void func_0013EE44__0017895C(s32) __asm__("func_0013EE44");
+extern "C" void func_0018E864__0017895C(void *, void *) __asm__("func_0018E864");
+extern "C" void func_002FB0C8__0017895C(void *) __asm__("func_002FB0C8");
+extern "C" void func_00176770__0017895C(void *, s32) __asm__("func_00176770");
+extern "C" s32 func_0044EC4C__0017895C(void *, s32, s32) __asm__("func_0044EC4C");
+extern "C" s32 func_0044EBBC__0017895C(void *, s32) __asm__("func_0044EBBC");
+extern "C" void func_00104D80__0017895C(void *, s32) __asm__("func_00104D80");
+extern "C" void func_001037B4__0017895C(void *, void *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" void func_0014A1D4__0017895C(void *, s32) __asm__("func_0014A1D4");
+extern "C" s32 func_0058E6C8__0017895C(void) __asm__("func_0058E6C8");
+extern "C" void func_001756A0__0017895C(void *, f32) __asm__("func_001756A0");
+extern "C" void func_001756A8__0017895C(void *, f32) __asm__("func_001756A8");
+extern "C" void func_0017575C__0017895C(void *, f32) __asm__("func_0017575C");
+extern "C" void func_00177EBC__0017895C(void *) __asm__("func_00177EBC");
+extern "C" void func_00177C88__0017895C(void *) __asm__("func_00177C88");
+extern "C" void func_0044F8B4__0017895C(void *, void *, void *, void *) __asm__("func_0044F8B4");
+extern "C" void func_00176418__0017895C(void *) __asm__("func_00176418");
+extern "C" void func_00448F88__0017895C(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" void func_0030C9E8__0017895C(void *, void *) __asm__("func_0030C9E8");
+extern "C" s32 D_005DF950__0017895C __asm__("D_005DF950");
+extern "C" s32 D_005DF954__0017895C __asm__("D_005DF954");
+extern "C" s8 D_005DF968__0017895C __asm__("D_005DF968");
+extern "C" u8 *D_005E2710__0017895C __asm__("D_005E2710");
+extern "C" f32 D_006817A8__0017895C[] __asm__("D_006817A8");
+extern "C" f32 D_0062AE48__0017895C __asm__("D_0062AE48");
+extern "C" f32 D_0062AE4C__0017895C __asm__("D_0062AE4C");
+extern "C" f32 D_0062AE50__0017895C __asm__("D_0062AE50");
+extern "C" f32 D_0062AE54__0017895C __asm__("D_0062AE54");
+extern "C" f32 D_0062AE58__0017895C __asm__("D_0062AE58");
+extern "C" f32 D_0062AE5C__0017895C __asm__("D_0062AE5C");
+extern "C" f32 D_0062AE60__0017895C __asm__("D_0062AE60");
+
+struct Path_0017895C {
+    f32 (*points)[3];
+    s32 count;
+};
+static inline u8 *call_0017895C(u8 *o, u8 *vt, s32 slot) {
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline u8 *mine_0017895C(u8 *self, s32 slot) { return call_0017895C(self, *(u8 **)(self + 0x10), slot); }
+static inline u8 *body_0017895C(u8 *self) { return mine_0017895C(self, 0x68); }
+static inline u8 *mind_0017895C(u8 *self) { return mine_0017895C(self, 0x60); }
+static inline u8 *move_0017895C(u8 *self) {
+    u8 *o = *(u8 **)(mind_0017895C(self) + 0x44);
+    return call_0017895C(o, *(u8 **)(o + 0x150), 0x2C8);
+}
+static inline f32 *point_0017895C(Path_0017895C *path, s32 i) {
+    if (i < 0) i = 0;
+    else if (i >= path->count) i = path->count - 1;
+    return path->points[i];
+}
+static inline void put_0017895C(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+extern "C" void func_0017895C(u8 *self, f32 *target, f32 *way, void *who, s32 fresh, s32 along) {
+    struct {
+        f32 a[4];
+        f32 near_[4];
+        f32 b[4];
+        f32 d[4];
+        f32 m[16];
+        s32 at[4];
+    } f __attribute__((aligned(16)));
+    f32 *spot = (f32 *)(self + 0x68);
+    u8 *o, *vt;
+    void *paths;
+    f32 r, r2;
+    volatile f32 scaled;
+    s32 other;
+
+    if (*(s8 *)(self + 0x94) != 0 && !(D_005DF950__0017895C < D_005DF954__0017895C)) {
+        func_00176BA4__0017895C(self, 1);
+        return;
+    }
+    other = 0;
+    if (mine_0017895C(self, 0x1E0) != 0 && (D_005DF968__0017895C == 0 || func_00175230__0017895C(who) == 0) && *(s32 *)(self + 0xF0) == 0)
+        other = self != func_001751BC__0017895C();
+    if (other == 0 && mine_0017895C(self, 0x1E0) != 0 && func_0017E334__0017895C(self, target) != 0 && *(s32 *)(self + 0xF0) == 0)
+        other = self != func_001751BC__0017895C();
+    if (other != 0) {
+        func_00176BA4__0017895C(self, 1);
+        return;
+    }
+    if (*(void **)(self + 0x58) != 0 && func_0044EE30__0017895C(*(void **)(self + 0x58), *(s32 *)(self + 0x60)) != 0) {
+        paths = *(void **)(self + 0x58);
+        func_0044EE78__0017895C(paths, *(s32 *)(body_0017895C(self) + 0x38));
+        if (*(s32 *)(self + 0x8C) == 1) {
+            paths = func_0044F0CC__0017895C(*(void **)(self + 0x58), 1);
+            func_004538E0__0017895C(paths, *(s32 *)(body_0017895C(self) + 0x38));
+            o = body_0017895C(self);
+            func_0044EE78__0017895C(*(void **)(self + 0x5C), *(s32 *)(o + 0x38));
+            func_0013EE44__0017895C(*(s32 *)(mind_0017895C(self) + 0x44));
+        }
+    }
+    func_0018E864__0017895C(self, who);
+    o = body_0017895C(self);
+    call_0017895C(o, *(u8 **)o, 0x520);
+    o = body_0017895C(self);
+    if (call_0017895C(o, *(u8 **)o, 0x228) != 0) {
+        o = body_0017895C(self);
+        func_002FB0C8__0017895C(call_0017895C(o, *(u8 **)o, 0x230));
+    }
+    o = body_0017895C(self);
+    vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32, s32))*(u32 *)(vt + 0x2D4))(o + *(s16 *)(vt + 0x2D0), *(s32 *)(D_005E2710__0017895C + 0x1C4), 0, 0);
+    o = body_0017895C(self);
+    vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x7C))(o + *(s16 *)(vt + 0x78), 1, 0);
+    func_00176770__0017895C(self, 1);
+    paths = *(void **)(self + 0x58);
+    if (fresh != 0) *(s32 *)(self + 0xE8) = func_0044EC4C__0017895C(paths, *(s32 *)(body_0017895C(self) + 0x38), 0);
+    else *(s32 *)(self + 0xE8) = func_0044EBBC__0017895C(paths, *(s32 *)(body_0017895C(self) + 0x38));
+    o = body_0017895C(self);
+    vt = *(u8 **)o;
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x2AC))(o + *(s16 *)(vt + 0x2A8), 0x21);
+    func_00104D80__0017895C(mind_0017895C(self), 1);
+    o = move_0017895C(self);
+    if (*(s8 *)(o + 0x8E) != 1) o[0x8E] = 1;
+    func_001037B4__0017895C(mind_0017895C(self), spot, 0, 0, 0, D_0062AE48__0017895C);
+    o = move_0017895C(self);
+    if (*(s8 *)(o + 0x8E) != 0) o[0x8E] = 0;
+    func_0014A1D4__0017895C(move_0017895C(self), 0);
+    r = (f32)func_0058E6C8__0017895C();
+    r = r * D_0062AE4C__0017895C - D_0062AE50__0017895C;
+    scaled = r * D_0062AE54__0017895C;            /* rounds before the sum */
+    func_001756A0__0017895C(self, scaled + D_0062AE58__0017895C);
+    func_001756A8__0017895C(self, *(f32 *)(self + 0xB0));
+    func_0017575C__0017895C(self, 0.0f);
+    if (along != 0) func_00177EBC__0017895C(self);
+    else func_00177C88__0017895C(self);
+    put_0017895C((f32 *)(self + 0x104), target);
+    *(s32 *)(self + 0xF8) = 0;
+    r = (f32)func_0058E6C8__0017895C();
+    *(s32 *)(self + 0xF4) = 4;
+    *(s32 *)(self + 0x8C) = along != 0 ? 2 : 3;
+    r = r * D_0062AE4C__0017895C - D_0062AE50__0017895C;
+    scaled = r * D_0062AE5C__0017895C;
+    *(f32 *)(self + 0xDC) = scaled + D_0062AE48__0017895C;
+    r = (f32)func_0058E6C8__0017895C() * D_0062AE4C__0017895C;
+    r2 = (f32)func_0058E6C8__0017895C() * D_0062AE4C__0017895C;
+    scaled = (r - D_0062AE50__0017895C) * D_0062AE5C__0017895C;
+    *(f32 *)(self + 0xCC) = (scaled + D_0062AE60__0017895C) + (r2 - D_0062AE50__0017895C) * D_0062AE5C__0017895C;
+    func_00176BA4__0017895C(self, 0);
+    func_0044F8B4__0017895C(f.near_, *(void **)(self + 0x58), target, f.at);
+    *(s32 *)(self + 0xE4) = f.at[0];
+    if (along != 0) {
+        Path_0017895C *path = *(Path_0017895C **)(self + 0x58);
+        s32 i = f.at[0];
+        if (i >= path->count - 2) i = path->count - 2;
+        put_0017895C(f.a, point_0017895C(path, i));
+        put_0017895C(f.b, point_0017895C(path, i + 1));
+        way[0] = f.b[0] - f.a[0];
+        way[1] = f.b[1] - f.a[1];
+        way[2] = f.b[2] - f.a[2];
+        put_0017895C(spot, f.b);
+        func_001037B4__0017895C(mind_0017895C(self), spot, 0, 0, 0, D_0062AE48__0017895C);
+    }
+    body_0017895C(self)[0x4B] = 1;
+    func_00176418__0017895C(self);
+    if (along != 0) body_0017895C(self)[0x4A] = 0;
+    if (*(s32 *)(self + 0x60) != 0 && *(s32 *)(self + 0x58) != 0) {
+        func_00448F88__0017895C(f.m, way, D_006817A8__0017895C, target);
+        func_0030C9E8__0017895C(body_0017895C(self), f.m);
+        return;
+    }
+    if (mine_0017895C(self, 0x1E0) != 0) func_00176BA4__0017895C(self, 1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_0017895C);
+#endif
 
 extern "C" char D_005E0530;
 

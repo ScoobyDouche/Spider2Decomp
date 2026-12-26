@@ -67,7 +67,180 @@ extern "C" f32 func_002E09DC(void *param_1, void *param_2, f32 param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E09DC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" void func_003ED63C__002E0A40(s32, void *, void *) __asm__("func_003ED63C");
+extern "C" u8 *func_0013E0E4__002E0A40(void *) __asm__("func_0013E0E4");
+extern "C" u8 *func_0013E0F0__002E0A40(void *) __asm__("func_0013E0F0");
+extern "C" void func_00292FF4__002E0A40(void *, void *) __asm__("func_00292FF4");
+extern "C" void func_00302924__002E0A40(void *, void *) __asm__("func_00302924");
+extern "C" void func_0030AD58__002E0A40(void *) __asm__("func_0030AD58");
+extern "C" void func_004141F0__002E0A40(void *, void *, f32) __asm__("func_004141F0");
+extern "C" void func_00214CD8__002E0A40(void *, f32, f32, f32, f32, f32, f32) __asm__("func_00214CD8");
+extern "C" void func_00214E88__002E0A40(void *, void *, void *, void *, void *) __asm__("func_00214E88");
+extern "C" void *func_003108AC__002E0A40(void *) __asm__("func_003108AC");
+extern "C" f32 func_002E09DC__002E0A40(void *, void *, f32) __asm__("func_002E09DC");
+extern "C" f32 *D_00605CB0__k __asm__("D_00605CB0");
+extern "C" f32 D_00683EF0__002E0A40[] __asm__("D_00683EF0");
+extern "C" f32 D_00683F10__002E0A40[] __asm__("D_00683F10");
+extern "C" f32 D_006450E4__002E0A40 __asm__("D_006450E4");
+extern "C" f32 D_006450E8__002E0A40 __asm__("D_006450E8");
+extern "C" f32 D_006450EC__002E0A40 __asm__("D_006450EC");
+extern "C" f32 D_006450F0__002E0A40 __asm__("D_006450F0");
+extern "C" f32 D_006450F4__002E0A40 __asm__("D_006450F4");
+extern "C" f32 D_006450F8__k __asm__("D_006450F8");
+extern "C" f32 D_006450FC__002E0A40 __asm__("D_006450FC");
+extern "C" f32 D_00645100__002E0A40 __asm__("D_00645100");
+extern "C" f32 D_00645104__002E0A40 __asm__("D_00645104");
+
+static inline f32 *matrix_002E0A40(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__002E0A40(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline f32 arcsin_002E0A40(f32 x) {
+    s32 i = (s32)(x * D_006450F8__k);
+    return x < 0.0f ? -D_00605CB0__k[-i] : D_00605CB0__k[i];
+}
+static inline f32 clamp_002E0A40(f32 x, f32 lo, f32 hi) { return x < lo ? lo : hi < x ? hi : x; }
+
+extern "C" void func_002E0A40(u8 *self, f32 *angle, f32 *scale, f32 *dist, f32 *way) {
+    struct {
+        f32 a[4], b[4];
+        f32 dir[4];
+        f32 n[4];
+        f32 v[4];
+        f32 pad[8];
+        f32 at[4];
+        f32 s0, c0, s1, c1, s2, c2, s3, c3;
+        f32 *angle, *scale, *dist, *way;
+    } f __attribute__((aligned(16)));
+    f32 *m;
+    u8 *o, *vt;
+    f32 size, len, k, dot, far, fast, turn, reach, high, x, y, z;
+    volatile f32 drop;
+    s32 i, flat;
+
+    f.angle = angle;
+    f.scale = scale;
+    f.dist = dist;
+    f.way = way;
+    func_003ED63C__002E0A40(*(s32 *)(self + 0x1CD8), f.a, f.b);
+    len = f.a[0] * f.a[0] + f.a[1] * f.a[1] + f.a[2] * f.a[2];
+    if (D_006450E4__002E0A40 < len) {
+        k = EE_RSQRT(D_006450E8__002E0A40, len);
+        f.a[2] *= k;
+        f.a[0] *= k;
+        f.a[1] *= k;
+    }
+    if (*(s32 *)(self + 0x18C4) == 7) {
+        f32 side = *(f32 *)(self + 0x148C), ahead = *(f32 *)(self + 0x14BC);
+        len = EE_SQRT(side * side + ahead * ahead);
+        if (D_006450E8__002E0A40 < len) {
+            ahead = EE_DIV(ahead, len);
+            side = EE_DIV(side, len);
+        }
+        m = matrix_002E0A40(func_0013E0E4__002E0A40(self));
+        side = -side;
+        f.v[2] = m[8] * D_00683EF0__002E0A40[1] - m[9] * D_00683EF0__002E0A40[0];
+        f.v[1] = m[10] * D_00683EF0__002E0A40[0] - m[8] * D_00683EF0__002E0A40[2];
+        f.v[0] = m[9] * D_00683EF0__002E0A40[2] - m[10] * D_00683EF0__002E0A40[1];
+        f.n[0] = side * f.v[0];
+        f.n[1] = side * f.v[1];
+        f.n[2] = side * f.v[2];
+        m = matrix_002E0A40(func_0013E0E4__002E0A40(self));
+        ahead = -ahead;
+        f.v[0] = ahead * m[8];
+        f.v[2] = ahead * m[10];
+        f.v[1] = ahead * m[9];
+        f.dir[0] = f.n[0] + f.v[0];
+        f.dir[2] = f.n[2] + f.v[2];
+        f.dir[1] = 0.0f;
+    } else if (*(s32 *)(self + 0x18C4) == 2) {
+        m = (f32 *)func_0013E0F0__002E0A40(self);
+        f.dir[0] = m[8];
+        f.dir[1] = m[9];
+        f.dir[2] = m[10];
+    } else {
+        func_00292FF4__002E0A40(f.n, self);
+        f.dir[0] = f.n[0];
+        f.dir[1] = f.n[1];
+        f.dir[2] = f.n[2];
+    }
+    f.n[0] = f.dir[0];
+    f.n[1] = f.dir[1];
+    f.n[2] = f.dir[2];
+    len = EE_SQRT(f.dir[0] * f.dir[0] + f.dir[1] * f.dir[1] + f.dir[2] * f.dir[2]);
+    flat = 1;
+    if (D_006450EC__002E0A40 < len) {
+        flat = 0;
+        k = EE_DIV(D_006450E8__002E0A40, len);
+        f.n[2] *= k;
+        f.n[0] *= k;
+        f.n[1] *= k;
+    }
+    o = func_0013E0E4__002E0A40(self);
+    vt = *(u8 **)o;
+    func_00302924__002E0A40(f.v, ((void *(*)(void *))*(u32 *)(vt + 0x234))(o + *(s16 *)(vt + 0x230)));
+    fast = EE_SQRT(f.v[0] * f.v[0] + f.v[2] * f.v[2]);
+    dot = clamp_002E0A40(f.a[0] * f.n[0] + f.a[1] * f.n[1] + f.a[2] * f.n[2], D_006450F0__002E0A40, D_006450E8__002E0A40);
+    if (D_006450E8__002E0A40 < dot) {
+        turn = 0.0f;
+    } else if (dot < D_006450F0__002E0A40) {
+        turn = D_006450F4__002E0A40;
+    } else {
+        turn = arcsin_002E0A40(dot) - D_006450FC__002E0A40;
+        if (turn < 0.0f) turn = -turn;
+    }
+    if (D_006450FC__002E0A40 < turn) turn = D_006450F4__002E0A40 - turn;
+    turn = clamp_002E0A40(turn * D_00645100__002E0A40, 0.0f, D_006450E8__002E0A40);
+    fast = EE_DIV(fast, *(f32 *)(self + 0x1BB4));
+    x = D_006450E8__002E0A40 - turn;
+    turn = D_006450E8__002E0A40 - x * x;
+    if (D_006450E8__002E0A40 < fast) fast = D_006450E8__002E0A40;
+    x = D_006450E8__002E0A40 - fast;
+    y = D_006450E8__002E0A40 - turn;
+    z = *(f32 *)(self + 0x1BB0) * x + *(f32 *)(self + 0x1BB8) * fast;
+    high = *(f32 *)(self + 0x1BC0) * turn + *(f32 *)(self + 0x1BBC) * y;
+    far = *(f32 *)(self + 0x1BAC) * turn + z * y;
+    if (flat != 0) {
+        far = *(f32 *)(self + 0x1BA4);
+        high = arcsin_002E0A40(*(f32 *)(self + 0x1BA0));
+        if (high < 0.0f) high = 0.0f;
+    }
+    size = matrix_002E0A40(func_0013E0E4__002E0A40(self))[13];
+    for (i = 0; i < 2; i++) {
+        func_004141F0__002E0A40(&f.s0, &f.c0, high);
+        k = f.c0;
+        func_004141F0__002E0A40(&f.s1, &f.c1, high);
+        func_00214CD8__002E0A40(f.v, k, f.s1, far, *(f32 *)(self + 0x1B94), *(f32 *)(self + 0x1B98), *(f32 *)(self + 0x1BA8));
+        func_004141F0__002E0A40(&f.s2, &f.c2, high);
+        drop = far * f.s2;              /* rounds before the sum */
+        reach = size + drop - far;
+        func_00214E88__002E0A40(f.v, func_0013E0E4__002E0A40(self), f.dir, D_00683F10__002E0A40, f.at);
+        f.at[1] = size;
+        x = func_002E09DC__002E0A40(f.at, func_003108AC__002E0A40(func_0013E0E4__002E0A40(self)), far);
+        *f.dist = x;
+        x = x + D_00645104__002E0A40;
+        if (!(reach < x)) break;
+        if (i == 0) {
+            func_004141F0__002E0A40(&f.s3, &f.c3, high);
+            far = clamp_002E0A40(EE_DIV(x - size, f.s3 - D_006450E8__002E0A40), *(f32 *)(self + 0x1BAC), *(f32 *)(self + 0x1BB0));
+        } else {
+            high = arcsin_002E0A40(clamp_002E0A40(EE_DIV(x + far - size, far), D_006450F0__002E0A40, D_006450E8__002E0A40));
+            if (*(f32 *)(self + 0x1BC0) < high) high = *(f32 *)(self + 0x1BC0);
+            else if (high < *(f32 *)(self + 0x1BBC)) high = *(f32 *)(self + 0x1BBC);
+        }
+    }
+    *f.angle = high;
+    *f.scale = far;
+    way = f.way;
+    way[0] = f.dir[0];
+    way[2] = f.dir[2];
+    way[1] = f.dir[1];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E08F4", func_002E0A40);
+#endif
 
 extern "C" void func_002E1310(const char *fmt, ...) {
     va_list ap;

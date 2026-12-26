@@ -550,7 +550,138 @@ extern "C" void func_0035BAD8(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0035B29C", func_0035BAD8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_003551BC__0035BDD0(void *, void *) __asm__("func_003551BC");
+extern "C" s32 func_00355178__0035BDD0(void *, void *) __asm__("func_00355178");
+extern "C" f32 D_00652F28__0035BDD0 __asm__("D_00652F28");
+extern "C" f32 D_00652F2C__0035BDD0 __asm__("D_00652F2C");
+extern "C" char D_00652B38__0035BDD0[] __asm__("D_00652B38");
+extern "C" char D_00652B50__0035BDD0[] __asm__("D_00652B50");
+extern "C" char D_00652B68__0035BDD0[] __asm__("D_00652B68");
+extern "C" char D_00652B80__0035BDD0[] __asm__("D_00652B80");
+extern "C" char D_00652B98__0035BDD0[] __asm__("D_00652B98");
+extern "C" char D_00652BB0__0035BDD0[] __asm__("D_00652BB0");
+extern "C" char D_00652BC8__0035BDD0[] __asm__("D_00652BC8");
+extern "C" char D_00652BE0__0035BDD0[] __asm__("D_00652BE0");
+extern "C" char D_00652BF8__0035BDD0[] __asm__("D_00652BF8");
+extern "C" char D_00652C10__0035BDD0[] __asm__("D_00652C10");
+extern "C" char D_00652C30__0035BDD0[] __asm__("D_00652C30");
+extern "C" char D_00652C50__0035BDD0[] __asm__("D_00652C50");
+extern "C" char D_00652C70__0035BDD0[] __asm__("D_00652C70");
+extern "C" char D_00652C88__0035BDD0[] __asm__("D_00652C88");
+extern "C" char D_00652CA0__0035BDD0[] __asm__("D_00652CA0");
+extern "C" char D_00652CB8__0035BDD0[] __asm__("D_00652CB8");
+extern "C" char D_00652CD0__0035BDD0[] __asm__("D_00652CD0");
+extern "C" char D_00652CE8__0035BDD0[] __asm__("D_00652CE8");
+extern "C" char D_00652D00__0035BDD0[] __asm__("D_00652D00");
+extern "C" char D_00652D18__0035BDD0[] __asm__("D_00652D18");
+extern "C" char D_00652D30__0035BDD0[] __asm__("D_00652D30");
+extern "C" char D_00652D48__0035BDD0[] __asm__("D_00652D48");
+extern "C" char D_00652D60__0035BDD0[] __asm__("D_00652D60");
+extern "C" char D_00652D78__0035BDD0[] __asm__("D_00652D78");
+extern "C" char D_00652D88__0035BDD0[] __asm__("D_00652D88");
+extern "C" char D_00652D98__0035BDD0[] __asm__("D_00652D98");
+extern "C" char D_00652DA8__0035BDD0[] __asm__("D_00652DA8");
+extern "C" char D_00652DB8__0035BDD0[] __asm__("D_00652DB8");
+extern "C" char D_00652DC8__0035BDD0[] __asm__("D_00652DC8");
+extern "C" char D_00652DD8__0035BDD0[] __asm__("D_00652DD8");
+extern "C" char D_00652DE8__0035BDD0[] __asm__("D_00652DE8");
+extern "C" char D_00652DF8__0035BDD0[] __asm__("D_00652DF8");
+extern "C" char D_00652E08__0035BDD0[] __asm__("D_00652E08");
+extern "C" char D_00652E18__0035BDD0[] __asm__("D_00652E18");
+extern "C" char D_00652E28__0035BDD0[] __asm__("D_00652E28");
+extern "C" char D_00652E38__0035BDD0[] __asm__("D_00652E38");
+extern "C" char D_00652E48__0035BDD0[] __asm__("D_00652E48");
+extern "C" char D_00652E58__0035BDD0[] __asm__("D_00652E58");
+extern "C" char D_00652E68__0035BDD0[] __asm__("D_00652E68");
+extern "C" char D_00652E78__0035BDD0[] __asm__("D_00652E78");
+extern "C" char D_00652E88__0035BDD0[] __asm__("D_00652E88");
+extern "C" char D_00652E98__0035BDD0[] __asm__("D_00652E98");
+extern "C" char D_00652EA8__0035BDD0[] __asm__("D_00652EA8");
+extern "C" char D_00652EB8__0035BDD0[] __asm__("D_00652EB8");
+extern "C" char D_00652EC8__0035BDD0[] __asm__("D_00652EC8");
+extern "C" char D_00652ED8__0035BDD0[] __asm__("D_00652ED8");
+extern "C" char D_00652EE8__0035BDD0[] __asm__("D_00652EE8");
+extern "C" char D_00652EF8__0035BDD0[] __asm__("D_00652EF8");
+extern "C" char D_00652F08__0035BDD0[] __asm__("D_00652F08");
+extern "C" char D_00652F18__0035BDD0[] __asm__("D_00652F18");
+
+/* the screen's panel file, which the named texts and lines are looked up in */
+static inline void *file_0035BDD0(u8 *self) {
+    u8 *o = *(u8 **)(self + 0x60);
+    u8 *vt = *(u8 **)(o + 0x3C);
+    return ((void *(*)(void *))*(u32 *)(vt + 0xAC))(o + *(s16 *)(vt + 0xA8));
+}
+static inline void text_0035BDD0(u8 *self, s32 to, char *name) {
+    *(s32 *)(self + to) = func_003551BC__0035BDD0(file_0035BDD0(self), name);
+}
+static inline void line_0035BDD0(u8 *self, s32 to, char *name) {
+    *(s32 *)(self + to) = func_00355178__0035BDD0(file_0035BDD0(self), name);
+}
+extern "C" void func_0035BDD0(u8 *self) {
+    u8 *o, *vt;
+
+    text_0035BDD0(self, 0x74, D_00652B38__0035BDD0);
+    text_0035BDD0(self, 0x78, D_00652B50__0035BDD0);
+    text_0035BDD0(self, 0x7C, D_00652B68__0035BDD0);
+    text_0035BDD0(self, 0x80, D_00652B80__0035BDD0);
+    text_0035BDD0(self, 0x84, D_00652B98__0035BDD0);
+    text_0035BDD0(self, 0x88, D_00652BB0__0035BDD0);
+    text_0035BDD0(self, 0x8C, D_00652BC8__0035BDD0);
+    text_0035BDD0(self, 0x90, D_00652BE0__0035BDD0);
+    text_0035BDD0(self, 0x94, D_00652BF8__0035BDD0);
+    text_0035BDD0(self, 0x98, D_00652C10__0035BDD0);
+    text_0035BDD0(self, 0x9C, D_00652C30__0035BDD0);
+    text_0035BDD0(self, 0xA0, D_00652C50__0035BDD0);
+    text_0035BDD0(self, 0xA4, D_00652C70__0035BDD0);
+    text_0035BDD0(self, 0xA8, D_00652C88__0035BDD0);
+    text_0035BDD0(self, 0xAC, D_00652CA0__0035BDD0);
+    text_0035BDD0(self, 0xB0, D_00652CB8__0035BDD0);
+    text_0035BDD0(self, 0xB4, D_00652CD0__0035BDD0);
+    text_0035BDD0(self, 0xB8, D_00652CE8__0035BDD0);
+    o = *(u8 **)(self + 0xB8);
+    vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, f32, f32))*(u32 *)(vt + 0xFC))(o + *(s16 *)(vt + 0xF8), D_00652F28__0035BDD0, D_00652F2C__0035BDD0);
+    o = *(u8 **)(self + 0xB8);
+    vt = *(u8 **)(o + 0x4C);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(o + *(s16 *)(vt + 0x98), 0x10);
+    text_0035BDD0(self, 0xBC, D_00652D00__0035BDD0);
+    text_0035BDD0(self, 0xC0, D_00652D18__0035BDD0);
+    text_0035BDD0(self, 0xC4, D_00652D30__0035BDD0);
+    text_0035BDD0(self, 0xC8, D_00652D48__0035BDD0);
+    text_0035BDD0(self, 0xCC, D_00652D60__0035BDD0);
+    line_0035BDD0(self, 0xD0, D_00652D78__0035BDD0);
+    line_0035BDD0(self, 0xD4, D_00652D88__0035BDD0);
+    line_0035BDD0(self, 0xD8, D_00652D98__0035BDD0);
+    line_0035BDD0(self, 0xDC, D_00652DA8__0035BDD0);
+    line_0035BDD0(self, 0xE0, D_00652DB8__0035BDD0);
+    line_0035BDD0(self, 0xE4, D_00652DC8__0035BDD0);
+    line_0035BDD0(self, 0xE8, D_00652DD8__0035BDD0);
+    line_0035BDD0(self, 0xEC, D_00652DE8__0035BDD0);
+    line_0035BDD0(self, 0xF0, D_00652DF8__0035BDD0);
+    line_0035BDD0(self, 0xF4, D_00652E08__0035BDD0);
+    line_0035BDD0(self, 0xF8, D_00652E18__0035BDD0);
+    line_0035BDD0(self, 0xFC, D_00652E28__0035BDD0);
+    line_0035BDD0(self, 0x100, D_00652E38__0035BDD0);
+    line_0035BDD0(self, 0x104, D_00652E48__0035BDD0);
+    line_0035BDD0(self, 0x108, D_00652E58__0035BDD0);
+    line_0035BDD0(self, 0x10C, D_00652E68__0035BDD0);
+    line_0035BDD0(self, 0x110, D_00652E78__0035BDD0);
+    line_0035BDD0(self, 0x114, D_00652E88__0035BDD0);
+    line_0035BDD0(self, 0x118, D_00652E98__0035BDD0);
+    line_0035BDD0(self, 0x11C, D_00652EA8__0035BDD0);
+    line_0035BDD0(self, 0x120, D_00652EB8__0035BDD0);
+    line_0035BDD0(self, 0x124, D_00652EC8__0035BDD0);
+    line_0035BDD0(self, 0x128, D_00652ED8__0035BDD0);
+    line_0035BDD0(self, 0x12C, D_00652EE8__0035BDD0);
+    line_0035BDD0(self, 0x130, D_00652EF8__0035BDD0);
+    line_0035BDD0(self, 0x134, D_00652F08__0035BDD0);
+    line_0035BDD0(self, 0x138, D_00652F18__0035BDD0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035B29C", func_0035BDD0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 58/58 seeds, cover 1.00 */
