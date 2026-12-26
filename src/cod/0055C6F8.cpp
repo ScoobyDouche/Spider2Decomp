@@ -809,7 +809,55 @@ extern "C" void func_0055DACC(void *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055DACC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+struct Pool_0055DC14 {
+    u8 *base;
+    s32 **live;                                              /* the first `used` entries are in use */
+    s32 *place;
+    s32 size, used;
+};
+/* gives back every object of a pool that belongs to the owner */
+static inline void drop_0055DC14(Pool_0055DC14 *p, s32 owner, s32 step) {
+    s32 i = 0, j, id, slot, last;
+    while (i < p->used) {
+        s32 *o = p->live[i], *moved;
+        if (!((o[1] != 0 && o[1] == owner) || (o[2] != 0 && o[2] == owner))) {
+            i++;
+            continue;
+        }
+        id = ((u8 *)o - p->base) / step;
+        slot = p->place[id];
+        if (p->used == 1) {
+            for (j = 0; j < p->size; j++) {
+                p->place[j] = j;
+                p->live[j] = (s32 *)(p->base + j * step);
+            }
+            p->used = 0;
+        } else {
+            last = p->used - 1;
+            p->used = last;
+            o = p->live[slot];
+            moved = p->live[last];
+            p->live[slot] = moved;
+            p->live[last] = o;
+            p->place[id] = last;
+            p->place[((u8 *)moved - p->base) / step] = slot;
+        }
+    }
+}
+extern "C" void func_0055DC14(u8 *self, s32 owner) {
+    Pool_0055DC14 *p = (Pool_0055DC14 *)(self + 0x90);
+    drop_0055DC14(p, owner, 0x4C);
+    drop_0055DC14(p + 1, owner, 0xE0);
+    drop_0055DC14(p + 2, owner, 0x58);
+    drop_0055DC14(p + 3, owner, 0x180);
+    drop_0055DC14(p + 4, owner, 0xC0);
+    drop_0055DC14(p + 5, owner, 0x90);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0055DC14);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 66/66 seeds, cover 1.00 */
