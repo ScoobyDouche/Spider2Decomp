@@ -1250,7 +1250,163 @@ extern "C" void func_001AD554(void *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001AC140", D_00630B1C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 122/122 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0013E0E4__001AD5AC(void *) __asm__("func_0013E0E4");
+extern "C" void func_001ADC44__001AD5AC(void *, void *, s32, f32) __asm__("func_001ADC44");
+extern "C" void func_0030AD58__001AD5AC(void *) __asm__("func_0030AD58");
+extern "C" void func_0030CCD8__001AD5AC(void *, void *) __asm__("func_0030CCD8");
+extern "C" s32 func_003D097C__001AD5AC(void *, s32, f32) __asm__("func_003D097C");
+extern "C" void func_003D0DE4__001AD5AC(void *) __asm__("func_003D0DE4");
+extern "C" s32 func_003D1DC0__001AD5AC(s32, void *, s32, s32, s32) __asm__("func_003D1DC0");
+extern "C" f32 D_00630B38__001AD5AC __asm__("D_00630B38");
+extern "C" f32 D_00630B3C__001AD5AC __asm__("D_00630B3C");
+extern "C" f32 D_00630B40__001AD5AC __asm__("D_00630B40");
+
+static inline u8 *call_001AD5AC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001AD5AC(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_001AD5AC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001AD5AC(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_001AD5AC(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001AD5AC(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001AD5AC(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001AD5AC(o);
+    return *(f32 **)(o + 0x30);
+}
+#define BODY_001AD5AC func_0013E0E4__001AD5AC(self)
+static inline s32 part_001AD5AC(u8 *o, s32 at, s32 slot) {
+    u8 *vt = *(u8 **)(o + at);
+    return ((s32 (*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void solid_001AD5AC(u8 *o, s32 on) {
+    u8 *vt = *(u8 **)o;
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x3E4))(o + *(s16 *)(vt + 0x3E0), on, 0);
+}
+struct Line_001AD5AC {
+    f32 from[3], to[3];
+    s32 pad18[6], hit, more, pad38[2];
+};
+struct Work_001AD5AC {
+    f32 v[4], pad10[4];
+    Line_001AD5AC a;
+    f32 end[4], off[4];
+    Line_001AD5AC b;
+    f32 off2[4];
+    s32 near_by;
+};
+/* its speed changes towards what is wanted, no faster than it can */
+static inline void change_001AD5AC(u8 *self, f32 *now, f32 *want, f32 *v, f32 dt) {
+    f32 most = EE_SQRT(dot_001AD5AC(want, want)), speed, goal, x, k;
+    f32 per = EE_DIV(D_00630B38__001AD5AC, dt);
+    speed = EE_SQRT(dot_001AD5AC(now, now));
+    goal = most * per;
+    if (speed < goal && 0.0f < *(f32 *)(self + 0x1C8)) {
+        x = *(f32 *)(self + 0x1C8) * dt;
+        x = speed + x;
+        if (!(goal <= x)) {
+            k = x * dt;
+            times_001AD5AC(v, want, EE_DIV(k, most));
+            put_001AD5AC(now, v);
+            return;
+        }
+    } else if (goal < speed && 0.0f < *(f32 *)(self + 0x1CC)) {
+        x = *(f32 *)(self + 0x1CC) * dt;
+        x = speed - x;
+        if (!(x <= goal)) {
+            k = x * dt;
+            if (D_00630B3C__001AD5AC < most) times_001AD5AC(v, want, EE_DIV(k, most));
+            else times_001AD5AC(v, now, EE_DIV(k, speed));
+            put_001AD5AC(now, v);
+            return;
+        }
+    }
+    put_001AD5AC(now, want);
+}
+static inline s32 feel_001AD5AC(s32 near_by, Line_001AD5AC *l, f32 *at, f32 *end) {
+    s32 i;
+    for (i = 0; i < 3; i++) l->from[i] = at[i];
+    for (i = 0; i < 3; i++) l->to[i] = end[i];
+    l->more = 0;
+    l->hit = 0;
+    return func_003D1DC0__001AD5AC(near_by, l, 0, 0, 0);
+}
+/* moves a body one step the way it is wanted to go, kept off walls to its sides */
+extern "C" void func_001AD5AC(u8 *self, f32 *want, f32 dt) {
+    Work_001AD5AC f __attribute__((aligned(16)));
+    f32 *now = (f32 *)(self + 0x1B0), *at, *side, wide;
+    u8 *o, *vt;
+    s32 was;
+
+    if (self[0x1E0] == 0) change_001AD5AC(self, now, want, f.v, dt);
+    else put_001AD5AC(now, want);
+    if (0.0f < dot_001AD5AC(now, now)) {
+        at = place_001AD5AC(BODY_001AD5AC) + 12;
+        if (self[0x1DF] != 0 || call_001AD5AC(BODY_001AD5AC, 0x3D8) == 0 || part_001AD5AC(call_001AD5AC(BODY_001AD5AC, 0x3D8), 0xC, 0x60) != 1) {
+            wide = *(f32 *)(self + 0x1D0);
+            if (!(0.0f <= wide)) {
+                o = BODY_001AD5AC;
+                vt = *(u8 **)o;
+                wide = ((f32 (*)(void *))*(u32 *)(vt + 0x364))(o + *(s16 *)(vt + 0x360)) * D_00630B40__001AD5AC;
+            }
+            if (wide <= 0.0f && *(f32 *)(self + 0x1D0) < 0.0f) wide = D_00630B38__001AD5AC;
+            was = (*(s32 *)(BODY_001AD5AC + 4) & 0x4000) != 0;
+            solid_001AD5AC(BODY_001AD5AC, 0);
+            f.near_by = func_003D097C__001AD5AC(at, self[0x1D9] != 0 ? 0x4003 : 1, wide + D_00630B3C__001AD5AC);
+            if (0.0f < wide) {
+                side = place_001AD5AC(BODY_001AD5AC);
+                times_001AD5AC(f.off, side, wide);
+                add_001AD5AC(f.end, at, f.off);
+                if (feel_001AD5AC(f.near_by, &f.a, at, f.end) != 0) {
+                    times_001AD5AC(f.end, side, dt + dt);
+                    sub_001AD5AC(now, now, f.end);
+                }
+                times_001AD5AC(f.off2, side, wide);
+                sub_001AD5AC(f.end, at, f.off2);
+                if (feel_001AD5AC(f.near_by, &f.b, at, f.end) != 0) {
+                    times_001AD5AC(f.off2, side, dt + dt);
+                    add_001AD5AC(now, now, f.off2);
+                }
+            }
+            func_001ADC44__001AD5AC(self, now, f.near_by, wide);
+            func_003D0DE4__001AD5AC(&f.near_by);
+            solid_001AD5AC(BODY_001AD5AC, was);
+        }
+        add_001AD5AC(f.v, at, now);
+        func_0030CCD8__001AD5AC(BODY_001AD5AC, f.v);
+        o = BODY_001AD5AC;
+        vt = *(u8 **)o;
+        ((void (*)(void *, void *, f32))*(u32 *)(vt + 0x51C))(o + *(s16 *)(vt + 0x518), now, dt);
+    }
+    times_001AD5AC(f.v, now, EE_DIV(D_00630B38__001AD5AC, dt));
+    put_001AD5AC(now, f.v);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001AC140", func_001AD5AC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 27/27 seeds, cover 0.88 */

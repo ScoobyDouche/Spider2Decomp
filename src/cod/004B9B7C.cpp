@@ -3859,7 +3859,134 @@ block_917:
 INCLUDE_ASM("asm/nonmatchings/cod/004B9B7C", func_004B9B7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0039734C__004BC83C(void *, s32) __asm__("func_0039734C");
+extern "C" void func_003973B8__004BC83C(void *, s32) __asm__("func_003973B8");
+extern "C" void func_00397434__004BC83C(void *, void *) __asm__("func_00397434");
+extern "C" void func_003974E8__004BC83C(void *, void *) __asm__("func_003974E8");
+extern "C" u8 D_005E20A8__004BC83C[] __asm__("D_005E20A8");
+extern "C" f32 D_00659EC4__004BC83C __asm__("D_00659EC4");
+extern "C" f32 D_00659F00__004BC83C __asm__("D_00659F00");
+extern "C" f32 D_00659F04__004BC83C __asm__("D_00659F04");
+extern "C" f32 D_0067573C__004BC83C __asm__("D_0067573C");
+
+/* a choice of buttons */
+struct Keys_004BC83C {
+    s32 how, pad, n8, nC, n10, n14, n18, n1C, n20;
+    f32 f24;
+    s16 h28, h2A;
+};
+/* one stick or trigger */
+struct Axis_004BC83C {
+    s32 pad, key;
+    f32 dead;
+    s32 nC, n10;
+    f32 f14;
+    s32 n18, n1C;
+    f32 f20;
+    s32 n24, n28;
+    u8 b2C, b2D, pad2E[2];
+};
+struct Temp_004BC83C {
+    Keys_004BC83C k;
+    s32 fill;
+};
+static inline void clear_004BC83C(Keys_004BC83C *k) {
+    k->n18 = 0;
+    k->n14 = 0;
+    k->n1C = 0;
+    k->h28 = 0;
+    k->f24 = D_00659EC4__004BC83C;
+    k->n20 = 0;
+}
+static inline void open_004BC83C(Keys_004BC83C *k, s32 how) {
+    k->pad = 1;
+    k->how = how;
+    k->nC = 0;
+    k->n10 = 0;
+    k->h2A = 0;
+}
+static inline void one_004BC83C(Keys_004BC83C *k, s32 key) {
+    open_004BC83C(k, 4);
+    func_003973B8__004BC83C(k, key);
+    clear_004BC83C(k);
+}
+static inline void pair_004BC83C(Keys_004BC83C *k, s32 how, Keys_004BC83C *a, Keys_004BC83C *b) {
+    open_004BC83C(k, how);
+    k->n8 = 0;
+    func_00397434__004BC83C(k, a);
+    func_003974E8__004BC83C(k, b);
+    clear_004BC83C(k);
+}
+static inline void axis_004BC83C(Axis_004BC83C *a, s32 key) {
+    a->key = key;
+    a->b2D = 1;
+    a->f20 = D_00659F00__004BC83C;
+    a->f14 = D_00659F04__004BC83C;
+    a->n24 = 0;
+    a->n10 = 0;
+    a->nC = 0;
+    a->n18 = 0;
+    a->n1C = 0;
+    a->n28 = 0;
+    a->b2C = 0;
+}
+#define KEYS_004BC83C(at) ((Keys_004BC83C *)(self + (at)))
+/* says which buttons and sticks of its pad mean what in the menus */
+extern "C" void func_004BC83C(u8 *self) {
+    Temp_004BC83C t[6] __attribute__((aligned(16)));
+    Axis_004BC83C *axis = (Axis_004BC83C *)(self + 0x147C);
+    u8 *game;
+    s32 pad, i, swap, turn, yes, no;
+
+    switch (*(s32 *)(self + 0x1D08)) {
+    case 1: pad = 2; break;
+    case 2: pad = 3; break;
+    case 3: pad = 4; break;
+    default:
+        *(s32 *)(self + 0x1D08) = 0;
+        pad = 1;
+    }
+    for (i = 0; i < 8; i++) {
+        KEYS_004BC83C(0x159C + i * 0x2C)->pad = pad;
+        clear_004BC83C(KEYS_004BC83C(0x159C + i * 0x2C));
+    }
+    for (i = 0; i < 6; i++) axis[i].pad = pad;
+    axis[0].dead = D_0067573C__004BC83C;
+    axis[1].dead = D_0067573C__004BC83C;
+    game = *(u8 **)(D_005E20A8__004BC83C + 0x1C);
+    swap = game != 0 ? game[0x5C] != 0 : 0;
+    turn = game != 0 ? game[0x5D] != 0 : 0;
+    yes = swap ? 0xBF : 0xC2;
+    no = swap ? 0xC2 : 0xBF;
+    func_003973B8__004BC83C(KEYS_004BC83C(0x16A4), yes);
+    axis_004BC83C(&axis[0], 0xC5);
+    axis_004BC83C(&axis[1], 0xC4);
+    axis_004BC83C(&axis[2], 0xC9);
+    axis_004BC83C(&axis[3], 0xC8);
+    axis_004BC83C(&axis[4], 0xC7);
+    axis_004BC83C(&axis[5], 0xC6);
+    one_004BC83C(&t[0].k, yes);
+    pair_004BC83C(&t[1].k, 3, &t[0].k, &t[0].k);
+    func_003973B8__004BC83C(KEYS_004BC83C(0x159C), turn ? 0xBC : 0xBA);
+    func_003973B8__004BC83C(KEYS_004BC83C(0x1678), yes);
+    one_004BC83C(&t[2].k, turn ? 0xBA : 0xBC);
+    func_00397434__004BC83C(KEYS_004BC83C(0x164C), &t[2].k);
+    one_004BC83C(&t[3].k, no);
+    one_004BC83C(&t[4].k, yes);
+    pair_004BC83C(&t[5].k, 4, &t[3].k, &t[4].k);
+    func_00397434__004BC83C(KEYS_004BC83C(0x15C8), &t[5].k);
+    KEYS_004BC83C(0x15C8)->how = 1;
+    clear_004BC83C(KEYS_004BC83C(0x15C8));
+    func_003973B8__004BC83C(KEYS_004BC83C(0x1620), no);
+    func_003973B8__004BC83C(KEYS_004BC83C(0x16D0), no);
+    func_003973B8__004BC83C(KEYS_004BC83C(0x15F4), 0xC3);
+    for (i = 5; i >= 0; i--) func_0039734C__004BC83C(&t[i].k, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004B9B7C", func_004BC83C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 256/256 seeds, cover 0.95 */

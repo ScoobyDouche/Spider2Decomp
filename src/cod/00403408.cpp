@@ -3618,7 +3618,151 @@ extern "C" void func_0040A1F4(void *arg0, f32 arg1)
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A1F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_002FE2EC__0040A5A8(void *, void *, void *, s32, f32) __asm__("func_002FE2EC");
+extern "C" s32 func_003017DC__0040A5A8(void *) __asm__("func_003017DC");
+extern "C" s32 func_00303D88__0040A5A8(void *) __asm__("func_00303D88");
+extern "C" void func_0030AD58__0040A5A8(void *) __asm__("func_0030AD58");
+extern "C" void func_004049E0__0040A5A8(void *, void *, void *, s32, f32) __asm__("func_004049E0");
+extern "C" void func_0040A1F4__0040A5A8(void *, f32) __asm__("func_0040A1F4");
+extern "C" u8 *func_0040FCB8__0040A5A8(void *) __asm__("func_0040FCB8");
+extern "C" struct Pool_0040A5A8 D_005F2310__0040A5A8 __asm__("D_005F2310");
+extern "C" f32 D_00662398__0040A5A8 __asm__("D_00662398");
+extern "C" f32 D_0066239C__0040A5A8 __asm__("D_0066239C");
+
+struct Link_0040A5A8 {
+    Link_0040A5A8 *next;
+};
+/* free places of one size, in blocks that hold so many */
+struct Pool_0040A5A8 {
+    Link_0040A5A8 *blocks, *first;
+    s32 step, align, count, grown, fixed;
+    u8 *from;
+};
+static inline u8 *call_0040A5A8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_0040A5A8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_0040A5A8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0040A5A8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0040A5A8(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+/* a body's matrix, brought up to date */
+static inline f32 *place_0040A5A8(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__0040A5A8(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline Link_0040A5A8 *take_0040A5A8(void) {
+    Pool_0040A5A8 *p = &D_005F2310__0040A5A8;
+    Link_0040A5A8 *it, *block, *end;
+    u8 *vt, *at, *start;
+    s32 i;
+    if (p->first == 0) {
+        if (p->fixed == 0 && p->grown > 0) return 0;
+        vt = *(u8 **)(p->from + 4);
+        block = ((Link_0040A5A8 *(*)(void *, s32))*(u32 *)(vt + 0xC))(p->from + *(s16 *)(vt + 8), p->step * p->count + p->align + 4);
+        block->next = p->blocks;
+        p->blocks = block;
+        start = (u8 *)(((s32)(block + 1) & -p->align) + p->align);
+        end = p->first;
+        at = start;
+        for (i = p->count - 1; i > 0; i--) {
+            ((Link_0040A5A8 *)at)->next = (Link_0040A5A8 *)(at + p->step);
+            at += p->step;
+        }
+        ((Link_0040A5A8 *)at)->next = end;
+        p->first = (Link_0040A5A8 *)start;
+        p->grown++;
+    }
+    it = p->first;
+    p->first = it->next;
+    return it;
+}
+/* a body's place the time before, if it kept one */
+static inline f32 *before_0040A5A8(u8 *w) {
+    u8 *o = *(u8 **)(w + 0x138);
+    if (*(u8 **)(w + 0x13C) != 0) return (*(f32 ***)(*(u8 **)(w + 0x13C) + 0xE4))[o[0x5B]];
+    return *(f32 **)(o + 0xB0);
+}
+struct Work_0040A5A8 {
+    f32 m[16], hand[4], fast[4], d[4], grip[4], sum[4], v[4], d2[4], base[4];
+    u8 *made;
+};
+#define HOLDER_0040A5A8 call_0040A5A8(*(u8 **)(w + 0x138), 0x230)
+/* gives the hands of everyone in a list a body of their own for this step, and lets them meet the world */
+extern "C" void func_0040A5A8(u8 *w, f32 dt) {
+    Work_0040A5A8 f __attribute__((aligned(16)));
+    u8 *grip, *it, *o, *next, *vt;
+    f32 *m, k;
+    s32 i, j;
+
+    f.made = 0;
+    for (; w != 0; w = *(u8 **)(w + 0x15C)) {
+        if (call_0040A5A8(*(u8 **)(w + 0x138), 0x228) == 0) continue;
+        if (!(*(s32 *)(HOLDER_0040A5A8 + 0xC) & 1)) continue;
+        if (func_00303D88__0040A5A8(HOLDER_0040A5A8) <= 0) continue;
+        for (i = 0; i < 5; i++) {
+            grip = *(u8 **)(HOLDER_0040A5A8 + i * 4 + 0xEC);
+            if (grip == 0 || func_003017DC__0040A5A8(grip) == 0) continue;
+            m = place_0040A5A8(*(u8 **)(w + 0x138));
+            for (j = 0; j < 16; j++) f.m[j] = m[j];
+            func_002FE2EC__0040A5A8(f.hand, HOLDER_0040A5A8, f.m + 12, 0, dt);
+            put_0040A5A8(f.m + 12, f.hand);
+            it = (u8 *)take_0040A5A8();
+            for (j = 0; j < 48; j++) ((f32 *)it)[j] = (j & 15) % 5 == 0 ? D_00662398__0040A5A8 : 0.0f;
+            func_004049E0__0040A5A8(it, *(void **)(w + 0x138), f.m, 0, dt);
+            *(u8 **)(it + 0x15C) = f.made;
+            f.made = it;
+            *(u8 **)(it + 0x130) = it + 0xF8;
+            if (!(D_0066239C__0040A5A8 < dt)) continue;
+            m = place_0040A5A8(func_0040FCB8__0040A5A8(grip));         /* how fast the hand goes, by where it was */
+            o = func_0040FCB8__0040A5A8(grip);
+            vt = *(u8 **)o;
+            ((void (*)(f32 *, void *))*(u32 *)(vt + 0x54))(f.grip, o + *(s16 *)(vt + 0x50));
+            k = EE_DIV(D_00662398__0040A5A8, dt);
+            sub_0040A5A8(f.d, m + 12, f.grip);
+            times_0040A5A8(f.fast, f.d, k);
+            m = before_0040A5A8(w) != 0 ? before_0040A5A8(w) + 12 : f.m + 12;
+            put_0040A5A8(f.d, m);
+            sub_0040A5A8(f.d2, f.hand, f.d);
+            times_0040A5A8(f.v, f.d2, k);
+            put_0040A5A8(f.base, (f32 *)(HOLDER_0040A5A8 + 0x44));
+            add_0040A5A8(f.sum, f.v, f.base);
+            add_0040A5A8(f.v, f.sum, f.fast);
+            put_0040A5A8((f32 *)(w + 0x150), f.v);
+        }
+    }
+    if (f.made != 0) func_0040A1F4__0040A5A8(&f.made, dt);
+    for (it = f.made; it != 0; it = next) {
+        next = *(u8 **)(it + 0x15C);
+        ((Link_0040A5A8 *)it)->next = D_005F2310__0040A5A8.first;
+        D_005F2310__0040A5A8.first = (Link_0040A5A8 *)it;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_0040A5A8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 35/35 seeds, cover 1.00 */

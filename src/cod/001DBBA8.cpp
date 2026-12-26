@@ -1,7 +1,171 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_001037B4__001DBBA8(void *, void *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" f32 func_00104244__001DBBA8(void *, void *, s32) __asm__("func_00104244");
+extern "C" s32 func_00104724__001DBBA8(void *, void *, s32, f32) __asm__("func_00104724");
+extern "C" void func_00104808__001DBBA8(void *, s32, f32) __asm__("func_00104808");
+extern "C" void func_00109660__001DBBA8(void *, void *, s32) __asm__("func_00109660");
+extern "C" void func_001096AC__001DBBA8(void *) __asm__("func_001096AC");
+extern "C" void func_0010B8AC__001DBBA8(void *, void *, void *) __asm__("func_0010B8AC");
+extern "C" void func_00126698__001DBBA8(void *, void *, s32, f32, f32) __asm__("func_00126698");
+extern "C" void func_0012676C__001DBBA8(void *, s32) __asm__("func_0012676C");
+extern "C" f32 *func_00159BD0__001DBBA8(void *) __asm__("func_00159BD0");
+extern "C" u8 *func_001C0B54__001DBBA8(void *, void *) __asm__("func_001C0B54");
+extern "C" void func_001C12CC__001DBBA8(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" void func_001C88E0__001DBBA8(void *, f32) __asm__("func_001C88E0");
+extern "C" u8 *func_001FD8BC__001DBBA8(void *, void *) __asm__("func_001FD8BC");
+extern "C" void func_001FF8D8__001DBBA8(void *, void *, void *, s32, s32, void *, void *, void *, f32, f32, f32) __asm__("func_001FF8D8");
+extern "C" void func_0030AD58__001DBBA8(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__001DBBA8(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001DBBA8(void *) __asm__("func_0040FD8C");
+extern "C" void func_00457AB0__001DBBA8(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001DBBA8(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__001DBBA8(void) __asm__("func_0058E6C8");
+extern "C" u8 D_006307B8__001DBBA8[] __asm__("D_006307B8");
+extern "C" u8 D_006321B8__001DBBA8[] __asm__("D_006321B8");
+extern "C" u8 D_006321C0__001DBBA8[] __asm__("D_006321C0");
+extern "C" f32 D_006321CC__001DBBA8 __asm__("D_006321CC");
+extern "C" f32 D_006321D0__001DBBA8 __asm__("D_006321D0");
+extern "C" f32 D_006321D4__001DBBA8 __asm__("D_006321D4");
+extern "C" f32 D_006321D8__001DBBA8 __asm__("D_006321D8");
+extern "C" f32 D_006321DC__001DBBA8 __asm__("D_006321DC");
+extern "C" f32 D_006321E0__001DBBA8 __asm__("D_006321E0");
+extern "C" f32 D_006321E4__001DBBA8 __asm__("D_006321E4");
+extern "C" f32 D_006321E8__001DBBA8 __asm__("D_006321E8");
+extern "C" f32 D_00681F60__001DBBA8[] __asm__("D_00681F60");
+
+static inline u8 *call_001DBBA8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_001DBBA8(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_001DBBA8(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_001DBBA8(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_001DBBA8(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_001DBBA8(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+/* a body's matrix, brought up to date */
+static inline f32 *place_001DBBA8(u8 *o) {
+    if (*(s32 *)(o + 8) & 0x10000000) func_0030AD58__001DBBA8(o);
+    return *(f32 **)(o + 0x30);
+}
+static inline s32 with_mine_001DBBA8(u8 *o, s32 slot, void *x) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((s32 (*)(void *, void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a wait: so long, give or take */
+static inline f32 wait_001DBBA8(f32 *range) {
+    f32 r = (f32)func_0058E6C8__001DBBA8() * D_006321D4__001DBBA8;
+    r = r - D_006321D0__001DBBA8;
+    r = range[1] * r;
+    return range[0] + r;
+}
+struct Work_001DBBA8 {
+    s32 pad0[4];
+    union {
+        f32 d[4];
+        s32 name[4];
+        s8 yes;
+    } a;
+    union {
+        s32 name[4];
+        s8 no;
+    } b;
+    f32 zero[4];
+    s32 one[4], two[4], event[24];
+};
+#define ME_001DBBA8 mine_001DBBA8(self, 0x60)
+#define WAIT_001DBBA8(at) (*(f32 *)(self + (at)))
+/* threatens someone: keeps near, faces them, and now and then strikes or shouts */
+extern "C" void func_001DBBA8(u8 *self, f32 dt) {
+    Work_001DBBA8 f __attribute__((aligned(16)));
+    u8 *mark, *next, *me;
+    f32 far_off, turn, most;
+
+    WAIT_001DBBA8(0x60) -= dt;
+    if (WAIT_001DBBA8(0x60) < 0.0f) WAIT_001DBBA8(0x60) = 0.0f;
+    WAIT_001DBBA8(0x6C) -= dt;
+    if (WAIT_001DBBA8(0x6C) < 0.0f) WAIT_001DBBA8(0x6C) = 0.0f;
+    mark = func_0040FD8C__001DBBA8(self + 0x70);
+    if (mark == 0 || call_001DBBA8(mark, 0x80) == 0) {
+        *(s32 *)(self + 0x70) = 0;
+        func_001096AC__001DBBA8(ME_001DBBA8);
+        func_001C88E0__001DBBA8(self, dt);
+        return;
+    }
+    func_00109660__001DBBA8(ME_001DBBA8, mark, 1);
+    me = (u8 *)func_00159BD0__001DBBA8(self);
+    sub_001DBBA8(f.a.d, (f32 *)me, place_001DBBA8(mark) + 12);
+    far_off = dot_001DBBA8(f.a.d, f.a.d);
+    if (!(far_off <= D_006321CC__001DBBA8)) {
+        me = ME_001DBBA8;
+        func_001037B4__001DBBA8(me, place_001DBBA8(mark) + 12, 1, 1, 0, D_006321D8__001DBBA8);
+    } else if (WAIT_001DBBA8(0x60) <= 0.0f && *(s32 *)(self + 0xC) == 0) {
+        with_001DBBA8(ME_001DBBA8, 0x250, *(s32 *)(mark + 0x38));
+        WAIT_001DBBA8(0x60) = wait_001DBBA8((f32 *)(self + 0x58));
+        next = func_001FD8BC__001DBBA8(func_003C7EA0__001DBBA8(0xD8), self);
+        with_mine_001DBBA8(next, 0x90, self);
+        mine_001DBBA8(next, 0xB0);
+        f.a.yes = 1;
+        put_001DBBA8(f.zero, D_00681F60__001DBBA8);
+        f.b.no = 0;
+        func_00457AB0__001DBBA8(f.one, D_006321B8__001DBBA8, -1);
+        func_00457AB0__001DBBA8(f.two, D_006307B8__001DBBA8, -1);
+        func_001FF8D8__001DBBA8(next, f.one, f.two, 7, 3, &f.a.yes, &f.b.no, f.zero, D_006321D0__001DBBA8, 0.0f, D_006321D0__001DBBA8);
+        func_00457DD0__001DBBA8(f.two, 2);
+        func_00457DD0__001DBBA8(f.one, 2);
+        with_mine_001DBBA8(self, 0x38, next);
+    }
+    if (far_off <= D_006321DC__001DBBA8 && WAIT_001DBBA8(0x6C) <= 0.0f && *(s32 *)(self + 0xC) == 0) {
+        with_001DBBA8(ME_001DBBA8, 0x250, *(s32 *)(mark + 0x38));
+        WAIT_001DBBA8(0x6C) = wait_001DBBA8((f32 *)(self + 0x64));
+        next = func_001C0B54__001DBBA8(func_003C7EA0__001DBBA8(0x74), self);
+        with_mine_001DBBA8(next, 0x90, self);
+        mine_001DBBA8(next, 0xB0);
+        func_00457AB0__001DBBA8(f.a.name, D_006321C0__001DBBA8, -1);
+        func_00457AB0__001DBBA8(f.b.name, D_006321C0__001DBBA8, -1);
+        func_001C12CC__001DBBA8(next, f.a.name, 7, f.b.name, 0, 0, 0, D_006321D0__001DBBA8, 1, 0);
+        func_00457DD0__001DBBA8(f.b.name, 2);
+        func_00457DD0__001DBBA8(f.a.name, 2);
+        with_mine_001DBBA8(self, 0x38, next);
+        func_00126698__001DBBA8(f.event, ME_001DBBA8, 6, D_006321D0__001DBBA8, D_006321E0__001DBBA8);
+        me = ME_001DBBA8;
+        func_0010B8AC__001DBBA8(me, call_001DBBA8(mark, 0x210), f.event);
+        func_0012676C__001DBBA8(f.event, 2);
+    }
+    me = ME_001DBBA8;
+    if (func_00104724__001DBBA8(me, place_001DBBA8(mark) + 12, 0, D_006321E4__001DBBA8) == 0) {
+        me = ME_001DBBA8;
+        turn = func_00104244__001DBBA8(me, place_001DBBA8(mark) + 12, 0);
+        most = dt * D_006321E8__001DBBA8;
+        if (most < turn) turn = most;
+        else if (turn < -most) turn = -most;
+        func_00104808__001DBBA8(ME_001DBBA8, 0, turn);
+    }
+    func_001C88E0__001DBBA8(self, dt);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001DBBA8", func_001DBBA8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 266/266 seeds, cover 0.99; arm 24/24 states, cover 0.63 */

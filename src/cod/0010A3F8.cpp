@@ -461,7 +461,210 @@ extern "C" f32 *func_0010AC40(f32 *out, u8 *obj, s32 ends) {
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010AC40);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 918/918 seeds, cover 0.97; arm 24/24 states, cover 0.32 (drafted by LLM) */
+extern "C" f32 D_0062648C__0010B3AC __asm__("D_0062648C");
+extern "C" f32 D_00626490__0010B3AC __asm__("D_00626490");
+extern "C" u8 D_00680D28__0010B3AC[] __asm__("D_00680D28");
+extern "C" s32 func_0010AC40__0010B3AC(void *, void *, s32, void *, void *, void *) __asm__("func_0010AC40");
+extern "C" void func_0030AD58__0010B3AC(void *) __asm__("func_0030AD58");
+
+extern "C" s32 *func_0010B3AC(void *arg0, void *arg1, s32 arg2)
+{
+    u8 *out = (u8 *)arg0;
+    u8 *obj = (u8 *)arg1;
+    u8 *vt;
+    u8 *sub;
+    u8 *mat;
+    u8 *pos;
+    u8 *axis;
+    f32 sp[28];
+    f32 half;
+    f32 scale;
+    f32 factor;
+    f32 x, y, z;
+    f32 x2, y2, z2;
+    f32 dx, dy, dz;
+    f32 sx, sy, sz;
+
+    if (obj == 0) {
+        pos = D_00680D28__0010B3AC;
+    } else {
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0xAC))
+            (obj + *(s16 *)(vt + 0xA8))) {
+            vt = *(u8 **)obj;
+            ((void (*)(void *, s32))*(u32 *)(vt + 0x4AC))
+                (obj + *(s16 *)(vt + 0x4A8), 0);
+
+            vt = *(u8 **)obj;
+            if (arg2 &&
+                ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                    (obj + *(s16 *)(vt + 0x3D8))) {
+                vt = *(u8 **)obj;
+                sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                    (obj + *(s16 *)(vt + 0x3D8));
+                vt = *(u8 **)(sub + 0xC);
+                if (((s32 (*)(void *))*(u32 *)(vt + 0x64))
+                    (sub + *(s16 *)(vt + 0x60)) == 1) {
+                    vt = *(u8 **)obj;
+                    sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                        (obj + *(s16 *)(vt + 0x3D8));
+
+                    if (*(s32 *)(obj + 0x8) & 0x10000000)
+                        func_0030AD58__0010B3AC(obj);
+                    mat = *(u8 **)(obj + 0x30);
+
+                    half = D_0062648C__0010B3AC;
+                    x = *(f32 *)(mat + 0x00) * *(f32 *)(sub + 0x10)
+                      + *(f32 *)(mat + 0x10) * *(f32 *)(sub + 0x14)
+                      + *(f32 *)(mat + 0x20) * *(f32 *)(sub + 0x18)
+                      + *(f32 *)(mat + 0x30);
+                    sp[20] = x;
+                    y = *(f32 *)(mat + 0x04) * *(f32 *)(sub + 0x10)
+                      + *(f32 *)(mat + 0x14) * *(f32 *)(sub + 0x14)
+                      + *(f32 *)(mat + 0x24) * *(f32 *)(sub + 0x18)
+                      + *(f32 *)(mat + 0x34);
+                    sp[21] = y;
+                    z = *(f32 *)(mat + 0x08) * *(f32 *)(sub + 0x10)
+                      + *(f32 *)(mat + 0x18) * *(f32 *)(sub + 0x14)
+                      + *(f32 *)(mat + 0x28) * *(f32 *)(sub + 0x18)
+                      + *(f32 *)(mat + 0x38);
+
+                    sp[16] = x;
+                    sp[17] = y;
+                    sp[8] = x;
+                    sp[9] = y;
+                    sp[22] = z;
+                    sp[18] = z;
+                    sp[10] = z;
+
+                    x2 = *(f32 *)(mat + 0x00) * *(f32 *)(sub + 0x1C)
+                       + *(f32 *)(mat + 0x10) * *(f32 *)(sub + 0x20)
+                       + *(f32 *)(mat + 0x20) * *(f32 *)(sub + 0x24)
+                       + *(f32 *)(mat + 0x30);
+                    sp[24] = x2;
+                    sx = x + x2;
+                    y2 = *(f32 *)(mat + 0x04) * *(f32 *)(sub + 0x1C)
+                       + *(f32 *)(mat + 0x14) * *(f32 *)(sub + 0x20)
+                       + *(f32 *)(mat + 0x24) * *(f32 *)(sub + 0x24)
+                       + *(f32 *)(mat + 0x34);
+                    sp[25] = y2;
+                    z2 = *(f32 *)(mat + 0x08) * *(f32 *)(sub + 0x1C)
+                       + *(f32 *)(mat + 0x18) * *(f32 *)(sub + 0x20)
+                       + *(f32 *)(mat + 0x28) * *(f32 *)(sub + 0x24)
+                       + *(f32 *)(mat + 0x38);
+
+                    sp[16] = x2;
+                    sp[11] = x2;
+                    sp[12] = y2;
+                    sp[17] = y2;
+                    sp[13] = z2;
+                    sp[26] = z2;
+                    sp[18] = z2;
+                    sp[14] = *(f32 *)(sub + 0x28);
+                    sp[0] = x;
+                    sp[1] = y;
+                    sp[2] = z;
+                    sp[3] = x2;
+                    sp[4] = sp[12];
+                    sp[5] = sp[13];
+                    sp[6] = sp[14];
+
+                    sz = z + sp[5];
+                    sy = y + sp[4];
+                    sp[8] = sx * half;
+                    sp[14] = sz;
+                    sp[13] = sy;
+                    sp[12] = sx;
+                    sp[10] = sz * half;
+                    sp[9] = sy * half;
+
+                    func_0010AC40__0010B3AC(sp + 12, obj, 1, sub + 0x1C,
+                                  sp + 11, sp + 3);
+
+                    x = sp[8];
+                    y = sp[9];
+                    z = sp[10];
+                    dx = sp[12] - x;
+                    dy = sp[13] - y;
+                    dz = sp[14] - z;
+                    sx = dx * half;
+                    sy = dy * half;
+                    sz = dz * half;
+                    sp[16] = dx;
+                    sp[17] = dy;
+                    sp[18] = dz;
+                    sp[20] = sx;
+                    sp[21] = sy;
+                    sp[22] = sz;
+                    *(f32 *)(out + 0x0) = x + sx;
+                    *(f32 *)(out + 0x4) = y + sy;
+                    *(f32 *)(out + 0x8) = z + sz;
+                    return (s32 *)out;
+                }
+            }
+
+            vt = *(u8 **)obj;
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x20C))
+                (obj + *(s16 *)(vt + 0x208))) {
+                vt = *(u8 **)obj;
+                if (((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                    (obj + *(s16 *)(vt + 0x3D8))) {
+                    vt = *(u8 **)obj;
+                    sub = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                        (obj + *(s16 *)(vt + 0x3D8));
+                    vt = *(u8 **)(sub + 0xC);
+                    if (((s32 (*)(void *))*(u32 *)(vt + 0x64))
+                        (sub + *(s16 *)(vt + 0x60)) == 1) {
+                        if (*(s32 *)(obj + 0x8) & 0x10000000)
+                            func_0030AD58__0010B3AC(obj);
+                        mat = *(u8 **)(obj + 0x30);
+                        pos = mat + 0x30;
+
+                        if (*(s32 *)(obj + 0x8) & 0x10000000)
+                            func_0030AD58__0010B3AC(obj);
+                        vt = *(u8 **)obj;
+                        axis = *(u8 **)(obj + 0x30) + 0x10;
+                        scale = ((f32 (*)(void *))*(u32 *)(vt + 0x4CC))
+                            (obj + *(s16 *)(vt + 0x4C8));
+
+                        x = scale * *(f32 *)(axis + 0x0);
+                        z = scale * *(f32 *)(axis + 0x8);
+                        y = scale * *(f32 *)(axis + 0x4);
+                        factor = D_00626490__0010B3AC;
+                        sp[4] = x;
+                        sp[6] = z;
+                        sp[5] = y;
+                        sp[2] = z * factor;
+                        sp[0] = x * factor;
+                        sp[1] = y * factor;
+
+                        x = *(f32 *)(pos + 0x0) + sp[0];
+                        z = *(f32 *)(pos + 0x8) + sp[2];
+                        y = *(f32 *)(pos + 0x4) + sp[1];
+                        *(f32 *)(out + 0x0) = x;
+                        *(f32 *)(out + 0x8) = z;
+                        *(f32 *)(out + 0x4) = y;
+                        return (s32 *)out;
+                    }
+                }
+            }
+        }
+
+        if (*(s32 *)(obj + 0x8) & 0x10000000)
+            func_0030AD58__0010B3AC(obj);
+        pos = *(u8 **)(obj + 0x30) + 0x30;
+    }
+
+    *(f32 *)(out + 0x0) = *(f32 *)(pos + 0x0);
+    *(f32 *)(out + 0x4) = *(f32 *)(pos + 0x4);
+    *(f32 *)(out + 0x8) = *(f32 *)(pos + 0x8);
+    return (s32 *)out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0010A3F8", func_0010B3AC);
+#endif
 
 extern "C" M2C_UNK func_00127778(s32);
 
