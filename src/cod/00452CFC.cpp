@@ -1514,7 +1514,279 @@ extern "C" void func_00456DBC(void *param_1,s32 param_2,s32 param_3,float param_
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00456DBC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 624/624 seeds, cover 0.99; arm 24/24 states, cover 0.44 (drafted by LLM) */
+extern "C" f32 D_0066A56C__00456F30 __asm__("D_0066A56C");
+extern "C" f32 D_0066A570__00456F30 __asm__("D_0066A570");
+extern "C" f32 D_0066A574__00456F30 __asm__("D_0066A574");
+extern "C" u8 D_00698498__00456F30[] __asm__("D_00698498");
+extern "C" u8 D_006984A8__00456F30[] __asm__("D_006984A8");
+extern "C" void func_003FC198__00456F30(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__00456F30(void *, s32, s32, void *) __asm__("func_003FC2C8");
+extern "C" s32 func_004397A8__00456F30(void *, void *, void *, void *) __asm__("func_004397A8");
+extern "C" s32 func_0044EE30__00456F30(void *, void *) __asm__("func_0044EE30");
+extern "C" s32 func_0044F42C__00456F30(void *) __asm__("func_0044F42C");
+
+extern "C" void *func_00456F30(void *object, void *position, void *direction, void *output, s32 type, s32 check)
+{
+    u8 frame[0x100];
+    u8 *self = (u8 *)object;
+    u8 *pos = (u8 *)position;
+    u8 *dir = (u8 *)direction;
+    u8 *out = (u8 *)output;
+    u8 *zero = D_006984A8__00456F30;
+    u8 *other = D_00698498__00456F30;
+    f32 bestDist = D_0066A56C__00456F30;
+    s32 count;
+    s32 i;
+
+    *(s32 *)(frame + 0xE0) = type;
+    *(s32 *)(frame + 0xE4) = check;
+    *(u8 **)(frame + 0xE8) = (u8 *)0;
+    *(s32 *)(frame + 0xEC) = 0;
+
+    if (*(f32 *)(dir + 0x00) != *(f32 *)(zero + 0x00) ||
+        *(f32 *)(dir + 0x04) != *(f32 *)(zero + 0x04) ||
+        *(f32 *)(dir + 0x08) != *(f32 *)(zero + 0x08)) {
+        *(s32 *)(frame + 0xEC) = 1;
+    }
+
+    if (*(s32 *)(frame + 0xEC)) {
+        f32 z = *(f32 *)(dir + 0x08);
+        f32 x = *(f32 *)(dir + 0x00);
+        f32 y = *(f32 *)(dir + 0x04);
+        f32 lenSq = x * x + y * y + z * z;
+
+        if (D_0066A570__00456F30 < lenSq) {
+            f32 scale = EE_DIV(D_0066A574__00456F30, EE_SQRT(lenSq));
+            *(f32 *)(frame + 0x08) = scale * z;
+            *(f32 *)(frame + 0x00) = scale * x;
+            *(f32 *)(frame + 0x04) = scale * y;
+        } else {
+            *(f32 *)(frame + 0x00) = x;
+            *(f32 *)(frame + 0x04) = y;
+            *(f32 *)(frame + 0x08) = z;
+        }
+    } else {
+        *(f32 *)(frame + 0x00) = *(f32 *)(zero + 0x00);
+        *(f32 *)(frame + 0x04) = *(f32 *)(zero + 0x04);
+        *(f32 *)(frame + 0x08) = *(f32 *)(zero + 0x08);
+    }
+
+    *(f32 *)(frame + 0x10) = *(f32 *)(zero + 0x00);
+    *(f32 *)(frame + 0x14) = *(f32 *)(zero + 0x04);
+    *(f32 *)(frame + 0x18) = *(f32 *)(zero + 0x08);
+    *(s32 *)(frame + 0xF4) = (type == 1);
+    *(s32 *)(frame + 0xF0) = (type == 0);
+
+    if (*(s32 *)(frame + 0xF0)) {
+        count = *(s32 *)(self + 0x04);
+    } else if (*(s32 *)(frame + 0xF4)) {
+        count = *(s32 *)(self + 0x0C);
+    } else {
+        count = *(s32 *)(self + 0x14);
+    }
+
+    for (i = 0; i < count; i = *(s32 *)(frame + 0xF8)) {
+        u8 *array;
+        u8 *item;
+        s32 segments;
+        s32 j;
+        f32 nearestDist;
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 lenSq;
+
+        if (*(s32 *)(frame + 0xF0)) {
+            array = *(u8 **)(self + 0x00);
+        } else if (*(s32 *)(frame + 0xF4)) {
+            array = *(u8 **)(self + 0x08);
+        } else {
+            array = *(u8 **)(self + 0x10);
+        }
+
+        item = *(u8 **)(array + i * 4);
+        *(s32 *)(frame + 0xF8) = i + 1;
+
+        if (!item) {
+            continue;
+        }
+        if (!func_0044EE30__00456F30(item, self)) {
+            continue;
+        }
+        if (func_0044F42C__00456F30(item) != *(s32 *)(frame + 0xE0)) {
+            continue;
+        }
+
+        segments = *(s32 *)(item + 0x04) - 1;
+        nearestDist = D_0066A56C__00456F30;
+        *(f32 *)(frame + 0x20) = *(f32 *)(zero + 0x00);
+        *(f32 *)(frame + 0x24) = *(f32 *)(zero + 0x04);
+        *(f32 *)(frame + 0x28) = *(f32 *)(zero + 0x08);
+
+        for (j = 0; j < segments; j++) {
+            s32 index;
+            s32 next = j + 1;
+            u8 *vertex;
+            f32 px;
+            f32 py;
+            f32 pz;
+            f32 dx;
+            f32 dy;
+            f32 dz;
+            f32 distSq;
+
+            if (j < 0) {
+                index = 0;
+            } else {
+                s32 n = *(s32 *)(item + 0x04);
+                index = j < n ? j : n - 1;
+            }
+
+            vertex = *(u8 **)(item + 0x00) + index * 0x0C;
+            *(f32 *)(frame + 0x30) = *(f32 *)(vertex + 0x00);
+            *(f32 *)(frame + 0x34) = *(f32 *)(vertex + 0x04);
+            *(f32 *)(frame + 0x38) = *(f32 *)(vertex + 0x08);
+
+            if (next < 0) {
+                index = 0;
+            } else {
+                s32 n = *(s32 *)(item + 0x04);
+                index = next < n ? next : n - 1;
+            }
+
+            vertex = *(u8 **)(item + 0x00) + index * 0x0C;
+            *(f32 *)(frame + 0x40) = *(f32 *)(vertex + 0x00);
+            *(f32 *)(frame + 0x44) = *(f32 *)(vertex + 0x04);
+            *(f32 *)(frame + 0x48) = *(f32 *)(vertex + 0x08);
+
+            func_004397A8__00456F30(pos, frame + 0x30, frame + 0x40, frame + 0x50);
+
+            px = *(f32 *)(frame + 0x50);
+            py = *(f32 *)(frame + 0x54);
+            pz = *(f32 *)(frame + 0x58);
+            dx = px - *(f32 *)(pos + 0x00);
+            dy = py - *(f32 *)(pos + 0x04);
+            dz = pz - *(f32 *)(pos + 0x08);
+
+            *(f32 *)(frame + 0x60) = dx;
+            *(f32 *)(frame + 0x64) = dy;
+            *(f32 *)(frame + 0x68) = dz;
+
+            distSq = dx * dx + dy * dy + dz * dz;
+            if (distSq < nearestDist) {
+                nearestDist = distSq;
+                *(f32 *)(frame + 0x10) = px;
+                *(f32 *)(frame + 0x14) = py;
+                *(f32 *)(frame + 0x18) = pz;
+                *(f32 *)(frame + 0x20) = *(f32 *)(frame + 0x40);
+                *(f32 *)(frame + 0x24) = *(f32 *)(frame + 0x44);
+                *(f32 *)(frame + 0x28) = *(f32 *)(frame + 0x48);
+            }
+        }
+
+        x = *(f32 *)(frame + 0x20) - *(f32 *)(pos + 0x00);
+        y = *(f32 *)(frame + 0x24) - *(f32 *)(pos + 0x04);
+        z = *(f32 *)(frame + 0x28) - *(f32 *)(pos + 0x08);
+
+        *(f32 *)(frame + 0x40) = x;
+        *(f32 *)(frame + 0x44) = y;
+        *(f32 *)(frame + 0x48) = z;
+
+        lenSq = x * x + y * y + z * z;
+        if (D_0066A570__00456F30 < lenSq) {
+            f32 scale = EE_DIV(D_0066A574__00456F30, EE_SQRT(lenSq));
+            *(f32 *)(frame + 0x48) = z * scale;
+            *(f32 *)(frame + 0x40) = x * scale;
+            *(f32 *)(frame + 0x44) = y * scale;
+        }
+
+        x = *(f32 *)(frame + 0x40);
+        y = *(f32 *)(frame + 0x44);
+        z = *(f32 *)(frame + 0x48);
+        *(f32 *)(frame + 0x30) = x;
+        *(f32 *)(frame + 0x34) = y;
+        *(f32 *)(frame + 0x38) = z;
+
+        if (nearestDist < bestDist) {
+            if (*(s32 *)(frame + 0xEC)) {
+                f32 dot = *(f32 *)(frame + 0x00) * x
+                        + *(f32 *)(frame + 0x04) * y
+                        + *(f32 *)(frame + 0x08) * z;
+                if (!(0.0f < dot)) {
+                    continue;
+                }
+            }
+
+            *(u8 **)(frame + 0xE8) = item;
+            bestDist = nearestDist;
+            *(f32 *)(out + 0x00) = *(f32 *)(frame + 0x10);
+            *(f32 *)(out + 0x04) = *(f32 *)(frame + 0x14);
+            *(f32 *)(out + 0x08) = *(f32 *)(frame + 0x18);
+        }
+    }
+
+    if (!*(u8 **)(frame + 0xE8)) {
+        if (*(s32 *)(frame + 0xEC)) {
+            return func_00456F30(self, pos, zero, out,
+                                 *(s32 *)(frame + 0xE0), 0);
+        }
+    } else if (*(s32 *)(frame + 0xE4)) {
+        f32 px = *(f32 *)(pos + 0x00);
+        f32 py = *(f32 *)(pos + 0x04);
+        f32 pz = *(f32 *)(pos + 0x08);
+        f32 ox = *(f32 *)(out + 0x00);
+        f32 oy = *(f32 *)(out + 0x04);
+        f32 oz = *(f32 *)(out + 0x08);
+        f32 zx = *(f32 *)(zero + 0x00);
+        f32 zy = *(f32 *)(zero + 0x04);
+        f32 zz = *(f32 *)(zero + 0x08);
+        f32 ax = *(f32 *)(other + 0x00);
+        f32 ay = *(f32 *)(other + 0x04);
+        f32 az = *(f32 *)(other + 0x08);
+        s32 hit;
+
+        *(f32 *)(frame + 0x70) = px;
+        *(f32 *)(frame + 0x74) = py;
+        *(f32 *)(frame + 0x78) = pz;
+        *(f32 *)(frame + 0x7C) = ox;
+        *(f32 *)(frame + 0x80) = oy;
+        *(f32 *)(frame + 0x84) = oz;
+        *(f32 *)(frame + 0xA0) = zx;
+        *(f32 *)(frame + 0xA4) = zy;
+        *(u8 *)(frame + 0xD2) = 0;
+        *(u8 *)(frame + 0xD3) = 0;
+        *(u8 *)(frame + 0xD0) = 0;
+        *(u8 *)(frame + 0xD1) = 0;
+        *(s32 *)(frame + 0xC8) = 0;
+        *(s32 *)(frame + 0xCC) = 0;
+        *(s32 *)(frame + 0xBC) = 0;
+        *(f32 *)(frame + 0x94) = ax;
+        *(f32 *)(frame + 0x98) = ay;
+        *(f32 *)(frame + 0x9C) = az;
+        *(f32 *)(frame + 0x88) = zx;
+        *(f32 *)(frame + 0x8C) = zy;
+        *(f32 *)(frame + 0x90) = zz;
+        *(f32 *)(frame + 0xA8) = zz;
+        *(f32 *)(frame + 0xAC) = ax;
+        *(f32 *)(frame + 0xB0) = ay;
+        *(f32 *)(frame + 0xB4) = az;
+        *(s32 *)(frame + 0xC0) = 0;
+        *(s32 *)(frame + 0xB8) = 0;
+
+        hit = func_003FC2C8__00456F30(frame + 0x70, 0x4003, 0, (void *)0);
+        if (hit) {
+            *(u8 **)(frame + 0xE8) = (u8 *)0;
+        }
+        func_003FC198__00456F30(frame + 0x70);
+    }
+
+    return *(u8 **)(frame + 0xE8);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_00456F30);
+#endif
 
 #ifndef SM2_PORT
 __asm__(".section .rodata\n"

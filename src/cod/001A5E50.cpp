@@ -1,7 +1,274 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 951/951 seeds, cover 0.99; arm 24/24 states, cover 0.56 (drafted by LLM) */
+extern "C" u8 D_006817A8__001A5E50[] __asm__("D_006817A8");
+extern "C" s32 D_005DFB1C__001A5E50 __asm__("D_005DFB1C");
+extern "C" u8 D_00681778__001A5E50[] __asm__("D_00681778");
+extern "C" u8 D_0062C458__001A5E50[] __asm__("D_0062C458");
+extern "C" u8 D_0062BE68__001A5E50[] __asm__("D_0062BE68");
+extern "C" void *D_00608314__001A5E50 __asm__("D_00608314");
+extern "C" f32 D_0062C49C__001A5E50 __asm__("D_0062C49C");
+extern "C" f32 D_0062C4A0__001A5E50 __asm__("D_0062C4A0");
+extern "C" u8 *func_00108BBC__001A5E50(void *, void *) __asm__("func_00108BBC");
+extern "C" u8 *func_00159BD0__001A5E50(void *) __asm__("func_00159BD0");
+extern "C" u8 *func_00159CD4__001A5E50(void *) __asm__("func_00159CD4");
+extern "C" u8 *func_0025BEE8__001A5E50(void *, s32, s32) __asm__("func_0025BEE8");
+extern "C" void func_002B1EF8__001A5E50(void *, s32, s32, s32) __asm__("func_002B1EF8");
+extern "C" void func_00302150__001A5E50(void *) __asm__("func_00302150");
+extern "C" u8 *func_00302900__001A5E50(void *) __asm__("func_00302900");
+extern "C" void func_0030AD58__001A5E50(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__001A5E50(void *, void *) __asm__("func_0030C9E8");
+extern "C" s32 func_00324558__001A5E50(void *, void *, s32) __asm__("func_00324558");
+extern "C" void func_003B239C__001A5E50(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__001A5E50(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_003E97B8__001A5E50(void *, s32, s32, void *, f32, f32) __asm__("func_003E97B8");
+extern "C" u8 *func_0040FD8C__001A5E50(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_00410110__001A5E50(void *) __asm__("func_00410110");
+extern "C" u8 *func_00427378__001A5E50(void *, s32) __asm__("func_00427378");
+extern "C" void func_00448F88__001A5E50(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" void func_0056ACEC__001A5E50(void *, void *, s32, void *) __asm__("func_0056ACEC");
+extern "C" void func_0056AE5C__001A5E50(void *, void *, s32, void *, void *, void *, void *, void *) __asm__("func_0056AE5C");
+
+extern "C" void func_001A5E50(void *a0, s32 a1, s32 a2, s32 a3)
+{
+    u8 *self = (u8 *)a0;
+    u8 *node;
+    u8 *target;
+    u8 *vt;
+    u8 *matrix;
+    u8 *pos;
+    u8 *dir = self + 0xF4;
+    u8 *component;
+    u8 *controller;
+    u8 *bone;
+    u8 *boneMatrix;
+    u8 *baseMatrix;
+    u8 *found;
+    u8 *result;
+    void *owner;
+    void *source;
+    s32 index;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 length;
+    f32 scale;
+    u8 frame[0x80] __attribute__((aligned(16)));
+
+    func_002B1EF8__001A5E50(self, a1, a2, a3);
+    node = func_00410110__001A5E50(self + 0x118);
+
+    vt = *(u8 **)(self + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0x19C))(
+        self + *(s16 *)(vt + 0x198));
+
+    *(s32 *)(self + 0xF0) = 0;
+
+    if (*(s32 *)(self + 0xB0) != 0) {
+        target = func_0040FD8C__001A5E50(self + 0xB0);
+
+        if (target != 0) {
+            if (*(s32 *)(target + 0x08) & 0x10000000)
+                func_0030AD58__001A5E50(target);
+
+            matrix = *(u8 **)(target + 0x30);
+            pos = func_00159BD0__001A5E50(self);
+
+            z = *(f32 *)(matrix + 0x38) - *(f32 *)(pos + 0x08);
+            x = *(f32 *)(matrix + 0x30) - *(f32 *)(pos + 0x00);
+            y = *(f32 *)(matrix + 0x34) - *(f32 *)(pos + 0x04);
+
+            *(f32 *)(frame + 0x08) = z;
+            *(f32 *)(dir + 0x00) = x;
+            *(f32 *)(frame + 0x00) = x;
+            *(f32 *)(frame + 0x04) = y;
+            *(f32 *)(dir + 0x04) = y;
+            *(f32 *)(dir + 0x08) = *(f32 *)(frame + 0x08);
+            *(s32 *)(dir + 0x04) = 0;
+
+            x = *(f32 *)(dir + 0x00);
+            y = *(f32 *)(dir + 0x04);
+            z = *(f32 *)(dir + 0x08);
+            length = EE_SQRT(x * x + y * y + z * z);
+
+            if (*(s32 *)(target + 0x08) & 0x10000000)
+                func_0030AD58__001A5E50(target);
+
+            matrix = *(u8 **)(target + 0x30);
+            func_00448F88__001A5E50(frame + 0x10, dir, D_006817A8__001A5E50, matrix + 0x30);
+            func_0030C9E8__001A5E50(node, frame + 0x10);
+
+            if (D_0062C49C__001A5E50 < length) {
+                scale = EE_DIV(D_0062C4A0__001A5E50, length);
+                *(f32 *)(dir + 0x00) = *(f32 *)(dir + 0x00) * scale;
+                y = *(f32 *)(dir + 0x04) * scale;
+                z = *(f32 *)(dir + 0x08) * scale;
+                *(f32 *)(dir + 0x04) = y;
+            } else {
+                pos = func_00159CD4__001A5E50(self);
+                *(f32 *)(dir + 0x00) = *(f32 *)(pos + 0x00);
+                *(f32 *)(dir + 0x04) = *(f32 *)(pos + 0x04);
+                z = *(f32 *)(pos + 0x08);
+            }
+
+            *(f32 *)(dir + 0x08) = z;
+
+            vt = *(u8 **)(target + 0x00);
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+                    target + *(s16 *)(vt + 0x228)) != 0) {
+                vt = *(u8 **)(target + 0x00);
+                component = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+                    target + *(s16 *)(vt + 0x230));
+
+                if ((*(s32 *)(component + 0x0C) & 0x80000) == 0)
+                    func_00302150__001A5E50(component);
+
+                if (*(s32 *)(component + 0x0C) & 0x80000) {
+                    controller = func_00302900__001A5E50(component);
+
+                    if (*(s32 *)(node + 0x08) & 0x10000000)
+                        func_0030AD58__001A5E50(node);
+
+                    matrix = *(u8 **)(node + 0x30);
+                    func_0056ACEC__001A5E50(controller, matrix, 0, matrix + 0x30);
+                    *(s32 *)(controller + 0x1A4C) = 1;
+
+                    controller = func_00302900__001A5E50(component);
+
+                    if (*(s32 *)(node + 0x08) & 0x10000000)
+                        func_0030AD58__001A5E50(node);
+
+                    matrix = *(u8 **)(node + 0x30);
+
+                    z = *(f32 *)(matrix + 0x38) - *(f32 *)(dir + 0x08);
+                    y = *(f32 *)(matrix + 0x34) - *(f32 *)(dir + 0x04);
+                    x = *(f32 *)(matrix + 0x30) - *(f32 *)(dir + 0x00);
+
+                    *(f32 *)(frame + 0x08) = z;
+                    *(f32 *)(frame + 0x04) = y;
+                    *(f32 *)(frame + 0x00) = x;
+
+                    bone = func_00427378__001A5E50(func_00302900__001A5E50(component) + 0x480, 5);
+
+                    if (*(s32 *)(bone + 0x08) & 0x10000000)
+                        func_0030AD58__001A5E50(bone);
+
+                    matrix = *(u8 **)(node + 0x30);
+                    boneMatrix = *(u8 **)(bone + 0x30);
+
+                    x = *(f32 *)(frame + 0x00);
+                    y = *(f32 *)(frame + 0x04);
+                    z = *(f32 *)(frame + 0x08);
+
+                    *(f32 *)(frame + 0x60) = x;
+                    *(f32 *)(frame + 0x64) = y;
+                    *(f32 *)(frame + 0x68) = z;
+
+                    x -= *(f32 *)(matrix + 0x30);
+                    *(f32 *)(frame + 0x60) = x;
+                    y -= *(f32 *)(matrix + 0x34);
+                    *(f32 *)(frame + 0x64) = y;
+                    z -= *(f32 *)(matrix + 0x38);
+                    *(f32 *)(frame + 0x68) = z;
+
+                    *(f32 *)(frame + 0x54) =
+                        x * *(f32 *)(matrix + 0x10) +
+                        y * *(f32 *)(matrix + 0x14) +
+                        z * *(f32 *)(matrix + 0x18);
+                    *(f32 *)(frame + 0x50) =
+                        x * *(f32 *)(matrix + 0x00) +
+                        y * *(f32 *)(matrix + 0x04) +
+                        z * *(f32 *)(matrix + 0x08);
+                    *(f32 *)(frame + 0x58) =
+                        x * *(f32 *)(matrix + 0x20) +
+                        y * *(f32 *)(matrix + 0x24) +
+                        z * *(f32 *)(matrix + 0x28);
+
+                    baseMatrix = *(u8 **)(*(u8 **)(controller + 0x28) + 0x14);
+
+                    x = *(f32 *)(boneMatrix + 0x30);
+                    *(f32 *)(frame + 0x70) = x;
+                    y = *(f32 *)(boneMatrix + 0x34);
+                    *(f32 *)(frame + 0x74) = y;
+                    z = *(f32 *)(boneMatrix + 0x38);
+                    *(f32 *)(frame + 0x78) = z;
+
+                    x -= *(f32 *)(baseMatrix + 0x30);
+                    *(f32 *)(frame + 0x70) = x;
+                    y -= *(f32 *)(baseMatrix + 0x34);
+                    *(f32 *)(frame + 0x74) = y;
+                    z -= *(f32 *)(baseMatrix + 0x38);
+                    *(f32 *)(frame + 0x78) = z;
+
+                    *(f32 *)(frame + 0x68) =
+                        x * *(f32 *)(baseMatrix + 0x20) +
+                        y * *(f32 *)(baseMatrix + 0x24) +
+                        z * *(f32 *)(baseMatrix + 0x28);
+                    *(f32 *)(frame + 0x60) =
+                        x * *(f32 *)(baseMatrix + 0x00) +
+                        y * *(f32 *)(baseMatrix + 0x04) +
+                        z * *(f32 *)(baseMatrix + 0x08);
+                    *(f32 *)(frame + 0x64) =
+                        x * *(f32 *)(baseMatrix + 0x10) +
+                        y * *(f32 *)(baseMatrix + 0x14) +
+                        z * *(f32 *)(baseMatrix + 0x18);
+
+                    func_0056AE5C__001A5E50(controller, matrix, 5,
+                                  frame + 0x50, frame + 0x60,
+                                  baseMatrix + 0x10, baseMatrix + 0x20,
+                                  boneMatrix + 0x30);
+                    *(s32 *)(controller + 0x1A4C) = 1;
+                }
+            }
+
+            if (D_005DFB1C__001A5E50 == 0) {
+                func_003B239C__001A5E50(D_00681778__001A5E50);
+                func_003B2608__001A5E50(D_00681778__001A5E50, D_0062C458__001A5E50, 0x2F);
+                D_005DFB1C__001A5E50 = 1;
+            }
+
+            found = 0;
+            if (target != 0) {
+                vt = *(u8 **)(target + 0x00);
+                if (((s32 (*)(void *, s32))*(u32 *)(vt + 0x20C))(
+                        target + *(s16 *)(vt + 0x208), 0) != 0) {
+                    vt = *(u8 **)(target + 0x00);
+                    source = ((void *(*)(void *, s32))*(u32 *)(vt + 0x214))(
+                        target + *(s16 *)(vt + 0x210), 0);
+                    found = func_00108BBC__001A5E50(source, D_00681778__001A5E50);
+                }
+            }
+
+            if (found != 0) {
+                vt = *(u8 **)(found + 0x10);
+                result = ((u8 *(*)(void *, void *))*(u32 *)(vt + 0x64))(
+                    found + *(s16 *)(vt + 0x60), found);
+                owner = *(void **)(result + 0x44);
+
+                vt = *(u8 **)(self + 0x10);
+                source = ((void *(*)(void *))*(u32 *)(vt + 0x6C))(
+                    self + *(s16 *)(vt + 0x68));
+
+                func_003B239C__001A5E50(frame + 0x50);
+                func_003B2608__001A5E50(frame + 0x50, D_0062BE68__001A5E50, 0x2C);
+                index = func_00324558__001A5E50(source, frame + 0x50, 1);
+                result = func_0025BEE8__001A5E50(owner, index, 1);
+                *(u8 **)(self + 0xF0) = result;
+                *(s8 *)(result + 0x3A) = 1;
+            }
+        }
+    }
+
+    *(f32 *)(self + 0x100) = *(f32 *)(dir + 0x00);
+    *(f32 *)(self + 0x104) = *(f32 *)(dir + 0x04);
+    *(f32 *)(self + 0x108) = *(f32 *)(dir + 0x08);
+    func_003E97B8__001A5E50(D_00608314__001A5E50, 1, 1, self + 0x100, D_0062C4A0__001A5E50, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001A5E50", func_001A5E50);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

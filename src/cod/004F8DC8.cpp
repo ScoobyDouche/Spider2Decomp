@@ -1076,7 +1076,222 @@ extern "C" s32 func_004FE0DC(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE0DC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 121/121 seeds, cover 1.00; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" f32 D_006796E4__004FE100 __asm__("D_006796E4");
+extern "C" f32 D_006796E8__004FE100 __asm__("D_006796E8");
+extern "C" u8 D_006796F0__004FE100[] __asm__("D_006796F0");
+extern "C" u8 D_006797C8__004FE100[] __asm__("D_006797C8");
+extern "C" u8 *D_0060A834__004FE100 __asm__("D_0060A834");
+extern "C" u8 *func_004D34D4__004FE100(s32, s32, s32) __asm__("func_004D34D4");
+extern "C" s32 func_004F95B0__004FE100(void *, void *) __asm__("func_004F95B0");
+extern "C" s32 func_004FE0DC__004FE100(u8 *, u8 *) __asm__("func_004FE0DC");
+extern "C" void *func_0058BBD4__004FE100(void *, s32, s32) __asm__("func_0058BBD4");
+
+extern "C" u8 *func_004FE100__def(u8 *self, u8 *arg, u8 *target) __asm__("func_004FE100");
+extern "C" u8 *func_004FE100__def(u8 *self, u8 *arg, u8 *target)
+{
+    u8 *source;
+    u8 *node;
+    u8 **bucket;
+    u8 *sg;
+    u8 *dg;
+    u8 *obj;
+    u8 *vt;
+    u8 *se;
+    u8 *de;
+    u8 *sn;
+    u8 *dn;
+    u8 *table;
+    s32 hash;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 count;
+    s32 type;
+    s32 stride;
+    u32 index;
+    u32 offset;
+    u32 si;
+    u32 di;
+    u32 so;
+    u32 dso;
+    f32 value;
+    f32 inverse;
+
+    *(u8 **)(self + 0x10) = D_006797C8__004FE100;
+    value = *(f32 *)(arg + 0x38);
+    *(f32 *)(self + 0x00) = value;
+    inverse = 0.0f;
+    if (value != 0.0f)
+        inverse = EE_DIV(D_006796E4__004FE100, value);
+    *(f32 *)(self + 0x04) = inverse;
+
+    *(u8 **)(self + 0x08) = target ? target : *(u8 **)(arg + 0x30);
+    *(u8 **)(self + 0x0C) = arg;
+    *(s32 *)(arg + 0x3C) = (u32)*(s32 *)(arg + 0x3C) + 1;
+    *(u8 **)(self + 0x10) = D_006796F0__004FE100;
+    func_004F95B0__004FE100(self + 0x14, target);
+
+    arg = *(u8 **)(self + 0x0C);
+    target = *(u8 **)(self + 0x08);
+    *(f32 *)(self + 0x20) = D_006796E8__004FE100;
+    source = *(u8 **)(arg + 0x30);
+
+    if (D_0060A834__004FE100 == 0) {
+        table = func_004D34D4__004FE100(0x10C, 4, 0);
+        D_0060A834__004FE100 = table;
+        func_0058BBD4__004FE100(table, 0, 0x10C);
+    }
+
+    hash = func_004FE0DC__004FE100(source, target);
+    bucket = (u8 **)(D_0060A834__004FE100 + ((u32)hash << 2));
+    node = *bucket;
+    while (node != 0) {
+        if (*(u8 **)(node + 0x08) == source &&
+            *(u8 **)(node + 0x0C) == target) {
+            *(u8 **)(self + 0x28) = node;
+            *(s32 *)node = (u32)*(s32 *)node + 1;
+            return self;
+        }
+        node = *(u8 **)(node + 0x04);
+    }
+
+    node = func_004D34D4__004FE100(((u32)*(s32 *)(source + 0x80) << 2) + 0x14, 4, 0);
+    bucket = (u8 **)(D_0060A834__004FE100 + ((u32)hash << 2));
+    *(u8 **)(self + 0x28) = node;
+    *(s32 *)node = 1;
+    node = *(u8 **)(self + 0x28);
+    *(u8 **)(node + 0x08) = source;
+    node = *(u8 **)(self + 0x28);
+    *(u8 **)(node + 0x0C) = target;
+    node = *(u8 **)(self + 0x28);
+    *(u8 **)(node + 0x04) = *bucket;
+    node = *(u8 **)(self + 0x28);
+    *(u8 **)(node + 0x10) = node + 0x14;
+    *bucket = *(u8 **)(self + 0x28);
+
+    if (target == source) {
+        index = 0;
+        dg = *(u8 **)(source + 0x8C);
+        i = 0;
+        if (*(s32 *)(source + 0x88) > 0) {
+            do {
+                offset = *(s32 *)(dg + 0x2C);
+                j = 0;
+                if (*(s32 *)(dg + 0x28) > 0) {
+                    do {
+                        node = *(u8 **)(self + 0x28);
+                        table = *(u8 **)(node + 0x10);
+                        *(s32 *)(table + index) = offset;
+                        index += 4;
+                        ++j;
+                        obj = *(u8 **)(dg + 0x20);
+                        vt = *(u8 **)obj;
+                        stride = ((s32 (*)(void *))*(u32 *)(vt + 0x14))(
+                            obj + *(s16 *)(vt + 0x10));
+                        offset += (u32)stride;
+                    } while (j < *(s32 *)(dg + 0x28));
+                }
+                ++i;
+                dg += 0x30;
+            } while (i < *(s32 *)(target + 0x88));
+        }
+        return self;
+    }
+
+    i = 0;
+    if (*(s32 *)(source + 0x80) > 0) {
+        do {
+            node = *(u8 **)(self + 0x28);
+            table = *(u8 **)(node + 0x10);
+            *(s32 *)(table + ((u32)i << 2)) = -1;
+            ++i;
+        } while (i < *(s32 *)(source + 0x80));
+    }
+
+    sg = *(u8 **)(source + 0x8C);
+    i = 0;
+    if (*(s32 *)(source + 0x88) <= 0)
+        return self;
+
+    do {
+        ++i;
+        dg = *(u8 **)(target + 0x8C);
+        j = 0;
+        if (*(s32 *)(target + 0x88) > 0) {
+            do {
+                ++j;
+                obj = *(u8 **)(dg + 0x20);
+                vt = *(u8 **)obj;
+                type = ((s32 (*)(void *))*(u32 *)(vt + 0x0C))(
+                    obj + *(s16 *)(vt + 0x08));
+
+                obj = *(u8 **)(sg + 0x20);
+                vt = *(u8 **)obj;
+                if (type == ((s32 (*)(void *))*(u32 *)(vt + 0x0C))(
+                                obj + *(s16 *)(vt + 0x08))) {
+                    si = *(s32 *)(sg + 0x24);
+                    k = 0;
+                    if (*(s32 *)(sg + 0x28) > 0) {
+                        do {
+                            ++k;
+                            count = *(s32 *)(dg + 0x28);
+                            di = *(s32 *)(dg + 0x24);
+                            n = 0;
+                            if (count > 0) {
+                                so = si * 0x28;
+                                dso = di * 0x28;
+                                do {
+                                    de = *(u8 **)(target + 0x84) + dso;
+                                    se = *(u8 **)(source + 0x84) + so;
+                                    dn = *(u8 **)(target + 0x78) +
+                                         (u32)*(s32 *)(de + 0x20) * 0x30;
+                                    sn = *(u8 **)(source + 0x78) +
+                                         (u32)*(s32 *)(se + 0x20) * 0x30;
+
+                                    if (*(s64 *)(dn + 0x00) == *(s64 *)(sn + 0x00) &&
+                                        *(s64 *)(dn + 0x08) == *(s64 *)(sn + 0x08) &&
+                                        *(s64 *)(dn + 0x10) == *(s64 *)(sn + 0x10) &&
+                                        *(s64 *)(dn + 0x18) == *(s64 *)(sn + 0x18) &&
+                                        *(s64 *)(de + 0x00) == *(s64 *)(se + 0x00) &&
+                                        *(s64 *)(de + 0x08) == *(s64 *)(se + 0x08) &&
+                                        *(s64 *)(de + 0x10) == *(s64 *)(se + 0x10) &&
+                                        *(s64 *)(de + 0x18) == *(s64 *)(se + 0x18)) {
+                                        obj = *(u8 **)(dg + 0x20);
+                                        vt = *(u8 **)obj;
+                                        stride = ((s32 (*)(void *))*(u32 *)(vt + 0x14))(
+                                            obj + *(s16 *)(vt + 0x10));
+                                        offset = di - (u32)*(s32 *)(dg + 0x24);
+                                        node = *(u8 **)(self + 0x28);
+                                        offset = (u32)*(s32 *)(dg + 0x2C) +
+                                                 offset * (u32)stride;
+                                        table = *(u8 **)(node + 0x10);
+                                        *(s32 *)(table + (si << 2)) = offset;
+                                        break;
+                                    }
+
+                                    ++n;
+                                    dso += 0x28;
+                                    ++di;
+                                } while (n < count);
+                            }
+                            ++si;
+                        } while (k < *(s32 *)(sg + 0x28));
+                    }
+                }
+                dg += 0x30;
+            } while (j < *(s32 *)(target + 0x88));
+        }
+        sg += 0x30;
+    } while (i < *(s32 *)(source + 0x88));
+
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE100);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 142/142 seeds, cover 0.82 */

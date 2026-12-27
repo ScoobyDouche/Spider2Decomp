@@ -282,7 +282,129 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_006423B0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0028EA24", D_006423C0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 * func_0013E0E4__0028F0B4(void *) __asm__("func_0013E0E4");
+extern "C" void func_0028BCC4__0028F0B4(void *, void *, f32) __asm__("func_0028BCC4");
+extern "C" void func_0029F80C__0028F0B4(void *) __asm__("func_0029F80C");
+extern "C" void func_0030AD58__0028F0B4(void *) __asm__("func_0030AD58");
+extern "C" void func_004193C4__0028F0B4(void *, void *, f32) __asm__("func_004193C4");
+extern "C" void func_004194C0__0028F0B4(void *, void *, f32) __asm__("func_004194C0");
+extern "C" void func_004195A8__0028F0B4(void *, void *, f32) __asm__("func_004195A8");
+extern "C" void func_00419690__0028F0B4(void *, void *, f32) __asm__("func_00419690");
+extern "C" void func_00419A1C__0028F0B4(void *) __asm__("func_00419A1C");
+extern "C" f32 D_006423B0__0028F0B4[] __asm__("D_006423B0");
+extern "C" f32 D_006423C0__0028F0B4[] __asm__("D_006423C0");
+extern "C" f32 D_00683080__0028F0B4[] __asm__("D_00683080");
+extern "C" f32 D_006830A0__0028F0B4[] __asm__("D_006830A0");
+extern "C" f32 D_006423CC__0028F0B4 __asm__("D_006423CC");
+extern "C" f32 D_006423D0__0028F0B4 __asm__("D_006423D0");
+extern "C" f32 D_006423D4__0028F0B4 __asm__("D_006423D4");
+extern "C" f32 D_006423D8__0028F0B4 __asm__("D_006423D8");
+extern "C" f32 D_006423DC__0028F0B4 __asm__("D_006423DC");
+extern "C" f32 D_006423E0__0028F0B4 __asm__("D_006423E0");
+
+static inline void put_0028F0B4(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void add_0028F0B4(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0028F0B4(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0028F0B4(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0028F0B4(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+#define P_0028F0B4(o, at) (*(u8 **)((o) + (at)))
+#define W_0028F0B4(o, at) (*(s32 *)((o) + (at)))
+#define F_0028F0B4(o, at) (*(f32 *)((o) + (at)))
+static inline f32 *place_0028F0B4(u8 *o) {
+    if (W_0028F0B4(o, 8) & 0x10000000) func_0030AD58__0028F0B4(o);
+    return (f32 *)P_0028F0B4(o, 0x30);
+}
+/* which way to the next limb */
+static inline void toward_0028F0B4(f32 *to, u8 *next, u8 *limb) {
+    f32 *a, len;
+    if (next == 0 || limb == 0) {
+        put_0028F0B4(to, D_006830A0__0028F0B4);
+        return;
+    }
+    a = place_0028F0B4(next) + 12;
+    sub_0028F0B4(to, a, place_0028F0B4(limb) + 12);
+    len = dot_0028F0B4(to, to);
+    if (D_006423D4__0028F0B4 < len) times_0028F0B4(to, to, EE_RSQRT(D_006423D8__0028F0B4, len));
+}
+/* keeps the body's trailing points where they belong */
+extern "C" void func_0028F0B4(u8 *self, f32 dt) {
+    f32 at[4] __attribute__((aligned(16))), from[4] __attribute__((aligned(16))), d[4] __attribute__((aligned(16))), up[3], turn[3], pull[3], a[3], b[3];
+    f32 *m, late, far, now;
+    u8 *limb[4], *body, *trail = self + 0xF10;
+    s32 i;
+
+    func_0029F80C__0028F0B4(self);
+    func_00419A1C__0028F0B4(trail);
+    body = func_0013E0E4__0028F0B4(self);
+    m = place_0028F0B4(body);
+    put_0028F0B4(turn, D_006423B0__0028F0B4);
+    put_0028F0B4(up, D_00683080__0028F0B4);
+    put_0028F0B4(pull, D_006423C0__0028F0B4);
+    if (0.0f < F_0028F0B4(self, 0x1DE4)) {
+        up[0] = -up[0];
+        up[1] = -up[1];
+        up[2] = -up[2];
+        turn[1] = turn[1] * D_006423CC__0028F0B4;
+    }
+    limb[0] = P_0028F0B4(self, 0xF50);
+    limb[1] = P_0028F0B4(self, 0xF48);
+    limb[2] = P_0028F0B4(self, 0xF40);
+    limb[3] = P_0028F0B4(self, 0xF64);
+    for (i = 0; i < 3; i++) {
+        toward_0028F0B4(d, limb[i + 1], limb[i]);
+        times_0028F0B4(d, d, pull[i]);
+        add_0028F0B4(from, m + 12, d);
+        times_0028F0B4(a, m + 4, turn[2]);
+        times_0028F0B4(b, m + 8, turn[1]);
+        add_0028F0B4(a, a, b);
+        times_0028F0B4(b, up, turn[0]);
+        add_0028F0B4(a, a, b);
+        times_0028F0B4(a, a, D_006423D0__0028F0B4);
+        add_0028F0B4(at, from, a);
+        if (i == 0) func_004194C0__0028F0B4(trail, at, dt);
+        else if (i == 1) func_004195A8__0028F0B4(trail, at, dt);
+        else func_00419690__0028F0B4(trail, at, dt);
+    }
+    late = 0.0f;
+    if (*(s8 *)(self + 0x1ED2) != 0) {
+        now = F_0028F0B4(self, 0x1DD0) - F_0028F0B4(self, 0x1DD8);
+        far = F_0028F0B4(self, 0x704);
+        now = far - now;
+        late = EE_DIV(now, far);
+    }
+    if (dot_0028F0B4(m + 8, D_00683080__0028F0B4) < D_006423DC__0028F0B4) {
+        func_0028BCC4__0028F0B4(from, self + 0x1DB4, F_0028F0B4(self, 0x1DD0) + D_006423E0__0028F0B4);
+        add_0028F0B4(at, from, m + 4);
+        times_0028F0B4(d, D_00683080__0028F0B4, late);
+        add_0028F0B4(d, at, d);
+        func_004193C4__0028F0B4(trail, d, dt);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0028EA24", func_0028F0B4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.86 */

@@ -73,4 +73,205 @@ extern "C" void func_00357330(void *arg0) {
 extern "C" void func_003573A0(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_00457AB0__003573A8(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" s32 func_00457E60__003573A8(void *, s32) __asm__("func_00457E60");
+extern "C" s32 func_0050CA58__003573A8(void) __asm__("func_0050CA58");
+extern "C" s32 func_0050CA60__003573A8(void) __asm__("func_0050CA60");
+
+extern "C" void func_003573A8(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    u8 *self = (u8 *)a0;
+    u8 local[16];
+    u8 *obj;
+    u8 *vt;
+    s32 lines;
+    s32 mode;
+    s32 extra;
+    s32 flag;
+    f32 x;
+    f32 center;
+    f32 top;
+    f32 height;
+    f32 y1;
+    f32 y2;
+    f32 y3;
+
+    func_00457E60__003573A8(self + 0x8C, a1);
+    *(s32 *)(self + 0x98) = a3;
+    *(s32 *)(self + 0x88) = a2;
+    *(u8 *)(self + 0x9C) = a4 != 0;
+
+    func_00457AB0__003573A8(local, a1, -1);
+
+    obj = *(u8 **)(self + 0x60);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *, s32, void *, f32))*(u32 *)(vt + 0x294))(
+        obj + *(s16 *)(vt + 0x290), local, 0x190, obj, -1.0f);
+
+    x = (f32)func_0050CA58__003573A8() * 0.5f;
+    center = (f32)func_0050CA60__003573A8() * 0.5f;
+
+    obj = *(u8 **)(self + 0x60);
+    vt = *(u8 **)(obj + 0x4C);
+    lines = ((s32 (*)(void *, void *))*(u32 *)(vt + 0x184))(
+        obj + *(s16 *)(vt + 0x180), obj);
+
+    mode = *(s32 *)(self + 0x88);
+    extra = 3;
+    if (mode == 7 || mode == 1) {
+        extra = 1;
+    } else if (mode == 2 || mode == 5 || mode == 8) {
+        extra = 2;
+    }
+
+    top = center - (f32)(s32)(((u32)lines + (u32)extra) * 20U) * 0.5f;
+    height = (f32)(s32)((u32)lines * 20U);
+
+    obj = *(u8 **)(self + 0x60);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0xFC))(
+        obj + *(s16 *)(vt + 0xF8), obj, x, top + height * 0.5f);
+
+    y1 = (top + height) + 20.0f;
+    y2 = y1 + 20.0f;
+    y3 = y2 + 20.0f;
+
+    switch (a2) {
+    case 1:
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y1);
+        break;
+    case 2:
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        break;
+    case 3:
+        obj = *(u8 **)(self + 0x68);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y3);
+        break;
+    case 4:
+        obj = *(u8 **)(self + 0x6C);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y3);
+        break;
+    case 5:
+        obj = *(u8 **)(self + 0x70);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y1);
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        break;
+    case 6:
+        obj = *(u8 **)(self + 0x74);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        obj = *(u8 **)(self + 0x78);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y3);
+        break;
+    case 7:
+        obj = *(u8 **)(self + 0x7C);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y1);
+        break;
+    case 8:
+        obj = *(u8 **)(self + 0x80);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y1);
+        obj = *(u8 **)(self + 0x84);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y2);
+        break;
+    default:
+        break;
+    }
+
+    mode = *(s32 *)(self + 0x88);
+    if (mode != 0 && mode != 7 && mode != 5 && mode != 9) {
+        obj = *(u8 **)(self + 0x64);
+        vt = *(u8 **)(obj + 0x40);
+        ((void (*)(void *, void *, f32, f32))*(u32 *)(vt + 0x64))(
+            obj + *(s16 *)(vt + 0x60), obj, x, y1);
+    }
+
+    obj = *(u8 **)(self + 0x60);
+    vt = *(u8 **)(obj + 0x4C);
+    ((void (*)(void *, s32, void *))*(u32 *)(vt + 0x1E4))(
+        obj + *(s16 *)(vt + 0x1E0), (s32)(a2 != 0), obj);
+
+    obj = *(u8 **)(self + 0x64);
+    vt = *(u8 **)(obj + 0x40);
+    flag = (a2 == 7 || a2 == 0 || a2 == 5 ||
+            a2 == 9 || a2 == 1 || a2 == 8);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), flag, vt + 0x48, flag);
+
+    obj = *(u8 **)(self + 0x68);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 3), obj, flag);
+
+    obj = *(u8 **)(self + 0x6C);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 4), obj, flag);
+
+    obj = *(u8 **)(self + 0x74);
+    vt = *(u8 **)(obj + 0x40);
+    flag = (a2 == 7 || a2 == 0 || a2 == 9 || a2 == 8);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), flag, vt + 0x48, flag);
+
+    obj = *(u8 **)(self + 0x7C);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 7), obj, flag);
+
+    obj = *(u8 **)(self + 0x70);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 5), obj, flag);
+
+    obj = *(u8 **)(self + 0x78);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 6), obj, flag);
+
+    obj = *(u8 **)(self + 0x80);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 8), obj, flag);
+
+    obj = *(u8 **)(self + 0x84);
+    vt = *(u8 **)(obj + 0x40);
+    ((void (*)(void *, s32, void *, s32))*(u32 *)(vt + 0x4C))(
+        obj + *(s16 *)(vt + 0x48), (s32)(a2 != 8), obj, flag);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003571E4", func_003573A8);
+#endif

@@ -22,7 +22,206 @@ extern "C" void func_002E4144(void *arg0, f32 fparg0) {
     ((func_002E4144_V1 *)arg0)->f();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_002E1310__002E41D8(void *, ...) __asm__("func_002E1310");
+extern "C" void *func_002E1690__002E41D8(void *, f32, f32, f32) __asm__("func_002E1690");
+extern "C" s32 func_002E1AB4__002E41D8(void *, void *, void *) __asm__("func_002E1AB4");
+extern "C" void func_002E28F8__002E41D8(void *, f32) __asm__("func_002E28F8");
+extern "C" s32 func_002EB66C__002E41D8(void *, void *) __asm__("func_002EB66C");
+extern "C" void *func_003D0728__002E41D8(void *, void *, s32, void *) __asm__("func_003D0728");
+extern "C" void func_003D0DE4__002E41D8(void *) __asm__("func_003D0DE4");
+extern "C" s32 func_003D1DC0__002E41D8(void *, void *, void *, void *, void *) __asm__("func_003D1DC0");
+extern "C" u8 D_006452A8__002E41D8[] __asm__("D_006452A8");
+extern "C" f32 D_006452D4__002E41D8 __asm__("D_006452D4");
+extern "C" f32 D_006452D8__002E41D8 __asm__("D_006452D8");
+extern "C" f32 D_006452DC__002E41D8 __asm__("D_006452DC");
+extern "C" f32 D_006452E0__002E41D8 __asm__("D_006452E0");
+extern "C" f32 D_006452E4__002E41D8 __asm__("D_006452E4");
+extern "C" f32 D_006452E8__002E41D8 __asm__("D_006452E8");
+extern "C" f32 D_006452EC__002E41D8 __asm__("D_006452EC");
+extern "C" f32 D_006452F0__002E41D8 __asm__("D_006452F0");
+extern "C" f32 D_006452F4__002E41D8 __asm__("D_006452F4");
+extern "C" f32 D_006452F8__002E41D8 __asm__("D_006452F8");
+extern "C" f32 D_006452FC__002E41D8 __asm__("D_006452FC");
+extern "C" f32 D_00645300__002E41D8 __asm__("D_00645300");
+extern "C" f32 D_00645304__002E41D8 __asm__("D_00645304");
+extern "C" u8 D_00684280__002E41D8[] __asm__("D_00684280");
+
+extern "C" void func_002E41D8(u8 *self, f32 dt)
+{
+    u8 frame[0xC0] __attribute__((aligned(16)));
+    u8 *vt;
+    u8 *owner;
+    u8 *obj;
+    u8 *result;
+    u8 *data;
+    void *handle;
+    s32 special;
+    f32 angle;
+    f32 limit;
+    f32 x, y, z;
+    f32 dx, dy, dz;
+    f32 t;
+    f32 px, py, pz;
+    f32 lengthSq;
+
+    vt = *(u8 **)(self + 0x08);
+    ((void (*)(void *, f32))*(u32 *)(vt + 0x11C))(
+        self + *(s16 *)(vt + 0x118), dt);
+
+    func_002E28F8__002E41D8(self, dt);
+
+    *(u8 *)(self + 0x104) = 0;
+    *(u8 *)(self + 0x105) = 0;
+
+    owner = *(u8 **)(self + 0x00);
+    obj = *(u8 **)(owner + 0x16C);
+    vt = *(u8 **)(obj + 0x00);
+    result = ((u8 *(*)(void *))*(u32 *)(vt + 0x214))(
+        obj + *(s16 *)(vt + 0x210));
+
+    owner = *(u8 **)(self + 0x00);
+    data = *(u8 **)(result + 0x44);
+    special = (*(s32 *)(data + 0x18C4) == 2);
+
+    if (*(f32 *)(owner + 0xA78) < *(f32 *)(data + 0x18A4)) {
+        angle = *(f32 *)(self + 0xFC);
+        if (angle < D_006452D4__002E41D8) {
+            x = *(f32 *)(self + 0xF8);
+            angle = angle + D_006452D8__002E41D8;
+            *(f32 *)(self + 0xFC) = angle;
+            if (x < angle) {
+                *(f32 *)(self + 0xF8) = angle;
+            }
+        }
+    } else {
+        angle = *(f32 *)(self + 0xFC);
+        if (D_006452DC__002E41D8 < angle) {
+            *(f32 *)(self + 0xFC) = angle - D_006452E0__002E41D8;
+        }
+    }
+
+    if (special) {
+        angle = *(f32 *)(self + 0xF8);
+        limit = D_006452E4__002E41D8;
+        *(f32 *)(self + 0x100) = limit;
+        if (limit < angle) {
+            *(f32 *)(self + 0xF8) = limit;
+        }
+        *(f32 *)(self + 0x10C) = D_006452E8__002E41D8;
+    } else {
+        *(f32 *)(self + 0x100) = D_006452EC__002E41D8;
+        *(f32 *)(self + 0x10C) = D_006452F0__002E41D8;
+    }
+
+    owner = *(u8 **)(self + 0x00);
+    if (*(s8 *)(owner + 0xA5C) == 0) {
+        x = *(f32 *)(self + 0xF0);
+        if (x < D_006452F4__002E41D8) {
+            *(f32 *)(self + 0xF0) = x + D_006452F8__002E41D8;
+        }
+    }
+
+    func_002E1690__002E41D8(frame + 0x00, *(f32 *)(self + 0xF0),
+                  *(f32 *)(self + 0xF4), *(f32 *)(self + 0xF8));
+
+    vt = *(u8 **)(self + 0x08);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x8C))(
+        frame + 0x10, self + *(s16 *)(vt + 0x88));
+
+    vt = *(u8 **)(self + 0x08);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x9C))(
+        frame + 0x20, self + *(s16 *)(vt + 0x98));
+
+    vt = *(u8 **)(self + 0x08);
+    if (!((s32 (*)(void *))*(u32 *)(vt + 0xAC))(
+            self + *(s16 *)(vt + 0xA8))) {
+        func_002E1AB4__002E41D8(frame + 0x30, frame + 0x20, frame + 0x00);
+        x = *(f32 *)(frame + 0x30);
+        y = *(f32 *)(frame + 0x34);
+        z = *(f32 *)(frame + 0x38);
+        *(f32 *)(frame + 0x00) = x;
+        *(f32 *)(frame + 0x04) = y;
+        *(f32 *)(frame + 0x08) = z;
+    }
+
+    x = *(f32 *)(frame + 0x00) + *(f32 *)(frame + 0x10);
+    y = *(f32 *)(frame + 0x04) + *(f32 *)(frame + 0x14);
+    z = *(f32 *)(frame + 0x08) + *(f32 *)(frame + 0x18);
+    owner = *(u8 **)(self + 0x00);
+    *(f32 *)(frame + 0x00) = x;
+    *(f32 *)(frame + 0x04) = y;
+    *(f32 *)(frame + 0x08) = z;
+
+    func_002EB66C__002E41D8(frame + 0x30, owner);
+
+    y = *(f32 *)(frame + 0x04);
+    if (*(s8 *)(frame + 0x30) != 0 &&
+        y < D_006452FC__002E41D8 && D_00645300__002E41D8 < y) {
+        py = *(f32 *)(frame + 0x14);
+        dy = py - y;
+        t = EE_DIV(D_006452FC__002E41D8 - y, dy);
+        px = *(f32 *)(frame + 0x10);
+        x = *(f32 *)(frame + 0x00);
+        pz = *(f32 *)(frame + 0x18);
+        z = *(f32 *)(frame + 0x08);
+        dx = px - x;
+        dz = pz - z;
+
+        *(f32 *)(frame + 0x64) = dy;
+        *(f32 *)(frame + 0x60) = dx;
+        *(f32 *)(frame + 0x68) = dz;
+
+        x = t * dx + x;
+        z = t * dz + z;
+        y = t * dy + y;
+        dx = x - px;
+        dz = z - pz;
+        dy = y - py;
+
+        *(f32 *)(frame + 0x48) = z;
+        *(f32 *)(frame + 0x58) = dz;
+        *(f32 *)(frame + 0x40) = x;
+        *(f32 *)(frame + 0x44) = y;
+        lengthSq = dx * dx + dy * dy + dz * dz;
+        *(f32 *)(frame + 0x50) = dx;
+        *(f32 *)(frame + 0x54) = dy;
+        *(f32 *)(self + 0xF0) = EE_SQRT(lengthSq) - D_00645304__002E41D8;
+    }
+
+    *(f32 *)(frame + 0x70) = *(f32 *)(frame + 0x10);
+    *(f32 *)(frame + 0x74) = *(f32 *)(frame + 0x14);
+    *(f32 *)(frame + 0x78) = *(f32 *)(frame + 0x18);
+    *(f32 *)(frame + 0x7C) = *(f32 *)(frame + 0x00);
+    *(f32 *)(frame + 0x80) = *(f32 *)(frame + 0x04);
+    *(f32 *)(frame + 0x84) = *(f32 *)(frame + 0x08);
+    *(s32 *)(frame + 0xA4) = 0;
+    *(s32 *)(frame + 0xA0) = 0;
+
+    owner = *(u8 **)(self + 0x00);
+    handle = func_003D0728__002E41D8(frame + 0x10, frame + 0x00,
+                           *(s32 *)(owner + 0xA88), D_00684280__002E41D8);
+    *(void **)(frame + 0xB0) = handle;
+    func_003D1DC0__002E41D8(handle, frame + 0x70, 0, 0, 0);
+    func_003D0DE4__002E41D8(frame + 0xB0);
+
+    if (*(s32 *)(frame + 0xA4) != 0) {
+        func_002E1310__002E41D8(D_006452A8__002E41D8);
+
+        dx = *(f32 *)(frame + 0x88) - *(f32 *)(frame + 0x10);
+        dy = *(f32 *)(frame + 0x8C) - *(f32 *)(frame + 0x14);
+        dz = *(f32 *)(frame + 0x90) - *(f32 *)(frame + 0x18);
+        *(f32 *)(frame + 0x30) = dx;
+        lengthSq = dx * dx + dy * dy + dz * dz;
+        *(f32 *)(frame + 0x34) = dy;
+        *(f32 *)(frame + 0x38) = dz;
+        *(f32 *)(self + 0xF0) = EE_SQRT(lengthSq) - D_00645304__002E41D8;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002E4144", func_002E41D8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */

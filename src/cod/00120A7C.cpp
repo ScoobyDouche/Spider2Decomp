@@ -619,7 +619,102 @@ block_39:
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_0012146C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *func_0040FFA8__0012178C(void *) __asm__("func_0040FFA8");
+
+extern "C" u8 *func_0012178C(u8 *base, s32 flags)
+{
+    u8 *best = 0;
+    s32 bestScore = -1;
+    s32 strict = (flags >> 23) & 1;
+    s32 i, j, k;
+
+    for (i = 0; i < 2; ++i) {
+        if ((flags & 3) && !(flags & (1 << i)))
+            continue;
+
+        u8 *group = base + i * 0x30;
+
+        for (j = 0; j < 4; ++j) {
+            if ((flags & 0x3C) && !(flags & (4 << j)))
+                continue;
+
+            u8 *node = *(u8 **)(group + j * 0xC + 0x14);
+            s32 special = (u32)(j - 2) < 2;
+
+            while (node != 0) {
+                u8 *current = node;
+                node = *(u8 **)(current + 0x0);
+
+                if (*(s8 *)(current + 0x2C) == 0)
+                    continue;
+
+                if (*(s32 *)(current + 0xC) == 0)
+                    continue;
+
+                if (func_0040FFA8__0012178C(current + 0xC) == 0)
+                    continue;
+
+                u8 *obj = func_0040FFA8__0012178C(current + 0xC);
+                s32 score = 0;
+
+                if (flags & 0x80000) {
+                    if (special && !(*(s32 *)(obj + 0x11C) & 0x40000000))
+                        ++score;
+                    else if (strict)
+                        continue;
+                }
+
+                if (flags & 0x100000) {
+                    if (special && (*(s32 *)(obj + 0x11C) & 0x40000000))
+                        ++score;
+                    else if (strict)
+                        continue;
+                }
+
+                for (k = 0; k < 11; ++k) {
+                    if (flags & (0x40 << k)) {
+                        u8 *data = *(u8 **)(obj + 0x110);
+                        if ((*(s32 *)(data + 0x88) >> k) & 1)
+                            ++score;
+                        else if (strict)
+                            break;
+                    }
+                }
+
+                if (k != 11)
+                    continue;
+
+                if (flags & 0x20000) {
+                    u8 *data = *(u8 **)(obj + 0x110);
+                    if (!((*(s32 *)(data + 0x88) >> 5) & 1))
+                        ++score;
+                    else if (strict)
+                        continue;
+                }
+
+                if (flags & 0x40000) {
+                    u8 *data = *(u8 **)(obj + 0x110);
+                    if (!((*(s32 *)(data + 0x88) >> 9) & 1))
+                        ++score;
+                    else if (strict)
+                        continue;
+                }
+
+                if (bestScore < score) {
+                    best = current;
+                    bestScore = score;
+                }
+            }
+        }
+    }
+
+    return best;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00120A7C", func_0012178C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 67/67 seeds, cover 1.00 */

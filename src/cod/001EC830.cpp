@@ -1,7 +1,215 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 877/877 seeds, cover 0.92; arm 24/24 states, cover 0.79 (drafted by LLM) */
+extern "C" void func_00120A7C__001EC830(void *, void *, s32) __asm__("func_00120A7C");
+extern "C" void *func_00121CD0__001EC830(void *, void *) __asm__("func_00121CD0");
+extern "C" void func_00123504__001EC830(void *, s32) __asm__("func_00123504");
+extern "C" s32 func_00123D8C__001EC830(void *, s32) __asm__("func_00123D8C");
+extern "C" u8 *func_00123F10__001EC830(void *, s32) __asm__("func_00123F10");
+extern "C" u8 *func_00123F88__001EC830(void *, s32) __asm__("func_00123F88");
+extern "C" void func_00144D38__001EC830(void *, f32) __asm__("func_00144D38");
+extern "C" void func_001E8B88__001EC830(void *, void *) __asm__("func_001E8B88");
+extern "C" void func_003B239C__001EC830(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__001EC830(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__001EC830(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 *func_0040FFA8__001EC830(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_00457AB0__001EC830(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001EC830(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457E14__001EC830(void *, void *) __asm__("func_00457E14");
+extern "C" s32 func_004583F4__001EC830(void *, void *, void *) __asm__("func_004583F4");
+extern "C" s32 func_0058C4C0__001EC830(void *, void *, s32) __asm__("func_0058C4C0");
+extern "C" s32 func_0058E6C8__001EC830() __asm__("func_0058E6C8");
+extern "C" s32 D_005E05A0__001EC830 __asm__("D_005E05A0");
+extern "C" u8 D_006307B8__001EC830[] __asm__("D_006307B8");
+extern "C" u8 D_00630CD8__001EC830[] __asm__("D_00630CD8");
+extern "C" u8 D_00631B18__001EC830[] __asm__("D_00631B18");
+extern "C" u8 D_00632758__001EC830[] __asm__("D_00632758");
+extern "C" u8 D_00632760__001EC830[] __asm__("D_00632760");
+extern "C" u8 D_00632770__001EC830[] __asm__("D_00632770");
+extern "C" f32 D_0063277C__001EC830 __asm__("D_0063277C");
+extern "C" f32 D_00632780__001EC830 __asm__("D_00632780");
+extern "C" f32 D_00632784__001EC830 __asm__("D_00632784");
+extern "C" u8 D_00681EF0__001EC830[] __asm__("D_00681EF0");
+extern "C" f32 D_00681F60__001EC830[] __asm__("D_00681F60");
+
+extern "C" void func_001EC830(void *arg0, void *arg1)
+{
+    u64 frame[8];
+    u8 *sp = (u8 *)frame;
+    u8 *self = (u8 *)arg0;
+    u8 *other = (u8 *)arg1;
+    u8 *vt;
+    u8 *obj;
+    u8 *manager;
+    u8 *item;
+    u8 *handle;
+    u8 *cursor;
+    u8 *reference;
+    u8 *name;
+    void *found;
+    s32 i;
+    s32 type;
+    s32 valid;
+    s32 initialized;
+    s32 randomValue;
+    f32 value;
+    f32 amplitude;
+
+    func_001E8B88__001EC830(self, other);
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+
+    if (*(s32 *)(obj + 0x44) != 0) {
+        func_00457AB0__001EC830(sp, D_006307B8__001EC830, -1);
+
+        for (i = 0; i < 2; ++i) {
+            manager = *(u8 **)(self + 0x100);
+            type = func_00123D8C__001EC830(*(void **)(manager + 0x32C), i);
+
+            if ((u32)type - 1U >= 2U)
+                continue;
+
+            manager = *(u8 **)(self + 0x100);
+            if (type == 1)
+                item = func_00123F10__001EC830(*(void **)(manager + 0x32C), i);
+            else
+                item = func_00123F88__001EC830(*(void **)(manager + 0x32C), i);
+
+            valid = 0;
+            if (item != 0) {
+                handle = item + 0x0C;
+                if (*(s32 *)handle != 0)
+                    valid = func_0040FFA8__001EC830(handle) != 0;
+            }
+
+            if (!valid || *(s32 *)(item + 0x18) != 1) {
+                manager = *(u8 **)(self + 0x100);
+                func_00123504__001EC830(*(void **)(manager + 0x32C), i);
+                continue;
+            }
+
+            if (func_0058C4C0__001EC830(*(void **)sp, D_006307B8__001EC830, 0x400) != 0)
+                continue;
+
+            obj = func_0040FFA8__001EC830(handle);
+            func_004583F4__001EC830(sp + 0x10, obj + 0xE4, D_00630CD8__001EC830);
+            func_00457E14__001EC830(sp, sp + 0x10);
+            func_00457DD0__001EC830(sp + 0x10, 2);
+        }
+
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+        func_00457E14__001EC830(*(u8 **)(obj + 0x44) + 0x14, sp);
+        func_00457DD0__001EC830(sp, 2);
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    *(u32 *)(obj + 0x18) &= 0xFFFF7FFFU;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    *(u32 *)(obj + 0x18) &= 0xFFFFBFFFU;
+
+    vt = *(u8 **)(self + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    initialized = D_005E05A0__001EC830;
+    *(u32 *)(obj + 0x18) &= 0xFFFEFFFFU;
+    *(s32 *)(self + 0x114) = 0;
+    *(s32 *)(self + 0x118) = 0;
+
+    if (initialized == 0) {
+        func_003B239C__001EC830(D_00681EF0__001EC830);
+        func_003B2608__001EC830(D_00681EF0__001EC830, D_00631B18__001EC830, 0x2F);
+        D_005E05A0__001EC830 = 1;
+    }
+
+    reference = (u8 *)&D_0063277C__001EC830;
+    if (*(f32 *)reference < *(f32 *)(*(u8 **)(self + 0xE8) + 0x1C) && other != 0) {
+        cursor = sp + 0x20;
+        func_003B239C__001EC830(cursor);
+        if (other + 0x20 != cursor)
+            func_003B23C4__001EC830(cursor, other + 0x20);
+
+        reference = D_00681EF0__001EC830;
+        i = 0;
+        do {
+            if (*(s64 *)cursor != *(s64 *)reference)
+                break;
+            ++i;
+            reference += 8;
+            cursor += 8;
+        } while ((u32)i < 4U);
+
+        if (i == 4 && *(s32 *)(self + 0xB8) > 7)
+            *(s32 *)(self + 0xD0) = 7;
+
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *, s32, void *))*(u32 *)(vt + 0x64))(
+            self + *(s16 *)(vt + 0x60), i, reference);
+    } else {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *, s32, void *))*(u32 *)(vt + 0x64))(
+            self + *(s16 *)(vt + 0x60),
+            initialized ? initialized : (s32)D_00631B18__001EC830, reference);
+    }
+
+    if (*(s32 *)(obj + 0x44) != 0) {
+        vt = *(u8 **)(self + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+        item = *(u8 **)(obj + 0x44);
+        randomValue = func_0058E6C8__001EC830();
+        amplitude = *(f32 *)(self + 0x14C);
+        value = (f32)randomValue * D_00632780__001EC830;
+        value = value - D_00632784__001EC830;
+        amplitude = amplitude * value;
+        func_00144D38__001EC830(item, *(f32 *)(self + 0x148) + amplitude);
+    }
+
+    vt = *(u8 **)(self + 0x10);
+    *(u8 *)(self + 0x164) = 0;
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)obj;
+    manager = ((u8 *(*)(void *))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98));
+
+    if (manager != 0) {
+        for (i = 0; i < 3; ++i) {
+            vt = *(u8 **)(self + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+            vt = *(u8 **)obj;
+            manager = ((u8 *(*)(void *))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98));
+
+            if (i == 0)
+                name = D_00632758__001EC830;
+            else if (i == 1)
+                name = D_00632760__001EC830;
+            else
+                name = D_00632770__001EC830;
+
+            func_003B239C__001EC830(sp);
+            func_003B2608__001EC830(sp, name, 0x2F);
+            found = func_00121CD0__001EC830(manager, sp);
+
+            if (found != 0) {
+                vt = *(u8 **)(self + 0x10);
+                obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(self + *(s16 *)(vt + 0x60));
+                vt = *(u8 **)obj;
+                manager = ((u8 *(*)(void *))*(u32 *)(vt + 0x9C))(obj + *(s16 *)(vt + 0x98));
+                func_00120A7C__001EC830(manager, found, 1);
+            }
+        }
+    }
+
+    *(f32 *)(self + 0x154) = D_00681F60__001EC830[0];
+    *(f32 *)(self + 0x158) = D_00681F60__001EC830[1];
+    *(f32 *)(self + 0x15C) = D_00681F60__001EC830[2];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EC830", func_001EC830);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

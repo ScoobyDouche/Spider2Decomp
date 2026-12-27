@@ -887,7 +887,120 @@ extern "C" void func_00102918(f32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00102918);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 D_005DECD8__00102D68[] __asm__("D_005DECD8");
+extern "C" u8 D_005DECE8__00102D68[] __asm__("D_005DECE8");
+extern "C" u8 *D_005E2710__00102D68 __asm__("D_005E2710");
+extern "C" f32 D_00626168__00102D68 __asm__("D_00626168");
+extern "C" void func_001288E4__00102D68(void *) __asm__("func_001288E4");
+
+extern "C" void func_00102D68(f32 dt)
+{
+    for (s32 i = 0; i < 2; ++i) {
+        u8 *list = i == 0 ? D_005DECD8__00102D68 : D_005DECE8__00102D68;
+        if (*(s32 *)(list + 0x08) == 0)
+            continue;
+
+        u8 *next = *(u8 **)(list + 0x00);
+        while (next != 0) {
+            u8 *node = next;
+            next = *(u8 **)(node + 0x0C);
+
+            u8 *obj = *(u8 **)(node + 0x04);
+            u8 *vt = *(u8 **)(obj + 0x00);
+            f32 scale;
+
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x1FC))
+                    (obj + *(s16 *)(vt + 0x1F8))) {
+                obj = *(u8 **)(node + 0x04);
+                vt = *(u8 **)(obj + 0x00);
+                u8 *state = ((u8 *(*)(void *))*(u32 *)(vt + 0x204))
+                    (obj + *(s16 *)(vt + 0x200));
+
+                s32 mode = *(s32 *)(state + 0x2C);
+                s32 flag = *(s32 *)(state + 0x30);
+
+                switch (mode) {
+                case 0:
+                    {
+                        u8 *base = D_005E2710__00102D68;
+                        scale = *(f32 *)(base + 0x1A4)
+                              * *(f32 *)(base + 0x1A8)
+                              * *(f32 *)(base + 0x1AC);
+                        if (flag != 0 && flag != 2)
+                            scale *= *(f32 *)(state + 0x10);
+                    }
+                    break;
+
+                case 1:
+                    scale = *(f32 *)(state + 0x0C);
+                    if (flag != 0 && flag != 2)
+                        scale *= *(f32 *)(state + 0x10);
+                    break;
+
+                case 2:
+                    {
+                        u8 *base = D_005E2710__00102D68;
+                        scale = *(f32 *)(base + 0x1A4)
+                              * *(f32 *)(base + 0x1A8)
+                              * *(f32 *)(base + 0x1AC)
+                              * *(f32 *)(state + 0x0C);
+                        if (flag != 0 && flag != 2)
+                            scale *= *(f32 *)(state + 0x10);
+                    }
+                    break;
+
+                default:
+                    scale = D_00626168__00102D68;
+                    if (flag != 0 && flag != 2)
+                        scale = *(f32 *)(state + 0x10);
+                    break;
+                }
+            } else {
+                u8 *base = D_005E2710__00102D68;
+                scale = *(f32 *)(base + 0x1A4)
+                      * *(f32 *)(base + 0x1A8)
+                      * *(f32 *)(base + 0x1AC);
+            }
+
+            f32 scaledDt = dt * scale;
+
+            obj = *(u8 **)(node + 0x44);
+            if (obj != 0) {
+                vt = *(u8 **)(obj + 0x150);
+                ((void (*)(void *, f32))*(u32 *)(vt + 0x24))
+                    (obj + *(s16 *)(vt + 0x20), dt);
+            }
+
+            obj = *(u8 **)(node + 0x38);
+            if (obj != 0)
+                func_001288E4__00102D68(obj);
+
+            u8 *children = *(u8 **)(node + 0x2C);
+            if (children != 0) {
+                u8 *end = *(u8 **)(children + 0x04);
+                u8 *it = *(u8 **)(end + 0x00);
+                if (it != end) {
+                    children = *(u8 **)(node + 0x2C);
+                    end = *(u8 **)(children + 0x04);
+                    while (it != end) {
+                        obj = *(u8 **)(it + 0x08);
+                        if (obj != 0) {
+                            vt = *(u8 **)(obj + 0x08);
+                            ((void (*)(void *, f32))*(u32 *)(vt + 0x2C))
+                                (obj + *(s16 *)(vt + 0x28), scaledDt);
+                        }
+                        it = *(u8 **)(it + 0x00);
+                    }
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00101628", func_00102D68);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_00373DD8__00103228(void *) __asm__("func_00373DD8");
