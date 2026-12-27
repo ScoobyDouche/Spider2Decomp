@@ -1372,7 +1372,8 @@ extern "C" void func_00348E40(u8 *self) {
     }
     for (u32 i = 0; i < *(u16 *)(self + 0x60); ++i) {
         u8 *entry = *(u8 **)(self + 0x5C) + i * 0xA8;
-        if (entry[0xA4]) func_00513464__00348E40(entry + 0x40);
+        if (entry[0xA4])
+            func_00513464__00348E40(entry + 0x40);
     }
 }
 #else

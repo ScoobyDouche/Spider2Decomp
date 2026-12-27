@@ -1,4 +1,5 @@
 #include "common.h"
+#include "m2c_macros.h"
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
@@ -100,7 +101,531 @@ extern "C" void func_00236558(void *arg0)
 INCLUDE_ASM("asm/nonmatchings/cod/00236558", func_00236558);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.95 (structured inputs) */
+struct Vec_00236748 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct Frame_00236748 {
+    Vec_00236748 v00;
+    u32 pad0C;
+    Vec_00236748 v10;
+    u32 pad1C;
+    Vec_00236748 v20;
+    u32 pad2C;
+    Vec_00236748 v30;
+    u32 pad3C;
+    Vec_00236748 v40;
+    u32 pad4C;
+    Vec_00236748 v50;
+    u32 pad5C;
+    Vec_00236748 v60;
+    u32 pad6C;
+    Vec_00236748 v70;
+    u32 pad7C;
+    Vec_00236748 v80;
+    u32 pad8C;
+    Vec_00236748 v90;
+    u32 pad9C;
+    Vec_00236748 vA0;
+    u32 padAC;
+    Vec_00236748 vB0;
+    u32 padBC;
+    Vec_00236748 vC0;
+    u32 padCC;
+    Vec_00236748 vD0;
+    u32 padDC;
+    f32 fE0;
+    f32 fE4;
+    f32 fE8;
+    f32 fEC;
+};
+
+extern "C" s32 func_00231520__00236748(void *) __asm__("func_00231520");
+extern "C" void *func_00231530__00236748(void *) __asm__("func_00231530");
+extern "C" void *func_002315A0__00236748(void *, s32) __asm__("func_002315A0");
+extern "C" void func_002315B8__00236748(void *, s32, void *) __asm__("func_002315B8");
+extern "C" void func_002315E8__00236748(void *, void *) __asm__("func_002315E8");
+extern "C" void *func_0023167C__00236748(void *) __asm__("func_0023167C");
+extern "C" s32 func_00235A10__00236748(void *, s32, f32) __asm__("func_00235A10");
+extern "C" void func_00236558__00236748(void *, s32, f32) __asm__("func_00236558");
+extern "C" s32 *func_00302924__00236748(void *, void *) __asm__("func_00302924");
+extern "C" void func_0030AD58__00236748(void *) __asm__("func_0030AD58");
+extern "C" void *func_003E7534__00236748(s32, s32) __asm__("func_003E7534");
+extern "C" void func_004141F0__00236748(f32 *, f32 *, f32) __asm__("func_004141F0");
+extern "C" void func_00448F88__00236748(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__00236748(void *, void *, f32) __asm__("func_0044A548");
+extern "C" s32 func_0058E6C8__00236748() __asm__("func_0058E6C8");
+
+extern "C" f32 D_005E06F0__00236748 __asm__("D_005E06F0");
+extern "C" f32 D_005E06F4__00236748 __asm__("D_005E06F4");
+extern "C" s32 D_005E06F8__00236748 __asm__("D_005E06F8");
+extern "C" s32 D_005E06FC__00236748 __asm__("D_005E06FC");
+extern "C" f32 D_005E0700__00236748 __asm__("D_005E0700");
+extern "C" f32 D_005E0708__00236748[] __asm__("D_005E0708");
+extern "C" s32 D_005E0714__00236748 __asm__("D_005E0714");
+extern "C" s32 D_005E0718__00236748 __asm__("D_005E0718");
+extern "C" f32 D_005E071C__00236748 __asm__("D_005E071C");
+extern "C" f32 D_005E0720__00236748 __asm__("D_005E0720");
+extern "C" f32 D_005E0724__00236748 __asm__("D_005E0724");
+extern "C" f32 D_005E0728__00236748 __asm__("D_005E0728");
+extern "C" s32 D_00608314__00236748 __asm__("D_00608314");
+extern "C" f32 D_0063A8A4__00236748 __asm__("D_0063A8A4");
+extern "C" f32 D_0063A8A8__00236748 __asm__("D_0063A8A8");
+extern "C" f32 D_0063A8AC__00236748 __asm__("D_0063A8AC");
+extern "C" f32 D_0063A8B0__00236748 __asm__("D_0063A8B0");
+extern "C" f32 D_0063A8B4__00236748 __asm__("D_0063A8B4");
+extern "C" f32 D_0063A8B8__00236748 __asm__("D_0063A8B8");
+extern "C" f32 D_0063A8BC__00236748 __asm__("D_0063A8BC");
+extern "C" f32 D_0063A8C0__00236748 __asm__("D_0063A8C0");
+extern "C" f32 D_0063A8C4__00236748 __asm__("D_0063A8C4");
+extern "C" f32 D_0063A8C8__00236748 __asm__("D_0063A8C8");
+extern "C" f32 D_0063A8CC__00236748 __asm__("D_0063A8CC");
+extern "C" f32 D_0063A8D0__00236748 __asm__("D_0063A8D0");
+extern "C" u8 D_00682970__00236748[] __asm__("D_00682970");
+extern "C" u8 D_00682990__00236748[] __asm__("D_00682990");
+extern "C" u8 D_006829A0__00236748[] __asm__("D_006829A0");
+
+extern "C" s32 func_00236748(void *arg0, s32 arg1, f32 arg2)
+{
+    Frame_00236748 frame;
+    u8 *self = (u8 *)arg0;
+    u8 *obj;
+    u8 *vt;
+    u8 *p;
+    u8 *q;
+    u8 *dst;
+    void *result;
+    f32 length;
+    f32 scale;
+    f32 ratio;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 sum;
+    f32 threshold;
+    f32 weight;
+    f32 one;
+    f32 randomScale;
+    f32 angle;
+    f32 angleStep;
+    f32 amplitude;
+    f32 step;
+    f32 progress;
+    f32 advance;
+    f32 a;
+    f32 b;
+    f32 square;
+    f32 epsilon;
+    f32 upper;
+    s32 mode;
+    s32 count;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 last;
+    s32 limit;
+    s32 value;
+
+    p = *(u8 **)(self + 0x10);
+    q = *(u8 **)(p + 0x24);
+    if ((*(s32 *)(q + 0x04) & 0x200) == 0) {
+        func_00236558__00236748(self, arg1, arg2);
+        return 0;
+    }
+
+    frame.v00.x = 0.0f;
+    frame.v00.z = 0.0f;
+    frame.v00.y = D_0063A8A4__00236748;
+
+    obj = *(u8 **)(self + 0x28);
+    vt = *(u8 **)obj;
+    result = ((void *(*)(void *))*(u32 *)(vt + 0x234))(
+        obj + *(s16 *)(vt + 0x230));
+    func_00302924__00236748(&frame.v10, result);
+
+    x = frame.v10.x;
+    y = frame.v10.y;
+    z = frame.v10.z;
+    length = EE_SQRT(x * x + y * y + z * z);
+
+    if (D_005E06F0__00236748 < length) {
+        scale = EE_DIV(D_005E06F0__00236748, length);
+        frame.v10.z = z * scale;
+        frame.v10.x = x * scale;
+        frame.v10.y = y * scale;
+    }
+
+    x = frame.v00.x - frame.v10.x;
+    y = frame.v00.y - frame.v10.y;
+    z = frame.v00.z - frame.v10.z;
+    frame.v00.x = x;
+    frame.v00.y = y;
+    frame.v00.z = z;
+
+    if (EE_SQRT(x * x + y * y + z * z) < D_0063A8A8__00236748) {
+        frame.v00.y = D_0063A8AC__00236748;
+    }
+
+    p = *(u8 **)(self + 0x1C);
+    scale = D_005E06F4__00236748;
+    *(f32 *)(p + 0x10) = frame.v00.x;
+    *(f32 *)(p + 0x14) = frame.v00.y;
+    *(f32 *)(p + 0x18) = frame.v00.z;
+    p = *(u8 **)(self + 0x1C);
+    *(f32 *)(p + 0x08) = scale;
+
+    p = *(u8 **)(self + 0x10);
+    q = *(u8 **)(p + 0x24);
+    if (*(s32 *)(q + 0x04) & 0x200) {
+        value = D_005E06F8__00236748;
+    } else {
+        value = D_005E06FC__00236748;
+    }
+    p = *(u8 **)(self + 0x1C);
+    *(s32 *)(p + 0x1C) = value;
+
+    if (func_00235A10__00236748(self, arg1, arg2)) {
+        return 1;
+    }
+
+    ratio = EE_DIV(length, D_005E0700__00236748);
+    if (D_0063A8B0__00236748 < ratio) {
+        ratio = D_0063A8B4__00236748;
+    }
+
+    one = D_0063A8B4__00236748;
+    if ((one <= *(f32 *)(self + 0x4C) && ratio < one) ||
+        *(s32 *)(self + 0x54) < 0) {
+        sum = 0.0f;
+        mode = -1;
+
+        if (D_005E0708__00236748 != 0) {
+            for (i = 0; i < 3; i++) {
+                weight = D_005E0708__00236748[i];
+                if (0.0f < weight) {
+                    sum = sum + weight;
+                }
+            }
+
+            if (0.0f < sum) {
+                threshold = sum * ((f32)func_0058E6C8__00236748() * D_0063A8B8__00236748);
+                sum = 0.0f;
+                for (i = 0; i < 3; i++) {
+                    weight = D_005E0708__00236748[i];
+                    if (0.0f < weight) {
+                        sum = sum + weight;
+                        if (threshold <= sum) {
+                            mode = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        *(s32 *)(self + 0x54) = mode;
+
+        if (mode >= 0 && mode < 3) {
+            randomScale = D_0063A8BC__00236748;
+            value = func_0058E6C8__00236748();
+            one = D_0063A8B4__00236748;
+            *(f32 *)(self + 0x50) =
+                ((f32)value * randomScale - one) + D_0063A8C0__00236748;
+
+            x = (f32)func_0058E6C8__00236748() * randomScale - one;
+            y = (f32)func_0058E6C8__00236748() * randomScale - one;
+            z = (f32)func_0058E6C8__00236748() * randomScale - one;
+
+            *(f32 *)(self + 0x40) = x;
+            frame.v20.x = x;
+            frame.v20.y = y;
+            frame.v20.z = z;
+            *(f32 *)(self + 0x44) = y;
+            *(f32 *)(self + 0x48) = frame.v20.z;
+
+            x = *(f32 *)(self + 0x40);
+            if (EE_SQRT(x * x + y * y + z * z) < D_0063A8A8__00236748) {
+                p = (u8 *)func_003E7534__00236748(D_00608314__00236748, 0);
+                if (*(s32 *)(p + 0x08) & 0x10000000) {
+                    func_0030AD58__00236748(p);
+                }
+                q = *(u8 **)(p + 0x30);
+                *(f32 *)(self + 0x40) = *(f32 *)(q + 0x00);
+                *(f32 *)(self + 0x44) = *(f32 *)(q + 0x04);
+                *(f32 *)(self + 0x48) = *(f32 *)(q + 0x08);
+            }
+
+            x = *(f32 *)(self + 0x40);
+            y = *(f32 *)(self + 0x44);
+            z = *(f32 *)(self + 0x48);
+            square = x * x + y * y + z * z;
+            if (D_0063A8C4__00236748 < square) {
+                scale = EE_DIV(D_0063A8B4__00236748, EE_SQRT(square));
+                *(f32 *)(self + 0x40) = x * scale;
+                *(f32 *)(self + 0x44) = y * scale;
+                *(f32 *)(self + 0x48) = z * scale;
+            }
+        }
+    }
+
+    *(f32 *)(self + 0x4C) = ratio;
+
+    if (ratio < D_0063A8B4__00236748) {
+        epsilon = D_0063A8C8__00236748;
+        frame.v20.x = *(f32 *)(self + 0x40);
+        frame.v20.y = *(f32 *)(self + 0x44);
+        frame.v20.z = *(f32 *)(self + 0x48);
+        frame.v30.x = frame.v00.x;
+        frame.v30.y = frame.v00.y;
+        frame.v30.z = frame.v00.z;
+
+        if (func_0044A548__00236748(&frame.v20, &frame.v30, epsilon)) {
+            *(f32 *)(self + 0x40) = *(f32 *)(D_00682990__00236748 + 0x00);
+            *(f32 *)(self + 0x44) = *(f32 *)(D_00682990__00236748 + 0x04);
+            *(f32 *)(self + 0x48) = *(f32 *)(D_00682990__00236748 + 0x08);
+
+            frame.v20.x = *(f32 *)(self + 0x40);
+            frame.v20.y = *(f32 *)(self + 0x44);
+            frame.v20.z = *(f32 *)(self + 0x48);
+            frame.v40.x = frame.v00.x;
+            frame.v40.y = frame.v00.y;
+            frame.v40.z = frame.v00.z;
+
+            if (func_0044A548__00236748(&frame.v20, &frame.v40, epsilon)) {
+                *(f32 *)(self + 0x40) = *(f32 *)(D_00682970__00236748 + 0x00);
+                *(f32 *)(self + 0x44) = *(f32 *)(D_00682970__00236748 + 0x04);
+                *(f32 *)(self + 0x48) = *(f32 *)(D_00682970__00236748 + 0x08);
+            }
+        }
+
+        func_00448F88__00236748(&frame.v50, self + 0x40, &frame.v00, D_006829A0__00236748);
+
+        *(f32 *)(self + 0x40) = frame.v70.x;
+        *(f32 *)(self + 0x44) = frame.v70.y;
+        *(f32 *)(self + 0x48) = frame.v70.z;
+
+        mode = *(s32 *)(self + 0x54);
+
+        if (mode == 0) {
+            j = (s32)((u32)D_005E0714__00236748 - 1);
+            k = 0;
+            p = (u8 *)func_00231530__00236748(*(void **)(self + 0x10));
+
+            scale = D_005E0720__00236748;
+            frame.v30.y = scale * frame.v60.y;
+            frame.v30.z = scale * frame.v60.z;
+            frame.v30.x = scale * frame.v60.x;
+
+            count = (s32)((*(u32 *)(self + 0x34) -
+                           *(u32 *)(self + 0x30)) * 0xAAAAAAABU) >> 2;
+
+            frame.v20.z = *(f32 *)(p + 0x08) + frame.v30.z;
+            frame.v20.x = *(f32 *)(p + 0x00) + frame.v30.x;
+            frame.v20.y = *(f32 *)(p + 0x04) + frame.v30.y;
+
+            for (i = 0; i < count; i++) {
+                frame.v30.x = frame.v20.x;
+                frame.v30.y = frame.v20.y;
+                frame.v30.z = frame.v20.z;
+
+                if (j < D_005E0714__00236748) {
+                    j++;
+                    scale = D_005E0720__00236748;
+                    frame.v90.y = scale * frame.v60.y;
+                    frame.v90.x = scale * frame.v60.x;
+                    frame.v90.z = scale * frame.v60.z;
+
+                    frame.v20.x = frame.v20.x + frame.v90.x;
+                    frame.v20.y = frame.v20.y + frame.v90.y;
+                    frame.v20.z = frame.v20.z + frame.v90.z;
+                } else {
+                    limit = D_005E0718__00236748;
+                    if (limit < k) {
+                        j = 0;
+                        k = 0;
+                    } else {
+                        angle = EE_DIV((f32)k, (f32)limit) * D_0063A8CC__00236748;
+                        k++;
+                        func_004141F0__00236748(&frame.fE0, &frame.fE4, angle);
+
+                        a = frame.fE0;
+                        b = __builtin_fabsf(frame.fE4 - D_0063A8B4__00236748);
+                        scale = D_005E071C__00236748;
+
+                        frame.vB0.x = a * frame.v60.x;
+                        frame.vB0.y = a * frame.v60.y;
+                        frame.vB0.z = a * frame.v60.z;
+
+                        frame.vD0.x = b * frame.v50.x;
+                        frame.vD0.y = b * frame.v50.y;
+                        frame.vD0.z = b * frame.v50.z;
+
+                        frame.vA0.x = scale * frame.vB0.x;
+                        frame.vA0.y = scale * frame.vB0.y;
+                        frame.vA0.z = scale * frame.vB0.z;
+
+                        frame.vC0.x = scale * frame.vD0.x;
+                        frame.vC0.y = scale * frame.vD0.y;
+                        frame.vC0.z = scale * frame.vD0.z;
+
+                        frame.v90.z = frame.vA0.z + frame.vC0.z;
+                        frame.v90.x = frame.vA0.x + frame.vC0.x;
+                        frame.v90.y = frame.vA0.y + frame.vC0.y;
+
+                        frame.v30.z = frame.v30.z + frame.v90.z;
+                        frame.v30.x = frame.v30.x + frame.v90.x;
+                        frame.v30.y = frame.v30.y + frame.v90.y;
+                    }
+                }
+
+                dst = *(u8 **)(self + 0x30) + (u32)i * 12;
+                *(f32 *)(dst + 0x00) = frame.v30.x;
+                *(f32 *)(dst + 0x04) = frame.v30.y;
+                *(f32 *)(dst + 0x08) = frame.v30.z;
+            }
+        } else if (mode >= 0 && mode < 3) {
+            amplitude = D_005E0724__00236748;
+            count = (s32)((*(u32 *)(self + 0x34) -
+                           *(u32 *)(self + 0x30)) * 0xAAAAAAABU) >> 2;
+            angle = 0.0f;
+            progress = 0.0f;
+            advance = D_005E0728__00236748;
+
+            p = (u8 *)func_00231530__00236748(*(void **)(self + 0x10));
+
+            frame.v20.x = *(f32 *)(p + 0x00);
+            angleStep = EE_DIV(D_0063A8CC__00236748, (f32)count) *
+                        *(f32 *)(self + 0x50);
+            step = EE_DIV(D_0063A8B4__00236748, (f32)(count + 1));
+            frame.v20.y = *(f32 *)(p + 0x04);
+            frame.v20.z = *(f32 *)(p + 0x08);
+
+            if (*(s32 *)(self + 0x54) == 1) {
+                step = step + step;
+            } else {
+                amplitude = amplitude * D_0063A8D0__00236748;
+            }
+
+            one = D_0063A8B4__00236748;
+            for (i = 0; i < count; i++) {
+                angle = angle + angleStep;
+                progress = progress + step;
+
+                if (*(s32 *)(self + 0x54) == 1) {
+                    if (one <= progress) {
+                        progress = D_0063A8B4__00236748;
+                        step = -__builtin_fabsf(step);
+                    } else if (progress <= 0.0f) {
+                        progress = 0.0f;
+                        step = __builtin_fabsf(step);
+                    }
+                }
+
+                x = frame.v20.x + advance * frame.v60.x;
+                y = frame.v20.y + advance * frame.v60.y;
+                z = frame.v20.z + advance * frame.v60.z;
+
+                frame.v30.y = y;
+                frame.v30.z = z;
+                frame.v30.x = x;
+                frame.v20.x = x;
+                frame.v20.y = y;
+                frame.v20.z = z;
+
+                func_004141F0__00236748(&frame.fE8, &frame.fEC, angle);
+
+                square = progress * progress;
+                a = (frame.fE8 * amplitude) * square;
+                b = (frame.fEC * amplitude) * square;
+                dst = *(u8 **)(self + 0x30) + (u32)i * 12;
+
+                frame.vA0.z = a * frame.v50.z;
+                frame.vA0.x = a * frame.v50.x;
+                frame.vA0.y = a * frame.v50.y;
+
+                frame.vB0.x = b * frame.v70.x;
+                frame.vB0.y = b * frame.v70.y;
+                frame.vB0.z = b * frame.v70.z;
+
+                frame.v90.x = frame.vA0.x + frame.vB0.x;
+                frame.v90.y = frame.vA0.y + frame.vB0.y;
+                frame.v90.z = frame.vA0.z + frame.vB0.z;
+
+                frame.v30.y = frame.v30.y + frame.v90.y;
+                frame.v30.z = frame.v30.z + frame.v90.z;
+                frame.v30.x = frame.v30.x + frame.v90.x;
+
+                *(f32 *)(dst + 0x00) = frame.v30.x;
+                *(f32 *)(dst + 0x04) = frame.v30.y;
+                *(f32 *)(dst + 0x08) = frame.v30.z;
+            }
+        }
+    }
+
+    last = func_00231520__00236748(*(void **)(self + 0x10));
+    limit = (s32)((u32)last + 1);
+
+    if (limit > 0) {
+        epsilon = D_0063A8A8__00236748;
+        upper = D_0063A8B0__00236748;
+
+        for (i = 0; i < limit; i++) {
+            if (i < last) {
+                p = (u8 *)func_002315A0__00236748(*(void **)(self + 0x10), i);
+            } else {
+                p = (u8 *)func_0023167C__00236748(*(void **)(self + 0x10));
+            }
+
+            q = *(u8 **)(self + 0x30) + (u32)i * 12;
+
+            frame.v20.x = *(f32 *)(p + 0x00);
+            ratio = *(f32 *)(self + 0x4C);
+            frame.v20.y = *(f32 *)(p + 0x04);
+            frame.v20.z = *(f32 *)(p + 0x08);
+
+            frame.v30.x = *(f32 *)(q + 0x00);
+            frame.v30.y = *(f32 *)(q + 0x04);
+            frame.v30.z = *(f32 *)(q + 0x08);
+
+            if (ratio < epsilon) {
+                frame.v40.x = frame.v30.x;
+                frame.v40.y = frame.v30.y;
+                frame.v40.z = frame.v30.z;
+            } else if (upper < ratio) {
+                frame.v40.x = frame.v20.x;
+                frame.v40.y = frame.v20.y;
+                frame.v40.z = frame.v20.z;
+            } else {
+                frame.v60.x = frame.v20.x - frame.v30.x;
+                frame.v60.y = frame.v20.y - frame.v30.y;
+                frame.v60.z = frame.v20.z - frame.v30.z;
+
+                frame.v50.x = ratio * frame.v60.x;
+                frame.v50.y = ratio * frame.v60.y;
+                frame.v50.z = ratio * frame.v60.z;
+
+                frame.v40.x = frame.v50.x + frame.v30.x;
+                frame.v40.y = frame.v50.y + frame.v30.y;
+                frame.v40.z = frame.v50.z + frame.v30.z;
+            }
+
+            if (i < last) {
+                func_002315B8__00236748(*(void **)(self + 0x10), i, &frame.v40);
+            } else {
+                func_002315E8__00236748(*(void **)(self + 0x10), &frame.v40);
+            }
+        }
+    }
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00236558", func_00236748);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 44/44 seeds, cover 1.00 */

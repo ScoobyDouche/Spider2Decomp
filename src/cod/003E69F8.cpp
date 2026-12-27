@@ -177,7 +177,59 @@ extern "C" void func_003E732C(void) {
 extern "C" void func_003E7334(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_003E8C7C__003E733C(void *, f32) __asm__("func_003E8C7C");
+extern "C" void func_00447970__003E733C(void) __asm__("func_00447970");
+extern "C" s32 func_0057BBD8__003E733C(void) __asm__("func_0057BBD8");
+extern "C" s32 D_005E51F4__003E733C __asm__("D_005E51F4");
+extern "C" f32 D_005E51B8__003E733C[] __asm__("D_005E51B8");
+extern "C" f32 D_005E51F8__003E733C __asm__("D_005E51F8");
+extern "C" f32 D_00661670__003E733C __asm__("D_00661670");
+extern "C" f32 D_00661674__003E733C __asm__("D_00661674");
+extern "C" f32 D_00661678__003E733C __asm__("D_00661678");
+extern "C" f32 D_0066167C__003E733C __asm__("D_0066167C");
+extern "C" f32 D_00661680__003E733C __asm__("D_00661680");
+extern "C" f32 D_00661684__003E733C __asm__("D_00661684");
+extern "C" f32 D_00661688__003E733C __asm__("D_00661688");
+#define P_003E733C(o, at) (*(u8 **)((o) + (at)))
+#define W_003E733C(o, at) (*(s32 *)((o) + (at)))
+#define F_003E733C(o, at) (*(f32 *)((o) + (at)))
+/* smooths the frame time: a running mean with slow low and high marks, and the mean of the last 15 frames */
+extern "C" void func_003E733C(u8 *self, f32 dt) {
+    f32 now = F_003E733C(self, 0x34C), mean, low, high, sum, t;
+    s32 i, how;
+
+    if (D_00661670__003E733C < now)
+        now = D_00661670__003E733C;
+    mean = (F_003E733C(self, 0x360) * D_00661674__003E733C + now) * D_00661678__003E733C;
+    F_003E733C(self, 0x360) = mean;
+    low = F_003E733C(self, 0x358) < now ? F_003E733C(self, 0x358) : now;
+    F_003E733C(self, 0x358) = low;
+    high = now < F_003E733C(self, 0x35C) ? F_003E733C(self, 0x35C) : now;
+    F_003E733C(self, 0x35C) = (high * D_0066167C__003E733C + mean) * D_00661680__003E733C;
+    F_003E733C(self, 0x358) = (low * D_0066167C__003E733C + mean) * D_00661680__003E733C;
+    D_005E51B8__003E733C[D_005E51F4__003E733C] = dt;
+    D_005E51F4__003E733C = (D_005E51F4__003E733C + 1) % 15;
+    sum = 0.0f;
+    for (i = 0; i < 15; i++)
+        sum = sum + D_005E51B8__003E733C[i];
+    func_003E8C7C__003E733C(self, sum * D_00661684__003E733C);
+    if (W_003E733C(self, 0x220) != 0)
+        F_003E733C(self, 0x7C) = F_003E733C(self, 0x7C) + dt;
+    func_00447970__003E733C();
+    t = D_005E51F8__003E733C + dt;
+    D_005E51F8__003E733C = t;
+    if (W_003E733C(self, 0x220) != 0 && D_00661688__003E733C <= t) {
+        /* the game stops in the debugger here when the drive reports 1 or 0x20 */
+        how = func_0057BBD8__003E733C();
+        (void)how;
+        D_005E51F8__003E733C = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E69F8", func_003E733C);
+#endif
 
 /* ghidra */
 typedef void code(...);

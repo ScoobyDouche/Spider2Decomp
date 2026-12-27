@@ -4546,7 +4546,91 @@ extern "C" void func_003B2E7C(s32 index)
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B2E7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_004121FC__003B32B0(void *) __asm__("func_004121FC");
+extern "C" void func_003B6568__003B32B0(void *) __asm__("func_003B6568");
+extern "C" void func_00412704__003B32B0(void *) __asm__("func_00412704");
+extern "C" void func_00440068__003B32B0(void *, s32) __asm__("func_00440068");
+extern "C" void func_00457DD0__003B32B0(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_003B6598__003B32B0(void *, s32) __asm__("func_003B6598");
+extern "C" void func_004122A4__003B32B0(void *, s32) __asm__("func_004122A4");
+extern "C" void func_00446870__003B32B0(void *, void *) __asm__("func_00446870");
+extern "C" u8 * func_00446970__003B32B0(void *) __asm__("func_00446970");
+extern "C" void func_00457AB0__003B32B0(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00412628__003B32B0(void *, void *, s32) __asm__("func_00412628");
+extern "C" void func_004127AC__003B32B0(void *, void *, s32, s32) __asm__("func_004127AC");
+extern "C" void func_003B6600__003B32B0(void *, void *) __asm__("func_003B6600");
+extern "C" u8 * func_003C7F50__003B32B0(s32, s32) __asm__("func_003C7F50");
+extern "C" void func_00412E0C__003B32B0(void *, s32, s32) __asm__("func_00412E0C");
+extern "C" u8 * func_003C7EC8__003B32B0(s32) __asm__("func_003C7EC8");
+extern "C" void func_0058BBD4__003B32B0(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_00575B30__003B32B0(s32, void *) __asm__("func_00575B30");
+extern "C" u8 D_005E3820__003B32B0[] __asm__("D_005E3820");
+extern "C" s32 D_005E3B5C__003B32B0 __asm__("D_005E3B5C");
+extern "C" s32 D_005E3814__003B32B0 __asm__("D_005E3814");
+extern "C" s32 D_005E380C__003B32B0 __asm__("D_005E380C");
+extern "C" s32 D_00680648__003B32B0 __asm__("D_00680648");
+extern "C" s32 D_0068064C__003B32B0 __asm__("D_0068064C");
+extern "C" s32 D_005E3840__003B32B0 __asm__("D_005E3840");
+extern "C" s32 D_005E3818__003B32B0 __asm__("D_005E3818");
+extern "C" u8 *D_005E3810__003B32B0 __asm__("D_005E3810");
+extern "C" u8 *D_00680640__003B32B0 __asm__("D_00680640");
+extern "C" u8 *D_00680644__003B32B0 __asm__("D_00680644");
+#define P_003B32B0(o, at) (*(u8 **)((o) + (at)))
+#define W_003B32B0(o, at) (*(s32 *)((o) + (at)))
+#define F_003B32B0(o, at) (*(f32 *)((o) + (at)))
+struct Text_003B32B0 { s32 w[4]; };
+struct Head_003B32B0 { s32 w[4]; s32 a, at0; u32 size0; s32 at2; u32 size2; s32 at1; u32 size1; s32 b; };
+/* loads the bank that goes with the current level: its header, then the three tables it points to */
+extern "C" void func_003B32B0(void) {
+    struct { s32 file[20]; Text_003B32B0 name; Head_003B32B0 head; } f __attribute__((aligned(16)));
+    u8 *o;
+    s32 i, n;
+
+    func_004121FC__003B32B0(f.file);
+    func_00440068__003B32B0(&f.name, D_005E3B5C__003B32B0);
+    func_00446870__003B32B0(D_005E3820__003B32B0, &f.name);
+    func_00457DD0__003B32B0(&f.name, 2);
+    func_00457AB0__003B32B0(&f.name, func_00446970__003B32B0(D_005E3820__003B32B0), -1);
+    func_00412628__003B32B0(f.file, &f.name, 1);
+    func_00457DD0__003B32B0(&f.name, 2);
+    func_003B6568__003B32B0(&f.head);
+    func_004127AC__003B32B0(f.file, &f.head, 0x30, 0);
+    func_00457AB0__003B32B0(&f.name, func_00446970__003B32B0(D_005E3820__003B32B0), -1);
+    func_003B6600__003B32B0(&f.head, &f.name);
+    func_00457DD0__003B32B0(&f.name, 2);
+    D_005E3818__003B32B0 = f.head.a;
+    D_005E3814__003B32B0 = f.head.size0 / 56;
+    D_005E3810__003B32B0 = func_003C7F50__003B32B0(0x10, f.head.size0);
+    func_00412E0C__003B32B0(f.file, f.head.at0, 0);
+    func_004127AC__003B32B0(f.file, D_005E3810__003B32B0, f.head.size0, 0);
+    D_00680648__003B32B0 = f.head.size1 >> 5;
+    D_00680640__003B32B0 = func_003C7F50__003B32B0(8, f.head.size1);
+    func_00412E0C__003B32B0(f.file, f.head.at1, 0);
+    func_004127AC__003B32B0(f.file, D_00680640__003B32B0, f.head.size1, 0);
+    D_0068064C__003B32B0 = f.head.b;
+    n = f.head.size2 / 0xB0;
+    D_005E380C__003B32B0 = n;
+    o = func_003C7EC8__003B32B0(n * 0xB0);
+    for (i = 0; i < n; i++) {
+        o[i * 0xB0] = 0;
+        func_0058BBD4__003B32B0(o + i * 0xB0 + 0x10, 0, 0xA0);
+    }
+    D_00680644__003B32B0 = o;
+    func_00412E0C__003B32B0(f.file, f.head.at2, 0);
+    func_004127AC__003B32B0(f.file, D_00680644__003B32B0, f.head.size2, 0);
+    func_00412704__003B32B0(f.file);
+    func_00446970__003B32B0(D_005E3820__003B32B0);
+    do {
+        D_005E3840__003B32B0 = func_00575B30__003B32B0(0, func_00446970__003B32B0(D_005E3820__003B32B0));
+    } while (D_005E3840__003B32B0 == -1);
+    func_003B6598__003B32B0(&f.head, 2);
+    func_004122A4__003B32B0(f.file, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B32B0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

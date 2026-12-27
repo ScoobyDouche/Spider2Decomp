@@ -3178,7 +3178,57 @@ extern "C" void *func_003D4F14(void *arg0) {
     return arg0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" void func_003D4D4C__003D4F44(void *, s32, s32, void *, void *) __asm__("func_003D4D4C");
+extern "C" u8 * func_003D8DA4__003D4F44(void) __asm__("func_003D8DA4");
+#define P_003D4F44(o, at) (*(u8 **)((o) + (at)))
+#define W_003D4F44(o, at) (*(s32 *)((o) + (at)))
+#define F_003D4F44(o, at) (*(f32 *)((o) + (at)))
+/* memory from the pool the caller handed in */
+static inline u8 *pool_003D4F44(u8 *pool, s32 size) {
+    u8 *vt = P_003D4F44(pool, 4);
+    return ((u8 *(*)(void *, s32))*(u32 *)(vt + 0xC))(pool + *(s16 *)(vt + 8), size);
+}
+/* sets up a grid of side * side cells; links are kept as distances from the grid itself */
+extern "C" void func_003D4F44(u8 *self, u8 *pool, u8 *spare, s32 a3, void *a4, void *a5, s32 kind) {
+    u8 *heads, *cells, *o;
+    s32 i;
+    u32 step, size, n;
+
+    func_003D4D4C__003D4F44(self, 1, a3, a4, a5);
+    heads = pool_003D4F44(pool, W_003D4F44(self, 0x54) * (W_003D4F44(self, 0x54) * 2));
+    *(u16 *)(self + 8) = (s32)((u32)heads - (u32)self) >> 2;
+    cells = pool_003D4F44(pool, W_003D4F44(self, 0x54) * (W_003D4F44(self, 0x54) * 8));
+    for (i = 0; i < W_003D4F44(self, 0x54) * W_003D4F44(self, 0x54); i++) {
+        *(u16 *)(heads + i * 2) = (s32)((u32)cells + i * 8 - (u32)self) >> 2;
+        *(cells + i * 8) = kind;
+        W_003D4F44(cells, i * 8 + 4) = 0;
+    }
+    if (spare != 0) {
+        P_003D4F44(self, 0x60) = spare;
+        return;
+    }
+    o = pool_003D4F44(pool, 0x24);
+    P_003D4F44(self, 0x60) = o;
+    W_003D4F44(o, 0xC) = 8;
+    W_003D4F44(o, 0x10) = 0x80;
+    W_003D4F44(o, 0x18) = 1;
+    W_003D4F44(o, 8) = 8;
+    P_003D4F44(o, 0x1C) = pool != 0 ? pool : func_003D8DA4__003D4F44();
+    step = W_003D4F44(o, 0xC);
+    size = W_003D4F44(o, 8);
+    W_003D4F44(o, 0x20) = 1;
+    W_003D4F44(o, 0x14) = 0;
+    W_003D4F44(o, 4) = 0;
+    n = size / step;
+    if (size & (step - 1))
+        n++;
+    W_003D4F44(o, 8) = n * step;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D4F44);
+#endif
 
 extern "C" M2C_UNK func_003D4F0C__003D50DC(s32) __asm__("func_003D4F0C");
 extern "C" void func_003D50DC(s32 arg0)

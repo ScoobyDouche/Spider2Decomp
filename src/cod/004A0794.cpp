@@ -41,7 +41,72 @@ extern "C" void func_004A2CC4(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/004A0794", func_004A2CC4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.96 (structured inputs) */
+extern "C" u8 *D_006093F4__004A2D30 __asm__("D_006093F4");
+extern "C" u8 *D_006093F8__004A2D30 __asm__("D_006093F8");
+extern "C" u8 *D_006093FC__004A2D30 __asm__("D_006093FC");
+extern "C" u8 *D_00609400__004A2D30 __asm__("D_00609400");
+extern "C" u8 *D_00609404__004A2D30 __asm__("D_00609404");
+extern "C" s32 D_00611D5C__004A2D30 __asm__("D_00611D5C");
+extern "C" s32 D_00611FE0__004A2D30 __asm__("D_00611FE0");
+extern "C" f32 D_00680680__004A2D30 __asm__("D_00680680");
+#define P_004A2D30(o, at) (*(u8 **)((o) + (at)))
+#define W_004A2D30(o, at) (*(s32 *)((o) + (at)))
+#define F_004A2D30(o, at) (*(f32 *)((o) + (at)))
+/* the texture shown now: 0xD is a list of frames, 0xE stands for another one */
+static inline u8 *shown_004A2D30(u8 *t, u32 frame) {
+    if (*t == 0xD)
+        t = ((u8 **)P_004A2D30(t, 0x6C))[frame % *(u32 *)(t + 0x68)];
+    if (*t == 0xE)
+        t = P_004A2D30(t, 0x68);
+    return t;
+}
+static inline void touch_004A2D30(u8 *t, s32 now) {
+    W_004A2D30(t, 0x4C) = now;
+    W_004A2D30(t, 0x50) = 0;
+    W_004A2D30(t, 0x18) = *(u16 *)(P_004A2D30(t, 0x3C) + 6);
+}
+/* the number a part of the skin is on: one for all parts, or one byte each, 0xFF for none */
+static inline s32 pick_004A2D30(u8 *self, s32 part) {
+    u16 how = *(u16 *)(self + 0x32);
+    s32 at;
+    if (how & 0x200)
+        at = *(s16 *)(self + 0x2C);
+    else
+        at = self[0x2C + part] == 0xFF ? -1 : self[0x2C + part];
+    if (at != -1 && (how & 0x100))
+        at += 0x100;
+    return at;
+}
+static inline u8 *frame_004A2D30(u8 *t, s32 at) {
+    D_00611D5C__004A2D30 = at;
+    return ((u8 **)P_004A2D30(t, 0x6C))[(u32)at % *(u32 *)(t + 0x68)];
+}
+/* marks every texture the figure is about to be drawn with as used this frame */
+extern "C" void func_004A2D30(u8 *self, s32) {
+    u8 *list[8];
+    s32 i, n, more, now;
+
+    list[0] = frame_004A2D30(D_006093F4__004A2D30, pick_004A2D30(self, 1));
+    list[1] = frame_004A2D30(D_006093F4__004A2D30, pick_004A2D30(self, 0));
+    list[2] = frame_004A2D30(D_00609400__004A2D30, pick_004A2D30(self, 2));
+    list[3] = D_006093F8__004A2D30;
+    n = 4;
+    if (D_00680680__004A2D30 != 0.0f)
+        list[n++] = D_006093FC__004A2D30;
+    for (more = 0; more < 3; more++)
+        if (pick_004A2D30(self, more + 3) < 0)
+            break;
+    for (i = 0; i < more; i++)
+        list[n++] = frame_004A2D30(D_00609404__004A2D30, pick_004A2D30(self, i + 3));
+    now = D_00611D5C__004A2D30;
+    for (i = 0; i < n; i++)
+        touch_004A2D30(shown_004A2D30(list[i], now), D_00611FE0__004A2D30);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004A0794", func_004A2D30);
+#endif
 
 struct Name_004A3144 { u32 hash; s8 str[28]; };
 struct ObjB_004A3144 { s32 a; };

@@ -310,7 +310,66 @@ INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CBB30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CBC34);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 * func_00302900__001CC208(void *) __asm__("func_00302900");
+extern "C" void func_0056B458__001CC208(void *, s32, void *) __asm__("func_0056B458");
+extern "C" s32 func_0058E6C8__001CC208(void) __asm__("func_0058E6C8");
+extern "C" f32 D_00631A70__001CC208 __asm__("D_00631A70");
+extern "C" f32 D_00631A74__001CC208 __asm__("D_00631A74");
+extern "C" f32 D_00631A78__001CC208 __asm__("D_00631A78");
+extern "C" f32 D_00631A7C__001CC208 __asm__("D_00631A7C");
+extern "C" f32 D_00631A80__001CC208 __asm__("D_00631A80");
+
+static inline u8 *call_001CC208(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_001CC208(o, at) (*(u8 **)((o) + (at)))
+#define W_001CC208(o, at) (*(s32 *)((o) + (at)))
+#define F_001CC208(o, at) (*(f32 *)((o) + (at)))
+/* pushes one part of the ragdoll, by the same speed whatever the part weighs */
+static inline void push_001CC208(u8 *doll, s32 part, f32 *by, f32 how) {
+    f32 v[3], out[3], one;
+    v[0] = by[0] * how; v[1] = by[1] * how; v[2] = by[2] * how;
+    one = EE_DIV(D_00631A74__001CC208, F_001CC208(P_001CC208(P_001CC208(doll, 0x28), part * 4), 0xF0));
+    out[0] = one * v[0]; out[1] = one * v[1]; out[2] = one * v[2];
+    func_0056B458__001CC208(doll, part, out);
+}
+/* knocks a fallen body along `way': where it is hit is down to the dice */
+extern "C" void func_001CC208(u8 *who, f32 *way, s32 heavy) {
+    f32 v[3], len, one;
+    u8 *doll;
+    s32 roll;
+
+    if (who == 0 || !call_001CC208(who, 0x228) || !(W_001CC208(call_001CC208(who, 0x230), 0xC) & 0x80000))
+        return;
+    doll = func_00302900__001CC208(call_001CC208(who, 0x230));
+    v[0] = way[0]; v[1] = way[1]; v[2] = way[2];
+    len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (D_00631A70__001CC208 < len) {
+        one = EE_DIV(D_00631A74__001CC208, EE_SQRT(len));
+        v[0] = v[0] * one; v[1] = v[1] * one; v[2] = v[2] * one;
+    }
+    v[0] = v[0] * D_00631A78__001CC208; v[1] = v[1] * D_00631A78__001CC208; v[2] = v[2] * D_00631A78__001CC208;
+    if (heavy != 0) {
+        roll = func_0058E6C8__001CC208() % 12 + 1;
+    } else if (0.0f < (f32)func_0058E6C8__001CC208() * D_00631A7C__001CC208 - D_00631A74__001CC208) {
+        roll = func_0058E6C8__001CC208() % 4 + 1;
+    } else {
+        roll = func_0058E6C8__001CC208() % 4 + 1 + 8;
+    }
+    switch (roll) {
+    case 1: case 2: push_001CC208(doll, 7, v, 2.0f); break;
+    case 3: case 4: push_001CC208(doll, 9, v, 2.0f); break;
+    case 5: case 6: case 7: case 8: push_001CC208(doll, 0, v, 1.0f); break;
+    case 9: case 10: push_001CC208(doll, 2, v, D_00631A80__001CC208); break;
+    case 11: case 12: push_001CC208(doll, 4, v, D_00631A80__001CC208); break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001CB7BC", func_001CC208);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.98 */

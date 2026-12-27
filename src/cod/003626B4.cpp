@@ -660,7 +660,58 @@ extern "C" void func_003637A0__def(void *arg)
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003637A0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_00457AB0__00363C70(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457D84__00363C70(void *, s32) __asm__("func_00457D84");
+extern "C" void func_004583F4__00363C70(void *, void *, void *) __asm__("func_004583F4");
+extern "C" void func_00457E14__00363C70(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00457DD0__00363C70(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457CF8__00363C70(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_0045801C__00363C70(void *, void *) __asm__("func_0045801C");
+extern "C" void func_00457FF4__00363C70(void *, void *) __asm__("func_00457FF4");
+extern "C" u8 D_00651D58__00363C70[] __asm__("D_00651D58");
+extern "C" u8 D_00652048__00363C70[] __asm__("D_00652048");
+extern "C" u8 D_00652060__00363C70[] __asm__("D_00652060");
+
+struct Text_00363C70 { s32 w[4]; };
+/* a time in seconds as h:mm:ss, the hours only when there are any */
+extern "C" void *func_00363C70(void *out, void *, s32 time) {
+    Text_00363C70 text, part, number, minute;
+    s32 h, m, s;
+
+    func_00457AB0__00363C70(&text, D_00651D58__00363C70, -1);
+    h = time / 3600;
+    m = time % 3600 / 60;
+    s = time % 60;
+    if (h >= 100)
+        h = 99;
+    if (h > 0) {
+        func_00457D84__00363C70(&number, h);
+        func_004583F4__00363C70(&part, &number, D_00652048__00363C70);
+        func_00457E14__00363C70(&text, &part);
+        func_00457DD0__00363C70(&part, 2);
+        func_00457DD0__00363C70(&number, 2);
+    }
+    if (m < 10)
+        func_0045801C__00363C70(&text, D_00652060__00363C70);
+    func_00457D84__00363C70(&minute, m);
+    func_004583F4__00363C70(&part, &minute, D_00652048__00363C70);
+    func_00457FF4__00363C70(&text, &part);
+    func_00457DD0__00363C70(&part, 2);
+    func_00457DD0__00363C70(&minute, 2);
+    if (s < 10)
+        func_0045801C__00363C70(&text, D_00652060__00363C70);
+    func_00457D84__00363C70(&part, s);
+    func_00457FF4__00363C70(&text, &part);
+    func_00457DD0__00363C70(&part, 2);
+    func_00457CF8__00363C70(out, &text);
+    func_00457DD0__00363C70(&text, 2);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00363C70);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

@@ -436,7 +436,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0038BDA4", func_0038C41C);
 
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_00513464__0038CAA8(s32) __asm__("func_00513464");
+extern "C" void func_00513464__0038CAA8(s32) __asm__("func_00513464");
 
 extern "C" void func_0038CAA8(int *param_1) {
   int iVar1;

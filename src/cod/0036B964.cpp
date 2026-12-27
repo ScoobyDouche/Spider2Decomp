@@ -462,7 +462,7 @@ extern "C" void func_0036C5B8(void *arg0) {
 
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_00513464__0036C5EC(s32) __asm__("func_00513464");
+extern "C" void func_00513464__0036C5EC(s32) __asm__("func_00513464");
 
 extern "C" void func_0036C5EC(int *param_1) {
   int iVar1;

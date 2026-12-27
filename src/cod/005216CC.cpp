@@ -2002,7 +2002,68 @@ extern "C" void func_00526AE0(s32 arg0) {
     ((func_00526AE0_V1 *)D_00612370__00526AE0)->f(&D_006A0A60__00526AE0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void * func_005269C8__00526B30(s32) __asm__("func_005269C8");
+extern "C" void * func_00526A4C__00526B30(void *, void *) __asm__("func_00526A4C");
+extern "C" void func_00526AE0__00526B30(void *) __asm__("func_00526AE0");
+extern "C" void func_005272B8__00526B30(void *) __asm__("func_005272B8");
+extern "C" void func_00527374__00526B30(void *) __asm__("func_00527374");
+extern "C" void func_005273B8__00526B30(void *) __asm__("func_005273B8");
+extern "C" void func_00527470__00526B30(void *) __asm__("func_00527470");
+extern "C" void func_00527BFC__00526B30(void *) __asm__("func_00527BFC");
+extern "C" void func_00528304__00526B30(void *) __asm__("func_00528304");
+extern "C" u8 D_0067B308__00526B30[] __asm__("D_0067B308");
+extern "C" u8 D_0067B468__00526B30[] __asm__("D_0067B468");
+extern "C" u8 D_0067B498__00526B30[] __asm__("D_0067B498");
+extern "C" u8 D_0067B448__00526B30[] __asm__("D_0067B448");
+extern "C" u8 D_0067B3F8__00526B30[] __asm__("D_0067B3F8");
+extern "C" u8 D_0067B3D0__00526B30[] __asm__("D_0067B3D0");
+extern "C" u8 D_0067B3A8__00526B30[] __asm__("D_0067B3A8");
+extern "C" u8 D_0067B380__00526B30[] __asm__("D_0067B380");
+extern "C" u8 D_0067B358__00526B30[] __asm__("D_0067B358");
+extern "C" u8 D_0067B420__00526B30[] __asm__("D_0067B420");
+extern "C" u8 D_0067B4B8__00526B30[] __asm__("D_0067B4B8");
+#define P_00526B30(o, at) (*(u8 **)((o) + (at)))
+#define W_00526B30(o, at) (*(s32 *)((o) + (at)))
+#define F_00526B30(o, at) (*(f32 *)((o) + (at)))
+/* par_object::placement_new: the object was read as plain data, its type a four-letter code__00526B30 where
+   the table goes; the first user turns it into a real one */
+extern "C" void func_00526B30(u8 *self) {
+    s32 type;
+    if (++W_00526B30(self, 4) != 1)
+        return;
+    type = W_00526B30(self, 0);
+    switch (type) {
+    case 0x59444550: func_00528304__00526B30(self); break;
+    case 0x494C4550: func_00527470__00526B30(self); break;
+    case 0x4C504650: func_005273B8__00526B30(self); break;
+    case 0x46504650: func_00527BFC__00526B30(self); break;
+    case 0x52544650: func_005272B8__00526B30(self); break;
+    case 0x49444550: P_00526B30(self, 0) = D_0067B468__00526B30; break;
+    case 0x45534D50: P_00526B30(self, 0) = D_0067B420__00526B30; break;
+    case 0x44414D50: P_00526B30(self, 0) = D_0067B3F8__00526B30; break;
+    case 0x56414D50: P_00526B30(self, 0) = D_0067B3D0__00526B30; break;
+    case 0x50534D50: P_00526B30(self, 0) = D_0067B3A8__00526B30; break;
+    case 0x4F434D50: P_00526B30(self, 0) = D_0067B380__00526B30; break;
+    case 0x44414150: P_00526B30(self, 0) = D_0067B358__00526B30; break;
+    case 0x444E4950: P_00526B30(self, 0) = D_0067B4B8__00526B30; break;
+    case 0x41425350:
+        W_00526B30(self, 0x1C) = 3;
+        W_00526B30(self, 0x14) = 0xD4;
+        W_00526B30(self, 0x18) = 0x1D4;
+        W_00526B30(self, 0x20) = 255 / 3;
+        P_00526B30(self, 0) = D_0067B448__00526B30;
+        func_00527374__00526B30(self + 0x30);
+        break;
+    default:
+        func_00526AE0__00526B30(func_00526A4C__00526B30(D_0067B308__00526B30, func_005269C8__00526B30(type)));
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526B30);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005216CC", D_0067B330);
 

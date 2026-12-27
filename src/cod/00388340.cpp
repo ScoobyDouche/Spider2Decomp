@@ -275,7 +275,98 @@ extern "C" void func_0038899C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = func_0034AA94__0038899C(M2C_FIELD(arg0, s32 *, 0), 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00457AB0__00388A1C(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457D84__00388A1C(void *, s32) __asm__("func_00457D84");
+extern "C" void func_004583F4__00388A1C(void *, void *, void *) __asm__("func_004583F4");
+extern "C" void func_00457E14__00388A1C(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00457DD0__00388A1C(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457CF8__00388A1C(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_0034A864__00388A1C(void *, f32) __asm__("func_0034A864");
+extern "C" s32 func_00443914__00388A1C(void) __asm__("func_00443914");
+extern "C" void func_00457E60__00388A1C(void *, void *) __asm__("func_00457E60");
+extern "C" void func_00458338__00388A1C(void *, void *, void *) __asm__("func_00458338");
+extern "C" u8 D_00651D58__00388A1C[] __asm__("D_00651D58");
+extern "C" u8 D_00652060__00388A1C[] __asm__("D_00652060");
+extern "C" u8 D_00653A10__00388A1C[] __asm__("D_00653A10");
+extern "C" u8 *D_005E20C0__00388A1C __asm__("D_005E20C0");
+extern "C" f32 D_006560EC__00388A1C __asm__("D_006560EC");
+extern "C" f32 D_006560F0__00388A1C __asm__("D_006560F0");
+#define P_00388A1C(o, at) (*(u8 **)((o) + (at)))
+#define W_00388A1C(o, at) (*(s32 *)((o) + (at)))
+#define F_00388A1C(o, at) (*(f32 *)((o) + (at)))
+struct Text_00388A1C { s32 w[4]; };
+union Color_00388A1C { u8 c[4]; u32 all; };
+#define SLOT_00388A1C(T, o, slot) ((T)*(u32 *)(P_00388A1C(o, 0x4C) + (slot) + 4))
+#define SELF_00388A1C(o, slot) ((o) + *(s16 *)(P_00388A1C(o, 0x4C) + (slot)))
+static inline void run_00388A1C(u8 *o, f32 dt) { SLOT_00388A1C(void (*)(void *, f32), o, 0x78)(SELF_00388A1C(o, 0x78), dt); }
+static inline void draw_00388A1C(u8 *o) { SLOT_00388A1C(void (*)(void *), o, 0x138)(SELF_00388A1C(o, 0x138)); }
+static inline void size_00388A1C(u8 *o, f32 by) { SLOT_00388A1C(void (*)(void *, s32, f32), o, 0xB8)(SELF_00388A1C(o, 0xB8), 1, by); }
+/* one frame of the pause page: its two arrows, its lines, and the time played as mm:ss */
+extern "C" void func_00388A1C(u8 *self, f32 dt) {
+    Text_00388A1C text, part, number, minute;
+    Color_00388A1C from, to;
+    u8 *o;
+    s32 was, t, m, s;
+    f32 by;
+
+    was = *(s8 *)(P_00388A1C(self, 4) + 0x21) != 0;
+    func_0034A864__00388A1C(P_00388A1C(self, 0), dt);
+    run_00388A1C(P_00388A1C(self, 0xE4), dt);
+    run_00388A1C(P_00388A1C(self, 0xE8), dt);
+    if (was && *(s8 *)(P_00388A1C(self, 4) + 0x21) == 0) {
+        o = *(s8 *)(self + 0xFC) != 0 ? P_00388A1C(self, 0xE4) : P_00388A1C(self, 0xE8);
+        from.c[0] = 0xB4; from.c[1] = 0xB4; from.c[2] = 0xB4; from.c[3] = 0xFF;
+        to.c[0] = 0xB4; to.c[1] = 0xB4; to.c[2] = 0xB4; to.c[3] = 0x7F;
+        SLOT_00388A1C(void (*)(void *, u32, u32, f32), o, 0x128)(SELF_00388A1C(o, 0x128), from.all, to.all, D_006560EC__00388A1C);
+    }
+    draw_00388A1C(P_00388A1C(self, 0x1C));
+    draw_00388A1C(P_00388A1C(self, 0x28));
+    draw_00388A1C(P_00388A1C(self, 0x94));
+    draw_00388A1C(P_00388A1C(self, 0xA0));
+    draw_00388A1C(P_00388A1C(self, 0xAC));
+    draw_00388A1C(P_00388A1C(self, 0xB8));
+    by = D_006560F0__00388A1C;
+    if (W_00388A1C(P_00388A1C(D_005E20C0__00388A1C, 0x50), 0x4EDC) == 2)
+        by = D_006560EC__00388A1C;
+    size_00388A1C(P_00388A1C(self, 0x1C), by);
+    size_00388A1C(P_00388A1C(self, 0x28), by);
+    size_00388A1C(P_00388A1C(self, 0x94), by);
+    size_00388A1C(P_00388A1C(self, 0xA0), by);
+    size_00388A1C(P_00388A1C(self, 0xAC), by);
+    size_00388A1C(P_00388A1C(self, 0xB8), by);
+    t = func_00443914__00388A1C() / 60;
+    m = t / 60;
+    s = t % 60;
+    func_00457AB0__00388A1C(&text, D_00651D58__00388A1C, -1);
+    if (m < 10)
+        func_00457E60__00388A1C(&text, D_00652060__00388A1C);
+    func_00457D84__00388A1C(&minute, m);
+    func_00458338__00388A1C(&number, &text, &minute);
+    func_004583F4__00388A1C(&part, &number, D_00653A10__00388A1C);
+    func_00457E14__00388A1C(&text, &part);
+    func_00457DD0__00388A1C(&part, 2);
+    func_00457DD0__00388A1C(&number, 2);
+    func_00457DD0__00388A1C(&minute, 2);
+    if (s < 10) {
+        func_004583F4__00388A1C(&part, &text, D_00652060__00388A1C);
+        func_00457E14__00388A1C(&text, &part);
+        func_00457DD0__00388A1C(&part, 2);
+    }
+    func_00457D84__00388A1C(&number, s);
+    func_00458338__00388A1C(&part, &text, &number);
+    func_00457E14__00388A1C(&text, &part);
+    func_00457DD0__00388A1C(&part, 2);
+    func_00457DD0__00388A1C(&number, 2);
+    func_00457CF8__00388A1C(&part, &text);
+    o = P_00388A1C(self, 0xF4);
+    SLOT_00388A1C(void (*)(void *, void *), o, 0xF0)(SELF_00388A1C(o, 0xF0), &part);
+    func_00457DD0__00388A1C(&text, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00388340", func_00388A1C);
+#endif
 
 /* m2c --context */
 extern "C" void func_0034A764__00388E34(void *) __asm__("func_0034A764");

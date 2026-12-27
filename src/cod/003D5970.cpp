@@ -613,19 +613,17 @@ extern "C" void func_003D6D78(void) {
 /* equivalent: eq 64/64 seeds, cover 1.00 */
 /* ghidra */
 typedef void code(...);
-extern "C" s32 func_003D4F44__003D6D94(int, s32, s32, u32, s32, s32, s32) __asm__("func_003D4F44");
+extern "C" void func_003D4F44__003D6D94(int, s32, s32, u32, s32, s32, s32) __asm__("func_003D4F44");
 
 /* a0-a3 pass straight through; t0-t2 get param_6, param_7, 3 (Ghidra had the
-   call with no arguments). The callee's v0 comes back unchanged. */
-extern "C" s32 func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4, u32 param_5,s32 param_6,s32 param_7) {
-  s32 r;
+   call with no arguments). Neither returns anything: the only caller ignores it. */
+extern "C" void func_003D6D94(int param_1,s32 param_2,s32 param_3,u32 param_4, u32 param_5,s32 param_6,s32 param_7) {
   *(u32 *)(param_1 + 0x54) = param_4;
-  r = func_003D4F44__003D6D94(param_1,param_2,param_3,param_4,param_6,param_7,3);
+  func_003D4F44__003D6D94(param_1,param_2,param_3,param_4,param_6,param_7,3);
   *(u32 *)(param_1 + 100) = param_5;
   *(u32 *)(param_1 + 0x70) = 0;
   *(u32 *)(param_1 + 0x68) = 0;
   *(u32 *)(param_1 + 0x6c) = 0;
-  return r;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D6D94);
