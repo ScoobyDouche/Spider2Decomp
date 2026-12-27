@@ -1,7 +1,147 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" s32 func_0034D3A0__0034D470(void *, void *, void *, void *, s32 *) __asm__("func_0034D3A0");
+extern "C" u8 *D_005E20C4__0034D470 __asm__("D_005E20C4");
+extern "C" u8 D_00651CD0__0034D470[] __asm__("D_00651CD0");
+extern "C" u8 D_00651D58__0034D470[] __asm__("D_00651D58");
+extern "C" u8 D_00651ED8__0034D470[] __asm__("D_00651ED8");
+extern "C" u8 D_00651EE0__0034D470[] __asm__("D_00651EE0");
+extern "C" u8 D_00651EE8__0034D470[] __asm__("D_00651EE8");
+extern "C" u8 D_00651EF0__0034D470[] __asm__("D_00651EF0");
+extern "C" u8 D_00651EF8__0034D470[] __asm__("D_00651EF8");
+extern "C" u8 D_00651F00__0034D470[] __asm__("D_00651F00");
+extern "C" u8 D_00651F08__0034D470[] __asm__("D_00651F08");
+extern "C" u8 D_00651F18__0034D470[] __asm__("D_00651F18");
+extern "C" u8 D_00651F20__0034D470[] __asm__("D_00651F20");
+extern "C" u8 D_00651F28__0034D470[] __asm__("D_00651F28");
+extern "C" u8 D_00651F30__0034D470[] __asm__("D_00651F30");
+extern "C" u8 D_00651F38__0034D470[] __asm__("D_00651F38");
+extern "C" u8 D_00651F48__0034D470[] __asm__("D_00651F48");
+extern "C" u8 D_00651F50__0034D470[] __asm__("D_00651F50");
+extern "C" u8 D_00651F58__0034D470[] __asm__("D_00651F58");
+extern "C" u8 D_00651F60__0034D470[] __asm__("D_00651F60");
+extern "C" u8 D_00651F68__0034D470[] __asm__("D_00651F68");
+extern "C" u8 D_00651F70__0034D470[] __asm__("D_00651F70");
+extern "C" u8 D_00651F78__0034D470[] __asm__("D_00651F78");
+extern "C" u8 D_00651F80__0034D470[] __asm__("D_00651F80");
+extern "C" u8 D_00651F88__0034D470[] __asm__("D_00651F88");
+extern "C" u8 D_00651F90__0034D470[] __asm__("D_00651F90");
+extern "C" u8 D_00651F98__0034D470[] __asm__("D_00651F98");
+extern "C" u8 D_00651FA8__0034D470[] __asm__("D_00651FA8");
+extern "C" u8 D_00651FB8__0034D470[] __asm__("D_00651FB8");
+extern "C" u8 D_00651FC8__0034D470[] __asm__("D_00651FC8");
+extern "C" u8 D_00651FD0__0034D470[] __asm__("D_00651FD0");
+extern "C" u8 D_00651FD8__0034D470[] __asm__("D_00651FD8");
+extern "C" u8 D_00651FE0__0034D470[] __asm__("D_00651FE0");
+extern "C" u8 D_00651FF0__0034D470[] __asm__("D_00651FF0");
+extern "C" u8 D_00651FF8__0034D470[] __asm__("D_00651FF8");
+extern "C" u8 D_00652000__0034D470[] __asm__("D_00652000");
+extern "C" u8 D_00652008__0034D470[] __asm__("D_00652008");
+extern "C" u8 D_00652010__0034D470[] __asm__("D_00652010");
+extern "C" u8 D_00652018__0034D470[] __asm__("D_00652018");
+extern "C" u8 D_00652020__0034D470[] __asm__("D_00652020");
+extern "C" u8 D_00652028__0034D470[] __asm__("D_00652028");
+extern "C" u8 D_00652030__0034D470[] __asm__("D_00652030");
+extern "C" u8 D_00652038__0034D470[] __asm__("D_00652038");
+extern "C" u8 D_00652048__0034D470[] __asm__("D_00652048");
+extern "C" u8 D_00652050__0034D470[] __asm__("D_00652050");
+extern "C" u8 D_00652060__0034D470[] __asm__("D_00652060");
+
+extern "C" s32 func_0034D470(void *a0, void *a1) {
+    s32 out;
+    if (*(s8 *)a0 != 0x7E) {
+        return 0;
+    }
+    *(void **)a1 = D_00651D58__0034D470;
+    u8 *cfg = D_005E20C4__0034D470;
+    s32 flag21 = *(s8 *)(cfg + 0x5C) != 0;
+    s32 flag19 = *(s8 *)(cfg + 0x5D) != 0;
+    if (func_0034D3A0__0034D470(a0, D_00651ED8__0034D470, a1, D_00651EE0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651EE8__0034D470, a1, D_00651EF0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651EF8__0034D470, a1, D_00651F00__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F08__0034D470, a1, D_00651F18__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F20__0034D470, a1, flag19 ? D_00651F18__0034D470 : D_00651F00__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F28__0034D470, a1, flag19 ? D_00651EF0__0034D470 : D_00651EE0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F30__0034D470, a1, flag19 ? D_00651F00__0034D470 : D_00651F18__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F38__0034D470, a1, flag19 ? D_00651EE0__0034D470 : D_00651EF0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F48__0034D470, a1, D_00651F50__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F58__0034D470, a1, D_00651F50__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F60__0034D470, a1, D_00651F68__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F70__0034D470, a1, D_00651F78__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F80__0034D470, a1, D_00651F88__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F90__0034D470, a1, flag21 ? D_00651F88__0034D470 : D_00651F78__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651F98__0034D470, a1, flag21 ? D_00651F78__0034D470 : D_00651F88__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FA8__0034D470, a1, flag21 ? D_00651F50__0034D470 : D_00651F68__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FB8__0034D470, a1, flag21 ? D_00651F68__0034D470 : D_00651F50__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FC8__0034D470, a1, D_00651FD0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FD8__0034D470, a1, D_00651CD0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FE0__0034D470, a1, D_00651FF0__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00651FF8__0034D470, a1, D_00652000__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00652008__0034D470, a1, D_00652010__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00652018__0034D470, a1, D_00652020__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00652028__0034D470, a1, D_00652030__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00652038__0034D470, a1, D_00652048__0034D470, &out)) {
+        return out;
+    }
+    if (func_0034D3A0__0034D470(a0, D_00652050__0034D470, a1, D_00652060__0034D470, &out)) {
+        return out;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0034D470", func_0034D470);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.89 */

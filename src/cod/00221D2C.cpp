@@ -609,7 +609,145 @@ block_8:
 INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_002228B0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00639C60__00222ABC[] __asm__("D_00639C60");
+extern "C" u8 D_00639C70__00222ABC[] __asm__("D_00639C70");
+extern "C" u8 D_00639C88__00222ABC[] __asm__("D_00639C88");
+extern "C" f32 D_00639C94__00222ABC __asm__("D_00639C94");
+extern "C" f32 D_00639C98__00222ABC __asm__("D_00639C98");
+extern "C" f32 D_00639C9C__00222ABC __asm__("D_00639C9C");
+extern "C" f32 D_00639CA0__00222ABC __asm__("D_00639CA0");
+
+extern "C" s32 func_00105170__00222ABC(void *, f32, void *) __asm__("func_00105170");
+extern "C" void *func_001599C8__00222ABC(void *, s32) __asm__("func_001599C8");
+extern "C" void *func_00159FDC__00222ABC(void *, void *) __asm__("func_00159FDC");
+extern "C" void func_0015A050__00222ABC(void *, s32, s32) __asm__("func_0015A050");
+extern "C" void func_0015A0FC__00222ABC(void *, void *) __asm__("func_0015A0FC");
+extern "C" void func_0015A210__00222ABC(void *, s32, s32) __asm__("func_0015A210");
+extern "C" void func_0015A264__00222ABC(void *, s32) __asm__("func_0015A264");
+extern "C" void func_0015A294__00222ABC(void *, void *) __asm__("func_0015A294");
+extern "C" void func_0015A2B4__00222ABC(void *, void *) __asm__("func_0015A2B4");
+extern "C" s32 func_001EF30C__00222ABC(void *, s32) __asm__("func_001EF30C");
+extern "C" void *func_00202480__00222ABC(void *, void *) __asm__("func_00202480");
+extern "C" void func_0020260C__00222ABC(void *, void *, void *, s32) __asm__("func_0020260C");
+extern "C" void func_0030AD58__00222ABC(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__00222ABC(s32) __asm__("func_003C7EA0");
+extern "C" void *func_0040FD8C__00222ABC(void *) __asm__("func_0040FD8C");
+extern "C" void *func_0040FFA8__00222ABC(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_0058E6C8__00222ABC() __asm__("func_0058E6C8");
+
+extern "C" s32 func_00222ABC(void *self, s32 type)
+{
+    u8 *p = (u8 *)self;
+    u8 *vt;
+    u8 *obj;
+    u8 *node;
+    void *target;
+    void *first;
+    void *second;
+    void *mem;
+    s32 result;
+    f32 value;
+    f32 one;
+
+    value = (f32)func_0058E6C8__00222ABC();
+    value = value * D_00639C94__00222ABC;
+    value = value - D_00639C98__00222ABC;
+    value = value * *(f32 *)(p + 0x2BC);
+    *(f32 *)(p + 0x2B0) = *(f32 *)(p + 0x2B8) + value;
+
+    switch (type) {
+    case 0:
+        result = func_001EF30C__00222ABC(p, type);
+        *(s32 *)(p + 0x17C) = result;
+        if (result != 0) {
+            obj = (u8 *)func_001599C8__00222ABC(p, result);
+            *(f32 *)(obj + 0xAC) = D_00639C9C__00222ABC;
+        }
+        break;
+
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+        vt = *(u8 **)(p + 0x10);
+        target = ((void *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+
+        node = (u8 *)func_0040FD8C__00222ABC(*(u8 **)(p + 0x100) + 0x5C);
+        if (*(s32 *)(node + 0x08) & 0x10000000) {
+            func_0030AD58__00222ABC(node);
+        }
+
+        one = D_00639C98__00222ABC;
+        func_00105170__00222ABC(target, one, *(u8 **)(node + 0x30) + 0x30);
+
+        if (type == 13) {
+            mem = func_003C7EA0__00222ABC(0x68);
+            obj = (u8 *)func_00202480__00222ABC(mem, p);
+        } else {
+            mem = func_003C7EA0__00222ABC(0xD0);
+            obj = (u8 *)func_00159FDC__00222ABC(mem, p);
+        }
+
+        vt = *(u8 **)(obj + 0x10);
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(
+            obj + *(s16 *)(vt + 0x90), p);
+
+        vt = *(u8 **)(obj + 0x10);
+        ((void (*)(void *))*(u32 *)(vt + 0xB4))(
+            obj + *(s16 *)(vt + 0xB0));
+
+        switch (type) {
+        case 13:
+            first = func_0040FFA8__00222ABC(*(u8 **)(p + 0x2A0) + 0x0C);
+            second = func_0040FD8C__00222ABC(*(u8 **)(p + 0x100) + 0x5C);
+            func_0020260C__00222ABC(obj, first, second, 0);
+            break;
+
+        case 14:
+            value = (f32)func_0058E6C8__00222ABC();
+            value = value * D_00639C94__00222ABC;
+            value = value - one;
+            value = value + value;
+            value = value + D_00639CA0__00222ABC;
+            func_0015A050__00222ABC(obj, *(s32 *)(p + 0x2A8), (s32)value);
+            func_0015A294__00222ABC(obj, D_00639C60__00222ABC);
+            break;
+
+        case 15:
+            func_0015A0FC__00222ABC(obj, *(void **)(p + 0x298));
+            break;
+
+        case 16:
+            func_0015A210__00222ABC(obj, *(s32 *)(p + 0x29C),
+                          *(s32 *)(p + 0x2A0));
+            break;
+
+        case 17:
+            func_0015A264__00222ABC(obj, *(s32 *)(p + 0x2A0));
+            func_0015A294__00222ABC(obj, D_00639C70__00222ABC);
+            func_0015A2B4__00222ABC(obj, D_00639C88__00222ABC);
+            break;
+        }
+
+        vt = *(u8 **)(p + 0x10);
+        *(s32 *)(p + 0x17C) =
+            ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(
+                p + *(s16 *)(vt + 0x38), obj);
+        break;
+
+    default:
+        return func_001EF30C__00222ABC(p, type);
+    }
+
+    return *(s32 *)(p + 0x17C);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00221D2C", func_00222ABC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 358/358 seeds, cover 0.81 */

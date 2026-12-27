@@ -1771,7 +1771,165 @@ INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_004513F8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0044DCA4", D_0066A4B4);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.93; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void func_001395AC__00451560(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__00451560(s32) __asm__("func_00139810");
+extern "C" void func_0030AD58__00451560(void *) __asm__("func_0030AD58");
+extern "C" void *func_003C7EA0__00451560(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__00451560(void *) __asm__("func_003C7EF0");
+extern "C" s32 func_0044F42C__00451560(void *) __asm__("func_0044F42C");
+extern "C" f32 func_00584030__00451560(f32) __asm__("func_00584030");
+extern "C" f32 D_0066A4DC__00451560 __asm__("D_0066A4DC");
+extern "C" f32 D_0066A4E0__00451560 __asm__("D_0066A4E0");
+extern "C" f32 D_0066A4E4__00451560 __asm__("D_0066A4E4");
+extern "C" f32 D_0066A4E8__00451560 __asm__("D_0066A4E8");
+
+extern "C" void func_00451560(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4)
+{
+    u8 *self = (u8 *)arg0;
+    u8 *obj = (u8 *)arg2;
+    u8 *out = (u8 *)arg3;
+    u8 *transform;
+    f32 px, py, pz;
+    s32 count;
+    u8 flag;
+    s32 i;
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__00451560(obj);
+
+    transform = *(u8 **)(obj + 0x30);
+    px = *(f32 *)(transform + 0x30);
+    count = (s32)((u32)*(s32 *)(self + 0x04) + (u32)*(s32 *)(self + 0x0C));
+    flag = (*(u8 *)(self + 0x16) & 2) != 0;
+    py = *(f32 *)(transform + 0x34);
+    pz = *(f32 *)(transform + 0x38);
+
+    if (count <= 0)
+        return;
+
+    f32 one = D_0066A4DC__00451560;
+
+    for (i = 0; i < count; ++i) {
+        u8 *item = *(u8 **)(*(u8 **)(self + 0x10) + i * 4);
+
+        if (func_0044F42C__00451560(item) == 1) {
+            if (!(D_0066A4E0__00451560 <= *(f32 *)(item + 0x64)))
+                continue;
+        }
+
+        s32 n = *(s32 *)(item + 0x04);
+        u8 *a = *(u8 **)(item + 0x00) + (n > 0 ? 0 : n - 1) * 12;
+        f32 ax = *(f32 *)(a + 0x00);
+        f32 ay = *(f32 *)(a + 0x04);
+        f32 az = *(f32 *)(a + 0x08);
+
+        n = *(s32 *)(item + 0x04);
+        u8 *b = *(u8 **)(item + 0x00) + (n > 1 ? 1 : n - 1) * 12;
+        f32 bx = *(f32 *)(b + 0x00);
+        f32 by = *(f32 *)(b + 0x04);
+        f32 bz = *(f32 *)(b + 0x08);
+
+        f32 dx = bx - ax;
+        f32 dy = by - ay;
+        f32 dz = bz - az;
+        f32 len = (dx * dx + dy * dy) + dz * dz;
+        f32 epsilon = D_0066A4E4__00451560;
+
+        if (epsilon < len) {
+            f32 scale = EE_DIV(one, EE_SQRT(len));
+            dz = dz * scale;
+            dx = dx * scale;
+            dy = dy * scale;
+        }
+
+        f32 vx = px - ax;
+        f32 vy = py - ay;
+        f32 vz = pz - az;
+        len = (vx * vx + vy * vy) + vz * vz;
+
+        if (epsilon < len) {
+            f32 scale = EE_DIV(one, EE_SQRT(len));
+            vz = vz * scale;
+            vx = vx * scale;
+            vy = vy * scale;
+        }
+
+        f32 dot = (dx * vx + dy * vy) + dz * vz;
+        u8 facing = func_00584030__00451560(D_0066A4E8__00451560) < dot;
+        u8 *end = *(u8 **)(out + 0x04);
+
+        if (end != *(u8 **)(out + 0x0C)) {
+            if (end != 0) {
+                *(s32 *)(end + 0x00) = arg1;
+                *(u8 **)(end + 0x04) = item;
+                *(s32 *)(end + 0x08) = arg4;
+                *(u8 *)(end + 0x0C) = flag;
+                *(u8 *)(end + 0x0D) = facing;
+                *(u8 *)(end + 0x0E) = 0;
+            }
+            *(u8 **)(out + 0x04) = (u8 *)((u32)*(u8 **)(out + 0x04) + 0x10);
+        } else {
+            u8 *begin = *(u8 **)(out + 0x00);
+            u32 size = (u32)((s32)((u32)end - (u32)begin) >> 4);
+            u32 capacity = size + (size < 1 ? 1 : size);
+            u32 bytes = capacity << 4;
+            u8 *buffer;
+
+            if (capacity == 0) {
+                buffer = 0;
+            } else if (bytes > 0x80) {
+                buffer = (u8 *)func_003C7EA0__00451560((s32)bytes);
+            } else {
+                buffer = (u8 *)func_00139810__00451560((s32)bytes);
+            }
+
+            u8 *src = *(u8 **)(out + 0x00);
+            u8 *dst = buffer;
+
+            while (src != end) {
+                if (dst != 0) {
+                    *(s32 *)(dst + 0x00) = *(s32 *)(src + 0x00);
+                    *(s32 *)(dst + 0x04) = *(s32 *)(src + 0x04);
+                    *(s32 *)(dst + 0x08) = *(s32 *)(src + 0x08);
+                    *(u8 *)(dst + 0x0C) = *(u8 *)(src + 0x0C);
+                    *(u8 *)(dst + 0x0D) = *(u8 *)(src + 0x0D);
+                    *(u8 *)(dst + 0x0E) = *(u8 *)(src + 0x0E);
+                }
+                src = (u8 *)((u32)src + 0x10);
+                dst = (u8 *)((u32)dst + 0x10);
+            }
+
+            if (dst != 0) {
+                *(s32 *)(dst + 0x00) = arg1;
+                *(u8 **)(dst + 0x04) = item;
+                *(s32 *)(dst + 0x08) = arg4;
+                *(u8 *)(dst + 0x0C) = flag;
+                *(u8 *)(dst + 0x0D) = facing;
+                *(u8 *)(dst + 0x0E) = 0;
+            }
+            dst = (u8 *)((u32)dst + 0x10);
+
+            begin = *(u8 **)(out + 0x00);
+            u32 oldBytes = ((u32)*(u8 **)(out + 0x0C) - (u32)begin) & ~15U;
+
+            if (begin != 0) {
+                if (oldBytes > 0x80)
+                    func_003C7EF0__00451560(begin);
+                else
+                    func_001395AC__00451560(begin, (s32)oldBytes);
+            }
+
+            *(u8 **)(out + 0x00) = buffer;
+            *(u8 **)(out + 0x04) = dst;
+            *(u8 **)(out + 0x0C) = (u8 *)((u32)buffer + bytes);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00451560);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 33/33 seeds, cover 1.00 */

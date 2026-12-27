@@ -861,7 +861,243 @@ extern "C" u32 func_0041084C(u32 param_1,int param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0041084C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" u8 D_006979A0__00410974[] __asm__("D_006979A0");
+extern "C" s32 func_0041035C__00410974(u32) __asm__("func_0041035C");
+extern "C" void *func_00410454__00410974(u32, void *) __asm__("func_00410454");
+extern "C" void func_00411090__00410974(void *) __asm__("func_00411090");
+extern "C" s32 *func_0058B988__00410974(void) __asm__("func_0058B988");
+
+extern "C" void *func_00410974__def(u32 bytes) __asm__("func_00410974");
+extern "C" void *func_00410974__def(u32 bytes) {
+    u8 *av;
+    u32 nb;
+    u8 *victim;
+    u32 max_fast;
+    u32 in_smallbin_range;
+    u32 idx;
+    u8 *unsorted;
+    u32 block;
+    u32 bit;
+    u32 map;
+    u8 *bin;
+
+    av = D_006979A0__00410974;
+
+    if (bytes > 0xFFFFFFDFU) {
+        *func_0058B988__00410974() = 0xC;
+        return 0;
+    }
+
+    if ((u32)(bytes + 0xB) < 0x10U) {
+        nb = 0x10U;
+    } else {
+        nb = (bytes + 0xB) & 0xFFFFFFF8U;
+    }
+
+    max_fast = *(u32 *)(av + 0x0);
+    if ((max_fast & 1U) == 0) {
+        if (max_fast == 0) {
+            func_00411090__00410974(av);
+        }
+        victim = *(u8 **)(av + 0x2C);
+        goto use_top;
+    }
+
+    in_smallbin_range = (nb < 0x100U);
+
+    if (nb <= max_fast) {
+        u8 **fb = (u8 **)(av + ((nb >> 1) - 4));
+        victim = *fb;
+        if (victim != 0) {
+            *fb = *(u8 **)(victim + 0x8);
+            return victim + 0x8;
+        }
+    }
+
+    if (in_smallbin_range) {
+        idx = nb >> 3;
+        bin = av + nb + 0x2C;
+        victim = *(u8 **)(bin + 0xC);
+        if (victim != bin) {
+            u8 *bck = *(u8 **)(victim + 0xC);
+            *(u32 *)(victim + nb + 0x4) |= 1U;
+            *(u8 **)(bin + 0xC) = bck;
+            *(u8 **)(bck + 0x8) = bin;
+            return victim + 0x8;
+        }
+    } else {
+        idx = (u32)func_0041035C__00410974(nb);
+        if ((*(u32 *)(av + 0x0) & 2U) != 0) {
+            func_00411090__00410974(av);
+        }
+    }
+
+    unsorted = av + 0x34;
+    victim = *(u8 **)(av + 0x40);
+    while (victim != unsorted) {
+        u32 size = *(u32 *)(victim + 0x4) & 0xFFFFFFFCU;
+        u8 *bck = *(u8 **)(victim + 0xC);
+
+        if (in_smallbin_range && bck == unsorted && victim == *(u8 **)(av + 0x30) && (u64)size > (u64)nb + 0x10) {
+            u8 *remainder = victim + nb;
+            u32 remainder_size = size - nb;
+            *(u8 **)(bck + 0x8) = remainder;
+            *(u8 **)(av + 0x30) = remainder;
+            *(u8 **)(av + 0x40) = remainder;
+            *(u8 **)(remainder + 0xC) = bck;
+            *(u8 **)(remainder + 0x8) = bck;
+            *(u32 *)(victim + 0x4) = nb | 1U;
+            *(u32 *)(remainder + 0x4) = remainder_size | 1U;
+            *(u32 *)(remainder + remainder_size) = remainder_size;
+            return victim + 0x8;
+        }
+
+        *(u8 **)(av + 0x40) = bck;
+        *(u8 **)(bck + 0x8) = unsorted;
+
+        if (size == nb) {
+            *(u32 *)(victim + nb + 0x4) |= 1U;
+            return victim + 0x8;
+        }
+
+        s32 victim_index;
+        u8 *fwd;
+        if (size < 0x100U) {
+            victim_index = (s32)(size >> 3);
+            bck = av + 0x2C + (victim_index << 3);
+            fwd = *(u8 **)(bck + 0x8);
+        } else {
+            victim_index = func_0041035C__00410974(size);
+            bck = av + 0x2C + (victim_index << 3);
+            fwd = *(u8 **)(bck + 0x8);
+            if (fwd != bck) {
+                u8 *last = *(u8 **)(bck + 0xC);
+                if (size < *(u32 *)(last + 0x4)) {
+                    fwd = bck;
+                    bck = last;
+                } else {
+                    u32 size_inuse = size | 1U;
+                    while (size_inuse < *(u32 *)(fwd + 0x4)) {
+                        fwd = *(u8 **)(fwd + 0x8);
+                    }
+                    bck = *(u8 **)(fwd + 0xC);
+                }
+            }
+        }
+
+        *(u32 *)(av + 0x334 + ((victim_index >> 5) << 2)) |= (1U << (victim_index & 0x1F));
+        *(u8 **)(victim + 0xC) = bck;
+        *(u8 **)(victim + 0x8) = fwd;
+        *(u8 **)(fwd + 0xC) = victim;
+        *(u8 **)(bck + 0x8) = victim;
+
+        victim = *(u8 **)(av + 0x40);
+    }
+
+    if (!in_smallbin_range) {
+        bin = av + 0x2C + (idx << 3);
+        victim = *(u8 **)(bin + 0xC);
+        while (victim != bin) {
+            u32 size = *(u32 *)(victim + 0x4) & 0xFFFFFFFCU;
+            if (size >= nb) {
+                u8 *fwd = *(u8 **)(victim + 0x8);
+                u8 *bck = *(u8 **)(victim + 0xC);
+                u32 remainder_size = size - nb;
+                *(u8 **)(fwd + 0xC) = bck;
+                *(u8 **)(bck + 0x8) = fwd;
+                if (remainder_size < 0x10U) {
+                    *(u32 *)(victim + size + 0x4) |= 1U;
+                    return victim + 0x8;
+                }
+                u8 *remainder = victim + nb;
+                *(u8 **)(unsorted + 0x8) = remainder;
+                *(u8 **)(av + 0x40) = remainder;
+                *(u8 **)(remainder + 0xC) = unsorted;
+                *(u8 **)(remainder + 0x8) = unsorted;
+                *(u32 *)(victim + 0x4) = nb | 1U;
+                *(u32 *)(remainder + 0x4) = remainder_size | 1U;
+                *(u32 *)(remainder + remainder_size) = remainder_size;
+                return victim + 0x8;
+            }
+            victim = *(u8 **)(victim + 0xC);
+        }
+    }
+
+    idx += 1;
+    block = idx >> 5;
+    bit = 1U << (idx & 0x1F);
+    map = *(u32 *)(av + 0x334 + (block << 2));
+    bin = av + 0x2C + (idx << 3);
+
+    for (;;) {
+        if (bit > map || bit == 0) {
+            do {
+                block += 1;
+                if (block >= 3U) {
+                    victim = *(u8 **)(av + 0x2C);
+                    goto use_top;
+                }
+                map = *(u32 *)(av + 0x334 + (block << 2));
+            } while (map == 0);
+            bin = av + 0x2C + (block << 8);
+            bit = 1U;
+        }
+
+        while ((bit & map) == 0) {
+            bit <<= 1;
+            bin += 8;
+        }
+
+        victim = *(u8 **)(bin + 0xC);
+        if (victim == bin) {
+            map &= ~bit;
+            *(u32 *)(av + 0x334 + (block << 2)) = map;
+            bin += 8;
+            bit <<= 1;
+        } else {
+            u8 *bck = *(u8 **)(victim + 0xC);
+            u32 size = *(u32 *)(victim + 0x4) & 0xFFFFFFFCU;
+            *(u8 **)(bin + 0xC) = bck;
+            *(u8 **)(bck + 0x8) = bin;
+            u32 remainder_size = size - nb;
+            if (remainder_size < 0x10U) {
+                *(u32 *)(victim + size + 0x4) |= 1U;
+                return victim + 0x8;
+            }
+            u8 *remainder = victim + nb;
+            *(u8 **)(unsorted + 0x8) = remainder;
+            *(u8 **)(av + 0x40) = remainder;
+            *(u8 **)(remainder + 0xC) = unsorted;
+            *(u8 **)(remainder + 0x8) = unsorted;
+            if (in_smallbin_range) {
+                *(u8 **)(av + 0x30) = remainder;
+            }
+            *(u32 *)(victim + 0x4) = nb | 1U;
+            *(u32 *)(remainder + 0x4) = remainder_size | 1U;
+            *(u32 *)(remainder + remainder_size) = remainder_size;
+            return victim + 0x8;
+        }
+    }
+
+use_top:
+    {
+        u32 size = *(u32 *)(victim + 0x4) & 0xFFFFFFFCU;
+        if ((u64)size < (u64)nb + 0x10) {
+            return func_00410454__00410974(nb, av);
+        }
+        u8 *remainder = victim + nb;
+        u32 remainder_size = size - nb;
+        *(u8 **)(av + 0x2C) = remainder;
+        *(u32 *)(victim + 0x4) = nb | 1U;
+        *(u32 *)(remainder + 0x4) = remainder_size | 1U;
+        return victim + 0x8;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00410974);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.90; ARM 24/24 states, cover 0.31 */
