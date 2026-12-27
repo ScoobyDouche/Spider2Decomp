@@ -282,7 +282,156 @@ INCLUDE_ASM("asm/nonmatchings/cod/002AD394", func_002ADE08);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/002AD394", D_00644168);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00106CC4__002ADF40(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" void func_001C0AB0__002ADF40(void *) __asm__("func_001C0AB0");
+extern "C" u8 * func_001C0AD8__002ADF40(void *) __asm__("func_001C0AD8");
+extern "C" s32 func_0025FB1C__002ADF40(void *, f32) __asm__("func_0025FB1C");
+extern "C" void func_0029AFD4__002ADF40(void *, s32) __asm__("func_0029AFD4");
+extern "C" void func_002ADE08__002ADF40(void *, void *) __asm__("func_002ADE08");
+extern "C" void func_003B239C__002ADF40(void *) __asm__("func_003B239C");
+extern "C" void func_003B23C4__002ADF40(void *, void *) __asm__("func_003B23C4");
+extern "C" void func_003B2608__002ADF40(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 * func_0040FD8C__002ADF40(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0058E6C8__002ADF40(void) __asm__("func_0058E6C8");
+extern "C" u8 D_00644168__002ADF40[] __asm__("D_00644168");
+extern "C" u8 D_00644178__002ADF40[] __asm__("D_00644178");
+extern "C" u8 D_00644190__002ADF40[] __asm__("D_00644190");
+extern "C" u8 D_006441A8__002ADF40[] __asm__("D_006441A8");
+extern "C" u8 D_006441C0__002ADF40[] __asm__("D_006441C0");
+extern "C" u8 D_00683710__002ADF40[] __asm__("D_00683710");
+extern "C" s32 D_005E0DE8__002ADF40 __asm__("D_005E0DE8");
+extern "C" f32 D_006441D0__002ADF40 __asm__("D_006441D0");
+extern "C" f32 D_006441D4__002ADF40 __asm__("D_006441D4");
+extern "C" f32 D_006441D8__002ADF40 __asm__("D_006441D8");
+extern "C" f32 D_006441DC__002ADF40 __asm__("D_006441DC");
+extern "C" f32 D_006441E0__002ADF40 __asm__("D_006441E0");
+extern "C" f32 D_006441E4__002ADF40 __asm__("D_006441E4");
+extern "C" f32 D_006441E8__002ADF40 __asm__("D_006441E8");
+
+static inline u8 *call_002ADF40(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_002ADF40(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_002ADF40(o, at) (*(u8 **)((o) + (at)))
+#define W_002ADF40(o, at) (*(s32 *)((o) + (at)))
+#define F_002ADF40(o, at) (*(f32 *)((o) + (at)))
+#define H_002ADF40(o, at) (*(s16 *)((o) + (at)))
+/* the hero this state belongs to */
+#define HERO_002ADF40 mine_002ADF40(self, 0x60)
+static inline void play_002ADF40(u8 *who, u8 *name, u8 *what, s32 how) {
+    func_003B2608__002ADF40(name, what, 1);
+    func_00106CC4__002ADF40(who, name, 11, how, 0, 0, 0, 0, 1);
+}
+/* is a button held, on a stick that still counts? */
+static inline s32 held_002ADF40(u8 *key, s32 bit) {
+    if (H_002ADF40(key, 0x2A) & 0x10) return 0;
+    return *(u16 *)(key + 0x2A) >> bit & 1;
+}
+static inline s32 same_002ADF40(u8 *a, u8 *b) {
+    u32 i;
+    for (i = 0; i < 4; i++) if (((s64 *)a)[i] != ((s64 *)b)[i]) return 0;
+    return 1;
+}
+/* gets ready to tie somebody up with web */
+extern "C" void func_002ADF40(u8 *self) {
+    u8 name[32] __attribute__((aligned(16)));
+    u8 *o, *web, *from, *mark;
+    s32 i, plain = 1, on;
+    f32 k;
+
+    func_001C0AB0__002ADF40(self);
+    self[0x143] = 0;
+    F_002ADF40(self, 0x154) = D_006441D0__002ADF40;
+    k = (f32)func_0058E6C8__002ADF40() * D_006441D4__002ADF40;
+    k = k - D_006441D0__002ADF40;
+    k = k * D_006441D8__002ADF40;
+    F_002ADF40(self, 0x158) = k + D_006441DC__002ADF40;
+    W_002ADF40(self, 0x160) = 0;
+    for (i = 0; i < 4; i++) {
+        W_002ADF40(self, 0xAC + i * 4) = 0;
+        W_002ADF40(self, 0x9C + i * 4) = 0;
+        W_002ADF40(self, 0xBC + i * 4) = 0;
+        self[0x147 + i] = 0;
+        self[0x13A + i] = 0;
+        W_002ADF40(self, 0xCC + i * 4) = 0;
+        o = func_0040FD8C__002ADF40(self + 0x2C + i * 4);
+        if (o != 0) {
+            if (call_002ADF40(o, 0x208) != 0) {
+                from = call_002ADF40(HERO_002ADF40, 0x280);
+                if (from == call_002ADF40(o, 0x210)) {
+                    u8 *who = HERO_002ADF40, *vt = P_002ADF40(who, 0);
+                    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x2B4))(who + H_002ADF40(vt, 0x2B0), 1, 1);
+                }
+            }
+            func_002ADE08__002ADF40(self, o);
+        } else W_002ADF40(self, 0x2C + i * 4) = 0;
+        W_002ADF40(self, 0xE8 + i * 16) = W_002ADF40(self, 0xE4 + i * 16);
+    }
+    W_002ADF40(self, 0x15C) = 0;
+    if (W_002ADF40(P_002ADF40(HERO_002ADF40, 0x44), 0xC) == 3) {
+        web = P_002ADF40(HERO_002ADF40, 0x44);
+        P_002ADF40(self, 0x40) = web;
+        func_0029AFD4__002ADF40(web, 1);
+    } else W_002ADF40(self, 0x40) = 0;
+    if (D_005E0DE8__002ADF40 == 0) {
+        func_003B239C__002ADF40(D_00683710__002ADF40);
+        func_003B2608__002ADF40(D_00683710__002ADF40, D_00644168__002ADF40, 47);
+        D_005E0DE8__002ADF40 = 1;
+    }
+    mark = 0;
+    if (func_001C0AD8__002ADF40(self) != 0) {
+        from = func_001C0AD8__002ADF40(self) + 0x20;
+        func_003B239C__002ADF40(name);
+        if (from != name) func_003B23C4__002ADF40(name, from);
+        if (same_002ADF40(name, D_00683710__002ADF40)) mark = func_001C0AD8__002ADF40(self);
+    }
+    P_002ADF40(self, 0x44) = mark;
+    self[0x146] = 0;
+    web = P_002ADF40(self, 0x40);
+    if (web != 0) {
+        i = W_002ADF40(web, 0x18C4);
+        if (i == 3) {
+            play_002ADF40(HERO_002ADF40, name, D_00644178__002ADF40, 0xA01);
+            plain = 0;
+        } else if (i >= 3 && i < 6) {
+            play_002ADF40(HERO_002ADF40, name, D_00644190__002ADF40, 0x201);
+            plain = 0;
+        }
+    }
+    if (plain) {
+        o = HERO_002ADF40;
+        play_002ADF40(o, name, W_002ADF40(HERO_002ADF40, 0x18) & 0x1000000 ? D_006441A8__002ADF40 : D_006441C0__002ADF40, 0xA01);
+        self[0x146] = 1;
+    }
+    self[0x13E] = 0;
+    W_002ADF40(self, 0x134) = 0;
+    W_002ADF40(self, 0x48) = 0;
+    web = P_002ADF40(self, 0x40);
+    on = 1;
+    if (web != 0 && func_0025FB1C__002ADF40(web, D_006441E0__002ADF40) != 0 && !(F_002ADF40(P_002ADF40(self, 0x40), 0x1A70) <= D_006441E4__002ADF40)) on = 0;
+    self[0x13F] = on;
+    self[0x142] = 0;
+    if (!held_002ADF40(P_002ADF40(self, 0x50), 0)) self[0x140] = 1;
+    W_002ADF40(self, 0x3C) = 0;
+    self[0x144] = 0;
+    self[0x145] = 0;
+    F_002ADF40(self, 0x60) = D_006441E8__002ADF40;
+    W_002ADF40(self, 0x64) = 0;
+    self[0x14B] = held_002ADF40(P_002ADF40(self, 0x58), 1);
+    self[0x14C] = held_002ADF40(P_002ADF40(self, 0x54), 1);
+    W_002ADF40(self, 0x150) = 0;
+    self[0x14D] = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002AD394", func_002ADF40);
+#endif
 
 /* ghidra */
 typedef void code(...);

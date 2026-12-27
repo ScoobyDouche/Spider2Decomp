@@ -1,7 +1,147 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.62 (structured inputs) */
+extern "C" u8 * func_00108C30__0017E3F0(void *, s32) __asm__("func_00108C30");
+extern "C" f32 func_001757AC__0017E3F0(void *) __asm__("func_001757AC");
+extern "C" s32 func_00176D60__0017E3F0(void *) __asm__("func_00176D60");
+extern "C" s32 func_002F8A14__0017E3F0(void *, void *, s32, s32, void *, void *, s32, void *, void *) __asm__("func_002F8A14");
+extern "C" s32 func_00302E54__0017E3F0(void *) __asm__("func_00302E54");
+extern "C" void func_003B2608__0017E3F0(void *, void *, s32) __asm__("func_003B2608");
+extern "C" s32 func_003BABC0__0017E3F0(void *) __asm__("func_003BABC0");
+extern "C" f32 func_00584030__0017E3F0(f32) __asm__("func_00584030");
+extern "C" s32 func_0058E6C8__0017E3F0(void) __asm__("func_0058E6C8");
+extern "C" u8 D_00628E68__0017E3F0[] __asm__("D_00628E68");
+extern "C" u8 *D_005DFA54__0017E3F0 __asm__("D_005DFA54");
+extern "C" u8 *D_005DF978__0017E3F0 __asm__("D_005DF978");
+extern "C" s32 D_005DF97C__0017E3F0 __asm__("D_005DF97C");
+extern "C" s32 D_005DF990__0017E3F0 __asm__("D_005DF990");
+extern "C" s32 D_005DF9BC__0017E3F0 __asm__("D_005DF9BC");
+extern "C" f32 D_00681590__0017E3F0 __asm__("D_00681590");
+extern "C" f32 D_0062AFC0__0017E3F0 __asm__("D_0062AFC0");
+extern "C" f32 D_0062AFC4__0017E3F0 __asm__("D_0062AFC4");
+extern "C" f32 D_0062AFC8__0017E3F0 __asm__("D_0062AFC8");
+extern "C" f32 D_0062AFCC__0017E3F0 __asm__("D_0062AFCC");
+extern "C" f32 D_0062AFD0__0017E3F0 __asm__("D_0062AFD0");
+extern "C" f32 D_0062AFD4__0017E3F0 __asm__("D_0062AFD4");
+extern "C" f32 D_0062AFD8__0017E3F0 __asm__("D_0062AFD8");
+extern "C" f32 D_0062AFDC__0017E3F0 __asm__("D_0062AFDC");
+extern "C" f32 D_0062AFE0__0017E3F0 __asm__("D_0062AFE0");
+extern "C" f32 D_0062AFE4__0017E3F0 __asm__("D_0062AFE4");
+extern "C" f32 D_0062AFE8__0017E3F0 __asm__("D_0062AFE8");
+extern "C" f32 D_0062AFEC__0017E3F0 __asm__("D_0062AFEC");
+extern "C" f32 D_0062AFF0__0017E3F0 __asm__("D_0062AFF0");
+
+static inline u8 *call_0017E3F0(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline void put_0017E3F0(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_0017E3F0(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_0017E3F0(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_0017E3F0(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+#define P_0017E3F0(o, at) (*(u8 **)((o) + (at)))
+#define W_0017E3F0(o, at) (*(s32 *)((o) + (at)))
+#define F_0017E3F0(o, at) (*(f32 *)((o) + (at)))
+struct Work_0017E3F0 { f32 d[4], e[4], g[4]; u8 name[32]; };
+struct Near_0017E3F0 { f32 at[3]; u8 *owner; s32 taken; };
+/* the hero: who it is, and where */
+#define HERO_0017E3F0 D_005DFA54__0017E3F0
+#define WHO_0017E3F0 (*(u8 **)HERO_0017E3F0)
+static inline void from_0017E3F0(f32 *to, f32 *at) {
+    f32 len;
+    sub_0017E3F0(to, at, (f32 *)(HERO_0017E3F0 + 4));
+    len = dot_0017E3F0(to, to);
+    if (D_0062AFE0__0017E3F0 < len) times_0017E3F0(to, to, EE_RSQRT(D_0062AFD8__0017E3F0, len));
+}
+/* he is right beside it, and free to be pushed away from it */
+static inline s32 free_0017E3F0(u8 *self) {
+    u8 *o;
+    if (!(D_0062AFD8__0017E3F0 <= func_001757AC__0017E3F0(self))) return 0;
+    o = func_00108C30__0017E3F0(call_0017E3F0(WHO_0017E3F0, 0x210), 0x39);
+    if (o == 0 || *(s8 *)(o + 0x7CF) != 0) return 0;
+    if (func_00302E54__0017E3F0(call_0017E3F0(WHO_0017E3F0, 0x230)) != 0) return 1;
+    return W_0017E3F0(P_0017E3F0(call_0017E3F0(WHO_0017E3F0, 0x210), 0x4C), 0x14) == 0x2A;
+}
+/* does the flash at `at` reach anything in front of it? */
+extern "C" s32 func_0017E3F0(u8 *self, u8 *at) {
+    Work_0017E3F0 f __attribute__((aligned(16)));
+    f32 *pos = (f32 *)(at + 8), reach, near, len, k, y;
+    s32 hit = 0, sure, i;
+    Near_0017E3F0 *n;
+    u8 *who;
+
+    if (!(*(u16 *)(self + 0x110) & 1)) return 0;
+    sub_0017E3F0(f.d, (f32 *)(HERO_0017E3F0 + 0x14), pos);
+    len = f.d[0] * f.d[0] + f.d[2] * f.d[2];
+    if (D_0062AFC0__0017E3F0 < len) return 0;
+    sure = func_00176D60__0017E3F0(self);
+    if (D_005DF9BC__0017E3F0 == 0) return 0;
+    near = D_0062AFC4__0017E3F0;
+    reach = *(s8 *)(self + 0x96) != 0 ? D_0062AFCC__0017E3F0 : D_0062AFC8__0017E3F0;
+    if (D_005DF990__0017E3F0 == 0) {
+        D_00681590__0017E3F0 = func_00584030__0017E3F0(D_0062AFD0__0017E3F0);
+        D_005DF990__0017E3F0 = 1;
+    }
+    for (i = 0; i < D_005DF97C__0017E3F0; i++) {
+        n = (Near_0017E3F0 *)D_005DF978__0017E3F0 + i;
+        sub_0017E3F0(f.d, n->at, pos);
+        len = dot_0017E3F0(f.d, f.d);
+        if (!(len <= reach) || !(D_0062AFD4__0017E3F0 < len)) continue;
+        len = EE_SQRT(len);
+        k = EE_DIV(D_0062AFD8__0017E3F0, len);
+        times_0017E3F0(f.d, f.d, k);
+        if (!(D_00681590__0017E3F0 < dot_0017E3F0((f32 *)(at + 0x14), f.d))) continue;
+        if (n->taken != 0) hit = 1;
+        else {
+            if (sure == 0) hit = 1;
+            n->owner[0xE3] = 1;
+        }
+        if (i == 0) near = len;
+    }
+    if (*(s8 *)(self + 0x96) != 0 && 0.0f <= near && near <= D_0062AFDC__0017E3F0 && free_0017E3F0(self)) {
+        from_0017E3F0(f.e, pos);
+        put_0017E3F0(f.d, f.e);
+        from_0017E3F0(f.g, pos);
+        y = f.g[1] + D_0062AFE4__0017E3F0;
+        f.e[0] = f.g[0] * D_0062AFDC__0017E3F0;
+        f.e[1] = y * D_0062AFDC__0017E3F0;
+        f.e[2] = f.g[2] * D_0062AFDC__0017E3F0;
+        who = call_0017E3F0(WHO_0017E3F0, 0x220);
+        func_003B2608__0017E3F0(f.name, D_00628E68__0017E3F0, 1);
+        func_002F8A14__0017E3F0(who, P_0017E3F0(at, 4), 5, 6, pos, f.d, 0, f.name, f.e);
+    }
+    if (hit != 0 && F_0017E3F0(self, 0xD8) <= 0.0f) {
+        k = (f32)func_0058E6C8__0017E3F0() * D_0062AFE8__0017E3F0;
+        k = k - D_0062AFD8__0017E3F0;
+        k = k * D_0062AFEC__0017E3F0;
+        F_0017E3F0(self, 0xD0) = k + D_0062AFF0__0017E3F0;
+        if (func_003BABC0__0017E3F0(self + 0x114) == 0) {
+            F_0017E3F0(self, 0xD8) = 0.0f;
+            *(u16 *)(self + 0x110) |= 4;
+        }
+    }
+    return hit;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0017E3F0", func_0017E3F0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 141/141 seeds, cover 1.00 */

@@ -723,7 +723,128 @@ block_38:
 INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020CC60);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" s32 func_001C12CC__0020D210(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" s32 func_00304E0C__0020D210(void *, void *, s32, s32, s32) __asm__("func_00304E0C");
+extern "C" void func_003B2608__0020D210(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_00457A7C__0020D210(void *) __asm__("func_00457A7C");
+extern "C" void func_00457AB0__0020D210(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__0020D210(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E14__0020D210(void *, void *) __asm__("func_00457E14");
+extern "C" void func_004583F4__0020D210(void *, void *, void *) __asm__("func_004583F4");
+extern "C" s32 func_0058E6C8__0020D210(void) __asm__("func_0058E6C8");
+extern "C" u8 D_00638DB8__0020D210[] __asm__("D_00638DB8");
+extern "C" u8 D_00638DC0__0020D210[] __asm__("D_00638DC0");
+extern "C" u8 D_00638DC8__0020D210[] __asm__("D_00638DC8");
+extern "C" u8 D_00638DD0__0020D210[] __asm__("D_00638DD0");
+extern "C" u8 D_00638DE8__0020D210[] __asm__("D_00638DE8");
+extern "C" f32 D_00638DF0__0020D210 __asm__("D_00638DF0");
+extern "C" f32 D_00638DF4__0020D210 __asm__("D_00638DF4");
+extern "C" f32 D_00638DF8__0020D210 __asm__("D_00638DF8");
+extern "C" f32 D_00638DFC__0020D210 __asm__("D_00638DFC");
+extern "C" f32 D_00638E00__0020D210 __asm__("D_00638E00");
+extern "C" f32 D_00638E04__0020D210 __asm__("D_00638E04");
+extern "C" f32 D_00638E08__0020D210 __asm__("D_00638E08");
+
+static inline u8 *call_0020D210(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_0020D210(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_0020D210(o, at) (*(u8 **)((o) + (at)))
+#define W_0020D210(o, at) (*(s32 *)((o) + (at)))
+#define F_0020D210(o, at) (*(f32 *)((o) + (at)))
+struct Text_0020D210 { s32 w[4]; };
+struct Work_0020D210 { Text_0020D210 a, b; u8 name[32]; };
+#define LEFT_0020D210 0x80
+#define RIGHT_0020D210 0x8C
+#define FRONT_0020D210 0x98
+#define BACK_0020D210 0xA4
+static inline void name_0020D210(Work_0020D210 *f, u8 *to, void *base, u8 *end) {
+    func_004583F4__0020D210(&f->a, base, end);
+    func_00457E14__0020D210(to, &f->a);
+    func_00457DD0__0020D210(&f->a, 2);
+}
+static inline s32 has_0020D210(Work_0020D210 *f, u8 *who, u8 *text) {
+    func_003B2608__0020D210(f->name, P_0020D210(text, 0), 1);
+    return func_00304E0C__0020D210(who, f->name, 0, 0, 0) != 0;
+}
+static inline f32 chance_0020D210(void) { return (f32)func_0058E6C8__0020D210() * D_00638DF0__0020D210; }
+/* picks which way to dodge, out of the moves it has, and starts it */
+extern "C" void func_0020D210(u8 *self, u32 way, s32 b0, s32 b1, s32 b3, void *base, s32 fresh, s32 num) {
+    Work_0020D210 f __attribute__((aligned(16)));
+    s32 left, right, front, back, to;
+    u8 *who;
+    f32 x;
+
+    if (fresh != 0) {
+        name_0020D210(&f, self + LEFT_0020D210, base, D_00638DB8__0020D210);
+        name_0020D210(&f, self + RIGHT_0020D210, base, D_00638DC0__0020D210);
+        name_0020D210(&f, self + FRONT_0020D210, base, D_00638DC8__0020D210);
+        name_0020D210(&f, self + BACK_0020D210, base, D_00638DD0__0020D210);
+    }
+    func_00457A7C__0020D210(&f.a);
+    left = right = front = back = 1;
+    func_00457AB0__0020D210(&f.b, D_00638DE8__0020D210, -1);
+    if (call_0020D210(mine_0020D210(self, 0x68), 0x248) != 0) {
+        who = call_0020D210(mine_0020D210(self, 0x68), 0x250);
+        left = has_0020D210(&f, who, self + LEFT_0020D210);
+        right = has_0020D210(&f, who, self + RIGHT_0020D210);
+        front = has_0020D210(&f, who, self + FRONT_0020D210);
+        back = has_0020D210(&f, who, self + BACK_0020D210);
+    }
+    switch (way) {
+    case 0: to = LEFT_0020D210; break;
+    case 1: to = RIGHT_0020D210; break;
+    case 2: to = FRONT_0020D210; break;
+    case 3: to = BACK_0020D210; break;
+    case 4:
+        if (left && chance_0020D210() < D_00638DF4__0020D210) to = LEFT_0020D210;
+        else to = right ? RIGHT_0020D210 : LEFT_0020D210;
+        break;
+    case 5:
+        if (front && chance_0020D210() < D_00638DF4__0020D210) to = FRONT_0020D210;
+        else to = back ? BACK_0020D210 : FRONT_0020D210;
+        break;
+    case 6:
+    case 7:
+        x = chance_0020D210();
+        if (left && x <= D_00638DF8__0020D210) to = LEFT_0020D210;
+        else if (right && x <= D_00638DFC__0020D210) to = RIGHT_0020D210;
+        else if (way == 6 ? back : front) to = way == 6 ? BACK_0020D210 : FRONT_0020D210;
+        else if (left) to = LEFT_0020D210;
+        else if (right) to = RIGHT_0020D210;
+        else to = way == 6 ? BACK_0020D210 : FRONT_0020D210;
+        break;
+    default:
+        x = chance_0020D210();
+        if (left && x <= D_00638E00__0020D210) to = LEFT_0020D210;
+        else if (right && x <= D_00638DF4__0020D210) to = RIGHT_0020D210;
+        else if (front && x <= D_00638E04__0020D210) to = FRONT_0020D210;
+        else if (back) to = BACK_0020D210;
+        else if (front) to = FRONT_0020D210;
+        else if (left) to = LEFT_0020D210;
+        else if (right) to = RIGHT_0020D210;
+        else to = BACK_0020D210;
+        break;
+    }
+    func_00457E14__0020D210(&f.a, self + to);
+    func_001C12CC__0020D210(self, &f.a, 9, &f.b, 0, 0, 1, D_00638E08__0020D210, 1, 0);
+    self[0xB0] = b0 != 0;
+    self[0xB1] = b1 != 0;
+    self[0xB3] = b3 != 0;
+    W_0020D210(self, 0x78) = num;
+    func_00457DD0__0020D210(&f.b, 2);
+    func_00457DD0__0020D210(&f.a, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002097A0", func_0020D210);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 449/449 seeds, cover 0.98; arm 24/24 states, cover 0.44 */
