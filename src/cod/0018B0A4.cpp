@@ -254,7 +254,134 @@ extern "C" void func_0018BEFC(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018BEFC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 * func_00183D3C__0018C38C(void *, void *, void *, s32) __asm__("func_00183D3C");
+extern "C" void func_0018C938__0018C38C(void *, s32, s32) __asm__("func_0018C938");
+extern "C" void func_0018E864__0018C38C(void *, void *) __asm__("func_0018E864");
+extern "C" void func_0030AD58__0018C38C(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0044EE30__0018C38C(void *, s32) __asm__("func_0044EE30");
+extern "C" u8 * func_0044F01C__0018C38C(void *, void *) __asm__("func_0044F01C");
+extern "C" u8 * func_0044F0CC__0018C38C(void *, s32) __asm__("func_0044F0CC");
+extern "C" u8 * func_00452C9C__0018C38C(void *, s32) __asm__("func_00452C9C");
+extern "C" void func_00453A34__0018C38C(f32 *, void *) __asm__("func_00453A34");
+extern "C" s32 func_0058E6C8__0018C38C(void) __asm__("func_0058E6C8");
+extern "C" f32 D_0062B6DC__0018C38C __asm__("D_0062B6DC");
+extern "C" f32 D_0062B6E0__0018C38C __asm__("D_0062B6E0");
+extern "C" f32 D_0062B6E4__0018C38C __asm__("D_0062B6E4");
+extern "C" f32 D_0062B6E8__0018C38C __asm__("D_0062B6E8");
+
+static inline u8 *call_0018C38C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_0018C38C(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_0018C38C(o, at) (*(u8 **)((o) + (at)))
+#define W_0018C38C(o, at) (*(s32 *)((o) + (at)))
+#define F_0018C38C(o, at) (*(f32 *)((o) + (at)))
+/* the way the body faces */
+static inline f32 *facing_0018C38C(u8 *self) {
+    u8 *o = mine_0018C38C(self, 0x68);
+    if (W_0018C38C(o, 8) & 0x10000000)
+        func_0030AD58__0018C38C(o);
+    return (f32 *)(P_0018C38C(o, 0x30) + 0x20);
+}
+/* at the end of a street: picks the next one, by chance to either side, and goes over to its nearer end
+   when that is close and, for a turn across, ahead */
+extern "C" void func_0018C38C(u8 *self, u8 *where) {
+    f32 *at = (f32 *)(where + 8), *f, *near;
+    f32 p[3], q[3], r[3], first[3], last[3], dir[3], x, y, z, a, b, len, one;
+    u8 *way, *node, *next, *other, *e;
+    s32 n, ok;
+
+    f = facing_0018C38C(self);
+    dir[0] = f[0]; dir[1] = f[1]; dir[2] = f[2];
+    way = P_0018C38C(self, 0x58);
+    if (way == 0 || !func_0044EE30__0018C38C(way, W_0018C38C(self, 0x60))) {
+        func_0018C938__0018C38C(self, 0x40001, 1);
+        return;
+    }
+    node = func_0044F0CC__0018C38C(way, 1);
+    func_00453A34__0018C38C(p, node);
+    x = p[0] - at[0]; y = p[1] - at[1]; z = p[2] - at[2];
+    if (dir[0] * x + dir[1] * y + dir[2] * z <= 0.0f)
+        node = func_0044F0CC__0018C38C(way, 0);
+    n = func_0058E6C8__0018C38C() % 2 + 1;
+    self[0xE4] = n == 2;
+    next = func_00183D3C__0018C38C(self, way, node, n);
+    P_0018C38C(self, 0x5C) = next;
+    if (next == 0 || !func_0044EE30__0018C38C(next, W_0018C38C(self, 0x60))) {
+        func_0018C938__0018C38C(self, 0x40001, 1);
+        W_0018C38C(self, 0x5C) = 0;
+        return;
+    }
+    node = func_0044F0CC__0018C38C(P_0018C38C(self, 0x5C), 1);
+    other = func_0044F0CC__0018C38C(P_0018C38C(self, 0x5C), 0);
+    if (node == 0) {
+        node = other;
+    } else if (other != 0) {
+        func_00453A34__0018C38C(q, node);
+        x = q[0] - at[0]; y = q[1] - at[1]; z = q[2] - at[2];
+        a = x * x + y * y + z * z;
+        func_00453A34__0018C38C(r, other);
+        x = r[0] - at[0]; y = r[1] - at[1]; z = r[2] - at[2];
+        b = x * x + y * y + z * z;
+        if (!(a < b))
+            node = other;
+    }
+    if (node == 0) {
+        func_0018C938__0018C38C(self, 0x40001, 1);
+        return;
+    }
+    e = func_00452C9C__0018C38C(node, func_0044F01C__0018C38C(*(s8 *)(self + 0xE4) != 0 ? P_0018C38C(self, 0x5C) : P_0018C38C(self, 0x58), node)[0x14]);
+    if (e == 0)
+        return;
+    W_0018C38C(self, 0xC4) = W_0018C38C(e, 0x38);
+    next = P_0018C38C(self, 0x5C);
+    n = W_0018C38C(next, 4);
+    f = (f32 *)(P_0018C38C(next, 0) + (n > 0 ? 0 : n - 1) * 12);
+    first[0] = f[0]; first[1] = f[1]; first[2] = f[2];
+    x = at[0] - first[0]; y = at[1] - first[1]; z = at[2] - first[2];
+    a = x * x + y * y + z * z;
+    f = (f32 *)(P_0018C38C(next, 0) + n * 12 - 12);
+    last[0] = f[0]; last[1] = f[1]; last[2] = f[2];
+    x = at[0] - last[0]; y = at[1] - last[1]; z = at[2] - last[2];
+    b = x * x + y * y + z * z;
+    near = a < b ? first : last;
+    x = near[0] - at[0]; y = near[1] - at[1]; z = near[2] - at[2];
+    len = x * x + y * y + z * z;
+    ok = 1;
+    if (*(s8 *)(self + 0xE4) != 0) {
+        if (D_0062B6DC__0018C38C < len) {
+            one = EE_DIV(D_0062B6E0__0018C38C, EE_SQRT(len));
+            x = x * one; y = y * one; z = z * one;
+        }
+        f = facing_0018C38C(self);
+        if (f[0] * x + f[1] * y + f[2] * z < D_0062B6E4__0018C38C)
+            ok = 0;
+    }
+    if (ok) {
+        next = P_0018C38C(self, 0x5C);
+        if (len <= D_0062B6E8__0018C38C) {
+            W_0018C38C(self, 0x98) = b <= a ? W_0018C38C(next, 4) - 2 : 1;
+            func_0018E864__0018C38C(self, next);
+            func_0018C938__0018C38C(self, 0x8000, 1);
+            return;
+        }
+        if (W_0018C38C(next, 8) < 15) {
+            func_0018C938__0018C38C(self, 0x4001, 1);
+            return;
+        }
+    }
+    W_0018C38C(self, 0x5C) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0018B0A4", func_0018C38C);
+#endif
 
 extern "C" M2C_UNK func_00189160__0018C938(void *, M2C_UNK) __asm__("func_00189160");
 

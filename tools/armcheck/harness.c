@@ -12,7 +12,7 @@
  *
  *   harness BASE.bin SEEDS.bin OUT.bin      (TARGET is the function, -DTARGET=func_X)
  *
- * SEEDS.bin: u32 count, then per state: u32 ints[12] (8 regs + 4 EE stack args), u32 floats[16], u32 npages,
+ * SEEDS.bin: u32 count, then per state: u32 ints[NINTS] (8 regs + the EE's stack args), u32 floats[16], u32 npages,
  *   {u32 addr, u8[4096]}*, u32 ncalls, {u32 v0, u32 f0, u32 nscr, {u32 addr, u32 len, u8[len]}*}*
  * OUT.bin per state: u32 status, fault_addr, fault_pc, r0, s0, u32 nlog, entries, u32 npages, {u32 addr, u8[4096]}*
  *   entry: u32 kind=0, pc, lr, r[4], stack[8], s[16], 12 x {u32 class, u32 len, u8[len]}
@@ -38,6 +38,18 @@
 typedef uint32_t u32;
 typedef uint8_t u8;
 
+#ifndef NINTS
+#define NINTS 12
+#endif
+#if NINTS == 16
+#define ARG_BYTES "48"
+#define MORE_ARGS "ldr r0, [r5, #48]\nstr r0, [sp, #32]\nldr r0, [r5, #52]\nstr r0, [sp, #36]\n" \
+                  "ldr r0, [r5, #56]\nstr r0, [sp, #40]\nldr r0, [r5, #60]\nstr r0, [sp, #44]\n"
+#else
+#define ARG_BYTES "32"
+#define MORE_ARGS ""
+#endif
+
 extern void TARGET(void);
 void tramp(void *fn, const u32 *ints, const u32 *flts, u32 *out);
 __asm__(".text\n.arm\n.global tramp\ntramp:\n"
@@ -45,11 +57,12 @@ __asm__(".text\n.arm\n.global tramp\ntramp:\n"
         "mov r4, r0\nmov r5, r1\nmov r6, r3\n"
         "mov r8, sp\nldr r7, =new_sp\nldr sp, [r7]\n"
         "vldmia r2, {s0-s15}\n"
-        "sub sp, sp, #32\n"            /* args 5-12 on ARM's stack (AAPCS: 4-byte slots) */
+        "sub sp, sp, #" ARG_BYTES "\n"            /* args 5 on, on ARM's stack (AAPCS: 4-byte slots) */
         "ldr r0, [r5, #16]\nstr r0, [sp]\nldr r0, [r5, #20]\nstr r0, [sp, #4]\n"
         "ldr r0, [r5, #24]\nstr r0, [sp, #8]\nldr r0, [r5, #28]\nstr r0, [sp, #12]\n"
         "ldr r0, [r5, #32]\nstr r0, [sp, #16]\nldr r0, [r5, #36]\nstr r0, [sp, #20]\n"
         "ldr r0, [r5, #40]\nstr r0, [sp, #24]\nldr r0, [r5, #44]\nstr r0, [sp, #28]\n"
+        MORE_ARGS
         "ldm r5, {r0-r3}\n"
         "blx r4\n"
         "mov sp, r8\n"
@@ -222,8 +235,8 @@ int main(int argc, char **argv) {
     signal(SIGALRM, on_alarm);
     u32 nstates = rd32(in);
     for (u32 st = 0; st < nstates; st++) {
-        u32 ints[12], flts[16], res[2] = {0, 0};
-        rd(ints, 48, in);
+        u32 ints[NINTS], flts[16], res[2] = {0, 0};
+        rd(ints, 4 * NINTS, in);
         rd(flts, 64, in);
         memcpy(ram, base, len);
         memset(hw, 0, 0x2000000);

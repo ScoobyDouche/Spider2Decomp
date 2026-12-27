@@ -248,6 +248,148 @@ extern "C" void func_0035FAEC(u8 *a0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035FAEC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00360434__0035FBA8(void *, s32, s32) __asm__("func_00360434");
+extern "C" u8 * func_0038D450__0035FBA8(void *, s32) __asm__("func_0038D450");
+extern "C" void func_00457AB0__0035FBA8(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457D84__0035FBA8(void *, s32) __asm__("func_00457D84");
+extern "C" void func_00457DD0__0035FBA8(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457E14__0035FBA8(void *, void *) __asm__("func_00457E14");
+extern "C" void func_00457E60__0035FBA8(void *, void *) __asm__("func_00457E60");
+extern "C" void func_00458338__0035FBA8(void *, void *, void *) __asm__("func_00458338");
+extern "C" void func_004583F4__0035FBA8(void *, void *, void *) __asm__("func_004583F4");
+extern "C" void func_0058C908__0035FBA8(void *, void *, s32) __asm__("func_0058C908");
+extern "C" s32 D_005E244C__0035FBA8 __asm__("D_005E244C");
+extern "C" u8 *D_00608314__0035FBA8 __asm__("D_00608314");
+extern "C" u8 D_00651CD0__0035FBA8[] __asm__("D_00651CD0");
+extern "C" u8 D_00651CE0__0035FBA8[] __asm__("D_00651CE0");
+extern "C" u8 D_00651EF0__0035FBA8[] __asm__("D_00651EF0");
+extern "C" u8 D_00652030__0035FBA8[] __asm__("D_00652030");
+extern "C" u8 D_00652048__0035FBA8[] __asm__("D_00652048");
+extern "C" f32 D_006539C8__0035FBA8 __asm__("D_006539C8");
+extern "C" f32 D_006539CC__0035FBA8 __asm__("D_006539CC");
+extern "C" f32 D_006539D0__0035FBA8 __asm__("D_006539D0");
+extern "C" f32 D_006539D4__0035FBA8 __asm__("D_006539D4");
+extern "C" f32 D_006539D8__0035FBA8 __asm__("D_006539D8");
+#define P_0035FBA8(o, at) (*(u8 **)((o) + (at)))
+#define W_0035FBA8(o, at) (*(s32 *)((o) + (at)))
+#define F_0035FBA8(o, at) (*(f32 *)((o) + (at)))
+struct Text_0035FBA8 { s32 w[4]; };
+/* `to' = `a' followed by the next digit of a number that has been moved up by it */
+static inline void digit_0035FBA8(Text_0035FBA8 *to, Text_0035FBA8 *a, Text_0035FBA8 *digit, f32 n) {
+    func_00457D84__0035FBA8(digit, (s32)n % 10);
+    func_00458338__0035FBA8(to, a, digit);
+}
+static inline u8 *words_0035FBA8(s32 id) { return func_0038D450__0035FBA8(P_0035FBA8(D_00608314__0035FBA8, 0x100), id); }
+static inline void print_0035FBA8(u8 *slot, s32 id, s32 n) {
+    u8 line[0xE0] __attribute__((aligned(16)));
+    func_0058C908__0035FBA8(line, words_0035FBA8(id), n);
+    func_00457E60__0035FBA8(slot, line);
+}
+static inline void drop_0035FBA8(Text_0035FBA8 *t) { func_00457DD0__0035FBA8(t, 2); }
+/* writes how far a goal has come, after its kind and the language; 1 when that is far enough */
+extern "C" s32 func_0035FBA8(u8 *self, u8 *goal, s32 line) {
+    s32 metric = D_005E244C__0035FBA8 != 0, n = (s32)*(f32 *)P_0035FBA8(goal, 0xC), all;
+    u8 *point = (u32)(D_005E244C__0035FBA8 - 3) < 3 ? D_00651CD0__0035FBA8 : D_00652048__0035FBA8;
+    u8 *slot = self + (line * 12 + 0x38F4), *unit;
+    f32 f;
+
+    switch (W_0035FBA8(goal, 8)) {
+    case 0: {
+        Text_0035FBA8 t;
+        func_00457D84__0035FBA8(&t, n);
+        func_00457E14__0035FBA8(slot, &t);
+        drop_0035FBA8(&t);
+        break;
+    }
+    case 1: {
+        Text_0035FBA8 t, a, b, c, d;
+        all = (s32)*(f32 *)P_0035FBA8(goal, 0x10);
+        func_00457D84__0035FBA8(&b, n);
+        func_00457AB0__0035FBA8(&c, D_00652030__0035FBA8, -1);
+        func_00458338__0035FBA8(&a, &b, &c);
+        func_00457D84__0035FBA8(&d, all);
+        func_00458338__0035FBA8(&t, &a, &d);
+        func_00457E14__0035FBA8(slot, &t);
+        drop_0035FBA8(&t); drop_0035FBA8(&d); drop_0035FBA8(&a); drop_0035FBA8(&c); drop_0035FBA8(&b);
+        return !(n < all);
+    }
+    case 2:
+        print_0035FBA8(slot, 0x10, n);
+        return !(n < (s32)*(f32 *)P_0035FBA8(goal, 0x10));
+    case 3:
+        func_00457E60__0035FBA8(slot, words_0035FBA8(n != 0 ? 0x55 : 0x56));
+        return n != 0;
+    case 4:
+        func_00360434__0035FBA8(self, n, line);
+        break;
+    case 5:
+        print_0035FBA8(slot, 0x57, n);
+        break;
+    case 6:
+        func_00457E60__0035FBA8(slot, P_0035FBA8(goal, 0x14));
+        break;
+    case 7:
+        if (metric)
+            print_0035FBA8(slot, 0x59, (s32)((f32)n * D_006539C8__0035FBA8));
+        else
+            print_0035FBA8(slot, 0x58, n);
+        break;
+    case 8:
+        if (metric)
+            print_0035FBA8(slot, 0x5B, (s32)((f32)n * D_006539CC__0035FBA8));
+        else
+            print_0035FBA8(slot, 0x5A, n);
+        break;
+    case 9: {
+        Text_0035FBA8 t, two, one, whole, number, d1, d2;
+        f = *(f32 *)P_0035FBA8(goal, 0xC);
+        func_00457D84__0035FBA8(&number, n);
+        func_004583F4__0035FBA8(&whole, &number, point);
+        digit_0035FBA8(&one, &whole, &d1, f * D_006539D0__0035FBA8);
+        digit_0035FBA8(&two, &one, &d2, f * D_006539D4__0035FBA8);
+        func_004583F4__0035FBA8(&t, &two, D_00651EF0__0035FBA8);
+        func_00457E14__0035FBA8(slot, &t);
+        drop_0035FBA8(&t); drop_0035FBA8(&two); drop_0035FBA8(&d2); drop_0035FBA8(&one); drop_0035FBA8(&d1); drop_0035FBA8(&whole); drop_0035FBA8(&number);
+        break;
+    }
+    case 10: {
+        Text_0035FBA8 t, four, three, two, one, whole, number, d1, d2, d3, last;
+        f = *(f32 *)P_0035FBA8(goal, 0xC);
+        unit = words_0035FBA8(0x5C);
+        if (metric)
+            f = f * D_006539C8__0035FBA8;
+        func_00457D84__0035FBA8(&number, (s32)f);
+        func_004583F4__0035FBA8(&whole, &number, point);
+        digit_0035FBA8(&one, &whole, &d1, f * D_006539D0__0035FBA8);
+        digit_0035FBA8(&two, &one, &d2, f * D_006539D4__0035FBA8);
+        digit_0035FBA8(&three, &two, &d3, f * D_006539D8__0035FBA8);
+        func_004583F4__0035FBA8(&four, &three, D_00651CE0__0035FBA8);
+        func_00457AB0__0035FBA8(&last, unit, -1);
+        func_00458338__0035FBA8(&t, &four, &last);
+        func_00457E14__0035FBA8(slot, &t);
+        drop_0035FBA8(&t); drop_0035FBA8(&last); drop_0035FBA8(&four); drop_0035FBA8(&three); drop_0035FBA8(&d3); drop_0035FBA8(&two); drop_0035FBA8(&d2);
+        drop_0035FBA8(&one); drop_0035FBA8(&d1); drop_0035FBA8(&whole); drop_0035FBA8(&number);
+        break;
+    }
+    case 11: {
+        Text_0035FBA8 t, two, one, whole, number, d1, d2, d3;
+        f = *(f32 *)P_0035FBA8(goal, 0xC);
+        func_00457D84__0035FBA8(&number, n);
+        func_004583F4__0035FBA8(&whole, &number, point);
+        digit_0035FBA8(&one, &whole, &d1, f * D_006539D0__0035FBA8);
+        digit_0035FBA8(&two, &one, &d2, f * D_006539D4__0035FBA8);
+        digit_0035FBA8(&t, &two, &d3, f * D_006539D8__0035FBA8);
+        func_00457E14__0035FBA8(slot, &t);
+        drop_0035FBA8(&t); drop_0035FBA8(&d3); drop_0035FBA8(&two); drop_0035FBA8(&d2); drop_0035FBA8(&one); drop_0035FBA8(&d1); drop_0035FBA8(&whole); drop_0035FBA8(&number);
+        break;
+    }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0035F488", func_0035FBA8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0035F488", D_00653A10);

@@ -6534,7 +6534,139 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679988);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679990);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" f32 D_00679A40__00504EDC __asm__("D_00679A40");
+
+extern "C" void func_00504EDC(u8 *out, u8 *src, u8 *dst, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 flag, s32 mask, s32 srcFmt, s32 dstFmt)
+{
+    volatile union {
+        f32 f;
+        u32 u;
+    } bits;
+    volatile u8 *regs = (volatile u8 *)0x70000438;
+    volatile u8 *data = (volatile u8 *)0x700004B8;
+    u8 *volatile *cursor = (u8 *volatile *)out;
+    u8 *p;
+    u8 *base;
+    u32 width;
+    u32 n;
+    u32 addr;
+    s32 tw;
+    s32 th;
+    u64 value;
+    s32 i;
+    u32 status;
+
+    width = *(u16 *)(src + 0x5E);
+    n = width - 1;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    n++;
+    bits.f = (f32)(s32)n;
+    if ((s32)n < 0)
+        bits.f += D_00679A40__00504EDC;
+    tw = (s32)((bits.u >> 23) & 0xFF) - 0x7E;
+
+    n = (u32)*(u16 *)(src + 0x60) - 1;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    n++;
+    bits.f = (f32)(s32)n;
+    if ((s32)n < 0)
+        bits.f += D_00679A40__00504EDC;
+    th = (s32)((bits.u >> 23) & 0xFF) - 0x7E;
+
+    base = *(u8 **)(src + 0x3C);
+    addr = *(u32 *)(src + 0x14);
+    addr += *(u16 *)(base + 0x04);
+    regs[0] = 6;
+
+    value = (u64)addr;
+    value |= (u64)(width >> 6) << 14;
+    value |= (u64)(u32)srcFmt << 20;
+    value |= (u64)(s64)tw << 26;
+    value |= (u64)(s64)th << 30;
+    value |= (u64)3 << 34;
+    *(volatile u32 *)(data + 0x00) = (u32)value;
+    *(volatile u32 *)(data + 0x04) = (u32)(value >> 32);
+
+    base = *(u8 **)(dst + 0x3C);
+    addr = *(u16 *)(base + 0x04);
+    width = *(u16 *)(dst + 0x5E);
+    addr += *(u32 *)(dst + 0x14);
+    regs[1] = 0x4C;
+
+    value = (u64)(addr >> 5);
+    value |= (u64)(width >> 6) << 16;
+    value |= (u64)(u32)dstFmt << 24;
+    value |= (u64)(u32)mask << 32;
+    *(volatile u32 *)(data + 0x08) = (u32)value;
+    *(volatile u32 *)(data + 0x0C) = (u32)(value >> 32);
+
+    p = *cursor;
+    *(volatile u32 *)p = 0x62024096;
+    p += 4;
+    *cursor = p;
+
+    for (i = 0; i < 2; i++) {
+        *(volatile u8 *)p = regs[i];
+        p++;
+    }
+
+    p = (u8 *)(((u32)p + 3) & 0xFFFFFFFCu);
+    *cursor = p;
+    *(volatile u32 *)(p + 0x00) = 0x20000000;
+    *cursor = p + 0x04;
+    *(volatile u32 *)(p + 0x04) = 0xF0F0F0F0u;
+    *cursor = p + 0x08;
+    *(volatile u32 *)(p + 0x08) = 0x74020096;
+    *cursor = p + 0x0C;
+
+    for (i = 0; i < 4; i++) {
+        p = *cursor;
+        *(volatile u32 *)p = *(volatile u32 *)(data + i * 4);
+        *cursor = p + 4;
+    }
+
+    p = *cursor;
+    *(volatile u32 *)p = 0x6C020098;
+    p += 4;
+    *cursor = p;
+    *(volatile s32 *)(p + 0x00) = a3;
+    *(volatile s32 *)(*cursor + 0x04) = a4;
+    *(volatile s32 *)(*cursor + 0x08) = a5;
+    *(volatile s32 *)(*cursor + 0x0C) = a6;
+    *(volatile s32 *)(*cursor + 0x10) = a7;
+    *(volatile s32 *)(*cursor + 0x14) = a8;
+    *(volatile s32 *)(*cursor + 0x18) = flag ? 0x80 : 0;
+    *(volatile s32 *)(*cursor + 0x1C) = flag ? 0 : 0x80;
+
+    p = *cursor;
+    *cursor = p + 0x20;
+    *(volatile u32 *)(p + 0x20) = 0x64010014;
+    *(volatile s32 *)(p + 0x28) = 0x96;
+    *(volatile u32 *)(p + 0x2C) = 0x14000000;
+    *(volatile s32 *)(p + 0x24) = 0;
+    *(volatile u32 *)(p + 0x30) = 0x11000000;
+    *cursor = p + 0x34;
+    *(volatile u32 *)(p + 0x34) = 0x11000000;
+    *cursor = p + 0x38;
+
+    status = *(volatile u32 *)0x700003D0;
+    status &= (u32)-5;
+    status &= (u32)-0x81;
+    *(volatile u32 *)0x700003D0 = status;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00504EDC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005052D4);
 

@@ -48,6 +48,7 @@ CC = "arm-linux-gnueabihf-gcc"
 FLAGS = ["-O2", "-fno-pic", "-fno-pie", "-w", "-fwrapv", "-fno-strict-aliasing", "-fsigned-char", "-fpermissive", "-marm",
          "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-ffp-contract=off", "-DSM2_PORT", "-DNON_MATCHING"]   # as port/vita/build.sh
 CACHE = ROOT / "build/armcheck"
+NINTS = 16               # integer arguments the harness hands over: $a0-$t3 and 8 stack slots (harness.c -DNINTS)
 MODES = [(), ("POINTER_ARGS",), ("POINTER_ARGS", "POINTER_HEAP"),
          ("POINTER_ARGS", "POINTER_HEAP", "REPAIR"), ("POINTER_ARGS", "POINTER_HEAP", "REPAIR", "TIGHT_HEAP"),
          ("MIXED_ARGS", "POINTER_HEAP"), ("MIXED_ARGS", "POINTER_HEAP", "REPAIR"),
@@ -271,7 +272,7 @@ def build(name, cpp, wd):
     # (no _FORTIFY_SOURCE: its siglongjmp check aborts on a jump from the function's
     # own stack back to main's, which sits below it)
     Path(wd, "vu0_port.inc").write_text(vu0_inc())
-    r = subprocess.run([CC, *FLAGS, "-I", wd, "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=0", f"-DTARGET={name}", "-c", str(ROOT / "tools/armcheck/harness.c"),
+    r = subprocess.run([CC, *FLAGS, "-I", wd, "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=0", f"-DTARGET={name}", f"-DNINTS={NINTS}", "-c", str(ROOT / "tools/armcheck/harness.c"),
                         "-o", os.path.join(wd, "h.o")], capture_output=True, text=True)
     if r.returncode:
         return None, "harness compile: " + r.stderr[-300:]
@@ -399,10 +400,10 @@ def _run_init(self, *a, **k):
     # $a0-$t3, then the EE's stack args (9th+: 8-byte slots from the caller's $sp)
     sp = self.cpu.gpr[29] & M32
     st = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i)[0] if sp + 8 * i + 4 <= len(self.cpu.ram) else 0
-          for i in range(4)]
+          for i in range(NINTS - 8)]
     self._armcheck_args = [self.cpu.gpr[r] & M32 for r in range(4, 12)] + st
     stv = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i + 4)[0] if sp + 8 * i + 8 <= len(self.cpu.ram) else 0
-           for i in range(4)]
+           for i in range(NINTS - 8)]
     self._armcheck_hi = [(self.cpu.gpr[r] >> 32) & M32 for r in range(4, 12)] + stv
     self._armcheck_fargs = [self.cpu.fpr[12 + i] & M32 for i in range(8)]
 
@@ -437,9 +438,9 @@ def arm_layout(name, cpp):
         else:
             out.append(("lo", ee))
         ee += 1
-    while ee < 12 and len(out) < 12:                 # the rest as they come (unused, or the original's leftovers)
+    while ee < NINTS and len(out) < NINTS:                 # the rest as they come (unused, or the original's leftovers)
         out.append(("lo", ee)); ee += 1
-    return out[:12]
+    return out[:NINTS]
 
 
 def write_seeds(path, sts, base):
@@ -448,10 +449,10 @@ def write_seeds(path, sts, base):
         for s in sts:
             ints = s["ints"]
             if s.get("layout"):
-                his = s.get("his") or [0] * 12
+                his = s.get("his") or [0] * NINTS
                 ints = [0 if x is None else (s["ints"][x[1]] if x[0] == "lo" else his[x[1]]) for x in s["layout"]]
-                ints += [0] * (12 - len(ints))
-            f.write(struct.pack("<12I", *ints))
+                ints += [0] * (NINTS - len(ints))
+            f.write(struct.pack(f"<{NINTS}I", *ints))
             fl = (s["floats"] + [0] * 16)[:16]
             f.write(struct.pack("<16I", *fl))
             ps = list(pages(s["init"], base))

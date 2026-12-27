@@ -1,7 +1,137 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.89 (structured inputs) */
+extern "C" void func_00178678__00177EBC(void *, void *, s32, s32, s32) __asm__("func_00178678");
+extern "C" s32 func_003244C0__00177EBC(void *, void *, s32) __asm__("func_003244C0");
+extern "C" void func_003B239C__00177EBC(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00177EBC(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 * func_0040FE40__00177EBC(void *) __asm__("func_0040FE40");
+extern "C" s32 func_0058E6C8__00177EBC(void) __asm__("func_0058E6C8");
+extern "C" f32 D_0062AE38__00177EBC __asm__("D_0062AE38");
+extern "C" f32 D_0062AE3C__00177EBC __asm__("D_0062AE3C");
+extern "C" f32 D_0062AE40__00177EBC __asm__("D_0062AE40");
+extern "C" f32 D_0062AE44__00177EBC __asm__("D_0062AE44");
+extern "C" u8 D_0062AC80__00177EBC[] __asm__("D_0062AC80");
+extern "C" u8 D_0062AC88__00177EBC[] __asm__("D_0062AC88");
+extern "C" u8 D_0062AC90__00177EBC[] __asm__("D_0062AC90");
+extern "C" u8 D_0062ACA0__00177EBC[] __asm__("D_0062ACA0");
+extern "C" u8 D_0062ACB0__00177EBC[] __asm__("D_0062ACB0");
+extern "C" u8 D_0062ACC0__00177EBC[] __asm__("D_0062ACC0");
+extern "C" u8 D_0062ACC8__00177EBC[] __asm__("D_0062ACC8");
+extern "C" u8 D_0062ACD0__00177EBC[] __asm__("D_0062ACD0");
+extern "C" u8 D_0062ACD8__00177EBC[] __asm__("D_0062ACD8");
+extern "C" s32 D_00681BC8__00177EBC[] __asm__("D_00681BC8"), D_00681C00__00177EBC[] __asm__("D_00681C00");
+
+static inline u8 *call_00177EBC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_00177EBC(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_00177EBC(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_00177EBC(o, at) (*(u8 **)((o) + (at)))
+#define W_00177EBC(o, at) (*(s32 *)((o) + (at)))
+#define F_00177EBC(o, at) (*(f32 *)((o) + (at)))
+static inline s32 has_00177EBC(u8 *who, u8 *part, u8 *name) {
+    func_003B239C__00177EBC(name);
+    func_003B2608__00177EBC(name, part, 0x2C);
+    return func_003244C0__00177EBC(who, name, 1) != 0;
+}
+/* gives a passer-by its looks: a colour for each part it has, and which hair and clothes show */
+extern "C" void func_00177EBC(u8 *self) {
+    u8 name[32] __attribute__((aligned(16)));
+    u8 *o, *vt, *who;
+    s32 key, suit = 0, coat = 0, c, n;
+
+    if (!(*(u16 *)(self + 0x110) & 8))
+        return;
+    with_00177EBC(mine_00177EBC(self, 0x68), 0x300, 1);
+    o = mine_00177EBC(self, 0x68);
+    vt = P_00177EBC(o, 0);
+    ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x64))(o + *(s16 *)(vt + 0x60), 0x4000, 1);
+    if (call_00177EBC(mine_00177EBC(self, 0x68), 0xB8)) {
+        key = W_00177EBC(P_00177EBC(mine_00177EBC(self, 0x68), 0xD0), 0x24);
+        who = func_0040FE40__00177EBC(&key);
+        if (who != 0) {
+            suit = has_00177EBC(who, D_0062AC90__00177EBC, name);
+            coat = has_00177EBC(who, D_0062ACD8__00177EBC, name);
+        }
+    } else if (W_00177EBC(mine_00177EBC(self, 0x68), 4) & 4) {
+        suit = has_00177EBC(mine_00177EBC(self, 0x68), D_0062AC90__00177EBC, name);
+        coat = has_00177EBC(mine_00177EBC(self, 0x68), D_0062ACD8__00177EBC, name);
+    }
+    self[0xAC] = coat;
+    if (suit) {
+        c = D_00681BC8__00177EBC[func_0058E6C8__00177EBC() % 13];
+        func_00178678__00177EBC(self, D_0062AC90__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACB0__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062AC80__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062AC88__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACC0__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACC8__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACD0__00177EBC, c, 0, 1);
+        if (((f32)func_0058E6C8__00177EBC() * D_0062AE38__00177EBC - D_0062AE3C__00177EBC) * D_0062AE40__00177EBC + D_0062AE40__00177EBC < D_0062AE44__00177EBC) {
+            self[0xAD] = 1;
+            self[0xAE] = 0;
+            self[0xAF] = 0;
+            func_00178678__00177EBC(self, D_0062AC90__00177EBC, -1, 1, 1);
+            func_00178678__00177EBC(self, D_0062ACB0__00177EBC, -1, 1, 1);
+            func_00178678__00177EBC(self, D_0062ACC0__00177EBC, -1, 1, 1);
+            func_00178678__00177EBC(self, D_0062ACC0__00177EBC, -1, 0, 0);
+            func_00178678__00177EBC(self, D_0062AC80__00177EBC, -1, 1, 1);
+            func_00178678__00177EBC(self, D_0062AC80__00177EBC, -1, 0, 0);
+            return;
+        }
+        self[0xAE] = func_0058E6C8__00177EBC() % 2;
+        self[0xAF] = func_0058E6C8__00177EBC() % 3;
+        if (self[0xAF] == 0)
+            func_00178678__00177EBC(self, D_0062ACC0__00177EBC, c, 1, 1);
+        else if (self[0xAF] == 1)
+            func_00178678__00177EBC(self, D_0062ACC8__00177EBC, c, 1, 1);
+        else if (self[0xAF] == 2)
+            func_00178678__00177EBC(self, D_0062ACD0__00177EBC, c, 1, 1);
+    } else if (coat) {
+        c = D_00681C00__00177EBC[func_0058E6C8__00177EBC() % 5];
+        func_00178678__00177EBC(self, D_0062AC80__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062AC88__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACC0__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACC8__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACD0__00177EBC, c, 0, 1);
+        func_00178678__00177EBC(self, D_0062ACD8__00177EBC, c, 0, 1);
+        n = func_0058E6C8__00177EBC() % 20;
+        if (n == 0) {
+            self[0xAF] = 2;
+            func_00178678__00177EBC(self, D_0062ACD0__00177EBC, D_00681BC8__00177EBC[func_0058E6C8__00177EBC() % 13], 1, 1);
+        } else if (n < 3) {
+            self[0xAF] = 3;
+            func_00178678__00177EBC(self, D_0062ACD8__00177EBC, -1, 1, 1);
+        } else if (n < 11) {
+            self[0xAF] = 0;
+            func_00178678__00177EBC(self, D_0062ACC0__00177EBC, c, 1, 1);
+        } else {
+            self[0xAF] = 1;
+            func_00178678__00177EBC(self, D_0062ACC8__00177EBC, c, 1, 1);
+        }
+        self[0xAE] = func_0058E6C8__00177EBC() % 2;
+    } else {
+        self[0xAF] = 0;
+        self[0xAE] = 0;
+        func_00178678__00177EBC(self, D_0062ACA0__00177EBC, D_00681BC8__00177EBC[func_0058E6C8__00177EBC() % 13], 1, 1);
+        return;
+    }
+    func_00178678__00177EBC(self, self[0xAE] == 0 ? D_0062AC80__00177EBC : D_0062AC88__00177EBC, c, 1, 1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00177EBC", func_00177EBC);
+#endif
 
 extern "C" M2C_UNK func_0031B400__00178678(void **, void *, s32) __asm__("func_0031B400");
 extern "C" M2C_UNK func_0031B468__00178678(void **, void *, s32) __asm__("func_0031B468");
