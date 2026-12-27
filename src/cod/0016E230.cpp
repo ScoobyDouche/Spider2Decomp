@@ -1,6 +1,166 @@
 #include "common.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 1556/1556 seeds, cover 0.88; arm 24/24 states, cover 0.04 (drafted by LLM) */
+extern "C" u8 D_00628E68__0016E230[] __asm__("D_00628E68");
+extern "C" u8 D_0062AA00__0016E230[] __asm__("D_0062AA00");
+extern "C" u8 D_0062AA10__0016E230[] __asm__("D_0062AA10");
+extern "C" u8 D_0062AA18__0016E230[] __asm__("D_0062AA18");
+extern "C" u8 D_0062AA20__0016E230[] __asm__("D_0062AA20");
+extern "C" u8 D_0062AA30__0016E230[] __asm__("D_0062AA30");
+extern "C" u8 D_0062AA40__0016E230[] __asm__("D_0062AA40");
+extern "C" s32 *func_00304E0C__0016E230(void *, void *, s32, s32, s32) __asm__("func_00304E0C");
+extern "C" void func_003B2608__0016E230(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_00457AB0__0016E230(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void *func_00457CF8__0016E230(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__0016E230(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00457E14__0016E230(void *, void *) __asm__("func_00457E14");
+extern "C" s32 func_00457FF4__0016E230(void *, void *) __asm__("func_00457FF4");
+extern "C" s32 func_00458338__0016E230(void *, void *, void *) __asm__("func_00458338");
+extern "C" s32 func_0058C4C0__0016E230(s32, void *, s32) __asm__("func_0058C4C0");
+
+extern "C" u8 *func_0016E230(u8 *out, u8 *self, s32 kind, u8 *previous, s32 usePrefix, s32 running, u8 *suffix)
+{
+    u8 frame[0x70] __attribute__((aligned(16)));
+    u8 *name = frame;
+    u8 *base = frame + 0x10;
+    u8 *temp = frame + 0x20;
+    u8 *prefix = frame + 0x30;
+    u8 *obj;
+    u8 *vt;
+    u8 *manager;
+    u8 *key;
+    u8 *part;
+    s32 entry;
+    s32 launch;
+    s32 tryRun;
+    s32 order;
+    s32 count;
+    s32 i;
+    s32 choice;
+
+    *(u8 **)(frame + 0x60) = previous;
+    *(s32 *)(frame + 0x64) = usePrefix;
+    *(s32 *)(frame + 0x68) = running;
+    *(u8 **)(frame + 0x6C) = suffix;
+
+    if (!self)
+        goto empty;
+
+    obj = *(u8 **)(self + 0x04);
+    vt = *(u8 **)obj;
+    if (!((s32 (*)(void *))*(u32 *)(vt + 0x24C))
+        (obj + *(s16 *)(vt + 0x248)))
+        goto empty;
+
+    obj = *(u8 **)(self + 0x04);
+    vt = *(u8 **)obj;
+    manager = ((u8 *(*)(void *))*(u32 *)(vt + 0x254))
+        (obj + *(s16 *)(vt + 0x250));
+
+    func_00457AB0__0016E230(name, D_00628E68__0016E230, -1);
+
+    if ((u32)kind >= 5)
+        goto fallback;
+
+    entry = *(s32 *)(D_0062AA40__0016E230 + kind * 4);
+    if (entry == 0x0016E2F0) {
+        launch = 1;
+        func_00457AB0__0016E230(base, D_0062AA00__0016E230, -1);
+    } else if (entry == 0x0016E6C4) {
+        launch = 0;
+        func_00457AB0__0016E230(base, kind == 2 ? D_0062AA20__0016E230 : D_0062AA30__0016E230, -1);
+    } else {
+        goto fallback;
+    }
+
+    func_00457FF4__0016E230(base, *(u8 **)(frame + 0x6C));
+
+    if (launch ||
+        func_0058C4C0__0016E230(*(s32 *)*(u8 **)(frame + 0x60), D_00628E68__0016E230, 0x400) == 0) {
+        if (*(s32 *)(frame + 0x64)) {
+            tryRun = *(s32 *)(frame + 0x68);
+            if (!tryRun) {
+                obj = *(u8 **)(self + 0x44);
+                if (obj) {
+                    vt = *(u8 **)(obj + 0x150);
+                    tryRun = ((s32 (*)(void *))*(u32 *)(vt + 0x214))
+                        (obj + *(s16 *)(vt + 0x210));
+                }
+            }
+
+            if (tryRun) {
+                order = 0x86;
+                count = 4;
+            } else {
+                order = 0x21;
+                count = 3;
+            }
+        } else {
+            order = 0x24;
+            count = 3;
+        }
+    } else if (func_0058C4C0__0016E230(*(s32 *)*(u8 **)(frame + 0x60), D_0062AA10__0016E230, 4) == 0) {
+        order = 0x06;
+        count = 3;
+    } else if (func_0058C4C0__0016E230(*(s32 *)*(u8 **)(frame + 0x60), D_0062AA18__0016E230, 5) == 0) {
+        order = 0x21;
+        count = 3;
+    } else {
+        order = 0x24;
+        count = 3;
+    }
+
+    for (i = 0; i < count; i++) {
+        choice = order & 3;
+        order >>= 2;
+
+        if (choice) {
+            part = choice == 2 ? D_0062AA10__0016E230 : D_0062AA18__0016E230;
+            func_00457AB0__0016E230(prefix, part, -1);
+            func_00458338__0016E230(temp, prefix, base);
+            func_00457E14__0016E230(name, temp);
+            func_00457DD0__0016E230(temp, 2);
+            func_00457DD0__0016E230(prefix, 2);
+        } else {
+            func_00457E14__0016E230(name, base);
+        }
+
+        key = temp;
+        if (launch && count == 4 && i == 0)
+            key = frame + 0x40;
+
+        func_003B2608__0016E230(key, *(s32 *)name, 1);
+        if (func_00304E0C__0016E230(manager, key, 0, 0, 0)) {
+            func_00457CF8__0016E230(out, name);
+            goto success;
+        }
+    }
+
+    func_00457DD0__0016E230(base, 2);
+
+fallback:
+    if (func_0058C4C0__0016E230(*(s32 *)*(u8 **)(frame + 0x6C), D_00628E68__0016E230, 0x400)) {
+        func_00457AB0__0016E230(base, D_00628E68__0016E230, -1);
+        func_0016E230(out, self, kind, *(u8 **)(frame + 0x60),
+                      *(s32 *)(frame + 0x64), *(s32 *)(frame + 0x68), base);
+    } else {
+        func_00457DD0__0016E230(name, 2);
+        goto empty;
+    }
+
+success:
+    func_00457DD0__0016E230(base, 2);
+    func_00457DD0__0016E230(name, 2);
+    return out;
+
+empty:
+    func_00457AB0__0016E230(out, D_00628E68__0016E230, -1);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0016E230", func_0016E230);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 96/96 seeds, cover 1.00 */
