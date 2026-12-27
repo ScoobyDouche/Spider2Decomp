@@ -516,7 +516,149 @@ extern "C" void func_00363614(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00363614);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_00608314__003637A0 __asm__("D_00608314");
+extern "C" s32 func_0038D478__003637A0(void *, s32) __asm__("func_0038D478");
+extern "C" s32 func_00457AB0__003637A0(void *, s32, s32) __asm__("func_00457AB0");
+extern "C" void *func_00457D84__003637A0(void *, void *) __asm__("func_00457D84");
+
+extern "C" void func_003637A0__def(void *arg) __asm__("func_003637A0");
+extern "C" void func_003637A0__def(void *arg)
+{
+    struct Frame {
+        f32 pos[4];
+        s32 index[2];
+        u8 *items;
+        u8 *labels;
+        u8 *values;
+    } frame;
+    u8 *p = (u8 *)arg;
+    u8 *obj;
+    u8 *vt;
+    u8 *base;
+    u8 *basevt;
+    u8 *adjusted;
+    u8 *entry;
+    u8 *item;
+    u8 *label;
+    u8 *value;
+    s32 i;
+    s32 pass;
+    s32 count;
+    s32 result;
+    f32 offset;
+    f32 x;
+    f32 y;
+
+    frame.items = p + 0xD0;
+    frame.labels = p + 0x114;
+    frame.values = p + 0x138;
+
+    for (i = 0; i < 9; i++) {
+        obj = *(u8 **)(frame.items + i * 4 + 0x44);
+        vt = *(u8 **)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), i < *(s32 *)(p + 0x160));
+
+        obj = *(u8 **)(frame.items + i * 4 + 0x68);
+        vt = *(u8 **)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x1E4))(
+            obj + *(s16 *)(vt + 0x1E0), i < *(s32 *)(p + 0x160));
+
+        obj = *(u8 **)(frame.items + i * 4);
+        vt = *(u8 **)(obj + 0x4C);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x9C))(
+            obj + *(s16 *)(vt + 0x98), i < *(s32 *)(p + 0x160));
+    }
+
+    count = 0;
+    for (pass = 0; pass < 2; pass++) {
+        frame.index[pass] = 0;
+
+        if (pass != 0) {
+            obj = *(u8 **)(p + 0xFC);
+            base = *(u8 **)(p + 0xF8);
+            vt = *(u8 **)(obj + 0x4C);
+            basevt = *(u8 **)(base + 0x4C);
+            adjusted = obj + *(s16 *)(vt + 0x108);
+            y = ((f32 (*)(void *))*(u32 *)(basevt + 0x194))(
+                base + *(s16 *)(basevt + 0x190));
+            ((void (*)(void *, f32))*(u32 *)(vt + 0x10C))(
+                adjusted, y + (f32)((count + 2) * 20));
+        }
+
+        entry = p + 0x60;
+        while (frame.index[pass] < *(s32 *)(p + 0x160)) {
+            if ((*(s8 *)(entry + 8) != 0) == pass) {
+                label = frame.labels + count * 4;
+                value = frame.values + count * 4;
+                item = frame.items + count * 4;
+
+                result = func_0038D478__003637A0(
+                    *(void **)(D_00608314__003637A0 + 0x100), *(s32 *)entry);
+                func_00457AB0__003637A0(&frame, result, -1);
+
+                obj = *(u8 **)label;
+                vt = *(u8 **)(obj + 0x4C);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(
+                    obj + *(s16 *)(vt + 0xF0), &frame);
+
+                func_00457D84__003637A0(&frame, *(void **)(entry + 4));
+
+                obj = *(u8 **)value;
+                vt = *(u8 **)(obj + 0x4C);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0xF4))(
+                    obj + *(s16 *)(vt + 0xF0), &frame);
+
+                base = *(u8 **)(p + 0x10C);
+                obj = *(u8 **)label;
+                basevt = *(u8 **)(base + 0x4C);
+                vt = *(u8 **)(obj + 0x4C);
+                adjusted = obj + *(s16 *)(vt + 0x108);
+                y = ((f32 (*)(void *))*(u32 *)(basevt + 0x194))(
+                    base + *(s16 *)(basevt + 0x190));
+                offset = (f32)((count + 1 + pass) * 20);
+                count++;
+                ((void (*)(void *, f32))*(u32 *)(vt + 0x10C))(
+                    adjusted, y + offset);
+
+                base = *(u8 **)(p + 0x10C);
+                obj = *(u8 **)value;
+                basevt = *(u8 **)(base + 0x4C);
+                vt = *(u8 **)(obj + 0x4C);
+                adjusted = obj + *(s16 *)(vt + 0x108);
+                y = ((f32 (*)(void *))*(u32 *)(basevt + 0x194))(
+                    base + *(s16 *)(basevt + 0x190));
+                ((void (*)(void *, f32))*(u32 *)(vt + 0x10C))(
+                    adjusted, y + offset);
+
+                obj = *(u8 **)item;
+                vt = *(u8 **)(obj + 0x4C);
+                x = ((f32 (*)(void *))*(u32 *)(vt + 0x15C))(
+                    obj + *(s16 *)(vt + 0x158));
+
+                obj = *(u8 **)(p + 0xF4);
+                vt = *(u8 **)(obj + 0x4C);
+                y = ((f32 (*)(void *))*(u32 *)(vt + 0x164))(
+                    obj + *(s16 *)(vt + 0x160));
+
+                frame.pos[0] = x;
+                frame.pos[1] = y + offset;
+                obj = *(u8 **)item;
+                vt = *(u8 **)(obj + 0x4C);
+                ((void (*)(void *, void *))*(u32 *)(vt + 0x134))(
+                    obj + *(s16 *)(vt + 0x130), &frame);
+            }
+
+            entry += 0xC;
+            frame.index[pass]++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_003637A0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003626B4", func_00363C70);
 

@@ -210,7 +210,137 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0049E484", D_006728B8);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0049E484", D_006728C8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_00672888__0049E714[] __asm__("D_00672888");
+extern "C" u8 D_00672898__0049E714[] __asm__("D_00672898");
+extern "C" u8 D_006728A8__0049E714[] __asm__("D_006728A8");
+extern "C" u8 D_006728B8__0049E714[] __asm__("D_006728B8");
+extern "C" u8 D_006728C8__0049E714[] __asm__("D_006728C8");
+extern "C" u8 D_006728D8__0049E714[] __asm__("D_006728D8");
+extern "C" s32 D_006093F4__0049E714 __asm__("D_006093F4");
+extern "C" s32 D_006093F8__0049E714 __asm__("D_006093F8");
+extern "C" s32 D_006093FC__0049E714 __asm__("D_006093FC");
+extern "C" s32 D_00609400__0049E714 __asm__("D_00609400");
+extern "C" s32 D_00609404__0049E714 __asm__("D_00609404");
+extern "C" s32 D_00609408__0049E714 __asm__("D_00609408");
+extern "C" u8 D_00609428__0049E714[] __asm__("D_00609428");
+extern "C" u8 *D_00680688__0049E714 __asm__("D_00680688");
+extern "C" u8 *func_003C7F28__0049E714(s32) __asm__("func_003C7F28");
+extern "C" s32 func_005146C8__0049E714(u8 *) __asm__("func_005146C8");
+extern "C" s32 func_0051E42C__0049E714(u8 *, s32) __asm__("func_0051E42C");
+extern "C" s32 func_0058B900__0049E714(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__0049E714(s32) __asm__("func_0058B948");
+extern "C" void func_0058BC8C__0049E714(u8 *, u8 *) __asm__("func_0058BC8C");
+extern "C" void func_0058C0A8__0049E714(u8 *, u8 *) __asm__("func_0058C0A8");
+extern "C" void func_0058C688__0049E714(u8 *, u8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__0049E714(u8 *) __asm__("func_0058F980");
+
+extern "C" void func_0049E714(void)
+{
+    u64 frame[0x24];
+    u8 *base = (u8 *)frame;
+    u8 *buf = base + 0x20;
+    u8 *src;
+    u8 *p;
+    s32 i;
+    s32 j;
+    s32 c;
+    s32 result;
+    u32 hash;
+    u32 rotated;
+
+    for (i = 0; i < 5; i++) {
+        switch (i) {
+        case 0:
+            src = D_00672888__0049E714;
+            break;
+        case 1:
+            src = D_00672898__0049E714;
+            break;
+        case 2:
+            src = D_006728A8__0049E714;
+            break;
+        case 3:
+            src = D_006728B8__0049E714;
+            break;
+        default:
+            src = D_006728C8__0049E714;
+            break;
+        }
+
+        for (j = 3; j >= 0; j--)
+            *(u64 *)(base + j * 8) = 0;
+
+        *(s32 *)base = 0;
+        p = src;
+        while (*(s8 *)p != 0) {
+            hash = (u32)*(s32 *)base;
+            rotated = (hash << 5) | (hash >> 27);
+            if (func_0058B900__0049E714(*(s8 *)p))
+                c = func_0058B948__0049E714(*(s8 *)p);
+            else
+                c = *(s8 *)p;
+            *(s32 *)base = (s32)(rotated ^ (u32)c);
+            p++;
+        }
+
+        func_0058C688__0049E714(base + 4, src, 0x1B);
+        func_0058F980__0049E714(base + 4);
+        result = func_005146C8__0049E714(base);
+
+        switch (i) {
+        case 0:
+            D_006093F4__0049E714 = result;
+            break;
+        case 1:
+            D_006093F8__0049E714 = result;
+            break;
+        case 2:
+            D_006093FC__0049E714 = result;
+            break;
+        case 3:
+            D_00609400__0049E714 = result;
+            break;
+        default:
+            D_00609404__0049E714 = result;
+            break;
+        }
+    }
+
+    D_00680688__0049E714 = func_003C7F28__0049E714(0x90);
+
+    for (i = 0; i < 0x24; i++) {
+        func_0058C0A8__0049E714(buf, *(u8 **)(D_00609428__0049E714 + i * 4));
+        func_0058BC8C__0049E714(buf, D_006728D8__0049E714);
+
+        for (j = 3; j >= 0; j--)
+            *(u64 *)(base + j * 8) = 0;
+
+        *(s32 *)base = 0;
+        p = buf;
+        while (*(s8 *)p != 0) {
+            hash = (u32)*(s32 *)base;
+            rotated = (hash << 5) | (hash >> 27);
+            if (func_0058B900__0049E714(*(s8 *)p))
+                c = func_0058B948__0049E714(*(s8 *)p);
+            else
+                c = *(s8 *)p;
+            *(s32 *)base = (s32)(rotated ^ (u32)c);
+            p++;
+        }
+
+        func_0058C688__0049E714(base + 4, buf, 0x1B);
+        func_0058F980__0049E714(base + 4);
+        result = func_0051E42C__0049E714(base, 1);
+        *(s32 *)(D_00680688__0049E714 + i * 4) = result;
+    }
+
+    D_00609408__0049E714 = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0049E484", func_0049E714);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

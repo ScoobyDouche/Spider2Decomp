@@ -1245,7 +1245,420 @@ block_10:
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044FA08);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 750/750 seeds, cover 1.00; arm 24/24 states, cover 0.49 (drafted by LLM) */
+extern "C" u8 *func_00159B7C__0044FBA8(void *) __asm__("func_00159B7C");
+extern "C" void func_0018CD34__0044FBA8(void *, void *) __asm__("func_0018CD34");
+extern "C" void func_0030AD58__0044FBA8(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_003E7534__0044FBA8(s32, s32) __asm__("func_003E7534");
+extern "C" void func_003FC198__0044FBA8(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__0044FBA8(void *, s32, s32, void *) __asm__("func_003FC2C8");
+extern "C" s32 func_004386D8__0044FBA8(void *, void *, void *, void *, f32) __asm__("func_004386D8");
+extern "C" void *func_0058BAD8__0044FBA8(void *, void *, u32) __asm__("func_0058BAD8");
+extern "C" s32 func_0058E6C8__0044FBA8() __asm__("func_0058E6C8");
+extern "C" u8 *D_005DF9C8__0044FBA8 __asm__("D_005DF9C8");
+extern "C" s8 D_005DFA20__0044FBA8 __asm__("D_005DFA20");
+extern "C" s32 D_00608314__0044FBA8 __asm__("D_00608314");
+extern "C" f32 D_0066A490__0044FBA8 __asm__("D_0066A490");
+extern "C" f32 D_0066A494__0044FBA8 __asm__("D_0066A494");
+extern "C" f32 D_0066A498__0044FBA8 __asm__("D_0066A498");
+extern "C" f32 D_0066A49C__0044FBA8 __asm__("D_0066A49C");
+extern "C" f32 D_0066A4A0__0044FBA8 __asm__("D_0066A4A0");
+extern "C" f32 D_0066A4A4__0044FBA8 __asm__("D_0066A4A4");
+extern "C" f32 D_0066A4A8__0044FBA8 __asm__("D_0066A4A8");
+extern "C" f32 D_0066A4AC__0044FBA8 __asm__("D_0066A4AC");
+extern "C" f32 D_0066A4B0__0044FBA8 __asm__("D_0066A4B0");
+extern "C" f32 D_0066A4B4__0044FBA8 __asm__("D_0066A4B4");
+extern "C" u8 D_00698488__0044FBA8[] __asm__("D_00698488");
+extern "C" u8 D_00698498__0044FBA8[] __asm__("D_00698498");
+extern "C" u8 D_006984A8__0044FBA8[] __asm__("D_006984A8");
+
+struct Vec_0044FBA8 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+typedef void (*VFunc_0044FBA8)(void *, void *, void *, void *, s32, s32);
+
+extern "C" void func_0044FBA8(u8 *self, u8 *obj, s32 limit, f32 radius)
+{
+    u8 frame[0x190] __attribute__((aligned(16)));
+    Vec_0044FBA8 &origin = *(Vec_0044FBA8 *)(frame + 0x00);
+    Vec_0044FBA8 &forward = *(Vec_0044FBA8 *)(frame + 0x10);
+    Vec_0044FBA8 &hit0 = *(Vec_0044FBA8 *)(frame + 0x20);
+    Vec_0044FBA8 &hit1 = *(Vec_0044FBA8 *)(frame + 0x2C);
+    Vec_0044FBA8 &a = *(Vec_0044FBA8 *)(frame + 0x40);
+    Vec_0044FBA8 &b = *(Vec_0044FBA8 *)(frame + 0x50);
+    Vec_0044FBA8 &end = *(Vec_0044FBA8 *)(frame + 0x60);
+    Vec_0044FBA8 &start = *(Vec_0044FBA8 *)(frame + 0x70);
+    Vec_0044FBA8 &dir = *(Vec_0044FBA8 *)(frame + 0x80);
+    Vec_0044FBA8 &offset = *(Vec_0044FBA8 *)(frame + 0x90);
+    Vec_0044FBA8 &temp = *(Vec_0044FBA8 *)(frame + 0xA0);
+    Vec_0044FBA8 &side = *(Vec_0044FBA8 *)(frame + 0xB0);
+    Vec_0044FBA8 &pos = *(Vec_0044FBA8 *)(frame + 0xC0);
+    Vec_0044FBA8 &p = *(Vec_0044FBA8 *)(frame + 0xD0);
+    Vec_0044FBA8 &q = *(Vec_0044FBA8 *)(frame + 0xE0);
+    Vec_0044FBA8 &r = *(Vec_0044FBA8 *)(frame + 0xF0);
+    Vec_0044FBA8 &s = *(Vec_0044FBA8 *)(frame + 0x170);
+    u8 *matrix;
+    u8 *other;
+    u8 *points;
+    u8 *pool;
+    u8 *cursor;
+    u8 *next;
+    u8 *finish;
+    u8 *item;
+    u8 *item2;
+    u8 *vt;
+    u8 *query = frame + 0x100;
+    f32 dx, dy, dz;
+    f32 d0, d1;
+    f32 dot;
+    f32 lengthSq;
+    f32 length;
+    f32 inv;
+    f32 epsilon;
+    f32 step;
+    f32 traveled;
+    f32 advance;
+    f32 random;
+    f32 randomScale;
+    f32 one;
+    f32 variation;
+    f32 separation;
+    s32 count;
+    s32 special = 0;
+    s32 used;
+    s32 result;
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000) {
+        func_0030AD58__0044FBA8(obj);
+    }
+
+    matrix = *(u8 **)(obj + 0x30);
+    origin.x = *(f32 *)(matrix + 0x30);
+    origin.y = *(f32 *)(matrix + 0x34);
+    origin.z = *(f32 *)(matrix + 0x38);
+
+    other = func_003E7534__0044FBA8(D_00608314__0044FBA8, 0);
+    if (*(s32 *)(other + 0x08) & 0x10000000) {
+        func_0030AD58__0044FBA8(other);
+    }
+
+    matrix = *(u8 **)(other + 0x30);
+    forward.x = *(f32 *)(matrix + 0x20);
+    forward.y = *(f32 *)(matrix + 0x24);
+    forward.z = *(f32 *)(matrix + 0x28);
+
+    points = *(u8 **)(self + 0x00);
+    a.x = *(f32 *)(points + 0x00);
+    a.y = *(f32 *)(points + 0x04);
+    a.z = *(f32 *)(points + 0x08);
+    b.x = *(f32 *)(points + 0x0C);
+    b.y = *(f32 *)(points + 0x10);
+    b.z = *(f32 *)(points + 0x14);
+
+    dx = a.x - origin.x;
+    dz = a.z - origin.z;
+    d0 = dx * dx + dz * dz;
+    origin.y = a.y;
+
+    dir.x = b.x - origin.x;
+    dir.y = b.y - a.y;
+    dir.z = b.z - origin.z;
+    d1 = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+    *(f32 *)(frame + 0x180) = d0;
+    *(f32 *)(frame + 0x184) = d1;
+
+    if ((d0 < d1 ? d1 : d0) == d0) {
+        end = a;
+    } else {
+        end = b;
+    }
+
+    count = func_004386D8__0044FBA8(&a, &b, &origin, &hit0, radius);
+    if (count >= 2) {
+        dir.x = hit0.x - origin.x;
+        dir.y = hit0.y - origin.y;
+        dir.z = hit0.z - origin.z;
+        dot = forward.x * dir.x + forward.y * dir.y + forward.z * dir.z;
+        if (0.0f < dot) {
+            start = hit0;
+        } else {
+            start = hit1;
+        }
+    } else if (count > 0) {
+        start = hit0;
+    } else {
+        radius = radius * D_0066A490__0044FBA8;
+        count = func_004386D8__0044FBA8(&a, &b, &origin, &hit0, radius);
+        if (count > 0) {
+            dir.x = hit0.x - origin.x;
+            dir.y = hit0.y - origin.y;
+            dir.z = hit0.z - origin.z;
+            dot = forward.x * dir.x + forward.y * dir.y + forward.z * dir.z;
+
+            if (dot < 0.0f) {
+                offset.x = a.x - origin.x;
+                offset.y = a.y - origin.y;
+                offset.z = a.z - origin.z;
+                dot = forward.x * offset.x + forward.y * offset.y + forward.z * offset.z;
+                if (dot < 0.0f) {
+                    end = a;
+                } else {
+                    end = b;
+                }
+                start = hit0;
+                special = 1;
+            } else if (count >= 2) {
+                offset.x = hit1.x - origin.x;
+                offset.y = hit1.y - origin.y;
+                offset.z = hit1.z - origin.z;
+                dot = forward.x * offset.x + forward.y * offset.y + forward.z * offset.z;
+                if (!(dot < 0.0f)) {
+                    return;
+                }
+
+                temp.x = a.x - origin.x;
+                temp.y = a.y - origin.y;
+                temp.z = a.z - origin.z;
+                dot = forward.x * temp.x + forward.y * temp.y + forward.z * temp.z;
+                if (dot < 0.0f) {
+                    end = a;
+                } else {
+                    end = b;
+                }
+                start = hit1;
+                special = 1;
+            } else {
+                return;
+            }
+        } else {
+            start = end;
+        }
+    }
+
+    dir.x = end.x - start.x;
+    dir.y = end.y - start.y;
+    dir.z = end.z - start.z;
+    lengthSq = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+    epsilon = D_0066A494__0044FBA8;
+    length = EE_SQRT(lengthSq);
+    if (epsilon < lengthSq) {
+        inv = EE_DIV(D_0066A498__0044FBA8, length);
+        dir.z = dir.z * inv;
+        dir.x = dir.x * inv;
+        dir.y = dir.y * inv;
+    }
+
+    if (*(s32 *)(self + 0x08) > 0) {
+        random = (f32)func_0058E6C8__0044FBA8() * D_0066A49C__0044FBA8;
+        random = random * D_0066A4A0__0044FBA8;
+        start.z = start.z + random * dir.z;
+        start.x = start.x + random * dir.x;
+        start.y = start.y + random * dir.y;
+
+        offset.z = end.z - start.z;
+        offset.x = end.x - start.x;
+        offset.y = end.y - start.y;
+        lengthSq = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+        dir = offset;
+        length = EE_SQRT(lengthSq);
+        if (epsilon < lengthSq) {
+            inv = EE_DIV(D_0066A498__0044FBA8, length);
+            dir.z = dir.z * inv;
+            dir.x = dir.x * inv;
+            dir.y = dir.y * inv;
+        }
+    }
+
+    traveled = 0.0f;
+    if (!special && !(D_0066A4A4__0044FBA8 <= length)) {
+        return;
+    }
+
+    step = EE_DIV(length, (f32)limit);
+    if (step < D_0066A4A8__0044FBA8) {
+        step = D_0066A4A8__0044FBA8;
+    }
+
+    pool = D_005DF9C8__0044FBA8;
+    if (!pool) {
+        return;
+    }
+    cursor = *(u8 **)(pool + 0x00);
+    if (cursor == *(u8 **)(pool + 0x04)) {
+        return;
+    }
+
+    used = 0;
+    *(s32 *)(frame + 0x188) = 1;
+    dx = dir.y * *(f32 *)(D_00698488__0044FBA8 + 0x08) - dir.z * *(f32 *)(D_00698488__0044FBA8 + 0x04);
+    dz = dir.x * *(f32 *)(D_00698488__0044FBA8 + 0x04) - dir.y * *(f32 *)(D_00698488__0044FBA8 + 0x00);
+    dy = dir.z * *(f32 *)(D_00698488__0044FBA8 + 0x00) - dir.x * *(f32 *)(D_00698488__0044FBA8 + 0x08);
+    side.x = dx;
+    offset.x = dx;
+    side.z = dz;
+    offset.z = dz;
+    side.y = dy;
+    offset.y = dy;
+
+    lengthSq = dx * dx + dy * dy + dz * dz;
+    if (D_0066A494__0044FBA8 < lengthSq) {
+        inv = EE_DIV(D_0066A498__0044FBA8, EE_SQRT(lengthSq));
+        offset.z = dz * inv;
+        offset.x = dx * inv;
+        offset.y = dy * inv;
+    }
+    side = offset;
+
+    if (*(s32 *)(self + 0x08) >= 0x13 || limit <= 0 ||
+        cursor == *(u8 **)(D_005DF9C8__0044FBA8 + 0x04) || !(traveled < length)) {
+        return;
+    }
+
+    randomScale = D_0066A4AC__0044FBA8;
+    one = D_0066A498__0044FBA8;
+    variation = D_0066A4B0__0044FBA8;
+    separation = D_0066A4B4__0044FBA8;
+
+    do {
+        advance = 0.0f;
+        if (!*(s32 *)(frame + 0x188)) {
+            random = (f32)func_0058E6C8__0044FBA8() * randomScale;
+            random = random - one;
+            random = random * variation;
+            random = random + one;
+            advance = step * random;
+            if (length < traveled + advance) {
+                return;
+            }
+        }
+
+        offset = side;
+        *(s32 *)(frame + 0x188) = 0;
+        random = (f32)func_0058E6C8__0044FBA8() * randomScale - one;
+        pool = D_005DF9C8__0044FBA8;
+        next = cursor + 0x04;
+
+        q.x = advance * dir.x;
+        q.y = advance * dir.y;
+        q.z = advance * dir.z;
+        p.x = start.x + q.x;
+        p.y = start.y + q.y;
+        p.z = start.z + q.z;
+        offset.z = offset.z * random;
+        offset.y = offset.y * random;
+        offset.x = offset.x * random;
+        pos.x = p.x + offset.x;
+        pos.y = p.y + offset.y;
+        pos.z = p.z + offset.z;
+
+        finish = *(u8 **)(pool + 0x04);
+        item = *(u8 **)(cursor + 0x00);
+        if (next != finish) {
+            func_0058BAD8__0044FBA8(cursor, next, (u32)finish - (u32)next);
+        }
+        *(u8 **)(pool + 0x04) = *(u8 **)(pool + 0x04) - 0x04;
+
+        random = (f32)func_0058E6C8__0044FBA8() * D_0066A49C__0044FBA8;
+        if (random < variation && D_005DFA20__0044FBA8 != 0 && used < limit - 2) {
+            p = pos;
+            r = dir;
+            vt = *(u8 **)(item + 0x10);
+            ((VFunc_0044FBA8)*(u32 *)(vt + 0x20C))(
+                item + *(s16 *)(vt + 0x208), &p, &r, self, 1, 1);
+
+            matrix = func_00159B7C__0044FBA8(item);
+            dx = *(f32 *)(matrix + 0x20) * separation;
+            dz = *(f32 *)(matrix + 0x28) * separation;
+            dy = *(f32 *)(matrix + 0x24) * separation;
+
+            *(f32 *)(query + 0x00) = pos.x;
+            *(f32 *)(query + 0x04) = pos.y;
+            *(f32 *)(query + 0x08) = pos.z;
+            *(f32 *)(query + 0x0C) = pos.x + dx;
+            *(f32 *)(query + 0x10) = pos.y + dy;
+            *(f32 *)(query + 0x14) = pos.z + dz;
+
+            q.y = dy;
+            q.x = dx;
+            q.z = dz;
+            p.x = pos.x + dx;
+            p.y = pos.y + dy;
+            p.z = pos.z + dz;
+
+            *(u8 *)(query + 0x62) = 0;
+            *(u8 *)(query + 0x63) = 0;
+            *(u8 *)(query + 0x60) = 0;
+            *(u8 *)(query + 0x61) = 0;
+            *(s32 *)(query + 0x58) = 0;
+            *(s32 *)(query + 0x5C) = 0;
+            *(s32 *)(query + 0x4C) = 0;
+
+            *(f32 *)(query + 0x24) = *(f32 *)(D_00698498__0044FBA8 + 0x00);
+            *(f32 *)(query + 0x28) = *(f32 *)(D_00698498__0044FBA8 + 0x04);
+            *(f32 *)(query + 0x2C) = *(f32 *)(D_00698498__0044FBA8 + 0x08);
+            *(f32 *)(query + 0x18) = *(f32 *)(D_006984A8__0044FBA8 + 0x00);
+            *(f32 *)(query + 0x1C) = *(f32 *)(D_006984A8__0044FBA8 + 0x04);
+            *(f32 *)(query + 0x30) = *(f32 *)(D_006984A8__0044FBA8 + 0x00);
+            *(f32 *)(query + 0x34) = *(f32 *)(D_006984A8__0044FBA8 + 0x04);
+            *(f32 *)(query + 0x38) = *(f32 *)(D_006984A8__0044FBA8 + 0x08);
+            *(f32 *)(query + 0x3C) = *(f32 *)(D_00698498__0044FBA8 + 0x00);
+            *(f32 *)(query + 0x40) = *(f32 *)(D_00698498__0044FBA8 + 0x04);
+            *(f32 *)(query + 0x44) = *(f32 *)(D_00698498__0044FBA8 + 0x08);
+            *(f32 *)(query + 0x20) = *(f32 *)(D_006984A8__0044FBA8 + 0x08);
+            *(s32 *)(query + 0x50) = 0;
+            *(s32 *)(query + 0x48) = 0;
+
+            result = func_003FC2C8__0044FBA8(query, 0x4003, 0, 0);
+            pool = D_005DF9C8__0044FBA8;
+            if (!result) {
+                next = cursor + 0x04;
+                finish = *(u8 **)(pool + 0x04);
+                item2 = *(u8 **)(cursor + 0x00);
+                if (next != finish) {
+                    func_0058BAD8__0044FBA8(cursor, next, (u32)finish - (u32)next);
+                }
+                *(u8 **)(pool + 0x04) = *(u8 **)(pool + 0x04) - 0x04;
+
+                used += 2;
+                q = p;
+                s = dir;
+                vt = *(u8 **)(item2 + 0x10);
+                ((VFunc_0044FBA8)*(u32 *)(vt + 0x20C))(
+                    item2 + *(s16 *)(vt + 0x208), &q, &s, self, 1, 1);
+                func_0018CD34__0044FBA8(item, item2);
+            }
+            func_003FC198__0044FBA8(query);
+        } else {
+            used += 1;
+            p = pos;
+            q = dir;
+            vt = *(u8 **)(item + 0x10);
+            ((VFunc_0044FBA8)*(u32 *)(vt + 0x20C))(
+                item + *(s16 *)(vt + 0x208), &p, &q, self, 0, 1);
+        }
+
+        dx = pos.x - offset.x;
+        dy = pos.y - offset.y;
+        dz = pos.z - offset.z;
+        traveled = traveled + advance;
+        start.x = dx;
+        p.x = dx;
+        start.y = dy;
+        p.y = dy;
+        start.z = dz;
+        p.z = dz;
+    } while (*(s32 *)(self + 0x08) < 0x13 &&
+             used < limit &&
+             cursor != *(u8 **)(D_005DF9C8__0044FBA8 + 0x04) &&
+             traveled < length);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044FBA8);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0(s32);
 extern "C" M2C_UNK func_0044D940();

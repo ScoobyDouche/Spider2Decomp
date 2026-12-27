@@ -1585,7 +1585,186 @@ extern "C" s32 func_0021A900(P21 *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     return 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.89; arm 24/24 states, cover 0.85 (structured inputs) */
+extern "C" u8 D_00639480__0021A944[] __asm__("D_00639480");
+extern "C" void func_001395AC__0021A944(void *, u32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0021A944(u32) __asm__("func_00139810");
+extern "C" void func_00218200__0021A944(void *, s32, s32) __asm__("func_00218200");
+extern "C" s32 func_002186B8__0021A944(s32, void *) __asm__("func_002186B8");
+extern "C" void func_00218AA4__0021A944(void *, s32, void *) __asm__("func_00218AA4");
+extern "C" s32 func_00218B94__0021A944(s32, void *, void *, void *, void *) __asm__("func_00218B94");
+extern "C" s32 func_0021A900__0021A944(void *) __asm__("func_0021A900");
+extern "C" void *func_003C7EA0__0021A944(u32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0021A944(void *) __asm__("func_003C7EF0");
+extern "C" void *func_0058BAD8__0021A944(void *, void *, u32) __asm__("func_0058BAD8");
+
+struct Frame {
+    u8 *vec_start;
+    u8 *vec_finish;
+    u32 pad08;
+    u8 *vec_end;
+    u32 pad10[4];
+    f32 v20[4];
+    f32 v30[4];
+    f32 v40[4];
+    f32 v50[4];
+    f32 v60[4];
+    f32 v70[4];
+    s32 val;
+    u32 pad84[7];
+};
+
+extern "C" s32 func_0021A944(void *arg0) {
+    u8 *self = (u8 *)arg0;
+    Frame frame;
+    frame.vec_start = 0;
+    frame.vec_finish = 0;
+    frame.vec_end = 0;
+
+    while ((u32)((s32)(*(u32 *)(self + 0x34) - *(u32 *)(self + 0x30)) >> 2) >= 2U) {
+        s32 cur = func_0021A900__0021A944(self);
+        if (cur == 0) {
+            if (frame.vec_start != 0) {
+                u32 bytes = (u32)((s32)(frame.vec_end - frame.vec_start) >> 2) << 2;
+                if (bytes < 0x81U) {
+                    func_001395AC__0021A944(frame.vec_start, bytes);
+                } else {
+                    func_003C7EF0__0021A944(frame.vec_start);
+                }
+            }
+            return 0;
+        }
+
+        frame.val = *(s32 *)(*(u32 *)(self + 0x34) - 4);
+        func_00218200__0021A944(frame.v20, cur, frame.val);
+
+        u32 finish = *(u32 *)(self + 0x34);
+        u32 start = *(u32 *)(self + 0x30);
+        s32 count = (s32)(finish - start) >> 2;
+        if ((u32)count < 2U) {
+            frame.v30[0] = *(f32 *)(self + 0x70);
+            frame.v30[1] = *(f32 *)(self + 0x74);
+            frame.v30[2] = *(f32 *)(self + 0x78);
+        } else {
+            s32 prev_elem = *(s32 *)(start + ((u32)(count - 2) << 2));
+            func_00218200__0021A944(frame.v40, frame.val, prev_elem);
+            frame.v30[0] = frame.v40[0];
+            frame.v30[1] = frame.v40[1];
+            frame.v30[2] = frame.v40[2];
+        }
+
+        if (frame.vec_finish != frame.vec_end) {
+            if (frame.vec_finish != 0) {
+                *(s32 *)frame.vec_finish = frame.val;
+            }
+            frame.vec_finish += 4;
+        } else {
+            s32 old_size = (s32)(frame.vec_finish - frame.vec_start) >> 2;
+            u32 new_cap = (u32)old_size + (u32)(old_size != 0 ? old_size : 1);
+            u8 *new_start;
+            u32 new_bytes;
+            if (new_cap != 0U) {
+                new_bytes = new_cap << 2;
+                if (new_bytes < 0x81U) {
+                    new_start = (u8 *)func_00139810__0021A944(new_bytes);
+                } else {
+                    new_start = (u8 *)func_003C7EA0__0021A944(new_bytes);
+                }
+            } else {
+                new_start = 0;
+                new_bytes = 0;
+            }
+
+            u8 *new_finish;
+            if (frame.vec_finish != frame.vec_start) {
+                u32 copy_bytes = (u32)(frame.vec_finish - frame.vec_start);
+                new_finish = (u8 *)func_0058BAD8__0021A944(new_start, frame.vec_start, copy_bytes) + copy_bytes;
+            } else {
+                new_finish = new_start;
+            }
+
+            *(s32 *)new_finish = frame.val;
+            new_finish += 4;
+
+            if (frame.vec_start != 0) {
+                u32 old_bytes = (u32)((s32)(frame.vec_end - frame.vec_start) >> 2) << 2;
+                if (old_bytes < 0x81U) {
+                    func_001395AC__0021A944(frame.vec_start, old_bytes);
+                } else {
+                    func_003C7EF0__0021A944(frame.vec_start);
+                }
+            }
+
+            frame.vec_start = new_start;
+            frame.vec_end = new_start + new_bytes;
+            frame.vec_finish = new_finish;
+        }
+
+        u8 *it = frame.vec_start;
+        s32 prev = cur;
+        if (it != frame.vec_finish) {
+            f32 eps = *(f32 *)D_00639480__0021A944;
+            do {
+                frame.val = *(s32 *)it;
+                s32 hit = 0;
+                if (func_002186B8__0021A944(frame.val, self + 0x64) == 0) {
+                    hit = func_00218B94__0021A944(frame.val, self + 0x64, frame.v30, frame.v40, 0);
+                }
+                if (hit == 0) {
+                    if (frame.vec_start != 0) {
+                        u32 bytes = (u32)((s32)(frame.vec_end - frame.vec_start) >> 2) << 2;
+                        if (bytes < 0x81U) {
+                            func_001395AC__0021A944(frame.vec_start, bytes);
+                        } else {
+                            func_003C7EF0__0021A944(frame.vec_start);
+                        }
+                    }
+                    return cur;
+                }
+
+                func_00218AA4__0021A944(frame.v50, prev, frame.v40);
+                func_00218AA4__0021A944(frame.v60, frame.val, frame.v40);
+
+                f32 dx = frame.v50[0] - frame.v60[0];
+                f32 dy = frame.v50[1] - frame.v60[1];
+                f32 dz = frame.v50[2] - frame.v60[2];
+                frame.v70[0] = dx;
+                frame.v70[1] = dy;
+                frame.v70[2] = dz;
+                f32 dist2 = dx * dx + dy * dy + dz * dz;
+                if (eps < dist2) {
+                    if (frame.vec_start != 0) {
+                        u32 bytes = (u32)((s32)(frame.vec_end - frame.vec_start) >> 2) << 2;
+                        if (bytes < 0x81U) {
+                            func_001395AC__0021A944(frame.vec_start, bytes);
+                        } else {
+                            func_003C7EF0__0021A944(frame.vec_start);
+                        }
+                    }
+                    return cur;
+                }
+
+                it += 4;
+                prev = frame.val;
+            } while (it != frame.vec_finish);
+        }
+    }
+
+    s32 ret = func_0021A900__0021A944(self);
+    if (frame.vec_start != 0) {
+        u32 bytes = (u32)((s32)(frame.vec_end - frame.vec_start) >> 2) << 2;
+        if (bytes < 0x81U) {
+            func_001395AC__0021A944(frame.vec_start, bytes);
+        } else {
+            func_003C7EF0__0021A944(frame.vec_start);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00218AA4", func_0021A944);
+#endif
 
 extern "C" s32 func_0021A3D0__0021ADB4(void *) __asm__("func_0021A3D0");
 extern "C" M2C_UNK func_0021A440__0021ADB4(void *, M2C_UNK, M2C_UNK *) __asm__("func_0021A440");
