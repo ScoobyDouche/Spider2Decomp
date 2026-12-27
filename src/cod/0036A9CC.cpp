@@ -270,4 +270,63 @@ extern "C" void func_0036AE70(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x250) = 0;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 D_006543DC__0036AE98 __asm__("D_006543DC");
+extern "C" f32 D_006543E0__0036AE98 __asm__("D_006543E0");
+extern "C" f32 D_006543E4__0036AE98 __asm__("D_006543E4");
+extern "C" f32 D_006543E8__0036AE98 __asm__("D_006543E8");
+extern "C" f32 D_006543EC__0036AE98 __asm__("D_006543EC");
+extern "C" f32 D_006543F0__0036AE98 __asm__("D_006543F0");
+extern "C" f32 D_006543F4__0036AE98 __asm__("D_006543F4");
+#define P_0036AE98(o, at) (*(u8 **)((o) + (at)))
+#define W_0036AE98(o, at) (*(s32 *)((o) + (at)))
+#define F_0036AE98(o, at) (*(f32 *)((o) + (at)))
+#define AT_0036AE98(T, o, table, slot) ((T)*(u32 *)(P_0036AE98(o, table) + (slot) + 4))((o) + *(s16 *)(P_0036AE98(o, table) + (slot))
+static inline void flag_0036AE98(u8 *o, s32 slot, s32 on) { AT_0036AE98(void (*)(void *, s32), o, 0x40, slot), on); }
+static inline void move_0036AE98(u8 *o, f32 x, f32 y) { AT_0036AE98(void (*)(void *, f32, f32), o, 0x40, 0x60), x, y); }
+static inline void put_0036AE98(u8 *o, f32 x, f32 y) { AT_0036AE98(void (*)(void *, f32, f32), o, 0x4C, 0xF8), x, y); }
+/* lays out the keyboard for typing a name, with or without its extra row, and links the keys up and down */
+extern "C" void func_0036AE98(u8 *self, s32 on) {
+    s32 i, top, rows, low, next, last;
+    f32 y;
+    u8 *o;
+
+    *(s8 *)(self + 0x254) = on != 0;
+    flag_0036AE98(P_0036AE98(self, 0x100), 0x48, *(s8 *)(self + 0x254) != 0);
+    flag_0036AE98(P_0036AE98(self, 0x108), 0x48, *(s8 *)(self + 0x254) == 0);
+    flag_0036AE98(P_0036AE98(self, 0x100), 0x38, *(s8 *)(self + 0x254) == 0);
+    flag_0036AE98(P_0036AE98(self, 0x108), 0x38, *(s8 *)(self + 0x254) != 0);
+    on = *(s8 *)(self + 0x254) != 0;
+    top = on ? 11 : -34;
+    low = (on ? 7 : -30) + 0x15B;
+    rows = top + 0xE3;
+    next = on ? 0x104 : 0x100;                          /* the keys below the letters */
+    last = on ? 0x108 : 0x104;
+    for (i = 0; i < 9; i++)
+        W_0036AE98(P_0036AE98(self, 0x68 + i * 4), 0xC) = W_0036AE98(self, next);
+    for (i = 0; i < 3; i++) {
+        W_0036AE98(P_0036AE98(self, 0x8C + i * 4), 0xC) = W_0036AE98(self, last);
+        W_0036AE98(P_0036AE98(self, 0xE0 + i * 4), 0x10) = W_0036AE98(self, next);
+        W_0036AE98(P_0036AE98(self, 0xEC + i * 4), 0x10) = W_0036AE98(self, last);
+    }
+    move_0036AE98(P_0036AE98(self, 0x104), on ? D_006543DC__0036AE98 : D_006543E0__0036AE98, (f32)low);
+    W_0036AE98(P_0036AE98(self, 0x104), 0xC) = W_0036AE98(self, on ? 0xE4 : 0xF0);
+    W_0036AE98(P_0036AE98(self, 0x104), 0x18) = W_0036AE98(self, on ? 0x108 : 0x100);
+    W_0036AE98(P_0036AE98(self, 0x104), 0x14) = W_0036AE98(self, on ? 0x108 : 0x100);
+    W_0036AE98(P_0036AE98(self, 0x104), 0x10) = W_0036AE98(self, on ? 0x84 : 0x90);
+    W_0036AE98(P_0036AE98(self, 0xF8), 0x10) = W_0036AE98(self, next);
+    W_0036AE98(P_0036AE98(self, 0xFC), 0x10) = W_0036AE98(self, next);
+    for (i = 0; i < 36; i++)
+        move_0036AE98(P_0036AE98(self, 0x68 + i * 4), (f32)(i % 12 * 30 + 0x99), (f32)(i / 12 * 30 + rows));
+    y = (f32)(top + 0x13D);
+    move_0036AE98(P_0036AE98(self, 0xF8), D_006543E4__0036AE98, y);
+    move_0036AE98(P_0036AE98(self, 0xFC), D_006543E8__0036AE98, y);
+    move_0036AE98(P_0036AE98(self, 0x100), D_006543E8__0036AE98, (f32)low);
+    move_0036AE98(P_0036AE98(self, 0x108), D_006543EC__0036AE98, (f32)low);
+    put_0036AE98(P_0036AE98(self, 0x64), D_006543F0__0036AE98, y);
+    put_0036AE98(P_0036AE98(self, 0x60), D_006543F4__0036AE98, *(s8 *)(self + 0x254) != 0 ? 211.0f : 160.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036A9CC", func_0036AE98);
+#endif

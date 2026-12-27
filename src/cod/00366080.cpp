@@ -1558,7 +1558,87 @@ extern "C" s32 func_0036805C(s32 param_1,int param_2,int param_3) {
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_0036805C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" void func_00457AB0__00368134(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_004583F4__00368134(void *, void *, void *) __asm__("func_004583F4");
+extern "C" void func_00457DD0__00368134(void *, s32) __asm__("func_00457DD0");
+extern "C" void func_00457CF8__00368134(void *, void *) __asm__("func_00457CF8");
+extern "C" void func_0036805C__00368134(void *, s32, s32) __asm__("func_0036805C");
+extern "C" void func_00457FF4__00368134(void *, void *) __asm__("func_00457FF4");
+extern "C" void func_0045801C__00368134(void *, void *) __asm__("func_0045801C");
+extern "C" void func_00457E60__00368134(void *, void *) __asm__("func_00457E60");
+extern "C" void func_00458394__00368134(void *, void *, void *) __asm__("func_00458394");
+extern "C" s32 D_005E244C__00368134 __asm__("D_005E244C");
+extern "C" u8 D_00651D58__00368134[] __asm__("D_00651D58");
+extern "C" u8 D_00651CE0__00368134[] __asm__("D_00651CE0");
+extern "C" u8 D_00653A10__00368134[] __asm__("D_00653A10");
+extern "C" u8 D_00654188__00368134[] __asm__("D_00654188");
+extern "C" u8 D_00654198__00368134[] __asm__("D_00654198");
+extern "C" u8 D_006541A8__00368134[] __asm__("D_006541A8");
+extern "C" u8 D_00654208__00368134[] __asm__("D_00654208");
+extern "C" u8 D_00654210__00368134[] __asm__("D_00654210");
+extern "C" u8 D_00654218__00368134[] __asm__("D_00654218");
+
+struct Text_00368134 { s32 w[4]; };
+struct Date_00368134 { s16 year; u16 month; s16 day; s16 rest[3]; } __attribute__((packed));
+static inline void join_00368134(Text_00368134 *to, Text_00368134 *part) {
+    func_00457FF4__00368134(to, part);
+    func_00457DD0__00368134(part, 2);
+}
+/* two digits and what follows them */
+static inline void two_00368134(Text_00368134 *to, Text_00368134 *part, Text_00368134 *number, s32 n, void *after) {
+    func_0036805C__00368134(number, n, 2);
+    func_004583F4__00368134(part, number, after);
+    join_00368134(to, part);
+    func_00457DD0__00368134(number, 2);
+}
+/* a saved game's date, the month as a word or a number after the language, and the time played */
+extern "C" void *func_00368134(void *out, void *, Date_00368134 *when, u32 time) {
+    Text_00368134 text, part, number, year;
+    Date_00368134 d = *when;
+    s32 h, m, s;
+
+    func_00457AB0__00368134(&text, D_00651D58__00368134, -1);
+    if (d.year == 0) {
+        func_00457E60__00368134(&text, D_005E244C__00368134 != 0 ? D_00654198__00368134 : D_00654188__00368134);
+    } else {
+        two_00368134(&text, &part, &number, d.day, D_00651CE0__00368134);
+        if (D_005E244C__00368134 == 0) {
+            m = (s16)(d.month - 1);
+            if ((u32)m < 12)
+                func_0045801C__00368134(&text, D_006541A8__00368134 + m * 8);
+        } else if ((u32)(d.month - 1) < 12) {
+            func_0036805C__00368134(&part, (s16)d.month, 2);
+            join_00368134(&text, &part);
+        } else {
+            func_0045801C__00368134(&text, D_00654208__00368134);
+        }
+        func_0036805C__00368134(&year, d.year, 4);
+        func_00458394__00368134(&part, D_00651CE0__00368134, &year);
+        join_00368134(&text, &part);
+        func_00457DD0__00368134(&year, 2);
+    }
+    func_0045801C__00368134(&text, D_00654210__00368134);
+    h = time / 3600;
+    if (h >= 100) {
+        func_0045801C__00368134(&text, D_00654218__00368134);
+    } else {
+        s = time - h * 3600;
+        m = s / 60;
+        s -= m * 60;
+        two_00368134(&text, &part, &number, h, D_00653A10__00368134);
+        two_00368134(&text, &part, &number, m, D_00653A10__00368134);
+        func_0036805C__00368134(&part, s, 2);
+        join_00368134(&text, &part);
+    }
+    func_00457CF8__00368134(out, &text);
+    func_00457DD0__00368134(&text, 2);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00366080", func_00368134);
+#endif
 
 /* ghidra */
 typedef void code_003685A0(...);

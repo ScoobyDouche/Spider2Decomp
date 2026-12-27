@@ -2087,7 +2087,88 @@ extern "C" s32 func_00450D94(void *a0, u32 a1, u8 *a2, s32 a3, s32 a4) {
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450D94);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.87; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" void func_001395AC__00450F70(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__00450F70(void *) __asm__("func_003C7EF0");
+extern "C" u8 * func_00139810__00450F70(s32) __asm__("func_00139810");
+extern "C" u8 * func_003C7EA0__00450F70(s32) __asm__("func_003C7EA0");
+extern "C" u8 * func_0058BAD8__00450F70(void *, void *, u32) __asm__("func_0058BAD8");
+extern "C" s32 func_0044F42C__00450F70(void *) __asm__("func_0044F42C");
+extern "C" s32 func_00450B54__00450F70(void *, void *) __asm__("func_00450B54");
+extern "C" s32 func_0058E6C8__00450F70(void) __asm__("func_0058E6C8");
+#define P_00450F70(o, at) (*(u8 **)((o) + (at)))
+#define W_00450F70(o, at) (*(s32 *)((o) + (at)))
+#define F_00450F70(o, at) (*(f32 *)((o) + (at)))
+struct List_00450F70 { u8 **from, **to; s32 pad; u8 **end; };
+static inline void drop_00450F70(u8 **p, u8 **end) {
+    u32 size;
+    if (p == 0)
+        return;
+    size = (u32)((s32)((u32)end - (u32)p) >> 2) << 2;
+    if (size > 0x80)
+        func_003C7EF0__00450F70(p);
+    else
+        func_001395AC__00450F70(p, size);
+}
+static inline void add_00450F70(List_00450F70 *l, u8 *what) {
+    u8 **to = l->to, **at, **p;
+    u32 n, size;
+    if (to != l->end) {
+        if (to != 0)
+            *to = what;
+        l->to = (u8 **)((u32)l->to + 4);
+        return;
+    }
+    n = (s32)((u32)to - (u32)l->from) >> 2;
+    n += n != 0 ? n : 1;
+    size = n << 2;
+    if (n == 0)
+        at = 0;
+    else if (size > 0x80)
+        at = (u8 **)func_003C7EA0__00450F70(size);
+    else
+        at = (u8 **)func_00139810__00450F70(size);
+    p = at;
+    if (to != l->from) {
+        n = (u32)to - (u32)l->from;
+        p = (u8 **)(func_0058BAD8__00450F70(at, l->from, n) + n);
+    }
+    *p++ = what;
+    drop_00450F70(l->from, l->end);
+    l->from = at;
+    l->end = (u8 **)((u32)at + size);
+    l->to = p;
+}
+/* any one, by chance, of the entries of the same kind on the list `like' belongs to */
+extern "C" u8 *func_00450F70__def(u8 *self, u8 *like) __asm__("func_00450F70");
+extern "C" u8 *func_00450F70__def(u8 *self, u8 *like) {
+    List_00450F70 l;
+    u8 *o;
+    s32 i, n, kind, side, at;
+
+    l.from = 0;
+    l.to = 0;
+    l.end = 0;
+    kind = func_0044F42C__00450F70(like);
+    side = func_00450B54__00450F70(self, like) ? 8 : 0;
+    for (i = 0; i < W_00450F70(self, side + 4); i++) {
+        o = ((u8 **)P_00450F70(self, side))[i];
+        if (func_0044F42C__00450F70(o) == kind)
+            add_00450F70(&l, o);
+    }
+    n = (s32)((u32)l.to - (u32)l.from) >> 2;
+    o = 0;
+    if (n != 0) {
+        at = n > 0 ? func_0058E6C8__00450F70() % n : 0;
+        o = l.from[at];
+    }
+    drop_00450F70(l.from, l.end);
+    return o;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_00450F70);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

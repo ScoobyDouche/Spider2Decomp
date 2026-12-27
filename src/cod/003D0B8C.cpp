@@ -2332,7 +2332,70 @@ extern "C" void func_003D35B8() {
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D35B8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_003D3528__003D3824(void) __asm__("func_003D3528");
+extern "C" void func_003D355C__003D3824(void) __asm__("func_003D355C");
+extern "C" void func_003D35B8__003D3824(void) __asm__("func_003D35B8");
+extern "C" void func_00448C98__003D3824(f32 *, f32 *, f32 *, f32 *) __asm__("func_00448C98");
+extern "C" s32 D_005E3D10__003D3824 __asm__("D_005E3D10");
+extern "C" s32 D_005E44FC__003D3824 __asm__("D_005E44FC");
+extern "C" s32 D_005E4500__003D3824 __asm__("D_005E4500");
+extern "C" u8 *D_005E3D0C__003D3824 __asm__("D_005E3D0C");
+extern "C" u8 D_005E3D18__003D3824[] __asm__("D_005E3D18");
+extern "C" f32 D_006610B0__003D3824 __asm__("D_006610B0");
+#define P_003D3824(o, at) (*(u8 **)((o) + (at)))
+#define W_003D3824(o, at) (*(s32 *)((o) + (at)))
+#define F_003D3824(o, at) (*(f32 *)((o) + (at)))
+/* a window: its four corners, five planes (one through each side and the eye, one its own), and the eye */
+struct Window_003D3824 { f32 corner[4][3], plane[5][4]; s32 mark; f32 eye[3]; };
+static inline void flip_003D3824(f32 *p) { p[0] = -p[0]; p[1] = -p[1]; p[2] = -p[2]; p[3] = -p[3]; }
+static inline void look_003D3824(Window_003D3824 *w, f32 *eye) {
+    f32 *p, *at;
+    s32 i;
+    w->eye[0] = eye[0]; w->eye[1] = eye[1]; w->eye[2] = eye[2];
+    for (i = 0; i < 4; i++) {
+        p = &w->plane[0][0] + i * 4;
+        func_00448C98__003D3824(p, eye, &w->corner[0][0] + i * 3, &w->corner[0][0] + ((i + 1) & 3) * 3);
+        at = &w->corner[0][0] + ((i + 2) & 3) * 3;
+        if (0.0f < p[0] * at[0] + p[1] * at[1] + p[2] * at[2] + p[3])
+            flip_003D3824(p);
+    }
+    p = &w->plane[0][0] + 16;
+    func_00448C98__003D3824(p, w->corner[0], w->corner[1], w->corner[2]);
+    if (p[0] * eye[0] + p[1] * eye[1] + p[2] * eye[2] + p[3] < D_006610B0__003D3824)
+        flip_003D3824(p);
+}
+/* takes in up to three more windows a frame, eleven at most, and turns those already there to the new eye */
+extern "C" void func_003D3824(f32 *eye) {
+    Window_003D3824 *all = (Window_003D3824 *)D_005E3D18__003D3824;
+    s32 i, j, had, end;
+    f32 *from;
+
+    func_003D3528__003D3824();
+    func_003D355C__003D3824();
+    if (D_005E3D10__003D3824 == 0)
+        return;
+    had = D_005E44FC__003D3824 > 11 ? 11 : D_005E44FC__003D3824;
+    end = had + D_005E3D10__003D3824;
+    if (end >= had + 3)
+        end = had + 3;
+    for (i = had; i < end; i++) {
+        from = (f32 *)(D_005E3D0C__003D3824 + D_005E4500__003D3824 % D_005E3D10__003D3824 * 0x30);
+        for (j = 0; j < 12; j++)
+            (&all[i].corner[0][0])[j] = from[j];
+        all[i].mark = 0;
+        look_003D3824(&all[i], eye);
+        D_005E4500__003D3824++;
+    }
+    D_005E44FC__003D3824 = end;
+    for (i = 0; i < had; i++)
+        look_003D3824(&all[i], eye);
+    func_003D35B8__003D3824();
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3824);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 16/16 seeds, cover 1.00 */

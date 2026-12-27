@@ -254,7 +254,106 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_0021398C);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_006390F8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 126/126 seeds, cover 1.00; arm 24/24 states, cover 0.88 (structured inputs) */
+extern "C" void func_001C0AB0__00213B20(void *) __asm__("func_001C0AB0");
+extern "C" void func_003B239C__00213B20(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__00213B20(void *, void *, s32) __asm__("func_003B2608");
+extern "C" void func_00104D80__00213B20(void *, s32) __asm__("func_00104D80");
+extern "C" void func_00314A98__00213B20(void *, s32) __asm__("func_00314A98");
+extern "C" u8 * func_00108C30__00213B20(void *, s32) __asm__("func_00108C30");
+extern "C" f32 func_003043BC__00213B20(void *, void *) __asm__("func_003043BC");
+extern "C" u8 * func_0040FD8C__00213B20(void *) __asm__("func_0040FD8C");
+extern "C" u8 * func_00419D04__00213B20(void *) __asm__("func_00419D04");
+extern "C" s32 func_0058E6C8__00213B20(void) __asm__("func_0058E6C8");
+extern "C" void func_0037F440__00213B20(void *, void *, void *, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32) __asm__("func_0037F440");
+extern "C" u8 *D_005E2710__00213B20 __asm__("D_005E2710");
+extern "C" u8 D_006390F8__00213B20[] __asm__("D_006390F8");
+extern "C" u8 D_006385A0__00213B20[] __asm__("D_006385A0");
+extern "C" u8 *D_005E20A8__00213B20[] __asm__("D_005E20A8");
+extern "C" f32 D_0063910C__00213B20 __asm__("D_0063910C");
+extern "C" f32 D_00639110__00213B20 __asm__("D_00639110");
+
+static inline u8 *call_00213B20(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_00213B20(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+/* a state's own methods: its table sits behind its data */
+static inline u8 *mine_00213B20(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)(o + 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+#define P_00213B20(o, at) (*(u8 **)((o) + (at)))
+#define W_00213B20(o, at) (*(s32 *)((o) + (at)))
+#define F_00213B20(o, at) (*(f32 *)((o) + (at)))
+/* the animation the body has for this, and how long one of its parts runs */
+static inline u8 *anim_00213B20(u8 *self, s32 *key) {
+    *key = with_00213B20(mine_00213B20(self, 0x68), 0x488, 7);
+    return func_00419D04__00213B20(key);
+}
+static inline f32 part_00213B20(u8 *self, s32 *key, s32 part) {
+    u8 *o = anim_00213B20(self, key), *vt = P_00213B20(o, 0x70);
+    return ((f32 (*)(void *, s32, s32, s32))*(u32 *)(vt + 0xB4))(o + *(s16 *)(vt + 0xB0), part, 0, 1);
+}
+/* the state that starts a grab: tells the camera when it is a player that is held, then clears the body's marks */
+extern "C" void func_00213B20(u8 *self) {
+    u8 name[32] __attribute__((aligned(16)));
+    u8 *o, *who, *vt;
+    f32 now, run;
+    s32 i, k0, k1, k2, k3, k4;
+
+    func_001C0AB0__00213B20(self);
+    self[0x75] = 0;
+    self[0x76] = 1;
+    self[0x74] = 0;
+    vt = P_00213B20(self, 0x10);
+    ((void (*)(void *, s32))*(u32 *)(vt + 0xD4))(self + *(s16 *)(vt + 0xD0), 7);
+    if (!with_00213B20(mine_00213B20(self, 0x68), 0x468, 7)) {
+        now = func_003043BC__00213B20(mine_00213B20(self, 0x68), D_006390F8__00213B20);
+        for (i = 0; i < W_00213B20(D_005E2710__00213B20, 0x1E8); i++) {
+            if (W_00213B20(self, 0x2C) != W_00213B20(P_00213B20(D_005E2710__00213B20, 0x1C8 + i * 4), 0x38))
+                continue;
+            run = D_0063910C__00213B20;
+            who = func_00108C30__00213B20(call_00213B20(func_0040FD8C__00213B20(self + 0x2C), 0x210), 0x39);
+            if (mine_00213B20(self, 0x100)) {
+                run = part_00213B20(self, &k0, 6);
+            } else if (part_00213B20(self, &k1, 5) < 0.0f && part_00213B20(self, &k2, 8) < 0.0f && part_00213B20(self, &k3, 6) < 0.0f) {
+                o = anim_00213B20(self, &k4);
+                vt = P_00213B20(o, 0x70);
+                ((void (*)(void *))*(u32 *)(vt + 0x34))(o + *(s16 *)(vt + 0x30));
+            }
+            if (0.0f <= run) {
+                o = mine_00213B20(self, 0x68);
+                func_003B239C__00213B20(name);
+                func_003B2608__00213B20(name, D_006385A0__00213B20, 0x2F);
+                func_0037F440__00213B20(P_00213B20(D_005E20A8__00213B20[6], 0x14), who, o, 0, 0, 7, name, 0, now, run, D_00639110__00213B20, 0, -1);
+            }
+        }
+    }
+    o = W_00213B20(self, 0x2C) != 0 ? func_0040FD8C__00213B20(self + 0x2C) : 0;
+    if (o != 0)
+        func_00314A98__00213B20(mine_00213B20(self, 0x68), W_00213B20(o, 0x38));
+    W_00213B20(self, 0x30) = 0;
+    func_00104D80__00213B20(mine_00213B20(self, 0x60), 1);
+    W_00213B20(mine_00213B20(self, 0x68), 0x68) &= ~0x04000000;
+    W_00213B20(mine_00213B20(self, 0x68), 0x68) &= ~0x00800000;
+    W_00213B20(mine_00213B20(self, 0x68), 0x68) &= ~0x02000000;
+    W_00213B20(mine_00213B20(self, 0x68), 0x68) &= ~0x01000000;
+    with_00213B20(mine_00213B20(self, 0x60), 0x128, 0);
+    if (call_00213B20(mine_00213B20(self, 0x60), 0x280)) {
+        o = mine_00213B20(self, 0x60);
+        vt = P_00213B20(o, 0);
+        ((void (*)(void *, s32, s32))*(u32 *)(vt + 0x2B4))(o + *(s16 *)(vt + 0x2B0), 1, 1);
+    }
+    W_00213B20(self, 0x38) = func_0058E6C8__00213B20() % 15 + 10;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00213B20);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 96/96 seeds, cover 1.00 */

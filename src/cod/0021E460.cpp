@@ -777,4 +777,110 @@ extern "C" void func_0021EFBC(void *arg0, void *arg1) {
     ((func_0021EFBC_V1 *)arg0)->f(6);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_001395AC__0021F00C(void *, s32) __asm__("func_001395AC");
+extern "C" void func_003C7EF0__0021F00C(void *) __asm__("func_003C7EF0");
+extern "C" f32 * func_00159BD0__0021F00C(void *) __asm__("func_00159BD0");
+extern "C" void func_00217768__0021F00C(void *, s32) __asm__("func_00217768");
+extern "C" void func_002177F8__0021F00C(void *, void *, void *, void *, s32) __asm__("func_002177F8");
+extern "C" void func_00217850__0021F00C(void *, s32) __asm__("func_00217850");
+extern "C" s32 func_0021DCEC__0021F00C(void *, void *) __asm__("func_0021DCEC");
+extern "C" void func_0021DE00__0021F00C(f32 *, void *, void *) __asm__("func_0021DE00");
+extern "C" u8 * func_0044B994__0021F00C(void *, s32) __asm__("func_0044B994");
+extern "C" s32 func_0058E6C8__0021F00C(void) __asm__("func_0058E6C8");
+extern "C" u8 D_0063E440__0021F00C[] __asm__("D_0063E440");
+extern "C" f32 D_0063991C__0021F00C __asm__("D_0063991C");
+extern "C" f32 D_00639920__0021F00C __asm__("D_00639920");
+extern "C" f32 D_00639924__0021F00C __asm__("D_00639924");
+#define P_0021F00C(o, at) (*(u8 **)((o) + (at)))
+#define W_0021F00C(o, at) (*(s32 *)((o) + (at)))
+#define F_0021F00C(o, at) (*(f32 *)((o) + (at)))
+struct List_0021F00C { u8 **from, **to; s32 pad; u8 **end; };
+static inline void drop_0021F00C(u8 **p, u8 **end) {
+    u32 size;
+    if (p == 0)
+        return;
+    size = (u32)((s32)((u32)end - (u32)p) >> 2) << 2;
+    if (size > 0x80)
+        func_003C7EF0__0021F00C(p);
+    else
+        func_001395AC__0021F00C(p, size);
+}
+struct Path_0021F00C { s32 a[3], pad, b[4], pad2; u8 *table, *who; List_0021F00C way; f32 at[3]; };
+/* which way to turn at a crossing: picks where to go next when that is open, looks up the path there,
+   and answers with the number of one of the roads that lead to it, or -1 */
+extern "C" s32 func_0021F00C(u8 *self, s32 from, s32 back, s32 to) {
+    f32 v[4], total = D_0063991C__0021F00C, chance, by, *at;
+    u8 **all = (u8 **)(self + 0x1DC), *vt, *o, *next;
+    Path_0021F00C path;
+    s32 i, n, best;
+
+    if (to == -1) {
+        if (from != back) {
+            for (i = 0; i < W_0021F00C(self, 0x23C); i++) {
+                vt = P_0021F00C(self, 0x10);
+                if (!((s32 (*)(void *, s32, s32))*(u32 *)(vt + 0x33C))(self + *(s16 *)(vt + 0x338), i, back) || i == W_0021F00C(self, 0x1C8))
+                    continue;
+                chance = (f32)func_0058E6C8__0021F00C() * D_00639920__0021F00C;
+                o = func_0044B994__0021F00C(all[i], 0);
+                func_0021DE00__0021F00C(v, self, o);
+                n = func_0021DCEC__0021F00C(self, o);
+                by = F_0021F00C(self, 0x19C) < v[1] || n != 0 ? D_00639924__0021F00C : D_0063991C__0021F00C;
+                if (chance < EE_DIV(D_0063991C__0021F00C, total * by))
+                    to = i;
+                total = total + D_0063991C__0021F00C;
+            }
+        }
+        while (to == from || to == W_0021F00C(self, 0x1C8) || to == -1) {
+            n = W_0021F00C(self, 0x23C);
+            to = n > 0 ? func_0058E6C8__0021F00C() % n : 0;
+        }
+    }
+    if (to == from)
+        return -1;
+    path.a[0] = 0;
+    path.a[1] = 0;
+    path.a[2] = 0;
+    path.b[0] = 0;
+    path.b[1] = 0;
+    path.b[2] = 0;
+    path.b[3] = 0;
+    path.table = D_0063E440__0021F00C;
+    path.who = 0;
+    path.way.from = 0;
+    path.way.to = 0;
+    path.way.end = 0;
+    at = func_00159BD0__0021F00C(self);
+    v[0] = at[0]; v[1] = at[1]; v[2] = at[2];
+    func_002177F8__0021F00C(&path, all[from], all[to], &path.way, 0);
+    path.at[0] = v[0]; path.at[1] = v[1]; path.at[2] = v[2];
+    path.who = self;
+    func_00217850__0021F00C(&path, 0);
+    best = -1;
+    if (path.b[3] != 0) {
+        next = path.way.from[((s32)((u32)path.way.to - (u32)path.way.from) >> 2) - 2];
+        total = D_0063991C__0021F00C;
+        for (i = 0; i < *(u16 *)(all[from] + 0x24); i++) {
+            if (P_0021F00C(func_0044B994__0021F00C(all[from], i), 0x14) == 0)
+                continue;
+            o = P_0021F00C(func_0044B994__0021F00C(all[from], i), 0x14);
+            vt = P_0021F00C(o, 4);
+            if (((s32 (*)(void *))*(u32 *)(vt + 0x1C))(o + *(s16 *)(vt + 0x18)) != 6)
+                continue;
+            n = W_0021F00C(P_0021F00C(func_0044B994__0021F00C(all[from], i), 0x14), 0x10);
+            if (all[n] != next || n == W_0021F00C(self, 0x1C8))
+                continue;
+            chance = (f32)func_0058E6C8__0021F00C() * D_00639920__0021F00C;
+            if (chance < EE_DIV(D_0063991C__0021F00C, total))
+                best = i;
+            total = total + D_0063991C__0021F00C;
+        }
+    }
+    drop_0021F00C(path.way.from, path.way.end);
+    func_00217768__0021F00C(&path, 2);
+    return best;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0021E460", func_0021F00C);
+#endif

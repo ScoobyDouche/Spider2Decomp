@@ -869,7 +869,255 @@ extern "C" void func_003D733C(L_3D7 *arg0, void *arg1, s32 arg2) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003D5970", D_0066113C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 652/652 seeds, cover 1.00; arm 24/24 states, cover 0.85 (drafted by LLM) */
+extern "C" void func_003D5194__003D73B8(void *, s32, void *) __asm__("func_003D5194");
+extern "C" void func_003D6DE4__003D73B8(void *, s32, void *, void *) __asm__("func_003D6DE4");
+extern "C" void func_003D7254__003D73B8(void *, s32, void *) __asm__("func_003D7254");
+extern "C" f32 D_00661198__003D73B8 __asm__("D_00661198");
+extern "C" u8 D_00686820__003D73B8[] __asm__("D_00686820");
+
+extern "C" void func_003D73B8(void *arg0, s32 arg1)
+{
+    u8 *self = (u8 *)arg0;
+    u8 frame[0x80] __attribute__((aligned(16)));
+    u8 *entry;
+    u8 *node;
+    u8 *slot;
+    u8 *grid;
+    u8 *pool;
+    u8 *allocator;
+    u8 *vt;
+    u8 *block;
+    u8 *first;
+    u8 *cur;
+    u8 *next;
+    u8 *oldFree;
+    u8 *bucket;
+    s32 level;
+    s32 minX, minZ, maxX, maxZ;
+    s32 x, z;
+    s32 count, stride, alignment;
+    s32 i;
+    f32 epsilon;
+    f32 radius;
+    f32 px, py, pz;
+    f32 scale;
+    f32 fx, fz;
+
+    *(s32 *)(frame + 0x70) = arg1;
+    entry = *(u8 **)(self + (((u32)arg1 >> 6) & 0x3FC));
+
+    while (entry != 0 && *(s32 *)(entry + 0x4) != *(s32 *)(frame + 0x70))
+        entry = *(u8 **)(entry + 0x8);
+
+    node = entry;
+    func_003D6DE4__003D73B8(*(void **)(self + 0x400), *(s32 *)(frame + 0x70),
+                  frame, frame + 0x74);
+
+    level = (s32)((u32)*(s32 *)(self + 0x414) - 1U);
+    if (level < 0)
+        return;
+
+    epsilon = D_00661198__003D73B8;
+    slot = self + 0x400 + ((u32)level << 2);
+
+    for (;;)
+    {
+        radius = *(f32 *)(frame + 0x74);
+        px = *(f32 *)(frame + 0x00) - radius;
+        py = *(f32 *)(frame + 0x04) - radius;
+        pz = *(f32 *)(frame + 0x08) - radius;
+
+        *(f32 *)(frame + 0x40) = radius;
+        *(f32 *)(frame + 0x30) = px;
+        *(f32 *)(frame + 0x34) = py;
+        *(f32 *)(frame + 0x38) = pz;
+        *(f32 *)(frame + 0x44) = radius;
+        *(f32 *)(frame + 0x48) = radius;
+
+        grid = *(u8 **)slot;
+        px -= *(f32 *)(grid + 0x0C);
+        pz -= *(f32 *)(grid + 0x14);
+        py -= *(f32 *)(grid + 0x10);
+
+        *(f32 *)(frame + 0x50) = px;
+        *(f32 *)(frame + 0x58) = pz;
+        *(f32 *)(frame + 0x54) = py;
+
+        if (px < 0.0f)
+            *(f32 *)(frame + 0x50) = epsilon;
+        else if (*(f32 *)(grid + 0x48) <= px)
+            *(f32 *)(frame + 0x50) = *(f32 *)(grid + 0x48);
+
+        pz = *(f32 *)(frame + 0x58);
+        if (pz < 0.0f)
+            *(f32 *)(frame + 0x58) = epsilon;
+        else if (*(f32 *)(grid + 0x50) <= pz)
+            *(f32 *)(frame + 0x58) = *(f32 *)(grid + 0x50);
+
+        scale = (f32)*(s32 *)(grid + 0x54);
+        fx = scale * *(f32 *)(frame + 0x50);
+        fz = scale * *(f32 *)(frame + 0x58);
+        fx *= *(f32 *)(grid + 0x3C);
+        fz *= *(f32 *)(grid + 0x44);
+
+        radius = *(f32 *)(frame + 0x74);
+        px = *(f32 *)(frame + 0x00) + radius;
+        pz = *(f32 *)(frame + 0x08) + radius;
+        py = *(f32 *)(frame + 0x04) + radius;
+
+        *(f32 *)(frame + 0x40) = radius;
+        *(f32 *)(frame + 0x44) = radius;
+        *(f32 *)(frame + 0x48) = radius;
+
+        grid = *(u8 **)slot;
+        *(f32 *)(frame + 0x30) = px;
+        *(f32 *)(frame + 0x38) = pz;
+        *(f32 *)(frame + 0x34) = py;
+        *(s16 *)(frame + 0x10) = (s16)(s32)fx;
+        *(s16 *)(frame + 0x12) = (s16)(s32)fz;
+
+        px -= *(f32 *)(grid + 0x0C);
+        pz -= *(f32 *)(grid + 0x14);
+        py -= *(f32 *)(grid + 0x10);
+
+        *(f32 *)(frame + 0x60) = px;
+        *(f32 *)(frame + 0x68) = pz;
+        *(f32 *)(frame + 0x64) = py;
+
+        if (px < 0.0f)
+            *(f32 *)(frame + 0x60) = epsilon;
+        else if (*(f32 *)(grid + 0x48) <= px)
+            *(f32 *)(frame + 0x60) = *(f32 *)(grid + 0x48);
+
+        pz = *(f32 *)(frame + 0x68);
+        if (pz < 0.0f)
+            *(f32 *)(frame + 0x68) = epsilon;
+        else if (*(f32 *)(grid + 0x50) <= pz)
+            *(f32 *)(frame + 0x68) = *(f32 *)(grid + 0x50);
+
+        scale = (f32)*(s32 *)(grid + 0x54);
+        minX = *(s16 *)(frame + 0x10);
+        minZ = *(s16 *)(frame + 0x12);
+
+        fx = scale * *(f32 *)(frame + 0x60);
+        fz = scale * *(f32 *)(frame + 0x68);
+        fx *= *(f32 *)(grid + 0x3C);
+        fz *= *(f32 *)(grid + 0x44);
+
+        maxX = (s16)(s32)fx;
+        maxZ = (s16)(s32)fz;
+        *(s16 *)(frame + 0x20) = (s16)maxX;
+        *(s16 *)(frame + 0x22) = (s16)maxZ;
+
+        if ((s32)((u32)(maxX - minX + 1) *
+                  (u32)(maxZ - minZ + 1)) < 5 || level == 0)
+            break;
+
+        --level;
+        slot -= 4;
+    }
+
+    if (entry != 0)
+    {
+        if (*(s32 *)(entry + 0x0C) == level &&
+            *(u8 *)(entry + 0x00) == minX &&
+            *(u8 *)(entry + 0x01) == minZ &&
+            *(u8 *)(entry + 0x02) == maxX &&
+            *(u8 *)(entry + 0x03) == maxZ)
+            return;
+
+        func_003D7254__003D73B8(self, *(s32 *)(frame + 0x70), entry);
+    }
+    else
+    {
+        pool = D_00686820__003D73B8;
+
+        if (*(u8 **)(pool + 0x04) == 0)
+        {
+            if (*(s32 *)(pool + 0x18) == 0 &&
+                *(s32 *)(pool + 0x14) > 0)
+            {
+                node = 0;
+                goto insert_node;
+            }
+
+            count = *(s32 *)(pool + 0x10);
+            stride = *(s32 *)(pool + 0x08);
+            allocator = *(u8 **)(pool + 0x1C);
+            alignment = *(s32 *)(pool + 0x0C);
+            vt = *(u8 **)(allocator + 0x04);
+
+            block = ((u8 *(*)(void *, s32, s32, void *))
+                     *(u32 *)(vt + 0x0C))(
+                allocator + *(s16 *)(vt + 0x08),
+                (s32)((u32)stride * (u32)count + (u32)alignment + 4U),
+                alignment,
+                allocator);
+
+            *(u8 **)(block + 0x00) = *(u8 **)(pool + 0x00);
+            *(u8 **)(pool + 0x00) = block;
+
+            alignment = *(s32 *)(pool + 0x0C);
+            count = *(s32 *)(pool + 0x10);
+            stride = *(s32 *)(pool + 0x08);
+            oldFree = *(u8 **)(pool + 0x04);
+
+            first = (u8 *)(((u32)(block + 4) & (0U - (u32)alignment)) +
+                           (u32)alignment);
+            cur = first;
+
+            for (i = (s32)((u32)count - 1U); i > 0; --i)
+            {
+                next = cur + stride;
+                *(u8 **)cur = next;
+                cur = next;
+            }
+
+            *(u8 **)cur = oldFree;
+            i = *(s32 *)(pool + 0x14);
+            *(u8 **)(pool + 0x04) = first;
+            *(s32 *)(pool + 0x14) = (s32)((u32)i + 1U);
+        }
+
+        node = *(u8 **)(pool + 0x04);
+        *(u8 **)(pool + 0x04) = *(u8 **)node;
+
+    insert_node:
+        bucket = self + ((u32)*(u8 *)(frame + 0x71) << 2);
+        *(u8 **)(node + 0x08) = *(u8 **)bucket;
+        *(u8 **)bucket = node;
+    }
+
+    arg1 = *(s32 *)(frame + 0x70);
+    *(u8 *)(node + 0x00) = *(u8 *)(frame + 0x10);
+    *(u8 *)(node + 0x01) = *(u8 *)(frame + 0x12);
+    *(u8 *)(node + 0x02) = *(u8 *)(frame + 0x20);
+    *(s32 *)(node + 0x0C) = level;
+    *(u8 *)(node + 0x03) = *(u8 *)(frame + 0x22);
+    *(s32 *)(node + 0x04) = arg1;
+
+    grid = *(u8 **)slot;
+    *(s32 *)(grid + 0x68) = (s32)((u32)*(s32 *)(grid + 0x68) + 1U);
+
+    for (z = *(s16 *)(frame + 0x12); z <= *(s16 *)(frame + 0x22); ++z)
+    {
+        for (x = *(s16 *)(frame + 0x10); x <= *(s16 *)(frame + 0x20); ++x)
+        {
+            grid = *(u8 **)slot;
+            *(s32 *)(grid + 0x6C) =
+                (s32)((u32)*(s32 *)(grid + 0x6C) + 1U);
+            *(s16 *)(frame + 0x30) = (s16)x;
+            *(s16 *)(frame + 0x32) = (s16)z;
+            func_003D5194__003D73B8(*(void **)slot, *(s32 *)(frame + 0x70),
+                          frame + 0x30);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D73B8);
+#endif
 
 extern "C" M2C_UNK func_003D7930();
 
