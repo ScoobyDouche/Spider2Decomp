@@ -1871,7 +1871,463 @@ extern "C" s32 func_00573408(s32 param_1,s32 param_2,s32 param_3,s32 param_4,s32
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00573408);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 928/928 seeds, cover 0.95; arm 24/24 states, cover 0.20 (drafted by LLM) */
+extern "C" void *func_0058BBD4__0057346C(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_00576248__0057346C(void *) __asm__("func_00576248");
+extern "C" u8 *func_00570EE8__0057346C(s32) __asm__("func_00570EE8");
+extern "C" s64 func_0059FDF0__0057346C(f32) __asm__("func_0059FDF0");
+extern "C" s32 func_0059F890__0057346C(s64, s64) __asm__("func_0059F890");
+extern "C" s64 func_0059F300__0057346C(s64, s64) __asm__("func_0059F300");
+extern "C" void func_005762C8__0057346C(void *, void *, void *, s32, void *, void *) __asm__("func_005762C8");
+extern "C" void func_00576070__0057346C(void *, s32) __asm__("func_00576070");
+extern "C" s32 D_00619818__0057346C __asm__("D_00619818");
+extern "C" u8 D_0061B000__0057346C[] __asm__("D_0061B000");
+extern "C" u8 D_0061B020__0057346C __asm__("D_0061B020");
+extern "C" f32 D_0061B024__0057346C __asm__("D_0061B024");
+extern "C" u8 D_0061B028__0057346C[] __asm__("D_0061B028");
+extern "C" u8 D_0061B5D0__0057346C[] __asm__("D_0061B5D0");
+extern "C" u8 D_0061B5D8__0057346C[] __asm__("D_0061B5D8");
+extern "C" u8 D_0061B9C0__0057346C[] __asm__("D_0061B9C0");
+extern "C" u8 D_0061BF60__0057346C[] __asm__("D_0061BF60");
+extern "C" u8 D_0061C708__0057346C[] __asm__("D_0061C708");
+extern "C" f32 D_0067D518__0057346C __asm__("D_0067D518");
+extern "C" f32 D_0067D51C__0057346C __asm__("D_0067D51C");
+extern "C" f32 D_0067D520__0057346C __asm__("D_0067D520");
+extern "C" f32 D_0067D524__0057346C __asm__("D_0067D524");
+extern "C" f32 D_0067D528__0057346C __asm__("D_0067D528");
+extern "C" f32 D_0067D52C__0057346C __asm__("D_0067D52C");
+extern "C" f32 D_0067D530__0057346C __asm__("D_0067D530");
+extern "C" f32 D_0067D534__0057346C __asm__("D_0067D534");
+extern "C" f32 D_0067D538__0057346C __asm__("D_0067D538");
+
+extern "C" void func_0057346C(void)
+{
+    u8 frame[0x60];
+    s32 i, j;
+    s32 smooth;
+    f32 step;
+    u8 *out1;
+    u8 *out2;
+    u8 *out3;
+
+    func_0058BBD4__0057346C(frame, 0, 8);
+    func_0058BBD4__0057346C(frame + 0x10, 0, 8);
+    func_0058BBD4__0057346C(frame + 0x20, 0, 8);
+
+    smooth = D_0061B020__0057346C;
+    step = D_0061B024__0057346C;
+
+    if (func_00576248__0057346C(D_0061B000__0057346C) != 0 &&
+        func_00576248__0057346C(D_0061B000__0057346C) != 3)
+        return;
+
+    if (D_00619818__0057346C < 0) {
+        smooth = 0;
+        D_00619818__0057346C = (s32)(0U - (u32)D_00619818__0057346C);
+    }
+
+    out1 = D_0061BF60__0057346C - 0x598;
+    out2 = D_0061BF60__0057346C - 0x590;
+    out3 = D_0061BF60__0057346C - 0x588;
+
+    for (i = 0; i < 2; ++i) {
+        *(s32 *)(frame + 0x30 + i * 4) =
+            *(s32 *)(D_0061BF60__0057346C + 8 + i * 4);
+        for (j = 0; j < 24; ++j) {
+            if (*(u16 *)(D_0061BF60__0057346C + 0x1C + i * 0x2A0 + j * 0x1C))
+                *(s32 *)(frame + 0x20 + i * 4) |= 1U << j;
+        }
+    }
+
+    for (i = 15; i >= 0; --i)
+        *(u8 *)(D_0061B9C0__0057346C + 0x584 - (15 - i) * 0x1C) = 0;
+
+    for (i = 0; i < 48; ++i) {
+        u8 *obj = D_0061C708__0057346C + i * 0xA8;
+        s32 bank = i >= 24;
+        s32 index = bank ? i - 24 : i;
+        s32 changed = 0;
+        u8 *entry;
+        u8 *data;
+        u8 *voice;
+        u8 *group;
+        u8 *status;
+        u8 *p;
+        s32 count;
+        s32 bits;
+        s32 pitch;
+        u32 bit;
+        u64 dirty;
+        f32 left, right;
+
+        if (!obj[0x84] || !obj[0x86])
+            continue;
+
+        entry = D_0061B5D8__0057346C + i * 0x14;
+        data = func_00570EE8__0057346C(*(s32 *)(obj + 0x8C));
+
+        bits = obj[0x88];
+        if (bits) {
+            bits = (bits & 0x55) + ((bits & 0xAA) >> 1);
+            bits = (bits & 0x33) + ((bits & 0xCC) >> 2);
+            count = (bits & 0xF) + (bits >> 4);
+        } else {
+            count = 1;
+        }
+
+        voice = D_0061B9C0__0057346C + 0x20 + i * 0x14;
+        group = 0;
+        status = 0;
+        voice[0] = 0;
+
+        if (obj[0x87] & 2) {
+            s32 n = *(s32 *)entry;
+            group = D_0061B9C0__0057346C + 0x3E0 + n * 0x1C;
+            group[0] = 0;
+            status = D_0061BF60__0057346C + 0x550 + n;
+        }
+
+        if (obj[0x84] == 1) {
+            if (!data) {
+                obj[0x84] = 6;
+                continue;
+            }
+
+            if (obj[0x87] & 2) {
+                group[0] = 1;
+                *(s32 *)(group + 8) = *(s32 *)(data + 0x24);
+                *(s32 *)(group + 0x10) = *(s32 *)(data + 0xC);
+                *(s32 *)(group + 0xC) = *(s32 *)(data + 0x1C);
+                group[3] = (u8)count;
+                group[2] = entry[0];
+                group[4] = (u8)i;
+                group[1] = (obj[0x87] >> 3) & 1;
+
+                for (j = 0; j < count; ++j) {
+                    p = voice + j * 0x14;
+                    *(s32 *)(group + 0x14 + j * 4) =
+                        *(s32 *)(entry + j * 0x14 + 4);
+                    s32 value = *(s32 *)(entry + j * 0x14 + 4);
+                    u8 flags = p[0];
+                    *(u16 *)(p + 2) = 0;
+                    *(s32 *)(p + 0xC) = value;
+                    p[0] = flags | 0x69;
+                    *(u16 *)(p + 8) = 0x1C9F;
+                    *(u16 *)(p + 0xA) = 0x1FCF;
+                }
+                obj[0x84] = 2;
+            } else {
+                u8 flags = voice[0];
+                obj[0x84] = 3;
+                s32 value = *(s32 *)(data + 0x1C);
+                voice[0] = flags | 0x68;
+                *(s32 *)(voice + 0xC) = value;
+                *(u16 *)(voice + 8) = 0x1C9F;
+                *(u16 *)(voice + 0xA) = 0x1FE8;
+            }
+
+            s32 flags = *(s32 *)(entry + 8);
+            *(s64 *)obj = -1;
+            *(f32 *)(entry + 0xC) = 0.0f;
+            *(s32 *)(entry + 8) = flags | 1;
+            *(f32 *)(entry + 0x10) = 0.0f;
+        }
+
+        if (obj[0x84] != 7 && (obj[0x85] & 8)) {
+            if (group)
+                group[0] = 5;
+
+            u8 flags = obj[0x85];
+            obj[0x84] = 7;
+            obj[0x85] = flags & 0xF7;
+
+            if (count) {
+                s32 mask = *(s32 *)(frame + 0x10 + bank * 4);
+                for (j = 0; j < count; ++j) {
+                    p = voice + j * 0x14;
+                    p[0] = 0x18;
+                    *(s32 *)(p + 0x10) = 0x5000;
+                    *(s32 *)(p + 0xC) = 0x5000;
+                    mask |= 1U << ((index + j) & 31);
+                }
+                *(s32 *)(frame + 0x10 + bank * 4) = mask;
+            }
+        }
+
+        bit = 1U << index;
+
+        if (obj[0x84] == 7) {
+            if (!(*(s32 *)(frame + 0x30 + bank * 4) & bit) &&
+                (*(s32 *)(frame + 0x20 + bank * 4) & bit))
+                continue;
+
+            obj[0x84] = 0;
+            for (j = 0; j < count; ++j)
+                *(s32 *)(D_0061B5D0__0057346C + bank * 4) &=
+                    ~(1U << ((index + j) & 31));
+            continue;
+        }
+
+        if ((*(u64 *)(obj + 0x80) & ((u64)0x080000FF << 32)) ==
+                ((u64)4 << 32) &&
+            (*(s32 *)(frame + 0x30 + bank * 4) & bit) &&
+            (*(s32 *)(frame + 0x20 + bank * 4) & bit) &&
+            (!(obj[0x87] & 2) || status[0] == 5)) {
+            obj[0x84] = 6;
+            for (j = 0; j < count; ++j) {
+                p = voice + j * 0x14;
+                p[0] = 0x18;
+                *(s32 *)(p + 0x10) = 0x5000;
+                *(s32 *)(p + 0xC) = 0x5000;
+            }
+        }
+
+        if (obj[0x84] == 2 && status[0] == 3)
+            obj[0x84] = 3;
+
+        if (obj[0x84] == 3 && (obj[0x85] & 1)) {
+            u64 flags = *(u64 *)obj;
+            obj[0x85] &= 0xFE;
+            *(u64 *)obj = flags | 2;
+            obj[0x84] = 4;
+
+            for (j = 0; j < count; ++j) {
+                u32 b = 1U << ((index + j) & 31);
+                *(s32 *)(frame + bank * 4) |= b;
+                *(s32 *)(frame + 0x30 + bank * 4) &= ~b;
+            }
+
+            if (obj[0x87] & 2)
+                group[0] = 4;
+        }
+
+        if ((*(u64 *)(obj + 0x80) & ((u64)0x4FF << 32)) ==
+            ((u64)0x405 << 32)) {
+            u8 flags = obj[0x85];
+            u64 pending = *(u64 *)obj;
+            obj[0x84] = 4;
+            obj[0x85] = flags & 0xFB;
+            *(u64 *)obj = pending | 2;
+        }
+
+        if ((*(u64 *)(obj + 0x80) & ((u64)0x2FF << 32)) ==
+            ((u64)0x204 << 32)) {
+            u8 flags = obj[0x85];
+            obj[0x84] = 5;
+            obj[0x85] = flags & 0xFD;
+            for (j = 0; j < count; ++j) {
+                p = voice + j * 0x14;
+                u8 f = p[0];
+                *(u16 *)(p + 2) = 0;
+                p[0] = f | 1;
+            }
+        }
+
+        if (obj[0x84] != 4)
+            continue;
+
+        if ((obj[0x85] & 0x20) && count) {
+            s32 mask = *(s32 *)(D_0061B5D0__0057346C + bank * 4);
+            for (j = 0; j < count; ++j)
+                mask |= 1U << ((index + j) & 31);
+            *(s32 *)(D_0061B5D0__0057346C + bank * 4) = mask;
+        }
+
+        if ((obj[0x85] & 0x40) && count) {
+            s32 mask = *(s32 *)(D_0061B5D0__0057346C + bank * 4);
+            for (j = 0; j < count; ++j)
+                mask &= ~(1U << ((index + j) & 31));
+            *(s32 *)(D_0061B5D0__0057346C + bank * 4) = mask;
+        }
+
+        dirty = *(u64 *)obj;
+        *(u64 *)obj = 0;
+        obj[0x85] &= 0x9F;
+
+        if (data && (dirty & 2)) {
+            f32 rate = *(f32 *)(obj + 0xC);
+            if (obj[0x87] & 1)
+                rate *= *(f32 *)(obj + 0x94);
+
+            pitch = (s32)((rate * (f32)*(u16 *)(data + 0x20)) *
+                          D_0067D518__0057346C);
+            if (pitch <= 0)
+                pitch = 1;
+            if (pitch >= 0x1000)
+                pitch = 0xFFF;
+
+            for (j = 0; j < count; ++j) {
+                p = voice + j * 0x14;
+                u8 flags = p[0];
+                *(u16 *)(p + 2) = (u16)pitch;
+                p[0] = flags | 1;
+            }
+        }
+
+        if (dirty & 1) {
+            right = *(f32 *)(obj + 8);
+            left = right;
+
+            if (obj[0x87] & 1) {
+                left *= *(f32 *)(obj + 0x9C);
+                right *= *(f32 *)(obj + 0xA0);
+
+                if (D_00619818__0057346C == 3) {
+                    f32 angle = *(f32 *)(obj + 0x98) * D_0067D51C__0057346C;
+                    if (angle < 0.0f)
+                        angle += D_0067D520__0057346C;
+
+                    f32 factor = *(f32 *)(D_0061B028__0057346C + (s32)angle * 4);
+                    right *= factor;
+                    left *= D_0067D524__0057346C - factor;
+
+                    f32 oldLeft = *(f32 *)(entry + 0xC);
+                    f32 oldRight = *(f32 *)(entry + 0x10);
+
+                    if (D_0067D528__0057346C < angle && angle < D_0067D52C__0057346C) {
+                        if ((oldLeft < 0.0f && 0.0f < oldRight) ||
+                            (0.0f < oldLeft && oldRight < 0.0f)) {
+                            if (oldLeft < 0.0f)
+                                left = -left;
+                            if (oldRight < 0.0f)
+                                right = -right;
+                        } else if (left < right) {
+                            if (0.0f <= oldLeft)
+                                left = -left;
+                            if (oldRight < 0.0f)
+                                right = -right;
+                        } else {
+                            if (oldLeft < 0.0f)
+                                left = -left;
+                            if (0.0f <= oldRight)
+                                right = -right;
+                        }
+                    } else {
+                        if (oldLeft < 0.0f && oldRight < 0.0f) {
+                            left = -left;
+                            right = -right;
+                        } else if ((0.0f < oldLeft && oldRight < 0.0f) ||
+                                   (oldLeft < 0.0f && 0.0f < oldRight)) {
+                            s64 a = func_0059FDF0__0057346C(*(f32 *)(entry + 0xC));
+                            if (func_0059F890__0057346C(a, 0) < 0)
+                                a = func_0059F300__0057346C(0, a);
+
+                            s64 b = func_0059FDF0__0057346C(*(f32 *)(entry + 0x10));
+                            if (func_0059F890__0057346C(b, 0) < 0)
+                                b = func_0059F300__0057346C(0, b);
+
+                            if (func_0059F890__0057346C(a, b) > 0) {
+                                if (oldLeft < 0.0f) {
+                                    left = -left;
+                                    right = -right;
+                                }
+                            } else {
+                                if (oldRight < 0.0f) {
+                                    left = -left;
+                                    right = -right;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (!(*(s32 *)(entry + 8) & 1) && smooth) {
+                    f32 prev = *(f32 *)(entry + 0xC);
+                    f32 limit = prev + step;
+                    if (limit < left) {
+                        left = limit;
+                        changed = 1;
+                    }
+                    limit = prev - step;
+                    if (left < limit) {
+                        left = limit;
+                        ++changed;
+                    }
+
+                    prev = *(f32 *)(entry + 0x10);
+                    limit = prev + step;
+                    if (limit < right) {
+                        right = limit;
+                        ++changed;
+                    }
+                    limit = prev - step;
+                    if (right < limit) {
+                        right = limit;
+                        ++changed;
+                    }
+                }
+
+                *(f32 *)(entry + 0xC) = left;
+                *(f32 *)(entry + 0x10) = right;
+            }
+
+            if (D_00619818__0057346C != 3) {
+                if (left < 0.0f)
+                    left = 0.0f;
+                if (right < 0.0f)
+                    right = 0.0f;
+                if (D_00619818__0057346C == 1) {
+                    right = (left + right) * D_0067D530__0057346C;
+                    left = right;
+                }
+            } else {
+                if (left < D_0067D534__0057346C)
+                    left = D_0067D534__0057346C;
+                if (right < D_0067D534__0057346C)
+                    right = D_0067D534__0057346C;
+            }
+
+            if (D_0067D524__0057346C < left)
+                left = D_0067D524__0057346C;
+            if (D_0067D524__0057346C < right)
+                right = D_0067D524__0057346C;
+
+            if (count) {
+                s32 mode = D_00619818__0057346C;
+                f32 scale = D_0067D538__0057346C;
+                for (j = 0; j < count; ++j) {
+                    p = voice + j * 0x14;
+                    p[0] |= 6;
+                    if (mode == 1 || count == 1) {
+                        *(u16 *)(p + 4) = (s32)(left * scale) & 0x7FFF;
+                        *(u16 *)(p + 6) = (s32)(right * scale) & 0x7FFF;
+                    } else {
+                        if (j == 0)
+                            *(u16 *)(p + 4) = (s32)(left * scale) & 0x7FFF;
+                        else
+                            *(u16 *)(p + 4) = 0;
+                        if (j == 1)
+                            *(u16 *)(p + 6) = (s32)(right * scale) & 0x7FFF;
+                        else
+                            *(u16 *)(p + 6) = 0;
+                    }
+                }
+            }
+        }
+
+        if (changed)
+            *(u64 *)obj |= 1;
+        *(s32 *)(entry + 8) &= ~1;
+    }
+
+    for (i = 0; i < 2; ++i) {
+        s32 stop = *(s32 *)(frame + 0x10 + i * 4);
+        s32 start = *(s32 *)(frame + i * 4);
+        *(s32 *)(D_0061B9C0__0057346C + i * 4) = stop;
+        s32 mask = *(s32 *)(D_0061B5D0__0057346C + i * 4);
+        *(s32 *)(out1 + i * 4) = start;
+        *(s32 *)(out2 + i * 4) = mask;
+        *(s32 *)(out3 + i * 4) = mask;
+    }
+
+    func_005762C8__0057346C(D_0061B000__0057346C, D_0061B9C0__0057346C + 8, out1 + 8,
+                  -1, out2 + 8, out3 + 8);
+    func_00576070__0057346C(D_0061B000__0057346C, 0x1044);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_0057346C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 144/144 seeds, cover 1.00 */

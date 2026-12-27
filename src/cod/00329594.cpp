@@ -2339,4 +2339,249 @@ INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_0032B0C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_0032C380);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.88; arm 24/24 states, cover 0.88 (structured inputs) */
+extern "C" void func_0050D788__0032DB88(void *, void *, u32, s32, s32, s32) __asm__("func_0050D788");
+extern "C" u8 D_005E1DF8__0032DB88[] __asm__("D_005E1DF8");
+extern "C" u8 D_005E1DFC__0032DB88[] __asm__("D_005E1DFC");
+extern "C" u8 D_0060AB0C__0032DB88[] __asm__("D_0060AB0C");
+extern "C" u8 D_0064A1D0__0032DB88[] __asm__("D_0064A1D0");
+extern "C" u8 D_00680630__0032DB88[] __asm__("D_00680630");
+
+extern "C" void func_0032DB88(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, u32 arg4, u32 arg5, u32 arg6, s32 arg7, u8 *arg8, u8 *arg9) {
+    u32 c0 = ((((arg4 >> 16) & 0xFFu) + 1u) >> 1)
+           | (((((arg4 >> 8) & 0xFFu) + 1u) >> 1) << 8)
+           | ((((arg4 & 0xFFu) + 1u) >> 1) << 16)
+           | (((((arg4 >> 24) & 0xFFu) + 1u) >> 1) << 24);
+    u32 c1 = ((((arg5 >> 16) & 0xFFu) + 1u) >> 1)
+           | (((((arg5 >> 8) & 0xFFu) + 1u) >> 1) << 8)
+           | ((((arg5 & 0xFFu) + 1u) >> 1) << 16)
+           | (((((arg5 >> 24) & 0xFFu) + 1u) >> 1) << 24);
+    u32 c2 = ((((arg6 >> 16) & 0xFFu) + 1u) >> 1)
+           | (((((arg6 >> 8) & 0xFFu) + 1u) >> 1) << 8)
+           | ((((arg6 & 0xFFu) + 1u) >> 1) << 16)
+           | (((((arg6 >> 24) & 0xFFu) + 1u) >> 1) << 24);
+
+    u32 param;
+    if (arg7 != 0) {
+        param = *(u32 *)D_005E1DFC__0032DB88;
+    } else {
+        param = *(u32 *)D_005E1DF8__0032DB88;
+    }
+
+    u8 *obj = ((u8 *(*)(s32, s32, s32))(*(u32 *)D_0060AB0C__0032DB88))(0x10, 4, 0);
+    if (obj != 0) {
+        *(u32 *)(obj + 0x0) = (u32)D_0064A1D0__0032DB88;
+    }
+
+    func_0050D788__0032DB88(*(void **)D_00680630__0032DB88, obj, param, 3, 1, 0);
+
+    u32 chunkIdx = 0;
+    u32 vertIdx = 0;
+    u8 *chunkBase = *(u8 **)(obj + 0xC);
+    u32 chunkCount = *(u32 *)(chunkBase + 0x0);
+    u8 *chunkUvPtr = *(u8 **)(chunkBase + 0x4);
+    u8 *chunkColorPtr = *(u8 **)(chunkBase + 0x8);
+    u8 *chunkPosPtr = *(u8 **)(chunkBase + 0xC);
+
+    {
+        u32 vIdx = vertIdx;
+        u32 cIdx = chunkIdx;
+        u32 cnt = chunkCount;
+        u8 *pPtr = chunkPosPtr;
+        u32 i;
+        for (i = 0; i < 3; i++) {
+            u32 flag;
+            if (i < 2) {
+                flag = 0xFFFFFF90u;
+            } else if (i & 1u) {
+                flag = 2u;
+            } else {
+                flag = 0u;
+            }
+            *(u32 *)(pPtr + (vIdx << 4) + 0xC) = flag;
+            vIdx++;
+            if (vIdx >= cnt) {
+                u32 numChunks = *(u32 *)(obj + 0x8);
+                if (cIdx < numChunks - 1u) {
+                    u8 *chunks = *(u8 **)(obj + 0xC);
+                    cIdx++;
+                    u8 *nextChunk = chunks + (cIdx << 4);
+                    vIdx = 2;
+                    pPtr = *(u8 **)(nextChunk + 0xC);
+                    cnt = *(u32 *)(nextChunk + 0x0);
+                }
+            }
+        }
+    }
+
+    {
+        u8 *pos = chunkPosPtr + (vertIdx << 4);
+        *(f32 *)(pos + 0x8) = *(f32 *)(arg1 + 0x8);
+        *(f32 *)(pos + 0x0) = *(f32 *)(arg1 + 0x0);
+        *(f32 *)(pos + 0x4) = *(f32 *)(arg1 + 0x4);
+        *(u32 *)(chunkColorPtr + (vertIdx << 2)) = c0;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x4) = 0;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x0) = 0;
+        vertIdx++;
+        if (chunkIdx < *(u32 *)(obj + 0x8)) {
+            if (vertIdx >= chunkCount) {
+                chunkIdx++;
+                vertIdx = (vertIdx + 2u) - chunkCount;
+                while (chunkIdx < *(u32 *)(obj + 0x8)) {
+                    u8 *c = *(u8 **)(obj + 0xC) + (chunkIdx << 4);
+                    u32 cCount = *(u32 *)(c + 0x0);
+                    if (vertIdx < cCount) {
+                        break;
+                    }
+                    vertIdx = (vertIdx + 2u) - cCount;
+                    chunkIdx++;
+                }
+                u8 *c = *(u8 **)(obj + 0xC) + (chunkIdx << 4);
+                chunkCount = *(u32 *)(c + 0x0);
+                chunkUvPtr = *(u8 **)(c + 0x4);
+                chunkColorPtr = *(u8 **)(c + 0x8);
+                chunkPosPtr = *(u8 **)(c + 0xC);
+            }
+        }
+    }
+
+    {
+        u8 *pos = chunkPosPtr + (vertIdx << 4);
+        *(f32 *)(pos + 0x8) = *(f32 *)(arg2 + 0x8);
+        *(f32 *)(pos + 0x0) = *(f32 *)(arg2 + 0x0);
+        *(f32 *)(pos + 0x4) = *(f32 *)(arg2 + 0x4);
+        *(u32 *)(chunkColorPtr + (vertIdx << 2)) = c2;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x4) = 0;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x0) = 0;
+        vertIdx++;
+        if (chunkIdx < *(u32 *)(obj + 0x8)) {
+            if (vertIdx >= chunkCount) {
+                chunkIdx++;
+                vertIdx = (vertIdx + 2u) - chunkCount;
+                while (chunkIdx < *(u32 *)(obj + 0x8)) {
+                    u8 *c = *(u8 **)(obj + 0xC) + (chunkIdx << 4);
+                    u32 cCount = *(u32 *)(c + 0x0);
+                    if (vertIdx < cCount) {
+                        break;
+                    }
+                    vertIdx = (vertIdx + 2u) - cCount;
+                    chunkIdx++;
+                }
+                u8 *c = *(u8 **)(obj + 0xC) + (chunkIdx << 4);
+                chunkCount = *(u32 *)(c + 0x0);
+                chunkUvPtr = *(u8 **)(c + 0x4);
+                chunkColorPtr = *(u8 **)(c + 0x8);
+                chunkPosPtr = *(u8 **)(c + 0xC);
+            }
+        }
+    }
+
+    {
+        u8 *pos = chunkPosPtr + (vertIdx << 4);
+        *(f32 *)(pos + 0x8) = *(f32 *)(arg3 + 0x8);
+        *(f32 *)(pos + 0x0) = *(f32 *)(arg3 + 0x0);
+        *(f32 *)(pos + 0x4) = *(f32 *)(arg3 + 0x4);
+        *(u32 *)(chunkColorPtr + (vertIdx << 2)) = c1;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x4) = 0;
+        *(u32 *)(chunkUvPtr + (vertIdx << 3) + 0x0) = 0;
+    }
+
+    chunkIdx = 0;
+    chunkBase = *(u8 **)(obj + 0xC);
+    chunkCount = *(u32 *)(chunkBase + 0x0);
+    chunkUvPtr = *(u8 **)(chunkBase + 0x4);
+    chunkColorPtr = *(u8 **)(chunkBase + 0x8);
+    chunkPosPtr = *(u8 **)(chunkBase + 0xC);
+
+    while (chunkIdx < *(u32 *)(obj + 0x8) - 1u) {
+        u32 idx0 = chunkCount - 2u;
+        f32 u0 = *(f32 *)(chunkUvPtr + (idx0 << 3) + 0x0);
+        f32 v0 = *(f32 *)(chunkUvPtr + (idx0 << 3) + 0x4);
+        u8 r0 = *(u8 *)(chunkColorPtr + (idx0 << 2) + 0x0);
+        u8 g0 = *(u8 *)(chunkColorPtr + (idx0 << 2) + 0x1);
+        u8 b0 = *(u8 *)(chunkColorPtr + (idx0 << 2) + 0x2);
+        u8 a0 = *(u8 *)(chunkColorPtr + (idx0 << 2) + 0x3);
+        u32 fl0 = *(u32 *)(chunkPosPtr + (idx0 << 4) + 0xC) | 0xFFFFFF80u;
+        f32 x0 = *(f32 *)(chunkPosPtr + (idx0 << 4) + 0x0);
+        f32 y0 = *(f32 *)(chunkPosPtr + (idx0 << 4) + 0x4);
+        f32 z0 = *(f32 *)(chunkPosPtr + (idx0 << 4) + 0x8);
+
+        u32 idx1 = chunkCount - 1u;
+        f32 u1 = *(f32 *)(chunkUvPtr + (idx1 << 3) + 0x0);
+        f32 v1 = *(f32 *)(chunkUvPtr + (idx1 << 3) + 0x4);
+        u8 r1 = *(u8 *)(chunkColorPtr + (idx1 << 2) + 0x0);
+        u8 g1 = *(u8 *)(chunkColorPtr + (idx1 << 2) + 0x1);
+        u8 b1 = *(u8 *)(chunkColorPtr + (idx1 << 2) + 0x2);
+        u8 a1 = *(u8 *)(chunkColorPtr + (idx1 << 2) + 0x3);
+        u32 fl1 = *(u32 *)(chunkPosPtr + (idx1 << 4) + 0xC) | 0xFFFFFF80u;
+        f32 x1 = *(f32 *)(chunkPosPtr + (idx1 << 4) + 0x0);
+        f32 y1 = *(f32 *)(chunkPosPtr + (idx1 << 4) + 0x4);
+        f32 z1 = *(f32 *)(chunkPosPtr + (idx1 << 4) + 0x8);
+
+        chunkIdx++;
+        u8 *nextChunk = *(u8 **)(obj + 0xC) + (chunkIdx << 4);
+        chunkCount = *(u32 *)(nextChunk + 0x0);
+        chunkUvPtr = *(u8 **)(nextChunk + 0x4);
+        chunkColorPtr = *(u8 **)(nextChunk + 0x8);
+        chunkPosPtr = *(u8 **)(nextChunk + 0xC);
+
+        *(f32 *)(chunkUvPtr + 0x0) = u0;
+        *(f32 *)(chunkUvPtr + 0x4) = v0;
+        *(u8 *)(chunkColorPtr + 0x0) = r0;
+        *(u8 *)(chunkColorPtr + 0x1) = g0;
+        *(u8 *)(chunkColorPtr + 0x2) = b0;
+        *(u8 *)(chunkColorPtr + 0x3) = a0;
+        *(u32 *)(chunkPosPtr + 0xC) = fl0;
+        *(f32 *)(chunkPosPtr + 0x0) = x0;
+        *(f32 *)(chunkPosPtr + 0x4) = y0;
+        *(f32 *)(chunkPosPtr + 0x8) = z0;
+
+        *(f32 *)(chunkUvPtr + 0x8) = u1;
+        *(f32 *)(chunkUvPtr + 0xC) = v1;
+        *(u8 *)(chunkColorPtr + 0x4) = r1;
+        *(u8 *)(chunkColorPtr + 0x5) = g1;
+        *(u8 *)(chunkColorPtr + 0x6) = b1;
+        *(u8 *)(chunkColorPtr + 0x7) = a1;
+        *(u32 *)(chunkPosPtr + 0x1C) = fl1;
+        *(f32 *)(chunkPosPtr + 0x10) = x1;
+        *(f32 *)(chunkPosPtr + 0x14) = y1;
+        *(f32 *)(chunkPosPtr + 0x18) = z1;
+    }
+
+    f32 minX = *(f32 *)(arg8 + 0x0);
+    f32 minY = *(f32 *)(arg8 + 0x4);
+    f32 minZ = *(f32 *)(arg8 + 0x8);
+    f32 maxX = *(f32 *)(arg9 + 0x0);
+    f32 maxY = *(f32 *)(arg9 + 0x4);
+    f32 maxZ = *(f32 *)(arg9 + 0x8);
+    f32 dx = minX - maxX;
+    f32 dy = minY - maxY;
+    f32 dz = minZ - maxZ;
+    f32 dist = EE_SQRT(dx * dx + dy * dy + dz * dz);
+    f32 cx = (minX + maxX) * 0.5f;
+    f32 cy = (minY + maxY) * 0.5f;
+    f32 cz = (minZ + maxZ) * 0.5f;
+
+    if (cx - dist < minX) {
+        *(f32 *)(arg8 + 0x0) = cx - dist;
+    }
+    if (cy - dist < *(f32 *)(arg8 + 0x4)) {
+        *(f32 *)(arg8 + 0x4) = cy - dist;
+    }
+    if (cz - dist < *(f32 *)(arg8 + 0x8)) {
+        *(f32 *)(arg8 + 0x8) = cz - dist;
+    }
+    if (*(f32 *)(arg9 + 0x0) < cx + dist) {
+        *(f32 *)(arg9 + 0x0) = cx + dist;
+    }
+    if (*(f32 *)(arg9 + 0x4) < cy + dist) {
+        *(f32 *)(arg9 + 0x4) = cy + dist;
+    }
+    if (*(f32 *)(arg9 + 0x8) < cz + dist) {
+        *(f32 *)(arg9 + 0x8) = cz + dist;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_0032DB88);
+#endif
