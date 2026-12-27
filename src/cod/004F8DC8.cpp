@@ -5673,7 +5673,193 @@ extern "C" void func_00503EE0(void) {
     func_005084D8__00503EE0(D_0060A9B4__00503EE0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 62/62 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" s32 D_0060A980__00503F24 __asm__("D_0060A980");
+extern "C" s32 D_0060A984__00503F24 __asm__("D_0060A984");
+extern "C" u8 *D_0060A9AC__00503F24 __asm__("D_0060A9AC");
+extern "C" u8 *D_0060A9B0__00503F24 __asm__("D_0060A9B0");
+extern "C" u8 *D_0060A9B4__00503F24 __asm__("D_0060A9B4");
+extern "C" u8 *D_0060AA40__00503F24 __asm__("D_0060AA40");
+extern "C" u8 *D_00611D70__00503F24 __asm__("D_00611D70");
+extern "C" u8 D_00679940__00503F24[] __asm__("D_00679940");
+extern "C" u8 D_00679950__00503F24[] __asm__("D_00679950");
+extern "C" u8 D_00679960__00503F24[] __asm__("D_00679960");
+extern "C" u8 D_00679968__00503F24[] __asm__("D_00679968");
+extern "C" u8 D_0067F1D9__00503F24[] __asm__("D_0067F1D9");
+
+extern "C" void func_00507F78__00503F24(void) __asm__("func_00507F78");
+extern "C" u8 *func_0050869C__00503F24(s32, s32, s32, s32) __asm__("func_0050869C");
+extern "C" void func_0050B1F8__00503F24(u8 *, s32, s64) __asm__("func_0050B1F8");
+extern "C" void func_00521748__00503F24(void) __asm__("func_00521748");
+extern "C" void func_0058C688__00503F24(u8 *, u8 *, s32) __asm__("func_0058C688");
+extern "C" void func_0058F980__00503F24(u8 *) __asm__("func_0058F980");
+
+extern "C" void func_00503F24(void)
+{
+    u64 temp[4];
+    u8 *buf = (u8 *)temp;
+    u8 *p;
+    u8 *obj;
+    u8 *vt;
+    u8 *str;
+    s32 i;
+    s32 c;
+    u32 hash;
+    u8 flags;
+
+    p = func_0050869C__00503F24(0x1501, D_0060A980__00503F24, D_0060A984__00503F24, 0);
+    D_0060A9AC__00503F24 = p;
+    func_0050B1F8__00503F24(p, ((u32)D_0060A980__00503F24 * (u32)D_0060A984__00503F24) >> 6, (s64)-1);
+
+    p = D_0060A9AC__00503F24;
+    *(u64 *)(p + 0x70) |= 6;
+
+    for (i = 3; i >= 0; --i)
+        temp[i] = 0;
+
+    *(s32 *)buf = 0;
+    str = D_00679940__00503F24;
+    while (*(s8 *)str != 0) {
+        c = *(s8 *)str;
+        hash = *(s32 *)buf;
+        flags = D_0067F1D9__00503F24[c];
+        hash = (hash << 5) | (hash >> 27);
+        if (flags & 3) {
+            if (flags & 1)
+                c += 0x20;
+        }
+        *(s32 *)buf = hash ^ (u32)c;
+        ++str;
+    }
+
+    func_0058C688__00503F24(buf + 4, D_00679940__00503F24, 0x1B);
+    func_0058F980__00503F24(buf + 4);
+
+    p = D_0060A9AC__00503F24 + 0x80;
+    for (i = 0; i < 4; ++i)
+        *(u64 *)(p + i * 8) = temp[i];
+
+    obj = D_00611D70__00503F24;
+    vt = *(u8 **)obj;
+    ((void (*)(void *, u8 *))*(u32 *)(vt + 0x24))(
+        obj + *(s16 *)(vt + 0x20), D_0060A9AC__00503F24);
+
+    p = func_0050869C__00503F24(0x1501, D_0060A980__00503F24, D_0060A984__00503F24, 0);
+    D_0060A9B0__00503F24 = p;
+    func_0050B1F8__00503F24(p, (((u32)D_0060A980__00503F24 * (u32)D_0060A984__00503F24) >> 6) << 1, (s64)-1);
+
+    p = D_0060A9B0__00503F24;
+    *(u64 *)(p + 0x70) |= 6;
+
+    for (i = 3; i >= 0; --i)
+        temp[i] = 0;
+
+    *(s32 *)buf = 0;
+    str = D_00679950__00503F24;
+    while (*(s8 *)str != 0) {
+        c = *(s8 *)str;
+        hash = *(s32 *)buf;
+        flags = D_0067F1D9__00503F24[c];
+        hash = (hash << 5) | (hash >> 27);
+        if (flags & 3) {
+            if (flags & 1)
+                c += 0x20;
+        }
+        *(s32 *)buf = hash ^ (u32)c;
+        ++str;
+    }
+
+    func_0058C688__00503F24(buf + 4, D_00679950__00503F24, 0x1B);
+    func_0058F980__00503F24(buf + 4);
+
+    p = D_0060A9B0__00503F24 + 0x80;
+    for (i = 0; i < 4; ++i)
+        *(u64 *)(p + i * 8) = temp[i];
+
+    obj = D_00611D70__00503F24;
+    vt = *(u8 **)obj;
+    ((void (*)(void *, u8 *))*(u32 *)(vt + 0x24))(
+        obj + *(s16 *)(vt + 0x20), D_0060A9B0__00503F24);
+
+    p = func_0050869C__00503F24(0x1501, D_0060A980__00503F24, D_0060A984__00503F24, 0);
+    D_0060AA40__00503F24 = p;
+    func_0050B1F8__00503F24(p, 0, (s64)-1);
+
+    p = D_0060AA40__00503F24;
+    *(u64 *)(p + 0x70) |= 6;
+
+    for (i = 3; i >= 0; --i)
+        temp[i] = 0;
+
+    *(s32 *)buf = 0;
+    str = D_00679960__00503F24;
+    while (*(s8 *)str != 0) {
+        c = *(s8 *)str;
+        hash = *(s32 *)buf;
+        flags = D_0067F1D9__00503F24[c];
+        hash = (hash << 5) | (hash >> 27);
+        if (flags & 3) {
+            if (flags & 1)
+                c += 0x20;
+        }
+        *(s32 *)buf = hash ^ (u32)c;
+        ++str;
+    }
+
+    func_0058C688__00503F24(buf + 4, D_00679960__00503F24, 0x1B);
+    func_0058F980__00503F24(buf + 4);
+
+    p = D_0060AA40__00503F24 + 0x80;
+    for (i = 0; i < 4; ++i)
+        *(u64 *)(p + i * 8) = temp[i];
+
+    obj = D_00611D70__00503F24;
+    vt = *(u8 **)obj;
+    ((void (*)(void *, u8 *))*(u32 *)(vt + 0x24))(
+        obj + *(s16 *)(vt + 0x20), D_0060AA40__00503F24);
+
+    p = func_0050869C__00503F24(0x1104, D_0060A980__00503F24, D_0060A984__00503F24, 0);
+    D_0060A9B4__00503F24 = p;
+    *(u64 *)(p + 0x20) |= (u64)1 << 34;
+    *(u64 *)(p + 0x70) |= 6;
+
+    for (i = 3; i >= 0; --i)
+        temp[i] = 0;
+
+    *(s32 *)buf = 0;
+    str = D_00679968__00503F24;
+    while (*(s8 *)str != 0) {
+        c = *(s8 *)str;
+        hash = *(s32 *)buf;
+        flags = D_0067F1D9__00503F24[c];
+        hash = (hash << 5) | (hash >> 27);
+        if (flags & 3) {
+            if (flags & 1)
+                c += 0x20;
+        }
+        *(s32 *)buf = hash ^ (u32)c;
+        ++str;
+    }
+
+    func_0058C688__00503F24(buf + 4, D_00679968__00503F24, 0x1B);
+    func_0058F980__00503F24(buf + 4);
+
+    p = D_0060A9B4__00503F24 + 0x80;
+    for (i = 0; i < 4; ++i)
+        *(u64 *)(p + i * 8) = temp[i];
+
+    obj = D_00611D70__00503F24;
+    vt = *(u8 **)obj;
+    ((void (*)(void *, u8 *))*(u32 *)(vt + 0x24))(
+        obj + *(s16 *)(vt + 0x20), D_0060A9B4__00503F24);
+
+    func_00507F78__00503F24();
+    func_00521748__00503F24();
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00503F24);
+#endif
 
 struct Unk005044A4_0;
 struct Unk005044A4_0 {

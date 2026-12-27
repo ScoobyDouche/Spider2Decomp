@@ -355,7 +355,214 @@ extern "C" u8 *func_003E5868(u8 *out, s32 unused, u8 *pos, u8 *dir, u8 *arg4, u8
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E5868);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 341/341 seeds, cover 0.79; arm 24/24 states, cover 0.19 (drafted by LLM) */
+extern "C" void func_001395AC__003E5A6C(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003E5A6C(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__003E5A6C(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003E5A6C(void *, s32) __asm__("func_003C7EF0");
+extern "C" void *func_003C7F50__003E5A6C(s32, s32) __asm__("func_003C7F50");
+extern "C" s32 *func_003DB15C__003E5A6C(void *, void *, void *, void *, void *, s32) __asm__("func_003DB15C");
+extern "C" void func_003DE03C__003E5A6C(void *, void *, void *) __asm__("func_003DE03C");
+extern "C" f32 D_006614A4__003E5A6C __asm__("D_006614A4");
+extern "C" f32 D_006614A8__003E5A6C __asm__("D_006614A8");
+extern "C" u8 D_00663080__003E5A6C[] __asm__("D_00663080");
+
+struct Entry_003E5A6C {
+    u8 *object;
+    f32 lower[3];
+    f32 upper[3];
+};
+
+struct Frame_003E5A6C {
+    u8 *begin;
+    u8 *end;
+    u32 unused08;
+    u8 *limit;
+    u8 unused10[0x10];
+    f32 lower[4];
+    f32 upper[4];
+    f32 currentLower[4];
+    f32 currentUpper[4];
+    f32 temp[4];
+    Entry_003E5A6C entry;
+    u32 unused8C;
+    u32 count;
+    u32 increment;
+    f32 *upperPtr;
+    u32 *countPtr;
+    u32 *incrementPtr;
+};
+
+extern "C" void func_003E5A6C(u8 *self)
+{
+    Frame_003E5A6C frame;
+    u8 *pool;
+    u8 *memory;
+    u8 *object;
+    u8 *src;
+    u8 *dst;
+    u8 *newBegin;
+    u8 *oldEnd;
+    u32 capacity;
+    u32 bytes;
+    u32 n;
+    s32 i;
+    s32 j;
+
+    if (*(s32 *)(self + 0x04) != 0)
+        return;
+
+    if (*(s32 *)(self + 0x08) == 0) {
+        pool = (u8 *)func_003C7EA0__003E5A6C(0x10);
+        *(s32 *)(pool + 0x04) = 4;
+        *(u8 **)(self + 0x08) = pool;
+        memory = (u8 *)func_003C7F50__003E5A6C(0x10, 0x4000);
+        *(s32 *)(pool + 0x00) = 0x4000;
+        *(u8 **)(pool + 0x0C) = memory;
+        *(u8 **)(pool + 0x08) = memory;
+    }
+
+    frame.begin = 0;
+    frame.end = 0;
+    frame.limit = 0;
+    frame.lower[0] = D_006614A4__003E5A6C;
+    frame.lower[2] = D_006614A4__003E5A6C;
+    frame.lower[1] = D_006614A4__003E5A6C;
+    frame.upper[0] = D_006614A8__003E5A6C;
+    frame.upper[2] = D_006614A8__003E5A6C;
+    frame.upper[1] = D_006614A8__003E5A6C;
+
+    if (*(s32 *)(self + 0x0C) > 0) {
+        frame.upperPtr = frame.currentUpper;
+        frame.countPtr = &frame.count;
+        frame.incrementPtr = &frame.increment;
+
+        for (i = 0; i < *(s32 *)(self + 0x0C); i++) {
+            object = *(u8 **)(*(u8 **)(self + 0x00) + i * 4);
+            func_003DE03C__003E5A6C(*(void **)(object + 0x70),
+                          frame.currentLower, frame.upperPtr);
+
+            for (j = 0; j < 3; j++) {
+                frame.lower[j] = frame.currentLower[j] < frame.lower[j]
+                    ? frame.currentLower[j] : frame.lower[j];
+            }
+
+            frame.temp[0] = frame.lower[0];
+            frame.temp[1] = frame.lower[1];
+            frame.temp[2] = frame.lower[2];
+
+            for (j = 0; j < 3; j++) {
+                frame.upper[j] = frame.upper[j] < frame.currentUpper[j]
+                    ? frame.currentUpper[j] : frame.upper[j];
+            }
+
+            dst = frame.end;
+            frame.entry.lower[0] = frame.currentLower[0];
+            frame.entry.lower[1] = frame.currentLower[1];
+            frame.entry.lower[2] = frame.currentLower[2];
+            frame.entry.upper[0] = frame.currentUpper[0];
+            frame.entry.upper[1] = frame.currentUpper[1];
+            frame.entry.upper[2] = frame.currentUpper[2];
+            frame.temp[0] = frame.upper[0];
+            frame.temp[1] = frame.upper[1];
+            frame.temp[2] = frame.upper[2];
+            frame.entry.object = object;
+
+            if (dst != frame.limit) {
+                if (dst != 0) {
+                    *(u8 **)(dst + 0x00) = object;
+                    *(f32 *)(dst + 0x04) = frame.entry.lower[0];
+                    *(f32 *)(dst + 0x08) = frame.entry.lower[1];
+                    *(f32 *)(dst + 0x0C) = frame.entry.lower[2];
+                    *(f32 *)(dst + 0x10) = frame.entry.upper[0];
+                    *(f32 *)(dst + 0x14) = frame.entry.upper[1];
+                    *(f32 *)(dst + 0x18) = frame.entry.upper[2];
+                }
+                frame.end = (u8 *)((u32)frame.end + 0x1C);
+            } else {
+                oldEnd = dst;
+                frame.increment = 1;
+                frame.count = (u32)((s32)(((u32)oldEnd - (u32)frame.begin)
+                                          * 0xB6DB6DB7U) >> 2);
+                capacity = frame.count +
+                    *(frame.count != 0 ? frame.countPtr : frame.incrementPtr);
+
+                if (capacity != 0) {
+                    bytes = capacity * 0x1C;
+                    if (bytes > 0x80)
+                        newBegin = (u8 *)func_003C7EA0__003E5A6C((s32)bytes);
+                    else
+                        newBegin = (u8 *)func_00139810__003E5A6C((s32)bytes);
+                } else {
+                    newBegin = 0;
+                }
+
+                src = frame.begin;
+                dst = newBegin;
+                while (src != oldEnd) {
+                    if (dst != 0) {
+                        *(s32 *)(dst + 0x00) = *(s32 *)(src + 0x00);
+                        *(f32 *)(dst + 0x04) = *(f32 *)(src + 0x04);
+                        *(f32 *)(dst + 0x08) = *(f32 *)(src + 0x08);
+                        *(f32 *)(dst + 0x0C) = *(f32 *)(src + 0x0C);
+                        *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+                        *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+                        *(f32 *)(dst + 0x18) = *(f32 *)(src + 0x18);
+                    }
+                    src = (u8 *)((u32)src + 0x1C);
+                    dst = (u8 *)((u32)dst + 0x1C);
+                }
+
+                n = frame.increment;
+                while (n != 0) {
+                    if (dst != 0) {
+                        *(u8 **)(dst + 0x00) = frame.entry.object;
+                        *(f32 *)(dst + 0x04) = frame.entry.lower[0];
+                        *(f32 *)(dst + 0x08) = frame.entry.lower[1];
+                        *(f32 *)(dst + 0x0C) = frame.entry.lower[2];
+                        *(f32 *)(dst + 0x10) = frame.entry.upper[0];
+                        *(f32 *)(dst + 0x14) = frame.entry.upper[1];
+                        *(f32 *)(dst + 0x18) = frame.entry.upper[2];
+                    }
+                    n--;
+                    dst = (u8 *)((u32)dst + 0x1C);
+                }
+
+                if (frame.begin != 0) {
+                    bytes = (u32)((s32)(((u32)frame.limit - (u32)frame.begin)
+                                        * 0xB6DB6DB7U) >> 2) * 0x1C;
+                    if (bytes > 0x80)
+                        func_003C7EF0__003E5A6C(frame.begin, (s32)bytes);
+                    else
+                        func_001395AC__003E5A6C(frame.begin, (s32)bytes);
+                }
+
+                frame.begin = newBegin;
+                frame.end = dst;
+                frame.limit = (u8 *)((u32)newBegin + capacity * 0x1C);
+            }
+        }
+    }
+
+    *(s32 *)((u8 *)&frame + 0x40) = 0;
+    *(u8 **)((u8 *)&frame + 0x44) = D_00663080__003E5A6C;
+    *(s32 **)(self + 0x04) =
+        func_003DB15C__003E5A6C(*(void **)(self + 0x08), &frame,
+                      frame.currentLower, frame.lower, frame.upper, 0x10);
+
+    if (frame.begin != 0) {
+        bytes = (u32)((s32)(((u32)frame.limit - (u32)frame.begin)
+                            * 0xB6DB6DB7U) >> 2) * 0x1C;
+        if (bytes > 0x80)
+            func_003C7EF0__003E5A6C(frame.begin, (s32)bytes);
+        else
+            func_001395AC__003E5A6C(frame.begin, (s32)bytes);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E4DE4", func_003E5A6C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 271/271 seeds, cover 0.92; arm 24/24 states, cover 0.32 (2026-12-20) */

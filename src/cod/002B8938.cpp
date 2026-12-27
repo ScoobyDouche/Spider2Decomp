@@ -1,7 +1,159 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_002B88A4__002B8938(void *) __asm__("func_002B88A4");
+extern "C" void func_002F6DF4__002B8938(void *, void *, f32, f32, f32, f32, f32) __asm__("func_002F6DF4");
+extern "C" s32 func_002F8A14__002B8938(void *, void *, s32, s32, void *, void *, s32, void *, void *) __asm__("func_002F8A14");
+extern "C" void func_0030AD58__002B8938(void *) __asm__("func_0030AD58");
+extern "C" s32 func_0037F440__002B8938(s32, void *, void *, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32) __asm__("func_0037F440");
+extern "C" u8 * func_0037F680__002B8938(s32, s32) __asm__("func_0037F680");
+extern "C" void func_003B239C__002B8938(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__002B8938(void *, void *, s32) __asm__("func_003B2608");
+extern "C" u8 * func_0040FD8C__002B8938(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_0058E6C8__002B8938(void) __asm__("func_0058E6C8");
+extern "C" u8 *D_005E20A8__002B8938[] __asm__("D_005E20A8");
+extern "C" s32 D_005E0E6C__002B8938 __asm__("D_005E0E6C");
+extern "C" s32 D_005E0E70__002B8938 __asm__("D_005E0E70");
+extern "C" u8 D_00643888__002B8938[] __asm__("D_00643888");
+extern "C" u8 D_00644650__002B8938[] __asm__("D_00644650");
+extern "C" u8 D_00644668__002B8938[] __asm__("D_00644668");
+extern "C" u8 D_006838D0__002B8938[] __asm__("D_006838D0");
+extern "C" u8 D_006838F0__002B8938[] __asm__("D_006838F0");
+extern "C" u8 D_00683F10__002B8938[] __asm__("D_00683F10");
+extern "C" f32 D_00644680__002B8938 __asm__("D_00644680");
+extern "C" f32 D_00644684__002B8938 __asm__("D_00644684");
+extern "C" f32 D_00644688__002B8938 __asm__("D_00644688");
+extern "C" f32 D_0064468C__002B8938 __asm__("D_0064468C");
+extern "C" f32 D_00644690__002B8938 __asm__("D_00644690");
+extern "C" f32 D_00644694__002B8938 __asm__("D_00644694");
+extern "C" f32 D_00644698__002B8938 __asm__("D_00644698");
+extern "C" f32 D_0064469C__002B8938 __asm__("D_0064469C");
+
+static inline u8 *call_002B8938(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_002B8938(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_002B8938(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void sub_002B8938(f32 *to, f32 *a, f32 *b) {
+    f32 x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline void times_002B8938(f32 *to, f32 *a, f32 k) {
+    f32 x = a[0] * k, y = a[1] * k, z = a[2] * k;
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+static inline f32 dot_002B8938(f32 *a, f32 *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+#define P_002B8938(o, at) (*(u8 **)((o) + (at)))
+#define W_002B8938(o, at) (*(s32 *)((o) + (at)))
+#define F_002B8938(o, at) (*(f32 *)((o) + (at)))
+static inline f32 *place_002B8938(u8 *o) {
+    if (W_002B8938(o, 8) & 0x10000000) func_0030AD58__002B8938(o);
+    return (f32 *)P_002B8938(o, 0x30);
+}
+/* the one who shoots */
+static inline u8 *owner_002B8938(u8 *self, s32 slot) {
+    u8 *o = P_002B8938(self, 0x34), *vt = P_002B8938(o, 0x10);
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+struct Work_002B8938 { f32 at[4], ahead[4], d[4]; u8 name[32]; };
+static inline void sound_002B8938(u8 *car, u8 *name) {
+    func_002F6DF4__002B8938(call_002B8938(car, 0x20), name, D_00644684__002B8938, D_00644698__002B8938, D_00644698__002B8938, D_00644698__002B8938, D_00644698__002B8938);
+}
+/* a shot at the car, which is hit or not */
+static inline void shoot_002B8938(u8 *self) {
+    Work_002B8938 f __attribute__((aligned(16)));
+    u8 *car, *who;
+    f32 all, len;
+    s32 miss;
+
+    if (call_002B8938(owner_002B8938(self, 0x68), 0x218) == 0) return;
+    if (D_005E0E6C__002B8938 == 0) {
+        func_003B2608__002B8938(D_006838D0__002B8938, D_00644650__002B8938, 24);
+        D_005E0E6C__002B8938 = 1;
+    }
+    if (D_005E0E70__002B8938 == 0) {
+        func_003B2608__002B8938(D_006838F0__002B8938, D_00644668__002B8938, 24);
+        D_005E0E70__002B8938 = 1;
+    }
+    car = func_0040FD8C__002B8938(P_002B8938(self, 0x34) + 0x6F4);
+    if (car == 0) return;
+    miss = *(s8 *)(self + 0x2D) != 0;
+    if (!miss && W_002B8938(self, 0) != 0) {
+        all = (f32)W_002B8938(self, 0xC);
+        if (all * D_0064468C__002B8938 < (f32)W_002B8938(self, 0x28)) {
+            f32 chance = EE_DIV(D_00644684__002B8938, all);
+            chance = chance + chance;
+            miss = chance < (f32)func_0058E6C8__002B8938() * D_00644694__002B8938;
+        }
+    }
+    if (miss) {
+        sound_002B8938(car, D_006838F0__002B8938);
+        return;
+    }
+    put_002B8938(f.at, place_002B8938(car) + 12);
+    sound_002B8938(car, D_006838D0__002B8938);
+    sub_002B8938(f.d, place_002B8938(owner_002B8938(self, 0x68)) + 12, f.at);
+    len = dot_002B8938(f.d, f.d);
+    if (D_0064469C__002B8938 < len) times_002B8938(f.d, f.d, EE_RSQRT(D_00644684__002B8938, len));
+    put_002B8938(f.ahead, f.d);
+    who = call_002B8938(owner_002B8938(self, 0x68), 0x220);
+    func_003B2608__002B8938(f.name, D_00643888__002B8938, 1);
+    func_002F8A14__002B8938(who, car, (s32)F_002B8938(self, 0x14), 6, f.at, f.ahead, 0, f.name, D_00683F10__002B8938);
+    with_002B8938(owner_002B8938(self, 0x60), 0x178, 1);
+}
+/* fires at a car, round after round, each after its sound */
+extern "C" void func_002B8938(u8 *self, f32 dt) {
+    u8 *sound, *car;
+    f32 left, wait;
+    u8 name[32] __attribute__((aligned(16)));
+
+    if (*(s8 *)(self + 0x2C) == 0 || W_002B8938(self, 0xC) <= 0 || W_002B8938(self, 4) <= 0) return;
+    sound = func_0037F680__002B8938(W_002B8938(D_005E20A8__002B8938[6], 0x14), W_002B8938(self, 0x30));
+    if (sound == 0) {
+        left = F_002B8938(self, 0x24) - dt;
+        F_002B8938(self, 0x24) = left < 0.0f ? 0.0f : left;
+        if (F_002B8938(self, 0x24) <= 0.0f) {
+            left = F_002B8938(self, 0x20) - dt;
+            F_002B8938(self, 0x20) = left < 0.0f ? 0.0f : left;
+        }
+    } else if (*(s8 *)(self + 0x2D) != 0 && D_00644680__002B8938 < F_002B8938(sound, 0x4C)) F_002B8938(sound, 0x4C) = D_00644680__002B8938;
+    if (F_002B8938(self, 0x24) <= 0.0f && F_002B8938(self, 0x20) <= 0.0f && W_002B8938(self, 0xC) > 0) {
+        left = (f32)func_0058E6C8__002B8938() * D_00644688__002B8938;
+        left = left - D_00644684__002B8938;
+        wait = F_002B8938(self, 8);
+        left = left * wait;
+        F_002B8938(self, 0x20) = wait + (wait * D_0064468C__002B8938 + left * D_00644690__002B8938);
+        car = func_0040FD8C__002B8938(P_002B8938(self, 0x34) + 0x6F4);
+        if (car == 0) return;
+        func_003B239C__002B8938(name);
+        func_003B2608__002B8938(name, D_00643888__002B8938, 47);
+        W_002B8938(self, 0x30) = func_0037F440__002B8938(W_002B8938(D_005E20A8__002B8938[6], 0x14), P_002B8938(self, 0x34), car, 0, 0, -1, name, 0, D_00644684__002B8938, D_00644684__002B8938, D_00644684__002B8938, 0, -1);
+        return;
+    }
+    if (sound != 0 || W_002B8938(self, 0x30) == 0) return;
+    W_002B8938(self, 0x30) = 0;
+    shoot_002B8938(self);
+    self[0x2D] = 0;
+    if (--W_002B8938(self, 0x28) <= 0) func_002B88A4__002B8938(self);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002B8938", func_002B8938);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

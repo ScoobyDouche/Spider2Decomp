@@ -1129,7 +1129,134 @@ extern "C" void func_00114990(u8 *obj, f32 dt)
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114990);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.89 (structured inputs) */
+extern "C" void func_00104D80__00114D54(void *, s32) __asm__("func_00104D80");
+extern "C" void func_00105170__00114D54(void *, void *, f32) __asm__("func_00105170");
+extern "C" void func_00112DA0__00114D54(void *, void *) __asm__("func_00112DA0");
+extern "C" void func_0030AD58__00114D54(void *) __asm__("func_0030AD58");
+extern "C" void func_003B23C4__00114D54(void *, void *) __asm__("func_003B23C4");
+extern "C" f32 D_00626AD8__00114D54 __asm__("D_00626AD8");
+extern "C" f32 D_00626ADC__00114D54 __asm__("D_00626ADC");
+
+static inline u8 *call_00114D54(u8 *o, s32 slot) {
+    u8 *vt = *(u8 **)o;
+    return ((u8 *(*)(void *))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot));
+}
+static inline s32 with_00114D54(u8 *o, s32 slot, s32 x) {
+    u8 *vt = *(u8 **)o;
+    return ((s32 (*)(void *, s32))*(u32 *)(vt + slot + 4))(o + *(s16 *)(vt + slot), x);
+}
+static inline void put_00114D54(f32 *to, f32 *from) {
+    f32 x = from[0], y = from[1], z = from[2];
+    to[0] = x;
+    to[1] = y;
+    to[2] = z;
+}
+#define P_00114D54(o, at) (*(u8 **)((o) + (at)))
+#define W_00114D54(o, at) (*(s32 *)((o) + (at)))
+#define F_00114D54(o, at) (*(f32 *)((o) + (at)))
+static inline f32 *place_00114D54(u8 *o) {
+    if (W_00114D54(o, 8) & 0x10000000) func_0030AD58__00114D54(o);
+    return (f32 *)P_00114D54(o, 0x30);
+}
+struct Aim_00114D54 {
+    u8 name[32];
+    f32 at[3], ahead[3], up[3];
+    s32 w44, w48, w4C, w50, w54;
+    u8 b58, b59, b5A, b5B;
+};
+/* of another side, and so worth a look */
+static inline s32 foe_00114D54(u8 *self, u8 *o) {
+    u32 side = W_00114D54(call_00114D54(o, 0x210), 0x24);
+    if ((side & 0xFF) == self[0x24] && self[0x24] != 0) return 0;
+    return (W_00114D54(self, 0x28) & 0xFFFFFF00 & side) != 0;
+}
+static inline s32 lost_00114D54(u8 *self, u8 *o, u8 *me) {
+    if (o == 0) return 0;
+    if (call_00114D54(o, 0x80) == 0) return 1;
+    if (o == me || call_00114D54(o, 0x208) == 0) return 0;
+    return !foe_00114D54(self, o);
+}
+/* time to look for something else */
+static inline s32 look_00114D54(u8 *self, u8 *o, u8 *last, u8 *me) {
+    s32 how;
+    if (call_00114D54(self, 0x148) != 0 && (F_00114D54(self, 0x270) <= 0.0f || o == 0)) return 1;
+    how = W_00114D54(self, 0x18);
+    if (how & 0x800 && F_00114D54(self, 0x270) <= 0.0f) return 1;
+    if (o == 0 && how & 0x10) return 1;
+    if (last != 0) return o != last;
+    return me != 0 && o == me;
+}
+/* keeps or changes what it looks at, and tells what came of it */
+extern "C" void func_00114D54(u8 *self, f32 dt) {
+    u8 *me, *was, *now, *last, *vt;
+    Aim_00114D54 *to, *aim;
+    s32 on, how, kind, changed = 0;
+#define SEEN_00114D54 P_00114D54(self, 0x1CC)
+
+    dt = F_00114D54(self, 0x270) - dt;
+    F_00114D54(self, 0x270) = dt < 0.0f ? 0.0f : dt;
+    me = call_00114D54(self, 0x230);
+    last = me;
+    was = SEEN_00114D54;
+    if (lost_00114D54(self, was, me)) {
+        if (me == was) {
+            W_00114D54(self, 0x260) = 0;
+            last = 0;
+        }
+        func_00112DA0__00114D54(self + 0x1C8, self);
+        F_00114D54(self, 0x270) = 0.0f;
+        if (W_00114D54(self, 0x18) & 0x400000) call_00114D54(self, 0x130);
+        if (W_00114D54(self, 0x18) < 0) call_00114D54(self, 0x140);
+        changed = 1;
+        vt = P_00114D54(self, 0);
+        ((void (*)(void *, f32))*(u32 *)(vt + 0x35C))(self + *(s16 *)(vt + 0x358), D_00626AD8__00114D54);
+    } else if (me != 0 && call_00114D54(me, 0x80) == 0) {
+        W_00114D54(self, 0x260) = 0;
+        last = 0;
+    }
+    was = SEEN_00114D54;
+    if (changed || look_00114D54(self, was, last, me)) call_00114D54(self, 0x1E0);
+    now = SEEN_00114D54;
+    with_00114D54(self, 0x108, now != 0 && was == 0);
+    with_00114D54(self, 0x110, now == 0 && was != 0 && call_00114D54(was, 0x80) != 0);
+    with_00114D54(self, 0x118, now != 0 && was != 0 && was != now);
+    if (W_00114D54(self, 0x18) & 2) with_00114D54(P_00114D54(self, 4), 0x2A8, 0x18);
+    if (W_00114D54(self, 0x18) & 4 || (now == 0 && was != 0 && call_00114D54(was, 0x80) == 0)) with_00114D54(P_00114D54(self, 4), 0x2A8, 0x19);
+    on = SEEN_00114D54 != 0;
+    with_00114D54(self, 0x120, on);
+    if (on) {
+        how = W_00114D54(self, 0x18);
+        if (how & 0x800000 || (how & 10 && !(how & 0x400000))) put_00114D54((f32 *)(self + 0x264), place_00114D54(SEEN_00114D54) + 12);
+    }
+    if (!(W_00114D54(self, 0x18) & 0x800)) return;
+    aim = (Aim_00114D54 *)(self + 0x150);
+    to = (Aim_00114D54 *)(self + 0x90);
+    to->w4C = aim->w4C;
+    put_00114D54(to->at, aim->at);
+    put_00114D54(to->ahead, aim->ahead);
+    put_00114D54(to->up, aim->up);
+    to->w44 = aim->w44;
+    to->w48 = aim->w48;
+    to->w50 = aim->w50;
+    to->w54 = aim->w54;
+    to->b58 = aim->b58;
+    to->b59 = aim->b59;
+    to->b5A = aim->b5A;
+    to->b5B = aim->b5B;
+    func_003B23C4__00114D54(to->name, aim->name);
+    W_00114D54(self, 0x1C) |= 2;
+    if (SEEN_00114D54 != 0) return;
+    kind = aim->w44;
+    if (kind >= 2 && kind <= 5) {
+        func_00104D80__00114D54(self, 0);
+        func_00105170__00114D54(self, aim->at, D_00626ADC__00114D54);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00112DF8", func_00114D54);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.92 (structured inputs) */

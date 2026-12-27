@@ -1,7 +1,179 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 311/311 seeds, cover 0.99; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" f32 D_0065C3F0__003BF344 __asm__("D_0065C3F0");
+extern "C" f32 D_0065C3F4__003BF344 __asm__("D_0065C3F4");
+extern "C" f32 D_0065C3F8__003BF344 __asm__("D_0065C3F8");
+extern "C" f32 D_0065C3FC__003BF344 __asm__("D_0065C3FC");
+extern "C" f32 D_0065C400__003BF344 __asm__("D_0065C400");
+extern "C" s32 func_003DBA28__003BF344(u8 *, f32 *, f32 *, f32 *, f32 *, s32, s32) __asm__("func_003DBA28");
+
+extern "C" void func_003BF344(u8 *point, u8 *a, u8 *b, f32 *outA, f32 *outB)
+{
+    f32 v[10][4];
+    f32 eps, scale, len2, inv, dot;
+    f32 x, y, z;
+    f32 da, db, length, total, one, value;
+
+    if (a == b) {
+        value = D_0065C3F0__003BF344;
+        *outA = value;
+        *outB = value;
+        return;
+    }
+
+    v[1][0] = *(f32 *)(b + 0x04);
+    v[1][1] = *(f32 *)(b + 0x08);
+    v[1][2] = *(f32 *)(b + 0x0C);
+    v[2][0] = *(f32 *)(a + 0x04);
+    v[2][1] = *(f32 *)(a + 0x08);
+    v[2][2] = *(f32 *)(a + 0x0C);
+
+    eps = D_0065C3F4__003BF344;
+    scale = D_0065C3F8__003BF344;
+
+    v[3][0] = v[2][0] - v[1][0];
+    v[3][1] = v[2][1] - v[1][1];
+    v[3][2] = v[2][2] - v[1][2];
+
+    len2 = v[3][0] * v[3][0] + v[3][1] * v[3][1] + v[3][2] * v[3][2];
+    if (eps < len2) {
+        inv = EE_DIV(D_0065C3F0__003BF344, EE_SQRT(len2));
+        v[3][0] *= inv;
+        v[3][1] *= inv;
+        v[3][2] *= inv;
+    }
+
+    v[3][0] *= scale;
+    v[3][1] *= scale;
+    v[3][2] *= scale;
+
+    v[0][0] = v[2][0] + v[3][0];
+    v[0][1] = v[2][1] + v[3][1];
+    v[0][2] = v[2][2] + v[3][2];
+
+    v[2][0] = *(f32 *)(a + 0x04);
+    v[2][1] = *(f32 *)(a + 0x08);
+    v[2][2] = *(f32 *)(a + 0x0C);
+    v[4][0] = *(f32 *)(b + 0x04);
+    v[4][1] = *(f32 *)(b + 0x08);
+    v[4][2] = *(f32 *)(b + 0x0C);
+
+    v[5][0] = v[4][0] - v[2][0];
+    v[5][1] = v[4][1] - v[2][1];
+    v[5][2] = v[4][2] - v[2][2];
+
+    len2 = v[5][0] * v[5][0] + v[5][1] * v[5][1] + v[5][2] * v[5][2];
+    if (eps < len2) {
+        inv = EE_DIV(D_0065C3F0__003BF344, EE_SQRT(len2));
+        v[5][0] *= inv;
+        v[5][1] *= inv;
+        v[5][2] *= inv;
+    }
+
+    v[5][0] *= scale;
+    v[5][1] *= scale;
+    v[5][2] *= scale;
+
+    v[1][0] = v[4][0] + v[5][0];
+    v[1][1] = v[4][1] + v[5][1];
+    v[1][2] = v[4][2] + v[5][2];
+
+    v[2][0] = v[0][0] - v[1][0];
+    v[2][1] = v[0][1] - v[1][1];
+    v[2][2] = v[0][2] - v[1][2];
+
+    length = EE_SQRT(v[2][0] * v[2][0] + v[2][1] * v[2][1] + v[2][2] * v[2][2]);
+    if (length < D_0065C3FC__003BF344)
+        goto fallback;
+
+    if (!func_003DBA28__003BF344(a, v[1], v[0], v[2], v[4], 0, 0))
+        goto fallback;
+
+    if (!func_003DBA28__003BF344(b, v[0], v[1], v[3], v[4], 0, 0))
+        goto fallback;
+
+    v[7][0] = v[2][0] - v[3][0];
+    v[7][1] = v[2][1] - v[3][1];
+    v[7][2] = v[2][2] - v[3][2];
+
+    v[6][2] = *(f32 *)(point + 0x08) - v[3][2];
+    v[6][0] = *(f32 *)(point + 0x00) - v[3][0];
+    v[6][1] = *(f32 *)(point + 0x04) - v[3][1];
+
+    len2 = v[7][0] * v[7][0] + v[7][1] * v[7][1] + v[7][2] * v[7][2];
+    if (eps < len2) {
+        inv = EE_DIV(D_0065C3F0__003BF344, EE_SQRT(len2));
+        v[7][2] *= inv;
+        v[7][0] *= inv;
+        v[7][1] *= inv;
+    }
+
+    dot = v[6][0] * v[7][0] + v[6][1] * v[7][1] + v[6][2] * v[7][2];
+
+    v[8][2] = v[3][2] + dot * v[7][2];
+    v[8][0] = v[3][0] + dot * v[7][0];
+    v[8][1] = v[3][1] + dot * v[7][1];
+
+    v[9][2] = v[3][2] - v[2][2];
+    v[9][0] = v[3][0] - v[2][0];
+    v[9][1] = v[3][1] - v[2][1];
+
+    x = v[2][0] - v[8][0];
+    y = v[2][1] - v[8][1];
+    z = v[2][2] - v[8][2];
+    da = EE_SQRT(x * x + y * y + z * z);
+
+    length = EE_SQRT(v[9][0] * v[9][0] + v[9][1] * v[9][1] + v[9][2] * v[9][2]);
+
+    x = v[3][0] - v[8][0];
+    y = v[3][1] - v[8][1];
+    z = v[3][2] - v[8][2];
+    db = EE_SQRT(x * x + y * y + z * z);
+
+    if (length < da || length < db) {
+        if (da < db) {
+            v[8][0] = v[2][0];
+            v[8][1] = v[2][1];
+            v[8][2] = v[2][2];
+        } else {
+            v[8][0] = v[3][0];
+            v[8][1] = v[3][1];
+            v[8][2] = v[3][2];
+        }
+    }
+
+    x = v[3][0] - v[8][0];
+    y = v[3][1] - v[8][1];
+    z = v[3][2] - v[8][2];
+
+    v[9][2] = v[2][2] - v[8][2];
+    v[9][1] = v[2][1] - v[8][1];
+    v[9][0] = v[2][0] - v[8][0];
+
+    db = EE_SQRT(x * x + y * y + z * z);
+    da = EE_SQRT(v[9][0] * v[9][0] + v[9][1] * v[9][1] + v[9][2] * v[9][2]);
+    total = db + da;
+
+    if (D_0065C3FC__003BF344 < total) {
+        db = EE_DIV(db, total);
+        one = D_0065C3F0__003BF344;
+        da = EE_DIV(da, total);
+        *outA = one - db;
+        *outB = one - da;
+        return;
+    }
+
+fallback:
+    value = D_0065C400__003BF344;
+    *outA = value;
+    *outB = value;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BF344", func_003BF344);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 358/358 seeds, cover 0.99; arm 24/24 states, cover 0.32 */
