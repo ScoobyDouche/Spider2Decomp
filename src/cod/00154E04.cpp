@@ -9,10 +9,10 @@ extern "C" u8 D_006817B8__00154E04[] __asm__("D_006817B8");
 extern "C" u8 D_006817C8__00154E04[] __asm__("D_006817C8");
 extern "C" s32 *func_00302924__00154E04(void *, void *) __asm__("func_00302924");
 extern "C" void func_003F4698__00154E04(void *, void *, s32, f32, s32) __asm__("func_003F4698");
-extern "C" void func_003F4990__00154E04(void *, s32, void *, void *, void *, s32, s32, s32) __asm__("func_003F4990");
+extern "C" void func_003F4990__00154E04(void *, s32, void *, void *, void *, s64, s64, s64) __asm__("func_003F4990");
 extern "C" void func_003FC198__00154E04(void *) __asm__("func_003FC198");
 extern "C" s32 func_003FC2C8__00154E04(void *, s32, s32, void *) __asm__("func_003FC2C8");
-extern "C" s32 func_0059FDF0__00154E04(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059FDF0__00154E04(f32) __asm__("func_0059FDF0");
 
 extern "C" u8 *func_00154E04(u8 *out, u8 *obj, u8 *pos, u8 *name)
 {
@@ -23,9 +23,9 @@ extern "C" u8 *func_00154E04(u8 *out, u8 *obj, u8 *pos, u8 *name)
     void *src;
     s32 hit;
     s32 color;
-    s32 vx;
-    s32 vy;
-    s32 vz;
+    s64 vx;
+    s64 vy;
+    s64 vz;
     f32 x;
     f32 y;
     f32 z;

@@ -180,7 +180,7 @@ extern "C" u32 * D_00609288__00495050 __asm__("D_00609288");
 extern "C" void func_0051A0E8__00495050(s32, s32, s32) __asm__("func_0051A0E8");
 
 extern "C" void func_00494C48__p00495050() __asm__("func_00494C48");
-extern "C" void func_00495050(s64 param_1) {
+extern "C" void func_00495050(s32 param_1) {
   u32 *puVar1;
   u32 *puVar2;
   u64 uVar3;

@@ -351,8 +351,8 @@ extern "C" s32 *func_002E821C(void *arg0) {
     if (M2C_FIELD(D_005E2710__002E821C, s32 *, 0x1E8) <= 0) {
         goto block_6;
     }
-    temp_2 = D_005E2710__002E821C;
 loop_3:
+    temp_2 = D_005E2710__002E821C;      /* read again each time: the call may change it */
     temp_16 = M2C_FIELD((temp_2 + (var_17 * 4)), void **, 0x1C8);
     if (!(M2C_FIELD(temp_16, s32 *, 8) & 0x10000000)) {
         goto block_5;

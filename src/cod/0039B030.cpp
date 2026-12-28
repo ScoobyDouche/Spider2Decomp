@@ -365,7 +365,7 @@ extern "C" s32 func_0030AD58__0039CC9C(s32) __asm__("func_0030AD58");
 extern "C" s32 func_00339458__0039CC9C(s32) __asm__("func_00339458");
 extern "C" s32 * func_00449214__0039CC9C(void *, void *, void *) __asm__("func_00449214");
 
-extern "C" s64 func_0039CC9C(s64 param_1,s64 param_2,u32 *param_3) {
+extern "C" s64 func_0039CC9C(s32 param_1,s32 param_2,u32 *param_3) {
   int iVar1;
   u32 uVar2;
   u32 *puVar3;

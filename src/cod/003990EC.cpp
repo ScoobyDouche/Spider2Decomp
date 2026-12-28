@@ -606,7 +606,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_00399B88);
 typedef void code__00399C4C(...);
 extern "C" void func_003B2608__00399C4C(void *, s32, s32) __asm__("func_003B2608");
 
-extern "C" s64 * func_00399C4C(int param_1,s64 param_2) {
+extern "C" s64 * func_00399C4C(int param_1,s32 param_2) {
   bool bVar1;
   s64 *plVar2;
   s64 *plVar3;

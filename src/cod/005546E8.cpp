@@ -2871,7 +2871,149 @@ extern "C" void func_00559A10(void **arg0) {
     ((func_00559A10_V2 *)D_00612370__00559A10)->f(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 430/430 seeds, cover 0.92; arm 61/61 states, cover 0.89 (13 impossible states left out) (drafted by LLM) */
+extern "C" f32 D_006B99D0__00559A68[] __asm__("D_006B99D0");
+extern "C" f32 D_006B9A00__00559A68[] __asm__("D_006B9A00");
+extern "C" f32 D_006B9A10__00559A68[] __asm__("D_006B9A10");
+extern "C" f32 D_006B9A20__00559A68[] __asm__("D_006B9A20");
+
+extern "C" void func_00559A68(u8 *obj, u8 *matrix, s32 start, s32 end)
+{
+    s32 first = start & 0x7F;
+    s32 last = end & 0x7F;
+    s32 i = first;
+    s32 j;
+    s32 count;
+    u8 *positions = obj + 0x24;
+    u8 *rotations = obj + 0x224;
+
+    do {
+        u8 *p = obj + 8 + ((i >> 5) << 2);
+        u32 mask = 1U << (i & 31);
+        if (*(s8 *)(obj + 0x20) == 1)
+            *(s32 *)p = (s32)((u32)*(s32 *)p | mask);
+        else
+            *(s32 *)p = (s32)((u32)*(s32 *)p & ~mask);
+        i = (i + 1) & 0x7F;
+    } while (i != last);
+
+    if (*(s8 *)(obj + 0x20) == 0) {
+        for (j = 0; j < 4; ++j) {
+            if (*(s32 *)(obj + 8 + j * 4) != 0)
+                break;
+        }
+        if (j == 4)
+            *(s32 *)(obj + 0x18) = 0;
+    }
+
+    u8 *data = *(u8 **)(obj + 4);
+    u32 dimensions = (u32)*(s32 *)(data + 0x2C);
+    f32 sx = (f32)(s32)(dimensions & 0x7FF) * D_006B99D0__00559A68[0];
+    f32 sy = (f32)(s32)((dimensions >> 11) & 0x3FF) * D_006B99D0__00559A68[1];
+    f32 sz = (f32)(s32)(dimensions >> 21) * D_006B99D0__00559A68[2];
+
+    f32 tx = *(f32 *)(matrix + 0x30);
+    f32 ty = *(f32 *)(matrix + 0x34);
+    f32 tz = *(f32 *)(matrix + 0x38);
+
+    f32 x = tx * (0.0f + EE_DIV(1.0f, sx));
+    f32 y = ty * (0.0f + EE_DIV(1.0f, sy));
+    f32 z = tz * (0.0f + EE_DIV(1.0f, sz));
+
+    count = last - first;
+    if (count <= 0)
+        count += 0x80;
+
+    if (count == 1 || count == 0x80) {
+        f32 px = x * D_006B9A00__00559A68[0];
+        f32 py = y * D_006B9A00__00559A68[1];
+        f32 pz = z * D_006B9A00__00559A68[2];
+
+        u32 packed = ((u32)(s32)px & 0x7FF)
+                   | (((u32)(s32)(0.0f + py) & 0x3FF) << 11)
+                   | ((u32)(s32)(0.0f + pz) << 21);
+
+        if (count == 1) {
+            *(s32 *)(positions + first * 4) = (s32)packed;
+        } else {
+            for (i = 0; i < 0x80; ++i)
+                *(s32 *)(positions + i * 4) = (s32)packed;
+        }
+    } else {
+        s32 previous = *(s32 *)(positions + ((first - 1) & 0x7F) * 4);
+        s32 ix = (s32)((u32)previous << 21) >> 21;
+        s32 iy = (s32)((u32)previous << 11) >> 22;
+        s32 iz = previous >> 21;
+
+        f32 cx = (f32)ix * D_006B9A10__00559A68[0];
+        f32 cy = (f32)iy * D_006B9A10__00559A68[1];
+        f32 cz = (f32)iz * D_006B9A10__00559A68[2];
+
+        f32 reciprocal = EE_DIV(1.0f, (f32)count);
+        f32 dx = (x - cx) * reciprocal;
+        f32 dy = (y - cy) * reciprocal;
+        f32 dz = (z - cz) * reciprocal;
+
+        i = first;
+        do {
+            cx = cx + dx;
+            cy = cy + dy;
+            cz = cz + dz;
+
+            f32 px = cx * D_006B9A00__00559A68[0];
+            f32 py = cy * D_006B9A00__00559A68[1];
+            f32 pz = cz * D_006B9A00__00559A68[2];
+
+            u32 packed = ((u32)(s32)px & 0x7FF)
+                       | (((u32)(s32)(0.0f + py) & 0x3FF) << 11)
+                       | ((u32)(s32)(0.0f + pz) << 21);
+
+            *(s32 *)(positions + i * 4) = (s32)packed;
+            i = (i + 1) & 0x7F;
+        } while (i != last);
+    }
+
+    f32 rx = D_006B9A20__00559A68[0];
+    f32 ry = D_006B9A20__00559A68[1];
+    f32 rz = D_006B9A20__00559A68[2];
+
+    f32 x0 = *(f32 *)(matrix + 0x00) * rx;
+    f32 y0 = *(f32 *)(matrix + 0x04) * ry;
+    f32 z0 = *(f32 *)(matrix + 0x08) * rz;
+    f32 x1 = *(f32 *)(matrix + 0x10) * rx;
+    f32 y1 = *(f32 *)(matrix + 0x14) * ry;
+    f32 z1 = *(f32 *)(matrix + 0x18) * rz;
+    f32 x2 = *(f32 *)(matrix + 0x20) * rx;
+    f32 y2 = *(f32 *)(matrix + 0x24) * ry;
+    f32 z2 = *(f32 *)(matrix + 0x28) * rz;
+
+    s32 packedRows[3];
+
+    packedRows[0] = (s32)(((u32)(s32)x0 & 0x7FF)
+                        | (((u32)(s32)(0.0f + y0) & 0x3FF) << 11)
+                        | ((u32)(s32)(0.0f + z0) << 21));
+
+    packedRows[1] = (s32)(((u32)(s32)x1 & 0x7FF)
+                        | (((u32)(s32)(0.0f + y1) & 0x3FF) << 11)
+                        | ((u32)(s32)(0.0f + z1) << 21));
+
+    packedRows[2] = (s32)(((u32)(s32)x2 & 0x7FF)
+                        | (((u32)(s32)(0.0f + y2) & 0x3FF) << 11)
+                        | ((u32)(s32)(0.0f + z2) << 21));
+
+    i = first;
+    do {
+        u8 *dst = rotations + i * 12;
+        *(s32 *)(dst + 0) = packedRows[0];
+        *(s32 *)(dst + 4) = packedRows[1];
+        *(s32 *)(dst + 8) = packedRows[2];
+        i = (i + 1) & 0x7F;
+    } while (i != last);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00559A68);
+#endif
 
 extern "C" M2C_UNK func_00558DFC(M2C_UNK, M2C_UNK);
 

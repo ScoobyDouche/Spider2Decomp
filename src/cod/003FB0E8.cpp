@@ -202,7 +202,7 @@ extern "C" void func_003DE03C__003FB4FC(s32, s32, s32) __asm__("func_003DE03C");
 extern "C" s32 func_003FBE1C__003FB4FC(void *) __asm__("func_003FBE1C");
 extern "C" s32 func_003FBE30__003FB4FC(void *, s32) __asm__("func_003FBE30");
 
-extern "C" void func_003FB4FC(s64 param_1,s64 param_2) {
+extern "C" void func_003FB4FC(s32 param_1,s32 param_2) {
   void *pvVar1;
   u16 uVar2;
   float fVar3;

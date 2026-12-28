@@ -703,7 +703,7 @@ extern "C" void * func_003D4F14__003D6FE8(void *) __asm__("func_003D4F14");
 extern "C" void func_003D6D94__003D6FE8(int, s32, s32, u32, u32, s32, s32) __asm__("func_003D6D94");
 
 extern "C" u8 D_006867F8__003D6FE8 __asm__("D_006867F8");
-extern "C" void func_003D6FE8(int param_1,s64 param_2,u32 param_3,s64 param_4, s64 param_5,int *param_6) {
+extern "C" void func_003D6FE8(int param_1,s32 param_2,u32 param_3,s32 param_4, s32 param_5,int *param_6) {
   int iVar1;
   s64 lVar2;
   int iVar3;
@@ -1322,13 +1322,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D7DD8);
 #endif
 
 struct G_3D7E { u32 n; u32 a[1]; };
-extern "C" G_3D7E D_005E4ED8__003D7E80 __asm__("D_005E4ED8");
+extern "C" u32 D_005E4ED8__003D7E80[] __asm__("D_005E4ED8");   /* no size given: a one-entry global would let the ARM compiler drop the loop */
 extern "C" void func_003D7C80__003D7E80(void *) __asm__("func_003D7C80");
 extern "C" void func_003D89B8__003D7E80(u32) __asm__("func_003D89B8");
 extern "C" void func_003D7E80(void *arg0) {
     u32 i;
     func_003D7C80__003D7E80(arg0);
-    for (i = 0; i < D_005E4ED8__003D7E80.n; i++) func_003D89B8__003D7E80(D_005E4ED8__003D7E80.a[i]);
+    for (i = 0; i < ((G_3D7E *)D_005E4ED8__003D7E80)->n; i++) func_003D89B8__003D7E80(((G_3D7E *)D_005E4ED8__003D7E80)->a[i]);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003D5970", D_006611A4);

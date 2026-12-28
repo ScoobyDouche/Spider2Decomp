@@ -2414,11 +2414,11 @@ extern "C" M2C_UNK func_002A032C__002A0618(void *) __asm__("func_002A032C");
 extern "C" f32 func_002A03CC__002A0618(void *, f32 *, f32 *) __asm__("func_002A03CC");
 extern "C" M2C_UNK func_002A0514__002A0618(void *, void *) __asm__("func_002A0514");
 extern "C" M2C_UNK func_0043D51C__002A0618(s32, M2C_UNK *, M2C_UNK, s32) __asm__("func_0043D51C");
-extern "C" s32 func_0059F2A8__002A0618(s32, s32) __asm__("func_0059F2A8");
-extern "C" s32 func_0059F300__002A0618(M2C_UNK, s32) __asm__("func_0059F300");
-extern "C" s32 func_0059F890__002A0618(s32, M2C_UNK) __asm__("func_0059F890");
-extern "C" f32 func_0059FB00__002A0618(s32) __asm__("func_0059FB00");
-extern "C" s32 func_0059FDF0__002A0618(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059F2A8__002A0618(s64, s64) __asm__("func_0059F2A8");
+extern "C" s64 func_0059F300__002A0618(s64, s64) __asm__("func_0059F300");
+extern "C" s32 func_0059F890__002A0618(s64, s64) __asm__("func_0059F890");
+extern "C" f32 func_0059FB00__002A0618(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__002A0618(f32) __asm__("func_0059FDF0");
 extern "C" M2C_UNK D_006431F8__002A0618 __asm__("D_006431F8");
 
 extern "C" void func_002A0618(void *arg0) {
@@ -2436,8 +2436,8 @@ extern "C" void func_002A0618(void *arg0) {
     f32 temp_f0_3;
     f32 temp_f3;
     f32 temp_f4;
-    s32 temp_18;
-    s32 var_16;
+    s64 temp_18;
+    s64 var_16;
     s32 var_5;
     s32 var_condition_bit;
     void *(*temp_5_2)(void *, M2C_UNK);

@@ -299,7 +299,7 @@ extern "C" u8 D_00663628__003F49B0 __asm__("D_00663628");
 extern "C" s32 func_003C7F50__003F49B0(s32, s32) __asm__("func_003C7F50");
 extern "C" s32 func_004326F8__003F49B0(s32, s32) __asm__("func_004326F8");
 
-extern "C" s64 func_003F49B0(s64 param_1) {
+extern "C" s64 func_003F49B0(s32 param_1) {
   bool bVar1;
   float fVar2;
   int iVar3;

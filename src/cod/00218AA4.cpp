@@ -1379,22 +1379,20 @@ extern "C" s32 func_00457AB0__0021A440(void *, const void *, s32) __asm__("func_
 extern "C" void func_00457DD0__0021A440(void *, s32) __asm__("func_00457DD0");
 extern "C" s32 func_00457E14__0021A440(void *, void *) __asm__("func_00457E14");
 extern "C" s32 func_00458338__0021A440(void *, void *, void *) __asm__("func_00458338");
-extern "C" s32 func_0058C988__0021A440(void *, const void *, void *) __asm__("func_0058C988");
+#include <stdarg.h>
+extern "C" s32 func_0058C988__0021A440(void *, const void *, va_list) __asm__("func_0058C988");
 
-extern "C" void func_0021A440(u8 *obj, s32 value, const u8 *format,
-                              s64 a3, s64 a4, s64 a5, s64 a6, s64 a7)
+extern "C" void func_0021A440(u8 *obj, s32 value, const u8 *format, ...)
 {
-    u64 storage[0x8C0 / 8];
+    u64 storage[0x898 / 8];
     u8 *frame = (u8 *)storage;
 
-    *(s64 *)(frame + 0x898) = a3;
     *(s32 *)(obj + 0x84) = value;
-    *(s64 *)(frame + 0x8A0) = a4;
-    *(s64 *)(frame + 0x8A8) = a5;
-    *(s64 *)(frame + 0x8B0) = a6;
-    *(s64 *)(frame + 0x8B8) = a7;
 
-    func_0058C988__0021A440(frame, format, frame + 0x898);
+    va_list ap;
+    va_start(ap, format);
+    func_0058C988__0021A440(frame, format, ap);
+    va_end(ap);
 
     u8 *source = *(u8 **)(obj + 0x80);
     if (source != 0) {

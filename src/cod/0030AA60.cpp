@@ -36,8 +36,8 @@ extern "C" void func_0030AA60(void *arg0) {
                 if (temp_5 & 1) {
                     var_2 = temp_5 & 1;
                     if (!((temp_5 >> 1) & 1) && (var_2 = temp_5 & 1, (((u8) M2C_FIELD(arg0, u8 *, 0x5E) < (u16) M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), u16 *, 0xF4)) != 0))) {
-                        temp_16 = M2C_FIELD(arg0, void **, 0x50);
                         temp_18 = func_0030B570__0030AA60(arg0, temp_5);
+                        temp_16 = M2C_FIELD(arg0, void **, 0x50);
                         if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
                             func_0030AD58__0030AA60(temp_16);
                         }
@@ -201,8 +201,8 @@ extern "C" s32 func_0030AD58__def(void *arg0) {
                 if (temp_5 & 1) {
                     var_2 = temp_5 & 1;
                     if (!((temp_5 >> 1) & 1) && (var_2 = temp_5 & 1, (((u8) M2C_FIELD(arg0, u8 *, 0x5E) < (u16) M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), u16 *, 0xF4)) != 0))) {
-                        temp_16 = M2C_FIELD(arg0, void **, 0x50);
                         temp_18 = func_0030B570__0030AD58(arg0, temp_5);
+                        temp_16 = M2C_FIELD(arg0, void **, 0x50);
                         if (M2C_FIELD(temp_16, s32 *, 8) & 0x10000000) {
                             func_0030AD58__def(temp_16);
                         }

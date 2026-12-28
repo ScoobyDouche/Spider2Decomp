@@ -1691,7 +1691,7 @@ extern "C" f32 func_003222CC__001386B8(s32, s32) __asm__("func_003222CC");
 extern "C" s32 func_0040FD8C__001386B8(void *) __asm__("func_0040FD8C");
 extern "C" s32 func_0058E6C8__001386B8(s32, s32, s32, s32) __asm__("func_0058E6C8");
 
-extern "C" int func_001386B8(int param_1,s64 param_2,s32 r6,s32 r7) {
+extern "C" int func_001386B8(int param_1,s32 param_2,s32 r6,s32 r7) {
   int iVar1;
   bool bVar2;
   int iVar3;

@@ -380,7 +380,7 @@ extern "C" void func_00513C00(void) {
 typedef s32 code(...);
 extern "C" void func_005084D8__00513C20(void *) __asm__("func_005084D8");
 
-extern "C" int func_00513C20(int *param_1,s64 param_2,s64 param_3,s64 param_4) {
+extern "C" int func_00513C20(int *param_1,s32 param_2,s32 param_3,s32 param_4) {
   char cVar1;
   int iVar2;
   int *piVar3;
@@ -412,7 +412,7 @@ extern "C" int func_00513C20(int *param_1,s64 param_2,s64 param_3,s64 param_4) {
       if (cVar1 != '\0') {
         (**(code **)(*param_1 + 0x2c))((int)param_1 + (int)*(short *)(*param_1 + 0x28),param_2);
       }
-      func_005084D8__00513C20(param_2);
+      func_005084D8__00513C20((void *)param_2);
       iVar2 = -1;
       if (uVar4 == 0) {
         iVar2 = 0;

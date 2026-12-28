@@ -250,9 +250,9 @@ extern "C" void func_003ED63C(void *arg0, void *arg1, void *arg2) {
 /* equivalent: eq 64/64 seeds, cover 0.97 */
 /* m2c --context */
 extern "C" void func_0030AD58__003ED6F4(void *) __asm__("func_0030AD58");
-extern "C" M2C_UNK func_00584C20__003ED6F4(f32) __asm__("func_00584C20");
+extern "C" f32 func_00584C20__003ED6F4(f32) __asm__("func_00584C20");
 
-extern "C" void func_003ED6F4(void *arg0) {
+extern "C" f32 func_003ED6F4(void *arg0) {
     f32 var_f0;
     f32 var_f12;
 
@@ -264,7 +264,7 @@ extern "C" void func_003ED6F4(void *arg0) {
     if ((var_f12 < -1.0f) || (var_f0 = 1.0f, (var_f12 > 1.0f))) {
         var_f12 = var_f0;
     }
-    func_00584C20__003ED6F4(var_f12);
+    return func_00584C20__003ED6F4(var_f12);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/cod/003ED0A8", func_003ED6F4);

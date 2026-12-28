@@ -103,11 +103,11 @@ extern "C" int func_00527664(void) {
 
 #ifdef NON_MATCHING
 /* equivalent: eq 145/145 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
-extern "C" u32 func_0059FDF0__00527670(f32) __asm__("func_0059FDF0");
-extern "C" u32 func_005838A0__00527670(u32) __asm__("func_005838A0");
-extern "C" u32 func_00583BB8__00527670(u32) __asm__("func_00583BB8");
-extern "C" u32 func_0059F368__00527670(u32, u32) __asm__("func_0059F368");
-extern "C" f32 func_0059FB00__00527670(u32) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__00527670(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_005838A0__00527670(s64) __asm__("func_005838A0");
+extern "C" s64 func_00583BB8__00527670(s64) __asm__("func_00583BB8");
+extern "C" s64 func_0059F368__00527670(s64, s64) __asm__("func_0059F368");
+extern "C" f32 func_0059FB00__00527670(s64) __asm__("func_0059FB00");
 
 union Quad_00527670 {
     s64 d[2];
@@ -122,8 +122,8 @@ extern "C" void func_00527670(s32 unused, u8 *p)
     f32 a;
     f32 b;
     f32 c;
-    u32 t;
-    u32 u;
+    s64 t;
+    s64 u;
     Quad_00527670 q;
 
     z = (f32)*(s16 *)(p + 0x16);
@@ -220,11 +220,11 @@ extern "C" int func_0052798C(void) {
 
 #ifdef NON_MATCHING
 /* equivalent: eq 147/147 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
-extern "C" s32 func_005838A0__00527998(s32) __asm__("func_005838A0");
-extern "C" s32 func_00583BB8__00527998(s32) __asm__("func_00583BB8");
-extern "C" s32 func_0059F368__00527998(s32, s32) __asm__("func_0059F368");
-extern "C" f32 func_0059FB00__00527998(s32) __asm__("func_0059FB00");
-extern "C" s32 func_0059FDF0__00527998(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_005838A0__00527998(s64) __asm__("func_005838A0");
+extern "C" s64 func_00583BB8__00527998(s64) __asm__("func_00583BB8");
+extern "C" s64 func_0059F368__00527998(s64, s64) __asm__("func_0059F368");
+extern "C" f32 func_0059FB00__00527998(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__00527998(f32) __asm__("func_0059FDF0");
 
 extern "C" void func_00527998(s32, u8 *p)
 {
@@ -233,8 +233,8 @@ extern "C" void func_00527998(s32, u8 *p)
     f32 radius;
     f32 x;
     f32 z;
-    s32 a;
-    s32 b;
+    s64 a;
+    s64 b;
     u32 w0;
     u32 w1;
 

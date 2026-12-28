@@ -365,7 +365,7 @@ extern "C" s32 func_003A9CCC__0046176C(void *, s32, s32, f32) __asm__("func_003A
 extern "C" s32 func_00457AB0__0046176C(s32, s32, s32) __asm__("func_00457AB0");
 extern "C" void func_00457DD0__0046176C(s32, s32) __asm__("func_00457DD0");
 
-extern "C" void func_0046176C(s64 param_1,float param_2) {
+extern "C" void func_0046176C(s32 param_1,float param_2) {
   s64 lVar1;
   s64 lVar2;
   u8 _frame[0x30] __attribute__((aligned(16)));   /* the original frame */

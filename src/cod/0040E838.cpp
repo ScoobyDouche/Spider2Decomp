@@ -19,18 +19,18 @@ extern "C" void func_0040E860(void) {
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.74 */
 /* a counted list of ids: add param_2 unless it is there already */
 struct IdList_0040E87C { u32 n; s32 id[1]; };
-extern "C" IdList_0040E87C D_005E54E0__0040E87C __asm__("D_005E54E0");
+extern "C" s32 D_005E54E0__0040E87C[] __asm__("D_005E54E0");   /* no size given: a one-entry global would let the ARM compiler drop the loop */
 extern "C" s32 func_003FA4F4__0040E87C(s32, s32) __asm__("func_003FA4F4");
 
 extern "C" s32 func_0040E87C(s32 arg0, s32 id) {
-    IdList_0040E87C *l = &D_005E54E0__0040E87C;
+    IdList_0040E87C *l = (IdList_0040E87C *)D_005E54E0__0040E87C;
     u32 n = l->n;
     for (u32 i = 0; i < n; i++) {
         if (l->id[i] == id)
             return 0;
     }
     if (func_003FA4F4__0040E87C(id, arg0 + 8) != 0) {
-        l->id[l->n] = id;
+        ((s32 *)l)[l->n + 1] = id;
         l->n = l->n + 1;
     }
     return 0;

@@ -10,7 +10,7 @@ extern "C" void func_0044AB7C__0022782C(void *, s32) __asm__("func_0044AB7C");
 extern "C" void func_00457AD8__0022782C(s32, s32, void *, void *, s32, s64, s32, s32,
     s64, s32, s32, s64, s64, s64, s32, s32, s64, s64, s64, s32) __asm__("func_00457AD8");
 extern "C" void func_00457DD0__0022782C(void *, s32) __asm__("func_00457DD0");
-extern "C" s64 func_0059FDF0__0022782C(void *, u8 *, s32, s32, f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059FDF0__0022782C(f32) __asm__("func_0059FDF0");
 
 extern "C" s32 func_0022782C(s32 out, u8 *q, s32 p3, s32 p4) {
   u8 fr[0x20] __attribute__((aligned(16)));
@@ -22,14 +22,14 @@ extern "C" s32 func_0022782C(s32 out, u8 *q, s32 p3, s32 p4) {
   if (*(s32 *)(b + 4) < 3) s = D_006385A0__0022782C;
   else s = *(void **)b;
   s32 s17 = *(s32 *)a;
-  s64 r0 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x28));
-  s64 r1 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x2c));
-  s64 r2 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x10));
-  s64 r3 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x14));
-  s64 r4 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x18));
-  s64 r5 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x1c));
-  s64 r6 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x20));
-  s64 r7 = func_0059FDF0__0022782C(b, q, p3, p4, *(f32 *)(q + 0x24));
+  s64 r0 = func_0059FDF0__0022782C(*(f32 *)(q + 0x28));
+  s64 r1 = func_0059FDF0__0022782C(*(f32 *)(q + 0x2c));
+  s64 r2 = func_0059FDF0__0022782C(*(f32 *)(q + 0x10));
+  s64 r3 = func_0059FDF0__0022782C(*(f32 *)(q + 0x14));
+  s64 r4 = func_0059FDF0__0022782C(*(f32 *)(q + 0x18));
+  s64 r5 = func_0059FDF0__0022782C(*(f32 *)(q + 0x1c));
+  s64 r6 = func_0059FDF0__0022782C(*(f32 *)(q + 0x20));
+  s64 r7 = func_0059FDF0__0022782C(*(f32 *)(q + 0x24));
   func_00457AD8__0022782C(out, 0, D_0063A020__0022782C, s, s17, r0, p3, s17,
       r1, p3, s17, r2, r3, r4, p3, s17, r5, r6, r7, p3);
   func_00457DD0__0022782C(b, 2);

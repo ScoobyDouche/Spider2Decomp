@@ -2081,7 +2081,371 @@ extern "C" void func_0031D294(u8 *obj, f32 *m) {
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031D294);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 652/652 seeds, cover 0.97; arm 85/85 states, cover 0.97 (drafted by LLM) */
+extern "C" s32 *func_0031CF60__0031D3D0(void *, void *) __asm__("func_0031CF60");
+extern "C" void func_0031D294__0031D3D0(void *, void *) __asm__("func_0031D294");
+extern "C" void func_004494F0__0031D3D0(void *, f32) __asm__("func_004494F0");
+extern "C" void func_004496C0__0031D3D0(void *, void *, f32) __asm__("func_004496C0");
+extern "C" f32 D_005E1BE8__0031D3D0 __asm__("D_005E1BE8");
+extern "C" f32 D_005E1BEC__0031D3D0 __asm__("D_005E1BEC");
+extern "C" f32 D_005E1BF0__0031D3D0 __asm__("D_005E1BF0");
+extern "C" f32 D_005E1BF4__0031D3D0 __asm__("D_005E1BF4");
+extern "C" f32 *D_00605CB0__0031D3D0 __asm__("D_00605CB0");
+extern "C" f32 D_00649140__0031D3D0 __asm__("D_00649140");
+extern "C" f32 D_00649144__0031D3D0 __asm__("D_00649144");
+extern "C" f32 D_00649148__0031D3D0 __asm__("D_00649148");
+extern "C" f32 D_0064914C__0031D3D0 __asm__("D_0064914C");
+extern "C" f32 D_00649150__0031D3D0 __asm__("D_00649150");
+extern "C" f32 D_00649154__0031D3D0 __asm__("D_00649154");
+extern "C" f32 D_00649158__0031D3D0 __asm__("D_00649158");
+extern "C" f32 D_0064915C__0031D3D0 __asm__("D_0064915C");
+extern "C" f32 D_00651AE0__0031D3D0[] __asm__("D_00651AE0");
+extern "C" f32 D_00651B10__0031D3D0[] __asm__("D_00651B10");
+extern "C" f32 D_006852A8__0031D3D0[] __asm__("D_006852A8");
+extern "C" f32 D_006852C8__0031D3D0[] __asm__("D_006852C8");
+
+extern "C" void func_0031D3D0(u8 *obj, u8 *target, f32 *yawState, f32 *pitchState, f32 speed, f32 dt)
+{
+    f32 frame[76] __attribute__((aligned(16)));
+    f32 *m = frame;
+    f32 *forward = frame + 16;
+    f32 *dir = frame + 20;
+    f32 *axis = frame + 24;
+    f32 *a = frame + 28;
+    f32 *b = frame + 32;
+    f32 *cross = frame + 36;
+    f32 *yawMat = frame + 40;
+    f32 *pitchMat = frame + 56;
+    f32 *normal = frame + 72;
+    f32 yaw, pitch, dot, len, inv, step, delta;
+    f32 x, y, z, ux, uy, uz;
+    f32 v, t, angle1, angle2;
+    f32 one;
+    f32 out[16];
+    f32 *rot;
+    s32 blocked;
+    s32 idx;
+    s32 i, j, k;
+
+    if (*(s16 *)(obj + 0xE0) <= 0)
+        return;
+
+    func_0031CF60__0031D3D0(m, obj);
+
+    forward[0] = -m[8];
+    forward[1] = -m[9];
+    forward[2] = -m[10];
+
+    dir[0] = *(f32 *)(target + 0x00) - m[12];
+    dir[1] = *(f32 *)(target + 0x04) - m[13];
+    dir[2] = *(f32 *)(target + 0x08) - m[14];
+
+    len = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+    if (len < D_00649140__0031D3D0) {
+        dir[0] = forward[0];
+        dir[1] = forward[1];
+        dir[2] = forward[2];
+    }
+
+    dot = dir[0] * forward[0] + dir[1] * forward[1] + dir[2] * forward[2];
+    blocked = dot < 0.0f;
+    yaw = 0.0f;
+
+    if (!blocked) {
+        a[0] = forward[0];
+        a[1] = 0.0f;
+        a[2] = forward[2];
+        len = a[0] * a[0] + a[2] * a[2];
+        if (D_00649144__0031D3D0 < len) {
+            inv = EE_RSQRT(D_00649148__0031D3D0, len);
+            a[2] = a[2] * inv;
+            a[0] = a[0] * inv;
+        }
+
+        b[0] = dir[0];
+        b[1] = 0.0f;
+        b[2] = dir[2];
+        len = b[0] * b[0] + b[2] * b[2];
+        if (D_00649144__0031D3D0 < len) {
+            inv = EE_RSQRT(D_00649148__0031D3D0, len);
+            b[2] = b[2] * inv;
+            b[0] = b[0] * inv;
+        }
+
+        dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        if ((dot < 0.0f ? -dot : dot) < D_0064914C__0031D3D0) {
+            if (D_00649148__0031D3D0 < dot) {
+                yaw = 0.0f;
+            } else if (dot < D_00649150__0031D3D0) {
+                yaw = D_00649154__0031D3D0;
+            } else {
+                idx = (s32)(dot * D_00649158__0031D3D0);
+                if (dot < 0.0f)
+                    v = -D_00605CB0__0031D3D0[-idx];
+                else
+                    v = D_00605CB0__0031D3D0[idx];
+                v = v - D_0064915C__0031D3D0;
+                yaw = v < 0.0f ? -v : v;
+            }
+        } else if (dot < 0.0f) {
+            yaw = D_00649154__0031D3D0;
+        }
+
+        v = b[2] * a[0] - b[0] * a[2];
+        yaw = -yaw;
+        if (0.0f < v)
+            yaw = -yaw;
+
+        if (D_005E1BEC__0031D3D0 < yaw || yaw < D_005E1BE8__0031D3D0) {
+            yaw = 0.0f;
+            blocked = 1;
+        }
+    }
+
+    if (yawState) {
+        v = *yawState;
+        step = speed * dt;
+        delta = yaw - v;
+        if (step < delta)
+            delta = step;
+        if (delta < -step)
+            delta = -step;
+        yaw = v + delta;
+        *yawState = yaw;
+    }
+
+    len = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+    if (D_00649144__0031D3D0 < len) {
+        inv = EE_RSQRT(D_00649148__0031D3D0, len);
+        dir[2] = dir[2] * inv;
+        dir[0] = dir[0] * inv;
+        dir[1] = dir[1] * inv;
+    }
+
+    len = forward[0] * forward[0] + forward[1] * forward[1] + forward[2] * forward[2];
+    if (D_00649144__0031D3D0 < len) {
+        inv = EE_RSQRT(D_00649148__0031D3D0, len);
+        forward[2] = forward[2] * inv;
+        forward[0] = forward[0] * inv;
+        forward[1] = forward[1] * inv;
+    }
+
+    ux = D_006852A8__0031D3D0[0];
+    uy = D_006852A8__0031D3D0[1];
+    uz = D_006852A8__0031D3D0[2];
+    x = uy * dir[2] - uz * dir[1];
+    y = uz * dir[0] - ux * dir[2];
+    z = ux * dir[1] - uy * dir[0];
+
+    len = x * x + y * y + z * z;
+    cross[0] = x;
+    cross[1] = y;
+    cross[2] = z;
+    a[0] = x;
+    a[1] = y;
+    a[2] = z;
+    axis[0] = x;
+    axis[1] = y;
+    axis[2] = z;
+
+    if (D_00649144__0031D3D0 < len) {
+        inv = EE_RSQRT(D_00649148__0031D3D0, len);
+        axis[2] = z * inv;
+        axis[0] = x * inv;
+        axis[1] = y * inv;
+    }
+
+    pitch = 0.0f;
+    if (!blocked) {
+        v = forward[1];
+        t = dir[1];
+
+        if ((0.0f <= v && 0.0f <= t) || (v <= 0.0f && t <= 0.0f)) {
+            idx = (s32)(t * D_00649158__0031D3D0);
+            if (t < 0.0f)
+                angle1 = -D_00605CB0__0031D3D0[-idx];
+            else
+                angle1 = D_00605CB0__0031D3D0[idx];
+
+            idx = (s32)(v * D_00649158__0031D3D0);
+            if (v < 0.0f)
+                angle2 = -D_00605CB0__0031D3D0[-idx];
+            else
+                angle2 = D_00605CB0__0031D3D0[idx];
+
+            pitch = angle1 - angle2;
+        } else {
+            x = v < 0.0f ? -v : v;
+            idx = (s32)(x * D_00649158__0031D3D0);
+            if (x < 0.0f)
+                angle1 = -D_00605CB0__0031D3D0[-idx];
+            else
+                angle1 = D_00605CB0__0031D3D0[idx];
+
+            x = t < 0.0f ? -t : t;
+            idx = (s32)(x * D_00649158__0031D3D0);
+            if (x < 0.0f)
+                angle2 = -D_00605CB0__0031D3D0[-idx];
+            else
+                angle2 = D_00605CB0__0031D3D0[idx];
+
+            pitch = angle1 + angle2;
+            if (t < v)
+                pitch = -pitch;
+        }
+
+        if (D_005E1BF4__0031D3D0 < pitch)
+            pitch = D_005E1BF4__0031D3D0;
+        else if (pitch < D_005E1BF0__0031D3D0)
+            pitch = D_005E1BF0__0031D3D0;
+    }
+
+    if (pitchState) {
+        v = *pitchState;
+        step = speed * dt;
+        delta = pitch - v;
+        if (step < delta)
+            delta = step;
+        if (delta < -step)
+            delta = -step;
+        pitch = v + delta;
+        *pitchState = pitch;
+    }
+
+    if (!(D_00649140__0031D3D0 < (yaw < 0.0f ? -yaw : yaw)) &&
+        !(D_00649140__0031D3D0 < (pitch < 0.0f ? -pitch : pitch)))
+        return;
+
+    one = D_00649148__0031D3D0;
+    yawMat[0] = one;
+    yawMat[1] = 0.0f;
+    yawMat[2] = 0.0f;
+    yawMat[3] = 0.0f;
+    yawMat[4] = 0.0f;
+    yawMat[5] = one;
+    yawMat[6] = 0.0f;
+    yawMat[7] = 0.0f;
+    yawMat[8] = 0.0f;
+    yawMat[9] = 0.0f;
+    yawMat[10] = one;
+    yawMat[11] = 0.0f;
+    yawMat[12] = 0.0f;
+    yawMat[13] = 0.0f;
+    yawMat[14] = 0.0f;
+    yawMat[15] = one;
+    func_004494F0__0031D3D0(yawMat, yaw);
+
+    pitchMat[15] = one;
+    pitchMat[0] = one;
+    pitchMat[1] = 0.0f;
+    pitchMat[2] = 0.0f;
+    pitchMat[3] = 0.0f;
+    pitchMat[4] = 0.0f;
+    pitchMat[5] = one;
+    pitchMat[6] = 0.0f;
+    pitchMat[7] = 0.0f;
+    pitchMat[8] = 0.0f;
+    pitchMat[9] = 0.0f;
+    pitchMat[10] = one;
+    pitchMat[11] = 0.0f;
+    pitchMat[12] = 0.0f;
+    pitchMat[13] = 0.0f;
+    pitchMat[14] = 0.0f;
+    func_004496C0__0031D3D0(pitchMat, axis, pitch);
+
+    x = m[12];
+    y = m[13];
+    z = m[14];
+    ux = D_006852C8__0031D3D0[0];
+    uy = D_006852C8__0031D3D0[1];
+    uz = D_006852C8__0031D3D0[2];
+    a[0] = x;
+    a[1] = y;
+    a[2] = z;
+    m[12] = ux;
+    m[13] = uy;
+    m[14] = uz;
+
+    for (k = 0; k < 2; k++) {
+        rot = k == 0 ? yawMat : pitchMat;
+        for (i = 0; i < 16; i += 4) {
+            x = m[i];
+            y = m[i + 1];
+            z = m[i + 2];
+            for (j = 0; j < 4; j++) {
+                v = rot[j] * x;
+                v = v + rot[4 + j] * y;
+                v = v + rot[8 + j] * z;
+                if (i == 12)
+                    v = v + rot[12 + j] * m[15];
+                out[i + j] = v;
+            }
+        }
+        for (i = 0; i < 16; i++)
+            m[i] = out[i];
+        m[3] = 0.0f;
+        m[7] = 0.0f;
+        m[11] = 0.0f;
+        m[15] = D_00649148__0031D3D0;
+    }
+
+    x = m[0];
+    y = m[1];
+    z = m[2];
+    len = x * x + y * y + D_00651AE0__0031D3D0[0] * (z * z);
+    if (len == m[3])
+        inv = D_00651B10__0031D3D0[0];
+    else
+        inv = 0.0f + EE_RSQRT(1.0f, len);
+
+    x = x * inv;
+    y = y * inv;
+    z = z * inv;
+    t = m[3] * inv;
+
+    ux = m[4];
+    uy = m[5];
+    uz = m[6];
+    normal[0] = y * uz - uy * z;
+    normal[1] = z * ux - uz * x;
+    normal[2] = x * uy - ux * y;
+    normal[3] = 0.0f;
+
+    len = normal[0] * normal[0] + normal[1] * normal[1]
+        + D_00651AE0__0031D3D0[0] * (normal[2] * normal[2]);
+    if (len == 0.0f)
+        inv = D_00651B10__0031D3D0[0];
+    else
+        inv = 0.0f + EE_RSQRT(1.0f, len);
+
+    ux = normal[0] * inv;
+    uy = normal[1] * inv;
+    uz = normal[2] * inv;
+    v = normal[3] * inv;
+
+    m[0] = x;
+    m[1] = y;
+    m[2] = z;
+    m[3] = t;
+    m[8] = ux;
+    m[9] = uy;
+    m[10] = uz;
+    m[11] = v;
+
+    m[4] = uy * z - y * uz;
+    m[5] = uz * x - z * ux;
+    m[6] = ux * y - x * uy;
+    m[7] = 0.0f;
+
+    m[12] = a[0];
+    m[13] = a[1];
+    m[14] = a[2];
+    func_0031D294__0031D3D0(obj, m);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031ABB4", func_0031D3D0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

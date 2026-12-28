@@ -20,6 +20,7 @@ import functools
 import gc
 import glob
 import hashlib
+import os
 import random
 import re
 import struct
@@ -740,7 +741,41 @@ def arity_max():
     if not _ARITY_MAX:
         import arity as _a
         _ARITY_MAX.update(_a.load_max())
+        for f, n in unset_somewhere().items():
+            if f in _ARITY_MAX:
+                _ARITY_MAX[f] = min(_ARITY_MAX[f], n)
     return _ARITY_MAX
+
+
+def unset_somewhere():
+    """{func name: first argument register no argument of it, going by its callers}: past what it surely reads
+    itself (tools/arity.py), a register that some direct call in the game leaves as an earlier callee left it, on
+    every path, can't be an argument (qsort's fifth: func_003DA044). build/arity_sites.json"""
+    import json
+    path = ROOT / "build/arity_sites.json"
+    if not path.exists() or path.stat().st_mtime < (ROOT / "build/arity_max.json").stat().st_mtime:
+        import arity as _a
+        out, known = {}, {f[5:]: v for f, v in arity().items()}
+        files = {Path(s).stem: s for s in glob.glob(str(ROOT / "asm/nonmatchings/*/*/func_*.s"))}
+
+        @functools.lru_cache(None)
+        def reads(f):                              # (a library function: not in build/arity.json)
+            return known[f[5:]][0] if f[5:] in known else _a.scan(_a.parse(files[f]), known)[0] if f in files else 8
+        for s in sorted(glob.glob(str(ROOT / "asm/nonmatchings/cod/*/func_*.s"))):
+            p = A.parse(s)
+            if not p:
+                continue
+            to = {pc: m.group(0) for pc, op, args in p[2] if op == "jal"
+                  and (m := re.search(r"func_[0-9A-F]{8}", " ".join(args)))}
+            for site, regs in (_stale_flow(p[2], 8) if to else {}).items():
+                f = to.get(site)
+                past = [r for r in regs if f and r >= reads(f)]
+                if past:
+                    out[f] = min(out.get(f, 8), min(past))
+        tmp = path.with_suffix(f".{os.getpid()}")
+        tmp.write_text(json.dumps(out))
+        tmp.replace(path)
+    return json.loads(path.read_text())
 
 
 def arity():
@@ -811,6 +846,8 @@ def same_arg(p, q):
     # at a different distance in each frame: compare the part both runs have
     if isinstance(p, tuple) and isinstance(q, tuple) and p[0] == q[0] == "stack" and p[1] == q[1]:
         n = min(len(p[2]), len(q[2]))
+        if LOOSE[0]:
+            n = next((i for i in range(0, n - 3, 4) if p[2][i:i + 4] == q[2][i:i + 4] == b"\xa5" * 4), n)
         return near_bytes(p[2][:n], q[2][:n])
     return False
 
@@ -824,9 +861,144 @@ def same_arg(p, q):
 OBJECT_SIZE = {0x439C14: {0: 12, 1: 12, 4: 12, 5: 12, 6: 4, 7: 4}, 0x44D9C4: {2: 4}}
 
 
+_REACH = {}
+_ASM = {}
+_MEMOP = {"lb": 1, "lbu": 1, "sb": 1, "lh": 2, "lhu": 2, "sh": 2, "lw": 4, "lwu": 4, "sw": 4, "lwc1": 4, "swc1": 4,
+          "ld": 8, "sd": 8, "lq": 16, "sq": 16, "lqc2": 16, "sqc2": 16,
+          "lwl": 1, "lwr": 4, "swl": 1, "swr": 4, "ldl": 1, "ldr": 8, "sdl": 1, "sdr": 8}   # (the halves of an unaligned access)
+_CALLEE_LEFT = {f"${r}" for r in [*range(2, 16), 24, 25]}
+
+
+def arg_reach(name, i, busy=()):
+    """How many bytes past its integer argument i (a pointer) `name` can touch, itself or through the
+    functions it hands the pointer to; None when its code does not prove a limit: the pointer is
+    stored, indexed, compared as a value, returned, passed to a virtual call or a tail call, or one
+    of those functions recurses. Forward dataflow of {register: offsets from the pointer}."""
+    key = (name, i)
+    if key in _REACH:
+        return _REACH[key]
+    if key in busy or len(busy) > 6 or i > 7:
+        return None
+    if not _ASM:
+        _ASM.update({Path(f).stem: f for f in glob.glob(str(ROOT / "asm/nonmatchings/cod/*/func_*.s"))})
+    p = A.parse(_ASM[name]) if name in _ASM else None
+    back = []                                      # returned: no more reading by `name`, but by one that called it
+    n = _arg_reach(p[2], i, (*busy, key), back) if p else None
+    if busy and back:
+        return None
+    if not back:
+        _REACH[key] = n
+    return n
+
+
+def _arg_reach(insns, i, busy, back):
+    at = {pc: k for k, (pc, _, _) in enumerate(insns)}
+    top = 0
+
+    class Unknown(Exception):
+        pass
+
+    def step(st, k):
+        nonlocal top
+        _, op, args = insns[k]
+        if op in ("nop", "sync.p", "sync.l"):
+            return st
+        used = [r for a in args for r in re.findall(r"\$\w+", a) if r in st]
+        dst = args[0] if args else None
+        mem = re.fullmatch(r"(-?(?:0x)?[0-9A-Fa-f]+)\((\$\w+)\)", args[-1]) if args else None
+        new = None
+        if mem and op in _MEMOP:
+            if op.startswith("s") and dst in st:
+                raise Unknown                       # the pointer itself is stored
+            for o in st.get(mem.group(2), ()):
+                o += int(mem.group(1), 0)
+                if o < 0:
+                    raise Unknown
+                if not op.startswith("s"):         # (bytes it only writes can't matter to it: func_00449214's result)
+                    top = max(top, o + _MEMOP[op])
+            if op.startswith("s"):
+                return st
+        elif used:
+            if op in ("daddu", "addu", "or") and args[2] == "$0" and args[1] in st:
+                new = st[args[1]]
+            elif op in ("daddiu", "addiu") and re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+", args[2]) and args[1] in st:
+                new = frozenset(o + int(args[2], 0) for o in st[args[1]])
+                if len(new) > 8 or max(new) > 4096:
+                    raise Unknown                   # a pointer that walks
+            elif not (used == [dst] and dst not in args[1:] and not M.NOT_DEF.match(op)
+                      and not any(dst in re.findall(r"\$\w+", a) for a in args[1:])):
+                raise Unknown
+        if dst and dst.startswith("$") and not M.NOT_DEF.match(op):
+            st = {r: v for r, v in st.items() if r != dst}
+            if new:
+                st[dst] = new
+        return st
+
+    def call(st, op, args):
+        nonlocal top
+        given = {r - 4: st[f"${r}"] for r in range(4, 12) if f"${r}" in st}
+        if given:
+            m = re.search(r"func_[0-9A-F]{8}", " ".join(args)) if op == "jal" else None
+            most = arity_max().get(m.group(0)) if m else None
+            if most is None:
+                raise Unknown
+            for j, offs in given.items():
+                if j < most:
+                    n = arg_reach(m.group(0), j, busy)
+                    if n is None or min(offs) < 0:
+                        raise Unknown
+                    top = max(top, max(offs) + n)
+        return {r: v for r, v in st.items() if r not in _CALLEE_LEFT}
+
+    state, work = {0: {f"${4 + i}": frozenset((0,))}}, [0]
+    try:
+        while work:
+            k = work.pop()
+            st, (_, op, args) = state[k], insns[k]
+            if op in ("jal", "jalr"):
+                if any(r in st for a in args for r in re.findall(r"\$\w+", a)):
+                    raise Unknown
+                out = [(k + 2, call(step(st, k + 1), op, args))]
+            elif op == "jr":
+                if args != ["$31"]:
+                    raise Unknown                   # a jump table, a tail call
+                if "$2" in step(st, k + 1):
+                    back.append(k)
+                out = []
+            elif _BRANCH_RE.match(op) or op.startswith("bc1"):
+                t = at.get(int(args[-1][2:], 16)) if args and args[-1].startswith(".L") else None
+                if t is None:
+                    raise Unknown
+                d = step(st, k + 1)
+                out = [(t, d)] if op in ("b", "j") else [(t, d), (k + 2, st if op.endswith("l") else d)]
+            else:
+                out = [(k + 1, step(st, k))]
+            for t, new in out:
+                if t >= len(insns):
+                    raise Unknown
+                old = state.get(t)
+                merged = new if old is None else {r: old.get(r, frozenset()) | new.get(r, frozenset()) for r in {*old, *new}}
+                if merged != old:
+                    if any(len(v) > 8 for v in merged.values()):
+                        raise Unknown
+                    state[t] = merged
+                    work.append(t)
+    except (Unknown, IndexError, ValueError):
+        return None
+    return top
+
+
+LOOSE = [False]     # a second look at a function that failed over a stack object no size is known for: only up to
+                    # the first word neither frame ever wrote. Weaker (a field behind a gap isn't compared): say so
+
+
 def sized(target, k, v):
+    if not (isinstance(v, tuple) and v[0] == "stack"):
+        return v
     n = OBJECT_SIZE.get(target, {}).get(k)
-    return (*v[:2], v[2][:n]) if n and isinstance(v, tuple) and v[0] == "stack" else v
+    if n is None:
+        n = arg_reach(f"func_{target:08X}", k)
+    return v if n is None else (*v[:2], v[2][:n])
 
 
 def same_call(x, y):

@@ -1592,7 +1592,7 @@ extern "C" void func_003FC198__003228C0(s32) __asm__("func_003FC198");
 extern "C" s32 func_003FC2C8__003228C0(void *, s32, s32, void *) __asm__("func_003FC2C8");
 extern "C" s32 func_0040FD8C__003228C0(void *) __asm__("func_0040FD8C");
 
-extern "C" s64 func_003228C0(void *param_1,s64 param_2) {
+extern "C" s64 func_003228C0(void *param_1,s32 param_2) {
   s64 lVar1;
   int iVar2;
   void *pvVar3;

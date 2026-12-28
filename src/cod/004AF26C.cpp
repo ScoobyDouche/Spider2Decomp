@@ -105,12 +105,12 @@ extern "C" void func_004AF310(void *arg0, s32 arg1, s32 arg2) {
     if (sp8 < (u32) (M2C_FIELD(sp4, s32 *, 8) - 1)) {
         do {
             temp_4 = (M2C_FIELD(sp, s32 *, 0xC) - 2) * 8;
-            sp30 = *(s32 *)(temp_4 + M2C_FIELD(&spC, void **, 8));
+            *(u16 *)&sp30 = *(u16 *)(temp_4 + M2C_FIELD(&spC, void **, 8));
             (*(s16 *) ((s8 *) &sp30 + 0x2)) = M2C_FIELD((temp_4 + M2C_FIELD(&spC, void **, 8)), u16 *, 2);
             sp38 |= 0xFFFFFF80;
-            sp34 = M2C_FIELD((temp_4 + M2C_FIELD(&spC, void **, 8)), u16 *, 4);
+            *(u16 *)&sp34 = M2C_FIELD((temp_4 + M2C_FIELD(&spC, void **, 8)), u16 *, 4);
             temp_4_2 = (M2C_FIELD(sp, s32 *, 0xC) - 1) * 8;
-            sp40 = *(s32 *)(temp_4_2 + M2C_FIELD(&spC, void **, 8));
+            sp40 = *(u16 *)(temp_4_2 + M2C_FIELD(&spC, void **, 8));
             sp42 = M2C_FIELD((temp_4_2 + M2C_FIELD(&spC, void **, 8)), u16 *, 2);
             sp48 |= 0xFFFFFF80;
             sp44 = M2C_FIELD((temp_4_2 + M2C_FIELD(&spC, void **, 8)), u16 *, 4);

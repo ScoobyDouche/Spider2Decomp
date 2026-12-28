@@ -948,7 +948,7 @@ extern "C" int D_0060AA2C__005173C8 __asm__("D_0060AA2C");
 extern "C" s32 func_004D34D4__005173C8(s32, s32, s32) __asm__("func_004D34D4");
 extern "C" void func_005176C8__005173C8(s32, s32, s32, s32, s32, s32) __asm__("func_005176C8");
 
-extern "C" int func_005173C8(s64 param_1,int param_2,s64 param_3) {
+extern "C" int func_005173C8(s32 param_1,int param_2,s32 param_3) {
   u32 uVar1;
   u32 uVar2;
   int *piVar3;
@@ -1857,7 +1857,7 @@ INCLUDE_RODATA("asm/nonmatchings/cod/00516378", D_0067A750);
 
 #ifdef NON_MATCHING
 /* equivalent: eq 363/363 seeds, cover 1.00; arm 24/24 states, cover 0.72 (drafted by LLM) */
-extern "C" s32 func_0059FDF0__00518DC0(f32) __asm__("func_0059FDF0");
+extern "C" s64 func_0059FDF0__00518DC0(f32) __asm__("func_0059FDF0");
 extern "C" void func_0058C908__00518DC0(void *, void *, ...) __asm__("func_0058C908");
 extern "C" s32 func_0050CA58__00518DC0(void) __asm__("func_0050CA58");
 extern "C" void func_005117B0__00518DC0(s32, void *, f32, f32, f32) __asm__("func_005117B0");
@@ -1887,10 +1887,10 @@ extern "C" void func_00518DC0(void)
 
     if (D_00611E90__00518DC0[0] == 1) {
         u8 *p = D_00611F08__00518DC0;
-        s32 a = func_0059FDF0__00518DC0(*(f32 *)(p + 0x0));
-        s32 b = func_0059FDF0__00518DC0(*(f32 *)(p + 0x8));
-        s32 c = func_0059FDF0__00518DC0(*(f32 *)(p + 0x14));
-        s32 d = func_0059FDF0__00518DC0(*(f32 *)(p + 0x10));
+        s64 a = func_0059FDF0__00518DC0(*(f32 *)(p + 0x0));
+        s64 b = func_0059FDF0__00518DC0(*(f32 *)(p + 0x8));
+        s64 c = func_0059FDF0__00518DC0(*(f32 *)(p + 0x14));
+        s64 d = func_0059FDF0__00518DC0(*(f32 *)(p + 0x10));
         func_0058C908__00518DC0(s.text, D_0067A750__00518DC0, a, b, c, d,
                       *(s32 *)(p + 0x34),
                       *(s32 *)(p + 0x30),
@@ -1906,8 +1906,8 @@ extern "C" void func_00518DC0(void)
                       *(s32 *)(p + 0x58));
     } else {
         u8 *p = D_00611F08__00518DC0;
-        s32 a = func_0059FDF0__00518DC0(*(f32 *)(p + 0x0));
-        s32 b = func_0059FDF0__00518DC0(*(f32 *)(p + 0x8));
+        s64 a = func_0059FDF0__00518DC0(*(f32 *)(p + 0x0));
+        s64 b = func_0059FDF0__00518DC0(*(f32 *)(p + 0x8));
         func_0058C908__00518DC0(s.text, D_0067A830__00518DC0, a, b);
     }
 

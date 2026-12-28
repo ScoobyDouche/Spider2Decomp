@@ -303,7 +303,7 @@ extern "C" s32 func_00231AD0__00231074(s32, s32) __asm__("func_00231AD0");
 extern "C" s32 func_0030AD58__00231074(s32) __asm__("func_0030AD58");
 extern "C" s32 * func_00449180__00231074(void *, void *, void *) __asm__("func_00449180");
 
-extern "C" void func_00231074(s64 param_1,s64 param_2) {
+extern "C" void func_00231074(s32 param_1,s32 param_2) {
   u32 uVar1;
   bool bVar2;
   float fVar3;

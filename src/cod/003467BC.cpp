@@ -1181,13 +1181,13 @@ extern "C" void func_00347C50(void *param_1,void *param_2,void *param_3,char *pa
         }
         else {
           do {
-            uVar19 = *(s64 *)(piVar4 + 2);
-            uVar8 = *(s64 *)(piVar4 + 4);
-            uVar17 = *(s64 *)(piVar4 + 6);
-            *(s64 *)piVar14 = *(s64 *)piVar4;
-            *(s64 *)(piVar14 + 2) = uVar19;
-            *(s64 *)(piVar14 + 4) = uVar8;
-            *(s64 *)(piVar14 + 6) = uVar17;
+            M2C_U64 uVar19 = M2C_UFIELD((piVar4 + 2), 0);
+            M2C_U64 uVar8 = M2C_UFIELD((piVar4 + 4), 0);
+            M2C_U64 uVar17 = M2C_UFIELD((piVar4 + 6), 0);
+            M2C_UFIELD(piVar14, 0) = M2C_UFIELD(piVar4, 0);
+            M2C_UFIELD((piVar14 + 2), 0) = uVar19;
+            M2C_UFIELD((piVar14 + 4), 0) = uVar8;
+            M2C_UFIELD((piVar14 + 6), 0) = uVar17;
             piVar4 = piVar4 + 8;
             piVar14 = piVar14 + 8;
           } while (piVar4 != piVar11 + 0x28);
@@ -1234,26 +1234,26 @@ extern "C" void func_00347C50(void *param_1,void *param_2,void *param_3,char *pa
   piVar4 = piStack_60;
   if (((u32)piVar24 & 7) == 0) {
     do {
-      uVar8 = *(s64 *)(piVar4 + 2);
-      uVar17 = *(s64 *)(piVar4 + 4);
-      uVar19 = *(s64 *)(piVar4 + 6);
-      *(s64 *)piVar24 = *(s64 *)piVar4;
-      *(s64 *)(piVar24 + 2) = uVar8;
-      *(s64 *)(piVar24 + 4) = uVar17;
-      *(s64 *)(piVar24 + 6) = uVar19;
+      M2C_U64 uVar8 = M2C_UFIELD((piVar4 + 2), 0);
+      M2C_U64 uVar17 = M2C_UFIELD((piVar4 + 4), 0);
+      M2C_U64 uVar19 = M2C_UFIELD((piVar4 + 6), 0);
+      M2C_UFIELD(piVar24, 0) = M2C_UFIELD(piVar4, 0);
+      M2C_UFIELD((piVar24 + 2), 0) = uVar8;
+      M2C_UFIELD((piVar24 + 4), 0) = uVar17;
+      M2C_UFIELD((piVar24 + 6), 0) = uVar19;
       piVar4 = piVar4 + 8;
       piVar24 = piVar24 + 8;
     } while (piVar4 != &iStack_c0);
   }
   else {
     do {
-      uVar17 = *(s64 *)(piVar4 + 2);
-      uVar19 = *(s64 *)(piVar4 + 4);
-      uVar8 = *(s64 *)(piVar4 + 6);
-      *(s64 *)piVar24 = *(s64 *)piVar4;
-      *(s64 *)(piVar24 + 2) = uVar17;
-      *(s64 *)(piVar24 + 4) = uVar19;
-      *(s64 *)(piVar24 + 6) = uVar8;
+      M2C_U64 uVar17 = M2C_UFIELD((piVar4 + 2), 0);
+      M2C_U64 uVar19 = M2C_UFIELD((piVar4 + 4), 0);
+      M2C_U64 uVar8 = M2C_UFIELD((piVar4 + 6), 0);
+      M2C_UFIELD(piVar24, 0) = M2C_UFIELD(piVar4, 0);
+      M2C_UFIELD((piVar24 + 2), 0) = uVar17;
+      M2C_UFIELD((piVar24 + 4), 0) = uVar19;
+      M2C_UFIELD((piVar24 + 6), 0) = uVar8;
       piVar4 = piVar4 + 8;
       piVar24 = piVar24 + 8;
     } while (piVar4 != &iStack_c0);
@@ -3009,7 +3009,226 @@ INCLUDE_RODATA("asm/nonmatchings/cod/003467BC", D_00651E88);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003467BC", D_00651E90);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 671/671 seeds, cover 0.99; arm 71/71 states, cover 0.95 (1 impossible states left out) (drafted by LLM) */
+extern "C" void func_00411938__0034B264(void *, void *) __asm__("func_00411938");
+extern "C" void func_0034AC14__0034B264(void *, void *) __asm__("func_0034AC14");
+extern "C" u64 func_0059FDF0__0034B264(f32) __asm__("func_0059FDF0");
+extern "C" u64 func_00584488__0034B264(u64, u64) __asm__("func_00584488");
+extern "C" f32 func_0059FB00__0034B264(u64) __asm__("func_0059FB00");
+extern "C" u64 D_00651E90__0034B264 __asm__("D_00651E90");
+extern "C" f32 D_00651E98__0034B264 __asm__("D_00651E98");
+extern "C" f32 D_00651E9C__0034B264 __asm__("D_00651E9C");
+extern "C" f32 D_00651EA0__0034B264 __asm__("D_00651EA0");
+extern "C" f32 D_00651EA4__0034B264 __asm__("D_00651EA4");
+
+extern "C" u8 *func_0034B264(u8 *out, u8 *track, f32 time)
+{
+    struct Frame {
+        f32 data[80];
+        u8 *out1;
+        u8 *temp;
+        u8 *out2;
+        u8 *out3;
+        u8 *row1;
+        u8 *row2;
+        u8 *row3;
+    } frame __attribute__((aligned(16)));
+
+    u8 *sp = (u8 *)&frame;
+    u16 count = *(u16 *)(track + 0x04);
+    u8 *first = *(u8 **)(track + 0x00);
+    u8 *last = first + (u16)(count - 1) * 0x2C;
+    u8 *key;
+    u8 *src1;
+    u8 *src2;
+    u8 *position;
+    u8 *product;
+    u8 *temp;
+    f32 firstTime;
+    f32 one;
+    s32 i;
+    s32 j;
+
+    if (*(f32 *)(last + 0x24) <= time) {
+        key = last;
+    } else {
+        firstTime = *(f32 *)(first + 0x24);
+        if (time < firstTime)
+            key = first;
+        else
+            key = 0;
+    }
+
+    if (key != 0) {
+        src1 = key + 0x18;
+        src2 = key + 0x0C;
+        position = key;
+        product = sp + 0xC0;
+        temp = sp + 0x80;
+    } else {
+        frame.row1 = sp + 0x10;
+        frame.row2 = sp + 0x20;
+        frame.row3 = sp + 0x30;
+        frame.temp = sp + 0xB0;
+        frame.out1 = out + 0x10;
+        frame.out2 = out + 0x20;
+        frame.out3 = out + 0x30;
+
+        u32 index = 0;
+        if (count != 1) {
+            f32 elapsed = time - firstTime;
+            while (index < (u32)(count - 1) &&
+                   *(f32 *)(first + (u16)(index + 1) * 0x2C + 0x24) - firstTime < elapsed) {
+                ++index;
+            }
+        }
+
+        u8 *a = first + (u16)index * 0x2C;
+        u8 *b = first + (u16)(index + 1) * 0x2C;
+        f32 negativePi = D_00651E9C__0034B264;
+        f32 start = *(f32 *)(a + 0x24);
+        f32 duration = *(f32 *)(b + 0x24) - start;
+        f32 t = EE_DIV(time - start, duration);
+
+        for (i = 0; i < 3; ++i) {
+            s32 offset = 0x18 - i * 0x0C;
+            u8 *dst = sp + 0x80 + i * 0x10;
+
+            f32 ax = *(f32 *)(a + offset);
+            f32 ay = *(f32 *)(a + offset + 0x04);
+            f32 az = *(f32 *)(a + offset + 0x08);
+            f32 bx = *(f32 *)(b + offset);
+            f32 by = *(f32 *)(b + offset + 0x04);
+            f32 bz = *(f32 *)(b + offset + 0x08);
+
+            f32 dx = bx - ax;
+            f32 dy = by - ay;
+            f32 dz = bz - az;
+
+            *(f32 *)(dst + 0x20) = dx;
+            *(f32 *)(dst + 0x24) = dy;
+            *(f32 *)(dst + 0x28) = dz;
+
+            f32 sx = t * dx;
+            f32 sy = t * dy;
+            f32 sz = t * dz;
+
+            *(f32 *)(dst + 0x10) = sx;
+            *(f32 *)(dst + 0x14) = sy;
+            *(f32 *)(dst + 0x18) = sz;
+
+            *(f32 *)(dst + 0x00) = ax + sx;
+            *(f32 *)(dst + 0x04) = ay + sy;
+            *(f32 *)(dst + 0x08) = az + sz;
+        }
+
+        f32 angle = *(f32 *)(b + 0x14) - *(f32 *)(a + 0x14);
+        if (angle < negativePi || D_00651EA0__0034B264 < angle) {
+            u64 value = func_0059FDF0__0034B264(angle);
+            value = func_00584488__0034B264(value, D_00651E90__0034B264);
+            angle = func_0059FB00__0034B264(value);
+
+            if (angle < negativePi) {
+                angle = angle + D_00651EA4__0034B264;
+            } else if (D_00651EA0__0034B264 < angle) {
+                *(f32 *)(sp + 0x98) = *(f32 *)(sp + 0x98) - D_00651EA4__0034B264;
+            }
+
+            f32 scaled = angle * t;
+            *(f32 *)(sp + 0x98) = *(f32 *)(a + 0x14) + scaled;
+        }
+
+        src1 = sp + 0x80;
+        src2 = sp + 0x90;
+        position = sp + 0xA0;
+        product = sp + 0x100;
+        temp = sp + 0xB0;
+    }
+
+    func_00411938__0034B264(sp, src1);
+    func_0034AC14__0034B264(sp + 0x40, src2);
+
+    f32 left[16];
+    f32 right[16];
+    f32 result[16];
+
+    for (i = 0; i < 16; ++i) {
+        left[i] = *(f32 *)(sp + 0x40 + i * 4);
+        right[i] = *(f32 *)(sp + i * 4);
+    }
+
+    for (i = 0; i < 4; ++i) {
+        f32 x = right[i * 4];
+        f32 y = right[i * 4 + 1];
+        f32 z = right[i * 4 + 2];
+        f32 w = right[i * 4 + 3];
+
+        for (j = 0; j < 4; ++j) {
+            f32 acc = left[j] * x;
+            acc = acc + left[4 + j] * y;
+            acc = acc + left[8 + j] * z;
+            acc = acc + left[12 + j] * w;
+            result[i * 4 + j] = acc;
+        }
+    }
+
+    for (i = 0; i < 16; ++i)
+        *(f32 *)(product + i * 4) = result[i];
+
+    if (key != 0) {
+        frame.out1 = out + 0x10;
+        frame.out2 = out + 0x20;
+        frame.row1 = sp + 0x10;
+        frame.row2 = sp + 0x20;
+        frame.row3 = sp + 0x30;
+        frame.out3 = out + 0x30;
+    }
+
+    one = D_00651E98__0034B264;
+
+    for (i = 0; i < 16; ++i)
+        *(f32 *)(temp + i * 4) = *(f32 *)(product + i * 4);
+
+    for (i = 0; i < 16; ++i)
+        *(f32 *)(sp + i * 4) = *(f32 *)(temp + i * 4);
+
+    f32 px = *(f32 *)(position + 0x00);
+    f32 py = *(f32 *)(position + 0x04);
+    f32 pz = *(f32 *)(position + 0x08);
+
+    *(f32 *)(temp + 0x00) = px;
+    *(f32 *)(temp + 0x04) = py;
+    *(f32 *)(temp + 0x08) = pz;
+    *(f32 *)(temp + 0x0C) = one;
+
+    *(f32 *)(sp + 0x30) = px;
+    *(f32 *)(sp + 0x34) = py;
+    *(f32 *)(sp + 0x38) = pz;
+    *(f32 *)(sp + 0x3C) = one;
+
+    *(f32 *)(out + 0x00) = *(f32 *)(sp + 0x00);
+    *(f32 *)(out + 0x0C) = *(f32 *)(sp + 0x0C);
+    *(f32 *)(out + 0x10) = *(f32 *)(sp + 0x10);
+    *(f32 *)(out + 0x04) = *(f32 *)(sp + 0x04);
+    *(f32 *)(out + 0x08) = *(f32 *)(sp + 0x08);
+    *(f32 *)(frame.out1 + 0x04) = *(f32 *)(frame.row1 + 0x04);
+    *(f32 *)(frame.out1 + 0x08) = *(f32 *)(frame.row1 + 0x08);
+    *(f32 *)(frame.out1 + 0x0C) = *(f32 *)(frame.row1 + 0x0C);
+    *(f32 *)(out + 0x20) = *(f32 *)(sp + 0x20);
+    *(f32 *)(frame.out2 + 0x04) = *(f32 *)(frame.row2 + 0x04);
+    *(f32 *)(frame.out2 + 0x08) = *(f32 *)(frame.row2 + 0x08);
+    *(f32 *)(frame.out2 + 0x0C) = *(f32 *)(frame.row2 + 0x0C);
+    *(f32 *)(out + 0x30) = *(f32 *)(sp + 0x30);
+    *(f32 *)(frame.out3 + 0x04) = *(f32 *)(frame.row3 + 0x04);
+    *(f32 *)(frame.out3 + 0x08) = *(f32 *)(frame.row3 + 0x08);
+    *(f32 *)(frame.out3 + 0x0C) = *(f32 *)(frame.row3 + 0x0C);
+
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_0034B264);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 168/168 seeds, cover 0.76 */

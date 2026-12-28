@@ -333,7 +333,296 @@ extern "C" void func_004279C4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 ar
 INCLUDE_ASM("asm/nonmatchings/cod/004273B8", func_004279C4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 169/169 seeds, cover 1.00; arm 71/71 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_00607480__00427AB0[] __asm__("D_00607480");
+extern "C" void func_0058BBD4__00427AB0(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" void func_004279C4__00427AB0(void *, s32, s32, void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, void *, void *, void *, void *) __asm__("func_004279C4");
+extern "C" void func_004273B8__00427AB0(void *, void *) __asm__("func_004273B8");
+
+struct Frame_00427AB0 {
+    f32 v[7][4];
+    void *arg;
+    s32 product;
+    f32 *vec70;
+    f32 *vec80;
+    u8 *current;
+    u32 unused[3];
+};
+
+extern "C" void func_00427AB0(void *arg)
+{
+    Frame_00427AB0 frame;
+    f32 (*v)[4] = frame.v;
+    u8 *base = D_00607480__00427AB0;
+    u8 *p;
+    u8 *q;
+    s32 i;
+    s32 n;
+    s32 joint;
+    f32 radius;
+    f32 lower;
+    f32 upper;
+    f32 offset;
+    union {
+        u32 bits;
+        f32 value;
+    } angle;
+
+    frame.arg = arg;
+    frame.vec70 = v[5];
+    frame.vec80 = v[6];
+
+    p = base;
+    do {
+        func_0058BBD4__00427AB0(p, 0, 0x134);
+        p += 0x134;
+    } while ((s32)p < (s32)(base + 0xC08));
+
+    for (i = 0; i < 5; ++i) {
+        v[i][0] = 0.0f;
+        v[i][1] = 0.0f;
+        v[i][2] = 0.0f;
+    }
+
+    func_004279C4__00427AB0(base, 2, 0, v[0], 2, 0, -1, 0,
+                  0.2f, 0.225f, 0.5f, 300.0f,
+                  0.3f, 1.0f, 0.0f, 0.0f,
+                  v[1], v[2], v[3], v[4]);
+
+    v[0][0] = -0.15f;
+    v[0][1] = 0.0f;
+    v[0][2] = 0.0f;
+    offset = v[0][0];
+
+    v[0][0] = -0.35f;
+    v[0][1] = 0.0f;
+    v[0][2] = 0.0f;
+    frame.current = base;
+
+    v[1][0] = -1.0f;
+    v[1][1] = 0.0f;
+    v[1][2] = 0.0f;
+    v[2][0] = -1.0f;
+    v[2][1] = 0.0f;
+    v[2][2] = 0.0f;
+
+    v[5][0] = 0.0f;
+    frame.vec70[1] = 1.0f;
+    v[5][2] = 0.0f;
+    v[6][0] = 0.0f;
+    *(f32 *)(base + 0x60) = 0.18f;
+    frame.vec80[1] = 1.0f;
+    *(f32 *)(base + 0x64) = offset;
+    *(f32 *)(base + 0x6C) = 0.0f;
+    v[6][2] = 0.0f;
+    *(f32 *)(base + 0x68) = 0.0f;
+
+    p = base + 0x134;
+    func_004279C4__00427AB0(p, 0, 0, v[0], 1, 1, 0, 2,
+                  0.15f, 0.15f, 0.5f, 50.0f,
+                  0.3f, 0.25f, -0.75f, 0.75f,
+                  v[1], v[2], frame.vec70, frame.vec80);
+
+    v[0][0] = -1.0f;
+    n = *(s32 *)(p + 0xF0);
+    v[0][1] = 0.0f;
+    v[0][2] = 0.0f;
+    *(f32 *)(p + 0x88) = 50.0f;
+
+    q = p + 0xF4 + n * 12;
+    *(f32 *)(q + 0x00) = v[0][0];
+    *(f32 *)(q + 0x04) = v[0][1];
+    *(f32 *)(q + 0x08) = v[0][2];
+
+    v[0][0] = 0.0f;
+    n = *(s32 *)(p + 0xF0);
+    v[0][1] = 0.0f;
+    v[0][2] = 0.0f;
+    offset = v[0][0];
+    angle.bits = 0x3F5F66F3;
+    *(f32 *)(base + 0x258 + n * 4) = angle.value;
+
+    v[0][0] = 0.0f;
+    n = *(s32 *)(p + 0xF0) + 1;
+    v[0][1] = 0.0f;
+    v[0][2] = 0.0f;
+    *(f32 *)(base + 0x198) = offset;
+    *(s32 *)(p + 0xF0) = n;
+    *(f32 *)(base + 0x1A0) = 0.0f;
+    *(f32 *)(p + 0x60) = 0.0f;
+
+    for (i = 2; i < 10; i += 2) {
+        p = base + i * 0x134;
+
+        if (i == 2) {
+            joint = 12;
+            lower = -1.6f;
+            upper = -0.2f;
+        } else if (i == 4) {
+            joint = 5;
+            lower = 0.2f;
+            upper = 1.6f;
+        } else {
+            joint = i == 6 ? 15 : 8;
+            lower = -0.6f;
+            upper = 0.6f;
+        }
+
+        radius = i < 6 ? 0.1f : 0.15f;
+
+        v[0][0] = 0.0f;
+        v[0][1] = 0.0f;
+        v[0][2] = 0.0f;
+
+        v[1][0] = i < 6 ? -1.0f : 1.0f;
+        v[1][1] = 0.0f;
+        v[1][2] = 0.0f;
+        v[2][0] = -1.0f;
+        v[2][1] = 0.0f;
+        v[2][2] = 0.0f;
+        v[3][0] = 0.0f;
+        *(f32 *)(p - 0x134 + 0x68) = 0.0f;
+        v[3][1] = i < 6 ? 1.0f : -1.0f;
+        v[3][2] = 0.0f;
+        v[4][0] = 0.0f;
+        v[4][1] = 1.0f;
+        v[4][2] = 0.0f;
+
+        func_004279C4__00427AB0(p, joint, joint + 1, v[0], 2, i, 0, 2,
+                      radius, radius, 0.5f, 50.0f,
+                      0.3f, 1.0f, lower, upper,
+                      v[1], v[2], v[3], v[4]);
+
+        v[0][0] = i < 6 ? -1.0f : 1.0f;
+        n = *(s32 *)(p + 0xF0);
+        v[0][1] = 0.0f;
+        v[0][2] = 0.0f;
+
+        q = p + 0xF4 + n * 12;
+        *(f32 *)(q + 0x00) = v[0][0];
+        *(f32 *)(q + 0x04) = v[0][1];
+        *(f32 *)(q + 0x08) = v[0][2];
+
+        n = *(s32 *)(p + 0xF0);
+        v[0][0] = 0.0f;
+
+        if (i < 6) {
+            v[0][1] = 0.0f;
+            *(f32 *)(p + 0x124 + n * 4) = 1.570796371f;
+            v[0][2] = 1.0f;
+        } else {
+            v[0][1] = i == 6 ? 1.0f : -1.0f;
+            angle.bits = 0x3F5F66F3;
+            *(f32 *)(p + 0x124 + n * 4) = angle.value;
+            v[0][2] = 0.0f;
+        }
+
+        n = *(s32 *)(p + 0xF0) + 1;
+        if (i == 8) {
+            frame.product = n * 12;
+        }
+        *(s32 *)(p + 0xF0) = n;
+
+        q = p + 0xF4 + n * 12;
+        *(f32 *)(q + 0x00) = v[0][0];
+        *(f32 *)(q + 0x04) = v[0][1];
+        *(f32 *)(q + 0x08) = v[0][2];
+
+        v[0][0] = 0.0f;
+        n = *(s32 *)(p + 0xF0);
+        v[0][1] = 0.0f;
+        v[0][2] = 0.0f;
+
+        if (i < 6) {
+            *(f32 *)(p + 0x124 + n * 4) = 2.164208412f;
+        } else {
+            angle.bits = 0x3FD67750;
+            *(f32 *)(p + 0x124 + n * 4) = angle.value;
+        }
+
+        offset = v[0][0];
+        n = *(s32 *)(p + 0xF0) + 1;
+
+        if (i < 6) {
+            *(f32 *)(p + 0x64) = offset;
+            *(f32 *)(p + 0x60) = 0.0f;
+            *(s32 *)(p + 0xF0) = n;
+        } else if (i == 6) {
+            *(f32 *)(p + 0x64) = offset;
+            *(s32 *)(p + 0xF0) = n;
+            *(f32 *)(p + 0x60) = 0.11f;
+        } else {
+            *(f32 *)(p + 0x60) = 0.11f;
+            *(f32 *)(p + 0x64) = offset;
+            *(s32 *)(p + 0xF0) = n;
+        }
+
+        *(f32 *)(p + 0x68) = 0.0f;
+        v[0][0] = -0.15f;
+        *(f32 *)(p + 0x6C) = 0.0f;
+        v[0][1] = 0.0f;
+        v[0][2] = 0.0f;
+
+        v[1][0] = 0.0f;
+        v[1][1] = 1.0f;
+        v[1][2] = 0.0f;
+        v[2][0] = 0.0f;
+        v[2][1] = 1.0f;
+        v[2][2] = 0.0f;
+        v[3][0] = 1.0f;
+        v[3][1] = 0.0f;
+        v[3][2] = 0.0f;
+        v[4][0] = 1.0f;
+        v[4][1] = 0.0f;
+        v[4][2] = 0.0f;
+
+        p += 0x134;
+        func_004279C4__00427AB0(p, joint + 1, joint + 2, v[0], 2, i + 1, i, 1,
+                      radius, radius, 0.5f, 50.0f,
+                      0.3f, i < 6 ? 0.5f : 0.25f,
+                      -2.094395161f, -0.08726646751f,
+                      v[1], v[2], v[3], v[4]);
+
+        v[0][0] = -0.05f;
+
+        if (i == 8) {
+            *(f32 *)(p + 0x6C) = 0.0f;
+            v[0][2] = 0.0f;
+            v[0][1] = 0.0f;
+            *(f32 *)(p + 0x60) = 0.1f;
+            offset = v[0][0];
+            *(f32 *)(p + 0x68) = 0.0f;
+            *(f32 *)(p + 0x64) = offset;
+        } else {
+            *(f32 *)(p + 0x60) = i < 6 ? 0.075f : 0.1f;
+            v[0][1] = 0.0f;
+            v[0][2] = 0.0f;
+            offset = v[0][0];
+
+            if (i == 6) {
+                *(f32 *)(p + 0x6C) = 0.0f;
+            }
+
+            v[0][0] = 0.0f;
+            *(f32 *)(p + 0x64) = offset;
+            v[0][1] = 0.0f;
+            v[0][2] = 0.0f;
+
+            if (i < 6) {
+                *(f32 *)(p + 0x6C) = 0.0f;
+            }
+        }
+    }
+
+    do {
+        func_004273B8__00427AB0(frame.current, frame.arg);
+        frame.current += 0x134;
+    } while ((s32)frame.current < (s32)(base + 0xC08));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004273B8", func_00427AB0);
+#endif
 
 extern "C" M2C_UNK func_0042BCCC();
 

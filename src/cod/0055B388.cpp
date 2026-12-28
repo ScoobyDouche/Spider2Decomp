@@ -8,7 +8,7 @@ extern "C" s32 func_0055A720__0055B388(s32, void *, void *) __asm__("func_0055A7
 extern "C" s32 func_0055AA04__0055B388(s32) __asm__("func_0055AA04");
 extern "C" s32 func_0055AA50__0055B388(void) __asm__("func_0055AA50");
 extern "C" s32 func_0055AAA4__0055B388(void) __asm__("func_0055AAA4");
-extern "C" s32 func_0055C238__0055B388(s64) __asm__("func_0055C238");
+extern "C" s32 func_0055C238__0055B388(s32) __asm__("func_0055C238");
 extern "C" void func_0055C2AC__0055B388(s32) __asm__("func_0055C2AC");
 extern "C" void *func_0055C2DC__0055B388(void) __asm__("func_0055C2DC");
 extern "C" s32 func_00577DB8__0055B388(s32, void *, void *) __asm__("func_00577DB8");

@@ -618,7 +618,98 @@ extern "C" void func_003F5DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_003F5804__003F5DD8(arg0, arg0 + 0x30, arg1, arg2, arg3);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 527/527 seeds, cover 0.76; arm 47/47 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 *func_00449A54__003F5E04(void *) __asm__("func_00449A54");
+
+extern "C" void func_003F5E04(u8 *obj, s32 index, u8 *input)
+{
+    f32 frame[32] __attribute__((aligned(16)));
+    f32 a[16];
+    f32 b[16];
+    u8 *base;
+    u8 *src;
+    u8 *dst;
+    u8 *left;
+    u8 *right;
+    s32 i;
+    s32 j;
+    s32 pass;
+    s32 offset;
+
+    if (index == 1) {
+        src = *(s32 *)(obj + 0x70) ? obj + 0x30 : input;
+        base = *(u8 **)(obj + 0x04);
+        dst = base + 0x140;
+
+        for (i = 0; i < 0x40; i += 4)
+            *(f32 *)(dst + i) = *(f32 *)(src + i);
+
+        for (i = 0; i < 16; i++)
+            frame[i] = *(f32 *)(input + i * 4);
+
+        src = func_00449A54__003F5E04(frame);
+        base = *(u8 **)(obj + 0x04);
+        dst = base + 0x80;
+
+        for (i = 0; i < 0x40; i += 4)
+            *(f32 *)(dst + i) = *(f32 *)(src + i);
+    }
+
+    base = *(u8 **)(obj + 0x04);
+    dst = base + ((u32)index << 6);
+
+    for (i = 0; i < 0x40; i += 4)
+        *(f32 *)(dst + i) = *(f32 *)(input + i);
+
+    if (index != 1 && index != 3 && index != 4)
+        return;
+
+    for (pass = index == 1 ? 1 : 0; pass < 3; pass++) {
+        base = *(u8 **)(obj + 0x04);
+
+        if (pass == 0) {
+            left = base + 0x100;
+            right = base + 0xC0;
+            offset = 0x180;
+        } else if (pass == 1) {
+            left = base + 0x180;
+            right = base + 0x140;
+            offset = 0x200;
+        } else {
+            left = base + 0xC0;
+            right = base + 0x140;
+            offset = 0x1C0;
+        }
+
+        for (i = 0; i < 16; i++)
+            a[i] = *(f32 *)(left + i * 4);
+
+        for (i = 0; i < 16; i++)
+            b[i] = *(f32 *)(right + i * 4);
+
+        for (i = 0; i < 16; i += 4) {
+            for (j = 0; j < 4; j++) {
+                f32 acc = a[j] * b[i];
+                acc = acc + a[4 + j] * b[i + 1];
+                acc = acc + a[8 + j] * b[i + 2];
+                frame[16 + i + j] = acc + a[12 + j] * b[i + 3];
+            }
+        }
+
+        for (i = 0; i < 16; i++)
+            frame[i] = frame[16 + i];
+
+        base = *(u8 **)(obj + 0x04);
+        dst = base + offset;
+
+        for (i = 0; i < 16; i++)
+            *(f32 *)(dst + i * 4) = frame[i];
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F4F40", func_003F5E04);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

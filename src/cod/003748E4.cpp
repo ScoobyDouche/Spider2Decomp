@@ -171,7 +171,7 @@ extern "C" u32 D_00655174__00374C68 __asm__("D_00655174");
 extern "C" u32 D_00655178__00374C68 __asm__("D_00655178");
 extern "C" u8 D_00656DA0__00374C68 __asm__("D_00656DA0");
 
-extern "C" s64 func_00374C68(s64 param_1) {
+extern "C" s64 func_00374C68(s32 param_1) {
   u32 uVar1;
   u32 uVar2;
   int iVar3;

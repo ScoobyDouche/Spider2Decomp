@@ -954,7 +954,355 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0045C85C", D_0066ADC4);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0045C85C", D_0066ADC8);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 1195/1195 seeds, cover 0.95; arm 79/79 states, cover 0.95 (drafted by LLM) */
+extern "C" s32 D_005E1AC8__0045E7DC __asm__("D_005E1AC8");
+extern "C" f32 D_0066ADCC__0045E7DC __asm__("D_0066ADCC");
+extern "C" void func_0030AD58__0045E7DC(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_0031B8A0__0045E7DC(void *) __asm__("func_0031B8A0");
+extern "C" u8 *func_0040FE40__0045E7DC(void *) __asm__("func_0040FE40");
+extern "C" s32 func_00436A30__0045E7DC(void *, void *, void *, s32, f32) __asm__("func_00436A30");
+extern "C" void *func_00449180__0045E7DC(void *, void *, void *) __asm__("func_00449180");
+
+extern "C" s32 func_0045E7DC(void *arg0, void *arg1)
+{
+    struct Frame {
+        f32 v00[4];
+        f32 v10[4];
+        f32 v20[4];
+        f32 v30[4];
+        f32 m40[16];
+        f32 m80[16];
+        f32 vC0[4];
+        s32 id;
+        u8 *sentinel;
+    } frame;
+
+    u8 *query = (u8 *)arg0;
+    u8 *obj = (u8 *)arg1;
+    u8 *parent = 0;
+    u8 *container;
+    u8 *vt;
+    u8 *shape;
+    u8 *mat;
+    u8 *dst;
+    u8 *list;
+    u8 *head;
+    u8 *node;
+    u8 *child;
+    u8 *receiver;
+    u8 *a1 = obj;
+    u32 a2;
+    u32 a3;
+    u32 fn;
+    u32 count;
+    f32 x, y, z;
+    f32 distance;
+    f32 radius;
+    f32 one;
+    s32 i, j;
+
+    if (!obj || *(s32 *)(obj + 0x84) == D_005E1AC8__0045E7DC)
+        return *(s32 *)(query + 0x18) ? 3 : 0;
+
+    vt = *(u8 **)obj;
+    if (!((s32 (*)(void *))*(u32 *)(vt + 0x31C))
+            (obj + *(s16 *)(vt + 0x318)))
+        return *(s32 *)(query + 0x18) ? 3 : 0;
+
+    vt = *(u8 **)obj;
+    shape = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+        (obj + *(s16 *)(vt + 0x3D8));
+
+    if (shape) {
+        vt = *(u8 **)obj;
+        shape = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+            (obj + *(s16 *)(vt + 0x3D8));
+
+        vt = *(u8 **)(shape + 0x0C);
+        fn = *(u32 *)(vt + 0x64);
+        a1 = (u8 *)fn;
+
+        if (((s32 (*)(void *, void *))fn)
+                (shape + *(s16 *)(vt + 0x60), a1) == 2) {
+            vt = *(u8 **)obj;
+            a1 = obj + *(s16 *)(vt + 0x4D0);
+            ((void (*)(void *, void *))*(u32 *)(vt + 0x4D4))
+                (frame.v10, a1);
+
+            y = *(f32 *)(query + 0x0C) - frame.v10[1];
+            x = *(f32 *)(query + 0x08) - frame.v10[0];
+            z = *(f32 *)(query + 0x10) - frame.v10[2];
+
+            frame.v00[1] = y;
+            frame.v00[0] = x;
+            frame.v00[2] = z;
+
+            distance = x * x + y * y + z * z;
+
+            vt = *(u8 **)obj;
+            radius = ((f32 (*)(void *))*(u32 *)(vt + 0x4CC))
+                (obj + *(s16 *)(vt + 0x4C8));
+            radius = *(f32 *)(query + 0x14) + radius;
+
+            if (distance < radius * radius) {
+                if (*(s32 *)(obj + 0x08) & 0x10000000)
+                    func_0030AD58__0045E7DC(obj);
+
+                mat = *(u8 **)(obj + 0x30);
+                y = *(f32 *)(query + 0x0C) - *(f32 *)(mat + 0x34);
+                z = *(f32 *)(query + 0x10) - *(f32 *)(mat + 0x38);
+                x = *(f32 *)(query + 0x08) - *(f32 *)(mat + 0x30);
+
+                frame.v30[1] = y;
+                frame.v30[2] = z;
+                frame.v30[0] = x;
+
+                frame.v20[0] = *(f32 *)(mat + 0x00) * x
+                             + *(f32 *)(mat + 0x04) * y
+                             + *(f32 *)(mat + 0x08) * z;
+                frame.v20[1] = *(f32 *)(mat + 0x10) * x
+                             + *(f32 *)(mat + 0x14) * y
+                             + *(f32 *)(mat + 0x18) * z;
+                frame.v20[2] = *(f32 *)(mat + 0x20) * x
+                             + *(f32 *)(mat + 0x24) * y
+                             + *(f32 *)(mat + 0x28) * z;
+
+                vt = *(u8 **)obj;
+                shape = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+                    (obj + *(s16 *)(vt + 0x3D8));
+
+                a1 = shape;
+                if (func_00436A30__0045E7DC(frame.v20, shape,
+                                  *(void **)(query + 0x1C),
+                                  *(s32 *)(query + 0x20),
+                                  *(f32 *)(query + 0x14))) {
+                    if (*(s32 *)(obj + 0x08) & 0x10000000)
+                        func_0030AD58__0045E7DC(obj);
+
+                    a1 = *(u8 **)(obj + 0x30);
+                    func_00449180__0045E7DC(frame.v30, a1,
+                                  *(void **)(query + 0x1C));
+
+                    dst = *(u8 **)(query + 0x1C);
+                    *(f32 *)(dst + 0x00) = frame.v30[0];
+                    *(f32 *)(dst + 0x04) = frame.v30[1];
+                    *(f32 *)(dst + 0x08) = frame.v30[2];
+                    *(s32 *)(query + 0x18) = 1;
+                }
+            }
+        }
+    }
+
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0xBC))
+            (obj + *(s16 *)(vt + 0xB8)))
+        parent = obj;
+
+    if (parent) {
+        frame.id = *(s32 *)(*(u8 **)(parent + 0xD0) + 0x24);
+        container = func_0040FE40__0045E7DC(&frame.id);
+    } else {
+        container = (*(s32 *)(obj + 0x04) & 4) ? obj : 0;
+    }
+
+    if (!container)
+        return *(s32 *)(query + 0x18) ? 3 : 0;
+
+    list = *(u8 **)(container + 0x10C);
+    if (!list)
+        return *(s32 *)(query + 0x18) ? 3 : 0;
+
+    head = *(u8 **)(list + 0x04);
+    node = *(u8 **)head;
+    frame.sentinel = head;
+    count = 0;
+
+    while (node != head) {
+        node = *(u8 **)node;
+        ++count;
+    }
+
+    a2 = count != 0;
+    a3 = count;
+
+    if (!a2)
+        return *(s32 *)(query + 0x18) ? 3 : 0;
+
+    frame.m40[1] = 0.0f;
+    frame.m40[2] = 0.0f;
+    one = D_0066ADCC__0045E7DC;
+    frame.m40[3] = 0.0f;
+    frame.m40[15] = one;
+    frame.m40[0] = one;
+    frame.m40[4] = 0.0f;
+    frame.m40[5] = one;
+    frame.m40[6] = 0.0f;
+    frame.m40[7] = 0.0f;
+    frame.m40[8] = 0.0f;
+    frame.m40[9] = 0.0f;
+    frame.m40[10] = one;
+    frame.m40[11] = 0.0f;
+    frame.m40[12] = 0.0f;
+    frame.m40[13] = 0.0f;
+    frame.m40[14] = 0.0f;
+
+    if (parent)
+        list = func_0031B8A0__0045E7DC(parent);
+    else
+        list = *(u8 **)(container + 0x10C);
+
+    head = *(u8 **)(list + 0x04);
+
+    for (node = *(u8 **)head; node != head; node = *(u8 **)node) {
+        child = *(u8 **)(node + 0x08);
+
+        vt = *(u8 **)child;
+        shape = ((u8 *(*)(void *, void *, u32, u32))
+                 *(u32 *)(vt + 0x3DC))
+            (child + *(s16 *)(vt + 0x3D8), a1, a2, a3);
+
+        if (!shape)
+            continue;
+
+        vt = *(u8 **)child;
+        shape = ((u8 *(*)(void *, void *, u32, u32))
+                 *(u32 *)(vt + 0x3DC))
+            (child + *(s16 *)(vt + 0x3D8), a1, a2, a3);
+
+        vt = *(u8 **)(shape + 0x0C);
+        fn = *(u32 *)(vt + 0x64);
+        a1 = (u8 *)fn;
+
+        if (((s32 (*)(void *, void *, u32, u32))fn)
+                (shape + *(s16 *)(vt + 0x60), a1, a2, a3) != 2)
+            continue;
+
+        if (*(s32 *)(child + 0x08) & 0x10000000)
+            func_0030AD58__0045E7DC(child);
+
+        mat = *(u8 **)(child + 0x30);
+        for (i = 0; i < 16; ++i)
+            frame.m80[i] = *(f32 *)(mat + 4 * i);
+
+        if (parent) {
+            f32 p[16];
+            f32 c[16];
+            f32 result[16];
+
+            if (*(s32 *)(parent + 0x08) & 0x10000000)
+                func_0030AD58__0045E7DC(parent);
+
+            mat = *(u8 **)(parent + 0x30);
+
+            for (i = 0; i < 16; ++i)
+                p[i] = *(f32 *)(mat + 4 * i);
+
+            for (i = 0; i < 16; ++i)
+                c[i] = frame.m80[i];
+
+            for (i = 0; i < 16; i += 4) {
+                for (j = 0; j < 4; ++j) {
+                    f32 acc = p[j] * c[i];
+                    acc = acc + p[4 + j] * c[i + 1];
+                    acc = acc + p[8 + j] * c[i + 2];
+                    if (i == 12)
+                        acc = acc + p[12 + j] * c[i + 3];
+                    result[i + j] = acc;
+                }
+            }
+
+            for (i = 0; i < 16; ++i)
+                frame.m40[i] = result[i];
+
+            frame.m40[3] = 0.0f;
+            frame.m40[7] = 0.0f;
+            frame.m40[11] = 0.0f;
+            frame.m40[15] = D_0066ADCC__0045E7DC;
+
+            dst = *(u8 **)(child + 0x30);
+            for (i = 0; i < 16; ++i)
+                *(f32 *)(dst + 4 * i) = frame.m40[i];
+        } else {
+            for (i = 0; i < 16; ++i)
+                frame.m40[i] = frame.m80[i];
+        }
+
+        vt = *(u8 **)child;
+        receiver = child + *(s16 *)(vt + 0x4D0);
+        a1 = receiver;
+        ((void (*)(void *, void *))*(u32 *)(vt + 0x4D4))
+            (frame.v00, receiver);
+
+        if (parent) {
+            dst = *(u8 **)(child + 0x30);
+            for (i = 0; i < 16; ++i)
+                *(f32 *)(dst + 4 * i) = frame.m80[i];
+            a1 = dst + 0x30;
+        }
+
+        y = *(f32 *)(query + 0x0C) - frame.v00[1];
+        x = *(f32 *)(query + 0x08) - frame.v00[0];
+        z = *(f32 *)(query + 0x10) - frame.v00[2];
+
+        frame.v10[1] = y;
+        frame.v10[0] = x;
+        frame.v10[2] = z;
+
+        distance = x * x + y * y + z * z;
+
+        vt = *(u8 **)child;
+        radius = ((f32 (*)(void *, void *))*(u32 *)(vt + 0x4CC))
+            (child + *(s16 *)(vt + 0x4C8), a1);
+        radius = *(f32 *)(query + 0x14) + radius;
+
+        if (!(distance < radius * radius))
+            continue;
+
+        x = *(f32 *)(query + 0x08) - frame.m40[12];
+        y = *(f32 *)(query + 0x0C) - frame.m40[13];
+        z = *(f32 *)(query + 0x10) - frame.m40[14];
+
+        frame.v20[0] = frame.m40[0] * x
+                     + frame.m40[1] * y
+                     + frame.m40[2] * z;
+        frame.vC0[0] = x;
+        frame.vC0[1] = y;
+        frame.v20[1] = frame.m40[4] * x
+                     + frame.m40[5] * y
+                     + frame.m40[6] * z;
+        frame.vC0[2] = z;
+        frame.v20[2] = frame.m40[8] * x
+                     + frame.m40[9] * y
+                     + frame.m40[10] * z;
+
+        vt = *(u8 **)child;
+        shape = ((u8 *(*)(void *))*(u32 *)(vt + 0x3DC))
+            (child + *(s16 *)(vt + 0x3D8));
+
+        a1 = shape;
+        a2 = *(u32 *)(query + 0x1C);
+        a3 = *(u32 *)(query + 0x20);
+
+        if (func_00436A30__0045E7DC(frame.v20, shape, (void *)a2,
+                          (s32)a3, *(f32 *)(query + 0x14))) {
+            func_00449180__0045E7DC(frame.vC0, frame.m40,
+                          *(void **)(query + 0x1C));
+
+            dst = *(u8 **)(query + 0x1C);
+            *(f32 *)(dst + 0x00) = frame.vC0[0];
+            *(f32 *)(dst + 0x04) = frame.vC0[1];
+            *(f32 *)(dst + 0x08) = frame.vC0[2];
+            *(s32 *)(query + 0x18) = 1;
+            break;
+        }
+    }
+
+    return *(s32 *)(query + 0x18) ? 3 : 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0045C85C", func_0045E7DC);
+#endif
 
 extern "C" u32 func_0045F038(void *arg0, void *arg1)
 {

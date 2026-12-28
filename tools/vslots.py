@@ -110,7 +110,7 @@ def given(name):
 
 @functools.lru_cache(None)
 def object_regs(name):
-    """{jalr address: {argument index}}: $a1-$a3 that only hold the object of a virtual call there,
+    """{jalr address: {argument index}}: $a1-$a3 that only hold the object of a virtual call there (or its table),
     `lw $5, 0x50($19) ... addu $4, $5, $4` (this = object + delta): a scratch register, no argument"""
     p = A.parse(glob.glob(str(A.ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0])
     ins, out = p[2] if p else [], {}
@@ -132,6 +132,25 @@ def object_regs(name):
                         x[2] and x[2][0] == r and not x[1].startswith(("s", "b")) for x in ins[q + 1:j + 2]):
                     out[pc] = {int(r[1:]) - 4}
             break
+        # the same with a struct returned through $a0, `lh $5, 0x50($2) ... addu $5, $6, $5` (func_002F799C)
+        near = ins[max(0, j - 12):j]
+        if any(x[1] == "lh" and x[2][0] == "$5" for x in near):
+            for x in [*near, *ins[j + 1:j + 2]]:
+                if x[1] == "addu" and x[2][0] == "$5" and "$5" in x[2][1:]:
+                    r = x[2][1] if x[2][2] == "$5" else x[2][2]
+                    if r in ("$6", "$7"):
+                        out.setdefault(pc, set()).add(int(r[1:]) - 4)
+        # the register the called address was loaded through, `lw $6, 0x4C($3) ... lw $3, 0x124($6); jalr $3`:
+        # the class's table, no argument either (func_0038C41C)
+        for q in range(j - 1, max(-1, j - 12), -1):
+            _, o2, a2 = ins[q]
+            if o2 in ("jal", "jalr") or o2.startswith(("b", "j")):
+                break
+            if a2 and a2[0] == a[-1] and not o2.startswith("s"):
+                m = re.fullmatch(r"\S+\((\$[567])\)", a2[-1]) if o2 == "lw" else None
+                if m and not any(x[2] and x[2][0] == m[1] and not x[1].startswith(("s", "b")) for x in ins[q:j + 2]):
+                    out.setdefault(pc, set()).add(int(m[1][1:]) - 4)
+                break
     return out
 
 

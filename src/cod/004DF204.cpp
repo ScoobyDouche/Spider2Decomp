@@ -544,7 +544,8 @@ extern "C" s32 func_004DF93C(u8 *self, u8 *key) {
     Node *cursor = head;
     Node *candidate = 0;
     s32 top = *(s32 *)(self + 0x10);
-    for (s32 level = top; level >= 0; --level) {
+    s32 level = top;
+    do {                       /* the game goes through once before it looks at the level */
         while ((candidate = cursor->next[level]) != 0) {
             const u64 *a = (const u64 *)(candidate->key + 8);
             const u64 *b = (const u64 *)(key + 8);
@@ -554,7 +555,7 @@ extern "C" s32 func_004DF93C(u8 *self, u8 *key) {
             cursor = candidate;
         }
         before[level] = cursor;
-    }
+    } while (--level >= 0);
     // Ordering uses the key bytes, but removal requires the original key pointer.
     if (!candidate || candidate->key != key) return 0;
     for (s32 i = 0; i <= top && before[i]->next[i] == candidate; ++i)

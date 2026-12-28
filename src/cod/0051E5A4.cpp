@@ -732,7 +732,8 @@ extern "C" void func_0051F668(f32 *out, u8 *item, u8 *skin) {
     if (flags & 0x10) {                                  /* ready to use */
         bones = (f32 *)how[2];
         n = *(u32 *)(skin + 8);
-        for (i = 0; i < n; i++) copy_0051F668(out + i * 16, bones + (*(u8 **)(skin + 0xC))[i] * 16);
+        u8 *which = *(u8 **)(skin + 0xC);
+        for (i = 0; i < n; i++) copy_0051F668(out + i * 16, bones + which[i] * 16);
     } else if (flags & 8) {                              /* seen from the thing */
         rest = *(f32 **)(*(u8 **)(item + 0x4C) + 0x14);
         bones = (f32 *)how[2];

@@ -160,11 +160,11 @@ extern "C" void func_003E2CE8(void) {
 /* equivalent: eq 90/90 seeds, cover 1.00 */
 struct e_003E2CF0 { s32 a; s32 b; };
 struct t_003E2CF0 { u32 n; e_003E2CF0 e[1]; };
-extern "C" t_003E2CF0 D_005E5020__003E2CF0 __asm__("D_005E5020");
+extern "C" s32 D_005E5020__003E2CF0[] __asm__("D_005E5020");   /* no size given: a one-entry global would let the ARM compiler drop the loop */
 extern "C" u8 *func_0040FD8C__003E2CF0(void *) __asm__("func_0040FD8C");
 
 extern "C" void func_003E2CF0(void) {
-    t_003E2CF0 *t = &D_005E5020__003E2CF0;
+    t_003E2CF0 *t = (t_003E2CF0 *)D_005E5020__003E2CF0;
 again:
     {
         u32 i;
@@ -202,10 +202,10 @@ extern "C" bool func_003E2DEC(int *param_1,int param_2) {
 /* equivalent: eq 59/59 seeds, cover 1.00 */
 struct e_003E2E54 { s32 a; s32 b; };
 struct t_003E2E54 { u32 n; e_003E2E54 e[1]; };
-extern "C" t_003E2E54 D_005E5020__003E2E54 __asm__("D_005E5020");
+extern "C" s32 D_005E5020__003E2E54[] __asm__("D_005E5020");   /* no size given: a one-entry global would let the ARM compiler drop the loop */
 
 extern "C" void func_003E2E54(u8 *arg0) {
-    t_003E2E54 *t = &D_005E5020__003E2E54;
+    t_003E2E54 *t = (t_003E2E54 *)D_005E5020__003E2E54;
     *(s32 *)(arg0 + 0x64) &= 0x7FFFFFFF;
 again:
     {

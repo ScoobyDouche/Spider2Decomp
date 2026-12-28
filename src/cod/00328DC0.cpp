@@ -27,7 +27,7 @@ extern "C" s32 func_004583F4__00328DC0(void *, s32, s32) __asm__("func_004583F4"
 extern "C" u8 D_00649B60__00328DC0 __asm__("D_00649B60");
 extern "C" u8 D_00649B78__00328DC0 __asm__("D_00649B78");
 extern "C" u8 D_00649B80__00328DC0 __asm__("D_00649B80");
-extern "C" s64 func_00328DC0(void *param_1,s64 param_2,s64 param_3) {
+extern "C" s64 func_00328DC0(void *param_1,s32 param_2,s32 param_3) {
   int iVar1;
   bool bVar2;
   int iVar3;

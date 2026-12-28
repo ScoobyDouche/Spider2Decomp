@@ -1027,7 +1027,7 @@ extern "C" s32 func_00310180__00310698(s32, s32) __asm__("func_00310180");
 extern "C" void func_003101F4__00310698(void *, void *) __asm__("func_003101F4");
 extern "C" void func_003103DC__00310698(void *, void *, s32, s32, s32) __asm__("func_003103DC");
 
-extern "C" void func_00310698(void *param_1,void *param_2,s64 param_3) {
+extern "C" void func_00310698(void *param_1,void *param_2,s32 param_3) {
   u32 uVar1;
   u32 uVar2;
   bool bVar3;

@@ -2104,7 +2104,8 @@ extern "C" s32 func_004124B8(void *arg0) {
     var_20 = -1;
     temp_16 = M2C_FIELD(arg0, s32 *, 0);
     temp_19 = (D_005F2BF0__004124B8 != 0) ? 0x1F4 : 1;
-    if (func_0058C4C0__004124B8(temp_16, D_0060A508__004124B8, func_0058C1C0__004124B8(D_0060A508__004124B8)) != 0) {
+    s32 len = func_0058C1C0__004124B8(D_0060A508__004124B8);   /* the game reads the string again after this call */
+    if (func_0058C4C0__004124B8(temp_16, D_0060A508__004124B8, len) != 0) {
         func_00458394__004124B8((s32) sp, D_0060A508__004124B8, (s32) arg0);
         func_00457E14__004124B8((s32) arg0, sp);
         func_00457DD0__004124B8((s32) sp, 2);

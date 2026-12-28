@@ -89,7 +89,8 @@ def draft_for(name, path=None, src=False):
             return WHOLE + t
         raise SystemExit(f"{name}: no draft, no NON_MATCHING block and no C++ definition")
     blk = m.group(0)
-    return blk.split("*/\n", 1)[1].rsplit("#else", 1)[0]
+    head, sep, body = blk.partition("*/\n")
+    return (body if sep else blk.split("\n", 1)[1]).rsplit("#else", 1)[0]        # (no comment on top: func_00383154)
 
 
 WHOLE = "/*armcheck whole file*/\n"
@@ -150,6 +151,11 @@ def selfcalls(name, code):
     # an alias of itself (func_X__X, asm label "func_X"): the same, by its label (func_00105BA8)
     if not re.search(rf"\b{name}__def\b", code):
         code = re.sub(rf'(\b{name}__[0-9A-F]{{8}}\s*\([^;{{]*\)\s*__asm__\(")({name}"\)\s*;)', r"\1self__\2", code)
+    else:
+        # a placed body calls itself through func_X__def (autodecomp.privatize), declared with the label "func_X":
+        # back to its plain name (func_0030AD58 ran itself on ARM)
+        code = re.sub(rf'^[^\n]*\b{name}__def\b[^\n{{]*__asm__\("{name}"\)\s*;[^\n]*\n', "", code, flags=re.M)
+        code = re.sub(rf"\b{name}__def\b", name, code)
     own = own_text(code, name)
     if not own:
         return code
@@ -612,7 +618,7 @@ def states(name, need=24, seeds=64):
                 _flag(k)[0] = False
         if len(out) >= need:
             break
-    if FUZZ[0] and out and Q.RECIPES_FOR[0] == name:
+    if FUZZ[0] and Q.RECIPES_FOR[0] == name:
         divs = exact_divisions(insns), float_ops(insns), {pc for pc, op, _ in insns if op[0] == "v" or op == "sqc2"}
         DROPPED.clear()
         for r in list(Q.RECIPES):
@@ -1135,6 +1141,8 @@ def result_used(name):
             for f, a in al:
                 for c in re.finditer(rf"\b{re.escape(a)}\s*\(", texts[f]):
                     pre = texts[f][texts[f].rfind("\n", 0, c.start()) + 1:c.start()]
+                    if pre.strip() == "(" and re.match(r"[^;{}]*?\)\s*,\s*\w+ = ", texts[f][c.start():]):
+                        continue                   # (f(x), a = b, ...): a comma expression drops it (func_003D275C)
                     if pre.strip() and "extern" not in pre and not pre.strip().endswith(("{", "}", ";")):
                         used = True
                         break

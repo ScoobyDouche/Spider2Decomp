@@ -239,7 +239,299 @@ extern "C" void func_004AA844(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 4) = (s32) ((D_00609EB8 << 0x10) | M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x1C), u16 *, 0x10));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 945/945 seeds, cover 0.95; arm 90/90 states, cover 0.95 (drafted by LLM) */
+extern "C" u8 D_005D4470__004AA86C[] __asm__("D_005D4470");
+extern "C" u8 D_005D59B0__004AA86C[] __asm__("D_005D59B0");
+extern "C" u8 *D_0060A954__004AA86C __asm__("D_0060A954");
+extern "C" s32 D_0060A988__004AA86C __asm__("D_0060A988");
+extern "C" u64 D_0060AA10__004AA86C __asm__("D_0060AA10");
+extern "C" u32 D_00611D5C__004AA86C __asm__("D_00611D5C");
+extern "C" s32 D_00611F80__004AA86C __asm__("D_00611F80");
+extern "C" u8 *D_00611FFC__004AA86C __asm__("D_00611FFC");
+extern "C" void func_0050A2D0__004AA86C(u8 **, u8 *) __asm__("func_0050A2D0");
+extern "C" void func_0050A2F4__004AA86C(u8 **, u8 *, u8 *) __asm__("func_0050A2F4");
+extern "C" void func_0050A324__004AA86C(u8 **, u8 *, u8 *, u8 *) __asm__("func_0050A324");
+extern "C" f32 func_00584138__004AA86C(f32) __asm__("func_00584138");
+
+extern "C" void func_004AA86C(u8 *obj, u8 **cursor)
+{
+    s32 temp[16];
+    u8 *header;
+    u8 *data;
+    u8 *p;
+    u8 *src;
+    u8 *state;
+    u8 *mat;
+    u8 *a;
+    u8 *b;
+    u8 *c;
+    u8 *tex;
+    u8 *dst;
+    u8 *geom;
+    u8 **table;
+    u64 mask;
+    u64 limit;
+    u64 value;
+    u32 index;
+    u32 flagsA;
+    u32 flagsB;
+    u32 count;
+    u32 level;
+    u32 exponent;
+    u32 bias;
+    u32 remaining;
+    u32 address;
+    u32 batch;
+    s32 i;
+    s32 useA;
+    s32 useB;
+    f32 x;
+    f32 y;
+    f32 r;
+    f32 scale;
+    union {
+        f32 f;
+        u32 u;
+    } bits;
+
+    if (D_0060A954__004AA86C != D_005D4470__004AA86C) {
+        D_0060A954__004AA86C = D_005D4470__004AA86C;
+        *(u32 *)(*cursor + 0x00) =
+            0x30000000 | (((u32)D_005D59B0__004AA86C - (u32)D_005D4470__004AA86C) >> 4);
+        *(u8 **)(*cursor + 0x04) = D_005D4470__004AA86C;
+        *(s32 *)(*cursor + 0x08) = 0;
+        *(s32 *)(*cursor + 0x0C) = 0;
+        *cursor = *cursor + 0x10;
+    }
+
+    header = *cursor;
+    *cursor = header + 0x10;
+
+    src = *(u8 **)(obj + 0x08);
+    index = (u32)D_00611F80__004AA86C;
+    p = *(u8 **)(src + 0x50);
+    mask = (u64)(s64)(s32)(1U << (index & 31));
+    if ((*(u64 *)(p + 0x00) & mask) == mask) {
+        D_00611D5C__004AA86C = *(u32 *)(p + 0x08 + (index << 2));
+    } else {
+        D_00611D5C__004AA86C = *(u32 *)(D_00611FFC__004AA86C + 0x3C8);
+    }
+
+    p = *cursor;
+    *(s32 *)(p + 0x00) = 0;
+    *cursor = p + 0x04;
+    *(s32 *)(p + 0x04) = 0;
+    *cursor = p + 0x08;
+    *(s32 *)(p + 0x08) = 0x01000101;
+    *cursor = p + 0x0C;
+    *(s32 *)(p + 0x0C) = 0x11000000;
+    *cursor = p + 0x10;
+    *(s32 *)(p + 0x10) = 0;
+    *(s32 *)(p + 0x14) = 0;
+    *(s32 *)(p + 0x18) = 0;
+    *(s32 *)(p + 0x1C) = 0x6C0A002A;
+
+    p = *cursor;
+    data = p + 0x10;
+    *cursor = p + 0xB0;
+
+    src = *(u8 **)(obj + 0x08);
+    for (i = 0; i < 16; ++i) {
+        temp[i] = *(s32 *)(src + i * 4);
+    }
+    for (i = 0; i < 16; ++i) {
+        *(s32 *)(data + i * 4) = temp[i];
+    }
+
+    state = D_00611FFC__004AA86C;
+    mat = *(u8 **)(obj + 0x10);
+    x = *(f32 *)(state + 0x3C4) * *(f32 *)(mat + 0x24);
+    *(f32 *)(data + 0x60) = x;
+    mat = *(u8 **)(obj + 0x10);
+    y = *(f32 *)(state + 0x3C4) * *(f32 *)(mat + 0x28);
+    *(f32 *)(data + 0x64) = y;
+    r = func_00584138__004AA86C(x);
+    x = *(f32 *)(data + 0x60);
+    y = *(f32 *)(data + 0x64);
+    *(f32 *)(data + 0x60) = x - r;
+    r = func_00584138__004AA86C(y);
+    y = *(f32 *)(data + 0x64);
+    state = D_00611FFC__004AA86C;
+    *(f32 *)(data + 0x64) = y - r;
+
+    mat = *(u8 **)(obj + 0x10);
+    x = *(f32 *)(state + 0x3C4) * *(f32 *)(mat + 0x38);
+    *(f32 *)(data + 0x90) = x;
+    mat = *(u8 **)(obj + 0x10);
+    y = *(f32 *)(state + 0x3C4) * *(f32 *)(mat + 0x3C);
+    *(f32 *)(data + 0x94) = y;
+    r = func_00584138__004AA86C(x);
+    x = *(f32 *)(data + 0x90);
+    y = *(f32 *)(data + 0x94);
+    *(f32 *)(data + 0x90) = x - r;
+    r = func_00584138__004AA86C(y);
+    *(f32 *)(data + 0x94) = *(f32 *)(data + 0x94) - r;
+
+    mat = *(u8 **)(obj + 0x10);
+    *(s32 *)(data + 0x68) = *(s32 *)(mat + 0x20);
+    mat = *(u8 **)(obj + 0x10);
+    *(s32 *)(data + 0x98) = *(s32 *)(mat + 0x34);
+
+    mat = *(u8 **)(obj + 0x10);
+    temp[4] = *(s32 *)(mat + 0x1C);
+    temp[5] = *(s32 *)(mat + 0x30);
+    temp[0] = temp[4];
+    temp[1] = temp[5];
+
+    a = (u8 *)temp[0];
+    b = (u8 *)temp[1];
+    c = *(u8 **)(D_00611FFC__004AA86C + 0x1E8);
+    if (*(u32 *)(c + 0x00) & 0x400) {
+        c = 0;
+    }
+
+    limit = D_0060AA10__004AA86C;
+    if (*(u64 *)(a + 0x08) < limit ||
+        *(u64 *)(b + 0x08) < limit ||
+        (c != 0 && *(u64 *)(c + 0x08) < limit)) {
+        flagsA = *(u32 *)(a + 0x00);
+        if ((flagsA & 0xFF) == 0x0D) {
+            count = *(u32 *)(a + 0x68);
+            table = *(u8 ***)(a + 0x6C);
+            a = table[D_00611D5C__004AA86C % count];
+            flagsA = *(u32 *)(a + 0x00);
+        }
+
+        flagsB = *(u32 *)(b + 0x00);
+        if ((flagsA & 0xFF) == 0x0E) {
+            a = *(u8 **)(a + 0x68);
+            flagsA = *(u32 *)(a + 0x00);
+        }
+
+        if ((flagsB & 0xFF) == 0x0D) {
+            count = *(u32 *)(b + 0x68);
+            table = *(u8 ***)(b + 0x6C);
+            b = table[D_00611D5C__004AA86C % count];
+            flagsB = *(u32 *)(b + 0x00);
+        }
+        if ((flagsB & 0xFF) == 0x0E) {
+            b = *(u8 **)(b + 0x68);
+            flagsB = *(u32 *)(b + 0x00);
+        }
+
+        limit = D_0060AA10__004AA86C;
+        if (*(u64 *)(a + 0x08) < limit ||
+            *(u64 *)(b + 0x08) < limit ||
+            (c != 0 && *(u64 *)(c + 0x08) < limit)) {
+            useA = !(flagsA & 0x400) ||
+                   (*(s32 *)(a + 0x44) != 0 && !(flagsA & 0x800));
+            useB = !(flagsB & 0x400) ||
+                   (*(s32 *)(b + 0x44) != 0 && !(flagsB & 0x800));
+
+            if (c != 0) {
+                if (useA) {
+                    if (useB) {
+                        func_0050A324__004AA86C(cursor, a, b, c);
+                    } else {
+                        func_0050A2F4__004AA86C(cursor, a, c);
+                    }
+                } else {
+                    if (useB) {
+                        func_0050A2F4__004AA86C(cursor, b, c);
+                    } else {
+                        func_0050A2D0__004AA86C(cursor, c);
+                    }
+                }
+            } else {
+                if (useA) {
+                    if (useB) {
+                        func_0050A2F4__004AA86C(cursor, a, b);
+                    } else {
+                        func_0050A2D0__004AA86C(cursor, a);
+                    }
+                } else if (useB) {
+                    func_0050A2D0__004AA86C(cursor, b);
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 2; ++i) {
+        mat = *(u8 **)(obj + 0x10);
+        geom = *(u8 **)(obj + 0x0C);
+        dst = data + 0x40 + i * 0x30;
+        tex = *(u8 **)(mat + 0x1C + i * 0x14);
+        scale = *(f32 *)(geom + 0x10 + i * 4);
+
+        if (*(u8 *)(tex + 0x00) == 0x0D) {
+            count = *(u32 *)(tex + 0x68);
+            table = *(u8 ***)(tex + 0x6C);
+            tex = table[D_00611D5C__004AA86C % count];
+        }
+
+        *(u64 *)(dst + 0x00) = *(u64 *)(tex + 0x20);
+        count = *(u32 *)(tex + 0x38);
+        if (count < 2 || scale == 0.0f) {
+            value = 0x60;
+        } else {
+            x = *(f32 *)(D_00611FFC__004AA86C + 0x370) * scale;
+            level = *(u32 *)(tex + 0x50);
+            x = x * *(f32 *)(tex + 0x54);
+            value = ((u64)(count - (level + 1U)) << 2) | 0x120;
+            x = x * x;
+            x = x * x;
+            x = x * x;
+            x = x * x;
+            bits.f = x;
+            exponent = ((bits.u >> 23) & 0xFF) - 0x7FU;
+            exponent -= (u32)D_0060A988__004AA86C;
+            bias = 0U - (level << 4) - exponent;
+            value |= (u64)bias << 32;
+        }
+        *(u64 *)(dst + 0x08) = value;
+        *(u64 *)(dst + 0x10) = *(u64 *)(tex + 0x28);
+        *(u64 *)(dst + 0x18) = *(u64 *)(tex + 0x30);
+    }
+
+    p = *cursor;
+    *(u32 *)(p + 0x00) = 0x14000000;
+    p += 4;
+    *cursor = p;
+    while (((u32)p & 0x0F) != 0) {
+        p = *cursor;
+        *(s32 *)(p + 0x00) = 0;
+        p += 4;
+        *cursor = p;
+    }
+
+    count = (((u32)*cursor - (u32)header) >> 4) - 1U;
+    if (count != 0) {
+        *(u64 *)(header + 0x08) = 0;
+        *(u64 *)(header + 0x00) = (u64)(count | 0x10000000);
+    } else {
+        *cursor = header;
+    }
+
+    geom = *(u8 **)(obj + 0x0C);
+    remaining = *(u32 *)(geom + 0x04);
+    address = *(u32 *)(geom + 0x00);
+    while (remaining != 0) {
+        batch = remaining > 0x7FFFU ? 0x7FFFU : remaining;
+        remaining -= batch;
+        *(u32 *)(*cursor + 0x00) = batch | 0x30000000;
+        *(u32 *)(*cursor + 0x04) = address;
+        address += batch << 4;
+        *(s32 *)(*cursor + 0x08) = 0;
+        *(s32 *)(*cursor + 0x0C) = 0;
+        *cursor = *cursor + 0x10;
+    }
+
+    *(volatile s32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004AA2D4", func_004AA86C);
+#endif
 
 struct Name_004AB0CC { u32 hash; s8 str[28]; };
 struct ObjB_004AB0CC { s32 a; };
