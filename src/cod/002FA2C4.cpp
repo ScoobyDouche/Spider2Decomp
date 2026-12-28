@@ -1613,4 +1613,253 @@ extern "C" void func_002FCA18(void *arg0, s32 arg1) {
     func_002FCA38__002FCA18(arg0, arg1, 0.0f, 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.90 (structured inputs) */
+extern "C" s32 func_002FB16C__002FCA38(u8 *, s32) __asm__("func_002FB16C");
+extern "C" f32 func_002FE174__002FCA38(u8 *) __asm__("func_002FE174");
+extern "C" void func_002FE224__002FCA38(u8 *, s32) __asm__("func_002FE224");
+extern "C" s32 func_002FE2A8__002FCA38(u8 *) __asm__("func_002FE2A8");
+extern "C" void func_002FE39C__002FCA38(u8 *, f32 *, f32 *, f32 *, f32 *, f32) __asm__("func_002FE39C");
+extern "C" void func_00302924__002FCA38(f32 *, u8 *) __asm__("func_00302924");
+extern "C" void func_00302A60__002FCA38(u8 *, f32 *, s32) __asm__("func_00302A60");
+extern "C" void func_00302DFC__002FCA38(u8 *, f32 *) __asm__("func_00302DFC");
+extern "C" s32 func_00302E54__002FCA38(u8 *) __asm__("func_00302E54");
+extern "C" void func_00303DBC__002FCA38(u8 *) __asm__("func_00303DBC");
+extern "C" void func_0030AD58__002FCA38(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__002FCA38(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__002FCA38(void *) __asm__("func_0030B1E4");
+extern "C" s32 func_0030EE00__002FCA38(u8 *) __asm__("func_0030EE00");
+extern "C" s32 func_003108AC__002FCA38(u8 *) __asm__("func_003108AC");
+extern "C" u8 *func_00324558__002FCA38(u8 *, void *, s32) __asm__("func_00324558");
+extern "C" void func_003B239C__002FCA38(void *) __asm__("func_003B239C");
+extern "C" void func_003B2608__002FCA38(void *, const char *, s32) __asm__("func_003B2608");
+extern "C" f32 func_003E57B4__002FCA38(u8 *, f32 *, f32 *, s32 *, s32 *) __asm__("func_003E57B4");
+extern "C" void func_003E5868__002FCA38(f32 *, u8 *, f32 *, f32 *, s32 *, s32 *) __asm__("func_003E5868");
+extern "C" void func_00448F88__002FCA38(f32 *, f32 *, f32 *, f32 *) __asm__("func_00448F88");
+extern "C" f32 *func_00449A54__002FCA38(f32 *) __asm__("func_00449A54");
+extern "C" s32 func_0044A548__002FCA38(f32 *, f32 *, f32) __asm__("func_0044A548");
+extern "C" u32 D_005E1AB4__002FCA38 __asm__("D_005E1AB4");
+extern "C" u8 *D_005E2710__002FCA38 __asm__("D_005E2710");
+extern "C" f32 D_00647DA0__002FCA38 __asm__("D_00647DA0");
+extern "C" f32 D_00651AE0__002FCA38[] __asm__("D_00651AE0");
+extern "C" f32 D_00651B10__002FCA38[] __asm__("D_00651B10");
+extern "C" f32 D_006852A8__002FCA38[] __asm__("D_006852A8");
+extern "C" f32 D_006852C8__002FCA38[] __asm__("D_006852C8");
+static inline void bone_002FCA38(f32 *o, f32 *a, f32 *b) {                /* o = a * b, then a clean last column */
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (a[k] * b[i * 4] + a[4 + k] * b[i * 4 + 1]) + a[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((a[k] * b[12] + a[4 + k] * b[13]) + a[8 + k] * b[14]) + a[12 + k] * b[15];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+    o[3] = 0.0f;
+    o[7] = 0.0f;
+    o[11] = 0.0f;
+    o[15] = 1.0f;
+}
+static inline void ready_002FCA38(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__002FCA38(n); }
+#define F_002FCA38(o) (*(f32 *)(self + (o)))
+#define I_002FCA38(o) (*(s32 *)(self + (o)))
+#define NODE_002FCA38 (*(u8 **)(self + 4))
+static inline void *ask_002FCA38(u8 *n, s32 at) { u8 *vt = *(u8 **)n; return (*(void *(**)(u8 *))(vt + at + 4))(n + *(s16 *)(vt + at)); }
+static inline void set_002FCA38(f32 *d, f32 *s) { f32 x = s[0], y = s[1], z = s[2]; d[0] = x; d[1] = y; d[2] = z; }
+static inline f32 *world_002FCA38(u8 *n) { ready_002FCA38(n); return *(f32 **)(n + 0x30); }
+static inline f32 length2_002FCA38(f32 *v) { return (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]; }
+static inline f32 shrink_002FCA38(f32 *v) {
+    f32 d = (v[0] * v[0] + v[1] * v[1]) + D_00651AE0__002FCA38[0] * (v[2] * v[2]);
+    return d == 0.0f ? D_00651B10__002FCA38[0] : EE_RSQRT(1.0f, d);
+}
+static inline void cross_002FCA38(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+/* stand a matrix up along `up`, still looking where it did */
+static inline void stand_002FCA38(f32 *m, f32 *up, f32 *look, f32 *a, f32 *b) {
+    f32 d;
+    s32 i;
+    set_002FCA38(look, m + 8);
+    d = length2_002FCA38(look);
+    if (D_00647DA0__002FCA38 < d) {
+        d = EE_RSQRT(1.0f, d);
+        for (i = 0; i < 3; i++) look[i] = look[i] * d;
+    }
+    set_002FCA38(a, look);
+    set_002FCA38(b, up);
+    if (func_0044A548__002FCA38(a, b, 0.01f) != 0) set_002FCA38(look, m + 4);
+    func_00448F88__002FCA38(m, look, up, m + 12);
+    d = shrink_002FCA38(m);
+    for (i = 0; i < 4; i++) m[i] = m[i] * d;
+    cross_002FCA38(m + 8, m, m + 4);
+    d = shrink_002FCA38(m + 8);
+    for (i = 8; i < 12; i++) m[i] = m[i] * d;
+    cross_002FCA38(m + 4, m + 8, m);
+}
+/* give the thing the world matrix `m` */
+static inline void put_002FCA38(u8 *self, f32 *m) {
+    u8 *n = *(u8 **)(NODE_002FCA38 + 0x3C);
+    f32 *to;
+    s32 i;
+    if (n != 0) bone_002FCA38(m, func_00449A54__002FCA38(world_002FCA38(n)), m);
+    n = NODE_002FCA38;
+    to = *(f32 **)(n + 0xC);
+    for (i = 0; i < 16; i++) to[i] = m[i];
+    func_0030B168__002FCA38(n, 0);
+    func_0030B1E4__002FCA38(n);
+    ask_002FCA38(n, 0x58);
+    func_00303DBC__002FCA38(self);
+}
+/* the ground's height below `at`; `hit` and `what`: what is there */
+static inline void below_002FCA38(u8 *self, f32 *at, s32 *hit, s32 *what) {
+    f32 h;
+    F_002FCA38(0xD4) = F_002FCA38(0xD8);
+    *hit = 0;
+    *what = 0;
+    h = func_003E57B4__002FCA38(*(u8 **)(D_005E2710__002FCA38 + 0x1C4), at, (f32 *)(self + 0xDC), hit, what);
+    F_002FCA38(0xD8) = h;
+    if (h != -10000.0f && (at[1] + 10.0f < h || h < -10010.0f)) {
+        F_002FCA38(0xD8) = *(s8 *)(self + 0x156) ? at[1] - func_002FE174__002FCA38(self) : -10000.0f;
+        *hit = 0;
+        *what = 0;
+    }
+    if (*what != 0) I_002FCA38(0x7C) = func_002FB16C__002FCA38(self, *what);
+}
+/* is the thing on the ground? if so, stand it there */
+extern "C" void func_002FCA38(u8 *self, s32 how, s32 integrate, f32 dt) {
+    struct { f32 step[4], v[4], at[4], ground[4], w[44]; s32 hit, what; } f __attribute__((aligned(16)));      /* (`w` and what `at` starts are shared by the branches, as in the game) */
+    f32 *id = f.at, *big = f.w + 16, *flat = f.w + 4, *a = f.w + 24, *b = f.w + 28, to[3], up[3];
+    u8 *n;
+    f32 *m, r, gap, lim;
+    s32 i, near;
+    if (!(I_002FCA38(0xC) & 0x1000) || func_003108AC__002FCA38(NODE_002FCA38) == 0) return;
+    set_002FCA38(f.step, D_006852C8__002FCA38);
+    func_00302924__002FCA38(f.v, self);
+    if (integrate != 0 && !(I_002FCA38(0xC) & 0x80000)) {
+        for (i = 0; i < 16; i++) id[i] = i % 5 == 0 ? 1.0f : 0.0f;
+        m = world_002FCA38(NODE_002FCA38);
+        func_00302924__002FCA38(f.w + 8, self);
+        func_002FE39C__002FCA38(self, m, f.w + 8, id, f.v, dt);
+        f.step[0] = 0.0f;
+        f.step[1] = id[13] - m[13];
+        f.step[2] = 0.0f;
+    }
+    if (!(I_002FCA38(0xC) & 0x80000) && how == 0 && !(I_002FCA38(0xC) & 0x200) && !(*(s32 *)(NODE_002FCA38 + 8) & 0x200) && ask_002FCA38(NODE_002FCA38, 0x208) != 0) {
+        s32 other;
+        n = NODE_002FCA38;
+        if (*(s32 *)(n + 4) & 0x8000) other = func_0030EE00__002FCA38(n);
+        else other = *(u32 *)(n + 0x6C) != D_005E1AB4__002FCA38;
+        if (other != 0) {
+            if (!(*(s32 *)(NODE_002FCA38 + 4) & 0x200)) return;
+            if (func_00302E54__002FCA38(self) != 0 && func_002FE2A8__002FCA38(self) == 0 && length2_002FCA38((f32 *)(self + 0x20)) < 0.0001f) {
+                if (ask_002FCA38(NODE_002FCA38, 0x4F8) == 0) return;
+                m = (f32 *)ask_002FCA38(NODE_002FCA38, 0x508);
+                if (length2_002FCA38(m + 12) < 0.0001f) return;
+            }
+        }
+    }
+    if (!(*(s32 *)(NODE_002FCA38 + 4) & 4) || ask_002FCA38(NODE_002FCA38, 0x170) != 0 || ask_002FCA38(NODE_002FCA38, 0x1C0) != 0) return;
+    if (ask_002FCA38(NODE_002FCA38, 0x208) != 0 && ask_002FCA38((u8 *)ask_002FCA38(NODE_002FCA38, 0x210), 0x2D8) != 0) goto off;
+    if (I_002FCA38(0xC) & 0x80000) {
+        func_002FE224__002FCA38(self, 0);
+        *(u8 *)(self + 0x156) = 0;
+        if (*(s32 *)(*(u8 **)(self + 0x150) + 0x444) == 0 && !(0.25f <= F_002FCA38(0x148))) goto end;
+        m = world_002FCA38(NODE_002FCA38);
+        for (i = 0; i < 3; i++) f.at[i] = m[12 + i] + f.step[i];
+        n = NODE_002FCA38;
+        if (*(s32 *)(n + 4) & 4) {
+            func_003B239C__002FCA38(f.ground);
+            func_003B2608__002FCA38(f.ground, "BIP01 PELVIS", 0x2C);
+            n = func_00324558__002FCA38(n, f.ground, 1);
+            if (n != 0) {
+                m = world_002FCA38(n);
+                for (i = 0; i < 3; i++) f.at[i] = m[12 + i] + f.step[i];
+            }
+        }
+        below_002FCA38(self, f.at, &f.hit, &f.what);
+        r = func_002FE174__002FCA38(self);
+        if ((f.at[1] - r) - F_002FCA38(0xD8) < 0.5f) *(u8 *)(self + 0x156) = 1;
+        goto end;
+    }
+    near = how != 0 || I_002FCA38(0xC) & 0x400;
+    m = world_002FCA38(NODE_002FCA38);
+    for (i = 0; i < 3; i++) f.at[i] = m[12 + i] + f.step[i];
+    if (I_002FCA38(0xC) & 0x200) {
+        f32 x, y, z;
+        F_002FCA38(0xD4) = F_002FCA38(0xD8);
+        set_002FCA38((f32 *)(self + 0xDC), world_002FCA38(NODE_002FCA38) + 4);
+        f.hit = 0;
+        f.what = 0;
+        func_003E5868__002FCA38(f.ground, *(u8 **)(D_005E2710__002FCA38 + 0x1C4), f.at, (f32 *)(self + 0xDC), &f.hit, &f.what);
+        if (!(-1e30f < f.ground[0] && f.ground[0] < 1e30f && -1e30f < f.ground[1] && f.ground[1] < 1e30f && -1e30f < f.ground[2] && f.ground[2] < 1e30f)) {
+            set_002FCA38((f32 *)(self + 0xDC), world_002FCA38(NODE_002FCA38) + 4);
+            if (*(s8 *)(self + 0x156) != 0) {
+                r = func_002FE174__002FCA38(self);
+                for (i = 0; i < 3; i++) f.ground[i] = f.at[i] - r * F_002FCA38(0xDC + i * 4);
+            } else for (i = 0; i < 3; i++) f.ground[i] = -10000.0f;
+            f.hit = 0;
+            f.what = 0;
+        }
+        if (f.what != 0) I_002FCA38(0x7C) = func_002FB16C__002FCA38(self, f.what);
+        F_002FCA38(0xD8) = f.ground[1];
+        r = func_002FE174__002FCA38(self);
+        x = f.ground[0] - f.at[0];
+        y = f.ground[1] - f.at[1];
+        z = f.ground[2] - f.at[2];
+        gap = EE_SQRT((x * x + y * y) + z * z) - r;
+        if (!(-10000.0f < F_002FCA38(0xD8)) || !(gap < 10.0f)) goto off;
+        if (!(near && __builtin_fabsf(gap) < 100.0f) && !(gap < 0.55f)) goto off;
+        if (f.hit != 0) set_002FCA38(up, world_002FCA38(NODE_002FCA38) + 4);
+        else set_002FCA38(up, (f32 *)(self + 0xDC));
+        for (i = 0; i < 3; i++) to[i] = f.ground[i] + r * up[i];
+        m = world_002FCA38(NODE_002FCA38);
+        for (i = 0; i < 16; i++) big[i] = m[i];
+        r = (big[4] * F_002FCA38(0xDC) + big[5] * F_002FCA38(0xE0)) + big[6] * F_002FCA38(0xE4);
+        if (r < (*(s32 *)(NODE_002FCA38 + 8) & 0x200 ? 1.0f : 0.9999f)) stand_002FCA38(big, (f32 *)(self + 0xDC), f.w + 4, f.w + 8, f.w + 32);
+        set_002FCA38(big + 12, to);
+        put_002FCA38(self, big);
+        *(u8 *)(self + 0x156) = 1;
+        func_00302A60__002FCA38(self, D_006852C8__002FCA38, 0);
+        func_00302DFC__002FCA38(self, D_006852C8__002FCA38);
+        set_002FCA38((f32 *)(self + 0x44), D_006852C8__002FCA38);
+        set_002FCA38((f32 *)(self + 0x50), D_006852C8__002FCA38);
+    } else {
+        if (!(I_002FCA38(0xC) & 4) || !(F_002FCA38(0x6C) < 0.0f)) goto off;
+        below_002FCA38(self, f.at, &f.hit, &f.what);
+        gap = (f.at[1] - func_002FE174__002FCA38(self)) - F_002FCA38(0xD8);
+        if (f.v[1] <= 0.01f) lim = *(s8 *)(self + 0x157) != 0 ? 1.0f : 0.2f;
+        else lim = 0.0001f;
+        if (!(near && -10000.0f < F_002FCA38(0xD8)) && !(gap < lim)) goto off;
+        to[0] = f.at[0];
+        to[1] = f.at[1] - gap;
+        to[2] = f.at[2];
+        m = world_002FCA38(NODE_002FCA38);
+        for (i = 0; i < 16; i++) flat[i] = m[i];
+        if ((flat[4] * D_006852A8__002FCA38[0] + flat[5] * D_006852A8__002FCA38[1]) + flat[6] * D_006852A8__002FCA38[2] < 0.99f) stand_002FCA38(flat, D_006852A8__002FCA38, f.w + 20, a, b);
+        set_002FCA38(flat + 12, to);
+        world_002FCA38(NODE_002FCA38);
+        put_002FCA38(self, flat);
+        if (!(f.v[1] <= 1.0f) || !(F_002FCA38(0x3C) <= 1.0f) || !(F_002FCA38(0x98) <= 0.0f)) goto off;
+        *(u8 *)(self + 0x156) = 1;
+        func_00302924__002FCA38(a, self);
+        if (a[1] < 0.0f) a[1] = 0.0f;
+        func_00302A60__002FCA38(self, a, 0);
+        set_002FCA38(b, (f32 *)(self + 0x38));
+        if (b[1] < 0.0f) b[1] = 0.0f;
+        func_00302DFC__002FCA38(self, b);
+        if (F_002FCA38(0x48) < 0.0f) F_002FCA38(0x48) = 0.0f;
+        if (F_002FCA38(0x54) < 0.0f) F_002FCA38(0x54) = 0.0f;
+    }
+    if (ask_002FCA38(NODE_002FCA38, 0x208) != 0) func_002FE224__002FCA38(self, f.hit);
+    goto end;
+off:
+    *(u8 *)(self + 0x156) = 0;
+    if (ask_002FCA38(NODE_002FCA38, 0x208) != 0) func_002FE224__002FCA38(self, 0);
+end:
+    if (*(u8 *)(self + 0x156) != *(u8 *)(self + 0x157)) *(u8 *)(self + 0x157) = *(u8 *)(self + 0x156);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002FA2C4", func_002FCA38);
+#endif
