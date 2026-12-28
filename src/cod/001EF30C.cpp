@@ -1435,7 +1435,205 @@ extern "C" void func_001F3614(void *arg0, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F3614);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.76 (structured inputs) */
+extern "C" s32 func_00103540__001F3938(u8 *, s32) __asm__("func_00103540");
+extern "C" void func_001037B4__001F3938(u8 *, f32 *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" void func_00104D80__001F3938(u8 *, s32) __asm__("func_00104D80");
+extern "C" void func_00104E0C__001F3938(u8 *, f32 *) __asm__("func_00104E0C");
+extern "C" s32 func_00104F7C__001F3938(u8 *) __asm__("func_00104F7C");
+extern "C" void func_00105170__001F3938(u8 *, f32 *, f32) __asm__("func_00105170");
+extern "C" u8 *func_00123F10__001F3938(s32, s32) __asm__("func_00123F10");
+extern "C" f32 *func_00159C28__001F3938(u8 *) __asm__("func_00159C28");
+extern "C" f32 *func_00159D2C__001F3938(u8 *) __asm__("func_00159D2C");
+extern "C" void func_0030AD58__001F3938(void *) __asm__("func_0030AD58");
+extern "C" s32 func_003108AC__001F3938(u8 *) __asm__("func_003108AC");
+extern "C" f32 func_0032205C__001F3938(void *, s32) __asm__("func_0032205C");
+extern "C" f32 func_00322188__001F3938(void *, s32) __asm__("func_00322188");
+extern "C" f32 func_003222CC__001F3938(void *, s32) __asm__("func_003222CC");
+extern "C" void func_003FC198__001F3938(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__001F3938(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_0040FD8C__001F3938(void *) __asm__("func_0040FD8C");
+extern "C" u8 *func_0040FFA8__001F3938(void *) __asm__("func_0040FFA8");
+extern "C" s32 func_00439C14__001F3938(f32 *, f32 *, s32, s32, f32 *, f32 *, s32, s32, s32) __asm__("func_00439C14");
+extern "C" s32 func_0058E6C8__001F3938(void) __asm__("func_0058E6C8");
+extern "C" f32 D_00681F50__001F3938[] __asm__("D_00681F50");
+extern "C" f32 D_00681F60__001F3938[] __asm__("D_00681F60");
+static inline void ready_001F3938(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__001F3938(n); }
+#define I_001F3938(o) (*(s32 *)(self + (o)))
+#define WHO_001F3938 (*(u8 **)(self + 0x100))
+#define MOVE_001F3938 ask_001F3938(self, 0x10, 0x60)
+#define BODY_001F3938 world_001F3938(ask_001F3938(self, 0x10, 0x68))
+static inline u8 *ask_001F3938(u8 *n, s32 t, s32 at) { u8 *vt = *(u8 **)(n + t); return (*(u8 *(**)(u8 *))(vt + at + 4))(n + *(s16 *)(vt + at)); }
+static inline f32 *world_001F3938(u8 *n) { ready_001F3938(n); return *(f32 **)(n + 0x30); }
+static inline void set_001F3938(f32 *d, f32 *s) { f32 x = s[0], y = s[1], z = s[2]; d[0] = x; d[1] = y; d[2] = z; }
+static inline f32 even_001F3938(void) { return (f32)func_0058E6C8__001F3938() * 9.31322575e-10f - 1.0f; }      /* -1 to 1 */
+/* `p`, or the nearest place to it inside the circle `who` is kept to */
+static inline void leash_001F3938(f32 *o, f32 *p, u8 *who, f32 more) {
+    f32 *home = (f32 *)(who + 0x3A4), x = p[0], y = p[1], z = p[2];
+    if (0.0001f < home[3]) {
+        f32 dx = x - home[0], dy = home[1] - home[1], dz = z - home[2], r = home[3], d = (dx * dx + dy * dy) + dz * dz;
+        if (r * r < d) {
+            d = EE_RSQRT(r + more, d);
+            x = home[0] + d * dx;
+            z = home[2] + d * dz;
+        }
+    }
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+}
+/* how far the thing held in `slot` reaches */
+static inline f32 reach_001F3938(u8 *slot) {
+    u8 *g = *(u8 **)(func_0040FFA8__001F3938(slot) + 0x110) + 0x80;
+    s32 kind = *(s32 *)(g + 8);
+    f32 lo = *(f32 *)g, part = kind & 0x40 ? 0.15f : kind & 0x100 ? 0.85f : 0.5f;
+    return lo + (*(f32 *)(g + 4) - lo) * part;
+}
+/* step `by` along the way it faces */
+static inline void step_001F3938(u8 *self, f32 *to, f32 by) {
+    u8 *mover = MOVE_001F3938, *who = WHO_001F3938;
+    f32 *from = BODY_001F3938, *look = BODY_001F3938, p[3];
+    s32 i;
+    for (i = 0; i < 3; i++) p[i] = from[12 + i] + by * look[8 + i];
+    leash_001F3938(to, p, who, 0.0f);
+    func_00104E0C__001F3938(mover, to);
+}
+/* where to stand in a fight: come closer, back off or shuffle about */
+extern "C" void func_001F3938(u8 *self) {
+    struct { f32 a[4], b[4], c[4], d[4], line[32], to[4]; } f __attribute__((aligned(16)));
+    f32 dist, want, off, part, j, k, *m;
+    u8 *who, *mover, *one, *two, *q;
+    s32 i, has1, has2;
+    if (*(s8 *)(self + 0x124) == 0 || I_001F3938(0xC8) == 5 || I_001F3938(0xC0) == 5 || I_001F3938(0xC8) == 3 || I_001F3938(0xC0) == 3) {
+        if (func_00103540__001F3938(MOVE_001F3938, 0) == 0 || func_00104F7C__001F3938(MOVE_001F3938) != 0) func_00104D80__001F3938(MOVE_001F3938, 0);
+        goto end;
+    }
+    dist = func_0032205C__001F3938(WHO_001F3938 + 0x54, 0);
+    func_00322188__001F3938(WHO_001F3938 + 0x54, 0);
+    func_003222CC__001F3938(WHO_001F3938 + 0x54, 0);
+    who = WHO_001F3938;
+    m = world_001F3938(*(u8 **)(*(u8 **)(who + 0x1C) + 4)) + 12;
+    k = *(f32 *)(who + 0x3B0);
+    if (0.0001f < k) {
+        f32 x = m[0] - *(f32 *)(who + 0x3A4), z = m[2] - *(f32 *)(who + 0x3AC);
+        k = k + 2.0f;
+        if (!(x * x + z * z < k * k)) {                  /* strayed: go home */
+            mover = MOVE_001F3938;
+            who = WHO_001F3938;
+            m = 0.0001f < *(f32 *)(who + 0x3B0) ? (f32 *)(who + 0x3A4) : world_001F3938(*(u8 **)(*(u8 **)(who + 0x1C) + 4)) + 12;
+            func_001037B4__001F3938(mover, m, 1, 1, 0, *(f32 *)(WHO_001F3938 + 0x3B0) * 0.5f);
+            goto end;
+        }
+    }
+    if (*(s32 *)(WHO_001F3938 + 0x50) & 0x40000 && func_0040FD8C__001F3938(WHO_001F3938 + 0x5C) != 0) {
+        u8 *ways;
+        q = ask_001F3938(MOVE_001F3938, 0, 0x370);
+        ways = *(u8 **)(q + 0x7C) + 0x60;
+        q = q + *(s16 *)ways;
+        two = func_0040FD8C__001F3938(WHO_001F3938 + 0x5C);
+        if ((*(s32 (**)(u8 *, u8 *, f32))(ways + 4))(q, two, 0.0f) == 0) {
+            mover = MOVE_001F3938;
+            who = WHO_001F3938;
+            m = world_001F3938(func_0040FD8C__001F3938(who + 0x5C));
+            leash_001F3938(f.a, m + 12, who, 5.0f);
+            func_001037B4__001F3938(mover, f.a, 1, 1, 0, 5.0f);
+            goto end;
+        }
+    }
+    if (func_00104F7C__001F3938(MOVE_001F3938) == 0 && func_00103540__001F3938(MOVE_001F3938, 0) != 0) {
+        set_001F3938(f.a, BODY_001F3938 + 12);
+        m = BODY_001F3938;
+        for (i = 0; i < 3; i++) f.c[i] = m[i] * 4.0f;
+        j = even_001F3938();
+        for (i = 0; i < 3; i++) f.a[i] = f.a[i] + j * f.c[i];
+        m = BODY_001F3938;
+        for (i = 0; i < 3; i++) f.c[i] = m[8 + i] * 4.0f;
+        j = even_001F3938();
+        for (i = 0; i < 3; i++) f.a[i] = f.a[i] + j * f.c[i];
+        mover = MOVE_001F3938;
+        leash_001F3938(f.b, f.a, WHO_001F3938, 0.0f);
+        func_00104E0C__001F3938(mover, f.b);
+        goto end;
+    }
+    if (func_00104F7C__001F3938(MOVE_001F3938) == 0 && func_00103540__001F3938(MOVE_001F3938, 0) == 0) goto end;
+    one = func_00123F10__001F3938(*(s32 *)(WHO_001F3938 + 0x32C), 0);
+    two = func_00123F10__001F3938(*(s32 *)(WHO_001F3938 + 0x32C), 1);
+    has1 = one != 0 && *(s32 *)(one + 0xC) != 0 && func_0040FFA8__001F3938(one + 0xC) != 0;
+    has2 = two != 0 && *(s32 *)(two + 0xC) != 0 && func_0040FFA8__001F3938(two + 0xC) != 0;
+    if (!has1 && !has2) goto end;
+    want = has1 ? reach_001F3938(one + 0xC) : 0.0f;
+    if (has2) want = want + reach_001F3938(two + 0xC);
+    if (has1 && has2) want = want * 0.5f;
+    want = want + 2.0f;
+    off = dist - want;
+    if (6.0f <= __builtin_fabsf(off) && want < dist) {   /* far away: run */
+        mover = MOVE_001F3938;
+        who = WHO_001F3938;
+        leash_001F3938(f.a, (f32 *)(who + 0x288), who, want);
+        func_001037B4__001F3938(mover, f.a, 1, 1, 0, want);
+        goto end;
+    }
+    if (!(3.0f < off) && !(off < -1.0f)) goto end;
+    if (off < 0.0f && func_00103540__001F3938(MOVE_001F3938, 0) == 0 && func_00104F7C__001F3938(MOVE_001F3938) == 0) func_00104D80__001F3938(MOVE_001F3938, 0);
+    if (!(off < 0.0f)) {
+        if (func_00103540__001F3938(MOVE_001F3938, 0) != 0) step_001F3938(self, f.a, off);
+        goto end;
+    }
+    part = 1.0f;
+    if (dist < 4.0f && *(f32 *)(self + 0x120) <= 0.0f) {
+        part = 0.35f;
+        *(f32 *)(self + 0x120) = even_001F3938() + 2.0f;
+    }
+    m = BODY_001F3938;
+    for (i = 0; i < 3; i++) f.a[i] = m[8 + i] + m[8 + i];
+    m = BODY_001F3938;
+    for (i = 0; i < 3; i++) f.b[i] = m[12 + i] - f.a[i];
+    if ((f32)func_0058E6C8__001F3938() * 4.65661287e-10f < part) {
+        m = BODY_001F3938 + 12;
+        i = func_003108AC__001F3938(ask_001F3938(self, 0x10, 0x68));
+        if (func_00439C14__001F3938(m, f.b, i, 1, f.c, f.d, 0, 0, 0) == 0) {       /* room behind */
+            step_001F3938(self, f.line, off);
+            goto end;
+        }
+    }
+    if (!(dist < 4.0f) && !(part < 1.0f)) goto end;
+    set_001F3938(f.line + 12, D_00681F60__001F3938);
+    set_001F3938(f.line + 15, D_00681F50__001F3938);
+    set_001F3938(f.line, D_00681F60__001F3938);
+    set_001F3938(f.line + 3, D_00681F60__001F3938);
+    set_001F3938(f.line + 9, D_00681F50__001F3938);
+    set_001F3938(f.line + 6, D_00681F60__001F3938);
+    *(s32 *)(f.line + 24) = 0;
+    *(s32 *)(f.line + 22) = 0;
+    *(s32 *)(f.line + 23) = 0;
+    *(s32 *)(f.line + 19) = 0;
+    *(s32 *)(f.line + 18) = 0;
+    *(s32 *)(f.line + 20) = 0;
+    set_001F3938(f.line, (f32 *)(WHO_001F3938 + 0x288));
+    m = func_00159D2C__001F3938(self);
+    j = (f32)func_0058E6C8__001F3938() * 4.65661287e-10f;
+    j = (j + j) + 8.0f;
+    for (i = 0; i < 3; i++) f.to[i] = f.line[i] + j * m[i];
+    m = func_00159C28__001F3938(self);
+    j = even_001F3938() * 6.0f;
+    for (i = 0; i < 3; i++) f.line[3 + i] = f.line[28 + i] = f.to[i] + j * m[i];
+    if (func_003FC2C8__001F3938(f.line, 0x4003, 0, 0) != 0)
+        for (i = 0; i < 3; i++) f.line[28 + i] = f.line[6 + i] + f.line[9 + i];
+    mover = MOVE_001F3938;
+    leash_001F3938(f.to, f.line + 28, WHO_001F3938, 2.0f);
+    func_001037B4__001F3938(mover, f.to, 1, 1, 0, 2.0f);
+    func_003FC198__001F3938(f.line);
+end:
+    if (func_00103540__001F3938(MOVE_001F3938, 0) != 0 || func_00104F7C__001F3938(MOVE_001F3938) != 0) {
+        mover = MOVE_001F3938;
+        m = world_001F3938(func_0040FD8C__001F3938(WHO_001F3938 + 0x5C));
+        func_00105170__001F3938(mover, m + 12, I_001F3938(0xC8) != -1 || I_001F3938(0xC0) != -1 ? 1.5f : 0.5f);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001EF30C", func_001F3938);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_001E9FC8__001F50AC(s32, s32) __asm__("func_001E9FC8");
