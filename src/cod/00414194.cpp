@@ -1016,4 +1016,99 @@ INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_004158AC);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00414194", D_00666FBC);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 259/259 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" f32 D_00666FC4__00415964 __asm__("D_00666FC4");
+extern "C" u8 D_00686ED0__00415964[] __asm__("D_00686ED0");
+extern "C" f32 D_00668360__00415964[] __asm__("D_00668360");
+extern "C" f32 D_00668370__00415964[] __asm__("D_00668370");
+
+extern "C" s32 func_004158AC__00415964(void *, void *, f32) __asm__("func_004158AC");
+extern "C" void *func_00448E34__00415964(void *, void *, void *, f32) __asm__("func_00448E34");
+extern "C" void func_0030AD58__00415964(void *) __asm__("func_0030AD58");
+extern "C" void func_00449968__00415964(void *, void *) __asm__("func_00449968");
+extern "C" void func_0030C9E8__00415964(void *, void *) __asm__("func_0030C9E8");
+
+extern "C" void func_00415964__def(u8 *obj, void *arg, f32 value) __asm__("func_00415964");
+extern "C" void func_00415964__def(u8 *obj, void *arg, f32 value)
+{
+    f32 frame[40];
+    u8 *src;
+    s32 i;
+    f32 x, y, z, w;
+    f32 bx, by, bz;
+    f32 cx, cy, cz, cw;
+    f32 len, scale;
+
+    func_004158AC__00415964(frame, arg, value);
+    func_00448E34__00415964(frame + 4, D_00686ED0__00415964, frame, D_00666FC4__00415964);
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__00415964(obj);
+
+    src = *(u8 **)(obj + 0x30);
+    for (i = 0; i < 16; i++)
+        frame[20 + i] = *(f32 *)(src + i * 4);
+
+    func_00449968__00415964(frame + 20, frame + 4);
+
+    x = frame[20];
+    y = frame[21];
+    z = frame[22];
+    w = frame[23];
+    bx = frame[24];
+    by = frame[25];
+    bz = frame[26];
+
+    len = (x * x + y * y) + D_00668360__00415964[0] * (z * z);
+    if (len == 0.0f)
+        scale = D_00668370__00415964[0];
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    x = x * scale;
+    y = y * scale;
+    z = z * scale;
+    w = w * scale;
+
+    cx = y * bz - by * z;
+    cy = z * bx - bz * x;
+    cz = x * by - bx * y;
+    cw = 0.0f;
+
+    frame[36] = cx;
+    frame[37] = cy;
+    frame[38] = cz;
+    frame[39] = cw;
+
+    len = (cx * cx + cy * cy) + D_00668360__00415964[0] * (cz * cz);
+    if (len == 0.0f)
+        scale = D_00668370__00415964[0];
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    cx = cx * scale;
+    cy = cy * scale;
+    cz = cz * scale;
+    cw = cw * scale;
+
+    frame[20] = x;
+    frame[21] = y;
+    frame[22] = z;
+    frame[23] = w;
+
+    frame[28] = cx;
+    frame[29] = cy;
+    frame[30] = cz;
+    frame[31] = cw;
+
+    frame[24] = cy * z - y * cz;
+    frame[25] = cz * x - z * cx;
+    frame[26] = cx * y - x * cy;
+    frame[27] = 0.0f;
+
+    func_0030C9E8__00415964(obj, frame + 20);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00415964);
+#endif

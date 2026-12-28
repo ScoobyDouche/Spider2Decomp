@@ -2628,7 +2628,76 @@ block_4:
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00412F98);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 273/273 seeds, cover 1.00; arm 24/24 states, cover 0.85 (drafted by LLM) */
+extern "C" u8 D_00667ED8__004130D4[] __asm__("D_00667ED8");
+extern "C" s32 D_00608304__004130D4 __asm__("D_00608304");
+extern "C" u8 *D_005F2C68__004130D4 __asm__("D_005F2C68");
+extern "C" s32 D_005F2C50__004130D4[] __asm__("D_005F2C50");
+extern "C" void func_004121FC__004130D4(void *) __asm__("func_004121FC");
+extern "C" void func_0058BBD4__004130D4(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" s32 func_00579A68__004130D4(s32, s32, s32) __asm__("func_00579A68");
+extern "C" void func_004139C4__004130D4(void *) __asm__("func_004139C4");
+
+extern "C" void *func_004130D4(void *arg0, s32 arg1, s32 arg2) {
+    u8 *self = (u8 *)arg0;
+
+    *(s32 *)(self + 0x0) = -1;
+    *(u32 *)(self + 0x4) = (u32)D_00667ED8__004130D4;
+    func_004121FC__004130D4(self + 0x8C);
+
+    if (D_00608304__004130D4 != 1) {
+        *(u64 *)(self + 0xD0) = 0;
+    } else {
+        u8 *timer = D_005F2C68__004130D4;
+        u32 count = M2C_MFC0(9);
+        if (count < *(u32 *)(timer + 0x8)) {
+            *(u32 *)(timer + 0xC) = *(u32 *)(timer + 0xC) + 1;
+        }
+        *(u32 *)(timer + 0x8) = count;
+        *(u64 *)(self + 0xD0) = *(u64 *)(timer + 0x8) >> 16;
+    }
+
+    *(s8 *)(self + 0x65) = (s8)arg2;
+    *(s8 *)(self + 0x64) = (s8)arg1;
+    *(s32 *)(self + 0xD8) = 0;
+    *(u32 *)(self + 0x5C) = (u32)(self + 0x1C);
+    *(u32 *)(self + 0x60) = (u32)(self + 0x3C);
+    func_0058BBD4__004130D4(self + 0x1C, 0, 0x20);
+
+    *(u8 *)(self + 0x1E) = 0xFF;
+    *(u8 *)(self + 0x1F) = 0xFF;
+    func_0058BBD4__004130D4(self + 0x3C, 0, 0x20);
+
+    *(u8 *)(self + 0x3F) = 0xFF;
+    *(s8 *)(self + 0x66) = -1;
+    *(u8 *)(self + 0x3E) = 0xFF;
+    *(s32 *)(self + 0x88) = 0;
+    *(s32 *)(self + 0x7C) = 0;
+    *(s32 *)(self + 0x80) = 0;
+    *(s32 *)(self + 0x84) = 0;
+    *(s32 *)(self + 0x74) = 0;
+    *(s32 *)(self + 0x78) = 0;
+
+    s32 v4 = *(s8 *)(self + 0x64);
+    s32 v5 = *(s8 *)(self + 0x65);
+    s32 ret = func_00579A68__004130D4(v4, v5, D_005F2C50__004130D4[v4 + v5]);
+    *(s32 *)(self + 0x68) = (ret != 0) ? 1 : 0;
+
+    *(s32 *)(self + 0x6C) = 0;
+    *(s32 *)(self + 0x70) = 0;
+    *(s32 *)(self + 0x8) = 0;
+    *(s32 *)(self + 0xC) = 0;
+    *(s32 *)(self + 0x10) = 0;
+    *(s32 *)(self + 0x14) = 0;
+    *(s32 *)(self + 0x18) = 0;
+    func_004139C4__004130D4(self);
+
+    return self;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_004130D4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 43/43 seeds, cover 1.00 */

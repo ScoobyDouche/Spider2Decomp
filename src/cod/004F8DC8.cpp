@@ -8011,7 +8011,46 @@ LAB_0050964c:
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00509578);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 182/182 seeds, cover 0.97; arm 24/24 states, cover 0.96 (drafted by LLM) */
+extern "C" void func_00509688(u64 **pkt, u32 fmt, s32 w, s32 h, s32 addr) {
+    s32 stride, n, y;
+    switch (fmt) {
+    case 0: case 48: stride = w << 2; break;
+    case 1: case 49: stride = w * 3; break;
+    case 2: case 10: case 50: case 58: stride = w << 1; break;
+    case 19: case 27: stride = w; break;
+    case 20: case 36: case 44: stride = w / 2; break;
+    default: return;
+    }
+    n = 0x7FFC0 / stride;
+    for (y = 0; y < h; y += n) {
+        u64 *p = *pkt;
+        if (h < y + n) n = h - y;
+        s64 q = (n * stride + 15) / 16;
+        p[0] = 0x10000005;
+        p[1] = 0;
+        p[2] = ((u64)1 << 60) | 3;
+        p[3] = 0xE;
+        p[4] = (s64)w | ((u64)(u32)n << 32);
+        p[5] = 0x52;
+        p[6] = (u64)(u32)y << 48;
+        p[7] = 0x51;
+        p[8] = 0;
+        p[9] = 0x53;
+        p[10] = q | ((u64)1 << 59);
+        p[11] = 0;
+        p[12] = (q | 0x30000000) | ((u64)(u32)(addr + stride * y) << 32);
+        p[13] = 0;
+        *pkt = p + 14;
+    }
+    u64 *p = *pkt;
+    p[0] = 0x60000000; *pkt = p + 1;
+    p[1] = 0; *pkt = p + 2;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00509688);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 433/433 seeds, cover 0.96 */
@@ -8797,13 +8836,141 @@ LAB_0050a6c0:
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050A570);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 283/283 seeds, cover 0.99; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" void func_0058BBD4__0050A9E8(void *d, s32 c, s32 n) __asm__("func_0058BBD4");
+extern "C" void func_0050A9E8(u32 **pkt, u8 *b) {
+    struct { f32 a; s32 b; s32 c; f32 d; } v;
+    s32 x = *(s32 *)(b + 0x50);
+    s32 m = *(u8 *)(b + 0x5C) - x - 6, n = *(u8 *)(b + 0x5D) - x - 6, o = *(s32 *)(b + 0x38) - (x + 1);
+    s32 k = m, i;
+    if (n < k) k = n;
+    if (o < k) k = o;
+    if (k < 0) return;
+    u32 at = *(s32 *)(b + 0x14) + *(u16 *)(*(u8 **)(b + 0x3C) + (x + k) * 16 + 4);
+    u32 size = 1 << ((m + n - k * 2) & 31);
+    func_0058BBD4__0050A9E8(&v, 0, 16);
+    v.a = (f32)at;
+    v.b = (at + (size << 4)) & 0x1F;
+    v.c = k + 1;
+    v.d = (f32)size;
+    u32 *p = *pkt;
+    p[0] = 0x11000000; *pkt = p + 1;
+    p[1] = (0x2E78 >> 3) | 0x14000000; *pkt = p + 2;
+    p[2] = 0x6C014096;
+    for (i = 0; i < 4; i++) p[3 + i] = ((u32 *)&v)[i];
+    *pkt = p + 7;
+    p[7] = (0x3268 >> 3) | 0x14000000; *pkt = p + 8;
+    p[8] = (0x33E8 >> 3) | 0x14000000; *pkt = p + 9;
+    p[9] = (0x2D50 >> 3) | 0x14000000; *pkt = p + 10;
+    p[10] = 0x11000000; *pkt = p + 11;
+    *(u32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050A9E8);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 267/267 seeds, cover 0.96; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" void func_0058BBD4__0050ABF0(void *d, s32 c, s32 n) __asm__("func_0058BBD4");
+extern "C" void func_0050ABF0(u32 **pkt, u8 *b) {
+    struct { f32 a; s32 b; s32 c; f32 d; } v;
+    s32 x = *(s32 *)(b + 0x50);
+    s32 m = *(u8 *)(b + 0x5C) - x - 7, n = *(u8 *)(b + 0x5D) - x - 6, o = *(s32 *)(b + 0x38) - (x + 1);
+    s32 k = m, i;
+    if (n < k) k = n;
+    if (o < k) k = o;
+    if (k < 0) return;
+    u32 at = *(s32 *)(b + 0x14) + *(u16 *)(*(u8 **)(b + 0x3C) + (x + k) * 16 + 4);
+    u32 size = 1 << ((m + n - k * 2) & 31);
+    func_0058BBD4__0050ABF0(&v, 0, 16);
+    v.a = (f32)at;
+    v.b = at & 0x1F;
+    v.c = k + 1;
+    v.d = (f32)size;
+    u32 *p = *pkt;
+    p[0] = 0x11000000; *pkt = p + 1;
+    p[1] = (0x2E78 >> 3) | 0x14000000; *pkt = p + 2;
+    p[2] = 0x6C014096;
+    for (i = 0; i < 4; i++) p[3 + i] = ((u32 *)&v)[i];
+    *pkt = p + 7;
+    p[7] = (0x3268 >> 3) | 0x14000000; *pkt = p + 8;
+    p[8] = (0x3680 >> 3) | 0x14000000; *pkt = p + 9;
+    p[9] = (0x2D50 >> 3) | 0x14000000; *pkt = p + 10;
+    p[10] = 0x11000000; *pkt = p + 11;
+    *(u32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050ABF0);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 283/283 seeds, cover 0.99; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" void func_0058BBD4__0050ADF0(void *d, s32 c, s32 n) __asm__("func_0058BBD4");
+extern "C" void func_0050ADF0(u32 **pkt, u8 *b) {
+    struct { f32 a; s32 b; s32 c; f32 d; } v;
+    s32 x = *(s32 *)(b + 0x50);
+    s32 m = *(u8 *)(b + 0x5C) - x - 6, n = *(u8 *)(b + 0x5D) - x - 6, o = *(s32 *)(b + 0x38) - (x + 1);
+    s32 k = m, i;
+    if (n < k) k = n;
+    if (o < k) k = o;
+    if (k < 0) return;
+    u32 at = *(s32 *)(b + 0x14) + *(u16 *)(*(u8 **)(b + 0x3C) + (x + k) * 16 + 4);
+    u32 size = 1 << ((m + n - k * 2) & 31);
+    func_0058BBD4__0050ADF0(&v, 0, 16);
+    v.a = (f32)at;
+    v.b = (at + (size << 4)) & 0x1F;
+    v.c = k + 1;
+    v.d = (f32)size;
+    u32 *p = *pkt;
+    p[0] = 0x11000000; *pkt = p + 1;
+    p[1] = (0x2E78 >> 3) | 0x14000000; *pkt = p + 2;
+    p[2] = 0x6C014096;
+    for (i = 0; i < 4; i++) p[3 + i] = ((u32 *)&v)[i];
+    *pkt = p + 7;
+    p[7] = (0x3268 >> 3) | 0x14000000; *pkt = p + 8;
+    p[8] = (0x38D0 >> 3) | 0x14000000; *pkt = p + 9;
+    p[9] = (0x2D50 >> 3) | 0x14000000; *pkt = p + 10;
+    p[10] = 0x11000000; *pkt = p + 11;
+    *(u32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050ADF0);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 270/270 seeds, cover 0.99; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" void func_0058BBD4__0050AFF8(void *d, s32 c, s32 n) __asm__("func_0058BBD4");
+extern "C" void func_0050AFF8(u32 **pkt, u8 *b) {
+    struct { f32 a; s32 b; s32 c; f32 d; } v;
+    s32 x = *(s32 *)(b + 0x50);
+    s32 m = *(u8 *)(b + 0x5C) - x - 7, n = *(u8 *)(b + 0x5D) - x - 6, o = *(s32 *)(b + 0x38) - (x + 1);
+    s32 k = m, i;
+    if (n < k) k = n;
+    if (o < k) k = o;
+    if (k < 0) return;
+    u32 at = *(s32 *)(b + 0x14) + *(u16 *)(*(u8 **)(b + 0x3C) + (x + k) * 16 + 4);
+    u32 size = 1 << ((m + n - k * 2) & 31);
+    func_0058BBD4__0050AFF8(&v, 0, 16);
+    v.a = (f32)at;
+    v.b = at & 0x1F;
+    v.c = k + 1;
+    v.d = (f32)size;
+    u32 *p = *pkt;
+    p[0] = 0x11000000; *pkt = p + 1;
+    p[1] = (0x2E78 >> 3) | 0x14000000; *pkt = p + 2;
+    p[2] = 0x6C014096;
+    for (i = 0; i < 4; i++) p[3 + i] = ((u32 *)&v)[i];
+    *pkt = p + 7;
+    p[7] = (0x3268 >> 3) | 0x14000000; *pkt = p + 8;
+    p[8] = (0x3C00 >> 3) | 0x14000000; *pkt = p + 9;
+    p[9] = (0x2D50 >> 3) | 0x14000000; *pkt = p + 10;
+    p[10] = 0x11000000; *pkt = p + 11;
+    *(u32 *)0x700003D0 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050AFF8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.80 */
@@ -9324,7 +9491,53 @@ INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C1F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C260);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 178/178 seeds, cover 0.98; arm 24/24 states, cover 0.94 (drafted by LLM) */
+extern "C" void func_005178C0__0050C448(u8 **pkt, void *f, void *arg) __asm__("func_005178C0");
+extern "C" s32 func_005093E8__0050C448(s32 fmt) __asm__("func_005093E8");
+extern "C" u8 func_0050C260__0050C448[] __asm__("func_0050C260");
+extern "C" u32 D_0060AAD0__0050C448 __asm__("D_0060AAD0");
+extern "C" u32 D_00611F9C__0050C448 __asm__("D_00611F9C");
+extern "C" u32 D_00611FA8__0050C448[] __asm__("D_00611FA8");
+extern "C" void func_0050C448(u8 **pkt, s32 id, s32 a, s32 b, s32 w, s32 h, s32 fmt) {
+    u8 *base = *pkt;
+    *pkt = base + 0x10;
+    *(u32 *)(base + 0x10) = 0x13000000;
+    u8 *g = base + 0x14;
+    *pkt = g;
+    for (; (u32)g & 0xF; g += 4) *(u32 *)g = 0;
+    *pkt = g + 0x20;
+    *(u64 *)(g + 0x20) = (s64)a | ((s64)b << 16) | ((s64)fmt << 24);
+    *(u64 *)(g + 0x28) = 0x50;
+    *(u64 *)(g + 0x30) = 0;
+    *(u64 *)(g + 0x38) = 0x51;
+    *(u64 *)(g + 0x40) = (s64)w | ((u64)(u32)h << 32);
+    *(u64 *)(g + 0x48) = 0x52;
+    *(u64 *)(g + 0x50) = 0;
+    *(u64 *)(g + 0x58) = 0x61;
+    *(u64 *)(g + 0x60) = 1;
+    *(u64 *)(g + 0x68) = 0x53;
+    *(u64 *)(g + 0x10) = ((u64)1 << 60) | 0x8000 | 5;
+    *(u64 *)(g + 0x18) = 0xE;
+    *pkt = g + 0x70;
+    u32 n = ((u32)(*pkt - 0x10 - g) >> 4) & 0xFFFF;
+    *(u32 *)g = 0;
+    *(u32 *)(g + 4) = 0;
+    *(u32 *)(g + 8) = 0;
+    *(u32 *)(g + 0xC) = n | 0x50000000;
+    u32 *r = (u32 *)((D_0060AAD0__0050C448 + 15) & ~15);
+    D_0060AAD0__0050C448 = (u32)(r + 3);
+    func_005178C0__0050C448(pkt, func_0050C260__0050C448, r);
+    while ((u32)*pkt & 0xF) { *(u32 *)*pkt = 0; *pkt = *pkt + 4; }
+    *(u64 *)(base + 8) = 0;
+    *(u64 *)base = (u64)(((u32)(*pkt - base) >> 4) - 1) | 0x70000000;
+    r[0] = id;
+    r[2] = D_00611F9C__0050C448 + D_00611FA8__0050C448[1] + 0x8FFFF740 + (u32)*pkt;
+    r[1] = w * h * func_005093E8__0050C448(fmt) / 8 / 16;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C448);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 24/24 seeds, cover 1.00 */

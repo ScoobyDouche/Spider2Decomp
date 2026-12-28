@@ -77,7 +77,76 @@ extern "C" void func_0039923C(void *arg0) {
     func_003138CC__0039923C((s32) arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 238/238 seeds, cover 1.00; arm 24/24 states, cover 0.78 (drafted by LLM) */
+extern "C" s32 D_00608304__0039928C __asm__("D_00608304");
+extern "C" u8 *D_005F2C68__0039928C __asm__("D_005F2C68");
+extern "C" void *func_0058BBD4__0039928C(void *, s32, u32) __asm__("func_0058BBD4");
+extern "C" s32 func_003C7EA0__0039928C(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_00457AB0__0039928C(s32, s32, s32) __asm__("func_00457AB0");
+
+extern "C" void *func_0039928C(u8 *obj, u8 *src, f32 value)
+{
+    u8 *timer;
+    u8 *dst;
+    u32 ticks;
+    u64 stamp;
+    s32 count;
+    s32 temp;
+    s32 result;
+
+    *(u8 *)(obj + 0x00) = 0;
+    if (D_00608304__0039928C == 1) {
+        timer = D_005F2C68__0039928C;
+        ticks = M2C_MFC0(9);
+        if (ticks < *(u32 *)(timer + 0x08)) {
+            *(u32 *)(timer + 0x0C) += 1;
+        }
+        *(u32 *)(timer + 0x08) = ticks;
+        *(u64 *)(obj + 0x10) = *(u64 *)(timer + 0x08) >> 16;
+    } else {
+        *(u64 *)(obj + 0x10) = 0;
+    }
+
+    dst = obj + 0x24;
+    func_0058BBD4__0039928C(dst, 0, 0x300);
+    *(s32 *)(obj + 0x1C) = 0;
+    *(s32 *)(obj + 0x20) = 0;
+    *(s32 *)(obj + 0x18) = -1;
+    *(u8 *)(obj + 0x00) = 0;
+
+    timer = D_005F2C68__0039928C;
+    ticks = M2C_MFC0(9);
+    if (ticks < *(u32 *)(timer + 0x08)) {
+        *(u32 *)(timer + 0x0C) += 1;
+    }
+    *(u32 *)(timer + 0x08) = ticks;
+    stamp = *(u64 *)(timer + 0x08);
+    *(s32 *)(obj + 0x04) = 0;
+    *(s32 *)(obj + 0x08) = 0;
+    *(u64 *)(obj + 0x10) = stamp >> 16;
+    *(s32 *)(obj + 0x0C) = 0;
+
+    count = 0;
+    while (*(s32 *)(src + 0x00) != 0 && *(s32 *)(src + 0x04) != 0) {
+        ++count;
+        temp = func_003C7EA0__0039928C(0x0C);
+        result = func_00457AB0__0039928C(temp, *(s32 *)(src + 0x00), -1);
+        src += 8;
+        *(s32 *)(dst + 0x00) = result;
+        *(f32 *)(dst + 0x04) = value;
+        dst += 8;
+    }
+
+    *(s32 *)(obj + 0x20) = count;
+    if (count == 0) {
+        *(u8 *)(obj + 0x00) = 1;
+    }
+    return obj;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003990EC", func_0039928C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 19/19 seeds, cover 1.00 */

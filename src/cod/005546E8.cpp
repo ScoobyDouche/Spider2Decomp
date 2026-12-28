@@ -617,7 +617,63 @@ block_29:
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00554F80);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 153/153 seeds, cover 0.81; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" f32 D_0067C148__00555364 __asm__("D_0067C148");
+extern "C" u32 D_00612378__00555364 __asm__("D_00612378");
+
+extern "C" void func_00555364__def(u8 *self, u8 *ctx) __asm__("func_00555364");
+extern "C" void func_00555364__def(u8 *self, u8 *ctx)
+{
+    f32 value = (f32)*(u16 *)(self + 0x22) * D_0067C148__00555364;
+    if (!(0.0f < value))
+        value = 0.0078125f;
+
+    *(f32 *)(ctx + 0x90) = value;
+    *(f32 *)(ctx + 0x94) = 0.0f;
+    *(f32 *)(ctx + 0x98) = 0.0f;
+    *(f32 *)(ctx + 0x9C) = 0.0f;
+
+    f32 inverse = 0.0f + EE_DIV(1.0f, value);
+    *(f32 *)(ctx + 0xA0) = inverse;
+    *(f32 *)(ctx + 0xA4) = 0.0f;
+    *(f32 *)(ctx + 0xA8) = 0.0f;
+    *(f32 *)(ctx + 0xAC) = 0.0f;
+
+    s32 i = 0;
+    if (*(u32 *)(self + 0x24) != 0) {
+        do {
+            if (*(s8 *)(self + 0x31) != 1)
+                D_00612378__00555364 = D_00612378__00555364 * 0x41C64E6Du + 0x3039u;
+
+            u8 *bits = *(u8 **)(ctx + 0x70);
+            u32 saved = D_00612378__00555364;
+            u32 mask = 1u << (i & 31);
+            s32 offset = (i / 32) * 4;
+
+            if (*(u32 *)(bits + 0x18 + offset) & mask) {
+                u8 *items = *(u8 **)(self + 0x28);
+                u8 *obj = *(u8 **)(items + i * 4);
+                *(u8 **)(ctx + 0x74) = obj;
+
+                u8 *vt = *(u8 **)obj;
+                ((void (*)(void *, u8 *))*(u32 *)(vt + 0x1C))(
+                    obj + *(s16 *)(vt + 0x18), ctx);
+
+                if (*(u16 *)(ctx + 0x88) == 0) {
+                    bits = *(u8 **)(ctx + 0x70);
+                    *(u32 *)(bits + 0x18 + offset) &= ~mask;
+                }
+            }
+
+            ++i;
+            D_00612378__00555364 = saved;
+        } while ((u32)i < *(u32 *)(self + 0x24));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00555364);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 96/96 seeds, cover 1.00 */

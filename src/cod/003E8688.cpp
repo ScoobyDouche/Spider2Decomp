@@ -306,7 +306,80 @@ extern "C" void func_003E8BC4(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 174/174 seeds, cover 1.00; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" u8 *D_00608D28__003E8C7C __asm__("D_00608D28");
+extern "C" s32 D_005E51B4__003E8C7C __asm__("D_005E51B4");
+extern "C" u8 *D_005F2C68__003E8C7C __asm__("D_005F2C68");
+extern "C" f32 D_006617C0__003E8C7C __asm__("D_006617C0");
+extern "C" f32 D_006617C4__003E8C7C __asm__("D_006617C4");
+extern "C" f32 D_006617C8__003E8C7C __asm__("D_006617C8");
+
+extern "C" void func_002EDF58__003E8C7C(f32) __asm__("func_002EDF58");
+extern "C" void func_00395A58__003E8C7C(void *, void *) __asm__("func_00395A58");
+extern "C" void func_003E8A5C__003E8C7C(void *) __asm__("func_003E8A5C");
+extern "C" void func_003E8AF0__003E8C7C(void *, void *) __asm__("func_003E8AF0");
+extern "C" void func_003E8B48__003E8C7C(void *, f32) __asm__("func_003E8B48");
+extern "C" void func_003E8B68__003E8C7C(void *) __asm__("func_003E8B68");
+extern "C" void func_003E8DDC__003E8C7C(void *, void *, void *) __asm__("func_003E8DDC");
+extern "C" void func_00414194__003E8C7C(f32) __asm__("func_00414194");
+extern "C" f32 func_004484EC__003E8C7C(void *, s32, s32) __asm__("func_004484EC");
+
+extern "C" void func_003E8C7C(void *arg0, f32 arg1)
+{
+    u8 *p = (u8 *)arg0;
+    u8 *manager = D_00608D28__003E8C7C;
+    f32 value = arg1;
+    u8 *timer;
+    u32 count;
+    u64 ticks;
+    f32 elapsed;
+
+    if (D_005E51B4__003E8C7C != 0) {
+        D_005E51B4__003E8C7C = 0;
+    }
+
+    func_003E8A5C__003E8C7C(p);
+
+    if (*(s32 *)(p + 0x22C) != 0) {
+        if (func_004484EC__003E8C7C(manager, 0x85, -1) != D_006617C0__003E8C7C) {
+            *(s32 *)(p + 0x22C) = 0;
+        }
+    }
+
+    func_003E8AF0__003E8C7C(p, &value);
+    func_003E8B48__003E8C7C(p, value);
+
+    if (value != 0.0f) {
+        func_00414194__003E8C7C(value);
+    }
+
+    func_003E8B68__003E8C7C(p);
+    func_00395A58__003E8C7C(p, &value);
+    func_003E8DDC__003E8C7C(p, manager, &value);
+
+    timer = D_005F2C68__003E8C7C;
+    count = M2C_MFC0(9);
+
+    if (count < *(u32 *)(timer + 0x08)) {
+        *(u32 *)(timer + 0x0C) += 1;
+    }
+    *(u32 *)(timer + 0x08) = count;
+
+    ticks = (*(u64 *)(timer + 0x08) >> 16) - *(u64 *)(p + 0x48);
+    elapsed = (f32)(s32)ticks * D_006617C4__003E8C7C;
+
+    if (D_006617C8__003E8C7C < elapsed) {
+        if (*(s32 *)(p + 0x238) == 0) {
+            *(s32 *)(p + 0x23C) = 0;
+        }
+    }
+
+    func_002EDF58__003E8C7C(value);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E8688", func_003E8C7C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 127/127 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

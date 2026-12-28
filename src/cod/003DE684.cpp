@@ -3,7 +3,54 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DE684);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 223/223 seeds, cover 1.00; arm 24/24 states, cover 0.74 (drafted by LLM) */
+extern "C" u8 D_00661200__003DE928[] __asm__("D_00661200");
+extern "C" u8 D_00666680__003DE928[] __asm__("D_00666680");
+
+extern "C" f32 func_003DE928(u8 *arg0) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    switch ((u32)(*(u8 *)(arg0 + 0x0) & 0x7F)) {
+    case 4:
+        x = (f32)(s32)(*(u16 *)(arg0 + 0x16)) * *(f32 *)(D_00661200__003DE928 + 0x0);
+        y = (f32)(s32)(*(u16 *)(arg0 + 0x18)) * *(f32 *)(D_00661200__003DE928 + 0x4);
+        z = (f32)(s32)(*(u16 *)(arg0 + 0x1A)) * *(f32 *)(D_00661200__003DE928 + 0x8);
+        break;
+    case 5:
+        x = *(f32 *)(arg0 + 0x18);
+        y = *(f32 *)(arg0 + 0x1C);
+        z = *(f32 *)(arg0 + 0x20);
+        break;
+    case 6: {
+        u32 ux = ((u32)*(u8 *)(arg0 + 0x29) << 8) | (u32)*(u8 *)(arg0 + 0x28);
+        u32 uy = ((u32)*(u8 *)(arg0 + 0x2B) << 8) | (u32)*(u8 *)(arg0 + 0x2A);
+        u32 uz = ((u32)*(u8 *)(arg0 + 0x2D) << 8) | (u32)*(u8 *)(arg0 + 0x2C);
+        x = (f32)(s32)ux * *(f32 *)(D_00661200__003DE928 + 0x0);
+        y = (f32)(s32)uy * *(f32 *)(D_00661200__003DE928 + 0x4);
+        z = (f32)(s32)uz * *(f32 *)(D_00661200__003DE928 + 0x8);
+        break;
+    }
+    case 7:
+    case 8:
+        x = *(f32 *)(arg0 + 0x3C);
+        y = *(f32 *)(arg0 + 0x40);
+        z = *(f32 *)(arg0 + 0x44);
+        break;
+    default:
+        x = *(f32 *)(D_00666680__003DE928 + 0x0);
+        y = *(f32 *)(D_00666680__003DE928 + 0x4);
+        z = *(f32 *)(D_00666680__003DE928 + 0x8);
+        break;
+    }
+
+    return ((x * y) * z) * 8.0f;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DE928);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DEA7C);
 

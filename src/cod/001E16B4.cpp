@@ -53,7 +53,45 @@ LAB_001e175c:
 INCLUDE_ASM("asm/nonmatchings/cod/001E16B4", func_001E16B4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 502/502 seeds, cover 0.83; arm 24/24 states, cover 0.43 (drafted by LLM) */
+extern "C" s32 func_0058E6C8__001E1780(void) __asm__("func_0058E6C8");
+extern "C" void func_0030AD58__001E1780(u8 *a) __asm__("func_0030AD58");
+extern "C" u8 *func_00159BD0__001E1780(u8 *a) __asm__("func_00159BD0");
+extern "C" void func_001037B4__001E1780(u8 *a, f32 *b, s32 c, s32 d, s32 e, f32 f) __asm__("func_001037B4");
+extern "C" f32 D_00632364__001E1780 __asm__("D_00632364");
+static inline u8 *own_001E1780(u8 *a) { u8 *m = *(u8 **)(a + 0x10); return ((u8 *(*)(u8 *))*(u32 *)(m + 0x64))(a + *(s16 *)(m + 0x60)); }
+static inline s32 ask_001E1780(u8 *a, s32 k) { u8 *o = own_001E1780(a); u8 *m = *(u8 **)o; return ((s32 (*)(u8 *))*(u32 *)(m + k + 4))(o + *(s16 *)(m + k)); }
+extern "C" void func_001E1780__def(u8 *a) __asm__("func_001E1780");
+extern "C" void func_001E1780__def(u8 *a) {
+    f32 buf[4];
+    s32 r;
+    u8 *e, *o, *m, *self;
+    if (ask_001E1780(a, 0x218)) {
+        o = own_001E1780(a); m = *(u8 **)o + 0x540; self = o + *(s16 *)m;
+        e = (u8 *)ask_001E1780(a, 0x218);
+    } else if (ask_001E1780(a, 0x268) > 0) {
+        s32 n = ask_001E1780(a, 0x268), i = 0;
+        if (n > 0) i = func_0058E6C8__001E1780() % n;
+        if (!(i < ask_001E1780(a, 0x268))) i = ask_001E1780(a, 0x268) - 1;
+        if (i < 0) i = 0;
+        o = own_001E1780(a); m = *(u8 **)o + 0x540; self = o + *(s16 *)m;
+        o = own_001E1780(a); u8 *t = *(u8 **)o;
+        e = *(u8 **)(((u8 *(*)(u8 *, s32))*(u32 *)(t + 0x274))(o + *(s16 *)(t + 0x270), i) + 4);
+    } else {
+        o = own_001E1780(a); m = *(u8 **)o + 0x540; s32 d = *(s16 *)m;
+        u8 *p = func_00159BD0__001E1780(a);
+        r = ((s32 (*)(u8 *, u8 *, f32 *))*(u32 *)(m + 4))(o + d, p, buf);
+        goto done;
+    }
+    if (*(u32 *)(e + 8) & 0x10000000) func_0030AD58__001E1780(e);
+    r = ((s32 (*)(u8 *, u8 *, f32 *))*(u32 *)(m + 4))(self, *(u8 **)(e + 0x30) + 0x30, buf);
+done:
+    if (r) func_001037B4__001E1780(own_001E1780(a), buf, 1, 1, 0, D_00632364__001E1780);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001E16B4", func_001E1780);
+#endif
 
 extern "C" M2C_UNK func_001D78F0(s32, s32);
 extern "C" M2C_UNK func_001E1780();

@@ -2,7 +2,62 @@
 #include <stdarg.h>
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 422/422 seeds, cover 1.00; arm 24/24 states, cover 0.27 (drafted by LLM) */
+extern "C" u8 *D_005F2C68__003BA738 __asm__("D_005F2C68");
+static inline u64 now_003BA738() { u8 *c = D_005F2C68__003BA738; u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) = *(u32 *)(c + 0xC) + 1;
+    *(u32 *)(c + 8) = t; return *(u64 *)(c + 8) >> 16; }
+struct T_003BA738 { u64 start; f32 limit; };
+extern "C" f32 D_0065C01C__003BA738 __asm__("D_0065C01C");
+static inline s32 late_003BA738(T_003BA738 *t) { return (f32)(s32)(now_003BA738() - t->start) * D_0065C01C__003BA738 >= t->limit; }
+extern "C" void func_003B6930__003BA738(void *a) __asm__("func_003B6930");
+extern "C" void func_003B6960__003BA738(void *a, s32 k) __asm__("func_003B6960");
+extern "C" void func_003B5B7C__003BA738(u8 *a, u8 *b, u8 *c) __asm__("func_003B5B7C");
+extern "C" s32 func_0058BF5C__003BA738(u8 *a, const u8 *b) __asm__("func_0058BF5C");
+extern "C" void func_00385820__003BA738(s32 a) __asm__("func_00385820");
+extern "C" void func_0036EC54__003BA738(s32 a) __asm__("func_0036EC54");
+extern "C" void func_0036E610__003BA738(s32 a) __asm__("func_0036E610");
+extern "C" void func_0036DFAC__003BA738(s32 a) __asm__("func_0036DFAC");
+extern "C" u8 D_0065BF90__003BA738[] __asm__("D_0065BF90");
+extern "C" u8 D_0065BF98__003BA738[] __asm__("D_0065BF98");
+extern "C" u8 D_0065BFA8__003BA738[] __asm__("D_0065BFA8");
+extern "C" u8 D_0065BFC0__003BA738[] __asm__("D_0065BFC0");
+extern "C" u8 D_0065BFD8__003BA738[] __asm__("D_0065BFD8");
+extern "C" u8 D_0065BFF0__003BA738[] __asm__("D_0065BFF0");
+extern "C" u8 D_005E20A8__003BA738[] __asm__("D_005E20A8");
+extern "C" s32 func_003BA738(u8 *a, s32 *st, T_003BA738 *t) {
+    s32 lock[12];
+    if (*st == 2) return 0;
+    if (*st == 0) { st[0] = 1; st[1] = *(s32 *)(*(u8 **)(a + 0x30) + 0x9C); }
+    u8 *q = *(u8 **)(a + 0x30);
+    s32 n = *(s32 *)(q + 0x9C) + *(s32 *)(q + 0x170);
+    func_003B6930__003BA738(lock);
+    s32 i = st[1];
+    while (i < n) {
+        u8 *p = *(u8 **)(a + 0x30);
+        u8 *e = *(u8 **)(p + 8) + (u16)i * 0x28;
+        func_003B5B7C__003BA738(p, e, 0);
+        if (func_0058BF5C__003BA738(e, D_0065BF90__003BA738) == 0) {
+            u8 *o = *(u8 **)(*(u8 **)(*(u8 **)(D_005E20A8__003BA738 + 0x1C) + 0xC) + 0x24); u8 *vt = *(u8 **)(o + 0x5C);
+            ((void (*)(u8 *))*(u32 *)(vt + 0x174))(o + *(s16 *)(vt + 0x170));
+        } else if (func_0058BF5C__003BA738(e, D_0065BF98__003BA738) == 0) {
+            u8 *o = *(u8 **)(*(u8 **)(D_005E20A8__003BA738 + 0x18) + 0x38); u8 *vt = *(u8 **)(o + 4);
+            ((void (*)(u8 *))*(u32 *)(vt + 0x44))(o + *(s16 *)(vt + 0x40));
+        } else if (func_0058BF5C__003BA738(e, D_0065BFA8__003BA738) == 0) func_00385820__003BA738(*(s32 *)(*(u8 **)(D_005E20A8__003BA738 + 0x18) + 0x4C));
+        else if (func_0058BF5C__003BA738(e, D_0065BFC0__003BA738) == 0) func_0036EC54__003BA738(*(s32 *)(*(u8 **)(D_005E20A8__003BA738 + 0x18) + 0x18));
+        else if (func_0058BF5C__003BA738(e, D_0065BFD8__003BA738) == 0) func_0036E610__003BA738(*(s32 *)(*(u8 **)(D_005E20A8__003BA738 + 0x18) + 0x10));
+        else if (func_0058BF5C__003BA738(e, D_0065BFF0__003BA738) == 0) func_0036DFAC__003BA738(*(s32 *)(*(u8 **)(D_005E20A8__003BA738 + 0x18) + 0x34));
+        if (t != 0 && late_003BA738(t)) { st[1] = st[1] + 1; func_003B6960__003BA738(lock, 2); return 1; }
+        i = st[1] + 1; st[1] = i;
+    }
+    st[0] = 2;
+    func_003B6960__003BA738(lock, 2);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003BA738", func_003BA738);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 57/57 seeds, cover 1.00 */

@@ -5912,7 +5912,34 @@ extern "C" void func_003B3FEC(void *arg0, void *arg1, s32 arg2, void *arg3)
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B3FEC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005F2C68__003B4150 __asm__("D_005F2C68");
+static inline u64 now_003B4150() { u8 *c = D_005F2C68__003B4150; u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) = *(u32 *)(c + 0xC) + 1;
+    *(u32 *)(c + 8) = t; return *(u64 *)(c + 8) >> 16; }
+struct T_003B4150 { u64 start; f32 limit; };
+extern "C" f32 D_0065BD38__003B4150 __asm__("D_0065BD38");
+static inline s32 late_003B4150(T_003B4150 *t) { return (f32)(s32)(now_003B4150() - t->start) * D_0065BD38__003B4150 >= t->limit; }
+extern "C" void func_003B23C4__003B4150(u8 *a, u8 *b) __asm__("func_003B23C4");
+extern "C" void func_004326D8__003B4150(u8 *a, s32 b) __asm__("func_004326D8");
+extern "C" void func_003B4774__003B4150(u8 *a, void *t, f32 f) __asm__("func_003B4774");
+extern "C" u8 *D_00608940__003B4150 __asm__("D_00608940");
+extern "C" void func_003B4150(u8 *a, u8 *p, s32 i, u8 *q, T_003B4150 *t) {
+    u8 *v = (*(u8 ***)*(u8 **)(a + 8))[i];
+    if (p != a + 0x10) func_003B23C4__003B4150(a + 0x10, p);
+    *(u8 **)(a + 0x30) = v; *(s32 *)(a + 0x34) = i; *(s32 *)(v + 0x20) = 1;
+    u8 *n = *(u8 **)(a + 0x30);
+    s32 x = *(s32 *)q, y = *(s32 *)(q + 4);
+    *(s32 *)(n + 0x74) = x; *(s32 *)(n + 0x78) = y;
+    *(s32 *)(a + 4) = 1;
+    func_004326D8__003B4150(D_00608940__003B4150, 8);
+    if (t != 0 && late_003B4150(t)) return;
+    func_003B4774__003B4150(a, t, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4150);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 122/122 seeds, cover 1.00; arm 24/24 states, cover 1.00 (2026-12-20) */
@@ -5946,7 +5973,30 @@ extern "C" void func_003B4288(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4288);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 158/158 seeds, cover 1.00; arm 24/24 states, cover 0.94 (drafted by LLM) */
+extern "C" u8 *D_005F2C68__003B4324 __asm__("D_005F2C68");
+static inline u64 now_003B4324() { u8 *c = D_005F2C68__003B4324; u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) = *(u32 *)(c + 0xC) + 1;
+    *(u32 *)(c + 8) = t; return *(u64 *)(c + 8) >> 16; }
+struct T_003B4324 { u64 start; f32 limit; };
+extern "C" f32 D_0065BD3C__003B4324 __asm__("D_0065BD3C");
+static inline s32 late_003B4324(T_003B4324 *t) { return (f32)(s32)(now_003B4324() - t->start) * D_0065BD3C__003B4324 >= t->limit; }
+extern "C" void func_003B2514__003B4324(u8 *a, u8 *b) __asm__("func_003B2514");
+extern "C" void func_004326D8__003B4324(u8 *a, s32 b) __asm__("func_004326D8");
+extern "C" void func_003B4BE8__003B4324(u8 *a, void *t, f32 f) __asm__("func_003B4BE8");
+extern "C" u8 *D_00608940__003B4324 __asm__("D_00608940");
+extern "C" void func_003B4324(u8 *a, s32 i, T_003B4324 *t) {
+    u8 *p = (*(u8 ***)*(u8 **)(a + 8))[i];
+    func_003B2514__003B4324(a + 0x10, p);
+    *(s32 *)(a + 0x34) = i; *(u8 **)(a + 0x30) = p; *(s32 *)(p + 0x20) = 2; *(s32 *)(a + 4) = 4;
+    func_004326D8__003B4324(D_00608940__003B4324, 8);
+    if (t != 0 && late_003B4324(t)) return;
+    func_003B4BE8__003B4324(a, t, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4324);
+#endif
 
 extern "C" void func_003B4288__003B443C(void *, s32) __asm__("func_003B4288");
 extern "C" void func_003C9DE4__003B443C(void *) __asm__("func_003C9DE4");
