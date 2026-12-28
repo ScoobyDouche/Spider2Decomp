@@ -13,6 +13,7 @@ ST = {"sb", "sh", "sw", "sd", "sq", "swl", "swr", "sdl", "sdr", "swc1", "sdc1", 
 
 def rw(op, a, reg):
     """(reads, writes) of `reg` ("$2" / "$f0")"""
+    op = op.removesuffix(".ni").removesuffix(".i")     # qmtc2.ni, cfc2.ni: the interlock is no part of the name
     if op in ("c1", ".word") and reg == "$f0":         # (raw sqrt.s/cvt.s: operands not decoded)
         return True, False
     hit = [bool(re.search(re.escape(reg) + r"(?!\d)", x)) for x in a]
