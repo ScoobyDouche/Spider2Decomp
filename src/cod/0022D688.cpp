@@ -813,6 +813,181 @@ extern "C" void func_0022E5C8(void *arg0, s32 *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 979/979 seeds, cover 0.99; arm 24/24 states, cover 0.88 (drafted by LLM) */
+extern "C" void func_00448F88__0022E61C(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" void func_004496C0__0022E61C(void *, void *, f32) __asm__("func_004496C0");
+extern "C" f32 D_0063A778__0022E61C __asm__("D_0063A778");
+extern "C" f32 D_0063A77C__0022E61C __asm__("D_0063A77C");
+extern "C" f32 D_0063A780__0022E61C __asm__("D_0063A780");
+extern "C" f32 D_0063A784__0022E61C __asm__("D_0063A784");
+extern "C" f32 D_0063A788__0022E61C __asm__("D_0063A788");
+extern "C" f32 D_0063A78C__0022E61C __asm__("D_0063A78C");
+extern "C" f32 D_0063A790__0022E61C __asm__("D_0063A790");
+extern "C" f32 D_0063A794__0022E61C __asm__("D_0063A794");
+extern "C" f32 D_0063A798__0022E61C __asm__("D_0063A798");
+extern "C" u8 *D_00605CB0__0022E61C __asm__("D_00605CB0");
+extern "C" u8 D_006829A0__0022E61C[] __asm__("D_006829A0");
+extern "C" u8 D_00682AA0__0022E61C[] __asm__("D_00682AA0");
+
+extern "C" void func_0022E61C(u8 *dst, u8 *src, u8 *target)
+{
+    struct Frame {
+        f32 direction[4];
+        f32 axis[4];
+        f32 temp[4];
+        f32 matrix[16];
+    } frame;
+    f32 px = *(f32 *)(dst + 0x30);
+    f32 py = *(f32 *)(dst + 0x34);
+    f32 pz = *(f32 *)(dst + 0x38);
+    f32 x = *(f32 *)(target + 0x00) - px;
+    f32 y = *(f32 *)(target + 0x04) - py;
+    f32 z = *(f32 *)(target + 0x08) - pz;
+    f32 length2 = x * x + y * y + z * z;
+    s32 i;
+    s32 j;
+
+    frame.direction[0] = x;
+    frame.direction[1] = y;
+    frame.direction[2] = z;
+
+    if (D_0063A778__0022E61C < length2) {
+        f32 sx = *(f32 *)(src + 0x20);
+        f32 sy = *(f32 *)(src + 0x24);
+        f32 sz = *(f32 *)(src + 0x28);
+        f32 one = D_0063A77C__0022E61C;
+        f32 inv = EE_RSQRT(one, length2);
+
+        z = z * inv;
+        x = x * inv;
+        y = y * inv;
+
+        frame.direction[2] = z;
+        frame.direction[0] = x;
+        frame.direction[1] = y;
+
+        f32 dot = sx * x + sy * y + sz * z;
+
+        if (dot < D_0063A780__0022E61C) {
+            frame.axis[0] = -sx;
+            frame.axis[1] = -sy;
+            frame.axis[2] = -sz;
+            func_00448F88__0022E61C(dst, frame.axis, src + 0x10, dst + 0x30);
+            return;
+        }
+
+        if (dot < D_0063A784__0022E61C) {
+            f32 az = x * sy - y * sx;
+            f32 ay = z * sx - x * sz;
+            f32 ax = y * sz - z * sy;
+            f32 axisLength2 = ax * ax + ay * ay + az * az;
+
+            frame.temp[2] = az;
+            frame.axis[2] = az;
+            frame.temp[1] = ay;
+            frame.axis[1] = ay;
+            frame.temp[0] = ax;
+            frame.axis[0] = ax;
+
+            if (D_0063A788__0022E61C < axisLength2) {
+                f32 scale = EE_RSQRT(one, axisLength2);
+                frame.axis[2] = az * scale;
+                frame.axis[0] = ax * scale;
+                frame.axis[1] = ay * scale;
+            }
+
+            for (i = 0; i < 16; ++i) {
+                frame.matrix[i] = *(f32 *)(D_00682AA0__0022E61C + i * 4);
+            }
+
+            f32 angle;
+            if (one < dot) {
+                angle = 0.0f;
+            } else if (dot < D_0063A78C__0022E61C) {
+                angle = D_0063A790__0022E61C;
+            } else {
+                s32 index = (s32)(dot * D_0063A794__0022E61C);
+                f32 value;
+                if (dot < 0.0f) {
+                    value = -*(f32 *)(D_00605CB0__0022E61C - index * 4);
+                } else {
+                    value = *(f32 *)(D_00605CB0__0022E61C + index * 4);
+                }
+
+                union {
+                    f32 f;
+                    u32 u;
+                } magnitude;
+                magnitude.f = value - D_0063A798__0022E61C;
+                magnitude.u &= 0x7FFFFFFF;
+                angle = magnitude.f;
+            }
+
+            func_004496C0__0022E61C(frame.matrix, frame.axis, angle);
+
+            frame.temp[0] = *(f32 *)(dst + 0x30);
+            frame.temp[1] = *(f32 *)(dst + 0x34);
+            frame.temp[2] = *(f32 *)(dst + 0x38);
+
+            for (i = 0; i < 0x40; i += 4) {
+                *(s32 *)(dst + i) = *(s32 *)(src + i);
+            }
+
+            *(f32 *)(dst + 0x30) = *(f32 *)(D_006829A0__0022E61C + 0x00);
+            *(f32 *)(dst + 0x34) = *(f32 *)(D_006829A0__0022E61C + 0x04);
+            *(f32 *)(dst + 0x38) = *(f32 *)(D_006829A0__0022E61C + 0x08);
+
+            f32 m[16];
+            f32 v[16];
+            f32 result[16];
+
+            for (i = 0; i < 16; ++i) {
+                m[i] = frame.matrix[i];
+                v[i] = *(f32 *)(dst + i * 4);
+            }
+
+            for (i = 0; i < 16; i += 4) {
+                for (j = 0; j < 4; ++j) {
+                    f32 acc = m[j] * v[i];
+                    acc = acc + m[4 + j] * v[i + 1];
+                    acc = acc + m[8 + j] * v[i + 2];
+                    if (i == 12) {
+                        acc = acc + m[12 + j] * v[i + 3];
+                    }
+                    result[i + j] = acc;
+                }
+            }
+
+            for (i = 0; i < 16; ++i) {
+                *(f32 *)(dst + i * 4) = result[i];
+            }
+
+            *(f32 *)(dst + 0x38) = frame.temp[2];
+            *(f32 *)(dst + 0x3C) = D_0063A77C__0022E61C;
+            *(f32 *)(dst + 0x30) = frame.temp[0];
+            *(f32 *)(dst + 0x34) = frame.temp[1];
+            *(s32 *)(dst + 0x0C) = 0;
+            *(s32 *)(dst + 0x1C) = 0;
+            *(s32 *)(dst + 0x2C) = 0;
+            return;
+        }
+    }
+
+    frame.axis[0] = px;
+    frame.axis[1] = py;
+    frame.axis[2] = pz;
+
+    for (i = 0; i < 0x40; i += 4) {
+        *(s32 *)(dst + i) = *(s32 *)(src + i);
+    }
+
+    *(f32 *)(dst + 0x30) = frame.axis[0];
+    *(f32 *)(dst + 0x38) = frame.axis[2];
+    *(f32 *)(dst + 0x34) = frame.axis[1];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022E61C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/0022D688", func_0022EBE8);

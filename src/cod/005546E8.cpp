@@ -2589,7 +2589,139 @@ extern "C" void func_00559410(void **arg0) {
     ((func_00559410_V2 *)D_00612370__00559410)->f(arg0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 296/296 seeds, cover 0.87; arm 24/24 states, cover 0.55 (drafted by LLM) */
+extern "C" u8 D_006B99D0__00559468[] __asm__("D_006B99D0");
+extern "C" u8 D_006B9A00__00559468[] __asm__("D_006B9A00");
+extern "C" u8 D_006B9A10__00559468[] __asm__("D_006B9A10");
+
+extern "C" void func_00559468(u8 *p, u8 *src, s32 start, s32 end)
+{
+    u8 *bits = p + 0x08;
+    u8 *values = p + 0x24;
+    s32 first = start & 0x7F;
+    s32 last = end & 0x7F;
+    s32 i = first;
+    s32 count;
+    u32 mask;
+    u32 packed;
+    u32 *word;
+    u8 *obj;
+    f32 x, y, z;
+    f32 sx, sy, sz;
+    f32 ax, ay, az;
+    f32 dx, dy, dz;
+    f32 ox, oy, oz;
+    f32 q;
+    s32 ix, iy, iz;
+
+    do {
+        mask = 1U << (i & 31);
+        word = (u32 *)(bits + (i >> 5) * 4);
+        if (*(s8 *)(p + 0x20) == 1)
+            *word = *word | mask;
+        else
+            *word = *word & ~mask;
+        i = (i + 1) & 0x7F;
+    } while (i != last);
+
+    if (*(s8 *)(p + 0x20) == 0) {
+        for (i = 0; i < 4; ++i) {
+            if (*(s32 *)(bits + i * 4) != 0)
+                break;
+        }
+        if (i == 4)
+            *(s32 *)(p + 0x18) = 0;
+    }
+
+    obj = *(u8 **)(p + 0x04);
+    packed = *(u32 *)(obj + 0x2C);
+
+    x = *(f32 *)(src + 0x30);
+    y = *(f32 *)(src + 0x34);
+    z = *(f32 *)(src + 0x38);
+
+    sx = (f32)(s32)(packed & 0x7FFU) * *(f32 *)(D_006B99D0__00559468 + 0x00);
+    sy = (f32)(s32)((packed >> 11) & 0x3FFU) * *(f32 *)(D_006B99D0__00559468 + 0x04);
+    sz = (f32)(s32)(packed >> 21) * *(f32 *)(D_006B99D0__00559468 + 0x08);
+
+    sx = 0.0f + EE_DIV(1.0f, sx);
+    sy = 0.0f + EE_DIV(1.0f, sy);
+    sz = 0.0f + EE_DIV(1.0f, sz);
+
+    x = x * sx;
+    y = y * sy;
+    z = z * sz;
+
+    count = last - first;
+    if (count <= 0)
+        count += 0x80;
+
+    if (count == 1) {
+        ox = x * *(f32 *)(D_006B9A00__00559468 + 0x00);
+        oy = y * *(f32 *)(D_006B9A00__00559468 + 0x04);
+        oz = z * *(f32 *)(D_006B9A00__00559468 + 0x08);
+
+        ix = (s32)ox;
+        iz = (s32)(0.0f + oz);
+        iy = (s32)(0.0f + oy);
+
+        packed = ((u32)ix & 0x7FFU)
+               | (((u32)iy & 0x3FFU) << 11)
+               | ((u32)iz << 21);
+        *(u32 *)(values + first * 4) = packed;
+    } else if (count == 0x80) {
+        ox = x * *(f32 *)(D_006B9A00__00559468 + 0x00);
+        oy = y * *(f32 *)(D_006B9A00__00559468 + 0x04);
+        oz = z * *(f32 *)(D_006B9A00__00559468 + 0x08);
+
+        ix = (s32)ox;
+        iz = (s32)(0.0f + oz);
+        iy = (s32)(0.0f + oy);
+
+        packed = ((u32)ix & 0x7FFU)
+               | (((u32)iy & 0x3FFU) << 11)
+               | ((u32)iz << 21);
+        for (i = 0; i < 0x80; ++i)
+            *(u32 *)(values + i * 4) = packed;
+    } else {
+        packed = *(u32 *)(values + ((first - 1) & 0x7F) * 4);
+
+        ax = (f32)((s32)(packed << 21) >> 21) * *(f32 *)(D_006B9A10__00559468 + 0x00);
+        ay = (f32)((s32)(packed << 11) >> 22) * *(f32 *)(D_006B9A10__00559468 + 0x04);
+        az = (f32)((s32)packed >> 21) * *(f32 *)(D_006B9A10__00559468 + 0x08);
+
+        q = EE_DIV(1.0f, (f32)count);
+        dx = (x - ax) * q;
+        dy = (y - ay) * q;
+        dz = (z - az) * q;
+
+        i = first;
+        do {
+            ax = ax + dx;
+            ay = ay + dy;
+            az = az + dz;
+
+            ox = ax * *(f32 *)(D_006B9A00__00559468 + 0x00);
+            oy = ay * *(f32 *)(D_006B9A00__00559468 + 0x04);
+            oz = az * *(f32 *)(D_006B9A00__00559468 + 0x08);
+
+            ix = (s32)ox;
+            iz = (s32)(0.0f + oz);
+            iy = (s32)(0.0f + oy);
+
+            packed = ((u32)ix & 0x7FFU)
+                   | (((u32)iy & 0x3FFU) << 11)
+                   | ((u32)iz << 21);
+            *(u32 *)(values + i * 4) = packed;
+
+            i = (i + 1) & 0x7F;
+        } while (i != last);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00559468);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

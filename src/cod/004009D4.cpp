@@ -585,6 +585,176 @@ extern "C" f32 func_00402CC0(f32 x, void *p) {
     return func_00584F88__00402CC0(x, *(f32 *)((char *)p + 0x1C));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 483/483 seeds, cover 0.98; arm 24/24 states, cover 0.98 (drafted by LLM) */
+extern "C" s32 D_00608940__00402CDC __asm__("D_00608940");
+extern "C" s32 D_005E5BD4__00402CDC __asm__("D_005E5BD4");
+extern "C" u8 D_00662208__00402CDC[] __asm__("D_00662208");
+extern "C" f32 D_00662218__00402CDC __asm__("D_00662218");
+extern "C" f32 D_0066221C__00402CDC __asm__("D_0066221C");
+extern "C" f32 D_00662220__00402CDC __asm__("D_00662220");
+extern "C" f32 D_00662224__00402CDC __asm__("D_00662224");
+extern "C" f32 D_00662228__00402CDC __asm__("D_00662228");
+extern "C" f32 D_005E24D0__00402CDC[] __asm__("D_005E24D0");
+extern "C" void *D_005E5BA4__00402CDC __asm__("D_005E5BA4");
+extern "C" s32 func_004326D8__00402CDC(s32, s32) __asm__("func_004326D8");
+extern "C" s32 func_00457AB0__00402CDC(void *, u8 *, s32) __asm__("func_00457AB0");
+extern "C" void func_00402548__00402CDC(void *, void *) __asm__("func_00402548");
+extern "C" void func_00457DD0__00402CDC(void *, s32) __asm__("func_00457DD0");
+extern "C" f32 func_00402C4C__00402CDC(void *, f32) __asm__("func_00402C4C");
+
+extern "C" void func_00402CDC(u8 *obj, u8 *out, u8 *colors, f32 time)
+{
+    struct Frame {
+        f32 a[4];
+        f32 b[4];
+        f32 c[4];
+        f32 d[4];
+        f32 e[4];
+    } frame;
+    s32 i;
+    s32 j;
+    s32 index;
+    s32 next;
+    f32 day;
+    f32 scale;
+    f32 one;
+    f32 t;
+    f32 inv;
+    f32 weight;
+    f32 limit;
+    u8 *p;
+    u8 *q;
+    u8 *r;
+    u8 *s;
+
+    if (func_004326D8__00402CDC(D_00608940__00402CDC, 0x73)) {
+        if (D_005E5BD4__00402CDC == 0) {
+            func_00457AB0__00402CDC(&frame, D_00662208__00402CDC, -1);
+            func_00402548__00402CDC(obj, &frame);
+            func_00457DD0__00402CDC(&frame, 2);
+        }
+        D_005E5BD4__00402CDC = (s32)((u32)D_005E5BD4__00402CDC + 1);
+        if (D_005E5BD4__00402CDC >= 300)
+            D_005E5BD4__00402CDC = 0;
+    }
+
+    day = D_00662218__00402CDC;
+    while (day <= time)
+        time -= day;
+
+    scale = D_0066221C__00402CDC;
+    one = D_00662224__00402CDC;
+    index = (s32)(time * scale);
+    next = (index + 1) % 48;
+    t = (time - (f32)index * D_00662220__00402CDC) * scale;
+    inv = one - t;
+
+    frame.b[0] = 0.0f;
+    frame.b[1] = 0.0f;
+    frame.b[2] = 0.0f;
+    frame.b[3] = 0.0f;
+
+    D_005E24D0__00402CDC[3] = 0.0f;
+    D_005E24D0__00402CDC[0] = 0.0f;
+    D_005E24D0__00402CDC[1] = 0.0f;
+    D_005E24D0__00402CDC[2] = 0.0f;
+
+    for (i = 0; i < 4; i++) {
+        u8 *base0 = *(u8 **)(obj + 0x0);
+        u8 *base1 = *(u8 **)(obj + 0x4);
+        s32 offset0 = (i * 48 + index) * 16;
+        s32 offset1 = (i * 48 + next) * 16;
+
+        p = base0 + offset0;
+        q = base0 + offset1;
+        r = base1 + offset0;
+        s = base1 + offset1;
+
+        for (j = 0; j < 4; j++)
+            frame.c[j] = *(f32 *)(p + j * 4) * inv;
+
+        for (j = 0; j < 4; j++) {
+            frame.d[j] = *(f32 *)(q + j * 4) * t;
+            frame.a[j] = frame.d[j] + frame.c[j];
+        }
+
+        for (j = 0; j < 4; j++)
+            frame.d[j] = *(f32 *)(r + j * 4) * inv;
+
+        for (j = 0; j < 4; j++) {
+            frame.e[j] = *(f32 *)(s + j * 4) * t;
+            frame.c[j] = frame.e[j] + frame.d[j];
+        }
+
+        for (j = 0; j < 3; j++)
+            frame.c[j] = func_00402C4C__00402CDC(D_005E5BA4__00402CDC, frame.c[j]);
+
+        weight = frame.a[1];
+        frame.c[3] = one;
+
+        if (0.0f < weight) {
+            frame.d[0] = frame.c[0] * weight;
+            frame.d[1] = frame.c[1] * weight;
+            frame.d[2] = frame.c[2] * weight;
+            frame.d[3] = weight;
+
+            for (j = 0; j < 4; j++)
+                frame.e[j] = frame.d[j] + D_005E24D0__00402CDC[j];
+
+            for (j = 0; j < 4; j++)
+                D_005E24D0__00402CDC[j] = frame.e[j];
+        }
+
+        *(f32 *)(out + i * 4) = frame.a[0];
+        *(f32 *)(out + 0x10 + i * 4) = frame.a[1];
+        *(f32 *)(out + 0x20 + i * 4) = frame.a[2];
+
+        *(f32 *)(colors + i * 16) = frame.c[0];
+        *(f32 *)(colors + i * 16 + 0x4) = frame.c[1];
+        *(f32 *)(colors + i * 16 + 0x8) = frame.c[2];
+        *(f32 *)(colors + i * 16 + 0xC) = frame.c[3];
+    }
+
+    p = *(u8 **)(obj + 0x8);
+    q = p + next * 16;
+    p += index * 16;
+    inv = D_00662224__00402CDC - t;
+
+    for (j = 0; j < 4; j++)
+        frame.b[j] = *(f32 *)(p + j * 4) * inv;
+
+    for (j = 0; j < 4; j++) {
+        frame.c[j] = *(f32 *)(q + j * 4) * t;
+        frame.a[j] = frame.c[j] + frame.b[j];
+    }
+
+    for (j = 0; j < 3; j++)
+        frame.a[j] = func_00402C4C__00402CDC(D_005E5BA4__00402CDC, frame.a[j]);
+
+    for (j = 0; j < 4; j++)
+        frame.b[j] = frame.a[j] + D_005E24D0__00402CDC[j];
+
+    D_005E24D0__00402CDC[1] = frame.b[1];
+    D_005E24D0__00402CDC[2] = frame.b[2];
+    limit = D_00662228__00402CDC;
+    D_005E24D0__00402CDC[3] = D_00662224__00402CDC;
+    D_005E24D0__00402CDC[0] = frame.b[0];
+
+    if (limit < D_005E24D0__00402CDC[0])
+        D_005E24D0__00402CDC[0] = limit;
+    if (limit < D_005E24D0__00402CDC[1])
+        D_005E24D0__00402CDC[1] = limit;
+    if (limit < D_005E24D0__00402CDC[2])
+        D_005E24D0__00402CDC[2] = limit;
+
+    *(f32 *)(out + 0x30) = frame.a[0];
+    *(f32 *)(out + 0x34) = frame.a[1];
+    *(f32 *)(out + 0x3C) = frame.a[3];
+    *(f32 *)(out + 0x38) = frame.a[2];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004009D4", func_00402CDC);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004009D4", D_00662228);

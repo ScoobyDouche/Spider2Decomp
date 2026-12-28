@@ -3199,7 +3199,254 @@ block_92:
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001A9E74);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 472/472 seeds, cover 0.99; arm 24/24 states, cover 0.98 (drafted by LLM) */
+extern "C" f32 D_00630A30__001AB618 __asm__("D_00630A30");
+extern "C" f32 D_00630A34__001AB618 __asm__("D_00630A34");
+extern "C" f32 D_00630A38__001AB618 __asm__("D_00630A38");
+extern "C" f32 D_00638520__001AB618[4] __asm__("D_00638520");
+extern "C" f32 D_00638530__001AB618[4] __asm__("D_00638530");
+
+extern "C" u8 *func_0013E0E4__001AB618(void *) __asm__("func_0013E0E4");
+extern "C" f32 func_00140AB0__001AB618(void *, void *, s32) __asm__("func_00140AB0");
+extern "C" void func_0030AD58__001AB618(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__001AB618(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_00449408__001AB618(void *, f32) __asm__("func_00449408");
+extern "C" void func_004494F0__001AB618(void *, f32) __asm__("func_004494F0");
+extern "C" void func_004495D8__001AB618(void *, f32) __asm__("func_004495D8");
+
+extern "C" s32 func_001AB618(u8 *a0, f32 a1) {
+    s32 ret = 0;
+    f32 scale = D_00630A30__001AB618;
+    f32 m0[16];
+    f32 m1[16];
+    f32 tmp[16];
+    u8 *s0;
+    u8 *p;
+    s32 modified;
+    s32 r;
+    s32 c;
+
+    m0[0] = scale; m0[1] = 0.0f;  m0[2] = 0.0f;  m0[3] = 0.0f;
+    m0[4] = 0.0f;  m0[5] = scale; m0[6] = 0.0f;  m0[7] = 0.0f;
+    m0[8] = 0.0f;  m0[9] = 0.0f;  m0[10] = scale; m0[11] = 0.0f;
+    m0[12] = 0.0f; m0[13] = 0.0f; m0[14] = 0.0f; m0[15] = scale;
+
+    s0 = func_0013E0E4__001AB618(a0);
+    if ((*(u32 *)(s0 + 0x8) & 0x10000000) != 0) {
+        func_0030AD58__001AB618(s0);
+    }
+    p = *(u8 **)(s0 + 0x30);
+
+    {
+        f32 dx = *(f32 *)(p + 0x30) - *(f32 *)(a0 + 0xB8);
+        f32 dy = *(f32 *)(p + 0x34) - *(f32 *)(a0 + 0xBC);
+        f32 dz = *(f32 *)(p + 0x38) - *(f32 *)(a0 + 0xC0);
+        f32 len2 = (dx * dx + dy * dy) + dz * dz;
+        if (D_00630A34__001AB618 < len2) {
+            f32 inv = EE_RSQRT(scale, len2);
+            dx = dx * inv;
+            dy = dy * inv;
+            dz = dz * inv;
+        }
+        if (*(s8 *)(a0 + 0x13D) == 0) {
+            scale = EE_SQRT(dx * dx + dz * dz);
+        }
+    }
+
+    s0 = func_0013E0E4__001AB618(a0);
+    if ((*(u32 *)(s0 + 0x8) & 0x10000000) != 0) {
+        func_0030AD58__001AB618(s0);
+    }
+    {
+        f32 yaw = func_00140AB0__001AB618(a0, *(u8 **)(s0 + 0x30) + 0x20, 0);
+        func_004494F0__001AB618(m0, yaw);
+    }
+
+    modified = 0;
+
+    {
+        f32 step = *(f32 *)(a0 + 0x174) * a1;
+        f32 target = *(f32 *)(a0 + 0x170);
+        f32 cur;
+        f32 diff;
+        f32 neg_step;
+        if (*(s8 *)(a0 + 0x1DE) != 0) {
+            target = target * scale;
+        }
+        cur = *(f32 *)(a0 + 0x168);
+        diff = target - cur;
+        if (step < diff) {
+            diff = step;
+        }
+        neg_step = -step;
+        if (diff < neg_step) {
+            diff = neg_step;
+        }
+        cur = cur + diff;
+        *(f32 *)(a0 + 0x168) = cur;
+        if (*(s8 *)(a0 + 0x1DC) != 0) {
+            f32 abs_cur = cur;
+            if (abs_cur < 0.0f) {
+                abs_cur = -abs_cur;
+            }
+            if (0.0f < abs_cur) {
+                f32 one = D_00630A30__001AB618;
+                m1[0] = one;  m1[1] = 0.0f; m1[2] = 0.0f; m1[3] = 0.0f;
+                m1[4] = 0.0f; m1[5] = one;  m1[6] = 0.0f; m1[7] = 0.0f;
+                m1[8] = 0.0f; m1[9] = 0.0f; m1[10] = one; m1[11] = 0.0f;
+                m1[12] = 0.0f; m1[13] = 0.0f; m1[14] = 0.0f; m1[15] = one;
+                func_00449408__001AB618(m1, cur);
+                for (r = 0; r < 3; r++) {
+                    for (c = 0; c < 3; c++) {
+                        f32 acc = m0[0 + c] * m1[r * 4 + 0];
+                        acc = acc + m0[4 + c] * m1[r * 4 + 1];
+                        tmp[r * 4 + c] = acc + m0[8 + c] * m1[r * 4 + 2];
+                    }
+                    tmp[r * 4 + 3] = 0.0f;
+                }
+                for (c = 0; c < 3; c++) {
+                    f32 acc = m0[0 + c] * m1[12];
+                    acc = acc + m0[4 + c] * m1[13];
+                    acc = acc + m0[8 + c] * m1[14];
+                    tmp[12 + c] = acc + m0[12 + c] * m1[15];
+                }
+                tmp[15] = D_00630A30__001AB618;
+                for (r = 0; r < 16; r++) {
+                    m0[r] = tmp[r];
+                }
+                modified = 1;
+            }
+        }
+    }
+
+    {
+        f32 target = *(f32 *)(a0 + 0x15C) * scale;
+        f32 step = *(f32 *)(a0 + 0x160) * a1;
+        f32 cur = *(f32 *)(a0 + 0x154);
+        f32 diff = target - cur;
+        f32 neg_step;
+        if (step < diff) {
+            diff = step;
+        }
+        neg_step = -step;
+        if (diff < neg_step) {
+            diff = neg_step;
+        }
+        cur = cur + diff;
+        *(f32 *)(a0 + 0x154) = cur;
+        if (*(s8 *)(a0 + 0x1DA) != 0) {
+            f32 abs_cur = cur;
+            if (abs_cur < 0.0f) {
+                abs_cur = -abs_cur;
+            }
+            if (0.0f < abs_cur) {
+                f32 one = D_00630A30__001AB618;
+                m1[0] = one;  m1[1] = 0.0f; m1[2] = 0.0f; m1[3] = 0.0f;
+                m1[4] = 0.0f; m1[5] = one;  m1[6] = 0.0f; m1[7] = 0.0f;
+                m1[8] = 0.0f; m1[9] = 0.0f; m1[10] = one; m1[11] = 0.0f;
+                m1[12] = 0.0f; m1[13] = 0.0f; m1[14] = 0.0f; m1[15] = one;
+                func_004495D8__001AB618(m1, cur);
+                for (r = 0; r < 3; r++) {
+                    for (c = 0; c < 3; c++) {
+                        f32 acc = m0[0 + c] * m1[r * 4 + 0];
+                        acc = acc + m0[4 + c] * m1[r * 4 + 1];
+                        tmp[r * 4 + c] = acc + m0[8 + c] * m1[r * 4 + 2];
+                    }
+                    tmp[r * 4 + 3] = 0.0f;
+                }
+                for (c = 0; c < 3; c++) {
+                    f32 acc = m0[0 + c] * m1[12];
+                    acc = acc + m0[4 + c] * m1[13];
+                    acc = acc + m0[8 + c] * m1[14];
+                    tmp[12 + c] = acc + m0[12 + c] * m1[15];
+                }
+                tmp[15] = D_00630A30__001AB618;
+                for (r = 0; r < 16; r++) {
+                    m0[r] = tmp[r];
+                }
+                modified = 1;
+            }
+        }
+    }
+
+    if (modified != 0) {
+        f32 len2_x = (m0[0] * m0[0] + m0[1] * m0[1]) + D_00638520__001AB618[0] * (m0[2] * m0[2]);
+        f32 inv0 = (len2_x == 0.0f) ? D_00638530__001AB618[0] : EE_RSQRT(1.0f, len2_x);
+        f32 r0x = m0[0] * inv0;
+        f32 r0y = m0[1] * inv0;
+        f32 r0z = m0[2] * inv0;
+        f32 r0w = m0[3] * inv0;
+        f32 m1x = m0[4];
+        f32 m1y = m0[5];
+        f32 m1z = m0[6];
+        f32 cz_x = r0y * m1z - m1y * r0z;
+        f32 cz_y = r0z * m1x - m1z * r0x;
+        f32 cz_z = r0x * m1y - m1x * r0y;
+        f32 len2_z = (cz_x * cz_x + cz_y * cz_y) + D_00638520__001AB618[0] * (cz_z * cz_z);
+        f32 inv2 = (len2_z == 0.0f) ? D_00638530__001AB618[0] : EE_RSQRT(1.0f, len2_z);
+        f32 r2x = cz_x * inv2;
+        f32 r2y = cz_y * inv2;
+        f32 r2z = cz_z * inv2;
+        f32 r2w = 0.0f * inv2;
+        f32 r1x = r2y * r0z - r0y * r2z;
+        f32 r1y = r2z * r0x - r0z * r2x;
+        f32 r1z = r2x * r0y - r0x * r2y;
+
+        m0[0] = r0x; m0[1] = r0y; m0[2] = r0z; m0[3] = r0w;
+        m0[8] = r2x; m0[9] = r2y; m0[10] = r2z; m0[11] = r2w;
+        m0[4] = r1x; m0[5] = r1y; m0[6] = r1z; m0[7] = 0.0f;
+    }
+
+    s0 = func_0013E0E4__001AB618(a0);
+    if ((*(u32 *)(s0 + 0x8) & 0x10000000) != 0) {
+        func_0030AD58__001AB618(s0);
+    }
+    p = *(u8 **)(s0 + 0x30);
+    m0[12] = *(f32 *)(p + 0x30);
+    m0[13] = *(f32 *)(p + 0x34);
+    m0[14] = *(f32 *)(p + 0x38);
+    if (*(s8 *)(a0 + 0x1E1) != 0) {
+        func_0030C9E8__001AB618(func_0013E0E4__001AB618(a0), m0);
+    }
+
+    {
+        f32 radius = (*(s32 *)(a0 + 0x28) != 0) ? *(f32 *)(a0 + 0x38) : *(f32 *)(a0 + 0x3C);
+        if (0.0f < radius) {
+            f32 rad2;
+            f32 vx;
+            f32 vy;
+            f32 vz;
+            f32 dist2;
+            s0 = func_0013E0E4__001AB618(a0);
+            if ((*(u32 *)(s0 + 0x8) & 0x10000000) != 0) {
+                func_0030AD58__001AB618(s0);
+            }
+            p = *(u8 **)(s0 + 0x30);
+            rad2 = radius * radius;
+            vx = *(f32 *)(a0 + 0xB8) - *(f32 *)(p + 0x30);
+            vy = *(f32 *)(a0 + 0xBC) - *(f32 *)(p + 0x34);
+            vz = *(f32 *)(a0 + 0xC0) - *(f32 *)(p + 0x38);
+            dist2 = (vx * vx + vy * vy) + vz * vz;
+            if (dist2 <= rad2) {
+                *(f32 *)(a0 + 0x64) = *(f32 *)(a0 + 0x64) + a1;
+            } else {
+                *(f32 *)(a0 + 0x64) = 0.0f;
+            }
+        } else {
+            *(f32 *)(a0 + 0x64) = 0.0f;
+        }
+    }
+
+    if (D_00630A38__001AB618 <= *(f32 *)(a0 + 0x64)) {
+        ret = 1;
+    }
+
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001A7138", func_001AB618);
+#endif
 
 extern "C" M2C_UNK func_00143A30__001ABC90(void *) __asm__("func_00143A30");
 

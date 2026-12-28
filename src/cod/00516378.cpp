@@ -1269,7 +1269,86 @@ extern "C" void func_00517A60(u32 *pkt) {
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517A60);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 416/416 seeds, cover 0.95; arm 24/24 states, cover 0.88 (drafted by LLM) */
+extern "C" u8 *D_00611FFC__00517EFC __asm__("D_00611FFC");
+extern "C" void func_00504E6C__00517EFC(u32 **) __asm__("func_00504E6C");
+/* remember a drawing register's value; 1 if it was not already that */
+static inline s32 fresh_00517EFC(u32 bit, u32 at, u64 v) {
+    if ((*(volatile u32 *)0x700003D0 & bit) && *(volatile u64 *)at == v) return 0;
+    *(volatile u32 *)0x700003D0 = *(volatile u32 *)0x700003D0 | bit;
+    *(volatile u64 *)at = v;
+    return 1;
+}
+/* put "clear the depth and the picture" in the draw list */
+extern "C" void func_00517EFC(u32 **out) {
+    u32 *base = *out, *vif, *p, *end, depth, page, n;
+    u64 *q;
+    u8 *g = D_00611FFC__00517EFC, *pic = *(u8 **)(g + 0x1E8);
+    *out = base + 4;
+    if (*(s32 *)(g + 0x314) == 1) {
+        depth = *(u32 *)(g + 0x31C);
+        page = (*(u32 *)(pic + 0x14) + *(u16 *)(*(u8 **)(pic + 0x3C) + 4)) >> 5;
+    } else {
+        depth = (s32)((1.0f - *(f32 *)(g + 0x318)) * 16777215.0f) + 1;
+        page = 0;
+    }
+    vif = *out;
+    while ((u32)vif & 0xF) *vif++ = 0;
+    q = (u64 *)(vif + 8);
+    *q++ = (u64)page | (u64)(*(u8 **)(pic + 0x3C))[2] << 16;
+    *q++ = 0x4C;
+    *q++ = (u64)(u32)((page + (*(u32 *)(pic + 0x18) >> 6)) | 0x30000000);
+    *q++ = 0x4E;
+    g = D_00611FFC__00517EFC;
+    *q++ = (s64)*(s32 *)(g + 0x3B0) | (s64)*(s32 *)(g + 0x3B8) << 16 | (s64)*(s32 *)(g + 0x3B4) << 32 | (s64)(*(s32 *)(g + 0x3BC) >> 1) << 48;
+    *q++ = 0x40;
+    if (fresh_00517EFC(0x400, 0x70000428, 0x30000)) { *q++ = 0x30000; *q++ = 0x47; }
+    if (fresh_00517EFC(2, 0x700003E0, 0)) { *q++ = 0; *q++ = 0x1B; }
+    *q++ = (u64)depth | (u64)0x3F800000 << 32;
+    *q++ = 1;
+    end = (u32 *)q;
+    n = (u32)((u8 *)end - (u8 *)(vif + 4));
+    if (n > 0x10) {
+        *(u64 *)(vif + 4) = (u64)((n - 0x10) >> 4) | (u64)0x10000000 << 32 | 0x8000;
+        *(u64 *)(vif + 6) = 0xE;
+        p = (u32 *)(((u32)end + 0xF) & ~0xF);
+    } else p = vif + 4;
+    n = (u32)((u8 *)p - 0x10 - (u8 *)vif) >> 4;
+    if (n != 0) {
+        vif[0] = 0;
+        vif[1] = 0;
+        vif[2] = 0;
+        vif[3] = (n & 0xFFFF) | 0x50000000;
+    } else p = vif;
+    p[0] = 0x01000101;
+    p[1] = 0x6C01001A;
+    p += 2;
+    g = D_00611FFC__00517EFC;
+    p[0] = (s32)((f32)*(s32 *)(g + 0x3B0) * *(f32 *)(g + 0x390) + *(f32 *)(g + 0x398));
+    p[1] = (s32)((f32)*(s32 *)(g + 0x3B4) * *(f32 *)(g + 0x394) + *(f32 *)(g + 0x39C));
+    p[2] = (s32)((f32)*(s32 *)(g + 0x3B8) * *(f32 *)(g + 0x390) + *(f32 *)(g + 0x398)) + 1;
+    p[3] = (s32)((f32)(*(s32 *)(g + 0x3BC) >> 1) * *(f32 *)(g + 0x394) + *(f32 *)(g + 0x39C)) + 1;
+    p[4] = 0x6001001B;
+    p[5] = depth;
+    p[6] = 0x60010014;
+    p[7] = 0x2FB8 >> 3;
+    p[8] = 0x14000000 | 0x2FB8 >> 3;
+    p[9] = 0x11000000;
+    *out = p + 10;
+    func_00504E6C__00517EFC(out);
+    p = *out;
+    while ((u32)p & 0xF) *p++ = 0;
+    *out = p;
+    n = ((u32)((u8 *)p - (u8 *)base) >> 4) - 1;
+    if (n != 0) {
+        *(u64 *)(base + 2) = 0;
+        *(u64 *)base = (u64)(n | 0x10000000);
+    } else *out = base;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517EFC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 0.86 */

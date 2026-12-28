@@ -1060,7 +1060,100 @@ extern "C" void func_002F77B4(void *arg0, s32 index, s32 type, f32 value)
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F77B4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+typedef struct { u32 *begin, *end; } List_002F799C;
+extern "C" void func_0030AD58__002F799C(void *) __asm__("func_0030AD58");
+extern "C" void func_00302924__002F799C(f32 *, void *) __asm__("func_00302924");
+extern "C" s32 func_00302E54__002F799C(void *) __asm__("func_00302E54");
+extern "C" void *func_003BAB84__002F799C(void *) __asm__("func_003BAB84");
+extern "C" void *func_003BABC0__002F799C(u32 *) __asm__("func_003BABC0");
+extern "C" void func_003BBC58__002F799C(void *, f32 *) __asm__("func_003BBC58");
+extern "C" void func_003BBC98__002F799C(void *, f32 *) __asm__("func_003BBC98");
+extern "C" void func_003BBD80__002F799C(void *, f32) __asm__("func_003BBD80");
+extern "C" s64 func_0059F300__002F799C(s64, s64) __asm__("func_0059F300");
+extern "C" s64 func_0059F368__002F799C(s64, s64) __asm__("func_0059F368");
+extern "C" s32 func_0059F890__002F799C(s64, s64) __asm__("func_0059F890");
+extern "C" f32 func_0059FB00__002F799C(s64) __asm__("func_0059FB00");
+extern "C" s64 func_0059FDF0__002F799C(f32) __asm__("func_0059FDF0");
+extern "C" f32 D_006852C8__002F799C[] __asm__("D_006852C8");
+extern "C" u8 *D_005E2710, *D_005E10FC__002F799C __asm__("D_005E10FC");
+static inline void ready_002F799C(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__002F799C(n); }
+static inline void *ask_002F799C(u8 *n, s32 at) { u8 *vt = *(u8 **)n; return (*(void *(**)(u8 *))(vt + at + 4))(n + *(s16 *)(vt + at)); }
+static inline s32 sane_002F799C(f32 v) { return -1.000000015e+30f < v && v < 1.000000015e+30f; }
+/* keep a sound with the thing that makes it: place, smoothed speed, and pitch from the speed of time */
+extern "C" void func_002F799C(u8 *self, f32 dt) {
+    struct { f32 v[4], out[4], old[4]; } f __attribute__((aligned(16)));
+    void *sound = self + 0x38, *h;
+    u8 *node;
+    f32 *smooth = (f32 *)(self + 0x44), *c, rate;
+    s32 i;
+    if (func_003BAB84__002F799C(sound) != 0 && func_003BAB84__002F799C(sound) != 0) {
+#ifdef __mips__
+        if (self == D_005E10FC__002F799C) __asm__ volatile("break 1");
+#endif
+        h = func_003BAB84__002F799C(sound);
+        node = *(u8 **)(self + 4);
+        ready_002F799C(node);
+        func_003BBC58__002F799C(h, (f32 *)(*(u8 **)(node + 0x30) + 0x30));
+        if (ask_002F799C(*(u8 **)(self + 4), 0x228) != 0 && func_00302E54__002F799C(ask_002F799C(*(u8 **)(self + 4), 0x230)) == 0) {
+            func_00302924__002F799C(f.out, ask_002F799C(*(u8 **)(self + 4), 0x230));
+            for (i = 0; i < 3; i++) f.v[i] = f.out[i];
+        } else if (9.999999747e-05f < dt) {
+            u8 *vt;
+            f32 *m, inv;
+            node = *(u8 **)(self + 4);
+            ready_002F799C(node);
+            m = *(f32 **)(node + 0x30);
+            node = *(u8 **)(self + 4);
+            vt = *(u8 **)node;
+            (*(void (**)(f32 *, u8 *))(vt + 0x54))(f.old, node + *(s16 *)(vt + 0x50));
+            inv = 1.0f / dt;
+            for (i = 0; i < 3; i++) f.v[i] = (m[12 + i] - f.old[i]) * inv;
+        } else for (i = 0; i < 3; i++) f.v[i] = D_006852C8__002F799C[i];
+        if (!(sane_002F799C(f.v[0]) && sane_002F799C(f.v[1]) && sane_002F799C(f.v[2])))
+            for (i = 0; i < 3; i++) f.v[i] = D_006852C8__002F799C[i];
+        rate = smooth[3];
+        for (i = 0; i < 3; i++) smooth[i] = rate * f.v[i] + (1.0f - rate) * smooth[i];
+        h = func_003BAB84__002F799C(sound);
+        func_003BBC98__002F799C(h, smooth);
+    }
+    if (*(s32 *)(self + 0x54) > 0) {                     /* forget the ones that have ended */
+        u32 *it = (*(List_002F799C **)(self + 0x58))->begin;
+        while (it != (*(List_002F799C **)(self + 0x58))->end) {
+            if (func_003BABC0__002F799C(it) != 0) it++;
+            else {
+                List_002F799C *list = *(List_002F799C **)(self + 0x58);
+                u32 *to = it, *from;
+                for (from = it + 1; from < list->end; from++) *to++ = *from;
+                list->end--;
+            }
+        }
+    }
+    if (func_003BAB84__002F799C(sound) != 0) {
+        f32 speed;
+        s64 d;
+        c = (f32 *)(D_005E2710 + 0x1A4);
+        if (ask_002F799C(*(u8 **)(self + 4), 0x1F8) != 0) {
+            u8 *own = (u8 *)ask_002F799C(*(u8 **)(self + 4), 0x200);
+            s32 kind = *(s32 *)(own + 0x2C);
+            c = (f32 *)(D_005E2710 + 0x1A4);
+            if (kind == 1) speed = *(f32 *)(own + 0xC);
+            else if (kind == 2) speed = c[0] * c[1] * c[2] * *(f32 *)(own + 0xC);
+            else if (kind == 0) speed = c[0] * c[1] * c[2];
+            else speed = 1.0f;
+        } else speed = c[0] * c[1] * c[2];
+        d = func_0059FDF0__002F799C(1.0f - speed);
+        if (func_0059F890__002F799C(d, 0) < 0) d = func_0059F300__002F799C(0, d);
+        rate = func_0059FB00__002F799C(func_0059F368__002F799C(d, func_0059FDF0__002F799C(*(f32 *)(self + 0x40))));
+        speed = 1.0f < speed ? rate + 1.0f : 1.0f - rate;
+        h = func_003BAB84__002F799C(sound);
+        func_003BBD80__002F799C(h, speed);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/002F6288", func_002F799C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 352/352 seeds, cover 0.77; arm 24/24 states, cover 0.10 (drafted by LLM) */
