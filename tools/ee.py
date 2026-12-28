@@ -748,6 +748,8 @@ class EE:
             return lambda _pc: acc_store([V[fs][i] * bcv() for i in range(4)])
         if op2 == 0x1C:
             return lambda _pc: acc_store([V[fs][i] * cpu.q for i in range(4)])
+        if op2 == 0x20:                      # VADDAq
+            return lambda _pc: acc_store([V[fs][i] + cpu.q for i in range(4)])
         if op2 == 0x1D:
             return lambda _pc: store(ft, [abs(V[fs][i]) for i in range(4)])
         if op2 == 0x28:
@@ -849,6 +851,11 @@ class EE:
                     out |= n << (32 * i)
                 setr(rd, out)
             return f
+        if fn == 0x3E:                       # PSRLW
+            return lambda _pc: setq(rd, sum(((q(rt) >> (32 * i) & M32) >> sa) << (32 * i) for i in range(4)))
+        if fn == 0x30 and sa == 0:           # PMFHL.LW
+            return lambda _pc: setq(rd, (cpu.lo & M32) | (cpu.hi & M32) << 32
+                                    | (cpu.lo1 & M32) << 64 | (cpu.hi1 & M32) << 96)
         if fn == 0x29:                       # MMI3
             if sa == 0x12:                   # POR
                 return lambda _pc: setq(rd, q(rs) | q(rt))
@@ -900,6 +907,20 @@ class EE:
                         x, y = s16((a >> (16 * i)) & 0xFFFF), s16((b >> (16 * i)) & 0xFFFF)
                         v = max(-0x8000, min(0x7FFF, x + y if sa == 0x14 else x - y))
                         out |= (v & 0xFFFF) << (16 * i)
+                    setq(rd, out)
+                return f
+            if sa == 0x02:                   # PCGTW (signed compare, all ones where greater)
+                def f(_pc):
+                    a, b = q(rs), q(rt)
+                    setq(rd, sum(M32 << (32 * i) for i in range(4)
+                                 if s32((a >> (32 * i)) & M32) > s32((b >> (32 * i)) & M32)))
+                return f
+            if sa in (0x16, 0x1A):           # PEXTLH/PEXTLB: interleave the low halves, rt first
+                def f(_pc, n=16 if sa == 0x16 else 8):
+                    a, b, m = g[rs], g[rt], (1 << n) - 1
+                    out = 0
+                    for i in range(64 // n):
+                        out |= ((b >> (n * i)) & m) << (2 * n * i) | ((a >> (n * i)) & m) << (2 * n * i + n)
                     setq(rd, out)
                 return f
             if sa in (0x00, 0x01):           # PADDW/PSUBW
