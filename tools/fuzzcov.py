@@ -23,7 +23,7 @@ import ee as E
 import rc_test as R
 
 M32 = 0xFFFFFFFF
-SWEEP_SECONDS = 40
+SWEEP_SECONDS = 40                          # (CPU time, all of these: by the clock, a busy machine searched less)
 FILL = 0xA5
 ROD = (0x625980, 0x100000 + len(A.ROM))      # .rodata: between eqcheck.WRITABLE's two ranges (the ROM ends 4 bytes short of the .bss)
 
@@ -111,6 +111,7 @@ class Recorder:
         self.vals = {("arg", i): run.cpu.gpr[4 + i] & M32 for i in range(8)}
         self.vals.update({("farg", i): run.cpu.fpr[12 + i] for i in range(4)})
         self.stk, (self.lo, self.hi), self.rodata = [], stack, []
+        self.wild = False                                   # read where the console has no memory
         self.sites = {}                                     # pc of a load: the first value it read
         run.rec = self
         cpu, rd0 = run.cpu, run.cpu.rd
@@ -119,6 +120,8 @@ class Recorder:
         def rd(a, n):
             v = rd0(a, n)
             p = a & 0x1FFFFFFF
+            if not (0x80000 <= a & M32 < 0x2000000 or 0x10000000 <= a & M32 < 0x12000000 and cpu.hw_reads or 0x70000000 <= a & M32 < 0x70004000):
+                self.wild = True
             if n > 8:
                 return v
             if self.lo <= p < self.hi:
@@ -185,21 +188,63 @@ def value(rng, key, old, rec, consts, pool):
     return v & ((1 << (8 * n)) - 1)
 
 
+def masks(insns):
+    """{load pc: the bits of the loaded word the code goes on to test}: `lw; andi 0x400`, `lw; and` with a
+    lui constant, `lbu; srl 7`. Random values rarely flip just those (func_00109710 read the flags of the
+    wrong word and passed)."""
+    def const(k, reg):
+        for _, op, a in reversed(insns[max(0, k - 24):k]):
+            if a and a[0] == reg:
+                m = re.fullmatch(r"\(?(0x[0-9A-Fa-f]+)(?: >> 16\))?", a[-1])
+                if op == "lui" and m:
+                    v = int(m.group(1), 16)
+                    return v if ">>" in a[-1] else v << 16
+                return int(m.group(1), 16) if op in ("addiu", "ori") and a[1] == "$0" and m else 0
+        return 0
+    out = {}
+    for k, (pc, op, a) in enumerate(insns):
+        if op not in ("lw", "lwu", "lh", "lhu", "lb", "lbu"):
+            continue
+        reg, shift = a[0], 0
+        for j in range(k + 1, min(k + 9, len(insns))):
+            _, o, b = insns[j]
+            if o in ("srl", "sra") and b[1] == reg and re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", b[2]):
+                shift += int(b[2], 0)
+                out.setdefault(pc, 1 << shift)
+                reg = b[0]
+            elif o == "andi" and b[1] == reg:
+                out[pc] = int(b[2], 0) << shift
+                break
+            elif o == "and" and reg in b[1:]:
+                m = const(j, b[2] if b[1] == reg else b[1])
+                if m:
+                    out[pc] = (m << shift) & M32
+                break
+            elif b and b[0] == reg and not o.startswith(("b", "s", "j")):
+                break
+    return out
+
+
 UNDEFINED = "undefined"                       # a state whose outcome depends on the stack address
 
 
 def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=20.0, tries=3000,
-            stress=80):
+            stress=80, hints=()):
     """Add covering states. make(state) -> a fresh Run of (original?, seed) as `make(seed, draft)`;
     `trace`: pcs the agreeing states ran (grows). Returns (why it fails or None, states compared)."""
     br = branches(insns)
     STRIDES[:] = [k * n for k in sorted({int(a[2], 0) for _, op, a in insns if op == "addiu" and len(a) == 3
                   and a[0] == a[1] != "$29" and re.fullmatch(r"0x[0-9A-F]+|\d+", a[2])} - {1})[:3] for n in (1, 2)]
     rng = random.Random(0xC0F)
-    reach, corpus, ran, t0, tried = set(trace), [], 0, time.time(), {}
+    reach, corpus, ran, t0, tried = set(trace), [], 0, time.process_time(), {}
+    # what ran in states without a read outside memory (there the console stops, the emulator reads 0, and
+    # tools/armcheck.py can't follow): the search goes on until those reach the code too
+    clean = set()
     stack = (Q.STACK_LO, R.SP)
     scratch = (Q.SCRATCH, Q.SCRATCH + 0x100000)
     total = len(insns)
+    jalrs = {pc for pc, op, _ in insns if op == "jalr"}
+    game = {int(n[5:], 16) for n in R.protos()}
 
     def execute(seed, patch):
         run = make(seed, False)
@@ -245,6 +290,7 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
 
     def both(run, seed, patch):
         """The draft from the same state as the original's finished `run`: what differs, or None"""
+        planted = {v & M32 for v in patch.values()} & game
         d = make(seed, True)
         d.peer = run
         arm(d, patch)
@@ -254,6 +300,11 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         except Exception as e:
             why = f"draft {type(e).__name__}: {e}"[:200]
         why = why or Q.compare(run, d, make.ret)
+        # a virtual call to a function whose address the patch planted: compared by that function's
+        # prototype, which has nothing to do with what the call passes (func_00356114)
+        if why and any(ra in jalrs and to in planted for to, ra in run.callsites):
+            Q.ram_free(run, d)
+            return UNDEFINED
         if why and by_stack_address(run, seed, patch):
             why = None
             Q.ram_free(run, d)
@@ -261,16 +312,26 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         Q.ram_free(run, d)
         return f"seed {seed} + {len(patch)} patches: {why}" if why else None
 
-    for seed in seeds:
-        run, rec, ok = execute(seed, {})
+    for seed, given in [(s, {}) for s in seeds] + [(1 + i % 3, h) for i, h in enumerate(hints)]:
+        run, rec, ok = execute(seed, given)
         reach |= rec.trace
-        note(seed, {}, rec, ok)
+        note(seed, given, rec, ok)
+        if ok and not rec.wild and any(inside(x) for x in rec.trace - clean):
+            why = both(run, seed, given)
+            if why and why != UNDEFINED:
+                return why, ran
+            if not why:
+                ran += 1
+                trace |= set(rec.trace)
+                clean |= rec.trace
+                make.keep(seed, given)
+            continue
         Q.ram_free(run)
     for _ in range(tries):
-        if time.time() - t0 > seconds or sum(1 for pc in trace if inside(pc)) >= goal * total:
+        if time.process_time() - t0 > seconds or sum(1 for pc in clean if inside(pc)) >= goal * total:
             break
         front = [pc for pc, s in br.items() if pc in reach and (not s or any(x not in reach for x in s)
-                                                                or any(x not in trace for x in s))]
+                                                                or any(x not in clean for x in s))]
         known = set().union(*(c[2].trace.at for c in corpus)) if _ % 16 == 0 or not front else known
         front = [pc for pc in front if pc in known]
         if not front:
@@ -282,7 +343,7 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
         if not have:
             continue
         # prefer states the original finishes; a faulting one gets its last read repaired
-        good = [c for c in have if c[3]]
+        good = [c for c in have if c[3] and not c[2].wild] or [c for c in have if c[3]]
         seed, patch, rec, ok = rng.choice((good or have)[-8:])
         new = dict(patch)
         for _m in range(1 if rng.random() < 0.65 else 2):
@@ -305,7 +366,7 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
                 new[key] = value(rng, key, new.get(key, rec.vals.get(key, 0)), rec, consts,
                                  rec.rodata[-12:] + R.FLOATS)
         run, rec2, ok2 = execute(seed, new)
-        fresh = rec2.trace - trace if ok2 else rec2.trace - reach
+        fresh = rec2.trace - (trace if rec2.wild else clean) if ok2 else rec2.trace - reach
         reach |= rec2.trace
         if not any(inside(x) for x in fresh):
             Q.ram_free(run)
@@ -319,33 +380,40 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
                 return why, ran
             ran += 1
             trace |= set(rec2.trace)
+            if not rec2.wild:
+                clean |= rec2.trace
+            make.keep(seed, new)
         else:
             Q.ram_free(run)
     # every load's value is varied, whatever the random picks below leave out: two values of any kind, and
     # what the loads just before and after it read (so `list[i] == id` comes true). func_0028D010 reached
     # its virtual call from one state only, whose `this` offset was 0, and passed with the offset times 4
-    by_pc, t1 = {}, time.time()
+    by_pc, t1 = {}, time.process_time()
     for c in corpus:
         if c[3]:
             for pc, (key, at) in c[2].sites.items():
                 if inside(pc):
                     by_pc.setdefault(pc, []).append((c, key, at))
-    todo = sorted(by_pc)
+    todo, tested = sorted(by_pc), masks(insns)
     for pc in todo:                                # (grows: a varied value can reach new code)
         done = 0
         tried_near = set()
+        bits = [tested[pc]] if pc in tested else []     # (first of all: the bits tested, the other way round)
         for k in range(14):
-            if done >= 9 or time.time() - t1 > SWEEP_SECONDS:
+            if done >= 9 or time.process_time() - t1 > SWEEP_SECONDS:
                 break
-            (seed, patch, rec, _ok), key, at = rng.choice(by_pc[pc][-8:])
+            (seed, patch, rec, _ok), key, at = rng.choice(([c for c in by_pc[pc] if not c[0][2].wild] or by_pc[pc])[-8:])
             old = rec.vals.get(key, 0)
             near = [rec.recent[j] for j in (at - 1, at + 1, at - 2, at + 2) if 0 <= j < len(rec.recent)]
             near += [("arg", 0), ("arg", 1), ("arg", 2)]
             near = [rec.vals[x] & ((1 << (8 * key[-1])) - 1) for x in near if rec.vals.get(x, old) != old]
             near = [x for x in near if x not in tried_near]
-            if done >= 2 and not near:
+            if done >= 2 and not near and not bits:
                 break
-            if done >= 2:
+            if bits:
+                b = bits.pop() & ((1 << 8 * key[-1]) - 1 if key[0] in ("mem", "stk") else M32)
+                v = old & ~b if old & b else old | b
+            elif done >= 2:
                 v = near[0]
                 tried_near.add(v)
             else:
@@ -363,7 +431,10 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
                 return f"{why} (load at {pc:08x} varied)", ran
             done += 1
             ran += 1
-            if any(inside(x) and x not in trace for x in rec2.trace):
+            newcode = any(inside(x) and x not in trace for x in rec2.trace)
+            if newcode or not rec2.wild:
+                make.keep(seed, new, sample=not newcode)
+            if newcode:
                 trace |= set(rec2.trace)
                 note(seed, new, rec2, ok2)
                 for pc2, (key2, at2) in rec2.sites.items():
@@ -373,9 +444,9 @@ def explore(Q, make, seeds, insns, inside, trace, consts, goal, limit, seconds=2
                         by_pc.setdefault(pc2, []).append((corpus[-1], key2, at2))
     # every line reached is not every value tried: func_003053D8 compared 4 bytes of 8 and passed its 16
     # states. So the values the finished states read are varied too, new code or not
-    good, done, t1 = [c for c in corpus if c[3]], 0, time.time()
+    good, done, t1 = [c for c in corpus if c[3]], 0, time.process_time()
     for _ in range(stress * 4):
-        if not good or done >= stress or time.time() - t1 > max(3.0, seconds / 2):
+        if not good or done >= stress or time.process_time() - t1 > max(3.0, seconds / 2):
             break
         seed, patch, rec, ok = rng.choice(good[-60:])
         new = dict(patch)

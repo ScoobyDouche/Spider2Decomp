@@ -2524,7 +2524,7 @@ extern "C" s32 func_00317C10(void *thisp, s32 key, s32 flag)
 
                 if (flag != 0) {
                     u8 *vt = (u8 *)*(u32 *)obj;
-                    if (((s32 (*)(void *, s32 *, s32 *))*(u32 *)(vt + 0x19C))(obj + *(s16 *)(vt + 0x198), src, dst) != 0) {
+                    if (((s32 (*)(void *))*(u32 *)(vt + 0x19C))(obj + *(s16 *)(vt + 0x198)) != 0) {
                         vt = (u8 *)*(u32 *)self;
                         if (((s32 (*)(void *))*(u32 *)(vt + 0x20C))(self + *(s16 *)(vt + 0x208)) != 0) {
                             if (*(s32 *)(obj + 0x11C) & 0x20) {

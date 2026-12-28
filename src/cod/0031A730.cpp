@@ -30,9 +30,6 @@ extern "C" void func_0031A730(void *self, s32 arg1, s32 arg2, void *arg3) {
     u8 *stream = (u8 *)arg3;
     u32 cur;
     u32 adj;
-    s32 emptyList = 0;
-    u8 *listData = 0;
-    u8 *listAddr = 0;
 
     func_00319E18__0031A730(obj);
 
@@ -104,10 +101,6 @@ extern "C" void func_0031A730(void *self, s32 arg1, s32 arg2, void *arg3) {
                 }
                 f.it += 4;
             } while (f.it != f.end);
-        } else {
-            emptyList = 1;
-            listData = data;
-            listAddr = res + 0xD0;
         }
 
         val = *(s32 *)(res + 0x38);
@@ -120,11 +113,7 @@ extern "C" void func_0031A730(void *self, s32 arg1, s32 arg2, void *arg3) {
     }
     {
         u8 *vt = *(u8 **)obj;
-        if (emptyList) {
-            ((void (*)(void *, void *, void *))*(u32 *)(vt + 0x544))(obj + *(s16 *)(vt + 0x540), listData, listAddr);
-        } else {
-            ((void (*)(void *))*(u32 *)(vt + 0x544))(obj + *(s16 *)(vt + 0x540));
-        }
+        ((void (*)(void *))*(u32 *)(vt + 0x544))(obj + *(s16 *)(vt + 0x540));
     }
     func_00319248__0031A730(obj, arg1, arg2, arg3);
 }

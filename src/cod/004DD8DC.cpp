@@ -41,11 +41,12 @@ extern "C" void func_004DD8DC(u8 *a0, u8 *a1, s32 a2, s32 a3, u8 *a4, u8 *a5) {
     state.i = 0;
 
     u8 *hdr = func_004D34D4__004DD8DC(0x10, 4, 0);
+    s32 size = *(s32 *)stride_ptr * a2;                 /* (read ahead of the stores below, as the game does) */
     *(s32 *)(hdr + 0x8) = 1;
     *(u32 *)(hdr + 0x4) = (u32)D_00677EE0__004DD8DC;
     *(s32 *)(hdr + 0x0) = 0;
 
-    u8 *buf = func_004D34D4__004DD8DC(*(s32 *)stride_ptr * a2, 4, 0);
+    u8 *buf = func_004D34D4__004DD8DC(size, 4, 0);
     *(u8 **)(hdr + 0xC) = buf;
     *(u8 **)(a0 + 0x0) = hdr;
     *(s32 *)(a0 + 0x4) = *(s32 *)stride_ptr;

@@ -31,7 +31,6 @@ extern "C" void func_00120A7C(void *arg0, void *arg1, s32 arg2) {
         u8 *obj = (u8 *)func_0040FFA8__00120A7C(p1 + 0xC);
         s32 i;
         s32 has_obj = 0;
-        s32 called_124158 = 0;
         for (i = 0; i < 2; i++) {
             u8 *entry = *(u8 **)(p0 + 0x80 + i * 4);
             if (entry != 0) {
@@ -40,7 +39,6 @@ extern "C" void func_00120A7C(void *arg0, void *arg1, s32 arg2) {
                 }
             }
             has_obj = 0;
-            called_124158 = 0;
             u8 *slot = p0 + i * 0x30 + 0x88;
             if (*(s32 *)(slot + 0xC) != 0) {
                 if (func_0040FFA8__00120A7C(slot + 0xC) != 0) {
@@ -52,7 +50,6 @@ extern "C" void func_00120A7C(void *arg0, void *arg1, s32 arg2) {
                     func_00124158__00120A7C(p0, p0 + i * 0x30 + 0x88);
                     *(u32 *)(p0 + i * 0x30 + 0xA4) = 0;
                     *(u32 *)(p0 + i * 0x30 + 0x94) = 0;
-                    called_124158 = 1;
                 }
             }
         }
@@ -64,11 +61,7 @@ extern "C" void func_00120A7C(void *arg0, void *arg1, s32 arg2) {
         }
         u8 *vt = *(u8 **)obj;
         s32 res;
-        if (called_124158 == 0) {
-            res = ((s32 (*)(void *, s32))*(u32 *)(vt + 0x5F4))(obj + *(s16 *)(vt + 0x5F0), has_obj);
-        } else {
-            res = ((s32 (*)(void *))*(u32 *)(vt + 0x5F4))(obj + *(s16 *)(vt + 0x5F0));
-        }
+        res = ((s32 (*)(void *))*(u32 *)(vt + 0x5F4))(obj + *(s16 *)(vt + 0x5F0));
         if (res != 0) {
             vt = *(u8 **)obj;
             ((void (*)(void *, s32))*(u32 *)(vt + 0x5B4))(obj + *(s16 *)(vt + 0x5B0), 0);

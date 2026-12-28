@@ -143,7 +143,17 @@ static void on_segv(int sig, siginfo_t *si, void *ctx) {
     u32 rv = 0, fv = 0;
     if (call_i < ncalls) {
         struct call *c = &calls[call_i];
-        for (u32 k = 0; k < c->nscr; k++) memcpy((void *)(uintptr_t)c->scr_addr[k], c->scr[k], c->scr_len[k]);
+        for (u32 k = 0; k < c->nscr; k++) {
+            u32 a = c->scr_addr[k];
+            if (a >= 0xF0000000u) {               /* behind argument i, in the caller's frame: only bytes nothing has set (or its cleared first word) */
+                u32 i = a >> 16 & 0xFFF, p = (i < 4 ? r[i] : sp[i - 4]) + (a & 0xFFFF), j = 0;
+                if (p < STK_LO || p >= STK_LO + STK_LEN - 64) continue;
+                while (j < c->scr_len[k] && (((u8 *)(uintptr_t)p)[j] == 0xA5 || !(a & 0xFFFF) && !((u8 *)(uintptr_t)p)[j])) j++;
+                if (j < c->scr_len[k]) continue;
+                a = p;
+            }
+            memcpy((void *)(uintptr_t)a, c->scr[k], c->scr_len[k]);
+        }
         rv = c->v0; fv = c->f0;
     }
     call_i++;

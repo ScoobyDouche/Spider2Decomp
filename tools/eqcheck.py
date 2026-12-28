@@ -186,6 +186,18 @@ def cstr(ram, v):
 
 
 _STALE = {}
+_LEFT = {}
+
+
+def leftovers():
+    """tools/leftovers.json: {function: {call site: [argument indices]}}, read by hand from the assembly:
+    registers that hold what the code before a virtual call happened to leave there"""
+    if not _LEFT:
+        import json
+        _LEFT.update({"": {}})
+        _LEFT.update({n: {int(s, 16): set(r) for s, r in d.items()}
+                      for n, d in json.loads((ROOT / "tools/leftovers.json").read_text()).items()})
+    return _LEFT
 
 
 def stale_arg_regs(name):
@@ -323,6 +335,11 @@ class Run:
         # callee's leftovers (stale_arg_regs), compared as wildcards
         self.stale = stale_arg_regs(name) if entry == int(name[5:], 16) else {}
         import vslots
+        if self.stale is not None and name in leftovers() and entry == int(name[5:], 16):
+            self.stale = {**self.stale}
+            for site, regs in leftovers()[name].items():
+                self.stale[site] = set(self.stale.get(site) or ()) | regs
+        self.callsites = []                        # (target, call site) of each call
         self.vbounds = vslots.bounds(name) if entry == int(name[5:], 16) else {}
         self.vobj = vslots.object_regs(name) if entry == int(name[5:], 16) else {}
         self.vgiven = vslots.given(name) if entry == int(name[5:], 16) else {}
@@ -474,6 +491,7 @@ class Run:
             # prototype, func_002CB038): a register no function in that slot reads (tools/vslots.py), or
             # that only held the object, is a leftover, unless it was plainly set for this call
             site |= (self.vobj.get(ra, set()) | set(range(self.vbounds.get(ra, 4), 4))) - self.vgiven.get(ra, set())
+        self.callsites.append((target, ra))
         args = tuple(TGT if i in site or i in skip or (kinds is None or ra in self.vbounds) and (cpu.gpr[4 + i] & M32) == cpu.pc & M32 else self.arg(cpu.gpr[4 + i])
                      for i in range(min(len(ints), 8)))
         # past $a0-$t3 (EABI) the arguments are on the stack, one 8-byte slot
@@ -797,11 +815,25 @@ def same_arg(p, q):
     return False
 
 
+# {callee: {argument: bytes}}: stack objects whose size was checked by hand. self.arg() logs 64 bytes, so
+# whatever each frame keeps behind a shorter object is compared too.
+# func_00439C14 (line of sight): two points. It and the functions it hands them to read x, y, z; the game
+# leaves the word behind them unset (func_003B0E2C, whose next local is the facing vector). It writes the
+# hit's position and normal through arguments 4 and 5 and a word each through 6 and 7
+# func_0044D9C4: a size, the one word it writes there
+OBJECT_SIZE = {0x439C14: {0: 12, 1: 12, 4: 12, 5: 12, 6: 4, 7: 4}, 0x44D9C4: {2: 4}}
+
+
+def sized(target, k, v):
+    n = OBJECT_SIZE.get(target, {}).get(k)
+    return (*v[:2], v[2][:n]) if n and isinstance(v, tuple) and v[0] == "stack" else v
+
+
 def same_call(x, y):
     if x == y:
         return True
     return (x[0] == y[0] and x[2] == y[2] and len(x[1]) == len(y[1])
-            and all(same_arg(p, q) for p, q in zip(x[1], y[1])))
+            and all(same_arg(sized(x[0], k, p), sized(x[0], k, q)) for k, (p, q) in enumerate(zip(x[1], y[1]))))
 
 
 def compare(a, b, ret):
@@ -816,7 +848,7 @@ def compare(a, b, ret):
                 elif x[2] != y[2]:
                     what = "float args"
                 else:
-                    k = next(k for k, (p, q) in enumerate(zip(x[1], y[1])) if not same_arg(p, q))
+                    k = next(k for k, (p, q) in enumerate(zip(x[1], y[1])) if not same_arg(sized(x[0], k, p), sized(x[0], k, q)))
                     what = f"arg {k} {str(x[1][k])[:60]} != {str(y[1][k])[:60]}"
                 return f"call {i}: {what}; {x[0]:08x} {x[1:]} != {y[0]:08x} {y[1:]}"[:400]
         return f"{len(a.log)} calls != {len(b.log)} calls"
@@ -948,6 +980,36 @@ def preload():
     caller_return_types(), callee_returns(), arity(), arity_max(), R.protos()
 
 
+RECIPES, RECIPES_FOR = [], [None]              # how to build the agreeing states that ran new code, for
+SAMPLES = 48                                   # tools/armcheck.py; and some of the varied values
+
+
+def recipe(**k):
+    """Remember a state both runs agreed on: the flags it was made under and what makes it."""
+    if k.get("sample") and sum(1 for r in RECIPES if r.get("sample")) >= SAMPLES:
+        return
+    RECIPES.append(dict(k, flags=tuple(f[0] for f in state_flags())))
+
+
+def hints(name):
+    """States worked out by hand for lines no search reaches: tools/states/NAME.json, a list of
+    {"arg": {i: v}, "farg": {i: v}, "mem": [[calls returned, address, bytes, v]], "call": {k: v},
+    "fcall": {k: v}, "stk": [[call, argument, offset, bytes, v]]} (the patches of tools/fuzzcov.py)"""
+    import json
+    p = ROOT / f"tools/states/{name}.json"
+    out = []
+    for h in json.loads(p.read_text()) if p.exists() else ():
+        d = {(k, int(i)): int(v) & M32 for k in ("arg", "farg", "call", "fcall") for i, v in h.get(k, {}).items()}
+        d.update({("mem", k, a, n): v & (1 << 8 * n) - 1 for k, a, n, v in h.get("mem", ())})
+        d.update({("stk", k, i, o, n): v & (1 << 8 * n) - 1 for k, i, o, n, v in h.get("stk", ())})
+        out.append(d)
+    return out
+
+
+def state_flags():
+    return (R.POINTER_ARGS, R.POINTER_HEAP, R.TIGHT_HEAP, R.MIXED_ARGS, R.EMPTY_HEAP, R.NULL_ARGS, REPAIR, SPARSE, OUT_PARAMS)
+
+
 PASSED, PASSED_WORDS = [], [1]                 # the lines each passing mode ran (check)
 
 
@@ -959,6 +1021,8 @@ def check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
     gc.collect()
     gc.freeze()
     PASSED.clear()
+    RECIPES.clear()
+    RECIPES_FOR[0] = name
     try:
         r = _check_modes(name, cpp, seeds, limit, extra, want)
         if r.status == "pass":
@@ -1142,6 +1206,7 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         ran += 1
         if seed_trace - trace:
             novel.append(seed)
+            recipe(seed=seed, limit=limit, repair=True, mis_ram=unaligned and seed % 4 == 3, mis_arg=unaligned and seed % 4 == 1)
         trace |= seed_trace
     def cov():
         return len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
@@ -1186,6 +1251,7 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
         ran += 1
         if seed_trace - trace:
             novel.append(-seed)
+            recipe(seed=-seed, limit=limit, repair=True, strides=strides, consts=consts)
         trace |= seed_trace
         stale = 0 if len(trace) > before else stale + 1
         cover = cov()
@@ -1211,13 +1277,15 @@ def _check(name, cpp, seeds=64, limit=2_000_000, extra=256, want=0.75):
             return Run(ram_copy(bases[s]), *((entry, text) if is_draft else (addr, size)), abs(s), name,
                        funcs if is_draft else None, consts=consts if s < 0 else None)
         make.ret = ret
+        make.keep = lambda s, patch, sample=False: recipe(seed=s, limit=limit, patch=dict(patch), sample=sample,
+                                                          strides=strides, consts=consts)
         # the addresses its code names too: `obj->type == &D_005DF688` (func_0012C8F4)
         named = sorted({int(x, 16) for _, _, args in insns for y in args
                         for x in re.findall(r"\b(?:D|B|func)_([0-9A-F]{8})\b", y)})
         why, more_ran = fuzzcov.explore(sys.modules[__name__], make, 
                                         novel[-24:] + [1, 2, 3, -301, -302, -303], insns,
                                         lambda pc: addr <= pc < addr + size, trace, consts + named, FUZZ_GOAL,
-                                        min(limit, 100_000), FUZZ_SECONDS)
+                                        min(limit, 100_000), FUZZ_SECONDS, hints=hints(name))
         for b in bases.values():
             if len(_POOL) < 6:
                 _POOL.append((b, set()))

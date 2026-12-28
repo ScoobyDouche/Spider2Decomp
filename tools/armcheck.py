@@ -23,6 +23,7 @@ import gc
 import glob
 import hashlib
 import os
+import random
 import re
 import struct
 import subprocess
@@ -326,7 +327,8 @@ def record(run):
         # an access the ARM side can't mirror: past RAM (the EE reads zeros
         # there), or RAM through another segment's address (KSEG0/1 mirrors)
         a &= M32
-        if not (RAM_LO <= a < R.RAM or 0x10000000 <= a < 0x12000000 or 0x70000000 <= a < 0x70004000):
+        # (or the hardware window by a garbage pointer: it keeps no writes there, ARM's side does, func_003B9298)
+        if not (RAM_LO <= a < R.RAM or 0x10000000 <= a < 0x12000000 and cpu0.hw_reads or 0x70000000 <= a < 0x70004000):
             run.wild.append(a)
         return loc(a, n)
     cpu0._loc = _loc
@@ -340,9 +342,226 @@ def record(run):
         inner(cpu)
         run._armcheck_sites[len(run.log) - 1] = site
         scr = [(v, bytes(cpu.ram[v:v + Q.SCRIBBLE])) for v in watch if cpu.ram[v:v + Q.SCRIBBLE] != before[v]]
+        # what a fuzzed state changed once this call had returned (tools/fuzzcov.py)
+        for key, _ in getattr(run, "patch_by", {}).get(run.calls, ()):
+            at = key[2] & 0x1FFFFFFF
+            if key[2] & M32 >= 0x70000000 or not RAM_LO <= at < R.RAM:
+                run.wild.append(key[2])
+            else:
+                scr.append((at, bytes(cpu.ram[at:at + key[3]])))
+        if FUZZ[0]:                              # in the caller's own frame: by argument (harness.c)
+            mine = [x for x in scr if Q.STACK_LO <= x[0] < R.SP]
+            scr[:] = [x for x in scr if x not in mine]
+            if mine and run.log[-1][0] in WIDE:
+                run.wild.append(mine[0][0])
+            for v, now in mine:
+                i, was = regs.index(v), before[v]
+                ch = [k for k in range(0, len(now), 4) if now[k:k + 4] != was[k:k + 4]]
+                scr += [(STK_ARG | i << 16 | k, now[k:k + 4]) for k in ch]
         rec.append((cpu.gpr[2] & M32, cpu.fpr[0] & M32, scr))
     run.cpu.on_exit = on_exit
     return rec
+
+
+WIDE = set()                 # callees with a 64-bit argument: their ARM argument registers are not the EE's
+STK_ARG = 0xF0000000         # a change behind argument i of the call: STK_ARG | i << 16 | offset
+DROPPED = []                 # why states of level 1 were not replayed
+LAST_RAN = [set()]           # the lines the states of the last passing check ran
+FUZZ = [True]                # add coverage-guided states (off for hand-built ones: build/wave11/custom.py)
+GOAL = 0.97
+_BASE = []
+
+
+class Image:
+    """A RAM image as the pages that differ from the game's (a state kept 64 MB otherwise)"""
+
+    def __init__(self, ram):
+        if not _BASE:
+            _BASE.append(bytes(base_image()[0]))
+        b, big, self.pages = _BASE[0], 64 * PAGE, {}
+        for q in range(0, R.RAM, big):             # (bytes compare at once, a memoryview item by item)
+            if (part := bytes(ram[q:q + big])) != b[q:q + big]:
+                for o in range(0, big, PAGE):
+                    if part[o:o + PAGE] != b[q + o:q + o + PAGE]:
+                        self.pages[q + o] = part[o:o + PAGE]
+
+    def __len__(self):
+        return R.RAM
+
+    def __getitem__(self, s):
+        a, z, _ = s.indices(R.RAM)
+        out = []
+        while a < z:
+            o = a & -PAGE
+            e = min(z, o + PAGE)
+            p = self.pages.get(o)
+            out.append(_BASE[0][a:e] if p is None else p[a - o:e - o])
+            a = e
+        return b"".join(out)
+
+
+def finished(run, rec, init, mode):
+    """A state the original finished, as check() replays it"""
+    cpu = run.cpu
+    return dict(init=init, ints=run._armcheck_args, his=run._armcheck_hi, floats=run._armcheck_fargs, log=run.log,
+                calls=rec, sites=dict(run._armcheck_sites), final=Image(cpu.ram), v0=cpu.gpr[2] & M32,
+                f0=cpu.fpr[0] & M32, mode=mode)
+
+
+def exact_divisions(insns):
+    """{pc of `mult` in gcc's exact division of a pointer difference: (its register,
+    element size)}: `d * inverse >> k`. ARM's gcc shifts first, so they differ for a vector whose length is
+    no whole number of elements (func_00232740), which only a fuzzed state has."""
+    out, const = {}, {}
+    for i, (pc, op, a) in enumerate(insns):
+        if op == "lui" and len(a) == 2 and (m := re.search(r"0x([0-9A-F]{8}) >> 16", a[1])):
+            const[a[0]] = int(m.group(1), 16)
+        elif op == "mult" and len(a) == 3:
+            for d, c in ((a[1], a[2]), (a[2], a[1])):
+                if const.get(c, 0) & 1 and const[c] > 0x10000000:
+                    for _, op2, b in insns[i + 1:i + 6]:
+                        if op2 == "sra" and b[1] == a[0]:
+                            out[pc] = (int(d[1:]), pow(const[c], -1, 1 << 32) << int(b[2], 0))
+                            break
+        elif a and a[0] in const and op != "ori" and op not in STORES and not op.startswith("b"):
+            del const[a[0]]
+    return out
+
+
+class Steps(set):
+    """The executed pcs, and `odd`: what no state of the game does and ARM answers differently: a length
+    that is no whole number of elements divided exactly, float arithmetic on an EE number past ARM's
+    range (exponent 255: garbage words read as floats) or clamped at the EE's largest"""
+
+    def __init__(self, run, divs, floats, vu=frozenset()):
+        super().__init__()
+        self.run, self.divs, self.floats, self.vu, self.odd = run, divs, floats, vu, None
+        self.res = None                            # the last float instruction's result register
+
+    def add(self, pc):
+        set.add(self, pc)
+        cpu = self.run.cpu
+        if self.res is not None:
+            if cpu.fpr[self.res] & 0x7FFFFFFF >= 0x7F7FFFFF:
+                self.odd = "float overflow"
+            self.res = None
+        if pc in self.divs:
+            r, k = self.divs[pc]
+            if ((cpu.gpr[r] & M32 ^ 0x80000000) - 0x80000000) % k:
+                self.odd = "inexact length"
+        elif pc in self.floats:
+            res, srcs = self.floats[pc]
+            if any(cpu.fpr[f] >> 23 & 0xFF == 0xFF for f in srcs):
+                self.odd = "exponent 255"
+            self.res = res
+        elif pc in self.vu and any(not -3.4e38 < x < 3.4e38 for v in cpu.vf for x in v):
+            self.odd = "vector overflow"
+
+
+def float_ops(insns):
+    """{pc of float arithmetic or a compare: (result register or None, source registers)}"""
+    out = {}
+    for pc, op, a in insns:
+        if op.endswith((".s", ".w")) and op != "mov.s":
+            f = [int(x[2:]) for x in a if re.fullmatch(r"\$f\d+", x)]
+            cmp = op.startswith("c.")
+            acc = op in ("adda.s", "suba.s", "mula.s", "madda.s", "msuba.s")
+            out[pc] = (None if cmp or acc or not f else f[0], f if cmp or acc or len(f) == 1 else f[1:])
+    return out
+
+
+def unfilled(r):
+    """The recipe without the stack fill (0xa5a5a5a5) among the values it plants in memory: compare() tells
+    a never-set local copied out by a fill that was not there before (func_00461C7C)."""
+    fill = b"\xa5" * 4
+    return dict(r, patch={k: int.from_bytes(b"".join(b"\x5a" * 4 if b[i:i + 4] == fill else b[i:i + 4] for i in range(0, k[3], 4)), "little")
+                          if k[0] == "mem" and k[3] >= 4 and fill in (b := (v & (1 << 8 * k[3]) - 1).to_bytes(k[3], "little")) else v
+                          for k, v in r["patch"].items()}) if r.get("patch") else r
+
+
+def replay(name, addr, size, r, divs, low=False, steps=None):
+    """Run the original from a state level 1 kept (eqcheck.recipe): (run, calls, first RAM image), or
+    None where ARM can't follow. `low`: with the stack 0x100 lower."""
+    import fuzzcov
+    s, got = r["seed"], {}
+    old = [f[0] for f in Q.state_flags()]
+    for f, v in zip(Q.state_flags(), r["flags"]):
+        f[0] = v
+    try:
+        ram = Q.base_ram(abs(s), b"", misalign=r.get("mis_ram", False))
+        if s < 0:
+            Q.mutate(ram, -s, r["consts"], Q.harvest(A.parse(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0])[2])[1],
+                     r["strides"])
+
+        def bld(ram):
+            run = Q.Run(ram, addr, size, abs(s), name, consts=r["consts"] if s < 0 else None, misalign=r.get("mis_arg", False))
+            if low:
+                sp = R.SP - 0x100
+                run.cpu.ram[sp:sp + 0x100] = run.cpu.ram[R.SP:R.SP + 0x100]
+                run.cpu.gpr[29] = sp
+                run.saved[0][Q.SAVED_GPR.index(29)] = sp
+            rec = record(run)
+            if "patch" in r:
+                fuzzcov.arm(run, r["patch"])
+            note_args(run)
+            run.cpu.trace = (steps or Steps)(run, *divs)
+            got["x"] = (run, rec, Image(run.cpu.ram))
+            return run, types.SimpleNamespace()
+        try:
+            if r.get("repair"):
+                Q.run_orig(bld, ram, r["limit"])
+            else:
+                bld(ram)[0].cpu.run(r["limit"] * 4)
+        except (RuntimeError, ArithmeticError, struct.error, IndexError, E.Unhandled) as e:
+            DROPPED.append(f"{type(e).__name__}: {e}")
+            return None
+        run = got["x"][0]
+        if not run.cpu.trace.odd and any(R.RAM <= c[0] < 0xFC000000 for c in run.log):       # (it can be the harness's own code: func_00104808)
+            run.cpu.trace.odd = "call outside memory"
+        if run.wild:
+            DROPPED.append(f"address {run.wild[0] & M32:08x}")
+        return None if run.wild or run.cpu.misq else got["x"]
+    finally:
+        for f, v in zip(Q.state_flags(), old):
+            f[0] = v
+
+
+def tame(name, addr, size, insns, r, divs, seed):
+    """A state whose float arithmetic runs on garbage, with ordinary numbers in the words it loads as floats
+    instead: (recipe, replay) or None. Left out, such states hid a wrong matrix element (func_00437500)."""
+    loads = {}
+    for pc, op, a in insns:
+        if op in ("lwc1", "lqc2") and (m := re.fullmatch(r"(-?(?:0x)?[0-9A-F]+)\(\$(\d+)\)", a[1])):
+            loads[pc] = (int(m.group(2)), int(m.group(1), 0), 1 if op == "lwc1" else 4)
+    rng = random.Random(seed)
+    for _ in range(3):
+        fix = {}
+
+        class Loads(Steps):
+            def add(self, pc):
+                Steps.add(self, pc)
+                if pc in loads:
+                    b, o, n = loads[pc]
+                    cpu, at = self.run.cpu, self.run.cpu.gpr[loads[pc][0]] + o & 0x1FFFFFFF
+                    for q in range(at, at + 4 * n, 4):
+                        if q >= Q.WRITABLE[-1][1] and q < Q.STACK_LO or any(lo <= q < hi for lo, hi in Q.WRITABLE):   # (no constants)
+                            v = cpu.r32(q)
+                            if v & 0x7FFFFFFF and not 0x35000000 < v & 0x7FFFFFFF < 0x49800000:     # 5e-7 to 1e6
+                                fix.setdefault(("mem", self.run.calls, q, 4), E.f2b(rng.choice((-1, 1)) * rng.uniform(0.05, 8)))
+        replay(name, addr, size, r, divs, steps=Loads)
+        if not fix:
+            return None
+        r = {**r, "patch": {**r.get("patch", {}), **fix}}
+        x = replay(name, addr, size, r, divs)
+        if x and not x[0].cpu.trace.odd:
+            return r, x
+    return None
+
+
+def by_stack_address(name, addr, size, r, divs, ret):
+    """Whether the original itself ends differently with its stack elsewhere: no state of the game"""
+    a, b = replay(name, addr, size, r, divs), replay(name, addr, size, r, divs, low=True)
+    return not a or not b or bool(Q.compare(a[0], b[0], ret))
 
 
 def states(name, need=24, seeds=64):
@@ -350,7 +569,10 @@ def states(name, need=24, seeds=64):
     _, size, insns, _ = A.parse(path)
     addr = int(name[5:], 16)
     Q.ORIG_ADDR[0] = addr
-    out, trace = [], set()
+    out, trace, stale = [], set(), 0
+
+    def covered():
+        return len(trace) / (size // 4)
     for mode, limit in zip(MODES, LIMITS):
         for k in mode:
             _flag(k)[0] = True
@@ -363,7 +585,7 @@ def states(name, need=24, seeds=64):
 
                 def bld(ram, seed=seed):
                     orig = Q.Run(bytearray(ram), addr, size, seed, name)
-                    init = bytes(orig.cpu.ram)           # (with the stack arguments Run wrote)
+                    init = Image(orig.cpu.ram)           # (with the stack arguments Run wrote)
                     orig.cpu.trace = set()
                     got["x"] = (init, orig, record(orig))
                     return orig, types.SimpleNamespace()     # (run_orig sets .force on the draft's run too)
@@ -374,20 +596,46 @@ def states(name, need=24, seeds=64):
                 init, orig, rec = got["x"]
                 if orig.wild or orig.cpu.misq:     # (see record; lq/sq drop a pointer's low bits, ARM faults)
                     continue
-                cpu = orig.cpu
-                out.append(dict(init=init, ints=orig._armcheck_args, his=orig._armcheck_hi, floats=orig._armcheck_fargs,
-                                log=orig.log, calls=rec, sites=dict(orig._armcheck_sites), final=bytes(cpu.ram),
-                                v0=cpu.gpr[2] & M32, f0=cpu.fpr[0] & M32, mode=mode))
-                trace |= cpu.trace
-                if len(out) >= need:
+                new = {pc for pc in orig.cpu.trace if addr <= pc < addr + size} - trace
+                if len(out) >= need and not new:
+                    stale += 1
+                    if stale >= 48:
+                        break
+                    continue
+                out.append(dict(finished(orig, rec, init, mode), ran={pc for pc in orig.cpu.trace if addr <= pc < addr + size}))
+                trace |= new
+                # hand-built states go on while they reach new code; random ones leave that to level 1's
+                if len(out) >= need and (FUZZ[0] or covered() >= GOAL):
                     break
         finally:
             for k in mode:
                 _flag(k)[0] = False
         if len(out) >= need:
             break
-    cover = len({pc for pc in trace if addr <= pc < addr + size}) / (size // 4)
-    return out, insns, cover
+    if FUZZ[0] and out and Q.RECIPES_FOR[0] == name:
+        divs = exact_divisions(insns), float_ops(insns), {pc for pc, op, _ in insns if op[0] == "v" or op == "sqc2"}
+        DROPPED.clear()
+        for r in list(Q.RECIPES):
+            if covered() >= 1 and not r.get("sample"):
+                continue
+            r = unfilled(r)
+            x = replay(name, addr, size, r, divs)
+            if not x:
+                continue
+            if x[0].cpu.trace.odd in ("exponent 255", "float overflow", "vector overflow"):
+                Q.ram_free(x[0])
+                y = tame(name, addr, size, insns, r, divs, len(out))
+                r, x = y or (r, replay(name, addr, size, r, divs))
+                if not x:
+                    continue
+            run, rec, init = x
+            new = {pc for pc in run.cpu.trace if addr <= pc < addr + size} - trace
+            if new or r.get("sample"):
+                out.append(dict(finished(run, rec, init, "PS2 state"), recipe=r, odd=run.cpu.trace.odd,
+                                ran={pc for pc in run.cpu.trace if addr <= pc < addr + size}))
+                trace |= new
+            Q.ram_free(run)
+    return out, insns, covered()
 
 
 # Run.__init__ sets the argument registers from make_state (with mode tweaks);
@@ -397,6 +645,10 @@ _RUN_INIT = Q.Run.__init__
 
 def _run_init(self, *a, **k):
     _RUN_INIT(self, *a, **k)
+    note_args(self)
+
+
+def note_args(self):
     # $a0-$t3, then the EE's stack args (9th+: 8-byte slots from the caller's $sp)
     sp = self.cpu.gpr[29] & M32
     st = [struct.unpack_from("<I", self.cpu.ram, sp + 8 * i)[0] if sp + 8 * i + 4 <= len(self.cpu.ram) else 0
@@ -540,7 +792,7 @@ def same_arg(o, a, fzero=False):
             wi, gi = int.from_bytes(o[3][k:k + 4], "little"), int.from_bytes(a[3][k:k + 4], "little")
             # (a never-set local copied in: both checkers' 0xa5 stack fill, as compare()'s RAM check;
             # func_0015ECAC copies its sp18)
-            if wi != gi and not (floatish(wi) and floatish(gi) and R.feq(wi, gi)) \
+            if wi != gi and not (fzero and floatish(wi) and floatish(gi) and R.feq(wi, gi)) \
                     and not (fzero and {wi, gi} == {0, 0x80000000}) and 0xA5A5A5A5 not in (wi, gi):
                 return False
         return True
@@ -563,7 +815,7 @@ def same_arg(o, a, fzero=False):
                 ab[k:k + 4] = ob[k:k + 4]
             # floats in the object within feq, as everywhere else (func_0022CCCC: last bit)
             wi, gi = int.from_bytes(ob[k:k + 4], "little"), int.from_bytes(ab[k:k + 4], "little")
-            if wi != gi and floatish(wi) and floatish(gi) and R.feq(wi, gi):
+            if fzero and wi != gi and floatish(wi) and floatish(gi) and R.feq(wi, gi):
                 ab[k:k + 4] = ob[k:k + 4]
             # ... and 0.0 against -0.0 in a function with float arithmetic, as in compare()'s RAM check (func_00486E6C)
             if fzero and {wi, gi} == {0, 0x80000000}:
@@ -704,6 +956,9 @@ def _call_args_after(s, i, floats=frozenset()):
     return sum(not isfloat(a) for a in parts)
 
 
+JALR = set()                                   # the checked function's calls through a pointer
+
+
 def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=None, fjunk=None, lits=frozenset(), fzero=False, regs=None, cwords=None):
     if r["status"]:
         what = {1: f"fault at {r['faddr']:08x} (pc {r['fpc']:08x})", 2: "timeout", 3: "too many calls",
@@ -773,6 +1028,12 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             # is one off (func_0017A82C: its $a1 leftover is a native stack address on ARM)
             if x == Q.TGT:
                 continue
+            # the function's own caller's leftover, still in the register: past its own parameters, not passed
+            # by the draft and not read by the callee, as far as that is known (8: a variadic one that saves
+            # them all; func_0021B0A8, func_0015A2D4)
+            if (k < 8 and k >= OWN_INTS[0] and passed and passed[0] < 4 and k >= passed[0] and reads is not None
+                    and (k >= reads[0] or reads[0] >= 8) and (x[1] if isinstance(x, tuple) and x[0] == "heap" else x) == s["ints"][k]):
+                continue
             y = norm_arg(ints[j], dumps[j][0], dumps[j][1], stack_ids)
             # the original logged a plain int (its callee takes one) that happens to fall in
             # RAM, where the ARM side saw a pointer: compare the values (func_003EBC78: n / 1024
@@ -783,7 +1044,7 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
                 if pair.setdefault(x[1], y[1]) != y[1] or rpair.setdefault(y[1], x[1]) != x[1]:
                     return f"call {i} ({pc:08x}): arg {k} is another stack object than the original's ({y[1]} != {x[1]})"
                 y = (y[0], x[1], y[2])
-            if not same_arg(x, y, fzero):
+            if not same_arg(Q.sized(o[0], k, x), Q.sized(o[0], k, y), fzero):
                 if passed and passed[0] < 4 and k >= passed[0]:
                     return f"call {i} ({pc:08x}): arg {k} not passed (the callee reads {reads[0] if reads else '?'}): {str(y)[:40]} != {str(x)[:60]}"
                 if isinstance(x, tuple) and isinstance(y, tuple) and len(x) == len(y) == 4 and x[0] == y[0] == "heap":
@@ -800,7 +1061,9 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             # func_0051A720, which reads $f12-$f15 only in other modes)
             if fjunk is not None and k in fjunk:
                 continue
-            if passed and unknown and k >= passed[1]:
+            # (nor one a call through a pointer doesn't hand over, when a state put a function with a float
+            # argument in that slot: func_002BA0E4's getter)
+            if passed and (unknown or s.get("sites", {}).get(i) in JALR) and k >= passed[1]:
                 continue
             if not R.feq(x, fl[k]):
                 return f"call {i} ({pc:08x}): float arg {k} {E.b2f(fl[k])} != {E.b2f(x)}"
@@ -821,7 +1084,7 @@ def compare(s, r, ret, skip=frozenset(), written=None, parity=None, per_site=Non
             w, g = want[k:k + 4], got[k:k + 4]
             if w != g and o + k not in skip:
                 wi, gi = int.from_bytes(w, "little"), int.from_bytes(g, "little")
-                if floatish(wi) and floatish(gi) and R.feq(wi, gi):
+                if fzero and floatish(wi) and floatish(gi) and R.feq(wi, gi):
                     continue
                 # 0.0 against -0.0 where the function does float arithmetic: the sign of a zero sum
                 # depends on the rounding mode (EE: toward zero). The PS2 check compared the word exactly.
@@ -927,17 +1190,29 @@ def _check(name, cpp, need=24):
     if re.search(r"\bvirtual\b", re.sub(r"/\*.*?\*/|//[^\n]*", "", portvirt.port(cpp), flags=re.S)) and (VCALL_RE.search(own) or re.search(r"->\s*\w+\s*\(|\bdelete\b", own)):
         # a class with virtuals that tools/portvirt.py can't give its gcc 2.9 layout on ARM
         return "unsupported", "C++ virtual call through a class tools/portvirt.py doesn't convert"
-    sts, insns, cover = states(name, need)
-    if not sts:
-        return "unsupported", "the original finished no state"
+    _, size, insns, _ = A.parse(glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0])
+    addr, excused, unlike = int(name[5:], 16), [], 0
     ret = Q.own_returns(name, target_text(name, cpp), insns)
     # declared void and no caller uses a result: what's left in $v0 is incidental (func_003C9804's
     # last unaligned load of its value), not a return value the port must reproduce
     if re.search(rf'^extern "C"\s+void\s+{name}\s*\(', target_text(name, cpp), re.M) and not result_used(name):
         ret = set()
+    if FUZZ[0] and Q.RECIPES_FOR[0] != name:
+        Q.check(name, cpp[len(WHOLE):] if cpp.startswith(WHOLE) else cpp)        # its states: level 1 not run yet
+        Q.ORIG_ADDR[0] = int(name[5:], 16)
+    WIDE.clear()
+    WIDE.update(callee_words(cpp))
+    sts, insns, cover = states(name, need)
+    if not sts:
+        return "unsupported", "the original finished no state"
     per_site = site_arities(name, cpp, insns)
     fjunk = float_junk(name, insns)
-    fzero = any(re.match(r"(add|sub|mul|neg|div)a?\.s$|m(add|sub)a?\.s$|v(add|sub|mul|madd|msub)", op) for _, op, _ in insns)
+    JALR.clear()
+    JALR.update(pc for pc, op, _ in insns if op == "jalr")
+    # float arithmetic: only then may a word differ by rounding. Elsewhere two integers a unit apart that
+    # look like floats are two integers (func_003D2310: a dropped `count++` passed)
+    fzero = any(re.match(r"(add|sub|mul|neg|div|r?sqrt)a?\.s$|m(add|sub)a?\.s$|cvt\.|v(add|sub|mul|madd|msub|opm|div|r?sqrt|[if]to)", op)
+                for _, op, _ in insns)
     lits = frozenset(re.findall(r'"((?:[^"\\]|\\.)*)"', target_text(name, cpp)))
     base, base_path = base_image()
     with tempfile.TemporaryDirectory() as wd:
@@ -959,8 +1234,22 @@ def _check(name, cpp, need=24):
         own = target_text(name, cpp)
         why = compare(s, x, ret, ignored(own), written_regs(insns), pointer_arity(own), per_site, fjunk, lits, fzero, regs, cwords)
         if why:
+            # (eqcheck.OUT_PARAMS fills up to 6 words past a cleared local, which may be all there is of it:
+            # func_003B8568. Level 1 compared that object)
+            odd = s.get("odd")
+            if odd == "call outside memory" and not why.startswith("arm: fault"):
+                odd = None                         # (that only explains a crash: the call went into the harness)
+            past = "recipe" in s and s["recipe"]["flags"][-1] and "('stack'" in why
+            if "recipe" in s and (past or odd or by_stack_address(name, addr, size, s["recipe"], ({}, {}), ret)):
+                excused.append(i)
+                unlike += bool(past and not odd)
+                continue
             return "fail", f"state {i} {s['mode']}: {why}"
-    return "pass", f"arm {len(sts)}/{len(sts)} states, cover {cover:.2f}"
+    LAST_RAN[0] = set().union(*(s["ran"] for i, s in enumerate(sts) if i not in excused))
+    cover = len(LAST_RAN[0]) / (size // 4)
+    n = len(sts) - len(excused)
+    return "pass", f"arm {n}/{n} states, cover {cover:.2f}" + (
+        f" ({len(excused) - unlike} impossible states left out" + (f", {unlike} more over a stack object" if unlike else "") + ")" if excused else "")
 
 
 if __name__ == "__main__":
