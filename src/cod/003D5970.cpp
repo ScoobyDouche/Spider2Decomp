@@ -2044,7 +2044,117 @@ extern "C" u32 func_003D9280(int param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D9280);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+typedef struct { u64 from; f32 most; } Limit_003D92B0;
+typedef struct { u32 hash; char text[28]; } Name_003D92B0;
+extern "C" u8 *func_0051E42C__003D92B0(void *, s32) __asm__("func_0051E42C");
+extern "C" s32 func_0058B900__003D92B0(s32) __asm__("func_0058B900");
+extern "C" s32 func_0058B948__003D92B0(s32) __asm__("func_0058B948");
+extern "C" void *func_0058BBD4__003D92B0(void *, s32, u32) __asm__("func_0058BBD4");
+extern "C" char *func_0058C688__003D92B0(char *, const char *, u32) __asm__("func_0058C688");
+extern "C" char *func_0058F980__003D92B0(char *) __asm__("func_0058F980");
+extern "C" char *func_0058FB40__003D92B0(char *) __asm__("func_0058FB40");
+extern "C" u32 D_005E54E0__003D92B0[] __asm__("D_005E54E0");
+extern "C" u8 *D_005F2C68__003D92B0 __asm__("D_005F2C68");
+static inline u64 now_003D92B0() {
+    u8 *c = D_005F2C68__003D92B0;
+    u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) += 1;
+    *(u32 *)(c + 8) = t;
+    return *(u64 *)(c + 8) >> 16;
+}
+static inline s32 late_003D92B0(Limit_003D92B0 *limit) {
+    return limit->most <= (f32)(s32)(now_003D92B0() - limit->from) * 0.0002222222247f;
+}
+/* the picture of that name, or 0 */
+static inline u8 *find_003D92B0(Name_003D92B0 *key, char *name) {
+    s32 i;
+    char *c;
+    for (i = 3; i >= 0; i--) ((u64 *)key)[i] = 0;
+    for (c = name; *c != 0; c++) {
+        u32 h = key->hash << 5 | key->hash >> 27;
+        key->hash = func_0058B900__003D92B0(*c) ? h ^ func_0058B948__003D92B0(*c) : h ^ *c;
+    }
+    func_0058C688__003D92B0(key->text, name, 0x1B);
+    func_0058F980__003D92B0(key->text);
+    return func_0051E42C__003D92B0(key, 1);
+}
+/* look up the pictures a list of roofs needs, a few at a time; 1: go on later */
+extern "C" s32 func_003D92B0(u8 *file, u8 *data, s32 *out, u32 id, s32 *state) {
+    struct { char name[256]; Name_003D92B0 key; } f __attribute__((aligned(16)));
+    u32 i;
+    if (state[0] == 2) return 0;
+    if (state[0] == 0) {
+        s32 at;
+        state[0] = 1;
+        at = ((s32)(data + ((file[5] << 8 | file[4]) << 5) + 0x13) & -4);
+        M2C_UNALIGNED32(*(s32 *)file) = at + M2C_UNALIGNED32(*(s32 *)file);
+        state[2] = at;
+        state[5] = M2C_UNALIGNED32(*(s32 *)(file + 0xC));
+        state[3] = 0;
+        for (i = 0; i < D_005E54E0__003D92B0[0]; i++)
+            if (D_005E54E0__003D92B0[i + 1] == id) { state[3] = 1; break; }
+        state[4] = 0;
+    }
+    while ((u32)state[4] < (u32)M2C_UNALIGNED32(*(s32 *)(file + 8))) {
+        u8 *e = (u8 *)(state[2] + state[4] * 0x34), *src, *p, *it;
+        u32 k = *(u16 *)(e + 0x12);
+        s32 n;
+        if (state[3] != 0) e[1] = 0xFF;
+        src = file + k * 32 + 0x10;
+        if (e[0x22] == 0) *(u8 **)(e + 0x10) = func_0051E42C__003D92B0(src, 1);
+        if (*(s32 *)(e + 0x14) != 0) {
+            f.name[0] = 'R';
+            f.name[1] = 'O';
+            f.name[2] = 'O';
+            f.name[3] = 'F';
+            f.name[4] = 0;
+            func_0058BBD4__003D92B0(f.name + 5, 0, 0xFB);
+            f.name[4] = src[7];
+            f.name[5] = 0;
+            n = 5;
+            if ((u32)(src[8] - '0') < 10) {
+                f.name[5] = src[8];
+                f.name[6] = 0;
+                n = 6;
+                p = src + 9;
+                if (*p == 'X' || *p == 'x') {
+                    p++;
+                    while ((u32)(*p - '0') < 10) p++;
+                }
+                if (*p == 'A' || *p == 'a' || *p == 'B' || *p == 'b') {
+                    f.name[6] = *p;
+                    f.name[7] = 0;
+                    n = 7;
+                }
+            }
+            f.name[n] = '0';
+            f.name[n + 1] = '0';
+            f.name[n + 2] = '0';
+            f.name[n + 3] = 0;
+            it = find_003D92B0(&f.key, f.name);
+            if (it == 0) {
+                func_0058FB40__003D92B0(f.name);
+                it = find_003D92B0(&f.key, f.name);
+            }
+            if (it == 0) {
+                func_0058F980__003D92B0(f.name);
+                it = find_003D92B0(&f.key, f.name);
+            }
+            *(s32 *)(it + 4) |= 0x2000000;
+            *(u8 **)(e + 0x14) = it;
+        }
+        if (*(Limit_003D92B0 **)(state + 1) != 0 && late_003D92B0(*(Limit_003D92B0 **)(state + 1))) { state[4]++; return 1; }
+        state[4]++;
+    }
+    *out = state[5];
+    state[0] = 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003D92B0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.92 (structured inputs) */

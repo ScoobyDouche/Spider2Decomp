@@ -1666,4 +1666,89 @@ extern "C" s32 func_004348F4(s32 param_1,s32 param_2,void *param_3,s32 param_4,s
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_004348F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.96; arm 24/24 states, cover 0.89 (structured inputs) */
+static inline f32 dot_004349A0(f32 *a, f32 *b) { return (a[0] * b[0] + a[1] * b[1]) + a[2] * b[2]; }
+/* where two lines, a to b and c to d, come closest: nothing if that is behind `side` or farther than allowed */
+extern "C" s32 func_004349A0(f32 *a, f32 *b, f32 *c, f32 *d, f32 *side, f32 *at, f32 *apart, f32 most) {
+    f32 u[4], v[4], w[4], gap[4], uu, uv, vv, uw, vw, det, s, t, n;
+    s32 k;
+    for (k = 0; k < 4; k++) { u[k] = b[k] - a[k]; w[k] = a[k] - c[k]; v[k] = c[k] - d[k]; }
+    uu = dot_004349A0(u, u);
+    uv = dot_004349A0(u, v);
+    vv = dot_004349A0(v, v);
+    uw = dot_004349A0(w, u);
+    det = __builtin_fabsf(uu * vv - uv * uv);
+    s = 0.0f;
+    t = 0.0f;
+    if (9.999999747e-05f <= det) {
+        f32 sn, tn;
+        vw = dot_004349A0(w, v);
+        tn = uv * uw - uu * vw;
+        sn = uv * vw - vv * uw;
+        if (0.0f <= sn && sn <= det && 0.0f <= tn && tn <= det) {
+            n = 1.0f / det;
+            t = tn * n;
+            s = sn * n;
+            goto found;
+        }
+        if (0.0f <= sn && sn <= det) {
+            if (0.0f <= tn) { t = 1.0f; n = uv + uw; } else n = uw;
+            goto on_s;
+        }
+        if (0.0f <= sn) {
+            if (0.0f <= tn) {
+                if (det < tn) {
+                    n = uv + uw;
+                    if (-n <= uu) {
+                        t = 1.0f;
+                        if (!(0.0f <= n)) s = -n / uu;
+                        goto found;
+                    }
+                }
+            } else if (-uw < uu) {
+                if (!(0.0f <= uw)) s = -uw / uu;
+                goto found;
+            }
+            s = 1.0f;
+            n = uv + vw;
+        } else {
+            if (0.0f <= tn) {
+                if (det < tn && uv + uw < 0.0f) { t = 1.0f; n = uv + uw; goto on_s; }
+            } else if (uw < 0.0f) { n = uw; goto on_s; }
+            n = vw;
+        }
+        if (!(0.0f <= n)) {                              /* along the second line */
+            n = -n;
+            t = vv <= n ? 1.0f : n / vv;
+        }
+        goto found;
+    on_s:                                                /* along the first line */
+        if (!(0.0f <= n)) {
+            n = -n;
+            s = uu <= n ? 1.0f : n / uu;
+        }
+    } else if (0.0f < uv) {                              /* side by side */
+        if (!(0.0f <= uw)) {
+            if (-uw <= uu) s = -uw / uu;
+            else {
+                s = 1.0f;
+                n = -(uu + uw);
+                t = uv <= n ? 1.0f : n / uv;
+            }
+        }
+    } else if (uu <= -uw) s = 1.0f;
+    else if (uw <= 0.0f) s = -uw / uu;
+    else t = -uv <= uw ? 1.0f : -uw / uv;
+found:
+    for (k = 0; k < 4; k++) gap[k] = (w[k] + u[k] * s) + v[k] * t;
+    if (dot_004349A0(gap, side) < 9.999999747e-05f) return 0;
+    if (most <= dot_004349A0(gap, gap)) return 0;
+    for (k = 0; k < 4; k++) apart[k] = gap[k];
+    for (k = 0; k < 4; k++) gap[k] = c[k] - v[k] * t;
+    for (k = 0; k < 4; k++) at[k] = gap[k];
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00432848", func_004349A0);
+#endif
