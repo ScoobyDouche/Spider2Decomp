@@ -227,6 +227,12 @@ def text_section_sizes(objs):
     return sizes
 
 
+def still_asm(obj, name):
+    """Is this function the game's asm (asm_in_own_section) in this build?"""
+    src = ROOT / obj.replace("build/nm/src/", "build/nm/mod/src/").replace(".o", ".cpp")
+    return src.exists() and f"build/nm/asm/{name}.s" in src.read_text()
+
+
 def pin_functions(ld, objs, old_syms, keep=frozenset()):
     """Each X.o(.text*) of a C++ object becomes its functions' sections, each at
     its original address. One that outgrew its original slot (equivalent C++ is
@@ -253,7 +259,9 @@ def pin_functions(ld, objs, old_syms, keep=frozenset()):
             a = old_at.get(sym)
             if a is not None and a >= base:
                 nxt = starts[bisect.bisect_right(starts, a)] if bisect.bisect_right(starts, a) < len(starts) else None
-                if nxt is not None and sizes[spec][0] > nxt - a and spec not in keep:
+                # (still the game's asm: it fits, whatever data label lies inside it, and that data keeps its
+                # alignment: func_00580F08 ends in a quad that func_00580E18 loads with lq)
+                if nxt is not None and sizes[spec][0] > nxt - a and spec not in keep and not still_asm(obj, sym):
                     over[spec] = sizes[spec]
                     continue
                 out.append(f"{ind}. = MAX(., 0x{a - base:X});")
