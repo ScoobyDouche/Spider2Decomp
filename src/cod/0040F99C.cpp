@@ -1,7 +1,22 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.47 (by hand: the endless loop, given an exit for the test, and the handler behind it were compared one after the other; on ARM only the loop, the handler was compiled)
+ */
+extern "C" u8 D_00666AA0__0040F99C[] __asm__("D_00666AA0");
+/* stop here for good: what was printed stays on the screen */
+extern "C" void func_0040F99C(void) {
+    for (;;) ;
+}
+/* the TLB exception handler (kept behind it in the game: func_0040FBD4 installs it) */
+extern "C" void tlb_changed__0040F99C(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) __asm__("D_0040F9DC");
+extern "C" void tlb_changed__0040F99C(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    ((void (*)(void *, s32, s32, s32, s32, s32, s32))func_0040F99C)(D_00666AA0__0040F99C, a, b, c, d, e, f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_0040F99C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
