@@ -1,7 +1,95 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 108/108 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+typedef struct { s32 w[4]; } Text_0038ACC4;
+extern "C" void func_0030AD58__0038ACC4(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_0033D2E8__0038ACC4(u8 *) __asm__("func_0033D2E8");
+extern "C" void func_003847B8__0038ACC4(u8 *, f32, f32) __asm__("func_003847B8");
+extern "C" void func_00384AAC__0038ACC4(u8 *, s32) __asm__("func_00384AAC");
+extern "C" void func_00384AC4__0038ACC4(u8 *, s32, s32) __asm__("func_00384AC4");
+extern "C" u8 *func_0038A2E8__0038ACC4(u8 *) __asm__("func_0038A2E8");
+extern "C" void func_0038A3A8__0038ACC4(f32 *, u8 *) __asm__("func_0038A3A8");
+extern "C" s32 func_0038A578__0038ACC4(u8 *) __asm__("func_0038A578");
+extern "C" s32 func_0038A5E8__0038ACC4(u8 *) __asm__("func_0038A5E8");
+extern "C" s32 func_0038AB88__0038ACC4(f32 *, f32 *) __asm__("func_0038AB88");
+extern "C" void func_0038B1D0__0038ACC4(f32 *, f32 *, s32, f32 *, s32 *) __asm__("func_0038B1D0");
+extern "C" s32 func_0038E724__0038ACC4(void *, void *, u8 **) __asm__("func_0038E724");
+extern "C" u8 *func_003A7590__0038ACC4(u8 *, s32) __asm__("func_003A7590");
+extern "C" void func_003FCFB8__0038ACC4(char *, s32, const char *, ...) __asm__("func_003FCFB8");
+extern "C" void func_00457AB0__0038ACC4(Text_0038ACC4 *, char *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457CF8__0038ACC4(Text_0038ACC4 *, Text_0038ACC4 *) __asm__("func_00457CF8");
+extern "C" void func_00457DD0__0038ACC4(Text_0038ACC4 *, s32) __asm__("func_00457DD0");
+extern "C" u32 D_005E228C__0038ACC4 __asm__("D_005E228C");
+extern "C" u8 *D_005E2710__0038ACC4 __asm__("D_005E2710");
+static inline f32 *place_0038ACC4(u8 *n) {
+    if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__0038ACC4(n);
+    return *(f32 **)(n + 0x30);
+}
+/* the marks on the screen for things far away: where, how far, and (one of them each time) whether it is in sight */
+extern "C" void func_0038ACC4(u8 *self) {
+    struct { f32 eye[4], at[4], spot[4], to[4], from[4], x[4], y[4], z[4]; char text[32]; Text_0038ACC4 a, b; u8 *who; s32 edge; } f __attribute__((aligned(16)));
+    u32 n = 0;
+    u8 *it;
+    if (*(u32 *)(self + 8) < D_005E228C__0038ACC4) D_005E228C__0038ACC4 = 0;
+    for (it = *(u8 **)(*(u8 **)(self + 4) + 8); it != *(u8 **)(self + 4); it = func_0033D2E8__0038ACC4(it), n++) {
+        u8 *mark, *me, *vt, *o;
+        f32 *m;
+        s32 t, i;
+        f.who = 0;
+        if (func_0038E724__0038ACC4(self + 0x10, it + 0x14, &f.who) == 0) continue;
+        mark = *(u8 **)(f.who + 0x18);
+        if (func_0038A2E8__0038ACC4(f.who) == 0 || func_0038A5E8__0038ACC4(f.who) == 0) {
+            if (D_005E228C__0038ACC4 == n) D_005E228C__0038ACC4 = n + 1;     /* nothing to look at: the next one's turn */
+            continue;
+        }
+        m = place_0038ACC4(func_003A7590__0038ACC4(D_005E2710__0038ACC4, 0));
+        for (i = 0; i < 3; i++) f.eye[i] = m[12 + i];
+        m = place_0038ACC4(func_0038A2E8__0038ACC4(f.who));
+        func_0038A3A8__0038ACC4(f.spot, f.who);
+        for (i = 0; i < 3; i++) f.at[i] = m[12 + i] + f.spot[i];
+        if (D_005E228C__0038ACC4 == n) func_00384AAC__0038ACC4(mark, func_0038AB88__0038ACC4(f.eye, f.at) ? 1 : 0);
+        for (i = 0; i < 3; i++) { f.to[i] = f.at[i]; f.from[i] = f.eye[i]; }
+        o = func_0038A2E8__0038ACC4(f.who);
+        func_0038B1D0__0038ACC4(f.spot, f.to, *(s32 *)(o + 0x38), f.from, &f.edge);
+        me = D_005E2710__0038ACC4;
+        for (i = 0; i < 3; i++) f.to[i] = f.at[i] - f.eye[i];
+        m = place_0038ACC4(func_003A7590__0038ACC4(me, 0));
+        for (i = 0; i < 3; i++) f.x[i] = m[i];
+        m = place_0038ACC4(*(u8 **)(D_005E2710__0038ACC4 + 0x1C8));
+        for (i = 0; i < 3; i++) f.y[i] = m[4 + i];
+        f.z[0] = f.x[1] * f.y[2] - f.x[2] * f.y[1];
+        f.z[1] = f.x[2] * f.y[0] - f.x[0] * f.y[2];
+        f.z[2] = f.x[0] * f.y[1] - f.x[1] * f.y[0];
+        func_00384AC4__0038ACC4(mark, (f.to[0] * f.z[0] + f.to[1] * f.z[1]) + f.to[2] * f.z[2] < 0.0f, f.edge);
+        func_003847B8__0038ACC4(mark, f.spot[0], f.spot[1]);
+        t = func_0038A578__0038ACC4(f.who);
+        o = *(u8 **)mark;
+        vt = *(u8 **)(o + 0x4C);
+        (*(void (**)(u8 *, s32))(vt + 0x1E4))(o + *(s16 *)(vt + 0x1E0), t);
+        if (func_0038A578__0038ACC4(f.who)) {
+            f32 *c, x, y, z, far;
+            m = place_0038ACC4(func_0038A2E8__0038ACC4(f.who));
+            c = place_0038ACC4(*(u8 **)(D_005E2710__0038ACC4 + 0x1C8));
+            x = m[12] - c[12];
+            y = m[13] - c[13];
+            z = m[14] - c[14];
+            far = EE_SQRT((x * x + y * y) + z * z);
+            func_003FCFB8__0038ACC4(f.text, 0x20, "%d.%d", (s32)far, (s32)(far * 10.0f) % 10);
+            func_00457AB0__0038ACC4(&f.a, f.text, -1);
+            func_00457CF8__0038ACC4(&f.b, &f.a);
+            o = *(u8 **)mark;
+            vt = *(u8 **)(o + 0x4C);
+            (*(void (**)(u8 *, Text_0038ACC4 *))(vt + 0xF4))(o + *(s16 *)(vt + 0xF0), &f.b);
+            func_00457DD0__0038ACC4(&f.a, 2);
+        }
+    }
+    D_005E228C__0038ACC4++;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038ACC4", func_0038ACC4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.98; ARM 24/24 states, cover 0.88 */
