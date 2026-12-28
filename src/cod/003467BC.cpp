@@ -1317,7 +1317,163 @@ extern "C" u32 func_00348190(u32 rgba, u32 argb) {
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348190);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void func_0034675C__00348238(void *) __asm__("func_0034675C");
+extern "C" void func_003467BC__00348238(void *, void *, void *, void *) __asm__("func_003467BC");
+extern "C" void func_003468F4__00348238(void *, void *) __asm__("func_003468F4");
+extern "C" s32 func_00348190__00348238(s32, s32) __asm__("func_00348190");
+extern "C" void func_0034A4B0__00348238(void *, void *) __asm__("func_0034A4B0");
+extern "C" void func_0034A5A0__00348238(void *, void *) __asm__("func_0034A5A0");
+extern "C" s32 func_0034AAAC__00348238(void *, void *) __asm__("func_0034AAAC");
+extern "C" s32 func_0034AB28__00348238(void *, void *) __asm__("func_0034AB28");
+extern "C" void func_0034AB54__00348238(void *, void *, void *) __asm__("func_0034AB54");
+extern "C" void func_0034ABBC__00348238(void *, void *, void *) __asm__("func_0034ABBC");
+extern "C" void *func_003C7EC8__00348238(s32) __asm__("func_003C7EC8");
+extern "C" void func_003C7F0C__00348238(void *) __asm__("func_003C7F0C");
+extern "C" void func_005146B8__00348238(s32) __asm__("func_005146B8");
+extern "C" s32 D_00608318__00348238 __asm__("D_00608318");
+extern "C" f32 D_00651E2C__00348238 __asm__("D_00651E2C");
+extern "C" f32 D_00651E30__00348238 __asm__("D_00651E30");
+struct Vec_00348238 { f32 x, y, z; };
+struct Pair_00348238 { f32 u, v; };
+struct Quad_00348238 { Vec_00348238 pos[4]; f32 extra[4]; s32 body[25]; u8 flag; u8 pad[3]; };
+struct Quads_00348238 { Quad_00348238 *at; u16 count; };
+struct Scene_00348238 { Vec_00348238 pos[4]; Vec_00348238 raw[4]; Pair_00348238 uv[4]; s32 colour[4]; s32 corner[4]; f32 m[16]; f32 low[8]; Quad_00348238 quad; };
+static inline void copy_00348238(Quad_00348238 *d, Quad_00348238 *s)
+{
+ s32 i;
+ for (i = 0; i < 4; i++)
+  d->pos[i] = s->pos[i];
+ for (i = 0; i < 4; i++)
+  d->extra[i] = s->extra[i];
+ for (i = 0; i < 25; i++)
+  d->body[i] = s->body[i];
+ d->flag = s->flag;
+}
+static inline void append_00348238(Quads_00348238 *list, Quad_00348238 *quad)
+{
+ s32 n = list->count;
+ s32 i;
+ s32 *mem = (s32 *)func_003C7EC8__00348238((n + 1) * 0xA8 + 0x10);
+ *mem = n + 1;
+ Quad_00348238 *fresh = (Quad_00348238 *)(mem + 4);
+ for (i = 0; i <= n; i++)
+  func_0034675C__00348238(&fresh[i]);
+ if (list->at != 0) {
+  for (i = 0; i < list->count; i++)
+   copy_00348238(&fresh[i], &list->at[i]);
+  if (list->at != 0)
+   func_003C7F0C__00348238((u8 *)list->at - 0x10);
+ }
+ list->at = fresh;
+ list->count = list->count + 1;
+ copy_00348238(&fresh[list->count - 1], quad);
+}
+/* the triangle pair's four corners: the first triangle starting at the corner the second lacks, then the second's own */
+static inline void corners_00348238(s32 *q, s16 *t)
+{
+ for (s32 j = 0; j < 3; j++) {
+  s32 v = t[j];
+  if (v != t[3] && v != t[4] && v != t[5]) {
+   q[0] = v;
+   q[1] = t[(j + 1) % 3];
+   q[2] = t[(j + 2) % 3];
+  }
+  v = t[3 + j];
+  if (v != t[0] && v != t[1] && v != t[2])
+   q[3] = v;
+ }
+}
+extern "C" void func_00348238(void *arg0, void *arg1, void *text, void *cursor, void *arg4)
+{
+ Scene_00348238 s;
+ s32 *q = s.corner;
+ f32 *m = s.m;
+ f32 *low = s.low;
+ u8 *self = (u8 *)arg0;
+ s32 i;
+ s32 k;
+ u8 *item = (u8 *)arg1 + func_0034AB28__00348238(text, cursor) * 16;
+ s32 count = func_0034AB28__00348238(text, cursor);
+ Vec_00348238 *verts = (Vec_00348238 *)func_003C7EC8__00348238(count * 12);
+ s32 *colours = (s32 *)func_003C7EC8__00348238(count * 4);
+ for (i = 0; i < count; i++)
+  colours[i] = 0;
+ Pair_00348238 *uvs = (Pair_00348238 *)func_003C7EC8__00348238(count * 8);
+ for (i = 0; i < count; i++) {
+  func_0034AB54__00348238(&verts[i], text, cursor);
+  colours[i] = func_0034AAAC__00348238(text, cursor);
+  colours[i] = func_00348190__00348238(colours[i], *(s32 *)(item + 8));
+  func_0034ABBC__00348238(&uvs[i], text, cursor);
+ }
+ func_0034AB28__00348238(text, cursor);
+ s32 total = func_0034AB28__00348238(text, cursor);
+ s16 *index = (s16 *)func_003C7EC8__00348238(total * 2);
+ for (i = 0; i < total; i++)
+  index[i] = func_0034AB28__00348238(text, cursor);
+ for (k = 0; k < 4; k++)
+  s.colour[k] = 0;
+ for (i = 0; i < 16; i++)
+  m[i] = ((f32 *)arg4)[i];
+ for (i = 0; i < total / 6; i++) {
+  corners_00348238(q, index + i * 6);
+  for (k = 0; k < 4; k++) {
+   Vec_00348238 *v = &verts[q[k]];
+   s.raw[k] = *v;
+   f32 w = m[3] * v->x + m[7] * v->y + m[11] * v->z + m[15];
+   if (w != 0.0f)
+    w = EE_DIV(D_00651E2C__00348238, w);
+   low[0] = (m[0] * v->x + m[4] * v->y + m[8] * v->z + m[12]) * w;
+   low[1] = (m[1] * v->x + m[5] * v->y + m[9] * v->z + m[13]) * w;
+   low[2] = (m[2] * v->x + m[6] * v->y + m[10] * v->z + m[14]) * w;
+   s.pos[k].x = low[4] = low[0];
+   s.pos[k].y = low[5] = low[1];
+   s.pos[k].z = low[6] = low[2];
+   s.uv[k] = uvs[q[k]];
+   s.colour[k] = colours[q[k]];
+  }
+  func_0034675C__00348238(&s.quad);
+  func_003467BC__00348238(&s.quad, s.pos, s.uv, s.colour);
+  func_003468F4__00348238(&s.quad, s.raw);
+  append_00348238((Quads_00348238 *)(self + 0x5C), &s.quad);
+ }
+ s32 flags = 0;
+ if (*(s8 *)(item + 0xD) != 0)
+  flags = 2;
+ if (*(s8 *)(item + 0xE) == 0)
+  flags |= 0x40;
+ if (*(s8 *)(item + 0xF) == 0)
+  flags |= 0x80;
+ if (*(s32 *)item != 0 && *(s8 *)(item + 0xC) != 0) {
+  u8 *vt = *(u8 **)(self + 0x4C);
+  ((void (*)(void *, s32))*(u32 *)(vt + 0xE4))(self + *(s16 *)(vt + 0xE0), *(s32 *)item);
+  if (D_00608318__00348238 != 0)
+   func_005146B8__00348238(*(s32 *)item);
+ }
+ if (flags != 0) {
+  u8 *vt = *(u8 **)(self + 0x4C);
+  ((void (*)(void *, s32))*(u32 *)(vt + 0xEC))(self + *(s16 *)(vt + 0xE8), flags);
+ }
+ if (verts != 0)
+  func_003C7F0C__00348238(verts);
+ if (uvs != 0)
+  func_003C7F0C__00348238(uvs);
+ if (colours != 0)
+  func_003C7F0C__00348238(colours);
+ if (index != 0)
+  func_003C7F0C__00348238(index);
+ f32 *high = (f32 *)&s.quad + 8;
+ func_0034A5A0__00348238(low, self);
+ func_0034A4B0__00348238(high, self);
+ f32 half = D_00651E30__00348238;
+ f32 y = (high[1] - low[1]) * half + low[1];
+ *(f32 *)(self + 0x54) = (high[0] - low[0]) * half + low[0];
+ *(f32 *)(self + 0x58) = y;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003467BC", func_00348238);
+#endif
 
 /* m2c --context */
 extern "C" void func_00348D34(void *arg0, f32 fparg0) {
