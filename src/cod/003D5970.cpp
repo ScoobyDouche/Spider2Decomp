@@ -2417,7 +2417,279 @@ extern "C" void *func_003DA044(void *out, void *vec)
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003DA044);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.89; arm 24/24 states, cover 0.85 (structured inputs) */
+extern "C" void func_001395AC__003DA318(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003DA318(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__003DA318(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__003DA318(void *, s32) __asm__("func_003C7EF0");
+extern "C" s32 *func_003D9F68__003DA318(void *, void *, void *) __asm__("func_003D9F68");
+extern "C" s32 func_003DA044__003DA318(void *, void *) __asm__("func_003DA044");
+extern "C" u8 D_006631A0__003DA318[] __asm__("D_006631A0");
+extern "C" u8 D_006631C0__003DA318[] __asm__("D_006631C0");
+
+extern "C" s32 *func_003DA318(void *self, void *arg1, void *arg2)
+{
+    u32 storage[0x2C];
+    u8 *frame = (u8 *)storage;
+    u8 *arena = (u8 *)arg1;
+    u8 *input = (u8 *)arg2;
+    u8 *result;
+    u32 index = 0;
+    u32 count;
+    s32 k;
+
+    *(u8 **)(frame + 0x8C) = input;
+    *(u8 **)(frame + 0x88) = arena;
+
+    func_003DA044__003DA318(frame, input);
+
+    input = *(u8 **)(frame + 0x8C);
+    count = (u32)((s32)((*(u32 *)(input + 4) - *(u32 *)input) * 0xB6DB6DB7U) >> 2);
+
+    *(u32 *)(frame + 0x20) = 0;
+    *(u32 *)(frame + 0x24) = 0;
+    *(u32 *)(frame + 0x2C) = 0;
+    *(u32 *)(frame + 0x40) = 0;
+    *(u8 **)(frame + 0xA8) = frame + 0x60;
+    *(u32 *)(frame + 0x44) = 0;
+    *(u32 *)(frame + 0x4C) = 0;
+    *(u32 *)(frame + 0x50) = 0;
+    *(u32 *)(frame + 0x54) = 0;
+    *(u32 *)(frame + 0x5C) = 0;
+
+    if (count)
+    {
+        *(u8 **)(frame + 0x90) = frame + 0x70;
+        *(u8 **)(frame + 0x94) = frame + 0x74;
+        *(u8 **)(frame + 0x98) = frame + 0x78;
+        *(u8 **)(frame + 0xA0) = frame + 0x80;
+        *(u8 **)(frame + 0x9C) = frame + 0x7C;
+        *(u8 **)(frame + 0xA4) = frame + 0x84;
+
+        do
+        {
+            u8 *item = *(u8 **)input + index * 0x1C;
+            u32 axis = *(u32 *)(frame + 4) << 2;
+            f32 plane = *(f32 *)frame;
+            u8 *vec;
+            u32 slot;
+            u8 *finish;
+            u8 *dst;
+            u8 *buffer;
+            u32 capacity;
+            u32 copies;
+            s32 growing;
+
+            if (*(f32 *)(item + 0x10 + axis) <= plane)
+            {
+                vec = frame + 0x20;
+                slot = 0;
+            }
+            else if (plane <= *(f32 *)(item + 4 + axis))
+            {
+                vec = frame + 0x40;
+                slot = 8;
+            }
+            else
+            {
+                vec = frame + 0x50;
+                slot = 0x10;
+            }
+
+            finish = *(u8 **)(vec + 4);
+            growing = finish == *(u8 **)(vec + 0x0C);
+
+            if (growing)
+            {
+                u32 length;
+                u32 bytes;
+                u8 *src;
+
+                *(u32 *)(frame + 0x74 + slot) = 1;
+                length = (u32)((s32)(((u32)finish - *(u32 *)vec) * 0xB6DB6DB7U) >> 2);
+                *(u32 *)(frame + 0x70 + slot) = length;
+
+                capacity = length + (length ? length : 1U);
+                bytes = capacity * 0x1C;
+
+                if (!capacity)
+                    buffer = 0;
+                else if (bytes <= 0x80)
+                    buffer = (u8 *)func_00139810__003DA318(bytes);
+                else
+                    buffer = (u8 *)func_003C7EA0__003DA318(bytes);
+
+                src = *(u8 **)vec;
+                dst = buffer;
+                ++index;
+
+                while (src != finish)
+                {
+                    if (dst)
+                    {
+                        *(s32 *)(dst + 0x00) = *(s32 *)(src + 0x00);
+                        *(f32 *)(dst + 0x04) = *(f32 *)(src + 0x04);
+                        *(f32 *)(dst + 0x08) = *(f32 *)(src + 0x08);
+                        *(f32 *)(dst + 0x0C) = *(f32 *)(src + 0x0C);
+                        *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+                        *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+                        *(f32 *)(dst + 0x18) = *(f32 *)(src + 0x18);
+                    }
+
+                    src += 0x1C;
+                    dst = (u8 *)((u32)dst + 0x1C);
+                }
+
+                copies = *(u32 *)(frame + 0x74 + slot);
+            }
+            else
+            {
+                dst = finish;
+                copies = 1;
+            }
+
+            while (copies)
+            {
+                --copies;
+
+                if (dst)
+                {
+                    *(s32 *)(dst + 0x00) = *(s32 *)(item + 0x00);
+                    *(f32 *)(dst + 0x04) = *(f32 *)(item + 0x04);
+                    *(f32 *)(dst + 0x08) = *(f32 *)(item + 0x08);
+                    *(f32 *)(dst + 0x0C) = *(f32 *)(item + 0x0C);
+                    *(f32 *)(dst + 0x10) = *(f32 *)(item + 0x10);
+                    *(f32 *)(dst + 0x14) = *(f32 *)(item + 0x14);
+                    *(f32 *)(dst + 0x18) = *(f32 *)(item + 0x18);
+                }
+
+                dst = (u8 *)((u32)dst + 0x1C);
+            }
+
+            if (growing)
+            {
+                u8 *old = *(u8 **)vec;
+
+                if (old)
+                {
+                    u32 oldCount = (u32)((s32)((*(u32 *)(vec + 0x0C) - (u32)old) * 0xB6DB6DB7U) >> 2);
+                    u32 oldBytes = oldCount * 0x1C;
+
+                    if (oldBytes <= 0x80)
+                        func_001395AC__003DA318(old, oldBytes);
+                    else
+                        func_003C7EF0__003DA318(old, oldBytes);
+                }
+
+                *(u8 **)vec = buffer;
+                *(u8 **)(vec + 4) = dst;
+                *(u32 *)(vec + 0x0C) = (u32)buffer + capacity * 0x1C;
+            }
+            else
+            {
+                ++index;
+                *(u32 *)(vec + 4) += 0x1C;
+            }
+
+            input = *(u8 **)(frame + 0x8C);
+            count = (u32)((s32)((*(u32 *)(input + 4) - *(u32 *)input) * 0xB6DB6DB7U) >> 2);
+        }
+        while (index < count);
+    }
+
+    if ((u32)((s32)((*(u32 *)(frame + 0x24) - *(u32 *)(frame + 0x20)) * 0xB6DB6DB7U) >> 2) < 2 ||
+        (u32)((s32)((*(u32 *)(frame + 0x44) - *(u32 *)(frame + 0x40)) * 0xB6DB6DB7U) >> 2) < 2)
+    {
+        *(u32 *)(frame + 0x60) = 0;
+        *(u8 **)(frame + 0x64) = D_006631C0__003DA318;
+
+        result = (u8 *)func_003D9F68__003DA318(frame + 0x60,
+                                     *(u8 **)(frame + 0x88),
+                                     *(u8 **)(frame + 0x8C));
+    }
+    else
+    {
+        u32 alignment;
+        u32 size;
+        u8 *right;
+        u8 *middle;
+        s32 rightOffset;
+        s32 middleOffset;
+        u32 bits;
+        u8 axisByte;
+
+        arena = *(u8 **)(frame + 0x88);
+        alignment = *(u32 *)(arena + 4);
+        result = *(u8 **)(arena + 0x0C);
+
+        *(u8 **)(frame + 0x64) = D_006631A0__003DA318;
+        *(u32 *)(frame + 0x60) = 0;
+
+        size = (alignment + 0x0B) & (0U - alignment);
+        *(u32 *)(arena + 0x0C) = (u32)result + size;
+
+        func_003DA318(frame + 0x60, arena, frame + 0x20);
+
+        right = (u8 *)func_003DA318(frame + 0x60,
+                                    *(u8 **)(frame + 0x88),
+                                    frame + 0x40);
+
+        if (*(u32 *)(frame + 0x50) != *(u32 *)(frame + 0x54))
+        {
+            middle = (u8 *)func_003DA318(frame + 0x60,
+                                         *(u8 **)(frame + 0x88),
+                                         frame + 0x50);
+        }
+        else
+        {
+            middle = 0;
+        }
+
+        rightOffset = (s16)(((u32)right - (u32)result) >> 2);
+        axisByte = *(u8 *)(frame + 4);
+        bits = *(u32 *)frame;
+
+        result[0] = 0x0D;
+        result[1] = axisByte;
+
+        if (*(u32 *)(frame + 0x50) == *(u32 *)(frame + 0x54))
+            middle = result;
+
+        middleOffset = (s16)(((u32)middle - (u32)result) >> 2);
+
+        result[8] = (u8)bits;
+        result[9] = (u8)(bits >> 8);
+        result[10] = (u8)(bits >> 16);
+        result[11] = (u8)(bits >> 24);
+        result[3] = (u8)(rightOffset >> 8);
+        result[2] = (u8)rightOffset;
+        result[4] = (u8)middleOffset;
+        result[5] = (u8)(middleOffset >> 8);
+    }
+
+    for (k = 2; k >= 0; --k)
+    {
+        u8 *vec = frame + (k == 2 ? 0x50 : (k == 1 ? 0x40 : 0x20));
+        u8 *buffer = *(u8 **)vec;
+
+        if (buffer)
+        {
+            u32 capacity = (u32)((s32)((*(u32 *)(vec + 0x0C) - (u32)buffer) * 0xB6DB6DB7U) >> 2);
+            u32 bytes = capacity * 0x1C;
+
+            if (bytes <= 0x80)
+                func_001395AC__003DA318(buffer, bytes);
+            else
+                func_003C7EF0__003DA318(buffer, bytes);
+        }
+    }
+
+    return (s32 *)result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D5970", func_003DA318);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 85/85 seeds, cover 1.00 */

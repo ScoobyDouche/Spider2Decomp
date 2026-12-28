@@ -935,4 +935,280 @@ extern "C" bool func_00140D98(float param_1, s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140D98);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 605/605 seeds, cover 0.99; arm 24/24 states, cover 0.87 (drafted by LLM) */
+extern "C" u8 *func_0013E0E4__00140DE4(void *) __asm__("func_0013E0E4");
+extern "C" u8 *func_0013E0F0__00140DE4(void *) __asm__("func_0013E0F0");
+extern "C" u8 *func_0013E134__00140DE4(void *) __asm__("func_0013E134");
+extern "C" u8 *func_0013E200__00140DE4(void *) __asm__("func_0013E200");
+extern "C" void func_0030B168__00140DE4(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030C9E8__00140DE4(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_004141F0__00140DE4(f32 *, f32 *, f32) __asm__("func_004141F0");
+extern "C" void func_004494F0__00140DE4(void *, f32) __asm__("func_004494F0");
+extern "C" void func_004496C0__00140DE4(void *, void *, f32) __asm__("func_004496C0");
+extern "C" f32 D_006292C4__00140DE4 __asm__("D_006292C4");
+extern "C" f32 D_006292C8__00140DE4 __asm__("D_006292C8");
+extern "C" f32 D_00630700__00140DE4[] __asm__("D_00630700");
+extern "C" f32 D_00630710__00140DE4[] __asm__("D_00630710");
+extern "C" f32 D_00681060__00140DE4 __asm__("D_00681060");
+extern "C" f32 D_00681064__00140DE4 __asm__("D_00681064");
+extern "C" volatile f32 D_00681068__00140DE4 __asm__("D_00681068");
+extern "C" f32 D_006817C8__00140DE4[] __asm__("D_006817C8");
+
+extern "C" void func_00140DE4(u8 *self, f32 angle)
+{
+    f32 frame[48] __attribute__((aligned(16)));
+    f32 product[16];
+    f32 *rotation;
+    f32 *matrix;
+    f32 *position;
+    f32 *cross;
+    u8 *obj;
+    u8 *vt;
+    u8 *src;
+    s32 alternate = 0;
+    s32 i;
+    s32 j;
+
+    if (*(s32 *)(self + 0x0C) != 2) {
+        obj = func_0013E0E4__00140DE4(self);
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))
+            (obj + *(s16 *)(vt + 0x228))) {
+            obj = func_0013E0E4__00140DE4(self);
+            vt = *(u8 **)obj;
+            u8 *state = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))
+                        (obj + *(s16 *)(vt + 0x230));
+            if (*(s32 *)(state + 0x0C) & 0x200) {
+                alternate = 1;
+            } else {
+                u8 *axis = func_0013E200__00140DE4(self);
+                if (!(D_006292C4__00140DE4 <= *(f32 *)(axis + 0x04))) {
+                    alternate = 1;
+                }
+            }
+        }
+    }
+
+    if (!alternate) {
+        obj = func_0013E0E4__00140DE4(self);
+        if (*(s32 *)(obj + 0x3C) == 0) {
+            func_004141F0__00140DE4(&D_00681060__00140DE4, &D_00681064__00140DE4, angle);
+            u8 *m = func_0013E134__00140DE4(self);
+            f32 c = D_00681064__00140DE4;
+            f32 s = D_00681060__00140DE4;
+            f32 x0 = *(f32 *)(m + 0x00);
+            f32 z0 = *(f32 *)(m + 0x08);
+            f32 ns = -s;
+            f32 newZ0 = x0 * s + z0 * c;
+            f32 x1 = *(f32 *)(m + 0x10);
+            f32 z1 = *(f32 *)(m + 0x18);
+            f32 newX0 = x0 * c + z0 * ns;
+            D_00681068__00140DE4 = x0;
+            f32 newZ1 = x1 * s + z1 * c;
+            f32 x2 = *(f32 *)(m + 0x20);
+            f32 z2 = *(f32 *)(m + 0x28);
+            *(f32 *)(m + 0x00) = newX0;
+            *(f32 *)(m + 0x08) = newZ0;
+            f32 newX1 = x1 * c + z1 * ns;
+            f32 newZ2 = x2 * s + z2 * c;
+            D_00681068__00140DE4 = x1;
+            f32 newX2 = x2 * c + z2 * ns;
+            *(f32 *)(m + 0x10) = newX1;
+            *(f32 *)(m + 0x18) = newZ1;
+            D_00681068__00140DE4 = x2;
+            *(f32 *)(m + 0x28) = newZ2;
+            *(f32 *)(m + 0x20) = newX2;
+            obj = func_0013E0E4__00140DE4(self);
+            func_0030B168__00140DE4(obj, 0);
+            return;
+        }
+
+        rotation = frame;
+        matrix = frame + 16;
+        position = frame + 32;
+        cross = frame + 40;
+
+        f32 one = D_006292C8__00140DE4;
+        rotation[1] = 0.0f;
+        rotation[2] = 0.0f;
+        rotation[15] = one;
+        rotation[0] = one;
+        rotation[5] = one;
+        rotation[10] = one;
+        rotation[3] = 0.0f;
+        rotation[4] = 0.0f;
+        rotation[6] = 0.0f;
+        rotation[7] = 0.0f;
+        rotation[8] = 0.0f;
+        rotation[9] = 0.0f;
+        rotation[11] = 0.0f;
+        rotation[12] = 0.0f;
+        rotation[13] = 0.0f;
+        rotation[14] = 0.0f;
+        func_004494F0__00140DE4(rotation, angle);
+
+        src = func_0013E0F0__00140DE4(self);
+        for (i = 0; i < 16; ++i) {
+            matrix[i] = *(f32 *)(src + i * 4);
+        }
+    } else {
+        matrix = frame;
+        rotation = frame + 16;
+        position = frame + 36;
+        cross = frame + 44;
+
+        src = func_0013E0F0__00140DE4(self);
+        matrix[0] = *(f32 *)(src + 0x00);
+        matrix[1] = *(f32 *)(src + 0x04);
+        f32 one = D_006292C8__00140DE4;
+        for (i = 2; i < 16; ++i) {
+            matrix[i] = *(f32 *)(src + i * 4);
+        }
+
+        rotation[0] = one;
+        rotation[1] = 0.0f;
+        rotation[15] = one;
+        rotation[5] = one;
+        rotation[10] = one;
+        rotation[2] = 0.0f;
+        rotation[3] = 0.0f;
+        rotation[4] = 0.0f;
+        rotation[6] = 0.0f;
+        rotation[7] = 0.0f;
+        rotation[8] = 0.0f;
+        rotation[9] = 0.0f;
+        rotation[11] = 0.0f;
+        rotation[12] = 0.0f;
+        rotation[13] = 0.0f;
+        rotation[14] = 0.0f;
+        func_004496C0__00140DE4(rotation, matrix + 4, angle);
+    }
+
+    position[0] = matrix[12];
+    position[1] = matrix[13];
+    position[2] = matrix[14];
+
+    f32 px = D_006817C8__00140DE4[0];
+    f32 py = D_006817C8__00140DE4[1];
+    f32 pz = D_006817C8__00140DE4[2];
+    matrix[12] = px;
+    matrix[13] = py;
+    matrix[14] = pz;
+
+    for (i = 0; i < 4; ++i) {
+        f32 x = matrix[i * 4];
+        f32 y = matrix[i * 4 + 1];
+        f32 z = matrix[i * 4 + 2];
+        f32 w = matrix[i * 4 + 3];
+        for (j = 0; j < 4; ++j) {
+            f32 acc = rotation[j] * x;
+            acc = acc + rotation[4 + j] * y;
+            acc = acc + rotation[8 + j] * z;
+            if (i == 3) {
+                acc = acc + rotation[12 + j] * w;
+            }
+            product[i * 4 + j] = acc;
+        }
+    }
+
+    for (i = 0; i < 16; ++i) {
+        matrix[i] = product[i];
+    }
+
+    matrix[3] = 0.0f;
+    matrix[7] = 0.0f;
+    matrix[11] = 0.0f;
+    matrix[15] = D_006292C8__00140DE4;
+
+    f32 ax = matrix[0];
+    f32 ay = matrix[1];
+    f32 az = matrix[2];
+    f32 aw = matrix[3];
+    f32 bx = matrix[4];
+    f32 by = matrix[5];
+    f32 bz = matrix[6];
+
+    f32 xx = ax * ax;
+    f32 yy = ay * ay;
+    f32 zz = az * az;
+    f32 length = (xx + yy) + D_00630700__00140DE4[0] * zz;
+    f32 scale;
+
+    if (length == 0.0f) {
+        scale = D_00630710__00140DE4[0];
+    } else {
+        scale = 0.0f + EE_RSQRT(1.0f, length);
+    }
+
+    ax = ax * scale;
+    ay = ay * scale;
+    az = az * scale;
+    aw = aw * scale;
+
+    f32 cx = ay * bz - by * az;
+    f32 cy = az * bx - bz * ax;
+    f32 cz = ax * by - bx * ay;
+    f32 cw = 0.0f;
+
+    xx = cx * cx;
+    yy = cy * cy;
+    zz = cz * cz;
+
+    cross[0] = cx;
+    cross[1] = cy;
+    cross[2] = cz;
+    cross[3] = cw;
+
+    length = (xx + yy) + D_00630700__00140DE4[0] * zz;
+    if (length == 0.0f) {
+        scale = D_00630710__00140DE4[0];
+    } else {
+        scale = 0.0f + EE_RSQRT(1.0f, length);
+    }
+
+    cx = cross[0] * scale;
+    cy = cross[1] * scale;
+    cz = cross[2] * scale;
+    cw = cross[3] * scale;
+
+    matrix[0] = ax;
+    matrix[1] = ay;
+    matrix[2] = az;
+    matrix[3] = aw;
+
+    if (!alternate) {
+        matrix[12] = position[0];
+    }
+
+    matrix[8] = cx;
+    matrix[9] = cy;
+    matrix[10] = cz;
+    matrix[11] = cw;
+
+    bx = cy * az - ay * cz;
+    by = cz * ax - az * cx;
+    bz = cx * ay - ax * cy;
+
+    if (!alternate) {
+        matrix[13] = position[1];
+        matrix[14] = position[2];
+    }
+
+    matrix[4] = bx;
+    matrix[5] = by;
+    matrix[6] = bz;
+    matrix[7] = 0.0f;
+
+    if (alternate) {
+        matrix[12] = position[0];
+        matrix[13] = position[1];
+        matrix[14] = position[2];
+    }
+
+    obj = func_0013E0E4__00140DE4(self);
+    func_0030C9E8__00140DE4(obj, matrix);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0013F2FC", func_00140DE4);
+#endif

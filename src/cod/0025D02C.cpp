@@ -3181,4 +3181,233 @@ block_4:
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_0026169C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 581/581 seeds, cover 0.97; arm 24/24 states, cover 0.12 (drafted by LLM) */
+extern "C" u8 D_00605CB0__00261C4C[] __asm__("D_00605CB0");
+extern "C" u8 D_00643790__00261C4C[] __asm__("D_00643790");
+extern "C" u8 D_006437C0__00261C4C[] __asm__("D_006437C0");
+extern "C" u8 D_006830A0__00261C4C[] __asm__("D_006830A0");
+extern "C" u8 *func_0013E0E4__00261C4C(void *) __asm__("func_0013E0E4");
+extern "C" void func_0026169C__00261C4C(void *, s32, void *, f32, f32) __asm__("func_0026169C");
+extern "C" void func_0030AD58__00261C4C(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__00261C4C(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_004496C0__00261C4C(void *, void *, f32) __asm__("func_004496C0");
+
+extern "C" f32 func_00261C4C(u8 *arg0, f32 arg1) {
+    f32 v0[4];
+    f32 v1[4];
+    f32 rot_mat[16];
+    f32 obj_mat[16];
+    u8 *node;
+    u8 *mat;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 len_sq;
+    f32 dot_x;
+    f32 dot_z;
+    f32 angle;
+    f32 abs_angle;
+    f32 step_angle;
+    f32 saved_tx;
+    f32 saved_ty;
+    f32 saved_tz;
+    f32 r0x;
+    f32 r0y;
+    f32 r0z;
+    f32 r1x;
+    f32 r1y;
+    f32 r1z;
+    f32 len0_sq;
+    f32 inv_len0;
+    f32 n0x;
+    f32 n0y;
+    f32 n0z;
+    f32 c2x;
+    f32 c2y;
+    f32 c2z;
+    f32 len2_sq;
+    f32 inv_len2;
+    f32 n2x;
+    f32 n2y;
+    f32 n2z;
+    f32 n1x;
+    f32 n1y;
+    f32 n1z;
+    s32 i;
+
+    node = func_0013E0E4__00261C4C(arg0);
+    if ((*(u32 *)(node + 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__00261C4C(node);
+    }
+    mat = *(u8 **)(node + 0x30);
+
+    v1[0] = *(f32 *)(mat + 0x10);
+    v1[1] = *(f32 *)(mat + 0x14);
+    v1[2] = *(f32 *)(mat + 0x18);
+    func_0026169C__00261C4C(v0, *(s32 *)(arg0 + 0x1CD8), v1, *(f32 *)(arg0 + 0x148C), *(f32 *)(arg0 + 0x14BC));
+
+    vx = v0[0];
+    vy = v0[1];
+    vz = v0[2];
+    len_sq = vx * vx + vy * vy + vz * vz;
+    if (len_sq < 9.999999747e-05f) {
+        return 0.0f;
+    }
+    if (9.99999944e-11f < len_sq) {
+        f32 inv_len = EE_RSQRT(1.0f, len_sq);
+        v0[2] = vz * inv_len;
+        v0[0] = vx * inv_len;
+        v0[1] = vy * inv_len;
+    }
+
+    node = func_0013E0E4__00261C4C(arg0);
+    if ((*(u32 *)(node + 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__00261C4C(node);
+    }
+    mat = *(u8 **)(node + 0x30);
+    dot_x = -(v0[0] * *(f32 *)(mat + 0x0) + v0[1] * *(f32 *)(mat + 0x4) + v0[2] * *(f32 *)(mat + 0x8));
+
+    node = func_0013E0E4__00261C4C(arg0);
+    if ((*(u32 *)(node + 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__00261C4C(node);
+    }
+    mat = *(u8 **)(node + 0x30);
+    dot_z = *(f32 *)(mat + 0x20) * v0[0] + *(f32 *)(mat + 0x24) * v0[1] + *(f32 *)(mat + 0x28) * v0[2];
+
+    if (dot_x == 0.0f && dot_z == 0.0f) {
+        angle = 0.0f;
+    } else {
+        f32 mag_sq = dot_x * dot_x + dot_z * dot_z;
+        f32 cos_a = EE_RSQRT(dot_z, mag_sq);
+        if (1.0f < cos_a) {
+            angle = 0.0f;
+        } else if (cos_a < -1.0f) {
+            angle = 3.141592741f;
+        } else {
+            s32 idx = (s32)(cos_a * 3071.0f);
+            u8 *tbl = *(u8 **)D_00605CB0__00261C4C;
+            f32 val;
+            f32 diff;
+            if (cos_a < 0.0f) {
+                val = -*(f32 *)(tbl - idx * 4);
+            } else {
+                val = *(f32 *)(tbl + idx * 4);
+            }
+            diff = val - 1.570796371f;
+            angle = (diff < 0.0f) ? -diff : diff;
+        }
+        if (dot_x < 0.0f) {
+            angle = -angle;
+        }
+    }
+
+    abs_angle = (angle < 0.0f) ? -angle : angle;
+    if (abs_angle < 9.999999747e-05f) {
+        return 0.0f;
+    }
+
+    step_angle = (angle * 7.225663185f) * arg1;
+
+    rot_mat[0] = 1.0f;
+    rot_mat[1] = 0.0f;
+    rot_mat[2] = 0.0f;
+    rot_mat[3] = 0.0f;
+    rot_mat[4] = 0.0f;
+    rot_mat[5] = 1.0f;
+    rot_mat[6] = 0.0f;
+    rot_mat[7] = 0.0f;
+    rot_mat[8] = 0.0f;
+    rot_mat[9] = 0.0f;
+    rot_mat[10] = 1.0f;
+    rot_mat[11] = 0.0f;
+    rot_mat[12] = 0.0f;
+    rot_mat[13] = 0.0f;
+    rot_mat[14] = 0.0f;
+    rot_mat[15] = 1.0f;
+
+    node = func_0013E0E4__00261C4C(arg0);
+    if ((*(u32 *)(node + 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__00261C4C(node);
+    }
+    func_004496C0__00261C4C(rot_mat, *(u8 **)(node + 0x30) + 0x10, step_angle);
+
+    node = func_0013E0E4__00261C4C(arg0);
+    if ((*(u32 *)(node + 0x8) & 0x10000000U) != 0) {
+        func_0030AD58__00261C4C(node);
+    }
+    mat = *(u8 **)(node + 0x30);
+
+    for (i = 0; i < 16; i++) {
+        obj_mat[i] = *(f32 *)(mat + i * 4);
+    }
+    saved_tx = obj_mat[12];
+    saved_ty = obj_mat[13];
+    saved_tz = obj_mat[14];
+    obj_mat[12] = *(f32 *)(D_006830A0__00261C4C + 0x0);
+    obj_mat[13] = *(f32 *)(D_006830A0__00261C4C + 0x4);
+    obj_mat[14] = *(f32 *)(D_006830A0__00261C4C + 0x8);
+
+    r0x = rot_mat[0] * obj_mat[0] + rot_mat[4] * obj_mat[1] + rot_mat[8] * obj_mat[2];
+    r0y = rot_mat[1] * obj_mat[0] + rot_mat[5] * obj_mat[1] + rot_mat[9] * obj_mat[2];
+    r0z = rot_mat[2] * obj_mat[0] + rot_mat[6] * obj_mat[1] + rot_mat[10] * obj_mat[2];
+
+    r1x = rot_mat[0] * obj_mat[4] + rot_mat[4] * obj_mat[5] + rot_mat[8] * obj_mat[6];
+    r1y = rot_mat[1] * obj_mat[4] + rot_mat[5] * obj_mat[5] + rot_mat[9] * obj_mat[6];
+    r1z = rot_mat[2] * obj_mat[4] + rot_mat[6] * obj_mat[5] + rot_mat[10] * obj_mat[6];
+
+    len0_sq = (r0x * r0x + r0y * r0y) + *(f32 *)(D_00643790__00261C4C + 0x0) * (r0z * r0z);
+    if (len0_sq == 0.0f) {
+        inv_len0 = *(f32 *)(D_006437C0__00261C4C + 0x0);
+    } else {
+        inv_len0 = EE_RSQRT(1.0f, len0_sq);
+    }
+
+    n0x = r0x * inv_len0;
+    n0y = r0y * inv_len0;
+    n0z = r0z * inv_len0;
+
+    c2x = n0y * r1z - r1y * n0z;
+    c2y = n0z * r1x - r1z * n0x;
+    c2z = n0x * r1y - r1x * n0y;
+
+    len2_sq = (c2x * c2x + c2y * c2y) + *(f32 *)(D_00643790__00261C4C + 0x0) * (c2z * c2z);
+    if (len2_sq == 0.0f) {
+        inv_len2 = *(f32 *)(D_006437C0__00261C4C + 0x0);
+    } else {
+        inv_len2 = EE_RSQRT(1.0f, len2_sq);
+    }
+
+    n2x = c2x * inv_len2;
+    n2y = c2y * inv_len2;
+    n2z = c2z * inv_len2;
+
+    n1x = n2y * n0z - n0y * n2z;
+    n1y = n2z * n0x - n0z * n2x;
+    n1z = n2x * n0y - n0x * n2y;
+
+    obj_mat[0] = n0x;
+    obj_mat[1] = n0y;
+    obj_mat[2] = n0z;
+    obj_mat[3] = 0.0f * inv_len0;
+    obj_mat[4] = n1x;
+    obj_mat[5] = n1y;
+    obj_mat[6] = n1z;
+    obj_mat[7] = 0.0f;
+    obj_mat[8] = n2x;
+    obj_mat[9] = n2y;
+    obj_mat[10] = n2z;
+    obj_mat[11] = 0.0f * inv_len2;
+    obj_mat[12] = saved_tx;
+    obj_mat[13] = saved_ty;
+    obj_mat[14] = saved_tz;
+    obj_mat[15] = 1.0f;
+
+    node = func_0013E0E4__00261C4C(arg0);
+    func_0030C9E8__00261C4C(node, obj_mat);
+
+    return step_angle;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0025D02C", func_00261C4C);
+#endif
