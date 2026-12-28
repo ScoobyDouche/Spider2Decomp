@@ -72,7 +72,220 @@ INCLUDE_RODATA("asm/nonmatchings/cod/0026237C", D_006412C0);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0026237C", D_006412D0);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.81 (structured inputs) */
+extern "C" s32 func_0012A874__002635D8(void *) __asm__("func_0012A874");
+extern "C" s32 func_0012AD2C__002635D8(void *, void *, s32, void *, f32, f32, f32, f32, f32, f32) __asm__("func_0012AD2C");
+extern "C" u8 *func_0013E0E4__002635D8(void *) __asm__("func_0013E0E4");
+extern "C" s32 func_002570A4__002635D8(void *, s32, void *) __asm__("func_002570A4");
+extern "C" const char *func_002571E4__002635D8(void *) __asm__("func_002571E4");
+extern "C" void func_0026033C__002635D8(void *, s32) __asm__("func_0026033C");
+extern "C" s32 func_00260378__002635D8(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" void func_002FCA18__002635D8(void *, s32) __asm__("func_002FCA18");
+extern "C" void func_00302924__002635D8(f32 *, u8 *) __asm__("func_00302924");
+extern "C" void func_00302A60__002635D8(u8 *, f32 *, s32) __asm__("func_00302A60");
+extern "C" void func_00302DFC__002635D8(u8 *, f32 *) __asm__("func_00302DFC");
+extern "C" s32 func_00302E54__002635D8(u8 *) __asm__("func_00302E54");
+extern "C" void func_00303644__002635D8(void *, s32) __asm__("func_00303644");
+extern "C" void func_0030AD58__002635D8(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__002635D8(void *, f32 *) __asm__("func_0030C9E8");
+extern "C" void func_00314594__002635D8(void *, f32) __asm__("func_00314594");
+extern "C" void func_003B2608__002635D8(void *, const char *, s32) __asm__("func_003B2608");
+extern "C" void func_003FC198__002635D8(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__002635D8(void *, s32, s32, s32) __asm__("func_003FC2C8");
+extern "C" u8 *func_00419D04__002635D8(s32 *) __asm__("func_00419D04");
+extern "C" void func_00448F88__002635D8(f32 *, f32 *, f32 *, f32 *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__002635D8(f32 *, f32 *, f32) __asm__("func_0044A548");
+extern "C" void func_00457AB0__002635D8(void *, const char *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__002635D8(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__002635D8(void) __asm__("func_0058E6C8");
+extern "C" s32 D_005E0A90__002635D8 __asm__("D_005E0A90");
+extern "C" u8 D_00682DF8__002635D8[] __asm__("D_00682DF8");
+extern "C" f32 D_00683080__002635D8[] __asm__("D_00683080");
+extern "C" f32 D_00683090__002635D8[] __asm__("D_00683090");
+extern "C" f32 D_006830A0__002635D8[] __asm__("D_006830A0");
+extern "C" s64 D_00683488__002635D8[] __asm__("D_00683488");
+extern "C" u8 D_00683528__002635D8[] __asm__("D_00683528");
+static inline void ready_002635D8(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__002635D8(n); }
+#define I_002635D8(o) (*(s32 *)(self + (o)))
+#define B_002635D8(o) (*(s8 *)(self + (o)))
+#define ACTOR_002635D8 func_0013E0E4__002635D8(self)
+#define PHYS_002635D8 ask_002635D8(ACTOR_002635D8, 0x230)
+#define GO_002635D8(x) (I_002635D8(0x18C0) = I_002635D8(0x18C4), I_002635D8(0x18C4) = (x))
+static inline u8 *ask_002635D8(u8 *n, s32 at) { u8 *vt = *(u8 **)n; return (*(u8 *(**)(u8 *))(vt + at + 4))(n + *(s16 *)(vt + at)); }
+static inline f32 *world_002635D8(u8 *n) { ready_002635D8(n); return *(f32 **)(n + 0x30); }
+static inline void set_002635D8(f32 *d, f32 *s) { f32 x = s[0], y = s[1], z = s[2]; d[0] = x; d[1] = y; d[2] = z; }
+/* stand upright, facing the way it looks (`s`: scratch, `m`: where the matrix goes) */
+static inline void upright_002635D8(u8 *self, f32 *s, f32 *m) {
+    f32 d;
+    set_002635D8(s, world_002635D8(ACTOR_002635D8) + 8);
+    d = (s[0] * s[0] + s[1] * s[1]) + s[2] * s[2];
+    if (9.99999944e-11f < d) {
+        d = EE_RSQRT(1.0f, d);
+        s[0] = s[0] * d;
+        s[1] = s[1] * d;
+        s[2] = s[2] * d;
+    }
+    set_002635D8(s + 4, s);
+    set_002635D8(s + 8, D_00683080__002635D8);
+    if (func_0044A548__002635D8(s + 4, s + 8, 0.01f) != 0) set_002635D8(s, world_002635D8(ACTOR_002635D8) + 4);
+    func_00448F88__002635D8(m, s, D_00683080__002635D8, world_002635D8(ACTOR_002635D8) + 12);
+    func_0030C9E8__002635D8(ACTOR_002635D8, m);
+}
+static inline s32 play_002635D8(u8 *self, void *buf, const char *name, s32 slot, s32 how) {
+    s32 r;
+    func_00457AB0__002635D8(buf, name, -1);
+    r = func_00260378__002635D8(self, buf, slot, how, 0, 0, 0, 0, 1);
+    func_00457DD0__002635D8(buf, 2);
+    return r;
+}
+static inline void fall_002635D8(u8 *self, void *buf) {
+    play_002635D8(self, buf, "FALLING", 2, 0xA01);
+    play_002635D8(self, buf, "IDLE_JUMP_FLIP", 3, 0xA09);
+}
+/* the defaults for what the swing animation just started carries along */
+static inline void clean_002635D8(u8 *self, s32 *key) {
+    u8 *n = ACTOR_002635D8, *vt = *(u8 **)n;
+    s64 *to;
+    s32 i;
+    *key = (*(s32 (**)(u8 *, s32))(vt + 0x48C))(n + *(s16 *)(vt + 0x488), 10);
+    to = (s64 *)(func_00419D04__002635D8(key) + 0x20);
+    if (to != D_00683488__002635D8) for (i = 0; i < 4; i++) to[i] = D_00683488__002635D8[i];
+}
+/* leave what it was doing, for what `1A6C` asks for */
+extern "C" void func_002635D8(u8 *self) {
+    struct { f32 s[64]; s32 key, key2; } f __attribute__((aligned(16)));    /* (`s` as in the game) */
+    f32 *s = f.s, *up = s + 9, *v;
+    s32 i;
+    u8 *n;
+    func_0026033C__002635D8(self, 2);
+    func_0026033C__002635D8(self, 3);
+    func_0026033C__002635D8(self, 10);
+    if (*(s32 *)(PHYS_002635D8 + 0xC) & 0x80000) I_002635D8(0x1A6C) = 4;
+    switch (I_002635D8(0x1A6C)) {
+    case 0:
+        if (func_00302E54__002635D8(PHYS_002635D8) == 0) {
+            GO_002635D8(4);
+            upright_002635D8(self, s, s + 4);
+            fall_002635D8(self, s + 20);
+        } else if (I_002635D8(0x18C0) == 2) {
+            GO_002635D8(2);
+            B_002635D8(0x1EDF) = 0;
+            *(s32 *)(PHYS_002635D8 + 0xC) &= ~0x400;
+            *(s32 *)(PHYS_002635D8 + 0xC) |= 0x200;
+        } else {
+            GO_002635D8(1);
+            upright_002635D8(self, s, s + 4);
+        }
+        return;
+    case 3:
+        GO_002635D8(3);
+        if (func_00302E54__002635D8(PHYS_002635D8) == 0) {
+            if (play_002635D8(self, s, "FALL_TO_SWING", 10, 0xA01) != 0) clean_002635D8(self, &f.key);
+            B_002635D8(0x1EDE) = 0;
+            break;
+        }
+        if (B_002635D8(0x6CC) != 0) {
+            upright_002635D8(self, s, s + 12);
+            if (func_0012A874__002635D8(*(void **)(*(u8 **)(self + 0x20) + 0x38)) == 0 && (f32)func_0058E6C8__002635D8() * 4.65661287e-10f <= 0.35f) {
+                if (D_005E0A90__002635D8 == 0) {
+                    func_003B2608__002635D8(D_00682DF8__002635D8, "JUMP_LAUNCH", 0x18);
+                    D_005E0A90__002635D8 = 1;
+                }
+                func_0012AD2C__002635D8(*(void **)(*(u8 **)(self + 0x20) + 0x38), D_00682DF8__002635D8, -1, 0, 0.001f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f);
+            }
+            if (play_002635D8(self, s + 4, "IDLE_TO_SWING", 10, 0xA01) != 0) clean_002635D8(self, &f.key2);
+            func_00302924__002635D8(s + 4, PHYS_002635D8);
+            s[5] = 0.0f;
+            func_00302A60__002635D8(PHYS_002635D8, s + 4, 0);
+            func_00302DFC__002635D8(PHYS_002635D8, D_006830A0__002635D8);
+            set_002635D8((f32 *)(PHYS_002635D8 + 0x44), D_006830A0__002635D8);
+            set_002635D8((f32 *)(PHYS_002635D8 + 0x50), D_006830A0__002635D8);
+            B_002635D8(0x1EDE) = 1;
+        }
+        B_002635D8(0x1EDA) = 0;
+        B_002635D8(0x1ED1) = 1;
+        B_002635D8(0x1EDD) = 0;
+        break;
+    case 5:
+        I_002635D8(0x18C0) = 5;
+        I_002635D8(0x18C4) = 5;
+        func_00303644__002635D8(PHYS_002635D8, 1);
+        B_002635D8(0x1F02) = 0;
+        if (*(s8 *)(*(u8 **)(self + 0x1CDC) + 0x7AF) == 0) break;
+        B_002635D8(0x1EC5) = 0;
+        I_002635D8(0x1ADC) = 0;
+        I_002635D8(0x1DE8) = 0;
+        if (play_002635D8(self, s, func_002571E4__002635D8(self), 3, 0xA01) != 0) func_002570A4__002635D8(self, 3, D_00683528__002635D8);
+        break;
+    case 1:
+        upright_002635D8(self, s, s + 4);
+        if (func_00302E54__002635D8(PHYS_002635D8) != 0) GO_002635D8(1);
+        else {
+            GO_002635D8(4);
+            fall_002635D8(self, s + 20);
+        }
+        break;
+    case 2:                                        /* onto the wall behind it, if there is one */
+        set_002635D8(s, D_006830A0__002635D8);
+        set_002635D8(s + 3, D_006830A0__002635D8);
+        set_002635D8(s + 9, D_00683090__002635D8);
+        set_002635D8(s + 6, D_006830A0__002635D8);
+        set_002635D8(s + 12, D_006830A0__002635D8);
+        set_002635D8(s + 15, D_00683090__002635D8);
+        *(s32 *)(s + 18) = 0;
+        *(s32 *)(s + 19) = 0;
+        *(s32 *)(s + 20) = 0;
+        *(s32 *)(s + 22) = 0;
+        *(s32 *)(s + 23) = 0;
+        *(s32 *)(s + 24) = 0;
+        v = world_002635D8(ACTOR_002635D8) + 12;
+        set_002635D8(s, v);
+        v = (f32 *)(self + 0x19A0);
+        for (i = 0; i < 3; i++) s[3 + i] = s[i] - v[i] * 4.0f;
+        if (B_002635D8(0x1EE9) == 0 && func_003FC2C8__002635D8(s, 0x4C03, 0, 0) != 0 && !(I_002635D8(0x1924) & 1)) {
+            GO_002635D8(2);
+            B_002635D8(0x1EDF) = 0;
+            set_002635D8(s + 28, (f32 *)(self + 0x19AC));
+            set_002635D8(s + 36, s + 28);
+            set_002635D8(s + 40, up);
+            if (func_0044A548__002635D8(s + 36, s + 40, 0.01f) != 0) {
+                set_002635D8(s + 28, (f32 *)(self + 0x19A0));
+                set_002635D8(s + 36, s + 28);
+                set_002635D8(s + 44, up);
+                func_0044A548__002635D8(s + 36, s + 44, 0.01f);
+            }
+            for (i = 0; i < 3; i++) s[36 + i] = s[6 + i] + up[i] * 0.5f;
+            func_00448F88__002635D8(s + 48, s + 28, up, s + 36);
+            func_0030C9E8__002635D8(ACTOR_002635D8, s + 48);
+            if (play_002635D8(self, s + 36, "CROUCH_IDLE", 2, 0xA05) != 0) func_00314594__002635D8(ACTOR_002635D8, 0.0f);
+            *(s32 *)(PHYS_002635D8 + 0xC) &= ~0x400;
+            *(s32 *)(PHYS_002635D8 + 0xC) |= 0x200;
+            *(s32 *)(PHYS_002635D8 + 0xC) |= 0x1000;
+            func_002FCA18__002635D8(PHYS_002635D8, 1);
+            ask_002635D8(ACTOR_002635D8, 0x520);
+        } else {
+            GO_002635D8(1);
+            upright_002635D8(self, s + 28, s + 32);
+        }
+        func_003FC198__002635D8(s);
+        break;
+    case 4:
+        GO_002635D8(4);
+        if (*(s32 *)(PHYS_002635D8 + 0xC) & 0x80000) break;
+        upright_002635D8(self, s, s + 4);
+        fall_002635D8(self, s + 20);
+        break;
+    default:
+        GO_002635D8(1);
+        upright_002635D8(self, s, s + 4);
+        break;
+    }
+    I_002635D8(0x1A6C) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0026237C", func_002635D8);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0026237C", D_006412E8);
 

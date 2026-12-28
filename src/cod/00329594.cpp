@@ -2360,7 +2360,189 @@ block_135:
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_0032B0C8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.84; arm 24/24 states, cover 0.74 (structured inputs) */
+extern "C" void func_001395AC__0032C380(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__0032C380(s32) __asm__("func_00139810");
+extern "C" void func_00139E28__0032C380(void *, s32) __asm__("func_00139E28");
+extern "C" void func_0030AD58__0032C380(void *) __asm__("func_0030AD58");
+extern "C" u8 *func_0030B618__0032C380(u8 *) __asm__("func_0030B618");
+extern "C" void func_0032B080__0032C380(u8 *) __asm__("func_0032B080");
+extern "C" void func_0032DB88__0032C380(u8 *, u8 *, u8 *, u8 *, u32, u32, u32, s32, u8 *, u8 *) __asm__("func_0032DB88");
+extern "C" void *func_003C7EA0__0032C380(s32) __asm__("func_003C7EA0");
+extern "C" void func_003C7EF0__0032C380(void *) __asm__("func_003C7EF0");
+extern "C" void func_00449180__0032C380(f32 *, f32 *, f32 *) __asm__("func_00449180");
+extern "C" void func_004584C4__0032C380(void *) __asm__("func_004584C4");
+extern "C" void func_00459D08__0032C380(void *, s32, s32) __asm__("func_00459D08");
+extern "C" void func_0050DAA4__0032C380(void *, f32) __asm__("func_0050DAA4");
+extern "C" void func_0050DB88__0032C380(s32, s32, s32, s32) __asm__("func_0050DB88");
+extern "C" s32 func_0050DD40__0032C380(void) __asm__("func_0050DD40");
+extern "C" void func_0051F324__0032C380(s32, void *, s32, s32) __asm__("func_0051F324");
+extern "C" u8 *D_005E1DE4__0032C380 __asm__("D_005E1DE4");
+extern "C" u8 *D_005E1DE8__0032C380 __asm__("D_005E1DE8");
+extern "C" u8 D_006852E0__0032C380[] __asm__("D_006852E0");
+static inline void ready_0032C380(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__0032C380(n); }
+typedef struct { f32 x, y, z; } P_0032C380;
+/* a curve: the points given, and the smooth ones worked out from them when `dirty` */
+typedef struct { P_0032C380 *first, *last, *unused, *end; u8 pad[0x10]; P_0032C380 *fine, *fineEnd; u8 pad28[0x15]; s8 dirty, changed; } CURVE_0032C380;
+#define ONE_0032C380 (*(CURVE_0032C380 **)&D_005E1DE4__0032C380)
+#define TWO_0032C380 (*(CURVE_0032C380 **)&D_005E1DE8__0032C380)
+#define DATA_0032C380 (*(u8 **)(self + 0x18))
+#define INT_0032C380(p, o) (*(s32 *)((p) + (o)))
+static inline f32 *world_0032C380(u8 *n) { ready_0032C380(n); return *(f32 **)(n + 0x30); }
+/* vector::push_back */
+static inline void push_0032C380(CURVE_0032C380 *v, P_0032C380 *p) {
+    if (v->last != v->end) {
+        if (v->last != 0) *v->last = *p;
+        v->last++;
+    } else {
+        P_0032C380 *stop = v->last, *from, *to, *room = 0;
+        s32 had = stop - v->first, many = had + (had != 0 ? had : 1);
+        if (many != 0) room = (P_0032C380 *)((u32)(many * 12) > 128 ? func_003C7EA0__0032C380(many * 12) : func_00139810__0032C380(many * 12));
+        for (from = v->first, to = room; from != stop; from++, to++) if (to != 0) *to = *from;
+        if (to != 0) *to = *p;
+        to++;
+        from = v->first;
+        if (from != 0) {
+            if ((u32)((v->end - from) * 12) > 128) func_003C7EF0__0032C380(from);
+            else func_001395AC__0032C380(from, (v->end - from) * 12);
+        }
+        v->first = room;
+        v->last = to;
+        v->end = room + many;
+    }
+    v->changed = 1;
+    v->dirty = 1;
+}
+static inline void clear_0032C380(CURVE_0032C380 *v, s32 many) {
+    v->last = v->first;
+    v->fineEnd = v->fine;
+    v->dirty = 1;
+    func_00139E28__0032C380(v, many);
+}
+static inline P_0032C380 *fine_0032C380(CURVE_0032C380 *v) {
+    if (v->dirty) func_004584C4__0032C380(v);
+    return v->fine;
+}
+static inline s32 count_0032C380(CURVE_0032C380 *v) {
+    if (v->dirty) func_004584C4__0032C380(v);
+    return v->fineEnd - v->fine;
+}
+/* `p` in the space of `n`, stretched by `scale` there, and back */
+static inline void stretch_0032C380(u8 *n, P_0032C380 *p, f32 *scale, f32 *local) {
+    f32 *m = world_0032C380(n), x = p->x - m[12], y = p->y - m[13], z = p->z - m[14];
+    local[0] = (m[0] * x + m[1] * y) + m[2] * z;
+    local[1] = (m[4] * x + m[5] * y) + m[6] * z;
+    local[2] = (m[8] * x + m[9] * y) + m[10] * z;
+    p->x = local[0] * scale[0];
+    p->y = local[1] * scale[1];
+    p->z = local[2] * scale[2];
+    func_00449180__0032C380(local, world_0032C380(n), &p->x);
+    p->x = local[0];
+    p->y = local[1];
+    p->z = local[2];
+}
+/* draw the trail: a ribbon between two curves through the places it has been, fading along the way */
+extern "C" void func_0032C380(u8 *self) {
+    struct { P_0032C380 p; f32 pad; P_0032C380 q; f32 pad2; f32 scale[4], c[4]; u8 col0[4], col1[4]; } f __attribute__((aligned(16)));
+    f32 *m, r[3], step0, step1, x, y, z;
+    u8 *data;
+    s32 i, k, n0, n1;
+    if (*(s8 *)(self + 0x24) != 0) {
+        INT_0032C380(DATA_0032C380, 4) -= 1;
+        if (INT_0032C380(DATA_0032C380, 4) <= 0) {
+            func_0032B080__0032C380(self);
+            return;
+        }
+    }
+    if (INT_0032C380(DATA_0032C380, 4) < 2) return;
+    clear_0032C380(ONE_0032C380, INT_0032C380(DATA_0032C380, 4));
+    clear_0032C380(TWO_0032C380, INT_0032C380(DATA_0032C380, 4));
+    data = DATA_0032C380;
+    *(u32 *)f.col0 = *(u32 *)(data + 0x20);
+    *(u32 *)f.col1 = *(u32 *)(data + 0x24);
+    f.col0[3] = data[0x28];
+    f.col1[3] = data[0x28];
+    if (INT_0032C380(data, 0x18) != 0) {                        /* a set width along one axis of the thing */
+        k = INT_0032C380(data, 0x30);
+        m = world_0032C380(*(u8 **)(data + 0x10)) + (k == 1 ? 4 : k == 2 ? 8 : 0);
+        x = *(f32 *)(DATA_0032C380 + 0x34);
+        r[0] = x * m[0];
+        r[1] = x * m[1];
+        r[2] = x * m[2];
+        m = world_0032C380(*(u8 **)(DATA_0032C380 + 0x10)) + 12;
+        f.p.x = r[0] + m[0];
+        f.p.y = r[1] + m[1];
+        f.p.z = r[2] + m[2];
+        push_0032C380(ONE_0032C380, &f.p);
+        m = world_0032C380(*(u8 **)(DATA_0032C380 + 0x10)) + 12;
+        f.p.x = m[0] - r[0];
+        f.p.y = m[1] - r[1];
+        f.p.z = m[2] - r[2];
+        push_0032C380(TWO_0032C380, &f.p);
+    } else {                                             /* between two things */
+        u8 *n;
+        f.p = *(P_0032C380 *)(world_0032C380(*(u8 **)(data + 0x10)) + 12);
+        f.q = *(P_0032C380 *)(world_0032C380(*(u8 **)(DATA_0032C380 + 0x14)) + 12);
+        n = *(u8 **)(DATA_0032C380 + 0x10);
+        if (INT_0032C380(n, 4) & 0x8000 && (n = func_0030B618__0032C380(n)) != 0) {
+            u8 *s = *(u8 **)(n + 0xA4);
+            if (s != 0 && (s = *(u8 **)(s + 8)) != 0) {
+                f.scale[0] = *(f32 *)(s + 4);
+                f.scale[1] = *(f32 *)(s + 8);
+                f.scale[2] = *(f32 *)(s + 12);
+                stretch_0032C380(n, &f.p, f.scale, f.c);
+                stretch_0032C380(n, &f.q, f.scale, f.c);
+            }
+        }
+        push_0032C380(ONE_0032C380, &f.p);
+        push_0032C380(TWO_0032C380, &f.q);
+    }
+    k = INT_0032C380(DATA_0032C380, 8);
+    for (i = 0; i < INT_0032C380(DATA_0032C380, 4); i++) {               /* the older places, from a ring */
+        if (k <= 0) k = INT_0032C380(DATA_0032C380, 0x2C);
+        k--;
+        push_0032C380(ONE_0032C380, (P_0032C380 *)(*(u8 **)(DATA_0032C380 + 0xC) + k * 24));
+        push_0032C380(TWO_0032C380, (P_0032C380 *)(*(u8 **)(DATA_0032C380 + 0xC) + k * 24 + 12));
+    }
+    func_00459D08__0032C380(ONE_0032C380, 2, 2);
+    func_00459D08__0032C380(TWO_0032C380, 2, 2);
+    func_0050DB88__0032C380(0x40000, (count_0032C380(ONE_0032C380) - 1) * 2, 0, 0);
+    n0 = f.col0[3];
+    step0 = (f32)n0 / ((f32)count_0032C380(ONE_0032C380) * 0.5f - 1.0f);
+    n1 = f.col1[3];
+    step1 = (f32)n1 / ((f32)count_0032C380(TWO_0032C380) * 0.5f - 1.0f);
+    f.p.x = f.p.y = f.p.z = 1.000000033e+32f;            /* the box around it all */
+    f.q.x = f.q.y = f.q.z = -1.000000033e+32f;
+    for (i = 0; i < count_0032C380(ONE_0032C380) - 1; i++) {
+        u32 was0 = *(u32 *)f.col0, was1 = *(u32 *)f.col1;
+        P_0032C380 *a, *b, *c;
+        n1 = (s32)((f32)f.col1[3] - step1);
+        n0 = (s32)((f32)f.col0[3] - step0);
+        f.col0[3] = 0 < n0 ? n0 : 0;
+        f.col1[3] = 0 < n1 ? n1 : 0;
+        a = fine_0032C380(ONE_0032C380) + i;
+        b = fine_0032C380(TWO_0032C380) + i;
+        c = fine_0032C380(ONE_0032C380) + (i + 1);
+        func_0032DB88__0032C380(self, (u8 *)a, (u8 *)b, (u8 *)c, was0, *(u32 *)f.col0, was1, INT_0032C380(DATA_0032C380, 0x1C), (u8 *)&f.p, (u8 *)&f.q);
+        a = fine_0032C380(TWO_0032C380) + (i + 1);
+        b = fine_0032C380(ONE_0032C380) + (i + 1);
+        c = fine_0032C380(TWO_0032C380) + i;
+        func_0032DB88__0032C380(self, (u8 *)a, (u8 *)b, (u8 *)c, *(u32 *)f.col1, was1, *(u32 *)f.col0, INT_0032C380(DATA_0032C380, 0x1C), (u8 *)&f.p, (u8 *)&f.q);
+    }
+    f.c[0] = (f.p.x + f.q.x) * 0.5f;
+    f.c[1] = (f.p.y + f.q.y) * 0.5f;
+    f.c[2] = (f.p.z + f.q.z) * 0.5f;
+    f.c[3] = 1.0f;
+    x = f.p.x - f.c[0];
+    y = f.p.y - f.c[1];
+    z = f.p.z - f.c[2];
+    func_0050DAA4__0032C380(f.c, EE_SQRT((x * x + y * y) + z * z));
+    func_0051F324__0032C380(func_0050DD40__0032C380(), D_006852E0__0032C380, 0, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_0032C380);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 0.88; arm 24/24 states, cover 0.88 (structured inputs) */
