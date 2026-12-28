@@ -251,7 +251,168 @@ extern "C" int func_003E7534(int param_1,s32 param_2) {
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E69F8", D_00661688);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 286/286 seeds, cover 0.84; arm 24/24 states, cover 0.35 (drafted by LLM) */
+extern "C" s32 D_00608940__003E7584 __asm__("D_00608940");
+extern "C" s32 D_00608D28__003E7584 __asm__("D_00608D28");
+extern "C" s32 D_00608304__003E7584 __asm__("D_00608304");
+extern "C" u8 *D_005F2C68__003E7584 __asm__("D_005F2C68");
+extern "C" u8 D_00661698__003E7584[] __asm__("D_00661698");
+extern "C" f32 D_006616A8__003E7584 __asm__("D_006616A8");
+extern "C" f32 D_006616AC__003E7584 __asm__("D_006616AC");
+extern "C" f32 D_006616B0__003E7584 __asm__("D_006616B0");
+extern "C" f32 D_006616B4__003E7584 __asm__("D_006616B4");
+extern "C" f32 D_006616B8__003E7584 __asm__("D_006616B8");
+extern "C" f32 D_006616BC__003E7584 __asm__("D_006616BC");
+
+extern "C" s32 func_00395FFC__003E7584(void *, s32) __asm__("func_00395FFC");
+extern "C" void *func_003BABC0__003E7584(void *) __asm__("func_003BABC0");
+extern "C" void func_003BC164__003E7584(void *) __asm__("func_003BC164");
+extern "C" s32 func_003BD750__003E7584(s32, s32) __asm__("func_003BD750");
+extern "C" s32 func_003BDA7C__003E7584(void *) __asm__("func_003BDA7C");
+extern "C" void func_003BDD4C__003E7584(void) __asm__("func_003BDD4C");
+extern "C" void func_003BE138__003E7584(f32) __asm__("func_003BE138");
+extern "C" void func_003E9AF0__003E7584(void *) __asm__("func_003E9AF0");
+extern "C" void func_0040F980__003E7584(void) __asm__("func_0040F980");
+extern "C" void func_004140CC__003E7584(s32) __asm__("func_004140CC");
+extern "C" s32 func_004326D8__003E7584(s32, s32) __asm__("func_004326D8");
+extern "C" void func_00448494__003E7584(s32) __asm__("func_00448494");
+extern "C" f32 func_0059DBD8__003E7584(s64) __asm__("func_0059DBD8");
+
+extern "C" void func_003E7584(void *arg0)
+{
+    u8 *self = (u8 *)arg0;
+    s32 active;
+    s32 context;
+    s32 confirmed;
+    u8 *timer;
+    u32 ticks;
+    u64 previous;
+    u64 current;
+    u64 delta;
+    f32 elapsed;
+    f32 converted;
+    f32 correction;
+    f32 scale;
+    f32 limit;
+    f32 minimum;
+    s32 stack[2];
+
+    *(u8 *)(self + 1) = 1;
+    active = func_004326D8__003E7584(D_00608940__003E7584, 0x47) == 0;
+    context = D_00608D28__003E7584;
+    previous = 0;
+
+    if (D_00608304__003E7584 == 1) {
+        timer = D_005F2C68__003E7584;
+        ticks = M2C_MFC0(9);
+        if (ticks < *(u32 *)(timer + 8)) {
+            *(u32 *)(timer + 0xC) += 1;
+        }
+        *(u32 *)(timer + 8) = ticks;
+        previous = *(u64 *)(timer + 8) >> 16;
+    }
+
+    elapsed = 0.0f;
+    func_003E9AF0__003E7584(self);
+
+    if (active) {
+        correction = D_006616A8__003E7584;
+        scale = D_006616AC__003E7584;
+        limit = D_006616B0__003E7584;
+
+        do {
+            func_0040F980__003E7584();
+            timer = D_005F2C68__003E7584;
+            ticks = M2C_MFC0(9);
+            if (ticks < *(u32 *)(timer + 8)) {
+                *(u32 *)(timer + 0xC) += 1;
+            }
+            *(u32 *)(timer + 8) = ticks;
+            current = *(u64 *)(timer + 8) >> 16;
+            delta = current - previous;
+            converted = func_0059DBD8__003E7584((s64)delta);
+            if ((s64)delta < 0) {
+                converted += correction;
+            }
+            elapsed += converted * scale;
+            previous = current;
+            if (limit < elapsed) {
+                break;
+            }
+        } while (active);
+    }
+
+    confirmed = 0;
+
+    do {
+        func_003E9AF0__003E7584(self);
+        timer = D_005F2C68__003E7584;
+        ticks = M2C_MFC0(9);
+        if (ticks < *(u32 *)(timer + 8)) {
+            *(u32 *)(timer + 0xC) += 1;
+        }
+        *(u32 *)(timer + 8) = ticks;
+        elapsed = 0.0f;
+        previous = *(u64 *)(timer + 8) >> 16;
+
+        if (active) {
+            minimum = D_006616B4__003E7584;
+            correction = D_006616A8__003E7584;
+            scale = D_006616AC__003E7584;
+            limit = D_006616B8__003E7584;
+
+            do {
+                func_0040F980__003E7584();
+                func_004140CC__003E7584(context);
+                func_00448494__003E7584(context);
+
+                if (func_00395FFC__003E7584(self, 0x14)) {
+                    confirmed = 1;
+                    if (minimum < elapsed) {
+                        stack[0] = func_003BDA7C__003E7584(D_00661698__003E7584);
+                        func_003BE138__003E7584(D_006616BC__003E7584);
+                        stack[1] = func_003BD750__003E7584(8, stack[0]);
+
+                        if (func_003BABC0__003E7584(&stack[1])) {
+                            func_003BC164__003E7584(func_003BABC0__003E7584(&stack[1]));
+                            while (func_003BABC0__003E7584(&stack[1])) {
+                                func_003BE138__003E7584(D_006616BC__003E7584);
+                            }
+                        }
+                        break;
+                    }
+                }
+
+                timer = D_005F2C68__003E7584;
+                ticks = M2C_MFC0(9);
+                if (ticks < *(u32 *)(timer + 8)) {
+                    *(u32 *)(timer + 0xC) += 1;
+                }
+                *(u32 *)(timer + 8) = ticks;
+                current = *(u64 *)(timer + 8) >> 16;
+                delta = current - previous;
+                converted = func_0059DBD8__003E7584((s64)delta);
+                if ((s64)delta < 0) {
+                    converted += correction;
+                }
+                elapsed += converted * scale;
+                previous = current;
+                if (limit < elapsed) {
+                    break;
+                }
+            } while (active);
+        }
+
+        func_003BDD4C__003E7584();
+        func_003BE138__003E7584(D_006616BC__003E7584);
+    } while (active && !confirmed);
+
+    *(u8 *)(self + 1) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E69F8", func_003E7584);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/003E69F8", D_006616C0);
 

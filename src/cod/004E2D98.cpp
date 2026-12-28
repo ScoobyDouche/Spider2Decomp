@@ -1,7 +1,154 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 422/422 seeds, cover 1.00; arm 24/24 states, cover 0.14 (drafted by LLM) */
+extern "C" u8 D_0067859C__004E2D98[] __asm__("D_0067859C");
+extern "C" u8 D_00679470__004E2D98[] __asm__("D_00679470");
+extern "C" u8 D_00679490__004E2D98[] __asm__("D_00679490");
+extern "C" u8 D_006794A0__004E2D98[] __asm__("D_006794A0");
+
+extern "C" void func_004E2D98(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5) {
+    u64 tmp_buf[10];
+    u8 *tmp = (u8 *)tmp_buf;
+    u8 *p15 = *(u8 **)(a1 + 0x8);
+    u8 *p13 = *(u8 **)(a1 + 0xC);
+
+    *(u32 *)a3 = (*(u32 *)a3 + 1u) & ~1u;
+    *(u32 *)p13 = ((*(u32 *)p13 + 3u) & ~3u) + 4u;
+    *(u32 *)p15 = (*(u32 *)p15 + 3u) & ~3u;
+
+    u8 *p3 = *(u8 **)(a1 + 0x4);
+    if (*(s32 *)(p3 + 0x28) <= 0) {
+        return;
+    }
+
+    f32 f4 = *(f32 *)D_0067859C__004E2D98;
+    union {
+        u32 u;
+        f32 f;
+    } scale_bits;
+    scale_bits.u = 0x38000100u;
+    f32 scale = scale_bits.f;
+
+    s32 i = 0;
+    s32 base_idx = *(s32 *)(p3 + 0x24);
+
+    for (;;) {
+        s32 idx = i + base_idx;
+        s32 offset = *(s32 *)(a5 + (idx << 2));
+        u8 *p5 = *(u8 **)(a1 + 0x0);
+        u8 *mask_arr = *(u8 **)(p5 + 0x60);
+        s32 word_idx = idx / 32;
+        u32 mask = 1u << (idx & 31);
+        u32 masked = *(u32 *)(mask_arr + (word_idx << 2)) & mask;
+
+        if (offset < 0) {
+            if (masked != 0) {
+                *(u32 *)a3 += 0x16u;
+                *(u32 *)p13 += 0x1u;
+            }
+        } else {
+            u8 *dst = a2 + offset;
+            if (masked == 0) {
+                u8 *src = a4 + offset;
+                s32 j;
+                for (j = 0; j < 10; j++) {
+                    *(s64 *)(dst + (j << 3)) = *(s64 *)(src + (j << 3));
+                }
+            } else {
+                u8 *flag_ptr = *(u8 **)p13;
+                u8 *scale_ptr = *(u8 **)p15;
+                u8 flag = *flag_ptr;
+                u8 *data_ptr = *(u8 **)a3;
+
+                if (flag != 0) {
+                    f32 f2 = (f32)(*(s16 *)(data_ptr + 0xC));
+                    f32 f3 = (f32)(*(s16 *)(data_ptr + 0xE));
+                    f32 f1 = (f32)(*(s16 *)(data_ptr + 0x10));
+                    f32 inv = EE_DIV(f4, *(f32 *)(scale_ptr + 0x8));
+                    f1 = f1 * inv;
+                    f2 = f2 * inv;
+                    f3 = f3 * inv;
+                    f32 bias = *(f32 *)(scale_ptr + 0x4);
+                    f1 = f1 - bias;
+                    f2 = f2 - bias;
+                    f3 = f3 - bias;
+
+                    f32 v3x = (f32)(*(s16 *)(data_ptr + 0x6)) * scale;
+                    f32 v3y = (f32)(*(s16 *)(data_ptr + 0x8)) * scale;
+                    f32 v3z = (f32)(*(s16 *)(data_ptr + 0xA)) * scale;
+
+                    f32 acc_x = (v3x * v3x) + (v3y * v3y);
+                    f32 v2x = acc_x + (*(f32 *)(D_00679470__004E2D98 + 0x0)) * (v3z * v3z);
+                    f32 v4x = (*(f32 *)(D_00679490__004E2D98 + 0x0)) - v2x;
+                    f32 q = EE_SQRT(v4x);
+
+                    *(f32 *)(tmp + 0x20) = (*(f32 *)(D_006794A0__004E2D98 + 0x0)) * v3x;
+                    *(f32 *)(tmp + 0x24) = 0.0f + v3y;
+                    *(f32 *)(tmp + 0x28) = 0.0f + v3z;
+                    *(f32 *)(tmp + 0x2C) = (*(f32 *)(D_006794A0__004E2D98 + 0xC)) * v3x + (0.0f + q);
+                    *(f32 *)(tmp + 0x30) = f2;
+                    *(f32 *)(tmp + 0x34) = f3;
+                    *(f32 *)(tmp + 0x38) = f1;
+                    *(f32 *)(tmp + 0x3C) = f4;
+                    *(s16 *)(tmp + 0x42) = *(s16 *)(data_ptr + 0x12);
+                } else {
+                    f32 v3x = (f32)(*(s16 *)(data_ptr + 0x0)) * scale;
+                    f32 v3y = (f32)(*(s16 *)(data_ptr + 0x2)) * scale;
+                    f32 v3z = (f32)(*(s16 *)(data_ptr + 0x4)) * scale;
+
+                    f32 acc1_x = (v3x * v3x) + (v3y * v3y);
+                    f32 v2x = acc1_x + (*(f32 *)(D_00679470__004E2D98 + 0x0)) * (v3z * v3z);
+                    f32 q1 = EE_SQRT((*(f32 *)(D_00679490__004E2D98 + 0x0)) - v2x);
+
+                    f32 q1_x = (*(f32 *)(D_006794A0__004E2D98 + 0x0)) * v3x;
+                    f32 q1_y = 0.0f + v3y;
+                    f32 q1_z = 0.0f + v3z;
+                    f32 q1_w = (*(f32 *)(D_006794A0__004E2D98 + 0xC)) * v3x + (0.0f + q1);
+
+                    f32 v4x = (f32)(*(s16 *)(data_ptr + 0x6)) * scale;
+                    f32 v4y = (f32)(*(s16 *)(data_ptr + 0x8)) * scale;
+                    f32 v4z = (f32)(*(s16 *)(data_ptr + 0xA)) * scale;
+
+                    f32 acc2_x = (v4x * v4x) + (v4y * v4y);
+                    f32 v1x = acc2_x + (*(f32 *)(D_00679470__004E2D98 + 0x0)) * (v4z * v4z);
+                    f32 q2 = EE_SQRT((*(f32 *)(D_00679490__004E2D98 + 0x0)) - v1x);
+
+                    *(f32 *)(tmp + 0x00) = q1_x;
+                    *(f32 *)(tmp + 0x04) = q1_y;
+                    *(f32 *)(tmp + 0x08) = q1_z;
+                    *(f32 *)(tmp + 0x0C) = q1_w;
+                    *(f32 *)(tmp + 0x10) = (*(f32 *)(D_006794A0__004E2D98 + 0x0)) * v4x;
+                    *(f32 *)(tmp + 0x14) = 0.0f + v4y;
+                    *(f32 *)(tmp + 0x18) = 0.0f + v4z;
+                    *(f32 *)(tmp + 0x1C) = (*(f32 *)(D_006794A0__004E2D98 + 0xC)) * v4x + (0.0f + q2);
+                    *(s32 *)(tmp + 0x3C) = 0;
+                    *(s16 *)(tmp + 0x40) = *(s16 *)(data_ptr + 0x12);
+                }
+
+                s32 j;
+                for (j = 0; j < 10; j++) {
+                    *(s64 *)(dst + (j << 3)) = *(s64 *)(tmp + (j << 3));
+                }
+
+                *(u32 *)a3 += 0x16u;
+                *(u32 *)p13 += 0x1u;
+            }
+        }
+
+        *(u32 *)p15 += 0x14u;
+        i++;
+        p3 = *(u8 **)(a1 + 0x4);
+        if (i >= *(s32 *)(p3 + 0x28)) {
+            break;
+        }
+        base_idx = *(s32 *)(p3 + 0x24);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004E2D98", func_004E2D98);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 42/42 seeds, cover 1.00 */

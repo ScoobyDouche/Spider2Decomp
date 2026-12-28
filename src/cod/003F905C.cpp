@@ -1,7 +1,121 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 284/284 seeds, cover 0.99; arm 24/24 states, cover 0.09 (drafted by LLM) */
+extern "C" void *D_00608D28__003F905C __asm__("D_00608D28");
+extern "C" u8 D_005E2718__003F905C[] __asm__("D_005E2718");
+extern "C" f32 D_00661FDC__003F905C __asm__("D_00661FDC");
+extern "C" f32 D_00661FE0__003F905C __asm__("D_00661FE0");
+extern "C" f32 D_00661FE4__003F905C __asm__("D_00661FE4");
+extern "C" f32 D_00661FE8__003F905C __asm__("D_00661FE8");
+extern "C" f32 func_004484EC__003F905C(void *, s32, s32) __asm__("func_004484EC");
+extern "C" void func_004496C0__003F905C(void *, void *, f32) __asm__("func_004496C0");
+extern "C" u8 *func_0040FD8C__003F905C(void *) __asm__("func_0040FD8C");
+extern "C" void func_0030B3C0__003F905C(void *) __asm__("func_0030B3C0");
+extern "C" void func_0030B168__003F905C(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__003F905C(void *) __asm__("func_0030B1E4");
+
+extern "C" void func_003F905C(u8 *p)
+{
+    struct Frame {
+        f32 a[16];
+        f32 b[16];
+        f32 axis[4];
+        f32 mat[16];
+        f32 product[16];
+    } frame;
+    f32 angle;
+    f32 other;
+    f32 one;
+    f32 acc;
+    f32 x, y, z, w;
+    u8 *obj;
+    u8 *dst;
+    u8 *vt;
+    s32 i, j;
+
+    if (!(func_004484EC__003F905C(D_00608D28__003F905C, 0x1B, -1) < D_00661FDC__003F905C))
+        return;
+
+    angle = *(f32 *)(p + 0x10) + *(f32 *)(p + 0x18);
+    other = *(f32 *)(p + 0x0C) + *(f32 *)(p + 0x14);
+    *(f32 *)(p + 0x10) = angle;
+    *(f32 *)(p + 0x0C) = other;
+
+    if (angle < D_00661FE0__003F905C)
+        *(f32 *)(p + 0x10) = D_00661FE0__003F905C;
+    else if (D_00661FE4__003F905C < angle)
+        *(f32 *)(p + 0x10) = D_00661FE4__003F905C;
+
+    one = D_00661FE8__003F905C;
+
+    for (i = 0; i < 16; ++i)
+        frame.a[i] = (i % 5 == 0) ? one : 0.0f;
+
+    func_004496C0__003F905C(frame.a, D_005E2718__003F905C, *(f32 *)(p + 0x0C));
+
+    angle = *(f32 *)(p + 0x10);
+    for (i = 0; i < 16; ++i)
+        frame.b[i] = (i % 5 == 0) ? one : 0.0f;
+
+    frame.axis[0] = one;
+    frame.axis[1] = 0.0f;
+    frame.axis[2] = 0.0f;
+    func_004496C0__003F905C(frame.b, frame.axis, angle);
+
+    for (i = 0; i < 16; ++i)
+        frame.product[i] = (i % 5 == 0) ? one : 0.0f;
+
+    for (i = 0; i < 16; i += 4) {
+        x = frame.b[i];
+        y = frame.b[i + 1];
+        z = frame.b[i + 2];
+        w = frame.b[i + 3];
+
+        for (j = 0; j < 4; ++j) {
+            acc = frame.a[j] * x;
+            acc = acc + frame.a[4 + j] * y;
+            acc = acc + frame.a[8 + j] * z;
+            if (i == 12)
+                acc = acc + frame.a[12 + j] * w;
+            frame.product[i + j] = acc;
+        }
+    }
+
+    frame.product[3] = 0.0f;
+    frame.product[7] = 0.0f;
+    frame.product[11] = 0.0f;
+    frame.product[15] = D_00661FE8__003F905C;
+
+    for (i = 0; i < 16; ++i)
+        frame.mat[i] = frame.product[i];
+
+    obj = func_0040FD8C__003F905C(p + 0x08);
+    if (obj == 0)
+        return;
+
+    if (*(u8 *)(obj + 0x5A) & 1)
+        func_0030B3C0__003F905C(obj);
+
+    dst = *(u8 **)(obj + 0x0C);
+    frame.mat[12] = *(f32 *)(dst + 0x30);
+    frame.mat[13] = *(f32 *)(dst + 0x34);
+    frame.mat[14] = *(f32 *)(dst + 0x38);
+
+    dst = *(u8 **)(obj + 0x0C);
+    for (i = 0; i < 16; ++i)
+        *(f32 *)(dst + i * 4) = frame.mat[i];
+
+    func_0030B168__003F905C(obj, 0);
+    func_0030B1E4__003F905C(obj);
+
+    vt = *(u8 **)(obj + 0x00);
+    ((void (*)(void *))*(u32 *)(vt + 0x5C))(obj + *(s16 *)(vt + 0x58));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003F905C", func_003F905C);
+#endif
 
 /* m2c --context */
 extern "C" void func_003F9478__003F942C(s32, f32) __asm__("func_003F9478");

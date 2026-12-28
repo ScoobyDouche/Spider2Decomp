@@ -1114,7 +1114,85 @@ extern "C" void func_0012C144(void *arg0) {
     func_0012C0A8__0012C144(arg0, temp_5);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__0012C174(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__0012C174(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0012C174(void *) __asm__("func_0030B1E4");
+extern "C" f32 *func_00449A54__0012C174(void *) __asm__("func_00449A54");
+extern "C" void func_0030B3C0__0012C174(void *) __asm__("func_0030B3C0");
+extern "C" f32 D_00680D28__0012C174[] __asm__("D_00680D28");
+static inline void bone_0012C174(f32 *o, f32 *a, f32 *b) {                /* o = a * b, then a clean last column */
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (a[k] * b[i * 4] + a[4 + k] * b[i * 4 + 1]) + a[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((a[k] * b[12] + a[4 + k] * b[13]) + a[8 + k] * b[14]) + a[12 + k] * b[15];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+    o[3] = 0.0f;
+    o[7] = 0.0f;
+    o[11] = 0.0f;
+    o[15] = 1.0f;
+}
+static inline void ready_0012C174(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__0012C174(n); }
+static inline void moved_0012C174(u8 *n) {
+    u8 *vt;
+    func_0030B168__0012C174(n, 0);
+    func_0030B1E4__0012C174(n);
+    vt = *(u8 **)n;
+    (*(void (**)(u8 *))(vt + 0x5C))(n + *(s16 *)(vt + 0x58));
+}
+static inline void cross_0012C174(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+static inline f32 inverse_0012C174(f32 *v) {
+    f32 d = (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2];
+    return d == 0.0f ? 0.0f : EE_RSQRT(1.0f, d);
+}
+static inline void square_0012C174(f32 *m) {                       /* make the three directions square and of length 1 */
+    f32 s = inverse_0012C174(m);
+    s32 i;
+    for (i = 0; i < 4; i++) m[i] = m[i] * s;
+    cross_0012C174(m + 8, m, m + 4);
+    s = inverse_0012C174(m + 8);
+    for (i = 8; i < 12; i++) m[i] = m[i] * s;
+    cross_0012C174(m + 4, m + 8, m);
+}
+/* turn a thing by a matrix where it stands */
+extern "C" void func_0012C174(u8 **self, f32 *by) {
+    struct { f32 m[16], pos[4]; } f __attribute__((aligned(16)));
+    u8 *node, *parent;
+    f32 *m;
+    s32 i;
+    node = self[0];
+    ready_0012C174(node);
+    m = *(f32 **)(node + 0x30);
+    for (i = 0; i < 16; i++) f.m[i] = m[i];
+    node = self[0];
+    if (node[0x5A] & 1) func_0030B3C0__0012C174(node);
+    m = *(f32 **)(node + 0xC);
+    for (i = 0; i < 3; i++) { f.pos[i] = m[12 + i]; f.m[12 + i] = D_00680D28__0012C174[i]; }
+    bone_0012C174(f.m, by, f.m);
+    parent = *(u8 **)(self[0] + 0x3C);
+    if (parent != 0) {
+        ready_0012C174(parent);
+        bone_0012C174(f.m, func_00449A54__0012C174(*(void **)(parent + 0x30)), f.m);
+    }
+    square_0012C174(f.m);
+    node = self[0];
+    for (i = 0; i < 3; i++) f.m[12 + i] = f.pos[i];
+    m = *(f32 **)(node + 0xC);
+    for (i = 0; i < 16; i++) m[i] = f.m[i];
+    moved_0012C174(node);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0012AAD0", func_0012C174);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 29/29 seeds, cover 1.00 */

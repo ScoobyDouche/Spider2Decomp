@@ -246,7 +246,112 @@ extern "C" void *func_001B1F60(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/001B16FC", func_001B1F60);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" void func_00147028__001B2028(void *, s32) __asm__("func_00147028");
+extern "C" u8 *func_0013E0E4__001B2028(void *) __asm__("func_0013E0E4");
+extern "C" void func_002FCA18__001B2028(void *, s32) __asm__("func_002FCA18");
+extern "C" void func_002FFD00__001B2028(void *, s32) __asm__("func_002FFD00");
+extern "C" void func_0030368C__001B2028(void *, f32 *) __asm__("func_0030368C");
+extern "C" void func_0030AD58__001B2028(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__001B2028(void *, f32 *) __asm__("func_0030C9E8");
+extern "C" void func_00448F88__001B2028(f32 *, f32 *, f32 *, f32 *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__001B2028(f32 *, f32 *, f32) __asm__("func_0044A548");
+extern "C" f32 D_00681F40__001B2028[] __asm__("D_00681F40");
+extern "C" f32 D_00630F24__001B2028 __asm__("D_00630F24");
+static inline void ready_001B2028(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__001B2028(n); }
+static inline void cross_001B2028(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+static inline f32 inverse_001B2028(f32 *v) {
+    f32 d = (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2];
+    return d == 0.0f ? 0.0f : EE_RSQRT(1.0f, d);
+}
+static inline void square_001B2028(f32 *m) {                       /* make the three directions square and of length 1 */
+    f32 s = inverse_001B2028(m);
+    s32 i;
+    for (i = 0; i < 4; i++) m[i] = m[i] * s;
+    cross_001B2028(m + 8, m, m + 4);
+    s = inverse_001B2028(m + 8);
+    for (i = 8; i < 12; i++) m[i] = m[i] * s;
+    cross_001B2028(m + 4, m + 8, m);
+}
+static inline u8 *body_001B2028(u8 *n) { u8 *vt = *(u8 **)n; return (*(u8 *(**)(u8 *))(vt + 0x234))(n + *(s16 *)(vt + 0x230)); }
+static inline s32 solid_001B2028(u8 *n) { u8 *vt = *(u8 **)n; return (*(s32 (**)(u8 *))(vt + 0x22C))(n + *(s16 *)(vt + 0x228)); }
+/* leave a state: stand the actor up straight again and let it fall */
+extern "C" void func_001B2028(u8 *self, s32 tell, s32 next) {
+    struct { f32 to[4], up[4], a[4], b[4], m[16]; } f __attribute__((aligned(16)));
+    u8 *node, *body = 0, *owner, *vt;
+    s32 alone;
+    func_00147028__001B2028(*(u8 **)self, next);
+    alone = *(s32 *)(*(u8 **)self + 0x15C) == 0;
+    if (!solid_001B2028(func_0013E0E4__001B2028(*(u8 **)self)) || !(*(u32 *)(body_001B2028(func_0013E0E4__001B2028(*(u8 **)self)) + 0xC) & 0x80000)) {
+        f32 d, *m;
+        node = func_0013E0E4__001B2028(*(u8 **)self);
+        ready_001B2028(node);
+        m = *(f32 **)(node + 0x30);
+        f.to[0] = m[8];
+        f.to[1] = m[9];
+        f.to[2] = m[10];
+        d = (f.to[0] * f.to[0] + f.to[1] * f.to[1]) + f.to[2] * f.to[2];
+        if (D_00630F24__001B2028 < d) {
+            f32 s = EE_RSQRT(1.0f, d);
+            f.to[0] = f.to[0] * s;
+            f.to[1] = f.to[1] * s;
+            f.to[2] = f.to[2] * s;
+        }
+        f.a[0] = f.to[0];
+        f.a[1] = f.to[1];
+        f.a[2] = f.to[2];
+        f.up[0] = f.b[0] = D_00681F40__001B2028[0];
+        f.up[1] = f.b[1] = D_00681F40__001B2028[1];
+        f.up[2] = f.b[2] = D_00681F40__001B2028[2];
+        if (func_0044A548__001B2028(f.a, f.b, 0.009999999776f)) {
+            node = func_0013E0E4__001B2028(*(u8 **)self);
+            ready_001B2028(node);
+            m = *(f32 **)(node + 0x30);
+            f.to[0] = m[4];
+            f.to[1] = m[5];
+            f.to[2] = m[6];
+        }
+        node = func_0013E0E4__001B2028(*(u8 **)self);
+        ready_001B2028(node);
+        func_00448F88__001B2028(f.m, f.to, f.up, *(f32 **)(node + 0x30) + 12);
+        square_001B2028(f.m);
+        func_0030C9E8__001B2028(func_0013E0E4__001B2028(*(u8 **)self), f.m);
+    }
+    if (solid_001B2028(func_0013E0E4__001B2028(*(u8 **)self))) {
+        body = body_001B2028(func_0013E0E4__001B2028(*(u8 **)self));
+        if (*(f32 *)(body + 0x98) <= 0.0f) func_002FFD00__001B2028(body, 1);
+        *(u32 *)(body + 0xC) &= ~0x200;
+        f.to[0] = -D_00681F40__001B2028[0];
+        f.to[1] = -D_00681F40__001B2028[1];
+        f.to[2] = -D_00681F40__001B2028[2];
+        func_0030368C__001B2028(body, f.to);
+        if (*(u32 *)(body + 0xC) & 0x1000) func_002FCA18__001B2028(body, 0);
+    }
+    owner = *(u8 **)self;
+    vt = *(u8 **)(owner + 0x150);
+    if ((*(s32 (**)(u8 *))(vt + 0x22C))(owner + *(s16 *)(vt + 0x228)) == 0) {
+        vt = *(u8 **)(self + 0x14);
+        (*(void (**)(u8 *))(vt + 0xFC))(self + *(s16 *)(vt + 0xF8));
+    }
+    if (tell && alone) {
+        owner = *(u8 **)self;
+        if (*(s32 *)(owner + 0x15C) != 0) {
+            u8 *who = *(u8 **)(owner + 0x154);
+            vt = *(u8 **)(who + 0x10);
+            (*(void (**)(u8 *, s32, u8 *))(vt + 0xBC))(who + *(s16 *)(vt + 0xB8), 0, self);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001B16FC", func_001B2028);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001B16FC", D_00630F30);
 

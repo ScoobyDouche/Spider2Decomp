@@ -171,7 +171,66 @@ loop_9:
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044DEEC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005F2C68__0044E040 __asm__("D_005F2C68");
+static inline u64 now_0044E040() {
+    u8 *c = D_005F2C68__0044E040;
+    u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) += 1;
+    *(u32 *)(c + 8) = t;
+    return *(u64 *)(c + 8) >> 16;
+}
+extern "C" void func_0044DCA4__0044E040(void *, void *, s32 *, s32, s32) __asm__("func_0044DCA4");
+struct Work_0044E040 { s32 stage; u8 *timer; s32 head, items, links; u8 *at; u8 **table; s32 next; };
+struct List_0044E040 { u8 **items; s32 count; u8 **links; s32 nlinks; };
+static inline s32 late_0044E040(u8 *t) { return (f32)(s32)(now_0044E040() - *(u64 *)t) * 0.0002222222247f >= *(f32 *)(t + 8); }
+/* fix up a loaded list a piece at a time: 1 if the time ran out and there is more to do */
+extern "C" s32 func_0044E040(List_0044E040 *list, u8 *data, s32 *used, s32 a, s32 b, Work_0044E040 *w) {
+    u8 *at, **table;
+    s32 i, size;
+    if (data == 0) {
+        if (w->stage == 2) return 0;
+        for (i = 0; i < list->count; i++) func_0044DCA4__0044E040(list->items[i], 0, 0, a, b);
+        w->stage = 2;
+        return 0;
+    }
+    if (w->stage == 2) return 0;
+    if (w->stage == 0) { w->at = data; w->stage = 1; w->table = 0; }
+    at = w->at;
+    table = w->table;
+    if (w->head != 2) {
+        *(u8 **)at = at + 0x14;
+        table = (u8 **)(at + 8);
+        w->head = 2;
+        at = at + 0x14 + list->count * 4;
+    }
+    if (w->items != 2) {
+        if (w->items == 0) { w->next = 0; w->items = 1; }
+        for (i = w->next; i < list->count; i++) {
+            list->items[i] = at;
+            func_0044DCA4__0044E040(list->items[i], at, &size, a, b);
+            at += size;
+            if (w->timer != 0 && late_0044E040(w->timer)) { w->table = table; w->at = at; w->next = i + 1; return 1; }
+        }
+        w->items = 2;
+    }
+    if (w->links != 2) {
+        if (w->links == 0) { w->links = 1; *table = at; w->next = 0; }
+        for (i = w->next; i < list->nlinks; i++) {
+            list->links[i] = list->items[*(s32 *)at];
+            at += 4;
+            if (w->timer != 0 && late_0044E040(w->timer)) { w->table = table; w->at = at; w->next = i + 1; return 1; }
+        }
+        w->links = 2;
+    }
+    *used = at - data;
+    w->stage = 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044E040);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 71/71 seeds, cover 0.99 */
@@ -286,7 +345,144 @@ extern "C" void func_0044E3E0(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044E3E0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 696/696 seeds, cover 0.93; arm 24/24 states, cover 0.39 (drafted by LLM) */
+extern "C" void func_0044D8A4__0044E60C(s32, void *, void *, s32, void *) __asm__("func_0044D8A4");
+extern "C" s32 func_0044E040__0044E60C(void *, void *, void *, void *, s32, void *) __asm__("func_0044E040");
+extern "C" u8 *D_005F2C68__0044E60C __asm__("D_005F2C68");
+extern "C" f32 D_0066A468__0044E60C __asm__("D_0066A468");
+
+extern "C" s32 func_0044E60C(u8 *obj, u8 *base, s32 *size, s32 arg, u8 *state)
+{
+    s32 frame[12];
+    u8 *cursor;
+    u8 *group;
+    u8 *phase;
+    u8 *context;
+    u8 *timer;
+    u8 *clock;
+    s32 i;
+    s32 j;
+    s32 count;
+    u32 cycles;
+    u64 elapsed;
+    f32 scale;
+
+    if (*(s32 *)(state + 0x00) == 2)
+        return 0;
+
+    if (*(s32 *)(state + 0x00) == 0) {
+        *(u8 **)(state + 0x3C) = base;
+        *(s32 *)(state + 0x00) = 1;
+    }
+
+    cursor = *(u8 **)(state + 0x3C);
+
+    if (*(s32 *)(state + 0x08) != 2) {
+        *(s32 *)(cursor + 0x00) = 0;
+        *(s32 *)(cursor + 0x08) = 0;
+        *(s32 *)(cursor + 0x10) = 0;
+        *(u8 **)(cursor + 0x18) = base + 0x24;
+        *(s32 *)(obj + 0x1C) = arg;
+        cursor += 0x24;
+        *(s32 *)(state + 0x08) = 2;
+    }
+
+    if (*(s32 *)(state + 0x0C) != 2) {
+        if (func_0044E040__0044E60C(*(u8 **)(obj + 0x18), cursor, &frame[8],
+                          obj, arg, state + 0x0C) != 0) {
+            *(u8 **)(state + 0x3C) = cursor;
+            return 1;
+        }
+        cursor += frame[8];
+    }
+
+    for (j = 0; j < 3; ++j) {
+        group = obj + j * 8;
+        phase = state + 0x2C + j * 4;
+
+        if (*(s32 *)phase == 2)
+            continue;
+
+        if (*(s32 *)phase == 0) {
+            *(s32 *)phase = 1;
+            *(u8 **)group = cursor;
+            count = *(s32 *)(group + 0x04);
+            *(s32 *)(state + 0x40) = 0;
+            cursor += (u32)count << 2;
+        }
+
+        i = *(s32 *)(state + 0x40);
+
+        if (i < *(s32 *)(group + 0x04)) {
+            scale = D_0066A468__0044E60C;
+
+            do {
+                *(u8 **)(*(u8 **)group + ((u32)i << 2)) = cursor;
+                context = *(u8 **)(obj + 0x18);
+
+                func_0044D8A4__0044E60C(
+                    *(s32 *)(*(u8 **)group + ((u32)i << 2)),
+                    cursor,
+                    &frame[9 + j],
+                    *(s32 *)(*(u8 **)context),
+                    context);
+
+                timer = *(u8 **)(state + 0x04);
+                cursor += frame[9 + j];
+
+                if (timer != 0) {
+                    clock = D_005F2C68__0044E60C;
+                    cycles = M2C_MFC0(9);
+
+                    if (cycles < *(u32 *)(clock + 0x08))
+                        *(u32 *)(clock + 0x0C) += 1;
+
+                    *(u32 *)(clock + 0x08) = cycles;
+
+                    elapsed = (*(u64 *)(clock + 0x08) >> 16)
+                            - *(u64 *)(timer + 0x00);
+
+                    if (*(f32 *)(timer + 0x08) <= (f32)(s32)elapsed * scale) {
+                        *(u8 **)(state + 0x3C) = cursor;
+                        *(s32 *)(state + 0x40) = i + 1;
+                        return 1;
+                    }
+                }
+
+                ++i;
+            } while (i < *(s32 *)(group + 0x04));
+        }
+
+        *(s32 *)phase = 2;
+    }
+
+    if (*(s32 *)(state + 0x38) != 2) {
+        frame[0] = 0;
+        frame[1] = 0;
+        frame[2] = 0;
+        frame[3] = 0;
+        frame[4] = 0;
+
+        func_0044E040__0044E60C(*(u8 **)(obj + 0x18), 0, 0, obj, arg, frame);
+
+        *size = (s32)((u32)cursor - (u32)base);
+        *(s32 *)(state + 0x38) = 2;
+    }
+
+    *(s32 *)(state + 0x38) = 2;
+    *(s32 *)(state + 0x00) = 2;
+    *(s32 *)(state + 0x08) = 2;
+    *(s32 *)(state + 0x0C) = 2;
+    *(s32 *)(state + 0x2C) = 2;
+    *(s32 *)(state + 0x30) = 2;
+    *(s32 *)(state + 0x34) = 2;
+
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0044DCA4", func_0044E60C);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0(s32);
 extern "C" M2C_UNK func_0044D844();

@@ -133,7 +133,80 @@ extern "C" f32 func_003DE928(u8 *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DE928);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" f32 D_00661200__003DEA7C[] __asm__("D_00661200");
+extern "C" f32 D_00661210__003DEA7C[] __asm__("D_00661210");
+static inline f32 loadf_003DEA7C(u8 *p) { union { u32 i; f32 f; } u; u.i = p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; return u.f; }
+static inline s32 load16_003DEA7C(u8 *p) { return (s16)(p[0] | p[1] << 8); }
+static inline void storef_003DEA7C(u8 *p, f32 v) { union { u32 i; f32 f; } u; u.f = v; p[0] = u.i; p[1] = u.i >> 8; p[2] = u.i >> 16; p[3] = u.i >> 24; }
+struct Box_003DEA7C { f32 half[3], m[3][3], at[3]; s32 turned; };
+/* a box from its packed form: kinds 4 and 6 hold small whole numbers, 6 to 8 have a turn */
+static inline void box_003DEA7C(Box_003DEA7C *b, u8 *s) {
+    s32 i, k, kind = s[0] & 0x7F;
+    b->turned = kind >= 6 && kind <= 8;
+    if (kind == 4 || kind == 6) for (k = 0; k < 3; k++) b->half[k] = (f32)(load16_003DEA7C(s + (kind == 4 ? 0x16 : 0x28) + k * 2) & 0xFFFF) * D_00661200__003DEA7C[k];
+    if (kind == 5 || kind == 7 || kind == 8) for (k = 0; k < 3; k++) b->half[k] = loadf_003DEA7C(s + (kind == 5 ? 0x18 : 0x3C) + k * 4);
+    if (b->turned) for (i = 0; i < 3; i++) for (k = 0; k < 3; k++)
+        b->m[i][k] = kind == 6 ? (f32)load16_003DEA7C(s + 0x16 + i * 6 + k * 2) * D_00661210__003DEA7C[i] : loadf_003DEA7C(s + 0x18 + i * 12 + k * 4);
+    for (k = 0; k < 3; k++) b->at[k] = loadf_003DEA7C(s + 4 + k * 4);
+}
+static inline void inside_003DEA7C(Box_003DEA7C *b, f32 *o, u8 *p) {          /* a point in the box's own space */
+    f32 d[3];
+    s32 k;
+    for (k = 0; k < 3; k++) d[k] = loadf_003DEA7C(p + k * 4) - b->at[k];
+    for (k = 0; k < 3; k++) o[k] = b->turned ? (b->m[k][0] * d[0] + b->m[k][1] * d[1]) + b->m[k][2] * d[2] : d[k];
+}
+static inline s32 minus_003DEA7C(f32 v) { union { f32 f; s32 i; } u; u.f = v; return u.i < 0; }       /* so -0 counts as minus */
+static inline f32 length2_003DEA7C(f32 *v) { return (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]; }
+/* where a line from one point to another leaves a box: up to three sides, each with its point and direction */
+extern "C" s32 func_003DEA7C(u8 *shape, u8 *from, u8 *to, s32 *out) {
+    Box_003DEA7C b;
+    f32 p[3], q[3], in[3], side[3], hit[3][3];
+    s32 i, k, n = 0, had[3];
+    if (load16_003DEA7C(shape + 0x14) & 1) return 0;
+    box_003DEA7C(&b, shape);
+    inside_003DEA7C(&b, p, from);
+    inside_003DEA7C(&b, q, to);
+    for (k = 0; k < 3; k++) {
+        f32 low = p[k] < b.half[k] ? p[k] : b.half[k], neg = 0.0f - b.half[k];
+        in[k] = neg < low ? low : neg;
+        side[k] = minus_003DEA7C(q[k]) ? -b.half[k] : b.half[k];
+        had[k] = b.half[k] - (q[k] < 0.0f ? -q[k] : q[k]) < 0.0f;
+    }
+    for (i = 0; i < 3; i++) {
+        f32 at[3], dir[3];
+        if (!had[i]) continue;
+        for (k = 0; k < 3; k++) hit[i][k] = k == i ? side[k] : in[k];
+        for (k = 0; k < i; k++) {                              /* not twice at one corner */
+            f32 e[3];
+            if (!had[k]) continue;
+            e[0] = hit[k][0] - hit[i][0];
+            e[1] = hit[k][1] - hit[i][1];
+            e[2] = hit[k][2] - hit[i][2];
+            if (!(0.009999999776f < length2_003DEA7C(e))) had[i] = 0;
+        }
+        if (!had[i]) continue;
+        for (k = 0; k < 3; k++) {
+            if (b.turned) {
+                at[k] = ((b.at[k] + b.m[0][k] * hit[i][0]) + b.m[1][k] * hit[i][1]) + b.m[2][k] * hit[i][2];
+                dir[k] = b.m[i][k];
+            } else {
+                at[k] = hit[i][k] + b.at[k];
+                dir[k] = k == i ? 1.0f : 0.0f;
+            }
+            if (q[i] < 0.0f) dir[k] = 0.0f - dir[k];
+        }
+        for (k = 0; k < 3; k++) storef_003DEA7C((u8 *)out + n * 24 + 4 + k * 4, at[k]);
+        for (k = 0; k < 3; k++) storef_003DEA7C((u8 *)out + n * 24 + 0x10 + k * 4, dir[k]);
+        n++;
+    }
+    *out = n;
+    return 0 < n;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DEA7C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 233/233 seeds, cover 0.98 */

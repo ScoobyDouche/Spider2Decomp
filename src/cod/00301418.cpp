@@ -1911,7 +1911,85 @@ extern "C" void func_003038B4(s32 arg0) {
     D_005E1958__003038B4 -= 1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *func_0040FD8C__00303914(void *) __asm__("func_0040FD8C");
+extern "C" void func_003038B4__00303914(s32) __asm__("func_003038B4");
+extern "C" void func_0030B3C0__00303914(void *) __asm__("func_0030B3C0");
+extern "C" void func_0030B168__00303914(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__00303914(void *) __asm__("func_0030B1E4");
+extern "C" s32 D_005E1958__00303914 __asm__("D_005E1958");
+struct Spin_00303914 { f32 v[3]; s32 handle; };
+extern "C" Spin_00303914 D_005E1158__00303914[] __asm__("D_005E1158");
+static inline f32 length2_00303914(f32 *v) { return (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]; }
+static inline f32 wave_00303914(f32 angle, f32 phase) {               /* a sine: the angle in turns, folded to a quarter either side of 0 */
+    f32 x = (0.0f + angle) + phase, a, y, y2, y3, y4, y5;
+    x = 0.0f - (x < 0.0f ? -x : x);
+    a = x * 0.159154996f;
+    a = a - 12582912.0f;
+    a = a + 12582912.0f;
+    a = a - x * 0.159154996f;
+    a = a - 0.5f;
+    y = (a < 0.0f ? -a : a) - 0.25f;
+    y2 = y * y;
+    y4 = y2 * y2;
+    y3 = y * y2;
+    y5 = y * y4;
+    return (((y5 * y4 * 39.710659f + y3 * y4 * -76.5749588f) + y5 * 81.6022263f) + y3 * -41.3416748f) + y * 6.28318501f;
+}
+static inline void cross_00303914(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+/* turn everything that spins, and keep each one's three directions square and of length 1 */
+extern "C" void func_00303914(f32 dt) {
+    s32 i, k;
+    for (i = 0; i < D_005E1958__00303914; i++) {
+        Spin_00303914 *spin = &D_005E1158__00303914[i];
+        u8 *node = func_0040FD8C__00303914(&spin->handle), *vt;
+        f32 v[3], a[3], s, c, len, inv, angle, r0[4], r1[4], r2[4], w0[4], w1[4], *m;
+        if (node == 0) { func_003038B4__00303914(i); continue; }
+        v[0] = spin->v[0];
+        v[1] = spin->v[1];
+        v[2] = spin->v[2];
+        len = EE_SQRT(length2_00303914(v));
+        inv = len == 0.0f ? 0.0f : EE_DIV(1.0f, len);
+        angle = -dt * len;
+        s = wave_00303914(angle, 4.71238804f);
+        c = wave_00303914(angle, 0.0f);
+        for (k = 0; k < 3; k++) v[k] = v[k] * inv;
+        for (k = 0; k < 3; k++) a[k] = v[k] - v[k] * c;
+        w0[0] = c + a[0] * v[0];
+        w0[1] = v[2] * s + a[1] * v[0];
+        w0[2] = (0.0f - v[1] * s) + a[2] * v[0];
+        w1[0] = (0.0f - v[2] * s) + a[0] * v[1];
+        w1[1] = c + a[1] * v[1];
+        w1[2] = v[0] * s + a[2] * v[1];
+        if (node[0x5A] & 1) func_0030B3C0__00303914(node);
+        m = *(f32 **)(node + 0xC);
+        for (k = 0; k < 4; k++) {
+            r0[k] = (m[k] * w0[0] + m[4 + k] * w0[1]) + m[8 + k] * w0[2];
+            r1[k] = (m[k] * w1[0] + m[4 + k] * w1[1]) + m[8 + k] * w1[2];
+        }
+        s = EE_RSQRT(1.0f, length2_00303914(r0));
+        for (k = 0; k < 4; k++) r0[k] = r0[k] * s;
+        cross_00303914(r2, r0, r1);
+        s = EE_RSQRT(1.0f, length2_00303914(r2));
+        for (k = 0; k < 4; k++) r2[k] = r2[k] * s;
+        cross_00303914(r1, r2, r0);
+        for (k = 0; k < 4; k++) { m[k] = r0[k]; m[4 + k] = r1[k]; m[8 + k] = r2[k]; }
+        func_0030B168__00303914(node, 0);
+        func_0030B1E4__00303914(node);
+        vt = *(u8 **)node;
+        (*(void (**)(u8 *))(vt + 0x5C))(node + *(s16 *)(vt + 0x58));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00301418", func_00303914);
+#endif
 
 extern "C" M2C_UNK D_006852C8;
 

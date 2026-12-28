@@ -837,7 +837,59 @@ extern "C" void func_0030CCD8(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030CCD8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__0030CE74(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__0030CE74(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0030CE74(void *) __asm__("func_0030B1E4");
+extern "C" f32 *func_00449A54__0030CE74(void *) __asm__("func_00449A54");
+extern "C" void func_0030C020__0030CE74(void *) __asm__("func_0030C020");
+extern "C" void func_0030C0D0__0030CE74(void *, void *) __asm__("func_0030C0D0");
+static inline void bone_0030CE74(f32 *o, f32 *a, f32 *b) {                /* o = a * b, then a clean last column */
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (a[k] * b[i * 4] + a[4 + k] * b[i * 4 + 1]) + a[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((a[k] * b[12] + a[4 + k] * b[13]) + a[8 + k] * b[14]) + a[12 + k] * b[15];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+    o[3] = 0.0f;
+    o[7] = 0.0f;
+    o[11] = 0.0f;
+    o[15] = 1.0f;
+}
+static inline void ready_0030CE74(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__0030CE74(n); }
+static inline void moved_0030CE74(u8 *n) {
+    u8 *vt;
+    func_0030B168__0030CE74(n, 0);
+    func_0030B1E4__0030CE74(n);
+    vt = *(u8 **)n;
+    (*(void (**)(u8 *))(vt + 0x5C))(n + *(s16 *)(vt + 0x58));
+}
+/* hang a thing on another one (or on nothing), leaving it where it is in the world */
+extern "C" void func_0030CE74__def(u8 *self, u8 *parent) __asm__("func_0030CE74");
+extern "C" void func_0030CE74__def(u8 *self, u8 *parent) {
+    struct { f32 m[16]; } f __attribute__((aligned(16)));
+    f32 *m;
+    s32 i;
+    if (parent != 0) {
+        if (*(u8 **)(self + 0x3C) != 0 && *(u8 **)(self + 0x3C) == parent) return;
+    } else if (*(u8 **)(self + 0x3C) == 0) return;
+    ready_0030CE74(self);
+    m = *(f32 **)(self + 0x30);
+    for (i = 0; i < 16; i++) f.m[i] = m[i];
+    if (parent != 0) {
+        func_0030C0D0__0030CE74(self, parent);
+        ready_0030CE74(parent);
+        bone_0030CE74(f.m, func_00449A54__0030CE74(*(void **)(parent + 0x30)), f.m);
+    } else func_0030C020__0030CE74(self);
+    m = *(f32 **)(self + 0xC);
+    for (i = 0; i < 16; i++) m[i] = f.m[i];
+    moved_0030CE74(self);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030BB7C", func_0030CE74);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 0.77 */

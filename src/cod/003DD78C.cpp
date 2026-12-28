@@ -1,7 +1,49 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 D_00661200__003DD78C[] __asm__("D_00661200");
+extern "C" f32 D_00661210__003DD78C[] __asm__("D_00661210");
+static inline f32 loadf_003DD78C(u8 *p) { union { u32 i; f32 f; } u; u.i = p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; return u.f; }
+static inline s32 load16_003DD78C(u8 *p) { return (s16)(p[0] | p[1] << 8); }
+static inline void storef_003DD78C(u8 *p, f32 v) { union { u32 i; f32 f; } u; u.f = v; p[0] = u.i; p[1] = u.i >> 8; p[2] = u.i >> 16; p[3] = u.i >> 24; }
+struct Box_003DD78C { f32 half[3], m[3][3], at[3]; s32 turned; };
+/* a box from its packed form: kinds 4 and 6 hold small whole numbers, 6 to 8 have a turn */
+static inline void box_003DD78C(Box_003DD78C *b, u8 *s) {
+    s32 i, k, kind = s[0] & 0x7F;
+    b->turned = kind >= 6 && kind <= 8;
+    if (kind == 4 || kind == 6) for (k = 0; k < 3; k++) b->half[k] = (f32)(load16_003DD78C(s + (kind == 4 ? 0x16 : 0x28) + k * 2) & 0xFFFF) * D_00661200__003DD78C[k];
+    if (kind == 5 || kind == 7 || kind == 8) for (k = 0; k < 3; k++) b->half[k] = loadf_003DD78C(s + (kind == 5 ? 0x18 : 0x3C) + k * 4);
+    if (b->turned) for (i = 0; i < 3; i++) for (k = 0; k < 3; k++)
+        b->m[i][k] = kind == 6 ? (f32)load16_003DD78C(s + 0x16 + i * 6 + k * 2) * D_00661210__003DD78C[i] : loadf_003DD78C(s + 0x18 + i * 12 + k * 4);
+    for (k = 0; k < 3; k++) b->at[k] = loadf_003DD78C(s + 4 + k * 4);
+}
+static inline void inside_003DD78C(Box_003DD78C *b, f32 *o, u8 *p) {          /* a point in the box's own space */
+    f32 d[3];
+    s32 k;
+    for (k = 0; k < 3; k++) d[k] = loadf_003DD78C(p + k * 4) - b->at[k];
+    for (k = 0; k < 3; k++) o[k] = b->turned ? (b->m[k][0] * d[0] + b->m[k][1] * d[1]) + b->m[k][2] * d[2] : d[k];
+}
+static inline s32 minus_003DD78C(f32 v) { union { f32 f; s32 i; } u; u.f = v; return u.i < 0; }       /* so -0 counts as minus */
+static inline f32 length2_003DD78C(f32 *v) { return (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]; }
+/* does a ball touch a box? */
+extern "C" s32 func_003DD78C(u8 *shape, u8 *centre, f32 radius) {
+    Box_003DD78C b;
+    f32 p[3], e[3];
+    s32 k;
+    if (load16_003DD78C(shape + 0x14) & 1) return 0;
+    box_003DD78C(&b, shape);
+    inside_003DD78C(&b, p, centre);
+    for (k = 0; k < 3; k++) {
+        f32 a = p[k] < 0.0f ? -p[k] : p[k];
+        e[k] = a - (b.half[k] < a ? b.half[k] : a);
+    }
+    return length2_003DD78C(e) <= radius * radius;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DD78C", func_003DD78C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

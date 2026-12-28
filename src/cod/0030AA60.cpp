@@ -621,4 +621,229 @@ extern "C" void *func_0030B684(void *arg0) {
     return var_2;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 358/358 seeds, cover 0.99; arm 24/24 states, cover 0.99 (drafted by LLM) */
+extern "C" void func_0030AD58__0030B6C4(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__0030B6C4(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__0030B6C4(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__0030B6C4(void *) __asm__("func_0030B3C0");
+extern "C" u8 *func_00449A54__0030B6C4(void *) __asm__("func_00449A54");
+extern "C" f32 D_00648784__0030B6C4 __asm__("D_00648784");
+extern "C" f32 D_00648788__0030B6C4 __asm__("D_00648788");
+extern "C" f32 D_0064878C__0030B6C4 __asm__("D_0064878C");
+extern "C" f32 D_006852B8__0030B6C4[] __asm__("D_006852B8");
+extern "C" f32 D_00685298__0030B6C4[] __asm__("D_00685298");
+extern "C" f32 D_006852C8__0030B6C4[] __asm__("D_006852C8");
+extern "C" f32 D_00651AE0__0030B6C4[] __asm__("D_00651AE0");
+extern "C" f32 D_00651B10__0030B6C4[] __asm__("D_00651B10");
+
+extern "C" void func_0030B6C4(u8 *obj, u8 *target)
+{
+    f32 frame[36];
+    f32 *forward = frame;
+    f32 *right = frame + 4;
+    f32 *up = frame + 8;
+    f32 *m = frame + 16;
+    f32 *cross = frame + 32;
+    u8 *base;
+    u8 *parent;
+    u8 *dst;
+    u8 *vt;
+    f32 x, y, z, len, scale;
+    f32 rx, ry, rz;
+    f32 ux, uy, uz;
+    f32 ax, ay, az, aw;
+    f32 bx, by, bz, bw;
+    f32 cx, cy, cz, cw;
+    s32 i, j;
+
+    if (*(s32 *)(obj + 0x08) & 0x10000000)
+        func_0030AD58__0030B6C4(obj);
+
+    base = *(u8 **)(obj + 0x30);
+    z = *(f32 *)(target + 0x08) - *(f32 *)(base + 0x38);
+    x = *(f32 *)(target + 0x00) - *(f32 *)(base + 0x30);
+    y = *(f32 *)(target + 0x04) - *(f32 *)(base + 0x34);
+
+    len = EE_SQRT((x * x + y * y) + z * z);
+    forward[2] = z;
+    forward[0] = x;
+    forward[1] = y;
+
+    if (D_00648784__0030B6C4 < len) {
+        scale = EE_DIV(D_00648788__0030B6C4, len);
+        forward[2] = z * scale;
+        forward[0] = x * scale;
+        forward[1] = y * scale;
+    } else {
+        forward[0] = D_006852B8__0030B6C4[0];
+        forward[1] = D_006852B8__0030B6C4[1];
+        forward[2] = D_006852B8__0030B6C4[2];
+    }
+
+    rx = forward[2];
+    rz = -forward[0];
+    right[1] = 0.0f;
+    right[0] = rx;
+    len = EE_SQRT(rx * rx + rz * rz);
+    right[2] = rz;
+
+    if (D_0064878C__0030B6C4 < len) {
+        scale = EE_DIV(D_00648788__0030B6C4, len);
+        right[2] = rz * scale;
+        right[0] = rx * scale;
+    } else {
+        right[0] = D_00685298__0030B6C4[0];
+        right[1] = D_00685298__0030B6C4[1];
+        right[2] = D_00685298__0030B6C4[2];
+    }
+
+    x = forward[0];
+    y = forward[1];
+    z = forward[2];
+    rx = right[0];
+    ry = right[1];
+    rz = right[2];
+
+    ux = y * rz - z * ry;
+    uy = z * rx - x * rz;
+    uz = x * ry - y * rx;
+
+    m[0] = rx;
+    m[1] = ry;
+    m[2] = rz;
+    m[4] = ux;
+    m[5] = uy;
+    m[6] = uz;
+    m[8] = x;
+    m[9] = y;
+    m[10] = z;
+    m[12] = D_006852C8__0030B6C4[0];
+    m[13] = D_006852C8__0030B6C4[1];
+    m[14] = D_006852C8__0030B6C4[2];
+    m[15] = D_00648788__0030B6C4;
+
+    frame[12] = ux;
+    frame[13] = uy;
+    frame[14] = uz;
+    up[0] = ux;
+    up[1] = uy;
+    up[2] = uz;
+
+    m[3] = 0.0f;
+    m[7] = 0.0f;
+    m[11] = 0.0f;
+
+    parent = *(u8 **)(obj + 0x3C);
+    if (parent) {
+        f32 a[16];
+        f32 b[16];
+        f32 result[16];
+
+        if (*(s32 *)(parent + 0x08) & 0x10000000)
+            func_0030AD58__0030B6C4(parent);
+
+        base = func_00449A54__0030B6C4(*(u8 **)(parent + 0x30));
+
+        for (i = 0; i < 16; i++)
+            a[i] = *(f32 *)(base + i * 4);
+        for (i = 0; i < 16; i++)
+            b[i] = m[i];
+
+        for (i = 0; i < 16; i += 4) {
+            for (j = 0; j < 4; j++) {
+                f32 acc = a[j] * b[i];
+                acc = acc + a[4 + j] * b[i + 1];
+                acc = acc + a[8 + j] * b[i + 2];
+                if (i == 12)
+                    acc = acc + a[12 + j] * b[i + 3];
+                result[i + j] = acc;
+            }
+        }
+
+        for (i = 0; i < 16; i++)
+            m[i] = result[i];
+
+        m[3] = 0.0f;
+        m[15] = D_00648788__0030B6C4;
+        m[7] = 0.0f;
+        m[11] = 0.0f;
+    }
+
+    ax = m[0];
+    ay = m[1];
+    az = m[2];
+    aw = m[3];
+
+    len = (ax * ax + ay * ay) + D_00651AE0__0030B6C4[0] * (az * az);
+    if (len == 0.0f)
+        scale = D_00651B10__0030B6C4[0];
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    ax = ax * scale;
+    ay = ay * scale;
+    az = az * scale;
+    aw = aw * scale;
+
+    bx = m[4];
+    by = m[5];
+    bz = m[6];
+    bw = m[7];
+
+    cx = ay * bz - by * az;
+    cy = az * bx - bz * ax;
+    cz = ax * by - bx * ay;
+    cw = 0.0f;
+
+    cross[0] = cx;
+    cross[1] = cy;
+    cross[2] = cz;
+    cross[3] = cw;
+
+    len = (cx * cx + cy * cy) + D_00651AE0__0030B6C4[0] * (cz * cz);
+    if (len == 0.0f)
+        scale = D_00651B10__0030B6C4[0];
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    cx = cross[0] * scale;
+    cy = cross[1] * scale;
+    cz = cross[2] * scale;
+    cw = cross[3] * scale;
+
+    m[0] = ax;
+    m[1] = ay;
+    m[2] = az;
+    m[3] = aw;
+
+    m[8] = cx;
+    m[9] = cy;
+    m[10] = cz;
+    m[11] = cw;
+
+    m[4] = cy * az - ay * cz;
+    m[5] = cz * ax - az * cx;
+    m[6] = cx * ay - ax * cy;
+    m[7] = 0.0f;
+
+    if (*(u8 *)(obj + 0x5A) & 1)
+        func_0030B3C0__0030B6C4(obj);
+
+    dst = *(u8 **)(obj + 0x0C);
+    m[12] = *(f32 *)(dst + 0x30);
+    m[13] = *(f32 *)(dst + 0x34);
+    m[14] = *(f32 *)(dst + 0x38);
+
+    for (i = 0; i < 16; i++)
+        *(f32 *)(dst + i * 4) = m[i];
+
+    func_0030B168__0030B6C4(obj, 0);
+    func_0030B1E4__0030B6C4(obj);
+
+    vt = *(u8 **)(obj + 0x00);
+    ((void (*)(void *))*(u32 *)(vt + 0x5C))(obj + *(s16 *)(vt + 0x58));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0030AA60", func_0030B6C4);
+#endif

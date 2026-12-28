@@ -5347,7 +5347,89 @@ extern "C" void func_00475F34(void) {
     func_0041C22C();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_0030AD58__00475F50(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__00475F50(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__00475F50(void *) __asm__("func_0030B1E4");
+extern "C" f32 *func_00449A54__00475F50(void *) __asm__("func_00449A54");
+extern "C" u8 *func_0040FCB8__00475F50(void *) __asm__("func_0040FCB8");
+extern "C" u8 *D_005E2710__00475F50 __asm__("D_005E2710");
+extern "C" f32 D_00672048__00475F50 __asm__("D_00672048");
+extern "C" f32 D_00698C30__00475F50[] __asm__("D_00698C30");
+static inline void bone_00475F50(f32 *o, f32 *a, f32 *b) {                /* o = a * b, then a clean last column */
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (a[k] * b[i * 4] + a[4 + k] * b[i * 4 + 1]) + a[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((a[k] * b[12] + a[4 + k] * b[13]) + a[8 + k] * b[14]) + a[12 + k] * b[15];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+    o[3] = 0.0f;
+    o[7] = 0.0f;
+    o[11] = 0.0f;
+    o[15] = 1.0f;
+}
+static inline void ready_00475F50(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__00475F50(n); }
+static inline void moved_00475F50(u8 *n) {
+    u8 *vt;
+    func_0030B168__00475F50(n, 0);
+    func_0030B1E4__00475F50(n);
+    vt = *(u8 **)n;
+    (*(void (**)(u8 *))(vt + 0x5C))(n + *(s16 *)(vt + 0x58));
+}
+/* script call: turn a thing to look at a point, staying upright */
+extern "C" s32 func_00475F50(void *unused, u8 *stack) {
+    struct { f32 m[16]; } f __attribute__((aligned(16)));
+    u8 *arg = *(u8 **)(stack + 0x104) - 0x10, *thing, *parent;
+    f32 dx, dz, d, x, y, z, *m, *up = D_00698C30__00475F50;
+    s32 i;
+    *(u8 **)(stack + 0x104) = arg;
+    thing = func_0040FCB8__00475F50(arg);
+    if (thing == 0) return 1;
+    if (thing == *(u8 **)(D_005E2710__00475F50 + 0xA0) && *(f32 *)(*(u8 **)(stack + 0x108) + 0x138) != *(f32 *)(thing + 0x238)) return 1;
+    ready_00475F50(thing);
+    m = *(f32 **)(thing + 0x30);
+    dx = *(f32 *)(arg + 4) - m[12];
+    dz = *(f32 *)(arg + 0xC) - m[14];
+    d = dx * dx + dz * dz;
+    if (D_00672048__00475F50 < d) { f32 s = EE_RSQRT(1.0f, d); dz = dz * s; dx = dx * s; }
+    x = up[1] * dz - up[2] * 0.0f;
+    y = up[2] * dx - up[0] * dz;
+    z = up[0] * 0.0f - up[1] * dx;
+    d = (x * x + y * y) + z * z;
+    if (D_00672048__00475F50 < d) { f32 s = EE_RSQRT(1.0f, d); z = z * s; x = x * s; y = y * s; }
+    ready_00475F50(thing);
+    m = *(f32 **)(thing + 0x30);
+    f.m[0] = x;
+    f.m[1] = y;
+    f.m[2] = z;
+    f.m[3] = 0.0f;
+    f.m[4] = up[0];
+    f.m[5] = up[1];
+    f.m[6] = up[2];
+    f.m[7] = 0.0f;
+    f.m[8] = dx;
+    f.m[9] = 0.0f;
+    f.m[10] = dz;
+    f.m[11] = 0.0f;
+    f.m[12] = m[12];
+    f.m[13] = m[13];
+    f.m[14] = m[14];
+    f.m[15] = 1.0f;
+    parent = *(u8 **)(thing + 0x3C);
+    if (parent != 0) {
+        ready_00475F50(parent);
+        bone_00475F50(f.m, func_00449A54__00475F50(*(void **)(parent + 0x30)), f.m);
+    }
+    m = *(f32 **)(thing + 0xC);
+    for (i = 0; i < 16; i++) m[i] = f.m[i];
+    moved_00475F50(thing);
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0046F848", func_00475F50);
+#endif
 
 extern "C" M2C_UNK func_0041C22C();
 

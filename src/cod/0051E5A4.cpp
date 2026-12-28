@@ -595,7 +595,107 @@ extern "C" void func_0051F308(void) {
     func_0051F2E8__ext();
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 *func_0051F128__0051F324(f32 *, void *, f32 *) __asm__("func_0051F128");
+extern "C" void func_00579568__0051F324(f32 *, f32 *, f32 *) __asm__("func_00579568");
+extern "C" void func_0051A720__0051F324(s32) __asm__("func_0051A720");
+extern "C" void func_0051F2A4__0051F324(f32 *, f32) __asm__("func_0051F2A4");
+extern "C" u8 *func_0051F000__0051F324(void *, u32, void *, f32 *) __asm__("func_0051F000");
+extern "C" s32 func_0051F308__0051F324(f32 *, u32, f32) __asm__("func_0051F308");
+extern "C" u8 *D_00611FFC__0051F324 __asm__("D_00611FFC");
+extern "C" u8 *D_00612008__0051F324 __asm__("D_00612008");
+extern "C" u8 D_00611EA8__0051F324[] __asm__("D_00611EA8");
+extern "C" u8 D_00611F68__0051F324[] __asm__("D_00611F68");
+extern "C" u8 D_006A00B0__0051F324[] __asm__("D_006A00B0");
+extern "C" s32 D_006110CC__0051F324 __asm__("D_006110CC");
+/* the EE waits here until the program running on VU0 has finished */
+#ifdef SM2_PORT
+#define WAIT_VU0__0051F324() M2C_SYNC()
+#else
+#define WAIT_VU0__0051F324() __asm__ volatile("vnop\n\tvnop\n\tvnop\n\tvnop" : : : "memory")
+#endif
+/* put a mesh in the list of things to draw, if the camera can see it */
+extern "C" void func_0051F324(u8 *mesh, f32 *place, u8 *how, void **look) {
+    struct { f32 at[4], centre[4], seen[4], scale; } f __attribute__((aligned(16)));
+    u32 flags = 0, i;
+    u8 *old, *item;
+    s32 *from, *to, order;
+    f32 radius;
+    if (mesh == 0) return;
+    WAIT_VU0__0051F324();
+    if (how != 0) flags = *(u32 *)how;
+    radius = *(f32 *)(mesh + 0x30);
+    f.scale = 1.0f;
+    if (flags & 2) {
+        place = func_0051F128__0051F324(place, how, &f.scale);
+        radius = radius * f.scale;
+    }
+    f.centre[0] = *(f32 *)(mesh + 0x20);
+    f.centre[1] = *(f32 *)(mesh + 0x24);
+    f.centre[2] = *(f32 *)(mesh + 0x28);
+    f.centre[3] = 1.0f;
+    func_00579568__0051F324(f.seen, place, f.centre);
+    f.at[0] = f.seen[0];
+    f.at[1] = f.seen[1];
+    f.at[2] = f.seen[2];
+    f.at[3] = f.seen[3];
+    if (*(s32 *)(D_00611FFC__0051F324 + 0x358) != 0) func_0051A720__0051F324(0);
+    func_0051F2A4__0051F324(f.at, radius);
+    WAIT_VU0__0051F324();
+    if (*(s32 *)(mesh + 0x18) != 0) {                /* a nearer or farther version of it */
+        u8 *other = func_0051F000__0051F324(mesh, flags, how, f.at);
+        if (other != 0) mesh = other;
+    }
+    old = D_00612008__0051F324;
+    item = (u8 *)(((u32)old + 0x3F) & -0x40);
+    D_00612008__0051F324 = item + 0x60;
+    *(u8 **)(item + 0x4C) = mesh;
+    from = (s32 *)place;
+    to = (s32 *)item;
+    for (i = 0; i < 16; i += 4) {
+        s32 a = from[i], b = from[i + 1], c = from[i + 2], d = from[i + 3];
+        to[i] = a;
+        to[i + 1] = b;
+        to[i + 2] = c;
+        to[i + 3] = d;
+    }
+    *(s32 *)(item + 0x44) = 0;
+    *(s32 *)(item + 0x40) = 0;
+    *(f32 *)(item + 0x58) = f.scale;
+    if (how == 0) *(u8 **)(item + 0x54) = D_006A00B0__0051F324;
+    else if ((s32)flags < 0) *(u8 **)(item + 0x54) = how;
+    else {
+        u8 *copy = (u8 *)(((u32)D_00612008__0051F324 + 0xF) & -0x10);
+        D_00612008__0051F324 = copy + 0x30;
+        *(u8 **)(item + 0x54) = copy;
+        *(s32 *)(copy + 0) = *(s32 *)(how + 0);
+        *(s32 *)(copy + 4) = *(s32 *)(how + 4);
+        *(s32 *)(copy + 8) = *(s32 *)(how + 8);
+        *(f32 *)(copy + 0x10) = *(f32 *)(how + 0x10);
+        *(f32 *)(copy + 0x14) = *(f32 *)(how + 0x14);
+        *(f32 *)(copy + 0x18) = *(f32 *)(how + 0x18);
+        *(f32 *)(copy + 0x1C) = *(f32 *)(how + 0x1C);
+        *(s32 *)(copy + 0x20) = *(s32 *)(how + 0x20);
+    }
+    *(void **)(item + 0x50) = look != 0 ? *look : D_00611F68__0051F324;
+    order = func_0051F308__0051F324(f.at, flags, radius);
+    if (order == -1) { D_00612008__0051F324 = old; return; }
+    *(s32 *)(item + 0x48) = order;
+    for (i = 0; i < *(u32 *)(mesh + 8); i++) {
+        u8 *part = *(u8 **)(*(u8 **)(mesh + 0xC) + i * 8 + 4), *look_of, *shader, *vt;
+        *(s32 *)(D_00611EA8__0051F324 + 0x34) += *(s32 *)(part + 0x40);
+        look_of = *(u8 **)(part + 0x38);
+        shader = *(u8 **)(look_of + 4);
+        vt = *(u8 **)(shader + 4);
+        (*(void (**)(void *, void *, void *, void *))(vt + 0x24))(shader + *(s16 *)(vt + 0x20), item, part, look_of);
+    }
+    *(s32 *)(D_00611EA8__0051F324 + 0x30) += *(s32 *)(mesh + 0x3C);
+    if (*(u8 **)(mesh + 0x34) != 0) *(s32 *)(*(u8 **)(mesh + 0x34) + 0x44) = D_006110CC__0051F324;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F324);
+#endif
 
 extern "C" void func_0051F660(void) {
 }

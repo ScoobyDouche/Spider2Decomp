@@ -1797,7 +1797,60 @@ extern "C" void func_00411CD4(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411CD4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.93; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void func_004141F0__00411D94(f32 *, f32 *, f32) __asm__("func_004141F0");
+extern "C" f32 D_00686C10__00411D94[] __asm__("D_00686C10");
+extern "C" f32 D_00686C20__00411D94[] __asm__("D_00686C20");
+extern "C" f32 D_00686C30__00411D94 __asm__("D_00686C30");
+extern "C" f32 D_00686C34__00411D94 __asm__("D_00686C34");
+extern "C" f32 D_00686C38__00411D94 __asm__("D_00686C38");
+extern "C" f32 D_00686C3C__00411D94 __asm__("D_00686C3C");
+extern "C" f32 D_00686C40__00411D94 __asm__("D_00686C40");
+extern "C" s32 D_005F2BE4__00411D94 __asm__("D_005F2BE4");
+extern "C" s32 D_005F2BE8__00411D94 __asm__("D_005F2BE8");
+extern "C" f32 *D_00605CB0__00411D94 __asm__("D_00605CB0");
+/* a turn part of the way from one quaternion to another */
+extern "C" f32 *func_00411D94(f32 *out, f32 *from, f32 *to, f32 t) {
+    f32 a[4], b[4], dot, angle, s[3], c[3];
+    s32 i;
+    if (D_005F2BE4__00411D94 == 0) D_005F2BE4__00411D94 = 1;
+    if (D_005F2BE8__00411D94 == 0) D_005F2BE8__00411D94 = 1;
+    for (i = 0; i < 4; i++) { a[i] = from[i]; b[i] = to[i]; }
+    for (i = 0; i < 4; i++) { D_00686C10__00411D94[i] = a[i]; D_00686C20__00411D94[i] = b[i]; }
+    dot = ((a[0] * b[0] + a[1] * b[1]) + a[2] * b[2]) + a[3] * b[3];
+    if (dot <= 0.99999898672f) {
+        if (dot < 0.0f) {
+            if (dot < -1.0f) dot = -1.0f;
+            dot = dot * -1.0f;
+            for (i = 0; i < 4; i++) b[i] = b[i] * -1.0f;
+        }
+        D_00686C34__00411D94 = dot;
+        if (1.0f < dot) angle = 0.0f;
+        else if (dot < -1.0f) angle = 3.141592741f;
+        else {
+            i = (s32)(dot * 3071.0f);
+            angle = dot < 0.0f ? -D_00605CB0__00411D94[-i] - 1.570796371f : D_00605CB0__00411D94[i] - 1.570796371f;
+            angle = angle < 0.0f ? -angle : angle;
+        }
+        D_00686C30__00411D94 = angle;
+        if (1.00000001e-07f <= (angle < 0.0f ? -angle : angle)) {
+            func_004141F0__00411D94(&s[0], &c[0], angle);
+            D_00686C40__00411D94 = EE_DIV(1.0f, s[0]);
+            func_004141F0__00411D94(&s[1], &c[1], (1.0f - t) * D_00686C30__00411D94);
+            D_00686C38__00411D94 = s[1] * D_00686C40__00411D94;
+            func_004141F0__00411D94(&s[2], &c[2], t * D_00686C30__00411D94);
+            D_00686C3C__00411D94 = s[2] * D_00686C40__00411D94;
+            for (i = 0; i < 4; i++) D_00686C10__00411D94[i] = a[i] * D_00686C38__00411D94 + b[i] * D_00686C3C__00411D94;
+        }
+    }
+    for (i = 0; i < 4; i++) a[i] = D_00686C10__00411D94[i];
+    for (i = 0; i < 4; i++) out[i] = a[i];
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0040F99C", func_00411D94);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */
