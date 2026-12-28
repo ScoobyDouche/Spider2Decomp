@@ -562,6 +562,9 @@ class EE:
         def put(r, v):
             F[r] = fz(f2b(v))
 
+        def P():                             # madd/msub round the product before they add it, as mul.s does
+            return b2f(fz(f2b(S(fs) * S(ft))))
+
         ops = {
             0x00: lambda: put(fd, S(fs) + S(ft)),
             0x01: lambda: put(fd, S(fs) - S(ft)),
@@ -576,10 +579,10 @@ class EE:
             0x18: lambda: setattr(cpu, "acc", fz(f2b(S(fs) + S(ft)))),
             0x19: lambda: setattr(cpu, "acc", fz(f2b(S(fs) - S(ft)))),
             0x1A: lambda: setattr(cpu, "acc", fz(f2b(S(fs) * S(ft)))),
-            0x1C: lambda: put(fd, b2f(cpu.acc) + S(fs) * S(ft)),
-            0x1D: lambda: put(fd, b2f(cpu.acc) - S(fs) * S(ft)),
-            0x1E: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) + S(fs) * S(ft)))),
-            0x1F: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) - S(fs) * S(ft)))),
+            0x1C: lambda: put(fd, b2f(cpu.acc) + P()),
+            0x1D: lambda: put(fd, b2f(cpu.acc) - P()),
+            0x1E: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) + P()))),
+            0x1F: lambda: setattr(cpu, "acc", fz(f2b(b2f(cpu.acc) - P()))),
             0x24: lambda: F.__setitem__(fd, int(max(-2**31, min(2**31 - 1, int(S(fs))))) & M32),
             # max.s/min.s select an operand and copy its register bits (PCSX2: Fs > Ft ? Fs : Ft),
             # so a denormal stays one: func_003471E8 (writing a flushed copy was this emulator's)
@@ -688,9 +691,9 @@ class EE:
             if fn < 0x08:
                 return lambda _pc: store(fdr, [V[fs][i] - bcv() for i in range(4)])
             if fn < 0x0C:
-                return lambda _pc: store(fdr, [cpu.vacc[i] + V[fs][i] * bcv() for i in range(4)])
+                return lambda _pc: store(fdr, [cpu.vacc[i] + rnd(V[fs][i] * bcv()) for i in range(4)])
             if fn < 0x10:
-                return lambda _pc: store(fdr, [cpu.vacc[i] - V[fs][i] * bcv() for i in range(4)])
+                return lambda _pc: store(fdr, [cpu.vacc[i] - rnd(V[fs][i] * bcv()) for i in range(4)])
             if fn < 0x14:
                 return lambda _pc: store(fdr, [max(V[fs][i], bcv()) for i in range(4)])
             if fn < 0x18:
@@ -704,7 +707,7 @@ class EE:
             if fn == 0x28:
                 return lambda _pc: store(fdr, [V[fs][i] + V[ft][i] for i in range(4)])
             if fn == 0x29:
-                return lambda _pc: store(fdr, [cpu.vacc[i] + V[fs][i] * V[ft][i] for i in range(4)])
+                return lambda _pc: store(fdr, [cpu.vacc[i] + rnd(V[fs][i] * V[ft][i]) for i in range(4)])
             if fn == 0x2A:
                 return lambda _pc: store(fdr, [V[fs][i] * V[ft][i] for i in range(4)])
             if fn == 0x2B:
@@ -712,12 +715,12 @@ class EE:
             if fn == 0x2C:
                 return lambda _pc: store(fdr, [V[fs][i] - V[ft][i] for i in range(4)])
             if fn == 0x2D:
-                return lambda _pc: store(fdr, [cpu.vacc[i] - V[fs][i] * V[ft][i] for i in range(4)])
+                return lambda _pc: store(fdr, [cpu.vacc[i] - rnd(V[fs][i] * V[ft][i]) for i in range(4)])
             if fn == 0x2E:                   # VOPMSUB
                 def f(_pc):
                     a, b = V[fs], V[ft]
-                    store(fdr, [cpu.vacc[0] - a[1] * b[2], cpu.vacc[1] - a[2] * b[0],
-                                cpu.vacc[2] - a[0] * b[1], 0.0])
+                    store(fdr, [cpu.vacc[0] - rnd(a[1] * b[2]), cpu.vacc[1] - rnd(a[2] * b[0]),
+                                cpu.vacc[2] - rnd(a[0] * b[1]), 0.0])
                 return f
             if fn == 0x2F:
                 return lambda _pc: store(fdr, [min(V[fs][i], V[ft][i]) for i in range(4)])
@@ -729,9 +732,9 @@ class EE:
         if op2 < 0x08:
             return lambda _pc: acc_store([V[fs][i] - bcv() for i in range(4)])
         if op2 < 0x0C:
-            return lambda _pc: acc_store([cpu.vacc[i] + V[fs][i] * bcv() for i in range(4)])
+            return lambda _pc: acc_store([cpu.vacc[i] + rnd(V[fs][i] * bcv()) for i in range(4)])
         if op2 < 0x10:
-            return lambda _pc: acc_store([cpu.vacc[i] - V[fs][i] * bcv() for i in range(4)])
+            return lambda _pc: acc_store([cpu.vacc[i] - rnd(V[fs][i] * bcv()) for i in range(4)])
         if 0x10 <= op2 < 0x14:               # ITOF
             sh = [0, 4, 12, 15][op2 - 0x10]
             return lambda _pc: store(ft, [s32(f2b(V[fs][i])) / (1 << sh) for i in range(4)])
@@ -755,13 +758,13 @@ class EE:
         if op2 == 0x28:
             return lambda _pc: acc_store([V[fs][i] + V[ft][i] for i in range(4)])
         if op2 == 0x29:
-            return lambda _pc: acc_store([cpu.vacc[i] + V[fs][i] * V[ft][i] for i in range(4)])
+            return lambda _pc: acc_store([cpu.vacc[i] + rnd(V[fs][i] * V[ft][i]) for i in range(4)])
         if op2 == 0x2A:
             return lambda _pc: acc_store([V[fs][i] * V[ft][i] for i in range(4)])
         if op2 == 0x2C:
             return lambda _pc: acc_store([V[fs][i] - V[ft][i] for i in range(4)])
         if op2 == 0x2D:
-            return lambda _pc: acc_store([cpu.vacc[i] - V[fs][i] * V[ft][i] for i in range(4)])
+            return lambda _pc: acc_store([cpu.vacc[i] - rnd(V[fs][i] * V[ft][i]) for i in range(4)])
         if op2 == 0x2E:                      # VOPMULA
             def f(_pc):
                 a, b = V[fs], V[ft]
