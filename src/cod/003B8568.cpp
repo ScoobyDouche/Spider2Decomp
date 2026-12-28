@@ -40,7 +40,72 @@ extern "C" s32 func_003B8568(u8 *a, s32 *st, T_003B8568 *t) {
 INCLUDE_ASM("asm/nonmatchings/cod/003B8568", func_003B8568);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.89 (structured inputs) */
+typedef struct { u64 from; f32 most; } Limit_003B8760;
+extern "C" u8 *func_003B5F48__003B8760(void *, s32) __asm__("func_003B5F48");
+extern "C" void func_003B6930__003B8760(void *) __asm__("func_003B6930");
+extern "C" void func_003B6960__003B8760(void *, s32) __asm__("func_003B6960");
+extern "C" void func_003BA9FC__003B8760(void *, void *, s32) __asm__("func_003BA9FC");
+extern "C" u8 *D_005F2C68__003B8760 __asm__("D_005F2C68");
+static inline u64 now_003B8760() {
+    u8 *c = D_005F2C68__003B8760;
+    u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) += 1;
+    *(u32 *)(c + 8) = t;
+    return *(u64 *)(c + 8) >> 16;
+}
+/* is the time given for this step used up? */
+static inline s32 late_003B8760(Limit_003B8760 *limit) {
+    return limit->most <= (f32)(s32)(now_003B8760() - limit->from) * 0.0002222222247f;
+}
+static inline u8 *picture_003B8760(u8 *self, s32 i) { return *(u8 **)func_003B5F48__003B8760(*(void **)(self + 0x30), 1) + (u16)i * 0x28; }
+static inline s32 pictures_003B8760(u8 *self) { return *(u16 *)(func_003B5F48__003B8760(*(void **)(self + 0x30), 1) + 4); }
+/* load the pictures of one kind until all are there or the time is up; 1: go on later */
+static inline s32 some_003B8760(u8 *self, s32 *at, s32 count, s32 kind, s32 how, Limit_003B8760 *limit) {
+    s32 i;
+    for (i = *at; i < count; i = ++*at) {
+        u8 *p = picture_003B8760(self, i);
+        if (p[0x20] != kind) continue;
+        func_003BA9FC__003B8760(self, p, how);
+        if (limit != 0 && late_003B8760(limit)) { ++*at; return 1; }
+    }
+    return 0;
+}
+/* a few pictures of a file at a time: sort them by the start of their names, then load the three kinds */
+extern "C" s32 func_003B8760(u8 *self, s32 *state, Limit_003B8760 *limit) {
+    u8 busy[0x30] __attribute__((aligned(16)));
+    s32 i;
+    if (state[0] == 2) return 0;
+    func_003B6930__003B8760(busy);
+    if (state[0] == 0) {
+        state[1] = 0;
+        state[0] = 1;
+        state[3] = 0;
+        state[2] = 0;
+        for (i = 0; i < pictures_003B8760(self); i++) {
+            u8 *p = picture_003B8760(self, i);
+            s8 *name = *(s8 **)(p + 0x24);
+            if (name[0] == 'T' && name[1] == 'I' && name[2] == 'M' && name[3] == '2') continue;
+            if (name[0] == 'T' && name[1] == 'M' && name[2] == '2' && name[3] == 'M')
+                *(u32 *)(p + 0x20) = (*(u32 *)(p + 0x20) & 0xFFFFFF00) + 0xB;
+            else if (name[0] == 'M' && name[1] == '2' && name[2] == 'M')
+                *(u32 *)(p + 0x20) = (*(u32 *)(p + 0x20) & 0xFFFFFF00) + 0xC;
+            else *(u32 *)(p + 0x20) = (*(u32 *)(p + 0x20) & 0xFFFFFF00) + 0xA;
+        }
+    }
+    if (some_003B8760(self, &state[1], pictures_003B8760(self), 0xB, 1, limit) || some_003B8760(self, &state[2], pictures_003B8760(self), 1, 0, limit)
+        || some_003B8760(self, &state[3], pictures_003B8760(self), 0xA, 3, limit)) {
+        func_003B6960__003B8760(busy, 2);
+        return 1;
+    }
+    state[0] = 2;
+    func_003B6960__003B8760(busy, 2);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B8568", func_003B8760);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 362/362 seeds, cover 0.96; arm 24/24 states, cover 0.34 (drafted by LLM) */

@@ -5757,7 +5757,65 @@ INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_00679900);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050369C);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+static inline void cross_0050384C(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+/* o = m * b, b's last column being 0, 0, 0, 1 */
+static inline void place_0050384C(f32 *o, f32 *m, f32 *b) {
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (m[k] * b[i * 4] + m[4 + k] * b[i * 4 + 1]) + m[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((m[12 + k] + m[k] * b[12]) + m[4 + k] * b[13]) + m[8 + k] * b[14];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+}
+/* two places seen from a spot that looks along `ahead`: turned by three angles given as sines and cosines, the second
+   one also `far` away */
+extern "C" void func_0050384C(f32 *at, f32 *ahead, f32 *up, f32 *one, f32 *two, f32 far, f32 s1, f32 c1, f32 s2, f32 c2, f32 s3, f32 c3) {
+    f32 m[16], a[16], side[4], size;
+    s32 i;
+    cross_0050384C(side, ahead, up);
+    size = EE_RSQRT(1.0f, (side[0] * side[0] + side[1] * side[1]) + side[2] * side[2]);
+    for (i = 0; i < 3; i++) side[i] = side[i] * size;
+    for (i = 0; i < 3; i++) { m[i] = ahead[i]; m[8 + i] = side[i]; m[12 + i] = at[i]; }
+    cross_0050384C(m + 4, side, ahead);
+    m[3] = 0.0f;
+    m[11] = 0.0f;
+    m[15] = 1.0f;
+    a[0] = c1;
+    a[1] = s1 * c3;
+    a[2] = s1 * s3;
+    a[4] = -s1;
+    a[5] = c1 * c3;
+    a[6] = c1 * s3;
+    a[8] = 0.0f;
+    a[9] = -s3;
+    a[10] = c3;
+    a[12] = 0.0f;
+    a[13] = 0.0f;
+    a[14] = 0.0f;
+    place_0050384C(one, m, a);
+    a[0] = c2;
+    a[1] = -s2 * c3;
+    a[2] = -s2 * s3;
+    a[4] = s2;
+    a[5] = c2 * c3;
+    a[6] = c2 * s3;
+    a[12] = far * c1;
+    a[13] = far * s1 * c3;
+    a[14] = far * s1 * s3;
+    place_0050384C(two, m, a);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050384C);
+#endif
 
 extern "C" u8 D_0060A530;
 extern "C" u8 D_0069F501;

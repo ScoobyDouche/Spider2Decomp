@@ -565,7 +565,140 @@ extern "C" void func_00404304(f32 *a0, f32 *a1, void *a2) {
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00404304);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 418/418 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" s32 func_00319C8C__00404480(void *) __asm__("func_00319C8C");
+extern "C" void func_00404304__00404480(void *, void *, void *) __asm__("func_00404304");
+extern "C" f32 D_006622E8__00404480 __asm__("D_006622E8");
+
+extern "C" void func_00404480(u8 *p)
+{
+    f32 frame[48] __attribute__((aligned(16)));
+    f32 left[16];
+    f32 right[16];
+    f32 result[16];
+    u8 *obj;
+    u8 *src;
+    u8 *aux;
+    u8 *table;
+    u8 *matrix;
+    s32 present;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 pass;
+    f32 one;
+    f32 acc;
+
+    obj = *(u8 **)(p + 0x138);
+    src = *(u8 **)(obj + 0xBC);
+
+    for (i = 0; i < 0x1C; i += 4)
+        *(f32 *)(p + 0x114 + i) = *(f32 *)(src + 0x10 + i);
+
+    for (i = 0; i < 0x1C; i += 4)
+        *(f32 *)(p + 0xF8 + i) = *(f32 *)(p + 0x114 + i);
+
+    aux = *(u8 **)(p + 0x13C);
+    obj = *(u8 **)(p + 0x138);
+
+    if (aux != 0) {
+        table = *(u8 **)(aux + 0xE4);
+        present = *(s32 *)(table + ((u32)*(u8 *)(obj + 0x5B) << 2));
+    } else {
+        present = *(s32 *)(obj + 0xB0);
+    }
+
+    if (present != 0 && func_00319C8C__00404480(*(u8 **)(p + 0x138)) == 0) {
+        obj = *(u8 **)(p + 0x138);
+        src = *(u8 **)(obj + 0xB0);
+
+        for (i = 0; i < 0x1C; i += 4)
+            *(f32 *)(p + 0xF8 + i) = *(f32 *)(src + 0x40 + i);
+    }
+
+    frame[1] = 0.0f;
+    frame[2] = 0.0f;
+    one = D_006622E8__00404480;
+    frame[3] = 0.0f;
+    frame[0] = one;
+    frame[4] = 0.0f;
+    frame[5] = one;
+    frame[6] = 0.0f;
+    frame[7] = 0.0f;
+    frame[8] = 0.0f;
+    frame[9] = 0.0f;
+    frame[10] = one;
+    frame[11] = 0.0f;
+    frame[12] = 0.0f;
+    frame[13] = 0.0f;
+    frame[14] = 0.0f;
+    frame[15] = one;
+
+    for (pass = 0; pass < 2; ++pass) {
+        if (pass == 0)
+            func_00404304__00404480(p + 0xF8, p + 0xC0, frame);
+        else
+            func_00404304__00404480(p + 0x114, p + 0xDC, frame);
+
+        frame[47] = one;
+        frame[32] = one;
+        frame[33] = 0.0f;
+        frame[34] = 0.0f;
+        frame[35] = 0.0f;
+        frame[36] = 0.0f;
+        frame[37] = one;
+        frame[38] = 0.0f;
+        frame[39] = 0.0f;
+        frame[40] = 0.0f;
+        frame[41] = 0.0f;
+        frame[42] = one;
+        frame[43] = 0.0f;
+        frame[44] = 0.0f;
+        frame[45] = 0.0f;
+        frame[46] = 0.0f;
+
+        matrix = p + pass * 0x40;
+
+        for (i = 0; i < 16; ++i)
+            left[i] = *(f32 *)(matrix + i * 4);
+
+        for (i = 0; i < 16; ++i)
+            right[i] = frame[i];
+
+        for (j = 0; j < 4; ++j) {
+            k = j * 4;
+            for (i = 0; i < 4; ++i) {
+                acc = left[i] * right[k];
+                acc = acc + left[4 + i] * right[k + 1];
+                acc = acc + left[8 + i] * right[k + 2];
+
+                if (j == 3)
+                    acc = acc + left[12 + i] * right[k + 3];
+
+                result[k + i] = acc;
+            }
+        }
+
+        for (i = 0; i < 16; ++i)
+            frame[32 + i] = result[i];
+
+        frame[35] = 0.0f;
+        frame[39] = 0.0f;
+        frame[43] = 0.0f;
+        one = D_006622E8__00404480;
+        frame[47] = one;
+
+        for (i = 0; i < 16; ++i)
+            frame[16 + i] = frame[32 + i];
+
+        for (i = 0; i < 16; ++i)
+            *(f32 *)(matrix + i * 4) = frame[16 + i];
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00404480);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_004049E0);
 

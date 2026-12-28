@@ -700,7 +700,79 @@ INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F324);
 extern "C" void func_0051F660(void) {
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00579600__0051F668(f32 *, f32 *) __asm__("func_00579600");
+extern "C" u32 D_00612008__0051F668 __asm__("D_00612008");
+static inline void copy_0051F668(f32 *o, f32 *m) {
+    s32 *a = (s32 *)o, *b = (s32 *)m, i;
+    for (i = 0; i < 16; i += 4) {
+        s32 x = b[i], y = b[i + 1], z = b[i + 2], w = b[i + 3];
+        a[i] = x;
+        a[i + 1] = y;
+        a[i + 2] = z;
+        a[i + 3] = w;
+    }
+}
+static inline void mul_0051F668(f32 *o, f32 *a, f32 *b) {                 /* o = a * b */
+    f32 r[16];
+    s32 i, k;
+    for (i = 0; i < 16; i += 4)
+        for (k = 0; k < 4; k++) r[i + k] = ((a[k] * b[i] + a[4 + k] * b[i + 1]) + a[8 + k] * b[i + 2]) + a[12 + k] * b[i + 3];
+    for (i = 0; i < 16; i++) o[i] = r[i];
+}
+/* the matrices of the bones a piece of skin uses, for the way its thing is drawn */
+extern "C" void func_0051F668(f32 *out, u8 *item, u8 *skin) {
+    struct { f32 inv[16], m[16], world[16]; } f __attribute__((aligned(16)));
+    s32 *how = *(s32 **)(item + 0x54);
+    s32 flags = how[0];
+    f32 *bones, *rest;
+    u32 i, n;
+    s32 k;
+    if (flags & 0x10) {                                  /* ready to use */
+        bones = (f32 *)how[2];
+        n = *(u32 *)(skin + 8);
+        for (i = 0; i < n; i++) copy_0051F668(out + i * 16, bones + (*(u8 **)(skin + 0xC))[i] * 16);
+    } else if (flags & 8) {                              /* seen from the thing */
+        rest = *(f32 **)(*(u8 **)(item + 0x4C) + 0x14);
+        bones = (f32 *)how[2];
+        for (i = 0; i < *(u32 *)(skin + 8); i++) {
+            k = (*(u8 **)(skin + 0xC))[i] * 16;
+            mul_0051F668(out + i * 16, bones + k, rest + k);
+        }
+    } else if (flags & 4) {                              /* in the world: undo the thing's own place */
+        rest = *(f32 **)(*(u8 **)(item + 0x4C) + 0x14);
+        bones = (f32 *)how[2];
+        if (*(f32 **)(item + 0x40) == 0) {
+            f32 *m = (f32 *)item, *own = (f32 *)((D_00612008__0051F668 + 0x3F) & -0x40);
+            D_00612008__0051F668 = (u32)(own + 16);
+            *(f32 **)(item + 0x40) = own;
+            if ((how[0] >> 1) & 1) {
+                f32 *size = (f32 *)how + 4, *s = f.inv, *rows = f.inv + 4;
+                for (i = 0; i < 3; i++) s[i] = 1.0f / size[i];
+                s[3] = 0.0f;
+                for (i = 0; i < 12; i++) rows[i] = m[i] * s[i >> 2];
+                for (i = 0; i < 12; i++) f.m[i] = rows[i];
+                for (; i < 16; i++) f.m[i] = m[i];
+            } else copy_0051F668(f.m, m);
+            func_00579600__0051F668(f.inv, f.m);
+            copy_0051F668(*(f32 **)(item + 0x40), f.inv);
+        }
+        copy_0051F668(f.world, *(f32 **)(item + 0x40));
+        for (i = 0; i < *(u32 *)(skin + 8); i++) {
+            k = (*(u8 **)(skin + 0xC))[i] * 16;
+            mul_0051F668(f.m, bones + k, rest + k);
+            mul_0051F668(out + i * 16, f.world, f.m);
+        }
+    } else {
+        n = *(u32 *)(skin + 8);
+        for (i = 0; i < n; i++)
+            for (k = 0; k < 16; k++) out[i * 16 + k] = k % 5 == 0 ? 1.0f : 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051E5A4", func_0051F668);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/0051E5A4", D_0067AB14);
 
