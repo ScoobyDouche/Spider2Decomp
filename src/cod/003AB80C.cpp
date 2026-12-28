@@ -6157,7 +6157,125 @@ extern "C" void func_003B4624(s32 arg0, s32 arg1, f32 fparg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4624);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 250/250 seeds, cover 1.00; arm 24/24 states, cover 0.97 (drafted by LLM) */
+extern "C" s32 D_005E3840__003B4774 __asm__("D_005E3840");
+extern "C" u8 *D_005F2C68__003B4774 __asm__("D_005F2C68");
+extern "C" f32 D_0065BD6C__003B4774 __asm__("D_0065BD6C");
+
+extern "C" void func_003B23C4__003B4774(void *, void *) __asm__("func_003B23C4");
+extern "C" s32 func_003B3564__003B4774(void *, void *, s32) __asm__("func_003B3564");
+extern "C" void func_003B497C__003B4774(void *, void *, f32) __asm__("func_003B497C");
+extern "C" s32 func_003B5174__003B4774(void *, s32, void *, void *) __asm__("func_003B5174");
+extern "C" void func_003B521C__003B4774(s32, s32, void *) __asm__("func_003B521C");
+extern "C" s32 func_003B69B8__003B4774(void *) __asm__("func_003B69B8");
+extern "C" void func_003B69E8__003B4774(void *, s32) __asm__("func_003B69E8");
+extern "C" u8 *func_003C7EA0__003B4774(s32) __asm__("func_003C7EA0");
+extern "C" s32 func_00575CB4__003B4774(void *) __asm__("func_00575CB4");
+
+extern "C" void func_003B4774(u8 *arg0, u8 *arg1)
+{
+    u64 frame[14];
+    u8 *sp = (u8 *)frame;
+    u8 *src;
+    u8 *obj;
+    u8 *current;
+    u8 *timer;
+    s32 v20;
+    s32 v24;
+    s32 v28;
+    s32 v2C;
+    s32 v30;
+    s32 v34;
+    s32 id;
+    s32 result;
+    u32 now;
+    f32 elapsed;
+    s32 expired;
+
+    if (func_003B5174__003B4774(arg0, 1, *(u8 **)(arg0 + 0x30), arg1) == 1)
+        return;
+
+    src = arg0 + 0x10;
+    current = *(u8 **)(arg0 + 0x30);
+    if (src != current)
+        func_003B23C4__003B4774(current, src);
+
+    func_003B69B8__003B4774(sp);
+    func_003B3564__003B4774(src, sp, 0);
+
+    obj = func_003C7EA0__003B4774(0x48);
+    func_003B69B8__003B4774(obj);
+    if (sp != obj)
+        func_003B23C4__003B4774(obj, sp);
+
+    current = *(u8 **)(arg0 + 0x30);
+    v34 = *(s32 *)(sp + 0x34);
+    v20 = *(s32 *)(sp + 0x20);
+    v24 = *(s32 *)(sp + 0x24);
+    v28 = *(s32 *)(sp + 0x28);
+    v2C = *(s32 *)(sp + 0x2C);
+    v30 = *(s32 *)(sp + 0x30);
+
+    *(s32 *)(obj + 0x34) = v34;
+    *(s32 *)(obj + 0x20) = v20;
+    *(s32 *)(obj + 0x28) = v28;
+    *(s32 *)(obj + 0x2C) = v2C;
+    *(s32 *)(obj + 0x30) = v30;
+    *(s32 *)(obj + 0x24) = v24;
+    *(u8 **)(obj + 0x38) = current;
+    *(u8 **)(obj + 0x3C) = arg0;
+    *(s32 *)(obj + 0x40) = 0;
+    *(s32 *)(obj + 0x44) = 0;
+
+    id = D_005E3840__003B4774;
+    *(s32 *)(current + 0x28) = v24;
+    *(s32 *)(sp + 0x40) = -1;
+    *(s32 *)(sp + 0x48) = 0;
+    *(s32 *)(sp + 0x44) = 0;
+    current = *(u8 **)(arg0 + 0x30);
+    *(s32 *)(sp + 0x4C) = -1;
+    *(s32 *)(sp + 0x50) = 2;
+    *(u32 *)(sp + 0x48) = (u32)func_003B521C__003B4774;
+    *(s32 *)(sp + 0x40) = id;
+    v20 = *(s32 *)(sp + 0x20);
+    *(s32 *)(sp + 0x58) = 0;
+    *(s32 *)(sp + 0x5C) = 0;
+    *(s32 *)(sp + 0x60) = 0;
+    *(s32 *)(sp + 0x64) = 0;
+    *(s32 *)(sp + 0x4C) = 0;
+    *(s32 *)(sp + 0x54) = v20;
+    v2C = *(s32 *)(current + 0x2C);
+    v24 = *(s32 *)(sp + 0x24);
+    *(s32 *)(sp + 0x58) = v2C;
+    *(s32 *)(sp + 0x5C) = v24;
+    *(u8 **)(sp + 0x64) = obj;
+
+    result = func_00575CB4__003B4774(sp + 0x40);
+    *(s32 *)(arg0 + 0x04) = 2;
+    *(s32 *)(arg0 + 0x50) = result;
+
+    expired = 0;
+    if (arg1 != 0) {
+        timer = D_005F2C68__003B4774;
+        now = M2C_MFC0(9);
+        if (now < *(u32 *)(timer + 0x08))
+            *(u32 *)(timer + 0x0C) += 1;
+        *(u32 *)(timer + 0x08) = now;
+
+        elapsed = (f32)(s32)((*(u64 *)(timer + 0x08) >> 16) -
+                              *(u64 *)(arg1 + 0x00)) * D_0065BD6C__003B4774;
+        expired = *(f32 *)(arg1 + 0x08) <= elapsed;
+    }
+
+    if (!expired)
+        func_003B497C__003B4774(arg0, arg1, 0.0f);
+
+    func_003B69E8__003B4774(sp, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4774);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 302/302 seeds, cover 1.00; arm 24/24 states, cover 0.33 (drafted by LLM) */

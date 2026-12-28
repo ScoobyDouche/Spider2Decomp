@@ -1,7 +1,85 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 248/248 seeds, cover 1.00; arm 24/24 states, cover 0.28 (drafted by LLM) */
+extern "C" u8 D_00679470__004E9744[] __asm__("D_00679470");
+extern "C" u8 D_00679490__004E9744[] __asm__("D_00679490");
+extern "C" u8 D_006794A0__004E9744[] __asm__("D_006794A0");
+
+extern "C" void func_004E9744(s32 unused, u8 *ctx, u8 *dst, u8 *cursor, u8 *src, u8 *offsets)
+{
+    u8 *indexCursor = *(u8 **)(ctx + 0x8);
+    u8 *otherCursor = *(u8 **)(ctx + 0xC);
+
+    *(s32 *)cursor = (*(s32 *)cursor + 1) & -2;
+    *(s32 *)otherCursor = ((*(s32 *)otherCursor + 3) & -4) + 4;
+    *(s32 *)indexCursor = (*(s32 *)indexCursor + 3) & -4;
+
+    s32 i = 0;
+    u8 *range = *(u8 **)(ctx + 0x4);
+
+    while (i < *(s32 *)(range + 0x28)) {
+        s32 index = i + *(s32 *)(range + 0x24);
+        s32 offset = *(s32 *)(offsets + index * 4);
+        u8 *obj = *(u8 **)ctx;
+        u8 *bits = *(u8 **)(obj + 0x60);
+        u32 mask = 1U << (index & 31);
+        s32 word = index / 32;
+        s32 active = *(s32 *)(bits + word * 4) & mask;
+
+        if (offset >= 0) {
+            u8 *out = dst + offset;
+
+            if (active) {
+                u8 *in = *(u8 **)cursor;
+                s16 vx = *(s16 *)(in + 0x0);
+                s16 vz = *(s16 *)(in + 0x4);
+                s16 vy = *(s16 *)(in + 0x2);
+                f32 scale = 0.000030518509447574615478515625f;
+                f32 x = (f32)vx * scale;
+                f32 y = (f32)vy * scale;
+                f32 z = (f32)vz * scale;
+                f32 xx = x * x;
+                f32 yy = y * y;
+                f32 zz = z * z;
+                f32 sum = (xx + yy) + *(f32 *)(D_00679470__004E9744 + 0x0) * zz;
+                f32 q = EE_SQRT(*(f32 *)(D_00679490__004E9744 + 0x0) - sum);
+                f32 qx = 0.0f + q;
+                f32 ax = *(f32 *)(D_006794A0__004E9744 + 0x0) * x;
+                f32 ay = 0.0f + y;
+                f32 az = 0.0f + z;
+                f32 aw = *(f32 *)(D_006794A0__004E9744 + 0xC) * x;
+
+                *(f32 *)(out + 0x0) = ax + 0.0f * qx;
+                *(f32 *)(out + 0x4) = ay + 0.0f * qx;
+                *(f32 *)(out + 0x8) = az + 0.0f * qx;
+                *(f32 *)(out + 0xC) = aw + 1.0f * qx;
+            } else {
+                u8 *in = src + offset;
+                s32 x = *(s32 *)(in + 0x0);
+                s32 y = *(s32 *)(in + 0x4);
+                s32 z = *(s32 *)(in + 0x8);
+                s32 w = *(s32 *)(in + 0xC);
+
+                *(s32 *)(out + 0x0) = x;
+                *(s32 *)(out + 0x4) = y;
+                *(s32 *)(out + 0x8) = z;
+                *(s32 *)(out + 0xC) = w;
+            }
+        }
+
+        if (active)
+            *(s32 *)cursor += 6;
+
+        ++i;
+        *(s32 *)indexCursor += 4;
+        range = *(u8 **)(ctx + 0x4);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004E9744", func_004E9744);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 42/42 seeds, cover 1.00 */

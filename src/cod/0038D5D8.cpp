@@ -351,7 +351,94 @@ extern "C" int func_0038D9F4(s32 param_1,s32 param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/0038D5D8", func_0038D9F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 288/288 seeds, cover 0.99; arm 24/24 states, cover 0.23 (drafted by LLM) */
+extern "C" s32 func_0038E3CC__0038DBDC(void) __asm__("func_0038E3CC");
+extern "C" f32 func_0059DBD8__0038DBDC(s64) __asm__("func_0059DBD8");
+extern "C" void func_00575B10__0038DBDC(void) __asm__("func_00575B10");
+extern "C" void func_003BE138__0038DBDC(f32) __asm__("func_003BE138");
+extern "C" s32 func_005257C8__0038DBDC(s32) __asm__("func_005257C8");
+extern "C" void *func_003BABC0__0038DBDC(void *) __asm__("func_003BABC0");
+extern "C" s32 func_003BC774__0038DBDC(void *) __asm__("func_003BC774");
+extern "C" s32 func_00525798__0038DBDC(s32) __asm__("func_00525798");
+extern "C" void func_0038DE88__0038DBDC(s32, s32) __asm__("func_0038DE88");
+extern "C" void func_003BC164__0038DBDC(void *) __asm__("func_003BC164");
+extern "C" u8 D_005E2354__0038DBDC[] __asm__("D_005E2354");
+extern "C" u8 D_005E235A__0038DBDC[] __asm__("D_005E235A");
+extern "C" f32 D_005E2360__0038DBDC __asm__("D_005E2360");
+extern "C" u64 D_005E2368__0038DBDC __asm__("D_005E2368");
+extern "C" u8 *D_005F2C68__0038DBDC __asm__("D_005F2C68");
+extern "C" f32 D_006566B4__0038DBDC __asm__("D_006566B4");
+extern "C" f32 D_006566B8__0038DBDC __asm__("D_006566B8");
+extern "C" f32 D_006566BC__0038DBDC __asm__("D_006566BC");
+extern "C" f32 D_006566C0__0038DBDC __asm__("D_006566C0");
+
+extern "C" void func_0038DBDC(s32 arg0)
+{
+    s32 offset;
+    u8 *timer;
+    u32 count;
+    u64 ticks;
+    s64 elapsed;
+    f32 dt;
+    u8 *entry;
+
+    if (func_0038E3CC__0038DBDC() != 0)
+        return;
+
+    offset = arg0 * 0x6C;
+    if (*(s8 *)(D_005E235A__0038DBDC + offset) == 0)
+        return;
+
+    timer = D_005F2C68__0038DBDC;
+    count = M2C_MFC0(9);
+
+    if (count < (u32)*(s32 *)(timer + 0x08))
+        *(s32 *)(timer + 0x0C) = (s32)((u32)*(s32 *)(timer + 0x0C) + 1);
+
+    *(s32 *)(timer + 0x08) = (s32)count;
+    ticks = *(u64 *)(timer + 0x08) >> 16;
+    elapsed = (s64)(ticks - D_005E2368__0038DBDC);
+
+    dt = func_0059DBD8__0038DBDC(elapsed);
+    if (elapsed < 0)
+        dt += D_006566B4__0038DBDC;
+
+    dt *= D_006566B8__0038DBDC;
+    D_005E2368__0038DBDC = ticks;
+
+    if (dt == 0.0f)
+        dt = D_006566BC__0038DBDC;
+
+    if (D_006566C0__0038DBDC < dt)
+        dt = D_006566C0__0038DBDC;
+
+    D_005E2360__0038DBDC += dt;
+    func_00575B10__0038DBDC();
+    func_003BE138__0038DBDC(0.0f);
+
+    if (*(s8 *)(D_005E235A__0038DBDC + offset - 1) != 0)
+        return;
+
+    if (func_005257C8__0038DBDC(arg0) != 0) {
+        entry = D_005E235A__0038DBDC + offset - 6;
+        if (func_003BABC0__0038DBDC(entry) == 0 ||
+            func_003BC774__0038DBDC(func_003BABC0__0038DBDC(entry)) == 2) {
+            entry = D_005E2354__0038DBDC + offset;
+            if (func_003BABC0__0038DBDC(entry) != 0)
+                func_003BC164__0038DBDC(func_003BABC0__0038DBDC(entry));
+
+            *(s8 *)(entry + 0x05) = 1;
+            return;
+        }
+    }
+
+    if (func_00525798__0038DBDC(arg0) == -1)
+        func_0038DE88__0038DBDC(arg0, 1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0038D5D8", func_0038DBDC);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 138/138 seeds, cover 0.88 */

@@ -2252,4 +2252,53 @@ INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_00218574);
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00213044", D_00639214);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 D_0063FB00__002186B8[] __asm__("D_0063FB00");
+extern "C" f32 D_0063FB10__002186B8[] __asm__("D_0063FB10");
+extern "C" f32 D_0063FB20__002186B8[] __asm__("D_0063FB20");
+extern "C" f32 D_0063FB30__002186B8[] __asm__("D_0063FB30");
+extern "C" f32 D_0063FB40__002186B8[] __asm__("D_0063FB40");
+extern "C" f32 D_0063FB60__002186B8[] __asm__("D_0063FB60");
+extern "C" f32 D_0063FB70__002186B8[] __asm__("D_0063FB70");
+static inline s32 neg_002186B8(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 hi_002186B8(f32 a, f32 b) { return b > a ? b : a; }
+static inline f32 lo_002186B8(f32 a, f32 b) { return b < a ? b : a; }
+static inline void cross_002186B8(f32 *o, f32 *a, f32 *b) {
+    o[0] = a[1] * b[2] - b[1] * a[2];
+    o[1] = a[2] * b[0] - b[2] * a[0];
+    o[2] = a[0] * b[1] - b[0] * a[1];
+}
+static inline s32 back_002186B8(f32 *n, f32 *a, f32 *b) {
+    f32 x = n[0] * (a[0] - b[0]), y = n[1] * (a[1] - b[1]), z = n[2] * (a[2] - b[2]);
+    return x + y + D_0063FB30__002186B8[0] * z < 0.0f;
+}
+extern "C" s32 func_002186B8(f32 *q, f32 *p) {
+    f32 up[3], e[3], n[3];
+    f32 *lim;
+    s32 i, in = 0;
+    for (i = 0; i < 3; i++) up[i] = D_0063FB40__002186B8[i];
+    switch (*((u8 *)q + 0x4C)) {
+    case 4: case 8: lim = D_0063FB10__002186B8; up[1] = up[1] + D_0063FB70__002186B8[0]; break;
+    case 16: case 32: lim = D_0063FB20__002186B8; up[2] = up[2] + D_0063FB60__002186B8[0]; break;
+    default: lim = D_0063FB00__002186B8; up[0] = up[0] + D_0063FB60__002186B8[0]; break;
+    }
+    for (i = 0; i < 3; i++) {
+        f32 lo = lo_002186B8(lo_002186B8(q[i], q[3 + i]), lo_002186B8(q[6 + i], q[9 + i]));
+        f32 hi = hi_002186B8(hi_002186B8(q[i], q[3 + i]), hi_002186B8(q[6 + i], q[9 + i]));
+        in += neg_002186B8(hi_002186B8(lo - p[i], p[i] - hi) - lim[i]);
+    }
+    if (in != 3) return 0;
+    for (i = 0; i < 3; i++) e[i] = p[i] - q[3 + i];
+    cross_002186B8(n, e, up);
+    if (back_002186B8(n, q + 3, q)) return 0;
+    if (back_002186B8(n, q + 6, q + 3)) return 0;
+    for (i = 0; i < 3; i++) e[i] = p[i] - q[9 + i];
+    cross_002186B8(n, e, up);
+    if (back_002186B8(n, q + 9, q + 6)) return 0;
+    if (back_002186B8(n, q, q + 9)) return 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00213044", func_002186B8);
+#endif

@@ -105,11 +105,76 @@ extern "C" void func_003FB228(s32 id) {
     } while ((s32)e < (s32)(D_005E5520__003FB228 + 9));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_005E5520__003FB25C[] __asm__("D_005E5520");
+static inline s32 neg_003FB25C(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 lo_003FB25C(f32 a, f32 b) { return b < a ? b : a; }
+extern "C" void func_003FB25C(f32 *a, f32 *b, s32 *list, f32 *r) {
+    f32 sum[3], low[3];
+    s32 i;
+    u8 *e;
+    for (i = 0; i < 3; i++) { sum[i] = a[i] + b[i]; low[i] = lo_003FB25C(a[i], b[i]) - r[i]; }
+    for (e = D_005E5520__003FB25C; e < D_005E5520__003FB25C + 0xFC; e += 0x1C) {
+        s32 id = *(s32 *)e, out = 0;
+        if (id == 0) continue;
+        for (i = 0; i < 3; i++) out |= neg_003FB25C(lo_003FB25C(sum[i] - *(f32 *)(e + 4 + i * 4), *(f32 *)(e + 0x10 + i * 4)) - low[i]);
+        if (out) continue;
+        list[1 + list[0]] = id;
+        list[0] = list[0] + 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB25C);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_005E5520__003FB348[] __asm__("D_005E5520");
+static inline s32 neg_003FB348(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 lo_003FB348(f32 a, f32 b) { return b < a ? b : a; }
+extern "C" void func_003FB348(f32 *p, s32 *list, f32 r) {
+    f32 sum[3], low[3];
+    s32 i;
+    u8 *e;
+    for (i = 0; i < 3; i++) { sum[i] = p[i] + p[i]; low[i] = p[i] - r; }
+    for (e = D_005E5520__003FB348; e < D_005E5520__003FB348 + 0xFC; e += 0x1C) {
+        s32 id = *(s32 *)e, out = 0;
+        if (id == 0) continue;
+        for (i = 0; i < 3; i++) out |= neg_003FB348(lo_003FB348(sum[i] - *(f32 *)(e + 4 + i * 4), *(f32 *)(e + 0x10 + i * 4)) - low[i]);
+        if (out) continue;
+        list[1 + list[0]] = id;
+        list[0] = list[0] + 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB348);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 *D_005E5820__003FB41C __asm__("D_005E5820");
+extern "C" s32 D_005F2A3C__003FB41C __asm__("D_005F2A3C");
+extern "C" f32 D_00666680__003FB41C[] __asm__("D_00666680");
+static inline s32 neg_003FB41C(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 lo_003FB41C(f32 a, f32 b) { return b < a ? b : a; }
+extern "C" s32 func_003FB41C(f32 *p, f32 r) {
+    f32 z0 = p[2] - r, z1 = p[2] + r, x0 = p[0] - r, x1 = p[0] + r;
+    f32 *e = D_005E5820__003FB41C;
+    s32 n, i;
+    for (n = D_005F2A3C__003FB41C; n != 0; n--, e += 16) {
+        s32 out = 0;
+        for (i = 0; i < 4; i++) {
+            f32 a = lo_003FB41C(e[i] - x0, e[4 + i] - z0), b = lo_003FB41C(x1 - e[8 + i], z1 - e[12 + i]);
+            out += neg_003FB41C(lo_003FB41C(a, b) - D_00666680__003FB41C[i]);
+        }
+        if (out != 4) return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003FB0E8", func_003FB41C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 226/226 seeds, cover 0.99; arm 24/24 states, cover 0.39 */

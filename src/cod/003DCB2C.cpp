@@ -1,7 +1,49 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+static inline s32 neg_003DCB2C(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+extern "C" f32 D_00661200__003DCB2C[] __asm__("D_00661200");
+extern "C" f32 D_00661210__003DCB2C[] __asm__("D_00661210");
+struct Box_003DCB2C { f32 ext[4], m[3][4]; };
+static inline s32 box_003DCB2C(u8 *e, Box_003DCB2C *b) {
+    s32 i, j;
+    switch (*e & 0x7F) {
+    case 7: case 8:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = *(f32 *)(e + 0x18 + j * 4 + i * 12);
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x3C + i * 4);
+        return 1;
+    case 6:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = (f32)*(s16 *)(e + 0x16 + j * 2 + i * 6) * D_00661210__003DCB2C[i];
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x28 + i * 2) * D_00661200__003DCB2C[i];
+        return 1;
+    case 5:
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x18 + i * 4);
+        return 0;
+    case 4:
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x16 + i * 2) * D_00661200__003DCB2C[i];
+        return 0;
+    }
+    return 0;
+}
+static inline void turn_003DCB2C(Box_003DCB2C *b, f32 *v) {
+    f32 x = v[0], y = v[1], z = v[2];
+    s32 i;
+    for (i = 0; i < 3; i++) v[i] = b->m[0][i] * x + b->m[1][i] * y + b->m[2][i] * z;
+}
+extern "C" s32 func_003DCB2C(u8 *e, f32 *p) {
+    Box_003DCB2C b;
+    f32 v[3];
+    s32 i, out = 0, rot = box_003DCB2C(e, &b);
+    for (i = 0; i < 3; i++) v[i] = p[i] - *(f32 *)(e + 4 + i * 4);
+    if (rot) turn_003DCB2C(&b, v);
+    for (i = 0; i < 3; i++) out |= neg_003DCB2C(b.ext[i] - fabsf(v[i]));
+    return !out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DCB2C", func_003DCB2C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 231/231 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */

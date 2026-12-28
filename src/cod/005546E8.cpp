@@ -2181,7 +2181,144 @@ extern "C" void func_005588F4(s32 param_1,void *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_005588F4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 236/236 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_006B99D0__00558998[] __asm__("D_006B99D0");
+extern "C" u8 D_006B9A00__00558998[] __asm__("D_006B9A00");
+extern "C" u8 D_006B9A10__00558998[] __asm__("D_006B9A10");
+extern "C" void func_00558868__00558998(void *, void *, s32) __asm__("func_00558868");
+
+extern "C" void func_00558998(u8 *obj, u8 *src)
+{
+    u8 frame[0x100] __attribute__((aligned(16)));
+    s32 i;
+
+    for (i = 0; i < 0x40; i += 0x10) {
+        s64 lo = *(s64 *)(src + i);
+        s64 hi = *(s64 *)(src + i + 8);
+        *(s64 *)(frame + i) = lo;
+        *(s64 *)(frame + i + 8) = hi;
+    }
+
+    f32 a = *(f32 *)(src + 0x40);
+    f32 b = *(f32 *)(src + 0x50);
+    *(f32 *)(frame + 0x40) = a;
+    f32 c = *(f32 *)(src + 0x54);
+    f32 d = *(f32 *)(src + 0x44);
+    s32 field60 = *(s32 *)(src + 0x60);
+    *(f32 *)(frame + 0x44) = d;
+    f32 e = *(f32 *)(src + 0x48);
+
+    f32 sx = *(f32 *)(D_006B99D0__00558998 + 0x0);
+    f32 sy = *(f32 *)(D_006B99D0__00558998 + 0x4);
+    f32 sz = *(f32 *)(D_006B99D0__00558998 + 0x8);
+    f32 sw = *(f32 *)(D_006B99D0__00558998 + 0xC);
+
+    u8 *data = *(u8 **)(obj + 0x4);
+    *(f32 *)(frame + 0x48) = e;
+    f32 x = *(f32 *)(src + 0x30);
+    *(f32 *)(frame + 0x4C) = *(f32 *)(src + 0x4C);
+    *(f32 *)(frame + 0x54) = c;
+    *(s32 *)(frame + 0x60) = field60;
+    *(f32 *)(frame + 0x50) = b;
+    *(u8 **)(frame + 0x70) = obj;
+    *(s32 *)(frame + 0x78) = 0;
+    *(s16 *)(frame + 0x84) = 0;
+    *(u8 **)(frame + 0xB0) = obj;
+
+    u32 packed = *(s32 *)(data + 0x2C);
+    f32 vx = (f32)(s32)(packed & 0x7FF) * sx;
+    f32 vy = (f32)(s32)((packed >> 11) & 0x3FF) * sy;
+    f32 vz = (f32)(s32)(packed >> 21) * sz;
+    f32 vw = 0.0f * sw;
+
+    f32 rx = EE_DIV(1.0f, vx);
+
+    *(f32 *)(frame + 0xC0) = vx;
+    *(f32 *)(frame + 0xC4) = vy;
+    *(f32 *)(frame + 0xC8) = vz;
+    *(f32 *)(frame + 0xCC) = vw;
+
+    f32 w = *(f32 *)(src + 0x3C);
+    f32 y = *(f32 *)(src + 0x34);
+    f32 z = *(f32 *)(src + 0x38);
+
+    rx = 0.0f + rx;
+    f32 ry = 0.0f + EE_DIV(1.0f, vy);
+    f32 rz = 0.0f + EE_DIV(1.0f, vz);
+    f32 rw = 1.0f * EE_DIV(1.0f, vw);
+
+    f32 mx = *(f32 *)(D_006B9A00__00558998 + 0x0);
+    f32 my = *(f32 *)(D_006B9A00__00558998 + 0x4);
+    f32 mz = *(f32 *)(D_006B9A00__00558998 + 0x8);
+    f32 mw = *(f32 *)(D_006B9A00__00558998 + 0xC);
+
+    f32 nx = *(f32 *)(D_006B9A10__00558998 + 0x0);
+    f32 ny = *(f32 *)(D_006B9A10__00558998 + 0x4);
+    f32 nz = *(f32 *)(D_006B9A10__00558998 + 0x8);
+    f32 nw = *(f32 *)(D_006B9A10__00558998 + 0xC);
+
+    f32 tx = x * rx;
+    f32 ty = y * ry;
+    f32 tz = z * rz;
+    f32 tw = w * rw;
+
+    tx = tx * mx;
+    ty = ty * my;
+    tz = tz * mz;
+    tw = tw * mw;
+
+    f32 qx = (f32)(tx >= 2147483648.0f ? 0x7FFFFFFF :
+                  tx <= -2147483648.0f ? (-2147483647 - 1) : (s32)tx);
+    f32 qy = (f32)(ty >= 2147483648.0f ? 0x7FFFFFFF :
+                  ty <= -2147483648.0f ? (-2147483647 - 1) : (s32)ty);
+    f32 qz = (f32)(tz >= 2147483648.0f ? 0x7FFFFFFF :
+                  tz <= -2147483648.0f ? (-2147483647 - 1) : (s32)tz);
+    f32 qw = (f32)(tw >= 2147483648.0f ? 0x7FFFFFFF :
+                  tw <= -2147483648.0f ? (-2147483647 - 1) : (s32)tw);
+
+    f32 ux = qx * nx;
+    f32 uy = qy * ny;
+    f32 uz = qz * nz;
+    f32 uw = qw * nw;
+
+    *(f32 *)(frame + 0xF0) = qx;
+    *(f32 *)(frame + 0xF4) = qy;
+    *(f32 *)(frame + 0xF8) = qz;
+    *(f32 *)(frame + 0xFC) = qw;
+    *(u8 *)(frame + 0x8A) = 1;
+
+    f32 px = ux * mx;
+    f32 py = uy * my;
+    f32 pz = uz * mz;
+
+    f32 dx = ux * vx;
+    f32 dy = uy * vy;
+    f32 dz = uz * vz;
+    f32 dw = uw * vw;
+
+    pz = 0.0f + pz;
+    s32 ix = (s32)px;
+
+    *(f32 *)(frame + 0xD0) = dx;
+    *(f32 *)(frame + 0xD4) = dy;
+    *(f32 *)(frame + 0xD8) = dz;
+    *(f32 *)(frame + 0xDC) = dw;
+
+    py = 0.0f + py;
+    s32 iz = (s32)pz;
+    s32 iy = (s32)py;
+
+    u32 result = ((u32)ix & 0x7FF) |
+                 (((u32)iy & 0x3FF) << 11) |
+                 ((u32)iz << 21);
+
+    *(s32 *)(frame + 0xE0) = (s32)result;
+    func_00558868__00558998(obj, frame, (s32)result);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558998);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558BC4);
 
