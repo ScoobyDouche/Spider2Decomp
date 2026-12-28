@@ -161,9 +161,14 @@ extern "C" u32 sm2_port_vu0_cfc2(int reg);
 extern "C" void sm2_port_vu0_ctc2(int reg, u32 v);
 extern "C" void sm2_port_vu0_sqc2(int vf, void *dst);
 extern "C" void sm2_port_vu0_op(u32 w);
+#define M2C_EI() M2C_SYNC()     /* the port has no interrupts to mask */
+#define M2C_DI() M2C_SYNC()
 #else
 /* sync (inline asm in the game) */
 #define M2C_SYNC() __asm__ volatile("sync")
+/* interrupts on / off (inline asm in the game) */
+#define M2C_EI() __asm__ volatile("ei")
+#define M2C_DI() __asm__ volatile("di")
 
 /* COP0 register read (inline asm in the game; $9 is the Count timer) */
 #define M2C_MFC0(n) ({ u32 _v; __asm__ volatile("mfc0\t%0,$" #n : "=r"(_v)); _v; })

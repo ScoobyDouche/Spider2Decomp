@@ -486,6 +486,8 @@ class EE:
             return self._mmi(w, rs, rt, rd, sa, fn, setr)
         if op == 0x10 and rs == 0 and rd == 9 and self.clock:     # mfc0 Count
             return lambda _pc: setr(rt, (self.clock() ^ 0x80000000) - 0x80000000)
+        if w in (0x42000038, 0x42000039):    # ei / di: interrupts on and off, in order with the registers
+            return lambda _pc: cpu.hw.append(("ei" if w == 0x42000038 else "di",)) if cpu.hw is not None else None
         if op == 0x10:                       # COP0: mfc0 etc. -> zero
             return lambda _pc: setr(rt, 0) if rs == 0 else None
         return bad

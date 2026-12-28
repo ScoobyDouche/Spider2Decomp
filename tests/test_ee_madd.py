@@ -33,6 +33,15 @@ class Madd(unittest.TestCase):
             cpu._cop2(w, w >> 21 & 31, 2, 1, 0x0E, 0x3C, None)(0)
             self.assertEqual(cpu.q, q)
 
+    def test_interrupts_on_and_off_are_logged(self):
+        cpu = ee.EE(bytearray(1 << 21))
+        cpu.hw = []
+        for i, w in enumerate((0x42000039, 0x42000038)):                       # di, ei
+            cpu.w32(0x100000 + 4 * i, w)
+            f = cpu.decode(0x100000 + 4 * i)
+            (f[0] if isinstance(f, tuple) else f)(0x100000 + 4 * i)
+        self.assertEqual(cpu.hw, [("di",), ("ei",)])
+
 
 if __name__ == "__main__":
     unittest.main()
