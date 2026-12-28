@@ -93,6 +93,7 @@ class EE:
         self.vf[0] = [0.0, 0.0, 0.0, 1.0]
         self.vi = [0] * 16
         self.vacc = [0.0, 0.0, 0.0, 0.0]
+        self.vmac = 0                        # MAC flags of the last FMAC op (CFC2 $vi17)
         self.q = 1.0
         self.pc = 0
         self.cache = {}
@@ -618,6 +619,8 @@ class EE:
             def f(_pc):
                 if rd < 16:
                     setr(rt, cpu.vi[rd])
+                elif rd == 17:
+                    setr(rt, cpu.vmac)
                 elif rd == 22:
                     setr(rt, f2b(cpu.q))
                 else:
@@ -644,7 +647,26 @@ class EE:
         ft, fs, fdr = rt, rd, sa
         bc = fn & 3
 
+        # every op writing through store() below 0x3C but MAX and MINI is an FMAC op, and so is all that
+        # writes ACC: those set the MAC flags (as port/runtime.c's vflags), a write to vf0 included
+        fmac = fn < 0x3C and fn >> 2 not in (4, 5) and fn not in (0x2B, 0x2F)
+
+        def flags(vals):
+            mac = 0
+            for i in range(4):
+                if mask[i]:
+                    b = f2b(vals[i])
+                    if not b & 0x7F800000:
+                        mac |= (0x101 if vals[i] != 0 else 1) << (3 - i)
+                    elif abs(vals[i]) > 3.4028234663852886e38:
+                        mac |= 0x1000 << (3 - i)
+                    if b >> 31:
+                        mac |= 0x10 << (3 - i)
+            cpu.vmac = mac
+
         def store(reg, vals):
+            if fmac:
+                flags(vals)
             if reg:
                 r = V[reg]
                 for i in range(4):
@@ -652,6 +674,7 @@ class EE:
                         r[i] = rnd(vals[i])
 
         def acc_store(vals):
+            flags(vals)
             for i in range(4):
                 if mask[i]:
                     cpu.vacc[i] = rnd(vals[i])
