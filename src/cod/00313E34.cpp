@@ -1058,7 +1058,83 @@ extern "C" s32 func_00314FB0(void *param_1,void *param_2,void *param_3,void *par
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_00314FB0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" void func_00302924__003153C4(f32 *, void *) __asm__("func_00302924");
+extern "C" void *func_002FE2A8__003153C4(void *) __asm__("func_002FE2A8");
+extern "C" void func_0030AD58__003153C4(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B3C0__003153C4(void *) __asm__("func_0030B3C0");
+extern "C" f32 D_006852C8__003153C4[] __asm__("D_006852C8");
+static inline void bone_003153C4(f32 *o, f32 *a, f32 *b) {                /* o = a * b, then a clean last column */
+    f32 r[16];
+    s32 i, k;
+    for (k = 0; k < 4; k++) {
+        for (i = 0; i < 3; i++) r[i * 4 + k] = (a[k] * b[i * 4] + a[4 + k] * b[i * 4 + 1]) + a[8 + k] * b[i * 4 + 2];
+        r[12 + k] = ((a[k] * b[12] + a[4 + k] * b[13]) + a[8 + k] * b[14]) + a[12 + k] * b[15];
+    }
+    for (i = 0; i < 16; i++) o[i] = r[i];
+    o[3] = 0.0f;
+    o[7] = 0.0f;
+    o[11] = 0.0f;
+    o[15] = 1.0f;
+}
+static inline void ready_003153C4(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__003153C4(n); }
+static inline void *ask_003153C4(u8 *n, s32 at) { u8 *vt = *(u8 **)n; return (*(void *(**)(u8 *))(vt + at + 4))(n + *(s16 *)(vt + at)); }
+/* the thing it hangs on is moving: add that */
+static inline void carried_003153C4(u8 *self, f32 *out) {
+    f32 *move = (f32 *)(*(u8 **)(*(u8 **)(self + 0xA4) + 0xC) + 0x30), k = 1.0f / move[4], x = k * move[0], y = k * move[1], z = k * move[2];
+    out[0] = out[0] + x;
+    out[1] = out[1] + y;
+    out[2] = out[2] + z;
+}
+static inline s32 rides_003153C4(u8 *self) {
+    u8 *ride = *(u8 **)(self + 0xA4);
+    return ride != 0 && *(u8 **)(ride + 0xC) != 0 && *(s8 *)(*(u8 **)(ride + 0xC) + 0x54) != 0;
+}
+/* how fast a thing moves in the world, with what its parents do */
+extern "C" void func_003153C4(u8 *self, f32 *out) {
+    struct { f32 v[4], m[16]; } f __attribute__((aligned(16)));
+    u8 *top = *(u8 **)(self + 0x3C), *node = top;
+    f32 *m, w[3], x, y, z;
+    s32 i;
+    if (ask_003153C4(self, 0x228) != 0) {
+        func_00302924__003153C4(f.v, ask_003153C4(self, 0x230));
+        for (i = 0; i < 3; i++) out[i] = f.v[i];
+        if (top != 0 && rides_003153C4(self)) {
+            func_002FE2A8__003153C4(ask_003153C4(self, 0x230));
+            if (func_002FE2A8__003153C4(ask_003153C4(self, 0x230)) != 0 && func_002FE2A8__003153C4(ask_003153C4(self, 0x230)) == top) carried_003153C4(self, out);
+        }
+    } else for (i = 0; i < 3; i++) out[i] = D_006852C8__003153C4[i];
+    if (top == 0) {
+        if (rides_003153C4(self)) carried_003153C4(self, out);
+        return;
+    }
+    if (*(u8 *)(self + 0x5A) & 1) func_0030B3C0__003153C4(self);
+    m = *(f32 **)(self + 0xC);
+    for (i = 0; i < 16; i++) f.m[i] = m[i];
+    while (*(u8 **)(node + 0x3C) != 0) {
+        ready_003153C4(node);
+        bone_003153C4(f.m, *(f32 **)(node + 0x30), f.m);
+        node = *(u8 **)(node + 0x3C);
+    }
+    if (ask_003153C4(node, 0xA8) == 0) return;
+    for (i = 0; i < 3; i++) f.v[i] = D_006852C8__003153C4[i];
+    func_003153C4(node, f.v);
+    for (i = 0; i < 3; i++) w[i] = D_006852C8__003153C4[i];
+    if (ask_003153C4(node, 0x228) != 0) {
+        f32 *spin = (f32 *)((u8 *)ask_003153C4(node, 0x230) + 0x2C);
+        for (i = 0; i < 3; i++) w[i] = spin[i];
+    }
+    x = f.v[0] + (f.m[13] * w[2] - f.m[14] * w[1]);
+    y = f.v[1] + (f.m[14] * w[0] - f.m[12] * w[2]);
+    z = f.v[2] + (f.m[12] * w[1] - f.m[13] * w[0]);
+    out[0] = out[0] + x;
+    out[1] = out[1] + y;
+    out[2] = out[2] + z;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00313E34", func_003153C4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 79/79 seeds, cover 0.96 */

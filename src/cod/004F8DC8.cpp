@@ -6804,7 +6804,203 @@ extern "C" void func_00504EDC(u8 *out, u8 *src, u8 *dst, s32 a3, s32 a4, s32 a5,
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00504EDC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" u8 *D_0060AA3C__005052D4 __asm__("D_0060AA3C");
+extern "C" u8 *D_00611FFC__005052D4 __asm__("D_00611FFC");
+extern "C" u64 D_0060AA10__005052D4 __asm__("D_0060AA10");
+extern "C" u32 D_00611D5C__005052D4 __asm__("D_00611D5C");
+extern "C" void func_0050A2D0__005052D4(u8 *, u8 *) __asm__("func_0050A2D0");
+extern "C" void func_0050A2F4__005052D4(u8 *, u8 *, u8 *) __asm__("func_0050A2F4");
+
+extern "C" void func_005052D4(u8 *out, u8 *src, u8 *dst, s32 x, s32 y, s32 width, s32 height, s32 unused7, s32 unused8, s32 unused9, u32 mask, u8 *tex)
+{
+    u8 *other;
+    u8 *cur;
+    u8 *p;
+    u32 flags;
+    u32 index;
+    s32 tx;
+    s32 ty;
+    s32 endX;
+    s32 endY;
+    s32 i;
+
+    if (tex == 0)
+        tex = D_0060AA3C__005052D4;
+
+    other = *(u8 **)(D_00611FFC__005052D4 + 0x1E8);
+    cur = tex;
+
+    if (*(u32 *)other & 0x400) {
+        if (*(u64 *)(tex + 8) >= D_0060AA10__005052D4)
+            goto emit;
+        other = 0;
+    } else {
+        if (*(u64 *)(tex + 8) >= D_0060AA10__005052D4 &&
+            *(u64 *)(other + 8) >= D_0060AA10__005052D4)
+            goto emit;
+    }
+
+    flags = *(u32 *)cur;
+    if ((flags & 0xFF) == 0x0D) {
+        index = D_00611D5C__005052D4 % *(u32 *)(tex + 0x68);
+        cur = *(u8 **)(*(u8 **)(tex + 0x6C) + (index << 2));
+        flags = *(u32 *)cur;
+    }
+
+    if ((flags & 0xFF) == 0x0E) {
+        cur = *(u8 **)(cur + 0x68);
+        flags = *(u32 *)cur;
+    }
+
+    if (other != 0) {
+        if (*(u64 *)(cur + 8) < D_0060AA10__005052D4 ||
+            *(u64 *)(other + 8) < D_0060AA10__005052D4) {
+            if ((flags & 0x400) &&
+                (*(u32 *)(cur + 0x44) == 0 || (flags & 0x800)))
+                func_0050A2D0__005052D4(out, other);
+            else
+                func_0050A2F4__005052D4(out, cur, other);
+        }
+    } else {
+        if (*(u64 *)(cur + 8) < D_0060AA10__005052D4) {
+            if (!(flags & 0x400) ||
+                (*(u32 *)(cur + 0x44) != 0 && !(flags & 0x800)))
+                func_0050A2D0__005052D4(out, cur);
+        }
+    }
+
+emit:
+    p = *(u8 **)out;
+    *(u32 *)p = 0x11000000;
+    p += 4;
+    *(u8 **)out = p;
+    *(u32 *)(p + 0x00) = 0x64010014;
+    *(u32 *)(p + 0x08) = 0x96;
+    *(u32 *)(p + 0x0C) = 0x1400006B;
+    *(u32 *)(p + 0x10) = 0x11000000;
+    *(u32 *)(p + 0x04) = 0x6B;
+    *(u8 **)out = p + 0x14;
+
+    endX = (s32)((u32)x + (u32)width + 63U) / 64;
+    endY = (s32)((u32)y + (u32)height + 31U) / 32;
+
+    for (tx = x / 64; tx < endX; tx++) {
+        for (ty = y / 32; ty < endY; ty++) {
+            volatile u8 *regs = (volatile u8 *)0x70000438;
+            volatile u8 *values = (volatile u8 *)0x700004B8;
+            u32 w;
+            u32 h;
+            u32 v;
+            s32 tw;
+            s32 th;
+            u32 tile;
+            u32 base;
+            u32 palette;
+            u32 frame;
+            u64 value;
+            union {
+                f32 f;
+                u32 u;
+            } bits;
+
+            w = *(u16 *)(src + 0x5E);
+            v = w - 1U;
+            v |= v >> 16;
+            v |= v >> 8;
+            v |= v >> 4;
+            v |= v >> 2;
+            v |= v >> 1;
+            v++;
+            bits.f = (f32)(s32)v;
+            if ((s32)v < 0)
+                bits.f += 4294967296.0f;
+            tw = (s32)((bits.u >> 23) & 0xFF) - 0x7E;
+
+            h = *(u16 *)(src + 0x60);
+            v = h - 1U;
+            v |= v >> 16;
+            v |= v >> 8;
+            v |= v >> 4;
+            v |= v >> 2;
+            v |= v >> 1;
+            v++;
+            bits.f = (f32)(s32)v;
+            if ((s32)v < 0)
+                bits.f += 4294967296.0f;
+            th = (s32)((bits.u >> 23) & 0xFF) - 0x7E;
+
+            palette = *(u32 *)(tex + 0x14) +
+                      *(u16 *)(*(u8 **)(tex + 0x48) + 4);
+            base = *(u32 *)(src + 0x14) +
+                   *(u16 *)(*(u8 **)(src + 0x3C) + 4);
+
+            regs[0] = 6;
+            tile = (u32)tx + ((u32)ty << 3);
+            base += tile << 5;
+
+            value = (u64)base;
+            value |= (u64)(w >> 6) << 14;
+            value |= (u64)0x01300000;
+            value |= (u64)(s64)tw << 26;
+            value |= (u64)(s64)th << 30;
+            value |= (u64)3 << 34;
+            value |= (u64)palette << 37;
+            value |= (u64)1 << 61;
+            *(volatile u64 *)(values + 0) = value;
+
+            frame = *(u32 *)(dst + 0x14) +
+                    *(u16 *)(*(u8 **)(dst + 0x3C) + 4);
+            w = *(u16 *)(dst + 0x5E);
+            regs[1] = 0x4C;
+
+            frame = (frame >> 5) + tile;
+            value = (u64)frame;
+            value |= (u64)(w >> 6) << 16;
+            value |= (u64)mask << 32;
+            *(volatile u64 *)(values + 8) = value;
+
+            p = *(u8 **)out;
+            *(u32 *)p = 0x6202401A;
+            p += 4;
+            *(u8 **)out = p;
+
+            for (i = 0; i < 2; i++) {
+                *p = regs[i];
+                p++;
+            }
+
+            p = (u8 *)(((u32)p + 3U) & 0xFFFFFFFCU);
+            *(u8 **)out = p;
+            *(u32 *)p = 0x20000000;
+            *(u8 **)out = p + 4;
+            *(u32 *)(p + 4) = 0xF0F0F0F0U;
+            *(u8 **)out = p + 8;
+            *(u32 *)(p + 8) = 0x7402001A;
+            *(u8 **)out = p + 12;
+
+            for (i = 0; i < 4; i++) {
+                p = *(u8 **)out;
+                *(s32 *)p = *(volatile s32 *)(values + i * 4);
+                *(u8 **)out = p + 4;
+            }
+
+            p = *(u8 **)out;
+            *(u32 *)(p + 0x00) = 0x64010014;
+            *(u32 *)(p + 0x04) = 0xA5;
+            *(u32 *)(p + 0x08) = 0x1A;
+            *(u32 *)(p + 0x0C) = 0x140000A5;
+            *(u32 *)(p + 0x10) = 0x11000000;
+            *(u8 **)out = p + 0x14;
+        }
+    }
+
+    *(volatile u32 *)0x700003D0 &= 0xFFFFFF7BU;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_005052D4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

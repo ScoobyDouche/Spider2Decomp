@@ -640,4 +640,517 @@ extern "C" void func_00281FFC(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/0027FCD4", func_00281FFC);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" u8 D_00641E38__00282274[] __asm__("D_00641E38");
+extern "C" u8 D_00641E48__00282274[] __asm__("D_00641E48");
+extern "C" f32 D_00641E58__00282274 __asm__("D_00641E58");
+extern "C" f32 D_00641E5C__00282274 __asm__("D_00641E5C");
+extern "C" f32 D_00641E60__00282274 __asm__("D_00641E60");
+extern "C" f32 D_00641E64__00282274 __asm__("D_00641E64");
+extern "C" f32 D_00641E68__00282274 __asm__("D_00641E68");
+extern "C" f32 D_00641E6C__00282274 __asm__("D_00641E6C");
+extern "C" f32 D_00641E70__00282274 __asm__("D_00641E70");
+extern "C" f32 D_00641E74__00282274 __asm__("D_00641E74");
+extern "C" f32 D_00641E78__00282274 __asm__("D_00641E78");
+extern "C" f32 D_00641E7C__00282274 __asm__("D_00641E7C");
+extern "C" f32 D_00641E80__00282274 __asm__("D_00641E80");
+extern "C" f32 D_00641E84__00282274 __asm__("D_00641E84");
+extern "C" f32 D_00641E88__00282274 __asm__("D_00641E88");
+extern "C" f32 D_00641E8C__00282274 __asm__("D_00641E8C");
+extern "C" f32 D_00641E90__00282274 __asm__("D_00641E90");
+extern "C" f32 D_00641E94__00282274 __asm__("D_00641E94");
+extern "C" f32 D_00641E98__00282274 __asm__("D_00641E98");
+extern "C" u8 D_00683080__00282274[] __asm__("D_00683080");
+extern "C" u8 D_00683090__00282274[] __asm__("D_00683090");
+extern "C" u8 D_006830A0__00282274[] __asm__("D_006830A0");
+
+extern "C" u8 *func_0013E0E4__00282274(void *) __asm__("func_0013E0E4");
+extern "C" u8 *func_0013E174__00282274(void *) __asm__("func_0013E174");
+extern "C" u8 *func_0013E1BC__00282274(void *) __asm__("func_0013E1BC");
+extern "C" u8 *func_0013E200__00282274(void *) __asm__("func_0013E200");
+extern "C" void func_0026033C__00282274(void *, s32) __asm__("func_0026033C");
+extern "C" s32 func_00260378__00282274(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00260378");
+extern "C" void func_0028B180__00282274(void *) __asm__("func_0028B180");
+extern "C" void func_0028B1DC__00282274(void *) __asm__("func_0028B1DC");
+extern "C" void func_002E0894__00282274(void *) __asm__("func_002E0894");
+extern "C" void func_0030AD58__00282274(void *) __asm__("func_0030AD58");
+extern "C" void func_0030C9E8__00282274(void *, void *) __asm__("func_0030C9E8");
+extern "C" void func_003ED63C__00282274(void *, void *, void *) __asm__("func_003ED63C");
+extern "C" void func_003FC198__00282274(void *) __asm__("func_003FC198");
+extern "C" s32 func_003FC2C8__00282274(void *, s32, s32, void *) __asm__("func_003FC2C8");
+extern "C" void func_00448F88__00282274(void *, void *, void *, void *) __asm__("func_00448F88");
+extern "C" s32 func_0044A548__00282274(void *, void *, f32) __asm__("func_0044A548");
+extern "C" s32 func_00457AB0__00282274(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__00282274(void *, s32) __asm__("func_00457DD0");
+
+extern "C" u8 *func_00282274(u8 *out, u8 *p, u8 *input, f32 dt)
+{
+    struct Vec {
+        f32 x, y, z;
+    };
+    struct Slot {
+        Vec v;
+        f32 w;
+    };
+    struct Query {
+        Vec start;
+        Vec end;
+        Vec hit;
+        Vec normal;
+        Vec a;
+        Vec b;
+        s32 field48;
+        s32 field4C;
+        s32 field50;
+        s32 field54;
+        s32 field58;
+        s32 field5C;
+        u8 field60;
+        u8 field61;
+        u8 field62;
+        u8 field63;
+    };
+    struct Frame {
+        u8 pad00[0x10];
+        Slot velocity;
+        Slot direction;
+        Slot forward;
+        Slot up;
+        Slot right;
+        Slot temp60;
+        Slot temp70;
+        Slot horizontal;
+        Query first;
+        u8 padF4[0xC];
+        Slot temp100;
+        Slot temp110;
+        Query second;
+        u8 pad184[0xC];
+        Slot temp190;
+    } frame __attribute__((aligned(16)));
+
+    Vec &velocity = frame.velocity.v;
+    Vec &direction = frame.direction.v;
+    Vec &forward = frame.forward.v;
+    Vec &up = frame.up.v;
+    Vec &right = frame.right.v;
+    Vec &horizontal = frame.horizontal.v;
+    Query &first = frame.first;
+    Query &second = frame.second;
+    u8 *obj;
+    u8 *vt;
+    u8 *matrix;
+    u8 *ptr;
+    f32 dot;
+    f32 len;
+    f32 scale;
+    f32 axisX;
+    f32 axisY;
+    f32 one;
+    f32 epsilon;
+    f32 vertical;
+    f32 speed;
+    f32 threshold;
+    s32 valid;
+    s32 result;
+    s32 fallback;
+    s32 useRight;
+
+    velocity.x = *(f32 *)(input + 0x0);
+    velocity.z = *(f32 *)(input + 0x8);
+    velocity.y = *(f32 *)(input + 0x4);
+
+    if (!(0.0f < *(f32 *)(p + 0x18A4)) ||
+        !(*(f32 *)(p + 0x1A60) <= 0.0f)) {
+        if (*(s8 *)(p + 0x1F32)) {
+            func_0026033C__00282274(p, 4);
+            *(u8 *)(p + 0x1F32) = 0;
+            func_0028B180__00282274(p);
+        }
+        goto finish;
+    }
+
+    threshold = D_00641E58__00282274;
+    ptr = func_0013E200__00282274(p);
+    dot = *(f32 *)(ptr + 0x0) * *(f32 *)(D_00683080__00282274 + 0x0)
+        + *(f32 *)(ptr + 0x4) * *(f32 *)(D_00683080__00282274 + 0x4)
+        + *(f32 *)(ptr + 0x8) * *(f32 *)(D_00683080__00282274 + 0x8);
+
+    fallback = 1;
+    if (threshold < dot) {
+        obj = *(u8 **)(p + 0x1CD8);
+        if (*(s32 *)(obj + 0x8) & 0x10000000) {
+            func_0030AD58__00282274(obj);
+            matrix = *(u8 **)(obj + 0x30);
+            obj = *(u8 **)(p + 0x1CD8);
+        } else {
+            matrix = *(u8 **)(obj + 0x30);
+        }
+
+        right.x = *(f32 *)(matrix + 0x0);
+        right.y = *(f32 *)(matrix + 0x4);
+        right.z = *(f32 *)(matrix + 0x8);
+
+        if (*(s32 *)(obj + 0x8) & 0x10000000)
+            func_0030AD58__00282274(obj);
+        matrix = *(u8 **)(obj + 0x30);
+        obj = *(u8 **)(p + 0x1CD8);
+
+        up.x = *(f32 *)(matrix + 0x10);
+        up.y = *(f32 *)(matrix + 0x14);
+        up.z = *(f32 *)(matrix + 0x18);
+
+        if (*(s32 *)(obj + 0x8) & 0x10000000)
+            func_0030AD58__00282274(obj);
+        matrix = *(u8 **)(obj + 0x30);
+
+        forward.x = *(f32 *)(matrix + 0x20);
+        forward.y = *(f32 *)(matrix + 0x24);
+        forward.z = *(f32 *)(matrix + 0x28);
+
+        dot = forward.x * *(f32 *)(D_00683080__00282274 + 0x0)
+            + forward.y * *(f32 *)(D_00683080__00282274 + 0x4)
+            + forward.z * *(f32 *)(D_00683080__00282274 + 0x8);
+
+        if (threshold < dot) {
+            forward.x = -up.x;
+            forward.y = -up.y;
+            forward.z = -up.z;
+            frame.temp60.v = forward;
+        } else if (dot < D_00641E5C__00282274) {
+            forward = up;
+        }
+
+        len = forward.x * forward.x + forward.z * forward.z;
+        epsilon = D_00641E60__00282274;
+        forward.y = 0.0f;
+        if (epsilon < len) {
+            scale = EE_DIV(D_00641E64__00282274, EE_SQRT(len));
+            forward.x *= scale;
+            forward.y *= scale;
+            forward.z *= scale;
+        }
+
+        len = right.x * right.x + right.z * right.z;
+        right.y = 0.0f;
+        if (epsilon < len) {
+            scale = EE_DIV(D_00641E64__00282274, EE_SQRT(len));
+            right.z *= scale;
+            right.x *= scale;
+        }
+
+        frame.temp60.v = forward;
+        frame.temp70.v = right;
+        fallback = func_0044A548__00282274(&frame.temp60.v, &frame.temp70.v,
+                                D_00641E68__00282274);
+        if (fallback) {
+            func_003ED63C__00282274(*(u8 **)(p + 0x1CD8), &forward, &up);
+            right.x = up.y * forward.z - up.z * forward.y;
+            right.y = up.z * forward.x - up.x * forward.z;
+            right.z = up.x * forward.y - up.y * forward.x;
+            horizontal = right;
+            frame.temp60.v = right;
+        }
+    } else {
+        func_003ED63C__00282274(*(u8 **)(p + 0x1CD8), &forward, &up);
+        right.x = up.y * forward.z - up.z * forward.y;
+        right.y = up.z * forward.x - up.x * forward.z;
+        right.z = up.x * forward.y - up.y * forward.x;
+        frame.temp70.v = right;
+        frame.temp60.v = right;
+    }
+
+    axisX = *(f32 *)(p + 0x148C);
+    axisY = *(f32 *)(p + 0x14BC);
+    one = D_00641E64__00282274;
+    len = EE_SQRT(axisX * axisX + axisY * axisY);
+    if (one < len) {
+        axisY = EE_DIV(axisY, len);
+        axisX = EE_DIV(axisX, len);
+    }
+    axisY = -axisY;
+
+    right.x *= axisX;
+    right.y *= axisX;
+    right.z *= axisX;
+    forward.x *= axisY;
+    forward.y *= axisY;
+    forward.z *= axisY;
+
+    direction.x = right.x + forward.x;
+    direction.y = right.y + forward.y;
+    direction.z = right.z + forward.z;
+    epsilon = D_00641E60__00282274;
+    len = direction.x * direction.x
+        + direction.y * direction.y
+        + direction.z * direction.z;
+
+    if (epsilon < len) {
+        scale = EE_DIV(one, EE_SQRT(len));
+        direction.z *= scale;
+        direction.x *= scale;
+        direction.y *= scale;
+    }
+
+    first.a = *(Vec *)D_006830A0__00282274;
+    first.b = *(Vec *)D_00683090__00282274;
+    first.start = first.a;
+    first.end = first.a;
+    first.normal = first.b;
+    first.hit = first.a;
+    first.field62 = 0;
+    first.field63 = 0;
+    first.field60 = 0;
+    first.field61 = 0;
+    first.field58 = 0;
+    first.field5C = 0;
+    first.field4C = 0;
+    first.field48 = 0;
+    first.field50 = 0;
+
+    ptr = func_0013E174__00282274(p);
+    first.start.x = *(f32 *)(ptr + 0x0);
+    first.start.y = *(f32 *)(ptr + 0x4);
+    first.start.z = *(f32 *)(ptr + 0x8);
+    scale = D_00641E6C__00282274;
+    up.x = direction.x * scale;
+    up.y = direction.y * scale;
+    up.z = direction.z * scale;
+    first.end.x = first.start.x + up.x;
+    first.end.y = first.start.y + up.y;
+    first.end.z = first.start.z + up.z;
+    forward = first.end;
+
+    if (!func_003FC2C8__00282274(&first, 0x4003, 0, 0) ||
+        !(D_00641E70__00282274 <= first.normal.y) ||
+        !(first.normal.y <= D_00641E74__00282274)) {
+        if (*(s8 *)(p + 0x1F32))
+            goto cancel;
+        goto cleanup;
+    }
+
+    forward.x = first.normal.x;
+    forward.y = 0.0f;
+    forward.z = first.normal.z;
+    len = forward.x * forward.x + forward.z * forward.z;
+    if (epsilon < len) {
+        scale = EE_DIV(one, EE_SQRT(len));
+        forward.z *= scale;
+        forward.x *= scale;
+    }
+
+    up.x = one;
+    up.y = 0.0f;
+    up.z = 0.0f;
+    frame.up.w = 0.0f;
+    right.x = 0.0f;
+    right.y = one;
+    right.z = 0.0f;
+    frame.right.w = 0.0f;
+    frame.temp60.v.x = 0.0f;
+    frame.temp60.v.y = 0.0f;
+    frame.temp60.v.z = one;
+    frame.temp60.w = 0.0f;
+    frame.temp70.v.x = 0.0f;
+    frame.temp70.v.y = 0.0f;
+    frame.temp70.v.z = 0.0f;
+    frame.temp70.w = one;
+
+    horizontal.x = velocity.x;
+    horizontal.z = velocity.z;
+    horizontal.y = 0.0f;
+    len = horizontal.x * horizontal.x + horizontal.z * horizontal.z;
+    if (epsilon < len) {
+        scale = EE_DIV(one, EE_SQRT(len));
+        horizontal.z *= scale;
+        horizontal.x *= scale;
+    }
+
+    valid = 1;
+    obj = *(u8 **)(p + 0x20);
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x284))(
+            obj + *(s16 *)(vt + 0x280))) {
+        valid = 0;
+    } else {
+        obj = *(u8 **)(p + 0x20);
+        vt = *(u8 **)obj;
+        if (((s32 (*)(void *))*(u32 *)(vt + 0x2DC))(
+                obj + *(s16 *)(vt + 0x2D8)))
+            valid = 0;
+    }
+
+    result = 0;
+    if (valid) {
+        frame.temp100.v = horizontal;
+        frame.temp110.v = forward;
+        if (func_0044A548__00282274(&frame.temp100.v, &frame.temp110.v,
+                          D_00641E68__00282274))
+            result = 1;
+    }
+
+    if (!result) {
+        len = horizontal.x * horizontal.x
+            + horizontal.y * horizontal.y
+            + horizontal.z * horizontal.z;
+        if (len < D_00641E68__00282274)
+            result = 1;
+    }
+
+    if (result)
+        valid = 0;
+    if (!valid)
+        goto cancel;
+
+    obj = *(u8 **)(p + 0x1CDC);
+    if (*(s32 *)(obj + 0xC)) {
+        vt = *(u8 **)(obj + 0x10);
+        if (!((s32 (*)(void *, s32))*(u32 *)(vt + 0xC))(
+                obj + *(s16 *)(vt + 0x8), *(s32 *)(obj + 0x5BC)))
+            valid = 0;
+    }
+    if (!valid)
+        goto cancel;
+
+    func_00448F88__00282274(&frame.up, &horizontal, &forward, D_006830A0__00282274);
+    ptr = func_0013E174__00282274(p);
+    func_00448F88__00282274(&frame.up, &frame.temp60, D_00683080__00282274, ptr);
+
+    second.a = *(Vec *)D_006830A0__00282274;
+    second.b = *(Vec *)D_00683090__00282274;
+    second.start = second.a;
+    second.end = second.a;
+    second.normal = second.b;
+    second.hit = second.a;
+    second.field62 = 0;
+    second.field63 = 0;
+    second.field60 = 0;
+    second.field61 = 0;
+    second.field58 = 0;
+    second.field5C = 0;
+    second.field4C = 0;
+    second.field48 = 0;
+    second.field50 = 0;
+
+    ptr = func_0013E174__00282274(p);
+    second.start.x = *(f32 *)(ptr + 0x0);
+    second.start.y = *(f32 *)(ptr + 0x4);
+    second.start.z = *(f32 *)(ptr + 0x8);
+    scale = D_00641E78__00282274;
+    frame.temp190.v.x = frame.temp60.v.x * scale;
+    frame.temp190.v.z = frame.temp60.v.z * scale;
+    frame.temp190.v.y = frame.temp60.v.y * scale;
+    second.end.x = second.start.x + frame.temp190.v.x;
+    second.end.z = second.start.z + frame.temp190.v.z;
+    second.end.y = second.start.y + frame.temp190.v.y;
+    frame.temp100.v = second.end;
+
+    if (func_003FC2C8__00282274(&second, 0x4003, 0, 0))
+        valid = 0;
+    func_003FC198__00282274(&second);
+    if (!valid)
+        goto cancel;
+
+    func_002E0894__00282274(*(u8 **)(p + 0x1CDC));
+    *(u8 *)(p + 0x1F14) = 0;
+    if (!*(s8 *)(p + 0x1F32)) {
+        *(f32 *)(p + 0x1E9C) = D_00641E7C__00282274;
+        *(f32 *)(p + 0x1EA0) = D_00641E80__00282274;
+    } else {
+        *(f32 *)(p + 0x1E9C) -= dt;
+        if (*(f32 *)(p + 0x1E9C) < 0.0f)
+            *(f32 *)(p + 0x1E9C) = 0.0f;
+        *(f32 *)(p + 0x1EA0) -= dt;
+        if (*(f32 *)(p + 0x1EA0) < 0.0f)
+            *(f32 *)(p + 0x1EA0) = 0.0f;
+    }
+
+    obj = func_0013E0E4__00282274(p);
+    func_0030C9E8__00282274(obj, &frame.up);
+    ptr = func_0013E1BC__00282274(p);
+    dot = forward.x * *(f32 *)(ptr + 0x0)
+        + forward.y * *(f32 *)(ptr + 0x4)
+        + forward.z * *(f32 *)(ptr + 0x8);
+
+    obj = func_0013E0E4__00282274(p);
+    vt = *(u8 **)obj;
+    result = ((s32 (*)(void *, s32))*(u32 *)(vt + 0x46C))(
+        obj + *(s16 *)(vt + 0x468), 4);
+
+    if (result ||
+        (0.0f <= dot && *(s8 *)(p + 0x1F31)) ||
+        (dot < 0.0f && !*(s8 *)(p + 0x1F31))) {
+        useRight = dot < 0.0f;
+        if (useRight)
+            func_00457AB0__00282274(&frame.temp100, D_00641E38__00282274, -1);
+        else
+            func_00457AB0__00282274(&frame.temp100, D_00641E48__00282274, -1);
+        func_00260378__00282274(p, &frame.temp100, 4, 0xA0D, 0, 0, 0, 0, 1);
+        func_00457DD0__00282274(&frame.temp100, 2);
+        *(u8 *)(p + 0x1F31) = useRight;
+    }
+
+    vertical = velocity.y;
+    velocity.y = 0.0f;
+    speed = EE_SQRT(velocity.x * velocity.x
+                  + velocity.y * velocity.y
+                  + velocity.z * velocity.z);
+    *(u8 *)(p + 0x1F32) = 1;
+
+    if (D_00641E84__00282274 < speed) {
+        scale = EE_DIV(D_00641E64__00282274, speed);
+        velocity.z *= scale;
+        velocity.x *= scale;
+        velocity.y *= scale;
+    }
+
+    if (vertical < D_00641E88__00282274) {
+        vertical += dt * D_00641E8C__00282274;
+        if (D_00641E90__00282274 < vertical) {
+            vertical = D_00641E90__00282274;
+            vt = *(u8 **)(p + 0x150);
+            ((void (*)(void *))*(u32 *)(vt + 0x234))(
+                p + *(s16 *)(vt + 0x230));
+        }
+
+        obj = func_0013E0E4__00282274(p);
+        vt = *(u8 **)obj;
+        ptr = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+            obj + *(s16 *)(vt + 0x230));
+        *(s32 *)(ptr + 0xC) |= 0x8000;
+    }
+
+    if (*(f32 *)(p + 0x1E9C) <= 0.0f && D_00641E94__00282274 < speed) {
+        speed -= dt * D_00641E98__00282274;
+        if (speed < D_00641E94__00282274)
+            speed = D_00641E94__00282274;
+    }
+
+    frame.temp100.v.z = speed * velocity.z;
+    velocity.y = speed * velocity.y;
+    velocity.x = speed * velocity.x;
+    velocity.z = frame.temp100.v.z;
+    frame.temp100.v.x = velocity.x;
+    frame.temp100.v.y = velocity.y;
+    velocity.y = vertical;
+    func_0028B1DC__00282274(p);
+    goto cleanup;
+
+cancel:
+    func_0026033C__00282274(p, 4);
+    *(u8 *)(p + 0x1F32) = 0;
+    func_0028B180__00282274(p);
+
+cleanup:
+    func_003FC198__00282274(&first);
+
+finish:
+    *(f32 *)(out + 0x0) = velocity.x;
+    *(f32 *)(out + 0x4) = velocity.y;
+    *(f32 *)(out + 0x8) = velocity.z;
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0027FCD4", func_00282274);
+#endif
