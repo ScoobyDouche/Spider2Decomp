@@ -1,7 +1,389 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 1558/1558 seeds, cover 0.92; arm 95/95 states, cover 0.92 (1 impossible states left out) (drafted by LLM) */
+extern "C" u8 D_00631698__001D5804[] __asm__("D_00631698");
+extern "C" u8 D_00631E70__001D5804[] __asm__("D_00631E70");
+extern "C" u8 D_00631E80__001D5804[] __asm__("D_00631E80");
+extern "C" u8 D_00631E90__001D5804[] __asm__("D_00631E90");
+extern "C" u8 D_00631EA0__001D5804[] __asm__("D_00631EA0");
+extern "C" u8 D_00631EB0__001D5804[] __asm__("D_00631EB0");
+extern "C" u8 D_00631EB8__001D5804[] __asm__("D_00631EB8");
+extern "C" f32 D_00631EC4__001D5804 __asm__("D_00631EC4");
+extern "C" f32 D_00631EC8__001D5804 __asm__("D_00631EC8");
+extern "C" f32 D_00631ECC__001D5804 __asm__("D_00631ECC");
+extern "C" f32 D_00631ED0__001D5804 __asm__("D_00631ED0");
+extern "C" s32 func_00106CC4__001D5804(void *, void *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00106CC4");
+extern "C" s32 func_00106DC0__001D5804(void *, void *, void *, s32, s32, s32, s32, s32, f32, f32, s32, s32) __asm__("func_00106DC0");
+extern "C" void func_0030AD58__001D5804(void *) __asm__("func_0030AD58");
+extern "C" void func_003B2608__001D5804(void *, s32, s32) __asm__("func_003B2608");
+extern "C" s32 func_00457AB0__001D5804(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001D5804(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_00458338__001D5804(void *, void *, void *) __asm__("func_00458338");
+extern "C" s32 func_004583F4__001D5804(void *, void *, void *) __asm__("func_004583F4");
+extern "C" s32 func_0058E6C8__001D5804() __asm__("func_0058E6C8");
+
+extern "C" void func_001D5804(void *arg0, s32 arg1)
+{
+    u8 frame[0x100] __attribute__((aligned(16)));
+    u8 *p = (u8 *)arg0;
+    u8 *vt;
+    u8 *obj;
+    u8 *actor;
+    u8 *node;
+    u8 *name;
+    u8 *entry;
+    u8 *base = frame + 0x10;
+    s32 success = 0;
+    s32 wall;
+    s32 special;
+    s32 retry;
+    s32 result;
+    s32 phase;
+    s32 attempt;
+    f32 weight;
+    f32 inverse;
+    f32 total;
+    f32 randomValue;
+
+    vt = *(u8 **)(p + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+        p + *(s16 *)(vt + 0x68));
+    vt = *(u8 **)obj;
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(
+            obj + *(s16 *)(vt + 0x228))) {
+        vt = *(u8 **)(p + 0x10);
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x6C))(
+            p + *(s16 *)(vt + 0x68));
+        vt = *(u8 **)obj;
+        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x234))(
+            obj + *(s16 *)(vt + 0x230));
+        if (*(s32 *)(obj + 0x0C) & 0x80000)
+            return;
+    }
+
+    *(s8 *)(p + 0xA9) = 0;
+    func_00457AB0__001D5804(base, p + 0x58, -1);
+
+    if (!arg1) {
+        phase = 2;
+    } else if (*(s8 *)(p + 0xA8)) {
+        *(s32 *)(p + 0xA4) = 0;
+        *(u32 *)(p + 0x90) &= 0x7FFFFFFF;
+        randomValue = (f32)func_0058E6C8__001D5804();
+        randomValue = randomValue * D_00631EC4__001D5804 - D_00631EC8__001D5804;
+        *(f32 *)(p + 0x8C) = *(f32 *)(p + 0x94)
+                            + *(f32 *)(p + 0x98) * randomValue;
+        phase = 0;
+    } else {
+        phase = 1;
+    }
+
+    for (; phase <= 2; ++phase) {
+        if (phase == 2) {
+            vt = *(u8 **)(p + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                p + *(s16 *)(vt + 0x60));
+            *(s8 *)(p + 0xAB) =
+                (*(s32 *)(obj + 0x18) & 0x1000000) != 0;
+        }
+
+        wall = 0;
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+
+        node = *(u8 **)(actor + 4);
+        if (*(s32 *)(node + 8) & 0x10000000)
+            func_0030AD58__001D5804(node);
+        obj = *(u8 **)(node + 0x30);
+
+        if (!(D_00631ECC__001D5804 < *(f32 *)(obj + 0x14))) {
+            node = *(u8 **)(actor + 4);
+            if (*(s32 *)(node + 8) & 0x10000000)
+                func_0030AD58__001D5804(node);
+            obj = *(u8 **)(node + 0x30);
+            if (!(*(f32 *)(obj + 0x14) < D_00631ED0__001D5804))
+                wall = 1;
+        }
+
+        if (!wall && (*(s32 *)(actor + 0x18) & 0x200000))
+            wall = 1;
+
+        if (!wall) {
+            vt = *(u8 **)(p + 0x10);
+            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                p + *(s16 *)(vt + 0x60));
+            node = *(u8 **)(obj + 4);
+            if (*(s32 *)(node + 8) & 0x10000000)
+                func_0030AD58__001D5804(node);
+            obj = *(u8 **)(node + 0x30);
+            if (*(f32 *)(obj + 0x14) < D_00631ED0__001D5804)
+                wall = 1;
+        }
+
+        if (phase == 2) {
+            *(s8 *)(p + 0xAC) = wall != 0;
+            break;
+        }
+
+        if (phase == 0) {
+            if (wall) {
+                vt = *(u8 **)(p + 0x10);
+                actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                    p + *(s16 *)(vt + 0x60));
+
+                func_004583F4__001D5804(frame + 0x20, base, D_00631E70__001D5804);
+                func_004583F4__001D5804(frame + 0x30, base, D_00631E80__001D5804);
+
+                weight = *(f32 *)(p + 0xA4);
+                inverse = D_00631EC8__001D5804 - weight;
+
+                func_003B2608__001D5804(frame + 0x40, *(s32 *)(frame + 0x20), 1);
+                func_003B2608__001D5804(frame + 0x60, *(s32 *)(frame + 0x30), 1);
+
+                success = func_00106DC0__001D5804(
+                    actor, frame + 0x40, frame + 0x60,
+                    0, 0x10805, 0, 0, 0, inverse, weight, 0, 1) != 0;
+
+                func_00457DD0__001D5804(frame + 0x30, 2);
+                func_00457DD0__001D5804(frame + 0x20, 2);
+            }
+
+            if (!success) {
+                vt = *(u8 **)(p + 0x10);
+                obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                    p + *(s16 *)(vt + 0x60));
+
+                if (*(s32 *)(obj + 0x18) & 0x1000000) {
+                    name = D_00631E90__001D5804;
+                } else {
+                    vt = *(u8 **)(p + 0x10);
+                    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                        p + *(s16 *)(vt + 0x60));
+                    vt = *(u8 **)obj;
+                    special = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                        obj + *(s16 *)(vt + 0x218));
+                    name = special ? D_00631EA0__001D5804 : D_00631698__001D5804;
+                }
+
+                func_004583F4__001D5804(frame + 0x20, base, name);
+
+                vt = *(u8 **)(p + 0x10);
+                actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                    p + *(s16 *)(vt + 0x60));
+
+                func_004583F4__001D5804(frame + 0x30, frame + 0x20, D_00631EB0__001D5804);
+
+                weight = *(f32 *)(p + 0xA4);
+                inverse = D_00631EC8__001D5804 - weight;
+
+                func_003B2608__001D5804(frame + 0x80, *(s32 *)(frame + 0x20), 1);
+                func_003B2608__001D5804(frame + 0xA0, *(s32 *)(frame + 0x30), 1);
+
+                result = func_00106DC0__001D5804(
+                    actor, frame + 0x80, frame + 0xA0,
+                    0, 0x10805, 0, 0, 0, inverse, weight, 0, 1);
+
+                func_00457DD0__001D5804(frame + 0x30, 2);
+
+                if (result) {
+                    success = 1;
+                } else {
+                    vt = *(u8 **)(p + 0x10);
+                    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                        p + *(s16 *)(vt + 0x60));
+                    retry = (*(s32 *)(obj + 0x18) & 0x1000000) != 0;
+
+                    if (!retry) {
+                        vt = *(u8 **)(p + 0x10);
+                        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                            p + *(s16 *)(vt + 0x60));
+                        vt = *(u8 **)obj;
+                        retry = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                            obj + *(s16 *)(vt + 0x218));
+                    }
+
+                    if (retry) {
+                        vt = *(u8 **)(p + 0x10);
+                        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                            p + *(s16 *)(vt + 0x60));
+                        vt = *(u8 **)obj;
+                        special = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                            obj + *(s16 *)(vt + 0x218));
+
+                        func_004583F4__001D5804(frame + 0x40, base,
+                                     special ? D_00631EA0__001D5804 : D_00631698__001D5804);
+
+                        total = D_00631EC8__001D5804;
+                        vt = *(u8 **)(p + 0x10);
+                        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                            p + *(s16 *)(vt + 0x60));
+
+                        func_00458338__001D5804(frame + 0x60, base, frame + 0x40);
+                        func_004583F4__001D5804(frame + 0x50, frame + 0x60, D_00631EB0__001D5804);
+
+                        weight = *(f32 *)(p + 0xA4);
+                        inverse = total - weight;
+
+                        func_003B2608__001D5804(frame + 0x70, *(s32 *)(frame + 0x40), 1);
+                        func_003B2608__001D5804(frame + 0x90, *(s32 *)(frame + 0x50), 1);
+
+                        result = func_00106DC0__001D5804(
+                            actor, frame + 0x70, frame + 0x90,
+                            0, 0x10805, 0, 0, 0, inverse, weight, 0, 1);
+
+                        func_00457DD0__001D5804(frame + 0x50, 2);
+                        func_00457DD0__001D5804(frame + 0x60, 2);
+
+                        if (result) {
+                            success = 1;
+                        } else {
+                            vt = *(u8 **)(p + 0x10);
+                            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                                p + *(s16 *)(vt + 0x60));
+                            vt = *(u8 **)obj;
+                            special = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                                obj + *(s16 *)(vt + 0x218));
+
+                            if (special) {
+                                vt = *(u8 **)(p + 0x10);
+                                actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                                    p + *(s16 *)(vt + 0x60));
+
+                                func_004583F4__001D5804(frame + 0x70, base, D_00631698__001D5804);
+                                func_004583F4__001D5804(frame + 0x80, base, D_00631EB8__001D5804);
+
+                                weight = *(f32 *)(p + 0xA4);
+                                inverse = total - weight;
+
+                                func_003B2608__001D5804(frame + 0xC0,
+                                             *(s32 *)(frame + 0x70), 1);
+                                func_003B2608__001D5804(frame + 0xE0,
+                                             *(s32 *)(frame + 0x80), 1);
+
+                                success = func_00106DC0__001D5804(
+                                    actor, frame + 0xC0, frame + 0xE0,
+                                    0, 0x10805, 0, 0, 0,
+                                    inverse, weight, 0, 1);
+
+                                func_00457DD0__001D5804(frame + 0x80, 2);
+                                func_00457DD0__001D5804(frame + 0x70, 2);
+                            }
+                        }
+
+                        func_00457DD0__001D5804(frame + 0x40, 2);
+                    }
+                }
+
+                func_00457DD0__001D5804(frame + 0x20, 2);
+            }
+
+            if (success) {
+                *(s8 *)(p + 0xA9) = 1;
+                phase = 1;
+            }
+        } else {
+            if (wall) {
+                vt = *(u8 **)(p + 0x10);
+                actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                    p + *(s16 *)(vt + 0x60));
+
+                func_004583F4__001D5804(frame + 0x20, base, D_00631E70__001D5804);
+                func_003B2608__001D5804(frame + 0x30, *(s32 *)(frame + 0x20), 1);
+
+                if (func_00106CC4__001D5804(actor, frame + 0x30, 0,
+                                  0x10805, 0, 0, 0, 0, 1))
+                    success = 1;
+
+                func_00457DD0__001D5804(frame + 0x20, 2);
+            }
+
+            if (!success) {
+                for (attempt = 0; attempt < 3; ++attempt) {
+                    entry = frame + 0x20 + attempt * 0x10;
+                    retry = 0;
+
+                    vt = *(u8 **)(p + 0x10);
+                    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                        p + *(s16 *)(vt + 0x60));
+
+                    name = D_00631698__001D5804;
+                    special = 0;
+
+                    if (attempt == 0) {
+                        vt = *(u8 **)(p + 0x10);
+                        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                            p + *(s16 *)(vt + 0x60));
+                        if (*(s32 *)(obj + 0x18) & 0x1000000) {
+                            name = D_00631E90__001D5804;
+                            special = 1;
+                        }
+                    }
+
+                    if (attempt < 2 && !special) {
+                        vt = *(u8 **)(p + 0x10);
+                        obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                            p + *(s16 *)(vt + 0x60));
+                        vt = *(u8 **)obj;
+                        if (((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                                obj + *(s16 *)(vt + 0x218)))
+                            name = D_00631EA0__001D5804;
+                    }
+
+                    func_004583F4__001D5804(entry, base, name);
+                    func_003B2608__001D5804(entry + 0x10, *(s32 *)entry, 1);
+
+                    result = func_00106CC4__001D5804(actor, entry + 0x10, 0,
+                                           0x10805, 0, 0, 0, 0, 1);
+
+                    if (!result && attempt < 2) {
+                        if (attempt == 0) {
+                            vt = *(u8 **)(p + 0x10);
+                            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                                p + *(s16 *)(vt + 0x60));
+                            if (*(s32 *)(obj + 0x18) & 0x1000000)
+                                retry = 1;
+                        }
+
+                        if (!retry) {
+                            vt = *(u8 **)(p + 0x10);
+                            obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                                p + *(s16 *)(vt + 0x60));
+                            vt = *(u8 **)obj;
+                            retry = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+                                obj + *(s16 *)(vt + 0x218)) != 0;
+                        }
+                    }
+
+                    func_00457DD0__001D5804(entry, 2);
+                    if (!retry)
+                        break;
+                }
+            }
+        }
+    }
+
+    vt = *(u8 **)(p + 0x10);
+    obj = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    vt = *(u8 **)obj;
+    *(s8 *)(p + 0xAF) = ((s32 (*)(void *))*(u32 *)(vt + 0x21C))(
+        obj + *(s16 *)(vt + 0x218)) != 0;
+
+    *(s8 *)(p + 0xAA) = 0;
+    *(s8 *)(p + 0xB2) = 0;
+
+    vt = *(u8 **)(p + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0x1AC))(
+        p + *(s16 *)(vt + 0x1A8));
+
+    func_00457DD0__001D5804(base, 2);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001D5804", func_001D5804);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/001D5804", D_00631EA0);
 

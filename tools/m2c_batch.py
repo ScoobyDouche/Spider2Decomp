@@ -1021,6 +1021,8 @@ def privatize(cpp, name):
         head, sep, body = text.partition(f"{name}(")
         for sym in syms:
             body = re.sub(rf"\b{sym}\b(?!__)", f"{sym}__{tag}", body)
+            # (small helpers written above the function call them too: func_001C8CD4)
+            head = "\n".join(l if "__asm__(" in l else re.sub(rf"\b{sym}\b(?!__)", f"{sym}__{tag}", l) for l in head.split("\n"))
         text = head + sep + body
     return text
 

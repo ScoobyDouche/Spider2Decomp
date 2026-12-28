@@ -207,8 +207,8 @@ extern "C" void *func_00370D64(u8 *self) {
     self[0x181] = 0;
     for (i = 0xA0; i < 0xD0; i += 4) ZERO_00370D64(i);
     for (i = 0x7C; i < 0x8C; i += 4) ZERO_00370D64(i);
-    func_00374290__00370D64(self);
     self[0x175] = 0;
+    func_00374290__00370D64(self);
     return self;
 }
 #else

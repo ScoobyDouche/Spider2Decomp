@@ -725,7 +725,16 @@ def hidden_entries(name):
     if not p:
         return []
     lo = int(name[5:], 16)
-    return [a for a in _PINS if lo < a < lo + p[1]]
+    own = glob.glob(str(ROOT / f"asm/nonmatchings/cod/*/{name}.s"))[0]
+
+    def named_elsewhere(a):
+        """(a routine only `name` itself calls comes along with its draft: func_004141F0's 004142A4)"""
+        if re.search(rf"=\s*0x0*{a:X}\b", (ROOT / "build/names.ld").read_text() if (ROOT / "build/names.ld").exists() else "", re.I):
+            return True
+        out = subprocess.run(["grep", "-rliE", rf"(func_|D_|0x)(00)?{a:X}\b", "asm", "src", "--include=*.s", "--include=*.cpp"],
+                             capture_output=True, text=True, cwd=ROOT).stdout.split()
+        return any((ROOT / f).resolve() != Path(own).resolve() for f in out)
+    return [a for a in _PINS if lo < a < lo + p[1] and named_elsewhere(a)]
 
 
 def join_heads(cpp):

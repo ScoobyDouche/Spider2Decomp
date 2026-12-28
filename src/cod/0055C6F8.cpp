@@ -8680,7 +8680,198 @@ block_155:
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056DE7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 1863/1863 seeds, cover 0.78; arm 80/80 states, cover 0.77 (drafted by LLM) */
+extern "C" void func_0056EE94(u8 *out, u8 *a, u8 *pa, u8 *b, u8 *pb, u8 *normal, s32 mode, s32 arg, u8 *offset)
+{
+    u8 *handle;
+    s32 side;
+
+    handle = *(u8 **)(a + 0x100);
+    if (handle == 0) {
+        if (mode == 0 || mode == 4) {
+            f32 neg_normal[3];
+            neg_normal[2] = -*(f32 *)(normal + 0x8);
+            neg_normal[0] = -*(f32 *)(normal + 0x0);
+            neg_normal[1] = -*(f32 *)(normal + 0x4);
+            func_0056EE94(out, b, pb, a, pa, (u8 *)neg_normal, mode, arg, offset);
+        } else {
+            func_0056EE94(out, b, pb, a, pa, normal, mode, arg, offset);
+        }
+        return;
+    }
+
+    *(u8 **)(out + 0x74) = handle;
+    *(f32 *)(out + 0x10) = *(f32 *)(pa + 0x0);
+    *(f32 *)(out + 0x14) = *(f32 *)(pa + 0x4);
+    *(f32 *)(out + 0x18) = *(f32 *)(pa + 0x8);
+
+    handle = *(u8 **)(b + 0x100);
+    *(u8 **)(out + 0x78) = handle;
+
+    if (handle == 0) {
+        if ((*(s32 *)(b + 0xFC) & 1) != 0 && *(s32 *)(b + 0xEC) == 0) {
+            *(f32 *)(out + 0x34) = *(f32 *)(b + 0xA4);
+            *(f32 *)(out + 0x38) = *(f32 *)(b + 0xA8);
+            *(f32 *)(out + 0x3C) = *(f32 *)(b + 0xAC);
+            *(f32 *)(out + 0x1C) = *(f32 *)(pb + 0x0);
+            *(f32 *)(out + 0x20) = *(f32 *)(pb + 0x4);
+            *(f32 *)(out + 0x24) = *(f32 *)(pb + 0x8);
+        } else if (mode == 4) {
+            *(f32 *)(out + 0x34) = *(f32 *)(b + 0xB0);
+            *(f32 *)(out + 0x38) = *(f32 *)(b + 0xB4);
+            *(f32 *)(out + 0x3C) = *(f32 *)(b + 0xB8);
+            *(f32 *)(out + 0x1C) = *(f32 *)(pb + 0x0);
+            *(f32 *)(out + 0x20) = *(f32 *)(pb + 0x4);
+            *(f32 *)(out + 0x24) = *(f32 *)(pb + 0x8);
+        } else {
+            f32 px = *(f32 *)(pb + 0x0);
+            f32 py = *(f32 *)(pb + 0x4);
+            f32 pz = *(f32 *)(pb + 0x8);
+            f32 wx = *(f32 *)(b + 0xB0);
+            f32 wy = *(f32 *)(b + 0xB4);
+            f32 wz = *(f32 *)(b + 0xB8);
+            f32 cx = wy * pz - wz * py;
+            f32 cy = wz * px - wx * pz;
+            f32 cz = wx * py - wy * px;
+
+            *(f32 *)(out + 0x34) = *(f32 *)(b + 0xA4) + cx;
+            *(f32 *)(out + 0x38) = *(f32 *)(b + 0xA8) + cy;
+            *(f32 *)(out + 0x3C) = *(f32 *)(b + 0xAC) + cz;
+
+            *(f32 *)(out + 0x1C) = *(f32 *)(pb + 0x0) + *(f32 *)(b + 0x30);
+            *(f32 *)(out + 0x20) = *(f32 *)(pb + 0x4) + *(f32 *)(b + 0x34);
+            *(f32 *)(out + 0x24) = *(f32 *)(pb + 0x8) + *(f32 *)(b + 0x38);
+        }
+    } else {
+        *(f32 *)(out + 0x1C) = *(f32 *)(pb + 0x0);
+        *(f32 *)(out + 0x20) = *(f32 *)(pb + 0x4);
+        *(f32 *)(out + 0x24) = *(f32 *)(pb + 0x8);
+    }
+
+    *(f32 *)(out + 0x04) = *(f32 *)(normal + 0x0);
+    *(f32 *)(out + 0x08) = *(f32 *)(normal + 0x4);
+    *(f32 *)(out + 0x0C) = *(f32 *)(normal + 0x8);
+    *(s32 *)(out + 0x7C) = arg;
+    *(s32 *)(out + 0x48) = 0;
+    *(s32 *)(out + 0x4C) = 0;
+    *(s32 *)(out + 0x50) = 0;
+    *(s32 *)(out + 0x54) = 0;
+    *(s32 *)(out + 0x68) = 0;
+    *(s32 *)(out + 0x70) = 0;
+    *(s32 *)(out + 0x40) = 0;
+    *(s32 *)(out + 0x44) = 0;
+    *(s32 *)(out + 0x58) = 0;
+    *(s32 *)(out + 0x60) = 0;
+    *(s32 *)(out + 0x5C) = 0;
+    *(s32 *)(out + 0x6C) = mode;
+
+    for (side = 0; side < 2; side++) {
+        u8 *p = out + 0x10 + side * 0x0C;
+        u8 *dst = out + 0x28 + side * 0x0C;
+        u8 *h = *(u8 **)(out + 0x74 + side * 4);
+        u8 *body;
+        f32 x, y, z;
+        f32 rx, ry, rz;
+        f32 value;
+
+        if (side != 0 && h == 0) {
+            return;
+        }
+
+        body = *(u8 **)(h + 0x20);
+
+        if (mode == 0) {
+            f32 px = *(f32 *)(p + 0x0);
+            f32 py = *(f32 *)(p + 0x4);
+            f32 pz = *(f32 *)(p + 0x8);
+            f32 nx = *(f32 *)(out + 0x04);
+            f32 ny = *(f32 *)(out + 0x08);
+            f32 nz = *(f32 *)(out + 0x0C);
+
+            if (side == 0) {
+                px = px + *(f32 *)(offset + 0x0);
+                py = py + *(f32 *)(offset + 0x4);
+                pz = pz + *(f32 *)(offset + 0x8);
+            }
+
+            x = py * nz - pz * ny;
+            y = pz * nx - px * nz;
+            z = px * ny - py * nx;
+        } else if (mode == 1) {
+            x = 0.0f;
+            y = *(f32 *)(p + 0x8);
+            z = -*(f32 *)(p + 0x4);
+        } else if (mode == 2) {
+            x = -*(f32 *)(p + 0x8);
+            y = 0.0f;
+            z = *(f32 *)(p + 0x0);
+        } else if (mode == 3) {
+            x = *(f32 *)(p + 0x4);
+            y = -*(f32 *)(p + 0x0);
+            z = 0.0f;
+        } else {
+            x = *(f32 *)(out + 0x04);
+            y = *(f32 *)(out + 0x08);
+            z = *(f32 *)(out + 0x0C);
+        }
+
+        if ((*(s32 *)(body + 0xFC) & 0x10) != 0) {
+            f32 scale = *(f32 *)(body + 0x80);
+            rx = (mode == 1) ? 0.0f : scale * x;
+            ry = (mode == 2) ? 0.0f : scale * y;
+            rz = (mode == 3) ? 0.0f : scale * z;
+        } else if (mode == 1) {
+            rx = y * *(f32 *)(body + 0x50) + z * *(f32 *)(body + 0x60);
+            ry = y * *(f32 *)(body + 0x54) + z * *(f32 *)(body + 0x64);
+            rz = y * *(f32 *)(body + 0x58) + z * *(f32 *)(body + 0x68);
+        } else if (mode == 2) {
+            rx = x * *(f32 *)(body + 0x40) + z * *(f32 *)(body + 0x60);
+            ry = x * *(f32 *)(body + 0x44) + z * *(f32 *)(body + 0x64);
+            rz = x * *(f32 *)(body + 0x48) + z * *(f32 *)(body + 0x68);
+        } else if (mode == 3) {
+            rx = x * *(f32 *)(body + 0x40) + y * *(f32 *)(body + 0x50);
+            ry = x * *(f32 *)(body + 0x44) + y * *(f32 *)(body + 0x54);
+            rz = x * *(f32 *)(body + 0x48) + y * *(f32 *)(body + 0x58);
+        } else {
+            rx = (x * *(f32 *)(body + 0x40) + y * *(f32 *)(body + 0x50)) + z * *(f32 *)(body + 0x60);
+            ry = (x * *(f32 *)(body + 0x44) + y * *(f32 *)(body + 0x54)) + z * *(f32 *)(body + 0x64);
+            rz = (x * *(f32 *)(body + 0x48) + y * *(f32 *)(body + 0x58)) + z * *(f32 *)(body + 0x68);
+        }
+
+        *(f32 *)(dst + 0x0) = rx;
+        *(f32 *)(dst + 0x4) = ry;
+        *(f32 *)(dst + 0x8) = rz;
+
+        if (mode == 0) {
+            f32 px = *(f32 *)(p + 0x0);
+            f32 py = *(f32 *)(p + 0x4);
+            f32 pz = *(f32 *)(p + 0x8);
+            f32 cx = ry * pz - rz * py;
+            f32 cy = rz * px - rx * pz;
+            f32 cz = rx * py - ry * px;
+            f32 dot = (cx * *(f32 *)(out + 0x04) + cy * *(f32 *)(out + 0x08)) + cz * *(f32 *)(out + 0x0C);
+            value = *(f32 *)(body + 0xF0) + dot;
+        } else if (mode == 1) {
+            value = *(f32 *)(body + 0xF0) + (ry * *(f32 *)(p + 0x8) - *(f32 *)(p + 0x4) * rz);
+        } else if (mode == 2) {
+            value = *(f32 *)(body + 0xF0) + ((-rx) * *(f32 *)(p + 0x8) + *(f32 *)(p + 0x0) * rz);
+        } else if (mode == 3) {
+            value = *(f32 *)(body + 0xF0) + (rx * *(f32 *)(p + 0x4) - *(f32 *)(p + 0x0) * ry);
+        } else {
+            value = (rx * *(f32 *)(out + 0x04) + ry * *(f32 *)(out + 0x08)) + rz * *(f32 *)(out + 0x0C);
+        }
+
+        if (side == 0) {
+            *(f32 *)(out + 0x64) = value;
+        } else {
+            *(f32 *)(out + 0x64) = *(f32 *)(out + 0x64) + value;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0055C6F8", func_0056EE94);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 0.99; ARM 24/24 states, cover 0.91 */

@@ -9,7 +9,7 @@ extern "C" s32 func_00106CC4__002B1EF8(void *, s32, s32, s32, s32, s32, s32, s32
 extern "C" void func_001C8910__002B1EF8(void *, s32) __asm__("func_001C8910");
 extern "C" void func_002B35A8__002B1EF8(s32, s32) __asm__("func_002B35A8");
 extern "C" void func_002FB0C8__002B1EF8(void *) __asm__("func_002FB0C8");
-extern "C" void func_002FCA18__002B1EF8(void *, s32, f32) __asm__("func_002FCA18");
+extern "C" void func_002FCA18__002B1EF8(void *, s32) __asm__("func_002FCA18");
 extern "C" void func_00301E0C__002B1EF8(s32, s32, s32) __asm__("func_00301E0C");
 extern "C" void func_0030245C__002B1EF8(void *, s32) __asm__("func_0030245C");
 extern "C" void func_0030B168__002B1EF8(void *, s32) __asm__("func_0030B168");
@@ -205,7 +205,7 @@ block_8:
             temp_2_15 = M2C_FIELD(temp_3_22, void **(**)(...), 0x6C)((void *)arg0 + M2C_FIELD(temp_3_22, s16 *, 0x68));
             temp_3_23 = *temp_2_15;
             temp_5_11 = M2C_FIELD(temp_3_23, void *(**)(void *, M2C_UNK), 0x234);
-            func_002FCA18__002B1EF8(temp_5_11((void *)temp_2_15 + M2C_FIELD(temp_3_23, s16 *, 0x230), temp_5_11), 0, fparg0);
+            func_002FCA18__002B1EF8(temp_5_11((void *)temp_2_15 + M2C_FIELD(temp_3_23, s16 *, 0x230), temp_5_11), 0);
         }
         func_00457DD0__002B1EF8((s32) sp10, 2);
     }

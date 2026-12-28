@@ -20,7 +20,45 @@ extern "C" void func_00414194(f32 x) {
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_00414194);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 217/217 seeds, cover 0.98; arm 24/24 states, cover 0.98 (drafted by LLM) */
+extern "C" f32 D_005F2CA0__004141F0 __asm__("D_005F2CA0");
+extern "C" f32 D_005F2CA4__004141F0 __asm__("D_005F2CA4");
+extern "C" f32 *D_00602CAC__004141F0 __asm__("D_00602CAC");
+extern "C" f32 D_005F2C90__004141F0[] __asm__("D_005F2C90");
+extern "C" f32 D_00686C90__004141F0[] __asm__("D_00686C90");
+/* sine and cosine of `angle`: a polynomial, a table for the sine of small angles */
+extern "C" void func_004141F0(f32 *sine, f32 *cosine, f32 angle) {
+    f32 pi = D_005F2CA4__004141F0, sign = 1.0f, a = angle, x, q, s, c;
+    f32 *k = D_005F2C90__004141F0;
+    s32 below;
+    if (pi <= angle || angle <= -pi) {
+        s32 turns = (s32)(angle * D_005F2CA0__004141F0);
+        if (turns & 1) sign = -1.0f;
+        a = angle - (f32)turns * pi;
+    }
+    below = a < 0.0f;
+    x = below ? 1.5707963705062866f + a : 1.5707963705062866f - a;
+    q = x * x;
+    s = x + (k[3] * x) * q;
+    s = s + ((k[2] * x) * q) * q;
+    s = s + (((k[1] * x) * q) * q) * q;
+    s = s + ((((k[0] * x) * q) * q) * q) * q;
+    c = EE_SQRT(1.0f - s * s);
+    D_00686C90__004141F0[0] = below ? 0.0f - c : 0.0f + c;
+    D_00686C90__004141F0[1] = s;
+    D_00686C90__004141F0[2] = 0.0f;
+    D_00686C90__004141F0[3] = 0.0f;
+    *sine = D_00686C90__004141F0[0] * sign;
+    *cosine = D_00686C90__004141F0[1] * sign;
+    if (angle < 0.05000000074505806f && -0.05000000074505806f < angle) {
+        s = D_00602CAC__004141F0[(s32)(__builtin_fabsf(angle) * 327680.0f + 0.5f)];
+        *sine = angle < 0.0f ? -s : s;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00414194", func_004141F0);
+#endif
 
 extern "C" void func_004143C4(void) {
 }

@@ -1,7 +1,359 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 1714/1714 seeds, cover 0.99; arm 99/99 states, cover 0.92 (drafted by LLM) */
+extern "C" s32 func_00103540__001F7950(void *, void *) __asm__("func_00103540");
+extern "C" s32 func_001037B4__001F7950(void *, void *, s32, s32, s32, f32) __asm__("func_001037B4");
+extern "C" f32 func_00104244__001F7950(void *, void *, s32) __asm__("func_00104244");
+extern "C" void func_00104D80__001F7950(void *, s32) __asm__("func_00104D80");
+extern "C" s32 func_00105170__001F7950(void *, f32, void *) __asm__("func_00105170");
+extern "C" void func_00144D38__001F7950(void *, f32) __asm__("func_00144D38");
+extern "C" u8 *func_001C0B54__001F7950(void *, void *) __asm__("func_001C0B54");
+extern "C" void func_001C12CC__001F7950(void *, void *, s32, void *, s32, s32, s32, f32, s32, s32) __asm__("func_001C12CC");
+extern "C" s32 *func_001F729C__001F7950(void *, void *, void *, void *, f32, f32) __asm__("func_001F729C");
+extern "C" u8 *func_0020C4D0__001F7950(void *, void *) __asm__("func_0020C4D0");
+extern "C" void func_0020D210__001F7950(void *, s32, s32, s32, s32, void *, s32, s32) __asm__("func_0020D210");
+extern "C" void func_0030AD58__001F7950(void *) __asm__("func_0030AD58");
+extern "C" f32 func_0032205C__001F7950(void *, s32) __asm__("func_0032205C");
+extern "C" f32 func_00322188__001F7950(void *, s32) __asm__("func_00322188");
+extern "C" f32 func_003222CC__001F7950(void *, s32) __asm__("func_003222CC");
+extern "C" void *func_003C7EA0__001F7950(s32) __asm__("func_003C7EA0");
+extern "C" u8 *func_0040FD8C__001F7950(void *) __asm__("func_0040FD8C");
+extern "C" s32 func_00457AB0__001F7950(void *, void *, s32) __asm__("func_00457AB0");
+extern "C" void func_00457DD0__001F7950(void *, s32) __asm__("func_00457DD0");
+extern "C" s32 func_0058E6C8__001F7950() __asm__("func_0058E6C8");
+extern "C" u8 D_006307B8__001F7950[] __asm__("D_006307B8");
+extern "C" u8 D_00632CE0__001F7950[] __asm__("D_00632CE0");
+
+extern "C" void func_001F7950(void *arg)
+{
+    u8 *p = (u8 *)arg;
+    u8 frame[0x50] __attribute__((aligned(16)));
+    u8 *vt;
+    u8 *obj;
+    u8 *actor;
+    u8 *node;
+    u8 *pos;
+    u8 *other;
+    u8 *first;
+    u8 *second;
+    u8 *range;
+    void *component;
+    s32 state;
+    s32 isC8;
+    s32 active;
+    s32 mode;
+    s32 kind;
+    s32 result;
+    f32 distance;
+    f32 angle;
+    f32 randomValue;
+    f32 timer;
+
+    vt = *(u8 **)(p + 0x10);
+    if (!((s32 (*)(void *, s32))*(u32 *)(vt + 0x0C))(
+            p + *(s16 *)(vt + 0x08), *(s32 *)(p + 0x178)))
+        *(s32 *)(p + 0x178) = 0;
+
+    distance = func_00322188__001F7950(*(u8 **)(p + 0x100) + 0x54, 0);
+    func_003222CC__001F7950(*(u8 **)(p + 0x100) + 0x54, 0);
+
+    active = *(s32 *)(p + 0xC8) != -1 || *(s32 *)(p + 0xC0) != -1;
+    if ((*(s8 *)(p + 0x164) != 0) != (active != 0))
+    {
+        range = p + (active ? 0x140 : 0x148);
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+        component = *(void **)(actor + 0x44);
+        randomValue = (f32)func_0058E6C8__001F7950() * 9.313225746e-10f - 1.0f;
+        func_00144D38__001F7950(component, *(f32 *)range +
+                     *(f32 *)(range + 4) * randomValue);
+        *(s8 *)(p + 0x164) = (s8)active;
+    }
+
+    state = *(s32 *)(p + 0xC8);
+    if (state == -1 && *(s32 *)(p + 0xC4) != -1)
+    {
+        mode = 0;
+        randomValue = (f32)func_0058E6C8__001F7950() * 9.313225746e-10f - 1.0f;
+        state = *(s32 *)(p + 0xC4);
+        *(f32 *)(p + 0x114) = *(f32 *)(p + 0x11C) +
+                             *(f32 *)(p + 0x120) * randomValue;
+
+        if (state == 11)
+        {
+            vt = *(u8 **)(p + 0x10);
+            actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                p + *(s16 *)(vt + 0x60));
+            if (!func_00103540__001F7950(actor, 0))
+                goto finish;
+        }
+
+        if (distance < 8.0f)
+        {
+            randomValue = (f32)func_0058E6C8__001F7950() * 4.656612873e-10f;
+            if (randomValue < *(f32 *)(p + 0x174))
+                goto create_action;
+        }
+        goto calculate_position;
+    }
+
+    isC8 = (state != -1);
+    if (isC8 || *(s32 *)(p + 0xC0) != -1)
+    {
+        mode = 1;
+        vt = *(u8 **)(p + 0x10);
+        if (!isC8)
+            state = *(s32 *)(p + 0xC0);
+        distance = ((f32 (*)(void *, s32, s32))*(u32 *)(vt + 0x224))(
+            p + *(s16 *)(vt + 0x220), state, isC8);
+
+        vt = *(u8 **)(p + 0x10);
+        state = *(s32 *)(p + 0xC8);
+        if (state == -1)
+            state = *(s32 *)(p + 0xC0);
+        ((void (*)(void *, s32))*(u32 *)(vt + 0x21C))(
+            p + *(s16 *)(vt + 0x218), state);
+
+        if (*(s32 *)(p + 0x0C) != 0)
+            goto finish;
+        if (!(distance < func_0032205C__001F7950(*(u8 **)(p + 0x100) + 0x54, 0)))
+            goto finish;
+
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+        if (!func_00103540__001F7950(actor, 0))
+        {
+            vt = *(u8 **)(p + 0x10);
+            actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                p + *(s16 *)(vt + 0x60));
+            node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+            if (*(s32 *)(node + 0x08) & 0x10000000)
+                func_0030AD58__001F7950(node);
+            pos = *(u8 **)(node + 0x30) + 0x30;
+            angle = func_00104244__001F7950(actor, pos, 0);
+            if (angle < 0.0f)
+                angle = -angle;
+            if (2.094395161f < angle)
+                goto create_turn;
+        }
+        goto move_to_target;
+    }
+
+    if (*(s32 *)(p + 0x0C) != 0)
+        goto finish;
+
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    result = func_00103540__001F7950(actor, 0);
+    timer = *(f32 *)(p + 0x114);
+    if (!result && !(timer <= 0.0f))
+        goto finish;
+
+    if (0.0f < timer)
+    {
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+        if (func_00103540__001F7950(actor, 0) && *(s8 *)(p + 0x17C) != 0)
+        {
+            vt = *(u8 **)(p + 0x10);
+            actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+                p + *(s16 *)(vt + 0x60));
+            node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+            if (*(s32 *)(node + 0x08) & 0x10000000)
+                func_0030AD58__001F7950(node);
+            pos = *(u8 **)(node + 0x30) + 0x30;
+            angle = func_00104244__001F7950(actor, pos, 0);
+            if (angle < 0.0f)
+                angle = -angle;
+            if (1.570796371f < angle)
+            {
+                mode = 2;
+                goto create_turn;
+            }
+        }
+    }
+
+    if (!(*(f32 *)(p + 0x114) <= 0.0f))
+        goto finish;
+
+    mode = 3;
+    randomValue = (f32)func_0058E6C8__001F7950() * 4.656612873e-10f;
+    if (!(randomValue < *(f32 *)(p + 0x174)))
+        goto calculate_position;
+
+create_action:
+    obj = func_0020C4D0__001F7950(func_003C7EA0__001F7950(0xB8), p);
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(
+        obj + *(s16 *)(vt + 0x90), p);
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0xB4))(
+        obj + *(s16 *)(vt + 0xB0));
+
+    if (mode == 0)
+        kind = 3;
+    else
+        kind = 6.0f <= distance ? 8 : 6;
+
+    func_00457AB0__001F7950(frame + 0x10, D_006307B8__001F7950, -1);
+    func_0020D210__001F7950(obj, kind, 1, 1, 1, frame + 0x10, 1, 0);
+    func_00457DD0__001F7950(frame + 0x10, 2);
+
+    vt = *(u8 **)(p + 0x10);
+    result = ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(
+        p + *(s16 *)(vt + 0x38), obj);
+    vt = *(u8 **)(p + 0x10);
+    *(s32 *)(p + 0x178) = result;
+
+    if (mode == 0)
+        goto finish;
+
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    func_00104D80__001F7950(actor, 0);
+    *(s8 *)(p + 0x17C) = 0;
+    goto reset_timer;
+
+calculate_position:
+    node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__001F7950(node);
+    pos = *(u8 **)(node + 0x30) + 0x30;
+    other = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+    func_001F729C__001F7950(frame + 0x10, p, pos, other,
+                  *(f32 *)(p + 0x16C), *(f32 *)(p + 0x170));
+
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    if (!func_00103540__001F7950(actor, 0))
+    {
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+        angle = func_00104244__001F7950(actor, frame + 0x10, 0);
+        if (angle < 0.0f)
+            angle = -angle;
+        if (2.094395161f < angle)
+            goto create_turn;
+    }
+    goto move_to_position;
+
+create_turn:
+    obj = func_001C0B54__001F7950(func_003C7EA0__001F7950(0x74), p);
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *, void *))*(u32 *)(vt + 0x94))(
+        obj + *(s16 *)(vt + 0x90), p);
+    vt = *(u8 **)(obj + 0x10);
+    ((void (*)(void *))*(u32 *)(vt + 0xB4))(
+        obj + *(s16 *)(vt + 0xB0));
+
+    if (mode == 0)
+    {
+        first = frame + 0x20;
+        second = frame + 0x30;
+    }
+    else if (mode == 3)
+    {
+        first = frame + 0x20;
+        second = frame + 0x40;
+    }
+    else
+    {
+        first = frame + 0x10;
+        second = frame + 0x20;
+    }
+
+    func_00457AB0__001F7950(first, D_00632CE0__001F7950, -1);
+    func_00457AB0__001F7950(second, D_00632CE0__001F7950, -1);
+    func_001C12CC__001F7950(obj, first, 10, second, 0, 0, 1, 1.0f, 1, 0);
+    func_00457DD0__001F7950(second, 2);
+    func_00457DD0__001F7950(first, 2);
+
+    vt = *(u8 **)(p + 0x10);
+    result = ((s32 (*)(void *, void *))*(u32 *)(vt + 0x3C))(
+        p + *(s16 *)(vt + 0x38), obj);
+
+    if (mode == 2)
+    {
+        *(s8 *)(p + 0x17C) = 0;
+        *(s32 *)(p + 0x178) = result;
+        goto finish;
+    }
+
+    *(s32 *)(p + 0x178) = result;
+    if (mode == 1)
+        goto move_to_target;
+
+move_to_position:
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    func_001037B4__001F7950(actor, frame + 0x10, 1, 1, 0, 2.0f);
+    *(s8 *)(p + 0x17C) = 1;
+    if (mode == 0)
+        goto finish;
+
+reset_timer:
+    randomValue = (f32)func_0058E6C8__001F7950() * 9.313225746e-10f - 1.0f;
+    *(f32 *)(p + 0x114) = *(f32 *)(p + 0x11C) +
+                         *(f32 *)(p + 0x120) * randomValue;
+    goto finish;
+
+move_to_target:
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__001F7950(node);
+    pos = *(u8 **)(node + 0x30) + 0x30;
+    func_001037B4__001F7950(actor, pos, 1, 1, 0, distance);
+    *(s8 *)(p + 0x17C) = 0;
+
+finish:
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    if (!func_00103540__001F7950(actor, 0))
+        return;
+
+    state = *(s32 *)(p + 0xC8);
+    if (state == 8 || state == 10 || state == 5)
+        return;
+
+    vt = *(u8 **)(p + 0x10);
+    actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+        p + *(s16 *)(vt + 0x60));
+    node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+    if (*(s32 *)(node + 0x08) & 0x10000000)
+        func_0030AD58__001F7950(node);
+    pos = *(u8 **)(node + 0x30) + 0x30;
+    angle = func_00104244__001F7950(actor, pos, 0);
+    if (angle < 0.0f)
+        angle = -angle;
+
+    if (0.2617993951f < angle)
+    {
+        vt = *(u8 **)(p + 0x10);
+        actor = ((u8 *(*)(void *))*(u32 *)(vt + 0x64))(
+            p + *(s16 *)(vt + 0x60));
+        node = func_0040FD8C__001F7950(*(u8 **)(p + 0x100) + 0x5C);
+        if (*(s32 *)(node + 0x08) & 0x10000000)
+            func_0030AD58__001F7950(node);
+        pos = *(u8 **)(node + 0x30) + 0x30;
+        func_00105170__001F7950(actor, angle * 1.273239493f, pos);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/001F7950", func_001F7950);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
