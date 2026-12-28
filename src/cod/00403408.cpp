@@ -1947,7 +1947,177 @@ resolved:
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00407684);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 433/433 seeds, cover 0.83; arm 24/24 states, cover 0.90 (drafted by LLM) */
+extern "C" u8 D_005F2338__00407A30[] __asm__("D_005F2338");
+extern "C" u8 D_00662344__00407A30[] __asm__("D_00662344");
+extern "C" u8 D_00662348__00407A30[] __asm__("D_00662348");
+extern "C" u8 D_0066234C__00407A30[] __asm__("D_0066234C");
+extern "C" u8 D_00686500__00407A30[] __asm__("D_00686500");
+extern "C" void func_002FF56C__00407A30(void *, void *) __asm__("func_002FF56C");
+extern "C" void func_00407684__00407A30(void *, void *, void *) __asm__("func_00407684");
+
+extern "C" void func_00407A30(void *a0, void *a1, void *a2) {
+    u8 *p0 = (u8 *)a0;
+    u8 *p1 = (u8 *)a1;
+    u8 *node = (u8 *)a2;
+    u8 *best_node = 0;
+
+    f32 flt_max = *(f32 *)D_00662344__00407A30;
+    f32 max_push[3];
+    f32 min_push[3];
+    max_push[0] = -flt_max;
+    max_push[1] = -flt_max;
+    max_push[2] = -flt_max;
+    min_push[0] = flt_max;
+    min_push[1] = flt_max;
+    min_push[2] = flt_max;
+
+    f32 best_depth = *(f32 *)D_00662348__00407A30;
+    s32 i;
+
+    if (a2 != 0) {
+        u8 *pool = D_005F2338__00407A30;
+        s32 flag;
+        do {
+            flag = 0;
+            func_00407684__00407A30(p1, node, &flag);
+
+            u8 *item = *(u8 **)(pool + 0x4);
+            if (item == 0) {
+                if (*(s32 *)(pool + 0x18) != 0 || *(s32 *)(pool + 0x14) <= 0) {
+                    s32 count = *(s32 *)(pool + 0x10);
+                    s32 stride = *(s32 *)(pool + 0x8);
+                    u8 *alloc_obj = *(u8 **)(pool + 0x1C);
+                    u32 align = *(u32 *)(pool + 0xC);
+                    u8 *vt = *(u8 **)(alloc_obj + 0x4);
+                    u32 alloc_size = (u32)(stride * count) + align + 4;
+                    u8 *chunk = ((u8 *(*)(void *, u32))*(u32 *)(vt + 0xC))(alloc_obj + *(s16 *)(vt + 0x8), alloc_size);
+
+                    *(u32 *)chunk = *(u32 *)(pool + 0x0);
+                    *(u8 **)(pool + 0x0) = chunk;
+
+                    align = *(u32 *)(pool + 0xC);
+                    count = *(s32 *)(pool + 0x10);
+                    stride = *(s32 *)(pool + 0x8);
+                    u32 old_free = *(u32 *)(pool + 0x4);
+
+                    u8 *first = (u8 *)((((u32)(chunk + 4)) & (0u - align)) + align);
+                    u8 *p = first;
+                    s32 n = count - 1;
+                    while (n > 0) {
+                        u8 *next = p + stride;
+                        *(u8 **)p = next;
+                        p = next;
+                        n--;
+                    }
+                    *(u32 *)p = old_free;
+                    *(u8 **)(pool + 0x4) = first;
+                    *(s32 *)(pool + 0x14) = *(s32 *)(pool + 0x14) + 1;
+
+                    item = *(u8 **)(pool + 0x4);
+                    *(u32 *)(pool + 0x4) = *(u32 *)item;
+                }
+            } else {
+                *(u32 *)(pool + 0x4) = *(u32 *)item;
+            }
+
+            u8 *vel_ptr = D_00686500__00407A30;
+            u8 *obj38 = *(u8 **)(node + 0x38);
+            if (obj38 != 0) {
+                u8 *obj14 = *(u8 **)(obj38 + 0x14);
+                if (obj14 != 0) {
+                    vel_ptr = obj14 + 0x140;
+                }
+            }
+
+            u32 old_head = *(u32 *)(p1 + 0x160);
+            *(f32 *)(item + 0x0) = *(f32 *)(node + 0x24);
+            *(f32 *)(item + 0x4) = *(f32 *)(node + 0x28);
+            *(u32 *)(item + 0x18) = old_head;
+            *(f32 *)(item + 0x8) = *(f32 *)(node + 0x2C);
+            *(f32 *)(item + 0xC) = *(f32 *)(vel_ptr + 0x0);
+            *(f32 *)(item + 0x10) = *(f32 *)(vel_ptr + 0x4);
+            *(f32 *)(item + 0x14) = *(f32 *)(vel_ptr + 0x8);
+            *(u8 **)(p1 + 0x160) = item;
+
+            f32 dist = EE_SQRT(*(f32 *)(node + 0x30));
+            f32 depth = *(f32 *)(p0 + 0x18) - dist;
+            if (best_depth < depth) {
+                best_depth = depth;
+                best_node = node;
+            }
+
+            if (flag == 0) {
+                f32 push[3];
+                push[0] = depth * *(f32 *)(node + 0x24);
+                push[1] = depth * *(f32 *)(node + 0x28);
+                push[2] = depth * *(f32 *)(node + 0x2C);
+                for (i = 0; i < 3; i++) {
+                    if (push[i] < 0.0f) {
+                        if (push[i] < min_push[i]) {
+                            min_push[i] = push[i];
+                        }
+                    } else {
+                        if (max_push[i] < push[i]) {
+                            max_push[i] = push[i];
+                        }
+                    }
+                }
+            }
+
+            node = *(u8 **)(node + 0x34);
+        } while (node != 0);
+
+        *(s32 *)(p1 + 0x168) = 1;
+    }
+
+    f32 orig[3];
+    f32 cur[3];
+    orig[0] = *(f32 *)(p1 + 0x30);
+    orig[1] = *(f32 *)(p1 + 0x34);
+    orig[2] = *(f32 *)(p1 + 0x38);
+    cur[0] = orig[0];
+    cur[1] = orig[1];
+    cur[2] = orig[2];
+
+    f32 eps = *(f32 *)D_0066234C__00407A30;
+    for (i = 0; i < 3; i++) {
+        if (0.0f < max_push[i]) {
+            cur[i] = cur[i] + (max_push[i] + eps);
+        }
+        if (min_push[i] < 0.0f) {
+            cur[i] = cur[i] + (min_push[i] - eps);
+        }
+    }
+
+    f32 d0 = cur[0] - orig[0];
+    f32 d1 = cur[1] - orig[1];
+    f32 d2 = cur[2] - orig[2];
+
+    *(f32 *)(p1 + 0x30) = cur[0];
+    *(f32 *)(p1 + 0x34) = cur[1];
+    *(f32 *)(p1 + 0x38) = cur[2];
+
+    *(f32 *)(p1 + 0x70) = *(f32 *)(p1 + 0x70) + d0;
+    *(f32 *)(p1 + 0x74) = *(f32 *)(p1 + 0x74) + d1;
+    *(f32 *)(p1 + 0x78) = *(f32 *)(p1 + 0x78) + d2;
+
+    u8 *obj = *(u8 **)(p1 + 0x138);
+    u8 *vt = *(u8 **)(obj + 0x0);
+    if (((s32 (*)(void *))*(u32 *)(vt + 0x22C))(obj + *(s16 *)(vt + 0x228)) != 0) {
+        if (best_node != 0) {
+            u8 *obj2 = *(u8 **)(p1 + 0x138);
+            u8 *vt2 = *(u8 **)(obj2 + 0x0);
+            u8 *res = ((u8 *(*)(void *))*(u32 *)(vt2 + 0x234))(obj2 + *(s16 *)(vt2 + 0x230));
+            *(u32 *)(res + 0xC) = *(u32 *)(res + 0xC) | 0x60;
+            func_002FF56C__00407A30(res, best_node + 0x24);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00403408", func_00407A30);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 183/183 seeds, cover 0.96 */

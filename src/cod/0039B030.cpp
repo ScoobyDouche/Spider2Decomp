@@ -207,7 +207,143 @@ extern "C" void func_0039C564(void *arg0, void *arg1)
 INCLUDE_ASM("asm/nonmatchings/cod/0039B030", func_0039C564);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 466/466 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_00685CC0__0039C9A4[] __asm__("D_00685CC0");
+extern "C" u8 D_00660D30__0039C9A4[] __asm__("D_00660D30");
+extern "C" u8 D_00660D60__0039C9A4[] __asm__("D_00660D60");
+extern "C" u8 *func_00339458__0039C9A4(void *) __asm__("func_00339458");
+extern "C" void func_0030AD58__0039C9A4(void *) __asm__("func_0030AD58");
+extern "C" void *func_00449FA8__0039C9A4(void *, void *, void *) __asm__("func_00449FA8");
+
+extern "C" u8 *func_0039C9A4(u8 *out, u8 *obj, u8 *in)
+{
+    struct Frame {
+        f32 input[4];
+        f32 matrix[16];
+        f32 translation[4];
+        f32 result[4];
+        f32 cross[4];
+    } frame;
+
+    f32 ix = *(f32 *)(in + 0x00);
+    f32 iy = *(f32 *)(in + 0x04);
+    f32 iz = *(f32 *)(in + 0x08);
+
+    frame.input[0] = ix;
+    frame.input[1] = iy;
+    frame.input[2] = iz;
+
+    u8 *node = func_00339458__0039C9A4(obj);
+    s32 i;
+
+    for (i = 0; i < 16; i++)
+        frame.matrix[i] = *(f32 *)(D_00685CC0__0039C9A4 + i * 4);
+
+    if (!node)
+        node = *(u8 **)(obj + 0x118);
+
+    if (node) {
+        if (*(s32 *)(node + 0x08) & 0x10000000)
+            func_0030AD58__0039C9A4(node);
+
+        u8 *src = *(u8 **)(node + 0x30);
+        for (i = 0; i < 16; i++)
+            frame.matrix[i] = *(f32 *)(src + i * 4);
+    }
+
+    frame.translation[0] = frame.matrix[12];
+    frame.translation[1] = frame.matrix[13];
+    frame.translation[2] = frame.matrix[14];
+
+    f32 ax = frame.matrix[0];
+    f32 ay = frame.matrix[1];
+    f32 az = frame.matrix[2];
+    f32 aw = frame.matrix[3];
+    f32 bx = frame.matrix[4];
+    f32 by = frame.matrix[5];
+    f32 bz = frame.matrix[6];
+
+    f32 xx = ax * ax;
+    f32 yy = ay * ay;
+    f32 zz = az * az;
+    f32 len = (xx + yy) + *(f32 *)(D_00660D30__0039C9A4 + 0x00) * zz;
+    f32 scale;
+
+    if (len == 0.0f)
+        scale = *(f32 *)(D_00660D60__0039C9A4 + 0x00);
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    f32 nx = ax * scale;
+    f32 ny = ay * scale;
+    f32 nz = az * scale;
+    f32 nw = aw * scale;
+
+    f32 cx = ny * bz - by * nz;
+    f32 cy = nz * bx - bz * nx;
+    f32 cz = nx * by - bx * ny;
+
+    frame.cross[0] = cx;
+    frame.cross[1] = cy;
+    frame.cross[2] = cz;
+    frame.cross[3] = 0.0f;
+
+    xx = cx * cx;
+    yy = cy * cy;
+    zz = cz * cz;
+    len = (xx + yy) + *(f32 *)(D_00660D30__0039C9A4 + 0x00) * zz;
+
+    if (len == 0.0f)
+        scale = *(f32 *)(D_00660D60__0039C9A4 + 0x00);
+    else
+        scale = 0.0f + EE_RSQRT(1.0f, len);
+
+    f32 zx = frame.cross[0] * scale;
+    f32 zy = frame.cross[1] * scale;
+    f32 zZ = frame.cross[2] * scale;
+    f32 zw = frame.cross[3] * scale;
+
+    frame.matrix[12] = frame.translation[0];
+    frame.matrix[13] = frame.translation[1];
+    frame.matrix[8] = zx;
+    frame.matrix[9] = zy;
+    frame.matrix[10] = zZ;
+    frame.matrix[11] = zw;
+    frame.matrix[14] = frame.translation[2];
+
+    f32 yx = zy * nz - ny * zZ;
+    f32 yY = zZ * nx - nz * zx;
+    f32 yz = zx * ny - nx * zy;
+
+    frame.matrix[0] = nx;
+    frame.matrix[1] = ny;
+    frame.matrix[2] = nz;
+    frame.matrix[3] = nw;
+    frame.matrix[4] = yx;
+    frame.matrix[5] = yY;
+    frame.matrix[6] = yz;
+    frame.matrix[7] = 0.0f;
+
+    func_00449FA8__0039C9A4(frame.result, frame.matrix, frame.input);
+
+    f32 rx = frame.result[0];
+    f32 ry = frame.result[1];
+    f32 rz = frame.result[2];
+
+    *(f32 *)(out + 0x00) = rx;
+    *(f32 *)(out + 0x04) = ry;
+    *(f32 *)(out + 0x08) = rz;
+
+    frame.input[0] = rx;
+    frame.input[1] = ry;
+    frame.input[2] = rz;
+
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0039B030", func_0039C9A4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 51/51 seeds, cover 1.00 */

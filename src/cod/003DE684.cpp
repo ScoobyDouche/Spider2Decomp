@@ -1,7 +1,88 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 366/366 seeds, cover 1.00; arm 24/24 states, cover 0.88 (drafted by LLM) */
+extern "C" u8 D_00661210__003DE684[] __asm__("D_00661210");
+
+extern "C" void func_003DE684(u8 *p, u8 *v, u8 *out)
+{
+    f32 m[3][3];
+    f32 x, y, z;
+    f32 tx, ty, tz;
+    f32 rx, ry, rz;
+    f32 d0, d1, d2;
+    s32 i;
+    s32 transform = 0;
+
+    switch (*(u8 *)(p + 0x00) & 0x7F) {
+    case 7:
+    case 8:
+        m[0][0] = *(f32 *)(p + 0x18);
+        m[0][1] = *(f32 *)(p + 0x1C);
+        m[0][2] = *(f32 *)(p + 0x20);
+        m[1][0] = *(f32 *)(p + 0x24);
+        m[1][1] = *(f32 *)(p + 0x28);
+        m[1][2] = *(f32 *)(p + 0x2C);
+        m[2][0] = *(f32 *)(p + 0x30);
+        m[2][1] = *(f32 *)(p + 0x34);
+        m[2][2] = *(f32 *)(p + 0x38);
+        transform = 1;
+        break;
+
+    case 6:
+        d0 = *(f32 *)(D_00661210__003DE684 + 0x00);
+        d1 = *(f32 *)(D_00661210__003DE684 + 0x04);
+        d2 = *(f32 *)(D_00661210__003DE684 + 0x08);
+        for (i = 0; i < 3; ++i) {
+            u8 *q = p + 0x16 + i * 6;
+            s16 n0 = (s16)((u32)q[0] | ((u32)q[1] << 8));
+            s16 n1 = (s16)((u32)q[2] | ((u32)q[3] << 8));
+            s16 n2 = (s16)((u32)q[4] | ((u32)q[5] << 8));
+            m[i][0] = (f32)n0 * d0;
+            m[i][1] = (f32)n1 * d1;
+            m[i][2] = (f32)n2 * d2;
+        }
+        transform = 1;
+        break;
+    }
+
+    tx = *(f32 *)(p + 0x04);
+    ty = *(f32 *)(p + 0x08);
+    tz = *(f32 *)(p + 0x0C);
+    x = *(f32 *)(v + 0x00);
+    y = *(f32 *)(v + 0x04);
+    z = *(f32 *)(v + 0x08);
+
+    if (transform) {
+        volatile f32 one = 1.0f;
+        rx = tx * one;
+        rx = rx + m[0][0] * x;
+        rx = rx + m[1][0] * y;
+        rx = rx + m[2][0] * z;
+
+        ry = ty * one;
+        ry = ry + m[0][1] * x;
+        ry = ry + m[1][1] * y;
+        ry = ry + m[2][1] * z;
+
+        rz = tz * one;
+        rz = rz + m[0][2] * x;
+        rz = rz + m[1][2] * y;
+        rz = rz + m[2][2] * z;
+    } else {
+        rx = x + tx;
+        ry = y + ty;
+        rz = z + tz;
+    }
+
+    *(f32 *)(out + 0x00) = rx;
+    *(f32 *)(out + 0x08) = rz;
+    *(f32 *)(out + 0x04) = ry;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DE684", func_003DE684);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 223/223 seeds, cover 1.00; arm 24/24 states, cover 0.74 (drafted by LLM) */

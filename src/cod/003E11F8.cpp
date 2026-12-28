@@ -299,7 +299,144 @@ extern "C" void func_003E16A8(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E16A8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 316/316 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" f32 D_0066142C__003E1760 __asm__("D_0066142C");
+extern "C" u8 D_00666670__003E1760[] __asm__("D_00666670");
+extern "C" u8 D_00666680__003E1760[] __asm__("D_00666680");
+extern "C" u8 D_006B2358__003E1760[] __asm__("D_006B2358");
+extern "C" u8 D_006B2080__003E1760[] __asm__("D_006B2080");
+extern "C" s32 D_005E4FF4__003E1760 __asm__("D_005E4FF4");
+
+extern "C" void func_00329594__003E1760(u8 *, f32, f32) __asm__("func_00329594");
+extern "C" void func_003299A0__003E1760(u8 *, s32) __asm__("func_003299A0");
+extern "C" void func_003D3250__003E1760(void *, u8 *) __asm__("func_003D3250");
+extern "C" s32 func_003D326C__003E1760(void *, void *) __asm__("func_003D326C");
+extern "C" void func_003D3D04__003E1760(void *, f32) __asm__("func_003D3D04");
+extern "C" s32 func_003D3D4C__003E1760(s32) __asm__("func_003D3D4C");
+
+extern "C" void func_003E1760(u8 *a, u8 *b, f32 f12, f32 f13, f32 f14, f32 f15)
+{
+    f32 frame[8];
+    f32 *p = 0;
+    s32 rejected;
+
+    if (*(u8 *)(b + 0x22)) {
+        u8 *index = D_006B2358__003E1760 + *(u16 *)(b + 0x02);
+        f32 c = *(f32 *)(D_006B2080__003E1760 + ((u32)index[0] << 2));
+        f32 s = *(f32 *)(D_006B2080__003E1760 + ((u32)index[0x5A] << 2));
+        f32 mid = (f14 + f15) * D_0066142C__003E1760;
+        f32 height = f15 - f14;
+        f32 ex = (f32)*(u16 *)(b + 0x1C) * *(f32 *)(D_00666670__003E1760 + 0x00);
+        f32 ey = height * *(f32 *)(D_00666670__003E1760 + 0x04);
+        f32 ez = (f32)*(u16 *)(b + 0x1E) * *(f32 *)(D_00666670__003E1760 + 0x08);
+        f32 x = *(f32 *)(b + 0x04);
+        f32 z = *(f32 *)(b + 0x0C);
+        u32 signs = 0;
+        s32 i;
+
+        for (i = 0; i < 16; i += 4) {
+            f32 limit = *(f32 *)(D_00666680__003E1760 + i);
+            f32 inv = limit - c;
+            f32 ax = *(f32 *)(a + 0x20 + i);
+            f32 ay = *(f32 *)(a + 0x30 + i);
+            f32 az = *(f32 *)(a + 0x40 + i);
+            f32 at = *(f32 *)(a + 0x50 + i);
+            f32 bx = *(f32 *)(a + 0x60 + i);
+            f32 by = *(f32 *)(a + 0x70 + i);
+            f32 bz = *(f32 *)(a + 0x80 + i);
+            f32 bt = *(f32 *)(a + 0x90 + i);
+            union {
+                f32 f;
+                u32 u;
+            } r6, r7, r9, r14, absay, absby, diff;
+            f32 v2;
+            f32 v1;
+
+            r14.f = bx * inv + bz * s;
+            r9.f = ax * inv + az * s;
+            r6.f = ax * s + az * c;
+            r7.f = bx * s + bz * c;
+
+            r6.u &= 0x7FFFFFFF;
+            r9.u &= 0x7FFFFFFF;
+            r7.u &= 0x7FFFFFFF;
+            r14.u &= 0x7FFFFFFF;
+
+            v2 = at * 1.0f;
+            v2 = v2 + ax * x;
+            v2 = v2 + ay * mid;
+            v2 = v2 + az * z;
+
+            v1 = bt * 1.0f;
+            v1 = v1 + bx * x;
+            v1 = v1 + by * mid;
+            v1 = v1 + bz * z;
+
+            absay.f = ay;
+            absay.u &= 0x7FFFFFFF;
+            absby.f = by;
+            absby.u &= 0x7FFFFFFF;
+
+            v2 = v2 * 1.0f;
+            v2 = v2 + r6.f * ex;
+            v2 = v2 + absay.f * ey;
+            v2 = v2 + r9.f * ez;
+
+            v1 = v1 * 1.0f;
+            v1 = v1 + r7.f * ex;
+            v1 = v1 + absby.f * ey;
+            v1 = v1 + r14.f * ez;
+
+            diff.f = EE_MINS(v2, v1) - limit;
+            signs |= diff.u & 0x80000000;
+        }
+
+        rejected = signs != 0;
+    } else {
+        f32 x = (f32)*(s16 *)(b + 0x1C);
+        f32 y = (f32)*(s16 *)(b + 0x1E);
+        f32 z = (f32)*(s16 *)(b + 0x20);
+        u8 *obj = *(u8 **)(b + 0x10);
+        void *ctx;
+
+        p = frame;
+        frame[4] = x;
+        frame[5] = y;
+        frame[6] = z;
+        f32 radius = *(f32 *)(obj + 0x30) + D_0066142C__003E1760;
+        ctx = *(void **)(a + 0x08);
+        frame[0] = x;
+        frame[1] = y;
+        frame[2] = z;
+        frame[3] = radius;
+
+        func_003D3250__003E1760(frame, obj);
+        rejected = (func_003D326C__003E1760(ctx, frame) ^ 1) != 0;
+    }
+
+    if (*(u8 *)(b + 0x22)) {
+        func_003299A0__003E1760(b, 0);
+    }
+
+    if (rejected) {
+        return;
+    }
+
+    if (!*(u8 *)(b + 0x22)) {
+        func_003D3D04__003E1760(p, p[3]);
+        func_003299A0__003E1760(b, 0);
+        rejected = func_003D3D4C__003E1760(1) != 0;
+    }
+
+    if (!rejected) {
+        D_005E4FF4__003E1760 = (s32)((u32)D_005E4FF4__003E1760 + 1);
+        func_00329594__003E1760(b, f12, f13);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003E11F8", func_003E1760);
+#endif
 
 /* m2c --context */
 extern "C" s32 func_003E1F68__003E1A40(s32, void *, s32, s32) __asm__("func_003E1F68");

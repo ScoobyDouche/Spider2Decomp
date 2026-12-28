@@ -311,7 +311,132 @@ LAB_00329288:
 INCLUDE_ASM("asm/nonmatchings/cod/00328DC0", func_00329180);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 286/286 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_0058BBD4__003292F0(void *, s32, s32) __asm__("func_0058BBD4");
+extern "C" u8 D_006853B0__003292F0[] __asm__("D_006853B0");
+extern "C" u8 D_005E1D60__003292F0[] __asm__("D_005E1D60");
+extern "C" u8 D_00680610__003292F0[] __asm__("D_00680610");
+extern "C" u8 D_005E1DA0__003292F0[] __asm__("D_005E1DA0");
+extern "C" u8 D_00651BA0__003292F0[] __asm__("D_00651BA0");
+extern "C" u8 D_00651B20__003292F0[] __asm__("D_00651B20");
+extern "C" u8 D_00651AF0__003292F0[] __asm__("D_00651AF0");
+extern "C" u8 D_00651B00__003292F0[] __asm__("D_00651B00");
+extern "C" u8 D_00651AE0__003292F0[] __asm__("D_00651AE0");
+extern "C" u8 D_00651B30__003292F0[] __asm__("D_00651B30");
+extern "C" u8 D_00651B40__003292F0[] __asm__("D_00651B40");
+extern "C" u8 D_00651B90__003292F0[] __asm__("D_00651B90");
+extern "C" u8 D_00651B80__003292F0[] __asm__("D_00651B80");
+extern "C" u8 D_00651B70__003292F0[] __asm__("D_00651B70");
+extern "C" u8 D_00651B60__003292F0[] __asm__("D_00651B60");
+extern "C" u8 D_00651B50__003292F0[] __asm__("D_00651B50");
+extern "C" u8 D_006B2080__003292F0[] __asm__("D_006B2080");
+extern "C" u8 D_00649BB4__003292F0[] __asm__("D_00649BB4");
+extern "C" u8 D_006B2358__003292F0[] __asm__("D_006B2358");
+
+extern "C" void func_003292F0(void)
+{
+    s32 i;
+    s32 m[16];
+    u8 *dst = D_005E1D60__003292F0;
+
+    for (i = 0; i < 16; ++i)
+        m[i] = *(s32 *)(D_006853B0__003292F0 + i * 4);
+
+    *(s32 *)(dst + 0x00) = m[0];
+    *(s32 *)(dst + 0x1C) = m[7];
+    *(s32 *)(dst + 0x2C) = m[11];
+    *(s32 *)(dst + 0x3C) = m[15];
+    *(u8 **)D_00680610__003292F0 = dst;
+    *(s32 *)(dst + 0x04) = m[1];
+    *(s32 *)(dst + 0x08) = m[2];
+    *(s32 *)(dst + 0x0C) = m[3];
+    *(s32 *)(dst + 0x10) = m[4];
+    *(s32 *)(dst + 0x14) = m[5];
+    *(s32 *)(dst + 0x18) = m[6];
+    *(s32 *)(dst + 0x20) = m[8];
+    *(s32 *)(dst + 0x24) = m[9];
+    *(s32 *)(dst + 0x28) = m[10];
+    *(s32 *)(dst + 0x30) = m[12];
+    *(s32 *)(dst + 0x34) = m[13];
+    *(s32 *)(dst + 0x38) = m[14];
+
+    func_0058BBD4__003292F0(D_005E1DA0__003292F0, 0, 0x30);
+
+    s32 flags = *(s32 *)D_005E1DA0__003292F0;
+    f32 c17 = *(f32 *)D_00651BA0__003292F0;
+    f32 c8 = *(f32 *)D_00651B20__003292F0;
+    *(s32 *)D_005E1DA0__003292F0 = flags | 0x40;
+
+    f32 c16 = *(f32 *)D_00651AF0__003292F0;
+    f32 c7 = *(f32 *)D_00651B00__003292F0;
+    f32 c6 = *(f32 *)D_00651AE0__003292F0;
+    f32 c15 = *(f32 *)D_00651B30__003292F0;
+    f32 c14 = *(f32 *)D_00651B40__003292F0;
+    f32 c13 = *(f32 *)D_00651B90__003292F0;
+    f32 c12 = *(f32 *)D_00651B80__003292F0;
+    f32 c11 = *(f32 *)D_00651B70__003292F0;
+    f32 c10 = *(f32 *)D_00651B60__003292F0;
+    f32 c9 = *(f32 *)D_00651B50__003292F0;
+    f32 scale = *(f32 *)D_00649BB4__003292F0;
+
+    dst = D_006B2080__003292F0;
+    for (i = -90; i <= 90; ++i) {
+        union {
+            f32 f;
+            u32 u;
+        } bits;
+
+        f32 angle = (f32)i * scale;
+        bits.f = angle + c17;
+        bits.u &= 0x7FFFFFFF;
+
+        f32 a = c16 - bits.f;
+        f32 acc = a * c8;
+        acc = acc - c6 * c7;
+        acc = acc + c6 * c7;
+        acc = acc - a * c8;
+
+        bits.f = acc - c6 * c15;
+        bits.u &= 0x7FFFFFFF;
+
+        f32 x = bits.f - c14;
+        f32 x2 = x * x;
+        f32 x4 = x2 * x2;
+        f32 x3 = x * x2;
+        f32 x5 = x * x4;
+        f32 x7 = x3 * x4;
+        f32 x9 = x5 * x4;
+
+        acc = x9 * c13;
+        acc = acc + x7 * c12;
+        acc = acc + x5 * c11;
+        acc = acc + x3 * c10;
+        bits.f = acc + x * c9;
+
+        *(u32 *)dst = bits.u;
+        dst += 4;
+    }
+
+    dst = D_006B2358__003292F0;
+    for (i = 0; i < 90; ++i) {
+        u8 v = (u8)(i + 90);
+        dst[0x168 + i] = v;
+        dst[0xB4 - i] = v;
+        dst[i] = v;
+    }
+
+    for (i = 1; i < 90; ++i) {
+        dst[0x10E - i] = (u8)i;
+        dst[0x10E + i] = (u8)i;
+    }
+
+    dst[0x10E] = 0;
+    dst[0x5A] = 0xB4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00328DC0", func_003292F0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

@@ -1001,7 +1001,111 @@ extern "C" s32 func_00571E8C(void *arg0) {
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571E8C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 80/80 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_0061AF90__00571F54[] __asm__("D_0061AF90");
+extern "C" u8 *D_0061AFBC__00571F54 __asm__("D_0061AFBC");
+extern "C" f32 D_0067D4B8__00571F54 __asm__("D_0067D4B8");
+extern "C" f32 D_0067D4BC__00571F54 __asm__("D_0067D4BC");
+extern "C" f32 D_0067D4C0__00571F54 __asm__("D_0067D4C0");
+
+extern "C" u8 *func_00570EE8__00571F54(s32) __asm__("func_00570EE8");
+extern "C" s32 func_00574A0C__00571F54(s32, s32) __asm__("func_00574A0C");
+extern "C" s32 func_00576E28__00571F54(u8 *, s32) __asm__("func_00576E28");
+extern "C" s32 func_00576EE8__00571F54(u8 *) __asm__("func_00576EE8");
+extern "C" void func_00576F50__00571F54(u8 *, s32) __asm__("func_00576F50");
+extern "C" void *func_0058BBD4__00571F54(void *, s32, u32) __asm__("func_0058BBD4");
+extern "C" u64 func_0059E388__00571F54(u64, u64) __asm__("func_0059E388");
+
+extern "C" s32 func_00571F54(s32 arg0)
+{
+    u8 *info;
+    u8 *obj;
+    u8 *data;
+    u8 *src;
+    u8 *dst;
+    s32 handle;
+    s32 index;
+    s32 value;
+    u64 mask;
+    u64 bit;
+    f32 one;
+
+    info = func_00570EE8__00571F54(arg0);
+    if (info == 0)
+        return -1;
+
+    handle = func_00576EE8__00571F54(D_0061AF90__00571F54);
+    index = func_00576E28__00571F54(D_0061AF90__00571F54, handle);
+
+    if (index != -1)
+        obj = D_0061AFBC__00571F54 + index * 0xC0;
+    else
+        obj = 0;
+
+    if (obj == 0)
+        return -1;
+
+    func_0058BBD4__00571F54(obj, 0, 0xC0);
+    *(s32 *)(obj + 0x8C) = arg0;
+    *(s16 *)(obj + 0x94) = -1;
+    *(u8 *)(obj + 0x98) = 1;
+    *(s32 *)(obj + 0x90) = -1;
+
+    if (*(u16 *)(info + 0x20) != 0)
+        value = (s32)func_0059E388__00571F54((u64)(u32)*(s32 *)(info + 0x0C) * 1000, *(u16 *)(info + 0x20));
+    else
+        value = 0;
+
+    *(s32 *)(obj + 0xA4) = value;
+
+    if (*(u8 *)(info + 0x05) & 1) {
+        *(u64 *)(obj + 0x08) |= 0x16000000;
+        *(f32 *)(obj + 0x74) = D_0067D4B8__00571F54;
+        *(f32 *)(obj + 0x78) = D_0067D4BC__00571F54;
+        *(f32 *)(obj + 0x80) = D_0067D4C0__00571F54;
+    } else {
+        value = func_00574A0C__00571F54(arg0, handle);
+        *(s16 *)(obj + 0x94) = (s16)value;
+        if ((s16)value == -1) {
+            func_00576F50__00571F54(D_0061AF90__00571F54, handle);
+            return -1;
+        }
+    }
+
+    data = *(u8 **)(info + 0x14);
+    if (data != 0) {
+        mask = *(u64 *)(data + 0x00);
+        src = data + 0x08;
+        dst = obj + 0x10;
+        bit = 1;
+
+        while (mask != 0) {
+            if (mask & bit) {
+                *(f32 *)dst = *(f32 *)src;
+                mask &= ~bit;
+                src += 4;
+            }
+            bit <<= 1;
+            dst += 4;
+        }
+
+        data = *(u8 **)(info + 0x14);
+        *(u64 *)(obj + 0x08) |= *(u64 *)(data + 0x00);
+    }
+
+    mask = *(u64 *)(obj + 0x08);
+    one = D_0067D4C0__00571F54;
+    *(f32 *)(obj + 0x7C) = one;
+    *(f32 *)(obj + 0x14) = one;
+    *(f32 *)(obj + 0x10) = one;
+    *(u64 *)(obj + 0x08) = mask | 0x08000003;
+
+    return handle;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00571F54);
+#endif
 
 extern "C" void func_00576F50__00572164(s32, s32) __asm__("func_00576F50");
 extern "C" u8 D_0061AFC0__00572164 __asm__("D_0061AFC0");
