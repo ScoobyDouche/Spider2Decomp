@@ -133,8 +133,13 @@ def scan(fn, arity, fwd=None):
 
 
 def step(op, args, use, written):
+    op = op.removesuffix(".ni").removesuffix(".i")    # qmtc2.ni, cfc2.ni: the interlock is no part of the name
     rs = regs(args)
     if not rs:
+        return
+    if op in ("lqc2", "sqc2"):                       # `lqc2 $vf4, 0x0($5)`: the one general register is the base, read
+        for r in rs:                                 # (func_00579568(out, matrix, vector) counted as taking nothing)
+            use(r)
         return
     if op == "jalr":
         for r in rs[-1:]:
