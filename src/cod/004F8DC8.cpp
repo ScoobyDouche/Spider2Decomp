@@ -6602,7 +6602,39 @@ extern "C" void func_00504738(void) {
     D_0060A99C = 1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00504698__00504774(void) __asm__("func_00504698");
+extern "C" volatile u64 D_0060A510__00504774 __asm__("D_0060A510");
+extern "C" volatile u32 D_006110D0__00504774 __asm__("D_006110D0");
+extern "C" volatile u32 D_0060A99C__00504774 __asm__("D_0060A99C");
+extern "C" volatile u32 D_0060A990__00504774 __asm__("D_0060A990");
+extern "C" volatile u32 D_0060A9A0__00504774 __asm__("D_0060A9A0");
+/* vertical blank: keep the 64-bit clock going, count the frame, swap when it is time */
+extern "C" s32 func_00504774(void) {
+    u64 old = D_0060A510__00504774;
+    u32 now = M2C_MFC0(9), high = (u32)(old >> 32);
+    if (now < (u32)old) high = high + 1;
+    D_0060A510__00504774 = ((u64)high << 32) | now;
+    D_006110D0__00504774 = D_006110D0__00504774 + 1;
+    if (D_0060A99C__00504774 != 0) {
+        u32 frame = D_006110D0__00504774;
+        if (frame - D_0060A990__00504774 < D_0060A9A0__00504774) {
+            M2C_SYNC();
+            M2C_EI();
+            return 0;
+        }
+        func_00504698__00504774();
+        D_0060A99C__00504774 = 0;
+        D_0060A990__00504774 = D_006110D0__00504774;
+    }
+    M2C_SYNC();
+    M2C_EI();
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_00504774);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/004F8DC8", D_0067990C);
 
@@ -10330,7 +10362,69 @@ extern "C" void func_0050BF70(s32 param_1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050BF70);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" void func_00578510__0050C040(s32, s32, s32) __asm__("func_00578510");
+extern "C" volatile u64 D_0060A510__0050C040 __asm__("D_0060A510");
+extern "C" volatile s32 D_00611FC8__0050C040 __asm__("D_00611FC8");
+extern "C" volatile s32 D_00611FCC__0050C040 __asm__("D_00611FCC");
+extern "C" volatile s32 D_0060AAF8__0050C040 __asm__("D_0060AAF8");
+extern "C" volatile s32 D_0060A99C__0050C040 __asm__("D_0060A99C");
+
+extern "C" void func_0050C040()
+{
+    u64 previous;
+    u64 ticks;
+    u64 high;
+    s32 start;
+    s32 current;
+    s32 ready;
+    s32 busy;
+
+    previous = D_0060A510__0050C040;
+    ticks = M2C_MFC0(9);
+    high = previous >> 32;
+    if (ticks < (u64)(s64)(s32)previous)
+        high++;
+    start = (s32)((high << 32) | (u32)ticks);
+
+    while ((*(volatile s32 *)0x1000A000 & 0x100) ||
+           (*(volatile s32 *)0x10003020 & 0xC00))
+    {
+        previous = D_0060A510__0050C040;
+        ticks = M2C_MFC0(9);
+        high = previous >> 32;
+        if (ticks < (u64)(s64)(s32)previous)
+            high++;
+        current = (s32)((high << 32) | (u32)ticks);
+
+        if ((u64)(s64)(s32)((u64)(s64)current - (u64)(s64)start) > 0x1C1FFFF)
+        {
+            D_00611FCC__0050C040 = D_00611FC8__0050C040 ^ 1;
+            if (D_00611FCC__0050C040 == 0)
+            {
+                busy = D_0060AAF8__0050C040;
+                do
+                {
+                    if (busy == 0)
+                        func_00578510__0050C040(0, 0, 0);
+                    ready = D_00611FCC__0050C040;
+                    busy = D_0060AAF8__0050C040;
+                } while (ready == 0);
+            }
+
+            *(volatile s32 *)0x10009000 = 5;
+            *(volatile s32 *)0x1000A000 = 5;
+            *(volatile s32 *)0x10003C10 = 9;
+            *(volatile s32 *)0x10003000 = 1;
+            D_0060A99C__0050C040 = 0;
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C040);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

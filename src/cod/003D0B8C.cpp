@@ -2422,7 +2422,32 @@ extern "C" void func_003D3D04(f32 *v, f32 w) {
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3D04);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_005E44F8__003D3D4C __asm__("D_005E44F8");
+extern "C" u16 D_005E44FC__003D3D4C __asm__("D_005E44FC");
+#ifdef SM2_PORT
+#define VI_003D3D4C(n) sm2_port_vu0_cfc2(n)
+#else
+#define VI_003D3D4C(n) ({ s32 _v; __asm__ volatile("cfc2.ni %0, $vi" #n : "=r"(_v) : : "memory"); _v; })
+#endif
+/* what VU0's search left: vi1 a hit, vi5 how many were still to go; add `n` to the hit one's count */
+extern "C" s32 func_003D3D4C(s32 n) {
+    s32 left, hit;
+#ifndef SM2_PORT
+    __asm__ volatile("vnop\n\tvnop\n\tvnop\n\tvnop");
+#endif
+    left = (s16)VI_003D3D4C(5);
+    hit = (s16)VI_003D3D4C(1);
+    if (hit != 0) {
+        u8 *one = D_005E44F8__003D3D4C + (s16)(D_005E44FC__003D3D4C - left - 1) * 0x90;
+        *(s32 *)(one + 0x80) = *(s32 *)(one + 0x80) + n;
+    }
+    return hit;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003D0B8C", func_003D3D4C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 19/19 seeds, cover 1.00 */

@@ -1211,7 +1211,28 @@ extern "C" s32 func_00517998(u32 **pkt) {
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_00517998);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" volatile s32 D_00611FD4__005179D4 __asm__("D_00611FD4");
+extern "C" s32 D_00611FD8__005179D4 __asm__("D_00611FD8");
+extern "C" u8 *D_00611FF0__005179D4 __asm__("D_00611FF0");
+/* VIF1 interrupt: run the next queued callback, let VIF1 go on */
+extern "C" s32 func_005179D4(s32 cause) {
+    if (cause == 5 && D_00611FD4__005179D4 < D_00611FD8__005179D4) {
+        u8 *job = D_00611FF0__005179D4;
+        D_00611FD4__005179D4 = D_00611FD4__005179D4 + 1;
+        (*(void (**)(s32))job)(*(s32 *)(job + 4));
+        D_00611FF0__005179D4 = *(u8 **)(job + 8);
+    }
+    *(volatile u32 *)0x10003C10 = 8;
+    M2C_SYNC();
+    M2C_SYNC();
+    M2C_EI();
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005179D4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/00516378", D_0067A70C);
 

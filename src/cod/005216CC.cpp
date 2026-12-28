@@ -1488,9 +1488,66 @@ extern "C" void func_00525D7C(void)
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525D7C);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_005081B0__00525F68(void) __asm__("func_005081B0");
+extern "C" u8 *func_005044A4__00525F68(void) __asm__("func_005044A4");
+extern "C" void func_00525AEC__00525F68(s32, s32, s32) __asm__("func_00525AEC");
+extern "C" void func_00583580__00525F68(s32, s32) __asm__("func_00583580");
+extern "C" u8 *D_00612358__00525F68 __asm__("D_00612358");
+extern "C" u32 D_0061235C__00525F68 __asm__("D_0061235C");
+/* IPU input DMA is empty: send the next piece of the film, ask for more, or end it with a sequence end code__00525F68 */
+extern "C" s32 func_00525F68(void) {
+    s32 id = func_005081B0__00525F68();
+    u8 *film = D_00612358__00525F68;
+    s32 left = *(s32 *)(film + 0x88), n;
+    if (left == 0) {
+        *(volatile u32 *)0x10002000 = 0x40000020;
+        func_00583580__00525F68(0, 0);
+    } else if (*(s32 *)(film + 0x3C) != 0) {
+        u8 *next = func_005044A4__00525F68();
+        func_00525AEC__00525F68(*(s32 *)(D_00612358__00525F68 + 0x10), id, *(s32 *)(next + 0x14));
+    } else {
+        u32 from = D_0061235C__00525F68;
+        *(volatile u32 *)0x1000B010 = from & 0x0FFFFFFF;
+        n = left < 0x381 ? left : 0x380;
+        *(volatile u32 *)0x1000B020 = n << 6;
+        *(volatile u32 *)0x1000B000 = 0x100;
+        D_0061235C__00525F68 = from + (n << 10);
+        *(s32 *)(film + 0x88) = *(s32 *)(film + 0x88) - n;
+    }
+    M2C_SYNC();
+    M2C_EI();
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00525F68);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 *D_00612358__00526064 __asm__("D_00612358");
+/* IPU output DMA is through: start the next of the four buffers */
+extern "C" s32 func_00526064(void) {
+    u8 *film = D_00612358__00526064;
+    if (*(s32 *)(film + 0x9C) != 0xFF) {
+        *(volatile u32 *)0x1000B410 = *(u32 *)(film + 0x14 + *(s32 *)(film + 0x98) * 4) & 0x0FFFFFFF;
+        if (*(s32 *)(film + 0x98) == *(s32 *)(film + 0x9C)) {
+            *(volatile u32 *)0x1000B420 = (*(s32 *)(film + 0xA0) + 15) / 16;
+            *(s32 *)(film + 0x9C) = 0xFF;
+        } else *(volatile u32 *)0x1000B420 = 0x4000;
+        *(volatile u32 *)0x1000B400 = 0x101;
+        film = D_00612358__00526064;
+        *(s32 *)(film + 0xA4) = 0;
+        *(s32 *)(film + 0x98) = (*(s32 *)(film + 0x98) + 1) & 3;
+    } else *(s32 *)(film + 0x9C) = 15;
+    M2C_SYNC();
+    M2C_EI();
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005216CC", func_00526064);
+#endif
 
 struct Unk00526134_0;
 struct Unk00526134_1;

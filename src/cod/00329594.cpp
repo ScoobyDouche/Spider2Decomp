@@ -183,7 +183,30 @@ extern "C" void func_00329594(u8 *obj, f32 alpha, f32 arg2)
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_00329594);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" u8 D_006B2358__003299A0[] __asm__("D_006B2358");
+extern "C" f32 D_006B2080__003299A0[] __asm__("D_006B2080");
+extern "C" f32 *D_005E5010__003299A0 __asm__("D_005E5010");
+extern "C" f32 *D_00680610__003299A0 __asm__("D_00680610");
+/* a heading (one byte, through the sine table) and a position as a matrix; the original also prefetches what `next` points at */
+extern "C" void func_003299A0(u8 *self, void *next) {
+    u8 *turn = D_006B2358__003299A0 + *(u16 *)(self + 2);
+    f32 s = D_006B2080__003299A0[turn[0]], c, *m;
+    m = D_005E5010__003299A0;
+    c = D_006B2080__003299A0[turn[0x5A]];
+    D_00680610__003299A0 = m;
+    m[2] = s;
+    m[10] = c;
+    m[0] = c;
+    m[8] = -s;
+    m[12] = *(f32 *)(self + 4);
+    m[13] = *(f32 *)(self + 8);
+    m[14] = *(f32 *)(self + 12);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00329594", func_003299A0);
+#endif
 
 /* ghidra */
 typedef void code(...);

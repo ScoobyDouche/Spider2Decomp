@@ -3984,7 +3984,45 @@ extern "C" void func_00575FB8(void) {
     func_00595D10(D_006A5800);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs; the endless loop given an exit in both sides for the test)
+ */
+extern "C" u8 D_006A5800__00575FD8[] __asm__("D_006A5800");
+extern "C" void func_00595D20__00575FD8(s32) __asm__("func_00595D20");
+extern "C" void func_00595D00__00575FD8(s32) __asm__("func_00595D00");
+extern "C" void func_005761F0__00575FD8(void *) __asm__("func_005761F0");
+extern "C" void func_00576194__00575FD8(s32) __asm__("func_00576194");
+
+extern "C" void func_00575FD8(void)
+{
+    u8 *base = D_006A5800__00575FD8;
+
+    for (;;) {
+        func_00595D20__00575FD8(*(s32 *)(base + 0x00));
+        func_00595D20__00575FD8(*(s32 *)(base + 0x04));
+        func_005761F0__00575FD8(*(void **)(base + 0x98));
+        *(void **)(base + 0x98) = 0;
+
+        if (*(s32 *)(base + 0x10) > 0) {
+            s32 index = *(s32 *)(base + 0x0C);
+            u8 *entry = (base + 0x14) + (s32)((u32)index << 2);
+            s32 next = (s32)((u32)index + 1);
+
+            *(s32 *)(base + 0x0C) = next;
+            if (next == 0x20) {
+                *(s32 *)(base + 0x0C) = 0;
+            }
+
+            *(s32 *)(base + 0x10) = *(s32 *)(base + 0x10) - 1;
+            func_00576194__00575FD8(*(s32 *)entry);
+        }
+
+        func_00595D00__00575FD8(*(s32 *)(base + 0x04));
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00570BAC", func_00575FD8);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 212/212 seeds, cover 0.93 */
