@@ -1097,7 +1097,54 @@ extern "C" void func_00320F48(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs; the row-of-six half can never run, so it was tested with the count constant patched alike in both)
+ */
+typedef struct { f32 x, y; } Spot_00320F88;
+typedef struct { Spot_00320F88 *at; s32 room, count; } Spots_00320F88;
+extern "C" void *func_003C7EA0__00320F88(s32) __asm__("func_003C7EA0");
+extern "C" Spots_00320F88 *func_004A93DC__00320F88(void *, s32) __asm__("func_004A93DC");
+extern "C" f32 func_00584030__00320F88(f32) __asm__("func_00584030");
+extern "C" f32 func_00584220__00320F88(f32) __asm__("func_00584220");
+static inline void spot_00320F88(Spots_00320F88 *l, f32 x, f32 y) {
+    l->at[l->count].x = x;
+    l->at[l->count].y = y;
+    l->count++;
+}
+/* the outline of a light's glow: a row of spots across, or a ring of them */
+extern "C" void func_00320F88(u8 *self) {
+    if (*(s8 *)(self + 0xA6) != 0) *(s32 *)(self + 0x104) = 12;
+    if (*(s32 *)(self + 0x104) < 3) {
+        f32 *size = (f32 *)(self + 0x100);
+        Spots_00320F88 **l = (Spots_00320F88 **)(self + 0x98);
+        if (*(s8 *)(self + 0xA6) != 0) {                 /* (never: the line above made it 12) */
+            *l = func_004A93DC__00320F88(func_003C7EA0__00320F88(0x10), 6);
+            spot_00320F88(*l, *size * -0.5f, 0.0f);
+            spot_00320F88(*l, *size * -0.400000006f, 0.0f);
+            spot_00320F88(*l, *size * -0.150000006f, 0.0f);
+            spot_00320F88(*l, *size * 0.150000006f, 0.0f);
+            spot_00320F88(*l, *size * 0.400000006f, 0.0f);
+        } else {
+            *l = func_004A93DC__00320F88(func_003C7EA0__00320F88(0x10), 2);
+            spot_00320F88(*l, -*size * 0.5f, 0.0f);
+        }
+        spot_00320F88(*l, *size * 0.5f, 0.0f);
+    } else {
+        u32 i;
+        void *mem = func_003C7EA0__00320F88(0x10);
+        *(Spots_00320F88 **)(self + 0x98) = func_004A93DC__00320F88(mem, *(s32 *)(self + 0x104) + 1);
+        for (i = 0; i <= (u32)*(s32 *)(self + 0x104); i++) {
+            f32 turn = (f32)i * 6.283180237f / (f32)*(s32 *)(self + 0x104), x, y;
+            x = *(f32 *)(self + 0x100) * func_00584030__00320F88(turn);
+            y = *(f32 *)(self + 0x100) * func_00584220__00320F88(turn);
+            spot_00320F88(*(Spots_00320F88 **)(self + 0x98), x, y);
+        }
+    }
+    *(s32 *)(self + 0x9C) = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0031F368", func_00320F88);
+#endif
 
 extern "C" M2C_UNK func_003C7EF0(void *);
 extern "C" M2C_UNK func_004D3514(s32);

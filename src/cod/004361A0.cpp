@@ -59,7 +59,39 @@ INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_004361A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_00436298);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" s32 func_00436298__00436A30(f32 *, u8 *, f32 *, f32 *, f32 *) __asm__("func_00436298");
+extern "C" f32 D_0066ADD0__00436A30[] __asm__("D_0066ADD0");
+extern "C" f32 D_0066ADF0__00436A30[] __asm__("D_0066ADF0");
+/* does a ball touch a box? the point of the box it touches, and the way out */
+extern "C" s32 func_00436A30(f32 *point, u8 *thing, f32 *out, f32 *normal, f32 radius) {
+    struct { f32 at[4], hit[4], room[4], d[4]; } f __attribute__((aligned(16)));
+    f32 *box = *(f32 **)(thing + 0x10), v[3], e[3], sum, scale;
+    s32 i;
+    for (i = 0; i < 3; i++) { f.at[i] = point[i]; v[i] = point[i] - box[4 + i]; }
+    ((s32 *)f.at)[3] = ((s32 *)point)[2] >> 31;          /* (the sign of a 64-bit load, never used) */
+    f.room[0] = radius * radius;
+    for (i = 0; i < 3; i++) {
+        f32 *a = box + 8 + i * 3, size, inv, far;
+        size = (a[0] * a[0] + a[1] * a[1]) + a[2] * a[2];
+        inv = EE_RSQRT(1.0f, size);
+        far = __builtin_fabsf(((a[0] * v[0] + a[1] * v[1]) + a[2] * v[2]) * inv);
+        e[i] = far - EE_MINS(size * inv, far);
+    }
+    sum = (e[0] * e[0] + e[1] * e[1]) + D_0066ADD0__00436A30[0] * (e[2] * e[2]);
+    if (!(sum <= f.room[0])) return 0;
+    if (!func_00436298__00436A30(f.at, thing, box + 4, f.hit, f.room)) return 0;
+    for (i = 0; i < 3; i++) out[i] = f.hit[i];
+    for (i = 0; i < 4; i++) f.d[i] = f.at[i] - f.hit[i];
+    sum = (f.d[0] * f.d[0] + f.d[1] * f.d[1]) + D_0066ADD0__00436A30[0] * (f.d[2] * f.d[2]);
+    scale = sum == 0.0f ? D_0066ADF0__00436A30[0] : EE_RSQRT(1.0f, sum);
+    for (i = 0; i < 3; i++) normal[i] = f.d[i] * scale;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004361A0", func_00436A30);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 122/122 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */

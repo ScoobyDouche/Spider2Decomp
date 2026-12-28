@@ -1,7 +1,200 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.98 (structured inputs) */
+extern "C" f32 D_006611F0__003DB15C[] __asm__("D_006611F0");
+extern "C" void func_001395AC__003DB15C(void *, s32) __asm__("func_001395AC");
+extern "C" void *func_00139810__003DB15C(s32) __asm__("func_00139810");
+extern "C" void *func_003C7EA0__003DB15C(s32) __asm__("func_003C7EA0");
+extern "C" void *func_003C7EC8__003DB15C(s32) __asm__("func_003C7EC8");
+extern "C" void func_003C7EF0__003DB15C(void *, s32) __asm__("func_003C7EF0");
+extern "C" void func_003C7F0C__003DB15C(void *) __asm__("func_003C7F0C");
+extern "C" void *func_003D4C84__003DB15C(void *) __asm__("func_003D4C84");
+extern "C" void func_003D4D4C__003DB15C(void *, s32, s32, s32, s32) __asm__("func_003D4D4C");
+extern "C" void func_003D9864__003DB15C(void *, void *, void *, void *, void *) __asm__("func_003D9864");
+
+extern "C" s32 *func_003DB15C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    u8 frame[0x38];
+    u8 *arena = (u8 *)arg0;
+    u8 *input = (u8 *)arg1;
+    u8 *obj = (u8 *)arg2;
+    u8 *result;
+    u8 *table;
+    u8 *block;
+    u8 *cells;
+    u8 *cell;
+    u8 *vt;
+    u8 *src;
+    u8 *end;
+    u8 *dst;
+    u8 *p;
+    u8 *out;
+    u32 align;
+    u32 size;
+    u32 total;
+    s32 count;
+    s32 dim;
+    s32 shift;
+    s32 row;
+    s32 col;
+    u32 i;
+    u64 n;
+    f32 value;
+
+    *(u8 **)(frame + 0x28) = obj;
+
+    count = (s32)(((u32)*(s32 *)(input + 4) -
+                   (u32)*(s32 *)(input + 0)) * 0xB6DB6DB7U) >> 2;
+    value = (f32)count;
+    if (count < 0)
+        value += D_006611F0__003DB15C[0];
+
+    value = EE_SQRT(value);
+    align = *(u32 *)(arena + 4);
+    result = *(u8 **)(arena + 0xC);
+    *(u8 **)(frame + 0x30) = frame + 0x24;
+    *(u8 **)(frame + 0x34) = frame;
+
+    n = (u64)(s64)(s32)value;
+    shift = 0;
+    while (n >= 2) {
+        n >>= 1;
+        ++shift;
+    }
+
+    dim = (s32)(1U << (shift & 31));
+    if (dim < 4)
+        dim = 4;
+    else if (dim > 16)
+        dim = 16;
+    if (arg5 != 0)
+        dim = arg5;
+
+    size = (align + 0x5F) & (0U - align);
+    *(u8 **)(arena + 0xC) = result + size;
+    if (result != 0)
+        result = (u8 *)func_003D4C84__003DB15C(result);
+
+    func_003D4D4C__003DB15C(result, 0, dim, arg3, arg4);
+
+    align = *(u32 *)(arena + 4);
+    total = (u32)dim * (u32)dim;
+    size = ((total << 1) + align - 1) & (0U - align);
+    table = *(u8 **)(arena + 0xC);
+    *(u8 **)(arena + 0xC) = table + size;
+    *(u8 **)(frame + 0x2C) = table;
+    *(u16 *)(result + 8) = (u16)(((u32)table - (u32)result) >> 2);
+
+    block = (u8 *)func_003C7EC8__003DB15C((s32)((total << 4) + 0x10));
+    *(u32 *)(block + 0) = total;
+    cells = block + 0x10;
+    cell = cells;
+    for (i = 0; i < total; ++i) {
+        *(s32 *)(cell + 0) = 0;
+        *(s32 *)(cell + 4) = 0;
+        *(s32 *)(cell + 0xC) = 0;
+        cell += 0x10;
+    }
+
+    obj = *(u8 **)(frame + 0x28);
+    vt = *(u8 **)(obj + 4);
+    ((void (*)(void *, void *, void *))*(u32 *)(vt + 0x14))(
+        obj + *(s16 *)(vt + 0x10), arena, input);
+
+    count = (s32)(((u32)*(s32 *)(input + 4) -
+                   (u32)*(s32 *)(input + 0)) * 0xB6DB6DB7U) >> 2;
+    *(s32 *)(frame + 0) = 0;
+    *(s32 *)(frame + 4) = 0;
+    *(s32 *)(frame + 0xC) = 0;
+
+    size = (u32)count * 0x1C;
+    if (count != 0) {
+        if (size > 0x80)
+            dst = (u8 *)func_003C7EA0__003DB15C((s32)size);
+        else
+            dst = (u8 *)func_00139810__003DB15C((s32)size);
+    } else {
+        dst = 0;
+    }
+
+    end = *(u8 **)(input + 4);
+    *(u8 **)(frame + 0) = dst;
+    *(u8 **)(frame + 4) = dst;
+    src = *(u8 **)(input + 0);
+    *(u8 **)(frame + 0xC) = (u8 *)((u32)dst + size);
+
+    while (src != end) {
+        if (dst != 0) {
+            *(s32 *)(dst + 0) = *(s32 *)(src + 0);
+            *(f32 *)(dst + 4) = *(f32 *)(src + 4);
+            *(f32 *)(dst + 8) = *(f32 *)(src + 8);
+            *(f32 *)(dst + 0xC) = *(f32 *)(src + 0xC);
+            *(f32 *)(dst + 0x10) = *(f32 *)(src + 0x10);
+            *(f32 *)(dst + 0x14) = *(f32 *)(src + 0x14);
+            *(f32 *)(dst + 0x18) = *(f32 *)(src + 0x18);
+        }
+        src += 0x1C;
+        dst = (u8 *)((u32)dst + 0x1C);
+    }
+    *(u8 **)(frame + 4) = dst;
+
+    func_003D9864__003DB15C(result, *(u8 **)(frame + 0x34), cells,
+                  frame + 0x20, *(u8 **)(frame + 0x30));
+
+    for (row = 0; row < dim; ++row) {
+        i = (u32)row * (u32)dim;
+        cell = cells + (i << 4);
+        out = *(u8 **)(frame + 0x2C) + (i << 1);
+
+        for (col = dim; col != 0; --col) {
+            count = (s32)(((u32)*(s32 *)(cell + 4) -
+                           (u32)*(s32 *)(cell + 0)) * 0xB6DB6DB7U) >> 2;
+            obj = *(u8 **)(frame + 0x28);
+            if (count != 0) {
+                vt = *(u8 **)(obj + 4);
+                p = ((u8 *(*)(void *, void *, void *))*(u32 *)(vt + 0xC))(
+                    obj + *(s16 *)(vt + 8), arena, cell);
+                *(u16 *)(out + 0) =
+                    (u16)((s32)((u32)p - (u32)result) >> 2);
+            } else {
+                *(u16 *)(out + 0) = 0;
+            }
+            out += 2;
+            cell += 0x10;
+        }
+    }
+
+    if (cells != 0) {
+        total = *(u32 *)(cells - 0x10);
+        cell = cells + (total << 4);
+        while (cell != cells) {
+            cell -= 0x10;
+            end = *(u8 **)(cell + 4);
+            p = *(u8 **)(cell + 0);
+            while (p != end)
+                p += 0x1C;
+
+            p = *(u8 **)(cell + 0);
+            if (p != 0) {
+                count = (s32)(((u32)*(s32 *)(cell + 0xC) -
+                               (u32)p) * 0xB6DB6DB7U) >> 2;
+                size = (u32)count * 0x1C;
+                if (size > 0x80)
+                    func_003C7EF0__003DB15C(p, (s32)size);
+                else
+                    func_001395AC__003DB15C(p, (s32)size);
+            }
+        }
+        func_003C7F0C__003DB15C(cells - 0x10);
+    }
+
+    return (s32 *)result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DB15C", func_003DB15C);
+#endif
 
 extern "C" M2C_UNK func_003DE03C(s32, s32, s32);
 

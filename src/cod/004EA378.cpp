@@ -1,6 +1,254 @@
 #include "common.h"
+#include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 25/25 seeds, cover 0.93; arm 24/24 states, cover 0.20 (drafted by LLM) */
+extern "C" u8 D_0060A850__004EA378[] __asm__("D_0060A850");
+extern "C" u8 D_00679470__004EA378[] __asm__("D_00679470");
+extern "C" u8 D_00679480__004EA378[] __asm__("D_00679480");
+extern "C" u8 D_00679490__004EA378[] __asm__("D_00679490");
+extern "C" u8 D_006794A0__004EA378[] __asm__("D_006794A0");
+
+extern "C" void func_004EA378(s32 arg0, u8 *ctx, u8 **outPtr, u8 **statePtr,
+                              u8 *scratch, s32 arg5, u32 count, s32 stride)
+{
+    u8 **scalePtr = *(u8 ***)(ctx + 0x08);
+    u8 **basePtr = *(u8 ***)(ctx + 0x0C);
+    u8 *base;
+    u8 *desc;
+    s32 i;
+
+    *statePtr = (u8 *)(((u32)*statePtr + 15) & ~15U);
+    base = (u8 *)(((u32)*basePtr + 3) & ~3U);
+    *basePtr = base + 4;
+    *scalePtr = (u8 *)(((u32)*scalePtr + 3) & ~3U);
+
+    desc = *(u8 **)(ctx + 0x04);
+    for (i = 0; i < *(s32 *)(desc + 0x28); ++i) {
+        s32 bit = (s32)((u32)i + *(u32 *)(desc + 0x24));
+        u8 *obj = *(u8 **)(ctx + 0x00);
+        u8 *bits = *(u8 **)(obj + 0x60);
+
+        if (*(u32 *)(bits + (bit / 32) * 4) & (1U << (bit & 31))) {
+            f32 scale = *(f32 *)base * *(f32 *)*scalePtr;
+            u8 *state = *statePtr;
+            u8 *out = *outPtr;
+            u32 remaining = count;
+
+            if (remaining != 0) {
+                if (scale < 0.0f)
+                    scale = -scale;
+
+                u8 flags = *(u8 *)(state + 0x15);
+
+                while ((flags & 0xC0) != 0 && remaining != 0) {
+                    if (flags & 0x40) {
+                        f32 x = (f32)*(s32 *)(state + 0x28) * scale;
+                        f32 y = (f32)*(s32 *)(state + 0x2C) * scale;
+                        f32 z = (f32)*(s32 *)(state + 0x30) * scale;
+                        f32 xx = x * x;
+                        f32 yy = y * y;
+                        f32 zz = z * z;
+                        f32 sum = xx + yy;
+                        sum = sum + *(f32 *)(D_00679470__004EA378 + 0x00) * zz;
+                        f32 q = EE_SQRT(*(f32 *)(D_00679490__004EA378 + 0x00) - sum);
+                        f32 root = 0.0f + q;
+
+                        f32 ax = *(f32 *)(D_006794A0__004EA378 + 0x00) * x + 0.0f * root;
+                        f32 ay = (0.0f + y) + 0.0f * root;
+                        f32 az = (0.0f + z) + 0.0f * root;
+                        f32 aw = *(f32 *)(D_006794A0__004EA378 + 0x0C) * x + 1.0f * root;
+
+                        f32 bx = *(f32 *)(state + 0x00);
+                        f32 by = *(f32 *)(state + 0x04);
+                        f32 bz = *(f32 *)(state + 0x08);
+                        f32 bw = *(f32 *)(state + 0x0C);
+
+                        f32 px = ax * bx;
+                        f32 py = ay * by;
+                        f32 pz = az * bz;
+                        f32 pw = aw * bw;
+
+                        f32 rx = ay * bz;
+                        f32 ry = az * bx;
+                        f32 rz = ax * by;
+                        rx = rx + ax * bw;
+                        ry = ry + ay * bw;
+                        rz = rz + az * bw;
+                        rx = rx + bx * aw;
+                        ry = ry + by * aw;
+                        rz = rz + bz * aw;
+                        rx = rx - by * az;
+                        ry = ry - bz * ax;
+                        rz = rz - bx * ay;
+                        f32 rw = pw - px;
+                        rw = rw - 1.0f * py;
+                        rw = rw - 1.0f * pz;
+
+                        *(f32 *)(state + 0x00) = rx;
+                        *(f32 *)(state + 0x04) = ry;
+                        *(f32 *)(state + 0x08) = rz;
+                        *(f32 *)(state + 0x0C) = rw;
+                    }
+
+                    f32 ox = *(f32 *)(state + 0x00);
+                    f32 oy = *(f32 *)(state + 0x04);
+                    f32 oz = *(f32 *)(state + 0x08);
+                    f32 ow = *(f32 *)(state + 0x0C);
+
+                    if (!(0.0f <= 0.0f + ow)) {
+                        ox = *(f32 *)(D_00679480__004EA378 + 0x00) - ox;
+                        oy = *(f32 *)(D_00679480__004EA378 + 0x04) - oy;
+                        oz = *(f32 *)(D_00679480__004EA378 + 0x08) - oz;
+                    }
+
+                    --remaining;
+                    s8 cx = (s8)(s32)(ox * 127.0f);
+                    s8 cy = (s8)(s32)(oy * 127.0f);
+                    s8 cz = (s8)(s32)(oz * 127.0f);
+                    *(s8 *)(out + 0x00) = cx;
+                    *(s8 *)(out + 0x01) = cy;
+                    *(s8 *)(out + 0x02) = cz;
+
+                    flags = (u8)(*(u8 *)(state + 0x15) - 0x40);
+                    *(u8 *)(state + 0x15) = flags;
+                    out += stride;
+                }
+
+                if (remaining != 0) {
+                    s32 channel;
+                    for (channel = 0; channel < 3; ++channel) {
+                        u8 *stream = state + 0x10 + channel * 8;
+                        u8 *dst = scratch + channel * 4;
+                        u32 n = remaining;
+                        u32 zeros = *(u16 *)(stream + 0x06);
+
+                        if (zeros != 0) {
+                            if (remaining < zeros) {
+                                *(u16 *)(stream + 0x06) = (u16)(zeros - (u16)remaining);
+                                zeros = (u16)remaining;
+                                n = 0;
+                            } else {
+                                *(u16 *)(stream + 0x06) = 0;
+                                n = remaining - zeros;
+                            }
+
+                            while (zeros != 0) {
+                                *(s32 *)dst = 0;
+                                zeros = (u16)(zeros - 1);
+                                dst += 0x0C;
+                            }
+                        }
+
+                        if (n != 0) {
+                            u32 index = *(u8 *)(stream + 0x05);
+                            u32 fn = *(u32 *)(D_0060A850__004EA378 + index * 4);
+                            s32 result = ((s32 (*)(u8 *, u8 *, s32, u32))fn)(
+                                stream, dst, 0x0C, n);
+                            *(u16 *)(stream + 0x06) = (u16)result;
+                        }
+                    }
+
+                    s32 ix = *(s32 *)(state + 0x28);
+                    s32 iy = *(s32 *)(state + 0x2C);
+                    s32 iz = *(s32 *)(state + 0x30);
+                    f32 bx = *(f32 *)(state + 0x00);
+                    f32 by = *(f32 *)(state + 0x04);
+                    f32 bz = *(f32 *)(state + 0x08);
+                    f32 bw = *(f32 *)(state + 0x0C);
+                    u8 *src = scratch;
+
+                    while (remaining != 0) {
+                        ix = (s32)((u32)ix + *(u32 *)(src + 0x00));
+                        iy = (s32)((u32)iy + *(u32 *)(src + 0x04));
+                        iz = (s32)((u32)iz + *(u32 *)(src + 0x08));
+                        src += 0x0C;
+
+                        f32 x = (f32)ix * scale;
+                        f32 y = (f32)iy * scale;
+                        f32 z = (f32)iz * scale;
+                        f32 xx = x * x;
+                        f32 yy = y * y;
+                        f32 zz = z * z;
+                        f32 sum = xx + yy;
+                        sum = sum + *(f32 *)(D_00679470__004EA378 + 0x00) * zz;
+                        f32 q = EE_SQRT(*(f32 *)(D_00679490__004EA378 + 0x00) - sum);
+                        f32 root = 0.0f + q;
+
+                        f32 ax = *(f32 *)(D_006794A0__004EA378 + 0x00) * x + 0.0f * root;
+                        f32 ay = (0.0f + y) + 0.0f * root;
+                        f32 az = (0.0f + z) + 0.0f * root;
+                        f32 aw = *(f32 *)(D_006794A0__004EA378 + 0x0C) * x + 1.0f * root;
+
+                        f32 px = ax * bx;
+                        f32 py = ay * by;
+                        f32 pz = az * bz;
+                        f32 pw = aw * bw;
+
+                        f32 rx = ay * bz;
+                        f32 ry = az * bx;
+                        f32 rz = ax * by;
+                        rx = rx + ax * bw;
+                        ry = ry + ay * bw;
+                        rz = rz + az * bw;
+                        rx = rx + bx * aw;
+                        ry = ry + by * aw;
+                        rz = rz + bz * aw;
+                        rx = rx - by * az;
+                        ry = ry - bz * ax;
+                        rz = rz - bx * ay;
+                        f32 rw = pw - px;
+                        rw = rw - 1.0f * py;
+                        rw = rw - 1.0f * pz;
+
+                        bx = rx;
+                        by = ry;
+                        bz = rz;
+                        bw = rw;
+
+                        f32 ox = bx;
+                        f32 oy = by;
+                        f32 oz = bz;
+
+                        if (!(0.0f <= 0.0f + bw)) {
+                            ox = *(f32 *)(D_00679480__004EA378 + 0x00) - bx;
+                            oy = *(f32 *)(D_00679480__004EA378 + 0x04) - by;
+                            oz = *(f32 *)(D_00679480__004EA378 + 0x08) - bz;
+                        }
+
+                        u8 *dst = out;
+                        out += stride;
+                        --remaining;
+
+                        s8 cx = (s8)(s32)(ox * 127.0f);
+                        s8 cy = (s8)(s32)(oy * 127.0f);
+                        s8 cz = (s8)(s32)(oz * 127.0f);
+                        *(s8 *)(dst + 0x00) = cx;
+                        *(s8 *)(dst + 0x01) = cy;
+                        *(s8 *)(dst + 0x02) = cz;
+                    }
+
+                    *(f32 *)(state + 0x00) = bx;
+                    *(f32 *)(state + 0x04) = by;
+                    *(f32 *)(state + 0x08) = bz;
+                    *(f32 *)(state + 0x0C) = bw;
+                    *(s32 *)(state + 0x28) = ix;
+                    *(s32 *)(state + 0x2C) = iy;
+                    *(s32 *)(state + 0x30) = iz;
+                }
+            }
+
+            *statePtr = *statePtr + 0x40;
+            *outPtr = *outPtr + 3;
+        }
+
+        *scalePtr = *scalePtr + 4;
+        desc = *(u8 **)(ctx + 0x04);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004EA378", func_004EA378);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 42/42 seeds, cover 1.00 */
