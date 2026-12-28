@@ -8,6 +8,7 @@ Unhandled with the address so it can be added.
     cpu = EE(ram)
     cpu.call(0x4febe4, a0, a1)      # runs until the function returns
 """
+import math
 import struct
 
 M32 = 0xFFFFFFFF
@@ -782,7 +783,7 @@ class EE:
             def f(_pc):
                 b = V[ft][ftf]
                 a = V[fs][fsf]
-                cpu.q = rnd(a / b) if b != 0 else 3.4028234663852886e38
+                cpu.q = rnd(a / b) if b != 0 else math.copysign(3.4028234663852886e38, math.copysign(1.0, a) * math.copysign(1.0, b))
             return f
         if op2 == 0x39:                      # VSQRT
             def f(_pc):

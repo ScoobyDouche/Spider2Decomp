@@ -24,6 +24,15 @@ class Madd(unittest.TestCase):
         cpu._cop2(w, w >> 21 & 31, 2, 1, 3, 0x2D, None)(0)
         self.assertEqual(cpu.vf[3], [0.0] * 4)
 
+    def test_vu_div_by_zero_keeps_the_sign(self):
+        cpu = ee.EE(bytearray(1 << 21))
+        big = 3.4028234663852886e38
+        for a, b, q in ((1.0, 0.0, big), (1.0, -0.0, -big), (-1.0, 0.0, -big), (-1.0, -0.0, big), (1.0, -2.0, -0.5)):
+            cpu.vf[1], cpu.vf[2] = [a] * 4, [b] * 4
+            w = 0x4A000000 | 2 << 16 | 1 << 11 | 0x0E << 6 | 0x3C              # vdiv Q, vf1x, vf2x
+            cpu._cop2(w, w >> 21 & 31, 2, 1, 0x0E, 0x3C, None)(0)
+            self.assertEqual(cpu.q, q)
+
 
 if __name__ == "__main__":
     unittest.main()
