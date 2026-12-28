@@ -1609,7 +1609,237 @@ block_36:
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FE6C0);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.97; arm 24/24 states, cover 0.97 (structured inputs) */
+extern "C" u8 D_0060A568__004FEBE4[] __asm__("D_0060A568");
+extern "C" s32 D_0060A574__004FEBE4 __asm__("D_0060A574");
+extern "C" s32 D_0060A4E4__004FEBE4 __asm__("D_0060A4E4");
+extern "C" u8 D_0069B500__004FEBE4[] __asm__("D_0069B500");
+extern "C" void *func_004F93B8__004FEBE4(void *, s32, s32, void *) __asm__("func_004F93B8");
+extern "C" void func_0058BA2C__004FEBE4(void *, void *, u32) __asm__("func_0058BA2C");
+extern "C" void func_00596520__004FEBE4(u32, u32) __asm__("func_00596520");
+
+struct Frame_004FEBE4 {
+    u8 *owner;
+    u8 *entry;
+    s32 *field8;
+    s32 *fieldC;
+    s32 value10;
+    s32 value14;
+    u8 *cursor18;
+    s32 value1C;
+    s32 value20;
+    s32 value24;
+    u8 *cursor28;
+    s32 value2C;
+    s32 value30;
+    u8 *dest;
+    u8 *buffer;
+    u8 *start;
+    u8 *end;
+    s32 processed;
+    u32 remainder;
+    u32 cacheMask;
+    volatile u32 *status;
+    volatile u32 *address;
+    u32 addressMask;
+    volatile u32 *control;
+};
+
+extern "C" void func_004FEBE4(void *a0, s32 index) {
+    Frame_004FEBE4 frame;
+    u8 *owner = *(u8 **)((u8 *)a0 + 0x0C);
+    s32 remaining = *(s32 *)(owner + 0x68);
+    s32 total = *(s32 *)(owner + 0x44);
+    u8 *list = *(u8 **)(owner + 0x30);
+    u32 offset = (u32)index << 2;
+    u8 *entry;
+    u8 *obj;
+    u8 *vt;
+    u8 *output;
+    s32 i;
+
+    if (total < (s32)(((u32)index + 1u) * (u32)remaining)) {
+        remaining = (s32)((u32)total - (u32)index * (u32)remaining);
+    }
+
+    frame.dest = (u8 *)func_004F93B8__004FEBE4(
+        D_0060A568__004FEBE4,
+        (s32)((u32)remaining * (u32)*(s32 *)(owner + 0x70)),
+        *(s32 *)(owner + 0x74),
+        *(u8 **)(owner + 0x78) + offset
+    );
+    frame.value1C = *(s32 *)(*(u8 **)(owner + 0x6C) + offset);
+
+    if (*(s32 *)(owner + 0x48) == 0) {
+        frame.value30 = *(s32 *)(owner + 0x5C);
+        frame.value2C = *(s32 *)(list + 0xC8);
+        entry = *(u8 **)(list + 0x8C);
+        i = 0;
+
+        while (i < *(s32 *)(list + 0x88)) {
+            frame.entry = entry;
+            frame.owner = owner;
+            frame.field8 = &frame.value2C;
+            frame.fieldC = &frame.value30;
+            obj = *(u8 **)(entry + 0x20);
+            vt = *(u8 **)obj;
+            entry += 0x30;
+            ++i;
+
+            ((void (*)(void *, void *, void *, void *, s32, s32))*(u32 *)(vt + 0x44))(
+                obj + *(s16 *)(vt + 0x40),
+                &frame,
+                &frame.dest,
+                &frame.value1C,
+                remaining,
+                *(s32 *)(owner + 0x70)
+            );
+        }
+        return;
+    }
+
+    if (D_0060A574__004FEBE4 != 0 && D_0060A4E4__004FEBE4 == 0) {
+        D_0060A4E4__004FEBE4 = 1;
+        frame.buffer = (u8 *)0x70000000;
+    } else {
+        frame.buffer = D_0069B500__004FEBE4;
+    }
+
+    output = frame.buffer;
+
+    u32 capacity = (u32)*(s32 *)(owner + 0x70) * (u32)*(s32 *)(owner + 0x48);
+    u32 alignment = (u32)*(s32 *)(owner + 0x50);
+    s32 length = *(s32 *)(owner + 0x4C);
+
+    frame.value14 = *(s32 *)(owner + 0x5C);
+    frame.value10 = *(s32 *)(list + 0xC8);
+    entry = *(u8 **)(list + 0x8C);
+    frame.start = (u8 *)(((u32)output + capacity + alignment + 0x0Eu) & (0u - alignment));
+    frame.cursor18 = frame.start;
+    frame.end = frame.start + length;
+    i = 0;
+
+    while (i < *(s32 *)(list + 0x88)) {
+        frame.entry = entry;
+        frame.owner = owner;
+        frame.field8 = &frame.value10;
+        frame.fieldC = &frame.value14;
+        obj = *(u8 **)(entry + 0x20);
+        vt = *(u8 **)obj;
+        entry += 0x30;
+        ++i;
+
+        ((void (*)(void *, void *, void *, void *, s32))*(u32 *)(vt + 0x34))(
+            obj + *(s16 *)(vt + 0x30),
+            &frame,
+            &frame.cursor18,
+            &frame.value1C,
+            remaining
+        );
+    }
+
+    frame.processed = 0;
+    frame.status = (volatile u32 *)0x1000D000;
+    frame.address = (volatile u32 *)0x1000D000;
+    frame.cacheMask = 0xFFFFFFC0u;
+    frame.remainder = 0;
+    frame.status = (volatile u32 *)0x1000E010;
+    frame.address = (volatile u32 *)0x1000D010;
+    frame.addressMask = 0x0FFFFFF0u;
+    frame.control = (volatile u32 *)0x1000D000;
+
+    do {
+        frame.cursor28 = output;
+        frame.cursor18 = frame.start;
+
+        s32 chunk = *(s32 *)(owner + 0x48);
+        if (remaining < chunk) {
+            chunk = remaining;
+        }
+
+        frame.value20 = *(s32 *)(list + 0xC8);
+        frame.value24 = *(s32 *)(owner + 0x5C);
+        entry = *(u8 **)(list + 0x8C);
+        i = 0;
+
+        while (i < *(s32 *)(list + 0x88)) {
+            frame.entry = entry;
+            frame.owner = owner;
+            frame.field8 = &frame.value20;
+            frame.fieldC = &frame.value24;
+            obj = *(u8 **)(entry + 0x20);
+            vt = *(u8 **)obj;
+            entry += 0x30;
+            ++i;
+
+            ((void (*)(void *, void *, void *, void *, void *, s32, s32, s32))*(u32 *)(vt + 0x3C))(
+                obj + *(s16 *)(vt + 0x38),
+                &frame,
+                &frame.cursor28,
+                &frame.cursor18,
+                frame.end,
+                frame.processed,
+                chunk,
+                *(s32 *)(owner + 0x70)
+            );
+        }
+
+        frame.processed = (s32)((u32)frame.processed + (u32)chunk);
+        remaining = (s32)((u32)remaining - (u32)chunk);
+
+        if (frame.buffer == (u8 *)0x70000000) {
+            u32 bytes = frame.remainder + (u32)chunk * (u32)*(s32 *)(owner + 0x70);
+            u32 qwc = bytes >> 4;
+
+            if (qwc != 0) {
+                func_00596520__004FEBE4(
+                    (u32)frame.dest & frame.cacheMask,
+                    ((u32)frame.dest + (qwc << 4) + 0x3Fu) & 0xFFFFFFC0u
+                );
+
+                M2C_SYNC();
+                *frame.status = 0x100;
+                *(volatile u32 *)0x1000D020 = qwc;
+                *(volatile u32 *)0x1000D080 = 0;
+                *frame.address = (u32)frame.dest & frame.addressMask;
+                *frame.control = 0x100;
+                M2C_SYNC();
+
+                if ((*frame.control & 0x100) != 0) {
+                    while ((*(volatile u32 *)0x1000D000 & 0x100) != 0) {
+                    }
+                }
+            }
+
+            frame.remainder = bytes & 0x0F;
+            output = frame.buffer + (qwc << 4);
+            frame.dest += (u32)chunk * (u32)*(s32 *)(owner + 0x70);
+
+            if (remaining != 0) {
+                func_0058BA2C__004FEBE4(frame.buffer, output, frame.remainder);
+            } else if (frame.remainder != 0) {
+                func_0058BA2C__004FEBE4(frame.dest - frame.remainder, output, frame.remainder);
+            }
+
+            output = frame.buffer + frame.remainder;
+        } else {
+            func_0058BA2C__004FEBE4(
+                frame.dest,
+                output,
+                (u32)chunk * (u32)*(s32 *)(owner + 0x70)
+            );
+            frame.dest += (u32)chunk * (u32)*(s32 *)(owner + 0x70);
+        }
+    } while (remaining > 0);
+
+    if (frame.buffer == (u8 *)0x70000000) {
+        D_0060A4E4__004FEBE4 = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_004FEBE4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 93/93 seeds, cover 0.99 */
@@ -10121,7 +10351,62 @@ extern "C" void func_0050C1F8(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C1F8);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.87; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" void func_0050C260(u8 *p)
+{
+    volatile s32 *vifStat = (volatile s32 *)0x10003C00;
+    volatile s32 *vifFbrst = (volatile s32 *)0x10003C10;
+    volatile s32 *chcr = (volatile s32 *)0x10009000;
+    volatile s32 *madr = (volatile s32 *)0x10009010;
+    volatile s32 *qwc = (volatile s32 *)0x10009020;
+    volatile s32 *tadr = (volatile s32 *)0x10009030;
+    volatile s32 *dstat = (volatile s32 *)0x1000E010;
+    volatile s64 *csr = (volatile s64 *)0x12001000;
+    volatile s64 *busdir = (volatile s64 *)0x12001040;
+
+    *vifFbrst = 8;
+    M2C_SYNC();
+
+    if (*chcr & 0x100) {
+        while (*chcr & 0x100) {
+        }
+    }
+
+    while (!(*csr & 2)) {
+    }
+
+    while (*vifStat & 0x1F000003) {
+    }
+
+    *vifStat = *vifStat | 0x00800000;
+    *busdir = 1;
+    *qwc = *(s32 *)(p + 0x04);
+    *madr = *(s32 *)(p + 0x00);
+    *chcr = 0x100;
+    M2C_SYNC();
+
+    if (*chcr & 0x100) {
+        while (*chcr & 0x100) {
+        }
+    }
+
+    while (*vifStat & 0x1F000003) {
+    }
+
+    *vifStat = *vifStat & 0xFF7FFFFF;
+    *busdir = 0;
+    M2C_SYNC();
+    *dstat = 2;
+    *qwc = 0;
+    *madr = 0;
+    *tadr = *(s32 *)(p + 0x08) & 0x0FFFFFFF;
+    *chcr = 0x105;
+    M2C_SYNC();
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/004F8DC8", func_0050C260);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 178/178 seeds, cover 0.98; arm 24/24 states, cover 0.94 (drafted by LLM) */

@@ -1980,7 +1980,134 @@ extern "C" void func_005199A0(s32 arg0) {
     M2C_UFIELD(&D_00611FB0__005199A0, 0) = M2C_UFIELD(arg0, 0);
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.92; arm 24/24 states, cover 0.87 (structured inputs) */
+extern "C" void func_00517684__005199C0(void) __asm__("func_00517684");
+extern "C" volatile u64 D_0060A510__005199C0 __asm__("D_0060A510");
+extern "C" volatile u32 D_00611F9C__005199C0 __asm__("D_00611F9C");
+extern "C" volatile u32 D_00611FA0__005199C0 __asm__("D_00611FA0");
+extern "C" u8 D_00611FA8__005199C0[] __asm__("D_00611FA8");
+extern "C" u8 D_00611FB0__005199C0[] __asm__("D_00611FB0");
+extern "C" volatile u32 D_00611FC0__005199C0 __asm__("D_00611FC0");
+extern "C" volatile u32 D_00611FD0__005199C0 __asm__("D_00611FD0");
+
+extern "C" s32 func_005199C0(u8 *arg0)
+{
+    u32 capacity = D_00611FA0__005199C0;
+    u32 qwc = ((u32)*(s32 *)(arg0 + 0x00) + 0x8FFFF740U) >> 4;
+    u32 offset = *(volatile u32 *)(D_00611FA8__005199C0 + 0x04);
+    u32 size = qwc << 4;
+
+    if (capacity < offset + size + 0x10U) {
+        u32 base = D_00611F9C__005199C0;
+        u8 *tag = (u8 *)((base + offset) | 0x20000000U);
+
+        *(volatile u32 *)(tag + 0x00) = 0x20000000U;
+        *(volatile u32 *)(tag + 0x04) = base;
+        *(volatile u32 *)(tag + 0x0C) = 0;
+        *(volatile u32 *)(tag + 0x08) = 0;
+
+        u32 generation = *(volatile u32 *)(D_00611FA8__005199C0 + 0x00);
+        *(volatile u32 *)(D_00611FA8__005199C0 + 0x04) = 0;
+        *(volatile u32 *)(D_00611FA8__005199C0 + 0x00) = generation + 1U;
+    }
+
+    u64 previous = D_0060A510__005199C0;
+    u64 count = (u64)M2C_MFC0(9);
+    u64 upper = previous >> 32;
+    if (count < (u64)(s64)(s32)previous) {
+        upper += 1;
+    }
+    u64 start = (upper << 32) | (u64)(u32)count;
+    s64 startLow = (s64)(s32)start;
+
+    for (;;) {
+        u32 generation = *(volatile u32 *)(D_00611FA8__005199C0 + 0x00);
+        u32 end = *(volatile u32 *)(D_00611FA8__005199C0 + 0x04) + size;
+        u32 limit = D_00611FA0__005199C0;
+
+        if (limit < end) {
+            end -= limit;
+            generation += 1U;
+        }
+
+        s32 a = (s32)generation;
+        s32 b = *(volatile s32 *)(D_00611FB0__005199C0 + 0x00);
+
+        if (a == b) {
+            b = *(volatile s32 *)(D_00611FB0__005199C0 + 0x04);
+            a = (s32)end;
+        }
+
+        if (a < b || D_00611FC0__005199C0 != 0) {
+            break;
+        }
+
+        previous = D_0060A510__005199C0;
+        count = (u64)M2C_MFC0(9);
+        upper = previous >> 32;
+
+        if (count < (u64)(s64)(s32)previous) {
+            upper += 1;
+        }
+
+        u64 now = (upper << 32) | (u64)(u32)count;
+        u32 elapsed = (u32)((s64)(s32)now - startLow);
+
+        if (elapsed >= D_00611FD0__005199C0) {
+            func_00517684__005199C0();
+            break;
+        }
+    }
+
+    {
+        u32 generation = *(volatile u32 *)(D_00611FA8__005199C0 + 0x00);
+        u32 end = *(volatile u32 *)(D_00611FA8__005199C0 + 0x04) + size;
+        u32 limit = D_00611FA0__005199C0;
+
+        if (limit < end) {
+            end -= limit;
+            generation += 1U;
+        }
+
+        s32 a = (s32)generation;
+        s32 b = *(volatile s32 *)(D_00611FB0__005199C0 + 0x00);
+
+        if (a == b) {
+            b = *(volatile s32 *)(D_00611FB0__005199C0 + 0x04);
+            a = (s32)end;
+        }
+
+        if (a >= b) {
+            (void)D_00611FC0__005199C0;
+        }
+    }
+
+    M2C_SYNC();
+
+    *(volatile u32 *)0x1000E010 = 0x100U;
+    *(volatile u32 *)0x1000D020 = qwc;
+    *(volatile u32 *)0x1000D080 = 0x8C0U;
+
+    u32 base = D_00611F9C__005199C0;
+    offset = *(volatile u32 *)(D_00611FA8__005199C0 + 0x04);
+    *(volatile u32 *)0x1000D010 = (base + offset) & 0x0FFFFFFFU;
+    *(volatile u32 *)0x1000D000 = 0x101U;
+
+    M2C_SYNC();
+
+    while ((*(volatile u32 *)0x1000D000 & 0x100U) != 0) {
+    }
+
+    offset = *(volatile u32 *)(D_00611FA8__005199C0 + 0x04) + size;
+    *(volatile u32 *)(D_00611FA8__005199C0 + 0x04) = offset;
+    *(u32 *)(arg0 + 0x00) = 0x700008C0U;
+
+    return (s32)offset;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00516378", func_005199C0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 330/330 seeds, cover 0.99; arm 24/24 states, cover 0.89 (drafted by LLM) */

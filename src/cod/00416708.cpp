@@ -99,7 +99,109 @@ block_8:
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_00416708);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.99; arm 24/24 states, cover 0.99 (structured inputs) */
+extern "C" void func_0030AD58__004168A4(void *) __asm__("func_0030AD58");
+extern "C" void func_0030B168__004168A4(void *, s32) __asm__("func_0030B168");
+extern "C" void func_0030B1E4__004168A4(void *) __asm__("func_0030B1E4");
+extern "C" void func_0030B3C0__004168A4(void *) __asm__("func_0030B3C0");
+extern "C" void func_00411D94__004168A4(f32 *, f32 *, f32 *, f32) __asm__("func_00411D94");
+extern "C" f32 func_004152D8__004168A4(f32 *, f32 *, f32 *) __asm__("func_004152D8");
+extern "C" void func_004170A8__004168A4(u8 *, u8 *, u8 *, s32) __asm__("func_004170A8");
+extern "C" void func_00448EA0__004168A4(f32 *, f32 *, f32 *, f32) __asm__("func_00448EA0");
+extern "C" void func_0044A3F0__004168A4(f32 *, f32 *) __asm__("func_0044A3F0");
+extern "C" f32 D_00666FE0__004168A4 __asm__("D_00666FE0");
+extern "C" f32 D_00666FE8__004168A4 __asm__("D_00666FE8");
+extern "C" f32 D_00668360__004168A4[] __asm__("D_00668360");
+extern "C" f32 D_00668370__004168A4[] __asm__("D_00668370");
+static inline void ready_004168A4(u8 *n) { if (*(s32 *)(n + 8) & 0x10000000) func_0030AD58__004168A4(n); }
+/* from one thing to another */
+static inline void between_004168A4(u8 *from, u8 *to, f32 *d) {
+    f32 *p, *q;
+    ready_004168A4(to);
+    p = *(f32 **)(to + 0x30);
+    ready_004168A4(from);
+    q = *(f32 **)(from + 0x30);
+    d[0] = p[12] - q[12];
+    d[1] = p[13] - q[13];
+    d[2] = p[14] - q[14];
+}
+static inline void unit_004168A4(f32 *v) {
+    f32 d = (v[0] * v[0] + v[1] * v[1]) + v[2] * v[2];
+    if (D_00666FE0__004168A4 < d) {
+        d = EE_RSQRT(1.0f, d);
+        v[0] = v[0] * d;
+        v[1] = v[1] * d;
+        v[2] = v[2] * d;
+    }
+}
+static inline f32 shrink_004168A4(f32 *v) {
+    f32 d = (v[0] * v[0] + v[1] * v[1]) + D_00668360__004168A4[0] * (v[2] * v[2]);
+    return d == 0.0f ? D_00668370__004168A4[0] : EE_RSQRT(1.0f, d);
+}
+static inline void cross_004168A4(f32 *o, f32 *a, f32 *b) {
+    f32 x = a[1] * b[2] - b[1] * a[2], y = a[2] * b[0] - b[2] * a[0], z = a[0] * b[1] - b[0] * a[1];
+    o[0] = x;
+    o[1] = y;
+    o[2] = z;
+    o[3] = 0.0f;
+}
+/* square the axes up, put it at `at` and hand it to the thing */
+static inline void settle_004168A4(u8 *self, f32 *m, f32 *at) {
+    f32 s = shrink_004168A4(m), *to;
+    s32 i;
+    u8 *vt;
+    for (i = 0; i < 4; i++) m[i] = m[i] * s;
+    cross_004168A4(m + 8, m, m + 4);
+    s = shrink_004168A4(m + 8);
+    for (i = 8; i < 12; i++) m[i] = m[i] * s;
+    cross_004168A4(m + 4, m + 8, m);
+    for (i = 0; i < 3; i++) m[12 + i] = at[i];
+    to = *(f32 **)(self + 0xC);
+    for (i = 0; i < 16; i++) to[i] = m[i];
+    func_0030B168__004168A4(self, 0);
+    func_0030B1E4__004168A4(self);
+    vt = *(u8 **)self;
+    (*(void (**)(u8 *))(vt + 0x5C))(self + *(s16 *)(vt + 0x58));
+}
+/* turn self as the line from one bone to another has turned, no faster than `speed`; 1: it is there */
+extern "C" s32 func_004168A4(u8 *self, u8 *from, u8 *to, s32 how, f32 *at, f32 dt, f32 speed) {
+    struct { f32 before[4], m0[16], after[4], m[16], axis[4], q0[4], q1[4], q[4], pos[4]; } f __attribute__((aligned(16)));
+    f32 *m, x, y, z, t;
+    s32 i;
+    between_004168A4(from, to, f.before);
+    if (*(u8 *)(self + 0x5A) & 1) func_0030B3C0__004168A4(self);
+    m = *(f32 **)(self + 0xC);
+    for (i = 0; i < 16; i++) f.m0[i] = m[i];
+    func_004170A8__004168A4(self, from, to, how);
+    between_004168A4(from, to, f.after);
+    if (*(u8 *)(self + 0x5A) & 1) func_0030B3C0__004168A4(self);
+    m = *(f32 **)(self + 0xC);
+    for (i = 0; i < 16; i++) f.m[i] = m[i];
+    settle_004168A4(self, f.m, at);
+    unit_004168A4(f.before);
+    unit_004168A4(f.after);
+    x = f.before[1] * f.after[2] - f.before[2] * f.after[1];
+    y = f.before[2] * f.after[0] - f.before[0] * f.after[2];
+    z = f.before[0] * f.after[1] - f.before[1] * f.after[0];
+    f.axis[0] = x;
+    f.axis[1] = y;
+    f.axis[2] = z;
+    if ((x * x + y * y) + z * z < D_00666FE8__004168A4 &&
+        0.0f < (f.after[0] * f.before[0] + f.after[1] * f.before[1]) + f.after[2] * f.before[2]) return 1;
+    t = EE_DIV(speed * dt, __builtin_fabsf(func_004152D8__004168A4(f.before, f.after, f.axis)));
+    if (1.0f <= t) return 1;
+    func_0044A3F0__004168A4(f.q0, f.m0);
+    func_0044A3F0__004168A4(f.q1, f.m);
+    func_00411D94__004168A4(f.q, f.q0, f.q1, t);
+    for (i = 0; i < 3; i++) f.pos[i] = f.m[12 + i];
+    func_00448EA0__004168A4(f.m, f.pos, f.q, 1.0f);
+    settle_004168A4(self, f.m, at);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00416708", func_004168A4);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq, cover 1.00; ARM 24/24 states, cover 1.00 */
