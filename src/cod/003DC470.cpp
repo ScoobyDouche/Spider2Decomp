@@ -1,8 +1,102 @@
 #include "common.h"
+#include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+static inline s32 neg_003DC470(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 hi_003DC470(f32 a, f32 b) { return b > a ? b : a; }
+extern "C" f32 D_00661200__003DC470[] __asm__("D_00661200");
+extern "C" f32 D_00661210__003DC470[] __asm__("D_00661210");
+struct Box_003DC470 { f32 ext[4], m[3][4]; };
+static inline s32 box_003DC470(u8 *e, Box_003DC470 *b) {
+    s32 i, j;
+    switch (*e & 0x7F) {
+    case 7: case 8:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = *(f32 *)(e + 0x18 + j * 4 + i * 12);
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x3C + i * 4);
+        return 1;
+    case 6:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = (f32)*(s16 *)(e + 0x16 + j * 2 + i * 6) * D_00661210__003DC470[i];
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x28 + i * 2) * D_00661200__003DC470[i];
+        return 1;
+    case 5:
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x18 + i * 4);
+        return 0;
+    case 4:
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x16 + i * 2) * D_00661200__003DC470[i];
+        return 0;
+    }
+    return 0;
+}
+static inline void turn_003DC470(Box_003DC470 *b, f32 *v) {
+    f32 x = v[0], y = v[1], z = v[2];
+    s32 i;
+    for (i = 0; i < 3; i++) v[i] = b->m[0][i] * x + b->m[1][i] * y + b->m[2][i] * z;
+}
+extern "C" f32 D_00666680__003DC470[] __asm__("D_00666680");
+extern "C" s32 func_003DC470(u8 *e, f32 *a, f32 *c) {
+    Box_003DC470 b;
+    f32 d[3], g[3], s[3], x[3], v[3], w[3], in[3];
+    f32 *eps = D_00666680__003DC470, *n = b.ext;
+    s32 i, out = 0, rot;
+    if (*(u16 *)(e + 0x14) & 1) return 0;
+    rot = box_003DC470(e, &b);
+    for (i = 0; i < 3; i++) { f32 o = *(f32 *)(e + 4 + i * 4); d[i] = o - a[i]; g[i] = c[i] - o; }
+    if (rot) { turn_003DC470(&b, g); turn_003DC470(&b, d); }
+    for (i = 0; i < 3; i++) {
+        in[i] = n[i] - fabsf(d[i]);
+        out |= neg_003DC470(hi_003DC470(hi_003DC470(in[i], n[i] - fabsf(g[i])), d[i] * g[i]) - eps[i]);
+    }
+    if (out) return 0;
+    for (i = 0; i < 3; i++) { s[i] = g[i] + d[i]; v[i] = eps[i] - n[i]; }
+    x[0] = d[1] * s[2] - s[1] * d[2];
+    x[1] = d[2] * s[0] - s[2] * d[0];
+    x[2] = d[0] * s[1] - s[0] * d[1];
+    for (i = 0; i < 3; i++) { s[i] = fabsf(s[i]); x[i] = fabsf(x[i]); }
+    w[0] = n[1] * s[2] - x[0] - s[1] * v[2];
+    w[1] = n[2] * s[0] - x[1] - s[2] * v[0];
+    w[2] = n[0] * s[1] - x[2] - s[0] * v[1];
+    for (i = 0; i < 3; i++) out |= neg_003DC470(w[i] - eps[i]);
+    if (out) return 0;
+    for (i = 0; i < 3; i++) out |= neg_003DC470(in[i] - eps[i]);
+    return out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DC470", func_003DC470);
+#endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 1.00; arm 24/24 states, cover 1.00 (structured inputs) */
+extern "C" f32 D_00666680__003DC914[] __asm__("D_00666680");
+static inline s32 neg_003DC914(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 hi_003DC914(f32 a, f32 b) { return b > a ? b : a; }
+extern "C" s32 func_003DC914(f32 *a, f32 *b, f32 *c, f32 *m) {
+    f32 d[3], e[3], p[3], q[3], n[3], s[3], x[3], v[3], w[3], eps[3];
+    s32 i, out = 0;
+    for (i = 0; i < 3; i++) { eps[i] = D_00666680__003DC914[i]; d[i] = b[i] - c[i]; e[i] = c[i] - a[i]; }
+    for (i = 0; i < 3; i++) {
+        f32 c0 = 0.0f + m[i * 3], c1 = 0.0f + m[i * 3 + 1], c2 = 0.0f + m[i * 3 + 2];
+        p[i] = c0 * d[0] + c1 * d[1] + c2 * d[2];
+        q[i] = c0 * e[0] + c1 * e[1] + c2 * e[2];
+        n[i] = c0 * c0 + c1 * c1 + c2 * c2;
+        f32 t = hi_003DC914(n[i] - fabsf(q[i]), n[i] - fabsf(p[i]));
+        out |= neg_003DC914(hi_003DC914(t, q[i] * p[i]) - eps[i]);
+    }
+    if (out) return 0;
+    for (i = 0; i < 3; i++) { s[i] = p[i] + q[i]; v[i] = eps[i] - n[i]; }
+    x[0] = q[1] * s[2] - s[1] * q[2];
+    x[1] = q[2] * s[0] - s[2] * q[0];
+    x[2] = q[0] * s[1] - s[0] * q[1];
+    for (i = 0; i < 3; i++) { s[i] = fabsf(s[i]); x[i] = fabsf(x[i]); }
+    w[0] = n[1] * s[2] - x[0] - s[1] * v[2];
+    w[1] = n[2] * s[0] - x[1] - s[2] * v[0];
+    w[2] = n[0] * s[1] - x[2] - s[0] * v[1];
+    for (i = 0; i < 3; i++) out |= neg_003DC914(w[i] - eps[i]);
+    return !out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DC470", func_003DC914);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

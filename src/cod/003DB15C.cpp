@@ -126,4 +126,109 @@ extern "C" void func_003DB640(void *param_1,void *param_2) {
 INCLUDE_ASM("asm/nonmatchings/cod/003DB15C", func_003DB640);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.98; arm 24/24 states, cover 0.89 (structured inputs) */
+static inline s32 neg_003DBA28(f32 x) { union { f32 f; u32 u; } v; v.f = x; return v.u >> 31; }
+static inline f32 hi_003DBA28(f32 a, f32 b) { return b > a ? b : a; }
+extern "C" f32 D_00661200__003DBA28[] __asm__("D_00661200");
+extern "C" f32 D_00661210__003DBA28[] __asm__("D_00661210");
+struct Box_003DBA28 { f32 ext[4], m[3][4]; };
+static inline s32 box_003DBA28(u8 *e, Box_003DBA28 *b) {
+    s32 i, j;
+    switch (*e & 0x7F) {
+    case 7: case 8:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = *(f32 *)(e + 0x18 + j * 4 + i * 12);
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x3C + i * 4);
+        return 1;
+    case 6:
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) b->m[j][i] = (f32)*(s16 *)(e + 0x16 + j * 2 + i * 6) * D_00661210__003DBA28[i];
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x28 + i * 2) * D_00661200__003DBA28[i];
+        return 1;
+    case 5:
+        for (i = 0; i < 3; i++) b->ext[i] = *(f32 *)(e + 0x18 + i * 4);
+        return 0;
+    case 4:
+        for (i = 0; i < 3; i++) b->ext[i] = (f32)*(u16 *)(e + 0x16 + i * 2) * D_00661200__003DBA28[i];
+        return 0;
+    }
+    return 0;
+}
+static inline void turn_003DBA28(Box_003DBA28 *b, f32 *v) {
+    f32 x = v[0], y = v[1], z = v[2];
+    s32 i;
+    for (i = 0; i < 3; i++) v[i] = b->m[0][i] * x + b->m[1][i] * y + b->m[2][i] * z;
+}
+extern "C" f32 D_00666680__003DBA28[] __asm__("D_00666680");
+extern "C" f32 D_00661220__003DBA28[] __asm__("D_00661220");
+extern "C" f32 D_00661274__003DBA28[] __asm__("D_00661274");
+extern "C" s32 D_00661230__003DBA28[] __asm__("D_00661230");
+extern "C" s32 D_00661240__003DBA28[] __asm__("D_00661240");
+extern "C" f32 D_006666A0__003DBA28[] __asm__("D_006666A0");
+extern "C" f32 D_006666B0__003DBA28[] __asm__("D_006666B0");
+static inline s32 bits_003DBA28(f32 x) { union { f32 f; s32 i; } v; v.f = x; return v.i; }
+static inline f32 real_003DBA28(s32 x) { union { f32 f; s32 i; } v; v.i = x; return v.f; }
+extern "C" s32 func_003DBA28(u8 *e, f32 *a, f32 *c, f32 *hit, f32 *nrm, f32 *when, s32 both) {
+    Box_003DBA28 b;
+    f32 d[3], g[3], s[3], x[3], v[3], w[3], in[3], in2[3], as[3], t[3], r[3];
+    f32 *eps = D_00666680__003DBA28, *n = b.ext, at;
+    s32 i, out = 0, rot, axis, side, leaving = 0;
+    if (*(u16 *)(e + 0x14) & 1) return 0;
+    rot = box_003DBA28(e, &b);
+    for (i = 0; i < 3; i++) { f32 o = *(f32 *)(e + 4 + i * 4); d[i] = o - a[i]; g[i] = c[i] - o; }
+    if (rot) { turn_003DBA28(&b, d); turn_003DBA28(&b, g); }
+    for (i = 0; i < 3; i++) {
+        in[i] = n[i] - fabsf(d[i]);
+        in2[i] = n[i] - fabsf(g[i]);
+        out |= neg_003DBA28(hi_003DBA28(hi_003DBA28(in[i], in2[i]), d[i] * g[i]) - eps[i]);
+    }
+    if (out) return 0;
+    for (i = 0; i < 3; i++) { s[i] = g[i] + d[i]; v[i] = eps[i] - n[i]; }
+    x[0] = d[1] * s[2] - s[1] * d[2];
+    x[1] = d[2] * s[0] - s[2] * d[0];
+    x[2] = d[0] * s[1] - s[0] * d[1];
+    for (i = 0; i < 3; i++) { as[i] = fabsf(s[i]); x[i] = fabsf(x[i]); }
+    w[0] = n[1] * as[2] - x[0] - as[1] * v[2];
+    w[1] = n[2] * as[0] - x[1] - as[2] * v[0];
+    w[2] = n[0] * as[1] - x[2] - as[0] * v[1];
+    for (i = 0; i < 3; i++) out |= neg_003DBA28(w[i] - eps[i]);
+    if (out) return 0;
+    for (i = 0; i < 3; i++) out |= neg_003DBA28(in[i] - eps[i]);
+    if (!out) {
+        if (!both) return 0;
+        for (i = 0; i < 3; i++) out |= neg_003DBA28(in2[i] - eps[i]);
+        if (!out) return 0;
+        leaving = 1;
+    }
+    for (i = 0; i < 3; i++) {
+        f32 inv = 0.0f + EE_DIV(1.0f, s[i]);
+        s32 flat = bits_003DBA28(eps[i]) > bits_003DBA28(as[i] - D_00661220__003DBA28[i]);
+        if (leaving) t[i] = flat ? real_003DBA28(D_00661240__003DBA28[i]) : d[i] * inv + n[i] * fabsf(inv);
+        else t[i] = flat ? real_003DBA28(D_00661230__003DBA28[i]) : d[i] * inv - n[i] * fabsf(inv);
+    }
+    if (leaving) {
+        if (t[1] < t[0]) axis = t[2] < t[1] ? 2 : 1;
+        else if (t[2] < t[0]) axis = 2;
+        else { if (1.0f < t[0]) return 0; axis = 0; }
+        side = s[axis] < 0.0f;
+    } else {
+        if (t[0] < t[1]) axis = t[1] < t[2] ? 2 : 1;
+        else if (t[0] < t[2]) axis = 2;
+        else { if (t[0] < 0.0f) return 0; axis = 0; }
+        side = 0.0f < s[axis];
+    }
+    at = t[axis];
+    if (when) *when = at;
+    for (i = 0; i < 3; i++) r[i] = a[i] * D_00661274__003DBA28[0] + c[i] * at - a[i] * at;
+    hit[0] = r[0]; hit[1] = r[1]; hit[2] = r[2];
+    if (rot) {
+        for (i = 0; i < 3; i++) { r[i] = 0.0f + b.m[i][axis]; if (side) r[i] = eps[i] - r[i]; }
+    } else {
+        for (i = 0; i < 3; i++) r[i] = eps[i];
+        r[axis] = r[axis] + (side ? D_006666B0__003DBA28[0] : D_006666A0__003DBA28[0]);
+    }
+    nrm[0] = r[0]; nrm[1] = r[1]; nrm[2] = r[2];
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DB15C", func_003DBA28);
+#endif

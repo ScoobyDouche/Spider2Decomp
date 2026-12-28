@@ -1436,7 +1436,65 @@ extern "C" void func_0045698C(s32 arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.94; arm 24/24 states, cover 0.94 (structured inputs) */
+extern "C" u8 *func_003E7534__004569D0(s32 a, s32 b) __asm__("func_003E7534");
+extern "C" void func_0030AD58__004569D0(u8 *a) __asm__("func_0030AD58");
+extern "C" void func_0045C668__004569D0(void *a, s32 n) __asm__("func_0045C668");
+extern "C" s32 func_0044EE30__004569D0(s32 a, s32 b) __asm__("func_0044EE30");
+extern "C" s32 func_0044F42C__004569D0(s32 a) __asm__("func_0044F42C");
+extern "C" u8 *func_003C7EA0__004569D0(s32 n) __asm__("func_003C7EA0");
+extern "C" u8 *func_00139810__004569D0(s32 n) __asm__("func_00139810");
+extern "C" u8 *func_0058BAD8__004569D0(void *d, void *s, s32 n) __asm__("func_0058BAD8");
+extern "C" void func_003C7EF0__004569D0(void *p) __asm__("func_003C7EF0");
+extern "C" void func_001395AC__004569D0(void *p, s32 n) __asm__("func_001395AC");
+extern "C" void func_0045C7D0__004569D0(s32 *a, s32 *b) __asm__("func_0045C7D0");
+extern "C" s32 func_0058E6C8__004569D0(void) __asm__("func_0058E6C8");
+extern "C" void func_0044FBA8__004569D0(s32 a, u8 *b, s32 c, f32 d, f32 e) __asm__("func_0044FBA8");
+extern "C" s32 D_00608314__004569D0 __asm__("D_00608314");
+extern "C" u32 *D_005DF9C8__004569D0 __asm__("D_005DF9C8");
+static inline void give_004569D0(s32 *p, s32 n) { if ((u32)n < 0x81) func_001395AC__004569D0(p, n); else func_003C7EF0__004569D0(p); }
+extern "C" void func_004569D0(s32 unused, s32 **a, f32 x, f32 y) {
+    struct { s32 *b, *e; s32 pad; s32 *cap; s32 rest[12]; } l;
+    s32 id;
+    u8 *hero = func_003E7534__004569D0(D_00608314__004569D0, 0);
+    if (*(u32 *)(hero + 8) & 0x10000000) func_0030AD58__004569D0(hero);
+    l.b = 0; l.e = 0; l.cap = 0;
+    func_0045C668__004569D0(&l, 10);
+    s32 *v = a[0], *end = a[1];
+    if (((s32)end - (s32)v) >> 4) {
+        for (; v != end; v += 4) {
+            id = v[1];
+            if (id == 0 || func_0044EE30__004569D0(id, v[0]) == 0) continue;
+            if (func_0044F42C__004569D0(id) != 1) continue;
+            s32 *e = l.e;
+            if (e != l.cap) { if (e) *e = id; l.e++; continue; }
+            u32 cnt = e - l.b;
+            s32 n = cnt + (cnt < 1 ? 1 : cnt), bytes = 0;
+            s32 *p = 0, *q;
+            if (n) { bytes = n * 4; p = (s32 *)((u32)bytes < 0x81 ? func_00139810__004569D0(bytes) : func_003C7EA0__004569D0(bytes)); }
+            if (e != l.b) { s32 k = (s32)e - (s32)l.b; q = (s32 *)(func_0058BAD8__004569D0(p, l.b, k) + k); } else q = p;
+            *q++ = id;
+            if (l.b) give_004569D0(l.b, (l.cap - l.b) * 4);
+            l.b = p; l.e = q; l.cap = (s32 *)((s32)p + bytes);
+        }
+        func_0045C7D0__004569D0(l.b, l.e);
+        s32 *it = l.b;
+        s32 left = l.e - it, room = (s32)(D_005DF9C8__004569D0[1] - D_005DF9C8__004569D0[0]) >> 2;
+        for (; left > 0 && room > 0; left--, it++, room = (s32)(D_005DF9C8__004569D0[1] - D_005DF9C8__004569D0[0]) >> 2) {
+            s32 k = room / 3;
+            if (k <= 0) k = room;
+            if (*it == 0) continue;
+            f32 f;
+            if (k >= 2 && (f32)func_0058E6C8__004569D0() * 4.656612873077393e-10f <= 0.2f) f = (f32)k * 0.5f; else f = (f32)k;
+            func_0044FBA8__004569D0(*it, hero, (s32)f, x, y);
+        }
+    }
+    if (l.b) give_004569D0(l.b, (l.cap - l.b) * 4);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/00452CFC", func_004569D0);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 17/17 seeds, cover 1.00 */
