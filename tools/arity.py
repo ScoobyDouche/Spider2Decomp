@@ -46,6 +46,25 @@ def parse(path):
     return out, labels
 
 
+def merges(insns):
+    """Indices of the `qmtc2.ni $10, $vf2` that only bring a half-built vector back to have one more lane
+    written (`vaddz.x $vf2, ...` next): the first of them reads a register nobody set, not an argument
+    (func_003DD070 counted 8 arguments for its 5)."""
+    out = set()
+    for i, (op, args) in enumerate(insns):
+        m = op.startswith("qmtc2") and re.match(r"\$\d+, *(\$vf\d+)$", args.strip())
+        if not m:
+            continue
+        for op2, args2 in insns[i + 1:i + 16]:
+            if not re.search(re.escape(m.group(1)) + r"(?!\d)", args2):
+                continue
+            lanes = re.match(r"v\w+\.([xyzw]+)$", op2)
+            if lanes and len(lanes.group(1)) < 4 and args2.strip().startswith(m.group(1) + ","):
+                out.add(i)
+            break
+    return out
+
+
 _TABLES = {}
 
 
@@ -66,6 +85,7 @@ def scan(fn, arity, fwd=None):
     on the first branch as never read: func_0051A720 reads $f12-$f15 only in some modes). A call
     uses what its callee reads (`arity`) and ends the path: argument registers don't survive it."""
     insns, labels = fn
+    insns = [("li", insns[k][1].split(",")[0]) if k in merges_ else insns[k] for k in range(len(insns))] if (merges_ := merges(insns)) else insns
     read, n = set(), len(insns)
     entry = frozenset([("r", r) for r in INT_ARGS] + [("f", r) for r in FLT_ARGS])
     state, work = {}, []

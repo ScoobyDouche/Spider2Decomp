@@ -16,6 +16,10 @@ class Vectors(unittest.TestCase):
         self.assertEqual(scan("qmtc2.ni $5, $vf4", "jr $31", "nop"), (2, 0))
         self.assertEqual(scan("qmfc2.ni $5, $vf4", "addu $2, $5, $5", "jr $31", "nop"), (0, 0))
 
+    def test_lane_merged_into_an_unset_register(self):
+        self.assertEqual(scan("lqc2 $vf1, 0x0($4)", "qmtc2.ni $10, $vf2", "vaddz.x $vf2, $vf0, $vf1z",
+                              "qmfc2.ni $10, $vf2", "jr $31", "nop"), (1, 0))
+
 
 if __name__ == "__main__":
     unittest.main()
