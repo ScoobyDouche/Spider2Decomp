@@ -2320,7 +2320,108 @@ extern "C" void func_00558998(u8 *obj, u8 *src)
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558998);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 236/236 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" u8 D_006B99D0__00558BC4[] __asm__("D_006B99D0");
+extern "C" u8 D_006B9A00__00558BC4[] __asm__("D_006B9A00");
+extern "C" u8 D_006B9A10__00558BC4[] __asm__("D_006B9A10");
+extern "C" void func_00558868__00558BC4(void *, void *, u32) __asm__("func_00558868");
+
+extern "C" void func_00558BC4(u8 *obj, u8 *src)
+{
+    u64 frame[0x110 / 8];
+    u8 *p = (u8 *)frame;
+    f32 scale[4];
+    f32 input[4];
+    f32 factor[4];
+    f32 inverse[4];
+    f32 quantized[4];
+    f32 decoded[4];
+    f32 result[4];
+    f32 reciprocal[4];
+    u32 packed;
+    u32 out;
+    s32 i;
+
+    for (i = 0; i < 0x40; i += 0x10) {
+        s32 a = *(s32 *)(src + i);
+        s32 b = *(s32 *)(src + i + 4);
+        s32 c = *(s32 *)(src + i + 8);
+        s32 d = *(s32 *)(src + i + 12);
+        *(s32 *)(p + i) = a;
+        *(s32 *)(p + i + 4) = b;
+        *(s32 *)(p + i + 8) = c;
+        *(s32 *)(p + i + 12) = d;
+    }
+
+    *(f32 *)(p + 0x40) = *(f32 *)(src + 0x40);
+    *(f32 *)(p + 0x44) = *(f32 *)(src + 0x44);
+    *(f32 *)(p + 0x48) = *(f32 *)(src + 0x48);
+    *(f32 *)(p + 0x4C) = *(f32 *)(src + 0x4C);
+    *(f32 *)(p + 0x54) = *(f32 *)(src + 0x54);
+    *(s32 *)(p + 0x60) = *(s32 *)(src + 0x60);
+    *(f32 *)(p + 0x50) = *(f32 *)(src + 0x50);
+    *(u8 **)(p + 0x70) = obj;
+    *(s32 *)(p + 0x78) = 0;
+    *(s16 *)(p + 0x84) = 0;
+    *(u8 **)(p + 0xB0) = obj;
+
+    packed = (u32)*(s32 *)(*(u8 **)(obj + 4) + 0x2C);
+
+    scale[0] = (f32)(s32)(packed & 0x7FF) * *(f32 *)(D_006B99D0__00558BC4 + 0);
+    scale[1] = (f32)(s32)((packed >> 11) & 0x3FF) * *(f32 *)(D_006B99D0__00558BC4 + 4);
+    scale[2] = (f32)(s32)(packed >> 21) * *(f32 *)(D_006B99D0__00558BC4 + 8);
+    scale[3] = 0.0f * *(f32 *)(D_006B99D0__00558BC4 + 12);
+
+    for (i = 0; i < 4; ++i) {
+        input[i] = *(f32 *)(src + 0x30 + i * 4);
+        factor[i] = *(f32 *)(D_006B9A00__00558BC4 + i * 4);
+        inverse[i] = *(f32 *)(D_006B9A10__00558BC4 + i * 4);
+    }
+
+    for (i = 0; i < 4; ++i)
+        *(f32 *)(p + 0xC0 + i * 4) = scale[i];
+
+    reciprocal[0] = 0.0f + EE_DIV(1.0f, scale[0]);
+    reciprocal[1] = 0.0f + EE_DIV(1.0f, scale[1]);
+    reciprocal[2] = 0.0f + EE_DIV(1.0f, scale[2]);
+    reciprocal[3] = 1.0f * EE_DIV(1.0f, scale[3]);
+
+    for (i = 0; i < 4; ++i) {
+        f32 v = input[i] * reciprocal[i];
+        v = v * factor[i];
+        if (v >= 2147483648.0f)
+            quantized[i] = (f32)2147483647;
+        else if (v <= -2147483648.0f)
+            quantized[i] = -2147483648.0f;
+        else
+            quantized[i] = (f32)(s32)v;
+        decoded[i] = quantized[i] * inverse[i];
+    }
+
+    for (i = 0; i < 4; ++i)
+        *(f32 *)(p + 0x100 + i * 4) = quantized[i];
+
+    *(s8 *)(p + 0x8A) = 2;
+
+    for (i = 0; i < 4; ++i)
+        result[i] = decoded[i] * factor[i];
+
+    *(u8 **)(p + 0xF0) = obj;
+
+    for (i = 0; i < 4; ++i)
+        *(f32 *)(p + 0xD0 + i * 4) = decoded[i] * scale[i];
+
+    out = (u32)(s32)result[0] & 0x7FF;
+    out |= ((u32)(s32)(0.0f + result[1]) & 0x3FF) << 11;
+    out |= (u32)(s32)(0.0f + result[2]) << 21;
+    *(u32 *)(p + 0xE0) = out;
+
+    func_00558868__00558BC4(obj, p, out);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/005546E8", func_00558BC4);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/cod/005546E8", D_0067C400);
 

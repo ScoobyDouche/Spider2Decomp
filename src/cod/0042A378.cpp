@@ -1609,7 +1609,49 @@ extern "C" void func_0042C01C(void *arg0) {
     func_004244F0(M2C_FIELD(arg0, s32 *, 0x30));
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 128/128 seeds, cover 0.93; arm 24/24 states, cover 0.93 (structured inputs) */
+extern "C" void func_004244F0__0042C038(void *, s32, void *) __asm__("func_004244F0");
+
+extern "C" void func_0042C038(void *a0, void *a1, void *a2) {
+    u8 *src = (u8 *)a2;
+    f32 m00 = *(f32 *)(src + 0x00);
+    f32 m01 = *(f32 *)(src + 0x04);
+    f32 m02 = *(f32 *)(src + 0x08);
+    f32 m10 = *(f32 *)(src + 0x10);
+    f32 m11 = *(f32 *)(src + 0x14);
+    f32 m12 = *(f32 *)(src + 0x18);
+    f32 m20 = *(f32 *)(src + 0x20);
+    f32 m21 = *(f32 *)(src + 0x24);
+    f32 m22 = *(f32 *)(src + 0x28);
+    f32 tx = *(f32 *)(src + 0x30);
+    f32 ty = *(f32 *)(src + 0x34);
+    f32 tz = *(f32 *)(src + 0x38);
+
+    f32 mat[16];
+    mat[0] = m00;
+    mat[1] = m10;
+    mat[2] = m20;
+    mat[4] = m01;
+    mat[5] = m11;
+    mat[6] = m21;
+    mat[8] = m02;
+    mat[9] = m12;
+    mat[10] = m22;
+
+    f32 vx = (m00 * tx + m01 * ty) + m02 * tz;
+    f32 vy = (m10 * tx + m11 * ty) + m12 * tz;
+    f32 vz = (m20 * tx + m21 * ty) + m22 * tz;
+
+    mat[12] = -vx;
+    mat[13] = -vy;
+    mat[14] = -vz;
+
+    func_004244F0__0042C038(a1, *(s32 *)((u8 *)a0 + 0x30), mat);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0042A378", func_0042C038);
+#endif
 
 extern "C" M2C_UNK func_001395AC(void *, M2C_UNK);
 
