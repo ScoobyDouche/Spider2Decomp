@@ -389,7 +389,54 @@ extern "C" void func_0051C328(s32 arg0, s32 arg1) {
     D_00612038 = arg1;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 190/190 seeds, cover 1.00; arm 24/24 states, cover 0.78 (drafted by LLM) */
+extern "C" s32 D_0060A994__0051C33C __asm__("D_0060A994");
+extern "C" s32 D_0060A9A0__0051C33C __asm__("D_0060A9A0");
+extern "C" u64 D_0060A510__0051C33C __asm__("D_0060A510");
+extern "C" f32 D_0067A938__0051C33C __asm__("D_0067A938");
+extern "C" f32 D_0067A93C__0051C33C __asm__("D_0067A93C");
+extern "C" f32 D_0067A940__0051C33C __asm__("D_0067A940");
+
+extern "C" f32 func_0051C33C()
+{
+    s32 value;
+    f32 converted;
+    f32 total;
+    u64 previous;
+    u64 current;
+    u64 high;
+
+    value = D_0060A994__0051C33C;
+    converted = (f32)value;
+    if (value < 0)
+        converted += D_0067A938__0051C33C;
+    total = converted * D_0067A93C__0051C33C;
+
+    value = D_0060A9A0__0051C33C;
+    converted = (f32)value;
+    if (value < 0)
+        converted += D_0067A938__0051C33C;
+
+    previous = D_0060A510__0051C33C;
+    total += converted * D_0067A940__0051C33C;
+
+    current = (u64)M2C_MFC0(9);
+    high = previous >> 32;
+    if (current < (u64)(s64)(s32)previous)
+        high++;
+    current = (high << 32) | (u64)(u32)current;
+
+    value = (s32)current;
+    converted = (f32)value;
+    if (value < 0)
+        converted += D_0067A938__0051C33C;
+
+    return total - converted * D_0067A93C__0051C33C;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0051BCE8", func_0051C33C);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 64/64 seeds, cover 1.00 */

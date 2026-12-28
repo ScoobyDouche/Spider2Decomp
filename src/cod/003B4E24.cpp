@@ -1,7 +1,45 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef NON_MATCHING
+/* equivalent: eq 156/156 seeds, cover 1.00; arm 24/24 states, cover 0.93 (drafted by LLM) */
+extern "C" u8 D_00659BD8__003B4E24[] __asm__("D_00659BD8");
+extern "C" u8 *D_005F2C68__003B4E24 __asm__("D_005F2C68");
+extern "C" s32 func_003B5174__003B4E24(u8 *, s32, s32, u8 *) __asm__("func_003B5174");
+extern "C" void func_003B2514__003B4E24(u8 *, u8 *) __asm__("func_003B2514");
+extern "C" void func_003B4624__003B4E24(u8 *, u8 *, f32) __asm__("func_003B4624");
+
+extern "C" void func_003B4E24(u8 *arg0, u8 *arg1) {
+    if (func_003B5174__003B4E24(arg0, 0x20, *(s32 *)(arg0 + 0x30), arg1) == 1) {
+        return;
+    }
+
+    *(s32 *)(arg0 + 0x30) = 0;
+    *(s32 *)(arg0 + 0x34) = -1;
+    func_003B2514__003B4E24(arg0 + 0x10, D_00659BD8__003B4E24);
+    *(s32 *)(arg0 + 0x4) = 0;
+
+    if (arg1 != 0) {
+        u8 *timer = D_005F2C68__003B4E24;
+        u32 count = M2C_MFC0(9);
+        if (count < *(u32 *)(timer + 0x8)) {
+            *(u32 *)(timer + 0xC) = *(u32 *)(timer + 0xC) + 1;
+        }
+        *(u32 *)(timer + 0x8) = count;
+
+        u64 ticks = (*(u64 *)(timer + 0x8)) >> 16;
+        s32 delta = (s32)(ticks - *(u64 *)(arg1 + 0x0));
+        f32 elapsed = (f32)delta * 0.0002222222247f;
+        if (*(f32 *)(arg1 + 0x8) <= elapsed) {
+            return;
+        }
+    }
+
+    func_003B4624__003B4E24(arg0, arg1, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003B4E24", func_003B4E24);
+#endif
 
 extern "C" M2C_UNK func_003B4F3C__003B4F18(f32, s32, s32) __asm__("func_003B4F3C");
 

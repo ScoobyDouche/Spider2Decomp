@@ -277,4 +277,58 @@ extern "C" void func_003DDBA4(void *arg0, void *arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/003DD78C", func_003DDBA4);
 #endif
 
+#ifdef NON_MATCHING
+/* equivalent: eq 217/217 seeds, cover 1.00; arm 24/24 states, cover 1.00 (drafted by LLM) */
+extern "C" void func_003DB640__003DE03C(void *, void *) __asm__("func_003DB640");
+
+extern "C" u64 func_003DE03C(u8 *obj, u8 *lower, u8 *upper)
+{
+    union Scalar {
+        s32 i;
+        f32 f;
+    };
+    union Pair {
+        f32 f[2];
+        u64 bits;
+    };
+
+    Scalar v[9];
+    Pair lo;
+    s32 i;
+
+    func_003DB640__003DE03C(obj, v);
+
+    for (i = 0; i < 9; i++)
+        v[i].i &= 0x7FFFFFFF;
+
+    f32 ex = v[0].f + v[3].f;
+    f32 ey = v[1].f + v[4].f;
+    f32 ez = v[2].f + v[5].f;
+
+    ex += v[6].f;
+    ey += v[7].f;
+    ez += v[8].f;
+
+    f32 x = *(f32 *)(obj + 0x04);
+    f32 y = *(f32 *)(obj + 0x08);
+    f32 z = *(f32 *)(obj + 0x0C);
+
+    lo.f[0] = x - ex;
+    lo.f[1] = y - ey;
+    f32 lz = z - ez;
+    f32 ux = x + ex;
+    f32 uy = y + ey;
+    f32 uz = z + ez;
+
+    *(f32 *)(lower + 0x00) = lo.f[0];
+    *(f32 *)(lower + 0x04) = lo.f[1];
+    *(f32 *)(lower + 0x08) = lz;
+    *(f32 *)(upper + 0x08) = uz;
+    *(f32 *)(upper + 0x00) = ux;
+    *(f32 *)(upper + 0x04) = uy;
+
+    return lo.bits;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003DD78C", func_003DE03C);
+#endif

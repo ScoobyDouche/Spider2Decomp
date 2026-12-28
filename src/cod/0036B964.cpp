@@ -474,7 +474,46 @@ extern "C" void func_0036C5EC(int *param_1) {
   return;
 }
 
+#ifdef NON_MATCHING
+/* equivalent: eq 152/152 seeds, cover 1.00; arm 24/24 states, cover 0.86 (drafted by LLM) */
+extern "C" u8 *D_005F2C68__0036C634 __asm__("D_005F2C68");
+extern "C" f32 D_006544AC__0036C634 __asm__("D_006544AC");
+extern "C" f32 D_006544B0__0036C634 __asm__("D_006544B0");
+extern "C" f32 D_006544B4__0036C634 __asm__("D_006544B4");
+extern "C" f32 func_0059DBD8__0036C634(s64) __asm__("func_0059DBD8");
+extern "C" void func_0036C6FC__0036C634(void *, f32) __asm__("func_0036C6FC");
+
+extern "C" void func_0036C634(void *arg0)
+{
+    u8 *obj = (u8 *)arg0;
+    u8 *timer = D_005F2C68__0036C634;
+    u32 count = M2C_MFC0(9);
+
+    if (count < *(u32 *)(timer + 0x8)) {
+        *(u32 *)(timer + 0xC) += 1;
+    }
+    *(u32 *)(timer + 0x8) = count;
+
+    u64 now = *(u64 *)(timer + 0x8) >> 16;
+    u64 elapsed = now - *(u64 *)(obj + 0x260);
+    f32 delta = func_0059DBD8__0036C634((s64)elapsed);
+
+    if ((s64)elapsed < 0) {
+        delta += D_006544AC__0036C634;
+    }
+
+    delta *= D_006544B0__0036C634;
+    *(u64 *)(obj + 0x260) = now;
+
+    if (delta == 0.0f) {
+        delta = D_006544B4__0036C634;
+    }
+
+    func_0036C6FC__0036C634(obj, delta);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/0036B964", func_0036C634);
+#endif
 
 #ifdef NON_MATCHING
 /* equivalent: eq 145/145 seeds, cover 1.00; arm 24/24 states, cover 1.00 */

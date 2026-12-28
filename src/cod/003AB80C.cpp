@@ -6109,4 +6109,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4624);
 
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B4774);
 
+#ifdef NON_MATCHING
+/* equivalent: eq 302/302 seeds, cover 1.00; arm 24/24 states, cover 0.33 (drafted by LLM) */
+extern "C" u8 *D_005F2C68__003B497C __asm__("D_005F2C68");
+static inline u64 now_003B497C() { u8 *c = D_005F2C68__003B497C; u32 t = M2C_MFC0(9);
+    if (t < *(u32 *)(c + 8)) *(u32 *)(c + 0xC) = *(u32 *)(c + 0xC) + 1;
+    *(u32 *)(c + 8) = t; return *(u64 *)(c + 8) >> 16; }
+struct T_003B497C { u64 start; f32 limit; };
+extern "C" f32 D_0065BD70__003B497C __asm__("D_0065BD70");
+static inline s32 late_003B497C(T_003B497C *t) { return (f32)(s32)(now_003B497C() - t->start) * D_0065BD70__003B497C >= t->limit; }
+extern "C" s32 func_003B5174__003B497C(u8 *a, s32 b, u8 *c, void *t) __asm__("func_003B5174");
+extern "C" void func_003B4A84__003B497C(u8 *a, void *t, f32 f) __asm__("func_003B4A84");
+extern "C" void func_003B497C(u8 *a, T_003B497C *t) {
+    s32 r = func_003B5174__003B497C(a, 2, *(u8 **)(a + 0x30), t);
+    if (*(s32 *)(a + 0x50) != -1 || *(s32 *)(a + 0x54) != -1) return;
+    if (r == 1) return;
+    *(s32 *)(*(u8 **)(a + 0x30) + 0x20) = 2;
+    *(s32 *)(a + 4) = 3;
+    if (t != 0 && late_003B497C(t)) return;
+    func_003B4A84__003B497C(a, t, 0.0f);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/cod/003AB80C", func_003B497C);
+#endif
