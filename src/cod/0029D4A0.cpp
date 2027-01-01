@@ -980,9 +980,9 @@ extern "C" void func_0029E878(s32 param_1) {
   int *piVar2;
   int iVar3;
   s32 lVar4;
-  s32 *plVar5;
+  u64 *plVar5;
   u32 uVar6;
-  s32 *plVar7;
+  u64 *plVar7;
   int iVar8;
   u8 _frame[0x20] __attribute__((aligned(16)));   /* the original frame */
   u32 (&auStack_20)[4] = *(u32 (*)[4])(_frame + 0x0);
@@ -997,8 +997,8 @@ extern "C" void func_0029E878(s32 param_1) {
            (**(code_0029E878 **)(*piVar2 + 0x48c))((int)piVar2 + (int)*(short *)(*piVar2 + 0x488),9);
       iVar3 = func_00419D04__0029E878(auStack_20);
       uVar6 = 0;
-      plVar5 = (s32 *)(iVar3 + 0x20);
-      plVar7 = &D_005E0BE8__0029E878;
+      plVar5 = (u64 *)((s32 *)(iVar3 + 0x20));
+      plVar7 = (u64 *)(&D_005E0BE8__0029E878);
       do {
         bVar1 = false;
         if (*plVar5 != *plVar7) goto LAB_0029e920;

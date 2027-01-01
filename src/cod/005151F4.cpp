@@ -24,9 +24,9 @@ extern "C" void func_005151F4(void *param_1,s32 param_2) {
   int *piVar2;
   s32 lVar3;
   int iVar4;
-  u32 *puVar5;
+  u64 *puVar5;
   int iVar6;
-  u32 *puVar7;
+  u64 *puVar7;
   int *piVar8;
   int iVar9;
   int *piVar10;
@@ -52,8 +52,8 @@ extern "C" void func_005151F4(void *param_1,s32 param_2) {
               lVar3 = (s32)(int)piVar2;
               iVar9 = 0;
               if (lVar3 == 0) break;
-              puVar5 = (u32 *)(*piVar2 + 0x80);
-              puVar7 = (u32 *)(iVar6 + 0x80);
+              puVar5 = (u64 *)((u32 *)(*piVar2 + 0x80));
+              puVar7 = (u64 *)((u32 *)(iVar6 + 0x80));
               do {
                 iVar9 = iVar9 + 1;
                 if (*puVar5 != *puVar7) {
@@ -156,9 +156,9 @@ extern "C" void func_005153EC(void *param_1,s32 param_2) {
   s32 lVar2;
   int *piVar3;
   s32 lVar4;
-  u32 *puVar5;
+  u64 *puVar5;
   int iVar6;
-  u32 *puVar7;
+  u64 *puVar7;
   int *piVar8;
   int iVar9;
   int *piVar10;
@@ -185,8 +185,8 @@ extern "C" void func_005153EC(void *param_1,s32 param_2) {
               lVar4 = (s32)(int)piVar3;
               iVar9 = 0;
               if (lVar4 == 0) break;
-              puVar7 = (u32 *)*piVar3;
-              puVar5 = puVar11;
+              puVar7 = (u64 *)((u32 *)*piVar3);
+              puVar5 = (u64 *)(puVar11);
               do {
                 iVar9 = iVar9 + 1;
                 if (*puVar7 != *puVar5) {

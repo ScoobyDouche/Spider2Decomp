@@ -24,9 +24,9 @@ extern "C" void func_004DF00C(void *param_1,s32 param_2) {
   s32 lVar2;
   int *piVar3;
   s32 lVar4;
-  u32 *puVar5;
+  u64 *key;
   int iVar6;
-  u32 *puVar7;
+  u64 *want;
   int *piVar8;
   int iVar9;
   int *piVar10;
@@ -53,15 +53,15 @@ extern "C" void func_004DF00C(void *param_1,s32 param_2) {
               lVar4 = (s32)(int)piVar3;
               iVar9 = 0;
               if (lVar4 == 0) break;
-              puVar5 = (u32 *)*piVar3;
-              puVar7 = puVar12;
+              key = (u64 *)*piVar3;             /* four 64-bit keys, after the two links */
+              want = (u64 *)puVar12;
               do {
-                puVar5 = puVar5 + 1;
-                puVar7 = puVar7 + 1;
+                key = key + 1;
+                want = want + 1;
                 iVar9 = iVar9 + 1;
-                if (*puVar5 != *puVar7) {
+                if (*key != *want) {
                   iVar9 = 1;
-                  if (*puVar5 <= *puVar7) {
+                  if (*key <= *want) {
                     iVar9 = -1;
                   }
                   goto LAB_004df0bc;

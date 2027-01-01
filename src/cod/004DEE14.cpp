@@ -24,9 +24,9 @@ extern "C" void func_004DEE14(void *param_1,s32 param_2) {
   int *piVar2;
   s32 lVar3;
   int iVar4;
-  u32 *puVar5;
+  u64 *puVar5;
   int iVar6;
-  u32 *puVar7;
+  u64 *puVar7;
   int *piVar8;
   int iVar9;
   int *piVar10;
@@ -52,8 +52,8 @@ extern "C" void func_004DEE14(void *param_1,s32 param_2) {
               lVar3 = (s32)(int)piVar2;
               iVar9 = 0;
               if (lVar3 == 0) break;
-              puVar5 = (u32 *)(*piVar2 + 0x10);
-              puVar7 = (u32 *)(iVar6 + 0x10);
+              puVar5 = (u64 *)((u32 *)(*piVar2 + 0x10));
+              puVar7 = (u64 *)((u32 *)(iVar6 + 0x10));
               do {
                 iVar9 = iVar9 + 1;
                 if (*puVar5 != *puVar7) {

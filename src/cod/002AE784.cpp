@@ -44,7 +44,7 @@ extern "C" void func_002AE784(void *param_1) {
   int iVar3;
   void *pvVar4;
   s32 lVar5;
-  s32 *plVar6;
+  u64 *plVar6;
   u32 uVar7;
   s32 lVar8;
   u32 uVar9;
@@ -77,16 +77,16 @@ extern "C" void func_002AE784(void *param_1) {
       func_003B23C4__002AE784(auStack_50,(void *)((int)pvVar4 + 0x20));
     }
     uVar7 = 0;
-    plVar6 = &D_00683730__002AE784;
+    plVar6 = (u64 *)(&D_00683730__002AE784);
     lVar5 = lVar10;
     do {
       uVar7 = uVar7 + 1;
-      if (*(s32 *)lVar5 != *plVar6) {
+      if (*(u64 *)lVar5 != *plVar6) {
         bVar2 = false;
         goto LAB_002ae898;
       }
       plVar6 = plVar6 + 1;
-      lVar5 = (s32)(int)((s32 *)lVar5 + 1);
+      lVar5 = (s32)(int)((u64 *)lVar5 + 1);
     } while (uVar7 < 4);
     bVar2 = true;
 LAB_002ae898:

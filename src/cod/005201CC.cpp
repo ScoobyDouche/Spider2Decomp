@@ -25,9 +25,9 @@ extern "C" void func_005201CC(void *param_1,s32 param_2) {
   u32 *puVar2;
   s32 lVar3;
   s32 lVar4;
-  u32 *puVar5;
+  u64 *puVar5;
   int iVar6;
-  u32 *puVar7;
+  u64 *puVar7;
   int *piVar8;
   int iVar9;
   int *piVar10;
@@ -56,8 +56,8 @@ extern "C" void func_005201CC(void *param_1,s32 param_2) {
               lVar4 = (s32)(int)puVar2;
               iVar9 = 0;
               if (lVar4 == 0) break;
-              puVar5 = *(u32 **)*puVar2;
-              puVar7 = puVar1;
+              puVar5 = (u64 *)(*(u32 **)*puVar2);
+              puVar7 = (u64 *)(puVar1);
               do {
                 iVar9 = iVar9 + 1;
                 if (*puVar5 != *puVar7) {

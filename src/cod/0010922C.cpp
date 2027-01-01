@@ -158,8 +158,8 @@ extern "C" int func_001094C8__def(int param_1,s32 *param_2) {
   bool bVar1;
   int iVar2;
   int iVar3;
-  s32 *plVar4;
-  s32 *plVar5;
+  u64 *plVar4;
+  u64 *plVar5;
   u32 uVar6;
   
   iVar2 = *(int *)(param_1 + 0x3c);
@@ -174,8 +174,8 @@ extern "C" int func_001094C8__def(int param_1,s32 *param_2) {
       return 0;
     }
     uVar6 = 0;
-    plVar4 = (s32 *)(iVar2 + 0x10);
-    plVar5 = param_2;
+    plVar4 = (u64 *)((s32 *)(iVar2 + 0x10));
+    plVar5 = (u64 *)(param_2);
     do {
       uVar6 = uVar6 + 1;
       if (*plVar4 != *plVar5) {
